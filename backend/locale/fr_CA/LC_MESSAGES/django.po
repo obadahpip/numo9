@@ -29602,6 +29602,18 @@ msgstr "%(email)s est déjà lié(e) à %(worker)s dans cette organisation."
 msgid "%(worker)s is already linked to another user. Remove that link first."
 msgstr "%(worker)s est déjà lié(e) à un autre utilisateur. Retirez d’abord ce lien."
 
+msgid "The PDF of this pay stub isn't available yet. The figures on screen are the official ones."
+msgstr "Le PDF de ce talon de paie n’est pas encore disponible. Les montants affichés à l’écran font foi."
+
+msgid "Use the YYYY-MM-DD format."
+msgstr "Utilisez le format AAAA-MM-JJ."
+
+msgid "Choose one of the leave types you can request."
+msgstr "Choisissez un des types de congé que vous pouvez demander."
+
+msgid "Choose at most 62 days."
+msgstr "Choisissez au plus 62 jours."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

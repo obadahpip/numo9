@@ -27872,3 +27872,15 @@ msgstr ""
 #, python-format
 msgid "%(worker)s is already linked to another user. Remove that link first."
 msgstr ""
+
+msgid "The PDF of this pay stub isn't available yet. The figures on screen are the official ones."
+msgstr ""
+
+msgid "Use the YYYY-MM-DD format."
+msgstr ""
+
+msgid "Choose one of the leave types you can request."
+msgstr ""
+
+msgid "Choose at most 62 days."
+msgstr ""

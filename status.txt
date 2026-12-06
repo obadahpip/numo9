@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1841   Remaining: 946   Progress: 66.06%
+TOTAL ATOMIC TASKS: 2787   Completed: 1842   Remaining: 945   Progress: 66.09%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2363,7 +2363,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 [M-06]
 ✅ M-06-T01 — Wireframes (mobile-first): home cards, stubs list, stub view, leave, claims, timesheets, profile
 ✅ M-06-T02 — SelfServiceScope queryset mixin: worker-bound filtering for all self-service endpoints
-❌ M-06-T03 — Self-service API namespace /api/v1/me/ (pay-stubs, slips, leave, claims, timesheets, profile)
+✅ M-06-T03 — Self-service API namespace /api/v1/me/ (pay-stubs, slips, leave, claims, timesheets, profile)
 ❌ M-06-T04 — Isolation sweep extension: every /me/ endpoint tested with two employees in same org
 ❌ M-06-T06 — Home screen cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet)
 ❌ M-06-T09 — Leave screens (reuse M-03 components)

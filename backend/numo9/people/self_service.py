@@ -148,22 +148,37 @@ class SelfServiceScope:
 
     def initial(self, request: Request, *args: Any, **kwargs: Any) -> None:
         super().initial(request, *args, **kwargs)  # type: ignore[misc]
+        method = (request.method or "GET").lower()
+        if method not in getattr(self, "http_method_names", ()) or not hasattr(self, method):
+            return  # DRF answers 405 for a verb the view doesn't have (reveals nothing)
         self.check_self_access(request)
 
     # -- filtering ----------------------------------------------------------------------------
-    def owner_value(self, request: Request) -> Any:
+    def owner_value(self, request: Request, owner: str | None = None) -> Any:
         row = self.self_link(request)
-        return row.user if self.self_owner == "user" else row.worker
+        return row.user if (owner or self.self_owner) == "user" else row.worker
 
     def scoped(
-        self, request: Request, queryset: QuerySet[M], field: str | None = None
+        self,
+        request: Request,
+        queryset: QuerySet[M],
+        field: str | None = None,
+        owner: str | None = None,
     ) -> QuerySet[M]:
-        return queryset.filter(**{field or self.self_field: self.owner_value(request)})
+        """``owner`` (``"worker"`` / ``"user"``) overrides the view's ``self_owner`` for rows of
+        another kind (the home summary reads claims and time entries, owned by the user)."""
+        value = self.owner_value(request, owner)
+        return queryset.filter(**{field or self.self_field: value})
 
     def own(
-        self, request: Request, queryset: QuerySet[M], public_id: Any, field: str | None = None
+        self,
+        request: Request,
+        queryset: QuerySet[M],
+        public_id: Any,
+        field: str | None = None,
+        owner: str | None = None,
     ) -> M:
-        found = self.scoped(request, queryset, field).filter(public_id=public_id).first()
+        found = self.scoped(request, queryset, field, owner).filter(public_id=public_id).first()
         if found is None:
             raise api_error(NOT_FOUND)
         return found

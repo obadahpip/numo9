@@ -1,0 +1,950 @@
+"""Employee self-service API (M-06-T03), under ``/api/v1/o/<org>/me/``.
+
+The dedicated namespace of the M-06 card ("data exposure → dedicated namespace + sweep in CI"):
+every view is a ``SelfServiceScope`` (``numo9.people.self_service``) — rows are filtered by the
+signed-in person's **own** worker through the explicit worker ↔ user link, never by an id sent by
+the client; another worker's id is a 404 (``self_service.not_found``), a person without a link a
+404 ``self_service.not_linked``. The organisation is the one of the URL (the card's
+``/api/v1/me/`` lives under ``o/<org>/`` like every business route: the tenant middleware, RLS
+and the router sweep need it; an employee of two organisations switches organisation).
+
+- ``me`` — ``GET`` who you are here (worker name, number, language, status), your access
+  (``full`` / ``read_only`` until a date / ``none``), whether the first-login tour is done, which
+  sections the organisation's package includes, and the home cards (M-06-T06): latest pay,
+  vacation balance, documents (slips, policies to acknowledge), claims, this week's time;
+- ``me/pay-stubs`` — ``GET`` your lines of **posted** pay runs (voided runs never), newest pay
+  date first (``year`` filter); ``me/pay-stubs/<id>`` — ``GET`` one stub: earnings, taxable
+  benefits, deductions (statutory included), reimbursements, totals = the register's line figures,
+  year to date (posted lines of the calendar year up to the pay date), masked bank;
+  ``me/pay-stubs/<id>/pdf`` — the PDF from the renderer N-05 registers (``register_stub_pdf``),
+  404 ``self_service.stub_pdf_unavailable`` until then;
+- ``me/slips`` — ``GET`` your current slips (T4, T4A; RL-1 when built) of years whose slips were
+  generated (N-08-T18 replaces the rule with ``register_slip_source``); ``me/slips/<id>`` — the
+  boxes. No SIN, ever;
+- ``me/leave`` — ``GET`` your balances, the leave types you may request and your requests;
+  ``me/leave/requests`` — ``POST`` a request for yourself (submitted at once by default; the M-03
+  routing and notifications apply); ``me/leave/requests/<id>`` — ``GET``;
+  ``me/leave/requests/<id>/cancel`` — ``POST``; ``me/leave/preview`` — ``GET`` the live balance
+  preview of the M-03 request modal for yourself;
+- ``me/claims`` — ``GET`` your expense claims / ``POST`` a draft (you are the claimant);
+  ``me/claims/<id>`` — ``GET``; ``me/claims/<id>/submit`` — ``POST`` (receipt photos use the
+  E-04 upload routes, which already take your own documents);
+- ``me/timesheets`` — ``GET`` your time entries of a week (``from`` / ``to``, this week by
+  default) with totals / ``POST`` an entry for yourself; ``me/timesheets/<id>`` — ``GET`` /
+  ``PATCH`` / ``DELETE`` (drafts and rejected entries); ``me/timesheets/submit`` — ``POST`` the
+  week (``from`` / ``to``) or ``ids``;
+- ``me/profile`` — ``GET`` your details: names, contact, home address, language, direct deposit
+  (masked, with its status), TD1 forms of the year (M-06-T05 adds the changes).
+
+Feature keys are the sections' own (a section missing from the package answers 402 and ``me``
+reports it as unavailable so the home hides its card): the root and profile
+``payroll.hr_core.*``, pay stubs and slips ``payroll.core.read``, leave ``payroll.hr_leave.*``,
+claims ``accounting.expense_claims.*``, time ``accounting.project_time.*``. Permissions: reads and
+leave writes need ``organisation.profile.view`` (every member — the scope is the gate), claim
+writes ``purchases.expenses.own``, time writes ``accounting.time.own``. Terminated employees read
+pay stubs, slips and ``me`` until the end of their access period; everything else answers 403
+``self_service.ended``.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from collections.abc import Callable
+from decimal import Decimal
+from typing import Any
+
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
+from django.db.models import Count, Q, QuerySet, Sum
+from django.http import HttpResponse
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework import serializers, status
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from numo9.catalogue.drf import requires_feature
+from numo9.catalogue.entitlements import get_resolver
+from numo9.i18n.errors import api_error, define
+from numo9.rbac.drf import requires_permission
+from numo9.tenancy.context import current_org
+
+from . import pii
+from .models import Worker
+from .self_service import SelfServiceScope, access, access_until
+
+MEMBER = "organisation.profile.view"  # every member: the self-service scope is the gate
+HR_READ, HR_WRITE = "payroll.hr_core.read", "payroll.hr_core.write"
+PAY_READ = "payroll.core.read"
+LEAVE_READ, LEAVE_WRITE = "payroll.hr_leave.read", "payroll.hr_leave.write"
+CLAIMS_READ, CLAIMS_WRITE = "accounting.expense_claims.read", "accounting.expense_claims.write"
+TIME_READ, TIME_WRITE = "accounting.project_time.read", "accounting.project_time.write"
+EXPENSES_OWN = "purchases.expenses.own"
+TIME_OWN = "accounting.time.own"
+REQUEST_LIMIT = 100
+
+STUB_PDF_UNAVAILABLE = define(
+    "self_service.stub_pdf_unavailable",
+    _("The PDF of this pay stub isn't available yet. The figures on screen are the official ones."),
+    status.HTTP_404_NOT_FOUND,
+)
+
+# ---- seams for N-05 (stub PDF) and N-08-T18 (slip issue) -----------------------------------------
+
+#: ``render(line) -> (pdf bytes, file name)`` — registered by N-05 (pay stubs).
+StubPdf = Callable[[Any], tuple[bytes, str]]
+STUB_PDF: list[StubPdf] = []
+
+
+def register_stub_pdf(render: StubPdf) -> None:
+    """N-05 registers the pay-stub PDF renderer here; ``me/pay-stubs/<id>/pdf`` serves it."""
+    STUB_PDF[:] = [render]
+
+
+def _generated_slips(worker: Worker) -> QuerySet[Any]:
+    from numo9.yearend.models import ReportType, Slip, SlipYearStatus
+
+    return Slip.objects.filter(
+        worker=worker,
+        is_current=True,
+        deleted_at__isnull=True,
+        slip_year__status__in=[SlipYearStatus.GENERATED, SlipYearStatus.AMENDED],
+    ).exclude(report_type=ReportType.CANCELLED)
+
+
+#: ``slips(worker) -> QuerySet[Slip]`` — the slips an employee sees; N-08-T18 (slip issue)
+#: replaces the default (current slips of generated / amended years) with ``register_slip_source``.
+SlipSource = Callable[[Worker], QuerySet[Any]]
+SLIP_SOURCE: list[SlipSource] = [_generated_slips]
+
+
+def register_slip_source(source: SlipSource) -> None:
+    SLIP_SOURCE[:] = [source]
+
+
+# ---- helpers -------------------------------------------------------------------------------------
+
+
+def _money(value: Any) -> str | None:
+    return None if value is None else f"{Decimal(value):.2f}"
+
+
+def _available(key: str) -> bool:
+    return bool(get_resolver().allows(current_org(), key))
+
+
+def _today() -> dt.date:
+    return timezone.localdate()
+
+
+def _date(raw: Any, field: str) -> dt.date | None:
+    if raw in (None, ""):
+        return None
+    try:
+        return dt.date.fromisoformat(str(raw))
+    except ValueError as error:
+        raise serializers.ValidationError({field: [_("Use the YYYY-MM-DD format.")]}) from error
+
+
+def person_body(worker: Worker) -> dict[str, Any]:
+    return {
+        "id": str(worker.public_id),
+        "name": worker.display_name,
+        "legal_name": worker.legal_name,
+        "preferred_name": worker.preferred_name,
+        "employee_number": worker.employee_number,
+        "type": worker.type,
+        "status": worker.status,
+        "language": worker.language,
+        "hire_date": worker.hire_date,
+        "termination_date": worker.termination_date,
+    }
+
+
+# ---- pay stubs ---------------------------------------------------------------------------------
+
+
+def _stub_lines(worker: Worker) -> QuerySet[Any]:
+    from numo9.payroll.run_models import POSTED_STATUSES, PayRunLine
+
+    return (
+        PayRunLine.objects.filter(
+            worker=worker, run__status__in=POSTED_STATUSES, run__deleted_at__isnull=True
+        )
+        .select_related("run")
+        .order_by("-run__pay_date", "-run__id")
+    )
+
+
+def stub_row(line: Any) -> dict[str, Any]:
+    run = line.run
+    return {
+        "id": str(line.public_id),
+        "pay_date": run.pay_date,
+        "period_start": run.period_start,
+        "period_end": run.period_end,
+        "run_type": run.run_type,
+        "run_type_label": run.get_run_type_display(),
+        "run_number": f"{run.year}-{run.sequence:02d}",
+        "gross": _money(line.gross),
+        "benefits": _money(line.benefits),
+        "deductions": _money(line.employee_deductions),
+        "net": _money(line.net),
+        "hours": _money(line.hours),
+        "pdf_available": bool(STUB_PDF),
+    }
+
+
+def _item_body(item: Any) -> dict[str, Any]:
+    label = item.description or (item.item_type.name if item.item_type_id else "") or item.code
+    return {
+        "code": item.code,
+        "kind": item.kind,
+        "label": label,
+        "quantity": _money(item.quantity),
+        "rate": None if item.rate is None else f"{Decimal(item.rate):.4f}",
+        "amount": _money(item.amount),
+    }
+
+
+def stub_detail(line: Any) -> dict[str, Any]:
+    from numo9.payroll.run_models import PayItemKind, PayRunItem
+
+    items = list(
+        PayRunItem.objects.filter(line=line)
+        .exclude(kind=PayItemKind.EMPLOYER)
+        .select_related("item_type")
+        .order_by("sort", "id")
+    )
+    groups: dict[str, list[dict[str, Any]]] = {
+        "earnings": [],
+        "benefits": [],
+        "deductions": [],
+        "reimbursements": [],
+    }
+    where = {
+        PayItemKind.EARNING: "earnings",
+        PayItemKind.BENEFIT: "benefits",
+        PayItemKind.DEDUCTION: "deductions",
+        PayItemKind.STATUTORY: "deductions",
+        PayItemKind.REIMBURSEMENT: "reimbursements",
+    }
+    for item in items:
+        groups[where[item.kind]].append(_item_body(item))
+    run = line.run
+    year_lines = _stub_lines(line.worker).filter(
+        run__pay_date__year=run.pay_date.year, run__pay_date__lte=run.pay_date
+    )
+    totals = year_lines.aggregate(
+        gross=Sum("gross"), net=Sum("net"), deductions=Sum("employee_deductions")
+    )
+    statutory = (
+        PayRunItem.objects.filter(line__in=year_lines.values("pk"), kind=PayItemKind.STATUTORY)
+        .values("code")
+        .annotate(total=Sum("amount"))
+        .order_by("code")
+    )
+    worker = line.worker
+    return {
+        **stub_row(line),
+        **groups,
+        "year_to_date": {
+            "year": run.pay_date.year,
+            "gross": _money(totals["gross"] or 0),
+            "net": _money(totals["net"] or 0),
+            "deductions": _money(totals["deductions"] or 0),
+            "statutory": {row["code"]: _money(row["total"]) for row in statutory},
+        },
+        "deposit": pii.bank_masked(worker) if worker.pay_method == "direct_deposit" else "",
+        "pay_method": worker.pay_method,
+    }
+
+
+class PayStubListView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(PAY_READ)
+    @extend_schema(
+        operation_id="me_pay_stubs_list",
+        parameters=[OpenApiParameter("year", OpenApiTypes.INT)],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        rows = _stub_lines(self.self_worker(request))
+        years = sorted({d.year for d in rows.values_list("run__pay_date", flat=True)}, reverse=True)
+        year = str(request.query_params.get("year") or "")
+        if year.isdigit():
+            rows = rows.filter(run__pay_date__year=int(year))
+        return Response({"years": years, "results": [stub_row(line) for line in rows]})
+
+
+class PayStubDetailView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(PAY_READ)
+    @extend_schema(operation_id="me_pay_stub_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        worker = self.self_worker(request)
+        line = self.own(request, _stub_lines(worker), public_id)
+        return Response(stub_detail(line))
+
+
+class PayStubPdfView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(PAY_READ)
+    @extend_schema(operation_id="me_pay_stub_pdf", responses={200: OpenApiTypes.BINARY})
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        line = self.own(request, _stub_lines(self.self_worker(request)), public_id)
+        if not STUB_PDF:
+            raise api_error(STUB_PDF_UNAVAILABLE)
+        content, name = STUB_PDF[0](line)
+        answer = HttpResponse(content, content_type="application/pdf")
+        answer["Content-Disposition"] = f'attachment; filename="{name}"'
+        return answer
+
+
+# ---- slips ---------------------------------------------------------------------------------------
+
+
+def slip_row(slip: Any) -> dict[str, Any]:
+    return {
+        "id": str(slip.public_id),
+        "tax_year": slip.slip_year.tax_year,
+        "slip_type": slip.slip_type,
+        "report_type": slip.report_type,
+        "province": slip.province,
+        "pdf_available": False,
+    }
+
+
+class SlipListView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(PAY_READ)
+    @extend_schema(operation_id="me_slips_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        rows = (
+            SLIP_SOURCE[0](self.self_worker(request))
+            .select_related("slip_year")
+            .order_by("-slip_year__tax_year", "slip_type", "id")
+        )
+        return Response({"results": [slip_row(s) for s in rows]})
+
+
+class SlipDetailView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(PAY_READ)
+    @extend_schema(operation_id="me_slip_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        rows = SLIP_SOURCE[0](self.self_worker(request)).select_related("slip_year")
+        slip = self.own(request, rows, public_id)
+        boxes = {str(k): v for k, v in sorted((slip.boxes or {}).items())}
+        return Response({**slip_row(slip), "boxes": boxes})
+
+
+# ---- leave ---------------------------------------------------------------------------------------
+
+
+def _own_requests(view: SelfServiceScope, request: Request) -> QuerySet[Any]:
+    from numo9.leave.api import _requests
+
+    return view.scoped(request, _requests(), "worker", owner="worker")
+
+
+class LeaveInput(serializers.Serializer[Any]):
+    policy = serializers.UUIDField()
+    start_date = serializers.DateField()
+    end_date = serializers.DateField()
+    starts_afternoon = serializers.BooleanField(default=False)
+    ends_morning = serializers.BooleanField(default=False)
+    hours = serializers.DecimalField(
+        max_digits=6, decimal_places=2, required=False, allow_null=True, default=None
+    )
+    note = serializers.CharField(max_length=500, allow_blank=True, default="")
+    submit = serializers.BooleanField(default=True)
+
+
+class CancelInput(serializers.Serializer[Any]):
+    reason = serializers.CharField(max_length=500, allow_blank=True, default="")
+
+
+def _valid(serializer: type[serializers.Serializer[Any]], data: Any) -> dict[str, Any]:
+    incoming = serializer(data=data)
+    incoming.is_valid(raise_exception=True)
+    return dict(incoming.validated_data)
+
+
+def _own_policy(worker: Worker, public_id: Any) -> Any:
+    from numo9.leave import accrual
+
+    for policy in accrual.policies_for(worker, _today()):
+        if str(policy.public_id) == str(public_id):
+            return policy
+    raise serializers.ValidationError(
+        {"policy": [_("Choose one of the leave types you can request.")]}
+    )
+
+
+class LeaveView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(LEAVE_READ)
+    @extend_schema(operation_id="me_leave", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.leave import accrual
+        from numo9.leave.api import balance_row, policy_body, request_body
+        from numo9.leave.models import NO_BALANCE_TYPES
+
+        worker, day = self.self_worker(request), _today()
+        policies = accrual.policies_for(worker, day)
+        balances = [
+            balance_row(worker, p, day, detail=True)
+            for p in policies
+            if p.leave_type not in NO_BALANCE_TYPES
+        ]
+        rows = _own_requests(self, request).order_by("-start_date", "-id")[:REQUEST_LIMIT]
+        return Response(
+            {
+                "as_of": day,
+                "policies": [policy_body(p) for p in policies],
+                "balances": balances,
+                "requests": [request_body(r, request.user) for r in rows],
+            }
+        )
+
+
+class LeaveRequestListView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(LEAVE_WRITE)
+    @extend_schema(
+        operation_id="me_leave_request_create",
+        request=LeaveInput,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.leave import requests as service
+        from numo9.leave.api import _guard, request_body
+        from numo9.leave.models import LeaveError
+
+        worker = self.self_worker(request)
+        data = _valid(LeaveInput, request.data)
+        policy = _own_policy(worker, data["policy"])
+        try:
+            with transaction.atomic():
+                row = service.create(
+                    worker,
+                    policy,
+                    data["start_date"],
+                    data["end_date"],
+                    starts_afternoon=data["starts_afternoon"],
+                    ends_morning=data["ends_morning"],
+                    hours=data["hours"],
+                    note=data["note"],
+                    user=request.user,
+                )
+                if data["submit"]:
+                    row = service.submit(row, request.user)
+        except LeaveError as error:
+            raise _guard(error) from error
+        return Response(request_body(row, request.user), status=status.HTTP_201_CREATED)
+
+
+class LeaveRequestDetailView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(LEAVE_READ)
+    @extend_schema(operation_id="me_leave_request_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.leave.api import holiday_bodies, request_body
+
+        row = self.own(request, _own_requests(self, request), public_id)
+        body = request_body(row, request.user)
+        body["holidays"] = holiday_bodies(
+            row.worker, row.start_date, row.end_date, row.policy.jurisdiction
+        )
+        return Response(body)
+
+
+class LeaveRequestCancelView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(LEAVE_WRITE)
+    @extend_schema(
+        operation_id="me_leave_request_cancel",
+        request=CancelInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.leave import requests as service
+        from numo9.leave.api import _guard, request_body
+        from numo9.leave.models import LeaveError
+
+        row = self.own(request, _own_requests(self, request), public_id)
+        data = _valid(CancelInput, request.data)
+        try:
+            row = service.cancel(row, request.user, data["reason"])
+        except LeaveError as error:
+            raise _guard(error) from error
+        return Response(request_body(row, request.user))
+
+
+class LeavePreviewView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(LEAVE_READ)
+    @extend_schema(
+        operation_id="me_leave_preview",
+        parameters=[
+            OpenApiParameter("policy", OpenApiTypes.UUID, required=True),
+            OpenApiParameter("start_date", OpenApiTypes.DATE, required=True),
+            OpenApiParameter("end_date", OpenApiTypes.DATE, required=True),
+            OpenApiParameter("starts_afternoon", OpenApiTypes.BOOL),
+            OpenApiParameter("ends_morning", OpenApiTypes.BOOL),
+            OpenApiParameter("hours", OpenApiTypes.NUMBER),
+            OpenApiParameter("exclude", OpenApiTypes.UUID, description="Your request being edited"),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.leave.api import preview_body, preview_params
+
+        params = request.query_params
+        worker = self.self_worker(request)
+        policy = _own_policy(worker, params.get("policy"))
+        start, end, hours, flags = preview_params(params)
+        exclude = None
+        if params.get("exclude"):
+            exclude = self.own(request, _own_requests(self, request), params["exclude"])
+        return Response(preview_body(worker, policy, start, end, hours, exclude, **flags))
+
+
+# ---- expense claims ----------------------------------------------------------------------------
+
+
+def _own_claims(view: SelfServiceScope, request: Request) -> QuerySet[Any]:
+    from numo9.purchases.models import ExpenseClaim
+
+    rows = ExpenseClaim.objects.filter(deleted_at__isnull=True).select_related(
+        "claimant", "submitted_by", "decided_by", "organisation", "bill"
+    )
+    return view.scoped(request, rows, "claimant", owner="user")
+
+
+class ClaimListView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "claimant"
+
+    @requires_permission(MEMBER)
+    @requires_feature(CLAIMS_READ)
+    @extend_schema(
+        operation_id="me_claims_list",
+        parameters=[OpenApiParameter("status", str)],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.purchases.expense_api import claim_row
+        from numo9.purchases.models import ExpenseClaimStatus
+
+        rows = _own_claims(self, request)
+        counts = dict(rows.values_list("status").annotate(n=Count("pk")).values_list("status", "n"))
+        wanted = [s for s in str(request.query_params.get("status") or "").split(",") if s]
+        if wanted:
+            rows = rows.filter(status__in=wanted)
+        return Response(
+            {
+                "counts": {key: counts.get(key, 0) for key in ExpenseClaimStatus.values},
+                "results": [claim_row(c) for c in rows.order_by("-created_at", "-pk")[:200]],
+            }
+        )
+
+    @requires_permission(EXPENSES_OWN)
+    @requires_feature(CLAIMS_WRITE)
+    @extend_schema(operation_id="me_claims_create", responses={201: OpenApiTypes.OBJECT})
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.purchases.expense_api import (
+            ClaimSerializer,
+            _resolve_lines,
+            _save,
+            claim_detail,
+        )
+        from numo9.purchases.models import ExpenseClaim
+
+        user = self.self_link(request).user
+        incoming = ClaimSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        values = dict(incoming.validated_data)
+        values.pop("claimant", None)  # always you
+        lines = _resolve_lines(values["lines"], request.user)
+        with transaction.atomic():
+            claim = _save(
+                ExpenseClaim(organisation=current_org(), claimant=user, created_by=user),
+                values,
+                lines,
+            )
+        own = self.own(request, _own_claims(self, request), claim.public_id)
+        return Response(claim_detail(own, request.user), status=status.HTTP_201_CREATED)
+
+
+class ClaimDetailView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "claimant"
+
+    @requires_permission(MEMBER)
+    @requires_feature(CLAIMS_READ)
+    @extend_schema(operation_id="me_claim_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.purchases.expense_api import claim_detail
+
+        claim = self.own(request, _own_claims(self, request), public_id)
+        return Response(claim_detail(claim, request.user))
+
+
+class ClaimSubmitView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "claimant"
+
+    @requires_permission(EXPENSES_OWN)
+    @requires_feature(CLAIMS_WRITE)
+    @extend_schema(
+        operation_id="me_claim_submit", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.purchases.expense_api import _refused, claim_detail
+        from numo9.purchases.expense_claims import ExpenseClaimRefused, submit
+
+        claim = self.own(request, _own_claims(self, request), public_id)
+        try:
+            submit(claim, request.user)
+        except (ExpenseClaimRefused, DjangoValidationError) as error:
+            return _refused(error)
+        claim = self.own(request, _own_claims(self, request), public_id)
+        return Response(claim_detail(claim, request.user))
+
+
+# ---- timesheets ----------------------------------------------------------------------------------
+
+
+def _week(params: Any) -> tuple[dt.date, dt.date]:
+    start = _date(params.get("from"), "from")
+    end = _date(params.get("to"), "to")
+    if start is None:
+        today = _today()
+        start = today - dt.timedelta(days=today.weekday())
+    if end is None or end < start:
+        end = start + dt.timedelta(days=6)
+    if (end - start).days > 62:
+        raise serializers.ValidationError({"to": [_("Choose at most 62 days.")]})
+    return start, end
+
+
+def _own_entries(view: SelfServiceScope, request: Request) -> QuerySet[Any]:
+    from numo9.timesheets.models import TimeEntry
+
+    rows = TimeEntry.objects.filter(deleted_at__isnull=True)
+    return view.scoped(request, rows, "user", owner="user")
+
+
+class SubmitInput(serializers.Serializer[Any]):
+    ids = serializers.ListField(child=serializers.UUIDField(), required=False)
+    date_from = serializers.DateField(required=False)
+    date_to = serializers.DateField(required=False)
+
+
+class TimesheetListView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "user"
+
+    @requires_permission(MEMBER)
+    @requires_feature(TIME_READ)
+    @extend_schema(
+        operation_id="me_timesheets_list",
+        parameters=[
+            OpenApiParameter("from", OpenApiTypes.DATE),
+            OpenApiParameter("to", OpenApiTypes.DATE),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.timesheets.api import entry_body
+
+        start, end = _week(request.query_params)
+        rows = (
+            _own_entries(self, request)
+            .filter(date__gte=start, date__lte=end)
+            .select_related("user", "project", "task", "decided_by")
+            .order_by("date", "project__code", "pk")
+        )
+        by_status = dict(
+            rows.values_list("status").annotate(n=Count("pk")).values_list("status", "n")
+        )
+        minutes = rows.aggregate(total=Sum("minutes"))["total"] or 0
+        days: dict[str, int] = {}
+        for day, value in rows.values_list("date", "minutes"):
+            days[day.isoformat()] = days.get(day.isoformat(), 0) + int(value or 0)
+        return Response(
+            {
+                "from": start,
+                "to": end,
+                "minutes": int(minutes),
+                "days": days,
+                "counts": by_status,
+                "results": [entry_body(e, request.user, False) for e in rows],
+            }
+        )
+
+    @requires_permission(TIME_OWN)
+    @requires_feature(TIME_WRITE)
+    @extend_schema(operation_id="me_timesheets_create", responses={201: OpenApiTypes.OBJECT})
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.timesheets.api import EntrySerializer, _minutes, _resolve, entry_body, refused
+        from numo9.timesheets.entries import create_entry
+
+        values = _valid(EntrySerializer, request.data)
+        values.pop("user", None)  # always you
+        _minutes(values)
+        missing = [k for k in ("project", "date") if k not in values]
+        if missing:
+            raise serializers.ValidationError({k: [_("This field is required.")] for k in missing})
+        user = self.self_link(request).user
+        try:
+            made = create_entry(current_org(), user, user, _resolve(values))
+        except DjangoValidationError as error:
+            return refused(error)
+        entry = self.own(request, _own_entries(self, request), made.public_id)
+        return Response(entry_body(entry, request.user, False), status=status.HTTP_201_CREATED)
+
+
+class TimesheetDetailView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "user"
+
+    @requires_permission(MEMBER)
+    @requires_feature(TIME_READ)
+    @extend_schema(operation_id="me_timesheet_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.timesheets.api import entry_body
+
+        entry = self.own(request, _own_entries(self, request), public_id)
+        return Response(entry_body(entry, request.user, False))
+
+    @requires_permission(TIME_OWN)
+    @requires_feature(TIME_WRITE)
+    @extend_schema(operation_id="me_timesheet_update", responses={200: OpenApiTypes.OBJECT})
+    def patch(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.timesheets.api import EntrySerializer, _minutes, _resolve, entry_body, refused
+        from numo9.timesheets.entries import update_entry
+
+        entry = self.own(request, _own_entries(self, request), public_id)
+        values = _valid(EntrySerializer, request.data)
+        values.pop("user", None)
+        _minutes(values)
+        try:
+            update_entry(entry, _resolve(values, entry))
+        except DjangoValidationError as error:
+            return refused(error)
+        entry = self.own(request, _own_entries(self, request), public_id)
+        return Response(entry_body(entry, request.user, False))
+
+    @requires_permission(TIME_OWN)
+    @requires_feature(TIME_WRITE)
+    @extend_schema(operation_id="me_timesheet_delete", responses={204: None})
+    def delete(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.timesheets.api import refused
+        from numo9.timesheets.entries import delete_entry
+
+        entry = self.own(request, _own_entries(self, request), public_id)
+        try:
+            delete_entry(entry)
+        except DjangoValidationError as error:
+            return refused(error)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class TimesheetSubmitView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "user"
+
+    @requires_permission(TIME_OWN)
+    @requires_feature(TIME_WRITE)
+    @extend_schema(
+        operation_id="me_timesheets_submit",
+        request=SubmitInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.timesheets.api import outcome_body
+        from numo9.timesheets.workflow import submit
+
+        values = _valid(SubmitInput, request.data)
+        rows = _own_entries(self, request)
+        if values.get("ids"):
+            ids = [str(i) for i in values["ids"]]
+            entries = list(rows.filter(public_id__in=ids))
+            if len(entries) != len(set(ids)):
+                raise api_error_not_found()
+        else:
+            start, end = values.get("date_from"), values.get("date_to")
+            if start is None or end is None:
+                raise serializers.ValidationError({"ids": [_("Choose the entries, or a week.")]})
+            entries = list(rows.filter(date__gte=start, date__lte=end))
+        return outcome_body(submit(current_org(), entries, request.user), request, "submitted")
+
+
+def api_error_not_found() -> Exception:
+    from .self_service import NOT_FOUND
+
+    return api_error(NOT_FOUND)
+
+
+# ---- profile -------------------------------------------------------------------------------------
+
+
+def profile_body(worker: Worker) -> dict[str, Any]:
+    from numo9.people import direct_deposit, td1
+
+    year = _today().year
+    forms = [
+        {
+            "id": str(c.public_id),
+            "jurisdiction": c.jurisdiction,
+            "tax_year": c.tax_year,
+            "total_claim_amount": _money(c.total_claim_amount),
+            "claim_code": c.claim_code,
+            "effective_from": c.effective_from,
+            "source": c.source,
+        }
+        for c in td1.claims_of(worker, year)
+    ]
+    pending = direct_deposit.pending_of(worker)
+    return {
+        **person_body(worker),
+        "legal_first_name": worker.legal_first_name,
+        "legal_last_name": worker.legal_last_name,
+        "email": worker.email,
+        "phone": worker.phone,
+        "address": {
+            "line1": worker.address_line1,
+            "line2": worker.address_line2,
+            "city": worker.city,
+            "province": worker.province,
+            "postal_code": worker.postal_code,
+        },
+        "province_of_employment": worker.province_of_employment,
+        "sin": pii.sin_masked(worker),
+        "pay_method": worker.pay_method,
+        "direct_deposit": {
+            "account": pii.bank_masked(worker),
+            "status": direct_deposit.status(worker),
+            "pending": direct_deposit.masked(pending) if pending is not None else None,
+        },
+        "td1": {"tax_year": year, "forms": forms},
+    }
+
+
+class ProfileView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(HR_READ)
+    @extend_schema(operation_id="me_profile_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        return Response(profile_body(self.self_worker(request)))
+
+
+# ---- the root: who you are here and the home cards -------------------------------------------
+
+
+def _cards(
+    view: SelfServiceScope, request: Request, worker: Worker, sections: dict[str, bool]
+) -> dict[str, Any]:
+    cards: dict[str, Any] = {}
+    if sections["pay"]:
+        latest = _stub_lines(worker).first()
+        cards["latest_pay"] = stub_row(latest) if latest is not None else None
+    if sections["leave"] and access(worker) == "full":
+        from numo9.leave import accrual, ledger, requests
+        from numo9.leave.api import _num
+        from numo9.leave.models import LeaveType
+
+        vacation = None
+        for policy in accrual.policies_for(worker, _today(), LeaveType.VACATION):
+            held = ledger.balance(worker, policy)
+            pending = requests.pending_days(worker, policy)
+            vacation = {
+                "policy": {"id": str(policy.public_id), "name": policy.name},
+                "days": _num(held.days),
+                "pending": _num(pending),
+                "available": _num(held.days - pending),
+            }
+            break
+        cards["vacation"] = vacation
+    documents: dict[str, Any] = {}
+    if sections["pay"]:
+        slips = SLIP_SOURCE[0](worker).select_related("slip_year")
+        latest_year = (
+            slips.order_by("-slip_year__tax_year")
+            .values_list("slip_year__tax_year", flat=True)
+            .first()
+        )
+        documents["slips"] = slips.count()
+        documents["latest_slip_year"] = latest_year
+    if sections["documents"]:
+        from numo9.hrdocs.models import Acknowledgement, AcknowledgementStatus
+
+        documents["to_acknowledge"] = Acknowledgement.objects.filter(
+            worker=worker, status=AcknowledgementStatus.PENDING, deleted_at__isnull=True
+        ).count()
+    cards["documents"] = documents
+    if sections["claims"] and access(worker) == "full":
+        counts = dict(
+            _own_claims(view, request)
+            .values_list("status")
+            .annotate(n=Count("pk"))
+            .values_list("status", "n")
+        )
+        cards["claims"] = {"draft": counts.get("draft", 0), "submitted": counts.get("submitted", 0)}
+    if sections["timesheets"] and access(worker) == "full":
+        start, end = _week({})
+        rows = _own_entries(view, request).filter(date__gte=start, date__lte=end)
+        cards["timesheet"] = {
+            "from": start,
+            "to": end,
+            "minutes": int(rows.aggregate(total=Sum("minutes"))["total"] or 0),
+            "drafts": rows.filter(Q(status="draft") | Q(status="rejected")).count(),
+        }
+    return cards
+
+
+class MeView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(HR_READ)
+    @extend_schema(operation_id="me_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        link = self.self_link(request)
+        worker: Worker = link.worker
+        level = access(worker)
+        sections = {
+            "pay": _available(PAY_READ),
+            "leave": _available(LEAVE_READ),
+            "claims": _available(CLAIMS_READ),
+            "timesheets": _available(TIME_READ),
+            "documents": _available("payroll.hr_documents.read"),
+            "profile": True,
+        }
+        if level != "full":  # terminated: stubs and slips only
+            sections.update(leave=False, claims=False, timesheets=False, profile=False)
+        organisation = worker.organisation
+        return Response(
+            {
+                "organisation": {"id": str(organisation.public_id), "name": organisation.name},
+                "worker": person_body(worker),
+                "access": level,
+                "access_until": access_until(worker),
+                "tour_completed": link.tour_completed_at is not None,
+                "sections": sections,
+                "cards": _cards(self, request, worker, sections),
+            }
+        )
+
+
+__all__ = ["register_slip_source", "register_stub_pdf"]
