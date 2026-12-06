@@ -1,0 +1,11 @@
+{
+  "_comment": "P-06-T06: program identifiers a tax payment may be made to, as data. pattern: the compact form (no spaces); bn: the 9-digit Business Number at the start is checked with the CRA's Luhn check digit; reference_min: the 4-digit reference number starts at 0001. obligations: the G-09 obligation kinds the program pays. Add a program here (e.g. a provincial account) without code changes.",
+  "programs": {
+    "RT": {"agency": "cra", "label_en": "GST/HST program account", "label_fr": "Compte de programme de TPS/TVH", "pattern": "^([0-9]{9})(RT)([0-9]{4})$", "bn": true, "obligations": ["gst_hst"]},
+    "RP": {"agency": "cra", "label_en": "Payroll program account", "label_fr": "Compte de programme de retenues sur la paie", "pattern": "^([0-9]{9})(RP)([0-9]{4})$", "bn": true, "obligations": ["payroll_remittance"]},
+    "RC": {"agency": "cra", "label_en": "Corporate income tax program account", "label_fr": "Compte de programme d’impôt sur le revenu des sociétés", "pattern": "^([0-9]{9})(RC)([0-9]{4})$", "bn": true, "obligations": ["corp_instalment", "corp_balance"]},
+    "TQ": {"agency": "rq", "label_en": "QST file number", "label_fr": "Numéro de dossier TVQ", "pattern": "^([0-9]{10})(TQ)([0-9]{4})$", "bn": false, "obligations": ["qst"]},
+    "RS": {"agency": "rq", "label_en": "Québec source deductions file number", "label_fr": "Numéro de dossier des retenues à la source (Québec)", "pattern": "^([0-9]{10})(RS)([0-9]{4})$", "bn": false, "obligations": ["payroll_remittance", "prov_payroll"]}
+  },
+  "reference_min": "0001"
+}

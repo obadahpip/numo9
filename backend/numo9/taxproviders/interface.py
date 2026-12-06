@@ -275,6 +275,20 @@ def resolve_route(organisation: Any) -> Any:
     return registry.resolve(organisation)
 
 
+def parse_program_account(value: str, *, obligation: str | None = None) -> Any:
+    """The validated program account (P-06-T06 ``program_accounts.parse``) or a
+    ``ValidationError`` with a ``taxproviders.account.*`` code and a fix-it message."""
+    from .program_accounts import parse
+
+    return parse(value, obligation=obligation)
+
+
+def remittance_reference(account: Any, period_end: dt.date | None) -> str:
+    from . import program_accounts
+
+    return program_accounts.remittance_reference(account, period_end)
+
+
 def get_provider(key: str) -> TaxPaymentProvider:
     """An adapter instance by key (``ProviderUnavailable`` when unknown)."""
     from .registry import registry
@@ -306,6 +320,8 @@ __all__ = [
     "get_provider",
     "is_final",
     "normalise",
+    "parse_program_account",
+    "remittance_reference",
     "resolve_route",
     "to_cents",
 ]

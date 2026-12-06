@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1938   Remaining: 849   Progress: 69.54%
+TOTAL ATOMIC TASKS: 2787   Completed: 1939   Remaining: 848   Progress: 69.57%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2471,7 +2471,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T03 — Normalised status enum + mapping table (provider-specific → initiated/submitted/confirmed/failed/cancelled/needs_review)
 ✅ P-06-T04 — ProviderRegistry (by key, per-org config, feature flag) + TaxPaymentRouteConfig model (org, route provider/bank_file/assisted_only, provider_key, source_account default) + migration
 ✅ P-06-T05 — ProviderCall log model (org, operation, idempotency_key, request hash, response encrypted, status, latency) + migration
-❌ P-06-T06 — Program-account validator (BN checksum Luhn-style per CRA, program identifiers RT/RP/RC configurable as data, reference number format)
+✅ P-06-T06 — Program-account validator (BN checksum Luhn-style per CRA, program identifiers RT/RP/RC configurable as data, reference number format)
 ❌ P-06-T07 — StubTaxPaymentProvider (deterministic; controls: delay, forced outcome, fail-on-nth; respects idempotency)
 ❌ P-06-T08 — Stub control panel (Django admin page + management command) to force Confirmed/Failed/Pending for demos
 ❌ P-06-T09 — provider-stub docker-compose service exposing stub over HTTP (to exercise HTTP client path)

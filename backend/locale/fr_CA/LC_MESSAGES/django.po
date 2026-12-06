@@ -31105,3 +31105,18 @@ msgstr "appels au fournisseur"
 
 msgid "Provider calls are a log: they are never changed."
 msgstr "Les appels au fournisseur forment un journal : ils ne sont jamais modifiés."
+
+msgid "Enter the program account number."
+msgstr "Saisissez le numéro de compte de programme."
+
+#, python-format
+msgid "%(value)s isn't a program account: it looks like 123456782 RT 0001 (CRA) or 1234567890 TQ 0001 (Revenu Québec)."
+msgstr "%(value)s n’est pas un compte de programme : il ressemble à 123456782 RT 0001 (ARC) ou à 1234567890 TQ 0001 (Revenu Québec)."
+
+#, python-format
+msgid "%(bn)s isn't a valid Business Number: check the 9 digits (the last one is a check digit)."
+msgstr "%(bn)s n’est pas un numéro d’entreprise valide : vérifiez les 9 chiffres (le dernier est un chiffre de contrôle)."
+
+#, python-format
+msgid "This is a %(program)s account: this payment needs a %(expected)s account."
+msgstr "Il s’agit d’un compte %(program)s : ce paiement exige un compte %(expected)s."

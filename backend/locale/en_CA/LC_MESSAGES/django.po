@@ -29248,3 +29248,18 @@ msgstr ""
 
 msgid "Provider calls are a log: they are never changed."
 msgstr ""
+
+msgid "Enter the program account number."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a program account: it looks like 123456782 RT 0001 (CRA) or 1234567890 TQ 0001 (Revenu Québec)."
+msgstr ""
+
+#, python-format
+msgid "%(bn)s isn't a valid Business Number: check the 9 digits (the last one is a check digit)."
+msgstr ""
+
+#, python-format
+msgid "This is a %(program)s account: this payment needs a %(expected)s account."
+msgstr ""
