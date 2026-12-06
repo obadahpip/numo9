@@ -374,6 +374,11 @@ const labels = defineMessages({
     defaultMessage: "Settings: Subscription",
     description: "Settings section",
   },
+  settingsPayments: {
+    id: "routes.settingsPayments",
+    defaultMessage: "Settings: Online payments",
+    description: "Settings section (P-01): Stripe connection, methods, accounts",
+  },
   settingsNumbering: {
     id: "routes.settingsNumbering",
     defaultMessage: "Settings: Numbering",
@@ -461,6 +466,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.subscription",
     defaultMessage: "Subscription",
     description: "Settings section",
+  },
+  payments: {
+    id: "settings.nav.payments",
+    defaultMessage: "Online payments",
+    description: "Settings section (P-01)",
   },
   numbering: {
     id: "settings.nav.numbering",
@@ -1191,6 +1201,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsPackageFeatures,
     sectionLabel: sectionLabels.packageFeatures,
     aliases: ["package", "packages", "plans", "features", "feature-matrix", "settings/package"],
+  },
+  {
+    path: "settings/payments",
+    feature: "accounting.online_payments.read",
+    label: labels.settingsPayments,
+    sectionLabel: sectionLabels.payments,
+    aliases: ["payments", "online-payments", "settings/online-payments", "stripe"],
   },
 ];
 

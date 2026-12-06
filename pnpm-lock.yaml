@@ -29,6 +29,9 @@ importers:
       '@numo9/ui':
         specifier: workspace:*
         version: link:../packages/ui
+      '@stripe/connect-js':
+        specifier: 3.5.1
+        version: 3.5.1
       '@tanstack/react-query':
         specifier: 5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.1.10)
@@ -1995,6 +1998,9 @@ packages:
     resolution: {integrity: sha512-IRbIk5klNSnSqBye/0FgkkyyIbJjzW+p1qaKGOYI+yKRktLCInypl9bh5YFkaPpr0m4lk7wY/GzS0uXPL1gS3g==}
     peerDependencies:
       storybook: ^8.2.0 || ^8.3.0-0 || ^8.4.0-0 || ^8.5.0-0 || ^8.6.0-0
+
+  '@stripe/connect-js@3.5.1':
+    resolution: {integrity: sha512-dO1jekavdc8nklD2vemd5Ysu8sAmnjHKNyGQE3nApDs1UsYLplsQSjHgCq8c/3lCVPBvgbR3Me9NOz/Nb78VHw==}
 
   '@swc/core-darwin-arm64@1.16.22':
     resolution: {integrity: sha512-PddkOjOK3MK01AVOvqG309iAJ0hn5vK37ug9g5Zt5e2aWF3IhVLdDLjMePXts1zi8yc4ild2h9FYCkVYb5+Qcw==}
@@ -6121,6 +6127,8 @@ snapshots:
   '@storybook/theming@8.6.19(storybook@8.6.19(prettier@3.9.10))':
     dependencies:
       storybook: 8.6.19(prettier@3.9.10)
+
+  '@stripe/connect-js@3.5.1': {}
 
   '@swc/core-darwin-arm64@1.16.22':
     optional: true
