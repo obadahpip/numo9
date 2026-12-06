@@ -13404,6 +13404,38 @@
       "stock": "Do you buy and sell goods you keep in stock?",
       "title": "Find my package",
       "yes": "Yes"
+    },
+    "accountants": {
+      "booksBody": "Statements for accounting and for tax from the same entries, with adjustments you can explain.",
+      "booksTitle": "Accounting and tax books",
+      "createPractice": "Create my free practice",
+      "ctaBody": "Set up your practice in two minutes.",
+      "ctaTitle": "Free for accountants, always",
+      "directoryBody": "Every client organisation in one searchable list, with groups, tags, saved views and bulk actions.",
+      "directoryTitle": "Client directory",
+      "eyebrow": "For accountants and bookkeepers",
+      "faq": {
+        "freeA": "Yes. Practices and their staff never pay. Numo9 is paid for by the organisations that subscribe.",
+        "freeQ": "Is it really free for accountants?",
+        "moveA": "Yes. Contacts, the chart of accounts and opening balances import from spreadsheets with column mapping and a dry run first.",
+        "moveQ": "Can I bring clients from another ledger?",
+        "whoA": "Each client organisation chooses its package and pays Numo9 directly. You can see which package each client is on.",
+        "whoQ": "Who pays for my clients' packages?"
+      },
+      "faqTitle": "Questions",
+      "heroLead": "A free practice account with your client directory, deadlines, document requests and a portal for your clients. No seats to buy, no trial that ends.",
+      "heroTitle": "Accountants never pay. Bring every client into one workspace.",
+      "howTitle": "How it works",
+      "openDemo": "Open the demo",
+      "portalBody": "Your clients approve work, upload documents and see what needs them — without emailing attachments back and forth.",
+      "portalTitle": "Client portal",
+      "practiceBody": "Services, engagements, document requests and a staff task board, built around Canadian deadlines.",
+      "practiceTitle": "Practice tools",
+      "step1": "Create your practice — free, no card, no trial.",
+      "step2": "Invite your clients, or add their organisations yourself.",
+      "step3": "Each client chooses and pays for its own package. You keep working for free.",
+      "title": "For accountants",
+      "workspaceTitle": "Your free workspace"
     }
   }
 }

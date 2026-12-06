@@ -13404,6 +13404,38 @@
       "stock": "Achetez-vous et vendez-vous des marchandises gardées en stock?",
       "title": "Trouver mon forfait",
       "yes": "Oui"
+    },
+    "accountants": {
+      "booksBody": "Des états comptables et fiscaux à partir des mêmes écritures, avec des ajustements que vous pouvez expliquer.",
+      "booksTitle": "Livres comptables et fiscaux",
+      "createPractice": "Créer mon cabinet gratuit",
+      "ctaBody": "Créez votre cabinet en deux minutes.",
+      "ctaTitle": "Gratuit pour les comptables, toujours",
+      "directoryBody": "Toutes vos organisations clientes dans une liste consultable, avec groupes, étiquettes, vues enregistrées et actions groupées.",
+      "directoryTitle": "Répertoire des clients",
+      "eyebrow": "Pour les comptables et les teneurs de livres",
+      "faq": {
+        "freeA": "Oui. Les cabinets et leur personnel ne paient jamais. Numo9 est payé par les organisations qui s'abonnent.",
+        "freeQ": "Est-ce vraiment gratuit pour les comptables?",
+        "moveA": "Oui. Les contacts, le plan comptable et les soldes d'ouverture s'importent de chiffriers, avec correspondance des colonnes et un essai à blanc d'abord.",
+        "moveQ": "Puis-je amener des clients d'un autre logiciel comptable?",
+        "whoA": "Chaque organisation cliente choisit son forfait et paie Numo9 directement. Vous voyez le forfait de chaque client.",
+        "whoQ": "Qui paie les forfaits de mes clients?"
+      },
+      "faqTitle": "Questions",
+      "heroLead": "Un compte de cabinet gratuit avec votre répertoire de clients, vos échéances, vos demandes de documents et un portail pour vos clients. Aucun siège à acheter, aucun essai qui se termine.",
+      "heroTitle": "Les comptables ne paient jamais. Réunissez tous vos clients dans un seul espace.",
+      "howTitle": "Comment ça marche",
+      "openDemo": "Ouvrir la démo",
+      "portalBody": "Vos clients approuvent le travail, téléversent leurs documents et voient ce qui les attend — sans échange de pièces jointes par courriel.",
+      "portalTitle": "Portail client",
+      "practiceBody": "Services, mandats, demandes de documents et tableau des tâches du personnel, conçus autour des échéances canadiennes.",
+      "practiceTitle": "Outils de cabinet",
+      "step1": "Créez votre cabinet — gratuit, sans carte, sans essai.",
+      "step2": "Invitez vos clients ou ajoutez vous-même leurs organisations.",
+      "step3": "Chaque client choisit et paie son propre forfait. Vous continuez de travailler gratuitement.",
+      "title": "Pour les comptables",
+      "workspaceTitle": "Votre espace de travail gratuit"
     }
   }
 }
