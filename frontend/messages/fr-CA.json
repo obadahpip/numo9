@@ -13692,6 +13692,55 @@
       "refresh": "Actualiser le statut",
       "retry": "Réessayer",
       "title": "Versements pour vos services"
+    },
+    "pay": {
+      "amount": "Montant",
+      "amountDue": "Montant dû",
+      "changed": "Cette facture a été modifiée pendant votre paiement. Rien n’a été débité — le montant ci-dessous est celui qui est dû maintenant.",
+      "chip": {
+        "expired": "Lien expiré",
+        "paid": "Payée",
+        "partial": "Partiellement payée",
+        "pending": "Paiement en attente",
+        "unavailable": "Paiement en ligne non disponible",
+        "void": "Annulée"
+      },
+      "download": "Télécharger le reçu (PDF)",
+      "emailed": "Une copie vous a été envoyée par courriel.",
+      "invoiceDue": "Facture {number} · échéance le {date}",
+      "invoiceOnly": "Facture {number}",
+      "invoiceRow": "Facture",
+      "item": "Article",
+      "loading": "Chargement de la facture…",
+      "notFound": "Ce lien de paiement n’est pas valide.",
+      "pageTitle": "Payer la facture",
+      "paid": "Payé",
+      "paidSoFar": "{currency} · déjà payé {paid}",
+      "paidTo": "Payé à",
+      "payButton": "Payer {amount}",
+      "qty": "Qté",
+      "rate": "Prix",
+      "receiptLine": "{amount} · {method}",
+      "receiptNumber": "N° de reçu",
+      "receiptPreparing": "Votre reçu est en préparation…",
+      "receiptTitle": "Paiement reçu",
+      "remaining": "Solde restant",
+      "retry": "Réessayer",
+      "state": {
+        "expired": "Ce lien de paiement a expiré. Demandez un nouveau lien à {org}.",
+        "failed": "Le paiement n’a pas abouti : {reason}",
+        "paid": "Payée en entier. Merci — plus rien n’est dû.",
+        "pending": "Votre paiement bancaire de {amount} est en cours de traitement. Les débits préautorisés prennent de 3 à 5 jours ouvrables; nous vous enverrons votre reçu par courriel une fois le paiement compensé.",
+        "ready": "Prêt à payer.",
+        "unavailable": "Le paiement en ligne n’est pas disponible pour le moment. Rien n’a été débité. Réessayez plus tard ou payez autrement, comme l’indique la facture.",
+        "void": "Cette facture a été annulée. Rien n’est dû.",
+        "working": "Traitement de votre paiement…"
+      },
+      "subtotal": "Sous-total",
+      "summaryLine": "Résumé de la facture · {count, plural, one {# article} other {# articles}}",
+      "superseded": "Cette facture a été mise à jour ({to}) le {date}. Vous payez la version actuelle — le montant ci-dessous est celui qui est dû maintenant.",
+      "total": "Total",
+      "trust": "Les paiements sont traités de façon sécurisée par Stripe. Numo9 ne voit jamais vos renseignements de carte ou bancaires."
     }
   }
 }

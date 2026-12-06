@@ -13692,6 +13692,55 @@
       "refresh": "Refresh status",
       "retry": "Try again",
       "title": "Payouts for your services"
+    },
+    "pay": {
+      "amount": "Amount",
+      "amountDue": "Amount due",
+      "changed": "This invoice changed while you were paying. Nothing was charged — the amount below is what's owed now.",
+      "chip": {
+        "expired": "Link expired",
+        "paid": "Paid",
+        "partial": "Partially paid",
+        "pending": "Payment pending",
+        "unavailable": "Online payment unavailable",
+        "void": "Voided"
+      },
+      "download": "Download receipt (PDF)",
+      "emailed": "A copy was emailed to you.",
+      "invoiceDue": "Invoice {number} · due {date}",
+      "invoiceOnly": "Invoice {number}",
+      "invoiceRow": "Invoice",
+      "item": "Item",
+      "loading": "Loading the invoice…",
+      "notFound": "This payment link isn't valid.",
+      "pageTitle": "Pay invoice",
+      "paid": "Paid",
+      "paidSoFar": "{currency} · paid so far {paid}",
+      "paidTo": "Paid to",
+      "payButton": "Pay {amount}",
+      "qty": "Qty",
+      "rate": "Rate",
+      "receiptLine": "{amount} · {method}",
+      "receiptNumber": "Receipt no.",
+      "receiptPreparing": "Your receipt is being prepared…",
+      "receiptTitle": "Payment received",
+      "remaining": "Remaining",
+      "retry": "Try again",
+      "state": {
+        "expired": "This payment link has expired. Ask {org} for a new link.",
+        "failed": "The payment didn't go through: {reason}",
+        "paid": "Paid in full. Thank you — nothing is owing.",
+        "pending": "Your bank payment of {amount} is processing. Pre-authorized debits take 3–5 business days; we'll email your receipt when it clears.",
+        "ready": "Ready to pay.",
+        "unavailable": "Online payment isn't available right now. Nothing was charged. Try again later, or pay another way as the invoice says.",
+        "void": "This invoice was cancelled. Nothing is owing.",
+        "working": "Processing your payment…"
+      },
+      "subtotal": "Subtotal",
+      "summaryLine": "Invoice summary · {count, plural, one {# item} other {# items}}",
+      "superseded": "This invoice was updated to {to} on {date}. You're paying the current version — the amount below is what's owed now.",
+      "total": "Total",
+      "trust": "Payments are processed securely by Stripe. Numo9 never sees your card or bank details."
     }
   }
 }
