@@ -595,5 +595,26 @@
     "phone_digits": 10,
     "period_days": {"W": 7, "B": 14, "S": 16, "E": 16, "M": 31, "O": 31, "H": 28},
     "dated_vacation_codes": ["3"]
+  },
+  "final_pay": {
+    "note": "Final-pay items reported in block 17 instead of 15B / 15C (N-09-T04, docs/payroll/roe.md): pay item codes (N-03) → ROE codes. Each mapping: confirm with Service Canada ROE Web guide.",
+    "vacation_item_codes": ["vacation_pay"],
+    "vacation_code": "2",
+    "stat_holiday_item_codes": ["stat_holiday_pay"],
+    "stat_holiday_search_days": 60,
+    "other_monies": {
+      "severance": "E00",
+      "severance_pay": "E00",
+      "gratuities": "G00",
+      "honorarium": "H00",
+      "sick_leave_payout": "I00",
+      "retro_pay": "J00",
+      "profit_sharing": "Q00",
+      "retiring_allowance": "R00",
+      "settlement_pay": "S00",
+      "banked_overtime": "T00",
+      "pay_in_lieu": "Y00",
+      "pay_in_lieu_of_notice": "Y00"
+    }
   }
 }

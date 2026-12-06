@@ -214,12 +214,34 @@ rehired worker's earlier employment stays out):
   salaried regular line its normal hours (hours per period of its pay, else 1,950 h a year ÷ the
   pay periods a year), prorated by the days paid;
 - monies paid because of the separation are reported in block 17, not 15B / 15C
-  (`autofill.SEPARATION_PROVIDERS`, N-09-T04);
+  (`autofill.SEPARATION_PROVIDERS`, next section);
 - a worker paid on more than one schedule in the lookback: every run is placed in the periods of
   the schedule in force on the last day paid (one pay-period type per ROE; a change of payroll
   frequency is itself reason K12).
 
 The form shows "prefilled from payroll" for these blocks; every value stays editable.
+
+## Block 17 from the final pay (N-09-T04)
+
+`numo9.roe.final_pay` (a `PREFILL_PROVIDERS` provider after the auto-fill, which gives block 11)
+reads the **final pay**: the termination run (N-02 off-cycle), the regular run whose period ends on
+or after the last day for which paid, and any other off-cycle run paid on or after it — posted or
+calculated / submitted / approved, never drafts. Pay item codes map to ROE codes in the
+`final_pay` section of `roe_reference.json` (data; each mapping to **confirm with Service Canada
+ROE Web guide**):
+
+| Block | From | ROE line |
+|---|---|---|
+| 17A | `vacation_pay` items — N-13 "Vacation pay on termination" or typed | one line, code 2 "Paid because no longer working", amounts summed |
+| 17B | `stat_holiday_pay` items of an off-cycle run or typed by a person | dated with the province's statutory holidays observed after block 11 (within 60 days): the item's quantity takes that many holidays, the amount split evenly |
+| 17C | items whose code maps: `severance` / `severance_pay` E00, `gratuities` G00, `honorarium` H00, `sick_leave_payout` I00, `retro_pay` J00, `profit_sharing` Q00, `retiring_allowance` R00, `settlement_pay` S00, `banked_overtime` T00, `pay_in_lieu` / `pay_in_lieu_of_notice` Y00 | one line per code, amounts summed |
+
+Not in block 17: vacation pay generated each pay by a recurring pay item (included with each pay —
+it stays in 15B / 15C), N-13's generated holiday pay of a regular run (it pays holidays before the
+last day paid), and a holiday pay with no statutory holiday after block 11 (ordinary earnings).
+The **insurable** part of every block 17 amount (its pay item's EI flag, N-03) is taken off its
+pay period's 15C amount, so separation monies are never counted twice. A bonus is not mapped: it
+is insurable earnings of the pay period it is paid in.
 
 ## Validation, export and workflow (N-09-T05 … T09)
 

@@ -41,6 +41,7 @@ The form arrives **prefilled**, and says where each block came from:
 | 15A, 15B, 15C Insurable hours and earnings | the pay runs — each pay period's insurable earnings back from the final pay period, as many periods as the pay-period type requires (bi-weekly 27, weekly 53…), 0.00 for a period without earnings; total earnings of the last 14 / 27 / 13 / 7 periods; insurable hours |
 | 13 Occupation | the employee's primary position |
 | 16 Contact | your name and the organisation's telephone |
+| 17A, 17B, 17C Vacation pay, statutory holiday pay, other monies | the final pay: vacation pay on termination (code 2), holiday pay for holidays after the last day paid (with their dates), severance (E00), pay in lieu of notice (Y00), retiring allowance (R00)… — these amounts are not counted again in 15B / 15C |
 | 20 Language | the employee's language |
 
 Choose the **reason for issuing** (block 16 — for example A00 Shortage of work, E00 Quit, M00
@@ -116,5 +117,6 @@ part of the Payroll product (feature keys `payroll.core.read` / `payroll.core.wr
 - Workflow and reminders: `numo9.roe.workflow`, `numo9.roe.reminders` (job `numo9.roe.daily`,
   hourly), seam `INTERRUPTION_SOURCES` for unpaid leave.
 - Prefill: `numo9.roe.prefill`; auto-fill from pay runs `numo9.roe.autofill` (N-09-T03, a
-  `PREFILL_PROVIDERS` provider; seam `SEPARATION_PROVIDERS`).
+  `PREFILL_PROVIDERS` provider; seam `SEPARATION_PROVIDERS`); block 17 from the final pay
+  `numo9.roe.final_pay` (N-09-T04; item codes → ROE codes in the `final_pay` data section).
 - API: `/api/v1/o/<org>/payroll/roe/` (`numo9.roe.api`).

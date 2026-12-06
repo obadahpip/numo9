@@ -12,7 +12,8 @@ class RoeConfig(AppConfig):
     N-09-T05 validates it block by block, T06 exports the ROE Web XML and the printable summary,
     T07 adds the workflow (ready, submit, amended ROE) and the hourly due / overdue reminders,
     T08 the API (permissions payroll.roe.view / .manage / .generate) and the prefill, T11 the
-    audit viewer labels; T03 the auto-fill from payroll history (``autofill``)."""
+    audit viewer labels; T03 the auto-fill from payroll history (``autofill``), T04 block 17
+    from the final pay (``final_pay``)."""
 
     name = "numo9.roe"
     label = "roe"
@@ -39,12 +40,17 @@ class RoeConfig(AppConfig):
         ACTION_LABELS.update(ACTIONS)
         register_scope("roe", SCOPE_TYPES)
 
-        # Auto-fill from payroll history (N-09-T03): blocks 6, 11, 12, 15A, 15B, 15C.
-        from .autofill import payroll_history
+        # Auto-fill from payroll history (N-09-T03): blocks 6, 11, 12, 15A, 15B, 15C; then
+        # block 17 from the final pay (N-09-T04), whose separation monies leave 15B / 15C.
+        from .autofill import SEPARATION_PROVIDERS, payroll_history
+        from .final_pay import final_pay_blocks, separation_amount
         from .prefill import PREFILL_PROVIDERS
 
-        if payroll_history not in PREFILL_PROVIDERS:
-            PREFILL_PROVIDERS.append(payroll_history)
+        for provider in (payroll_history, final_pay_blocks):
+            if provider not in PREFILL_PROVIDERS:
+                PREFILL_PROVIDERS.append(provider)
+        if separation_amount not in SEPARATION_PROVIDERS:
+            SEPARATION_PROVIDERS.append(separation_amount)
 
 
 def _sweep_roe(organisation: Any) -> Any:
