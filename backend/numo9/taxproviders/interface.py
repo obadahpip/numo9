@@ -17,10 +17,11 @@ swappable without any G-09 change.
 - ``health() → Health`` — reachable / configured, for "Test connection" (P-06-T15) and the G-09
   pre-flight.
 
-Money crosses the boundary as **int cents** (``to_cents`` refuses a fraction of a cent rather than
-round it away; ``from_cents`` gives the ``Decimal`` back). Statuses are the normalised values of
-``numo9.taxproviders.status`` (P-06-T03). Errors are ``ProviderError`` subclasses carrying a
-stable ``code`` and whether retrying may help (``retryable``).
+Statuses are ``PaymentStatus`` values (P-06-T03: ``normalise(provider_key, raw)``, unknown →
+``needs_review``). Money crosses the boundary as **int cents** (``to_cents`` refuses a fraction
+of a cent rather than round it away; ``from_cents`` gives the ``Decimal`` back). Errors are
+``ProviderError`` subclasses carrying a stable ``code`` and whether retrying may help
+(``retryable``).
 """
 
 from __future__ import annotations
@@ -30,6 +31,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from typing import Any, ClassVar
+
+from .status import FINAL, PaymentStatus, is_final, normalise
 
 #: Agencies a payment goes to.
 CRA = "cra"
@@ -152,6 +155,10 @@ class ProviderStatus:
     failure_reason: str = ""
     checked_at: dt.datetime | None = None
 
+    @property
+    def final(self) -> bool:
+        return is_final(self.status)
+
 
 @dataclass(frozen=True)
 class CancelResult:
@@ -259,11 +266,13 @@ class TaxPaymentProvider(ABC):
 __all__ = [
     "AGENCIES",
     "CRA",
+    "FINAL",
     "RQ",
     "CancelResult",
     "Health",
     "IdempotencyConflict",
     "ObligationRef",
+    "PaymentStatus",
     "PaymentRequest",
     "ProviderError",
     "ProviderPayment",
@@ -275,5 +284,7 @@ __all__ = [
     "TaxPaymentProvider",
     "UnknownReference",
     "from_cents",
+    "is_final",
+    "normalise",
     "to_cents",
 ]
