@@ -3,7 +3,7 @@
 from django.urls import path, re_path
 
 from . import views
-from .resources import accounts, contacts, organisation, tax_codes, tracking
+from .resources import accounts, contacts, items, organisation, tax_codes, tracking
 
 app_name = "public_api"
 
@@ -20,6 +20,8 @@ urlpatterns = [
     path("tracking", tracking.TrackingView.as_view(), name="tracking"),
     path("contacts", contacts.ContactList.as_view(), name="contacts"),
     path("contacts/<uuid:public_id>", contacts.ContactDetail.as_view(), name="contact"),
+    path("items", items.ItemList.as_view(), name="items"),
+    path("items/<uuid:public_id>", items.ItemDetail.as_view(), name="item"),
     path(
         "contacts/external/<str:external_id>",
         contacts.ContactUpsert.as_view(),

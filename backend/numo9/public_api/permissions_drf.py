@@ -115,3 +115,21 @@ class PublicApiPermission(RequiresPermission):
             return True
         label = str(catalogue.get(key).label)
         raise api_error(i18n_errors.PERMISSION_DENIED, action=label[:1].lower() + label[1:])
+
+
+def ensure_scope(request: Request, scope_name: str) -> None:
+    """A second scope an operation needs for some records only (a tracked stock item needs
+    ``inventory:*`` besides ``accounting:*``): 403 / 402 exactly like a declared scope."""
+    principal = principal_of(request)
+    if principal is None:
+        raise NotAuthenticated
+    method = (request.method or "GET").upper()
+    PublicApiPermission().check_scope(principal, scope_name, method)
+
+
+def has_scope(request: Request, scope_name: str) -> bool:
+    try:
+        ensure_scope(request, scope_name)
+    except Exception:  # noqa: BLE001 — any refusal means "no"
+        return False
+    return True
