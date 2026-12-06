@@ -1,0 +1,26 @@
+{
+  "id": "acct_1QmapleTEST0001",
+  "object": "account",
+  "business_profile": {"name": "Maple & Pine Supply Co.", "mcc": "5045", "url": "https://maplepine.example"},
+  "business_type": "company",
+  "capabilities": {"acss_debit_payments": "active", "card_payments": "active", "transfers": "active"},
+  "charges_enabled": true,
+  "country": "CA",
+  "created": 1796551200,
+  "default_currency": "cad",
+  "details_submitted": true,
+  "email": "olivia@maple.ca",
+  "metadata": {},
+  "payouts_enabled": false,
+  "requirements": {
+    "alternatives": [],
+    "current_deadline": 1797724800,
+    "currently_due": ["external_account", "representative.dob.day"],
+    "disabled_reason": "requirements.past_due",
+    "errors": [],
+    "eventually_due": ["external_account", "representative.dob.day"],
+    "past_due": ["external_account"],
+    "pending_verification": []
+  },
+  "type": "express"
+}

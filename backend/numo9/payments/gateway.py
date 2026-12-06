@@ -1,0 +1,191 @@
+"""The Stripe Connect calls online payments make, behind one interface (P-01-T04, ADR-0017).
+
+``OrgPaymentGateway`` is what the rest of Numo9 uses — never the ``stripe`` package directly.
+``get_gateway()`` returns ``settings.NUMO9_CONNECT_GATEWAY`` (a dotted class path — the tests'
+fake), else ``StripeConnectGateway`` when a Stripe secret key is configured for this environment
+(``numo9.payments.config.secret_key``; ``STRIPE_API_BASE`` points the SDK at stripe-mock in CI),
+else raises ``PaymentsUnavailable`` (503 ``payments.unavailable``).
+
+Every call that acts on a connected account sends the ``Stripe-Account`` header (direct charges:
+the organisation is the merchant of record); every call that creates something carries an
+idempotency key derived from Numo9 ids, so a retried request never creates a second account.
+Stripe errors become ``GatewayError`` — ``reachable=False`` when Stripe did not answer (connection
+or timeout), so callers can tell "Stripe is down" from "Stripe said no".
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any, Protocol, TypeVar
+
+from django.conf import settings
+from django.utils.module_loading import import_string
+
+from .errors import GatewayError, PaymentsUnavailable
+
+T = TypeVar("T")
+
+#: Capabilities requested for an Express account: cards (and wallets on them), transfers (Stripe
+#: requires it with card payments on Connect) and Canadian pre-authorized debit (P-04).
+EXPRESS_CAPABILITIES: dict[str, dict[str, bool]] = {
+    "card_payments": {"requested": True},
+    "transfers": {"requested": True},
+    "acss_debit_payments": {"requested": True},
+}
+
+
+class SignatureInvalid(ValueError):
+    """The webhook's ``Stripe-Signature`` doesn't match the payload (or is too old)."""
+
+
+class OrgPaymentGateway(Protocol):
+    def create_account(
+        self,
+        *,
+        email: str,
+        business_name: str,
+        country: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """Create an Express connected account; return the Stripe account object."""
+        ...
+
+    def retrieve_account(self, account: str) -> dict[str, Any]:
+        """The connected account as Stripe has it now (status, requirements, capabilities)."""
+        ...
+
+    def create_account_session(self, account: str) -> str:
+        """An Account Session for the embedded onboarding component; return its client secret."""
+        ...
+
+    def create_account_link(self, account: str, *, refresh_url: str, return_url: str) -> str:
+        """A hosted onboarding link (fallback when the embedded component can't load)."""
+        ...
+
+    def create_login_link(self, account: str) -> str:
+        """A one-time login link to the Express dashboard."""
+        ...
+
+    def oauth_token(self, code: str) -> str:
+        """Standard accounts (OAuth): exchange the authorisation code; return ``acct_…``."""
+        ...
+
+
+def _plain(obj: Any) -> dict[str, Any]:
+    to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
+    return dict(to_dict()) if callable(to_dict) else dict(obj)
+
+
+class StripeConnectGateway:
+    """The Stripe API through the official client (``stripe`` package), with the platform key of
+    this environment (``config.secret_key``)."""
+
+    def __init__(self, secret_key: str | None = None) -> None:
+        import stripe
+
+        from .config import secret_key as configured_key
+
+        options: dict[str, Any] = {}
+        if getattr(settings, "STRIPE_API_BASE", ""):
+            options["base_addresses"] = {
+                "api": settings.STRIPE_API_BASE,
+                "connect": settings.STRIPE_API_BASE,
+            }
+        self.stripe = stripe
+        self.client = stripe.StripeClient(secret_key or configured_key(), **options)
+
+    def _call(self, request: Callable[[], T]) -> T:
+        stripe = self.stripe
+        try:
+            return request()
+        except (stripe.APIConnectionError, stripe.RateLimitError) as error:
+            raise GatewayError(str(error.user_message or error), reachable=False) from error
+        except stripe.StripeError as error:
+            if (error.http_status or 0) >= 500:
+                raise GatewayError(str(error.user_message or error), reachable=False) from error
+            raise GatewayError(str(error.user_message or error)) from error
+
+    def create_account(
+        self,
+        *,
+        email: str,
+        business_name: str,
+        country: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "type": "express",
+            "country": country,
+            "capabilities": EXPRESS_CAPABILITIES,
+            "business_profile": {"name": business_name},
+            "metadata": metadata,
+        }
+        if email:
+            params["email"] = email
+        return _plain(
+            self._call(
+                lambda: self.client.v1.accounts.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def retrieve_account(self, account: str) -> dict[str, Any]:
+        return _plain(self._call(lambda: self.client.v1.accounts.retrieve(account)))
+
+    def create_account_session(self, account: str) -> str:
+        session = self._call(
+            lambda: self.client.v1.account_sessions.create(
+                params={
+                    "account": account,
+                    "components": {"account_onboarding": {"enabled": True}},
+                }
+            )
+        )
+        return str(session.client_secret)
+
+    def create_account_link(self, account: str, *, refresh_url: str, return_url: str) -> str:
+        link = self._call(
+            lambda: self.client.v1.account_links.create(
+                params={
+                    "account": account,
+                    "refresh_url": refresh_url,
+                    "return_url": return_url,
+                    "type": "account_onboarding",
+                }
+            )
+        )
+        return str(link.url)
+
+    def create_login_link(self, account: str) -> str:
+        link = self._call(lambda: self.client.v1.accounts.login_links.create(account))
+        return str(link.url)
+
+    def oauth_token(self, code: str) -> str:
+        token = self._call(
+            lambda: self.client.oauth.token(
+                params={"grant_type": "authorization_code", "code": code}
+            )
+        )
+        return str(token.stripe_user_id)
+
+
+def connect_enabled() -> bool:
+    from .config import secret_key
+
+    return bool(getattr(settings, "NUMO9_CONNECT_GATEWAY", "")) or bool(secret_key())
+
+
+def get_gateway() -> OrgPaymentGateway:
+    path = getattr(settings, "NUMO9_CONNECT_GATEWAY", "")
+    if path:
+        gateway: OrgPaymentGateway = import_string(path)()
+        return gateway
+    from .config import secret_key
+
+    if secret_key():
+        return StripeConnectGateway()
+    raise PaymentsUnavailable()

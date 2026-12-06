@@ -1,0 +1,26 @@
+{
+  "id": "acct_1QmapleTEST0001",
+  "object": "account",
+  "business_profile": {"name": "Maple & Pine Supply Co.", "mcc": null, "url": null},
+  "business_type": null,
+  "capabilities": {"acss_debit_payments": "inactive", "card_payments": "inactive", "transfers": "inactive"},
+  "charges_enabled": false,
+  "country": "CA",
+  "created": 1796551200,
+  "default_currency": "cad",
+  "details_submitted": false,
+  "email": "olivia@maple.ca",
+  "metadata": {},
+  "payouts_enabled": false,
+  "requirements": {
+    "alternatives": [],
+    "current_deadline": null,
+    "currently_due": ["business_profile.url", "business_type", "external_account", "individual.dob.day", "individual.dob.month", "individual.dob.year", "tos_acceptance.date", "tos_acceptance.ip"],
+    "disabled_reason": "requirements.past_due",
+    "errors": [],
+    "eventually_due": ["business_profile.url", "business_type", "external_account", "individual.dob.day", "tos_acceptance.date"],
+    "past_due": ["business_profile.url", "business_type", "external_account", "individual.dob.day", "individual.dob.month", "individual.dob.year", "tos_acceptance.date", "tos_acceptance.ip"],
+    "pending_verification": []
+  },
+  "type": "express"
+}

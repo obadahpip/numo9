@@ -32204,6 +32204,18 @@ msgstr "compte de passerelle de paiement"
 msgid "payment gateway accounts"
 msgstr "comptes de passerelle de paiement"
 
+msgid "Online payments aren't set up on this Numo9 server yet. Nothing was changed — contact Numo9 support."
+msgstr "Les paiements en ligne ne sont pas encore configurés sur ce serveur Numo9. Rien n’a été modifié — communiquez avec le soutien Numo9."
+
+msgid "Stripe isn't responding. Nothing was changed — try again in a few minutes."
+msgstr "Stripe ne répond pas. Rien n’a été modifié — réessayez dans quelques minutes."
+
+msgid "Stripe refused the request: %(reason)s"
+msgstr "Stripe a refusé la demande : %(reason)s"
+
+msgid "Online payments aren't connected yet. Connect Stripe in Settings ▸ Payments first."
+msgstr "Les paiements en ligne ne sont pas encore connectés. Connectez d’abord Stripe dans Paramètres ▸ Paiements."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

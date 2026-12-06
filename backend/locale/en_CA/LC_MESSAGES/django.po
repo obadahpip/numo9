@@ -30474,3 +30474,15 @@ msgstr ""
 
 msgid "payment gateway accounts"
 msgstr ""
+
+msgid "Online payments aren't set up on this Numo9 server yet. Nothing was changed — contact Numo9 support."
+msgstr ""
+
+msgid "Stripe isn't responding. Nothing was changed — try again in a few minutes."
+msgstr ""
+
+msgid "Stripe refused the request: %(reason)s"
+msgstr ""
+
+msgid "Online payments aren't connected yet. Connect Stripe in Settings ▸ Payments first."
+msgstr ""
