@@ -24679,3 +24679,214 @@ msgstr ""
 
 msgid "Set up leave policies, file leave for employees and adjust balances (with a reason)"
 msgstr ""
+
+msgid "Regular wages"
+msgstr ""
+
+msgid "Overtime pay"
+msgstr ""
+
+msgid "Commission"
+msgstr ""
+
+msgid "Vacation pay"
+msgstr ""
+
+msgid "Statutory holiday pay"
+msgstr ""
+
+msgid "Holiday premium"
+msgstr ""
+
+msgid "Paid sick leave"
+msgstr ""
+
+msgid "Other earnings"
+msgstr ""
+
+msgid "Standard"
+msgstr ""
+
+msgid "Paid on commission"
+msgstr ""
+
+msgid "Weeks before the holiday's week"
+msgstr ""
+
+msgid "Weeks before the holiday"
+msgstr ""
+
+msgid "Calendar days before the holiday"
+msgstr ""
+
+msgid "Fixed divisor"
+msgstr ""
+
+msgid "Days worked in the window (average day's pay)"
+msgstr ""
+
+msgid "variant"
+msgstr ""
+
+msgid "days employed before the holiday"
+msgstr ""
+
+msgid "days worked to qualify"
+msgstr ""
+
+msgid "qualifying window (calendar days)"
+msgstr ""
+
+msgid "paid days off count to qualify"
+msgstr ""
+
+msgid "must work the scheduled days before and after"
+msgstr ""
+
+msgid "weeks worked on the holiday's weekday"
+msgstr ""
+
+msgid "regular-day window (weeks)"
+msgstr ""
+
+msgid "no pay when absent on a scheduled holiday"
+msgstr ""
+
+msgid "lookback window"
+msgstr ""
+
+msgid "lookback length"
+msgstr ""
+
+msgid "earnings counted"
+msgstr ""
+
+msgid "The kinds of earnings in the window that count, e.g. regular wages."
+msgstr ""
+
+msgid "divisor"
+msgstr ""
+
+msgid "fixed divisor"
+msgstr ""
+
+msgid "paid days off count as days worked"
+msgstr ""
+
+msgid "premium multiplier"
+msgstr ""
+
+msgid "premium hours cap"
+msgstr ""
+
+msgid "multiplier after the cap"
+msgstr ""
+
+msgid "multiplier when not eligible"
+msgstr ""
+
+msgid "substitute day allowed"
+msgstr ""
+
+msgid "multiplier with a substitute day"
+msgstr ""
+
+msgid "statutory holiday pay rule"
+msgstr ""
+
+msgid "statutory holiday pay rules"
+msgstr ""
+
+msgid "Another version of this stat-pay rule is already in force on some of these days."
+msgstr ""
+
+msgid "List the kinds of earnings the rule counts, each once, from the known kinds."
+msgstr ""
+
+msgid "A fixed divisor must be above zero, e.g. 20."
+msgstr ""
+
+msgid "Choose how the pay is divided."
+msgstr ""
+
+msgid "Give both the days to work and the window they're counted in (days ≤ window)."
+msgstr ""
+
+msgid "Give both the weeks worked on that weekday and the window (weeks ≤ window)."
+msgstr ""
+
+msgid "A multiplier is at least 1."
+msgstr ""
+
+msgid "Give both the hours cap and the multiplier after it."
+msgstr ""
+
+msgid "Only a rule the client confirmed has a confirmation date."
+msgstr ""
+
+msgid "Eligible"
+msgstr ""
+
+msgid "Not eligible"
+msgstr ""
+
+msgid "Waiting for the first day after"
+msgstr ""
+
+#, python-format
+msgid "Not employed on the holiday (%(day)s)."
+msgstr ""
+
+#, python-format
+msgid "Employed %(days)s days before the holiday; the rule needs %(needed)s."
+msgstr ""
+
+#, python-format
+msgid "%(counted)s of the %(window)s days before the holiday worked or paid; the rule needs %(needed)s."
+msgstr ""
+
+#, python-format
+msgid "Not a regular work day: worked on that weekday in fewer than %(weeks)s of the %(window)s weeks before."
+msgstr ""
+
+#, python-format
+msgid "Absent without reason on %(day)s, the last scheduled day before."
+msgstr ""
+
+msgid "The first scheduled day after the holiday hasn't happened yet."
+msgstr ""
+
+#, python-format
+msgid "Absent without reason on %(day)s, the first scheduled day after."
+msgstr ""
+
+msgid "Scheduled to work the holiday and absent without reason."
+msgstr ""
+
+#, python-format
+msgid "Unknown kind of earnings: %(kind)s."
+msgstr ""
+
+#, python-format
+msgid "%(days)s days worked"
+msgstr ""
+
+msgid "Hours worked can't be negative."
+msgstr ""
+
+msgid "The regular rate can't be negative."
+msgstr ""
+
+msgid "Only an employee entitled to holiday pay can get a substitute day off."
+msgstr ""
+
+msgid "This province's rule doesn't allow a substitute day instead of premium pay."
+msgstr ""
+
+#, python-format
+msgid "+ holiday pay %(amount)s"
+msgstr ""
+
+#, python-format
+msgid "(holiday pay %(amount)s on the substitute day)"
+msgstr ""

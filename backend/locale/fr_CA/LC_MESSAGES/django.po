@@ -26417,6 +26417,217 @@ msgstr "Affichez au plus %(days)s jours, en terminant le premier jour ou après.
 msgid "Set up leave policies, file leave for employees and adjust balances (with a reason)"
 msgstr "Configurer les politiques de congé, saisir des congés pour les employés et ajuster les soldes (avec un motif)"
 
+msgid "Regular wages"
+msgstr "Salaire régulier"
+
+msgid "Overtime pay"
+msgstr "Rémunération des heures supplémentaires"
+
+msgid "Commission"
+msgstr "Commission"
+
+msgid "Vacation pay"
+msgstr "Paie de vacances"
+
+msgid "Statutory holiday pay"
+msgstr "Indemnité de jour férié"
+
+msgid "Holiday premium"
+msgstr "Prime de jour férié"
+
+msgid "Paid sick leave"
+msgstr "Congé de maladie payé"
+
+msgid "Other earnings"
+msgstr "Autres gains"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Paid on commission"
+msgstr "Rémunéré à la commission"
+
+msgid "Weeks before the holiday's week"
+msgstr "Semaines précédant la semaine du jour férié"
+
+msgid "Weeks before the holiday"
+msgstr "Semaines précédant le jour férié"
+
+msgid "Calendar days before the holiday"
+msgstr "Jours civils précédant le jour férié"
+
+msgid "Fixed divisor"
+msgstr "Diviseur fixe"
+
+msgid "Days worked in the window (average day's pay)"
+msgstr "Jours travaillés dans la période (salaire journalier moyen)"
+
+msgid "variant"
+msgstr "variante"
+
+msgid "days employed before the holiday"
+msgstr "jours d’emploi avant le jour férié"
+
+msgid "days worked to qualify"
+msgstr "jours travaillés pour être admissible"
+
+msgid "qualifying window (calendar days)"
+msgstr "période d’admissibilité (jours civils)"
+
+msgid "paid days off count to qualify"
+msgstr "les congés payés comptent pour l’admissibilité"
+
+msgid "must work the scheduled days before and after"
+msgstr "doit travailler les jours prévus avant et après"
+
+msgid "weeks worked on the holiday's weekday"
+msgstr "semaines travaillées le même jour de la semaine que le jour férié"
+
+msgid "regular-day window (weeks)"
+msgstr "période du jour habituel de travail (semaines)"
+
+msgid "no pay when absent on a scheduled holiday"
+msgstr "aucune indemnité en cas d’absence un jour férié prévu au travail"
+
+msgid "lookback window"
+msgstr "période de référence"
+
+msgid "lookback length"
+msgstr "durée de la période de référence"
+
+msgid "earnings counted"
+msgstr "gains pris en compte"
+
+msgid "The kinds of earnings in the window that count, e.g. regular wages."
+msgstr "Les types de gains de la période qui comptent, p. ex. le salaire régulier."
+
+msgid "divisor"
+msgstr "diviseur"
+
+msgid "fixed divisor"
+msgstr "diviseur fixe"
+
+msgid "paid days off count as days worked"
+msgstr "les congés payés comptent comme jours travaillés"
+
+msgid "premium multiplier"
+msgstr "multiplicateur de la prime"
+
+msgid "premium hours cap"
+msgstr "plafond d’heures de la prime"
+
+msgid "multiplier after the cap"
+msgstr "multiplicateur au-delà du plafond"
+
+msgid "multiplier when not eligible"
+msgstr "multiplicateur en cas de non-admissibilité"
+
+msgid "substitute day allowed"
+msgstr "jour de remplacement permis"
+
+msgid "multiplier with a substitute day"
+msgstr "multiplicateur avec un jour de remplacement"
+
+msgid "statutory holiday pay rule"
+msgstr "règle d’indemnité de jour férié"
+
+msgid "statutory holiday pay rules"
+msgstr "règles d’indemnité de jour férié"
+
+msgid "Another version of this stat-pay rule is already in force on some of these days."
+msgstr "Une autre version de cette règle d’indemnité de jour férié est déjà en vigueur pendant certains de ces jours."
+
+msgid "List the kinds of earnings the rule counts, each once, from the known kinds."
+msgstr "Indiquez les types de gains que la règle prend en compte, chacun une seule fois, parmi les types connus."
+
+msgid "A fixed divisor must be above zero, e.g. 20."
+msgstr "Un diviseur fixe doit être supérieur à zéro, p. ex. 20."
+
+msgid "Choose how the pay is divided."
+msgstr "Choisissez comment l’indemnité est divisée."
+
+msgid "Give both the days to work and the window they're counted in (days ≤ window)."
+msgstr "Indiquez à la fois les jours à travailler et la période où ils sont comptés (jours ≤ période)."
+
+msgid "Give both the weeks worked on that weekday and the window (weeks ≤ window)."
+msgstr "Indiquez à la fois les semaines travaillées ce jour de la semaine et la période (semaines ≤ période)."
+
+msgid "A multiplier is at least 1."
+msgstr "Un multiplicateur est d’au moins 1."
+
+msgid "Give both the hours cap and the multiplier after it."
+msgstr "Indiquez à la fois le plafond d’heures et le multiplicateur au-delà."
+
+msgid "Only a rule the client confirmed has a confirmation date."
+msgstr "Seule une règle confirmée par le client a une date de confirmation."
+
+msgid "Eligible"
+msgstr "Admissible"
+
+msgid "Not eligible"
+msgstr "Non admissible"
+
+msgid "Waiting for the first day after"
+msgstr "En attente du premier jour suivant"
+
+#, python-format
+msgid "Not employed on the holiday (%(day)s)."
+msgstr "Pas à l’emploi le jour férié (%(day)s)."
+
+#, python-format
+msgid "Employed %(days)s days before the holiday; the rule needs %(needed)s."
+msgstr "À l’emploi depuis %(days)s jours avant le jour férié; la règle en exige %(needed)s."
+
+#, python-format
+msgid "%(counted)s of the %(window)s days before the holiday worked or paid; the rule needs %(needed)s."
+msgstr "%(counted)s des %(window)s jours précédant le jour férié travaillés ou payés; la règle en exige %(needed)s."
+
+#, python-format
+msgid "Not a regular work day: worked on that weekday in fewer than %(weeks)s of the %(window)s weeks before."
+msgstr "Pas un jour habituel de travail : ce jour de la semaine a été travaillé dans moins de %(weeks)s des %(window)s semaines précédentes."
+
+#, python-format
+msgid "Absent without reason on %(day)s, the last scheduled day before."
+msgstr "Absent sans motif le %(day)s, dernier jour de travail prévu avant."
+
+msgid "The first scheduled day after the holiday hasn't happened yet."
+msgstr "Le premier jour de travail prévu après le jour férié n’est pas encore passé."
+
+#, python-format
+msgid "Absent without reason on %(day)s, the first scheduled day after."
+msgstr "Absent sans motif le %(day)s, premier jour de travail prévu après."
+
+msgid "Scheduled to work the holiday and absent without reason."
+msgstr "Prévu au travail le jour férié et absent sans motif."
+
+#, python-format
+msgid "Unknown kind of earnings: %(kind)s."
+msgstr "Type de gains inconnu : %(kind)s."
+
+#, python-format
+msgid "%(days)s days worked"
+msgstr "%(days)s jours travaillés"
+
+msgid "Hours worked can't be negative."
+msgstr "Les heures travaillées ne peuvent pas être négatives."
+
+msgid "The regular rate can't be negative."
+msgstr "Le taux régulier ne peut pas être négatif."
+
+msgid "Only an employee entitled to holiday pay can get a substitute day off."
+msgstr "Seul un employé admissible à l’indemnité de jour férié peut obtenir un jour de congé de remplacement."
+
+msgid "This province's rule doesn't allow a substitute day instead of premium pay."
+msgstr "La règle de cette province ne permet pas un jour de remplacement au lieu de la majoration."
+
+#, python-format
+msgid "+ holiday pay %(amount)s"
+msgstr "+ indemnité de jour férié %(amount)s"
+
+#, python-format
+msgid "(holiday pay %(amount)s on the substitute day)"
+msgstr "(indemnité de jour férié de %(amount)s le jour de remplacement)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
