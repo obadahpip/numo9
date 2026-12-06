@@ -30810,3 +30810,33 @@ msgstr ""
 
 msgid "Stripe balance transaction"
 msgstr ""
+
+msgid "receipt number"
+msgstr ""
+
+msgid "receipt emailed at"
+msgstr ""
+
+msgid "Payment receipt"
+msgstr ""
+
+msgid "Receipt no."
+msgstr ""
+
+msgid "Received from"
+msgstr ""
+
+msgid "For invoice"
+msgstr ""
+
+msgid "Payment method"
+msgstr ""
+
+msgid "Amount paid"
+msgstr ""
+
+msgid "Balance remaining"
+msgstr ""
+
+msgid "Thank you for your payment to %(org)s — processed securely by Stripe."
+msgstr ""

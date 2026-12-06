@@ -1,0 +1,10 @@
+{% autoescape off %}Bonjour,
+
+Merci — {{ organisation }} a reçu votre paiement de {{ amount }} pour la facture {{ number }} le {{ paid_on }} ({{ method }}).
+{% if remaining_due %}Il reste {{ remaining }} à payer sur cette facture.{% else %}Plus rien n’est dû sur cette facture.{% endif %}
+
+Votre reçu {{ receipt_number }} est joint en PDF.
+
+--
+{{ organisation }}
+{% endautoescape %}

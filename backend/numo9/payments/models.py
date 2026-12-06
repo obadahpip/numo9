@@ -594,6 +594,17 @@ class OnlinePayment(OrgOwnedModel):
     balance_transaction_id = models.CharField(
         _("Stripe balance transaction"), max_length=64, blank=True, db_index=True
     )
+    #: The receipt (P-02-T10): its number, the PDF in the organisation's Documents, when emailed.
+    receipt_number = models.CharField(_("receipt number"), max_length=32, blank=True)
+    receipt_document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("receipt"),
+    )
+    receipt_sent_at = models.DateTimeField(_("receipt emailed at"), null=True, blank=True)
     succeeded_at = models.DateTimeField(_("succeeded at"), null=True, blank=True)
     stripe_event_created = models.DateTimeField(_("last event at"), null=True, blank=True)
 

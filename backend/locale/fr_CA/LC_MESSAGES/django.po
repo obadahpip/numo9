@@ -32540,6 +32540,36 @@ msgstr "paiement Stripe"
 msgid "Stripe balance transaction"
 msgstr "opération de solde Stripe"
 
+msgid "receipt number"
+msgstr "numéro de reçu"
+
+msgid "receipt emailed at"
+msgstr "reçu envoyé par courriel le"
+
+msgid "Payment receipt"
+msgstr "Reçu de paiement"
+
+msgid "Receipt no."
+msgstr "N° de reçu"
+
+msgid "Received from"
+msgstr "Reçu de"
+
+msgid "For invoice"
+msgstr "Pour la facture"
+
+msgid "Payment method"
+msgstr "Mode de paiement"
+
+msgid "Amount paid"
+msgstr "Montant payé"
+
+msgid "Balance remaining"
+msgstr "Solde restant"
+
+msgid "Thank you for your payment to %(org)s — processed securely by Stripe."
+msgstr "Merci de votre paiement à %(org)s — traité de façon sécurisée par Stripe."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

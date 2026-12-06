@@ -19,10 +19,12 @@ class PaymentsConfig(AppConfig):
             invoice_payments,  # payment intent events (P-02-T07)
             pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
+            receipts,  # receipts (P-02-T10)
         )
         from .matching import register
 
         register()  # Stripe payouts in bank-reconciliation suggestions (P-01-T10)
         invoice_payments.register()  # failed counter + pending payments seams (P-02-T07)
         fx.register()  # USD invoices: cross-currency payment, payout clearing amounts (P-02-T09)
+        receipts.register()  # receipt PDF + email on success (P-02-T10)
         pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
