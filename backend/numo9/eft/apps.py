@@ -30,6 +30,14 @@ class EFTConfig(AppConfig):
 
         SWEEP_FACTORIES["eft.EFTOriginator"] = _sweep_originator
 
+        # File creation numbers: skip those E-06 batches sent under the same originator ID from
+        # the same bank account (N-06-T11).
+        from .sequence import USED_NUMBER_SOURCES
+        from .service import e06_numbers
+
+        if e06_numbers not in USED_NUMBER_SOURCES:
+            USED_NUMBER_SOURCES.append(e06_numbers)
+
 
 def _sweep_originator(organisation: Any) -> Any:
     """A payroll originator for the tenant sweep (N-06-T09)."""

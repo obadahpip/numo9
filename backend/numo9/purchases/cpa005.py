@@ -33,7 +33,9 @@ validator (``cpa005_validate``, E-06-T05).
 payee, cross reference = the batch's file id and the supplier's number, sundry = the bills'
 numbers), so the file's credit total = the batch total.
 
-``build(header, credits)`` → bytes (pure; the fixture files are built with it).
+``build(header, credits)`` → bytes (pure; the fixture files are built with it) — since N-06-T11 a
+thin adapter over the shared EFT service ``numo9.eft.service`` (one layout, character set and
+validator for payroll and supplier files; the E-06 fixture files are unchanged byte for byte).
 ``generate(batch, user)`` — post the batch's pending payments (E-06-T02), take the next file
 creation number of the bank account (1–9999, never one a batch that isn't cancelled already
 uses: ``purchases.eft.file_number_used``), write the file, store it (encrypted: it holds account
@@ -47,115 +49,26 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
-import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
-RECORD = 1464
-SEGMENT = 240
-SEGMENTS = 6
+from numo9.eft import service as eft
+
+# The layout and the builder live in the shared EFT service (N-06-T11): these names stay for the
+# E-06 callers and tests.
+RECORD = eft.RECORD
+SEGMENT = eft.SEGMENT
+SEGMENTS = eft.SEGMENTS
+FIELDS = eft.FIELDS
+SEGMENT_FIELDS = eft.SEGMENT_FIELDS
+MAX_AMOUNT = eft.MAX_AMOUNT
 NEWLINE = b"\r\n"
 CURRENCY = "CAD"
-MAX_AMOUNT = Decimal("99999999.99")
-
-#: record type → ordered (field, start, end, kind) — 1-based inclusive positions; kind ``n``
-#: numeric (zero-filled), ``a`` alphanumeric (blank-filled).
-FIELDS: dict[str, tuple[tuple[str, int, int, str], ...]] = {
-    "A": (
-        ("record_type", 1, 1, "a"),
-        ("record_count", 2, 10, "n"),
-        ("originator_id", 11, 20, "a"),
-        ("file_creation_number", 21, 24, "n"),
-        ("creation_date", 25, 30, "n"),
-        ("data_centre", 31, 35, "n"),
-        ("communication_area", 36, 55, "a"),
-        ("currency", 56, 58, "a"),
-        ("filler", 59, 1464, "a"),
-    ),
-    "C": (
-        ("record_type", 1, 1, "a"),
-        ("record_count", 2, 10, "n"),
-        ("originator_id", 11, 20, "a"),
-        ("file_creation_number", 21, 24, "n"),
-    ),
-    "Z": (
-        ("record_type", 1, 1, "a"),
-        ("record_count", 2, 10, "n"),
-        ("originator_id", 11, 20, "a"),
-        ("file_creation_number", 21, 24, "n"),
-        ("debit_value", 25, 38, "n"),
-        ("debit_count", 39, 46, "n"),
-        ("credit_value", 47, 60, "n"),
-        ("credit_count", 61, 68, "n"),
-        ("e_value", 69, 82, "n"),
-        ("e_count", 83, 90, "n"),
-        ("f_value", 91, 104, "n"),
-        ("f_count", 105, 112, "n"),
-        ("filler", 113, 1464, "a"),
-    ),
-}
-#: The fields of one 240-character segment of a C (or D) record, 1-based within the segment.
-SEGMENT_FIELDS: tuple[tuple[str, int, int, str], ...] = (
-    ("transaction_type", 1, 3, "n"),
-    ("amount", 4, 13, "n"),
-    ("due_date", 14, 19, "n"),
-    ("institution_id", 20, 28, "n"),
-    ("account", 29, 40, "a"),
-    ("trace_number", 41, 62, "n"),
-    ("stored_transaction_type", 63, 65, "n"),
-    ("short_name", 66, 80, "a"),
-    ("payee_name", 81, 110, "a"),
-    ("long_name", 111, 140, "a"),
-    ("user_id", 141, 150, "a"),
-    ("cross_reference", 151, 169, "a"),
-    ("return_institution_id", 170, 178, "n"),
-    ("return_account", 179, 190, "a"),
-    ("sundry", 191, 205, "a"),
-    ("filler", 206, 227, "a"),
-    ("settlement_code", 228, 229, "a"),
-    ("invalid_data_element", 230, 240, "n"),
-)
-
-
-class Cpa005Error(ValueError):
-    """A value the CPA 005 layout can't hold."""
-
-
-def ascii_text(value: Any) -> str:
-    """Plain ASCII, accents dropped, one space between words."""
-    text = unicodedata.normalize("NFKD", str(value or ""))
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    text = text.encode("ascii", "ignore").decode("ascii")
-    return " ".join("".join(c if 32 <= ord(c) < 127 else " " for c in text).split())
-
-
-def alpha(value: Any, width: int) -> str:
-    return ascii_text(value)[:width].ljust(width)
-
-
-def numeric(value: int | str, width: int) -> str:
-    text = str(value)
-    if not text.isdigit() or len(text) > width:
-        raise Cpa005Error(f"{text!r} doesn't fit {width} digits")
-    return text.rjust(width, "0")
-
-
-def julian(day: dt.date) -> str:
-    """``0YYDDD``: 0, the year's last two digits, the day of the year."""
-    return f"0{day.year % 100:02d}{day.timetuple().tm_yday:03d}"
-
-
-def cents(amount: Decimal) -> int:
-    value = Decimal(amount).quantize(Decimal("0.01"))
-    if value <= 0 or value > MAX_AMOUNT:
-        raise Cpa005Error(f"amount {value} out of range")
-    return int(value * 100)
-
-
-def institution_id(institution: str, transit: str) -> str:
-    return numeric(f"0{numeric(institution, 3)}{numeric(transit, 5)}", 9)
+julian = eft.julian
+#: A value the CPA 005 layout can't hold (the shared builder's error).
+Cpa005Error = eft.BuildError
 
 
 @dataclass(frozen=True)
@@ -185,85 +98,38 @@ class Credit:
     sundry: str = ""
 
 
-def _prefix(kind: str, count: int, header: Header) -> str:
-    return (
-        kind
-        + numeric(count, 9)
-        + alpha(header.originator_id, 10)
-        + numeric(header.file_creation_number, 4)
-    )
-
-
-def header_record(header: Header) -> str:
-    record = (
-        _prefix("A", 1, header)
-        + julian(header.creation_date)
-        + numeric(header.data_centre, 5)
-        + " " * 20
-        + alpha(header.currency, 3)
-    )
-    return record.ljust(RECORD)
-
-
-def segment(header: Header, credit: Credit) -> str:
-    text = (
-        numeric(header.transaction_code, 3)
-        + numeric(cents(credit.amount), 10)
-        + julian(credit.due_date)
-        + institution_id(credit.institution, credit.transit)
-        + alpha(credit.account, 12)
-        + "0" * 22
-        + "000"
-        + alpha(header.short_name, 15)
-        + alpha(credit.payee_name, 30)
-        + alpha(header.long_name, 30)
-        + alpha(header.originator_id, 10)
-        + alpha(credit.cross_reference, 19)
-        + institution_id(header.return_institution, header.return_transit)
-        + alpha(header.return_account, 12)
-        + alpha(credit.sundry, 15)
-        + " " * 22
-        + "  "
-        + "0" * 11
-    )
-    assert len(text) == SEGMENT  # noqa: S101 — the layout adds up
-    return text
-
-
-def trailer_record(header: Header, count: int, credits: list[Credit]) -> str:
-    total = sum(cents(c.amount) for c in credits)
-    record = (
-        _prefix("Z", count, header)
-        + numeric(0, 14)
-        + numeric(0, 8)
-        + numeric(total, 14)
-        + numeric(len(credits), 8)
-        + numeric(0, 14)
-        + numeric(0, 8)
-        + numeric(0, 14)
-        + numeric(0, 8)
-    )
-    return record.ljust(RECORD)
-
-
-def records(header: Header, credits: list[Credit]) -> list[str]:
-    """The file's logical records: A, the C records (6 payments each), Z."""
-    if not credits:
-        raise Cpa005Error("a file has at least one payment")
-    out = [header_record(header)]
-    for start in range(0, len(credits), SEGMENTS):
-        chunk = credits[start : start + SEGMENTS]
-        body = "".join(segment(header, c) for c in chunk)
-        out.append((_prefix("C", len(out) + 1, header) + body).ljust(RECORD))
-    out.append(trailer_record(header, len(out) + 1, credits))
-    for record in out:
-        assert len(record) == RECORD  # noqa: S101
-    return out
-
-
 def build(header: Header, credits: list[Credit], *, newline: bytes = NEWLINE) -> bytes:
-    """The CPA 005 file (module docstring)."""
-    return b"".join(r.encode("ascii") + newline for r in records(header, credits))
+    """The CPA 005 file (module docstring), written by the shared builder
+    (``numo9.eft.service.build_file``). The due date isn't checked against the creation date:
+    E-06 leaves that to the bank, as before."""
+    settings = eft.Settings(
+        originator_id=header.originator_id,
+        data_centre=header.data_centre,
+        short_name=header.short_name,
+        long_name=header.long_name,
+        return_institution=header.return_institution,
+        return_transit=header.return_transit,
+        return_account=header.return_account,
+        transaction_code=header.transaction_code,
+        currency=header.currency,
+        record_separator=eft.separator_for(newline),
+    )
+    payments = [
+        eft.Payment(
+            amount=c.amount,
+            due_date=c.due_date,
+            institution=c.institution,
+            transit=c.transit,
+            account=c.account,
+            payee_name=c.payee_name,
+            cross_reference=c.cross_reference,
+            sundry=c.sundry,
+        )
+        for c in credits
+    ]
+    return eft.build_file(
+        settings, header.file_creation_number, header.creation_date, payments, allow_past_due=True
+    )
 
 
 # ---- generating a batch's file -------------------------------------------------------------
@@ -277,7 +143,8 @@ def _refuse(message: str, code: str, **params: Any) -> Any:
 
 def next_file_number(bank_account: Any) -> int:
     """The bank account's next file creation number: one more than the last one used by a batch
-    that isn't cancelled, from 1, after 9999 back to the lowest free one."""
+    that isn't cancelled, from 1, after 9999 back to the lowest free one; numbers of payroll EFT
+    files sent from the account under the same originator ID are skipped too (N-06-T11)."""
     from .models import PaymentBatch, PaymentBatchStatus
 
     used = set(
@@ -287,6 +154,13 @@ def next_file_number(bank_account: Any) -> int:
         .exclude(status=PaymentBatchStatus.CANCELLED)
         .values_list("file_creation_number", flat=True)
     )
+    # Numbers the shared EFT service already sent from this account under the same originator
+    # ID (payroll direct deposit, N-06-T11): a bank never sees one number twice.
+    from .originators import originator_for
+
+    settings = originator_for(bank_account)
+    if settings is not None:
+        used |= eft.numbers_used_by_eft_files(bank_account, settings.originator_id or "")
     last = (
         PaymentBatch._base_manager.filter(
             bank_account=bank_account, file_creation_number__isnull=False

@@ -336,10 +336,13 @@ def build_file(
     file_creation_number: int,
     creation_date: dt.date,
     payments: Sequence[Payment],
+    *,
+    check_due_date: bool = True,
 ) -> bytes:
     """The CPA 005 file (module docstring). Every value is checked first (``charset.check``):
-    ``InvalidInput`` lists every problem, so nothing half-valid is ever written."""
-    problems = check(settings, payments, creation_date)
+    ``InvalidInput`` lists every problem, so nothing half-valid is ever written. Without
+    ``check_due_date`` a due date before the creation date is left to the bank (E-06)."""
+    problems = check(settings, payments, creation_date if check_due_date else None)
     if problems:
         raise InvalidInput(problems)
     end = separator(settings)

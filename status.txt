@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1767   Remaining: 1020   Progress: 63.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 1768   Remaining: 1019   Progress: 63.44%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2303,7 +2303,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-06-T08 — Run integration: build from posted run net-pay DD lines; store encrypted; audit
 ✅ N-06-T09 — API /payroll/runs/{id}/eft-file/ + permission payroll.eft.generate
 ✅ N-06-T10 — UI in wizard step 5 + dev decoder page
-❌ N-06-T11 — Expose builder as shared service for E-06
+✅ N-06-T11 — Expose builder as shared service for E-06
 ❌ N-06-T12 — Docs + i18n
 
 [N-07]
