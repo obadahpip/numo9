@@ -1,0 +1,117 @@
+{
+  "id": "pdoc_2026_15_qc_weekly_low",
+  "title": "Quebec, weekly, low income",
+  "jurisdiction": "QC",
+  "frequency": "weekly",
+  "edition": "T4127 January 2026",
+  "covers": [
+    "QC",
+    "weekly",
+    "low income",
+    "january edition"
+  ],
+  "source": "pending_pdoc_capture",
+  "source_note": "Expected values not captured yet: they must be read from PDOC (and Revenu Québec WebRAS for Quebec lines PDOC does not show) by QA per docs/payroll/pdoc-capture.md. Never fill them with Numo9 engine output or hand arithmetic.",
+  "pdoc_entry": {
+    "step_1_employee_information": {
+      "employee_name": "PDOC-2026-15",
+      "province_of_employment": "Quebec",
+      "pay_period_frequency": "Weekly (52 pay periods a year)",
+      "date_employee_is_paid": "2026-03-20"
+    },
+    "step_2_gross_income": {
+      "salary_or_wages_per_pay_period": "550.00",
+      "vacation_pay": "0.00",
+      "additional_option": "No bonus or retroactive payment",
+      "other_items": []
+    },
+    "step_3_additional_information": {
+      "td1_federal": "Basic personal amount (claim code 1)",
+      "td1_federal_additional_deductions_per_pay": "0.00",
+      "td1_provincial": "Basic personal amount (TP-1015.3 basic amount)",
+      "cpp_qpp": {
+        "choice": "Year-to-date amount",
+        "pensionable_earnings": "0.00",
+        "contributions": "0.00",
+        "second_contributions": "0.00"
+      },
+      "ei": {
+        "choice": "Year-to-date amount",
+        "insurable_earnings": "0.00",
+        "premiums": "0.00"
+      },
+      "employer_ei_rate": "1.4 (no reduced rate)"
+    }
+  },
+  "input": {
+    "pay_date": "2026-03-20",
+    "province": "QC",
+    "quebec": true,
+    "periods": 52,
+    "flags": {
+      "run_type": "regular",
+      "off_cycle": false,
+      "bonus_method": false
+    },
+    "gross": {
+      "taxable_federal": "550.00",
+      "taxable_provincial": "550.00",
+      "pensionable": "550.00",
+      "insurable": "550.00",
+      "qpip_insurable": "550.00",
+      "gross_cash": "550.00",
+      "taxable_benefits": "0.00",
+      "bonus": "0.00"
+    },
+    "deductions": {
+      "rpp_rrsp": "0.00",
+      "rpp_rrsp_provincial": "0.00",
+      "union_dues": "0.00",
+      "union_dues_provincial": "0.00",
+      "alimony": "0.00",
+      "prescribed_zone": "0.00"
+    },
+    "td1": {
+      "federal": {
+        "jurisdiction": "FED",
+        "code": "1"
+      },
+      "provincial": {
+        "jurisdiction": "QC",
+        "code": "1"
+      },
+      "additional_tax": "0.00",
+      "prescribed_zone": false
+    },
+    "ytd": {
+      "tax_year": 2026
+    }
+  },
+  "expected": {},
+  "expected_lines": [
+    "qpp",
+    "qpp2",
+    "ei",
+    "qpip",
+    "federal_tax",
+    "quebec_tax",
+    "qpp_employer",
+    "qpp2_employer",
+    "ei_employer",
+    "qpip_employer"
+  ],
+  "expected_sources": {},
+  "capture": {
+    "captured_by": "",
+    "captured_on": "",
+    "pdoc_version": "",
+    "tools": [
+      "CRA Payroll Deductions Online Calculator (PDOC)",
+      "Revenu Québec WebRAS (for any Quebec line PDOC's result does not show — record per line in expected_sources)"
+    ],
+    "screenshots": [
+      "screenshots/pdoc_2026_15_qc_weekly_low_employee.png",
+      "screenshots/pdoc_2026_15_qc_weekly_low_employer.png"
+    ]
+  }
+}

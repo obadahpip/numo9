@@ -1,0 +1,130 @@
+{
+  "id": "pdoc_2026_16_qc_monthly_qpp2",
+  "title": "Quebec, monthly — QPP maximum, QPP2 start and QC EI maximum crossed in this pay (9 prior pays)",
+  "jurisdiction": "QC",
+  "frequency": "monthly",
+  "edition": "T4127 July 2026",
+  "covers": [
+    "QC",
+    "monthly",
+    "CPP max crossing",
+    "CPP2",
+    "EI max crossing",
+    "july edition"
+  ],
+  "source": "pending_pdoc_capture",
+  "source_note": "Expected values not captured yet: they must be read from PDOC (and Revenu Québec WebRAS for Quebec lines PDOC does not show) by QA per docs/payroll/pdoc-capture.md. Never fill them with Numo9 engine output or hand arithmetic.",
+  "pdoc_entry": {
+    "step_1_employee_information": {
+      "employee_name": "PDOC-2026-16",
+      "province_of_employment": "Quebec",
+      "pay_period_frequency": "Monthly (12 pay periods a year)",
+      "date_employee_is_paid": "2026-10-31"
+    },
+    "step_2_gross_income": {
+      "salary_or_wages_per_pay_period": "7500.00",
+      "vacation_pay": "0.00",
+      "additional_option": "No bonus or retroactive payment",
+      "other_items": []
+    },
+    "step_3_additional_information": {
+      "td1_federal": "Basic personal amount (claim code 1)",
+      "td1_federal_additional_deductions_per_pay": "0.00",
+      "td1_provincial": "Basic personal amount (TP-1015.3 basic amount)",
+      "cpp_qpp": {
+        "choice": "Year-to-date amount",
+        "pensionable_earnings": "67500.00",
+        "contributions": "4087.17",
+        "second_contributions": "0.00"
+      },
+      "ei": {
+        "choice": "Year-to-date amount",
+        "insurable_earnings": "67500.00",
+        "premiums": "877.50",
+        "qpip_insurable_earnings": "67500.00",
+        "qpip_premiums": "290.25"
+      },
+      "employer_ei_rate": "1.4 (no reduced rate)"
+    }
+  },
+  "input": {
+    "pay_date": "2026-10-31",
+    "province": "QC",
+    "quebec": true,
+    "periods": 12,
+    "flags": {
+      "run_type": "regular",
+      "off_cycle": false,
+      "bonus_method": false
+    },
+    "gross": {
+      "taxable_federal": "7500.00",
+      "taxable_provincial": "7500.00",
+      "pensionable": "7500.00",
+      "insurable": "7500.00",
+      "qpip_insurable": "7500.00",
+      "gross_cash": "7500.00",
+      "taxable_benefits": "0.00",
+      "bonus": "0.00"
+    },
+    "deductions": {
+      "rpp_rrsp": "0.00",
+      "rpp_rrsp_provincial": "0.00",
+      "union_dues": "0.00",
+      "union_dues_provincial": "0.00",
+      "alimony": "0.00",
+      "prescribed_zone": "0.00"
+    },
+    "td1": {
+      "federal": {
+        "jurisdiction": "FED",
+        "code": "1"
+      },
+      "provincial": {
+        "jurisdiction": "QC",
+        "code": "1"
+      },
+      "additional_tax": "0.00",
+      "prescribed_zone": false
+    },
+    "ytd": {
+      "tax_year": 2026,
+      "pensionable": "67500.00",
+      "insurable": "67500.00",
+      "lines": 9,
+      "qpp": "4087.17",
+      "qpp2": "0.00",
+      "ei": "877.50",
+      "qpip": "290.25",
+      "qpip_insurable": "67500.00",
+      "qpip_employer": "406.35"
+    }
+  },
+  "expected": {},
+  "expected_lines": [
+    "qpp",
+    "qpp2",
+    "ei",
+    "qpip",
+    "federal_tax",
+    "quebec_tax",
+    "qpp_employer",
+    "qpp2_employer",
+    "ei_employer",
+    "qpip_employer"
+  ],
+  "expected_sources": {},
+  "capture": {
+    "captured_by": "",
+    "captured_on": "",
+    "pdoc_version": "",
+    "tools": [
+      "CRA Payroll Deductions Online Calculator (PDOC)",
+      "Revenu Québec WebRAS (for any Quebec line PDOC's result does not show — record per line in expected_sources)"
+    ],
+    "screenshots": [
+      "screenshots/pdoc_2026_16_qc_monthly_qpp2_employee.png",
+      "screenshots/pdoc_2026_16_qc_monthly_qpp2_employer.png"
+    ]
+  }
+}

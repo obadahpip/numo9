@@ -1,0 +1,122 @@
+{
+  "id": "pdoc_2026_40_yt_weekly_high_cpp2",
+  "title": "Yukon, weekly, high income — YAMPE crossed: CPP2 maximum reached in this pay (26 prior pays)",
+  "jurisdiction": "YT",
+  "frequency": "weekly",
+  "edition": "T4127 July 2026",
+  "covers": [
+    "YT",
+    "weekly",
+    "high income",
+    "CPP2",
+    "CPP2 max crossing",
+    "july edition"
+  ],
+  "source": "pending_pdoc_capture",
+  "source_note": "Expected values not captured yet: they must be read from PDOC (and Revenu Québec WebRAS for Quebec lines PDOC does not show) by QA per docs/payroll/pdoc-capture.md. Never fill them with Numo9 engine output or hand arithmetic.",
+  "pdoc_entry": {
+    "step_1_employee_information": {
+      "employee_name": "PDOC-2026-40",
+      "province_of_employment": "Yukon",
+      "pay_period_frequency": "Weekly (52 pay periods a year)",
+      "date_employee_is_paid": "2026-07-03"
+    },
+    "step_2_gross_income": {
+      "salary_or_wages_per_pay_period": "3200.00",
+      "vacation_pay": "0.00",
+      "additional_option": "No bonus or retroactive payment",
+      "other_items": []
+    },
+    "step_3_additional_information": {
+      "td1_federal": "Basic personal amount (claim code 1)",
+      "td1_federal_additional_deductions_per_pay": "0.00",
+      "td1_provincial": "Basic personal amount (claim code 1)",
+      "cpp_qpp": {
+        "choice": "Year-to-date amount",
+        "pensionable_earnings": "83200.00",
+        "contributions": "4230.45",
+        "second_contributions": "344.00"
+      },
+      "ei": {
+        "choice": "Year-to-date amount",
+        "insurable_earnings": "68900.00",
+        "premiums": "1123.07"
+      },
+      "employer_ei_rate": "1.4 (no reduced rate)"
+    }
+  },
+  "input": {
+    "pay_date": "2026-07-03",
+    "province": "YT",
+    "quebec": false,
+    "periods": 52,
+    "flags": {
+      "run_type": "regular",
+      "off_cycle": false,
+      "bonus_method": false
+    },
+    "gross": {
+      "taxable_federal": "3200.00",
+      "taxable_provincial": "3200.00",
+      "pensionable": "3200.00",
+      "insurable": "3200.00",
+      "qpip_insurable": "0.00",
+      "gross_cash": "3200.00",
+      "taxable_benefits": "0.00",
+      "bonus": "0.00"
+    },
+    "deductions": {
+      "rpp_rrsp": "0.00",
+      "rpp_rrsp_provincial": "0.00",
+      "union_dues": "0.00",
+      "union_dues_provincial": "0.00",
+      "alimony": "0.00",
+      "prescribed_zone": "0.00"
+    },
+    "td1": {
+      "federal": {
+        "jurisdiction": "FED",
+        "code": "1"
+      },
+      "provincial": {
+        "jurisdiction": "YT",
+        "code": "1"
+      },
+      "additional_tax": "0.00",
+      "prescribed_zone": false
+    },
+    "ytd": {
+      "tax_year": 2026,
+      "pensionable": "83200.00",
+      "insurable": "68900.00",
+      "lines": 26,
+      "cpp": "4230.45",
+      "cpp2": "344.00",
+      "ei": "1123.07"
+    }
+  },
+  "expected": {},
+  "expected_lines": [
+    "cpp",
+    "cpp2",
+    "ei",
+    "federal_tax",
+    "provincial_tax",
+    "cpp_employer",
+    "cpp2_employer",
+    "ei_employer"
+  ],
+  "expected_sources": {},
+  "capture": {
+    "captured_by": "",
+    "captured_on": "",
+    "pdoc_version": "",
+    "tools": [
+      "CRA Payroll Deductions Online Calculator (PDOC)"
+    ],
+    "screenshots": [
+      "screenshots/pdoc_2026_40_yt_weekly_high_cpp2_employee.png",
+      "screenshots/pdoc_2026_40_yt_weekly_high_cpp2_employer.png"
+    ]
+  }
+}

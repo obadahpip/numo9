@@ -1,0 +1,114 @@
+{
+  "id": "pdoc_2026_26_sk_biweekly_mid",
+  "title": "Saskatchewan, bi-weekly, mid income",
+  "jurisdiction": "SK",
+  "frequency": "bi-weekly",
+  "edition": "T4127 January 2026",
+  "covers": [
+    "SK",
+    "bi-weekly",
+    "mid income",
+    "january edition"
+  ],
+  "source": "pending_pdoc_capture",
+  "source_note": "Expected values not captured yet: they must be read from PDOC (and Revenu Québec WebRAS for Quebec lines PDOC does not show) by QA per docs/payroll/pdoc-capture.md. Never fill them with Numo9 engine output or hand arithmetic.",
+  "pdoc_entry": {
+    "step_1_employee_information": {
+      "employee_name": "PDOC-2026-26",
+      "province_of_employment": "Saskatchewan",
+      "pay_period_frequency": "Biweekly (26 pay periods a year)",
+      "date_employee_is_paid": "2026-05-15"
+    },
+    "step_2_gross_income": {
+      "salary_or_wages_per_pay_period": "2650.00",
+      "vacation_pay": "0.00",
+      "additional_option": "No bonus or retroactive payment",
+      "other_items": []
+    },
+    "step_3_additional_information": {
+      "td1_federal": "Basic personal amount (claim code 1)",
+      "td1_federal_additional_deductions_per_pay": "0.00",
+      "td1_provincial": "Basic personal amount (claim code 1)",
+      "cpp_qpp": {
+        "choice": "Year-to-date amount",
+        "pensionable_earnings": "0.00",
+        "contributions": "0.00",
+        "second_contributions": "0.00"
+      },
+      "ei": {
+        "choice": "Year-to-date amount",
+        "insurable_earnings": "0.00",
+        "premiums": "0.00"
+      },
+      "employer_ei_rate": "1.4 (no reduced rate)"
+    }
+  },
+  "input": {
+    "pay_date": "2026-05-15",
+    "province": "SK",
+    "quebec": false,
+    "periods": 26,
+    "flags": {
+      "run_type": "regular",
+      "off_cycle": false,
+      "bonus_method": false
+    },
+    "gross": {
+      "taxable_federal": "2650.00",
+      "taxable_provincial": "2650.00",
+      "pensionable": "2650.00",
+      "insurable": "2650.00",
+      "qpip_insurable": "0.00",
+      "gross_cash": "2650.00",
+      "taxable_benefits": "0.00",
+      "bonus": "0.00"
+    },
+    "deductions": {
+      "rpp_rrsp": "0.00",
+      "rpp_rrsp_provincial": "0.00",
+      "union_dues": "0.00",
+      "union_dues_provincial": "0.00",
+      "alimony": "0.00",
+      "prescribed_zone": "0.00"
+    },
+    "td1": {
+      "federal": {
+        "jurisdiction": "FED",
+        "code": "1"
+      },
+      "provincial": {
+        "jurisdiction": "SK",
+        "code": "1"
+      },
+      "additional_tax": "0.00",
+      "prescribed_zone": false
+    },
+    "ytd": {
+      "tax_year": 2026
+    }
+  },
+  "expected": {},
+  "expected_lines": [
+    "cpp",
+    "cpp2",
+    "ei",
+    "federal_tax",
+    "provincial_tax",
+    "cpp_employer",
+    "cpp2_employer",
+    "ei_employer"
+  ],
+  "expected_sources": {},
+  "capture": {
+    "captured_by": "",
+    "captured_on": "",
+    "pdoc_version": "",
+    "tools": [
+      "CRA Payroll Deductions Online Calculator (PDOC)"
+    ],
+    "screenshots": [
+      "screenshots/pdoc_2026_26_sk_biweekly_mid_employee.png",
+      "screenshots/pdoc_2026_26_sk_biweekly_mid_employer.png"
+    ]
+  }
+}

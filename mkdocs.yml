@@ -207,6 +207,7 @@ nav:
       - "Vacation and statutory holiday pay rules": payroll/stat-holiday-and-vacation-rules.md
       - "CPA 005 EFT file layout": payments/cpa005.md
       - "Record of Employment (ROE) data": payroll/roe.md
+      - "PDOC capture (payroll fixtures)": payroll/pdoc-capture.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
       - "KPI glossary (H-13)": analytics/kpis.md
