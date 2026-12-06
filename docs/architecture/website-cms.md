@@ -153,3 +153,18 @@ The Django admin (`/admin/website_cms/`) is the editor:
 Admin screens: *History and earlier versions* (from the editor) lists the versions with "on the
 site" / "latest" markers, *Compare with previous* and *Restore version n* (POST only); the
 comparison screen shows the summary and the coloured line diff.
+
+## Scheduled publishing (Q-03-T06)
+
+Celery beat runs `numo9.website_cms.publish_scheduled` (platform job, queue `default`) **every
+minute**; the A-08 locked scheduler starts each tick once (`start_job(key="beat:<name>:<tick>")`).
+`scheduler.publish_due(now)` claims due rows with `SELECT … FOR UPDATE SKIP LOCKED` and publishes:
+
+- page languages `scheduled` with `publish_at <= now` — their **latest** revision at that moment
+  (an edit saved after scheduling goes live too), event `scheduled_published` for the revalidation
+  webhook;
+- blog posts `scheduled` with `publish_at <= now` — status `published`, `published_at` = the
+  scheduled time.
+
+`services.schedule` keeps times to the minute (seconds dropped), so a page scheduled for 10:05
+(Toronto) goes live with the 10:05 tick and never before; a second tick finds nothing to publish.

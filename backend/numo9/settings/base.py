@@ -848,6 +848,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.yearend.daily",
         "schedule": crontab(minute=17),
     },
+    # Website CMS (Q-03-T06): scheduled pages and blog posts go live at their minute.
+    "numo9.website_cms.publish_scheduled": {
+        "task": "numo9.website_cms.publish_scheduled",
+        "schedule": crontab(minute="*"),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------

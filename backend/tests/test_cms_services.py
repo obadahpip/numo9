@@ -102,7 +102,7 @@ def test_schedule_and_unschedule() -> None:
     with pytest.raises(CmsError) as refused:
         services.schedule(loc, timezone.now() - dt.timedelta(minutes=1))
     assert refused.value.code == "cms.page.schedule_in_past"
-    at = timezone.now() + dt.timedelta(days=1)
+    at = (timezone.now() + dt.timedelta(days=1)).replace(second=0, microsecond=0)
     loc = services.schedule(loc, at)
     assert (loc.status, loc.publish_at) == (ContentStatus.SCHEDULED, at)
     loc = services.unschedule(loc)

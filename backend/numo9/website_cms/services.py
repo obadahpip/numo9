@@ -28,18 +28,30 @@ from django.utils import timezone
 
 from . import errors
 from .errors import CmsError
-from .models import ContentStatus, Page, PageKind, PageLocale, PageRevision
+from .models import BlogPost, ContentStatus, Page, PageKind, PageLocale, PageRevision
 from .validation import clean_blocks
 
 #: Called after commit with (page_locale, event) when what the public sees may have changed —
 #: event is "published", "unpublished" or "scheduled_published" (Q-03-T09 revalidation).
 ON_PUBLISH: list[Callable[[PageLocale, str], None]] = []
+#: Called after commit with (blog_post, event) when a post goes on or off the site.
+ON_BLOG_CHANGE: list[Callable[[BlogPost, str], None]] = []
 
 
 def _after_commit(page_locale: PageLocale, event: str) -> None:
     def run() -> None:
         for hook in ON_PUBLISH:
             hook(page_locale, event)
+
+    transaction.on_commit(run)
+
+
+def notify_blog(post: BlogPost, event: str) -> None:
+    """Run the ``ON_BLOG_CHANGE`` hooks after commit (post published, changed or withdrawn)."""
+
+    def run() -> None:
+        for hook in ON_BLOG_CHANGE:
+            hook(post, event)
 
     transaction.on_commit(run)
 
@@ -136,6 +148,7 @@ def schedule(page_locale: PageLocale, at: dt.datetime, *, user: Any = None) -> P
     locked = _locked(page_locale)
     if locked.latest_revision_id is None:
         raise CmsError(errors.NOTHING_TO_PUBLISH)
+    at = at.replace(second=0, microsecond=0)  # the scheduler ticks every minute
     if at <= timezone.now():
         raise CmsError(errors.SCHEDULE_IN_PAST)
     locked.status = ContentStatus.SCHEDULED
