@@ -8088,7 +8088,8 @@
     "t5Worksheet": "T5 worksheet",
     "payrollRemittances": "Remittances",
     "payrollRoe": "Records of Employment",
-    "yearEnd": "Year-end slips"
+    "yearEnd": "Year-end slips",
+    "selfService": "My self-service"
   },
   "sales": {
     "credit": {
@@ -12234,6 +12235,46 @@
       "rl1": "RL-1 data for Revenu Québec (CSV)",
       "downloads": "Downloads",
       "efile": "More than 5 {types} slips: the CRA requires you to file them over the Internet. Numo9 prepares and validates the XML; you upload it with Internet File Transfer — Numo9 never files."
+    }
+  },
+  "selfService": {
+    "home": {
+      "claim": "Submit claim",
+      "claimCounts": "{submitted} submitted · {draft} draft",
+      "documents": "Documents",
+      "intro": "Your pay, time off and documents in one place.",
+      "latestPay": "Latest pay · Take-home pay",
+      "latestPayDetail": "Paid {date} · net pay · gross {gross}",
+      "latestSlips": "Latest: {year}",
+      "noPay": "Your first pay stub appears here after your first payday.",
+      "noVacation": "No vacation policy applies to you yet.",
+      "slips": "{count, plural, =0 {No tax slips yet} one {# tax slip} other {# tax slips}}",
+      "snapReceipt": "Snap a receipt",
+      "timesheet": "Timesheet",
+      "title": "Hi {name}",
+      "toAcknowledge": "{count, plural, one {# policy to read and acknowledge} other {# policies to read and acknowledge}}",
+      "vacation": "Vacation balance",
+      "vacationDays": "{days, plural, one {# day} other {# days}}",
+      "vacationPending": "{days, plural, one {# day pending approval} other {# days pending approval}}",
+      "weekDrafts": "{count, plural, =0 {Nothing to submit} one {# entry to submit} other {# entries to submit}}",
+      "weekHours": "{hours} this week"
+    },
+    "nav": {
+      "claims": "Claims",
+      "home": "Home",
+      "label": "Self-service",
+      "leave": "Time off",
+      "profile": "Profile",
+      "timesheets": "Time"
+    },
+    "state": {
+      "ended": "Your employment ended on {lastDay}. Your pay stubs and tax slips stay available until {until}.",
+      "errorBody": "Make sure you’re online, then try again.",
+      "errorTitle": "Your self-service page couldn't be loaded",
+      "loading": "Loading your details…",
+      "notLinkedBody": "Your sign-in isn't linked to an employee record in this organisation. Ask HR to invite you to self-service from your employee record.",
+      "notLinkedTitle": "Self-service isn't set up for you here yet",
+      "retry": "Try again"
     }
   }
 }

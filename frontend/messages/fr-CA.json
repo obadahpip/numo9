@@ -8088,7 +8088,8 @@
     "t5Worksheet": "Feuille de travail T5",
     "payrollRemittances": "Versements",
     "payrollRoe": "Relevés d’emploi",
-    "yearEnd": "Feuillets de fin d’année"
+    "yearEnd": "Feuillets de fin d’année",
+    "selfService": "Mon libre-service"
   },
   "sales": {
     "credit": {
@@ -12234,6 +12235,46 @@
       "rl1": "Données du RL-1 pour Revenu Québec (CSV)",
       "downloads": "Téléchargements",
       "efile": "Plus de 5 feuillets {types} : l’ARC exige que vous les produisiez par Internet. Numo9 prépare et valide le XML; vous le téléversez avec le Transfert de fichiers par Internet — Numo9 ne produit jamais la déclaration à votre place."
+    }
+  },
+  "selfService": {
+    "home": {
+      "claim": "Soumettre une demande",
+      "claimCounts": "{submitted} soumise(s) · {draft} brouillon(s)",
+      "documents": "Documents",
+      "intro": "Votre paie, vos congés et vos documents au même endroit.",
+      "latestPay": "Dernière paie · Paie nette reçue",
+      "latestPayDetail": "Payée le {date} · salaire net · brut {gross}",
+      "latestSlips": "Dernier : {year}",
+      "noPay": "Votre premier talon de paie apparaîtra ici après votre première paie.",
+      "noVacation": "Aucune politique de vacances ne s’applique encore à vous.",
+      "slips": "{count, plural, =0 {Aucun feuillet fiscal pour l’instant} one {# feuillet fiscal} other {# feuillets fiscaux}}",
+      "snapReceipt": "Photographier un reçu",
+      "timesheet": "Feuille de temps",
+      "title": "Bonjour {name}",
+      "toAcknowledge": "{count, plural, one {# politique à lire et à confirmer} other {# politiques à lire et à confirmer}}",
+      "vacation": "Solde de vacances",
+      "vacationDays": "{days, plural, one {# jour} other {# jours}}",
+      "vacationPending": "{days, plural, one {# jour en attente d’approbation} other {# jours en attente d’approbation}}",
+      "weekDrafts": "{count, plural, =0 {Rien à soumettre} one {# entrée à soumettre} other {# entrées à soumettre}}",
+      "weekHours": "{hours} cette semaine"
+    },
+    "nav": {
+      "claims": "Demandes",
+      "home": "Accueil",
+      "label": "Libre-service",
+      "leave": "Congés",
+      "profile": "Profil",
+      "timesheets": "Temps"
+    },
+    "state": {
+      "ended": "Votre emploi a pris fin le {lastDay}. Vos talons de paie et vos feuillets fiscaux restent accessibles jusqu’au {until}.",
+      "errorBody": "Vérifiez votre connexion et réessayez.",
+      "errorTitle": "Votre page de libre-service n’a pas pu être chargée",
+      "loading": "Chargement de vos renseignements…",
+      "notLinkedBody": "Votre compte n’est lié à aucun dossier d’employé dans cette organisation. Demandez aux RH de vous inviter au libre-service à partir de votre dossier d’employé.",
+      "notLinkedTitle": "Le libre-service n’est pas encore configuré pour vous ici",
+      "retry": "Réessayer"
     }
   }
 }
