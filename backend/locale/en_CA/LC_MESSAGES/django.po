@@ -30320,3 +30320,16 @@ msgstr ""
 
 msgid "There's no letter waiting for a signature."
 msgstr ""
+
+msgid "The billing organisation has no revenue account: set up its chart of accounts."
+msgstr ""
+
+#, python-format
+msgid "%(number)s was already billed on invoice %(invoice)s."
+msgstr ""
+
+msgid "Choose the practice's billing organisation before billing engagements."
+msgstr ""
+
+msgid "billed at"
+msgstr ""

@@ -368,6 +368,12 @@ class Engagement(AuditedModel, PracticeOwnedModel):
     recurrence_key = models.CharField(
         _("recurrence key"), max_length=120, blank=True, editable=False
     )
+    # Billing (O-02-T10): the invoice made in the practice's billing organisation — once.
+    invoice_id = models.UUIDField(_("invoice"), null=True, blank=True, editable=False)
+    invoice_number = models.CharField(
+        _("invoice number"), max_length=40, blank=True, default="", db_default=""
+    )
+    billed_at = models.DateTimeField(_("billed at"), null=True, blank=True)
 
     class Meta:
         ordering = ("-engagement_date", "-number")
