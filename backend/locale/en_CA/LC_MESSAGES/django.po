@@ -24890,3 +24890,242 @@ msgstr ""
 #, python-format
 msgid "(holiday pay %(amount)s on the substitute day)"
 msgstr ""
+
+msgid "This TD1 was removed: attach the form to the current one."
+msgstr ""
+
+msgid "Federal and provincial TD1 on file."
+msgstr ""
+
+msgid "applies from"
+msgstr ""
+
+msgid "First pay date the form applies to."
+msgstr ""
+
+msgid "total claim amount"
+msgstr ""
+
+msgid "form lines"
+msgstr ""
+
+msgid "claim code worked out with"
+msgstr ""
+
+msgid "additional tax per pay"
+msgstr ""
+
+msgid "more than one employer or payer"
+msgstr ""
+
+msgid "Already claimed with another employer or payer: the claim here is 0."
+msgstr ""
+
+msgid "non-resident of Canada"
+msgstr ""
+
+msgid "Less than 90 per cent of world income in Canada: the claim is 0."
+msgstr ""
+
+msgid "income below the total claim"
+msgstr ""
+
+msgid "Total income for the year will be less than the total claim: no income tax."
+msgstr ""
+
+msgid "lives in a prescribed zone"
+msgstr ""
+
+msgid "Northern residents deduction (Form TD1-IN)."
+msgstr ""
+
+msgid "signed on"
+msgstr ""
+
+msgid "TD1 claim"
+msgstr ""
+
+msgid "TD1 claims"
+msgstr ""
+
+msgid "Choose the federal TD1 or a province or territory."
+msgstr ""
+
+msgid "Enter the tax year of the form."
+msgstr ""
+
+#, python-format
+msgid "The form applies from a day in %(year)s."
+msgstr ""
+
+msgid "Enter the total claim amount (0 or more)."
+msgstr ""
+
+msgid "Use dollars and cents."
+msgstr ""
+
+msgid "Enter the additional tax per pay (0 or more)."
+msgstr ""
+
+msgid "With more than one employer or payer, or as a non-resident, the claim on this form is 0."
+msgstr ""
+
+msgid "List the form's lines with their amounts."
+msgstr ""
+
+#, python-format
+msgid "Line %(line)s needs an amount of 0 or more."
+msgstr ""
+
+#, python-format
+msgid "The lines add up to %(sum)s, not %(total)s."
+msgstr ""
+
+#, python-format
+msgid "%(form)s is for %(province)s, where the worker isn't employed in %(year)s."
+msgstr ""
+
+#, python-format
+msgid "No %(year)s payroll tables are in force: the claim code can't be worked out yet."
+msgstr ""
+
+#, python-format
+msgid "%(first)s or %(second)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one is entered."
+msgstr ""
+
+msgid "Sign in to acknowledge."
+msgstr ""
+
+msgid "Choose how it was acknowledged."
+msgstr ""
+
+#, python-format
+msgid "Only %(name)s can acknowledge this in self-service."
+msgstr ""
+
+msgid "A newer version replaced this one: acknowledge the current version."
+msgstr ""
+
+msgid "Waiting for acknowledgement"
+msgstr ""
+
+msgid "Replaced by a newer version"
+msgstr ""
+
+msgid "In self-service"
+msgstr ""
+
+msgid "Recorded by HR (signed on paper)"
+msgstr ""
+
+msgid "document version ID"
+msgstr ""
+
+msgid "document version"
+msgstr ""
+
+msgid "document title"
+msgstr ""
+
+msgid "requested at"
+msgstr ""
+
+msgid "how"
+msgstr ""
+
+msgid "reminders sent"
+msgstr ""
+
+msgid "last reminded at"
+msgstr ""
+
+msgid "acknowledgement"
+msgstr ""
+
+msgid "acknowledgements"
+msgstr ""
+
+msgid "An acknowledgement can't be changed once given."
+msgstr ""
+
+msgid "All employees"
+msgstr ""
+
+msgid "Employees of some departments"
+msgstr ""
+
+msgid "applies to"
+msgstr ""
+
+msgid "policy"
+msgstr ""
+
+msgid "policies"
+msgstr ""
+
+msgid "Give the policy a title."
+msgstr ""
+
+msgid "Choose who the policy applies to."
+msgstr ""
+
+#, python-format
+msgid "There is already a policy called %(title)s."
+msgstr ""
+
+msgid "policy document"
+msgstr ""
+
+msgid "what changed"
+msgstr ""
+
+msgid "policy version"
+msgstr ""
+
+msgid "policy versions"
+msgstr ""
+
+msgid "A published version can't be changed: start a new version."
+msgstr ""
+
+#, python-format
+msgid "The policy text is too long (at most %(max)s characters)."
+msgstr ""
+
+#, python-format
+msgid "Please read and acknowledge: %(policy)s"
+msgstr ""
+
+#, python-format
+msgid "%(organisation)s published version %(version)s of %(policy)s. Read it and acknowledge it."
+msgstr ""
+
+msgid "Choose at least one department, or apply the policy to all employees."
+msgstr ""
+
+msgid "Only a draft version can be published."
+msgstr ""
+
+msgid "Add the policy text or attach its document before publishing."
+msgstr ""
+
+msgid "Sign in to publish."
+msgstr ""
+
+#, python-format
+msgid "Reminder: please acknowledge %(policy)s"
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s of %(policy)s is waiting for your acknowledgement."
+msgstr ""
+
+msgid "Publish the policy before sending reminders."
+msgstr ""
+
+msgid "Sign in to send reminders."
+msgstr ""

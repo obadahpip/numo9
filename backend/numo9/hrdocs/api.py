@@ -16,7 +16,15 @@
 - ``templates/<id>`` — ``GET``, ``PATCH``, ``DELETE`` (archive); ``templates/<id>/restore`` —
   ``POST`` un-archives, or gives a built-in its original text back (a new version);
 - ``templates/preview`` — ``POST`` the live preview of a draft (M-05-T08);
-- ``fields`` — ``GET`` the merge-field registry by group (the editor's picker).
+- ``fields`` — ``GET`` the merge-field registry by group (the editor's picker);
+- ``policies`` — ``GET`` the policy library (current version, draft, acknowledged / employees it
+  applies to and the percent), ``POST`` a policy with its draft v1 (M-05-T09);
+- ``policies/<id>`` — ``GET`` with the versions (acknowledgements each) and who hasn't
+  acknowledged the current version, ``PATCH`` title / description / audience / departments;
+- ``policies/<id>/versions`` — ``POST`` the draft (existing or next); ``policies/<id>/remind`` —
+  ``POST`` reminds who hasn't acknowledged (``{reminded}``);
+- ``policy-versions/<id>`` — ``PATCH`` a draft's text, document, what changed;
+  ``policy-versions/<id>/publish`` — ``POST`` publishes it (everyone asked again).
 
 Feature keys ``payroll.hr_documents.read`` / ``.write`` (402 naming Payroll without it);
 permissions ``hr.documents.view`` / ``.edit`` (templates) / ``.generate`` (check, generate);
@@ -44,9 +52,18 @@ from numo9.people.models import Worker
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
+from . import policies
 from .generate import LetterMissingFields, check_letter, generate_letter
 from .merge import FIELDS, GROUP_LABELS, GROUPS, MergeContext, missing_fields, validate
-from .models import GeneratedLetter, LetterTemplate, LetterType
+from .models import (
+    Acknowledgement,
+    GeneratedLetter,
+    LetterTemplate,
+    LetterType,
+    Policy,
+    PolicyAudience,
+    PolicyVersion,
+)
 from .pdf import letter_html, sample_context
 from .permissions import DOCUMENTS_EDIT, DOCUMENTS_GENERATE, DOCUMENTS_VIEW
 from .seed import ensure_builtin_templates, is_slot, restore_builtin
@@ -501,3 +518,254 @@ class PreviewView(APIView):
         return Response(
             {"html": letter_html(draft, context), "problems": problems, "missing": missing}
         )
+
+
+# ---- policy library (M-05-T09) ------------------------------------------------------------------
+
+
+def _who(user: Any) -> str:
+    return str(getattr(user, "name", "") or getattr(user, "email", "") or "") if user else ""
+
+
+def version_brief(row: PolicyVersion | None) -> dict[str, Any] | None:
+    if row is None:
+        return None
+    document = row.document
+    return {
+        "id": str(row.public_id),
+        "version": row.version,
+        "status": row.status,
+        "body": row.body,
+        "change_note": row.change_note,
+        "document": (
+            {"id": str(document.public_id), "name": document.name, "status": document.status}
+            if document is not None
+            else None
+        ),
+        "published_at": row.published_at,
+        "published_by": _who(row.published_by) if row.published_by_id else "",
+    }
+
+
+def policy_body(policy: Policy) -> dict[str, Any]:
+    tally = policies.summary(policy)
+    return {
+        "id": str(policy.public_id),
+        "title": policy.title,
+        "description": policy.description,
+        "audience": policy.audience,
+        "departments": [
+            {"id": str(d.public_id), "name": d.name} for d in policy.departments.order_by("name")
+        ],
+        "active": policy.active,
+        "current": version_brief(policy.current_version),
+        "draft": version_brief(policy.draft),
+        "acknowledged": tally.acknowledged,
+        "audience_size": tally.audience,
+        "percent": tally.percent,
+        "outstanding": tally.outstanding,
+    }
+
+
+def policy_detail(policy: Policy) -> dict[str, Any]:
+    body = policy_body(policy)
+    counts: dict[str, int] = {}
+    for row in Acknowledgement.objects.filter(
+        document_type=policies.DOCUMENT_TYPE,
+        status="acknowledged",
+        deleted_at__isnull=True,
+        document_id__in=[v.public_id for v in policy.versions.all()],
+    ).values_list("document_id", flat=True):
+        counts[str(row)] = counts.get(str(row), 0) + 1
+    body["versions"] = [
+        {**(version_brief(v) or {}), "acknowledged": counts.get(str(v.public_id), 0)}
+        for v in policy.versions.filter(deleted_at__isnull=True).order_by("-version")
+    ]
+    body["not_acknowledged"] = [
+        {
+            "worker": {"id": str(worker.public_id), "name": worker.display_name},
+            "worker_status": worker.status,
+            "hire_date": worker.hire_date,
+            "requested_at": row.requested_at if row is not None else None,
+            "last_reminded_at": row.last_reminded_at if row is not None else None,
+            "reminder_count": row.reminder_count if row is not None else 0,
+        }
+        for worker, row in policies.outstanding(policy)
+    ]
+    return body
+
+
+class PolicyInput(serializers.Serializer[Any]):
+    title = serializers.CharField(max_length=200, required=False)
+    description = serializers.CharField(max_length=500, allow_blank=True, required=False)
+    audience = serializers.ChoiceField(PolicyAudience.choices, required=False)
+    departments = serializers.ListField(child=serializers.UUIDField(), required=False)
+    body = serializers.CharField(max_length=100_000, allow_blank=True, required=False)
+    active = serializers.BooleanField(required=False)
+
+
+def _departments(ids: list[Any]) -> list[Any]:
+    from numo9.people.models import Department
+
+    return [one(Department, value, "departments") for value in ids]
+
+
+def _saving(action: Any) -> Any:
+    try:
+        with transaction.atomic():
+            return action()
+    except DjangoValidationError as error:
+        raise drf_errors(error) from error
+
+
+class PolicyListView(APIView):
+    queryset = Policy._base_manager.none()
+
+    @requires_permission(DOCUMENTS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="hrdocs_policies_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        rows = Policy.objects.filter(deleted_at__isnull=True).prefetch_related("departments")
+        return Response({"results": [policy_body(p) for p in rows]})
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="hrdocs_policies_create",
+        request=PolicyInput,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        data = PolicyInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        departments = _departments(values.get("departments") or [])
+        made = _saving(
+            lambda: policies.create_policy(
+                current_org(),
+                values.get("title", ""),
+                request.user,
+                description=values.get("description", ""),
+                audience=values.get("audience", PolicyAudience.ALL_EMPLOYEES),
+                departments=departments,
+                body=values.get("body", ""),
+            )
+        )
+        return Response(policy_detail(made), status=status.HTTP_201_CREATED)
+
+
+class PolicyDetailView(APIView):
+    queryset = Policy._base_manager.none()
+
+    @requires_permission(DOCUMENTS_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="hrdocs_policy_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        return Response(policy_detail(one(Policy, public_id)))
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="hrdocs_policy_update",
+        request=PolicyInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any, public_id: Any) -> Response:
+        policy: Policy = one(Policy, public_id)
+        data = PolicyInput(data=request.data, partial=True)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        departments = _departments(values["departments"]) if "departments" in values else None
+
+        def change() -> Policy:
+            for name in ("title", "description", "audience", "active"):
+                if name in values:
+                    setattr(policy, name, values[name])
+            policy.save()
+            if departments is not None:
+                policy.departments.set(departments)
+            policies.check_audience(policy)
+            return policy
+
+        return Response(policy_detail(_saving(change)))
+
+
+class PolicyVersionsView(APIView):
+    """``POST``: the policy's draft version — the existing one, or the next number starting from
+    the current text."""
+
+    queryset = Policy._base_manager.none()
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(operation_id="hrdocs_policy_draft", responses={201: OpenApiTypes.OBJECT})
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        policy = one(Policy, public_id)
+        draft = _saving(lambda: policies.draft_version(policy, request.user))
+        return Response(version_brief(draft), status=status.HTTP_201_CREATED)
+
+
+class PolicyRemindView(APIView):
+    """``POST``: remind everyone who hasn't acknowledged the current version →
+    ``{reminded, policy}``."""
+
+    queryset = Policy._base_manager.none()
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(operation_id="hrdocs_policy_remind", responses={200: OpenApiTypes.OBJECT})
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        policy = one(Policy, public_id)
+        count = _saving(lambda: policies.remind(policy, request.user))
+        return Response({"reminded": count, "policy": policy_detail(policy)})
+
+
+class PolicyVersionInput(serializers.Serializer[Any]):
+    body = serializers.CharField(max_length=100_000, allow_blank=True, required=False)
+    change_note = serializers.CharField(max_length=500, allow_blank=True, required=False)
+    document = serializers.UUIDField(required=False, allow_null=True)
+
+
+class PolicyVersionDetailView(APIView):
+    """``PATCH`` a draft version's text, document or change note (published ones are frozen)."""
+
+    queryset = PolicyVersion._base_manager.none()
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="hrdocs_policy_version_update",
+        request=PolicyVersionInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.files.models import Document
+
+        row = one(PolicyVersion, public_id)
+        data = PolicyVersionInput(data=request.data, partial=True)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        if "document" in values:
+            row.document = (
+                one(Document, values["document"], "document") if values["document"] else None
+            )
+        for name in ("body", "change_note"):
+            if name in values:
+                setattr(row, name, values[name])
+        _saving(row.save)
+        return Response(version_brief(row))
+
+
+class PolicyPublishView(APIView):
+    """``POST``: publish the draft — everyone the policy applies to is asked again (the
+    percentage starts over; earlier acknowledgements stay in the history)."""
+
+    queryset = PolicyVersion._base_manager.none()
+
+    @requires_permission(DOCUMENTS_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(operation_id="hrdocs_policy_publish", responses={200: OpenApiTypes.OBJECT})
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        row = one(PolicyVersion, public_id)
+        published = _saving(lambda: policies.publish(row, request.user))
+        return Response(policy_detail(published.policy))

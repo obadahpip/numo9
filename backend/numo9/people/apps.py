@@ -9,6 +9,7 @@ PEOPLE_AUDIT_TYPES = (
     "people.Department",
     "people.Position",
     "people.WorkerAssignment",
+    "people.TD1Claim",
 )
 
 

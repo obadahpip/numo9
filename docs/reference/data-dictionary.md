@@ -926,6 +926,25 @@ scrubbed of SIN / bank shapes; bank numbers recorded as `{"masked": true}`).
 The void cheque or bank letter is an A-06 attachment (`files_attachment`) with record type
 `people.DirectDepositSubmission`.
 
+#### `people_td1claim` — TD1 claim {#people-td1claim}
+
+One TD1 form of a worker for one jurisdiction and tax year (M-04-T04): the federal TD1, or the
+provincial / territorial one (TD1ON …, TP-1015.3 in Quebec).
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `jurisdiction` | varchar(3) | no | `FED` or a province / territory (`people_td1_jurisdiction_valid`); a provincial form only for a province of employment that year |
+| `tax_year`, `effective_from` | smallint, date | no | 2000–2100 (`people_td1_tax_year_range`); first pay date it applies to, in the tax year (default 1 January). One live form per worker, jurisdiction, year and start date (`people_td1_unique`) |
+| `total_claim_amount` | numeric(12,2) | no | ≥ 0 (`people_td1_total_positive`); 0 with more than one employer or as a non-resident |
+| `lines` | jsonb | no | The form's lines `{code: amount}`; when given they add up to the total |
+| `claim_code`, `claim_code_edition_id` | varchar(2), bigint → `payroll_payrolledition` | no, yes | `0` … `10`, `E` (exempt), `X` (the amount itself) or blank — worked out from the edition's claim-code table for `effective_from` (`people_td1_claim_code_valid`) |
+| `additional_tax` | numeric(12,2) | no | Extra tax per pay, ≥ 0 |
+| `multiple_employers`, `non_resident`, `exempt`, `prescribed_zone` | boolean | no | TD1 flags (claim 0; income below the total claim; TD1-IN) |
+| `source`, `signed_on` | varchar(14), date | no, yes | `self_service`, `hr` |
+
+The signed form is an A-06 attachment with record type `people.TD1Claim`.
+
 ### Worker classification (N-11) {#people-classification}
 
 User guide: [Worker classification](../user-guide/worker-classification.md). The factor-set tables
@@ -2694,3 +2713,43 @@ row-level security.
 | `inputs` | jsonb | no | Values typed in (registry input keys only) |
 | `emailed_to`, `email_message` | varchar, uuid | no / yes | Address and `notifications_emailmessage.public_id` when emailed |
 | `created_by_id`, `created_at`, `updated_at`, `deleted_at` | | | `OrgOwnedModel` |
+
+### `hrdocs_acknowledgement` — Acknowledgement {#hrdocs-acknowledgement}
+
+A worker's acknowledgement of one version of a document — a policy version (M-04-T08, M-05-T07).
+Business record: `OrgOwnedModel` + `AuditedModel`, row-level security. An acknowledged row never
+changes (`hrdocs.ack.locked`); a new version asks again with a new row.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint | no | → `people_worker` (protected) |
+| `document_type`, `document_id` | varchar(100), uuid | no | The version's model label (`hrdocs.PolicyVersion`) and public id; one live row per worker and version (`hrdocs_ack_once_per_version`) |
+| `document_version`, `document_title` | integer, varchar(200) | no | Version number (≥ 1) and title as acknowledged |
+| `status` | varchar(12) | no | `pending`, `acknowledged` (needs `acknowledged_at` and `method` — `hrdocs_ack_acknowledged_complete`), `superseded` |
+| `requested_at` | timestamptz | yes | When the worker was asked (publication) |
+| `acknowledged_at`, `acknowledged_by_id` | timestamptz, bigint → user | yes | When and by whom |
+| `method` | varchar(12) | no | `self_service`, `recorded` (HR, signed paper copy) |
+| `ip_address`, `user_agent` | inet, varchar(300) | yes, no | From the request (audit context) |
+| `reminder_count`, `last_reminded_at` | smallint, timestamptz | no, yes | Reminders sent (M-05-T09) |
+
+### `hrdocs_policy` — Policy {#hrdocs-policy}
+
+An HR policy employees acknowledge (M-05-T07). `OrgOwnedModel` + `AuditedModel`, row-level
+security.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `title` | varchar(200) | no | Unique per organisation among live policies, case ignored (`hrdocs_policy_title_unique`) |
+| `description` | varchar(500) | no | |
+| `audience` | varchar(16) | no | `all_employees`, `departments` (`hrdocs_policy_audience_valid`); departments in `hrdocs_policy_departments` (→ `people_department`) |
+| `active` | boolean | no | |
+
+### `hrdocs_policyversion` — Policy version {#hrdocs-policyversion}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `policy_id`, `version` | bigint, integer | no | → `hrdocs_policy` (protected); unique per policy (`hrdocs_policy_version_unique`), ≥ 1 |
+| `status` | varchar(10) | no | `draft`, `published`, `retired`; one draft and one published per policy (`hrdocs_policy_one_draft`, `hrdocs_policy_one_published`) |
+| `body`, `document_id` | text, bigint → `files_document` | no, yes | The text (≤ 100,000 characters) and/or the policy file; frozen once published |
+| `change_note` | varchar(500) | no | What changed |
+| `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Required once published (`hrdocs_policy_version_published_at`) |

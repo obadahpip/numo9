@@ -26628,6 +26628,245 @@ msgstr "+ indemnité de jour férié %(amount)s"
 msgid "(holiday pay %(amount)s on the substitute day)"
 msgstr "(indemnité de jour férié de %(amount)s le jour de remplacement)"
 
+msgid "This TD1 was removed: attach the form to the current one."
+msgstr "Ce TD1 a été retiré : joignez le formulaire au TD1 en vigueur."
+
+msgid "Federal and provincial TD1 on file."
+msgstr "TD1 fédéral et provincial au dossier."
+
+msgid "applies from"
+msgstr "s’applique à partir du"
+
+msgid "First pay date the form applies to."
+msgstr "Première date de paie à laquelle le formulaire s’applique."
+
+msgid "total claim amount"
+msgstr "montant total de la demande"
+
+msgid "form lines"
+msgstr "lignes du formulaire"
+
+msgid "claim code worked out with"
+msgstr "code de demande établi avec"
+
+msgid "additional tax per pay"
+msgstr "impôt supplémentaire par paie"
+
+msgid "more than one employer or payer"
+msgstr "plus d’un employeur ou payeur"
+
+msgid "Already claimed with another employer or payer: the claim here is 0."
+msgstr "Déjà demandé auprès d’un autre employeur ou payeur : la demande ici est de 0."
+
+msgid "non-resident of Canada"
+msgstr "non-résident du Canada"
+
+msgid "Less than 90 per cent of world income in Canada: the claim is 0."
+msgstr "Moins de 90 pour cent du revenu mondial au Canada : la demande est de 0."
+
+msgid "income below the total claim"
+msgstr "revenu inférieur au total de la demande"
+
+msgid "Total income for the year will be less than the total claim: no income tax."
+msgstr "Le revenu total de l’année sera inférieur au total de la demande : aucun impôt sur le revenu."
+
+msgid "lives in a prescribed zone"
+msgstr "réside dans une zone visée par règlement"
+
+msgid "Northern residents deduction (Form TD1-IN)."
+msgstr "Déduction pour les habitants de régions éloignées (formulaire TD1-IN)."
+
+msgid "signed on"
+msgstr "signé le"
+
+msgid "TD1 claim"
+msgstr "formulaire TD1"
+
+msgid "TD1 claims"
+msgstr "formulaires TD1"
+
+msgid "Choose the federal TD1 or a province or territory."
+msgstr "Choisissez le TD1 fédéral ou une province ou un territoire."
+
+msgid "Enter the tax year of the form."
+msgstr "Saisissez l’année d’imposition du formulaire."
+
+#, python-format
+msgid "The form applies from a day in %(year)s."
+msgstr "Le formulaire s’applique à partir d’un jour de %(year)s."
+
+msgid "Enter the total claim amount (0 or more)."
+msgstr "Saisissez le montant total de la demande (0 ou plus)."
+
+msgid "Use dollars and cents."
+msgstr "Utilisez des dollars et des cents."
+
+msgid "Enter the additional tax per pay (0 or more)."
+msgstr "Saisissez l’impôt supplémentaire par paie (0 ou plus)."
+
+msgid "With more than one employer or payer, or as a non-resident, the claim on this form is 0."
+msgstr "Avec plus d’un employeur ou payeur, ou pour un non-résident, la demande sur ce formulaire est de 0."
+
+msgid "List the form's lines with their amounts."
+msgstr "Indiquez les lignes du formulaire avec leurs montants."
+
+#, python-format
+msgid "Line %(line)s needs an amount of 0 or more."
+msgstr "La ligne %(line)s doit avoir un montant de 0 ou plus."
+
+#, python-format
+msgid "The lines add up to %(sum)s, not %(total)s."
+msgstr "Les lignes totalisent %(sum)s, et non %(total)s."
+
+#, python-format
+msgid "%(form)s is for %(province)s, where the worker isn't employed in %(year)s."
+msgstr "Le %(form)s vise %(province)s, où la personne ne travaille pas en %(year)s."
+
+#, python-format
+msgid "No %(year)s payroll tables are in force: the claim code can't be worked out yet."
+msgstr "Aucune table de paie de %(year)s n’est en vigueur : le code de demande ne peut pas encore être établi."
+
+#, python-format
+msgid "%(first)s or %(second)s"
+msgstr "%(first)s ou %(second)s"
+
+#, python-format
+msgid "%(name)s has no %(year)s %(forms)s. The basic personal amount is used until one is entered."
+msgstr "%(name)s n’a pas de %(forms)s pour %(year)s. Le montant personnel de base s’applique jusqu’à ce qu’un formulaire soit saisi."
+
+msgid "Sign in to acknowledge."
+msgstr "Connectez-vous pour confirmer la prise de connaissance."
+
+msgid "Choose how it was acknowledged."
+msgstr "Choisissez comment la prise de connaissance a été faite."
+
+#, python-format
+msgid "Only %(name)s can acknowledge this in self-service."
+msgstr "Seule la personne concernée (%(name)s) peut confirmer la prise de connaissance en libre-service."
+
+msgid "A newer version replaced this one: acknowledge the current version."
+msgstr "Une version plus récente a remplacé celle-ci : confirmez la prise de connaissance de la version en vigueur."
+
+msgid "Waiting for acknowledgement"
+msgstr "En attente de confirmation"
+
+msgid "Replaced by a newer version"
+msgstr "Remplacée par une version plus récente"
+
+msgid "In self-service"
+msgstr "En libre-service"
+
+msgid "Recorded by HR (signed on paper)"
+msgstr "Consignée par les RH (signée sur papier)"
+
+msgid "document version ID"
+msgstr "identifiant de la version du document"
+
+msgid "document version"
+msgstr "version du document"
+
+msgid "document title"
+msgstr "titre du document"
+
+msgid "requested at"
+msgstr "demandée le"
+
+msgid "how"
+msgstr "mode"
+
+msgid "reminders sent"
+msgstr "rappels envoyés"
+
+msgid "last reminded at"
+msgstr "dernier rappel le"
+
+msgid "acknowledgement"
+msgstr "prise de connaissance"
+
+msgid "acknowledgements"
+msgstr "prises de connaissance"
+
+msgid "An acknowledgement can't be changed once given."
+msgstr "Une prise de connaissance ne peut plus être modifiée une fois donnée."
+
+msgid "All employees"
+msgstr "Tous les employés"
+
+msgid "Employees of some departments"
+msgstr "Employés de certains services"
+
+msgid "applies to"
+msgstr "s’applique à"
+
+msgid "policy"
+msgstr "politique"
+
+msgid "policies"
+msgstr "politiques"
+
+msgid "Give the policy a title."
+msgstr "Donnez un titre à la politique."
+
+msgid "Choose who the policy applies to."
+msgstr "Choisissez à qui la politique s’applique."
+
+#, python-format
+msgid "There is already a policy called %(title)s."
+msgstr "Il existe déjà une politique intitulée %(title)s."
+
+msgid "policy document"
+msgstr "document de la politique"
+
+msgid "what changed"
+msgstr "ce qui a changé"
+
+msgid "policy version"
+msgstr "version de la politique"
+
+msgid "policy versions"
+msgstr "versions de la politique"
+
+msgid "A published version can't be changed: start a new version."
+msgstr "Une version publiée ne peut pas être modifiée : commencez une nouvelle version."
+
+#, python-format
+msgid "The policy text is too long (at most %(max)s characters)."
+msgstr "Le texte de la politique est trop long (au plus %(max)s caractères)."
+
+#, python-format
+msgid "Please read and acknowledge: %(policy)s"
+msgstr "À lire et à confirmer : %(policy)s"
+
+#, python-format
+msgid "%(organisation)s published version %(version)s of %(policy)s. Read it and acknowledge it."
+msgstr "%(organisation)s a publié la version %(version)s de %(policy)s. Lisez-la et confirmez-en la prise de connaissance."
+
+msgid "Choose at least one department, or apply the policy to all employees."
+msgstr "Choisissez au moins un service, ou appliquez la politique à tous les employés."
+
+msgid "Only a draft version can be published."
+msgstr "Seule une version brouillon peut être publiée."
+
+msgid "Add the policy text or attach its document before publishing."
+msgstr "Ajoutez le texte de la politique ou joignez son document avant de publier."
+
+msgid "Sign in to publish."
+msgstr "Connectez-vous pour publier."
+
+#, python-format
+msgid "Reminder: please acknowledge %(policy)s"
+msgstr "Rappel : veuillez confirmer la prise de connaissance de %(policy)s"
+
+#, python-format
+msgid "Version %(version)s of %(policy)s is waiting for your acknowledgement."
+msgstr "La version %(version)s de %(policy)s attend votre confirmation de prise de connaissance."
+
+msgid "Publish the policy before sending reminders."
+msgstr "Publiez la politique avant d’envoyer des rappels."
+
+msgid "Sign in to send reminders."
+msgstr "Connectez-vous pour envoyer des rappels."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

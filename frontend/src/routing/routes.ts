@@ -105,6 +105,11 @@ const labels = defineMessages({
     defaultMessage: "Leave approvals",
     description: "Module name (M-03): the leave approval inbox",
   },
+  policies: {
+    id: "routes.policies",
+    defaultMessage: "Policies",
+    description: "Module name (M-05): HR policy library with acknowledgements",
+  },
   employees: {
     id: "routes.employees",
     defaultMessage: "Employees",
@@ -603,6 +608,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.hr_leave.read",
     label: labels.leaveApprovals,
     aliases: ["leave-approvals", "leave/approvals", "leave-requests"],
+  },
+  {
+    // M-05: People — policy library (versions, acknowledgement %, reminders).
+    path: "people/policies",
+    feature: "payroll.hr_documents.read",
+    label: labels.policies,
+    aliases: ["policies", "policy-library", "hr-policies", "acknowledgements"],
   },
   {
     // L-01: working papers (Sheets) — spreadsheets with formulas inside the organisation.
