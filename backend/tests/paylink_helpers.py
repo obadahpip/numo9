@@ -61,3 +61,22 @@ def revise_to(
     with org_context(books["org"]):
         books["invoice"].refresh_from_db()
     return revision
+
+
+def intent_event(books: dict[str, Any], payment: Any, kind: str, **changes: Any) -> str:
+    """Deliver ``payment_intent.<kind>`` for ``payment`` through the Connect processor (stored
+    once, processed once); returns the processing outcome."""
+    from numo9.payments.events import record_event
+    from numo9.payments.processing import process_event
+    from tests.payments_helpers import connect_event, fixture
+
+    names = {"succeeded": "succeeded", "processing": "processing", "payment_failed": "failed"}
+    obj = fixture(f"payment_intent_{names[kind]}")
+    obj["id"] = payment.payment_intent_id
+    obj["amount"] = int(payment.amount * 100)
+    obj["currency"] = payment.currency.lower()
+    obj.update(changes)
+    row, _created = record_event(
+        connect_event(f"payment_intent.{kind}", obj, account=books["gateway"].stripe_account_id)
+    )
+    return process_event(row.pk)

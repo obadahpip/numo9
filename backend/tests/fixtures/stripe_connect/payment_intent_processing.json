@@ -1,0 +1,14 @@
+{
+  "id": "pi_REPLACED",
+  "object": "payment_intent",
+  "amount": 113000,
+  "currency": "cad",
+  "status": "processing",
+  "payment_method_types": ["acss_debit"],
+  "latest_charge": {
+    "id": "py_1QmaplePAD00001",
+    "object": "charge",
+    "payment_method_details": {"type": "acss_debit", "acss_debit": {"bank_name": "TD Canada Trust", "last4": "6789"}}
+  },
+  "metadata": {}
+}

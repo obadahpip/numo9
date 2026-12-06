@@ -1,0 +1,10 @@
+{
+  "id": "pi_REPLACED",
+  "object": "payment_intent",
+  "amount": 113000,
+  "currency": "cad",
+  "status": "requires_payment_method",
+  "last_payment_error": {"code": "card_declined", "message": "Your card was declined."},
+  "payment_method_types": ["card"],
+  "metadata": {}
+}
