@@ -172,8 +172,9 @@ def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.payroll_sweep_urls")
     # constants (N-01) + 4 schedule routes and 12 run routes (N-02-T13 / T16; 3 of them T18)
     # + 8 pay item routes (N-03-T12) + the line explanation (N-04-T24) + 6 stub / re-issue /
-    # tie-out / register routes (N-05-T08, T10) + the practice payroll access (N-10-T02).
-    assert len(results) == 33
+    # tie-out / register routes (N-05-T08, T10) + the practice payroll access (N-10-T02) + the
+    # practice overview (N-10-T05, exempt: /api/v1/practice/).
+    assert len(results) == 34
     assert [r.problems for r in results if not r.ok] == []
 
 
