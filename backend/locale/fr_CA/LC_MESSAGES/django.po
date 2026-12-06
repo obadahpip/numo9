@@ -30842,6 +30842,12 @@ msgstr "Restaurer la version %(n)s"
 msgid "History and earlier versions"
 msgstr "Historique et versions antérieures"
 
+msgid "There's no page at this address. It may have moved: start from the home page."
+msgstr "Il n’y a pas de page à cette adresse. Elle a peut-être été déplacée : partez de la page d’accueil."
+
+msgid "There's no article at this address. See the latest articles on the blog."
+msgstr "Il n’y a pas d’article à cette adresse. Consultez les derniers articles du blogue."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

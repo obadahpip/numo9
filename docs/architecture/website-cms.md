@@ -168,3 +168,26 @@ minute**; the A-08 locked scheduler starts each tick once (`start_job(key="beat:
 
 `services.schedule` keeps times to the minute (seconds dropped), so a page scheduled for 10:05
 (Toronto) goes live with the 10:05 tick and never before; a second tick finds nothing to publish.
+
+## Public content API (Q-03-T07)
+
+Mounted at `/api/public/v1/` (the public website API root of Phase 4), anyone, no session,
+**published content only**:
+
+| Endpoint | Answer |
+|---|---|
+| `GET cms/pages/<locale>/` | Published pages of a language: key, kind, slug, title, published_at, alternates (routes, sitemap) |
+| `GET cms/pages/<locale>/<slug>/` | One page: title, `meta_title` (search title or title), `meta_description`, `blocks` of the **published revision**, `version`, `published_at`, `alternates` (the other language's address when published), `media` (alt text in the page's language, width, height, type — by public id), `faq_topics` (published FAQ items of each topic an FAQ block reads) |
+| `GET cms/blog/<locale>/?page=&topic=` | Published articles newest first, 12 per page: `count`, `page`, `pages`, `results` |
+| `GET cms/blog/<locale>/<slug>/` | One published article: body (sanitised HTML), cover, alternates |
+| `GET cms/faq/<locale>/?topic=` | Published FAQ items in order |
+
+`<locale>` is `en-ca` / `fr-ca` (case-insensitive). A page that was never published, is scheduled
+but not live yet, is archived, or doesn't exist answers the same **404** `cms.page.not_found`
+(articles: `cms.blog.not_found`) — the API never reveals unpublished content, and a save made
+after publishing is never served until it is published.
+
+Caching (`cache.py`): every answer is cached on the server for 60 s under a key that includes the
+CMS *generation*, bumped after commit by any save of a page language, blog post, FAQ item or media
+asset (and so by publish / schedule / unpublish): a publication is never hidden by the server
+cache. Responses say `Cache-Control: public, max-age=60`.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from django.utils.translation import gettext_lazy as _
+from rest_framework import status
 
 from numo9.i18n.errors import ErrorMessage, define
 
@@ -88,3 +89,16 @@ class CmsError(Exception):
     @property
     def message(self) -> str:
         return self.error.text(**self.params)
+
+
+# ---- public content API (public.py) -------------------------------------------------------------
+PAGE_NOT_FOUND = define(
+    "cms.page.not_found",
+    _("There's no page at this address. It may have moved: start from the home page."),
+    status.HTTP_404_NOT_FOUND,
+)
+POST_NOT_FOUND = define(
+    "cms.blog.not_found",
+    _("There's no article at this address. See the latest articles on the blog."),
+    status.HTTP_404_NOT_FOUND,
+)

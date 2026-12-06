@@ -10,3 +10,8 @@ class WebsiteCmsConfig(AppConfig):
     name = "numo9.website_cms"
     label = "website_cms"
     verbose_name = _("Website CMS")
+
+    def ready(self) -> None:
+        from . import cache
+
+        cache.connect()  # public API answers go stale when content changes (Q-03-T07)

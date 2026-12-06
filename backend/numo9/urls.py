@@ -78,6 +78,8 @@ urlpatterns = [
     path("api/v1/", include("numo9.people.me_urls")),  # employee self-service /o/<org>/me (M-06)
     path("api/public/v1/", include("numo9.public_api.urls")),  # public API v1 (W-01)
     path("oauth/", include("numo9.public_api.oauth_urls")),  # OAuth 2.0 of the public API
+    # Public website API (Phase 4): the CMS content of the Numo9 website (Q-03-T07).
+    path("api/public/v1/", include("numo9.website_cms.public_urls")),
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,
     # browser client only (/_allauth/browser/v1/…). OpenAPI: /_allauth/openapi.html in dev.
     path("_allauth/", include("numo9.accounts.urls")),

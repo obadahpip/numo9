@@ -29112,3 +29112,9 @@ msgstr ""
 
 msgid "History and earlier versions"
 msgstr ""
+
+msgid "There's no page at this address. It may have moved: start from the home page."
+msgstr ""
+
+msgid "There's no article at this address. See the latest articles on the blog."
+msgstr ""
