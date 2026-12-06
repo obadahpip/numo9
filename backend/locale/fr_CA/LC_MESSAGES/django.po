@@ -29366,6 +29366,78 @@ msgstr "Fichier"
 msgid "%(name)s — pay run %(run)s: no calculated bases (boxes G and I left out for this pay)."
 msgstr "%(name)s — paie %(run)s : aucune base calculée (cases G et I omises pour cette paie)."
 
+msgid "Statement of Remuneration Paid"
+msgstr "État de la rémunération payée"
+
+msgid "Statement of Pension, Retirement, Annuity, and Other Income"
+msgstr "État du revenu de pension, de retraite, de rente ou d’autres sources"
+
+msgid "Statement of Investment Income"
+msgstr "État des revenus de placements"
+
+msgctxt "slip report type"
+msgid "Original"
+msgstr "Original"
+
+msgctxt "slip report type"
+msgid "Amended"
+msgstr "Modifié"
+
+msgctxt "slip report type"
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "CPP/QPP"
+msgstr "RPC/RRQ"
+
+msgid "PPIP"
+msgstr "RPAP"
+
+msgid "Employment code"
+msgstr "Code d’emploi"
+
+msgid "Employer-offered dental benefits"
+msgstr "Prestations dentaires offertes par l’employeur"
+
+msgid "RPP or DPSP registration number"
+msgstr "Numéro d’agrément du RPA ou du RPDB"
+
+msgid "Recipient type"
+msgstr "Type de bénéficiaire"
+
+msgid "Copy for the employee"
+msgstr "Copie pour l’employé"
+
+msgid "Copy for the recipient"
+msgstr "Copie pour le bénéficiaire"
+
+msgid "Tax year"
+msgstr "Année d’imposition"
+
+msgid "This slip replaces the slip issued on %(day)s."
+msgstr "Ce feuillet remplace le feuillet émis le %(day)s."
+
+msgid "Reason:"
+msgstr "Raison :"
+
+msgid "Payer"
+msgstr "Payeur"
+
+msgid "Account number"
+msgstr "Numéro de compte"
+
+msgid "Recipient"
+msgstr "Bénéficiaire"
+
+msgid "Information"
+msgstr "Renseignement"
+
+msgid "Other information"
+msgstr "Autres renseignements"
+
+msgid "Keep this copy with your tax records. The payer filed the same information with the Canada Revenue Agency. The SIN is truncated on this copy."
+msgstr "Conservez cette copie avec vos documents fiscaux. Le payeur a transmis les mêmes renseignements à l’Agence du revenu du Canada. Le NAS est tronqué sur cette copie."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1833   Remaining: 954   Progress: 65.77%
+TOTAL ATOMIC TASKS: 2787   Completed: 1834   Remaining: 953   Progress: 65.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2339,7 +2339,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-08-T14 — XML writer (lxml) for T619 + T4/T4A/T5 returns incl. Summaries; amended/cancelled report type codes
 ❌ N-08-T15 — XSD validation service + validate_slips <year> command; errors mapped to slip/box with human message
 ✅ N-08-T16 — RL-1 data export (box mapping from N-03 RL fields; RQ file layout as data)
-❌ N-08-T17 — Slip PDFs (employee copies) EN/FR keys, Letter
+✅ N-08-T17 — Slip PDFs (employee copies) EN/FR keys, Letter
 ❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history
 ❌ N-08-T20 — APIs /payroll/year-end/{year}/… feature payroll.yearend
 ❌ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads

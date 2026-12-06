@@ -27636,3 +27636,75 @@ msgstr ""
 
 msgid "%(name)s — pay run %(run)s: no calculated bases (boxes G and I left out for this pay)."
 msgstr ""
+
+msgid "Statement of Remuneration Paid"
+msgstr ""
+
+msgid "Statement of Pension, Retirement, Annuity, and Other Income"
+msgstr ""
+
+msgid "Statement of Investment Income"
+msgstr ""
+
+msgctxt "slip report type"
+msgid "Original"
+msgstr ""
+
+msgctxt "slip report type"
+msgid "Amended"
+msgstr ""
+
+msgctxt "slip report type"
+msgid "Cancelled"
+msgstr ""
+
+msgid "CPP/QPP"
+msgstr ""
+
+msgid "PPIP"
+msgstr ""
+
+msgid "Employment code"
+msgstr ""
+
+msgid "Employer-offered dental benefits"
+msgstr ""
+
+msgid "RPP or DPSP registration number"
+msgstr ""
+
+msgid "Recipient type"
+msgstr ""
+
+msgid "Copy for the employee"
+msgstr ""
+
+msgid "Copy for the recipient"
+msgstr ""
+
+msgid "Tax year"
+msgstr ""
+
+msgid "This slip replaces the slip issued on %(day)s."
+msgstr ""
+
+msgid "Reason:"
+msgstr ""
+
+msgid "Payer"
+msgstr ""
+
+msgid "Account number"
+msgstr ""
+
+msgid "Recipient"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Other information"
+msgstr ""
+
+msgid "Keep this copy with your tax records. The payer filed the same information with the Canada Revenue Agency. The SIN is truncated on this copy."
+msgstr ""

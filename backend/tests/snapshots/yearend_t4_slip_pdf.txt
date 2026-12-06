@@ -1,0 +1,34 @@
+T4
+Statement of Remuneration Paid
+Tax year
+2026
+Original · Copy for the employee
+PAYER
+Maple & Pine Supply Co. Ltd.
+200 Bay St
+Suite 1200
+Toronto ON M5J 2J5
+Account number 123456782RP0001
+RECIPIENT
+Maya Chen
+88 Queen St W
+Toronto ON M5H 2N2
+SIN *** *** 286
+Employee number E-0001
+BOX INFORMATION VALUE
+10 Province of employment ON
+45 Employer-offered dental benefits 1
+BOX DESCRIPTION AMOUNT
+14 Employment income $68,000.00
+16 Employee's CPP contributions $4,034.10
+16A Employee's second CPP contributions $396.00
+18 Employee's EI premiums $1,077.48
+22 Income tax deducted $11,250.40
+24 EI insurable earnings $65,700.00
+26 CPP/QPP pensionable earnings $68,000.00
+44 Union dues $650.00
+CODE OTHER INFORMATION AMOUNT
+40 Other information 40 $1,200.00
+Keep this copy with your tax records. The payer filed the same information with the Canada Revenue Agency. The SIN is truncated on this
+copy.
+Maple & Pine Supply Co. Ltd. Page 1 of 1
