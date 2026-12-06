@@ -139,6 +139,13 @@ def _person(member: PracticeMember | None) -> dict[str, Any] | None:
     return {"id": str(member.user.public_id), "name": member.user.name or member.user.email}
 
 
+def _billing_org_id(engagement: Engagement) -> str | None:
+    from .settings import billing_organisation
+
+    books = billing_organisation(engagement.practice)
+    return str(books.public_id) if books else None
+
+
 def _lines(engagement: Engagement) -> list[EngagementLine]:
     cache = getattr(engagement, "_prefetched_objects_cache", {})
     if "lines" in cache:
@@ -170,7 +177,12 @@ def present(engagement: Engagement, totals: dict[int, Any] | None = None) -> dic
         "recurs": engagement.recurs,
         "cancelled_reason": engagement.cancelled_reason,
         "invoice": (
-            {"id": str(engagement.invoice_id), "number": engagement.invoice_number}
+            {
+                "id": str(engagement.invoice_id),
+                "number": engagement.invoice_number,
+                # The practice's billing organisation: the invoice and its credit note live there.
+                "organisation": _billing_org_id(engagement),
+            }
             if engagement.invoice_id
             else None
         ),

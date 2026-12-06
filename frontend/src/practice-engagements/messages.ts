@@ -385,4 +385,50 @@ export const m = defineMessages({
     defaultMessage: "{at} · {by}",
     description: "When and who of an activity row",
   },
+  cancelButton: {
+    id: "practiceEngagements.cancelFlow.button",
+    defaultMessage: "Cancel engagement…",
+    description: "Button",
+  },
+  cancelTitle: {
+    id: "practiceEngagements.cancelFlow.title",
+    defaultMessage: "Cancel {number}?",
+    description: "Dialog title",
+  },
+  cancelReason: {
+    id: "practiceEngagements.cancelFlow.reason",
+    defaultMessage: "Why is it cancelled?",
+    description: "Field (required)",
+  },
+  cancelBilled: {
+    id: "practiceEngagements.cancelFlow.billed",
+    defaultMessage:
+      "This engagement was billed on invoice {number}. Decide what happens to that invoice:",
+    description: "Credit-note decision in the cancel dialog",
+  },
+  creditIssue: {
+    id: "practiceEngagements.cancelFlow.issue",
+    defaultMessage: "I'll issue a credit note for it",
+    description: "Option",
+  },
+  creditKeep: {
+    id: "practiceEngagements.cancelFlow.keep",
+    defaultMessage: "Keep the invoice (the work done is still owed)",
+    description: "Option",
+  },
+  openInvoice: {
+    id: "practiceEngagements.cancelFlow.openInvoice",
+    defaultMessage: "Open the invoice to issue the credit note",
+    description: "Link to the invoice in the practice's books (D-06 credit note)",
+  },
+  cancelConfirm: {
+    id: "practiceEngagements.cancelFlow.confirm",
+    defaultMessage: "Cancel engagement",
+    description: "Button",
+  },
+  keepEngagement: {
+    id: "practiceEngagements.cancelFlow.keepEngagement",
+    defaultMessage: "Keep it",
+    description: "Button",
+  },
 });

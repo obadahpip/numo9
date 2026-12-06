@@ -13218,6 +13218,17 @@
     "tabs": "Mandat",
     "tasks": {
       "intro": "En attente pour le tableau des tâches lorsque le mandat est accepté."
+    },
+    "cancelFlow": {
+      "billed": "Ce mandat a été facturé sur la facture {number}. Décidez ce qu’il advient de cette facture :",
+      "button": "Annuler le mandat…",
+      "confirm": "Annuler le mandat",
+      "issue": "J’émettrai une note de crédit pour cette facture",
+      "keep": "Garder la facture (le travail fait reste dû)",
+      "keepEngagement": "Le garder",
+      "openInvoice": "Ouvrir la facture pour émettre la note de crédit",
+      "reason": "Pourquoi est-il annulé?",
+      "title": "Annuler {number}?"
     }
   }
 }

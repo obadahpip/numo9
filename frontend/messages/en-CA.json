@@ -13218,6 +13218,17 @@
     "tabs": "Engagement",
     "tasks": {
       "intro": "Queued for the task board when the engagement is engaged."
+    },
+    "cancelFlow": {
+      "billed": "This engagement was billed on invoice {number}. Decide what happens to that invoice:",
+      "button": "Cancel engagement…",
+      "confirm": "Cancel engagement",
+      "issue": "I'll issue a credit note for it",
+      "keep": "Keep the invoice (the work done is still owed)",
+      "keepEngagement": "Keep it",
+      "openInvoice": "Open the invoice to issue the credit note",
+      "reason": "Why is it cancelled?",
+      "title": "Cancel {number}?"
     }
   }
 }

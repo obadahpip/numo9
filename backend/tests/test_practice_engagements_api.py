@@ -234,3 +234,28 @@ def test_saved_views_are_personal_and_stored_on_the_server(w: EngagementWorld) -
     assert kim.get(url).json()["views"] == []  # personal
     assert kim.delete(f"{API}/engagements/views/{saved.json()['id']}").status_code == 404
     assert sam.delete(f"{API}/engagements/views/{saved.json()['id']}").status_code == 204
+
+
+def test_cancelling_a_billed_engagement_needs_the_credit_note_decision(w: EngagementWorld) -> None:
+    from numo9.practice.billing import bill
+    from numo9.practice.models import Engagement
+    from numo9.practice.states import transition
+
+    sam, admin = _browser(w.sam), _browser(w.admin_user)
+    eid = _create(w, sam).json()["id"]
+    engagement = Engagement.objects.for_practice(w.firm).get(public_id=eid)
+    transition(engagement, "engaged", user=w.sam, reason="Paper letter")
+    for status in ("in_progress", "in_review", "completed"):
+        transition(engagement, status, user=w.sam)
+    bill(engagement, user=w.admin_user)
+    detail = sam.get(f"{API}/engagements/{eid}").json()
+    assert detail["invoice"]["organisation"] == str(w.books.public_id)
+    url = f"{API}/engagements/{eid}/transition"
+    refused = _post(admin, url, {"to": "cancelled", "reason": "Client left"})
+    assert refused.status_code == 409
+    assert refused.json()["code"] == "practice.engagement.credit_note_decision"
+    done = _post(
+        admin, url, {"to": "cancelled", "reason": "Client left", "meta": {"credit_note": "issue"}}
+    )
+    assert done.status_code == 200 and done.json()["status"] == "cancelled"
+    assert done.json()["activity"][0]["reason"] == "Client left"

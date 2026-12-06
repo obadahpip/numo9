@@ -42,7 +42,7 @@ export interface Engagement {
   due_date: string | null;
   recurs: boolean;
   cancelled_reason: string;
-  invoice: { id: string; number: string } | null;
+  invoice: { id: string; number: string; organisation: string | null } | null;
   total: string;
   next: EngagementStatus[];
   services: string[];
