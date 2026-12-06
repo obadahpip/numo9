@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1868   Remaining: 919   Progress: 67.03%
+TOTAL ATOMIC TASKS: 2787   Completed: 1869   Remaining: 918   Progress: 67.06%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2328,7 +2328,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-08-T03 — SlipYear, Slip (type, box values JSON, status original/amended/cancelled), SlipSummary models
 ✅ N-08-T04 — Transmitter settings (transmitter number, type, contact) on org payroll settings
 ✅ N-08-T05 — T4 box aggregator from posted payroll lines and N-03 box mapping (one slip per worker per province of employment)
-❌ N-08-T06 — T4 caps & consistency checks (box 24 ≤ MIE, 26 ≤ YMPE, 16/16A/17/17A/18 vs rates)
+✅ N-08-T06 — T4 caps & consistency checks (box 24 ≤ MIE, 26 ≤ YMPE, 16/16A/17/17A/18 vs rates)
 ❌ N-08-T07 — PIER-style review: expected vs deducted CPP/CPP2/EI per employee, shortfall report
 ❌ N-08-T08 — T4 Summary (totals, remittances from N-07, difference)
 ✅ N-08-T09 — T4A aggregator (box 048 fees from contractor payments/bills flagged T4A; other configured boxes)

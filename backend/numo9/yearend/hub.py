@@ -94,6 +94,15 @@ def slip_problems(slip: Slip) -> list[dict[str, str]]:
         found.append(
             {"code": "no_dental_code", "message": _("Box 45 dental benefits code missing.")}
         )
+    if slip.slip_type == SlipType.T4:
+        # caps and consistency against the year's edition (N-08-T06)
+        from .t4_checks import check_slip
+
+        found.extend(
+            {"code": v.code, "message": v.message, "severity": v.severity, "box": v.box}
+            for v in check_slip(slip)
+            if v.code != "yearend.t4.no_edition"
+        )
     return found
 
 

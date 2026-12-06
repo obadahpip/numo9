@@ -28052,3 +28052,27 @@ msgstr ""
 
 msgid "Box %(box)s adds up to less than zero: it is left off the slip."
 msgstr ""
+
+msgid "Box %(box)s (%(amount)s) is more than %(rate)s %% of box %(earnings)s (%(allowed)s). Review the deductions in the year's pay runs."
+msgstr ""
+
+msgid "Box %(box)s (%(amount)s) is more than the %(year)s maximum %(what)s (%(limit)s). Enter the earnings up to the maximum."
+msgstr ""
+
+msgid "Box %(box)s (%(amount)s) is more than the %(year)s maximum of %(limit)s. Refund the excess to the employee or correct the slip."
+msgstr ""
+
+msgid "Box %(box)s has contributions but box %(earnings)s (the earnings they were taken on) is empty."
+msgstr ""
+
+msgid "Box %(box)s has second contributions but box 26 (%(amount)s) is below the YMPE (%(limit)s): they are only due on earnings above it."
+msgstr ""
+
+msgid "Box %(box)s is for employment in Québec, but this slip is for %(province)s: report CPP in boxes 16 / 16A."
+msgstr ""
+
+msgid "Box %(box)s is not used for employment in Québec: report QPP in boxes 17 / 17A and PPIP in 55 / 56."
+msgstr ""
+
+msgid "No payroll tables for %(province)s this year: the boxes can't be checked against the maximums. Load the year's edition in Payroll settings."
+msgstr ""
