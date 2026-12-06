@@ -19,7 +19,8 @@ export function formatMoment(locale: string, value: string): string {
   );
 }
 
-/** The agency's short name for buttons: "CRA" / "Revenu Québec". */
-export function agencyShort(agency: "cra" | "rq"): string {
-  return agency === "rq" ? "Revenu Québec" : "CRA";
+/** The agency's short name for buttons: "CRA" / "Revenu Québec" ("l’ARC" in French). */
+export function agencyShort(agency: "cra" | "rq", locale = "en-CA"): string {
+  if (agency === "rq") return "Revenu Québec";
+  return locale.toLowerCase().startsWith("fr") ? "l’ARC" : "CRA";
 }

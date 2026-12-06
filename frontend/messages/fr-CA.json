@@ -10406,6 +10406,33 @@
         "title": "Payer {label}",
         "totpLabel": "Code à 6 chiffres de votre application d’authentification",
         "when": "Quand"
+      },
+      "assisted": {
+        "amount": "Montant",
+        "amountPaid": "Montant payé",
+        "another": "Il s’agit d’un autre paiement — l’inscrire",
+        "businessNumber": "Numéro d’entreprise",
+        "chooseAccount": "Choisissez un compte bancaire",
+        "confirmationNo": "Numéro de confirmation",
+        "copied": "{label} copié.",
+        "copy": "Copier",
+        "copyFailed": "{label} n’a pas pu être copié : sélectionnez-le et copiez-le vous-même.",
+        "copyLabel": "Copier {label}",
+        "failed": "Le paiement n’a pas pu être inscrit. Réessayez.",
+        "intro": "Copiez ces renseignements dans le paiement en ligne de l’organisme ({agency}), payez sur son site, puis inscrivez le paiement ci-dessous. Numo9 le comptabilise de la même façon qu’un paiement envoyé d’ici.",
+        "newTab": "(s’ouvre dans un nouvel onglet)",
+        "openCra": "Payer dans Mon paiement de l’ARC",
+        "openPayment": "Voir le paiement",
+        "openRq": "Payer sur le site de Revenu Québec",
+        "paidFrom": "Payé depuis",
+        "paidOn": "Date du paiement",
+        "periodEnd": "Fin de la période",
+        "programAccount": "Compte de programme",
+        "recordButton": "Inscrire le paiement",
+        "recordTitle": "J’ai payé — l’inscrire",
+        "recorded": "{amount} inscrit, confirmation {number}. Il est comptabilisé dans vos livres.",
+        "reference": "Référence du versement",
+        "title": "Payer sur le site de {agency} et l’inscrire ici"
       }
     }
   },

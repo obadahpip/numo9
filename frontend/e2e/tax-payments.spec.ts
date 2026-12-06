@@ -89,3 +89,40 @@ test("G-09-T29: review — pre-flight, Pay $1,234.56 to CRA, a double click crea
   expect(posts).toHaveLength(1);
   await expectAccessible(page);
 });
+
+test("G-09-T30: assisted route (F2) — copy, deep link in a new tab, record it, under 90 s", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const started = Date.now();
+  await mockList(page);
+  await page.route(`${API}/obligations/${GST_ID}*`, (route) =>
+    route.fulfill({ json: obligationDetail() }),
+  );
+  const records: unknown[] = [];
+  await page.route(`${API}/obligations/${GST_ID}/record`, (route) => {
+    records.push(route.request().postDataJSON());
+    return route.fulfill({
+      status: 201,
+      json: paymentDetail({ status: "confirmed", route: "assisted", confirmation_no: "CRA-5521" }),
+    });
+  });
+  await page.goto(PAGE);
+  await page
+    .locator(`[data-obligation="${GST_ID}"]`)
+    .getByRole("button", { name: "Pay $1,234.56" })
+    .click();
+  const panel = page.locator("[data-assisted]");
+  await panel.getByRole("button", { name: "Copy Program account" }).click();
+  await expect(panel.getByText("Program account copied.")).toBeVisible();
+  await expect(panel.getByRole("link", { name: /Pay on CRA My Payment/ })).toHaveAttribute(
+    "target",
+    "_blank",
+  );
+  await panel.getByLabel("Confirmation number").fill("CRA-5521");
+  await panel.getByRole("button", { name: "Record payment" }).click();
+  await expect(panel.getByText(/recorded, confirmation CRA-5521/)).toBeVisible();
+  expect(records).toHaveLength(1);
+  expect(Date.now() - started).toBeLessThan(90_000);
+});

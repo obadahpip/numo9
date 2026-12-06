@@ -210,7 +210,7 @@ export function PayReview({
   }
 
   const title = detail ? fm(pm.reviewTitle, { label: detail.label }) : fm(pm.loading);
-  const agency = detail ? agencyShort(detail.agency) : "";
+  const agency = detail ? agencyShort(detail.agency, locale) : "";
   const shownAmount = amountOk && amount ? money(amount) : detail ? money(detail.balance) : "";
   const assistedOnly =
     detail?.route.route === "assisted_only" || detail?.route.route === "unavailable";

@@ -10406,6 +10406,33 @@
         "title": "Pay {label}",
         "totpLabel": "6-digit code from your authenticator app",
         "when": "When"
+      },
+      "assisted": {
+        "amount": "Amount",
+        "amountPaid": "Amount paid",
+        "another": "This is another payment — record it",
+        "businessNumber": "Business Number",
+        "chooseAccount": "Choose a bank account",
+        "confirmationNo": "Confirmation number",
+        "copied": "{label} copied.",
+        "copy": "Copy",
+        "copyFailed": "{label} couldn't be copied: select it and copy it yourself.",
+        "copyLabel": "Copy {label}",
+        "failed": "The payment couldn't be recorded. Try again.",
+        "intro": "Copy these details into the {agency}'s online payment, pay there, then record the payment below. Numo9 posts it the same way as a payment sent from here.",
+        "newTab": "(opens in a new tab)",
+        "openCra": "Pay on CRA My Payment",
+        "openPayment": "See the payment",
+        "openRq": "Pay on Revenu Québec",
+        "paidFrom": "Paid from",
+        "paidOn": "Payment date",
+        "periodEnd": "Period end",
+        "programAccount": "Program account",
+        "recordButton": "Record payment",
+        "recordTitle": "I've paid — record it",
+        "recorded": "{amount} recorded, confirmation {number}. It's posted to your books.",
+        "reference": "Remittance reference",
+        "title": "Pay on the {agency} site and record it here"
       }
     }
   },
