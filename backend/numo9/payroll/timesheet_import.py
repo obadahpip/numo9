@@ -14,10 +14,9 @@ appear on the draft run).
 Re-importing replaces the hours (idempotent); the run becomes stale when calculated (the edit
 rules of ``numo9.payroll.runs``).
 
-**Worker → person seam**: time entries belong to users; a worker is linked to one through
-``WORKER_USER`` — the organisation member whose sign-in email is the worker's email (case
-ignored) until self-service (M-06) adds an explicit link and registers it with
-``register_worker_user``.
+**Worker → person**: time entries belong to users; a worker's user is the explicit self-service
+link (M-06-T02, ``numo9.people.worker_users.user_of``) — ``WORKER_USER`` holds the lookup and
+``register_worker_user`` can replace it.
 """
 
 from __future__ import annotations
@@ -42,27 +41,17 @@ CENT = Decimal("0.01")
 WorkerUser = Callable[[Any], Any]
 
 
-def _member_with_email(worker: Any) -> Any:
-    from numo9.tenancy.models import OrganisationMember
+def _linked_user(worker: Any) -> Any:
+    from numo9.people.worker_users import user_of as linked
 
-    email = (worker.email or "").strip()
-    if not email:
-        return None
-    member = (
-        OrganisationMember.objects.filter(
-            organisation_id=worker.organisation_id, user__email__iexact=email
-        )
-        .select_related("user")
-        .first()
-    )
-    return member.user if member is not None else None
+    return linked(worker)
 
 
-WORKER_USER: list[WorkerUser] = [_member_with_email]
+WORKER_USER: list[WorkerUser] = [_linked_user]
 
 
 def register_worker_user(lookup: WorkerUser) -> None:
-    """Self-service (M-06) registers the explicit worker ↔ user link here."""
+    """Replace the lookup (tests, or another source of people); the default is the M-06 link."""
     WORKER_USER[:] = [lookup]
 
 

@@ -24,9 +24,9 @@ from numo9.i18n.errors import CatalogueError
 from numo9.people import checklists, direct_deposit, lifecycle, pii
 from numo9.people.models import DirectDepositSubmission, Worker
 from numo9.tenancy.context import org_context
-from numo9.tenancy.models import Organisation
+from numo9.tenancy.models import Organisation, OrganisationMember
 from tests.item_helpers import rls_flags
-from tests.people_helpers import worker
+from tests.people_helpers import link_matching, worker
 
 pytestmark = pytest.mark.django_db
 BANK = ("003", "12345", "0004521")
@@ -42,8 +42,10 @@ def user(email: str, name: str) -> User:
 
 
 @pytest.fixture
-def maya_user() -> User:
-    return user("maya.chen@mapleandpine.ca", "Maya Chen")
+def maya_user(org: Organisation) -> User:
+    row = user("maya.chen@mapleandpine.ca", "Maya Chen")
+    OrganisationMember.objects.create(organisation=org, user=row, role="employee")
+    return row
 
 
 @pytest.fixture
@@ -88,6 +90,7 @@ def test_employee_sets_bank_details_and_hr_sees_them_masked(
     org: Organisation, maya_user: User, dana: User
 ) -> None:
     maya = worker(org)
+    link_matching(org, [maya], [maya_user])  # self-service: her own linked user (M-06)
     with org_context(org):
         lifecycle.activate(maya)
         onboarding = checklists.instantiate(maya, "onboarding", maya.hire_date)
@@ -142,6 +145,7 @@ def test_verification_rules(org: Organisation, maya_user: User, dana: User) -> N
 
 def test_supersede_reject_and_formats(org: Organisation, maya_user: User, dana: User) -> None:
     maya = worker(org)
+    link_matching(org, [maya], [maya_user])  # self-service: her own linked user (M-06)
     with org_context(org):
         first = direct_deposit.submit(maya, *BANK, maya_user)
         second = direct_deposit.submit(maya, "004", "54321", "123456789", maya_user)

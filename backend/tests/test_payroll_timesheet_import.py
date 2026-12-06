@@ -20,6 +20,7 @@ from numo9.payroll.population import create_regular_run
 from numo9.payroll.runs import PayRunRefused, calculate
 from numo9.tenancy.context import org_context
 from tests.payroll_run_helpers import PERIOD, chart_org, employee, payroll_team, schedule
+from tests.people_helpers import link_matching
 from tests.project_helpers import project
 from tests.timesheet_helpers import entry, member
 
@@ -41,9 +42,10 @@ def ctx() -> dict[str, Any]:
         hours_per_period=Decimal("80"),
     )
     maya = employee(org, sched, "Maya", "Chen")
-    employee(org, sched, "Noah", "Kim")  # no member with this email: no person to read time from
+    employee(org, sched, "Noah", "Kim")  # not linked to anyone: no person to read time from
     liam_user = member(org, "LIAM.ROY@mapleandpine.ca", "Liam Roy")
     maya_user = member(org, "maya.chen@mapleandpine.ca", "Maya Chen")
+    link_matching(org, (liam, maya), (liam_user, maya_user))  # self-service links (M-06)
     reno = project(org, "RENO-24", "Kitchen renovation")
     for day, minutes in (
         (dt.date(2026, 11, 23), 480),

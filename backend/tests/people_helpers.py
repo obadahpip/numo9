@@ -48,6 +48,25 @@ def worker(organisation: Organisation, **fields: Any) -> Worker:
         return row
 
 
+def link_user(row: Worker, user: Any) -> Any:
+    """Link ``row`` to ``user`` for self-service (M-06-T02: the explicit worker ↔ user link that
+    leave routing, the timesheet import and policy notifications read)."""
+    from numo9.people.worker_users import link
+
+    return link(row, user)
+
+
+def link_matching(organisation: Organisation, workers: Any, users: Any) -> None:
+    """Fixture shortcut: link each worker to the user whose sign-in email is the worker's email —
+    explicitly, as HR would (M-06-T02; nothing links by email at run time any more)."""
+    by_email = {u.email.lower(): u for u in users}
+    with org_context(organisation):
+        for row in workers:
+            user = by_email.get((row.email or "").lower())
+            if user is not None:
+                link_user(row, user)
+
+
 def department(organisation: Organisation, code: str, name: str = "", **fields: Any) -> Any:
     """A saved department after ``full_clean`` (M-02)."""
     from numo9.people.models import Department

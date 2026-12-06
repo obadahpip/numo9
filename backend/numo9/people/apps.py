@@ -10,6 +10,8 @@ PEOPLE_AUDIT_TYPES = (
     "people.Position",
     "people.WorkerAssignment",
     "people.TD1Claim",
+    "people.WorkerUser",
+    "people.SelfServiceSettings",
 )
 
 
@@ -61,6 +63,7 @@ class PeopleConfig(AppConfig):
         SWEEP_FACTORIES["people.WorkerChecklist"] = _sweep_checklist
         SWEEP_FACTORIES["people.TD1Claim"] = _sweep_td1
         SWEEP_FACTORIES["people.DirectDepositSubmission"] = _sweep_deposit
+        SWEEP_FACTORIES["people.WorkerUser"] = _sweep_worker_user
 
 
 def _sweep_worker(organisation: Any) -> Any:
@@ -178,4 +181,15 @@ def _sweep_deposit(organisation: Any) -> Any:
     with org_context(organisation):
         return DirectDepositSubmission.objects.create(
             organisation=organisation, worker=_sweep_worker(organisation), source="hr"
+        )
+
+
+def _sweep_worker_user(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .selfservice_models import WorkerUser
+
+    with org_context(organisation):
+        return WorkerUser.objects.create(
+            organisation=organisation, worker=_sweep_worker(organisation), email="sweep@example.ca"
         )

@@ -23,7 +23,8 @@
   12 hours is skipped (M-05-T09).
 
 Workers reach notifications through their Numo9 user (``numo9.leave.routing.user_for_worker``, the
-M-06 seam); a worker without a user still gets the pending request (HR can record a paper copy).
+M-06 self-service link); a worker without a user still gets the pending request (HR can record a
+paper copy).
 """
 
 from __future__ import annotations

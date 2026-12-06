@@ -1,7 +1,8 @@
 """Direct-deposit capture flow (M-04-T07).
 
 1. **Submit** — ``submit(worker, institution, transit, account, user, source, document=None)``:
-   the employee in self-service (``self_service``) or HR / payroll (``hr``) enters the three bank
+   the employee in self-service (``self_service`` — only the worker's own linked user, M-06
+   ``worker_users.assert_own``) or HR / payroll (``hr``) enters the three bank
    numbers (validated like the worker's: 3 / 5 / 7–12 digits) and attaches a void cheque or bank
    letter (an A-06 document of the organisation, virus-scanned; quarantined files refused). The
    numbers are encrypted (S-03 ``EncryptedField`` through ``numo9.people.pii``); a pending
@@ -84,6 +85,10 @@ def submit(
     _signed_in(user)
     if source not in DirectDepositSource.values:
         raise PeopleError.on("source", _("Unknown source."), "people.direct_deposit.source")
+    if source == DirectDepositSource.SELF_SERVICE:
+        from .worker_users import assert_own
+
+        assert_own(worker, user)  # the worker's own linked user (M-06-T02), never by email
     row = DirectDepositSubmission(
         organisation_id=worker.organisation_id,
         worker=worker,

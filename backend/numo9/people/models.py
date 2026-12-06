@@ -943,4 +943,8 @@ from .classification_models import (  # noqa: E402, F401
     FactorAnswer,
     FactorQuestion,
 )
+from .selfservice_models import (  # noqa: E402, F401  (self-service link and settings, M-06)
+    SelfServiceSettings,
+    WorkerUser,
+)
 from .td1_models import TD1Claim  # noqa: E402, F401  (TD1 claims, M-04-T04)

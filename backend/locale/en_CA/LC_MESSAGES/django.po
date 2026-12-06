@@ -27819,3 +27819,56 @@ msgstr ""
 
 msgid "Slip cancelled after filing"
 msgstr ""
+
+msgid "Your sign-in isn't linked to an employee record in this organisation yet. Ask HR to invite you to self-service from your employee record."
+msgstr ""
+
+msgid "There's nothing with this id among your own records."
+msgstr ""
+
+#, python-format
+msgid "Your employment ended on %(last_day)s. Your pay stubs and tax slips stay available until %(until)s; other self-service actions are closed."
+msgstr ""
+
+msgid "Self-service access for this employee record has ended. Ask HR for copies."
+msgstr ""
+
+msgid "invited email"
+msgstr ""
+
+msgid "linked at"
+msgstr ""
+
+msgid "tour completed at"
+msgstr ""
+
+msgid "self-service link"
+msgstr ""
+
+msgid "self-service links"
+msgstr ""
+
+msgid "days terminated employees keep their pay stubs and slips"
+msgstr ""
+
+msgid "self-service settings"
+msgstr ""
+
+#, python-format
+msgid "Only %(worker)s can do this in self-service, signed in with their own account."
+msgstr ""
+
+msgid "Choose an active user."
+msgstr ""
+
+#, python-format
+msgid "%(email)s has no access to this organisation. Invite them instead."
+msgstr ""
+
+#, python-format
+msgid "%(email)s is already linked to %(worker)s in this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s is already linked to another user. Remove that link first."
+msgstr ""

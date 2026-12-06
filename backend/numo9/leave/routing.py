@@ -20,10 +20,10 @@ the employee (their user), and whoever created or submitted the request, are ref
 A-03 segregation-of-duties error ``approval.self_approval`` (403) — even with HR rights; their
 request goes to someone else.
 
-**Seam — worker ↔ user.** The worker master (M-01) doesn't link a worker to a Numo9 user yet
-(employee self-service, M-06, will). ``user_for_worker`` finds the user meanwhile: the active
-member of the worker's organisation whose email is the worker's email (case ignored). M-06
-replaces this one function.
+**Worker ↔ user.** ``user_for_worker`` is a thin wrapper over the explicit self-service link
+(M-06-T02, ``numo9.people.worker_users.user_of``: the active user linked to the worker — set when
+the employee accepts their self-service invitation or HR links them). A worker without a link has
+no user: the request goes to HR and nobody is notified as the employee.
 """
 
 from __future__ import annotations
@@ -71,20 +71,10 @@ register_text(
 
 
 def user_for_worker(worker: Any) -> Any:
-    """The Numo9 user of a worker (module docstring — replaced by the M-06 link)."""
-    from numo9.accounts.models import User
-    from numo9.tenancy.models import OrganisationMember
+    """The Numo9 user of a worker — the self-service link (``numo9.people.worker_users``)."""
+    from numo9.people.worker_users import user_of
 
-    if worker is None or not worker.email:
-        return None
-    members = OrganisationMember.objects.filter(organisation_id=worker.organisation_id).values(
-        "user_id"
-    )
-    return (
-        User.objects.filter(pk__in=members, is_active=True, email__iexact=worker.email)
-        .order_by("pk")
-        .first()
-    )
+    return user_of(worker)
 
 
 # ---- routing -------------------------------------------------------------------------------------
