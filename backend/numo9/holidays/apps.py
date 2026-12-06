@@ -26,3 +26,22 @@ class HolidaysConfig(AppConfig):
         # Vacation pay accrual of a posted run into the M-03 balance, reversed when the run is
         # voided (N-13-T07) — a receiver, so the payroll posting service is unchanged.
         post_save.connect(on_run_saved, sender=PayRun, dispatch_uid="holidays_vacation_accrual")
+        register_calculators()
+
+
+def register_calculators() -> None:
+    """The pay-run seams (``numo9.payroll.runs.CALCULATORS`` and
+    ``numo9.payroll.population.POPULATION_HOOKS``): right after N-03's pay items, before the
+    employer contributions, the bases and N-04's statutory engine — vacation pay (N-13-T08). The
+    payroll app is installed before this one, so its calculators are already in place."""
+    from numo9.payroll.items import apply_pay_items
+    from numo9.payroll.population import POPULATION_HOOKS
+    from numo9.payroll.runs import CALCULATORS
+
+    from .vacation import apply_vacation_pay
+
+    for chain in (CALCULATORS, POPULATION_HOOKS):
+        if apply_vacation_pay in chain:
+            continue
+        anchor = chain.index(apply_pay_items) + 1 if apply_pay_items in chain else len(chain)
+        chain.insert(anchor, apply_vacation_pay)

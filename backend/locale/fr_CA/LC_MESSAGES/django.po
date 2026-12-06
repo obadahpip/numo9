@@ -29168,6 +29168,29 @@ msgstr "Avec un certificat pour personnes handicapées approuvé."
 msgid "%(run)s reversed"
 msgstr "%(run)s contrepassée"
 
+msgid "Accrue and pay when vacation is taken"
+msgstr "Accumuler et payer lorsque les vacances sont prises"
+
+msgid "Pay with every pay (on each pay stub)"
+msgstr "Payer à chaque paie (sur chaque talon de paie)"
+
+msgid "vacation pay"
+msgstr "paie de vacances"
+
+msgid "Accrued vacation pay is kept in the balance and paid when the employee takes vacation; or it is paid with every pay. What is left is paid on termination."
+msgstr "La paie de vacances accumulée reste au solde et est versée lorsque l’employé prend ses vacances, ou elle est versée à chaque paie. Le solde restant est versé à la cessation d’emploi."
+
+msgid "Vacation pay on termination"
+msgstr "Paie de vacances à la cessation d’emploi"
+
+#, python-format
+msgid "Vacation pay %(rate)s %% of %(base)s"
+msgstr "Paie de vacances %(rate)s %% de %(base)s"
+
+#, python-format
+msgid "Vacation pay for %(days)s days taken"
+msgstr "Paie de vacances pour %(days)s jours pris"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -27436,3 +27436,26 @@ msgstr ""
 #, python-format
 msgid "%(run)s reversed"
 msgstr ""
+
+msgid "Accrue and pay when vacation is taken"
+msgstr ""
+
+msgid "Pay with every pay (on each pay stub)"
+msgstr ""
+
+msgid "vacation pay"
+msgstr ""
+
+msgid "Accrued vacation pay is kept in the balance and paid when the employee takes vacation; or it is paid with every pay. What is left is paid on termination."
+msgstr ""
+
+msgid "Vacation pay on termination"
+msgstr ""
+
+#, python-format
+msgid "Vacation pay %(rate)s %% of %(base)s"
+msgstr ""
+
+#, python-format
+msgid "Vacation pay for %(days)s days taken"
+msgstr ""
