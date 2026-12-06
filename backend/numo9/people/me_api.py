@@ -294,9 +294,11 @@ def stub_detail(line: Any, stub: Any = None) -> dict[str, Any]:
         .order_by("code")
     )
     worker = line.worker
+    row = stub_row(line, stub)
     return {
-        **stub_row(line, stub),
-        **groups,
+        **row,
+        **groups,  # the sections replace the row's benefits / deductions amounts …
+        "totals": {"benefits": row["benefits"], "deductions": row["deductions"]},  # … kept here
         "year_to_date": {
             "year": run.pay_date.year,
             "gross": _money(totals["gross"] or 0),

@@ -103,7 +103,7 @@ individuals.
 Once the XML is generated, **Issue to employees** gives every employee their slips:
 
 - each employee's **T4** (a contractor paid as a worker: their **T4A**) appears in their
-  **self-service** (My pay › Tax slips) with its boxes and the PDF copy to download; Québec
+  **self-service** (Tax slips) with its boxes and the PDF copy to download; Québec
   employees also see their **RL-1** amounts (Revenu Québec prescribes its own RL-1 forms, so there
   is no PDF of it here);
 - each employee with an email address gets **one email** with their copies attached, in their

@@ -1,5 +1,5 @@
 /** Fixtures of the self-service tests (M-06): Maya Chen at Maple & Pine (Ontario, bi-weekly). */
-import type { Me, StubRow } from "./api";
+import type { Me, StubDetailBody, StubRow } from "./api";
 
 export const ORG = "maple-pine";
 export const MAYA_ID = "00000000-0000-4000-8000-0000000006a1";
@@ -17,8 +17,94 @@ export const latestStub: StubRow = {
   deductions: "609.27",
   net: "1698.42",
   hours: "80.00",
-  pdf_available: false,
+  stub: {
+    id: "00000000-0000-4000-8000-0000000006d1",
+    version: 1,
+    reissued: false,
+    reason: "",
+    generated_at: "2026-11-27T14:00:00Z",
+    language: "en-ca",
+  },
+  pdf_available: true,
 };
+
+/** An earlier stub, re-issued after a correction (version 2). */
+export const earlierStub: StubRow = {
+  ...latestStub,
+  id: "00000000-0000-4000-8000-0000000006b2",
+  pay_date: "2026-11-13",
+  period_start: "2026-10-25",
+  period_end: "2026-11-07",
+  run_number: "2026-23",
+  gross: "2407.69",
+  deductions: "640.11",
+  net: "1767.58",
+  stub: {
+    id: "00000000-0000-4000-8000-0000000006d2",
+    version: 2,
+    reissued: true,
+    reason: "Overtime of 6 November was missing",
+    generated_at: "2026-11-20T14:00:00Z",
+    language: "en-ca",
+  },
+};
+
+/** The detail of the latest stub: the figures of the posted line (= the payroll register). */
+export function stubDetail(over: Partial<StubDetailBody> = {}): StubDetailBody {
+  return {
+    ...latestStub,
+    earnings: [
+      {
+        code: "salary",
+        kind: "earning",
+        label: "Salary",
+        quantity: "80.00",
+        rate: "28.8461",
+        amount: "2307.69",
+      },
+    ],
+    benefits: [],
+    deductions: [
+      {
+        code: "cpp",
+        kind: "statutory",
+        label: "cpp",
+        quantity: null,
+        rate: null,
+        amount: "126.71",
+      },
+      { code: "ei", kind: "statutory", label: "ei", quantity: null, rate: null, amount: "37.62" },
+      {
+        code: "income_tax",
+        kind: "statutory",
+        label: "income_tax",
+        quantity: null,
+        rate: null,
+        amount: "404.94",
+      },
+      {
+        code: "union_dues",
+        kind: "deduction",
+        label: "Union dues",
+        quantity: null,
+        rate: null,
+        amount: "40.00",
+      },
+    ],
+    reimbursements: [],
+    totals: { benefits: "0.00", deductions: "609.27" },
+    year_to_date: {
+      year: 2026,
+      gross: "55384.56",
+      net: "40762.08",
+      deductions: "14622.48",
+      statutory: { cpp: "3041.04", ei: "902.88", income_tax: "9718.56" },
+    },
+    deposit: "•••• 4521",
+    pay_method: "direct_deposit",
+    ...over,
+  };
+}
 
 export function me(over: Partial<Me> = {}): Me {
   return {

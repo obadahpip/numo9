@@ -19,7 +19,7 @@ import pytest
 from numo9.people import me_api
 from numo9.tenancy.context import org_context
 from tests.entitlement_helpers import package, subscribe
-from tests.me_helpers import claim_payload, self_service_org, send
+from tests.me_helpers import claim_payload, client_for, self_service_org, send
 
 pytestmark = pytest.mark.django_db
 
@@ -89,6 +89,22 @@ def test_pay_stubs_are_the_posted_lines_with_items_and_year_to_date(t: dict[str,
     assert (row["gross"], row["deductions"], row["net"]) == ("2615.38", "568.00", "2047.38")
     assert row["pay_date"] == "2026-12-11" and row["pdf_available"] is False
     stub = send(t["c_maya"], "get", f"{t['base']}/pay-stubs/{row['id']}").json()
+    assert stub["totals"] == {"benefits": "0.00", "deductions": "568.00"}
+    # M-06-T07: the stub's figures are the payroll register's (K-01 report of the run)
+    register = send(
+        client_for(t["dana"]),
+        "get",
+        f"/api/v1/o/{t['org'].public_id}/payroll/reports/register",
+        run=t["run"].number,
+    ).json()
+    keys = [c["key"] for c in register["columns"]]
+    maya = next(r for r in register["rows"] if r["kind"] == "row" and "Maya" in r["label"])
+    figures = dict(zip(keys, maya["values"], strict=True))
+    assert (figures["gross"], figures["deductions"], figures["net"]) == (
+        stub["gross"],
+        stub["totals"]["deductions"],
+        stub["net"],
+    )
     assert [i["code"] for i in stub["earnings"]] == ["salary"]
     assert [i["code"] for i in stub["deductions"]] == ["cpp", "ei", "income_tax"]
     assert "cpp_employer" not in json.dumps(stub)  # employer contributions aren't on a stub
