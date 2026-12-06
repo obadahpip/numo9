@@ -444,3 +444,63 @@ class StripePayout(OrgOwnedModel):
 
     def __str__(self) -> str:
         return self.payout_id
+
+
+class InvoicePayLink(OrgOwnedModel):
+    """A public pay link of an invoice (P-02-T02): ``/pay/<token>``, no sign-in.
+
+    The link belongs to the **invoice chain** (the ``Invoice`` row: 101, 101-1, 101-2 are its
+    revisions) — it always pays the **current** revision's balance, whatever revision was current
+    when it was made (``revision``: shown as "updated to 101-1" when it differs, P-02-T03). Only a
+    **hash** of the token is stored (``token_hash`` = SHA-256 hex of the random URL token, ≥ 256
+    bits): the database never holds a usable link, and a link is looked up by hash only
+    (``paylinks.find_link``); ``token_hint`` keeps the last 4 characters for the organisation's
+    screen. Revocable (``revoked_at``), optional expiry (``expires_at``), partial payments allowed
+    or not (``allow_partial``), views counted.
+
+    Looked up without an active organisation (the payer isn't signed in), like the quote links
+    (D-02): no row-level-security policy on this table; it holds no amounts or personal data.
+    """
+
+    invoice = models.ForeignKey(
+        "sales.Invoice",
+        on_delete=models.PROTECT,
+        related_name="pay_links",
+        verbose_name=_("invoice"),
+    )
+    revision = models.ForeignKey(
+        "sales.InvoiceRevision",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("revision when issued"),
+    )
+    token_hash = models.CharField(_("token hash"), max_length=64, unique=True, editable=False)
+    token_hint = models.CharField(_("token ends with"), max_length=8, blank=True)
+    expires_at = models.DateTimeField(_("expires at"), null=True, blank=True)
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    allow_partial = models.BooleanField(_("partial payments allowed"), default=False)
+    views = models.PositiveIntegerField(_("views"), default=0)
+    last_viewed_at = models.DateTimeField(_("last viewed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("invoice pay link")
+        verbose_name_plural = _("invoice pay links")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
+                name="payments_paylink_hash_format",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"pay link …{self.token_hint}"
+
+    @property
+    def is_revoked(self) -> bool:
+        return self.revoked_at is not None
+
+    def is_expired(self, now: Any = None) -> bool:
+        return self.expires_at is not None and self.expires_at <= (now or timezone.now())

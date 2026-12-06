@@ -32456,6 +32456,21 @@ msgstr "versements à comptabiliser"
 msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
 msgstr "Connecter le compte Stripe du cabinet pour vendre des services aux organisations clientes (P-03), terminer l’inscription et voir son statut"
 
+msgid "revision when issued"
+msgstr "révision au moment de l’émission"
+
+msgid "token ends with"
+msgstr "jeton se terminant par"
+
+msgid "partial payments allowed"
+msgstr "paiements partiels permis"
+
+msgid "invoice pay link"
+msgstr "lien de paiement de facture"
+
+msgid "invoice pay links"
+msgstr "liens de paiement de facture"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

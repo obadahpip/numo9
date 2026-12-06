@@ -30726,3 +30726,18 @@ msgstr ""
 
 msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
 msgstr ""
+
+msgid "revision when issued"
+msgstr ""
+
+msgid "token ends with"
+msgstr ""
+
+msgid "partial payments allowed"
+msgstr ""
+
+msgid "invoice pay link"
+msgstr ""
+
+msgid "invoice pay links"
+msgstr ""
