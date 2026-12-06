@@ -22,9 +22,11 @@ and the router sweep need it; an employee of two organisations switches organisa
   name, version}``, ``?download=1`` as an attachment) from the source N-05 registers
   (``register_stub_pdf`` → ``stubs.stub_file_url``), 404 ``self_service.stub_pdf_unavailable``
   while the line has no ready stub;
-- ``me/slips`` — ``GET`` your current slips (T4, T4A; RL-1 when built) of years whose slips were
-  generated (N-08-T18 replaces the rule with ``register_slip_source``); ``me/slips/<id>`` — the
-  boxes. No SIN, ever;
+- ``me/slips`` — ``GET`` your slips: the T4, T4A and RL-1 your employer **issued** to you
+  (N-08-T18 ``register_slip_source`` — before that, current slips of generated years);
+  ``me/slips/<id>`` — the boxes as issued; ``me/slips/<id>/pdf`` — a signed URL of the employee
+  copy (``register_slip_pdf``; 404 ``self_service.slip_pdf_unavailable`` for an RL-1). No SIN,
+  ever;
 - ``me/leave`` — ``GET`` your balances, the leave types you may request and your requests;
   ``me/leave/requests`` — ``POST`` a request for yourself (submitted at once by default; the M-03
   routing and notifications apply); ``me/leave/requests/<id>`` — ``GET``;
@@ -95,6 +97,12 @@ STUB_PDF_UNAVAILABLE = define(
     status.HTTP_404_NOT_FOUND,
 )
 
+SLIP_PDF_UNAVAILABLE = define(
+    "self_service.slip_pdf_unavailable",
+    _("There's no PDF of this slip here. The boxes on screen are the ones your employer filed."),
+    status.HTTP_404_NOT_FOUND,
+)
+
 # ---- seams for N-05 (stub PDF) and N-08-T18 (slip issue) -----------------------------------------
 
 #: ``link(line, download) -> {"url", "expires_at", "name", "version"} | None`` — the signed URL
@@ -120,14 +128,26 @@ def _generated_slips(worker: Worker) -> QuerySet[Any]:
     ).exclude(report_type=ReportType.CANCELLED)
 
 
-#: ``slips(worker) -> QuerySet[Slip]`` — the slips an employee sees; N-08-T18 (slip issue)
-#: replaces the default (current slips of generated / amended years) with ``register_slip_source``.
+#: ``slips(worker) -> QuerySet`` — the slips an employee sees; N-08-T18 (slip issue) replaces the
+#: default (current slips of generated / amended years) with ``register_slip_source``: the
+#: employee's current ``SlipIssue`` rows (T4, T4A and RL-1 as issued). Rows need ``public_id``,
+#: ``slip_year``, ``slip_type``, ``report_type``, ``province``, ``boxes`` (and ``file_key``).
 SlipSource = Callable[[Worker], QuerySet[Any]]
 SLIP_SOURCE: list[SlipSource] = [_generated_slips]
 
 
 def register_slip_source(source: SlipSource) -> None:
     SLIP_SOURCE[:] = [source]
+
+
+#: ``link(slip, download) -> {"url", "expires_at", "name"} | None`` — the signed URL of an issued
+#: slip's PDF (N-08-T18 registers ``numo9.yearend.issue.slip_link``); ``None``: no PDF (RL-1).
+SlipPdf = Callable[[Any, bool], dict[str, Any] | None]
+SLIP_PDF: list[SlipPdf] = []
+
+
+def register_slip_pdf(link: SlipPdf) -> None:
+    SLIP_PDF[:] = [link]
 
 
 # ---- helpers -------------------------------------------------------------------------------------
@@ -348,13 +368,15 @@ class PayStubPdfView(SelfServiceScope, APIView):
 
 
 def slip_row(slip: Any) -> dict[str, Any]:
+    issued = getattr(slip, "created_at", None) if hasattr(slip, "emailed_at") else None
     return {
         "id": str(slip.public_id),
         "tax_year": slip.slip_year.tax_year,
         "slip_type": slip.slip_type,
         "report_type": slip.report_type,
         "province": slip.province,
-        "pdf_available": False,
+        "issued_at": issued,
+        "pdf_available": bool(SLIP_PDF) and bool(getattr(slip, "file_key", "")),
     }
 
 
@@ -384,6 +406,27 @@ class SlipDetailView(SelfServiceScope, APIView):
         slip = self.own(request, rows, public_id)
         boxes = {str(k): v for k, v in sorted((slip.boxes or {}).items())}
         return Response({**slip_row(slip), "boxes": boxes})
+
+
+class SlipPdfView(SelfServiceScope, APIView):
+    allow_terminated = True
+
+    @requires_permission(MEMBER)
+    @requires_feature(PAY_READ)
+    @extend_schema(
+        operation_id="me_slip_pdf",
+        summary="A 5-minute signed URL of your slip's PDF (employee copy)",
+        parameters=[OpenApiParameter("download", OpenApiTypes.BOOL)],
+        responses={200: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        rows = SLIP_SOURCE[0](self.self_worker(request)).select_related("slip_year")
+        slip = self.own(request, rows, public_id)
+        download = request.query_params.get("download") in ("1", "true")
+        link = SLIP_PDF[0](slip, download) if SLIP_PDF else None
+        if link is None:
+            raise api_error(SLIP_PDF_UNAVAILABLE)
+        return Response(link)
 
 
 # ---- leave ---------------------------------------------------------------------------------------
@@ -1196,4 +1239,4 @@ class MeView(SelfServiceScope, APIView):
         )
 
 
-__all__ = ["register_slip_source", "register_stub_pdf"]
+__all__ = ["register_slip_pdf", "register_slip_source", "register_stub_pdf"]

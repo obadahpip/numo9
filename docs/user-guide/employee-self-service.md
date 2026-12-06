@@ -70,8 +70,9 @@ approval; approved hours go to your next pay run.
 ## Pay stubs and tax slips
 
 Your pay stubs are the pay runs your employer has **posted**: take-home pay, gross pay, each
-deduction (CPP or QPP, EI, income tax…), and year-to-date totals. Your T4 / T4A slips appear once
-your employer has generated them for the year. (The full stub viewer with the PDF download comes
+deduction (CPP or QPP, EI, income tax…), and year-to-date totals. Your T4 / T4A slips (and, in
+Québec, your RL-1) appear once your employer issues them for the year — you also receive them by
+email. (The full stub viewer with the PDF download comes
 with the pay-stub release; until then the latest pay is on your home.)
 
 ## Your details

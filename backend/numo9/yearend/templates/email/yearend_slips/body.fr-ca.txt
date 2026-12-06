@@ -1,0 +1,14 @@
+{% autoescape off %}Bonjour {{ first_name }},
+
+{% if amended %}{{ organisation }} a corrigé vos feuillets fiscaux pour {{ tax_year }} : {{ slips|join:", " }}. Utilisez-les pour produire votre déclaration de revenus; ils remplacent les précédents.{% else %}Vos feuillets fiscaux pour {{ tax_year }} sont prêts : {{ slips|join:", " }}. Vous en avez besoin pour produire votre déclaration de revenus.{% endif %}
+{% if has_pdf %}
+Vos copies sont jointes en PDF.{% endif %}{% if has_rl1 %}
+Les montants de votre relevé 1 sont dans le libre-service.{% endif %}{% if link %}
+Vous pouvez consulter vos feuillets en tout temps dans le libre-service :
+{{ link }}{% endif %}
+
+Des questions sur vos feuillets? Répondez à ce courriel.
+
+--
+{{ organisation }}
+{% endautoescape %}

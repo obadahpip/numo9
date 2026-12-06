@@ -37,6 +37,24 @@ def slip(year: SlipYear, **fields: Any) -> Slip:
         return row
 
 
+def issued(row: Slip, **fields: Any) -> Any:
+    """The slip as issued to its worker (N-08-T18) — no PDF (self-service tests)."""
+    from numo9.yearend.models import SlipIssue
+
+    with org_context(row.organisation):
+        return SlipIssue.objects.create(
+            organisation=row.organisation,
+            slip_year=row.slip_year,
+            worker=row.worker,
+            slip=row,
+            slip_type=row.slip_type,
+            report_type=row.report_type,
+            province=row.province,
+            boxes=dict(row.boxes),
+            **fields,
+        )
+
+
 def filing_org(name: str = "Maple & Pine Supply Co.") -> dict[str, Any]:
     """An employer ready to file (N-08-T14+): settings + address, RP account 123456782RP0001,
     complete transmitter settings, a 2026 slip year (RZ account for T5), two Ontario / Québec

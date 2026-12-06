@@ -844,6 +844,31 @@ class YearTransitionView(APIView):
         )
 
 
+class YearIssueView(APIView):
+    """Issue the year's slips to employees (N-08-T18): self-service + email."""
+
+    queryset = SlipYear._base_manager.none()
+
+    @requires_permission(YEAREND_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payroll_yearend_issue",
+        summary="Issue the generated slips to employees (self-service + email)",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, year: int) -> Response:
+        from .hub import overview
+        from .issue import issue
+
+        slip_year = _slip_year(year)
+        try:
+            result = issue(slip_year, acting_user())
+        except DjangoValidationError as error:
+            return refusal(error, "yearend.issue.refused")
+        return Response({**overview(current_org(), slip_year.tax_year), "result": result.as_json()})
+
+
 class YearFilingsView(APIView):
     queryset = SlipFiling._base_manager.none()
 

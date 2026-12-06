@@ -2,8 +2,8 @@
 
 /**
  * Year-end hub (N-08-T21) at `/o/:org/payroll/year-end` (wireframes N-08.1 – N-08.4): tax year and
- * status (icon + word), due date with its rule, the stepper (Review → Generate & validate → Issue,
- * the last shown "available with employee self-service"), readiness cards (Ready / Check / Fix /
+ * status (icon + word), due date with its rule, the stepper (Review → Generate & validate → Issue
+ * to employees — N-08-T18: self-service + email, with what was issued), readiness cards (Ready / Check / Fix /
  * Note — icon + word, a link to the screen that fixes it), the actions (prepare slips, mark as
  * reviewed, reopen, generate — disabled with the reason while a red card remains), the review
  * grids per slip type (main boxes, report type chip, problems, Summary totals row computed from the
@@ -171,6 +171,14 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
     else setStatus(r.body?.detail || fm(hubm.failed));
   };
 
+  const issueToEmployees = async () => {
+    const r = await hubApi.issue(org, year);
+    if (r.status === 200 && r.body.result) {
+      const { issued, emailed } = r.body.result;
+      await reload(fm(hubm.issued, { issued, emailed }));
+    } else setStatus(refusalText(r.body) || fm(hubm.failed));
+  };
+
   const fileAmendments = async (type: SlipType) => {
     const r = await hubApi.fileAmendments(org, year, type, "");
     if (r.status === 201) await reload(fm(hubm.done));
@@ -192,7 +200,10 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
     (t) => LABELS[t],
   );
   const years = [0, 1, 2].map((n) => new Date().getFullYear() - 1 - n);
-  const step = overview.status === "open" ? 0 : overview.status === "reviewed" ? 1 : 2;
+  const issue = overview.issue;
+  const allIssued = Boolean(issue && issue.issued > 0 && issue.to_issue === 0);
+  const step =
+    overview.status === "open" ? 0 : overview.status === "reviewed" ? 1 : allIssued ? 3 : 2;
   const stepState = (index: number) => {
     if (index < step) return ` (${fm(hubm.stepDone)})`;
     return index === step ? ` (${fm(hubm.stepCurrent)})` : "";
@@ -299,7 +310,33 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
               {generateReason}
             </span>
           ) : null}
+          {filed && issue?.can_issue ? (
+            <Button
+              variant={allIssued ? "secondary" : "primary"}
+              aria-describedby={`${ids}-issue`}
+              onClick={() => void issueToEmployees()}
+            >
+              {fm(hubm.issue)}
+            </Button>
+          ) : null}
         </div>
+        {filed && issue ? (
+          <div id={`${ids}-issue`} className="flex flex-col gap-1 text-sm" data-issue>
+            {issue.issued ? (
+              <span>
+                {fm(hubm.issueSummary, {
+                  issued: issue.issued,
+                  employees: issue.employees,
+                  emailed: issue.emailed ?? 0,
+                })}
+              </span>
+            ) : null}
+            {issue.to_issue ? (
+              <span>{fm(hubm.issuePending, { count: issue.to_issue })}</span>
+            ) : null}
+            <span className="text-fg-muted">{fm(hubm.issueHelp)}</span>
+          </div>
+        ) : null}
         <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => void saveRz(e)}>
           <label className="flex flex-col gap-1 text-sm" htmlFor={`${ids}-rz`}>
             {fm(hubm.rzAccount)}

@@ -12544,7 +12544,7 @@
       "steps": "Steps",
       "stepReview": "1 Review the slips",
       "stepGenerate": "2 Generate and validate the XML",
-      "stepIssue": "3 Issue to employees — available with employee self-service",
+      "stepIssue": "3 Issue to employees",
       "stepDone": "done",
       "stepCurrent": "current step",
       "readiness": "Readiness",
@@ -12612,7 +12612,12 @@
       "fileAmendments": "File the amended {type} return ({count, plural, one {# change} other {# changes}})",
       "rl1": "RL-1 data for Revenu Québec (CSV)",
       "downloads": "Downloads",
-      "efile": "More than 5 {types} slips: the CRA requires you to file them over the Internet. Numo9 prepares and validates the XML; you upload it with Internet File Transfer — Numo9 never files."
+      "efile": "More than 5 {types} slips: the CRA requires you to file them over the Internet. Numo9 prepares and validates the XML; you upload it with Internet File Transfer — Numo9 never files.",
+      "issue": "Issue to employees",
+      "issueHelp": "Each employee sees their own slips in self-service and gets one email with their copies, in their language.",
+      "issueSummary": "{issued, plural, one {# slip} other {# slips}} issued to {employees, plural, one {# employee} other {# employees}} ({emailed} by email).",
+      "issuePending": "{count, plural, one {# slip} other {# slips}} not issued yet.",
+      "issued": "Issued {issued, plural, one {# slip} other {# slips}}; {emailed, plural, one {# email} other {# emails}} sent."
     }
   },
   "selfService": {

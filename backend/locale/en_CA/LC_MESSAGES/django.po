@@ -28394,3 +28394,18 @@ msgstr ""
 
 msgid "emailed at"
 msgstr ""
+
+msgid "Generate the year's slips before issuing them to employees."
+msgstr ""
+
+msgid "There's no PDF of this slip here. The boxes on screen are the ones your employer filed."
+msgstr ""
+
+msgid "Year-end slips issued to employees"
+msgstr ""
+
+msgid "issued slip"
+msgstr ""
+
+msgid "issued slips"
+msgstr ""

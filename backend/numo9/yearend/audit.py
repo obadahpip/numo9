@@ -3,7 +3,8 @@
 Business events, written where they happen (``event``): ``yearend.slip_year.reviewed`` /
 ``.reopened`` / ``.generated`` (``workflow``), ``yearend.filing.generated`` and
 ``yearend.filing.validated`` (``filings`` / ``validation``), ``yearend.slip.amended`` and
-``yearend.slip.cancelled`` (``amendments`` — a change after generation, with the reason). Every
+``yearend.slip.cancelled`` (``amendments`` — a change after generation, with the reason),
+``yearend.slip_year.issued`` (``issue`` — slips issued to employees, N-08-T18). Every
 year-end model also gets the generic created / updated / deleted diffs (``AuditedModel``).
 ``ACTIONS`` and ``SCOPE_TYPES`` are registered in ``YearendConfig.ready``: labelled events and
 ``?scope=yearend`` in the audit viewer.
@@ -24,6 +25,7 @@ ACTIONS: dict[str, Promise] = {
     "yearend.filing.validated": _("Year-end XML return validated"),
     "yearend.slip.amended": _("Slip amended after filing"),
     "yearend.slip.cancelled": _("Slip cancelled after filing"),
+    "yearend.slip_year.issued": _("Year-end slips issued to employees"),
 }
 
 SCOPE_TYPES: tuple[str, ...] = (
@@ -36,6 +38,7 @@ SCOPE_TYPES: tuple[str, ...] = (
     "yearend.T5AccountFlag",
     "yearend.T5Recipient",
     "yearend.T5Payment",
+    "yearend.SlipIssue",
 )
 
 

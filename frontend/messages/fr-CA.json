@@ -12544,7 +12544,7 @@
       "steps": "Étapes",
       "stepReview": "1 Réviser les feuillets",
       "stepGenerate": "2 Produire et valider le XML",
-      "stepIssue": "3 Remettre aux employés — offert avec le libre-service des employés",
+      "stepIssue": "3 Remettre aux employés",
       "stepDone": "terminée",
       "stepCurrent": "étape en cours",
       "readiness": "État de préparation",
@@ -12612,7 +12612,12 @@
       "fileAmendments": "Produire la déclaration {type} modificative ({count, plural, one {# changement} other {# changements}})",
       "rl1": "Données du RL-1 pour Revenu Québec (CSV)",
       "downloads": "Téléchargements",
-      "efile": "Plus de 5 feuillets {types} : l’ARC exige que vous les produisiez par Internet. Numo9 prépare et valide le XML; vous le téléversez avec le Transfert de fichiers par Internet — Numo9 ne produit jamais la déclaration à votre place."
+      "efile": "Plus de 5 feuillets {types} : l’ARC exige que vous les produisiez par Internet. Numo9 prépare et valide le XML; vous le téléversez avec le Transfert de fichiers par Internet — Numo9 ne produit jamais la déclaration à votre place.",
+      "issue": "Remettre aux employés",
+      "issueHelp": "Chaque employé voit ses propres feuillets dans le libre-service et reçoit un courriel avec ses copies, dans sa langue.",
+      "issueSummary": "{issued, plural, one {# feuillet remis} other {# feuillets remis}} à {employees, plural, one {# employé} other {# employés}} ({emailed} par courriel).",
+      "issuePending": "{count, plural, one {# feuillet pas encore remis} other {# feuillets pas encore remis}}.",
+      "issued": "{issued, plural, one {# feuillet remis} other {# feuillets remis}}; {emailed, plural, one {# courriel envoyé} other {# courriels envoyés}}."
     }
   },
   "selfService": {

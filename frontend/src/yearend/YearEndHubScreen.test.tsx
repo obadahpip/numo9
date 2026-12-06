@@ -322,3 +322,41 @@ it("shows the e-file notice past five slips of a type", async () => {
     "More than 5 T4 slips: the CRA requires you to file them over the Internet.",
   );
 });
+
+it("issues the generated slips to employees and shows what was issued (N-08-T18)", async () => {
+  const issue = { can_issue: true, issued: 0, employees: 0, emailed: 0, to_issue: 2, last: null };
+  const generated = overview({ status: "generated", readiness: [], issue });
+  const state = { overview: generated, filings: [{ ...FILING, valid: true, issues: [] }] };
+  const calls = serve(state, (url, method) => {
+    if (url.endsWith("/issue") && method === "POST") {
+      state.overview = {
+        ...generated,
+        issue: { ...issue, issued: 2, employees: 2, emailed: 2, to_issue: 0 },
+      };
+      return {
+        body: {
+          ...state.overview,
+          result: { issued: 2, by_type: { t4: 2 }, withdrawn: 0, employees: 2, emailed: 2 },
+        },
+      };
+    }
+    return null;
+  });
+  const { container } = renderWithIntl(<YearEndHubScreen org="acme" year={2026} />);
+  expect(await screen.findByText("2 slips not issued yet.")).toBeInTheDocument();
+  expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent(
+    "3 Issue to employees",
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Issue to employees" }));
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Issued 2 slips; 2 emails sent."),
+  );
+  expect(calls.filter((c) => c.method === "POST").map((c) => c.url.split("/").pop())).toEqual([
+    "issue",
+  ]);
+  expect(container.querySelector("[data-issue]")).toHaveTextContent(
+    "2 slips issued to 2 employees (2 by email).",
+  );
+  expect(screen.getByText("3 Issue to employees (done)")).toBeInTheDocument();
+  await expectNoAxeViolations(container);
+});
