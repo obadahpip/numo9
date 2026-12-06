@@ -12275,6 +12275,23 @@
       "notLinkedBody": "Votre compte n’est lié à aucun dossier d’employé dans cette organisation. Demandez aux RH de vous inviter au libre-service à partir de votre dossier d’employé.",
       "notLinkedTitle": "Le libre-service n’est pas encore configuré pour vous ici",
       "retry": "Réessayer"
+    },
+    "leave": {
+      "available": "{days, plural, one {# jour disponible} other {# jours disponibles}}",
+      "balanceLine": "Solde de {balance} · {pending} en attente d’approbation",
+      "balances": "Vos soldes",
+      "cancel": "Annuler la demande",
+      "cancelled": "Votre demande pour {dates} a été annulée.",
+      "dates": "{start} – {end}",
+      "failed": "Vos congés n’ont pas pu être chargés.",
+      "filed": "Votre demande a été envoyée pour approbation.",
+      "noPolicy": "Aucune politique de congé ne s’applique encore à vous. Communiquez avec les RH si cela vous semble une erreur.",
+      "noRequests": "Vous n’avez encore demandé aucun congé.",
+      "reason": "Motif : {reason}",
+      "request": "Demander un congé",
+      "requests": "Vos demandes",
+      "title": "Congés",
+      "kind": "{policy} · {days}"
     }
   }
 }

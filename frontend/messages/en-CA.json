@@ -12275,6 +12275,23 @@
       "notLinkedBody": "Your sign-in isn't linked to an employee record in this organisation. Ask HR to invite you to self-service from your employee record.",
       "notLinkedTitle": "Self-service isn't set up for you here yet",
       "retry": "Try again"
+    },
+    "leave": {
+      "available": "{days, plural, one {# day available} other {# days available}}",
+      "balanceLine": "{balance} balance · {pending} pending approval",
+      "balances": "Your balances",
+      "cancel": "Cancel request",
+      "cancelled": "Your request for {dates} was cancelled.",
+      "dates": "{start} – {end}",
+      "failed": "Your time off couldn't be loaded.",
+      "filed": "Your request was sent for approval.",
+      "noPolicy": "No leave policy applies to you yet. Ask HR if that seems wrong.",
+      "noRequests": "You haven't asked for time off yet.",
+      "reason": "Reason: {reason}",
+      "request": "Request time off",
+      "requests": "Your requests",
+      "title": "Time off",
+      "kind": "{policy} · {days}"
     }
   }
 }
