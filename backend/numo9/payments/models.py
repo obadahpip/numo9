@@ -35,6 +35,8 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from numo9.security.fields import EncryptedField
+
 
 class GatewayProvider(models.TextChoices):
     STRIPE = "stripe", _("Stripe")
@@ -151,6 +153,9 @@ class PaymentGatewayAccount(models.Model):
         related_name="+",
         verbose_name=_("payouts bank account"),
     )
+    #: A Standard account's own secret key (P-01-T05) — encrypted at rest, never logged or
+    #: answered; empty for Express accounts (Numo9 acts with the platform key).
+    secret_key = EncryptedField(_("account secret key"), max_length=255, blank=True)
     status_synced_at = models.DateTimeField(_("status refreshed at"), null=True, blank=True)
     restricted_notified_at = models.DateTimeField(
         _("restriction notified at"), null=True, blank=True

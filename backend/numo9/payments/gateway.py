@@ -86,7 +86,10 @@ class StripeConnectGateway:
 
         from .config import secret_key as configured_key
 
-        options: dict[str, Any] = {}
+        options: dict[str, Any] = {
+            # retried requests carry the same idempotency key (safe); 0 in tests
+            "max_network_retries": int(getattr(settings, "NUMO9_STRIPE_NETWORK_RETRIES", 2)),
+        }
         if getattr(settings, "STRIPE_API_BASE", ""):
             options["base_addresses"] = {
                 "api": settings.STRIPE_API_BASE,
@@ -136,6 +139,10 @@ class StripeConnectGateway:
     def retrieve_account(self, account: str) -> dict[str, Any]:
         return _plain(self._call(lambda: self.client.v1.accounts.retrieve(account)))
 
+    def whoami(self) -> dict[str, Any]:
+        """The account the key itself belongs to (a Standard account's own key, P-01-T05)."""
+        return _plain(self._call(lambda: self.client.v1.accounts.retrieve_current()))
+
     def create_account_session(self, account: str) -> str:
         session = self._call(
             lambda: self.client.v1.account_sessions.create(
@@ -177,6 +184,15 @@ def connect_enabled() -> bool:
     from .config import secret_key
 
     return bool(getattr(settings, "NUMO9_CONNECT_GATEWAY", "")) or bool(secret_key())
+
+
+def gateway_for(account: Any) -> OrgPaymentGateway:
+    """The gateway acting for ``account``: with its own (encrypted) key when it is a Standard
+    account that has one (P-01-T05), else the platform gateway."""
+    own = str(getattr(account, "secret_key", "") or "")
+    if own and not getattr(settings, "NUMO9_CONNECT_GATEWAY", ""):
+        return StripeConnectGateway(secret_key=own)
+    return get_gateway()
 
 
 def get_gateway() -> OrgPaymentGateway:

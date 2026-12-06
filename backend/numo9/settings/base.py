@@ -280,6 +280,18 @@ NUMO9_BILLING_GATEWAY = ""
 # Gateway used by the sync job: a dotted path to a class (tests), or empty = the Stripe API when a
 # key is set, otherwise off.
 NUMO9_STRIPE_GATEWAY = ""
+# Online payments (P-01, ADR-0017): Stripe Connect for organisations' and practices' own customer
+# payments, on the platform account (STRIPE_SECRET_KEY). The Connect webhook endpoint
+# (/webhooks/stripe/connect/) has its own signing secret; empty = the endpoint refuses every event.
+# NUMO9_CONNECT_GATEWAY: a dotted path to a class (tests), or empty = the Stripe API when a key is
+# set. Live keys (sk_live_ / rk_live_) are used only where NUMO9_STRIPE_LIVE_ALLOWED is True —
+# production settings only (P-01-T05); elsewhere a live key is refused (system check payments.E001
+# and no gateway). Application fee in basis points on organisations' / practices' charges: 0 =
+# none (ADR-0017 default; a Platform Owner decision).
+STRIPE_CONNECT_WEBHOOK_SECRET = env_str("STRIPE_CONNECT_WEBHOOK_SECRET", "")
+NUMO9_CONNECT_GATEWAY = ""
+NUMO9_STRIPE_LIVE_ALLOWED = False
+NUMO9_CONNECT_APPLICATION_FEE_BPS = env_int("NUMO9_CONNECT_APPLICATION_FEE_BPS", 0)
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of

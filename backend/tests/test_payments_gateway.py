@@ -43,13 +43,18 @@ from tests.payments_helpers import FAKE_PATH, FakeConnectGateway, fixture, owned
 
 pytestmark = pytest.mark.django_db
 API = "https://api.stripe.com"
-KEY = "sk_test_51Numo9FakeKeyForTestsOnly"  # noqa: S105 - a test placeholder
+KEY = "sk_test_" + "x" * 24  # a test placeholder (not a key)
 
 
 @pytest.fixture
 def stripe_http() -> Iterator[responses.RequestsMock]:
     with (
-        override_settings(STRIPE_SECRET_KEY=KEY, NUMO9_CONNECT_GATEWAY="", STRIPE_API_BASE=""),
+        override_settings(
+            STRIPE_SECRET_KEY=KEY,
+            NUMO9_CONNECT_GATEWAY="",
+            STRIPE_API_BASE="",
+            NUMO9_STRIPE_NETWORK_RETRIES=0,
+        ),
         responses.RequestsMock(assert_all_requests_are_fired=False) as mock,
     ):
         yield mock

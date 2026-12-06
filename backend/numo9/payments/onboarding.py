@@ -29,9 +29,9 @@ from django.utils import timezone
 
 from numo9.tenancy.models import Organisation, Practice
 
-from .config import current_mode
+from .config import assert_mode, current_mode
 from .errors import GatewayError
-from .gateway import get_gateway
+from .gateway import gateway_for, get_gateway
 from .models import GatewayStatus, GatewayTopology, PaymentGatewayAccount, derive_status
 
 #: The parts of Stripe's ``requirements`` hash Numo9 keeps.
@@ -160,25 +160,26 @@ def _require_account(row: PaymentGatewayAccount) -> str:
         from .errors import NOT_CONNECTED
 
         raise CatalogueError(NOT_CONNECTED)
+    assert_mode(row)
     return row.stripe_account_id
 
 
 def onboarding_session(row: PaymentGatewayAccount) -> str:
-    return get_gateway().create_account_session(_require_account(row))
+    return gateway_for(row).create_account_session(_require_account(row))
 
 
 def onboarding_link(row: PaymentGatewayAccount, *, refresh_url: str, return_url: str) -> str:
-    return get_gateway().create_account_link(
+    return gateway_for(row).create_account_link(
         _require_account(row), refresh_url=refresh_url, return_url=return_url
     )
 
 
 def dashboard_link(row: PaymentGatewayAccount) -> str:
-    return get_gateway().create_login_link(_require_account(row))
+    return gateway_for(row).create_login_link(_require_account(row))
 
 
 def refresh(row: PaymentGatewayAccount) -> PaymentGatewayAccount:
-    data = get_gateway().retrieve_account(_require_account(row))
+    data = gateway_for(row).retrieve_account(_require_account(row))
     with transaction.atomic():
         row = PaymentGatewayAccount.objects.select_for_update().get(pk=row.pk)
         apply_account(row, data)

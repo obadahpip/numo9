@@ -30486,3 +30486,12 @@ msgstr ""
 
 msgid "Online payments aren't connected yet. Connect Stripe in Settings ▸ Payments first."
 msgstr ""
+
+msgid "This Stripe account was connected in another mode (test / live) than this server uses."
+msgstr ""
+
+msgid "That isn't a Stripe secret or restricted key of the mode this server uses."
+msgstr ""
+
+msgid "account secret key"
+msgstr ""
