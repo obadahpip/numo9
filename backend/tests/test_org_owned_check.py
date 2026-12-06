@@ -176,6 +176,14 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Remittance rules (N-07-T03): reviewed — CRA periods and due dates per remitter
                 # type, the same for every organisation.
                 "remittances.RemittanceRule",
+                # Website CMS (Q-03-T02): reviewed — Numo9's marketing pages, revisions, blog,
+                # FAQ and media library, no organisation data.
+                "website_cms.Page",
+                "website_cms.PageLocale",
+                "website_cms.PageRevision",
+                "website_cms.BlogPost",
+                "website_cms.FAQItem",
+                "website_cms.MediaAsset",
             }
         )
         == PLATFORM_MODELS

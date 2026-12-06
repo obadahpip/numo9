@@ -3214,3 +3214,69 @@ change is `payroll.practicepayrollaccess.created` / `updated` in the organisatio
 in the organisation, with `meta.on_behalf_of = {"id", "name"}` and the actor label
 "Name (email) — on behalf of <practice>" (sealed into the hash chain).
 
+## Website CMS (`website_cms`, Q-03) {#website-cms}
+
+Platform data (no organisation, no RLS): the public website's content, edited in the Django
+admin and served by the public content API. Model design: [Website CMS](../architecture/website-cms.md).
+
+### `website_cms_page` — a website page {#website-cms-page}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `key` | varchar(80) | no | Internal name, unique, slug format (`cms_page_key_format`) — `home`, `pricing`, `legal-privacy` |
+| `kind` | varchar(16) | no | `standard` / `product` / `legal` / `landing` |
+| `created_at`, `updated_at`, `created_by_id` | | | |
+
+### `website_cms_pagelocale` — one language of a page {#website-cms-pagelocale}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `page_id` | bigint → `website_cms_page` | no | One row per page × locale (`cms_page_locale_unique`) |
+| `locale` | varchar(5) | no | `en-ca` / `fr-ca` |
+| `slug` | varchar(120) | no | Unique per locale (`cms_page_slug_per_locale`), slug format |
+| `status` | varchar(16) | no | `draft` / `scheduled` (needs `publish_at`) / `published` (needs `published_revision_id` and `published_at`) / `archived` |
+| `publish_at` | timestamptz | yes | Scheduled publication; partial index `cms_page_locale_due_idx` for the scheduler |
+| `published_at` | timestamptz | yes | When the live revision was published |
+| `latest_revision_id` | bigint → `website_cms_pagerevision` | yes | What the editor and the preview see |
+| `published_revision_id` | bigint → `website_cms_pagerevision` | yes | What the public API serves |
+| `updated_at`, `updated_by_id` | | | |
+
+### `website_cms_pagerevision` — a saved version (append-only) {#website-cms-pagerevision}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `page_locale_id` | bigint → `website_cms_pagelocale` | no | PROTECT |
+| `number` | integer | no | 1, 2, 3… per page locale (`cms_page_revision_number_unique`) |
+| `title`, `meta_title`, `meta_description` | varchar(120 / 70 / 300) | no | Search title empty = the title |
+| `blocks` | jsonb | no | Ordered typed blocks (`numo9/website_cms/schemas/`) |
+| `note` | varchar(200) | no | e.g. "Restored from version 3" |
+| `restored_from_id` | bigint → self | yes | The revision a rollback copied |
+| `created_at`, `created_by_id` | | | |
+
+Trigger `append_only` (django-pgtrigger) refuses UPDATE and DELETE.
+
+### `website_cms_blogpost` — blog article {#website-cms-blogpost}
+
+`translation_key` (uuid, shared by the article's locales; unique with `locale`), `locale`, `slug`
+(unique per locale), `title`, `excerpt`, `body` (sanitised HTML), `cover_id` → media asset,
+`author_name`, `topic`, `meta_description`, `status` (as page locales), `publish_at`,
+`published_at`, timestamps, `created_by_id`.
+
+### `website_cms_faqitem` — FAQ question {#website-cms-faqitem}
+
+`translation_key` (unique with `locale`), `locale`, `topic` (slug), `question`, `answer`
+(sanitised HTML), `position`, `status`, timestamps. Index `cms_faq_topic_idx` (locale, topic,
+position).
+
+### `website_cms_mediaasset` — media library image {#website-cms-mediaasset}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `file_key` | varchar(500) | no | Object key in the A-06 `files` bucket under `cms/` — unique |
+| `filename`, `content_type`, `size`, `sha256` | | no | |
+| `width`, `height` | integer | no | ≥ 1 (`cms_media_dimensions`) |
+| `alt_text_en` | varchar(250) | no | Required, not blank (`cms_media_alt_text_required`) |
+| `alt_text_fr` | varchar(250) | no | Blank = the English alt text is used |
+| `renditions` | jsonb | no | Resized copies by width |
+| `created_at`, `created_by_id`, `archived_at` | | | |

@@ -30425,6 +30425,144 @@ msgstr "exportations du grand livre"
 msgid "This download link has expired or isn't valid. Start a new export."
 msgstr "Ce lien de téléchargement est expiré ou n'est pas valide. Lancez une nouvelle exportation."
 
+msgid "Website CMS"
+msgstr "Gestion du contenu du site Web"
+
+msgid "Standard page"
+msgstr "Page standard"
+
+msgid "Product page"
+msgstr "Page de produit"
+
+msgid "Legal page"
+msgstr "Page juridique"
+
+msgid "Landing page"
+msgstr "Page d’accueil de campagne"
+
+msgid "Internal name, the same in every language (home, pricing, legal-privacy)."
+msgstr "Nom interne, le même dans chaque langue (home, pricing, legal-privacy)."
+
+msgid "website page"
+msgstr "page du site Web"
+
+msgid "website pages"
+msgstr "pages du site Web"
+
+msgid "page"
+msgstr "page"
+
+msgid "The page's address after the language: /en-ca/<address>. Unique per language."
+msgstr "L’adresse de la page après la langue : /fr-ca/<adresse>. Unique pour chaque langue."
+
+msgid "publish at"
+msgstr "publier le"
+
+msgid "latest revision"
+msgstr "dernière version"
+
+msgid "published revision"
+msgstr "version publiée"
+
+msgid "page language"
+msgstr "langue de la page"
+
+msgid "page languages"
+msgstr "langues de la page"
+
+msgid "search title"
+msgstr "titre pour les moteurs de recherche"
+
+msgid "Shown by search engines; the title when empty. 70 characters at most."
+msgstr "Affiché par les moteurs de recherche; le titre s’il est vide. 70 caractères au plus."
+
+msgid "search description"
+msgstr "description pour les moteurs de recherche"
+
+msgid "One or two sentences shown under the title in search results."
+msgstr "Une ou deux phrases affichées sous le titre dans les résultats de recherche."
+
+msgid "blocks"
+msgstr "blocs"
+
+msgid "restored from"
+msgstr "restaurée à partir de"
+
+msgid "saved at"
+msgstr "enregistrée le"
+
+msgid "saved by"
+msgstr "enregistrée par"
+
+msgid "page revision"
+msgstr "version de la page"
+
+msgid "page revisions"
+msgstr "versions de la page"
+
+msgid "width (px)"
+msgstr "largeur (px)"
+
+msgid "height (px)"
+msgstr "hauteur (px)"
+
+msgid "alt text (English)"
+msgstr "texte de remplacement (anglais)"
+
+msgid "What the image shows, for people using a screen reader. Required."
+msgstr "Ce que montre l’image, pour les personnes qui utilisent un lecteur d’écran. Obligatoire."
+
+msgid "alt text (French)"
+msgstr "texte de remplacement (français)"
+
+msgid "renditions"
+msgstr "déclinaisons"
+
+msgid "Resized copies by width: {\"640\": {\"key\": ..., \"height\": ...}}."
+msgstr "Copies redimensionnées par largeur : {\"640\": {\"key\": ..., \"height\": ...}}."
+
+msgid "uploaded at"
+msgstr "téléversé le"
+
+msgid "media asset"
+msgstr "fichier média"
+
+msgid "media library"
+msgstr "médiathèque"
+
+msgid "Shared by the English and French versions of the same article."
+msgstr "Commune aux versions anglaise et française du même article."
+
+msgid "article"
+msgstr "article"
+
+msgid "Formatted text; sanitised on save."
+msgstr "Texte mis en forme; nettoyé à l’enregistrement."
+
+msgid "cover image"
+msgstr "image de couverture"
+
+msgid "topic"
+msgstr "sujet"
+
+msgid "blog post"
+msgstr "billet de blogue"
+
+msgid "blog posts"
+msgstr "billets de blogue"
+
+msgid "Shared by the English and French versions of the same question."
+msgstr "Commune aux versions anglaise et française de la même question."
+
+msgid "pricing, payroll, security…"
+msgstr "tarifs, paie, sécurité…"
+
+msgid "FAQ item"
+msgstr "question de la FAQ"
+
+msgid "FAQ items"
+msgstr "questions de la FAQ"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

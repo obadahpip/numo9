@@ -28695,3 +28695,141 @@ msgstr ""
 
 msgid "This download link has expired or isn't valid. Start a new export."
 msgstr ""
+
+msgid "Website CMS"
+msgstr ""
+
+msgid "Standard page"
+msgstr ""
+
+msgid "Product page"
+msgstr ""
+
+msgid "Legal page"
+msgstr ""
+
+msgid "Landing page"
+msgstr ""
+
+msgid "Internal name, the same in every language (home, pricing, legal-privacy)."
+msgstr ""
+
+msgid "website page"
+msgstr ""
+
+msgid "website pages"
+msgstr ""
+
+msgid "page"
+msgstr ""
+
+msgid "The page's address after the language: /en-ca/<address>. Unique per language."
+msgstr ""
+
+msgid "publish at"
+msgstr ""
+
+msgid "latest revision"
+msgstr ""
+
+msgid "published revision"
+msgstr ""
+
+msgid "page language"
+msgstr ""
+
+msgid "page languages"
+msgstr ""
+
+msgid "search title"
+msgstr ""
+
+msgid "Shown by search engines; the title when empty. 70 characters at most."
+msgstr ""
+
+msgid "search description"
+msgstr ""
+
+msgid "One or two sentences shown under the title in search results."
+msgstr ""
+
+msgid "blocks"
+msgstr ""
+
+msgid "restored from"
+msgstr ""
+
+msgid "saved at"
+msgstr ""
+
+msgid "saved by"
+msgstr ""
+
+msgid "page revision"
+msgstr ""
+
+msgid "page revisions"
+msgstr ""
+
+msgid "width (px)"
+msgstr ""
+
+msgid "height (px)"
+msgstr ""
+
+msgid "alt text (English)"
+msgstr ""
+
+msgid "What the image shows, for people using a screen reader. Required."
+msgstr ""
+
+msgid "alt text (French)"
+msgstr ""
+
+msgid "renditions"
+msgstr ""
+
+msgid "Resized copies by width: {\"640\": {\"key\": ..., \"height\": ...}}."
+msgstr ""
+
+msgid "uploaded at"
+msgstr ""
+
+msgid "media asset"
+msgstr ""
+
+msgid "media library"
+msgstr ""
+
+msgid "Shared by the English and French versions of the same article."
+msgstr ""
+
+msgid "article"
+msgstr ""
+
+msgid "Formatted text; sanitised on save."
+msgstr ""
+
+msgid "cover image"
+msgstr ""
+
+msgid "topic"
+msgstr ""
+
+msgid "blog post"
+msgstr ""
+
+msgid "blog posts"
+msgstr ""
+
+msgid "Shared by the English and French versions of the same question."
+msgstr ""
+
+msgid "pricing, payroll, security…"
+msgstr ""
+
+msgid "FAQ item"
+msgstr ""
+
+msgid "FAQ items"
+msgstr ""

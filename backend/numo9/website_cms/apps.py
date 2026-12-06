@@ -1,0 +1,12 @@
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+
+class WebsiteCmsConfig(AppConfig):
+    """Website CMS (Q-03): pages with typed blocks, revisions, blog, FAQ and media library of the
+    public Numo9 website — platform data edited in the Django admin, read through the public
+    content API."""
+
+    name = "numo9.website_cms"
+    label = "website_cms"
+    verbose_name = _("Website CMS")
