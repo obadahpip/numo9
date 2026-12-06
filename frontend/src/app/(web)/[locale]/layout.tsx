@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 
 import { defineMessages } from "@/i18n";
 import { getFormatMessage } from "@/i18n/server";
+import { SiteFooter } from "@/web/layout/SiteFooter";
+import { SiteHeader } from "@/web/layout/SiteHeader";
+import { WebAnalytics } from "@/web/layout/WebAnalytics";
 import { isWebSegment, WEB_SEGMENTS } from "@/web/locale";
 
 const messages = defineMessages({
@@ -51,6 +54,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Cookie-less analytics endpoint (Q-01-T08): an https URL in NUMO9_ANALYTICS_URL, else none. */
+function analyticsEndpoint(): string | null {
+  const raw = process.env.NUMO9_ANALYTICS_URL?.trim();
+  if (!raw) return null;
+  try {
+    return new URL(raw).protocol === "https:" ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function WebLayout({
   children,
   params,
@@ -60,12 +74,19 @@ export default async function WebLayout({
 }) {
   const { locale } = await params;
   if (!isWebSegment(locale)) notFound();
+  const fm = await getFormatMessage();
   return (
     <div
       data-site="web"
       className="flex min-h-screen flex-col bg-web-paper text-base text-web-text"
     >
+      <SiteHeader segment={locale} />
       {children}
+      <SiteFooter segment={locale} fm={fm} year={new Date().getFullYear()} />
+      <WebAnalytics
+        endpoint={analyticsEndpoint()}
+        domain={process.env.NUMO9_ANALYTICS_DOMAIN ?? "numo9"}
+      />
     </div>
   );
 }

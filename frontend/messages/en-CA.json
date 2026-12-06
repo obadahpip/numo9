@@ -13251,6 +13251,65 @@
       "noPackages": "Packages are being finalised. Contact us for current prices.",
       "perMonth": "{price} per month",
       "title": "Packages and prices"
+    },
+    "footer": {
+      "about": "About",
+      "acceptableUse": "Acceptable use",
+      "company": "Numo9",
+      "contact": "Contact",
+      "cookies": "Cookies",
+      "copyright": "© {year} Numo9. Prices in Canadian dollars, before GST/HST.",
+      "help": "Help",
+      "label": "Site",
+      "legal": "Legal",
+      "noCookies": "This site uses no tracking cookies.",
+      "privacy": "Privacy",
+      "products": "Products",
+      "security": "Security",
+      "status": "System status",
+      "tagline": "Numbers build a brighter tomorrow.",
+      "terms": "Terms"
+    },
+    "nav": {
+      "accountants": "For accountants",
+      "allProducts": "All products",
+      "closeMenu": "Close menu",
+      "comparePackages": "Compare packages",
+      "demo": "Demo",
+      "home": "home",
+      "includedFree": "Included free in every package: Practice tools and the client portal.",
+      "mainLabel": "Main",
+      "menu": "Menu",
+      "otherLanguage": "{segment, select, fr {Français} other {English}}",
+      "pricing": "Pricing",
+      "products": "Products",
+      "resources": "Resources",
+      "signIn": "Sign in",
+      "skip": "Skip to main content",
+      "startTrial": "Start free trial",
+      "startTrialShort": "Free trial"
+    },
+    "products": {
+      "accounting": {
+        "line": "Invoices with revisions, bills, bank accounts that never lock",
+        "name": "Accounting"
+      },
+      "finance": {
+        "line": "Loans, schedules and interest, posted to your books",
+        "name": "Finance"
+      },
+      "inventory": {
+        "line": "Items, stock by location, costing and reorder points",
+        "name": "Inventory"
+      },
+      "payroll": {
+        "line": "CPP, EI, QPP and QPIP, pay stubs, T4 and RL-1 slips",
+        "name": "Payroll"
+      },
+      "tax": {
+        "line": "GST/HST and QST returns on the filing cycle you choose",
+        "name": "Tax"
+      }
     }
   }
 }

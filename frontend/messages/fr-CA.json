@@ -13251,6 +13251,65 @@
       "noPackages": "Les forfaits sont en cours de finalisation. Écrivez-nous pour connaître les prix actuels.",
       "perMonth": "{price} par mois",
       "title": "Forfaits et prix"
+    },
+    "footer": {
+      "about": "À propos",
+      "acceptableUse": "Utilisation acceptable",
+      "company": "Numo9",
+      "contact": "Nous joindre",
+      "cookies": "Témoins",
+      "copyright": "© {year} Numo9. Prix en dollars canadiens, avant TPS/TVH.",
+      "help": "Aide",
+      "label": "Site",
+      "legal": "Juridique",
+      "noCookies": "Ce site n'utilise aucun témoin de suivi.",
+      "privacy": "Confidentialité",
+      "products": "Produits",
+      "security": "Sécurité",
+      "status": "État du système",
+      "tagline": "Les chiffres bâtissent un avenir meilleur.",
+      "terms": "Conditions"
+    },
+    "nav": {
+      "accountants": "Pour les comptables",
+      "allProducts": "Tous les produits",
+      "closeMenu": "Fermer le menu",
+      "comparePackages": "Comparer les forfaits",
+      "demo": "Démo",
+      "home": "accueil",
+      "includedFree": "Inclus sans frais dans chaque forfait : les outils de cabinet et le portail client.",
+      "mainLabel": "Principale",
+      "menu": "Menu",
+      "otherLanguage": "{segment, select, fr {Français} other {English}}",
+      "pricing": "Prix",
+      "products": "Produits",
+      "resources": "Ressources",
+      "signIn": "Se connecter",
+      "skip": "Aller au contenu principal",
+      "startTrial": "Commencer l'essai gratuit",
+      "startTrialShort": "Essai gratuit"
+    },
+    "products": {
+      "accounting": {
+        "line": "Factures avec révisions, factures fournisseurs, comptes bancaires jamais verrouillés",
+        "name": "Comptabilité"
+      },
+      "finance": {
+        "line": "Prêts, échéanciers et intérêts, comptabilisés dans vos livres",
+        "name": "Financement"
+      },
+      "inventory": {
+        "line": "Articles, stocks par emplacement, coûts et seuils de réapprovisionnement",
+        "name": "Stocks"
+      },
+      "payroll": {
+        "line": "RPC, AE, RRQ et RQAP, talons de paie, feuillets T4 et RL-1",
+        "name": "Paie"
+      },
+      "tax": {
+        "line": "Déclarations de TPS/TVH et de TVQ selon le cycle que vous choisissez",
+        "name": "Taxes"
+      }
     }
   }
 }
