@@ -26967,3 +26967,129 @@ msgstr ""
 
 msgid "The statutory calculation of the line: results and every formula variable (N-04)."
 msgstr ""
+
+msgid "Only a submitted ROE can be amended. Submit the original ROE and record its serial number first."
+msgstr ""
+
+msgid "The payroll reference is longer than %(max)s characters. Shorten it."
+msgstr ""
+
+msgid "Add it in Settings → Organisation."
+msgstr ""
+
+msgid "The employer's legal name is missing. %(fix)s"
+msgstr ""
+
+msgid "The employer's %(part)s is missing. %(fix)s"
+msgstr ""
+
+msgid "The employer's postal code is missing. %(fix)s"
+msgstr ""
+
+msgid "The employer's postal code %(code)s isn't a Canadian postal code. %(fix)s"
+msgstr ""
+
+msgid "No payroll program account (RP) is in force on %(day)s. Add the RP account in Settings → Tax registrations."
+msgstr ""
+
+msgid "The employee's social insurance number is missing. %(fix)s"
+msgstr ""
+
+msgid "The employee's %(part)s is missing. %(fix)s"
+msgstr ""
+
+msgid "Choose the pay period type (weekly, bi-weekly, semi-monthly…)."
+msgstr ""
+
+msgid "The last day for which paid is before the first day worked. Correct one of them."
+msgstr ""
+
+msgid "The final pay period ending date is before the last day for which paid. Use the end of the pay period that includes the last day paid."
+msgstr ""
+
+msgid "The final pay period ending date is more than one pay period after the last day for which paid. Use the end of the pay period that includes %(day)s."
+msgstr ""
+
+msgid "The first day worked is before the hire date (%(hire)s). Verify both dates."
+msgstr ""
+
+msgid "The first day worked must be after the last day paid of the previous ROE %(serial)s (%(day)s): report only the days since that ROE."
+msgstr ""
+
+msgid "Add the employee's occupation (job title)."
+msgstr ""
+
+msgid "The occupation is longer than %(max)s characters. Shorten it."
+msgstr ""
+
+msgid "An expected date of recall can't be given with reason %(code)s. Choose Unknown or Not returning."
+msgstr ""
+
+msgid "The expected date of recall must be after the last day for which paid (%(day)s)."
+msgstr ""
+
+msgid "Enter the total insurable hours of the pay periods reported."
+msgstr ""
+
+msgid "Insurable earnings are reported but no insurable hours. Enter the hours worked or paid in those pay periods."
+msgstr ""
+
+msgid "Enter the insurable earnings of pay period 1 (the final pay period), even 0.00."
+msgstr ""
+
+msgid "Pay periods %(missing)s are missing. Report every pay period in order — a period without earnings as 0.00."
+msgstr ""
+
+msgid "Enter the total insurable earnings."
+msgstr ""
+
+msgid "Total insurable earnings (%(total)s) must equal the sum of the last %(count)s pay periods in block 15C (%(expected)s)."
+msgstr ""
+
+msgid "A %(type)s ROE reports at most %(count)s pay periods. Remove the pay periods after %(count)s."
+msgstr ""
+
+msgid "Block 15C has %(found)s pay periods but only about %(possible)s fall between %(first)s and %(end)s. Review the first day worked and the pay periods."
+msgstr ""
+
+msgid "Block 15C has %(found)s pay periods but at least %(expected)s are needed from %(first)s to %(end)s. Add the missing pay periods — 0.00 for a period without earnings."
+msgstr ""
+
+msgid "Choose a current reason for issuing this ROE."
+msgstr ""
+
+msgid "Add the name of the person Service Canada can contact about this ROE."
+msgstr ""
+
+msgid "Add the contact's telephone number with its area code, e.g. 416 555 0123."
+msgstr ""
+
+msgid "Reason %(code)s needs a comment: explain why the ROE is issued."
+msgstr ""
+
+msgid "Comments are limited to %(max)s characters. Shorten them."
+msgstr ""
+
+msgid "Block %(block)s takes at most %(max)s lines. Combine or remove some."
+msgstr ""
+
+msgid "Enter an amount above 0.00 for each line of block %(block)s, or remove it."
+msgstr ""
+
+msgid "Vacation pay code %(code)s needs the vacation's start and end dates."
+msgstr ""
+
+msgid "Vacation pay code %(code)s takes no dates. Remove them."
+msgstr ""
+
+msgid "Report only statutory holidays after the last day for which paid (%(day)s)."
+msgstr ""
+
+msgid "A block 19 payment starts after the last day for which paid (%(day)s). Enter its start date."
+msgstr ""
+
+msgid "Choose English or French for block 20."
+msgstr ""
+
+msgid "This ROE isn't complete — fix %(count)s problem(s) first. %(lines)s"
+msgstr ""
