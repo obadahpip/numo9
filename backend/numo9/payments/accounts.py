@@ -1,4 +1,4 @@
-"""The accounts online payments post to (P-01-T08, ADR-0017).
+"""The accounts online payments post to (P-01-T08, ADR-0020).
 
 When an **organisation** connects Stripe, ``ensure_accounts(gateway)`` sets up — once — the
 mapping its postings use:

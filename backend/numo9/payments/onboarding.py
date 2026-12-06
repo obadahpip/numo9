@@ -12,7 +12,7 @@ the same row and never creates a second Stripe account: an account id already st
 a retried creation sends the same idempotency key (Stripe answers with the account it already
 made).
 
-``connect_standard(owner, code, user)`` — ADR-0017's alternative: an existing Standard account
+``connect_standard(owner, code, user)`` — ADR-0020's alternative: an existing Standard account
 connected by OAuth (the authorisation code is exchanged for the account id).
 
 ``onboarding_session(account)`` — the client secret of an Account Session for the embedded
@@ -147,7 +147,7 @@ def _with_accounts(row: PaymentGatewayAccount, user: Any) -> PaymentGatewayAccou
 
 
 def connect_standard(owner: Organisation | Practice, code: str, user: Any = None) -> Any:
-    """Connect an existing Standard account by OAuth (ADR-0017 alternative)."""
+    """Connect an existing Standard account by OAuth (ADR-0020 alternative)."""
     gateway = get_gateway()
     account_id = gateway.oauth_token(code)
     row = _locked_row(owner, user, GatewayTopology.STANDARD)

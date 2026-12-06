@@ -4856,7 +4856,7 @@ Xero's ledger app has no practice service catalogue (teardown §7), so the desig
 
 Phase 4, deliverable P-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
 P-01 card, §3.1 principles 2–4, 11 and 13, §3.3 "Online payments settings", §3.5 microcopy; gaps 5
-and 6; [ADR-0017](../adr/0017-stripe-connect-topology.md)). Low-fidelity frames 600–603 for
+and 6; [ADR-0020](../adr/0020-stripe-connect-topology.md)). Low-fidelity frames 600–603 for
 Settings ▸ Payments (connect, verify, active with methods, mapping and disconnect) and the
 online-payments status card in its five states. Same conventions as above (yellow numbered markers,
 legend under each frame, sample organisation Maple & Pine Supply Co., Ontario). Xero's
@@ -5484,7 +5484,7 @@ bank account: the card and the settings banner turn Restricted and the admins ge
 
 Phase 4, deliverable P-02 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
 P-02 card, §3.1 principles 2, 3, 10, 11 and 13, §3.4 flow F3, §3.5 "Superseded pay link"; gaps 5,
-11 and 42; [ADR-0017](../adr/0017-stripe-connect-topology.md)). Low-fidelity frames 610–613: the
+11 and 42; [ADR-0020](../adr/0020-stripe-connect-topology.md)). Low-fidelity frames 610–613: the
 public pay page on a phone and a desktop, its states, the invoice revised during checkout, the
 receipt (screen and PDF), and the organisation's side (online payments on the invoice, pay-link
 management). Same conventions as above; sample: Maple & Pine Supply Co. invoices Birch Lane Bakery

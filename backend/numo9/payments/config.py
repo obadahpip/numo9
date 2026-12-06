@@ -1,4 +1,4 @@
-"""Stripe configuration and secrets of online payments (P-01-T04, P-01-T05, ADR-0017).
+"""Stripe configuration and secrets of online payments (P-01-T04, P-01-T05, ADR-0020).
 
 **Environment separation.** Each environment has its own secrets file (``infra/secrets``): test
 keys on staging and development, live keys on production. ``secret_key()`` returns the platform
@@ -91,7 +91,7 @@ def store_account_key(account: Any, key: str) -> None:
 
 
 def application_fee(amount_cents: int) -> int:
-    """The platform's application fee on a charge (ADR-0017: 0 unless the setting is above 0)."""
+    """The platform's application fee on a charge (ADR-0020: 0 unless the setting is above 0)."""
     bps = int(getattr(settings, "NUMO9_CONNECT_APPLICATION_FEE_BPS", 0) or 0)
     if bps <= 0 or amount_cents <= 0:
         return 0

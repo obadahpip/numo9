@@ -1,4 +1,4 @@
-"""Stripe payouts in the books (P-01-T09, ADR-0017).
+"""Stripe payouts in the books (P-01-T09, ADR-0020).
 
 ``payout.paid`` (an organisation's connected account paid its balance to its bank) →
 ``record_payout(gateway, payout, event_created)``:

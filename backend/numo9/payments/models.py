@@ -1,4 +1,4 @@
-"""Online-payment records (P-01, ADR-0017).
+"""Online-payment records (P-01, ADR-0020).
 
 ``PaymentGatewayAccount`` (P-01-T03) — the Stripe Connect account through which one owner — an
 **organisation** (its customers pay its invoices, P-02) or a **practice** (its client
@@ -44,7 +44,7 @@ class GatewayProvider(models.TextChoices):
 
 
 class GatewayTopology(models.TextChoices):
-    """ADR-0017: Express accounts created and onboarded by Numo9 (default); Standard accounts
+    """ADR-0020: Express accounts created and onboarded by Numo9 (default); Standard accounts
     connected by OAuth (an organisation that already runs its own Stripe account)."""
 
     EXPRESS = "express", _("Express (onboarded in Numo9)")
@@ -299,7 +299,7 @@ def derive_status(account: PaymentGatewayAccount) -> str:
 class ConnectEvent(models.Model):
     """A webhook event from a connected account (P-01-T06), kept once.
 
-    The Connect endpoint's own ``StripeEvent`` table (ADR-0017: separate from U-04's
+    The Connect endpoint's own ``StripeEvent`` table (ADR-0020: separate from U-04's
     ``billing.StripeEvent`` so a connected account's event never reaches the subscription
     handlers). ``event_id`` (``evt_…``) is unique: a replayed or re-delivered event is recognised
     and never processed twice. ``account`` is the connected account it happened on and

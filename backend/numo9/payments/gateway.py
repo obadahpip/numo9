@@ -1,4 +1,4 @@
-"""The Stripe Connect calls online payments make, behind one interface (P-01-T04, ADR-0017).
+"""The Stripe Connect calls online payments make, behind one interface (P-01-T04, ADR-0020).
 
 ``OrgPaymentGateway`` is what the rest of Numo9 uses — never the ``stripe`` package directly.
 ``get_gateway()`` returns ``settings.NUMO9_CONNECT_GATEWAY`` (a dotted class path — the tests'
