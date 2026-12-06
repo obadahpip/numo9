@@ -14,7 +14,7 @@ class RemittancesConfig(AppConfig):
     posted, paid, voided or reversed), T07 the PD7A-style summary, T08 the status machine, the
     hourly job and the 7 / 3 / 1-day reminders, T09 / T10 payments (the G-09 hook and the manual
     record), T11 the deadline feed (outbox event, O-04 hooks, K-05 / V-04 provider), T12 the
-    API."""
+    API, T14 the audit viewer labels."""
 
     name = "numo9.remittances"
     label = "remittances"
@@ -46,6 +46,15 @@ class RemittancesConfig(AppConfig):
         if events.on_status not in status.STATUS_HOOKS:
             status.STATUS_HOOKS.append(events.on_status)
         register_provider("payroll_remittances", events.remittance_deadlines)
+
+        # Audit viewer labels and ?scope=remittances (N-07-T14).
+        from numo9.audit.presenter import ACTION_LABELS
+        from numo9.audit.query import register_scope
+
+        from .audit import ACTIONS, SCOPE_TYPES
+
+        ACTION_LABELS.update(ACTIONS)
+        register_scope("remittances", SCOPE_TYPES)
 
         # Tenant sweep (N-07-T12): a remittance (and its profile) for the API routes.
         from numo9.tenancy.sweep import SWEEP_FACTORIES

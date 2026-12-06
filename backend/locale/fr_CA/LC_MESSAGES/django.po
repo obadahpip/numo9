@@ -28570,3 +28570,21 @@ msgstr "Définir le type d’auteur de versement (régulier, trimestriel, accél
 
 msgid "Record remittance payments: posts the payment journal from a bank account"
 msgstr "Enregistrer les paiements de versements : comptabilise l’écriture de paiement depuis un compte bancaire"
+
+msgid "Remittance recalculated after payment"
+msgstr "Versement recalculé après paiement"
+
+msgid "Remittance open again"
+msgstr "Versement de nouveau ouvert"
+
+msgid "Remittance due"
+msgstr "Versement exigible"
+
+msgid "Remittance overdue"
+msgstr "Versement en retard"
+
+msgid "Remittance paid"
+msgstr "Versement payé"
+
+msgid "Remittance payment recorded"
+msgstr "Paiement de versement enregistré"

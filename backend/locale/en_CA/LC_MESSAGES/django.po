@@ -26711,3 +26711,21 @@ msgstr ""
 
 msgid "Record remittance payments: posts the payment journal from a bank account"
 msgstr ""
+
+msgid "Remittance recalculated after payment"
+msgstr ""
+
+msgid "Remittance open again"
+msgstr ""
+
+msgid "Remittance due"
+msgstr ""
+
+msgid "Remittance overdue"
+msgstr ""
+
+msgid "Remittance paid"
+msgstr ""
+
+msgid "Remittance payment recorded"
+msgstr ""
