@@ -65,8 +65,10 @@ T4130 method — the calculator names a missing one): `auto_standby_rate` (0.02)
 `auto_standby_rate_sales` (0.015), `auto_lease_numerator` / `auto_lease_denominator` (2 ÷ 3),
 `auto_period_days` (30), `auto_reduced_km_per_period` (1,667), `auto_business_use_threshold`
 (0.5), `auto_operating_rate` (0.34 per km in 2026), `auto_operating_rate_sales` (0.31),
-`auto_operating_election` (0.5). The seeded 2026 editions carry them (unconfirmed, like every
-seeded figure).
+`auto_operating_election` (0.5), and the CPP / QPP age limits the statutory engine reads
+(N-04-T05 — it names a missing one when a worker's date of birth is known): `cpp_min_age` (18),
+`cpp_max_age` (70), `qpp_min_age` (18), `qpp_max_age` (73, client to confirm). The seeded 2026
+editions carry them (unconfirmed, like every seeded figure).
 
 ### Provincial constant codes
 

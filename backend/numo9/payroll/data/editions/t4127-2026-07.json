@@ -900,6 +900,26 @@
    "code": "auto_operating_election",
    "value": "0.5",
    "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "cpp_min_age",
+   "value": "18",
+   "note": "CPP / QPP age limits (N-04-T05: CPP contributions from the month after the 18th birthday to the month of the 70th; QPP to the month of the 73rd — GMA's understanding of the 2024 Quebec rules) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "cpp_max_age",
+   "value": "70",
+   "note": "CPP / QPP age limits (N-04-T05: CPP contributions from the month after the 18th birthday to the month of the 70th; QPP to the month of the 73rd — GMA's understanding of the 2024 Quebec rules) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "qpp_min_age",
+   "value": "18",
+   "note": "CPP / QPP age limits (N-04-T05: CPP contributions from the month after the 18th birthday to the month of the 70th; QPP to the month of the 73rd — GMA's understanding of the 2024 Quebec rules) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "qpp_max_age",
+   "value": "73",
+   "note": "CPP / QPP age limits (N-04-T05: CPP contributions from the month after the 18th birthday to the month of the 70th; QPP to the month of the 73rd — GMA's understanding of the 2024 Quebec rules) — client to confirm — as confirmed by client/CRA T4127"
   }
  ],
  "claim_codes": [

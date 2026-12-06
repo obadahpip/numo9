@@ -262,6 +262,12 @@ MISC_CODES: dict[str, tuple[bool, str]] = {
         False,
         "Optional operating benefit: this share of the standby charge (written election).",
     ),
+    # CPP / QPP age limits (N-04-T05): contributions start the month after the minimum age and
+    # stop after the month of the maximum age; the engine names a missing figure.
+    "cpp_min_age": (False, "CPP: contributions start the month after this birthday (18)."),
+    "cpp_max_age": (False, "CPP: contributions stop after the month of this birthday (70)."),
+    "qpp_min_age": (False, "QPP: contributions start the month after this birthday (18)."),
+    "qpp_max_age": (False, "QPP: contributions stop after the month of this birthday."),
 }
 
 #: code → (required, description); ``bpa`` is required for every province / territory.

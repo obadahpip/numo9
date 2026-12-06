@@ -26957,3 +26957,7 @@ msgstr ""
 
 msgid "Say whether the special payment is per day or per week."
 msgstr ""
+
+#, python-format
+msgid "%(worker)s has no pay schedule on %(date)s: income tax is annualised with the pay periods a year. Give the run or the worker's pay a schedule."
+msgstr ""
