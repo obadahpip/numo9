@@ -38,7 +38,8 @@ FR = ROOT / "frontend/messages/fr-CA.json"
 
 
 def labelled(block: str) -> dict[str, str]:
-    """``PI: tl.pi`` / ``"T2/P": tl.t2PerPeriod`` entries of a ``const <block>`` map → {variable: message key}."""
+    """``PI: tl.pi`` / ``"T2/P": tl.t2PerPeriod`` entries of a ``const <block>`` map →
+    {variable: message key}."""
     text = LABELS.read_text(encoding="utf-8")
     body = text.split(f"const {block}: Record<string, MessageDescriptor> = {{", 1)[1]
     body = body.split("};", 1)[0]
