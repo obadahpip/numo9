@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2067   Remaining: 720   Progress: 74.17%
+TOTAL ATOMIC TASKS: 2787   Completed: 2068   Remaining: 719   Progress: 74.20%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2563,7 +2563,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T27 — Request log (per key: method, path, status, latency, request_id; 30-day retention; no bodies with PII)
 ✅ W-01-T28 — Developers settings UI: keys (scope picker by product, reveal once, revoke typed confirm), OAuth apps, webhooks (events, test, rotate, delivery log, redeliver), request log
 ✅ W-01-T29 — Sandbox org per developer from U-07 demo seed with test-mode keys [EXTRA E9]
-❌ W-01-T30 — OpenAPI generation (drf-spectacular) with examples, error schemas, webhook payload schemas (OpenAPI webhooks)
+✅ W-01-T30 — OpenAPI generation (drf-spectacular) with examples, error schemas, webhook payload schemas (OpenAPI webhooks)
 ❌ W-01-T31 — Contract tests from spec (Schemathesis) in CI against seeded org
 ❌ W-01-T32 — Developer portal /developers: rendered reference (Scalar/Redoc), quick starts (curl, Python, JS), auth guide, webhooks guide with signature verification snippets, changelog, deprecation policy
 ❌ W-01-T33 — Generated typed clients (openapi-typescript for internal use; publish later) and Postman/Bruno collection
