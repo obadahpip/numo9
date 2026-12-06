@@ -10490,6 +10490,18 @@
         "overdue": "{count, plural, one {# en retard} other {# en retard}} : {amount}",
         "refunds": "{count, plural, one {# remboursement prévu} other {# remboursements prévus}} : {amount}",
         "total": "{count, plural, =0 {Rien à payer} one {# montant à payer : {amount}} other {# montants à payer : {amount}}}"
+      },
+      "terms": {
+        "businessNumber": "Numéro d’entreprise (NE)",
+        "corpBalance": "Solde d’impôt des sociétés à payer",
+        "corpInstalment": "Acompte provisionnel d’impôt des sociétés",
+        "cra": "Agence du revenu du Canada",
+        "gstHst": "TPS/TVH",
+        "payrollRemittance": "Versement des retenues à la source",
+        "programAccount": "compte de programme",
+        "provPayroll": "Impôt provincial sur la masse salariale",
+        "qst": "TVQ",
+        "rq": "Revenu Québec"
       }
     }
   },

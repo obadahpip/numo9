@@ -10490,6 +10490,18 @@
         "overdue": "{count, plural, one {# overdue} other {# overdue}}: {amount}",
         "refunds": "{count, plural, one {# refund expected} other {# refunds expected}}: {amount}",
         "total": "{count, plural, =0 {Nothing owing} one {# amount owing: {amount}} other {# amounts owing: {amount}}}"
+      },
+      "terms": {
+        "businessNumber": "Business Number (BN)",
+        "corpBalance": "Corporate tax balance due",
+        "corpInstalment": "Corporate tax instalment",
+        "cra": "Canada Revenue Agency",
+        "gstHst": "GST/HST",
+        "payrollRemittance": "Payroll source deductions remittance",
+        "programAccount": "program account",
+        "provPayroll": "Provincial payroll tax",
+        "qst": "QST",
+        "rq": "Revenu Québec"
       }
     }
   },

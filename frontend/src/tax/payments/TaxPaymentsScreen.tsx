@@ -30,6 +30,7 @@ import { taxPaymentsApi, type Obligation, type ObligationList, type Tab } from "
 import { formatDay, formatMoney } from "./format";
 import { sm, tm } from "./messages";
 import { TaxStatusChip } from "./StatusChip";
+import { AGENCY_TERM, KIND_TERM } from "./terms";
 
 const SEP = " · ";
 const SPACE = " ";
@@ -232,8 +233,8 @@ export function TaxPaymentsScreen({
           </div>
           <p className="text-sm text-fg-muted">
             {[
-              row.kind_label,
-              row.agency_label,
+              fm(KIND_TERM[row.kind]),
+              fm(AGENCY_TERM[row.agency]),
               row.program_account ? fm(tm.programAccount, { number: row.program_account }) : "",
             ]
               .filter(Boolean)
@@ -388,7 +389,7 @@ export function TaxPaymentsScreen({
           fm(tm.filterKind),
           kind,
           setKind,
-          data.kinds.map((item) => ({ value: item.value, label: item.label })),
+          data.kinds.map((item) => ({ value: item.value, label: fm(KIND_TERM[item.value]) })),
         )}
         {select(
           `${ids}-account`,
