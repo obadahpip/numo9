@@ -123,11 +123,13 @@ nav:
       - "HR documents & letters": architecture/hr-documents.md
       - "Website CMS": architecture/website-cms.md
   - Public API:
+      - "Public API v1 — engineering guide": api/index.md
       - "Webhooks — receiving Numo9 events": api/webhooks.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
       - "PII key rotation (SIN and bank details)": operations/pii-key-rotation.md
+      - "Webhook backlog (public API)": operations/webhook-backlog.md
   - User guide:
       - "Manual journals: types and controls": user-guide/journal-types-and-controls.md
       - "Manual journals: editor, approval and recurring": user-guide/journal-approval-and-recurring.md
