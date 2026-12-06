@@ -883,6 +883,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.website_cms.publish_scheduled",
         "schedule": crontab(minute="*"),
     },
+    # Recurring engagements (O-02-T09): one engagement per period of each standing engagement of
+    # a monthly / quarterly / annual service — daily, idempotent per org:service:period.
+    "numo9.practice.recurring_engagements": {
+        "task": "numo9.practice.recurring_engagements",
+        "schedule": crontab(minute=23, hour=9),  # 09:23 UTC = 04:23 / 05:23 Toronto
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------
