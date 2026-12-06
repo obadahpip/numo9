@@ -27969,3 +27969,39 @@ msgstr ""
 
 msgid "profile change requests"
 msgstr ""
+
+msgid "Choose the reason for the Record of Employment (Service Canada code)."
+msgstr ""
+
+msgid "%(worker)s is already terminated on %(day)s. Keep that last day, or rehire and terminate again to change it."
+msgstr ""
+
+msgid "A draft worker was never hired: archive the record instead of offboarding it."
+msgstr ""
+
+msgid "Final pay — %(worker)s, last day %(day)s"
+msgstr ""
+
+msgid "Severance pay"
+msgstr ""
+
+msgid "Pay in lieu of notice"
+msgstr ""
+
+msgid "Confirmed in the offboarding wizard."
+msgstr ""
+
+msgid "Reason %(reason)s needs an explanation: add a note."
+msgstr ""
+
+msgid "Enter amounts of 0.00 or more."
+msgstr ""
+
+msgid "The final pay date can't be before the last day."
+msgstr ""
+
+msgid "Choose the last day."
+msgstr ""
+
+msgid "The last day can't be before the hire date."
+msgstr ""

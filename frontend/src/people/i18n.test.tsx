@@ -49,6 +49,9 @@ const SAME_IN_BOTH = new Set([
   "people.onboarding.checklist.doneBy",
   // M-04-T12: "{form} {year}"
   "people.onboarding.td1.form",
+  // M-04-T09: "{code} — {name}", "✓ 1 Last day…"
+  "people.onboarding.offboarding.reasonOption",
+  "people.onboarding.offboarding.stepItem",
 ]);
 
 it("translates every M-01 message to Canadian French", () => {

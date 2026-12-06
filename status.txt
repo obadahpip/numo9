@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1853   Remaining: 934   Progress: 66.49%
+TOTAL ATOMIC TASKS: 2787   Completed: 1854   Remaining: 933   Progress: 66.52%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2394,7 +2394,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-09-T04 — Block 17 (vacation, stat holiday, other monies) from final pay
 
 [M-04]
-❌ M-04-T09 — Offboarding wizard: last day, reason (ROE code), final pay off-cycle run draft, vacation payout, access revocation, ROE draft
+✅ M-04-T09 — Offboarding wizard: last day, reason (ROE code), final pay off-cycle run draft, vacation payout, access revocation, ROE draft
 ✅ M-04-T10 — APIs /checklists/, /td1/, /direct-deposit/, /offboarding/ (feature hr.core)
 ✅ M-04-T11 — Checklist UI (progress, assignee, due, complete with note)
 ✅ M-04-T12 — TD1 helper UI (line-by-line guidance, totals, upload signed copy)

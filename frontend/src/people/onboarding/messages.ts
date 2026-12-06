@@ -312,3 +312,294 @@ export const tdm = defineMessages({
     description: "Notice for read-only people",
   },
 });
+
+/** The offboarding wizard (M-04-T09, wireframe m04-472). */
+export const obm = defineMessages({
+  title: {
+    id: "people.onboarding.offboarding.title",
+    defaultMessage: "Offboard {name}",
+    description: "Heading of the offboarding wizard",
+  },
+  steps: {
+    id: "people.onboarding.offboarding.steps",
+    defaultMessage: "Offboarding steps",
+    description: "Accessible name of the stepper",
+  },
+  step: {
+    id: "people.onboarding.offboarding.step",
+    defaultMessage:
+      "{step, select, last_day {Last day and reason} final_pay {Final pay} access {Access and equipment} roe {ROE and documents} other {Review}}",
+    description: "A step of the offboarding wizard",
+  },
+  stepItem: {
+    id: "people.onboarding.offboarding.stepItem",
+    defaultMessage: "{done, select, yes {✓ } other {}}{position} {name}",
+    description: "A step in the stepper (✓ when done)",
+  },
+  progress: {
+    id: "people.onboarding.offboarding.progress",
+    defaultMessage: "Step {current} of {total}: {name}",
+    description: "Polite announcement when the step changes",
+  },
+  loading: {
+    id: "people.onboarding.offboarding.loading",
+    defaultMessage: "Loading the offboarding…",
+    description: "Loading state",
+  },
+  failed: {
+    id: "people.onboarding.offboarding.failed",
+    defaultMessage: "The offboarding couldn't be loaded.",
+    description: "Error state",
+  },
+  unavailable: {
+    id: "people.onboarding.offboarding.unavailable",
+    defaultMessage: "{name} was never hired (draft): there is nothing to offboard.",
+    description: "Wizard not available for a draft worker",
+  },
+  lastDay: {
+    id: "people.onboarding.offboarding.lastDay",
+    defaultMessage: "Last day of work",
+    description: "Date field",
+  },
+  lastDayHint: {
+    id: "people.onboarding.offboarding.lastDayHint",
+    defaultMessage: "The last day worked or paid. It becomes the termination date.",
+    description: "Hint of the last day",
+  },
+  reason: {
+    id: "people.onboarding.offboarding.reason",
+    defaultMessage: "Reason for the Record of Employment",
+    description: "Select of the ROE reason code (block 16)",
+  },
+  reasonPlaceholder: {
+    id: "people.onboarding.offboarding.reasonPlaceholder",
+    defaultMessage: "Choose a reason",
+    description: "Empty option of the reason select",
+  },
+  reasonOption: {
+    id: "people.onboarding.offboarding.reasonOption",
+    defaultMessage: "{code} — {name}",
+    description: "A ROE reason code in the select",
+  },
+  note: {
+    id: "people.onboarding.offboarding.note",
+    defaultMessage: "Note",
+    description: "Free text kept with the termination",
+  },
+  noteRequired: {
+    id: "people.onboarding.offboarding.noteRequired",
+    defaultMessage: "Reason {code} needs an explanation: add a note.",
+    description: "Inline error when the reason needs a comment",
+  },
+  required: {
+    id: "people.onboarding.offboarding.required",
+    defaultMessage: "Enter the last day and choose a reason.",
+    description: "Inline error of step 1",
+  },
+  summary: {
+    id: "people.onboarding.offboarding.summary",
+    defaultMessage: "Last day of work {day} · reason for the ROE: {code}",
+    description: "Summary of step 1 shown on the next steps",
+  },
+  finalRun: {
+    id: "people.onboarding.offboarding.finalRun",
+    defaultMessage: "Off-cycle run draft — Final pay, pay date {date}",
+    description: "What the final pay will be",
+  },
+  existingRun: {
+    id: "people.onboarding.offboarding.existingRun",
+    defaultMessage: "Final pay run {number} already exists ({status}).",
+    description: "A termination run of the worker exists",
+  },
+  payDate: {
+    id: "people.onboarding.offboarding.payDate",
+    defaultMessage: "Pay date",
+    description: "Date field of the final pay",
+  },
+  regularPay: {
+    id: "people.onboarding.offboarding.regularPay",
+    defaultMessage:
+      "{run, select, none {Regular earnings to the last day are paid by the regular run of that pay period (prorated).} other {Regular earnings to the last day are paid by regular run {run} (prorated).}}",
+    description: "Where the earnings up to the last day are paid",
+  },
+  vacation: {
+    id: "people.onboarding.offboarding.vacation",
+    defaultMessage:
+      "Vacation pay payout — balance {amount} ({days} days, {policy}). Employment standards require it: the final pay includes it.",
+    description: "Vacation payout line",
+  },
+  noVacation: {
+    id: "people.onboarding.offboarding.noVacation",
+    defaultMessage: "No vacation pay balance accrues from pay runs for this employee.",
+    description: "No vacation policy accruing per period",
+  },
+  deductions: {
+    id: "people.onboarding.offboarding.deductions",
+    defaultMessage:
+      "Deductions (CPP, EI, income tax by the bonus method) are calculated when Payroll calculates the run.",
+    description: "Note about deductions",
+  },
+  severance: {
+    id: "people.onboarding.offboarding.severance",
+    defaultMessage: "Severance pay",
+    description: "Amount field",
+  },
+  payInLieu: {
+    id: "people.onboarding.offboarding.payInLieu",
+    defaultMessage: "Pay in lieu of notice",
+    description: "Amount field",
+  },
+  hoursAfter: {
+    id: "people.onboarding.offboarding.hoursAfter",
+    defaultMessage:
+      "⚠ Review: {hours} h are on a timesheet after the last day. Remove them or change the last day.",
+    description: "Warning: timesheet hours after the last day",
+  },
+  terminatedRule: {
+    id: "people.onboarding.offboarding.terminatedRule",
+    defaultMessage:
+      "A terminated employee can't be added to a regular run after the last day; the off-cycle final run is allowed.",
+    description: "Rule reminder",
+  },
+  contractor: {
+    id: "people.onboarding.offboarding.contractor",
+    defaultMessage:
+      "A contractor has no final pay run and no Record of Employment: pay the last invoice through bills.",
+    description: "Contractor case",
+  },
+  accessRevoked: {
+    id: "people.onboarding.offboarding.accessRevoked",
+    defaultMessage: "System access revoked",
+    description: "Checkbox (ticks the checklist task)",
+  },
+  equipmentReturned: {
+    id: "people.onboarding.offboarding.equipmentReturned",
+    defaultMessage: "Equipment returned",
+    description: "Checkbox (ticks the checklist task)",
+  },
+  selfService: {
+    id: "people.onboarding.offboarding.selfService",
+    defaultMessage:
+      "Self-service ends on {date} (last day + {days} days). Tax slips stay available in the employee's documents.",
+    description: "When self-service access ends",
+  },
+  createRoe: {
+    id: "people.onboarding.offboarding.createRoe",
+    defaultMessage: "Start the Record of Employment draft (block 16 reason {code})",
+    description: "Checkbox",
+  },
+  roeHint: {
+    id: "people.onboarding.offboarding.roeHint",
+    defaultMessage:
+      "Insurable hours and earnings come from the pay history; the ROE is due 5 days after the end of the final pay period.",
+    description: "Hint of the ROE step",
+  },
+  existingRoe: {
+    id: "people.onboarding.offboarding.existingRoe",
+    defaultMessage: "An ROE in progress exists (reason {code}): it is kept.",
+    description: "An ROE in draft or ready exists",
+  },
+  creates: {
+    id: "people.onboarding.offboarding.creates",
+    defaultMessage: "What completing creates",
+    description: "Heading of the review list",
+  },
+  createsRun: {
+    id: "people.onboarding.offboarding.createsRun",
+    defaultMessage: "Final pay — off-cycle run draft; Payroll prepares it like any run",
+    description: "Review item",
+  },
+  createsRoe: {
+    id: "people.onboarding.offboarding.createsRoe",
+    defaultMessage:
+      "ROE draft (block 16 reason {code}) with insurable earnings from the pay history",
+    description: "Review item",
+  },
+  createsChecklist: {
+    id: "people.onboarding.offboarding.createsChecklist",
+    defaultMessage: "Offboarding checklist: return equipment, revoke access, exit interview",
+    description: "Review item",
+  },
+  createsStatus: {
+    id: "people.onboarding.offboarding.createsStatus",
+    defaultMessage: "Status → Terminated on {day}; the employment period is closed with the reason",
+    description: "Review item",
+  },
+  completionRule: {
+    id: "people.onboarding.offboarding.completionRule",
+    defaultMessage:
+      "Offboarding is complete when the final pay is posted and the ROE data is prepared. Until then the checklist shows them as open required tasks.",
+    description: "Completion rule",
+  },
+  back: {
+    id: "people.onboarding.offboarding.back",
+    defaultMessage: "Back",
+    description: "Button",
+  },
+  next: {
+    id: "people.onboarding.offboarding.next",
+    defaultMessage: "Next: {name}",
+    description: "Button",
+  },
+  complete: {
+    id: "people.onboarding.offboarding.complete",
+    defaultMessage: "Complete offboarding",
+    description: "Button",
+  },
+  completing: {
+    id: "people.onboarding.offboarding.completing",
+    defaultMessage: "Completing…",
+    description: "Button while saving",
+  },
+  refused: {
+    id: "people.onboarding.offboarding.refused",
+    defaultMessage: "The offboarding couldn't be completed. Fix the fields shown and try again.",
+    description: "Error after a refusal",
+  },
+  done: {
+    id: "people.onboarding.offboarding.done",
+    defaultMessage: "{name} is offboarded.",
+    description: "Success heading",
+  },
+  doneRun: {
+    id: "people.onboarding.offboarding.doneRun",
+    defaultMessage: "Open final pay run {number}",
+    description: "Link to the run",
+  },
+  doneRoe: {
+    id: "people.onboarding.offboarding.doneRoe",
+    defaultMessage: "Open the Record of Employment draft",
+    description: "Link to the ROE",
+  },
+  startRoe: {
+    id: "people.onboarding.offboarding.startRoe",
+    defaultMessage: "Start the Record of Employment",
+    description: "Link to the new-ROE form",
+  },
+  roeMissing: {
+    id: "people.onboarding.offboarding.roeMissing",
+    defaultMessage: "The ROE couldn't be prefilled ({blocks}): finish it on the ROE form.",
+    description: "ROE not created",
+  },
+  skipped: {
+    id: "people.onboarding.offboarding.skipped",
+    defaultMessage:
+      "{part, select, final_pay {Final pay} other {Record of Employment}} not created: {why, select, permission {you don't have the payroll permission — Payroll will do it from the checklist} feature {payroll isn't in the organisation's package} contractor {contractors have none} other {not requested}}.",
+    description: "A part the wizard skipped",
+  },
+  backToProfile: {
+    id: "people.onboarding.offboarding.backToProfile",
+    defaultMessage: "Back to the profile",
+    description: "Link",
+  },
+  entry: {
+    id: "people.onboarding.offboarding.entry",
+    defaultMessage: "Offboard…",
+    description: "Link from the profile's Onboarding tab to the wizard",
+  },
+  entryDone: {
+    id: "people.onboarding.offboarding.entryDone",
+    defaultMessage: "Offboarding: final pay run {run} · ROE {roe}",
+    description: "State shown on the profile after the wizard",
+  },
+});

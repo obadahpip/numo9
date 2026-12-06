@@ -7,6 +7,7 @@
  * items tab (N-03-T14), the classification badge in the header (N-11-T10), the Onboarding tab's
  * checklist (M-04-T11), the Tax tab's TD1 helper (M-04-T12) and the self-service access panel on
  * Overview (M-06-T11).
+ * The Onboarding tab also links to the offboarding wizard (M-04-T09).
  */
 import { LeaveBalancesTab } from "@/leave/LeaveBalancesTab";
 import { WorkerPayItemsTab } from "@/payroll/items/WorkerPayItemsTab";
@@ -14,6 +15,7 @@ import { SelfServiceAccess } from "@/selfservice/SelfServiceAccess";
 
 import { AssignmentPanel } from "./AssignmentPanel";
 import { ChecklistPanel } from "./onboarding/ChecklistPanel";
+import { OffboardingEntry } from "./onboarding/OffboardingWizard";
 import { TD1Helper } from "./onboarding/TD1Helper";
 import { ProfileClassification } from "./classification/ProfileClassification";
 import { SensitiveField } from "./SensitiveField";
@@ -38,7 +40,12 @@ export function WorkerProfileScreen({ org, id, tab }: { org: string; id: string;
       renderLeave={(worker) => <LeaveBalancesTab org={org} worker={worker} />}
       renderBenefits={(worker) => <WorkerPayItemsTab org={org} worker={worker} />}
       renderTax={(worker) => <TD1Helper org={org} workerId={worker.id} />}
-      renderOnboarding={(worker) => <ChecklistPanel org={org} workerId={worker.id} />}
+      renderOnboarding={(worker) => (
+        <div className="flex flex-col gap-4">
+          <OffboardingEntry org={org} workerId={worker.id} />
+          <ChecklistPanel org={org} workerId={worker.id} />
+        </div>
+      )}
       renderBadge={(worker) => <ProfileClassification org={org} workerId={worker.id} />}
       renderSelfService={(worker) => <SelfServiceAccess org={org} worker={worker} />}
     />
