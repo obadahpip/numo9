@@ -670,6 +670,11 @@ class PayRunLine(OrgOwnedModel):
     def __str__(self) -> str:
         return f"{self.run} · {self.worker}"
 
+    @property
+    def run_public_id(self) -> Any:
+        """The run's public id (the line's URL carries both: N-04-T24 explain)."""
+        return self.run.public_id
+
     def recompute(self) -> None:
         """Sum the items into the line's figures (does not save)."""
         totals = dict.fromkeys(PayItemKind.values, ZERO)

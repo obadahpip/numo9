@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1862   Remaining: 925   Progress: 66.81%
+TOTAL ATOMIC TASKS: 2787   Completed: 1863   Remaining: 924   Progress: 66.85%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2252,7 +2252,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-04-T21 — **40-scenario CRA fixture set**: capture PDOC outputs (2026 Jan & Jul editions) for ON, BC, AB, QC, NS, MB, SK, NB, NL, PE, NT, NU, YT; weekly/bi-weekly/semi-monthly/monthly; low/mid/high incomes; CPP/EI max crossing; CPP2; bonus; TD1 non-default; benefits; QC
 ✅ N-04-T22 — payroll_fixture_runner command: run all fixtures, print diff table (expected vs actual per line), exit non-zero on any cent difference
 ✅ N-04-T23 — Property tests: net = gross − Σ deductions; YTD maxima never exceeded across random run sequences; employer EI = 1.4 × employee
-❌ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
+✅ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
 ❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)
 ❌ N-04-T26 — Per-employee breakdown table + maxima badges in review step
 ❌ N-04-T27 — i18n of trace labels; docs: calculation reference (formula ↔ code map)

@@ -1,10 +1,11 @@
 """Payroll routes, under /api/v1/: the constants in use (N-01-T06); pay schedules and pay runs
 (N-02-T13; summary, approve and post since N-02-T18); pay item types, box codes, employer rates,
-employees' pay items and the automobile calculator (N-03-T12)."""
+employees' pay items and the automobile calculator (N-03-T12); "Explain this deduction" of a run
+line (N-04-T24)."""
 
 from django.urls import path
 
-from . import api, items_api, runs_api, schedules_api
+from . import api, explain_api, items_api, runs_api, schedules_api
 
 ORG = "o/<uuid:org>/payroll/"
 RUN = f"{ORG}runs/<uuid:public_id>"
@@ -42,6 +43,12 @@ urlpatterns = [
     path(f"{RUN}/post", R.PayRunPostView.as_view(), name="payroll-run-post"),
     path(f"{RUN}/mark-paid", R.PayRunMarkPaidView.as_view(), name="payroll-run-mark-paid"),
     path(f"{RUN}/reverse", R.PayRunReverseView.as_view(), name="payroll-run-reverse"),
+    # "Explain this deduction" (N-04-T24).
+    path(
+        f"{ORG}runs/<uuid:run_public_id>/lines/<uuid:public_id>/explain",
+        explain_api.PayRunLineExplainView.as_view(),
+        name="payroll-run-line-explain",
+    ),
     # Earnings, deductions and benefits (N-03-T12).
     path(f"{ORG}item-types", IT.ItemTypeListView.as_view(), name="payroll-item-types"),
     path(

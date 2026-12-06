@@ -28023,3 +28023,6 @@ msgstr[1] ""
 
 msgid "Payroll tables are in force on the pay date for every province."
 msgstr ""
+
+msgid "There's no line with this id in this pay run."
+msgstr ""

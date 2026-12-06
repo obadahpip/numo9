@@ -23,6 +23,7 @@ class PayrollConfig(AppConfig):
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+        SWEEP_FACTORIES["payroll.PayRunLine"] = _sweep_line  # N-04-T24 explain
         # Pre-flight "TD1 missing" reads the TD1 records of M-04-T04 (seam of N-02-T06).
         from numo9.people.td1 import has_td1
 
@@ -205,6 +206,20 @@ def _sweep_run(organisation: Any) -> Any:
         )
         run.save()
         return run
+
+
+def _sweep_line(organisation: Any) -> Any:
+    """A line of a bonus run for a new worker (N-04-T24 tenant sweep)."""
+    from numo9.people.models import Worker
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.sweep import make_row
+
+    from .models import PayRunLine
+
+    run = _sweep_run(organisation)
+    worker = make_row(Worker, organisation)
+    with org_context(organisation):
+        return PayRunLine.objects.create(organisation=organisation, run=run, worker=worker)
 
 
 def _sweep_schedule(organisation: Any) -> Any:
