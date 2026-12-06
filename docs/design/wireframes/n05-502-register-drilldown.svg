@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Payroll register — by department, with drill-down to the line and the journal">
+<title>Numo9 wireframe — Payroll register — by department, with drill-down to the line and the journal</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reports › Payroll register</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Payroll register</text>
+<rect x="270" y="110" width="196" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="368.0" y="125" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Ties to journal PJ-0042</text>
+<text x="478" y="126" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Register by GL account = posted payroll journal (checked after posting)</text>
+<circle cx="950" cy="121" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="950" y="125" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="146" width="1392" height="48" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="175" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Pay run</text>
+<rect x="100" y="158" width="180" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="110" y="176" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-25 · 11 Dec 2026</text>
+<text x="300" y="175" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">or pay dates</text>
+<rect x="384" y="158" width="200" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="394" y="176" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1 Dec – 31 Dec 2026</text>
+<text x="604" y="175" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Department</text>
+<rect x="680" y="158" width="140" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="690" y="176" font-size="12" fill="#111111" font-weight="400" text-anchor="start">All</text>
+<text x="840" y="175" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ Group by department</text>
+<rect x="1100" y="156" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1145.0" y="176" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">PDF</text>
+<rect x="1196" y="156" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1241.0" y="176" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">XLSX</text>
+<rect x="1292" y="156" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1347.0" y="176" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">CSV</text>
+<circle cx="1404" cy="148" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="152" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="206" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Employee</text>
+<text x="300" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Hours</text>
+<text x="400" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Salary</text>
+<text x="490" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Overtime</text>
+<text x="580" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Gross</text>
+<text x="660" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">CPP</text>
+<text x="730" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">EI</text>
+<text x="830" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Income tax</text>
+<text x="910" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">RRSP</text>
+<text x="1010" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Deductions</text>
+<text x="1110" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Net pay</text>
+<text x="1200" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Employer</text>
+<text x="1290" y="226" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Benefits</text>
+<rect x="24" y="236" width="1392" height="28" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="255" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Operations (OPS)</text>
+<rect x="24" y="264" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Maya Chen</text>
+<text x="300" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">75.00</text>
+<text x="400" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,615.38</text>
+<text x="490" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="580" y="286" font-size="12" fill="#111111" font-weight="600" text-anchor="end">2,615.38</text>
+<text x="660" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">147.61</text>
+<text x="730" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">42.63</text>
+<text x="830" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">382.57</text>
+<text x="910" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">150.00</text>
+<text x="1010" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">722.81</text>
+<text x="1110" y="286" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,892.57</text>
+<text x="1200" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">207.29</text>
+<text x="1290" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">18.40</text>
+<rect x="1054" y="268" width="64" height="26" rx="4" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="24" y="298" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Daniel Okafor</text>
+<text x="300" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">80.00</text>
+<text x="400" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,730.77</text>
+<text x="490" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">86.54</text>
+<text x="580" y="320" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,817.31</text>
+<text x="660" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">100.13</text>
+<text x="730" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">29.62</text>
+<text x="830" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">159.66</text>
+<text x="910" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">150.00</text>
+<text x="1010" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">439.41</text>
+<text x="1110" y="320" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,377.90</text>
+<text x="1200" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">141.60</text>
+<text x="1290" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="24" y="332" width="1392" height="34" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Operations</text>
+<text x="300" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">155.00</text>
+<text x="400" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">4,346.15</text>
+<text x="490" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">86.54</text>
+<text x="580" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">4,432.69</text>
+<text x="660" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">247.74</text>
+<text x="730" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">72.25</text>
+<text x="830" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">542.23</text>
+<text x="910" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">300.00</text>
+<text x="1010" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,162.22</text>
+<text x="1110" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">3,270.47</text>
+<text x="1200" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">348.89</text>
+<text x="1290" y="354" font-size="12" fill="#111111" font-weight="700" text-anchor="end">18.40</text>
+<rect x="24" y="366" width="1392" height="28" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="385" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Sales (SAL)</text>
+<rect x="24" y="394" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Aisha Patel</text>
+<text x="300" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">75.00</text>
+<text x="400" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,884.62</text>
+<text x="490" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<text x="580" y="416" font-size="12" fill="#111111" font-weight="600" text-anchor="end">2,884.62</text>
+<text x="660" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">163.66</text>
+<text x="730" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">47.02</text>
+<text x="830" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">492.50</text>
+<text x="910" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">150.00</text>
+<text x="1010" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">853.18</text>
+<text x="1110" y="416" font-size="12" fill="#111111" font-weight="600" text-anchor="end">2,031.44</text>
+<text x="1200" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">229.49</text>
+<text x="1290" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">0.00</text>
+<rect x="24" y="428" width="1392" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="start">… 9 more</text>
+<text x="300" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="400" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="490" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="580" y="450" font-size="12" fill="#111111" font-weight="600" text-anchor="end"></text>
+<text x="660" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="730" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="830" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="910" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1010" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1110" y="450" font-size="12" fill="#111111" font-weight="600" text-anchor="end"></text>
+<text x="1200" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="1290" y="450" font-size="12" fill="#111111" font-weight="400" text-anchor="end"></text>
+<rect x="24" y="462" width="1392" height="34" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Sales</text>
+<text x="300" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="400" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">18,507.31</text>
+<text x="490" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">0.00</text>
+<text x="580" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">18,507.31</text>
+<text x="660" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,002.63</text>
+<text x="730" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">301.67</text>
+<text x="830" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">3,578.32</text>
+<text x="910" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">150.00</text>
+<text x="1010" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">5,032.62</text>
+<text x="1110" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">13,474.69</text>
+<text x="1200" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,424.97</text>
+<text x="1290" y="484" font-size="12" fill="#111111" font-weight="700" text-anchor="end">0.00</text>
+<rect x="24" y="496" width="1392" height="34" rx="0" fill="#FFFBE6" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Total — 12 employees</text>
+<text x="300" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="400" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">22,853.46</text>
+<text x="490" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">86.54</text>
+<text x="580" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">22,940.00</text>
+<text x="660" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,250.37</text>
+<text x="730" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">373.92</text>
+<text x="830" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">4,120.55</text>
+<text x="910" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">450.00</text>
+<text x="1010" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">6,194.84</text>
+<text x="1110" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">16,745.16</text>
+<text x="1200" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">1,773.86</text>
+<text x="1290" y="518" font-size="12" fill="#111111" font-weight="700" text-anchor="end">18.40</text>
+<circle cx="1036" cy="281" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1036" y="285" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="16" cy="482" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="16" y="486" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="760" y="540" width="656" height="330" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="776" y="566" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Drill-down · Maya Chen · Net pay 1,892.57</text>
+<text x="1400" y="566" font-size="14" fill="#5B6472" font-weight="600" text-anchor="end">✕</text>
+<text x="776" y="590" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Pay run line</text>
+<text x="776" y="612" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Regular salary 75.00 h</text>
+<text x="1060" y="612" font-size="12" fill="#111111" font-weight="600" text-anchor="end">2,615.38</text>
+<text x="776" y="632" font-size="12" fill="#111111" font-weight="400" text-anchor="start">CPP / EI / income tax</text>
+<text x="1060" y="632" font-size="12" fill="#111111" font-weight="600" text-anchor="end">−572.81</text>
+<text x="776" y="652" font-size="12" fill="#111111" font-weight="400" text-anchor="start">RRSP (group plan)</text>
+<text x="1060" y="652" font-size="12" fill="#111111" font-weight="600" text-anchor="end">−150.00</text>
+<text x="776" y="672" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Net pay</text>
+<text x="1060" y="672" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,892.57</text>
+<rect x="776" y="698" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="856.0" y="718" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Open run line ›</text>
+<rect x="944" y="698" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1004.0" y="718" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">View stub ›</text>
+<line x1="1080" y1="584" x2="1080" y2="850" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1096" y="590" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Journal PJ-0042 · 11 Dec 2026 (her lines)</text>
+<text x="1096" y="612" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dr 5010 Wages — Operations</text>
+<text x="1400" y="612" font-size="12" fill="#111111" font-weight="600" text-anchor="end">2,615.38</text>
+<text x="1096" y="632" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dr 5020 Employer contributions</text>
+<text x="1400" y="632" font-size="12" fill="#111111" font-weight="600" text-anchor="end">207.29</text>
+<text x="1096" y="652" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cr 2210 CPP payable</text>
+<text x="1400" y="652" font-size="12" fill="#111111" font-weight="600" text-anchor="end">295.22</text>
+<text x="1096" y="672" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cr 2220 EI payable</text>
+<text x="1400" y="672" font-size="12" fill="#111111" font-weight="600" text-anchor="end">102.31</text>
+<text x="1096" y="692" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cr 2230 Income tax</text>
+<text x="1400" y="692" font-size="12" fill="#111111" font-weight="600" text-anchor="end">382.57</text>
+<text x="1096" y="712" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cr 2290 Other deductions</text>
+<text x="1400" y="712" font-size="12" fill="#111111" font-weight="600" text-anchor="end">150.00</text>
+<text x="1096" y="732" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cr 2250 Net pay clearing</text>
+<text x="1400" y="732" font-size="12" fill="#111111" font-weight="600" text-anchor="end">1,892.57</text>
+<rect x="1096" y="760" width="170" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1181.0" y="780" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Open journal ›</text>
+<circle cx="1360" cy="561" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1360" y="565" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="24" y="540" width="712" height="350" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="566" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Tie-out — register vs payroll journal, per GL account</text>
+<rect x="24" y="578" width="712" height="28" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="597" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Account</text>
+<text x="430" y="597" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Register</text>
+<text x="560" y="597" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Journal</text>
+<text x="700" y="597" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Difference</text>
+<line x1="24" y1="636" x2="736" y2="636" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2210 CPP payable</text>
+<text x="430" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,500.74</text>
+<text x="560" y="626" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,500.74</text>
+<text x="700" y="626" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<line x1="24" y1="666" x2="736" y2="666" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="656" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2220 EI payable</text>
+<text x="430" y="656" font-size="12" fill="#111111" font-weight="400" text-anchor="end">897.41</text>
+<text x="560" y="656" font-size="12" fill="#111111" font-weight="400" text-anchor="end">897.41</text>
+<text x="700" y="656" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<line x1="24" y1="696" x2="736" y2="696" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="686" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2230 Income tax withheld</text>
+<text x="430" y="686" font-size="12" fill="#111111" font-weight="400" text-anchor="end">4,120.55</text>
+<text x="560" y="686" font-size="12" fill="#111111" font-weight="400" text-anchor="end">4,120.55</text>
+<text x="700" y="686" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<line x1="24" y1="726" x2="736" y2="726" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2290 Other deductions</text>
+<text x="430" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="end">450.00</text>
+<text x="560" y="716" font-size="12" fill="#111111" font-weight="400" text-anchor="end">450.00</text>
+<text x="700" y="716" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<line x1="24" y1="756" x2="736" y2="756" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="746" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2250 Net pay clearing</text>
+<text x="430" y="746" font-size="12" fill="#111111" font-weight="400" text-anchor="end">16,745.16</text>
+<text x="560" y="746" font-size="12" fill="#111111" font-weight="400" text-anchor="end">16,745.16</text>
+<text x="700" y="746" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<line x1="24" y1="786" x2="736" y2="786" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="776" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5010 / 5011 Wages</text>
+<text x="430" y="776" font-size="12" fill="#111111" font-weight="400" text-anchor="end">22,940.00</text>
+<text x="560" y="776" font-size="12" fill="#111111" font-weight="400" text-anchor="end">22,940.00</text>
+<text x="700" y="776" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<line x1="24" y1="816" x2="736" y2="816" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="806" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5020 Employer contributions</text>
+<text x="430" y="806" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,773.86</text>
+<text x="560" y="806" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1,773.86</text>
+<text x="700" y="806" font-size="12" fill="#067647" font-weight="700" text-anchor="end">0.00</text>
+<text x="40" y="838" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">On a difference: red "Fix before continuing" banner on the register and the run, an alert to</text>
+<text x="40" y="856" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">owners and payroll (in the app + email) naming the account and the amount; the check reruns on demand.</text>
+<circle cx="722" cy="566" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="722" y="570" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

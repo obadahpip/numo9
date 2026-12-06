@@ -84,6 +84,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | N-08 | Year-end slips — year-end hub (tax year, status, stepper, due-date and e-file notice, readiness cards per slip type, needs-attention list with fix links, transmitter, downloads, Generate), readiness card states with the CPP / EI (PIER-style) review and an item drawer, slip review grid with totals = Summary and the Summary rail (deductions vs remittances, difference), amend / cancel a filed slip with the history | N-08-T01 | One slip per worker per province of employment; red "Fix before continuing" blocks Generate, amber "Check" doesn't; slip totals = Summary, remittances from N-07 with the difference shown; due date = last day of February moved to the next business day; > 5 slips of a type = e-file notice (Numo9 prepares the XML, never files); amended (A) / cancelled (C) slips with a required reason, the original kept read-only; SIN masked everywhere — [N-08 section](#n-08-year-end-slips-n-08-t01) — **sign-off pending: review with project lead** |
 | N-07 | Remittances — calendar with due markers and list, PD7A-style summary card, record-payment dialog, disabled Pay from Numo9 | N-07-T01 | Remitter type per RP account with effective dates; periods and due dates per type as data with the next-business-day roll (federal holidays, observed days); amount = Σ liability postings of runs by pay date, Québec apart; status chips Open / Due / Overdue / Paid with icon + word; recalculated-after-payment flag with the balance; Pay from Numo9 visible but disabled "available in Tax payments"; manual record payment (reference, date, bank) posting Dr liabilities / Cr bank once — [N-07 section](#n-07-remittances-n-07-t01) — **sign-off pending: review with project lead** |
 | M-06 | Employee self-service (web, mobile first) — home cards (Latest pay, Vacation balance, Documents, Submit claim, Timesheet), pay stubs list and stub view, leave, expense claims and timesheets in employee scope, profile with change requests, invitation acceptance and first-login tour | M-06-T01 | 360 px first with 48 px touch targets and a bottom tab bar; take-home pay first, "Net pay" as the secondary term; every screen shows only the signed-in person's own worker record (another worker's id is a 404 page); leave, claims and timesheets reuse the M-03, E-04 and J-02 components without the person picker; address and emergency contact apply at once (audited), direct deposit and TD1 go to HR when the organisation requires approval and apply from the next unprocessed pay run; tour of 4 steps, dismissible and remembered — [M-06 section](#m-06-employee-self-service-web-m-06-t01) — **sign-off pending: review with project lead; usability test with 5 employees is M-06-T13** |
+| N-05 | Stubs & register — pay stub print layout (Letter, 0.75 in margins), mobile stub, payroll stub list and viewer with versions / re-issue, payroll register by department with drill-down to the run line and the journal and the per-account tie-out | N-05-T01 | Stub figures = the posted run line, current + YTD per item (same employer, tax year, posted runs), net to the cent; statutory deductions first; bank as •••• 1234 only; vacation balance from the leave ledger; EN / FR by the employee's language; stubs only after posting, one job for the run, a re-issue makes v2 and keeps v1; register rows = employees grouped by department, columns = items, totals; register by GL account = posted payroll journal, a difference is a red alert — [N-05 section](#n-05-stubs-register-n-05-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4715,3 +4716,103 @@ Rules fixed here (binding for M-06-T02 … T14):
 | 7 | Tour | Four steps, Skip / Next / Done; remembered per person and organisation |
 | 8 | Accessibility | Focus trapped, Esc skips, the step is announced |
 | 9 | Invitation | Accepting the invitation from the worker record links the sign-in and opens self-service |
+## N-05 · Stubs & register (N-05-T01)
+
+Phase 3, deliverable N-05 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-05 card and §3.1
+principle 12, §3.3 "Pay stub viewer" and "Payroll register" rows; gaps 29, 42, 43). Low-fidelity
+frames 500–502 for the pay stub on paper (PDF) and on a phone, the payroll officer's stub list and
+viewer with versions, and the payroll register with its drill-down and tie-out. Same conventions as
+above (yellow numbered markers, legend under each frame, sample data continuing N-02: Maple & Pine
+Supply Co., Ontario, bi-weekly run 2026-25 for Nov 22 – Dec 5, 2026, pay date Friday Dec 11, 2026).
+Xero has no Canadian payroll and prints US Letter with centimetre margins (teardown §1, §6.6–6.7), so
+the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Sample figures are consistent across frames and with the N-02 run: Maya Chen, 68,000.00 a year ÷ 26
+= 2,615.38, her 25th pay of 2026 (YTD = 25 × each amount); CPP 147.61, EI 42.63, federal tax 254.17,
+Ontario tax 128.40 (income tax 382.57), RRSP 150.00 → deductions 722.81 and net 1,892.57; employer
+CPP 147.61 + EI 1.4 × 42.63 = 59.68 → 207.29; group term life 18.40 (taxable benefit). Run totals:
+gross 22,940.00, CPP 1,250.37, EI 373.92, income tax 4,120.55 (as N-02), RRSP 450.00 → deductions
+6,194.84, net 16,745.16; employer 1,773.86 (EHT left out of this sample). Tie-out per account: CPP
+payable 2 × 1,250.37 = 2,500.74, EI payable 373.92 + 523.49 = 897.41, income tax 4,120.55, other
+deductions 450.00, net pay clearing 16,745.16, wages 22,940.00, employer contributions 1,773.86.
+
+Rules fixed here (binding for N-05-T02 … T11):
+
+- **One source of figures.** A stub is assembled from the posted pay-run line and its items — never
+  recalculated: current amount per item, **year to date** per item (same employer, same tax year,
+  runs posted or paid up to this run's pay date, this run included; voided runs and their reversals
+  left out), net pay = the line's net to the cent. The register reads the same lines.
+- **Stub content and order**: employer (legal / trading name, address), employee (display name,
+  employee number, department, mailing address — never the SIN), pay period, pay date, province of
+  employment; Earnings (hours × rate when the item has them) · Taxable benefits · Deductions
+  (statutory first: CPP, CPP2, EI, QPP, QPP2, QPIP, federal tax, provincial / Québec tax; then the
+  others) · Reimbursements · Net pay with the deposit account masked to its last four digits (or
+  "Paid by cheque") · Employer contributions (optional per organisation, on by default) · Vacation
+  balance after this pay (days / hours and dollars banked, M-03 ledger / N-13). Empty sections are
+  left out.
+- **Print**: Letter 8.5 × 11 in, 0.75 in margins, footer with the employer, the stub and "Page n of
+  m"; the organisation's accent colour; EN or FR by the employee's language (every label a
+  translation key, amounts and dates in the locale).
+- **Mobile**: take-home pay first, sections collapse to their totals with YTD, tap to open; same
+  data as the PDF; touch targets ≥ 44 px; usable at 320 px wide.
+- **Generation**: only after posting, as one background job for the run (progress in the job tray,
+  a failed stub listed with Retry; the run stays posted). Stubs are stored as files of the
+  organisation (A-06 storage), one row per employee and version.
+- **Re-issue** (after a correction): a new version (v2…) from the corrected figures, stamped
+  "Re-issued — replaces version 1", who / when / why kept; the older version stays downloadable;
+  self-service shows the current version.
+- **Register**: rows = employees, grouped by department with subtotals (switchable), columns = the
+  pay items present plus gross, deductions, net, employer and benefits, a grand total; one run or a
+  pay-date range of posted runs; PDF / XLSX / CSV exports through the report engine (K-01).
+- **Tie-out**: after posting, the register is summed per GL account (with the run's mapping) and
+  compared with the posted payroll journal; equal → green "Ties to journal"; a difference → red
+  "Fix before continuing" on the register and the run and an alert to owners and payroll naming the
+  account and the amount.
+- **Drill-down**: a register figure opens the employee's run line (items) and her lines of the
+  payroll journal, with links to the line, the stub and the journal.
+
+### N-05.1 Pay stub — print layout
+
+![Pay stub print layout](wireframes/n05-500-stub-print.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Page | Letter 8.5 × 11 in; 0.75 in margins on every side (dashed guides) |
+| 2 | Header | Employer name and address; "Pay stub" with the accent rule; run number and stub version |
+| 3 | Employee / period | Display name, employee number, department, address; period, pay date, province of employment |
+| 4 | Earnings | Item, hours, rate, current, year to date; gross pay total |
+| 5 | Deductions | Statutory deductions first, then the others; totals current and YTD |
+| 6 | Net pay | Take-home pay to the cent; deposit account masked (•••• 4521) or "Paid by cheque" |
+| 7 | Employer / vacation | Employer contributions (not deducted) with YTD; vacation balance after this pay and dollars banked |
+| 8 | Footer | Employer, stub, "Page n of m" in the bottom margin |
+
+### N-05.2 Mobile stub and payroll stub viewer
+
+![Mobile stub and payroll stub viewer](wireframes/n05-501-stub-mobile-viewer.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Run header | Posted chip, pay date, number of stubs, when they were generated |
+| 2 | Stub list | Employee, net pay, version (re-issued shown as a chip), language; search; download all |
+| 3 | Generation | Progress while the job runs; failed stubs with Retry; stubs exist only for posted runs |
+| 4 | Viewer actions | Download PDF, Re-issue… (reason required), open the run line |
+| 5 | Versions | Every version with who, when and why; older versions downloadable, never changed |
+| 6 | Take-home pay | Net pay first, masked account |
+| 7 | Sections | Gross, deductions, benefits, paid by employer — totals with YTD, tap to open items |
+| 8 | Download | PDF of the current version; large touch targets |
+
+### N-05.3 Payroll register, drill-down and tie-out
+
+![Payroll register with drill-down](wireframes/n05-502-register-drilldown.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tie-out chip | Green "Ties to journal" or red "Fix before continuing" with the accounts that differ |
+| 2 | Parameters and exports | One run or a range of pay dates (posted runs), department filter, group by department; PDF / XLSX / CSV |
+| 3 | Figure | Every amount opens the drill-down |
+| 4 | Subtotals and total | Per department and for the selection; totals = Σ rows |
+| 5 | Drill-down | The employee's run line (items) and her journal lines; links to the line, the stub and the journal |
+| 6 | Tie-out table | Register vs journal per GL account with the difference; checked after posting, rerun on demand |

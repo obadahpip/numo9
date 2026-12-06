@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1877   Remaining: 910   Progress: 67.35%
+TOTAL ATOMIC TASKS: 2787   Completed: 1878   Remaining: 909   Progress: 67.38%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2281,7 +2281,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-04-T06 — Default TD1 (basic personal amount) applied and flagged "TD1 missing" when absent
 
 [N-05]
-❌ N-05-T01 — Stub layout design (Figma), mobile and print
+✅ N-05-T01 — Stub layout design (Figma), mobile and print
 ❌ N-05-T02 — Stub data assembler (current + YTD per item, vacation balance)
 ❌ N-05-T03 — Stub PDF template (WeasyPrint, EN/FR keys, Letter 0.75 in)
 ❌ N-05-T04 — Bulk generation job after post (Celery chord), storage in A-06, versioning
