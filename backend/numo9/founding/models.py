@@ -159,6 +159,14 @@ class AcquisitionAttribution(models.Model):
     utm_content = models.CharField(_("UTM content"), max_length=100, blank=True)
     promo_code = models.CharField(_("promo code"), max_length=64, blank=True)
     referrer = models.CharField(_("referring page"), max_length=500, blank=True)
+    # Chosen on the website's pricing page and sent by the trial funnel (Q-01-T16): the package
+    # to subscribe to after the trial, and its billing interval.
+    chosen_package = models.CharField(
+        _("chosen package"), max_length=32, blank=True, default="", db_default=""
+    )
+    chosen_interval = models.CharField(
+        _("chosen billing interval"), max_length=8, blank=True, default="", db_default=""
+    )
     captured_at = models.DateTimeField(_("captured at"), auto_now_add=True)
 
     class Meta:

@@ -13503,6 +13503,30 @@
       "qc": "Québec",
       "sk": "Saskatchewan",
       "yt": "Yukon"
+    },
+    "trial": {
+      "bn": "Numéro d'entreprise",
+      "bnHint": "Les 9 chiffres inscrits sur vos lettres de l'ARC. Nous l'utilisons pour qu'une entreprise n'ait qu'un essai gratuit.",
+      "bnInvalid": "Entrez le numéro d'entreprise à 9 chiffres, p. ex. 123456782 — ou laissez le champ vide.",
+      "businessHint": "Le nom sous lequel on vous connaît, p. ex. « Intérieurs Raffinés inc. ».",
+      "businessName": "Nom de l'entreprise",
+      "businessRequired": "Entrez le nom de votre entreprise, p. ex. « Intérieurs Raffinés inc. ».",
+      "businessTitle": "Votre entreprise",
+      "interval": "Période de facturation",
+      "monthly": "Mensuel",
+      "noPackages": "Les forfaits sont en cours de finalisation — vous pourrez en choisir un pendant votre essai.",
+      "packageLater": "Décider plus tard",
+      "packageLaterBody": "Essayez tout d'abord et choisissez un forfait avant la fin de l'essai.",
+      "packageLegend": "Forfait après l'essai",
+      "packageNote": "Votre essai comprend tous les produits pendant 30 jours. Vous payez ce forfait seulement quand vous vous abonnez.",
+      "packageTitle": "Choisissez un forfait",
+      "pageTitle": "Commencer votre essai gratuit",
+      "perMonth": "{price} par mois, avant TPS/TVH",
+      "perYear": "{price} par année, avant TPS/TVH",
+      "sentNextSubscribe": "Une fois connecté, nous vous mènerons au paiement sécurisé du forfait choisi (Stripe Checkout).",
+      "startTrial": "Commencer mon essai",
+      "subscribeSubmit": "Créer mon compte et passer au paiement",
+      "yearly": "Annuel"
     }
   }
 }

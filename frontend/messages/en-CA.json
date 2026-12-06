@@ -13503,6 +13503,30 @@
       "qc": "Quebec",
       "sk": "Saskatchewan",
       "yt": "Yukon"
+    },
+    "trial": {
+      "bn": "Business Number",
+      "bnHint": "The 9 digits on your CRA letters. We use it so each business gets one free trial.",
+      "bnInvalid": "Enter the 9-digit Business Number, e.g. 123456782 — or leave it empty.",
+      "businessHint": "The name people know, e.g. 'Refined Interiors Inc.'.",
+      "businessName": "Business name",
+      "businessRequired": "Enter your business name, e.g. 'Refined Interiors Inc.'.",
+      "businessTitle": "About your business",
+      "interval": "Billing period",
+      "monthly": "Monthly",
+      "noPackages": "Packages are being finalised — you can choose one during your trial.",
+      "packageLater": "Decide later",
+      "packageLaterBody": "Try everything first and pick a package before the trial ends.",
+      "packageLegend": "Package after the trial",
+      "packageNote": "Your trial includes every product for 30 days. You pay for this package only when you subscribe.",
+      "packageTitle": "Choose a package",
+      "pageTitle": "Start your free trial",
+      "perMonth": "{price} per month, before GST/HST",
+      "perYear": "{price} per year, before GST/HST",
+      "sentNextSubscribe": "After you sign in, we'll take you to secure payment for the package you chose (Stripe Checkout).",
+      "startTrial": "Start my trial",
+      "subscribeSubmit": "Create my account and continue to payment",
+      "yearly": "Yearly"
     }
   }
 }

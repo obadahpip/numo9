@@ -30369,3 +30369,21 @@ msgstr ""
 
 msgid "Province or territory"
 msgstr ""
+
+msgid "Billing interval"
+msgstr ""
+
+msgid "Enter the 9-digit Business Number from your CRA letters, e.g. 123456782 — or leave it empty and add it later."
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "That package isn't on sale any more. Choose one of today's packages."
+msgstr ""
+
+msgid "chosen billing interval"
+msgstr ""
+
+msgid "chosen package"
+msgstr ""
