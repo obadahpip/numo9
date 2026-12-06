@@ -255,10 +255,8 @@ msgstr "Ajustement fiscal"
 msgid "number"
 msgstr "numéro"
 
-#, fuzzy
-#| msgid "Due date"
 msgid "date"
-msgstr "Date d’échéance"
+msgstr "date"
 
 msgid "description"
 msgstr "description"
@@ -26475,7 +26473,7 @@ msgid "qualifying window (calendar days)"
 msgstr "période d’admissibilité (jours civils)"
 
 msgid "paid days off count to qualify"
-msgstr "les congés payés comptent pour l’admissibilité"
+msgstr "les jours de congé rémunérés comptent pour l’admissibilité"
 
 msgid "must work the scheduled days before and after"
 msgstr "doit travailler les jours prévus avant et après"
@@ -26508,7 +26506,7 @@ msgid "fixed divisor"
 msgstr "diviseur fixe"
 
 msgid "paid days off count as days worked"
-msgstr "les congés payés comptent comme jours travaillés"
+msgstr "les jours de congé rémunérés comptent comme jours travaillés"
 
 msgid "premium multiplier"
 msgstr "multiplicateur de la prime"
