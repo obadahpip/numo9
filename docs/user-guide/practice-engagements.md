@@ -44,7 +44,7 @@ price is allowed with a reason, shown next to the catalogue price.
 makes the PDF and stores it with the client's documents. The client's Owner receives an email and a
 task in Numo9, ticks the consent and signs. Numo9 records the signer, time, IP address, browser,
 the letter's SHA-256 fingerprint and the consent text, and stores a signature certificate PDF
-(see [ADR-0017](../adr/0017-engagement-esignature-evidence.md)). A signed letter never changes:
+(see [ADR-0018](../adr/0018-engagement-esignature-evidence.md)). A signed letter never changes:
 **Re-issue a new version** before signing withdraws the pending one; after signing, a change needs
 a new engagement letter version and a new signature. You're emailed when the engagement is engaged.
 
