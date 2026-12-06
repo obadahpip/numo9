@@ -29580,3 +29580,13 @@ msgstr ""
 
 msgid "tax payment events"
 msgstr ""
+
+#, python-format
+msgid "This payment is %(from)s: it can't become %(to)s."
+msgstr ""
+
+msgid "A confirmed payment needs its confirmation number."
+msgstr ""
+
+msgid "The payment didn't go through."
+msgstr ""

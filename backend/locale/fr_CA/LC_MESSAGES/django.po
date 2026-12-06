@@ -31437,3 +31437,13 @@ msgstr "événement de paiement des taxes et impôts"
 
 msgid "tax payment events"
 msgstr "événements de paiement des taxes et impôts"
+
+#, python-format
+msgid "This payment is %(from)s: it can't become %(to)s."
+msgstr "Ce paiement est à l’état « %(from)s » : il ne peut pas passer à « %(to)s »."
+
+msgid "A confirmed payment needs its confirmation number."
+msgstr "Un paiement confirmé exige son numéro de confirmation."
+
+msgid "The payment didn't go through."
+msgstr "Le paiement n’a pas abouti."
