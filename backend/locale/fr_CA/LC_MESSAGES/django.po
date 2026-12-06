@@ -28375,3 +28375,63 @@ msgstr "Les règles de versement pour %(type)s au %(date)s sont absentes ou ne c
 #, python-format
 msgid "A %(type)s remitter starts on the first day of a remitting period: %(start)s, not %(date)s."
 msgstr "Un auteur de versement de type %(type)s commence le premier jour d’une période de versement : le %(start)s, et non le %(date)s."
+
+msgid "Canada Revenue Agency"
+msgstr "Agence du revenu du Canada"
+
+msgid "Revenu Québec"
+msgstr "Revenu Québec"
+
+msgid "agency"
+msgstr "organisme"
+
+msgid "due date before adjustment"
+msgstr "date d’échéance avant rajustement"
+
+msgid "holidays checked"
+msgstr "jours fériés vérifiés"
+
+msgid "CPP — employee"
+msgstr "RPC — employé"
+
+msgid "CPP — employer"
+msgstr "RPC — employeur"
+
+msgid "CPP2 — employee"
+msgstr "RPC2 — employé"
+
+msgid "CPP2 — employer"
+msgstr "RPC2 — employeur"
+
+msgid "EI — employee"
+msgstr "AE — employé"
+
+msgid "EI — employer"
+msgstr "AE — employeur"
+
+msgid "income tax"
+msgstr "impôt sur le revenu"
+
+msgid "remittance amount"
+msgstr "montant du versement"
+
+msgid "owed to Revenu Québec"
+msgstr "dû à Revenu Québec"
+
+msgid "gross payroll"
+msgstr "rémunération brute"
+
+msgid "employees in the last pay period"
+msgstr "employés de la dernière période de paie"
+
+msgid "recalculated after payment"
+msgstr "recalculé après paiement"
+
+msgid "remittance"
+msgstr "versement"
+
+msgid "remittances"
+msgstr "versements"
+
+msgid "Remittance %(start)s – %(end)s"
+msgstr "Versement du %(start)s au %(end)s"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Sequence
 from typing import Any
 
 from numo9.tenancy.models import Organisation
@@ -46,3 +47,29 @@ def profile(
         effective_from=effective_from,
         **fields,
     )
+
+
+def posted_run(
+    org: Organisation,
+    team: dict[str, Any],
+    lines: Sequence[tuple[Any, Sequence[tuple[str, str, str]]]],
+    **fields: Any,
+) -> Any:
+    """An off-cycle (bonus by default) run with ``lines`` = [(worker, [(kind, code, amount)])],
+    calculated and submitted by Dana, approved by Omar and posted (N-02 services)."""
+    from numo9.payroll.approvals import approve, submit_for_approval
+    from numo9.payroll.posting import post
+    from numo9.payroll.runs import calculate
+    from tests.payroll_run_helpers import line, run
+
+    values: dict[str, Any] = {"run_type": "bonus", **fields}
+    day = values.setdefault("pay_date", dt.date(2026, 12, 18))
+    values.setdefault("period_start", day)
+    values.setdefault("period_end", day)
+    pay_run = run(org, values.pop("sched", None), **values)
+    for worker, items in lines:
+        line(pay_run, worker, items)
+    pay_run = calculate(pay_run, team["dana"])
+    pay_run = submit_for_approval(pay_run, team["dana"])
+    pay_run = approve(pay_run, team["omar"])
+    return post(pay_run, team["dana"]).run

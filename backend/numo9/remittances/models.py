@@ -36,6 +36,26 @@ month (or quarter):
 - ``effective_from`` / ``effective_to``, ``source``, ``note``, ``client_confirmed`` (seeded rules
   stay unconfirmed until the client confirms them, phase plan §1.5).
 
+``Remittance`` (N-07-T05) — what the organisation owes the CRA for one remitting period of its
+remitter profile (aggregation: ``numo9.remittances.aggregation``):
+
+- ``profile`` / ``registration`` (the RP account) / ``remitter_type`` (snapshot) / ``agency``
+  (``cra``; ``rq`` is reserved for the Revenu Québec remittance, N-07-T06);
+- ``period_start`` / ``period_end``, ``nominal_due_date`` / ``due_date`` (after the business-day
+  roll) and ``holidays_checked``;
+- the components — ``cpp_employee`` / ``cpp_employer``, ``cpp2_employee`` / ``cpp2_employer``,
+  ``ei_employee`` / ``ei_employer``, ``income_tax`` (federal + provincial) — and ``amount``, their
+  sum: the liability postings of every posted run whose **pay date** is in the period;
+  ``rq_amount`` — the Québec amounts of those runs (QPP, QPIP, Québec tax…), owed to Revenu Québec,
+  **not** part of this remittance; ``gross_payroll``, ``employee_count`` (in the last pay period)
+  and ``run_count`` for the PD7A-style summary;
+- ``status`` (open → due → paid / overdue, N-07-T08), ``paid_amount`` (N-07-T09);
+- ``recalculated_after_payment`` — a run posted (or reversed) into the period after money was paid
+  changed the amount (edge case of the N-07 card: an off-cycle run in a closed period adds to it,
+  recalculated with a flag); ``calculated_at``.
+
+One remittance per agency, RP account and period start (unique among live rows).
+
 ``rule_set(remitter_type, day)`` returns the segments in force on ``day``, checked to cover the
 month without gaps or overlaps (``RemittanceRuleError``, code ``remittances.rule.set``).
 """
@@ -43,6 +63,7 @@ month without gaps or overlaps (``RemittanceRuleError``, code ``remittances.rule
 from __future__ import annotations
 
 import datetime as dt
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from django.contrib.postgres.constraints import ExclusionConstraint
@@ -438,3 +459,153 @@ def rule_set(remitter_type: str, day: dt.date) -> list[RemittanceRule]:
             params={"type": str(RemitterType(remitter_type).label), "date": day.isoformat()},
         )
     return rules
+
+
+# ---- remittances (N-07-T05) ----------------------------------------------------------------------
+
+
+def money(label: Any) -> Any:
+    """A money column (18 digits, 2 places, 0.00 by default)."""
+    return models.DecimalField(label, max_digits=18, decimal_places=2, default=Decimal("0.00"))
+
+
+class Agency(models.TextChoices):
+    CRA = "cra", _("Canada Revenue Agency")
+    RQ = "rq", _("Revenu Québec")
+
+
+class RemittanceStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    DUE = "due", _("Due")
+    OVERDUE = "overdue", _("Overdue")
+    PAID = "paid", _("Paid")
+
+
+#: The CRA components of a remittance, in PD7A order.
+COMPONENT_FIELDS: tuple[str, ...] = (
+    "cpp_employee",
+    "cpp_employer",
+    "cpp2_employee",
+    "cpp2_employer",
+    "ei_employee",
+    "ei_employer",
+    "income_tax",
+)
+
+
+class Remittance(AuditedModel, OrgOwnedModel):
+    """One remitting period's source deductions owed to the CRA (module docstring)."""
+
+    #: Recomputed figures and the status: recalculations and transitions are audited as events of
+    #: their own (``remittances.remittance.<event>``), not as field diffs.
+    audit_exclude: ClassVar[frozenset[str]] = frozenset(
+        {
+            *COMPONENT_FIELDS,
+            "amount",
+            "rq_amount",
+            "gross_payroll",
+            "employee_count",
+            "run_count",
+            "calculated_at",
+            "status",
+            "paid_amount",
+            "recalculated_after_payment",
+        }
+    )
+
+    profile = models.ForeignKey(
+        RemitterProfile,
+        on_delete=models.PROTECT,
+        related_name="remittances",
+        verbose_name=_("remitter profile"),
+    )
+    registration = models.ForeignKey(
+        "orgsettings.TaxRegistration",
+        on_delete=models.PROTECT,
+        related_name="remittances",
+        verbose_name=_("RP program account"),
+    )
+    agency = models.CharField(_("agency"), max_length=3, choices=Agency.choices, default=Agency.CRA)
+    remitter_type = models.CharField(
+        _("remitter type"), max_length=16, choices=RemitterType.choices
+    )
+    period_start = models.DateField(_("period start"))
+    period_end = models.DateField(_("period end"))
+    nominal_due_date = models.DateField(_("due date before adjustment"))
+    due_date = models.DateField(_("due date"))
+    holidays_checked = models.BooleanField(_("holidays checked"), default=True)
+    status = models.CharField(
+        _("status"),
+        max_length=8,
+        choices=RemittanceStatus.choices,
+        default=RemittanceStatus.OPEN,
+    )
+    cpp_employee = money(_("CPP — employee"))
+    cpp_employer = money(_("CPP — employer"))
+    cpp2_employee = money(_("CPP2 — employee"))
+    cpp2_employer = money(_("CPP2 — employer"))
+    ei_employee = money(_("EI — employee"))
+    ei_employer = money(_("EI — employer"))
+    income_tax = money(_("income tax"))
+    amount = money(_("remittance amount"))
+    rq_amount = money(_("owed to Revenu Québec"))
+    gross_payroll = money(_("gross payroll"))
+    employee_count = models.PositiveIntegerField(_("employees in the last pay period"), default=0)
+    run_count = models.PositiveIntegerField(_("pay runs"), default=0)
+    paid_amount = money(_("paid"))
+    recalculated_after_payment = models.BooleanField(_("recalculated after payment"), default=False)
+    calculated_at = models.DateTimeField(_("calculated at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-period_start", "id")
+        verbose_name = _("remittance")
+        verbose_name_plural = _("remittances")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "agency", "registration", "period_start"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="remittances_remittance_one_per_period",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(agency__in=Agency.values),
+                name="remittances_remittance_agency_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=RemittanceStatus.values),
+                name="remittances_remittance_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(remitter_type__in=RemitterType.values),
+                name="remittances_remittance_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(period_end__gte=models.F("period_start")),
+                name="remittances_remittance_period_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(due_date__gte=models.F("nominal_due_date"))
+                & models.Q(nominal_due_date__gt=models.F("period_end")),
+                name="remittances_remittance_due_after_period",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(paid_amount__gte=0), name="remittances_remittance_paid_positive"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "due_date"), name="remittances_org_due_date"),
+            models.Index(fields=("organisation", "status"), name="remittances_org_status"),
+        ]
+
+    def __str__(self) -> str:
+        return str(
+            _("Remittance %(start)s – %(end)s")
+            % {"start": self.period_start.isoformat(), "end": self.period_end.isoformat()}
+        )
+
+    def audit_label(self) -> str:
+        return str(self)
+
+    @property
+    def balance(self) -> Decimal:
+        """Still to remit (never negative)."""
+        return max(Decimal(self.amount) - Decimal(self.paid_amount), Decimal("0.00"))

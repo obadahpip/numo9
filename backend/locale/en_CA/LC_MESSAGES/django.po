@@ -26511,3 +26511,64 @@ msgstr ""
 #, python-format
 msgid "A %(type)s remitter starts on the first day of a remitting period: %(start)s, not %(date)s."
 msgstr ""
+
+msgid "Canada Revenue Agency"
+msgstr ""
+
+msgid "Revenu Québec"
+msgstr ""
+
+msgid "agency"
+msgstr ""
+
+msgid "due date before adjustment"
+msgstr ""
+
+msgid "holidays checked"
+msgstr ""
+
+msgid "CPP — employee"
+msgstr ""
+
+msgid "CPP — employer"
+msgstr ""
+
+msgid "CPP2 — employee"
+msgstr ""
+
+msgid "CPP2 — employer"
+msgstr ""
+
+msgid "EI — employee"
+msgstr ""
+
+msgid "EI — employer"
+msgstr ""
+
+msgid "income tax"
+msgstr ""
+
+msgid "remittance amount"
+msgstr ""
+
+msgid "owed to Revenu Québec"
+msgstr ""
+
+msgid "gross payroll"
+msgstr ""
+
+msgid "employees in the last pay period"
+msgstr ""
+
+msgid "recalculated after payment"
+msgstr ""
+
+msgid "remittance"
+msgstr ""
+
+msgid "remittances"
+msgstr ""
+
+#, python-format
+msgid "Remittance %(start)s – %(end)s"
+msgstr ""
