@@ -30,6 +30,7 @@ import {
   type MethodKey,
   type StepKey,
 } from "./api";
+import { DisconnectSection } from "./DisconnectSection";
 import { mountOnboarding, type EmbeddedOnboarding } from "./onboarding";
 
 const m = defineMessages({
@@ -669,6 +670,7 @@ export function PaymentsSettingsScreen({ org }: Readonly<{ org: string }>) {
           </div>
         </div>
       )}
+      {gateway && manage && <DisconnectSection org={org} onDisconnected={() => void load()} />}
     </section>
   );
 }

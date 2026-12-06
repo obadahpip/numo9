@@ -13665,6 +13665,20 @@
       "title": "Online payments",
       "viewSettings": "View settings",
       "volume": "Volume (30 days)"
+    },
+    "disconnect": {
+      "body": "Customers will no longer see a Pay button on your invoices. Refused while payments are still pending.",
+      "cancel": "Cancel",
+      "checking": "Checking pending payments…",
+      "close": "Close",
+      "confirm": "Disconnect",
+      "dialogBody": "Your Stripe account stays yours. Payouts Stripe still owes you are booked when they arrive.",
+      "dialogTitle": "Disconnect Stripe?",
+      "open": "Disconnect…",
+      "pending": "{count, plural, one {# payment is} other {# payments are}} still pending ({amount}). Wait until they settle, then disconnect.",
+      "title": "Disconnect Stripe",
+      "typeIt": "Type DISCONNECT to confirm",
+      "part": "{label}: {count} ({amount})"
     }
   }
 }

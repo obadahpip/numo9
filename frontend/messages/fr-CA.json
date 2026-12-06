@@ -13665,6 +13665,20 @@
       "title": "Paiements en ligne",
       "viewSettings": "Voir les paramètres",
       "volume": "Volume (30 jours)"
+    },
+    "disconnect": {
+      "body": "Vos clients ne verront plus de bouton Payer sur vos factures. Refusé tant que des paiements sont en attente.",
+      "cancel": "Annuler",
+      "checking": "Vérification des paiements en attente…",
+      "close": "Fermer",
+      "confirm": "Déconnecter",
+      "dialogBody": "Votre compte Stripe vous appartient toujours. Les versements que Stripe vous doit encore seront comptabilisés à leur arrivée.",
+      "dialogTitle": "Déconnecter Stripe?",
+      "open": "Déconnecter…",
+      "pending": "{count, plural, one {# paiement est} other {# paiements sont}} encore en attente ({amount}). Attendez qu’ils soient réglés, puis déconnectez.",
+      "title": "Déconnecter Stripe",
+      "typeIt": "Tapez DISCONNECT pour confirmer",
+      "part": "{label} : {count} ({amount})"
     }
   }
 }

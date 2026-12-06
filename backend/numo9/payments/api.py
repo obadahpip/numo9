@@ -20,6 +20,10 @@ Accounting gets 402 naming it — gap 6: explicit gate, never a redirect).
 - ``PATCH payments/gateway/methods`` ``{"methods": ["card", "wallets", "acss_debit"]}`` and
   ``PATCH payments/gateway/mapping`` ``{"clearing_account"?, "fee_account"?, "payout_account"?}``
   (public ids). ``payments.gateway.manage``.
+- ``GET payments/gateway/disconnect`` — what is still pending; ``POST`` ``{"confirm":
+  "DISCONNECT"}`` — disconnect (P-01-T16): 409 ``payments.disconnect.pending`` with the count and
+  amount while payments are pending, 400 without the typed confirmation.
+  ``payments.gateway.manage``.
 
 Every change writes an audit event ``payments.gateway.<action>``. Stripe errors answer 502 / 503
 with the catalogue codes (``payments.stripe_refused`` / ``.stripe_unreachable``); nothing is half
@@ -420,3 +424,43 @@ class MappingView(APIView):
         if diff:
             _audit("mapping_changed", changed, **diff)
         return Response(status_payload(changed, acting_user()))
+
+
+class DisconnectSerializer(serializers.Serializer[Any]):
+    confirm = serializers.CharField(max_length=20)
+
+
+class DisconnectView(APIView):
+    queryset = PaymentGatewayAccount.objects.none()
+
+    @requires_permission(GATEWAY_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payments_gateway_pending",
+        summary="What is still pending on the Stripe account (before disconnecting)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from .disconnect import pending_payments
+
+        return Response(pending_payments(_required()))
+
+    @requires_permission(GATEWAY_MANAGE.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="payments_gateway_disconnect",
+        summary="Disconnect Stripe (typed confirmation; refused while payments are pending)",
+        request=DisconnectSerializer,
+        responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 409: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from .disconnect import disconnect
+
+        payload = DisconnectSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        if payload.validated_data["confirm"].strip() != "DISCONNECT":
+            raise serializers.ValidationError({"confirm": [_("Type DISCONNECT to confirm.")]})
+        gateway = _required()
+        done = disconnect(gateway, acting_user())
+        _audit("disconnected", done, status=[gateway.status, done.status])
+        return Response(status_payload(None, acting_user()))

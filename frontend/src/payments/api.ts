@@ -123,3 +123,20 @@ export const saveMapping = (org: string, mapping: Mapping): Promise<ApiResult<Ga
     method: "PATCH",
     body: mapping,
   });
+
+export interface Pending {
+  count: number;
+  amount: string;
+  parts: { label: string; count: number; amount: string }[];
+}
+
+export const getPending = (org: string): Promise<ApiResult<Pending>> =>
+  apiRequest<Pending>(paymentsUrl(org, "gateway/disconnect"));
+
+export const disconnectStripe = (
+  org: string,
+): Promise<ApiResult<GatewayState & { detail?: string; code?: string; pending?: Pending }>> =>
+  apiRequest(paymentsUrl(org, "gateway/disconnect"), {
+    method: "POST",
+    body: { confirm: "DISCONNECT" },
+  });

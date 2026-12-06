@@ -30714,3 +30714,12 @@ msgstr ""
 
 msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts online payments post to"
 msgstr ""
+
+msgid "Type DISCONNECT to confirm."
+msgstr ""
+
+msgid "%(count)s payment(s) are still pending (%(amount)s): wait until they settle, then disconnect."
+msgstr ""
+
+msgid "payouts to book"
+msgstr ""

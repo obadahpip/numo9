@@ -26,4 +26,9 @@ urlpatterns = [
     ),
     path(f"{ORG}payments/gateway/methods", api.MethodsView.as_view(), name="payments-methods"),
     path(f"{ORG}payments/gateway/mapping", api.MappingView.as_view(), name="payments-mapping"),
+    path(
+        f"{ORG}payments/gateway/disconnect",
+        api.DisconnectView.as_view(),
+        name="payments-disconnect",
+    ),
 ]

@@ -32444,6 +32444,15 @@ msgstr "Voir l’état des paiements en ligne : connexion Stripe, exigences, vol
 msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts online payments post to"
 msgstr "Connecter ou déconnecter Stripe, terminer l’inscription, choisir les modes de paiement et les comptes où les paiements en ligne sont comptabilisés"
 
+msgid "Type DISCONNECT to confirm."
+msgstr "Tapez DISCONNECT pour confirmer."
+
+msgid "%(count)s payment(s) are still pending (%(amount)s): wait until they settle, then disconnect."
+msgstr "%(count)s paiement(s) encore en attente (%(amount)s) : attendez qu’ils soient réglés, puis déconnectez."
+
+msgid "payouts to book"
+msgstr "versements à comptabiliser"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
