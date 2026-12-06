@@ -605,6 +605,18 @@ from .run_models import (  # noqa: E402
     WorkerPay,
 )
 
+# Pay stubs (N-05).
+from .stub_models import (  # noqa: E402
+    PayStub,
+    PayStubBatch,
+    PayStubBatchKind,
+    PayStubBatchStatus,
+    PayStubStatus,
+)
+
+# Register ↔ journal tie-out (N-05-T07).
+from .tieout_models import PayrollTieOut, TieOutStatus  # noqa: E402
+
 __all__ = [
     "DEDUCTION_CATEGORIES",
     "BoxKind",
@@ -638,8 +650,15 @@ __all__ = [
     "PayRunStatus",
     "PayRunType",
     "PayrollGLMap",
+    "PayrollTieOut",
     "PaySchedule",
     "PayScheduleError",
+    "PayStub",
+    "PayStubBatch",
+    "PayStubBatchKind",
+    "PayStubBatchStatus",
+    "PayStubStatus",
     "TaxMethod",
+    "TieOutStatus",
     "WorkerPay",
 ]

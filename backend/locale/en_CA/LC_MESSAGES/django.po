@@ -28133,3 +28133,261 @@ msgstr ""
 
 msgid "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still to remit. Revenu Québec charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
 msgstr ""
+
+msgid "Overtime"
+msgstr ""
+
+msgid "CPP contributions"
+msgstr ""
+
+msgid "Second CPP contributions (CPP2)"
+msgstr ""
+
+msgid "QPP contributions"
+msgstr ""
+
+msgid "Second QPP contributions (QPP2)"
+msgstr ""
+
+msgid "EI premiums"
+msgstr ""
+
+msgid "QPIP premiums"
+msgstr ""
+
+msgid "Federal income tax"
+msgstr ""
+
+msgid "CPP (employer)"
+msgstr ""
+
+msgid "CPP2 (employer)"
+msgstr ""
+
+msgid "QPP (employer)"
+msgstr ""
+
+msgid "QPP2 (employer)"
+msgstr ""
+
+msgid "EI (employer)"
+msgstr ""
+
+msgid "QPIP (employer)"
+msgstr ""
+
+msgid "Earnings"
+msgstr ""
+
+msgid "Taxable benefits (not paid in cash)"
+msgstr ""
+
+msgid "Deductions"
+msgstr ""
+
+msgid "Reimbursements"
+msgstr ""
+
+msgid "Paid by your employer (not deducted)"
+msgstr ""
+
+msgid "Provincial income tax (%(province)s)"
+msgstr ""
+
+msgid "Employee no. %(number)s"
+msgstr ""
+
+msgid "Pay stub"
+msgstr ""
+
+msgid "Pay run %(run)s · version %(version)s"
+msgstr ""
+
+msgid "Re-issued — replaces version %(version)s."
+msgstr ""
+
+msgid "Pay date"
+msgstr ""
+
+msgid "Rate"
+msgstr ""
+
+msgid "Year to date"
+msgstr ""
+
+msgid "Gross pay"
+msgstr ""
+
+msgid "Total deductions"
+msgstr ""
+
+msgid "Take-home pay (net pay)"
+msgstr ""
+
+msgid "Direct deposit to account %(account)s"
+msgstr ""
+
+msgid "Year to date %(amount)s"
+msgstr ""
+
+msgid "YTD %(amount)s"
+msgstr ""
+
+msgid "Balance after this pay"
+msgstr ""
+
+msgid "%(days)s days · %(hours)s h"
+msgstr ""
+
+msgid "Vacation pay banked"
+msgstr ""
+
+msgid "Accrued this pay"
+msgstr ""
+
+msgid "The figures are those of the posted pay run. Keep this stub: it shows your year-to-date CPP, EI and income tax."
+msgstr ""
+
+msgid "Pay stubs generated"
+msgstr ""
+
+msgid "Pay stubs re-issued"
+msgstr ""
+
+msgid "Being made"
+msgstr ""
+
+msgid "After posting"
+msgstr ""
+
+msgid "Re-issue"
+msgstr ""
+
+msgid "Making stubs"
+msgstr ""
+
+msgid "Some stubs failed"
+msgstr ""
+
+msgid "stubs"
+msgstr ""
+
+msgid "ready"
+msgstr ""
+
+msgid "chunks"
+msgstr ""
+
+msgid "pay stub generation"
+msgstr ""
+
+msgid "pay stub generations"
+msgstr ""
+
+msgid "generation"
+msgstr ""
+
+msgid "current version"
+msgstr ""
+
+msgid "stub figures"
+msgstr ""
+
+msgid "reason for the re-issue"
+msgstr ""
+
+msgid "correction run"
+msgstr ""
+
+msgid "pay stub"
+msgstr ""
+
+msgid "pay stubs"
+msgstr ""
+
+msgid "%(run)s isn't posted yet: pay stubs are made once the run is posted."
+msgstr ""
+
+msgid "Provincial income tax"
+msgstr ""
+
+msgid "Payroll register"
+msgstr ""
+
+msgid "Every employee's earnings, deductions, net pay and employer contributions for a pay run or a range of pay dates, by department, with totals that equal the posted payroll journal."
+msgstr ""
+
+msgid "payroll register"
+msgstr ""
+
+msgid "Employee deductions"
+msgstr ""
+
+msgid "Net pay"
+msgstr ""
+
+msgid "Employer contributions"
+msgstr ""
+
+msgid "No department"
+msgstr ""
+
+msgid "Total %(department)s"
+msgstr ""
+
+msgid "Total — %(count)s employees"
+msgstr ""
+
+msgid "Payroll register doesn't tie to the journal"
+msgstr ""
+
+msgid "%(run)s doesn't tie to its payroll journal: %(accounts)s. Fix before continuing."
+msgstr ""
+
+msgid "%(code)s register %(register)s, journal %(journal)s"
+msgstr ""
+
+msgid "%(run)s doesn't tie to its payroll journal"
+msgstr ""
+
+msgid "The payroll register and journal %(journal)s differ on %(count)s account(s): %(accounts)s. Review the run before paying the employees or remitting."
+msgstr ""
+
+msgid "Ties to the journal"
+msgstr ""
+
+msgid "Doesn't tie to the journal"
+msgstr ""
+
+msgid "largest difference"
+msgstr ""
+
+msgid "checked by"
+msgstr ""
+
+msgid "payroll register tie-out"
+msgstr ""
+
+msgid "payroll register tie-outs"
+msgstr ""
+
+msgid "There's no pay stub with this id in this organisation."
+msgstr ""
+
+msgid "There are no failed stubs to make again."
+msgstr ""
+
+msgid "This pay stub isn't ready yet."
+msgstr ""
+
+msgid "%(run)s isn't posted: there is no payroll journal to tie out to."
+msgstr ""
+
+msgid "Say why the stub is re-issued (at least %(min)d characters)."
+msgstr ""
+
+msgid "Version %(version)s isn't the current stub: re-issue the current one."
+msgstr ""
+
+msgid "A new version of this stub is already being made."
+msgstr ""

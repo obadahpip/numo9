@@ -116,3 +116,15 @@ Full scale on a scratch or staging database (`make perf-assurance` on the dev st
 `assurance_timing` runs every chosen organisation's full run for real, prints mean / p50 / p95 /
 max per organisation and the projection, and with `--check` fails when it doesn't fit
 `--window-minutes` (default 60).
+
+## Pay stub generation (N-05-T04)
+
+Acceptance: 500 stubs < 2 min. Measured by `backend/tests/test_payroll_stub_jobs.py`
+(`test_generation_throughput_projects_500_stubs_under_two_minutes`) on the shared 2-CPU
+development box while other jobs ran (load average ≈ 5.5): 100 stubs through the Celery chord run
+in-process one chunk after the other — prepare 1.6 s (one DB pass: figures assembled and kept),
+render 38.7 s (387 ms per stub on one worker, chunks of 50 laid out as one WeasyPrint document and
+split per stub) → 500 stubs ≈ 202 s on one worker, ≈ 105 s on two workers (the chord's chunks are
+independent tasks on the reports queue). Uncontended, a chunk lays out at ≈ 150–170 ms per stub
+(≈ 85 s for 500 on one worker). Production runs the chunks on the reports workers in parallel;
+`NUMO9_STUBS_PERF_FULL=1` runs the full 500 in the test.

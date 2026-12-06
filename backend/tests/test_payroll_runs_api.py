@@ -69,9 +69,9 @@ def test_summary_for_the_post_step(ctx: dict[str, Any]) -> None:
     assert body["can"] == {"approve": True, "post": True, "prepare": True, "eft": True}
     assert body["links"] == [
         {"key": "journal", "available": False, "available_after": None, "href": None},
-        {"key": "register", "available": False, "available_after": "N-05", "href": None},
+        {"key": "register", "available": False, "available_after": None, "href": None},
         {"key": "eft", "available": False, "available_after": None, "href": None},
-        {"key": "stubs", "available": False, "available_after": "N-05", "href": None},
+        {"key": "stubs", "available": False, "available_after": None, "href": None},
     ]
 
 
@@ -171,8 +171,9 @@ def test_another_organisations_run_is_not_found(ctx: dict[str, Any]) -> None:
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.payroll_sweep_urls")
     # constants (N-01) + 4 schedule routes and 12 run routes (N-02-T13 / T16; 3 of them T18)
-    # + 8 pay item routes (N-03-T12) + the line explanation (N-04-T24).
-    assert len(results) == 26
+    # + 8 pay item routes (N-03-T12) + the line explanation (N-04-T24) + 6 stub / re-issue /
+    # tie-out / register routes (N-05-T08, T10).
+    assert len(results) == 32
     assert [r.problems for r in results if not r.ok] == []
 
 

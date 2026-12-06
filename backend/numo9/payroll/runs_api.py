@@ -14,7 +14,7 @@ full run API (N-02-T13).
   and the extra-pay-date flag), pay date, totals (gross, deductions, net, employer cost,
   **approval amount** = gross + employer cost, cash needed), the **limit indicator** for the
   signed-in user, the approval history, the journal once posted, the result links (journal;
-  the EFT file panel once posted, N-06; register and stubs not available yet — N-05), allowed
+  the EFT file panel, the payroll register and the pay stubs once posted — N-06, N-05), allowed
   actions and what the user may do, and ``computed_with`` — the editions of the last calculation
   per province (from ``PayRun.constants_snapshot``, N-01-T04; null before one).
   ``DELETE runs/<id>`` discards a draft or calculated run (``payroll.runs.prepare``).
@@ -79,9 +79,9 @@ WRITE = "payroll.core.write"
 #: Result links of the post step: (key, the deliverable that makes it available).
 RESULT_LINKS: tuple[tuple[str, str], ...] = (
     ("journal", ""),
-    ("register", "N-05"),
+    ("register", ""),  # N-05: the payroll register of the run, once posted
     ("eft", ""),  # N-06: the direct-deposit file panel of step 5, once the run is posted
-    ("stubs", "N-05"),
+    ("stubs", ""),  # N-05: the run's pay stubs, once posted
 )
 
 
@@ -150,6 +150,32 @@ def _links(run: PayRun) -> list[dict[str, Any]]:
                     "available_after": None,
                     "href": (
                         f"/o/{run.organisation.public_id}/payroll/runs/{run.public_id}#eft-file"
+                        if posted
+                        else None
+                    ),
+                }
+            )
+        elif key == "register":
+            links.append(
+                {
+                    "key": key,
+                    "available": posted,
+                    "available_after": None,
+                    "href": (
+                        f"/o/{run.organisation.public_id}/payroll/register?run={run.number}"
+                        if posted
+                        else None
+                    ),
+                }
+            )
+        elif key == "stubs":
+            links.append(
+                {
+                    "key": key,
+                    "available": posted,
+                    "available_after": None,
+                    "href": (
+                        f"/o/{run.organisation.public_id}/payroll/runs/{run.public_id}/stubs"
                         if posted
                         else None
                     ),

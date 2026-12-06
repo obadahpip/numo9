@@ -6,9 +6,9 @@ export const RUN_ID = "5d0b0c7e-2f4c-4b7f-9b1a-0c6f1d2e3a45";
 
 const LINKS_BEFORE: PayRunSummary["links"] = [
   { key: "journal", available: false, available_after: null, href: null },
-  { key: "register", available: false, available_after: "N-05", href: null },
+  { key: "register", available: false, available_after: null, href: null },
   { key: "eft", available: false, available_after: null, href: null },
-  { key: "stubs", available: false, available_after: "N-05", href: null },
+  { key: "stubs", available: false, available_after: null, href: null },
 ];
 
 /** Run 2026-25, submitted by Dana Lee: 24,850.12 to approve; seen by Sam Patel (limit 20,000). */
@@ -100,14 +100,24 @@ export function postedRun(overrides: Partial<PayRunSummary> = {}): PayRunSummary
         available_after: null,
         href: "/o/org-1/accounting/journals/j-1482",
       },
-      LINKS_BEFORE[1] as PayRunSummary["links"][number],
+      {
+        key: "register",
+        available: true,
+        available_after: null,
+        href: "/o/org-1/payroll/register?run=2026-25",
+      },
       {
         key: "eft",
         available: true,
         available_after: null,
         href: `/o/org-1/payroll/runs/${RUN_ID}#eft-file`,
       },
-      LINKS_BEFORE[3] as PayRunSummary["links"][number],
+      {
+        key: "stubs",
+        available: true,
+        available_after: null,
+        href: `/o/org-1/payroll/runs/${RUN_ID}/stubs`,
+      },
     ],
     allowed_actions: ["mark_paid", "reverse"],
     created: true,

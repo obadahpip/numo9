@@ -3127,3 +3127,54 @@ Unique `worker`, `interruption_on`, `milestone` (`roe_reminder_once`): a reminde
 twice. Audit: `roe.roe.created` / `.updated` / `.deleted` (field diffs, incl. status and serial
 number) and `roe.roe.exported` (format, file name, count only) — labelled in the audit viewer,
 `?scope=roe`.
+
+## Pay stubs and register tie-out (`payroll`, N-05) {#pay-stubs}
+
+User guide: [Pay stubs and the payroll register](../user-guide/pay-stubs-and-register.md) (N-05).
+All three tables are organisation-owned with forced row-level security (migrations
+`payroll.0015_pay_stubs`, `payroll.0016_payroll_tieout`). Amounts are numeric(18,2).
+
+### `payroll_paystubbatch` — one generation of a run's stubs
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `run_id` | bigint → `payroll_payrun` | no | PROTECT |
+| `kind` | varchar(10) | no | `initial` (after posting, one per run) / `reissue` (`payroll_stubbatch_kind_valid`) |
+| `status` | varchar(10) | no | `queued` → `running` → `done` / `partial` / `failed` (`payroll_stubbatch_status_valid`) |
+| `total`, `ready`, `failed`, `chunks` | integer | no | Counts; `chunks` = Celery chord header tasks |
+| `job_id` | bigint → `jobs_jobrun` | yes | The A-08 job that generated it (SET NULL) |
+| `created_by_id` | bigint → user | yes | Who started it (empty = after posting) |
+| `started_at`, `finished_at` | timestamptz | yes | |
+
+### `payroll_paystub` — one employee's stub of a run, one row per version
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `run_id`, `line_id`, `worker_id` | bigint | no | The posted run line it shows (PROTECT) |
+| `batch_id` | bigint → `payroll_paystubbatch` | yes | The generation that made it |
+| `version` | smallint | no | 1, 2…; unique per line (`payroll_stub_one_per_line_version`), ≥ 1 |
+| `is_current` | boolean | no | One current version per line (`payroll_stub_one_current_per_line`); a new version becomes current when ready |
+| `status` | varchar(10) | no | `pending` / `ready` / `failed` (+ `error`); a ready stub has its file (`payroll_stub_ready_has_file`) |
+| `language` | varchar(5) | no | `en-ca` / `fr-ca` (the employee's) |
+| `data` | jsonb | no | The stub figures as issued (`StubData.as_dict()`): sections and rows with current / YTD, totals, masked deposit account, vacation — never the SIN or bank numbers |
+| `net` | numeric(18,2) | no | Net pay of the stub |
+| `file_key`, `file_name`, `size`, `sha256` | varchar, varchar, integer, varchar(64) | no | The PDF in A-06 object storage (`org/<organisation>/…`) |
+| `generated_at` | timestamptz | yes | |
+| `reason`, `replaces_id`, `source_run_id`, `created_by_id` | | yes | Re-issue: why (required), the version it replaces (one-to-one), the correction run, who |
+
+Index `payroll_stub_worker` (organisation, worker, is_current) serves self-service (M-06).
+Audit: the run's events `payroll.payrun.stubs_generated` / `stubs_reissued` with the counts.
+
+### `payroll_payrolltieout` — latest register ↔ journal check of a run
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `run_id` | bigint → `payroll_payrun` | no | One-to-one (replaced by every check), CASCADE |
+| `journal_id` | bigint → `ledger_journalentry` | yes | The payroll journal checked |
+| `status` | varchar(8) | no | `ok` / `failed` (`payroll_tieout_status_valid`) |
+| `rows` | jsonb | no | Per GL account: account id, code, name, register, journal, difference (debit − credit) |
+| `difference` | numeric(18,2) | no | Largest absolute difference |
+| `checked_at`, `checked_by_id` | timestamptz, bigint | no, yes | Empty `checked_by` = the check after posting |
+
+Audit: a failed check writes `payroll.payrun.tieout_failed` with the differing accounts and alerts
+owners, admins and payroll (`payroll.tieout_failed`).

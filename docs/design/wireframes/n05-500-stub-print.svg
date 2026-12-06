@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay stubs — print layout (Letter, 0.75 in margins)">
+<title>Numo9 wireframe — Pay stubs — print layout (Letter, 0.75 in margins)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">N-05 · Pay stub — print (PDF, Letter 8.5 × 11 in, scale 1 pt = 1 px)</text>
+<text x="24" y="62" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Employee's language (EN / FR keys) · organisation accent colour · one stub per page</text>
+<rect x="24" y="84" width="612" height="792" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="78" y="138" width="504" height="684" rx="0" fill="none" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="80" y="132" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">0.75 in margin</text>
+<circle cx="622" cy="98" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="622" y="102" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="78" y="160" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="582" y="160" font-size="15" fill="#111111" font-weight="800" text-anchor="end">Pay stub</text>
+<text x="78" y="176" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">1200 Bay Street, Suite 400 · Toronto ON M5R 2A5</text>
+<text x="580" y="176" font-size="9" fill="#5B6472" font-weight="400" text-anchor="end">Pay run 2026-25 · version 1</text>
+<rect x="78" y="186" width="504" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<circle cx="608" cy="166" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="170" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="78" y="206" width="222" height="70" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="86" y="220" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">EMPLOYEE</text>
+<text x="86" y="236" font-size="11" fill="#111111" font-weight="700" text-anchor="start">Maya Chen</text>
+<text x="86" y="250" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Employee no. E-0007 · Operations</text>
+<text x="86" y="264" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">48 Elm Avenue, Toronto ON M4W 1N4</text>
+<rect x="312" y="206" width="270" height="70" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="320" y="220" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">PAY PERIOD</text>
+<text x="320" y="236" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Period</text>
+<text x="574" y="236" font-size="9" fill="#111111" font-weight="600" text-anchor="end">22 Nov – 5 Dec 2026</text>
+<text x="320" y="250" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Pay date</text>
+<text x="574" y="250" font-size="9" fill="#111111" font-weight="600" text-anchor="end">Fri 11 Dec 2026</text>
+<text x="320" y="264" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Province of employment</text>
+<text x="574" y="264" font-size="9" fill="#111111" font-weight="600" text-anchor="end">Ontario</text>
+<circle cx="608" cy="236" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="240" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="78" y="298" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Earnings</text>
+<rect x="78" y="304" width="504" height="16" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84" y="315" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="328" y="315" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Hours</text>
+<text x="388" y="315" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Rate</text>
+<text x="478" y="315" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Current</text>
+<text x="576" y="315" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Year to date</text>
+<text x="84" y="331" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Regular salary</text>
+<text x="328" y="331" font-size="9" fill="#111111" font-weight="400" text-anchor="end">75.00</text>
+<text x="388" y="331" font-size="9" fill="#111111" font-weight="400" text-anchor="end">—</text>
+<text x="478" y="331" font-size="9" fill="#111111" font-weight="400" text-anchor="end">2,615.38</text>
+<text x="576" y="331" font-size="9" fill="#111111" font-weight="400" text-anchor="end">65,384.50</text>
+<line x1="78" y1="335" x2="582" y2="335" stroke="#E5E7EB" stroke-width="1"/>
+<text x="84" y="346" font-size="9" fill="#111111" font-weight="700" text-anchor="start">Gross pay</text>
+<text x="328" y="346" font-size="9" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="388" y="346" font-size="9" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="478" y="346" font-size="9" fill="#111111" font-weight="700" text-anchor="end">2,615.38</text>
+<text x="576" y="346" font-size="9" fill="#111111" font-weight="700" text-anchor="end">65,384.50</text>
+<circle cx="608" cy="333" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="337" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="78" y="373" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Taxable benefits (not paid in cash)</text>
+<rect x="78" y="379" width="504" height="16" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84" y="390" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="328" y="390" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<text x="388" y="390" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<text x="478" y="390" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Current</text>
+<text x="576" y="390" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Year to date</text>
+<text x="84" y="406" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Group term life insurance</text>
+<text x="328" y="406" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="388" y="406" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="478" y="406" font-size="9" fill="#111111" font-weight="400" text-anchor="end">18.40</text>
+<text x="576" y="406" font-size="9" fill="#111111" font-weight="400" text-anchor="end">460.00</text>
+<line x1="78" y1="410" x2="582" y2="410" stroke="#E5E7EB" stroke-width="1"/>
+<text x="78" y="433" font-size="10" fill="#111111" font-weight="700" text-anchor="start">Deductions</text>
+<rect x="78" y="439" width="504" height="16" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84" y="450" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="328" y="450" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<text x="388" y="450" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<text x="478" y="450" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Current</text>
+<text x="576" y="450" font-size="8" fill="#5B6472" font-weight="700" text-anchor="end">Year to date</text>
+<text x="84" y="466" font-size="9" fill="#111111" font-weight="400" text-anchor="start">CPP contributions</text>
+<text x="328" y="466" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="388" y="466" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="478" y="466" font-size="9" fill="#111111" font-weight="400" text-anchor="end">147.61</text>
+<text x="576" y="466" font-size="9" fill="#111111" font-weight="400" text-anchor="end">3,690.25</text>
+<line x1="78" y1="470" x2="582" y2="470" stroke="#E5E7EB" stroke-width="1"/>
+<text x="84" y="480" font-size="9" fill="#111111" font-weight="400" text-anchor="start">EI premiums</text>
+<text x="328" y="480" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="388" y="480" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="478" y="480" font-size="9" fill="#111111" font-weight="400" text-anchor="end">42.63</text>
+<text x="576" y="480" font-size="9" fill="#111111" font-weight="400" text-anchor="end">1,065.75</text>
+<line x1="78" y1="484" x2="582" y2="484" stroke="#E5E7EB" stroke-width="1"/>
+<text x="84" y="494" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Federal income tax</text>
+<text x="328" y="494" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="388" y="494" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="478" y="494" font-size="9" fill="#111111" font-weight="400" text-anchor="end">254.17</text>
+<text x="576" y="494" font-size="9" fill="#111111" font-weight="400" text-anchor="end">6,354.25</text>
+<line x1="78" y1="498" x2="582" y2="498" stroke="#E5E7EB" stroke-width="1"/>
+<text x="84" y="508" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Provincial income tax (ON)</text>
+<text x="328" y="508" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="388" y="508" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="478" y="508" font-size="9" fill="#111111" font-weight="400" text-anchor="end">128.40</text>
+<text x="576" y="508" font-size="9" fill="#111111" font-weight="400" text-anchor="end">3,210.00</text>
+<line x1="78" y1="512" x2="582" y2="512" stroke="#E5E7EB" stroke-width="1"/>
+<text x="84" y="522" font-size="9" fill="#111111" font-weight="400" text-anchor="start">RRSP (group plan)</text>
+<text x="328" y="522" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="388" y="522" font-size="9" fill="#111111" font-weight="400" text-anchor="end"></text>
+<text x="478" y="522" font-size="9" fill="#111111" font-weight="400" text-anchor="end">150.00</text>
+<text x="576" y="522" font-size="9" fill="#111111" font-weight="400" text-anchor="end">3,750.00</text>
+<line x1="78" y1="526" x2="582" y2="526" stroke="#E5E7EB" stroke-width="1"/>
+<text x="84" y="537" font-size="9" fill="#111111" font-weight="700" text-anchor="start">Total deductions</text>
+<text x="328" y="537" font-size="9" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="388" y="537" font-size="9" fill="#111111" font-weight="700" text-anchor="end"></text>
+<text x="478" y="537" font-size="9" fill="#111111" font-weight="700" text-anchor="end">722.81</text>
+<text x="576" y="537" font-size="9" fill="#111111" font-weight="700" text-anchor="end">18,070.25</text>
+<circle cx="608" cy="504" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="508" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="78" y="564" width="504" height="40" rx="4" fill="#FFFBE6" stroke="#FFD100" stroke-width="1.5"/>
+<text x="88" y="581" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Take-home pay (net pay)</text>
+<text x="88" y="596" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Direct deposit to account •••• 4521</text>
+<text x="572" y="590" font-size="16" fill="#111111" font-weight="800" text-anchor="end">1,892.57 $</text>
+<circle cx="608" cy="584" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="588" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="78" y="614" width="246" height="74" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="86" y="628" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">PAID BY YOUR EMPLOYER (NOT DEDUCTED)</text>
+<text x="86" y="646" font-size="9" fill="#111111" font-weight="400" text-anchor="start">CPP (employer)</text>
+<text x="316" y="646" font-size="9" fill="#111111" font-weight="600" text-anchor="end">147.61 · YTD 3,690.25</text>
+<text x="86" y="660" font-size="9" fill="#111111" font-weight="400" text-anchor="start">EI (employer, 1.4 ×)</text>
+<text x="316" y="660" font-size="9" fill="#111111" font-weight="600" text-anchor="end">59.68 · YTD 1,492.00</text>
+<text x="86" y="674" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Group term life premium</text>
+<text x="316" y="674" font-size="9" fill="#111111" font-weight="600" text-anchor="end">18.40 · YTD 460.00</text>
+<rect x="336" y="614" width="246" height="74" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="344" y="628" font-size="8" fill="#5B6472" font-weight="700" text-anchor="start">VACATION</text>
+<text x="344" y="646" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Balance after this pay</text>
+<text x="574" y="646" font-size="9" fill="#111111" font-weight="600" text-anchor="end">7.00 days · 56.00 h</text>
+<text x="344" y="660" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Vacation pay banked</text>
+<text x="574" y="660" font-size="9" fill="#111111" font-weight="600" text-anchor="end">1,412.37 $</text>
+<text x="344" y="674" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accrued this pay (4 %)</text>
+<text x="574" y="674" font-size="9" fill="#111111" font-weight="600" text-anchor="end">104.62 $</text>
+<circle cx="608" cy="650" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="654" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="78" y="704" font-size="8" fill="#5B6472" font-weight="400" text-anchor="start">Figures = the posted pay run line. Keep this stub: it shows your year-to-date CPP, EI and tax.</text>
+<text x="78" y="716" font-size="8" fill="#5B6472" font-weight="400" text-anchor="start">Questions? payroll@mapleandpine.ca</text>
+<text x="78" y="846" font-size="8" fill="#5B6472" font-weight="400" text-anchor="start">Maple &amp; Pine Supply Co. · Pay stub 2026-25 · Maya Chen</text>
+<text x="582" y="846" font-size="8" fill="#5B6472" font-weight="400" text-anchor="end">Page 1 of 1</text>
+<circle cx="608" cy="842" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="608" y="846" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="700" y="84" width="716" height="792" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="720" y="114" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Layout rules (print)</text>
+<text x="720" y="144" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Letter 8.5 × 11 in, 0.75 in margins on every side; footer and page counter live in the bottom margin.</text>
+<text x="720" y="166" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Header: legal or trading name + address of the employer, "Pay stub" in the accent colour,</text>
+<text x="720" y="188" font-size="12" fill="#111111" font-weight="400" text-anchor="start">   the run number and the stub version (v1, v2 after a re-issue — the older version is kept).</text>
+<text x="720" y="210" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee block: display name, employee no., department, mailing address. Never the SIN.</text>
+<text x="720" y="232" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Pay period block: period, pay date (journal date), province of employment.</text>
+<text x="720" y="254" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sections in a fixed order: Earnings · Taxable benefits · Deductions (statutory first:</text>
+<text x="720" y="276" font-size="12" fill="#111111" font-weight="400" text-anchor="start">   CPP, CPP2, EI, QPP, QPIP, federal tax, provincial / Québec tax; then other deductions)</text>
+<text x="720" y="298" font-size="12" fill="#111111" font-weight="400" text-anchor="start">   · Reimbursements (when any) · Net pay · Employer contributions · Vacation.</text>
+<text x="720" y="320" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Each row: current amount and year to date (same employer, same tax year, posted runs only,</text>
+<text x="720" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="start">   this run included); hours × rate shown when the item has them.</text>
+<text x="720" y="364" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Net pay = gross − deductions + reimbursements — the figure of the pay run line, to the cent.</text>
+<text x="720" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Bank: only the last four digits (•••• 4521); "Paid by cheque" when the pay method says so.</text>
+<text x="720" y="408" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Vacation: balance after this pay (days / hours) and the dollars banked, from the leave ledger.</text>
+<text x="720" y="430" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employer contributions are optional per organisation (on by default), never part of net pay.</text>
+<text x="720" y="452" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Empty sections are left out; a correction stub prints a "Re-issued — replaces version 1" notice.</text>
+<text x="720" y="474" font-size="12" fill="#111111" font-weight="400" text-anchor="start">French: every label is a key (Talon de paie, Salaire net, Cumul annuel); amounts 1 892,57 $.</text>
+<text x="720" y="520" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="732" cy="548" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="552" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="752" y="552" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Page and margins (0.75 in guides)</text>
+<circle cx="732" cy="576" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="580" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="752" y="580" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employer header, accent rule, run + version</text>
+<circle cx="732" cy="604" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="608" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="752" y="608" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee and pay period blocks</text>
+<circle cx="732" cy="632" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="636" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="752" y="636" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Earnings with hours / rate, current, YTD</text>
+<circle cx="732" cy="660" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="664" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="752" y="664" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Statutory deductions first, then others</text>
+<circle cx="732" cy="688" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="692" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="752" y="692" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Net pay box with the masked account</text>
+<circle cx="732" cy="716" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="720" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="752" y="720" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employer contributions and vacation balance</text>
+<circle cx="732" cy="744" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="732" y="748" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="752" y="748" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Footer: employer, stub, page n of m</text>
+<text x="720" y="800" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Sample: Maya Chen, 68,000.00 a year ÷ 26 = 2,615.38; 25th pay of 2026 (YTD = 25 ×).</text>
+<text x="720" y="818" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">722.81 = 147.61 + 42.63 + 254.17 + 128.40 + 150.00; 2,615.38 − 722.81 = 1,892.57.</text>
+<text x="720" y="836" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Original design: Xero has no Canadian payroll (teardown §1, §6.6–6.7: cm margins).</text>
+</svg>

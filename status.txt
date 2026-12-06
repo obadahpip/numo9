@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1877   Remaining: 910   Progress: 67.35%
+TOTAL ATOMIC TASKS: 2787   Completed: 1886   Remaining: 901   Progress: 67.67%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2281,16 +2281,16 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-04-T06 — Default TD1 (basic personal amount) applied and flagged "TD1 missing" when absent
 
 [N-05]
-❌ N-05-T01 — Stub layout design (Figma), mobile and print
-❌ N-05-T02 — Stub data assembler (current + YTD per item, vacation balance)
-❌ N-05-T03 — Stub PDF template (WeasyPrint, EN/FR keys, Letter 0.75 in)
-❌ N-05-T04 — Bulk generation job after post (Celery chord), storage in A-06, versioning
-❌ N-05-T06 — Register report definition in K-01 (rows employees, columns items, totals, dept grouping)
-❌ N-05-T07 — Register ↔ JE tie-out check (per GL account) run after post; failure raises alert
-❌ N-05-T08 — APIs /payroll/runs/{id}/stubs/, /payroll/reports/register/
+✅ N-05-T01 — Stub layout design (Figma), mobile and print
+✅ N-05-T02 — Stub data assembler (current + YTD per item, vacation balance)
+✅ N-05-T03 — Stub PDF template (WeasyPrint, EN/FR keys, Letter 0.75 in)
+✅ N-05-T04 — Bulk generation job after post (Celery chord), storage in A-06, versioning
+✅ N-05-T06 — Register report definition in K-01 (rows employees, columns items, totals, dept grouping)
+✅ N-05-T07 — Register ↔ JE tie-out check (per GL account) run after post; failure raises alert
+✅ N-05-T08 — APIs /payroll/runs/{id}/stubs/, /payroll/reports/register/
 ❌ N-05-T09 — Stub viewer UI + register UI with drill-down
-❌ N-05-T10 — Re-issue stub (after correction) with version stamp
-❌ N-05-T11 — i18n + docs
+✅ N-05-T10 — Re-issue stub (after correction) with version stamp
+✅ N-05-T11 — i18n + docs
 
 [N-06]
 ✅ N-06-T01 — Collect CPA 005 spec + bank-specific variants (originator ID, data centre codes) into docs/payments/cpa005.md

@@ -21,9 +21,24 @@ class PayrollConfig(AppConfig):
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
+        from . import register as _register  # noqa: F401  (payroll register report, N-05-T06)
+        from .models import PayRun as _PayRun
+        from .stubs import on_run_saved as _stubs_after_post
+
+        # N-05-T04: a posted run gets its pay stubs (background job, on commit).
+        post_save.connect(
+            _stubs_after_post, sender=_PayRun, dispatch_uid="payroll_stubs_after_post"
+        )
+        # N-05-T07: the register is tied out to the payroll journal after every posting.
+        from .tieout import on_run_saved as _tieout_after_post
+
+        post_save.connect(
+            _tieout_after_post, sender=_PayRun, dispatch_uid="payroll_tieout_after_post"
+        )
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
         SWEEP_FACTORIES["payroll.PayRunLine"] = _sweep_line  # N-04-T24 explain
+        SWEEP_FACTORIES["payroll.PayStub"] = _sweep_stub  # N-05-T08
         # Pre-flight "TD1 missing" reads the TD1 records of M-04-T04 (seam of N-02-T06).
         from numo9.people.td1 import has_td1
 
@@ -224,6 +239,26 @@ def _sweep_line(organisation: Any) -> Any:
     worker = make_row(Worker, organisation)
     with org_context(organisation):
         return PayRunLine.objects.create(organisation=organisation, run=run, worker=worker)
+
+
+def _sweep_stub(organisation: Any) -> Any:
+    """A pending stub of a sweep run's line (N-05-T08)."""
+    from numo9.people.models import Worker
+    from numo9.tenancy.context import org_context
+
+    from .models import PayRunLine, PayStub
+
+    run = _sweep_run(organisation)
+    with org_context(organisation):
+        worker = Worker.objects.create(
+            organisation=organisation,
+            legal_first_name="Sweep",
+            legal_last_name="Worker",
+            province_of_employment="ON",
+            hire_date=run.pay_date,
+        )
+        line = PayRunLine.objects.create(organisation=organisation, run=run, worker=worker)
+        return PayStub.objects.create(organisation=organisation, run=run, line=line, worker=worker)
 
 
 def _sweep_schedule(organisation: Any) -> Any:
