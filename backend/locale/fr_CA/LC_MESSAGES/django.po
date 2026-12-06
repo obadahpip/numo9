@@ -31715,6 +31715,81 @@ msgstr "Voir les services du cabinet et leurs prix"
 msgid "There's already a category called %(name)s."
 msgstr "Il existe déjà une catégorie nommée %(name)s."
 
+msgid "Monthly bookkeeping"
+msgstr "Tenue de livres mensuelle"
+
+msgid "Bank and card transactions coded and reconciled every month."
+msgstr "Opérations bancaires et de cartes codées et rapprochées chaque mois."
+
+msgid "Bank and card statements for the month"
+msgstr "Relevés bancaires et de cartes du mois"
+
+msgid "Code and reconcile the month"
+msgstr "Coder et rapprocher le mois"
+
+msgid "Reviewer sign-off"
+msgstr "Approbation du réviseur"
+
+msgid "GST/HST return prepared from your books and filed with the CRA."
+msgstr "Déclaration de TPS/TVH préparée à partir de vos livres et produite auprès de l’ARC."
+
+msgid "Tax filings"
+msgstr "Déclarations fiscales"
+
+msgid "Confirm the period's sales and purchases"
+msgstr "Confirmer les ventes et les achats de la période"
+
+msgid "Prepare the GST/HST return"
+msgstr "Préparer la déclaration de TPS/TVH"
+
+msgid "Reviewer sign-off before filing"
+msgstr "Approbation du réviseur avant la production"
+
+msgid "T2 year-end package"
+msgstr "Forfait de fin d’exercice T2"
+
+msgid "Year-end financial statements and the T2 corporation income tax return."
+msgstr "États financiers de fin d’exercice et déclaration de revenus des sociétés T2."
+
+msgid "Year-end"
+msgstr "Fin d’exercice"
+
+msgid "Year-end documents (bank, loans, assets)"
+msgstr "Documents de fin d’exercice (banque, prêts, immobilisations)"
+
+msgid "Year-end adjustments and financial statements"
+msgstr "Ajustements de fin d’exercice et états financiers"
+
+msgid "Prepare the T2 return and schedules"
+msgstr "Préparer la déclaration T2 et ses annexes"
+
+msgid "Partner review and client approval"
+msgstr "Revue par l’associé et approbation du client"
+
+msgid "Payroll run"
+msgstr "Traitement de la paie"
+
+msgid "Pay run processed with source deductions, stubs and remittance."
+msgstr "Paie traitée avec retenues à la source, talons et versement."
+
+msgid "Hours and changes for the pay period"
+msgstr "Heures et changements de la période de paie"
+
+msgid "Process the pay run"
+msgstr "Traiter la paie"
+
+msgid "T4 / T4A slips"
+msgstr "Feuillets T4 / T4A"
+
+msgid "T4 and T4A slips and summaries prepared and filed for the year."
+msgstr "Feuillets et sommaires T4 et T4A préparés et produits pour l’année."
+
+msgid "Contractor payments for T4A slips"
+msgstr "Paiements aux entrepreneurs pour les feuillets T4A"
+
+msgid "Prepare and file the slips"
+msgstr "Préparer et produire les feuillets"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

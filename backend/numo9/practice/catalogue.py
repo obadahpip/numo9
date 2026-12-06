@@ -283,6 +283,19 @@ def _validate(service: Service) -> list[str]:
     return warnings
 
 
+def suggest_code(practice: Practice) -> str:
+    """The next free ``SVC-###`` code of the practice."""
+    existing = set(
+        Service.objects.for_practice(practice)
+        .filter(deleted_at__isnull=True)
+        .values_list("code", flat=True)
+    )
+    number = len(existing) + 1
+    while f"SVC-{number:03d}" in existing:
+        number += 1
+    return f"SVC-{number:03d}"
+
+
 def duplicate_names(service: Service) -> int:
     """Live services of the practice with the same name (warned, never refused)."""
     return (

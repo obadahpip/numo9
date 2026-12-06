@@ -14,6 +14,8 @@
   price schedule: schedule a price from today or later, withdraw a future one;
 - ``GET services/<id>/history`` — the audit trail of the service and its prices, each event with
   its field diffs (old / new), newest first (O-01-T08);
+- ``POST services/starter`` — add the starter set (five Canadian services, idempotent: only the
+  ones the practice doesn't have yet; O-01-T09);
 - ``GET / POST service-categories`` — the practice's categories;
 - ``GET services/tax-codes?practice=…`` — what the tax code picker offers: the sales codes in
   force today in the practice's billing organisation, or only ``sales.out_of_scope`` with
@@ -232,18 +234,6 @@ def _category_message() -> str:
     return _("Choose one of the practice's categories.")
 
 
-def suggest_code(practice: Practice) -> str:
-    existing = set(
-        Service.objects.for_practice(practice)
-        .filter(deleted_at__isnull=True)
-        .values_list("code", flat=True)
-    )
-    number = len(existing) + 1
-    while f"SVC-{number:03d}" in existing:
-        number += 1
-    return f"SVC-{number:03d}"
-
-
 def _flag(value: str | None) -> bool | None:
     if value in (None, ""):
         return None
@@ -327,7 +317,7 @@ class ServiceListView(APIView):
         price_from = values.pop("price_from", None)
         values["category"] = _category(practice, values.get("category"))
         if not values.get("code"):
-            values["code"] = suggest_code(practice)
+            values["code"] = catalogue.suggest_code(practice)
         with refused():
             saved = catalogue.create_service(
                 practice, user=request.user, price=price, price_from=price_from, **values
@@ -623,3 +613,32 @@ class ServiceHistoryView(APIView):
     )
     def get(self, request: Request, service_id: uuid.UUID) -> Response:
         return Response({"events": service_history(_service(request, service_id, SERVICES_VIEW))})
+
+
+class StarterSetView(APIView):
+    required_feature = FEATURES
+
+    @requires_permission(AUTHENTICATED)  # practice.services.manage (checked here)
+    @checks_practice_permission(SERVICES_MANAGE.key)
+    @extend_schema(
+        operation_id="practice_services_starter",
+        summary="Add the starter set of five Canadian services (idempotent)",
+        request=None,
+        responses={200: PracticeServiceListSerializer},
+    )
+    def post(self, request: Request) -> Response:
+        from django.utils import translation
+
+        from .starter import add_starter_set
+
+        practice = practice_for(request, SERVICES_MANAGE)
+        created = add_starter_set(practice, user=request.user, language=translation.get_language())
+        day = catalogue.today()
+        return Response(
+            {
+                "practice": practice.public_id,
+                "count": len(created),
+                "archived_count": 0,
+                "services": [present_service(s, day) for s in created],
+            }
+        )

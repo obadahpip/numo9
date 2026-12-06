@@ -29985,3 +29985,78 @@ msgstr ""
 #, python-format
 msgid "There's already a category called %(name)s."
 msgstr ""
+
+msgid "Monthly bookkeeping"
+msgstr ""
+
+msgid "Bank and card transactions coded and reconciled every month."
+msgstr ""
+
+msgid "Bank and card statements for the month"
+msgstr ""
+
+msgid "Code and reconcile the month"
+msgstr ""
+
+msgid "Reviewer sign-off"
+msgstr ""
+
+msgid "GST/HST return prepared from your books and filed with the CRA."
+msgstr ""
+
+msgid "Tax filings"
+msgstr ""
+
+msgid "Confirm the period's sales and purchases"
+msgstr ""
+
+msgid "Prepare the GST/HST return"
+msgstr ""
+
+msgid "Reviewer sign-off before filing"
+msgstr ""
+
+msgid "T2 year-end package"
+msgstr ""
+
+msgid "Year-end financial statements and the T2 corporation income tax return."
+msgstr ""
+
+msgid "Year-end"
+msgstr ""
+
+msgid "Year-end documents (bank, loans, assets)"
+msgstr ""
+
+msgid "Year-end adjustments and financial statements"
+msgstr ""
+
+msgid "Prepare the T2 return and schedules"
+msgstr ""
+
+msgid "Partner review and client approval"
+msgstr ""
+
+msgid "Payroll run"
+msgstr ""
+
+msgid "Pay run processed with source deductions, stubs and remittance."
+msgstr ""
+
+msgid "Hours and changes for the pay period"
+msgstr ""
+
+msgid "Process the pay run"
+msgstr ""
+
+msgid "T4 / T4A slips"
+msgstr ""
+
+msgid "T4 and T4A slips and summaries prepared and filed for the year."
+msgstr ""
+
+msgid "Contractor payments for T4A slips"
+msgstr ""
+
+msgid "Prepare and file the slips"
+msgstr ""

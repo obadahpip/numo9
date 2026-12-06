@@ -8,6 +8,11 @@ urlpatterns = [
     # Service catalogue (O-01-T07).
     path("practice/services", services_api.ServiceListView.as_view(), name="practice-services"),
     path(
+        "practice/services/starter",
+        services_api.StarterSetView.as_view(),
+        name="practice-services-starter",
+    ),
+    path(
         "practice/services/tax-codes",
         services_api.TaxCodesView.as_view(),
         name="practice-services-tax-codes",

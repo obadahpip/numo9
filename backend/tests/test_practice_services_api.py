@@ -252,4 +252,4 @@ def test_another_practice_gets_404_everywhere(w: World) -> None:
     # The rival's admin sees nothing of ours either.
     assert w.outsider.get(f"{API}/services/{mine}").status_code == 404
     assert w.outsider.get(f"{API}/services?practice={w.p}").status_code == 404
-    assert Service.objects.for_practice(w.firm).count() == 1
+    assert Service.objects.for_practice(w.rival).count() == 1  # nothing created over there
