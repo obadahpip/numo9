@@ -191,3 +191,27 @@ Caching (`cache.py`): every answer is cached on the server for 60 s under a key 
 CMS *generation*, bumped after commit by any save of a page language, blog post, FAQ item or media
 asset (and so by publish / schedule / unpublish): a publication is never hidden by the server
 cache. Responses say `Cache-Control: public, max-age=60`.
+
+## Preview (Q-03-T08)
+
+The editor's *Preview the latest version on the website* link (valid one hour) opens
+`<NUMO9_WEBSITE_URL>/api/cms/preview?token=…`. The token is signed by Django
+(`django.core.signing`, salt `numo9.cms.preview`) and names one page language.
+
+1. The Next.js route `frontend/src/app/api/cms/preview/route.ts` checks it with
+   `GET /api/public/v1/cms/preview/?token=` — the page built from its **latest** revision with
+   `preview: true`, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow`; a forged or
+   expired token answers 404 `cms.preview.expired` and nothing changes.
+2. A valid token turns on Next.js **draft mode** and is kept in the http-only cookie
+   `numo9_cms_preview` (one hour), then the browser opens `/cms/<locale>/<slug>`.
+3. `website/cms/load.ts` reads the preview endpoint only in draft mode **and** with the cookie
+   **and** for the same page; everyone else gets published content (ISR). The page shows a banner
+   "Preview: version n, not published yet" with *Leave preview* (`/api/cms/preview/exit`, which
+   only returns to site paths).
+
+Setting: `NUMO9_WEBSITE_URL` (default `NUMO9_FRONTEND_URL`); the website needs
+`NUMO9_BACKEND_URL` to reach the API server-side.
+
+The generic route `/cms/<locale>/<slug>` and the module `frontend/src/website/cms/` (types,
+`api.ts` readers with cache tags, `load.ts`, `CmsPageView`) are the integration points for the
+public website pages (Q-01).

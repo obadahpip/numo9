@@ -468,6 +468,8 @@ HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("browser",)  # "app" (token) clients arrive with the mobile apps (Phase 7)
 # Links in emails open the web app, which calls the API with the key.
 FRONTEND_URL = env_str("NUMO9_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+# Public website (Q-01 / Q-03): where CMS previews open and the revalidation webhook is sent.
+NUMO9_WEBSITE_URL = env_str("NUMO9_WEBSITE_URL", FRONTEND_URL).rstrip("/")
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{FRONTEND_URL}/verify/{{key}}",
     "account_reset_password": f"{FRONTEND_URL}/reset",

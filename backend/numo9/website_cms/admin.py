@@ -34,7 +34,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.accounts.models import Locale
 
-from . import blocks, editor, revisions, services
+from . import blocks, editor, preview, revisions, services
 from .access import can_edit
 from .errors import CmsError
 from .models import BlogPost, ContentStatus, FAQItem, Page, PageLocale
@@ -301,6 +301,9 @@ class PageAdmin(CmsAdminMixin, _PageAdminBase):
             "schedule_form": ScheduleForm(),
             "statuses": ContentStatus,
             "time_zone": "America/Toronto",
+            "preview_url": preview.preview_url(page_locale)
+            if page_locale is not None and page_locale.latest_revision_id
+            else "",
         }
         context.update(extra)
         return context

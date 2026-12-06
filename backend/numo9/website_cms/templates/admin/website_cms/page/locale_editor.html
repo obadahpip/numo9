@@ -34,7 +34,8 @@
     </ul>
   </nav>
 
-  {% if page_locale.latest_revision %}<p><a href="{% url 'admin:website_cms_page_history' page.pk locale %}">{% translate "History and earlier versions" %}</a></p>{% endif %}
+  {% if page_locale.latest_revision %}<p><a href="{% url 'admin:website_cms_page_history' page.pk locale %}">{% translate "History and earlier versions" %}</a>
+    {% if preview_url %} · <a href="{{ preview_url }}" target="_blank" rel="noopener" data-testid="cms-preview">{% translate "Preview the latest version on the website" %}</a> <small>({% translate "link valid for one hour" %})</small>{% endif %}</p>{% endif %}
   <section class="module" aria-labelledby="cms-status-heading">
     <h2 id="cms-status-heading">{% translate "Status" %}</h2>
     <dl class="cms-status">

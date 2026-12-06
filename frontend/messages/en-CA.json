@@ -12891,5 +12891,13 @@
       "back": "All tax slips",
       "pick": "Choose a slip to see its boxes."
     }
+  },
+  "website": {
+    "cms": {
+      "preview": {
+        "banner": "Preview: version {version}, not published yet. Visitors still see the published page.",
+        "exit": "Leave preview"
+      }
+    }
   }
 }

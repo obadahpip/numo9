@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import public
+from . import preview, public
 
 urlpatterns = [
     path("cms/pages/<str:locale>/", public.PublicPageListView.as_view(), name="public-cms-pages"),
@@ -18,4 +18,6 @@ urlpatterns = [
         name="public-cms-blog-post",
     ),
     path("cms/faq/<str:locale>/", public.PublicFaqView.as_view(), name="public-cms-faq"),
+    # Preview of the latest revision for a signed token (Q-03-T08).
+    path("cms/preview/", preview.PreviewPageView.as_view(), name="public-cms-preview"),
 ]

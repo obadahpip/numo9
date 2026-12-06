@@ -38,7 +38,7 @@ from numo9.rbac.drf import PUBLIC, requires_permission
 
 from . import errors
 from .cache import MAX_AGE, cached
-from .models import BlogPost, ContentStatus, FAQItem, MediaAsset, PageLocale
+from .models import BlogPost, ContentStatus, FAQItem, MediaAsset, PageLocale, PageRevision
 from .validation import media_ids
 
 BLOG_PAGE_SIZE = 12
@@ -116,8 +116,9 @@ def _alternates(page_locale: PageLocale) -> list[dict[str, str]]:
     return [{"locale": o.locale, "slug": o.slug} for o in others.order_by("locale")]
 
 
-def page_body(page_locale: PageLocale) -> dict[str, Any]:
-    revision = page_locale.published_revision
+def page_body(page_locale: PageLocale, revision: PageRevision | None = None) -> dict[str, Any]:
+    """The public answer of a page language: its published revision (or ``revision``)."""
+    revision = revision or page_locale.published_revision
     if revision is None:  # pragma: no cover — LIVE_PAGE filters these out
         raise api_error(errors.PAGE_NOT_FOUND)
     return {

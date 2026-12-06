@@ -102,3 +102,8 @@ POST_NOT_FOUND = define(
     _("There's no article at this address. See the latest articles on the blog."),
     status.HTTP_404_NOT_FOUND,
 )
+PREVIEW_EXPIRED = define(
+    "cms.preview.expired",
+    _("This preview link has expired or isn't valid. Open the preview again from the editor."),
+    status.HTTP_404_NOT_FOUND,
+)

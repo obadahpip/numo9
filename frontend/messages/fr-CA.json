@@ -12891,5 +12891,13 @@
       "back": "Tous les feuillets fiscaux",
       "pick": "Choisissez un feuillet pour en voir les cases."
     }
+  },
+  "website": {
+    "cms": {
+      "preview": {
+        "banner": "Aperçu : version {version}, pas encore publiée. Les visiteurs voient toujours la page publiée.",
+        "exit": "Quitter l’aperçu"
+      }
+    }
   }
 }
