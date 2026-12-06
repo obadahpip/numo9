@@ -211,3 +211,38 @@ endpoint / Events), the Grafana dashboard *Numo9 — Online payments*
   booked). Common causes: a payout waiting for its bank account (listed), a payment recorded by
   hand into Stripe Clearing, a payout event not processed (section 2). Fix the cause; never post a
   balancing journal without finding it.
+
+## Provider outage on a tax due date (G-09)
+
+Guide for people: [Pay your taxes from Numo9](../user-guide/pay-your-taxes.md). Design:
+[accounting rules](../specs/tax-payments-accounting-rules.md), [ADR-0017](../adr/0017-tax-payment-route.md).
+Use with "Tax-payment provider incidents" above.
+
+1. **Confirm the outage.** Settings ▸ Tax payment route → **Test connection** in an affected
+   organisation; `ProviderCall` rows with `timeout` / `error`; the provider's status page. Note
+   the time it started.
+2. **Know what is at risk.** Obligations due today or tomorrow with a balance owing and payments
+   still `initiated` / `submitted` / `scheduled`:
+
+       python manage.py shell -c "from numo9.taxpayments.models import TaxObligation as O; import datetime as d; print(O._base_manager.filter(due_date__lte=d.date.today()+d.timedelta(days=1), balance__gt=0).values_list('organisation__name','label','balance','due_date'))"
+
+   Scheduled payments due today stay `initiated` with a send error when the provider refuses
+   them (the hourly job logs it); nothing is charged.
+3. **Tell the organisations to use the assisted route** before the agency's cut-off: the review's
+   *Pay on CRA My Payment / Revenu Québec* panel (copy buttons, deep link), then **I've paid —
+   record it**. It posts the same journal. The status page / in-app banner says: "The payment
+   provider isn't responding. Nothing was charged. Pay on the CRA or Revenu Québec site and record
+   it in Tax payments."
+4. **Avoid paying twice.** A payment that timed out after it was sent may still go through:
+   do **not** cancel or re-initiate it by hand; the poller resolves it with the same idempotency
+   key. If the person also paid on the agency's site, record it only after cancelling the
+   in-flight payment (record refuses while one is in flight) — and if both went through, the
+   later confirmation is a real overpayment: the agency applies it as a credit; record nothing
+   twice in Numo9 (the 7-day duplicate check warns).
+5. **After the outage.** The poller confirms or fails the pending payments on its own (5 min, then
+   hourly); failed ones notify the people and suggest the assisted route. Check that no payment is
+   left `submitted` for more than 3 business days (section 4 above).
+6. **Penalties.** The CRA treats a payment as on time when the agency receives it by the due date;
+   a provider outage is not a defence. Late-remittance penalties and interest are the
+   organisation's decision to dispute with the agency — Numo9 gives no tax advice; give them the
+   provider call log times if they ask the provider for a letter.
