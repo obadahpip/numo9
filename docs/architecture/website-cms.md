@@ -260,3 +260,20 @@ The public content API adds `url` (`/api/public/v1/cms/media/<id>/`) and `rendit
 smallest rendition at least `w` wide; an archived image answers 404 `cms.media.gone`. Images are
 archived (admin action), never deleted; archived images leave the editor's picker and a page or
 rollback using one is refused by the validation service.
+
+## Who may edit, and the audit trail (Q-03-T11)
+
+- Permission `platform.cms.edit` (platform scope, high risk): held by the system role **Content
+  editor** (`content_editor`) and by the Platform owner (every platform permission). Platform
+  support does **not** have it.
+- `access.can_edit(user)` = active + `is_staff` (the Django admin) + `platform.cms.edit`. Every CMS
+  admin screen (pages, language editor, history, comparison, rollback, blog, FAQ, media) asks it:
+  anyone else gets **403** and doesn't see the "Website CMS" section.
+- To make someone a content editor: give them `is_staff` and assign the platform role *Content
+  editor* (`RoleAssignment` with no organisation or practice).
+- Audit (A-04, platform events, no organisation; `?scope=cms`): `cms.page.created` / `changed`,
+  `cms.page.saved` (language, version, note, restored version), `cms.page.published` (version,
+  `scheduled`), `cms.page.scheduled`, `cms.page.unscheduled`, `cms.page.unpublished`,
+  `cms.media.uploaded`, `cms.media.updated` (alt text before / after), `cms.media.archived`,
+  `cms.blog.saved`, `cms.blog.published` (scheduler), `cms.faq.saved` — with the editor as actor
+  (the scheduler's publications as the system).

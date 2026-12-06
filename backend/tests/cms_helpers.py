@@ -8,6 +8,7 @@ from typing import Any
 from django.test import Client
 
 from numo9.accounts.models import User
+from numo9.rbac.models import Role, RoleAssignment, RoleScope
 from numo9.website_cms import blocks, services
 from numo9.website_cms.models import Page, PageRevision
 from tests.workspace_helpers import user
@@ -20,8 +21,14 @@ def example(block_type: str, **data: Any) -> dict[str, Any]:
     return block
 
 
-def staff_user(email: str = "editor@numo9.ca") -> User:
-    return user(email, is_staff=True)
+def staff_user(email: str = "editor@numo9.ca", role: str | None = "content_editor") -> User:
+    """Platform staff (``is_staff``) with a platform role — the content editor by default."""
+    person = user(email, is_staff=True)
+    if role:
+        RoleAssignment.objects.create(
+            user=person, role=Role.objects.get(scope=RoleScope.PLATFORM, key=role)
+        )
+    return person
 
 
 def editor_client(person: User | None = None) -> Client:

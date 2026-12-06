@@ -55,7 +55,7 @@ Tests: `backend/tests/test_rbac_models.py`.
 
 ## System roles (A-03-T03)
 
-15 system roles, defined in `numo9/rbac/system_roles.py` and seeded by migration
+16 system roles (15 at A-03; the platform *Content editor* of the website CMS since Q-03-T11), defined in `numo9/rbac/system_roles.py` and seeded by migration
 `rbac.0002_seed_system_roles`. Their keys are the membership roles of A-01, so
 `OrganisationMember.role = "sales"` means the system role *Sales*. Names are stored in English
 and shown translated by key.
@@ -70,6 +70,7 @@ custom role for anything else).
 |---|---|---|
 | platform | Platform owner (`platform_owner`) | every platform permission |
 | platform | Platform support (`platform_support`) | console, jobs (view), audit log (view), audited sign-in as a user |
+| platform | Content editor (`content_editor`) | `platform.cms.edit` — the website CMS in the Django admin (Q-03-T11) |
 | practice | Practice admin (`practice_admin`) | every practice permission; every organisation permission except owner-only |
 | practice | Accountant (`accountant`) | practice: view, staff list, create clients; organisations: everything except critical, users read-only |
 | practice | Reviewer (`reviewer`) | practice: view, staff list; organisations: read-only plus approve / review actions |
@@ -300,7 +301,7 @@ generated:
 
 - endpoints — every method of every Numo9 API view in `ROOT_URLCONF` with its declaration (the
   same walk as `permission_check`, A-03-T06);
-- roles — the 15 system roles (organisation roles as members, practice roles as assigned staff
+- roles — the system roles (organisation roles as members, practice roles as assigned staff
   of a serving practice, platform roles as platform assignments), a custom organisation role
   holding exactly the endpoint's permission, and a signed-out visitor;
 - expected — from the catalogue rules: allowed exactly when the role's permission set contains
@@ -454,7 +455,7 @@ Tests: `backend/tests/test_rbac_audit.py`.
 [Permission catalogue](../reference/permission-catalogue.md) is **generated** by
 `python manage.py permcat_docs` from the code: per module (with its people-facing name) every
 permission's key, English and French label, risk, scope, owner-only flag and the system roles
-that give it, then the 15 system roles with their permission counts. Never edit it by hand —
+that give it, then the system roles with their permission counts. Never edit it by hand —
 change an app's `permissions.py` and run the command.
 
 CI: the backend job runs `permcat_docs --check` (fails when the committed page differs from the

@@ -36,6 +36,7 @@ from numo9.accounts.models import Locale
 
 from . import blocks, editor, media, preview, revisions, services
 from .access import can_edit
+from .audit import log
 from .errors import CmsError
 from .models import BlogPost, ContentStatus, FAQItem, MediaAsset, Page, PageLocale
 from .sanitise import sanitise_html
@@ -143,6 +144,12 @@ class PageAdmin(CmsAdminMixin, _PageAdminBase):
         if not change and obj.created_by_id is None:
             obj.created_by = request.user  # type: ignore[assignment]
         super().save_model(request, obj, form, change)
+        log(
+            "cms.page.created" if not change else "cms.page.changed",
+            obj,
+            user=request.user,
+            meta={"kind": obj.kind},
+        )
 
     def get_readonly_fields(self, request: HttpRequest, obj: Any = None) -> Any:
         # The key names the page in code and imports: fixed once the page exists.
@@ -600,6 +607,7 @@ class BlogPostAdmin(CmsAdminMixin, _BlogAdminBase):
             obj.published_at = timezone.now()
         was_live = change and "status" in form.initial and form.initial["status"] == "published"
         super().save_model(request, obj, form, change)
+        log("cms.blog.saved", obj, user=request.user, meta={"status": obj.status})
         if obj.status == ContentStatus.PUBLISHED or was_live:
             services.notify_blog(obj, "published" if obj.status == "published" else "withdrawn")
 
@@ -611,6 +619,10 @@ class FAQItemAdmin(CmsAdminMixin, _FaqAdminBase):
     list_filter = ("locale", "topic", "status")
     list_editable = ("position",)
     search_fields = ("question",)
+
+    def save_model(self, request: HttpRequest, obj: FAQItem, form: Any, change: bool) -> None:
+        super().save_model(request, obj, form, change)
+        log("cms.faq.saved", obj, user=request.user, meta={"status": obj.status})
 
 
 # ---- media library (Q-03-T10) --------------------------------------------------------------
@@ -711,7 +723,10 @@ class MediaAssetAdmin(CmsAdminMixin, _MediaAdminBase):
 
     def save_model(self, request: HttpRequest, obj: MediaAsset, form: Any, change: bool) -> None:
         if change:
+            before = {k: form.initial.get(k, "") for k in ("alt_text_en", "alt_text_fr")}
             super().save_model(request, obj, form, change)
+            changed = {k: [v, getattr(obj, k)] for k, v in before.items() if v != getattr(obj, k)}
+            log("cms.media.updated", obj, user=request.user, changes=changed)
 
     def save_related(self, request: HttpRequest, form: Any, formsets: Any, change: bool) -> None:
         if change:
@@ -727,3 +742,4 @@ class MediaAssetAdmin(CmsAdminMixin, _MediaAdminBase):
         for asset in queryset.filter(archived_at__isnull=True):
             asset.archived_at = timezone.now()
             asset.save(update_fields=["archived_at"])
+            log("cms.media.archived", asset, user=request.user)

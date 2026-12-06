@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1929   Remaining: 858   Progress: 69.21%
+TOTAL ATOMIC TASKS: 2787   Completed: 1930   Remaining: 857   Progress: 69.25%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2520,7 +2520,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-03-T08 — Preview mode (signed token → Next.js draft mode)
 ✅ Q-03-T09 — Revalidation webhook on publish → Next.js on-demand ISR
 ✅ Q-03-T10 — Media library (upload to S3, alt text required, image renditions)
-❌ Q-03-T11 — Role content_editor (platform level) + audit
+✅ Q-03-T11 — Role content_editor (platform level) + audit
 ❌ Q-03-T12 — Seed command importing initial page set (cms_import) + cms_export JSON
 ❌ Q-03-T13 — Front-end block renderer mapping block types to @numo9/ui web components
 ❌ Q-03-T14 — Tests + editor guide

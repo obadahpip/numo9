@@ -27,6 +27,7 @@ from django.db.models import Max
 from django.utils import timezone
 
 from . import errors
+from .audit import log
 from .errors import CmsError
 from .models import BlogPost, ContentStatus, Page, PageKind, PageLocale, PageRevision
 from .validation import clean_blocks
@@ -57,7 +58,9 @@ def notify_blog(post: BlogPost, event: str) -> None:
 
 
 def create_page(key: str, *, kind: str = PageKind.STANDARD, user: Any = None) -> Page:
-    return Page.objects.create(key=key, kind=kind, created_by=user)
+    page = Page.objects.create(key=key, kind=kind, created_by=user)
+    log("cms.page.created", page, user=user, meta={"kind": kind})
+    return page
 
 
 def _check_slug(page: Page, locale: str, slug: str) -> None:
@@ -119,6 +122,17 @@ def save_revision(
     page_locale.save(
         update_fields=["latest_revision", "slug", "updated_by", "status", "updated_at"]
     )
+    log(
+        "cms.page.saved",
+        page_locale,
+        user=user,
+        meta={
+            "locale": locale,
+            "version": revision.number,
+            "note": revision.note,
+            "restored_from": restored_from.number if restored_from else None,
+        },
+    )
     return revision
 
 
@@ -138,6 +152,16 @@ def publish(page_locale: PageLocale, *, user: Any = None, event: str = "publishe
     locked.publish_at = None
     locked.updated_by = user
     locked.save()
+    log(
+        "cms.page.published",
+        locked,
+        user=user,
+        meta={
+            "locale": locked.locale,
+            "version": locked.published_revision.number if locked.published_revision else None,
+            "scheduled": event == "scheduled_published",
+        },
+    )
     _after_commit(locked, event)
     return locked
 
@@ -155,6 +179,7 @@ def schedule(page_locale: PageLocale, at: dt.datetime, *, user: Any = None) -> P
     locked.publish_at = at
     locked.updated_by = user
     locked.save()
+    log("cms.page.scheduled", locked, user=user, meta={"publish_at": at.isoformat()})
     return locked
 
 
@@ -167,6 +192,7 @@ def unschedule(page_locale: PageLocale, *, user: Any = None) -> PageLocale:
     locked.publish_at = None
     locked.updated_by = user
     locked.save()
+    log("cms.page.unscheduled", locked, user=user)
     return locked
 
 
@@ -182,5 +208,6 @@ def unpublish(page_locale: PageLocale, *, user: Any = None) -> PageLocale:
     locked.publish_at = None
     locked.updated_by = user
     locked.save()
+    log("cms.page.unpublished", locked, user=user)
     _after_commit(locked, "unpublished")
     return locked

@@ -29151,3 +29151,12 @@ msgstr ""
 
 msgid "This image isn't available any more."
 msgstr ""
+
+msgid "Content editor"
+msgstr ""
+
+msgid "Edits and publishes the public website: pages, blog, FAQ and media."
+msgstr ""
+
+msgid "Edit and publish the website's pages, blog posts, FAQ and media"
+msgstr ""

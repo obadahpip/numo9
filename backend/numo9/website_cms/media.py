@@ -38,6 +38,7 @@ from numo9.i18n.errors import api_error
 from numo9.rbac.drf import PUBLIC, requires_permission
 
 from . import errors
+from .audit import log
 from .errors import CmsError
 from .models import MediaAsset
 
@@ -100,7 +101,7 @@ def upload(
         rendition_key = f"{key.rsplit('/', 1)[0]}/w{width}.webp"
         put_bytes(rendition_key, rendered, "image/webp")
         renditions[str(width)] = {"key": rendition_key, "height": height, "size": len(rendered)}
-    return MediaAsset.objects.create(
+    asset = MediaAsset.objects.create(
         file_key=key,
         filename=filename[:255],
         content_type=FORMATS[image_format],
@@ -113,6 +114,13 @@ def upload(
         renditions=renditions,
         created_by=user,
     )
+    log(
+        "cms.media.uploaded",
+        asset,
+        user=user,
+        meta={"size": asset.size, "width": asset.width, "height": asset.height},
+    )
+    return asset
 
 
 def public_path(asset: MediaAsset, width: int | None = None) -> str:

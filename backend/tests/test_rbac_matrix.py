@@ -236,6 +236,9 @@ def path_for(declaration: Declaration, world: World) -> str:
         # Worker classification answers (N-11-T08): a question of an assessment that doesn't
         # exist — allowed members get its 404.
         "question": "control_hours",
+        # Website CMS public API (Q-03-T07): a language and a page that isn't published.
+        "locale": "en-ca",
+        "slug": "matrix-page",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:

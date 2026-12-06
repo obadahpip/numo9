@@ -23,6 +23,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from . import services
+from .audit import log
 from .models import BlogPost, ContentStatus, PageLocale
 
 logger = logging.getLogger("numo9.website_cms")
@@ -48,6 +49,7 @@ def publish_due(now: dt.datetime | None = None) -> dict[str, int]:
             post.status = ContentStatus.PUBLISHED
             post.published_at = post.publish_at
             post.save(update_fields=["status", "published_at", "updated_at"])
+            log("cms.blog.published", post, meta={"scheduled": True})
             services.notify_blog(post, "published")
             posts += 1
     return {"pages": pages, "posts": posts}
