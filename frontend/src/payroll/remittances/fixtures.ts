@@ -1,0 +1,151 @@
+/** Fixtures of the remittance screens (N-07-T13): the December 2026 remittance of the N-02 run. */
+import type { RemittanceDetail, RemittanceList } from "./remittanceApi";
+
+export const REM_ID = "6b1f3a52-8d0e-4c6c-9b7a-2f1e0d9c8b7a";
+export const BANK_ID = "0c9b8a7d-6e5f-4a3b-2c1d-0e9f8a7b6c5d";
+
+const PAY = {
+  available: false,
+  available_after: "G-09",
+  reason: "Pay from Numo9 — available in Tax payments.",
+  help: "Until then, pay in your bank or CRA My Business Account and record the payment here.",
+};
+
+export function remittanceList(overrides: Partial<RemittanceList> = {}): RemittanceList {
+  return {
+    today: "2027-01-12",
+    profile: {
+      id: "p-1",
+      registration: { id: "r-1", number: "123456782 RP 0001" },
+      remitter_type: "regular",
+      remitter_type_label: "Regular (monthly)",
+      effective_from: "2026-01-01",
+      effective_to: null,
+      amwa: null,
+      amwa_year: null,
+      note: "",
+    },
+    remittances: [
+      {
+        id: REM_ID,
+        period_start: "2026-12-01",
+        period_end: "2026-12-31",
+        nominal_due_date: "2027-01-15",
+        due_date: "2027-01-15",
+        rolled: false,
+        holidays_checked: true,
+        remitter_type: "regular",
+        status: "due",
+        status_label: "Due",
+        amount: "1541.90",
+        paid_amount: "0.00",
+        balance: "1541.90",
+        recalculated_after_payment: false,
+        run_count: 1,
+      },
+      {
+        id: "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        period_start: "2026-10-01",
+        period_end: "2026-10-31",
+        nominal_due_date: "2026-11-15",
+        due_date: "2026-11-16",
+        rolled: true,
+        holidays_checked: true,
+        remitter_type: "regular",
+        status: "paid",
+        status_label: "Paid",
+        amount: "1541.90",
+        paid_amount: "1541.90",
+        balance: "0.00",
+        recalculated_after_payment: false,
+        run_count: 2,
+      },
+    ],
+    calendar: [
+      {
+        remitter_type: "regular",
+        start: "2026-12-01",
+        end: "2026-12-31",
+        nominal_due: "2027-01-15",
+        due_date: "2027-01-15",
+        rolled: false,
+        holidays_checked: true,
+        remittance: REM_ID,
+        status: "due",
+        amount: "1541.90",
+      },
+      {
+        remitter_type: "regular",
+        start: "2027-01-01",
+        end: "2027-01-31",
+        nominal_due: "2027-02-15",
+        due_date: "2027-02-15",
+        rolled: false,
+        holidays_checked: true,
+        remittance: null,
+        status: null,
+        amount: null,
+      },
+    ],
+    pay: PAY,
+    can: { record_payment: true, manage: true },
+    empty_message: "",
+    ...overrides,
+  };
+}
+
+export function remittanceDetail(overrides: Partial<RemittanceDetail> = {}): RemittanceDetail {
+  return {
+    id: REM_ID,
+    agency: "cra",
+    rp_account: "123456782 RP 0001",
+    remitter_type: "regular",
+    remitter_type_label: "Regular (monthly)",
+    period_start: "2026-12-01",
+    period_end: "2026-12-31",
+    nominal_due_date: "2027-01-15",
+    due_date: "2027-01-15",
+    rolled: false,
+    holidays_checked: true,
+    status: "due",
+    status_label: "Due",
+    gross_payroll: "6173.07",
+    employee_count: 2,
+    run_count: 1,
+    components: [
+      { key: "cpp", label: "CPP", employee: "286.54", employer: "286.54", total: "573.08" },
+      { key: "cpp2", label: "CPP2", employee: "0.00", employer: "0.00", total: "0.00" },
+      { key: "ei", label: "EI", employee: "85.26", employer: "119.36", total: "204.62" },
+      {
+        key: "income_tax",
+        label: "Income tax (federal + provincial)",
+        employee: "764.20",
+        employer: null,
+        total: "764.20",
+      },
+    ],
+    amount: "1541.90",
+    paid_amount: "0.00",
+    balance: "1541.90",
+    rq_amount: "0.00",
+    rq_note: "",
+    recalculated_after_payment: false,
+    runs: [
+      {
+        id: "run-1",
+        number: "2026-25",
+        run_type: "regular",
+        status: "posted",
+        pay_date: "2026-12-11",
+        off_cycle: false,
+        reversal: false,
+        amount: "1541.90",
+      },
+    ],
+    payments: [],
+    bank_accounts: [{ id: BANK_ID, name: "RBC Chequing", code: "1010" }],
+    pay: PAY,
+    can: { record_payment: true, manage: true },
+    ...overrides,
+  };
+}
