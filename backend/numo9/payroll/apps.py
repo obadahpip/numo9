@@ -38,6 +38,7 @@ class PayrollConfig(AppConfig):
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
         SWEEP_FACTORIES["payroll.PayRunLine"] = _sweep_line  # N-04-T24 explain
+        SWEEP_FACTORIES["payroll.PayStub"] = _sweep_stub  # N-05-T08
         # Pre-flight "TD1 missing" reads the TD1 records of M-04-T04 (seam of N-02-T06).
         from numo9.people.td1 import has_td1
 
@@ -238,6 +239,26 @@ def _sweep_line(organisation: Any) -> Any:
     worker = make_row(Worker, organisation)
     with org_context(organisation):
         return PayRunLine.objects.create(organisation=organisation, run=run, worker=worker)
+
+
+def _sweep_stub(organisation: Any) -> Any:
+    """A pending stub of a sweep run's line (N-05-T08)."""
+    from numo9.people.models import Worker
+    from numo9.tenancy.context import org_context
+
+    from .models import PayRunLine, PayStub
+
+    run = _sweep_run(organisation)
+    with org_context(organisation):
+        worker = Worker.objects.create(
+            organisation=organisation,
+            legal_first_name="Sweep",
+            legal_last_name="Worker",
+            province_of_employment="ON",
+            hire_date=run.pay_date,
+        )
+        line = PayRunLine.objects.create(organisation=organisation, run=run, worker=worker)
+        return PayStub.objects.create(organisation=organisation, run=run, line=line, worker=worker)
 
 
 def _sweep_schedule(organisation: Any) -> Any:

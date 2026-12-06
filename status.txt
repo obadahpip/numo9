@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1883   Remaining: 904   Progress: 67.56%
+TOTAL ATOMIC TASKS: 2787   Completed: 1884   Remaining: 903   Progress: 67.60%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2287,7 +2287,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-05-T04 — Bulk generation job after post (Celery chord), storage in A-06, versioning
 ✅ N-05-T06 — Register report definition in K-01 (rows employees, columns items, totals, dept grouping)
 ✅ N-05-T07 — Register ↔ JE tie-out check (per GL account) run after post; failure raises alert
-❌ N-05-T08 — APIs /payroll/runs/{id}/stubs/, /payroll/reports/register/
+✅ N-05-T08 — APIs /payroll/runs/{id}/stubs/, /payroll/reports/register/
 ❌ N-05-T09 — Stub viewer UI + register UI with drill-down
 ❌ N-05-T10 — Re-issue stub (after correction) with version stamp
 ❌ N-05-T11 — i18n + docs

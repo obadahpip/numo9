@@ -1,11 +1,11 @@
 """Payroll routes, under /api/v1/: the constants in use (N-01-T06); pay schedules and pay runs
 (N-02-T13; summary, approve and post since N-02-T18); pay item types, box codes, employer rates,
 employees' pay items and the automobile calculator (N-03-T12); "Explain this deduction" of a run
-line (N-04-T24)."""
+line (N-04-T24); pay stubs, the register tie-out and the payroll register (N-05-T08)."""
 
 from django.urls import path
 
-from . import api, explain_api, items_api, runs_api, schedules_api
+from . import api, explain_api, items_api, runs_api, schedules_api, stubs_api
 
 ORG = "o/<uuid:org>/payroll/"
 RUN = f"{ORG}runs/<uuid:public_id>"
@@ -49,6 +49,16 @@ urlpatterns = [
         explain_api.PayRunLineExplainView.as_view(),
         name="payroll-run-line-explain",
     ),
+    # Pay stubs, tie-out and the payroll register (N-05-T08).
+    path(f"{RUN}/stubs", stubs_api.RunStubsView.as_view(), name="payroll-run-stubs"),
+    path(f"{RUN}/tieout", stubs_api.RunTieOutView.as_view(), name="payroll-run-tieout"),
+    path(f"{ORG}stubs/<uuid:public_id>", stubs_api.StubDetailView.as_view(), name="payroll-stub"),
+    path(
+        f"{ORG}stubs/<uuid:public_id>/pdf",
+        stubs_api.StubPdfView.as_view(),
+        name="payroll-stub-pdf",
+    ),
+    path(f"{ORG}reports/register", stubs_api.RegisterView.as_view(), name="payroll-register"),
     # Earnings, deductions and benefits (N-03-T12).
     path(f"{ORG}item-types", IT.ItemTypeListView.as_view(), name="payroll-item-types"),
     path(

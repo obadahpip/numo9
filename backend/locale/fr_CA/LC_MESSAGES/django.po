@@ -30100,6 +30100,18 @@ msgstr "concordance du registre de paie"
 msgid "payroll register tie-outs"
 msgstr "concordances du registre de paie"
 
+msgid "There's no pay stub with this id in this organisation."
+msgstr "Aucun talon de paie ne porte cet identifiant dans cette organisation."
+
+msgid "There are no failed stubs to make again."
+msgstr "Aucun talon en échec à produire de nouveau."
+
+msgid "This pay stub isn't ready yet."
+msgstr "Ce talon de paie n’est pas encore prêt."
+
+msgid "%(run)s isn't posted: there is no payroll journal to tie out to."
+msgstr "%(run)s n’est pas comptabilisée : il n’y a aucune écriture de paie avec laquelle établir la concordance."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

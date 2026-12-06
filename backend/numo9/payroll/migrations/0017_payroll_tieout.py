@@ -13,7 +13,7 @@ from numo9.tenancy.rls import EnableOrgRLS
 class Migration(migrations.Migration):
     dependencies = [
         ("ledger", "0031_gifi_schedule_sign"),
-        ("payroll", "0015_pay_stubs"),
+        ("payroll", "0016_pay_stubs"),
         ("tenancy", "0007_organisation_demo_fields"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
