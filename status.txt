@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1889   Remaining: 898   Progress: 67.78%
+TOTAL ATOMIC TASKS: 2787   Completed: 1890   Remaining: 897   Progress: 67.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2401,7 +2401,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [M-06]
 ✅ M-06-T05 — Profile change requests (bank/TD1 → HR approval optional per org; address immediate)
-❌ M-06-T08 — Slips list (T4/T4A/RL-1)
+✅ M-06-T08 — Slips list (T4/T4A/RL-1)
 
 [N-05]
 ✅ N-05-T05 — Stub email (employee language, org domain) + self-service availability

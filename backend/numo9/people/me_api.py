@@ -407,7 +407,9 @@ class SlipDetailView(SelfServiceScope, APIView):
         rows = SLIP_SOURCE[0](self.self_worker(request)).select_related("slip_year")
         slip = self.own(request, rows, public_id)
         boxes = {str(k): v for k, v in sorted((slip.boxes or {}).items())}
-        return Response({**slip_row(slip), "boxes": boxes})
+        # the box names in the person's language (an issued slip knows them, M-06-T08)
+        labels = slip.box_labels() if hasattr(slip, "box_labels") else {}
+        return Response({**slip_row(slip), "boxes": boxes, "box_labels": labels})
 
 
 class SlipPdfView(SelfServiceScope, APIView):

@@ -7,7 +7,8 @@
  * - **Latest pay** — take-home pay first ("net pay" as the secondary term), pay date, gross; opens
  *   the stub (M-06-T07, `/o/:org/me/pay?stub=<id>`);
  * - **Vacation balance** — available days and days waiting for approval;
- * - **Documents** — tax slips (latest year) and HR policies to acknowledge;
+ * - **Documents** — tax slips (latest year) and HR policies to acknowledge; opens your tax slips
+ *   (M-06-T08, `/o/:org/me/slips`);
  * - **Submit claim** — camera first ("Snap a receipt"), your claims' counts;
  * - **Timesheet** — this week's hours and entries still to submit.
  *
@@ -114,7 +115,11 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
           </Card>
         ) : null}
         {sections.pay || sections.documents ? (
-          <Card title={fm(shm.documents)} name="documents">
+          <Card
+            title={fm(shm.documents)}
+            name="documents"
+            href={sections.pay ? `/o/${org}/me/slips` : undefined}
+          >
             {documents.slips !== undefined ? (
               <p className="text-lg font-bold">
                 {fm(shm.slips, { count: documents.slips })}

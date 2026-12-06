@@ -136,6 +136,7 @@ def test_each_employee_sees_only_their_own_issued_slips(built: dict[str, Any]) -
     assert pdf.status_code == 200 and "attachment" in pdf.json()["url"]
     rl1 = built["clients"]["luc"].get(f"{built['me']}/slips/{luc['rl1']['id']}").json()
     assert rl1["boxes"]["A"] and rl1["report_type"] == "original"
+    assert rl1["box_labels"]["A"] not in ("", "A")  # the RL-1 box names (M-06-T08)
     none = built["clients"]["luc"].get(f"{built['me']}/slips/{luc['rl1']['id']}/pdf")
     assert (none.status_code, none.json()["code"]) == (404, "self_service.slip_pdf_unavailable")
     with org_context(org):

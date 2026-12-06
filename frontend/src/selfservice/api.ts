@@ -104,6 +104,8 @@ export interface SlipRow {
 
 export interface SlipDetail extends SlipRow {
   boxes: Record<string, string>;
+  /** Each box's name in the person's language. */
+  box_labels?: Record<string, string>;
 }
 
 export interface MeCards {

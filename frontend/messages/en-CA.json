@@ -12805,6 +12805,31 @@
         "provincialTax": "Provincial income tax",
         "quebecTax": "Québec income tax"
       }
+    },
+    "slips": {
+      "title": "Your tax slips",
+      "intro": "Use these slips to file your income tax return.",
+      "year": "Tax year {year}",
+      "t4": "T4",
+      "t4a": "T4A",
+      "rl1": "RL-1",
+      "t5": "T5",
+      "t4Name": "Statement of Remuneration Paid",
+      "t4aName": "Statement of Pension, Retirement, Annuity, and Other Income",
+      "rl1Name": "Employment and Other Income (Revenu Québec)",
+      "t5Name": "Statement of Investment Income",
+      "province": "Province of employment: {province}",
+      "amended": "Amended",
+      "amendedNote": "This slip replaces the one you received earlier. Use this one.",
+      "issued": "Issued {date}",
+      "box": "Box",
+      "boxName": "Description",
+      "amount": "Amount",
+      "rl1Note": "These are the RL-1 amounts your employer reported to Revenu Québec. There's no PDF of the RL-1 here.",
+      "empty": "No tax slips yet",
+      "emptyBody": "Your slips appear here once your employer issues them — by the end of February for the year before.",
+      "back": "All tax slips",
+      "pick": "Choose a slip to see its boxes."
     }
   }
 }

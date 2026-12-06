@@ -12805,6 +12805,31 @@
         "provincialTax": "Impôt provincial",
         "quebecTax": "Impôt du Québec"
       }
+    },
+    "slips": {
+      "title": "Vos feuillets fiscaux",
+      "intro": "Utilisez ces feuillets pour produire votre déclaration de revenus.",
+      "year": "Année d’imposition {year}",
+      "t4": "T4",
+      "t4a": "T4A",
+      "rl1": "Relevé 1",
+      "t5": "T5",
+      "t4Name": "État de la rémunération payée",
+      "t4aName": "État du revenu de pension, de retraite, de rente ou d’autres sources",
+      "rl1Name": "Revenus d’emploi et revenus divers (Revenu Québec)",
+      "t5Name": "État des revenus de placements",
+      "province": "Province d’emploi : {province}",
+      "amended": "Modifié",
+      "amendedNote": "Ce feuillet remplace celui que vous avez reçu plus tôt. Utilisez celui-ci.",
+      "issued": "Remis le {date}",
+      "box": "Case",
+      "boxName": "Description",
+      "amount": "Montant",
+      "rl1Note": "Voici les montants du relevé 1 que votre employeur a déclarés à Revenu Québec. Il n’y a pas de PDF du relevé 1 ici.",
+      "empty": "Aucun feuillet fiscal pour l’instant",
+      "emptyBody": "Vos feuillets apparaîtront ici une fois remis par votre employeur — au plus tard à la fin de février pour l’année précédente.",
+      "back": "Tous les feuillets fiscaux",
+      "pick": "Choisissez un feuillet pour en voir les cases."
     }
   }
 }

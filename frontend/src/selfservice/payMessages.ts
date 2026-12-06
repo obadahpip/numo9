@@ -189,3 +189,100 @@ export const spm = defineMessages({
     description: "Statutory deduction",
   },
 });
+
+/** Self-service tax slips (M-06-T08). */
+export const ssm = defineMessages({
+  title: {
+    id: "selfService.slips.title",
+    defaultMessage: "Your tax slips",
+    description: "Heading of the self-service tax slips list",
+  },
+  intro: {
+    id: "selfService.slips.intro",
+    defaultMessage: "Use these slips to file your income tax return.",
+    description: "One line under the heading",
+  },
+  year: {
+    id: "selfService.slips.year",
+    defaultMessage: "Tax year {year}",
+    description: "Group heading: the slips of one tax year",
+  },
+  t4: { id: "selfService.slips.t4", defaultMessage: "T4", description: "Slip type" },
+  t4a: { id: "selfService.slips.t4a", defaultMessage: "T4A", description: "Slip type" },
+  rl1: { id: "selfService.slips.rl1", defaultMessage: "RL-1", description: "Slip type (Québec)" },
+  t5: { id: "selfService.slips.t5", defaultMessage: "T5", description: "Slip type" },
+  t4Name: {
+    id: "selfService.slips.t4Name",
+    defaultMessage: "Statement of Remuneration Paid",
+    description: "T4 official name",
+  },
+  t4aName: {
+    id: "selfService.slips.t4aName",
+    defaultMessage: "Statement of Pension, Retirement, Annuity, and Other Income",
+    description: "T4A official name",
+  },
+  rl1Name: {
+    id: "selfService.slips.rl1Name",
+    defaultMessage: "Employment and Other Income (Revenu Québec)",
+    description: "RL-1 official name",
+  },
+  t5Name: {
+    id: "selfService.slips.t5Name",
+    defaultMessage: "Statement of Investment Income",
+    description: "T5 official name",
+  },
+  province: {
+    id: "selfService.slips.province",
+    defaultMessage: "Province of employment: {province}",
+    description: "T4 slip: one slip per province of employment",
+  },
+  amended: {
+    id: "selfService.slips.amended",
+    defaultMessage: "Amended",
+    description: "Chip: this slip replaces an earlier one",
+  },
+  amendedNote: {
+    id: "selfService.slips.amendedNote",
+    defaultMessage: "This slip replaces the one you received earlier. Use this one.",
+    description: "Notice on an amended slip",
+  },
+  issued: {
+    id: "selfService.slips.issued",
+    defaultMessage: "Issued {date}",
+    description: "When the employer issued the slip",
+  },
+  box: { id: "selfService.slips.box", defaultMessage: "Box", description: "Column: box number" },
+  boxName: {
+    id: "selfService.slips.boxName",
+    defaultMessage: "Description",
+    description: "Column: what the box holds",
+  },
+  amount: { id: "selfService.slips.amount", defaultMessage: "Amount", description: "Column" },
+  rl1Note: {
+    id: "selfService.slips.rl1Note",
+    defaultMessage:
+      "These are the RL-1 amounts your employer reported to Revenu Québec. There's no PDF of the RL-1 here.",
+    description: "Under an RL-1 (no PDF: Revenu Québec prescribes its own forms)",
+  },
+  empty: {
+    id: "selfService.slips.empty",
+    defaultMessage: "No tax slips yet",
+    description: "Empty state title",
+  },
+  emptyBody: {
+    id: "selfService.slips.emptyBody",
+    defaultMessage:
+      "Your slips appear here once your employer issues them — by the end of February for the year before.",
+    description: "Empty state: when slips appear",
+  },
+  back: {
+    id: "selfService.slips.back",
+    defaultMessage: "All tax slips",
+    description: "Back from a slip to the list (phones)",
+  },
+  pick: {
+    id: "selfService.slips.pick",
+    defaultMessage: "Choose a slip to see its boxes.",
+    description: "Viewer placeholder on larger screens",
+  },
+});

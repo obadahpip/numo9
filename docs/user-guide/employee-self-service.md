@@ -76,8 +76,14 @@ pay first (net pay), your earnings (hours × rate), taxable benefits, each deduc
 (CPP or QPP, EI, income tax, union dues…), reimbursements, the totals — the same figures as your
 employer's payroll register — year-to-date totals and the account your pay went to (only the last
 four digits). **Download PDF** gives you the stub as your employer issued it; you also receive it
-by email. Your T4 / T4A slips (and, in Québec, your RL-1) appear once your employer issues them
-for the year — you also receive them by email.
+by email.
+
+Tap **Documents** on your home (or **Tax slips** above your pay stubs) to see your tax slips: your
+T4 (a contractor: T4A) and, in Québec, your RL-1, grouped by tax year. They appear once your
+employer issues them for the year — by the end of February — and you also receive them by email.
+Choose a slip to see every box with its name and amount and **Download PDF** of your copy; an
+"Amended" slip replaces the one you received before. The RL-1 shows the amounts your employer
+reported to Revenu Québec (there's no PDF of it here). You only ever see your own slips.
 
 ## Your details
 

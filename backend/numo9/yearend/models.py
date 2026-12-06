@@ -1199,3 +1199,14 @@ class SlipIssue(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.get_slip_type_display()} {self.slip_year.tax_year} · {self.worker}"
+
+    def box_labels(self) -> dict[str, str]:
+        """Each box's name in the active language (self-service shows them, M-06-T08)."""
+        from django.utils.translation import get_language
+
+        if self.slip_type == IssuedSlipType.RL1:
+            from .rl1 import box_title
+
+            language = get_language() or "en"
+            return {code: box_title(code, language) for code in self.boxes or {}}
+        return {code: box_catalogue.label(self.slip_type, code) for code in self.boxes or {}}

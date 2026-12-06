@@ -149,6 +149,7 @@ def test_issued_slips_only_and_never_the_sin(t: dict[str, Any]) -> None:
     assert listed[0]["id"] == str(t["issue_maya"].public_id)
     slip = send(t["c_maya"], "get", f"{t['base']}/slips/{listed[0]['id']}").json()
     assert slip["boxes"] == {"14": "68000.00"}
+    assert slip["box_labels"] == {"14": "Employment income"}
     assert "sin" not in json.dumps(slip).lower()
     other = send(t["c_maya"], "get", f"{t['base']}/slips/{t['issue_omar'].public_id}")
     assert other.status_code == 404

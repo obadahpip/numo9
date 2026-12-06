@@ -1,5 +1,5 @@
 /** Fixtures of the self-service tests (M-06): Maya Chen at Maple & Pine (Ontario, bi-weekly). */
-import type { Me, StubDetailBody, StubRow } from "./api";
+import type { Me, SlipDetail, SlipRow, StubDetailBody, StubRow } from "./api";
 
 export const ORG = "maple-pine";
 export const MAYA_ID = "00000000-0000-4000-8000-0000000006a1";
@@ -151,4 +151,57 @@ export function me(over: Partial<Me> = {}): Me {
 /** Maya with French as her language (stubs, slips, letters — and self-service by default). */
 export function meFr(over: Partial<Me> = {}): Me {
   return me({ worker: { ...me().worker, language: "fr-ca" }, ...over });
+}
+
+/** Maya's slips as issued (N-08-T18): her 2026 T4 (amended) and 2025 T4. */
+export const slipT4: SlipRow = {
+  id: "00000000-0000-4000-8000-0000000006e1",
+  tax_year: 2026,
+  slip_type: "t4",
+  report_type: "amended",
+  province: "ON",
+  issued_at: "2027-02-20T15:00:00Z",
+  pdf_available: true,
+};
+
+export const slipT4Earlier: SlipRow = {
+  ...slipT4,
+  id: "00000000-0000-4000-8000-0000000006e2",
+  tax_year: 2025,
+  report_type: "original",
+  issued_at: "2026-02-18T15:00:00Z",
+};
+
+/** Luc's RL-1 (Québec) — boxes only, no PDF. */
+export const slipRl1: SlipRow = {
+  id: "00000000-0000-4000-8000-0000000006e3",
+  tax_year: 2026,
+  slip_type: "rl1",
+  report_type: "original",
+  province: "QC",
+  issued_at: "2027-02-20T15:00:00Z",
+  pdf_available: false,
+};
+
+export function slipDetail(row: SlipRow = slipT4): SlipDetail {
+  if (row.slip_type === "rl1")
+    return {
+      ...row,
+      boxes: { A: "96000.00", B: "4479.30", E: "11250.40" },
+      box_labels: {
+        A: "Employment income",
+        B: "QPP contributions",
+        E: "Québec income tax withheld",
+      },
+    };
+  return {
+    ...row,
+    boxes: { "14": "68100.00", "16": "3803.18", "18": "1077.40", "22": "11420.55" },
+    box_labels: {
+      "14": "Employment income",
+      "16": "Employee's CPP contributions",
+      "18": "Employee's EI premiums",
+      "22": "Income tax deducted",
+    },
+  };
 }
