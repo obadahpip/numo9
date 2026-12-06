@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2042   Remaining: 745   Progress: 73.27%
+TOTAL ATOMIC TASKS: 2787   Completed: 2043   Remaining: 744   Progress: 73.30%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2594,7 +2594,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-02-T19 — Docs + ADR note on e-signature evidence model
 
 [P-02]
-❌ P-02-T01 — Figma: pay page (mobile/desktop), states (paid, partially paid, superseded banner, voided, expired, gateway down, processing PAD), receipt
+✅ P-02-T01 — Figma: pay page (mobile/desktop), states (paid, partially paid, superseded banner, voided, expired, gateway down, processing PAD), receipt
 ❌ P-02-T02 — InvoicePayLink model (invoice chain root, token hash, created_by, expires_at, revoked_at, allow_partial) + migration; tokens stored hashed
 ❌ P-02-T03 — Link resolver: token → chain → current revision; superseded → redirect target; voided/paid → status
 ❌ P-02-T04 — OnlinePayment model (org, invoice revision, payment_intent_id unique, amount, currency, method, status requires_payment/processing/succeeded/failed/refunded/disputed, idempotency_key unique, d05_payment FK) + migration

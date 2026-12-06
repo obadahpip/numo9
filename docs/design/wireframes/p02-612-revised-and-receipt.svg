@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay page — invoice revised during checkout; receipt view">
+<title>Numo9 wireframe — Pay page — invoice revised during checkout; receipt view</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">P-02 · Revised while the payer is on the page (no charge) · receipt after success</text>
+<rect x="40" y="90" width="360" height="600" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="180" y="100" width="80" height="6" rx="3" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="220" y="80" font-size="12" fill="#5B6472" font-weight="700" text-anchor="middle">Revised during checkout</text>
+<rect x="60" y="124" width="36" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="78" y="147" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">MP</text>
+<text x="106" y="140" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="106" y="156" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Invoice 101-1 · due Dec 18, 2026</text>
+<rect x="60" y="180" width="320" height="76" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="72" y="202" font-size="11" fill="#B54708" font-weight="700" text-anchor="start">This invoice changed while you were paying.</text>
+<text x="72" y="220" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nothing was charged. The amount below is</text>
+<text x="72" y="236" font-size="11" fill="#111111" font-weight="700" text-anchor="start">what's owed now: $904.00.</text>
+<circle cx="380" cy="190" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="194" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="60" y="280" width="320" height="48" rx="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="220.0" y="310" font-size="14" fill="#111111" font-weight="800" text-anchor="middle">Pay $904.00</text>
+<text x="60" y="360" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Server re-checks revision + balance at confirm;</text>
+<text x="60" y="376" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">if changed: the PaymentIntent is cancelled,</text>
+<text x="60" y="392" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">the page reloads with this banner.</text>
+<rect x="460" y="90" width="360" height="600" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="600" y="100" width="80" height="6" rx="3" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="640" y="80" font-size="12" fill="#5B6472" font-weight="700" text-anchor="middle">Receipt</text>
+<rect x="480" y="124" width="36" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="498" y="147" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">MP</text>
+<text x="526" y="140" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="526" y="156" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Invoice 101-1 · due Dec 18, 2026</text>
+<text x="640" y="220" font-size="40" fill="#067647" font-weight="800" text-anchor="middle">✓</text>
+<text x="640" y="256" font-size="18" fill="#111111" font-weight="800" text-anchor="middle">Payment received</text>
+<text x="640" y="280" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">$1,017.00 · Visa •••• 4242 · Dec 6, 2026</text>
+<text x="490" y="326" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Invoice</text>
+<text x="790" y="326" font-size="12" fill="#111111" font-weight="600" text-anchor="end">101-1</text>
+<text x="490" y="354" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Paid to</text>
+<text x="790" y="354" font-size="12" fill="#111111" font-weight="600" text-anchor="end">Maple &amp; Pine Supply Co.</text>
+<text x="490" y="382" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Receipt no.</text>
+<text x="790" y="382" font-size="12" fill="#111111" font-weight="600" text-anchor="end">R-2026-0001</text>
+<text x="490" y="410" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Remaining</text>
+<text x="790" y="410" font-size="12" fill="#111111" font-weight="600" text-anchor="end">$0.00</text>
+<rect x="480" y="460" width="320" height="48" rx="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="640.0" y="490" font-size="14" fill="#111111" font-weight="800" text-anchor="middle">Download receipt (PDF)</text>
+<text x="640" y="536" font-size="10" fill="#5B6472" font-weight="400" text-anchor="middle">A copy was emailed to you (in your language).</text>
+<circle cx="800" cy="250" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="800" y="254" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="800" cy="484" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="800" y="488" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="880" y="90" width="520" height="640" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="916" y="126" width="448" height="568" rx="0" fill="none" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="920" y="120" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Letter 8.5 × 11 in · 0.5 in margins (scaled)</text>
+<text x="932" y="166" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="1348" y="166" font-size="15" fill="#111111" font-weight="800" text-anchor="end">Receipt</text>
+<rect x="932" y="178" width="416" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="932" y="220" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Receipt no.</text>
+<text x="1348" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="end">R-2026-0001</text>
+<text x="932" y="250" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Date</text>
+<text x="1348" y="250" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Dec 6, 2026</text>
+<text x="932" y="280" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Received from</text>
+<text x="1348" y="280" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Birch Lane Bakery Ltd.</text>
+<text x="932" y="310" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">For invoice</text>
+<text x="1348" y="310" font-size="11" fill="#111111" font-weight="600" text-anchor="end">101-1</text>
+<text x="932" y="340" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Method</text>
+<text x="1348" y="340" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Visa •••• 4242 (Stripe)</text>
+<text x="932" y="370" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Amount</text>
+<text x="1348" y="370" font-size="11" fill="#111111" font-weight="600" text-anchor="end">$1,017.00 CAD</text>
+<text x="932" y="400" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Balance remaining</text>
+<text x="1348" y="400" font-size="11" fill="#111111" font-weight="600" text-anchor="end">$0.00</text>
+<text x="932" y="670" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">EN / FR by the customer's language · stored in the organisation's Documents</text>
+<circle cx="1380" cy="110" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1380" y="114" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+</svg>
