@@ -85,10 +85,23 @@ def contributions(inputs: CalcInput, constants: PayrollConstants, trace: Trace) 
 def federal_tax(
     inputs: CalcInput, constants: PayrollConstants, paid: Contributions, trace: Trace
 ) -> FederalTax:
-    from .federal import annual_income
+    from .federal import annual_income, basic_tax
 
     income = annual_income(inputs, constants, paid, trace)
-    return FederalTax(a=income.a, ni=income.a + inputs.deductions.prescribed_zone, f5a=income.f5a)
+    basic = basic_tax(inputs, constants, paid, income, trace)
+    return FederalTax(
+        a=income.a,
+        ni=basic.ni,
+        r=basic.r,
+        k=basic.k,
+        tc=basic.tc,
+        k1=basic.k1,
+        k2=basic.k2,
+        k3=basic.k3,
+        k4=basic.k4,
+        f5a=income.f5a,
+        t3=basic.t3,
+    )
 
 
 def calculate_line(inputs: CalcInput, constants: PayrollConstants) -> CalcResult:

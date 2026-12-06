@@ -43,9 +43,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from numo9.payroll.constants import PayrollConstants
+from numo9.payroll.constants import Bracket, PayrollConstants
 
-from .dto import ZERO, CalcInput, Contributions, floor0
+from .dto import ZERO, CalcInput, Contributions, cents, floor0
 from .trace import FEDERAL, Trace, money, number
 
 REF = "T4127 Option 1 — "
@@ -112,3 +112,139 @@ def annual_income(
         f" − {money(hd)} − {money(f1)}",
     )
     return AnnualIncome(a, f5, f5a)
+
+
+# ---- step 2: basic federal tax (T10) -------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class BasicTax:
+    ni: Decimal
+    r: Decimal
+    k: Decimal
+    tc: Decimal
+    k1: Decimal
+    k2: Decimal
+    k3: Decimal
+    k4: Decimal
+    t3: Decimal
+
+
+def lowest_rate(constants: PayrollConstants) -> Decimal:
+    """The rate of the first federal bracket — the rate of the non-refundable credits."""
+    return min(constants.federal_brackets, key=lambda b: b.lower).rate
+
+
+def bracket_for(brackets: tuple[Bracket, ...], amount: Decimal) -> Bracket:
+    """The bracket holding ``amount`` (its lower bound ≤ amount; the brackets are contiguous)."""
+    ordered = sorted(brackets, key=lambda b: b.lower)
+    found = ordered[0]
+    for row in ordered:
+        if amount >= row.lower:
+            found = row
+    return found
+
+
+def bpaf(constants: PayrollConstants, ni: Decimal) -> Decimal:
+    """The federal basic personal amount for net income *NI* (T4127 BPAF)."""
+    start, end = constants.bpaf_phaseout_start, constants.bpaf_phaseout_end
+    high, low = constants.bpaf_max, constants.bpaf_min
+    if start is None or end is None or ni <= start:
+        return high
+    if ni >= end:
+        return low
+    return high - (ni - start) * (high - low) / (end - start)
+
+
+def claim_amount(inputs: CalcInput, constants: PayrollConstants, ni: Decimal) -> Decimal:
+    """*TC*: claim code 0 → 0; code 1 or no TD1 → the BPAF for *NI*; otherwise the code's TC
+    (or the amount itself for code X)."""
+    claim = inputs.td1.federal
+    if claim.code == "0":
+        return ZERO
+    if claim.code == "1" or claim.defaulted:
+        return bpaf(constants, ni)
+    return claim.tc
+
+
+def base_maximum(constants: PayrollConstants, months: int) -> Decimal:
+    """Base CPP / QPP maximum for *K2*: base rate × (YMPE − basic exemption) × PM ÷ 12, to the
+    cent."""
+    from .pension import pro_rated
+
+    plan = constants.pension
+    base_rate = plan.base_rate if plan.base_rate is not None else plan.rate
+    return pro_rated(cents(base_rate * (plan.ympe - plan.basic_exemption)), months)
+
+
+def basic_tax(
+    inputs: CalcInput,
+    constants: PayrollConstants,
+    paid: Contributions,
+    income: AnnualIncome,
+    trace: Trace,
+) -> BasicTax:
+    """T4127 step 2 — *T3* (module docstring)."""
+    a = income.a
+    p = Decimal(inputs.periods)
+    rate = trace.add(FEDERAL, "lowest_rate", lowest_rate(constants), "Lowest federal rate")
+    row = bracket_for(constants.federal_brackets, a)
+    r = trace.add(FEDERAL, "R", row.rate, f"{REF}R (federal rate for A)")
+    k = trace.add(FEDERAL, "K", row.constant, f"{REF}K (federal constant for A)")
+    ni = trace.add(FEDERAL, "NI", a + inputs.deductions.prescribed_zone, f"{REF}NI = A + HD")
+    claim = inputs.td1.federal
+    tc = trace.add(
+        FEDERAL,
+        "TC",
+        claim_amount(inputs, constants, ni),
+        f"{REF}TC (federal claim amount; claim code 1 = BPAF for NI)",
+        working=f"claim code {claim.code}"
+        + (" (no TD1: basic personal amount)" if claim.defaulted else ""),
+    )
+    k1 = trace.add(FEDERAL, "K1", rate * tc, f"{REF}K1 = lowest rate × TC")
+    # K2 (K2Q for Quebec): credits for the base CPP / QPP, EI (and QPIP) of the year.
+    plan = constants.pension
+    share = (plan.base_rate / plan.rate) if plan.base_rate is not None else Decimal(1)
+    pension_cap = trace.add(
+        FEDERAL,
+        "K2_pension_max",
+        base_maximum(constants, inputs.exemptions.pensionable_months),
+        "Base CPP / QPP maximum × PM ÷ 12",
+    )
+    pension_part = min(p * paid.pension * share, pension_cap)
+    ei_part = min(p * paid.ei, constants.ei.max_premium)
+    qpip_part = ZERO
+    if constants.qpip is not None:
+        qpip_part = min(p * paid.qpip, constants.qpip.max_employee)
+    k2 = trace.add(
+        FEDERAL,
+        "K2Q" if constants.quebec else "K2",
+        rate * (pension_part + ei_part + qpip_part),
+        f"{REF}K2 = lowest rate × [min(P × C × base rate ÷ rate, base max) + min(P × EI, EI max)"
+        + (" + min(P × PPIP, QPIP max)]" if constants.quebec else "]"),
+        working=f"{number(rate)} × ({money(pension_part)} + {money(ei_part)}"
+        + (f" + {money(qpip_part)})" if constants.quebec else ")"),
+    )
+    k3 = trace.add(
+        FEDERAL,
+        "K3",
+        rate * inputs.deductions.other_credits,
+        f"{REF}K3 = lowest rate × other authorised credits",
+    )
+    cea = constants.canada_employment_amount
+    k4 = trace.add(
+        FEDERAL,
+        "K4",
+        min(rate * a, rate * cea),
+        f"{REF}K4 = lesser of lowest rate × A and lowest rate × CEA",
+        working=f"min({number(rate)} × {money(a)}, {number(rate)} × {money(cea)})",
+    )
+    t3 = trace.add(
+        FEDERAL,
+        "T3",
+        floor0(r * a - k - k1 - k2 - k3 - k4),
+        f"{REF}T3 (basic federal tax) = R × A − K − K1 − K2 − K3 − K4",
+        working=f"{number(r)} × {money(a)} − {money(k)} − {money(k1)} − {money(k2)} − "
+        f"{money(k3)} − {money(k4)}",
+    )
+    return BasicTax(ni, r, k, tc, k1, k2, k3, k4, t3)
