@@ -25458,9 +25458,6 @@ msgstr ""
 msgid "Cash allowance (car, meals…): paid with the earnings, code 40, RL-1 box L."
 msgstr ""
 
-msgid "Commission"
-msgstr ""
-
 msgid "Deducted after tax; box 46 and RL-1 box N."
 msgstr ""
 
@@ -25549,16 +25546,10 @@ msgstr ""
 msgid "Standby charge and operating expense benefit (CRA method): code 34, RL-1 box W."
 msgstr ""
 
-msgid "Statutory holiday pay"
-msgstr ""
-
 msgid "Taxable allowance"
 msgstr ""
 
 msgid "Union dues"
-msgstr ""
-
-msgid "Vacation pay"
 msgstr ""
 
 msgid "Workers' compensation (WSIB / WCB)"
@@ -25628,9 +25619,6 @@ msgid "%(worker)s already has %(name)s in force on some of these days. End the c
 msgstr ""
 
 msgid "Choose a pay item type of this organisation."
-msgstr ""
-
-msgid "Choose an employee of this organisation."
 msgstr ""
 
 msgid "Enter a positive amount: the category says whether it's paid or deducted."

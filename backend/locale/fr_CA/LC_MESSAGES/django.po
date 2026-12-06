@@ -27195,9 +27195,6 @@ msgstr "Droits d'usage et frais de fonctionnement d'une automobile"
 msgid "Cash allowance (car, meals…): paid with the earnings, code 40, RL-1 box L."
 msgstr "Allocation en espèces (automobile, repas…) : versée avec les gains, code 40, case L du relevé 1."
 
-msgid "Commission"
-msgstr "Commission"
-
 msgid "Deducted after tax; box 46 and RL-1 box N."
 msgstr "Retenue après impôt; case 46 et case N du relevé 1."
 
@@ -27286,17 +27283,11 @@ msgstr "Paie rétroactive"
 msgid "Standby charge and operating expense benefit (CRA method): code 34, RL-1 box W."
 msgstr "Droits d'usage et avantage relatif aux frais de fonctionnement (méthode de l'ARC) : code 34, case W du relevé 1."
 
-msgid "Statutory holiday pay"
-msgstr "Indemnité de jour férié"
-
 msgid "Taxable allowance"
 msgstr "Allocation imposable"
 
 msgid "Union dues"
 msgstr "Cotisations syndicales"
-
-msgid "Vacation pay"
-msgstr "Paie de vacances"
 
 msgid "Workers' compensation (WSIB / WCB)"
 msgstr "Indemnisation des accidents du travail (CSPAAT / CNESST)"
@@ -27366,9 +27357,6 @@ msgstr "%(worker)s a déjà %(name)s en vigueur certains de ces jours. Mettez d'
 
 msgid "Choose a pay item type of this organisation."
 msgstr "Choisissez un type d'élément de paie de cette organisation."
-
-msgid "Choose an employee of this organisation."
-msgstr "Choisissez un employé de cette organisation."
 
 msgid "Enter a positive amount: the category says whether it's paid or deducted."
 msgstr "Entrez un montant positif : la catégorie indique s'il est versé ou retenu."
