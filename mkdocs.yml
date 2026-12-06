@@ -236,6 +236,7 @@ nav:
       - "Accessibility suite": design/accessibility.md
       - "Website — content strategy & sitemap": design/website/content-strategy.md
       - "Website — brand system": design/website/brand-web.md
+      - "Website — usability test (3 visitors)": design/website/usability-test.md
   - Security:
       - "Data-residency register": security/data-residency-register.md
       - "Security baseline (S-03)": security/security-baseline.md
