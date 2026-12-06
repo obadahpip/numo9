@@ -31534,3 +31534,18 @@ msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé."
 
 msgid "Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
 msgstr "Réessayez dans quelques minutes ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "You can't pay taxes in this organisation."
+msgstr "Vous ne pouvez pas payer de taxes ni d’impôts dans cette organisation."
+
+msgid "You can't approve tax payments in this organisation."
+msgstr "Vous ne pouvez pas approuver de paiements des taxes et impôts dans cette organisation."
+
+msgid "See tax amounts owing, tax payments, their statuses and receipts"
+msgstr "Voir les montants de taxes et d’impôts dus, les paiements, leurs statuts et leurs reçus"
+
+msgid "Pay or record tax payments (CRA, Revenu Québec) within the approval limit"
+msgstr "Payer ou inscrire des paiements des taxes et impôts (ARC, Revenu Québec) dans les limites du plafond d’approbation"
+
+msgid "Approve tax payments over the initiator's approval limit"
+msgstr "Approuver les paiements des taxes et impôts qui dépassent le plafond d’approbation de la personne qui les lance"
