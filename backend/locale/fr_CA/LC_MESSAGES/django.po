@@ -31711,6 +31711,10 @@ msgstr "Ajouter, modifier, tarifer et archiver les services du cabinet"
 msgid "See the practice's services and their prices"
 msgstr "Voir les services du cabinet et leurs prix"
 
+#, python-format
+msgid "There's already a category called %(name)s."
+msgstr "Il existe déjà une catégorie nommée %(name)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

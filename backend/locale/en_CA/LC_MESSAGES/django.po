@@ -29981,3 +29981,7 @@ msgstr ""
 
 msgid "See the practice's services and their prices"
 msgstr ""
+
+#, python-format
+msgid "There's already a category called %(name)s."
+msgstr ""

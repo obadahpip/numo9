@@ -239,6 +239,9 @@ def path_for(declaration: Declaration, world: World) -> str:
         # Website CMS public API (Q-03-T07): a language and a page that isn't published.
         "locale": "en-ca",
         "slug": "matrix-page",
+        # Practice services (O-01-T07): the acting practice's own service and price (below), so a
+        # practice role reaches its permission check; anyone else gets the 404 of an unknown one.
+        "service_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:
@@ -246,6 +249,19 @@ def path_for(declaration: Declaration, world: World) -> str:
 
         values["group_id"] = str(OrgGroup.add_root(practice=acting, name="Matrix group").public_id)
         values["tag_id"] = str(Tag.objects.create(practice=acting, name="Matrix tag").public_id)
+        if "service_id" in endpoint.groups:
+            from numo9.practice.models import Service, ServicePrice
+
+            service = Service(
+                practice=acting, name="Matrix service", code="MX-1", default_tax_code="sales.x"
+            )
+            service.save()
+            values["service_id"] = str(service.public_id)
+            price = ServicePrice(
+                practice=acting, service=service, amount=1, effective_from="2026-01-01"
+            )
+            price.save()
+            values["price_id"] = str(price.public_id)
     path = build_path(endpoint, {k: v for k, v in values.items() if k in endpoint.groups})
     assert path is not None, f"cannot build a URL for /{declaration.route}: add its parameter"
     return path
