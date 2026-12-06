@@ -11,7 +11,7 @@ is the last day of February after the tax year, moved to the next business day w
 a weekend (2026 slips: Monday 1 March 2027).
 
 ``Slip`` — one T4, T4A or T5 slip: its holder (a worker for T4 and a contractor's T4A, a contact
-for a supplier's T4A, a T5 recipient for T5 — ``holder_key`` names it), the province of
+for a supplier's T4A, a ``recipient`` for T5 — ``holder_key`` names it), the province of
 employment (T4: one slip per worker per province), ``boxes`` (amounts by CRA box code, strings
 with two decimals, codes from ``numo9.yearend.boxes``), ``details`` (non-amount fields: T4 box 29
 employment code, box 28 exemptions, box 50 RPP number, T5 recipient type…), ``sources`` (where
@@ -235,6 +235,15 @@ class Slip(AuditedModel, OrgOwnedModel):
         related_name="year_end_slips",
         verbose_name=_("contact"),
     )
+    #: The T5 recipient of a T5 slip (N-08-T12).
+    recipient = models.ForeignKey(
+        "yearend.T5Recipient",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="slips",
+        verbose_name=_("T5 recipient"),
+    )
     holder_key = models.CharField(_("holder"), max_length=40, editable=False)
     province = models.CharField(
         _("province of employment"), max_length=2, choices=Province.choices, blank=True
@@ -308,13 +317,11 @@ class Slip(AuditedModel, OrgOwnedModel):
         super().clean()
         if self.slip_type not in SlipType.values:
             raise YearendError.on("slip_type", _("Choose T4, T4A or T5."), "yearend.slip.type")
-        holder = {"worker_id": self.worker_id, "contact_id": self.contact_id}
-        holder.update(self._extra_holders())
         try:
             self.holder_key = holder_key_for(
-                worker_id=holder["worker_id"],
-                contact_id=holder["contact_id"],
-                recipient_id=holder.get("recipient_id"),
+                worker_id=self.worker_id,
+                contact_id=self.contact_id,
+                recipient_id=self.recipient_id,
             )
         except ValueError as error:
             raise YearendError.on(
@@ -356,10 +363,6 @@ class Slip(AuditedModel, OrgOwnedModel):
                     _("Say why the slip is amended or cancelled."),
                     "yearend.slip.reason",
                 )
-
-    def _extra_holders(self) -> dict[str, Any]:
-        """Holders added by later migrations (the T5 recipient, N-08-T11)."""
-        return {"recipient_id": getattr(self, "recipient_id", None)}
 
     def _clean_boxes(self, value: Any) -> dict[str, str]:
         if not isinstance(value, dict):

@@ -26392,3 +26392,6 @@ msgstr ""
 
 msgid "%(name)s has no SIN or Business Number: add it before the T5 is issued."
 msgstr ""
+
+msgid "There are no dividend gross-up and credit rates for %(year)s yet."
+msgstr ""

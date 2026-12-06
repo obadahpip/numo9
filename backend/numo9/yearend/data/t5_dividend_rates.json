@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Federal dividend gross-up and dividend tax credit rates used on T5 slips (boxes 11 / 12 and 25 / 26). Gross-up: the taxable amount = actual amount x (1 + gross_up). Credit: the dividend tax credit = taxable amount x credit_rate (federal, as printed on the T5). Year-end-owned versioned data (N-08-T12): the N-12 payroll editions hold T4127 payroll-deduction figures, not Income Tax Act dividend rates.",
+  "source": "Income Tax Act s. 82(1)(b) (gross-up) and s. 121 (dividend tax credit); CRA T5 guide (T4015) box 11 / 12 / 25 / 26 instructions.",
+  "status": "client to confirm",
+  "years": {
+    "2024": {
+      "eligible": {"gross_up": "0.38", "credit_rate": "0.150198"},
+      "other": {"gross_up": "0.15", "credit_rate": "0.090301"}
+    },
+    "2025": {
+      "eligible": {"gross_up": "0.38", "credit_rate": "0.150198"},
+      "other": {"gross_up": "0.15", "credit_rate": "0.090301"}
+    },
+    "2026": {
+      "eligible": {"gross_up": "0.38", "credit_rate": "0.150198"},
+      "other": {"gross_up": "0.15", "credit_rate": "0.090301"}
+    }
+  }
+}

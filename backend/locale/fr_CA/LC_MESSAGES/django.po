@@ -28130,6 +28130,9 @@ msgstr "Choisissez qui a reçu les %(amount)s versés le %(date)s : un T5 exige 
 msgid "%(name)s has no SIN or Business Number: add it before the T5 is issued."
 msgstr "%(name)s n’a ni NAS ni numéro d’entreprise : ajoutez-le avant la production du T5."
 
+msgid "There are no dividend gross-up and credit rates for %(year)s yet."
+msgstr "Il n’y a pas encore de taux de majoration et de crédit pour dividendes pour %(year)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
