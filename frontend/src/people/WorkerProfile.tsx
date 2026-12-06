@@ -211,6 +211,8 @@ export interface WorkerProfileProps {
   renderLeave?: SinSlot;
   /** The tab opened first (`?tab=tax` — pay-run pre-flight fix links, N-02-T15). */
   initialTab?: ProfileTab;
+  /** Renders the Benefits tab (N-03-T14: pay items and the automobile calculator). */
+  renderBenefits?: SinSlot;
 }
 
 export function WorkerProfile({
@@ -223,6 +225,7 @@ export function WorkerProfile({
   renderJob,
   renderLeave,
   initialTab = "overview",
+  renderBenefits,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -656,6 +659,7 @@ export function WorkerProfile({
   const panel = (current: ProfileTab): ReactNode => {
     if (current === "overview") return overview;
     if (current === "bank") return bankTab;
+    if (current === "benefits" && renderBenefits) return renderBenefits(worker);
     if (current === "job" && renderJob)
       return (
         <div className="flex flex-col gap-4">

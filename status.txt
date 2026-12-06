@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1755   Remaining: 1032   Progress: 62.97%
+TOTAL ATOMIC TASKS: 2787   Completed: 1756   Remaining: 1031   Progress: 63.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2172,7 +2172,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-03-T11 — Employer contribution types (EHT, WCB/WSIB, RRSP match) with thresholds/rates data
 ✅ N-03-T12 — APIs /payroll/item-types/, /workers/{id}/pay-items/ feature payroll.core
 ✅ N-03-T13 — Types grid UI + box/code picker
-❌ N-03-T14 — Worker Benefits/Pay items tab + automobile calculator modal
+✅ N-03-T14 — Worker Benefits/Pay items tab + automobile calculator modal
 ❌ N-03-T16 — i18n + docs (benefit treatment table)
 
 [M-05]
