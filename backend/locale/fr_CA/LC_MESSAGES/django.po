@@ -32788,6 +32788,37 @@ msgstr "organisation bac à sable"
 msgid "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: see the changelog at /developers/changelog."
 msgstr "La version %(version)s de l'API a été retirée le %(sunset)s. Passez à la version actuelle : consultez le journal des changements à /developers/changelog."
 
+msgid "Obligation"
+msgstr "Obligation"
+
+msgid "Paid to"
+msgstr "Payé à"
+
+msgid "Program account"
+msgstr "Compte de programme"
+
+msgid "Route"
+msgstr "Mode d’envoi"
+
+msgid "Journal entry"
+msgstr "Écriture de journal"
+
+msgid "Paid from"
+msgstr "Payé depuis"
+
+msgid "Tax payment receipt"
+msgstr "Reçu de paiement fiscal"
+
+msgid "Numo9 recorded this payment and its confirmation. The agency's own statement of account is the official record of what it received."
+msgstr "Numo9 a inscrit ce paiement et sa confirmation. L’état de compte de l’organisme est le relevé officiel de ce qu’il a reçu."
+
+msgid "A receipt is made once the payment is confirmed."
+msgstr "Le reçu est produit une fois le paiement confirmé."
+
+#, python-format
+msgid "Numo9 reference: %(reference)s"
+msgstr "Référence Numo9 : %(reference)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

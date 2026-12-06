@@ -31058,3 +31058,34 @@ msgstr ""
 #, python-format
 msgid "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: see the changelog at /developers/changelog."
 msgstr ""
+
+msgid "Obligation"
+msgstr ""
+
+msgid "Paid to"
+msgstr ""
+
+msgid "Program account"
+msgstr ""
+
+msgid "Route"
+msgstr ""
+
+msgid "Journal entry"
+msgstr ""
+
+msgid "Paid from"
+msgstr ""
+
+msgid "Tax payment receipt"
+msgstr ""
+
+msgid "Numo9 recorded this payment and its confirmation. The agency's own statement of account is the official record of what it received."
+msgstr ""
+
+msgid "A receipt is made once the payment is confirmed."
+msgstr ""
+
+#, python-format
+msgid "Numo9 reference: %(reference)s"
+msgstr ""

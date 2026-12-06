@@ -1,0 +1,25 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}
+  G-09-T24 — tax payment receipt (PDF): Letter, one-inch margins (documents/base.html), headed by
+  the organisation's name; one row per field (labels are translation keys, EN / FR).
+{% endcomment %}
+{% block title %}{{ title }}{% endblock %}
+{% block style %}
+  .receipt th { text-transform: none; font-size: 9pt; width: 38%; padding-inline-end: 12pt; color: #5B6472; }
+  .receipt td { font-size: 10pt; }
+  .reference { margin-block-start: 18pt; font-size: 8pt; }
+  .disclaimer { margin-block-start: 6pt; font-size: 8pt; }
+{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <table class="receipt">
+    <tbody>
+      {% for label, value in rows %}
+      <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="reference muted">{% blocktranslate with reference=reference %}Numo9 reference: {{ reference }}{% endblocktranslate %}</p>
+  <p class="disclaimer muted">{{ disclaimer }}</p>
+{% endblock %}

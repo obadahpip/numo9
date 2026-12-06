@@ -36,6 +36,12 @@ class TaxPaymentsConfig(AppConfig):
         if post_payment not in AFTER_CONFIRMED:
             AFTER_CONFIRMED.append(post_payment)
 
+        # The receipt, after posting so it shows the journal (G-09-T24).
+        from .receipts import queue_receipt
+
+        if queue_receipt not in AFTER_CONFIRMED:
+            AFTER_CONFIRMED.append(queue_receipt)
+
         # Failure handling (G-09-T23): still owing, notified, the assisted route suggested.
         from .failures import on_failed
         from .states import AFTER_FAILED
