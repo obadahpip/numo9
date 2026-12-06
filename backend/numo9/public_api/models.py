@@ -542,3 +542,45 @@ class ApiRequestLog(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.method} {self.path} {self.status_code}"
+
+
+# ---- Developer sandboxes (W-01-T29, [EXTRA E9]) ------------------------------------------------
+
+
+class ApiSandbox(models.Model):
+    """A developer's sandbox organisation (W-01-T29): a demo organisation cloned from the U-07
+    seed in which **test-mode** keys work (and only there). One per developer; it follows the
+    demo life cycle (idle 30 days → purged), API calls keep it alive.
+
+    A plain table, not organisation-owned: the developer finds their sandbox from their own
+    organisation's settings, and authentication checks "is this a sandbox" before any tenant
+    context — it holds no business data (two ids and a date)."""
+
+    organisation = models.OneToOneField(
+        "tenancy.Organisation",
+        on_delete=models.CASCADE,
+        related_name="api_sandbox",
+        verbose_name=_("sandbox organisation"),
+    )
+    developer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="api_sandboxes",
+        verbose_name=_("developer"),
+    )
+    created_from = models.ForeignKey(
+        "tenancy.Organisation",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("created from"),
+    )
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("API sandbox")
+        verbose_name_plural = _("API sandboxes")
+
+    def __str__(self) -> str:
+        return f"sandbox {self.organisation_id} of {self.developer_id}"

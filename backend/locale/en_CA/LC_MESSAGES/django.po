@@ -31042,3 +31042,15 @@ msgstr ""
 
 msgid "Type the name exactly to confirm."
 msgstr ""
+
+msgid "API sandbox"
+msgstr ""
+
+msgid "API sandboxes"
+msgstr ""
+
+msgid "developer"
+msgstr ""
+
+msgid "sandbox organisation"
+msgstr ""

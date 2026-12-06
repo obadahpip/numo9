@@ -655,3 +655,48 @@ class RedeliverView(APIView):
         except DjangoValidationError as error:
             raise drf_errors(error) from None
         return Response(delivery_body(made, detail=True))
+
+
+# ---- developer sandbox (T29) -------------------------------------------------------------------
+
+
+def sandbox_body(found: Any, plain: str | None = None) -> dict[str, Any]:
+    organisation = found.organisation if hasattr(found, "organisation") else found
+    return {
+        "organisation": {"id": str(organisation.public_id), "name": organisation.name},
+        "created_at": organisation.created_at.isoformat(),
+        "key": plain,
+    }
+
+
+class SandboxView(APIView):
+    """GET the signed-in developer's sandbox (404 when none); POST creates it with a test-mode
+    key returned once (an existing sandbox is returned without a key)."""
+
+    required_feature = CORE
+
+    @requires_permission(MANAGE)
+    @extend_schema(operation_id="developers_sandbox_get", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        from .sandbox import sandbox_of
+
+        found = sandbox_of(request.user)
+        if found is None:
+            raise NotFound
+        return Response(sandbox_body(found))
+
+    @requires_permission(MANAGE)
+    @extend_schema(
+        operation_id="developers_sandbox_create",
+        summary="Create my API sandbox (demo data, test-mode key shown once)",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT, 201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from .sandbox import create_sandbox
+
+        made = create_sandbox(request.user, current_org())
+        return Response(
+            sandbox_body(made.organisation, made.plain_key),
+            status=http.HTTP_201_CREATED if made.created else http.HTTP_200_OK,
+        )

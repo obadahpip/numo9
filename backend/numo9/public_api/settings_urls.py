@@ -11,6 +11,7 @@ W = f"{ORG}webhooks/<uuid:public_id>"
 api = settings_api
 
 urlpatterns = [
+    path(f"{ORG}sandbox", api.SandboxView.as_view(), name="developers-sandbox"),
     path(f"{ORG}request-log", api.RequestLogView.as_view(), name="developers-request-log"),
     path(f"{ORG}scopes", api.ScopesView.as_view(), name="developers-scopes"),
     path(f"{ORG}keys", api.KeyListView.as_view(), name="developers-keys"),
