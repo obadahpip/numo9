@@ -13583,6 +13583,53 @@
       "overviewTitle": "Products",
       "seePackages": "See packages",
       "startTrial": "Start free trial"
+    },
+    "company": {
+      "aboutLead": "Numo9 is accounting software for Canadian businesses and the accountants who serve them.",
+      "aboutTitle": "About Numo9",
+      "accountantsBody": "Your practice account is free. Set it up in a few minutes.",
+      "accountantsLink": "For accountants",
+      "accountantsTitle": "Accountants and bookkeepers",
+      "contactLead": "Questions about packages, moving your books or working with your accountant?",
+      "contactTitle": "Contact us",
+      "customersBody": "Sign in and open Help from any screen to reach support.",
+      "customersLink": "Sign in",
+      "customersTitle": "Already a customer?",
+      "demoBody": "Open a demo company with sample data in a few seconds.",
+      "demoLink": "Try the demo",
+      "demoTitle": "See Numo9 now",
+      "formPending": "Our contact form is coming soon.",
+      "formPendingEmail": "Until it arrives, write to us at this address:",
+      "formPendingNoEmail": "Until it arrives, the demo and the free trial are the fastest way to see Numo9.",
+      "formTitle": "Send us a message",
+      "waysTitle": "Find the right door"
+    },
+    "legal": {
+      "contact": "Contact us",
+      "eyebrow": "Legal",
+      "otherPages": "Legal pages",
+      "pendingBody": "The final text of this page will be published here before Numo9 opens to customers. Questions in the meantime? Contact us.",
+      "pendingTitle": "This page is being finalised",
+      "updated": "Last updated {date}"
+    },
+    "resources": {
+      "backToList": "All resources",
+      "breadcrumb": "Breadcrumb",
+      "byline": "By {author}",
+      "ctaBody": "30 days free, every product included. No card needed to start.",
+      "ctaTitle": "See it with your own books",
+      "emptyBody": "Meanwhile, the demo company shows every product with sample data — no sign-up needed.",
+      "emptyTitle": "The first guides are on the way",
+      "lead": "Plain-language guides on Canadian bookkeeping, sales tax and payroll — and how Numo9 handles them.",
+      "newer": "Newer articles",
+      "older": "Older articles",
+      "openDemo": "Try the demo",
+      "pageOf": "Page {page} of {pages}",
+      "pagination": "Pages of articles",
+      "published": "Published {date}",
+      "publishedBy": "Published {date} · By {author}",
+      "startTrial": "Start free trial",
+      "title": "Resources"
     }
   },
   "subscribe": {

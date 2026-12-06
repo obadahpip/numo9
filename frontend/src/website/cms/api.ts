@@ -7,7 +7,7 @@
  *   published and, should the webhook be missed, it is never more than 60 s stale.
  * - Preview content (a signed token from the editor) is never cached.
  */
-import type { CmsLocale, CmsPage } from "./types";
+import type { CmsLocale, CmsPage, CmsPost, CmsPostList } from "./types";
 import { CMS_LOCALES } from "./types";
 
 export const CMS_REVALIDATE_SECONDS = 60;
@@ -73,4 +73,37 @@ export async function fetchPreviewPage(token: string): Promise<CmsPage | null> {
   );
   if (!response.ok) return null;
   return (await response.json()) as CmsPage;
+}
+
+async function readJson<T>(url: string, tags: string[]): Promise<T | null> {
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
+    next: { revalidate: CMS_REVALIDATE_SECONDS, tags: [CMS_TAG_ALL, ...tags] },
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`CMS ${url}: HTTP ${response.status}`);
+  return (await response.json()) as T;
+}
+
+/** Published articles, newest first, 12 per page (Q-01-T19 Resources list). */
+export async function fetchBlogList(
+  locale: string,
+  page = 1,
+  topic?: string,
+): Promise<CmsPostList | null> {
+  const query = new URLSearchParams({ page: String(page) });
+  if (topic) query.set("topic", topic);
+  return readJson<CmsPostList>(
+    `${backendUrl()}/api/public/v1/cms/blog/${locale.toLowerCase()}/?${query.toString()}`,
+    [cmsBlogTag(locale)],
+  );
+}
+
+/** One published article, or null (Q-01-T19 article template). */
+export async function fetchBlogPost(locale: string, slug: string): Promise<CmsPost | null> {
+  return readJson<CmsPost>(
+    `${backendUrl()}/api/public/v1/cms/blog/${locale.toLowerCase()}/${encodeURIComponent(slug)}/`,
+    [cmsPostTag(locale, slug)],
+  );
 }

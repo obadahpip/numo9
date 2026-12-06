@@ -1,1 +1,60 @@
-{ "pages": [], "faq": [], "blog": [] }
+{
+  "pages": [
+    {
+      "key": "legal-cookies",
+      "kind": "legal",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "id": "rich-text-1",
+              "type": "rich_text",
+              "data": {
+                "html": "<h2>Sample published legal text</h2><p>Test fixture standing in for the client's approved cookie policy. See the <a href=\"/legal/privacy\">privacy policy</a>.</p>"
+              }
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Cookie policy of Numo9.",
+          "meta_title": "",
+          "published": true,
+          "slug": "legal-cookies",
+          "title": "Cookie policy"
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "blog": [
+    {
+      "author_name": "Numo9 team",
+      "body": "<p>Test fixture article. Compare <a href=\"/pricing\">packages</a>.</p><h2>A section</h2><p>More text.</p>",
+      "cover": null,
+      "excerpt": "A test fixture article for the website suite.",
+      "locale": "en-ca",
+      "meta_description": "",
+      "publish_at": null,
+      "published_at": "2026-11-02T14:00:00+00:00",
+      "slug": "fixture-article",
+      "status": "published",
+      "title": "Fixture article for the website suite",
+      "topic": "product",
+      "translation_key": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "author_name": "",
+      "body": "<p>Never shown.</p>",
+      "cover": null,
+      "excerpt": "Draft.",
+      "locale": "en-ca",
+      "meta_description": "",
+      "publish_at": null,
+      "published_at": null,
+      "slug": "draft-article",
+      "status": "draft",
+      "title": "Draft article",
+      "topic": "product",
+      "translation_key": "00000000-0000-4000-8000-000000000002"
+    }
+  ]
+}

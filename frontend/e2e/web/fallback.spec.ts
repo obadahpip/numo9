@@ -53,3 +53,17 @@ test("CMS down → a product page still renders its catalogue copy (Q-01-T10)", 
     "/en/start/trial",
   );
 });
+
+test("CMS down → resources empty state, about fallback, legal 'being finalised' (Q-01-T19)", async ({
+  page,
+}) => {
+  await page.goto("/en/resources");
+  await expect(page.getByTestId("resources-empty")).toBeVisible();
+  await page.goto("/en/about");
+  await expect(page.locator("main#main")).toHaveAttribute("data-source", "fallback");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About Numo9");
+  await page.goto("/en/contact");
+  await expect(page.getByTestId("contact-form-pending")).toBeVisible();
+  await page.goto("/en/legal/privacy");
+  await expect(page.getByTestId("legal-pending")).toBeVisible();
+});

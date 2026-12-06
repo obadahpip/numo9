@@ -121,9 +121,11 @@ describe("CMS content source", () => {
     const fail = async (): Promise<never> => {
       throw new TypeError("fetch failed");
     };
-    const down = createCmsContent({ page: fail });
+    const down = createCmsContent({ page: fail, posts: fail, post: fail });
     expect(await down.page("en", "about")).toBeNull();
     expect(await down.testimonials("en")).toEqual([]);
+    expect(await down.posts("en", 1)).toBeNull();
+    expect(await down.post("en", "x")).toBeNull();
   });
 
   it("registering the CMS source replaces the static one", async () => {

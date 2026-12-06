@@ -167,3 +167,30 @@ export interface CmsPage {
   preview?: boolean;
   status?: string;
 }
+
+/** A published blog article in a list (`GET /api/public/v1/cms/blog/<locale>/`). */
+export interface CmsPostSummary {
+  slug: string;
+  title: string;
+  excerpt: string;
+  author_name: string;
+  topic: string;
+  published_at: string | null;
+  cover: CmsMedia | null;
+}
+
+/** One page of the blog list: 12 articles, newest first. */
+export interface CmsPostList {
+  count: number;
+  page: number;
+  pages: number;
+  results: CmsPostSummary[];
+}
+
+/** One published article (`GET /api/public/v1/cms/blog/<locale>/<slug>/`); body sanitised on save. */
+export interface CmsPost extends CmsPostSummary {
+  locale: CmsLocale;
+  body: string;
+  meta_description: string;
+  alternates: { locale: CmsLocale; slug: string }[];
+}
