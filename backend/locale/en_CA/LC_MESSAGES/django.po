@@ -27459,3 +27459,35 @@ msgstr ""
 #, python-format
 msgid "Vacation pay for %(days)s days taken"
 msgstr ""
+
+msgid "holiday"
+msgstr ""
+
+msgid "hours worked on the holiday"
+msgstr ""
+
+msgid "substitute day off instead of premium"
+msgstr ""
+
+msgid "days absent without reason"
+msgstr ""
+
+msgid "ISO dates."
+msgstr ""
+
+msgid "holiday attendance"
+msgstr ""
+
+msgid "Give the days absent as a list of dates."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a date (YYYY-MM-DD)."
+msgstr ""
+
+msgid "Hours worked on a holiday are between 0 and 24."
+msgstr ""
+
+#, python-format
+msgid "There is no statutory holiday pay rule for %(province)s yet: enter the pay by hand if it is owed."
+msgstr ""

@@ -29191,6 +29191,38 @@ msgstr "Paie de vacances %(rate)s %% de %(base)s"
 msgid "Vacation pay for %(days)s days taken"
 msgstr "Paie de vacances pour %(days)s jours pris"
 
+msgid "holiday"
+msgstr "jour férié"
+
+msgid "hours worked on the holiday"
+msgstr "heures travaillées le jour férié"
+
+msgid "substitute day off instead of premium"
+msgstr "jour de congé de remplacement au lieu de la majoration"
+
+msgid "days absent without reason"
+msgstr "jours d’absence sans motif"
+
+msgid "ISO dates."
+msgstr "Dates ISO."
+
+msgid "holiday attendance"
+msgstr "présence aux jours fériés"
+
+msgid "Give the days absent as a list of dates."
+msgstr "Indiquez les jours d’absence sous forme de liste de dates."
+
+#, python-format
+msgid "%(value)s isn't a date (YYYY-MM-DD)."
+msgstr "%(value)s n’est pas une date (AAAA-MM-JJ)."
+
+msgid "Hours worked on a holiday are between 0 and 24."
+msgstr "Les heures travaillées un jour férié sont comprises entre 0 et 24."
+
+#, python-format
+msgid "There is no statutory holiday pay rule for %(province)s yet: enter the pay by hand if it is owed."
+msgstr "Il n’y a pas encore de règle d’indemnité de jour férié pour %(province)s : saisissez l’indemnité manuellement si elle est due."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -32,16 +32,20 @@ class HolidaysConfig(AppConfig):
 def register_calculators() -> None:
     """The pay-run seams (``numo9.payroll.runs.CALCULATORS`` and
     ``numo9.payroll.population.POPULATION_HOOKS``): right after N-03's pay items, before the
-    employer contributions, the bases and N-04's statutory engine — vacation pay (N-13-T08). The
-    payroll app is installed before this one, so its calculators are already in place."""
+    employer contributions, the bases and N-04's statutory engine — statutory holiday pay and
+    premium (N-13-T09), then vacation pay (N-13-T08), which counts the holiday pay as
+    vacationable. The payroll app is installed before this one, so its calculators are already
+    in place."""
     from numo9.payroll.items import apply_pay_items
     from numo9.payroll.population import POPULATION_HOOKS
     from numo9.payroll.runs import CALCULATORS
 
+    from .payrun import apply_stat_holiday_pay
     from .vacation import apply_vacation_pay
 
     for chain in (CALCULATORS, POPULATION_HOOKS):
-        if apply_vacation_pay in chain:
-            continue
         anchor = chain.index(apply_pay_items) + 1 if apply_pay_items in chain else len(chain)
-        chain.insert(anchor, apply_vacation_pay)
+        for step in (apply_stat_holiday_pay, apply_vacation_pay):
+            if step not in chain:
+                chain.insert(anchor, step)
+            anchor = chain.index(step) + 1

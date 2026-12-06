@@ -708,3 +708,91 @@ def stat_pay_rule_for(
             return special
     rule: StatPayRule | None = rules.filter(variant=StatPayVariant.STANDARD).first()
     return rule
+
+
+# ---- pay-run attendance around a holiday (N-13-T09) ---------------------------------------------
+
+
+class HolidayAttendance(AuditedModel, OrgOwnedModel):
+    """What the payroll officer records for one employee and one holiday of a pay run's
+    "Statutory holidays in this period" panel (N-13-T09 / T11) — the exceptions to the regular
+    schedule the run integration assumes (every scheduled day worked, approved leave off):
+
+    - ``holiday`` — the day off (the observed day of a weekend holiday);
+    - ``hours_worked`` on the holiday (premium pay, N-13-T06) and ``substitute_day`` — a
+      substitute day off instead of the premium, where the rule allows it;
+    - ``absent_days`` — scheduled days the employee was absent **without** a reason (ISO dates):
+      the last scheduled day before / first after a holiday, a no-show on the holiday;
+    - ``note``.
+
+    One row per run, employee and holiday; deleted with the run's line (cascade on the run).
+    Audited (old → new), isolated by row-level security.
+    """
+
+    run = models.ForeignKey(
+        "payroll.PayRun",
+        on_delete=models.CASCADE,
+        related_name="holiday_attendance",
+        verbose_name=_("pay run"),
+    )
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.CASCADE,
+        related_name="holiday_attendance",
+        verbose_name=_("employee"),
+    )
+    holiday = models.DateField(_("holiday"))
+    hours_worked = models.DecimalField(
+        _("hours worked on the holiday"), max_digits=5, decimal_places=2, default=Decimal("0")
+    )
+    substitute_day = models.BooleanField(_("substitute day off instead of premium"), default=False)
+    absent_days = models.JSONField(
+        _("days absent without reason"), default=list, blank=True, help_text=_("ISO dates.")
+    )
+    note = models.CharField(_("note"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("run", "holiday", "id")
+        verbose_name = _("holiday attendance")
+        verbose_name_plural = _("holiday attendance")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("run", "worker", "holiday"), name="holidays_attendance_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(hours_worked__gte=0, hours_worked__lte=24),
+                name="holidays_attendance_hours_range",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.worker_id} {self.holiday.isoformat()}"
+
+    def clean(self) -> None:
+        super().clean()
+        days = self.absent_days or []
+        if not isinstance(days, list):
+            raise HolidayError.on(
+                "absent_days", _("Give the days absent as a list of dates."), "holidays.absent"
+            )
+        parsed = []
+        for value in days:
+            try:
+                parsed.append(dt.date.fromisoformat(str(value)))
+            except ValueError as error:
+                raise HolidayError.on(
+                    "absent_days",
+                    _("%(value)s isn't a date (YYYY-MM-DD).") % {"value": value},
+                    "holidays.absent",
+                ) from error
+        self.absent_days = sorted({d.isoformat() for d in parsed})
+        if self.hours_worked is not None and not (0 <= Decimal(self.hours_worked) <= 24):
+            raise HolidayError.on(
+                "hours_worked",
+                _("Hours worked on a holiday are between 0 and 24."),
+                "holidays.hours",
+            )
+
+    @property
+    def absences(self) -> frozenset[dt.date]:
+        return frozenset(dt.date.fromisoformat(str(v)) for v in self.absent_days or [])
