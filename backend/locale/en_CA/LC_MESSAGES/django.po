@@ -30795,3 +30795,12 @@ msgstr ""
 
 msgid "payments processing"
 msgstr ""
+
+msgid "A pre-authorized debit for invoice %(number)s failed"
+msgstr ""
+
+msgid "The bank returned %(customer)s's payment of %(amount)s for invoice %(number)s. %(amount_due)s is owed again; the customer was emailed a new pay link."
+msgstr ""
+
+msgid "Pre-authorized debit returned by the bank"
+msgstr ""

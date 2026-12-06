@@ -32525,6 +32525,15 @@ msgstr "Cette facture a été modifiée pendant votre paiement. Rien n’a été
 msgid "payments processing"
 msgstr "paiements en cours de traitement"
 
+msgid "A pre-authorized debit for invoice %(number)s failed"
+msgstr "Un débit préautorisé pour la facture %(number)s a échoué"
+
+msgid "The bank returned %(customer)s's payment of %(amount)s for invoice %(number)s. %(amount_due)s is owed again; the customer was emailed a new pay link."
+msgstr "La banque a refusé le paiement de %(amount)s de %(customer)s pour la facture %(number)s. %(amount_due)s est de nouveau dû; un nouveau lien de paiement a été envoyé par courriel au client."
+
+msgid "Pre-authorized debit returned by the bank"
+msgstr "Débit préautorisé refusé par la banque"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

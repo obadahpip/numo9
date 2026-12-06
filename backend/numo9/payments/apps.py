@@ -16,9 +16,11 @@ class PaymentsConfig(AppConfig):
             config,  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
             invoice_payments,  # payment intent events (P-02-T07)
+            pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
         )
         from .matching import register
 
         register()  # Stripe payouts in bank-reconciliation suggestions (P-01-T10)
         invoice_payments.register()  # failed counter + pending payments seams (P-02-T07)
+        pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)

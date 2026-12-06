@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Your bank payment didn't go through</mj-text>
+        <mj-text padding="0 24px 12px">Your pre-authorized debit of <strong>{{ amount }}</strong> for invoice {{ number }} from {{ organisation }} was returned by your bank{% if reason %} ({{ reason }}){% endif %}. Nothing was taken from your account.</mj-text>
+        <mj-text padding="0 24px 12px">{{ amount_due }} is still due.</mj-text>
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Pay again</mj-button>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

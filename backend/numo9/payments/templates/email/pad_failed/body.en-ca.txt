@@ -1,0 +1,10 @@
+{% autoescape off %}Hello,
+
+Your pre-authorized debit of {{ amount }} for invoice {{ number }} from {{ organisation }} was returned by your bank{% if reason %} ({{ reason }}){% endif %}. Nothing was taken from your account.
+
+{{ amount_due }} is still due. You can pay again here:
+{{ link }}
+
+--
+{{ organisation }}
+{% endautoescape %}
