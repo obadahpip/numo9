@@ -29743,3 +29743,16 @@ msgstr ""
 
 msgid "Enter the bank's reference for the payment."
 msgstr ""
+
+msgid "Enter the confirmation number the agency gave you."
+msgstr ""
+
+msgid "Choose the bank account the payment left from."
+msgstr ""
+
+msgid "A payment of this obligation is already in progress: cancel it before recording one made elsewhere."
+msgstr ""
+
+#, python-format
+msgid "Did you already record this payment? %(amount)s was paid on %(date)s (confirmation %(confirmation)s). Confirm if this is another payment."
+msgstr ""

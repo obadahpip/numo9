@@ -31600,3 +31600,16 @@ msgstr "Ce paiement ne passe pas par le fichier bancaire."
 
 msgid "Enter the bank's reference for the payment."
 msgstr "Saisissez la référence de la banque pour le paiement."
+
+msgid "Enter the confirmation number the agency gave you."
+msgstr "Saisissez le numéro de confirmation que l’agence vous a donné."
+
+msgid "Choose the bank account the payment left from."
+msgstr "Choisissez le compte bancaire d’où le paiement est parti."
+
+msgid "A payment of this obligation is already in progress: cancel it before recording one made elsewhere."
+msgstr "Un paiement de cette obligation est déjà en cours : annulez-le avant d’en inscrire un fait ailleurs."
+
+#, python-format
+msgid "Did you already record this payment? %(amount)s was paid on %(date)s (confirmation %(confirmation)s). Confirm if this is another payment."
+msgstr "Avez-vous déjà inscrit ce paiement? %(amount)s a été payé le %(date)s (confirmation %(confirmation)s). Confirmez s’il s’agit d’un autre paiement."
