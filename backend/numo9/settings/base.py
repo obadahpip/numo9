@@ -853,6 +853,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.taxproviders.poll",
         "schedule": crontab(minute="*/5"),
     },
+    # Tax obligations (G-09-T07): rebuilt from their sources every night (events keep them
+    # current during the day); amounts paid never change.
+    "numo9.taxpayments.refresh_obligations": {
+        "task": "numo9.taxpayments.refresh_obligations",
+        "schedule": crontab(minute=7, hour=8),  # 08:07 UTC = 03:07 / 04:07 Toronto
+    },
     # Records of Employment (N-09-T07): due / overdue ROE reminders on each organisation's local
     # date, once each — hourly.
     "numo9.roe.daily": {

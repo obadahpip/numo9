@@ -13,3 +13,10 @@ class TaxPaymentsConfig(AppConfig):
     name = "numo9.taxpayments"
     label = "taxpayments"
     verbose_name = _("Tax payments")
+
+    def ready(self) -> None:
+        # Obligations follow their sources (G-09-T07): returns, late adjustments, remittances,
+        # corporate computations, instalments, provincial payroll taxes.
+        from .refresh import connect
+
+        connect()
