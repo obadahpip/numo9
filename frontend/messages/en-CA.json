@@ -13638,6 +13638,33 @@
       "testModeNote": "Test mode: no real money moves.",
       "title": "Online payments",
       "verifyNote": "Stripe checks identity. Numo9 never sees ID documents or full bank numbers."
+    },
+    "card": {
+      "comparePackages": "Compare packages",
+      "failed": "Failed (30 days)",
+      "failedToLoad": "The online-payments card couldn't be loaded. Your connection may be down.",
+      "figuresFrom": "Figures from Numo9's records ({time}).",
+      "finishSetup": "Finish setup",
+      "fixInSettings": "Fix in settings",
+      "gated": "Included in the Accounting product.",
+      "incident": "Incident {id}",
+      "invite": "Get paid faster: let customers pay your invoices online.",
+      "lastWebhook": "Last update from Stripe {time}",
+      "loading": "Loading online payments…",
+      "payments": "{count, plural, one {# payment} other {# payments}}",
+      "pending": "Pending payout",
+      "retry": "Retry now",
+      "setUp": "Set up online payments",
+      "state": {
+        "active": "Active",
+        "notConnected": "Not connected",
+        "onboarding": "Onboarding",
+        "restricted": "Restricted",
+        "unreachable": "Unreachable"
+      },
+      "title": "Online payments",
+      "viewSettings": "View settings",
+      "volume": "Volume (30 days)"
     }
   }
 }

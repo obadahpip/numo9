@@ -13638,6 +13638,33 @@
       "testModeNote": "Mode test : aucun argent réel n’est transféré.",
       "title": "Paiements en ligne",
       "verifyNote": "Stripe vérifie l’identité. Numo9 ne voit jamais les pièces d’identité ni les numéros de compte complets."
+    },
+    "card": {
+      "comparePackages": "Comparer les forfaits",
+      "failed": "Échoués (30 jours)",
+      "failedToLoad": "La carte des paiements en ligne n’a pas pu être chargée. Votre connexion est peut-être interrompue.",
+      "figuresFrom": "Données tirées des registres de Numo9 ({time}).",
+      "finishSetup": "Terminer la configuration",
+      "fixInSettings": "Corriger dans les paramètres",
+      "gated": "Inclus dans le produit Comptabilité.",
+      "incident": "Incident {id}",
+      "invite": "Soyez payé plus vite : laissez vos clients payer vos factures en ligne.",
+      "lastWebhook": "Dernière mise à jour de Stripe : {time}",
+      "loading": "Chargement des paiements en ligne…",
+      "payments": "{count, plural, one {# paiement} other {# paiements}}",
+      "pending": "Versement en attente",
+      "retry": "Réessayer maintenant",
+      "setUp": "Configurer les paiements en ligne",
+      "state": {
+        "active": "Actif",
+        "notConnected": "Non connecté",
+        "onboarding": "Inscription en cours",
+        "restricted": "Restreint",
+        "unreachable": "Injoignable"
+      },
+      "title": "Paiements en ligne",
+      "viewSettings": "Voir les paramètres",
+      "volume": "Volume (30 jours)"
     }
   }
 }

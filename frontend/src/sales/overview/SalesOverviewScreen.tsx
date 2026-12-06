@@ -24,6 +24,7 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 
 import { useFormatMessage } from "@/i18n";
+import { OnlinePaymentsCard } from "@/payments/OnlinePaymentsCard";
 import { cardState, useCardData } from "@/overview/useCardData";
 import { orgModuleUrl } from "@/routing/routes";
 
@@ -231,6 +232,7 @@ export function SalesOverviewScreen({ org }: { org: string }) {
           )}
         </OverviewCard>
       )}
+      <OnlinePaymentsCard org={org} />
     </OverviewPage>
   );
 }
