@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Services empty state, starter set and client card states">
+<title>Numo9 wireframe — Services empty state, starter set and client card states</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Lakeview CPA</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Dashboard</text>
+<text x="407.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Directory</text>
+<text x="515.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Groups &amp; tags</text>
+<text x="652.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Staff</text>
+<text x="730.0" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Services</text>
+<rect x="730.0" y="52" width="60.0" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="830.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Engagements</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Practice › Services</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Services</text>
+<rect x="24" y="150" width="820" height="500" rx="10" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="434" y="220" font-size="20" fill="#111111" font-weight="700" text-anchor="middle">Add your first service</text>
+<circle cx="640" cy="214" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="218" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="434" y="248" font-size="13" fill="#5B6472" font-weight="400" text-anchor="middle">Services are what you sell to your clients: price, billing, tax code and a deliverables</text>
+<text x="434" y="268" font-size="13" fill="#5B6472" font-weight="400" text-anchor="middle">checklist that later drives engagements, document requests and tasks.</text>
+<rect x="250" y="296" width="170" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="335.0" y="316.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">＋ New service  N</text>
+<rect x="432" y="296" width="190" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="527.0" y="316.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Add the starter set (5)</text>
+<circle cx="640" cy="312" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="640" y="316" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="64" y="370" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Starter set — editable after it's added; adding it twice creates nothing new</text>
+<circle cx="560" cy="365" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="369" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="64" y="384" width="740" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="80" y="409" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Monthly bookkeeping</text>
+<text x="400" y="409" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Monthly</text>
+<text x="560" y="409" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">$300.00 (sample price)</text>
+<rect x="64" y="432" width="740" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="80" y="457" font-size="13" fill="#111111" font-weight="600" text-anchor="start">GST/HST return</text>
+<text x="400" y="457" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Quarterly</text>
+<text x="560" y="457" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">$150.00 (sample price)</text>
+<rect x="64" y="480" width="740" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="80" y="505" font-size="13" fill="#111111" font-weight="600" text-anchor="start">T2 year-end package</text>
+<text x="400" y="505" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">One-off</text>
+<text x="560" y="505" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">$1,500.00 (sample price)</text>
+<rect x="64" y="528" width="740" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="80" y="553" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Payroll run</text>
+<text x="400" y="553" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Per employee</text>
+<text x="560" y="553" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">$10.00 (sample price)</text>
+<rect x="64" y="576" width="740" height="40" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="80" y="601" font-size="13" fill="#111111" font-weight="600" text-anchor="start">T4 / T4A slips</text>
+<text x="400" y="601" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Per slip</text>
+<text x="560" y="601" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">$20.00 (sample price)</text>
+<text x="900" y="170" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Client card states (portal, P-03)</text>
+<circle cx="1150" cy="165" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1150" y="169" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="900" y="190" width="250" height="200" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="900" y="190" width="250" height="6" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="916" y="226" font-size="14" fill="#111111" font-weight="700" text-anchor="start">GST/HST return</text>
+<text x="916" y="246" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Lakeview CPA</text>
+<text x="916" y="290" font-size="18" fill="#111111" font-weight="800" text-anchor="start">$150.00 / quarter</text>
+<rect x="916" y="330" width="218" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1025.0" y="350.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Buy</text>
+<rect x="1166" y="190" width="250" height="200" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1166" y="190" width="250" height="6" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1182" y="226" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Payroll run</text>
+<text x="1182" y="246" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Lakeview CPA</text>
+<text x="1182" y="290" font-size="18" fill="#111111" font-weight="800" text-anchor="start">$10.00 / employee</text>
+<rect x="1182" y="330" width="218" height="32" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1291" y="350" font-size="12" fill="#5B6472" font-weight="600" text-anchor="middle">Archived — can't be bought</text>
+<rect x="900" y="420" width="516" height="120" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="1404" cy="436" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="440" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="916" y="448" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Loading</text>
+<rect x="916" y="460" width="200" height="14" rx="6" fill="#EEF2F6" stroke="#EEF2F6" stroke-width="1"/>
+<rect x="916" y="484" width="140" height="14" rx="6" fill="#EEF2F6" stroke="#EEF2F6" stroke-width="1"/>
+<text x="1150" y="448" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Error</text>
+<text x="1150" y="470" font-size="12" fill="#111111" font-weight="400" text-anchor="start">We couldn't load your services.</text>
+<rect x="1150" y="486" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1195.0" y="506.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Retry</text>
+<rect x="900" y="560" width="516" height="90" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="1404" cy="576" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="580" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="916" y="588" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Keyboard</text>
+<text x="916" y="612" font-size="13" fill="#111111" font-weight="400" text-anchor="start">N — new service · / — search · Esc — close drawer</text>
+<text x="916" y="634" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Global search “services” opens this list (A-09).</text>
+</svg>

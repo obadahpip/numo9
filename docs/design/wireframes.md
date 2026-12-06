@@ -4844,6 +4844,14 @@ its status timeline and the receipt, and the portal variant with the "Taxes due"
 conventions as above (yellow numbered markers, legend under each frame; sample data continuing
 N-07: Maple & Pine Supply Co., Ontario, RT / RP / RC 123456782, QST 1234567890 TQ 0001). Xero
 has no tax payment at all (decision 10, beyond-Xero), so the design is original.
+## O-01 · Service catalog (O-01-T01)
+
+Phase 4, deliverable O-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+O-01 card, §3.1 principles 8–12, §3.3 "Services list & editor" row; gap 51). Low-fidelity frames
+600–602 for the practice's services list, the editor drawer with its "Client sees" preview, the
+empty state with the starter set and the client card states. Same conventions as above (yellow
+numbered markers, legend under each frame). Sample practice: Lakeview CPA (Ontario, HST 13 %).
+Xero's ledger app has no practice service catalogue (teardown §7), so the design is original.
 
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
@@ -5055,3 +5063,83 @@ Rules fixed here (binding for W-01-T28 and T32):
    ≤ 2 taps; they can say what will be paid and from which account.
 5. Debrief: one thing that worried you before pressing Pay; words that were unclear (French
    session: "versement", "acomptes provisionnels").
+UNDERSTAND note (O-01):
+
+- **Who:** practice admins define services (`practice.services.manage`); every practice member
+  sees them (`practice.services.view`); organisation owners see the portal-visible ones as cards
+  (O-05 / P-03).
+- **What exists:** practices, members, assignments (A-01), roles (A-03), audit (A-04), tax codes
+  per organisation with effective-dated versions (G-01) — but no practice-level record base, no
+  practice context and no notion of the practice's own books.
+- **Inputs:** name, code, description, category, billing type (one-off, monthly, quarterly,
+  annual, per unit + unit label), sales tax code key, portal-visible flag, deliverables checklist,
+  dated prices (CAD, ≥ 0.00, two decimals).
+- **Outputs:** the catalogue (list, search, category filter), `price_on(date)`, audit diffs of
+  every service and price change, the client card.
+- **Rules:** a service belongs to one practice (other practices: 404); the tax code is a *sales*
+  code in force today in the practice's billing organisation — a practice whose billing
+  organisation has no GST/HST (RT) registration gets `sales.out_of_scope` with a warning; prices
+  never overlap (database exclusion constraint) and a price change is a new dated row, so open
+  engagements keep theirs; archived services can't be bought but stay on engagements; a service
+  used by an engagement can't be deleted (archive instead); duplicate names warn, never block.
+- **States:** empty (starter set offer), loading, error with retry, archived toggle, gated never
+  (the Practice set is free — gap 51).
+
+Rules fixed here (binding for O-01-T02 … T17):
+
+- **List** columns: service (name + code), category, billing, price today, next price ("$375.00
+  from 2027-01-01"), tax code, Client sees chip (Portal / Internal only), row menu. Search (`/`)
+  over name, code and description; category filter; "Show archived" toggle with the count.
+- **Editor** is a drawer (`N` opens a new one, `Esc` closes): name, code, description, category,
+  billing type, unit label (per-unit only), tax code picker limited to sales codes in force today,
+  price schedule (current price + future prices; past rows read-only), deliverables checklist
+  (kind task / document / review, label, due offset in days; reorder), portal-visible switch.
+- **Client sees** preview beside the form is the same component as the portal shop card (P-03):
+  name, practice, description, price per billing period and "+ HST" when taxable, Buy.
+- **Archive** is undoable (toast with Undo); **delete** of a used service is refused with the
+  number of engagements and an Archive button; money is never involved, so no typed confirmation.
+- **Starter set** adds five Canadian practice services (Monthly bookkeeping, GST/HST return, T2
+  year-end package, Payroll run, T4 / T4A slips) with sample prices; adding it again creates none.
+
+### O-01.1 Services list
+
+![Practice services list](wireframes/o01-600-services-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | New service | Opens the editor drawer; shortcut `N`; "Add starter set" beside it |
+| 2 | Search | `/` focuses it; matches name, code and description |
+| 3 | Filters | Category filter; "Show archived" with the number hidden |
+| 4 | Client sees | Portal (clients can buy it) or Internal only |
+| 5 | Next price | The next dated price and its start; "—" when none is scheduled |
+| 6 | Row menu | Edit, duplicate, archive (undo), delete |
+| 7 | Delete refused | A used service names how many engagements use it and offers Archive |
+| 8 | Undo toast | Archive is undone from the toast |
+
+### O-01.2 Service editor and client preview
+
+![Service editor drawer with client preview](wireframes/o01-601-service-editor.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Name and code | Required name (a duplicate warns), code unique in the practice (suggested) |
+| 2 | Category and billing | One-off, monthly, quarterly, annual or per unit (unit label required) |
+| 3 | Tax code | Sales codes in force today in the practice's billing organisation only |
+| 4 | Price schedule | Dated prices, never overlapping; a future price shows "from <date>" |
+| 5 | Deliverables | Ordered task / document / review items with a due offset; drive O-02/O-03/O-06 |
+| 6 | Portal-visible | Off = internal only (never offered in the portal) |
+| 7 | Client sees | The portal card itself, updated as the form changes |
+| 8 | Not registered | No GST/HST registration: tax code forced to out of scope, warning shown |
+
+### O-01.3 Empty state, starter set and client card states
+
+![Services empty state and card states](wireframes/o01-602-services-empty-and-card.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Empty state | "Add your first service" with what services are for |
+| 2 | Actions | New service, or add the starter set (5) in one click |
+| 3 | Starter set | Five Canadian services with sample prices; idempotent |
+| 4 | Card states | Buyable card; archived card can't be bought |
+| 5 | Loading / error | Skeleton rows; error with Retry |
+| 6 | Keyboard | `N`, `/`, `Esc`; global search "services" opens the list |
