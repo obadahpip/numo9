@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1941   Remaining: 846   Progress: 69.64%
+TOTAL ATOMIC TASKS: 2787   Completed: 1942   Remaining: 845   Progress: 69.68%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2475,7 +2475,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T07 — StubTaxPaymentProvider (deterministic; controls: delay, forced outcome, fail-on-nth; respects idempotency)
 ✅ P-06-T08 — Stub control panel (Django admin page + management command) to force Confirmed/Failed/Pending for demos
 ❌ P-06-T09 — provider-stub docker-compose service exposing stub over HTTP (to exercise HTTP client path)
-❌ P-06-T10 — HTTP client base (httpx, timeout 10 s, tenacity retries on idempotent ops, mTLS option, request signing hook)
+✅ P-06-T10 — HTTP client base (httpx, timeout 10 s, tenacity retries on idempotent ops, mTLS option, request signing hook)
 ❌ P-06-T11 — BankBillPaymentFileProvider: generate file (CPA 005 credit or configurable bank CSV) with payee CRA/RQ and remittance reference; file stored in Documents; status submitted on download, confirmed on user confirmation
 ❌ P-06-T12 — Production provider adapter skeleton per ADR-003 (behind feature flag; contract tests from provider sandbox when available)
 ❌ P-06-T13 — Status poller job (every 5 min for submitted, backoff to 1 h after 24 h; stop at final)

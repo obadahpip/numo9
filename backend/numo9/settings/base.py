@@ -881,6 +881,11 @@ NUMO9_CLAMD_TIMEOUT = env_int("NUMO9_CLAMD_TIMEOUT", 60)
 # webhook with NUMO9_INBOUND_WEBHOOK_SECRET (HMAC-SHA256). Empty secret = inbound refused.
 NUMO9_INBOUND_DOMAIN = env_str("NUMO9_INBOUND_DOMAIN", "in.numo9.ca")
 NUMO9_INBOUND_WEBHOOK_SECRET = env_str("NUMO9_INBOUND_WEBHOOK_SECRET", "")
+# Tax-payment providers (P-06, ADR-0017): the HTTP timeout of every provider call (seconds) and
+# the sandbox provider over HTTP (the provider-stub service of the dev stack; empty = not set up).
+NUMO9_TAXPAY_HTTP_TIMEOUT = env_int("NUMO9_TAXPAY_HTTP_TIMEOUT", 10)
+NUMO9_TAXPAY_STUB_URL = env_str("NUMO9_TAXPAY_STUB_URL", "")
+NUMO9_TAXPAY_STUB_TOKEN = env_str("NUMO9_TAXPAY_STUB_TOKEN", "")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")

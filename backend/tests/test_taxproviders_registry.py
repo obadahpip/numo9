@@ -83,7 +83,7 @@ def test_flagged_provider_needs_the_flag_for_the_organisation() -> None:
     assert isinstance(resolve_route(a).provider, FakeProvider)
     with pytest.raises(ProviderUnavailable):
         resolve_route(b)
-    assert [e.key for e in registry.available_for(a)] == ["fake", "stub"]
+    assert [e.key for e in registry.available_for(a)] == ["fake", "stub", "stub_http"]
     assert "fake" not in [e.key for e in registry.available_for(b)]
 
 

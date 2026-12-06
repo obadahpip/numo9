@@ -81,3 +81,7 @@ oauthlib==4.0.1
 jsonschema==4.26.0
 # Website CMS (Q-03-T03): allow-list sanitiser of rich text (ammonia bindings)
 nh3==0.3.8
+# Tax-payment provider adapters (P-06, ADR-0017): HTTP client with timeouts / mTLS, retries with
+# backoff on idempotent operations only
+httpx==0.28.1
+tenacity==9.1.2

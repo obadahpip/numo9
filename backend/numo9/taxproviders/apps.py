@@ -14,8 +14,11 @@ class TaxProvidersConfig(AppConfig):
     verbose_name = _("Tax-payment providers")
 
     def ready(self) -> None:
+        from .adapters.http import StubHttpProvider
         from .adapters.stub import StubTaxPaymentProvider
         from .registry import registry
 
-        # The sandbox adapter (P-06-T07): every organisation may choose it (no money moves).
+        # The sandbox adapters: in-process (P-06-T07) and over HTTP (the provider-stub service,
+        # P-06-T09 / T10). Every organisation may choose them (no money moves).
         registry.register(StubTaxPaymentProvider, sandbox=True)
+        registry.register(StubHttpProvider, sandbox=True)
