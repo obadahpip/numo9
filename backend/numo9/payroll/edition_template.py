@@ -235,6 +235,33 @@ MISC_CODES: dict[str, tuple[bool, str]] = {
     "quebec_abatement": (True, "Refundable Quebec abatement (fraction of basic federal tax)."),
     "lcf_rate": (False, "Labour-sponsored funds credit rate."),
     "lcf_max": (False, "Labour-sponsored funds credit maximum."),
+    # Automobile benefit (N-03-T09, CRA T4130 method): optional; the calculator names a missing
+    # figure instead of using a built-in number.
+    "auto_standby_rate": (False, "Standby charge: share of the car's cost per 30-day period."),
+    "auto_standby_rate_sales": (
+        False,
+        "Standby charge rate for employees mainly selling or leasing automobiles.",
+    ),
+    "auto_lease_numerator": (False, "Leased car: standby charge = lease cost × numerator ÷ …"),
+    "auto_lease_denominator": (False, "… ÷ denominator (2 ÷ 3 of the lease cost)."),
+    "auto_period_days": (False, "Days in one standby-charge period (30)."),
+    "auto_reduced_km_per_period": (
+        False,
+        "Reduced standby charge: personal kilometres allowed per 30-day period.",
+    ),
+    "auto_business_use_threshold": (
+        False,
+        "Reduced standby charge and 50 % method: business use above this share.",
+    ),
+    "auto_operating_rate": (False, "Operating expense benefit per personal kilometre."),
+    "auto_operating_rate_sales": (
+        False,
+        "Operating expense benefit per kilometre, employees mainly selling or leasing cars.",
+    ),
+    "auto_operating_election": (
+        False,
+        "Optional operating benefit: this share of the standby charge (written election).",
+    ),
 }
 
 #: code → (required, description); ``bpa`` is required for every province / territory.

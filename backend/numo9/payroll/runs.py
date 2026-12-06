@@ -198,8 +198,11 @@ def add_item(
     rate: Decimal | None = None,
     account: Any = None,
     manual: bool = True,
+    item_type: Any = None,
 ) -> PayRunItem:
-    """Add an item to a line (a one-off earning or deduction); the run becomes stale."""
+    """Add an item to a line (a one-off earning or deduction); the run becomes stale.
+    ``item_type`` — its N-03 pay item type (``numo9.payroll.items.add_typed_item`` works out the
+    amount from the type's calculation)."""
     with org_context(line.organisation), transaction.atomic():
         run = locked(line.run)
         mark_edited(run)
@@ -214,6 +217,7 @@ def add_item(
             rate=rate,
             account=account,
             manual=manual,
+            item_type=item_type,
             sort=line.items.count(),
         )
         item.full_clean(exclude=["organisation", "line"])

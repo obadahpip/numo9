@@ -25258,3 +25258,528 @@ msgstr ""
 
 msgid "Pay runs"
 msgstr ""
+
+msgid "A benefit in kind: not paid in cash."
+msgstr ""
+
+msgid "A pay item can't be a percentage of itself."
+msgstr ""
+
+msgid "Allowance"
+msgstr ""
+
+msgid "Another pay item"
+msgstr ""
+
+msgid "Automobile standby charge and operating benefit"
+msgstr ""
+
+msgid "Board and lodging"
+msgstr ""
+
+msgid "Board and lodging: insurable when cash pay is paid in the same period."
+msgstr ""
+
+msgid "CPP / QPP pensionable"
+msgstr ""
+
+msgid "Choose the formula."
+msgstr ""
+
+msgid "Choose the pay item the percentage applies to."
+msgstr ""
+
+msgid "Chosen explicitly: no T4, T4A or RL-1 box."
+msgstr ""
+
+msgid "Counts toward vacation pay."
+msgstr ""
+
+msgid "EI insurable"
+msgstr ""
+
+msgid "EI insurable when cash pay is paid"
+msgstr ""
+
+msgid "Either choose the slip boxes or mark the item as not reported — not both."
+msgstr ""
+
+msgid "Employer health tax"
+msgstr ""
+
+msgid "Fixed amount"
+msgstr ""
+
+msgid "GL account"
+msgstr ""
+
+msgid "Give the pay item type a code."
+msgstr ""
+
+msgid "Give the pay item type a name."
+msgstr ""
+
+msgid "Gross earnings"
+msgstr ""
+
+msgid "Group term life insurance premiums"
+msgstr ""
+
+msgid "Hours × rate × multiplier"
+msgstr ""
+
+msgid "Hours × rate × this (1.5 for time and a half)."
+msgstr ""
+
+msgid "Non-taxable reimbursement"
+msgstr ""
+
+msgid "Percentage of a base"
+msgstr ""
+
+msgid "Post-tax deduction"
+msgstr ""
+
+msgid "Pre-tax deduction"
+msgstr ""
+
+msgid "QPIP insurable"
+msgstr ""
+
+msgid "RL-1 box"
+msgstr ""
+
+msgid "RRSP match"
+msgstr ""
+
+msgid "Regular pay"
+msgstr ""
+
+msgid "Reimbursement"
+msgstr ""
+
+msgid "Say what the percentage applies to (gross, regular pay, …)."
+msgstr ""
+
+msgid "T4 box"
+msgstr ""
+
+msgid "T4 other-information code"
+msgstr ""
+
+msgid "T4A box"
+msgstr ""
+
+msgid "The multiplier is above zero (1.5 for time and a half)."
+msgstr ""
+
+#, python-format
+msgid "There's already a pay item type with the code %(code)s."
+msgstr ""
+
+msgid "Vacationable earnings"
+msgstr ""
+
+msgid "Workers' compensation"
+msgstr ""
+
+msgid "base pay item"
+msgstr ""
+
+msgid "calculation"
+msgstr ""
+
+msgid "multiplier"
+msgstr ""
+
+msgid "non-cash"
+msgstr ""
+
+msgid "not reported on a slip"
+msgstr ""
+
+msgid "pay item type"
+msgstr ""
+
+msgid "pay item types"
+msgstr ""
+
+msgid "percentage of"
+msgstr ""
+
+msgid "system type"
+msgstr ""
+
+msgid "taxable — Québec"
+msgstr ""
+
+msgid "taxable — federal"
+msgstr ""
+
+msgid "taxable — provincial"
+msgstr ""
+
+msgid "vacationable"
+msgstr ""
+
+msgid "Box"
+msgstr ""
+
+msgid "Other-information code"
+msgstr ""
+
+msgid "RL-1"
+msgstr ""
+
+msgid "T4"
+msgstr ""
+
+msgid "T4A"
+msgstr ""
+
+msgid "description (French)"
+msgstr ""
+
+msgid "included in box"
+msgstr ""
+
+msgid "slip"
+msgstr ""
+
+msgid "slip box or code"
+msgstr ""
+
+msgid "slip boxes and codes"
+msgstr ""
+
+msgid "Automobile standby & operating"
+msgstr ""
+
+msgid "Cash allowance (car, meals…): paid with the earnings, code 40, RL-1 box L."
+msgstr ""
+
+msgid "Deducted after tax; box 46 and RL-1 box N."
+msgstr ""
+
+msgid "Deducted before income tax at source; the RRSP carrier issues the receipt."
+msgstr ""
+
+msgid "Discretionary bonus (not vacationable)."
+msgstr ""
+
+msgid "Double time 2×"
+msgstr ""
+
+msgid "Employer contribution to a group RRSP: a taxable benefit (code 40), pensionable and insurable."
+msgstr ""
+
+msgid "Employer contributions to a private health plan: taxable in Québec only (RL-1 box J); not on the T4. QPP / QPIP treatment to be confirmed by the client's accountant."
+msgstr ""
+
+msgid "Employer-paid premiums plus tax, less employee contributions: taxable and pensionable, not EI-insurable."
+msgstr ""
+
+msgid "Employment commissions: box 14 and code 42."
+msgstr ""
+
+msgid "Expense reimbursement"
+msgstr ""
+
+msgid "Fair market value less rent paid: code 30, RL-1 box V; EI-insurable only when cash pay is paid in the period."
+msgstr ""
+
+msgid "Generated from Job & pay (annual salary ÷ pay periods)."
+msgstr ""
+
+msgid "Generated from Job & pay (hours × hourly rate)."
+msgstr ""
+
+msgid "Group term life insurance"
+msgstr ""
+
+msgid "Hours × hourly rate × 1.5."
+msgstr ""
+
+msgid "Hours × hourly rate × 2."
+msgstr ""
+
+msgid "Non-taxable reimbursement of expenses paid with the net pay."
+msgstr ""
+
+msgid "Overtime 1.5×"
+msgstr ""
+
+msgid "Pay for an earlier period at a new rate."
+msgstr ""
+
+#, python-format
+msgid "Percentage of vacationable earnings (4 % or the employee's rate)."
+msgstr ""
+
+msgid "Premium rate × assessable earnings up to the annual maximum (rates are data)."
+msgstr ""
+
+msgid "Private health plan (Québec)"
+msgstr ""
+
+msgid "Provincial employer health tax on remuneration over the annual exemption (rates and thresholds are data)."
+msgstr ""
+
+msgid "Holiday pay worked out from the statutory holiday rules (N-13)."
+msgstr ""
+
+msgid "RRSP (through payroll)"
+msgstr ""
+
+msgid "RRSP match (employer)"
+msgstr ""
+
+msgid "Reduce income tax at source; box 44 and RL-1 box F."
+msgstr ""
+
+msgid "Regular salary"
+msgstr ""
+
+msgid "Retroactive pay"
+msgstr ""
+
+msgid "Standby charge and operating expense benefit (CRA method): code 34, RL-1 box W."
+msgstr ""
+
+msgid "Taxable allowance"
+msgstr ""
+
+msgid "Union dues"
+msgstr ""
+
+msgid "Workers' compensation (WSIB / WCB)"
+msgstr ""
+
+#, python-format
+msgid "%(name)s is a system type: its treatment, calculation and slip boxes can't change. Create a type of your own instead."
+msgstr ""
+
+#, python-format
+msgid "%(slip)s has no %(kind)s %(code)s. Choose one from the list."
+msgstr ""
+
+msgid "A deduction isn't pensionable, insurable or vacationable earnings: untick those boxes."
+msgstr ""
+
+msgid "A non-cash taxable benefit isn't insurable for EI. Untick EI insurable (only cash benefits are insurable)."
+msgstr ""
+
+msgid "A non-taxable reimbursement isn't reported on a slip: clear the boxes."
+msgstr ""
+
+msgid "A post-tax deduction doesn't reduce income tax: untick the taxable boxes, or make it a pre-tax deduction."
+msgstr ""
+
+msgid "A pre-tax deduction reduces income tax: tick the taxes it is deducted from (federal, provincial, Québec), or make it a post-tax deduction."
+msgstr ""
+
+msgid "A reimbursement isn't income: untick the taxable, pensionable, insurable and vacationable boxes, or choose another category."
+msgstr ""
+
+#, python-format
+msgid "A taxable %(category)s must be reported: choose a T4 box or other-information code."
+msgstr ""
+
+msgid "A taxable benefit is reported in box 14 with its other-information code (30, 34, 40 …): choose the code."
+msgstr ""
+
+msgid "An employer contribution doesn't earn vacation pay: untick Vacationable."
+msgstr ""
+
+msgid "Choose a pay item type of this organisation that isn't archived."
+msgstr ""
+
+msgid "Choose the slip box or code, or mark the item as not reported on a slip."
+msgstr ""
+
+msgid "Only a taxable benefit can be non-cash (a benefit in kind)."
+msgstr ""
+
+msgid "Taxable in Québec: choose the RL-1 box (A, L, V, W …)."
+msgstr ""
+
+#, python-format
+msgid "The %(formula)s formula can't be used for a %(category)s."
+msgstr ""
+
+msgid "“EI insurable when cash pay is paid” is for a non-cash benefit such as board and lodging. Tick Non-cash, or untick it."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is inactive: it takes no new pay items."
+msgstr ""
+
+#, python-format
+msgid "%(worker)s already has %(name)s in force on some of these days. End the current one first: a change is a new row."
+msgstr ""
+
+msgid "Choose a pay item type of this organisation."
+msgstr ""
+
+msgid "Enter a positive amount: the category says whether it's paid or deducted."
+msgstr ""
+
+msgid "Enter the amount."
+msgstr ""
+
+msgid "Enter the hours."
+msgstr ""
+
+msgid "Enter the percentage (4 for 4 %)."
+msgstr ""
+
+msgid "Every pay"
+msgstr ""
+
+msgid "Hourly rate, or the percentage (4 for 4 %)."
+msgstr ""
+
+msgid "Monthly (first pay of the month)"
+msgstr ""
+
+msgid "The calculator inputs are a set of named values."
+msgstr ""
+
+msgid "The item can't end before it starts."
+msgstr ""
+
+msgid "The percentage is above 0 and at most 100."
+msgstr ""
+
+msgid "calculator inputs"
+msgstr ""
+
+msgid "from the pay item"
+msgstr ""
+
+msgid "hours or quantity"
+msgstr ""
+
+msgid "pay item"
+msgstr ""
+
+msgid "pay items"
+msgstr ""
+
+#, python-format
+msgid "%(item)s for %(worker)s has no amount: open the calculator on the pay item and use its result."
+msgstr ""
+
+#, python-format
+msgid "%(item)s for %(worker)s needs an hourly rate: enter the rate on the pay item (the employee isn't paid by the hour)."
+msgstr ""
+
+msgid "Worked out at calculation from each item's treatment (N-03)."
+msgstr ""
+
+msgid "taxable, pensionable and insurable bases"
+msgstr ""
+
+msgid "30-day periods"
+msgstr ""
+
+msgid "Automobile benefit"
+msgstr ""
+
+msgid "Enter a valid value (a number of zero or more)."
+msgstr ""
+
+msgid "Less reimbursed for the use"
+msgstr ""
+
+msgid "Less reimbursed operating costs"
+msgstr ""
+
+msgid "Operating expense benefit"
+msgstr ""
+
+msgid "Per pay"
+msgstr ""
+
+msgid "Reduced standby charge"
+msgstr ""
+
+msgid "Standby charge"
+msgstr ""
+
+#, python-format
+msgid "The payroll edition %(edition)s has an automobile figure of zero."
+msgstr ""
+
+#, python-format
+msgid "The payroll edition %(edition)s has no %(code)s, so the automobile benefit can't be worked out. Ask the Platform Owner to load it (payroll tables)."
+msgstr ""
+
+msgid "all personal costs reimbursed"
+msgstr ""
+
+#, python-format
+msgid "%(name)s already has a rate in force for %(where)s on some of these days. End it first."
+msgstr ""
+
+msgid "Choose a province or territory (AB … YT), or leave it empty for all."
+msgstr ""
+
+msgid "Enter the rate as a fraction from 0 to 1 (0.0195 for 1.95 %)."
+msgstr ""
+
+msgid "Rates are for the organisation's employer health tax, workers' compensation and RRSP match types."
+msgstr ""
+
+msgid "The rate can't end before it starts."
+msgstr ""
+
+msgid "annual cap per worker"
+msgstr ""
+
+msgid "annual exemption"
+msgstr ""
+
+msgid "cap per pay (share of gross)"
+msgstr ""
+
+msgid "confirmed"
+msgstr ""
+
+msgid "employer contribution"
+msgstr ""
+
+msgid "employer contribution rate"
+msgstr ""
+
+msgid "employer contribution rates"
+msgstr ""
+
+msgid "every province"
+msgstr ""
+
+msgid "maximum assessable earnings per worker"
+msgstr ""
+
+#, python-format
+msgid "%(name)s is a system type: make it inactive instead of archiving it."
+msgstr ""
+
+msgid "Add, change and end employees' pay items and taxable benefits"
+msgstr ""
+
+msgid "Choose T4, T4A or RL1."
+msgstr ""
+
+msgid "Create and change pay item types (treatment, calculation, slip boxes) and employer contribution rates"
+msgstr ""
+
+#, python-format
+msgid "Employees have %(name)s in force: end their pay items first."
+msgstr ""
+
+msgid "See pay item types, the T4 / RL-1 boxes they report in, employer contribution rates and employees' pay items and benefits"
+msgstr ""
+
+msgid "Write the date as YYYY-MM-DD."
+msgstr ""

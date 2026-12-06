@@ -47,7 +47,17 @@ MAX_TOLERANCE = Decimal("0.01")
 CONSTANT_TOLERANCE = Decimal("1.00")
 CENT = Decimal("0.01")
 #: Named figures that are rates (fractions 0–1), by sheet.
-RATE_MISC = frozenset({"quebec_abatement", "lcf_rate"})
+RATE_MISC = frozenset(
+    {
+        "quebec_abatement",
+        "lcf_rate",
+        # Automobile benefit shares (N-03-T09).
+        "auto_standby_rate",
+        "auto_standby_rate_sales",
+        "auto_business_use_threshold",
+        "auto_operating_election",
+    }
+)
 RATE_PROVINCIAL = frozenset(
     {"surtax_rate_1", "surtax_rate_2", "tax_reduction_rate", "low_income_rate"}
 )

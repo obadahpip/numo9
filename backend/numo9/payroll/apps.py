@@ -8,14 +8,15 @@ class PayrollConfig(AppConfig):
     """Payroll — Canada (Component N). N-12 adds the CRA payroll tables as versioned data: the
         edition template, ``PayrollEdition`` and its figures, the upload parser and validators, the
         activation service and the edition resolver (ADR-0015). N-02 adds pay schedules and pay
-    runs: the state machine, population, approval, GL mapping, posting and reversal."""
+    runs: the state machine, population, approval, GL mapping, posting and reversal. N-03 adds
+    pay item types, the slip box / code table, pay items per worker and their calculation."""
 
     name = "numo9.payroll"
     label = "payroll"
     verbose_name = _("Payroll")
 
     def ready(self) -> None:
-        from django.db.models.signals import post_delete, post_save
+        from django.db.models.signals import post_delete, post_migrate, post_save
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
@@ -33,6 +34,9 @@ class PayrollConfig(AppConfig):
 
         register_list("payroll.runs", _("Pay runs"))
         SWEEP_FACTORIES["payroll.PaySchedule"] = _sweep_schedule
+        SWEEP_FACTORIES["payroll.PayItemType"] = _sweep_item_type  # N-03-T12
+        SWEEP_FACTORIES["payroll.WorkerPayItem"] = _sweep_pay_item
+        SWEEP_FACTORIES["payroll.EmployerContributionRate"] = _sweep_rate
 
         # Pay-run transition events in the audit viewer (N-02-T20): labels and ?scope=payroll.
         from numo9.audit.presenter import ACTION_LABELS
@@ -58,6 +62,116 @@ class PayrollConfig(AppConfig):
         from .constants import on_edition_activated
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
+
+        # The system pay item types, seeded the first time an organisation is entitled to
+        # Payroll (N-03-T04; also lazily on first use).
+        from numo9.entitlements.activation import on_activation
+
+        from .item_seed import PRODUCT, seed_on_activation
+
+        on_activation(PRODUCT, seed_on_activation)
+
+        # Pay items become run items before any other calculator runs (N-03-T07), and as soon
+        # as a run is populated.
+        from .automobile import automobile_formula
+        from .benefits import record_bases
+        from .items import register_formula
+
+        # Formula handlers of pay item types (N-03-T09 …).
+        register_formula("automobile", automobile_formula)
+        from .benefit_handlers import HANDLERS
+
+        for formula, handler in HANDLERS.items():  # N-03-T10
+            register_formula(formula, handler)
+        from .employer import apply_employer_contributions, rrsp_match
+
+        register_formula("rrsp_match", rrsp_match)  # N-03-T11
+        from .items import apply_pay_items
+        from .population import POPULATION_HOOKS
+        from .runs import CALCULATORS
+
+        if apply_pay_items not in CALCULATORS:
+            CALCULATORS.insert(0, apply_pay_items)
+        # … then the line's taxable / pensionable / insurable bases (N-03-T08).
+        if record_bases not in CALCULATORS:
+            CALCULATORS.insert(CALCULATORS.index(apply_pay_items) + 1, record_bases)
+        # … with the automatic employer contributions (EHT, WCB) in between (N-03-T11).
+        if apply_employer_contributions not in CALCULATORS:
+            CALCULATORS.insert(CALCULATORS.index(record_bases), apply_employer_contributions)
+        if apply_pay_items not in POPULATION_HOOKS:
+            POPULATION_HOOKS.append(apply_pay_items)
+
+        # The T4 / T4A / RL-1 box and code reference table (N-03-T03), re-seeded after every
+        # migrate and flush (migration 0010 seeds it first).
+        post_migrate.connect(_seed_box_codes, sender=self, dispatch_uid="payroll_box_codes")
+
+
+def _seed_box_codes(sender: AppConfig, **kwargs: Any) -> None:
+    from django.apps import apps as global_apps
+
+    from .box_codes import seed_box_codes
+
+    # The migration state's model, like the data migration (no audit: platform reference data).
+    state = kwargs.get("apps") or global_apps
+    try:
+        model = state.get_model("payroll", "T4BoxCode")
+    except LookupError:  # migrated to a state before 0010
+        return
+    seed_box_codes(model)
+
+
+def _sweep_item_type(organisation: Any) -> Any:
+    """A custom (archivable) reimbursement type for the tenant sweep."""
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PayItemType
+
+    with org_context(organisation):
+        return PayItemType.objects.create(
+            organisation=organisation,
+            code=f"sweep-{uuid.uuid4().hex[:8]}",
+            name="Sweep",
+            category="reimbursement",
+            not_reported=True,
+        )
+
+
+def _sweep_pay_item(organisation: Any) -> Any:
+    """A union-dues pay item of a new worker (N-03-T12 tenant sweep)."""
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.sweep import make_row
+
+    from .item_seed import ensure_system_item_types
+    from .models import PayItemType, WorkerPayItem
+
+    ensure_system_item_types(organisation)
+    from numo9.people.models import Worker
+
+    worker = make_row(Worker, organisation)
+    with org_context(organisation):
+        return WorkerPayItem.objects.create(
+            organisation=organisation,
+            worker=worker,
+            item_type=PayItemType.objects.get(code="union_dues"),
+            amount=Decimal("20.00"),
+            effective_from=dt.date(2026, 1, 1),
+        )
+
+
+def _sweep_rate(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .item_seed import ensure_system_item_types
+    from .models import EmployerContributionRate
+
+    ensure_system_item_types(organisation)
+    with org_context(organisation):
+        return EmployerContributionRate.objects.filter(organisation=organisation).first()
 
 
 def _sweep_run(organisation: Any) -> Any:

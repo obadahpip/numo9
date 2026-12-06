@@ -50,7 +50,13 @@ Jurisdiction codes: `FED` (claim codes only) and `AB BC MB NB NL NS NT NU ON PE 
 ### Federal (`misc`) codes
 
 Required: `bpaf_max`, `bpaf_min`, `cea`, `quebec_abatement`. Optional: `bpaf_phaseout_start`,
-`bpaf_phaseout_end`, `lcf_rate`, `lcf_max`.
+`bpaf_phaseout_end`, `lcf_rate`, `lcf_max`, and the automobile benefit figures (N-03-T09, CRA
+T4130 method — the calculator names a missing one): `auto_standby_rate` (0.02),
+`auto_standby_rate_sales` (0.015), `auto_lease_numerator` / `auto_lease_denominator` (2 ÷ 3),
+`auto_period_days` (30), `auto_reduced_km_per_period` (1,667), `auto_business_use_threshold`
+(0.5), `auto_operating_rate` (0.34 per km in 2026), `auto_operating_rate_sales` (0.31),
+`auto_operating_election` (0.5). The seeded 2026 editions carry them (unconfirmed, like every
+seeded figure).
 
 ### Provincial constant codes
 

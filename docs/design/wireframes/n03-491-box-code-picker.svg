@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — T4 / RL-1 box and code picker">
+<title>Numo9 wireframe — T4 / RL-1 box and code picker</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Payroll settings › Earnings, deductions &amp; benefits › New type</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">New type — Car allowance (taxable)</text>
+<text x="24" y="154" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Category: Taxable benefit (cash) · reported in box 14 and an other-information code.</text>
+<rect x="24" y="176" width="560" height="560" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="206" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Name</text>
+<rect x="44" y="214" width="520" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="54" y="235" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Car allowance (taxable)</text>
+<text x="44" y="276" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Category</text>
+<rect x="44" y="284" width="250" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="54" y="305" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Taxable benefit ▾</text>
+<text x="314" y="276" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Calculation</text>
+<rect x="314" y="284" width="250" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="324" y="305" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Fixed amount ▾</text>
+<text x="44" y="360" font-size="13" fill="#111111" font-weight="700" text-anchor="start">T4 reporting</text>
+<circle cx="560" cy="356" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="360" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="44" y="372" width="520" height="36" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="56" y="395" font-size="13" fill="#111111" font-weight="600" text-anchor="start">40 — Other taxable allowances and benefits</text>
+<text x="552" y="395" font-size="13" fill="#111111" font-weight="400" text-anchor="end">▾</text>
+<text x="44" y="428" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Box 14 (employment income) includes it automatically.</text>
+<text x="44" y="466" font-size="13" fill="#111111" font-weight="700" text-anchor="start">RL-1 reporting (Québec employees)</text>
+<rect x="44" y="478" width="520" height="36" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="56" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="start">L — Other benefits</text>
+<text x="552" y="501" font-size="13" fill="#111111" font-weight="400" text-anchor="end">▾</text>
+<text x="44" y="546" font-size="13" fill="#111111" font-weight="700" text-anchor="start">GL account</text>
+<rect x="44" y="558" width="520" height="36" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="56" y="581" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6300 Salaries and wages</text>
+<rect x="330" y="690" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="380.0" y="711" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="440" y="690" width="124" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="502.0" y="711" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save type</text>
+<rect x="608" y="176" width="808" height="620" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="628" y="206" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Choose where it's reported</text>
+<circle cx="1396" cy="202" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="206" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="628" y="220" width="520" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="640" y="242" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">🔍  Type a box number or words (car, 40, lodging)</text>
+<text x="1136" y="242" font-size="11" fill="#98A2B3" font-weight="400" text-anchor="end">Search by box or words</text>
+<rect x="1164" y="222" width="72" height="30" rx="15" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1200" y="242" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">T4</text>
+<rect x="1244" y="222" width="72" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1280" y="242" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">T4A</text>
+<rect x="1324" y="222" width="64" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1356" y="242" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">RL-1</text>
+<circle cx="1380" cy="280" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1380" y="284" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="628" y="284" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">OTHER-INFORMATION CODES (box 14 includes them)</text>
+<rect x="628" y="296" width="768" height="52" rx="6" fill="#FFFBE6" stroke="#FFD100" stroke-width="1"/>
+<text x="644" y="318" font-size="15" fill="#111111" font-weight="800" text-anchor="start">40</text>
+<text x="690" y="318" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Other taxable allowances and benefits</text>
+<text x="690" y="336" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Car or meal allowances, group term life, gifts over the limit</text>
+<text x="1380" y="326" font-size="12" fill="#111111" font-weight="700" text-anchor="end">✓ selected</text>
+<rect x="628" y="354" width="768" height="52" rx="6" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="644" y="376" font-size="15" fill="#111111" font-weight="800" text-anchor="start">30</text>
+<text x="690" y="376" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Board and lodging</text>
+<text x="690" y="394" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Housing, rent-free or low-rent lodging</text>
+<rect x="628" y="412" width="768" height="52" rx="6" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="644" y="434" font-size="15" fill="#111111" font-weight="800" text-anchor="start">34</text>
+<text x="690" y="434" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Personal use of employer's automobile or motor vehicle</text>
+<text x="690" y="452" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Standby charge and operating expense benefit</text>
+<rect x="628" y="470" width="768" height="52" rx="6" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="644" y="492" font-size="15" fill="#111111" font-weight="800" text-anchor="start">31</text>
+<text x="690" y="492" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Special work site</text>
+<text x="690" y="510" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Exempt board, lodging and transport</text>
+<text x="628" y="542" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">BOXES</text>
+<rect x="628" y="552" width="768" height="52" rx="6" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="644" y="574" font-size="15" fill="#111111" font-weight="800" text-anchor="start">14</text>
+<text x="690" y="574" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Employment income</text>
+<text x="690" y="592" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Earnings and every taxable benefit</text>
+<rect x="628" y="610" width="768" height="52" rx="6" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="644" y="632" font-size="15" fill="#111111" font-weight="800" text-anchor="start">44</text>
+<text x="690" y="632" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Union dues</text>
+<text x="690" y="650" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Deducted union dues</text>
+<rect x="628" y="674" width="768" height="44" rx="6" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="644" y="701" font-size="12" fill="#344054" font-weight="600" text-anchor="start">⊘  Not reported on a slip — say so explicitly (only for non-taxable items)</text>
+<circle cx="1380" cy="696" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1380" y="700" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="628" y="746" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Typing filters by code, title and examples · ↑↓ to move, Enter to choose, Esc to close · descriptions in French for fr-CA users.</text>
+<text x="628" y="764" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Reference table T4 / T4A / RL-1 boxes and codes (Numo9 data, updated when CRA or Revenu Québec change a slip).</text>
+</svg>

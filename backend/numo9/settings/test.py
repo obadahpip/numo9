@@ -36,6 +36,9 @@ MIGRATION_LINTER_OPTIONS = {
     # on the disbursement entry build on an empty table.
     # Reviewed (M-01-T15): people_worker is new on the M-01 branch; external_id is "" on every
     # existing row and its unique constraint is partial (non-empty values only), as B-03-T05.
+    # Reviewed (N-03-T02): payroll_payrunitem.kind widens from varchar(10) to varchar(16) — a
+    # metadata-only change in PostgreSQL (no rewrite, no lock beyond the ALTER); the payroll
+    # tables are new in Phase 3 with no production rows.
     "ignore_name": [
         "0002_user_public_id",
         "0004_subscription_billing",
@@ -45,6 +48,7 @@ MIGRATION_LINTER_OPTIONS = {
         "0004_loan_existing",
         "0005_loan_revolving_loanevent",
         "0006_worker_external_id",
+        "0009_pay_item_types",
     ],
 }
 

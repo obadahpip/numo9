@@ -187,6 +187,7 @@ nav:
       - "Payroll tables and the constants in use": user-guide/payroll-constants.md
       - "Leave policies: configuration guide": user-guide/leave-policies.md
       - "Pay schedules and pay runs": user-guide/pay-runs.md
+      - "Earnings, deductions and benefits": user-guide/pay-items.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:
@@ -196,6 +197,7 @@ nav:
       - "Engagement report wording": reference/engagement-report-wording.md
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
       - "Payroll edition template": payroll/edition-template.md
+      - "Pay item treatment table": payroll/pay-item-treatment.md
   - Analytics:
       - "Metric definitions": analytics/metrics.md
       - "KPI glossary (H-13)": analytics/kpis.md

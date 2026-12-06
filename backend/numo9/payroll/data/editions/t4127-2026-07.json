@@ -850,6 +850,56 @@
    "code": "quebec_abatement",
    "value": "0.165",
    "note": "Refundable Quebec abatement 16.5 % — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_standby_rate",
+   "value": "0.02",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_standby_rate_sales",
+   "value": "0.015",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_lease_numerator",
+   "value": "2",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_lease_denominator",
+   "value": "3",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_period_days",
+   "value": "30",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_reduced_km_per_period",
+   "value": "1667",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_business_use_threshold",
+   "value": "0.5",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_operating_rate",
+   "value": "0.34",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_operating_rate_sales",
+   "value": "0.31",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
+  },
+  {
+   "code": "auto_operating_election",
+   "value": "0.5",
+   "note": "CRA T4130 automobile benefit (2026: operating 0.34 / 0.31 per km, Department of Finance, Jan 2026) — as confirmed by client/CRA T4127"
   }
  ],
  "claim_codes": [

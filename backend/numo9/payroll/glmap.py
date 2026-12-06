@@ -25,6 +25,8 @@ deduction           —                                         other deductions
 employer            employer contributions expense (dept.)    its liability (``EMPLOYER_CODES``)
 benefit             not posted: a non-cash taxable benefit is income for tax (T4), its cost is
                     already in the books where it was paid
+reimbursement       its item type's account, else gross       —  (paid with the net pay, N-03)
+                    wages expense (department)
 ==================  =======================================  ======================================
 
 An item's own ``account`` (an N-03 item type's) replaces the earning / deduction account, and
@@ -85,6 +87,8 @@ EMPLOYER_CODES: dict[str, str] = {
     "eht": P.EHT_PAYABLE,
     "workers_comp": P.WORKERS_COMP_PAYABLE,
     "vacation_accrual": P.VACATION_PAYABLE,
+    # N-03: the employer's group RRSP contribution is owed to the plan carrier.
+    "rrsp_match": P.DEDUCTIONS_PAYABLE,
 }
 
 
@@ -176,6 +180,8 @@ def targets(item: PayRunItem) -> Target:
     """What ``item`` posts (module docstring table)."""
     explicit = item.account if item.account_id else None
     if item.kind == PayItemKind.EARNING:
+        return Target(debit=P.GROSS_WAGES, debit_account=explicit)
+    if item.kind == PayItemKind.REIMBURSEMENT:  # N-03: its type's account, else gross wages
         return Target(debit=P.GROSS_WAGES, debit_account=explicit)
     if item.kind == PayItemKind.DEDUCTION:
         return Target(credit=P.DEDUCTIONS_PAYABLE, credit_account=explicit)

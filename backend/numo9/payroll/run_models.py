@@ -334,6 +334,8 @@ class PayItemKind(models.TextChoices):
     BENEFIT = "benefit", _("Taxable benefit")
     STATUTORY = "statutory", _("Statutory deduction")
     EMPLOYER = "employer", _("Employer contribution")
+    #: A non-taxable reimbursement (N-03): paid with the net pay, never part of gross pay.
+    REIMBURSEMENT = "reimbursement", _("Reimbursement")
 
 
 class PayRun(AuditedModel, OrgOwnedModel):
@@ -580,7 +582,10 @@ class PayRunLine(OrgOwnedModel):
       ``days_paid`` of ``days_in_period`` (calendar days employed in the period, N-02-T07);
     - figures summed from its items (``recompute``): ``gross`` (earnings), ``benefits`` (taxable,
       non-cash), ``employee_deductions`` (deductions + statutory), ``employer_contributions``
-      and ``net`` = gross − employee deductions.
+      and ``net`` = gross − employee deductions + reimbursements (N-03: non-taxable, paid with
+      the net pay);
+    - ``bases`` — the taxable / pensionable / insurable bases worked out at calculation
+      (``numo9.payroll.benefits``, N-03-T08) for N-04 and the slips.
 
     Lines aren't audited one by one: the run's transition events are their record.
     """
@@ -616,6 +621,13 @@ class PayRunLine(OrgOwnedModel):
     employee_deductions = money_field(_("employee deductions"))
     employer_contributions = money_field(_("employer contributions"))
     net = money_field(_("net pay"))
+    bases = models.JSONField(
+        _("taxable, pensionable and insurable bases"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+        help_text=_("Worked out at calculation from each item's treatment (N-03)."),
+    )
 
     class Meta:
         ordering = ("run", "id")
@@ -645,7 +657,8 @@ class PayRunLine(OrgOwnedModel):
         self.benefits = totals[PayItemKind.BENEFIT]
         self.employee_deductions = totals[PayItemKind.DEDUCTION] + totals[PayItemKind.STATUTORY]
         self.employer_contributions = totals[PayItemKind.EMPLOYER]
-        self.net = self.gross - self.employee_deductions
+        # Reimbursements (N-03) are paid with the net pay but aren't gross pay.
+        self.net = self.gross - self.employee_deductions + totals[PayItemKind.REIMBURSEMENT]
 
 
 class PayRunItem(OrgOwnedModel):
@@ -655,7 +668,9 @@ class PayRunItem(OrgOwnedModel):
     - ``kind`` — ``PayItemKind``; ``code`` — the stable key (``salary``, ``hourly``,
       ``overtime``, ``bonus``, ``cpp``, ``cpp2``, ``ei``, ``qpp``, ``qpip``, ``income_tax``,
       ``cpp_employer``, ``ei_employer``…): the GL mapping (N-02-T09) and the statutory engine
-      (N-04) read it; N-03 adds a link to its item type catalogue beside it;
+      (N-04) read it; ``item_type`` — the N-03 ``PayItemType`` it comes from (its treatment
+      flags and slip boxes), empty for N-02's generated regular pay and statutory items;
+      ``source`` — the worker's ``WorkerPayItem`` it was generated from (N-03-T07);
     - ``quantity`` × ``rate`` when it has them (hours × hourly rate), ``amount`` always (signed:
       a correction run may carry negative amounts);
     - ``account`` — an explicit GL account (an N-03 item type's) that wins over the mapping;
@@ -666,8 +681,24 @@ class PayRunItem(OrgOwnedModel):
     line = models.ForeignKey(
         PayRunLine, on_delete=models.CASCADE, related_name="items", verbose_name=_("line")
     )
-    kind = models.CharField(_("kind"), max_length=10, choices=PayItemKind.choices)
+    kind = models.CharField(_("kind"), max_length=16, choices=PayItemKind.choices)
     code = models.SlugField(_("code"), max_length=40)
+    item_type = models.ForeignKey(
+        "payroll.PayItemType",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="run_items",
+        verbose_name=_("pay item type"),
+    )
+    source = models.ForeignKey(
+        "payroll.WorkerPayItem",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="run_items",
+        verbose_name=_("from the pay item"),
+    )
     description = models.CharField(_("description"), max_length=200, blank=True)
     quantity = models.DecimalField(
         _("quantity"), max_digits=12, decimal_places=2, null=True, blank=True

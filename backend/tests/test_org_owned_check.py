@@ -150,6 +150,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "payroll.StatutoryConstant",
                 "payroll.ClaimCode",
                 "payroll.MiscConstant",
+                # Slip boxes and codes (N-03-T03): reviewed — T4 / T4A / RL-1 reference data,
+                # the same for every organisation.
+                "payroll.T4BoxCode",
                 # Leave rules (M-03-T02): reviewed — employment-standards minimums per
                 # jurisdiction, the same for every organisation.
                 "leave.ProvincialLeaveRule",

@@ -1,0 +1,866 @@
+{
+ "source": "CRA RC4120 Employers' Guide (T4), RC4157 (T4A) and Revenu Québec RL-1 guide (RL-1G), titles as GMA knows them — Numo9 reference data, client accountant to confirm (phase plan N-03 risks).",
+ "confirmed": "no",
+ "rows": [
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "10",
+   "title": "Province of employment",
+   "title_fr": "Province ou territoire d'emploi",
+   "description": "Two-letter code of the province or territory where the employee reported for work.",
+   "description_fr": "Code de deux lettres de la province ou du territoire où l'employé se présentait au travail.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "12",
+   "title": "Social insurance number",
+   "title_fr": "Numéro d'assurance sociale",
+   "description": "The employee's SIN (never shown in clear in Numo9).",
+   "description_fr": "Le NAS de l'employé (jamais affiché en clair dans Numo9).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "14",
+   "title": "Employment income",
+   "title_fr": "Revenus d'emploi",
+   "description": "Earnings and every taxable allowance and benefit before deductions.",
+   "description_fr": "Gains et toutes les allocations et tous les avantages imposables avant retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "16",
+   "title": "Employee's CPP contributions",
+   "title_fr": "Cotisations de l'employé au RPC",
+   "description": "Base and first additional CPP contributions deducted.",
+   "description_fr": "Cotisations de base et premières cotisations supplémentaires au RPC retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "16A",
+   "title": "Employee's second CPP contributions",
+   "title_fr": "Deuxièmes cotisations de l'employé au RPC",
+   "description": "CPP2 contributions on earnings between the YMPE and the YAMPE.",
+   "description_fr": "Cotisations RPC2 sur les gains entre le MGAP et le MSGAP.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "17",
+   "title": "Employee's QPP contributions",
+   "title_fr": "Cotisations de l'employé au RRQ",
+   "description": "Base and first additional QPP contributions deducted.",
+   "description_fr": "Cotisations de base et premières cotisations supplémentaires au RRQ retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "17A",
+   "title": "Employee's second QPP contributions",
+   "title_fr": "Deuxièmes cotisations de l'employé au RRQ",
+   "description": "QPP2 contributions.",
+   "description_fr": "Cotisations RRQ2.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "18",
+   "title": "Employee's EI premiums",
+   "title_fr": "Cotisations de l'employé à l'AE",
+   "description": "Employment Insurance premiums deducted.",
+   "description_fr": "Cotisations à l'assurance-emploi retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "20",
+   "title": "RPP contributions",
+   "title_fr": "Cotisations à un RPA",
+   "description": "Registered pension plan contributions deducted.",
+   "description_fr": "Cotisations à un régime de pension agréé retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "22",
+   "title": "Income tax deducted",
+   "title_fr": "Impôt sur le revenu retenu",
+   "description": "Federal and provincial income tax withheld (outside Quebec provincial tax).",
+   "description_fr": "Impôt fédéral et provincial retenu (hors impôt du Québec).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "24",
+   "title": "EI insurable earnings",
+   "title_fr": "Gains assurables d'AE",
+   "description": "Insurable earnings up to the yearly maximum; cash benefits only.",
+   "description_fr": "Gains assurables jusqu'au maximum annuel; avantages en espèces seulement.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "26",
+   "title": "CPP/QPP pensionable earnings",
+   "title_fr": "Gains ouvrant droit à pension – RPC/RRQ",
+   "description": "Pensionable earnings including taxable benefits.",
+   "description_fr": "Gains ouvrant droit à pension, avantages imposables compris.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "28",
+   "title": "Exempt — CPP/QPP, EI and PPIP",
+   "title_fr": "Exemption – RPC/RRQ, AE et RPAP",
+   "description": "Ticked when the employee is exempt from a plan.",
+   "description_fr": "Coché lorsque l'employé est exempté d'un régime.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "29",
+   "title": "Employment code",
+   "title_fr": "Code d'emploi",
+   "description": "Special employment situations (placement agency, taxi driver, barber, fisher…).",
+   "description_fr": "Situations d'emploi particulières (agence de placement, chauffeur de taxi, barbier, pêcheur…).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "44",
+   "title": "Union dues",
+   "title_fr": "Cotisations syndicales",
+   "description": "Union dues deducted from pay; deductible for the employee.",
+   "description_fr": "Cotisations syndicales retenues sur la paie; déductibles pour l'employé.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "45",
+   "title": "Employer-offered dental benefits",
+   "title_fr": "Prestations dentaires offertes par l'employeur",
+   "description": "Code 1 to 5: the dental coverage the employee or family could have.",
+   "description_fr": "Code 1 à 5 : la couverture dentaire offerte à l'employé ou à sa famille.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "46",
+   "title": "Charitable donations",
+   "title_fr": "Dons de bienfaisance",
+   "description": "Donations deducted from pay for registered charities.",
+   "description_fr": "Dons retenus sur la paie pour des organismes de bienfaisance enregistrés.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "50",
+   "title": "RPP or DPSP registration number",
+   "title_fr": "Numéro d'agrément d'un RPA ou d'un RPDB",
+   "description": "Registration number of the pension or profit-sharing plan.",
+   "description_fr": "Numéro d'agrément du régime de pension ou de participation différée aux bénéfices.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "52",
+   "title": "Pension adjustment",
+   "title_fr": "Facteur d'équivalence",
+   "description": "Value of the pension benefits earned in the year.",
+   "description_fr": "Valeur des prestations de pension acquises dans l'année.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "54",
+   "title": "Employer's account number",
+   "title_fr": "Numéro de compte de l'employeur",
+   "description": "The payroll program account (RP).",
+   "description_fr": "Le compte de programme de retenues sur la paie (RP).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "55",
+   "title": "Employee's PPIP premiums",
+   "title_fr": "Cotisations de l'employé au RPAP",
+   "description": "Quebec Parental Insurance Plan premiums deducted.",
+   "description_fr": "Cotisations au Régime québécois d'assurance parentale retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "box",
+   "code": "56",
+   "title": "PPIP insurable earnings",
+   "title_fr": "Gains assurables du RPAP",
+   "description": "Earnings insurable under the Quebec Parental Insurance Plan.",
+   "description_fr": "Gains assurables au Régime québécois d'assurance parentale.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "30",
+   "title": "Board and lodging",
+   "title_fr": "Pension et logement",
+   "description": "Housing, rent-free or low-rent lodging, meals provided.",
+   "description_fr": "Logement gratuit ou à loyer réduit, repas fournis.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "31",
+   "title": "Special work site",
+   "title_fr": "Chantier particulier",
+   "description": "Exempt board, lodging and transport at a special work site.",
+   "description_fr": "Pension, logement et transport exonérés sur un chantier particulier.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "32",
+   "title": "Travel in a prescribed zone",
+   "title_fr": "Voyages dans une zone visée par règlement",
+   "description": "Taxable travel benefits for employees in a prescribed northern zone.",
+   "description_fr": "Avantages imposables pour voyages des employés d'une zone visée par règlement.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "33",
+   "title": "Medical travel assistance",
+   "title_fr": "Aide pour frais de voyage pour soins médicaux",
+   "description": "Medical travel assistance in a prescribed zone (information only).",
+   "description_fr": "Aide pour frais de voyage pour soins médicaux dans une zone visée (renseignement).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "34",
+   "title": "Personal use of employer's automobile or motor vehicle",
+   "title_fr": "Usage personnel de l'automobile ou du véhicule à moteur de l'employeur",
+   "description": "Automobile standby charge and operating expense benefit.",
+   "description_fr": "Droits d'usage et avantage relatif aux frais de fonctionnement d'une automobile.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "36",
+   "title": "Interest-free and low-interest loans",
+   "title_fr": "Prêts sans intérêt ou à faible intérêt",
+   "description": "Benefit from a loan at less than the prescribed rate.",
+   "description_fr": "Avantage découlant d'un prêt à un taux inférieur au taux prescrit.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "38",
+   "title": "Security options benefits",
+   "title_fr": "Avantages liés aux options d'achat de titres",
+   "description": "Taxable benefit from employee stock options.",
+   "description_fr": "Avantage imposable découlant des options d'achat de titres.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "39",
+   "title": "Security options deduction 110(1)(d)",
+   "title_fr": "Déduction pour options d'achat de titres – 110(1)d)",
+   "description": "Deduction available on qualifying security options.",
+   "description_fr": "Déduction pour options d'achat de titres admissibles.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "40",
+   "title": "Other taxable allowances and benefits",
+   "title_fr": "Autres allocations et avantages imposables",
+   "description": "Car or meal allowances, group term life premiums, gifts over the limit, cash allowances.",
+   "description_fr": "Allocations pour automobile ou repas, primes d'assurance-vie collective temporaire, cadeaux au-delà de la limite, allocations en espèces.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "41",
+   "title": "Security options deduction 110(1)(d.1)",
+   "title_fr": "Déduction pour options d'achat de titres – 110(1)d.1)",
+   "description": "Deduction on shares of a Canadian-controlled private corporation.",
+   "description_fr": "Déduction pour actions d'une société privée sous contrôle canadien.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "42",
+   "title": "Employment commissions",
+   "title_fr": "Commissions d'emploi",
+   "description": "Commissions paid to an employee (also in box 14).",
+   "description_fr": "Commissions versées à un employé (aussi dans la case 14).",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "43",
+   "title": "Canadian Forces personnel and police deduction",
+   "title_fr": "Déduction pour le personnel des Forces canadiennes et des forces policières",
+   "description": "Income from a deployed operational mission.",
+   "description_fr": "Revenu tiré d'une mission opérationnelle à l'étranger.",
+   "included_in": "14"
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "53",
+   "title": "Deferred security option benefits",
+   "title_fr": "Avantages différés liés aux options d'achat de titres",
+   "description": "Deferred stock option benefits.",
+   "description_fr": "Avantages différés liés aux options d'achat de titres.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "66",
+   "title": "Eligible retiring allowances",
+   "title_fr": "Allocations de retraite admissibles",
+   "description": "Retiring allowance eligible for transfer to an RRSP or RPP (not in box 14).",
+   "description_fr": "Allocation de retraite admissible au transfert à un REER ou à un RPA (pas dans la case 14).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "67",
+   "title": "Non-eligible retiring allowances",
+   "title_fr": "Allocations de retraite non admissibles",
+   "description": "Retiring allowance not eligible for transfer (not in box 14).",
+   "description_fr": "Allocation de retraite non admissible au transfert (pas dans la case 14).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "68",
+   "title": "Status Indian eligible retiring allowances",
+   "title_fr": "Allocations de retraite admissibles d'un Indien inscrit",
+   "description": "Exempt eligible retiring allowance of a status Indian.",
+   "description_fr": "Allocation de retraite admissible exonérée d'un Indien inscrit.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "69",
+   "title": "Status Indian non-eligible retiring allowances",
+   "title_fr": "Allocations de retraite non admissibles d'un Indien inscrit",
+   "description": "Exempt non-eligible retiring allowance of a status Indian.",
+   "description_fr": "Allocation de retraite non admissible exonérée d'un Indien inscrit.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "71",
+   "title": "Status Indian (exempt income) employee",
+   "title_fr": "Indien inscrit – employé (revenu exonéré)",
+   "description": "Employment income exempt under the Indian Act (not in box 14).",
+   "description_fr": "Revenu d'emploi exonéré en vertu de la Loi sur les Indiens (pas dans la case 14).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "77",
+   "title": "Workers' compensation benefits repaid to the employer",
+   "title_fr": "Indemnités pour accidents du travail remboursées à l'employeur",
+   "description": "Compensation the employee repaid to the employer.",
+   "description_fr": "Indemnités que l'employé a remboursées à l'employeur.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "78",
+   "title": "Fishers — gross income",
+   "title_fr": "Pêcheurs – revenu brut",
+   "description": "Gross fishing income of a fisher.",
+   "description_fr": "Revenu brut de pêche d'un pêcheur.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "79",
+   "title": "Fishers — net partnership amount",
+   "title_fr": "Pêcheurs – montant net d'une société de personnes",
+   "description": "Net partnership amount of a fisher.",
+   "description_fr": "Montant net d'une société de personnes d'un pêcheur.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "80",
+   "title": "Fishers — shareperson amount",
+   "title_fr": "Pêcheurs – montant du membre d'équipage",
+   "description": "Amount of a fisher who is a shareperson.",
+   "description_fr": "Montant d'un pêcheur membre d'équipage.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "81",
+   "title": "Placement or employment agency workers",
+   "title_fr": "Travailleurs d'une agence de placement",
+   "description": "Gross earnings of an agency worker.",
+   "description_fr": "Gains bruts d'un travailleur d'agence.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "82",
+   "title": "Taxi drivers and drivers of other passenger-carrying vehicles",
+   "title_fr": "Chauffeurs de taxi et d'autres véhicules de transport de passagers",
+   "description": "Gross earnings of a driver.",
+   "description_fr": "Gains bruts d'un chauffeur.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "83",
+   "title": "Barbers or hairdressers",
+   "title_fr": "Barbiers ou coiffeurs",
+   "description": "Gross earnings of a barber or hairdresser.",
+   "description_fr": "Gains bruts d'un barbier ou d'un coiffeur.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "85",
+   "title": "Employee-paid premiums for private health services plans",
+   "title_fr": "Primes versées par l'employé à un régime privé d'assurance-maladie",
+   "description": "Premiums the employee paid through payroll (medical expense credit).",
+   "description_fr": "Primes que l'employé a payées par la paie (crédit pour frais médicaux).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "87",
+   "title": "Emergency services volunteer exempt amount",
+   "title_fr": "Montant exonéré – volontaire des services d'urgence",
+   "description": "Exempt amount paid to an emergency services volunteer.",
+   "description_fr": "Montant exonéré versé à un volontaire des services d'urgence.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4",
+   "kind": "code",
+   "code": "88",
+   "title": "Indian (exempt income) — self-employment",
+   "title_fr": "Indien (revenu exonéré) – travail indépendant",
+   "description": "Exempt self-employment income of a status Indian.",
+   "description_fr": "Revenu exonéré de travail indépendant d'un Indien inscrit.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "016",
+   "title": "Pension or superannuation",
+   "title_fr": "Prestations de retraite ou autres pensions",
+   "description": "Periodic pension payments.",
+   "description_fr": "Versements périodiques de pension.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "018",
+   "title": "Lump-sum payments",
+   "title_fr": "Paiements forfaitaires",
+   "description": "Lump-sum payments out of a pension or deferred plan.",
+   "description_fr": "Paiements forfaitaires provenant d'un régime de pension ou différé.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "020",
+   "title": "Self-employed commissions",
+   "title_fr": "Commissions d'un travail indépendant",
+   "description": "Commissions paid to a self-employed person.",
+   "description_fr": "Commissions versées à un travailleur indépendant.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "022",
+   "title": "Income tax deducted",
+   "title_fr": "Impôt sur le revenu retenu",
+   "description": "Income tax withheld from T4A amounts.",
+   "description_fr": "Impôt retenu sur les montants du T4A.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "024",
+   "title": "Annuities",
+   "title_fr": "Rentes",
+   "description": "Annuity payments.",
+   "description_fr": "Versements de rente.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "026",
+   "title": "Eligible retiring allowances",
+   "title_fr": "Allocations de retraite admissibles",
+   "description": "Eligible retiring allowance paid to a non-employee.",
+   "description_fr": "Allocation de retraite admissible versée à un non-employé.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "027",
+   "title": "Non-eligible retiring allowances",
+   "title_fr": "Allocations de retraite non admissibles",
+   "description": "Non-eligible retiring allowance paid to a non-employee.",
+   "description_fr": "Allocation de retraite non admissible versée à un non-employé.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "028",
+   "title": "Other income",
+   "title_fr": "Autres revenus",
+   "description": "Other income not reported elsewhere.",
+   "description_fr": "Autres revenus non déclarés ailleurs.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "048",
+   "title": "Fees for services",
+   "title_fr": "Honoraires ou autres sommes pour services rendus",
+   "description": "Fees paid to a contractor for services (worker classification: contractor).",
+   "description_fr": "Honoraires versés à un entrepreneur pour des services (classification : entrepreneur).",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "105",
+   "title": "Scholarships, bursaries, fellowships, artists' project grants and prizes",
+   "title_fr": "Bourses d'études, de perfectionnement, d'entretien et prix",
+   "description": "Scholarships and similar awards.",
+   "description_fr": "Bourses et prix semblables.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "117",
+   "title": "Loan benefits",
+   "title_fr": "Avantages relatifs aux prêts",
+   "description": "Loan benefit of a non-employee.",
+   "description_fr": "Avantage relatif à un prêt d'un non-employé.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "119",
+   "title": "Premiums paid to a group term life insurance plan",
+   "title_fr": "Primes versées à un régime d'assurance-vie collective temporaire",
+   "description": "Group term life premiums for a former employee.",
+   "description_fr": "Primes d'assurance-vie collective temporaire pour un ancien employé.",
+   "included_in": ""
+  },
+  {
+   "slip": "T4A",
+   "kind": "box",
+   "code": "135",
+   "title": "Recipient-paid premiums for private health services plans",
+   "title_fr": "Primes versées par le bénéficiaire à un régime privé d'assurance-maladie",
+   "description": "Private health premiums paid by the recipient.",
+   "description_fr": "Primes d'assurance-maladie privée payées par le bénéficiaire.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "A",
+   "title": "Employment income",
+   "title_fr": "Revenus d'emploi",
+   "description": "Earnings and every taxable benefit for Quebec tax.",
+   "description_fr": "Gains et tous les avantages imposables pour l'impôt du Québec.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "B",
+   "title": "QPP contributions",
+   "title_fr": "Cotisation au RRQ",
+   "description": "QPP contributions deducted.",
+   "description_fr": "Cotisations au RRQ retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "C",
+   "title": "EI premiums",
+   "title_fr": "Cotisation à l'assurance emploi",
+   "description": "Employment Insurance premiums deducted (Quebec rate).",
+   "description_fr": "Cotisations à l'assurance-emploi retenues (taux du Québec).",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "D",
+   "title": "RPP contributions",
+   "title_fr": "Cotisation à un RPA",
+   "description": "Registered pension plan contributions.",
+   "description_fr": "Cotisations à un régime de pension agréé.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "E",
+   "title": "Quebec income tax withheld",
+   "title_fr": "Impôt du Québec retenu",
+   "description": "Quebec income tax withheld at source.",
+   "description_fr": "Impôt du Québec retenu à la source.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "F",
+   "title": "Union dues",
+   "title_fr": "Cotisation syndicale",
+   "description": "Union dues deducted.",
+   "description_fr": "Cotisations syndicales retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "G",
+   "title": "Pensionable salary or wages (QPP)",
+   "title_fr": "Salaire admissible au RRQ",
+   "description": "Salary or wages eligible under the QPP.",
+   "description_fr": "Salaire admissible au Régime de rentes du Québec.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "H",
+   "title": "QPIP premiums",
+   "title_fr": "Cotisation au RQAP",
+   "description": "Quebec Parental Insurance Plan premiums deducted.",
+   "description_fr": "Cotisations au Régime québécois d'assurance parentale retenues.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "I",
+   "title": "Salary or wages eligible under the QPIP",
+   "title_fr": "Salaire admissible au RQAP",
+   "description": "Salary or wages eligible under the QPIP, including taxable benefits.",
+   "description_fr": "Salaire admissible au RQAP, avantages imposables compris.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "J",
+   "title": "Contributions to a private health services plan",
+   "title_fr": "Régime privé d'assurance maladie",
+   "description": "Employer contributions to a private health plan (taxable in Quebec only).",
+   "description_fr": "Cotisations de l'employeur à un régime privé d'assurance maladie (imposables au Québec seulement).",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "K",
+   "title": "Trips made by a resident of a designated remote area",
+   "title_fr": "Voyages (région éloignée reconnue)",
+   "description": "Trip benefits of a resident of a designated remote area.",
+   "description_fr": "Avantages pour voyages d'un résident d'une région éloignée reconnue.",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "L",
+   "title": "Other benefits",
+   "title_fr": "Autres avantages",
+   "description": "Taxable benefits not reported in another box (group term life, allowances).",
+   "description_fr": "Avantages imposables non déclarés dans une autre case (assurance-vie collective, allocations).",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "M",
+   "title": "Commissions",
+   "title_fr": "Commissions",
+   "description": "Commissions included in box A.",
+   "description_fr": "Commissions comprises dans la case A.",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "N",
+   "title": "Charitable donations",
+   "title_fr": "Dons de bienfaisance",
+   "description": "Donations deducted from pay.",
+   "description_fr": "Dons retenus sur la paie.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "O",
+   "title": "Other income",
+   "title_fr": "Autres revenus",
+   "description": "Other income with its code (RA, RB…).",
+   "description_fr": "Autres revenus avec leur code (RA, RB…).",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "P",
+   "title": "Contributions to a multi-employer insurance plan",
+   "title_fr": "Régime d'assurance interentreprises",
+   "description": "Contributions to a multi-employer insurance plan.",
+   "description_fr": "Cotisations à un régime d'assurance interentreprises.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "Q",
+   "title": "Deferred salary or wages",
+   "title_fr": "Salaires différés",
+   "description": "Salary deferred under an arrangement.",
+   "description_fr": "Salaire différé en vertu d'une entente.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "R",
+   "title": "Tax-exempt income of an Indian",
+   "title_fr": "Revenu « situé » dans une réserve ou un « local »",
+   "description": "Employment income of an Indian exempt from tax.",
+   "description_fr": "Revenu d'emploi d'un Indien exonéré d'impôt.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "S",
+   "title": "Tips received",
+   "title_fr": "Pourboires reçus",
+   "description": "Tips declared by the employee.",
+   "description_fr": "Pourboires déclarés par l'employé.",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "T",
+   "title": "Tips allocated",
+   "title_fr": "Pourboires attribués",
+   "description": "Tips allocated by the employer.",
+   "description_fr": "Pourboires attribués par l'employeur.",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "U",
+   "title": "Phased retirement",
+   "title_fr": "Retraite progressive",
+   "description": "Salary during a phased retirement.",
+   "description_fr": "Salaire pendant une retraite progressive.",
+   "included_in": ""
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "V",
+   "title": "Meals and lodging",
+   "title_fr": "Nourriture et logement",
+   "description": "Board and lodging benefit.",
+   "description_fr": "Avantage relatif à la nourriture et au logement.",
+   "included_in": "A"
+  },
+  {
+   "slip": "RL1",
+   "kind": "box",
+   "code": "W",
+   "title": "Motor vehicle",
+   "title_fr": "Véhicule à moteur",
+   "description": "Automobile and motor-vehicle benefit.",
+   "description_fr": "Avantage relatif à un véhicule à moteur.",
+   "included_in": "A"
+  }
+ ]
+}

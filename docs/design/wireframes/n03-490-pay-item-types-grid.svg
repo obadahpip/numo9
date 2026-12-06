@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Earnings, deductions and benefits types grid">
+<title>Numo9 wireframe — Earnings, deductions and benefits types grid</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Payroll settings › Earnings, deductions &amp; benefits</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Earnings, deductions &amp; benefits</text>
+<text x="24" y="154" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">How each pay item is calculated, taxed and reported on the T4 and RL-1 — system types are seeded; add your own.</text>
+<rect x="24" y="172" width="65" height="30" rx="15" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="56.5" y="192" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">All 20</text>
+<rect x="97" y="172" width="100" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="147.0" y="192" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Earnings 8</text>
+<rect x="205" y="172" width="114" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="262.0" y="192" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Deductions 3</text>
+<rect x="327" y="172" width="156" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="405.0" y="192" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Taxable benefits 5</text>
+<rect x="491" y="172" width="142" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="562.0" y="192" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Reimbursements 1</text>
+<rect x="641" y="172" width="198" height="30" rx="15" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="740.0" y="192" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Employer contributions 3</text>
+<circle cx="861" cy="187" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="861" y="191" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="1100" y="172" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1110" y="192" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search types…   /</text>
+<rect x="1292" y="171" width="124" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1354.0" y="192" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">New type  N</text>
+<rect x="24" y="214" width="1392" height="36" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Name</text>
+<text x="262" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Category</text>
+<text x="412" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Treatment</text>
+<text x="702" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Calculation</text>
+<text x="872" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">T4</text>
+<text x="962" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">RL-1</text>
+<text x="1042" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">GL account</text>
+<text x="1262" y="237" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Type</text>
+<rect x="24" y="250" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="274" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Regular salary</text>
+<text x="262" y="274" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Earning</text>
+<rect x="412" y="258" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="431.5" y="273" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="457" y="258" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="476.5" y="273" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="502" y="258" width="32" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="518.0" y="273" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">EI</text>
+<rect x="540" y="258" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="559.5" y="273" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Vac</text>
+<text x="702" y="274" font-size="12" fill="#111111" font-weight="400" text-anchor="start">From Job &amp; pay</text>
+<text x="872" y="274" font-size="12" fill="#111111" font-weight="600" text-anchor="start">14</text>
+<text x="962" y="274" font-size="12" fill="#111111" font-weight="600" text-anchor="start">A</text>
+<text x="1042" y="274" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6300 Salaries</text>
+<rect x="1262" y="258" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="273" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="288" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="312" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Overtime 1.5×</text>
+<text x="262" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Earning</text>
+<rect x="412" y="296" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="431.5" y="311" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="457" y="296" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="476.5" y="311" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="502" y="296" width="32" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="518.0" y="311" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">EI</text>
+<rect x="540" y="296" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="559.5" y="311" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Vac</text>
+<text x="702" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Hours × rate × 1.5</text>
+<text x="872" y="312" font-size="12" fill="#111111" font-weight="600" text-anchor="start">14</text>
+<text x="962" y="312" font-size="12" fill="#111111" font-weight="600" text-anchor="start">A</text>
+<text x="1042" y="312" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6300 Salaries</text>
+<rect x="1262" y="296" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="311" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="326" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="350" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Commission</text>
+<text x="262" y="350" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Earning</text>
+<rect x="412" y="334" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="431.5" y="349" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="457" y="334" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="476.5" y="349" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="502" y="334" width="32" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="518.0" y="349" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">EI</text>
+<rect x="540" y="334" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="559.5" y="349" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Vac</text>
+<text x="702" y="350" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fixed amount</text>
+<text x="872" y="350" font-size="12" fill="#111111" font-weight="600" text-anchor="start">14 · 42</text>
+<text x="962" y="350" font-size="12" fill="#111111" font-weight="600" text-anchor="start">A · M</text>
+<text x="1042" y="350" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6310 Commissions</text>
+<rect x="1262" y="334" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="349" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="364" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="388" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Vacation pay</text>
+<text x="262" y="388" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Earning</text>
+<rect x="412" y="372" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="431.5" y="387" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="457" y="372" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="476.5" y="387" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="502" y="372" width="32" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="518.0" y="387" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">EI</text>
+<text x="702" y="388" font-size="12" fill="#111111" font-weight="400" text-anchor="start">4 % of vacationable</text>
+<text x="872" y="388" font-size="12" fill="#111111" font-weight="600" text-anchor="start">14</text>
+<text x="962" y="388" font-size="12" fill="#111111" font-weight="600" text-anchor="start">A</text>
+<text x="1042" y="388" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6300 Salaries</text>
+<rect x="1262" y="372" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="387" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="402" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="426" font-size="13" fill="#111111" font-weight="600" text-anchor="start">RRSP (payroll)</text>
+<text x="262" y="426" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Pre-tax deduction</text>
+<rect x="412" y="410" width="46" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="435.0" y="425" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">−Tax</text>
+<text x="702" y="426" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fixed amount</text>
+<text x="872" y="426" font-size="12" fill="#111111" font-weight="600" text-anchor="start">—</text>
+<text x="962" y="426" font-size="12" fill="#111111" font-weight="600" text-anchor="start">—</text>
+<text x="1042" y="426" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2350 RRSP payable</text>
+<rect x="1262" y="410" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="425" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="440" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="464" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Union dues</text>
+<text x="262" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Pre-tax deduction</text>
+<rect x="412" y="448" width="46" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="435.0" y="463" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">−Tax</text>
+<text x="702" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fixed amount</text>
+<text x="872" y="464" font-size="12" fill="#111111" font-weight="600" text-anchor="start">44</text>
+<text x="962" y="464" font-size="12" fill="#111111" font-weight="600" text-anchor="start">F</text>
+<text x="1042" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2360 Union dues</text>
+<rect x="1262" y="448" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="463" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="478" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="502" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Automobile standby &amp; operating</text>
+<text x="262" y="502" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Taxable benefit</text>
+<rect x="412" y="486" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="431.5" y="501" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="457" y="486" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="476.5" y="501" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="502" y="486" width="46" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="525.0" y="501" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">QPIP</text>
+<text x="702" y="502" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Automobile calculator</text>
+<text x="872" y="502" font-size="12" fill="#111111" font-weight="600" text-anchor="start">34</text>
+<text x="962" y="502" font-size="12" fill="#111111" font-weight="600" text-anchor="start">W</text>
+<text x="1042" y="502" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—  not posted</text>
+<rect x="1262" y="486" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="501" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="516" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="540" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Group term life</text>
+<text x="262" y="540" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Taxable benefit</text>
+<rect x="412" y="524" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="431.5" y="539" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="457" y="524" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="476.5" y="539" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="502" y="524" width="46" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="525.0" y="539" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">QPIP</text>
+<text x="702" y="540" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Premiums + tax</text>
+<text x="872" y="540" font-size="12" fill="#111111" font-weight="600" text-anchor="start">40</text>
+<text x="962" y="540" font-size="12" fill="#111111" font-weight="600" text-anchor="start">L</text>
+<text x="1042" y="540" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—  not posted</text>
+<rect x="1262" y="524" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="539" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<rect x="24" y="554" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="578" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Mileage reimbursement</text>
+<text x="262" y="578" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Reimbursement</text>
+<text x="412" y="578" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Not taxed · not reported</text>
+<text x="702" y="578" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fixed amount</text>
+<text x="872" y="578" font-size="12" fill="#111111" font-weight="600" text-anchor="start">—</text>
+<text x="962" y="578" font-size="12" fill="#111111" font-weight="600" text-anchor="start">—</text>
+<text x="1042" y="578" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6420 Travel</text>
+<rect x="1262" y="562" width="64" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1294.0" y="577" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Custom</text>
+<rect x="24" y="592" width="1392" height="38" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="616" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Ontario EHT</text>
+<text x="262" y="616" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employer contribution</text>
+<text x="412" y="616" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Not taxed · not reported</text>
+<text x="702" y="616" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1.95 % over exemption</text>
+<text x="872" y="616" font-size="12" fill="#111111" font-weight="600" text-anchor="start">—</text>
+<text x="962" y="616" font-size="12" fill="#111111" font-weight="600" text-anchor="start">—</text>
+<text x="1042" y="616" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2380 EHT payable</text>
+<rect x="1262" y="600" width="70" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1297.0" y="615" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">🔒 System</text>
+<circle cx="500" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="500" y="236" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="910" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="910" y="236" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="1330" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1330" y="236" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="36" y="656" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Chips: Tax = federal + provincial income tax · QC = Québec tax · CPP = CPP/QPP pensionable · EI = insurable · QPIP · Vac = earns vacation pay. Icon + word, never colour alone.</text>
+<rect x="24" y="670" width="1392" height="150" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="698" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Edit — Group term life (system type: treatment locked, name, account and box can't break the rules)</text>
+<circle cx="1396" cy="694" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="698" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="44" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ Taxable — federal</text>
+<text x="196.2" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ Taxable — provincial</text>
+<text x="368.2" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ Taxable — Québec</text>
+<text x="513.8" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ CPP / QPP pensionable</text>
+<text x="692.4" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐ EI insurable</text>
+<text x="811.5999999999999" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ QPIP insurable</text>
+<text x="943.9999999999999" y="728" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑ Non-cash</text>
+<rect x="44" y="744" width="1352" height="60" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="60" y="768" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">✖ Fix before saving — "A non-cash taxable benefit isn't insurable for EI. Untick EI insurable (CRA: only cash benefits are insurable)."</text>
+<text x="60" y="790" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Other refusals: a reimbursement can't be taxable · a taxable benefit needs a T4 box or other-information code · a deduction can't be pensionable.</text>
+<circle cx="1396" cy="772" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="776" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

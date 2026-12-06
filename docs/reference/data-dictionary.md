@@ -2381,15 +2381,18 @@ live runs that aren't voided.
 | `province`, `department_id`, `tracking` | varchar(2), bigint, jsonb | — | Snapshots: province of employment on the pay date; department and `{"department": code}` on the last day employed |
 | `pay_basis`, `rate`, `hours` | varchar(8), numeric, numeric | — | From `payroll_workerpay` |
 | `days_in_period`, `days_paid` | smallint | no | Calendar-day pro-rating; paid ≤ in period |
-| `gross`, `benefits`, `employee_deductions`, `employer_contributions`, `net` | numeric(18, 2) | no | Sums of the items; net = gross − deductions |
+| `gross`, `benefits`, `employee_deductions`, `employer_contributions`, `net` | numeric(18, 2) | no | Sums of the items; net = gross − deductions + reimbursements |
+| `bases` | jsonb | no | N-03-T08: taxable federal / provincial, pensionable, insurable, QPIP, vacationable bases and warnings, written at calculation |
 
 ### `payroll_payrunitem` — Pay-run item {#payroll-payrunitem}
 
 | Column | Type | Null | Rules / meaning |
 |---|---|---|---|
 | `line_id` | bigint → `payroll_payrunline` | no | `CASCADE` |
-| `kind` | varchar(10) | no | `earning`, `deduction`, `benefit` (non-cash, not posted), `statutory`, `employer` |
-| `code` | varchar(40) | no | Stable key (`salary`, `hourly`, `cpp`, `ei`, `income_tax`, `cpp_employer`…); not empty; N-03 adds an item-type link beside it |
+| `kind` | varchar(16) | no | `earning`, `deduction`, `benefit` (non-cash, not posted), `statutory`, `employer`, `reimbursement` (N-03: paid with net pay, not gross) |
+| `code` | varchar(40) | no | Stable key (`salary`, `hourly`, `cpp`, `ei`, `income_tax`, `cpp_employer`…); not empty |
+| `item_type_id` | bigint → `payroll_payitemtype` | yes | N-03: the type (treatment, slip boxes); `PROTECT` |
+| `source_id` | bigint → `payroll_workerpayitem` | yes | N-03: the pay item it was generated from; `PROTECT` |
 | `quantity`, `rate`, `amount` | numeric | — / — / no | Amount signed (corrections may be negative) |
 | `account_id` | bigint → `ledger_account` | yes | Explicit account: wins over the GL mapping |
 | `manual` | boolean | no | Typed by a person: kept when the run is re-populated or recalculated |
@@ -2409,6 +2412,55 @@ Append-only: `action` (`submitted`, `approved`, `routed`, `sent_back`), `actor_i
 
 One row per purpose and department, and one default row per purpose, among live rows. Unmapped
 liabilities fall back to the chart's system accounts; gross wages must be mapped.
+
+## Payroll — earnings, deductions and benefits (`payroll`) {#payroll-items}
+
+N-03 (Phase 3; [Earnings, deductions and benefits](../user-guide/pay-items.md),
+[treatment table](../payroll/pay-item-treatment.md)). Organisation-owned tables with forced
+row-level security and audit, except the slip reference table (platform data).
+
+### `payroll_payitemtype` — Pay item type {#payroll-payitemtype}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `code` | varchar(40) | no | Slug, unique per organisation among live rows, case ignored (`payroll_itemtype_code_unique`) |
+| `name`, `description` | varchar | no | |
+| `category` | varchar(24) | no | `earning`, `pre_tax_deduction`, `post_tax_deduction`, `taxable_benefit`, `reimbursement`, `employer_contribution` |
+| `taxable_federal`, `taxable_provincial`, `taxable_quebec`, `pensionable`, `insurable`, `qpip_insurable`, `vacationable`, `non_cash`, `insurable_with_cash_pay` | boolean | no | Treatment flags (for deductions: the tax bases reduced); rules in `numo9.payroll.item_rules` |
+| `calc_method` | varchar(10) | no | `fixed`, `hours`, `percent` (needs `percent_base`), `formula` (needs `formula`) |
+| `multiplier` | numeric(6, 4) | no | > 0 (overtime 1.5) |
+| `percent_base`, `base_type_id`, `formula` | varchar, bigint, varchar | — | `gross` / `regular` / `vacationable` / `item_type` (+ base type); formula handler name |
+| `gl_account_id` | bigint → `ledger_account` | yes | Wins over the payroll GL mapping |
+| `t4_box`, `t4_code`, `t4a_box`, `rl1_box` | varchar(4) | no | Must exist in `payroll_t4boxcode`; empty with `not_reported` (`payroll_itemtype_not_reported_empty`) |
+| `is_system`, `active`, `sort` | — | no | System types keep treatment, calculation and boxes |
+
+### `payroll_t4boxcode` — Slip box or code (platform) {#payroll-t4boxcode}
+
+`slip` (`T4`, `T4A`, `RL1`), `kind` (`box` / `code` — codes only on the T4), `code` (unique per
+slip), `title` / `title_fr`, `description` / `description_fr`, `included_in` (the box that already
+includes the amount), `sort`, `active`. Seeded from `numo9/payroll/data/slip_box_codes.json` by
+migration 0010 and after every migrate / flush.
+
+### `payroll_workerpayitem` — Pay item of a worker {#payroll-workerpayitem}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id`, `item_type_id` | bigint | no | `PROTECT` |
+| `amount`, `quantity`, `rate` | numeric | yes | By the type's calculation; quantity and rate ≥ 0 |
+| `frequency` | varchar(10) | no | `every_pay`, `monthly`, `once` |
+| `effective_from`, `effective_to` | date | no / yes | Both included; same worker and type never overlap except `once` (validation) |
+| `inputs` | jsonb | no | Calculator inputs (automobile, group term life, housing, allowance) |
+| `note` | varchar(300) | no | |
+
+### `payroll_employercontributionrate` — Employer contribution rate {#payroll-employercontributionrate}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `item_type_id` | bigint → `payroll_payitemtype` | no | An employer type with the `eht`, `workers_comp` or `rrsp_match` formula |
+| `jurisdiction` | varchar(2) | no | Province; empty = every province |
+| `rate` | numeric(10, 6) | no | Fraction 0–1 |
+| `annual_exemption`, `max_assessable`, `annual_cap`, `cap_percent_of_gross` | numeric | yes | EHT exemption; WCB yearly maximum per worker; RRSP match caps |
+| `effective_from`, `effective_to`, `source`, `confirmed` | — | — | Rows of a type and jurisdiction never overlap |
 
 ## Notifications (`notifications`) {#notifications}
 

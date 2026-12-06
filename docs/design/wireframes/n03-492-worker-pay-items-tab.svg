@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Employee profile, Benefits and pay items tab">
+<title>Numo9 wireframe — Employee profile, Benefits and pay items tab</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Employees › Chen, Maya › Benefits &amp; pay items</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Maya Chen</text>
+<text x="24" y="154" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Warehouse lead · Ontario · bi-weekly staff · active since 2024-03-11</text>
+<text x="64.0" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Overview</text>
+<text x="157.5" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Job &amp; pay</text>
+<text x="254.5" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Tax (TD1)</text>
+<text x="390.0" y="186" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Benefits &amp; pay items</text>
+<rect x="308" y="194" width="164" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="508.0" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Bank</text>
+<text x="573.5" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Leave</text>
+<text x="656.5" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Documents</text>
+<text x="760.5" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Pay history</text>
+<text x="850.5" y="186" font-size="13" fill="#111111" font-weight="500" text-anchor="middle">Audit</text>
+<line x1="24" y1="198" x2="1416" y2="198" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="232" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Recurring items paid or deducted on every run while current. Dates are effective-dated: a change is a new row, the audit log keeps old → new.</text>
+<rect x="1240" y="212" width="176" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1328.0" y="233" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Add pay item  A</text>
+<circle cx="1226" cy="228" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1226" y="232" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="250" width="1392" height="36" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Item</text>
+<text x="312" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Category</text>
+<text x="482" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Amount / rate</text>
+<text x="662" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Frequency</text>
+<text x="812" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">From</text>
+<text x="922" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">To</text>
+<text x="1032" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Treatment</text>
+<text x="1302" y="273" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Status</text>
+<rect x="24" y="286" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="311" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Automobile standby &amp; operating</text>
+<text x="312" y="311" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Taxable benefit</text>
+<text x="482" y="311" font-size="12" fill="#111111" font-weight="400" text-anchor="start">296.89 / pay  🧮</text>
+<text x="662" y="311" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Every pay</text>
+<text x="812" y="311" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-01-01</text>
+<text x="922" y="311" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="1032" y="295" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1051.5" y="310" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="1077" y="295" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1096.5" y="310" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="1122" y="295" width="53" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1148.5" y="310" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">no EI</text>
+<rect x="1302" y="295" width="84" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1344.0" y="310" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Current</text>
+<rect x="24" y="326" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="351" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Group term life</text>
+<text x="312" y="351" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Taxable benefit</text>
+<text x="482" y="351" font-size="12" fill="#111111" font-weight="400" text-anchor="start">18.40 / pay</text>
+<text x="662" y="351" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Every pay</text>
+<text x="812" y="351" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-01-01</text>
+<text x="922" y="351" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="1032" y="335" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1051.5" y="350" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="1077" y="335" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1096.5" y="350" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="1122" y="335" width="53" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1148.5" y="350" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">no EI</text>
+<rect x="1302" y="335" width="84" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1344.0" y="350" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Current</text>
+<rect x="24" y="366" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="391" font-size="12" fill="#111111" font-weight="600" text-anchor="start">RRSP (payroll)</text>
+<text x="312" y="391" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Pre-tax deduction</text>
+<text x="482" y="391" font-size="12" fill="#111111" font-weight="400" text-anchor="start">150.00 / pay</text>
+<text x="662" y="391" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Every pay</text>
+<text x="812" y="391" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-01-01</text>
+<text x="922" y="391" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="1032" y="375" width="46" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1055.0" y="390" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">−Tax</text>
+<rect x="1302" y="375" width="84" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1344.0" y="390" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Current</text>
+<rect x="24" y="406" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="431" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Union dues</text>
+<text x="312" y="431" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Pre-tax deduction</text>
+<text x="482" y="431" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1.10 % of gross</text>
+<text x="662" y="431" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Every pay</text>
+<text x="812" y="431" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-01-01</text>
+<text x="922" y="431" font-size="12" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="1032" y="415" width="46" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1055.0" y="430" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">−Tax</text>
+<rect x="1302" y="415" width="84" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1344.0" y="430" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">● Current</text>
+<rect x="24" y="446" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="471" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Overtime 1.5×</text>
+<text x="312" y="471" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Earning</text>
+<text x="482" y="471" font-size="12" fill="#111111" font-weight="400" text-anchor="start">6.00 h × 32.50</text>
+<text x="662" y="471" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Once</text>
+<text x="812" y="471" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-12-06</text>
+<text x="922" y="471" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2026-12-19</text>
+<rect x="1032" y="455" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1051.5" y="470" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="1077" y="455" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1096.5" y="470" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="1122" y="455" width="32" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1138.0" y="470" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">EI</text>
+<rect x="1302" y="455" width="84" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1344.0" y="470" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">◷ Scheduled</text>
+<rect x="24" y="486" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="36" y="511" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Car allowance (taxable)</text>
+<text x="312" y="511" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Taxable benefit</text>
+<text x="482" y="511" font-size="12" fill="#111111" font-weight="400" text-anchor="start">200.00 / month</text>
+<text x="662" y="511" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Monthly</text>
+<text x="812" y="511" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2025-01-01</text>
+<text x="922" y="511" font-size="12" fill="#111111" font-weight="400" text-anchor="start">2025-12-31</text>
+<rect x="1032" y="495" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1051.5" y="510" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Tax</text>
+<rect x="1077" y="495" width="39" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1096.5" y="510" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">CPP</text>
+<rect x="1122" y="495" width="32" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1138.0" y="510" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">EI</text>
+<rect x="1302" y="495" width="84" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1344.0" y="510" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">○ Ended</text>
+<circle cx="600" cy="298" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="600" y="302" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="1400" cy="298" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="302" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="546" width="680" height="250" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="576" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Next pay run preview — 2026-26 (pay date 2026-12-24)</text>
+<circle cx="684" cy="572" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="684" y="576" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="44" y="606" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Gross cash earnings</text>
+<text x="684" y="606" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2,615.38</text>
+<text x="44" y="632" font-size="12" fill="#111111" font-weight="400" text-anchor="start">+ taxable benefits (non-cash)</text>
+<text x="684" y="632" font-size="12" fill="#111111" font-weight="400" text-anchor="end">315.29</text>
+<text x="44" y="658" font-size="12" fill="#111111" font-weight="400" text-anchor="start">− RRSP and union dues (before tax)</text>
+<text x="684" y="658" font-size="12" fill="#111111" font-weight="400" text-anchor="end">−178.77</text>
+<text x="44" y="684" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Taxable income (federal and Ontario)</text>
+<text x="684" y="684" font-size="12" fill="#111111" font-weight="700" text-anchor="end">2,751.90</text>
+<text x="44" y="710" font-size="12" fill="#111111" font-weight="700" text-anchor="start">CPP pensionable earnings</text>
+<text x="684" y="710" font-size="12" fill="#111111" font-weight="700" text-anchor="end">2,930.67</text>
+<text x="44" y="736" font-size="12" fill="#111111" font-weight="700" text-anchor="start">EI insurable earnings (cash only)</text>
+<text x="684" y="736" font-size="12" fill="#111111" font-weight="700" text-anchor="end">2,615.38</text>
+<text x="44" y="770" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Non-cash benefits add to tax and CPP, not EI. N-04 calculates the deductions from these bases.</text>
+<rect x="728" y="546" width="688" height="250" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="748" y="576" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Add pay item</text>
+<circle cx="1396" cy="572" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="576" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="748" y="602" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Item type</text>
+<rect x="748" y="610" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="758" y="631" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Union dues ▾</text>
+<text x="1068" y="602" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Calculation (from the type)</text>
+<rect x="1068" y="610" width="328" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1078" y="631" font-size="13" fill="#111111" font-weight="400" text-anchor="start">% of gross</text>
+<text x="748" y="672" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Rate (%)</text>
+<rect x="748" y="680" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="878" y="701" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1.10</text>
+<text x="908" y="672" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Frequency</text>
+<rect x="908" y="680" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="918" y="701" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Every pay ▾</text>
+<text x="1068" y="672" font-size="12" fill="#111111" font-weight="600" text-anchor="start">From</text>
+<rect x="1068" y="680" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1078" y="701" font-size="13" fill="#111111" font-weight="400" text-anchor="start">2026-01-01</text>
+<text x="1238" y="672" font-size="12" fill="#111111" font-weight="600" text-anchor="start">To (optional)</text>
+<rect x="1238" y="680" width="158" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1248" y="701" font-size="13" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="748" y="740" width="450" height="40" rx="6" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="760" y="764" font-size="11" fill="#B54708" font-weight="600" text-anchor="start">⚠ Check — benefits but no cash pay: negative net risk</text>
+<rect x="1210" y="744" width="80" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1250.0" y="765" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1300" y="744" width="96" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1348.0" y="765" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save</text>
+<circle cx="1186" cy="760" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1186" y="764" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

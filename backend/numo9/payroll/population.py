@@ -23,6 +23,9 @@ the termination day. Draft workers (not yet activated) are left out.
 Amounts are rounded once, to the cent, half up. Each line snapshots the province of employment
 on the pay date and the department (tracking ``department``, M-02-T07) on the last day employed.
 
+After a worker's line is filled, the ``POPULATION_HOOKS`` run (N-03: the worker's pay items
+become run items, ``numo9.payroll.items``).
+
 ``add_worker(run, worker)`` adds one worker by hand with the same rules: no run takes a
 contractor (``payroll.run.contractor``); a regular run refuses a worker not employed during the
 period (``payroll.run.not_employed``). Off-cycle runs (N-02-T12) take workers by hand: a termination
@@ -32,6 +35,7 @@ run may pay someone after their termination date.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
@@ -55,6 +59,10 @@ from .models import (
 from .runs import PayRunRefused, assert_editable, locked, mark_edited, person
 
 CENT = Decimal("0.01")
+#: ``hook(run, line)`` — runs after a worker's line is filled (N-03 adds the worker's pay items).
+PopulationHook = Callable[[PayRun, PayRunLine], None]
+POPULATION_HOOKS: list[PopulationHook] = []
+
 #: The generated regular-pay item codes (replaced on every population).
 REGULAR_CODES: dict[str, str] = {PayBasis.SALARY: "salary", PayBasis.HOURLY: "hourly"}
 
@@ -199,6 +207,8 @@ def _fill(run: PayRun, worker: Worker) -> PayRunLine:
             manual=False,
             **values,
         ).save()
+    for hook in list(POPULATION_HOOKS):
+        hook(run, line)
     line.recompute()
     line.save()
     return line
