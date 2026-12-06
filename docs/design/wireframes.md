@@ -5372,3 +5372,26 @@ Rules fixed here (binding for Q-01-T05 … T27):
 | 4 | Legal template ×5 | Side list of the five legal pages (select on mobile), version and date, "For client review" note until the client's text is in |
 | 5 | Contact | Q-02 form with inline success |
 | 6 | 404 / 500 | Search + six key links; 500 with reference, Try again, Home |
+
+### Q-01.7 Hi-fi comps (Q-01-T04, partial)
+
+Hi-fi comps at real size on the web tokens (Q-01-T02), Inter, original copy marked for client
+review. **Not approved yet** — Q-01-T04's acceptance is the project lead's / client's approval of
+hi-fi designs in Figma, which needs Figma access and the client; these SVG comps (importable into
+Figma as layers) are the material for that review.
+
+![Hi-fi home, desktop 1280 px](wireframes/q01-610-hifi-home-desktop.svg)
+
+![Hi-fi mobile: pricing, trial funnel step 2, demo progress](wireframes/q01-611-hifi-mobile-pricing-funnel-demo.svg)
+
+Visual specification for the pages not drawn in hi-fi (they reuse the same parts):
+
+| Page | Surfaces (top → bottom) | Type | Parts |
+|---|---|---|---|
+| Home | ink hero · paper products · mist differentiators · sun accountant band · ink founding band · paper CTA card on sun · ink footer | H1 display-xl (56/64), section display-md (36/44), lead 20/30 | header, hero, product tiles (48 px sunSoft icon well), differentiator cards, bands, founding bar, footer |
+| Product template | ink hero with product eyebrow · paper highlights · mist feature grid · paper "included in" · paper FAQ · sun CTA | H1 display-lg (44/52) | CMS blocks: hero, feature highlight, feature grid, package embed, FAQ, CTA |
+| Pricing | mist header · ink founding pill · paper toggle · sunSoft recommender · cards (suggested card on sunSoft with 1.5 px ink border) · amber snapshot note · matrix with ink sticky header · FAQ | H1 display-lg, price 40/48 800 | founding counter, toggle (pill), recommender, package card, matrix, FAQ |
+| For Accountants | ink hero · paper workspace tiles · mist how-it-works · FAQ · sun CTA | as product template | same parts |
+| Demo / Trial | ink demo hero with progress card on inkRaised · mist funnel background with a 480 px paper card | H1 display-sm (30/38) on mobile | stepper (12 px circles, sun = done/current), fields 44 px, primary button 48 px |
+| Blog / article | mist header · paper cards (2 columns) · article at prose width 720 px | article H1 display-md, body 18/30 | breadcrumb, meta line, figure with caption |
+| Legal template | paper; side list (mist card) of the five legal pages; prose 720 px | H1 display-md | version and date line, amber "for client review" note until supplied |
