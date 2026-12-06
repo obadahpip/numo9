@@ -18,10 +18,11 @@ import {
   type GridViewState,
 } from "@numo9/ui";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { lm } from "@/contacts/listMessages";
 import { useFormatMessage, type FormatMessage } from "@/i18n";
+import { anotherDialogOpen, isTypingTarget } from "@/search/shortcuts";
 
 import { refusal, servicesApi, type Service, type ServicePrice } from "./api";
 import { m } from "./messages";
@@ -183,6 +184,29 @@ function Services({ practice }: { practice: string }) {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<{ service: Service | null } | null>(null);
 
+  const root = useRef<HTMLDivElement>(null);
+
+  // Keyboard (O-01-T15, Phase 4 §3.3): N opens a new service, / focuses the search box — never
+  // while typing, with a modifier, or with a dialog open.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTypingTarget(event.target) || anotherDialogOpen()) return;
+      if (event.key === "n" || event.key === "N") {
+        event.preventDefault();
+        setEditing({ service: null });
+      } else if (event.key === "/") {
+        const search = root.current?.querySelector<HTMLInputElement>("input[type=search]");
+        if (search) {
+          event.preventDefault();
+          search.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const load = useCallback(async () => {
     const result = await servicesApi.list(practice, "all");
     if (result.status === 200 && Array.isArray(result.body.services)) {
@@ -267,11 +291,12 @@ function Services({ practice }: { practice: string }) {
   const labels = useLabels(t);
 
   return (
-    <div className="flex flex-col gap-4" data-services-screen="">
+    <div ref={root} className="flex flex-col gap-4" data-services-screen="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
           <p className="max-w-prose text-sm text-fg-muted">{t(m.intro)}</p>
+          <p className="text-xs text-fg-muted">{t(m.shortcuts)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {services.length > 0 ? (
@@ -279,7 +304,11 @@ function Services({ practice }: { practice: string }) {
               {t(m.addStarterShort)}
             </Button>
           ) : null}
-          <Button variant="primary" onClick={() => setEditing({ service: null })}>
+          <Button
+            variant="primary"
+            aria-keyshortcuts="N"
+            onClick={() => setEditing({ service: null })}
+          >
             {t(m.newService)}
           </Button>
         </div>

@@ -6646,7 +6646,11 @@
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
-    "title": "Search"
+    "title": "Search",
+    "practicePages": {
+      "services": "Services",
+      "servicesHint": "Page du cabinet — catalogue des services et prix"
+    }
   },
   "periodClose": {
     "adviserOnly": "Only your accountant (an adviser) can reopen a closed period.",
@@ -13095,6 +13099,7 @@
     "unarchive": "Restaurer",
     "undo": "Annuler",
     "undoAlt": "Affichez les services archivés et restaurez-le depuis son éditeur.",
-    "deleteButton": "Supprimer…"
+    "deleteButton": "Supprimer…",
+    "shortcuts": "Raccourcis : N nouveau service · / rechercher · Échap fermer l’éditeur"
   }
 }

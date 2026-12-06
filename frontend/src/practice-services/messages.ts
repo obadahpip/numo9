@@ -529,4 +529,9 @@ export const m = defineMessages({
     defaultMessage: "{name} deleted.",
     description: "Announcement after deleting a service",
   },
+  shortcuts: {
+    id: "practiceServices.shortcuts",
+    defaultMessage: "Shortcuts: N new service · / search · Esc close the editor",
+    description: "Keyboard hint under the services heading",
+  },
 });
