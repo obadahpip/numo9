@@ -232,3 +232,36 @@ class OAuthClient(AuditedModel, OrgOwnedModel):
     @property
     def is_active(self) -> bool:
         return self.disabled_at is None and self.application_id is not None
+
+
+class IdempotencyRecord(OrgOwnedModel):
+    """One ``Idempotency-Key`` of one credential (W-01-T10): the request's fingerprint and the
+    first response, replayed for 24 hours (``idempotency``). Row-level security: it holds
+    response bodies."""
+
+    credential_id = models.CharField(_("credential"), max_length=64)
+    key = models.CharField(_("idempotency key"), max_length=255)
+    method = models.CharField(_("method"), max_length=8)
+    path = models.CharField(_("path"), max_length=500)
+    request_hash = models.CharField(_("request fingerprint"), max_length=64)
+    status_code = models.PositiveSmallIntegerField(_("status"), null=True, blank=True)
+    response_body = models.JSONField(_("response"), null=True, blank=True)
+    response_headers = models.JSONField(_("response headers"), default=dict, blank=True)
+    completed_at = models.DateTimeField(_("completed"), null=True, blank=True)
+    expires_at = models.DateTimeField(_("expires"))
+
+    class Meta:
+        verbose_name = _("idempotency record")
+        verbose_name_plural = _("idempotency records")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["organisation", "credential_id", "key"],
+                name="public_api_idempotency_once",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["organisation", "expires_at"], name="public_api_idem_expiry_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.method} {self.path} [{self.key}]"

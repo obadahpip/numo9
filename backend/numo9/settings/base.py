@@ -639,6 +639,11 @@ JOBS_SSE_MAX_SECONDS = 25.0
 JOBS_SSE_RETRY_MS = 2000
 # Code-defined schedules, written to the database when beat starts.
 CELERY_BEAT_SCHEDULE = {
+    # Public API retention (W-01-T10, T27): idempotency records after 24 h, request log 30 days.
+    "numo9.public_api.purge": {
+        "task": "numo9.public_api.purge",
+        "schedule": crontab(minute=29, hour=8),  # 08:29 UTC = 03:29 / 04:29 Toronto
+    },
     # Job runs are kept 30 days after they finish (A-08 business rule).
     "numo9.jobs.purge_job_runs": {
         "task": "numo9.jobs.purge_job_runs",

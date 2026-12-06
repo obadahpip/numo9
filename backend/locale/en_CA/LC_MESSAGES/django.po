@@ -28614,3 +28614,33 @@ msgstr ""
 
 msgid "This organisation is read-only: the API can read and export its data but not change it. The organisation owner can reactivate the subscription."
 msgstr ""
+
+msgid "The Idempotency-Key header must be 1 to 255 printable characters without spaces."
+msgstr ""
+
+msgid "This Idempotency-Key was already used for a different request in the last 24 hours. Use a new key for a new request."
+msgstr ""
+
+msgid "A request with this Idempotency-Key is still being processed. Retry in a few seconds."
+msgstr ""
+
+msgid "credential"
+msgstr ""
+
+msgid "request fingerprint"
+msgstr ""
+
+msgid "response"
+msgstr ""
+
+msgid "response headers"
+msgstr ""
+
+msgid "completed"
+msgstr ""
+
+msgid "idempotency record"
+msgstr ""
+
+msgid "idempotency records"
+msgstr ""

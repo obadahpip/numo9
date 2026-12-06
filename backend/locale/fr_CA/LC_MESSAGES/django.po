@@ -30344,6 +30344,36 @@ msgstr "Annuler"
 msgid "This organisation is read-only: the API can read and export its data but not change it. The organisation owner can reactivate the subscription."
 msgstr "Cette organisation est en lecture seule : l'API peut lire et exporter ses données, mais pas les modifier. Le propriétaire de l'organisation peut réactiver l'abonnement."
 
+msgid "The Idempotency-Key header must be 1 to 255 printable characters without spaces."
+msgstr "L'en-tête Idempotency-Key doit compter de 1 à 255 caractères imprimables, sans espace."
+
+msgid "This Idempotency-Key was already used for a different request in the last 24 hours. Use a new key for a new request."
+msgstr "Cette clé Idempotency-Key a déjà servi pour une autre requête au cours des dernières 24 heures. Utilisez une nouvelle clé pour une nouvelle requête."
+
+msgid "A request with this Idempotency-Key is still being processed. Retry in a few seconds."
+msgstr "Une requête avec cette clé Idempotency-Key est encore en traitement. Réessayez dans quelques secondes."
+
+msgid "credential"
+msgstr "identifiant"
+
+msgid "request fingerprint"
+msgstr "empreinte de la requête"
+
+msgid "response"
+msgstr "réponse"
+
+msgid "response headers"
+msgstr "en-têtes de réponse"
+
+msgid "completed"
+msgstr "terminé"
+
+msgid "idempotency record"
+msgstr "enregistrement d'idempotence"
+
+msgid "idempotency records"
+msgstr "enregistrements d'idempotence"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -36,8 +36,9 @@ from numo9.catalogue.drf import CORE, RequiresFeature
 from numo9.rbac.drf import AUTHENTICATED, PUBLIC
 from numo9.tenancy.context import org_context
 
-from . import errors, ratelimit
+from . import errors, idempotency, ratelimit
 from .auth import ApiKeyAuthentication, Principal
+from .models import IdempotencyRecord
 from .oauth import OAuthTokenAuthentication
 from .permissions_drf import PublicApiPermission, principal_of
 
@@ -54,6 +55,8 @@ class PublicAPIView(APIView):
     permission_classes: list[type] = [PublicApiPermission, RequiresFeature]
     throttle_classes: list[type] = []
     versioning_class = None
+    _idempotency: IdempotencyRecord | None = None
+    _ratelimit_headers: dict[str, str] | None = None
 
     @property
     def principal(self) -> Principal | None:
@@ -88,6 +91,11 @@ class PublicAPIView(APIView):
             self.apply_rate_limit(principal)
         self.check_permissions(request)
         self.check_throttles(request)
+        key = request.headers.get(idempotency.HEADER)
+        if key is not None and request.method == "POST" and principal is not None:
+            self._idempotency = idempotency.begin(
+                principal, key, request.method, request.path, request.data
+            )
 
     def apply_rate_limit(self, principal: Principal) -> None:
         """Per-credential and per-organisation buckets (T09); 429 when either is empty."""
@@ -104,10 +112,14 @@ class PublicAPIView(APIView):
         self, request: Request, response: Response, *args: Any, **kwargs: Any
     ) -> Response:
         response = super().finalize_response(request, response, *args, **kwargs)
-        for name, value in getattr(self, "_ratelimit_headers", {}).items():
+        record = self._idempotency
+        if record is not None:
+            self._idempotency = None
+            idempotency.finish(record, response)
+        for name, value in (self._ratelimit_headers or {}).items():
             response[name] = value
         if response.status_code == 429 and isinstance(getattr(response, "data", None), dict):
-            retry = getattr(self, "_ratelimit_headers", {}).get("Retry-After")
+            retry = (self._ratelimit_headers or {}).get("Retry-After")
             if retry:
                 response.data.setdefault("retry_after", int(retry))
         return response
@@ -116,6 +128,8 @@ class PublicAPIView(APIView):
         return errors.exception_handler
 
     def handle_exception(self, exc: Exception) -> Response:
+        if isinstance(exc, idempotency.Replay):
+            return exc.response
         try:
             return super().handle_exception(exc)
         except Exception:
