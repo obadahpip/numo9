@@ -152,4 +152,8 @@ def test_run_calculator_writes_federal_tax(editions: None) -> None:
         D("264.93"),
     )
     assert row.trace["federal"]["per_period"] == "264.93"
-    assert row.net == D("2615.38") - D("147.61") - D("42.63") - D("264.93")
+    # With the provincial engine (N-04-T12/T13) the Ontario tax is deducted as well.
+    assert items["provincial_tax"] > 0
+    assert row.net == (
+        D("2615.38") - D("147.61") - D("42.63") - D("264.93") - items["provincial_tax"]
+    )
