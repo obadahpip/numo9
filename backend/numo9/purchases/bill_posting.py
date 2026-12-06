@@ -283,6 +283,9 @@ def approve(bill: Bill, user: Any, *, with_variance: bool = False) -> Bill:
             },
             actor=person,
         )
+        from numo9.public_api.events import bill_approved
+
+        bill_approved(locked)  # W-01-T21: webhook event, in the approval's transaction
         return locked
 
 

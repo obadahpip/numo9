@@ -343,6 +343,9 @@ def receive_payment(
                 currency=payment.currency,
                 exchange_rate=payment.exchange_rate,
             ).save()
+        from numo9.public_api.events import payment_received
+
+        payment_received(payment, made)  # W-01-T21: webhook event, in the payment's transaction
         return payment
 
 
@@ -482,4 +485,7 @@ def refund_credit(
         refund.save(update_fields=["journal_entry"])
         locked.amount_refunded = Decimal(locked.amount_refunded) + value
         locked.save(update_fields=["amount_refunded"])
+        from numo9.public_api.events import credit_refunded
+
+        credit_refunded(refund)  # W-01-T21: ``payment.refunded``, in the refund's transaction
         return refund

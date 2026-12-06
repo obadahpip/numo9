@@ -187,6 +187,9 @@ def approve(invoice: Invoice, user: Any) -> Invoice:
         from numo9.inventory.sales_hooks import sales_facts
 
         sales_facts(locked)  # H-09: the invoice's rows of the analytics facts
+        from numo9.public_api.events import invoice_posted as publish_posted
+
+        publish_posted(locked)  # W-01-T21: webhook event, in the approval's transaction
         locked.credit_warning = credit.message  # type: ignore[attr-defined]
         return locked
 
@@ -273,4 +276,7 @@ def void(invoice: Invoice, user: Any, *, date: Any = None, reason: str = "") -> 
             meta={"number": locked.number, "reason": " ".join((reason or "").split())},
             actor=person,
         )
+        from numo9.public_api.events import invoice_voided as publish_voided
+
+        publish_voided(locked)  # W-01-T21: webhook event, in the void's transaction
         return locked

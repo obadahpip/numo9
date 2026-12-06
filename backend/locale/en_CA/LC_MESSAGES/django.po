@@ -30858,3 +30858,60 @@ msgstr ""
 
 msgid "The receipt isn't ready yet."
 msgstr ""
+
+msgid "A contact was created or changed (the fields that changed are named)."
+msgstr ""
+
+msgid "A customer payment was recorded and allocated (or kept as credit)."
+msgstr ""
+
+msgid "A pay run was posted to the ledger (totals only: no SIN, no bank details)."
+msgstr ""
+
+msgid "A posted invoice was changed: a new revision (101-1) supersedes the previous one."
+msgstr ""
+
+msgid "A posted invoice was voided: its journal is reversed, its number kept."
+msgstr ""
+
+msgid "A supplier bill was approved and posted to accounts payable."
+msgstr ""
+
+msgid "A tax payment (GST/HST, payroll remittance, corporate tax…) was confirmed paid."
+msgstr ""
+
+msgid "An invoice was approved: it has a number and is in the ledger."
+msgstr ""
+
+msgid "Bill approved"
+msgstr ""
+
+msgid "Contact updated"
+msgstr ""
+
+msgid "Invoice posted"
+msgstr ""
+
+msgid "Invoice revised"
+msgstr ""
+
+msgid "Money was paid back to a customer (a credit refund or a card refund)."
+msgstr ""
+
+msgid "Payment refunded"
+msgstr ""
+
+msgid "Sent by “Send test event” to check an endpoint receives and verifies deliveries."
+msgstr ""
+
+msgid "Stock moved"
+msgstr ""
+
+msgid "Stock of tracked items changed (receipt, sale, adjustment, transfer, reversal)."
+msgstr ""
+
+msgid "Tax payment confirmed"
+msgstr ""
+
+msgid "Test event"
+msgstr ""

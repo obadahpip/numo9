@@ -32588,6 +32588,63 @@ msgstr "Entrez un montant comme 250,00."
 msgid "The receipt isn't ready yet."
 msgstr "Le reçu n’est pas encore prêt."
 
+msgid "A contact was created or changed (the fields that changed are named)."
+msgstr "Un contact a été créé ou modifié (les champs modifiés sont indiqués)."
+
+msgid "A customer payment was recorded and allocated (or kept as credit)."
+msgstr "Un paiement client a été enregistré et imputé (ou conservé en crédit)."
+
+msgid "A pay run was posted to the ledger (totals only: no SIN, no bank details)."
+msgstr "Une paie a été comptabilisée au grand livre (totaux seulement : aucun NAS ni renseignement bancaire)."
+
+msgid "A posted invoice was changed: a new revision (101-1) supersedes the previous one."
+msgstr "Une facture comptabilisée a été modifiée : une nouvelle révision (101-1) remplace la précédente."
+
+msgid "A posted invoice was voided: its journal is reversed, its number kept."
+msgstr "Une facture comptabilisée a été annulée : son écriture est contrepassée, son numéro conservé."
+
+msgid "A supplier bill was approved and posted to accounts payable."
+msgstr "Une facture fournisseur a été approuvée et comptabilisée aux comptes fournisseurs."
+
+msgid "A tax payment (GST/HST, payroll remittance, corporate tax…) was confirmed paid."
+msgstr "Un paiement d'impôt (TPS/TVH, versement de retenues à la source, impôt des sociétés…) a été confirmé."
+
+msgid "An invoice was approved: it has a number and is in the ledger."
+msgstr "Une facture a été approuvée : elle a un numéro et figure au grand livre."
+
+msgid "Bill approved"
+msgstr "Facture fournisseur approuvée"
+
+msgid "Contact updated"
+msgstr "Contact modifié"
+
+msgid "Invoice posted"
+msgstr "Facture comptabilisée"
+
+msgid "Invoice revised"
+msgstr "Facture révisée"
+
+msgid "Money was paid back to a customer (a credit refund or a card refund)."
+msgstr "De l'argent a été remboursé à un client (remboursement d'un crédit ou d'un paiement par carte)."
+
+msgid "Payment refunded"
+msgstr "Paiement remboursé"
+
+msgid "Sent by “Send test event” to check an endpoint receives and verifies deliveries."
+msgstr "Envoyé par « Envoyer un événement test » pour vérifier qu'un point de terminaison reçoit et vérifie les livraisons."
+
+msgid "Stock moved"
+msgstr "Mouvement de stock"
+
+msgid "Stock of tracked items changed (receipt, sale, adjustment, transfer, reversal)."
+msgstr "Le stock d'articles suivis a changé (réception, vente, ajustement, transfert, contrepassation)."
+
+msgid "Tax payment confirmed"
+msgstr "Paiement d'impôt confirmé"
+
+msgid "Test event"
+msgstr "Événement test"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
