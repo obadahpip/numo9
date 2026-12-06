@@ -30374,6 +30374,24 @@ msgstr "enregistrement d'idempotence"
 msgid "idempotency records"
 msgstr "enregistrements d'idempotence"
 
+msgid "This cursor isn't valid for this list. Start again without a cursor, or use the next_cursor of the previous page with the same filters."
+msgstr "Ce curseur n'est pas valide pour cette liste. Recommencez sans curseur, ou utilisez le next_cursor de la page précédente avec les mêmes filtres."
+
+msgid "Use a whole number from 1 to 200."
+msgstr "Utilisez un nombre entier de 1 à 200."
+
+msgid "Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z."
+msgstr "Utilisez une date ou une date-heure ISO 8601, p. ex. 2026-12-01T00:00:00Z."
+
+msgid "Use the record's id (a UUID)."
+msgstr "Utilisez l'identifiant du dossier (un UUID)."
+
+msgid "Unknown status. Use one of: %(allowed)s."
+msgstr "Statut inconnu. Utilisez l'un des suivants : %(allowed)s."
+
+msgid "This list can't be filtered by contact."
+msgstr "Cette liste ne peut pas être filtrée par contact."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

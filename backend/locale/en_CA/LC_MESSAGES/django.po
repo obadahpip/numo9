@@ -28644,3 +28644,21 @@ msgstr ""
 
 msgid "idempotency records"
 msgstr ""
+
+msgid "This cursor isn't valid for this list. Start again without a cursor, or use the next_cursor of the previous page with the same filters."
+msgstr ""
+
+msgid "Use a whole number from 1 to 200."
+msgstr ""
+
+msgid "Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z."
+msgstr ""
+
+msgid "Use the record's id (a UUID)."
+msgstr ""
+
+msgid "Unknown status. Use one of: %(allowed)s."
+msgstr ""
+
+msgid "This list can't be filtered by contact."
+msgstr ""
