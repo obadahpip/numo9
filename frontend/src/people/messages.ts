@@ -217,8 +217,8 @@ export const prm = defineMessages({
   tab: {
     id: "people.profile.tab",
     defaultMessage:
-      "{tab, select, overview {Overview} job {Job & pay} tax {Tax} benefits {Benefits} bank {Bank} leave {Leave} documents {Documents} payHistory {Pay history} audit {Audit} other {{tab}}}",
-    description: "Profile tab names (keyboard Alt+1 … Alt+9)",
+      "{tab, select, overview {Overview} job {Job & pay} tax {Tax} benefits {Benefits} bank {Bank} leave {Leave} documents {Documents} payHistory {Pay history} audit {Audit} onboarding {Onboarding} other {{tab}}}",
+    description: "Profile tab names (keyboard Alt+1 … Alt+9; Onboarding, the 10th, has none)",
   },
   save: { id: "people.profile.save", defaultMessage: "Save", description: "Save (Ctrl+S)" },
   saving: { id: "people.profile.saving", defaultMessage: "Saving…", description: "Busy" },

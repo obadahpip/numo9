@@ -53,6 +53,7 @@ export const TABS = [
   "documents",
   "payHistory",
   "audit",
+  "onboarding",
 ] as const;
 export type ProfileTab = (typeof TABS)[number];
 
@@ -213,6 +214,12 @@ export interface WorkerProfileProps {
   initialTab?: ProfileTab;
   /** Renders the Benefits tab (N-03-T14: pay items and the automobile calculator). */
   renderBenefits?: SinSlot;
+  /** Renders the Tax tab (M-04-T12: the TD1 helper). */
+  renderTax?: SinSlot;
+  /** Renders the Onboarding tab (M-04-T11: the onboarding / offboarding checklist). */
+  renderOnboarding?: SinSlot;
+  /** Renders next to the status chip (N-11-T10: the classification badge). */
+  renderBadge?: SinSlot;
 }
 
 export function WorkerProfile({
@@ -226,6 +233,9 @@ export function WorkerProfile({
   renderLeave,
   initialTab = "overview",
   renderBenefits,
+  renderBadge,
+  renderOnboarding,
+  renderTax,
 }: Readonly<WorkerProfileProps>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -670,6 +680,8 @@ export function WorkerProfile({
         </div>
       );
     if (current === "leave" && renderLeave) return renderLeave(worker);
+    if (current === "onboarding" && renderOnboarding) return renderOnboarding(worker);
+    if (current === "tax" && renderTax) return renderTax(worker);
     if (current === "audit")
       return (
         <div className="flex flex-col gap-3">
@@ -705,6 +717,7 @@ export function WorkerProfile({
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-semibold text-fg">{worker.display_name}</h1>
               <WorkerStatusChip status={worker.status} />
+              {renderBadge ? renderBadge(worker) : null}
               {dirty ? <Badge tone="warning">{fm(prm.unsaved)}</Badge> : null}
             </div>
             <p className="text-sm text-fg-muted">
@@ -768,7 +781,7 @@ export function WorkerProfile({
             id={`worker-tab-${key}`}
             aria-selected={tab === key}
             aria-controls={`worker-panel-${key}`}
-            aria-keyshortcuts={`Alt+${index + 1}`}
+            aria-keyshortcuts={index < 9 ? `Alt+${index + 1}` : undefined}
             tabIndex={tab === key ? 0 : -1}
             className={`min-h-11 px-1 text-sm ${
               tab === key ? "border-b-2 border-fg font-semibold text-fg" : "text-fg-muted"

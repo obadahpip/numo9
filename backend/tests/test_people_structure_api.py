@@ -202,5 +202,5 @@ def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     ):
         assert f"/api/v1/o/{{org}}/people/{route}" in paths
     results = run_sweep(urlconf="tests.people_sweep_urls")
-    assert len(results) == 15  # 7 worker routes (M-01) + 8 structure routes
+    assert len(results) == 36  # 7 worker + 8 structure + 9 classification + 12 onboarding (M-04)
     assert [r.problems for r in results if not r.ok] == []

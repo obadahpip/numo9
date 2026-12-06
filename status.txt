@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1817   Remaining: 970   Progress: 65.20%
+TOTAL ATOMIC TASKS: 2787   Completed: 1825   Remaining: 962   Progress: 65.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2154,7 +2154,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-04-T02 — ChecklistTemplate / ChecklistTask models + default onboarding & offboarding templates
 ✅ M-04-T03 — WorkerChecklist instantiation on hire/termination (Celery signal)
 ✅ M-04-T07 — Direct-deposit capture flow (bank fields encrypted, void-cheque upload, verification status)
-❌ M-04-T13 — i18n + a11y
+✅ M-04-T13 — i18n + a11y
 ❌ M-04-T14 — Tests: hire → checklist → TD1 → active; terminate → final run draft
 ✅ M-04-T15 — Docs
 
@@ -2377,10 +2377,10 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-08-T18 — Issue to employees (self-service + email) and lock SlipYear "generated"
 
 [N-11]
-❌ N-11-T07 — Contractor payments path: payments via bill/AP or contractor run without deductions, mapped to T4A box 048
-❌ N-11-T08 — APIs /people/classifications/ feature payroll.classification
-❌ N-11-T09 — Questionnaire UI (factor cards, guidance, evidence upload, progress)
-❌ N-11-T10 — Determination card + history timeline + worker badge
+✅ N-11-T07 — Contractor payments path: payments via bill/AP or contractor run without deductions, mapped to T4A box 048
+✅ N-11-T08 — APIs /people/classifications/ feature payroll.classification
+✅ N-11-T09 — Questionnaire UI (factor cards, guidance, evidence upload, progress)
+✅ N-11-T10 — Determination card + history timeline + worker badge
 
 [N-03]
 ❌ N-03-T15 — Fixture set: one employee per benefit type → expected T4 boxes
@@ -2395,9 +2395,9 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [M-04]
 ❌ M-04-T09 — Offboarding wizard: last day, reason (ROE code), final pay off-cycle run draft, vacation payout, access revocation, ROE draft
-❌ M-04-T10 — APIs /checklists/, /td1/, /direct-deposit/, /offboarding/ (feature hr.core)
-❌ M-04-T11 — Checklist UI (progress, assignee, due, complete with note)
-❌ M-04-T12 — TD1 helper UI (line-by-line guidance, totals, upload signed copy)
+✅ M-04-T10 — APIs /checklists/, /td1/, /direct-deposit/, /offboarding/ (feature hr.core)
+✅ M-04-T11 — Checklist UI (progress, assignee, due, complete with note)
+✅ M-04-T12 — TD1 helper UI (line-by-line guidance, totals, upload signed copy)
 
 [M-06]
 ❌ M-06-T05 — Profile change requests (bank/TD1 → HR approval optional per org; address immediate)

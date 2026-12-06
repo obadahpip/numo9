@@ -29,7 +29,7 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     # sheets, L-01; 0012 finance credit terms, FN-04; 0013 the EOQ engine, H-11; 0014 GIFI export,
     # G-07; 0015 payroll core, N-01; 0016 finance reports, FN-05; 0017 inventory pricing, H-12; 0018
     # HR core, M-01; 0019 corporate tax, G-08; 0020 payroll core write, N-02; 0021 HR documents,
-    # M-05; 0022 leave, M-03) are re-seeded the same way.
+    # M-05; 0022 leave, M-03; 0023 worker classification, N-11) are re-seeded the same way.
     for module in (
         "0003_seed_catalogue",
         "0004_items_feature_keys",
@@ -51,6 +51,7 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
         "0020_payroll_core_write_feature_key",
         "0021_hr_documents_feature_keys",
         "0022_hr_leave_feature_keys",
+        "0023_payroll_classification_feature_keys",
     ):
         seed = importlib.import_module(f"numo9.catalogue.migrations.{module}").seed
         seed(kwargs.get("apps") or global_apps, missing_only=True)

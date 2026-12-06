@@ -52,3 +52,35 @@ BANK_VIEW = register(
         Risk.HIGH,
     )
 )
+
+# ---- Worker classification (N-11-T08) -----------------------------------------------------------
+# Module ``payroll``: a determination sets the source-deduction treatment (CPP / EI / income tax
+# withheld or not, T4 vs T4A). The Payroll role and the practice payroll specialist get all three;
+# owners / admins too; the HR role none (it isn't a payroll decision of HR's).
+
+CLASSIFICATION_VIEW = register(
+    Permission(
+        "payroll.classification.view",
+        _("See worker-classification assessments, suggestions and determinations"),
+        "payroll",
+        Risk.LOW,
+    )
+)
+
+CLASSIFICATION_EDIT = register(
+    Permission(
+        "payroll.classification.edit",
+        _("Start and answer worker-classification assessments and attach evidence"),
+        "payroll",
+        Risk.MEDIUM,
+    )
+)
+
+CLASSIFICATION_DETERMINE = register(
+    Permission(
+        "payroll.classification.determine",
+        _("Record a worker's classification (employee or contractor treatment, audited)"),
+        "payroll",
+        Risk.HIGH,
+    )
+)

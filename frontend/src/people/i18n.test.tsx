@@ -41,6 +41,14 @@ const SAME_IN_BOTH = new Set([
   "people.orgChart.card",
   "people.orgChart.listItem",
   "people.assignment.summary",
+  // N-11-T09 / T10: icons + the title, "{name}, version {version}", "Classification"
+  "people.classification.factorItem",
+  "people.classification.setVersion",
+  "people.classification.badge.column",
+  // M-04-T11: "{name} · {date}"
+  "people.onboarding.checklist.doneBy",
+  // M-04-T12: "{form} {year}"
+  "people.onboarding.td1.form",
 ]);
 
 it("translates every M-01 message to Canadian French", () => {

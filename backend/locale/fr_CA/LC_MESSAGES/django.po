@@ -29019,6 +29019,151 @@ msgstr "Relevé d’emploi retiré"
 msgid "Record of Employment exported for ROE Web"
 msgstr "Relevé d’emploi exporté pour RE Web"
 
+#, python-format
+msgid "%(worker)s is an employee on %(date)s: employees are paid through a pay run, with source deductions."
+msgstr "%(worker)s est un employé le %(date)s : les employés sont payés au moyen d'une paie, avec les retenues à la source."
+
+msgid "A contractor payment is more than zero."
+msgstr "Un paiement à un entrepreneur doit être supérieur à zéro."
+
+msgid "Add at least one contractor to pay."
+msgstr "Ajoutez au moins un entrepreneur à payer."
+
+msgid "Choose the expense account for the contractor fees."
+msgstr "Choisissez le compte de charges pour les honoraires de l'entrepreneur."
+
+msgid "Contractor fees"
+msgstr "Honoraires d'entrepreneur"
+
+msgid "A determined assessment is kept: start a new assessment instead."
+msgstr "Une évaluation déterminée est conservée : commencez plutôt une nouvelle évaluation."
+
+msgid "Answer the worker-classification questionnaire, attach evidence and record determinations (employee or contractor treatment)"
+msgstr "Répondre au questionnaire de classification des travailleurs, joindre des pièces justificatives et consigner les déterminations (traitement d'employé ou d'entrepreneur)"
+
+msgid "Choose a worker."
+msgstr "Choisissez un travailleur."
+
+msgid "Record a worker's classification (employee or contractor treatment, audited)"
+msgstr "Consigner la classification d'un travailleur (traitement d'employé ou d'entrepreneur, journalisé)"
+
+msgid "See worker-classification assessments, suggestions and determinations"
+msgstr "Voir les évaluations de classification des travailleurs, les suggestions et les déterminations"
+
+msgid "See worker-classification assessments, suggestions, determinations and their history"
+msgstr "Voir les évaluations de classification des travailleurs, les suggestions, les déterminations et leur historique"
+
+msgid "Start and answer worker-classification assessments and attach evidence"
+msgstr "Commencer et remplir les évaluations de classification des travailleurs et joindre des pièces justificatives"
+
+msgid "Age amount"
+msgstr "Montant en raison de l'âge"
+
+msgid "Already claimed with another employer or payer this year: the claim on this form is 0 (claim code 0)."
+msgstr "Déjà demandé auprès d'un autre employeur ou payeur cette année : la demande sur ce formulaire est de 0 (code de demande 0)."
+
+msgid "Amounts transferred from a dependant"
+msgstr "Montants transférés d'une personne à charge"
+
+msgid "Amounts transferred from a spouse or common-law partner"
+msgstr "Montants transférés de l'époux ou du conjoint de fait"
+
+msgid "Any other credit the form lists (caregiver, transfers, …): their total."
+msgstr "Tout autre crédit prévu au formulaire (aidant naturel, transferts, …) : leur total."
+
+msgid "Basic personal amount"
+msgstr "Montant personnel de base"
+
+msgid "Canada caregiver amount for an eligible dependant or spouse"
+msgstr "Montant canadien pour aidant naturel pour une personne à charge admissible ou l'époux"
+
+msgid "Canada caregiver amount for dependants 18 or older"
+msgstr "Montant canadien pour aidant naturel pour les personnes à charge de 18 ans ou plus"
+
+msgid "Canada caregiver amount for infirm children under 18"
+msgstr "Montant canadien pour aidant naturel pour enfants à charge ayant une déficience âgés de moins de 18 ans"
+
+msgid "Disability amount"
+msgstr "Montant pour personnes handicapées"
+
+msgid "Eligible dependant amount"
+msgstr "Montant pour une personne à charge admissible"
+
+msgid "Eligible pension income, up to the maximum."
+msgstr "Revenu de pension admissible, jusqu'au maximum."
+
+msgid "Eligible pension or annuity income, up to the form's maximum."
+msgstr "Revenu de pension ou de rente admissible, jusqu'au maximum prévu au formulaire."
+
+msgid "Eligible tuition fees for courses taken this year."
+msgstr "Frais de scolarité admissibles pour les cours suivis cette année."
+
+msgid "Everyone resident in Canada can claim it. The amount of the payroll tables in use is proposed; a worker with a high net income enters the reduced amount from the form."
+msgstr "Tout résident du Canada peut le demander. Le montant des tables de paie en vigueur est proposé; un travailleur dont le revenu net est élevé inscrit le montant réduit indiqué au formulaire."
+
+msgid "Extra income tax the worker asks to have deducted from every pay."
+msgstr "Impôt sur le revenu supplémentaire que le travailleur demande de retenir sur chaque paie."
+
+msgid "For a worker 65 or older at the end of the year."
+msgstr "Pour un travailleur de 65 ans ou plus à la fin de l'année."
+
+msgid "For a worker who will be 65 or older on 31 December; reduced as income rises."
+msgstr "Pour un travailleur qui aura 65 ans ou plus le 31 décembre; réduit à mesure que le revenu augmente."
+
+msgid "For a worker with an approved Form T2201 (Disability Tax Credit Certificate)."
+msgstr "Pour un travailleur dont le formulaire T2201 (Certificat pour le crédit d'impôt pour personnes handicapées) a été approuvé."
+
+msgid "For a worker without a spouse who supports a relative living with them."
+msgstr "Pour un travailleur sans époux qui subvient aux besoins d'un proche vivant avec lui."
+
+msgid "For an infirm spouse, common-law partner or eligible dependant 18 or older."
+msgstr "Pour un époux, un conjoint de fait ou une personne à charge admissible de 18 ans ou plus ayant une déficience."
+
+msgid "For each infirm child under 18 at the end of the year."
+msgstr "Pour chaque enfant ayant une déficience âgé de moins de 18 ans à la fin de l'année."
+
+msgid "For each other infirm dependant 18 or older."
+msgstr "Pour chaque autre personne à charge ayant une déficience âgée de 18 ans ou plus."
+
+msgid "Lives in a prescribed northern zone (Form TD1-IN)."
+msgstr "Habite une zone nordique visée par règlement (formulaire TD1-IN)."
+
+msgid "Non-resident of Canada with less than 90 % of world income in Canada: the claim is 0."
+msgstr "Non-résident du Canada dont moins de 90 % du revenu mondial est gagné au Canada : la demande est de 0."
+
+msgid "Other credits on the form"
+msgstr "Autres crédits du formulaire"
+
+msgid "Pension income amount"
+msgstr "Montant pour revenu de pension"
+
+msgid "Spouse or common-law partner amount"
+msgstr "Montant pour époux ou conjoint de fait"
+
+msgid "The province's amount from the payroll tables in use is proposed; copy the form."
+msgstr "Le montant de la province selon les tables de paie en vigueur est proposé; recopiez le formulaire."
+
+msgid "Total income for the year will be less than the total claim: no income tax is deducted (claim code E)."
+msgstr "Le revenu total de l'année sera inférieur à la demande totale : aucun impôt sur le revenu n'est retenu (code de demande E)."
+
+msgid "Tuition (full-time and part-time)"
+msgstr "Frais de scolarité (temps plein et temps partiel)"
+
+msgid "Unused age, pension, tuition or disability amounts of the spouse."
+msgstr "Montants inutilisés de l'époux pour l'âge, la pension, les frais de scolarité ou les personnes handicapées."
+
+msgid "Unused disability or tuition amounts of a dependant."
+msgstr "Montants inutilisés d'une personne à charge pour personnes handicapées ou frais de scolarité."
+
+msgid "When the worker supports a spouse or common-law partner with a low net income."
+msgstr "Lorsque le travailleur subvient aux besoins d'un époux ou conjoint de fait ayant un faible revenu net."
+
+msgid "When the worker supports a spouse with a low net income."
+msgstr "Lorsque le travailleur subvient aux besoins d'un époux ayant un faible revenu net."
+
+msgid "With an approved disability certificate."
+msgstr "Avec un certificat pour personnes handicapées approuvé."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

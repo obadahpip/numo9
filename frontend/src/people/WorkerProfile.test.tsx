@@ -61,7 +61,7 @@ it("navigates the nine tabs with Alt+1..9 and arrows; stubs name N-02 and N-03",
   serve();
   renderWithIntl(<WorkerProfile org={ORG} id={WORKER_ID} />);
   await screen.findByRole("heading", { name: "Maya Chen" });
-  expect(screen.getAllByRole("tab")).toHaveLength(9);
+  expect(screen.getAllByRole("tab")).toHaveLength(10); // + Onboarding (M-04-T11)
   await userEvent.keyboard("{Alt>}2{/Alt}");
   expect(screen.getByRole("tab", { name: "Job & pay" })).toHaveAttribute("aria-selected", "true");
   expect(screen.getByText(/arrive with pay runs \(N-02\)/)).toBeInTheDocument();

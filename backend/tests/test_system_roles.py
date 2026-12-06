@@ -211,6 +211,10 @@ def test_functional_roles_start_small() -> None:
         "payroll.roe.view",
         "payroll.roe.manage",
         "payroll.roe.generate",
+        # N-11-T08: worker classification — questionnaire, evidence and the determination.
+        "payroll.classification.view",
+        "payroll.classification.edit",
+        "payroll.classification.determine",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

@@ -78,8 +78,9 @@ province's form from the move. Contractors paid without withholding need no TD1.
 ## Coming next
 
 The offboarding wizard (last day, ROE reason, final-pay run draft, vacation payout, end of
-self-service access), the checklist, TD1 and direct-deposit screens and their API arrive with the
-next M-04 tasks; pay runs (N-02) complete the final-pay tasks.
+self-service access) arrives with M-04-T09; pay runs (N-02) complete the final-pay tasks. Until
+then the offboarding endpoint shows the last day, the reason and the offboarding checklist's
+final-pay tasks.
 
 ## For developers
 
@@ -110,3 +111,16 @@ next M-04 tasks; pay runs (N-02) complete the final-pay tasks.
   - `resolve(total, jurisdiction, day, exempt=False)` / `resolve_code(total, table)` — the
     claim-code rule (M-04-T05); `capture`, `attach_signed_form`, `signed_forms`, `claims_of` —
     recording forms (M-04-T04).
+- **API** (M-04-T10, `numo9.people.onboarding_api`, under `/api/v1/o/<org>/people/`):
+  `checklists` (`worker`, `kind`, `status`), `checklists/<id>` (items in words, progress and its
+  sentence, `my_roles` for "Mine"), `checklists/<id>/items/<code>` (`complete` / `skip` /
+  `reopen` with a note); `td1?worker=&tax_year=` (forms needed and missing, helper lines with
+  guidance — `numo9.people.td1_lines` —, the edition's basic personal amounts), `td1` (capture,
+  source HR), `td1/preview` (live claim code), `td1/<id>`, `td1/<id>/signed-forms`;
+  `direct-deposit?worker=` (status, masked submissions — never a number), `direct-deposit`
+  (entered by HR), `direct-deposit/<id>/documents` / `verify` / `reject`; `offboarding?worker=`.
+  Feature `payroll.hr_core.read` / `.write`; permissions `hr.worker.view` / `.edit`.
+- **Screens** (`frontend/src/people/onboarding`): the profile's **Onboarding** tab (checklist with
+  progress, filters All / Mine / Overdue, Complete… / Skip… with a note, Reopen — M-04-T11) and the
+  **Tax** tab's TD1 helper (each line with guidance, total and claim code as you type, flags,
+  additional tax, signed-copy upload — M-04-T12).
