@@ -1,0 +1,51 @@
+# Ontario — Employment Standards Act, 2000, ss. 24, 26, 27 (public holidays) and ss. 33–35.2
+# (vacation: 4 % under 5 years, 6 % from 5 years). Seeded rule ON/standard: 4 work weeks before
+# the work week of the holiday (Sunday start), regular wages + vacation pay ÷ 20; last scheduled
+# day before and first after; worked: 1.5× + holiday pay; not eligible and worked: 1.5×.
+jurisdiction: 'ON'
+province: 'ON'
+stat_pay:
+- name: hourly, worked Canada Day 7.5 h
+  # window Sun 31 May – Sat 27 Jun (the week of Wed 1 Jul starts Sun 28 Jun); 20 weekdays worked
+  # (3,300.00 + 132.00 vacation pay) ÷ 20 = 171.60; overtime is not regular wages
+  # premium 7.5 h × 22.00 × 1.5 = 247.50; total 419.10
+  holiday: '2026-07-01'
+  hire_date: '2024-03-04'
+  hours_worked: '7.5'
+  regular_rate: '22.00'
+  earnings:
+  - {kind: regular, amount: '3300.00'}
+  - {kind: vacation_pay, amount: '132.00'}
+  - {kind: overtime, amount: '198.00', day: '2026-06-10'}
+  expect: {status: eligible, reasons: [], window: ['2026-05-31', '2026-06-27'], days_worked: null, stat_pay: '171.60', holiday_pay: '171.60', premium: '247.50', total: '419.10'}
+- name: absent without reason the first scheduled day after
+  # Thu 2 Jul absent → not eligible (s. 26(2)); not worked → nothing paid
+  holiday: '2026-07-01'
+  hire_date: '2024-03-04'
+  absent: ['2026-07-02']
+  earnings:
+  - {kind: regular, amount: '4000.00'}
+  expect: {status: not_eligible, reasons: ['holidays.statpay.absent_after'], window: ['2026-05-31', '2026-06-27'], days_worked: null, stat_pay: '200.00', holiday_pay: '0.00', premium: '0.00', total: '0.00'}
+- name: not eligible and worked 8 h — premium pay only
+  # Tue 30 Jun absent → not eligible; worked 8 h × 20.00 × 1.5 (ineligible multiplier) = 240.00
+  holiday: '2026-07-01'
+  hire_date: '2024-03-04'
+  absent: ['2026-06-30']
+  hours_worked: '8'
+  regular_rate: '20.00'
+  earnings:
+  - {kind: regular, amount: '3200.00'}
+  expect: {status: not_eligible, reasons: ['holidays.statpay.absent_before'], window: ['2026-05-31', '2026-06-27'], days_worked: null, stat_pay: '160.00', holiday_pay: '0.00', premium: '240.00', total: '240.00'}
+vacation:
+  # hired 12 Mar 2021: 5 years → 6 %
+  # period: salary 2,400.00 + overtime 150.00 (+ bonus 500.00, not vacationable) = 2,550.00 × 6 % = 153.00
+  # bank 300.00 + 153.00 = 453.00; final run: salary 1,200.00 × 6 % = 72.00 → payout 453.00 + 72.00 = 525.00
+  hire_date: '2021-03-12'
+  bank: '300.00'
+  period: {day: '2026-11-20', items: [[salary, '2400.00'], [overtime, '150.00'], [bonus, '500.00']]}
+  rate: '6'
+  vacationable: '2550.00'
+  accrual: '153.00'
+  balance_after: '453.00'
+  terminated: '2026-12-04'
+  final: {day: '2026-12-11', items: [[salary, '1200.00']], accrual: '72.00', payout: '525.00'}

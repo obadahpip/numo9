@@ -1,0 +1,42 @@
+# Québec — Act respecting labour standards (CQLR c. N-1.1), ss. 60–65 (statutory holidays) and
+# ss. 66–74 (vacation: 4 % under 3 years of uninterrupted service, 6 % from 3 years). Seeded rule
+# QC/standard: indemnity = 1/20 of wages (regular, vacation and holiday indemnities) in the 4
+# complete weeks of pay before the week of the holiday, overtime excluded; working day before and
+# after; worked: wages for the hours (1.0×) + the indemnity.
+jurisdiction: 'QC'
+province: 'QC'
+stat_pay:
+- name: weekly pay, worked Canada Day 8 h
+  # window Sun 31 May – Sat 27 Jun; Wed 24 Jun (Fête nationale) is a day off → 19 weekdays worked
+  # regular 3,800.00 + the 24 Jun indemnity 200.00 = 4,000.00 ÷ 20 = 200.00; overtime 250.00 excluded
+  # worked: 8 h × 25.00 × 1.0 = 200.00 + indemnity 200.00 = 400.00
+  holiday: '2026-07-01'
+  hire_date: '2024-03-04'
+  hours_worked: '8'
+  regular_rate: '25.00'
+  earnings:
+  - {kind: regular, amount: '3800.00'}
+  - {kind: stat_holiday_pay, amount: '200.00', day: '2026-06-24'}
+  - {kind: overtime, amount: '250.00', day: '2026-06-11'}
+  expect: {status: eligible, reasons: [], window: ['2026-05-31', '2026-06-27'], days_worked: null, stat_pay: '200.00', holiday_pay: '200.00', premium: '200.00', total: '400.00'}
+- name: absent without reason the working day before
+  # Tue 30 Jun absent → not eligible (s. 65); nothing paid
+  holiday: '2026-07-01'
+  hire_date: '2024-03-04'
+  absent: ['2026-06-30']
+  earnings:
+  - {kind: regular, amount: '3800.00'}
+  expect: {status: not_eligible, reasons: ['holidays.statpay.absent_before'], window: ['2026-05-31', '2026-06-27'], days_worked: null, stat_pay: '190.00', holiday_pay: '0.00', premium: '0.00', total: '0.00'}
+vacation:
+  # hired 1 May 2023: 3 years → 6 %
+  # period: salary 1,000.00 + overtime 75.00 = 1,075.00 × 6 % = 64.50; bank 0.00 → 64.50
+  # final run: salary 1,000.00 × 6 % = 60.00 → payout 64.50 + 60.00 = 124.50
+  hire_date: '2023-05-01'
+  bank: '0.00'
+  period: {day: '2026-11-22', items: [[salary, '1000.00'], [overtime, '75.00']]}
+  rate: '6'
+  vacationable: '1075.00'
+  accrual: '64.50'
+  balance_after: '64.50'
+  terminated: '2026-11-27'
+  final: {day: '2026-11-29', items: [[salary, '1000.00']], accrual: '60.00', payout: '124.50'}
