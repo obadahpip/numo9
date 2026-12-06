@@ -65,9 +65,18 @@ def test_bank_file_route_uses_the_bank_file_key_and_clears_provider() -> None:
     a = org()
     config = route(a, "bank_file", "fake")
     assert (config.provider_key, config.effective_provider_key) == ("", "bank_file")
-    with pytest.raises(ProviderUnavailable) as error:  # the bank-file adapter comes in P-06-T11
-        resolve_route(a)
-    assert error.value.code == "taxproviders.provider_unknown"
+    resolution = resolve_route(a)  # the bank-file adapter (P-06-T11)
+    assert (resolution.route, resolution.provider_key) == ("bank_file", "bank_file")
+    assert type(resolution.provider).__name__ == "BankBillPaymentFileProvider"
+    registry.unregister("bank_file")
+    try:
+        with pytest.raises(ProviderUnavailable) as error:
+            resolve_route(a)
+        assert error.value.code == "taxproviders.provider_unknown"
+    finally:
+        from numo9.taxproviders.adapters.bank_file import BankBillPaymentFileProvider
+
+        registry.register(BankBillPaymentFileProvider, route="bank_file")
 
 
 def test_flagged_provider_needs_the_flag_for_the_organisation() -> None:

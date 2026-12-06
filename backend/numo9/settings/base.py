@@ -889,6 +889,12 @@ NUMO9_TAXPAY_STUB_TOKEN = env_str("NUMO9_TAXPAY_STUB_TOKEN", "")
 # The bank-file route (P-06-T11) builds files only from payee details the Client confirmed; on in
 # development and tests to use the placeholder payees of numo9/taxproviders/data/payees.json.
 NUMO9_TAXPAY_ALLOW_UNCONFIRMED_PAYEES = env_bool("NUMO9_TAXPAY_ALLOW_UNCONFIRMED_PAYEES", False)
+# The production provider (P-06-T12, ADR-0017): empty until the Client chooses one; credentials
+# are platform-level (the client certificate and key are file paths mounted as secrets).
+NUMO9_TAXPAY_PROVIDER_URL = env_str("NUMO9_TAXPAY_PROVIDER_URL", "")
+NUMO9_TAXPAY_PROVIDER_TOKEN = env_str("NUMO9_TAXPAY_PROVIDER_TOKEN", "")
+NUMO9_TAXPAY_PROVIDER_CLIENT_CERT = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_CERT", "")
+NUMO9_TAXPAY_PROVIDER_CLIENT_KEY = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_KEY", "")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")

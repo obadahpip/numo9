@@ -27,3 +27,10 @@ class TaxProvidersConfig(AppConfig):
         from .adapters.bank_file import BankBillPaymentFileProvider
 
         registry.register(BankBillPaymentFileProvider, route="bank_file")
+
+        # The production provider (P-06-T12): a skeleton behind the platform flag until the
+        # Client chooses the provider (ADR-0017).
+        from .adapters.production import ProductionTaxPaymentProvider
+        from .registry import PRODUCTION_FLAG
+
+        registry.register(ProductionTaxPaymentProvider, flag=PRODUCTION_FLAG)
