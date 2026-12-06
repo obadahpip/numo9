@@ -27432,3 +27432,7 @@ msgstr ""
 
 msgid "With an approved disability certificate."
 msgstr ""
+
+#, python-format
+msgid "%(run)s reversed"
+msgstr ""

@@ -15,3 +15,14 @@ class HolidaysConfig(AppConfig):
     name = "numo9.holidays"
     label = "holidays"
     verbose_name = _("Statutory holidays")
+
+    def ready(self) -> None:
+        from django.db.models.signals import post_save
+
+        from numo9.payroll.models import PayRun
+
+        from .vacation import on_run_saved
+
+        # Vacation pay accrual of a posted run into the M-03 balance, reversed when the run is
+        # voided (N-13-T07) — a receiver, so the payroll posting service is unchanged.
+        post_save.connect(on_run_saved, sender=PayRun, dispatch_uid="holidays_vacation_accrual")
