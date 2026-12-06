@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2047   Remaining: 740   Progress: 73.45%
+TOTAL ATOMIC TASKS: 2787   Completed: 2048   Remaining: 739   Progress: 73.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2599,7 +2599,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-02-T03 — Link resolver: token → chain → current revision; superseded → redirect target; voided/paid → status
 ✅ P-02-T04 — OnlinePayment model (org, invoice revision, payment_intent_id unique, amount, currency, method, status requires_payment/processing/succeeded/failed/refunded/disputed, idempotency_key unique, d05_payment FK) + migration
 ✅ P-02-T05 — Create/refresh PaymentIntent on connected account (direct charge) with amount = balance snapshot, metadata, idempotency key org:rev:balance_hash
-❌ P-02-T06 — Confirm-time re-validation: revision/balance unchanged else cancel intent and return revision_changed
+✅ P-02-T06 — Confirm-time re-validation: revision/balance unchanged else cancel intent and return revision_changed
 ❌ P-02-T07 — Webhook handlers payment_intent.succeeded/processing/payment_failed → status, D-05 payment + allocation to current revision, JE to Stripe Clearing; exactly once
 ❌ P-02-T08 — PAD async handling: processing state on invoice ("Payment pending"), failure → reverse allocation and notify org + payer
 ❌ P-02-T09 — FX: foreign-currency invoices charged in invoice currency; realised FX on payout via R-02
