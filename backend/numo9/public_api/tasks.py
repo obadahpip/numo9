@@ -28,3 +28,12 @@ def purge() -> dict[str, int]:
         deleted += purge_expired(organisation)
         expired += exports.purge_expired(organisation)
     return {"idempotency_records": deleted, "ledger_exports": expired}
+
+
+@platform_job(name="numo9.public_api.webhooks", queue=DEFAULT, atomic=False)
+def relay_webhooks() -> dict[str, int]:
+    """Every minute: fan committed outbox events out to webhook endpoints and send what is due
+    (W-01-T23, ``numo9.public_api.delivery``)."""
+    from .delivery import relay
+
+    return relay()

@@ -677,6 +677,11 @@ JOBS_SSE_MAX_SECONDS = 25.0
 JOBS_SSE_RETRY_MS = 2000
 # Code-defined schedules, written to the database when beat starts.
 CELERY_BEAT_SCHEDULE = {
+    # Webhooks (W-01-T23): fan out outbox events and send due deliveries every minute.
+    "numo9.public_api.webhooks": {
+        "task": "numo9.public_api.webhooks",
+        "schedule": crontab(),  # every minute
+    },
     # Public API retention (W-01-T10, T27): idempotency records after 24 h, request log 30 days.
     "numo9.public_api.purge": {
         "task": "numo9.public_api.purge",
