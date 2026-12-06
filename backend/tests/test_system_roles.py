@@ -193,6 +193,10 @@ def test_functional_roles_start_small() -> None:
         # N-02-T13: prepare pay runs and manage pay schedules.
         "payroll.runs.prepare",
         "payroll.schedules.manage",
+        # N-03-T12: pay item types, employer rates and employees' pay items.
+        "payroll.items.view",
+        "payroll.items.manage",
+        "payroll.pay_items.manage",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",
