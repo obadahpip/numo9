@@ -28435,3 +28435,19 @@ msgstr "versements"
 
 msgid "Remittance %(start)s – %(end)s"
 msgstr "Versement du %(start)s au %(end)s"
+
+msgid "CPP"
+msgstr "RPC"
+
+msgid "CPP2"
+msgstr "RPC2"
+
+msgid "EI"
+msgstr "AE"
+
+msgid "Income tax (federal + provincial)"
+msgstr "Impôt sur le revenu (fédéral + provincial)"
+
+#, python-format
+msgid "Québec amounts (QPP, QPIP, Québec income tax) of %(amount)s are owed to Revenu Québec on a separate remittance; they are not part of this CRA remittance."
+msgstr "Les montants du Québec (RRQ, RQAP, impôt du Québec) de %(amount)s sont dus à Revenu Québec dans un versement distinct; ils ne font pas partie de ce versement à l’ARC."

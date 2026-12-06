@@ -26572,3 +26572,19 @@ msgstr ""
 #, python-format
 msgid "Remittance %(start)s – %(end)s"
 msgstr ""
+
+msgid "CPP"
+msgstr ""
+
+msgid "CPP2"
+msgstr ""
+
+msgid "EI"
+msgstr ""
+
+msgid "Income tax (federal + provincial)"
+msgstr ""
+
+#, python-format
+msgid "Québec amounts (QPP, QPIP, Québec income tax) of %(amount)s are owed to Revenu Québec on a separate remittance; they are not part of this CRA remittance."
+msgstr ""
