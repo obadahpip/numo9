@@ -241,6 +241,7 @@ def test_builders_seam_and_openapi_and_sweep(ctx: dict[str, Any], monkeypatch: A
         "{year}/review",
         "{year}/reopen",
         "{year}/generate",
+        "{year}/issue",
         "{year}/filings",
         "{year}/filings/{public_id}",
         "{year}/filings/{public_id}/xml",
@@ -252,5 +253,5 @@ def test_builders_seam_and_openapi_and_sweep(ctx: dict[str, Any], monkeypatch: A
     ):
         assert f"/api/v1/o/{{org}}/payroll/year-end/{route}" in paths, route
     results = run_sweep(urlconf="tests.yearend_sweep_urls")
-    assert len(results) == 27
+    assert len(results) == 28  # + {year}/issue (N-08-T18)
     assert [(r.route, r.problems) for r in results if not r.ok] == []

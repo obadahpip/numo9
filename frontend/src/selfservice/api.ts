@@ -38,7 +38,74 @@ export interface StubRow {
   deductions: string;
   net: string;
   hours: string;
+  /** The issued N-05 stub of the line (current, ready version), if it was made yet. */
+  stub?: StubRef | null;
   pdf_available: boolean;
+}
+
+export interface StubRef {
+  id: string;
+  version: number;
+  reissued: boolean;
+  reason: string;
+  generated_at: string | null;
+  language: string;
+}
+
+export interface StubItem {
+  code: string;
+  kind: string;
+  label: string;
+  quantity: string | null;
+  rate: string | null;
+  amount: string;
+}
+
+/**
+ * One pay stub (M-06-T03 `me/pay-stubs/<id>`): the posted line's figures = the register's. The
+ * sections replace the row's `benefits` / `deductions` amounts; their totals are in `totals`.
+ */
+export interface StubDetailBody extends Omit<StubRow, "benefits" | "deductions"> {
+  earnings: StubItem[];
+  benefits: StubItem[];
+  deductions: StubItem[];
+  reimbursements: StubItem[];
+  totals: { benefits: string; deductions: string };
+  year_to_date: {
+    year: number;
+    gross: string;
+    net: string;
+    deductions: string;
+    statutory: Record<string, string>;
+  };
+  deposit: string;
+  pay_method: string;
+}
+
+/** A signed, 5-minute link to a PDF (stub or slip). */
+export interface PdfLink {
+  url: string;
+  expires_at: string;
+  name: string;
+  version?: number;
+}
+
+export type MeSlipType = "t4" | "t4a" | "rl1" | "t5";
+
+export interface SlipRow {
+  id: string;
+  tax_year: number;
+  slip_type: MeSlipType;
+  report_type: "original" | "amended" | "cancelled";
+  province: string;
+  issued_at?: string | null;
+  pdf_available: boolean;
+}
+
+export interface SlipDetail extends SlipRow {
+  boxes: Record<string, string>;
+  /** Each box's name in the person's language. */
+  box_labels?: Record<string, string>;
 }
 
 export interface MeCards {
@@ -104,8 +171,21 @@ function query(params: Record<string, string | number | boolean | undefined | nu
 
 export const meApi = {
   me: (org: string): Promise<ApiResult<Me | MeErrors>> => apiRequest(meBase(org)),
-  stubs: (org: string): Promise<ApiResult<{ years: number[]; results: StubRow[] }>> =>
-    apiRequest(`${meBase(org)}/pay-stubs`),
+  stubs: (
+    org: string,
+    year?: number,
+  ): Promise<ApiResult<{ years: number[]; results: StubRow[] }>> =>
+    apiRequest(`${meBase(org)}/pay-stubs${query({ year })}`),
+  stub: (org: string, id: string): Promise<ApiResult<StubDetailBody | MeErrors>> =>
+    apiRequest(`${meBase(org)}/pay-stubs/${id}`),
+  stubPdf: (org: string, id: string): Promise<ApiResult<PdfLink | MeErrors>> =>
+    apiRequest(`${meBase(org)}/pay-stubs/${id}/pdf?download=1`),
+  slips: (org: string): Promise<ApiResult<{ results: SlipRow[] }>> =>
+    apiRequest(`${meBase(org)}/slips`),
+  slip: (org: string, id: string): Promise<ApiResult<SlipDetail | MeErrors>> =>
+    apiRequest(`${meBase(org)}/slips/${id}`),
+  slipPdf: (org: string, id: string): Promise<ApiResult<PdfLink | MeErrors>> =>
+    apiRequest(`${meBase(org)}/slips/${id}/pdf?download=1`),
   leave: (org: string): Promise<ApiResult<MeLeave>> => apiRequest(`${meBase(org)}/leave`),
   createLeave: (org: string, body: MeLeaveInput): Promise<ApiResult<LeaveRequest | MeErrors>> =>
     apiRequest(`${meBase(org)}/leave/requests`, { method: "POST", body }),

@@ -30121,6 +30121,24 @@ msgstr "La version %(version)s n’est pas le talon en vigueur : réémettez le 
 msgid "A new version of this stub is already being made."
 msgstr "Une nouvelle version de ce talon est déjà en préparation."
 
+msgid "emailed at"
+msgstr "envoyé par courriel le"
+
+msgid "Generate the year's slips before issuing them to employees."
+msgstr "Produisez les feuillets de l’année avant de les remettre aux employés."
+
+msgid "There's no PDF of this slip here. The boxes on screen are the ones your employer filed."
+msgstr "Il n’y a pas de PDF de ce feuillet ici. Les cases affichées sont celles que votre employeur a produites."
+
+msgid "Year-end slips issued to employees"
+msgstr "Feuillets de fin d’année remis aux employés"
+
+msgid "issued slip"
+msgstr "feuillet remis"
+
+msgid "issued slips"
+msgstr "feuillets remis"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

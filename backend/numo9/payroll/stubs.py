@@ -27,7 +27,8 @@ no-op while the run's stubs exist.
    stopping the others. A stub already ready is skipped (safe to repeat). A new version becomes
    the **current** one when it is ready; the previous version stays, not current;
 5. ``finish(batch)`` counts: done (all ready), partial (some failed — retry with
-   ``retry_failed``) or failed; audited (``payroll.payrun.stubs_generated``).
+   ``retry_failed``) or failed; audited (``payroll.payrun.stubs_generated``); then each ready
+   stub is emailed to its employee once (``stub_email``, N-05-T05).
 
 ``CHUNK_SIZE`` 50: big enough that one layout serves many stubs, small enough that a 500-employee
 run is ten tasks spread over the workers. Measured throughput: ``tests/test_payroll_stub_jobs.py``.
@@ -352,7 +353,23 @@ def finish(batch: PayStubBatch) -> PayStubBatch:
             failed=failed,
             status=status,
         )
+    _email(batch)
     return batch
+
+
+def _email(batch: PayStubBatch) -> None:
+    """Each ready stub of the batch emailed to its employee, once (N-05-T05). A failing email
+    never fails the generation: the stubs are in self-service either way."""
+    import logging
+
+    from .stub_email import email_batch
+
+    try:
+        email_batch(batch)
+    except Exception:  # noqa: BLE001 — logged; the stubs stay available in self-service
+        logging.getLogger("numo9.payroll.stubs").exception(
+            "payroll.stubs.email_failed", extra={"batch": str(batch.public_id)}
+        )
 
 
 def retry_failed(batch: PayStubBatch, user: Any = None) -> PayStubBatch:
@@ -458,6 +475,27 @@ def stub_file_url(stub: PayStub, *, download: bool = True) -> Any:
     )
 
 
+def stub_link(line: Any, download: bool = True) -> dict[str, Any] | None:
+    """The signed URL of a pay-run line's current, ready stub — the source self-service serves
+    (registered as ``numo9.people.me_api.register_stub_pdf`` in ``PayrollConfig.ready``; the
+    caller has already checked the line is the employee's own). ``None`` without a ready stub."""
+    stub = (
+        PayStub.objects.filter(line=line, is_current=True, status=PayStubStatus.READY)
+        .exclude(file_key="")
+        .select_related("organisation")
+        .first()
+    )
+    if stub is None:
+        return None
+    signed = stub_file_url(stub, download=download)
+    return {
+        "url": signed.url,
+        "expires_at": signed.expires_at.isoformat(),
+        "name": stub.file_name,
+        "version": stub.version,
+    }
+
+
 def current_stubs(worker: Any) -> models.QuerySet[PayStub]:
     """The worker's current, ready stubs, newest pay date first — what self-service lists (M-06
     reads this; the employee scope is its own)."""
@@ -482,4 +520,5 @@ __all__ = [
     "retry_failed",
     "start_generation",
     "stub_file_url",
+    "stub_link",
 ]

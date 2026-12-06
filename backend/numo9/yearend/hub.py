@@ -319,6 +319,8 @@ def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> l
 
 
 def overview(organisation: Any, tax_year: int) -> dict[str, Any]:
+    from .issue import issue_summary
+
     slip_year = slip_year_for(organisation, tax_year)
     with org_context(organisation):
         types: dict[str, Any] = {}
@@ -375,4 +377,5 @@ def overview(organisation: Any, tax_year: int) -> dict[str, Any]:
             "schema_installed": bundle_installed(tax_year),
             "readiness": readiness(organisation, tax_year, slip_year),
             "types": types,
+            "issue": issue_summary(slip_year),  # N-08-T18
         }

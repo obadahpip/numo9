@@ -96,7 +96,25 @@ Transfer. The file contains the full SINs, so only people allowed to see SINs ca
 **All T4 copies (PDF)** prints one copy per page; each slip's **PDF** link gives one copy, in the
 employee's language (English or French). Copies are Letter size, show every box with its name and
 amount and the SIN **truncated** to its last three digits, as the CRA allows on the copies given to
-individuals. Issuing the copies in employee self-service comes with the self-service module.
+individuals.
+
+### Issue the slips to employees
+
+Once the XML is generated, **Issue to employees** gives every employee their slips:
+
+- each employee's **T4** (a contractor paid as a worker: their **T4A**) appears in their
+  **self-service** (Tax slips) with its boxes and the PDF copy to download; Québec
+  employees also see their **RL-1** amounts (Revenu Québec prescribes its own RL-1 forms, so there
+  is no PDF of it here);
+- each employee with an email address gets **one email** with their copies attached, in their
+  language, from your organisation (your verified sending domain when you have one);
+- an employee sees **only their own slips** — never a colleague's.
+
+Issuing needs a generated year: generating locks the slips (the year can't be reopened or
+rebuilt), so what employees receive is what you filed. Issue again after an amendment: only what
+changed is issued and emailed ("Corrected tax slips"), the earlier copy is kept in the history, and
+a slip cancelled after it was issued disappears from the employee's self-service. Issuing twice
+sends nothing twice. The hub shows how many slips were issued and to how many employees.
 
 ## RL-1 for Québec employees
 
@@ -135,7 +153,7 @@ the RL-1, not the T4 Summary.
 | Permission | Lets people |
 |---|---|
 | `payroll.yearend.view` | see the hub, slips, Summaries, returns and their validation, the copies |
-| `payroll.yearend.manage` | prepare, change, amend and cancel slips, review / generate, write amended returns, the T5 worksheet and the transmitter settings |
+| `payroll.yearend.manage` | prepare, change, amend and cancel slips, review / generate, issue to employees, write amended returns, the T5 worksheet and the transmitter settings |
 | `payroll.sin.view` | download the XML returns and the RL-1 file (they contain full SINs) |
 
 Year-end slips are part of the **Payroll** product (feature keys `payroll.yearend.read` /
@@ -151,7 +169,10 @@ Year-end slips are part of the **Payroll** product (feature keys `payroll.yearen
   <year>`, `xsd` + `manage.py yearend_xsd <year> --install <zip>` (the official CRA package, see
   `numo9/yearend/xsd/<year>/README.md`), `amendments`, `rl1` (`data/rl1_layout.json`), `pdf`,
   `reminders` (job `numo9.yearend.daily`), `reconciliation` (Sheets template), `hub` / `api`
-  (`/api/v1/o/<org>/payroll/year-end/<year>/…`).
+  (`/api/v1/o/<org>/payroll/year-end/<year>/…`), `issue` (N-08-T18: `issue(slip_year)`,
+  `SlipIssue`, `POST …/<year>/issue`, email template `email/yearend_slips`; registered as the
+  self-service slip source / PDF — `numo9.people.me_api.register_slip_source` /
+  `register_slip_pdf`).
 - Integration seams: `summaries.REMITTANCE_PROVIDERS` (registered by N-07:
   `remittances.summary.remitted_for_year` for the T4), `hub.BUILDERS`, the RL-1 statutory codes in
   `data/rl1_layout.json` and `t4.STATUTORY_BOXES` (N-04 engine codes).

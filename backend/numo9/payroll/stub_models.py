@@ -20,7 +20,9 @@ Imported by ``numo9.payroll.models`` (Django finds the models there). Organisati
   ``file_name``, ``size``, ``sha256``; ``status`` pending → ready, or failed with ``error``;
   ``generated_at``;
 - a re-issue's ``reason`` (required), ``source_run`` (the correction run behind it, if any) and
-  ``created_by``.
+  ``created_by``;
+- the email to the employee (N-05-T05): ``emailed_at`` and the A-07 ``email`` message — set once,
+  so a stub is emailed at most once (a re-issue is a new stub, emailed again).
 
 Never edited after it is ready: a correction is a new version (N-05-T10).
 """
@@ -175,6 +177,15 @@ class PayStub(OrgOwnedModel):
         blank=True,
         related_name="+",
         verbose_name=_("created by"),
+    )
+    emailed_at = models.DateTimeField(_("emailed at"), null=True, blank=True)
+    email = models.ForeignKey(
+        "notifications.EmailMessage",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("email"),
     )
 
     class Meta:

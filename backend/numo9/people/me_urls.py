@@ -15,6 +15,7 @@ urlpatterns = [
     path(f"{STUB}/pdf", api.PayStubPdfView.as_view(), name="me-pay-stub-pdf"),
     path(f"{ME}/slips", api.SlipListView.as_view(), name="me-slips"),
     path(f"{ME}/slips/<uuid:public_id>", api.SlipDetailView.as_view(), name="me-slip"),
+    path(f"{ME}/slips/<uuid:public_id>/pdf", api.SlipPdfView.as_view(), name="me-slip-pdf"),
     path(f"{ME}/leave", api.LeaveView.as_view(), name="me-leave"),
     path(f"{ME}/leave/preview", api.LeavePreviewView.as_view(), name="me-leave-preview"),
     path(f"{ME}/leave/requests", api.LeaveRequestListView.as_view(), name="me-leave-requests"),

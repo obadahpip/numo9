@@ -72,6 +72,26 @@ export interface Overview {
   readiness: ReadinessCard[];
   types: Record<SlipType, TypeOverview>;
   filings?: Filing[];
+  /** Slips issued to employees (N-08-T18). */
+  issue?: IssueSummary;
+}
+
+export interface IssueSummary {
+  can_issue: boolean;
+  issued: number;
+  employees: number;
+  emailed?: number;
+  to_issue: number;
+  last: string | null;
+}
+
+export interface IssueResult {
+  issued: number;
+  by_type: Record<string, number>;
+  withdrawn: number;
+  employees: number;
+  emailed: number;
+  no_email: number;
 }
 
 export interface SlipRow {
@@ -153,6 +173,13 @@ export const hubApi = {
     action: "review" | "reopen" | "generate",
   ): Promise<ApiResult<Overview & Refusal>> =>
     apiRequest<Overview & Refusal>(`${base(org, year)}/${action}`, { method: "POST" }),
+  issue: (
+    org: string,
+    year: number,
+  ): Promise<ApiResult<Overview & Refusal & { result?: IssueResult }>> =>
+    apiRequest<Overview & Refusal & { result?: IssueResult }>(`${base(org, year)}/issue`, {
+      method: "POST",
+    }),
   filings: (org: string, year: number): Promise<ApiResult<{ results: Filing[] }>> =>
     apiRequest<{ results: Filing[] }>(`${base(org, year)}/filings`),
   validate: (org: string, year: number, filing: string): Promise<ApiResult<Filing & Refusal>> =>

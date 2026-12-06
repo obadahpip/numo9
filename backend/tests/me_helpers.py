@@ -1,6 +1,7 @@
 """Shared fixture of the self-service tests (M-06): Maple & Pine with two employees (Maya Chen,
-Omar Haddad) linked to their own sign-ins, a posted pay run, generated T4 slips, an Ontario
-vacation policy with balances, a project to log time on and the purchase tax code for claims."""
+Omar Haddad) linked to their own sign-ins, a posted pay run, generated T4 slips issued to them
+(N-08-T18), an Ontario vacation policy with balances, a project to log time on and the purchase tax
+code for claims."""
 
 from __future__ import annotations
 
@@ -35,7 +36,7 @@ def self_service_org() -> dict[str, Any]:
     from tests.payroll_run_helpers import approved_run, chart_org, payroll_team
     from tests.people_helpers import link_user
     from tests.project_helpers import project
-    from tests.yearend_helpers import slip, slip_year
+    from tests.yearend_helpers import issued, slip, slip_year
 
     sync_system_roles(Role, RolePermission)
     org = chart_org()
@@ -76,6 +77,8 @@ def self_service_org() -> dict[str, Any]:
     t["slip_omar"] = slip(
         year, slip_type="t4", worker=omar, province="ON", boxes={"14": Decimal("92500")}
     )
+    # issued to the employees (N-08-T18): what self-service shows
+    t["issue_maya"], t["issue_omar"] = issued(t["slip_maya"]), issued(t["slip_omar"])
     t["project"] = project(org, "RENO-24", "Kitchen renovation")
     t["base"] = f"/api/v1/o/{org.public_id}/me"
     return t

@@ -1086,3 +1086,127 @@ class YearendReminder(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.tax_year} −{self.milestone}"
+
+
+# ---- slips issued to employees (N-08-T18) --------------------------------------------------------
+
+
+class IssuedSlipType(models.TextChoices):
+    T4 = "t4", _("T4")
+    T4A = "t4a", _("T4A")
+    RL1 = "rl1", _("RL-1")
+
+
+class SlipIssue(OrgOwnedModel):
+    """One slip **issued** to an employee (N-08-T18): what the employee sees in self-service and
+    received by email — a T4 / T4A ``slip`` of a generated year (the worker is its holder) or the
+    employee's RL-1 (no ``Slip`` row: the RL-1 export, N-08-T16), with the ``boxes`` as issued.
+
+    - ``slip_type`` / ``report_type`` / ``province`` / ``boxes`` — as issued (an RL-1 issued again
+      with other boxes is ``amended``); only the latest issue of an employee's slip is
+      ``is_current`` (``replaces`` links them); a slip cancelled after it was issued leaves no
+      current issue;
+    - the employee copy PDF in A-06 object storage (``file_key``, ``file_name``, ``size``,
+      ``sha256``) — none for an RL-1 (Revenu Québec prescribes its own RL-1 forms);
+    - ``language`` (the employee's), ``created_at`` / ``created_by`` (issued when, by whom),
+      ``emailed_at`` / ``email`` (A-07 message; set once — an issue is emailed at most once).
+    """
+
+    slip_year = models.ForeignKey(
+        SlipYear, on_delete=models.PROTECT, related_name="issues", verbose_name=_("slip year")
+    )
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        related_name="issued_slips",
+        verbose_name=_("employee"),
+    )
+    slip = models.ForeignKey(
+        Slip,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="issues",
+        verbose_name=_("slip"),
+    )
+    slip_type = models.CharField(_("slip type"), max_length=4, choices=IssuedSlipType.choices)
+    report_type = models.CharField(
+        _("report type"), max_length=10, choices=ReportType.choices, default=ReportType.ORIGINAL
+    )
+    province = models.CharField(_("province of employment"), max_length=2, blank=True)
+    boxes = models.JSONField(_("box amounts"), default=dict, blank=True)
+    language = models.CharField(_("language"), max_length=5, blank=True)
+    is_current = models.BooleanField(_("current"), default=True)
+    replaces = models.OneToOneField(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="replaced_by",
+        verbose_name=_("replaces"),
+    )
+    file_key = models.CharField(_("storage key"), max_length=512, blank=True, editable=False)
+    file_name = models.CharField(_("file name"), max_length=200, blank=True)
+    size = models.PositiveIntegerField(_("size (bytes)"), default=0)
+    sha256 = models.CharField(_("SHA-256"), max_length=64, blank=True, editable=False)
+    emailed_at = models.DateTimeField(_("emailed at"), null=True, blank=True)
+    email = models.ForeignKey(
+        "notifications.EmailMessage",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("email"),
+    )
+
+    class Meta:
+        ordering = ("slip_year", "worker", "slip_type", "-created_at")
+        verbose_name = _("issued slip")
+        verbose_name_plural = _("issued slips")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(slip_type__in=IssuedSlipType.values),
+                name="yearend_issue_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(report_type__in=ReportType.values),
+                name="yearend_issue_report_type_valid",
+            ),
+            # T4 / T4A issues come from a slip; an RL-1 has none
+            models.CheckConstraint(
+                condition=(
+                    models.Q(slip_type=IssuedSlipType.RL1, slip__isnull=True)
+                    | (~models.Q(slip_type=IssuedSlipType.RL1) & models.Q(slip__isnull=False))
+                ),
+                name="yearend_issue_slip_by_type",
+            ),
+            models.UniqueConstraint(
+                fields=("slip",),
+                condition=models.Q(slip__isnull=False, deleted_at__isnull=True),
+                name="yearend_issue_once_per_slip",
+            ),
+            models.UniqueConstraint(
+                fields=("slip_year", "worker", "slip_type", "province"),
+                condition=models.Q(is_current=True, deleted_at__isnull=True),
+                name="yearend_issue_one_current",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "worker", "is_current"), name="yearend_issue_worker"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_slip_type_display()} {self.slip_year.tax_year} · {self.worker}"
+
+    def box_labels(self) -> dict[str, str]:
+        """Each box's name in the active language (self-service shows them, M-06-T08)."""
+        from django.utils.translation import get_language
+
+        if self.slip_type == IssuedSlipType.RL1:
+            from .rl1 import box_title
+
+            language = get_language() or "en"
+            return {code: box_title(code, language) for code in self.boxes or {}}
+        return {code: box_catalogue.label(self.slip_type, code) for code in self.boxes or {}}

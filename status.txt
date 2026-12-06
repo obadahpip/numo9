@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1886   Remaining: 901   Progress: 67.67%
+TOTAL ATOMIC TASKS: 2787   Completed: 1892   Remaining: 895   Progress: 67.89%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2288,7 +2288,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-05-T06 — Register report definition in K-01 (rows employees, columns items, totals, dept grouping)
 ✅ N-05-T07 — Register ↔ JE tie-out check (per GL account) run after post; failure raises alert
 ✅ N-05-T08 — APIs /payroll/runs/{id}/stubs/, /payroll/reports/register/
-❌ N-05-T09 — Stub viewer UI + register UI with drill-down
+✅ N-05-T09 — Stub viewer UI + register UI with drill-down
 ✅ N-05-T10 — Re-issue stub (after correction) with version stamp
 ✅ N-05-T11 — i18n + docs
 
@@ -2342,7 +2342,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-08-T17 — Slip PDFs (employee copies) EN/FR keys, Letter
 ❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history
 ✅ N-08-T20 — APIs /payroll/year-end/{year}/… feature payroll.yearend
-❌ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads
+✅ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads
 ✅ N-08-T22 — Due-date reminder (last day of February) + "> 5 slips: e-file required" notice
 ✅ N-08-T23 — Fixtures: 10 employees (ON/QC/BC, benefits, max crossings), 3 contractors, 3 T5 recipients
 ✅ N-08-T24 — Sheets template "T4 Summary vs GL reconciliation" (L-03)
@@ -2374,7 +2374,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-06-T14 — Docs: employee guide
 
 [N-08]
-❌ N-08-T18 — Issue to employees (self-service + email) and lock SlipYear "generated"
+✅ N-08-T18 — Issue to employees (self-service + email) and lock SlipYear "generated"
 
 [N-11]
 ✅ N-11-T07 — Contractor payments path: payments via bill/AP or contractor run without deductions, mapped to T4A box 048
@@ -2401,13 +2401,13 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [M-06]
 ✅ M-06-T05 — Profile change requests (bank/TD1 → HR approval optional per org; address immediate)
-❌ M-06-T08 — Slips list (T4/T4A/RL-1)
+✅ M-06-T08 — Slips list (T4/T4A/RL-1)
 
 [N-05]
-❌ N-05-T05 — Stub email (employee language, org domain) + self-service availability
+✅ N-05-T05 — Stub email (employee language, org domain) + self-service availability
 
 [M-06]
-❌ M-06-T07 — Pay stubs list + viewer + PDF download
+✅ M-06-T07 — Pay stubs list + viewer + PDF download
 
 [N-10]
 ❌ N-10-T01 — Wireframe: practice payroll overview

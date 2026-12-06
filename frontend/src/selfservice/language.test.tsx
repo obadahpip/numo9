@@ -70,7 +70,8 @@ describe("self-service catalogues", () => {
   it("has every key in both languages, French translated", () => {
     expect(Object.keys(en).length).toBeGreaterThan(60);
     expect(Object.keys(fr).sort()).toEqual(Object.keys(en).sort());
-    const same = new Set(["home.documents"]); // "Documents" is the French word too
+    // "Documents" and "Description" are the French words too
+    const same = new Set(["home.documents", "slips.boxName"]);
     const placeholders = Object.keys(en).filter(
       (key) =>
         !same.has(key) &&

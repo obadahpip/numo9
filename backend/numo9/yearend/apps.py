@@ -122,6 +122,27 @@ def _sweep_filing(organisation: Any) -> Any:
         return row
 
 
+def _sweep_issue(organisation: Any) -> Any:
+    """An issued RL-1 of a new worker (N-08-T18 tenant sweep)."""
+    from numo9.people.models import Worker
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.sweep import make_row
+
+    from .models import SlipIssue
+
+    year = _sweep_slip_year(organisation)
+    worker = make_row(Worker, organisation)
+    with org_context(organisation):
+        return SlipIssue.objects.create(
+            organisation=organisation,
+            slip_year=year,
+            worker=worker,
+            slip_type="rl1",
+            province="QC",
+            boxes={"A": "100.00"},
+        )
+
+
 class YearendConfig(AppConfig):
     """Year-end slips (N-08, Payroll — Canada): T4 / T4A / T5 slips and Summaries as CRA e-file
     XML, RL-1 export, employee slip PDFs.
@@ -148,6 +169,15 @@ class YearendConfig(AppConfig):
         SWEEP_FACTORIES["yearend.SlipYear"] = _sweep_slip_year
         SWEEP_FACTORIES["yearend.Slip"] = _sweep_slip
         SWEEP_FACTORIES["yearend.SlipFiling"] = _sweep_filing
+        SWEEP_FACTORIES["yearend.SlipIssue"] = _sweep_issue
+
+        # Slips issued to employees are what self-service shows (N-08-T18 → M-06-T03 seams).
+        from numo9.people.me_api import register_slip_pdf, register_slip_source
+
+        from .issue import issued_slips, slip_link
+
+        register_slip_source(issued_slips)
+        register_slip_pdf(slip_link)
 
         from numo9.dashboard.deadlines import register_provider
 

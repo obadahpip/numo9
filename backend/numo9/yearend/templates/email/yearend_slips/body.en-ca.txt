@@ -1,0 +1,14 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{% if amended %}{{ organisation }} corrected your tax slips for {{ tax_year }}: {{ slips|join:", " }}. Use these when you file your income tax return; they replace the earlier ones.{% else %}Your tax slips for {{ tax_year }} are ready: {{ slips|join:", " }}. You need them to file your income tax return.{% endif %}
+{% if has_pdf %}
+Your copies are attached as PDFs.{% endif %}{% if has_rl1 %}
+Your RL-1 amounts are in self-service.{% endif %}{% if link %}
+You can see your slips at any time in self-service:
+{{ link }}{% endif %}
+
+Questions about your slips? Reply to this email.
+
+--
+{{ organisation }}
+{% endautoescape %}

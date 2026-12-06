@@ -71,6 +71,7 @@ urlpatterns = [
         api.YearTransitionView.as_view(action="generate"),
         name="yearend-generate",
     ),
+    path(f"{ORG}<int:year>/issue", api.YearIssueView.as_view(), name="yearend-issue"),
     path(f"{ORG}<int:year>/filings", api.YearFilingsView.as_view(), name="yearend-filings"),
     path(
         f"{ORG}<int:year>/filings/<uuid:public_id>",

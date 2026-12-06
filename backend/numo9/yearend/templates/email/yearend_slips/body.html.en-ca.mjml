@@ -1,0 +1,9 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Hello {{ first_name }},</mj-text>
+{% if amended %}        <mj-text padding="0 24px 12px">{{ organisation }} corrected your tax slips for {{ tax_year }}: <strong>{{ slips|join:", " }}</strong>. Use these when you file your income tax return; they replace the earlier ones.</mj-text>
+{% else %}        <mj-text padding="0 24px 12px">Your tax slips for {{ tax_year }} are ready: <strong>{{ slips|join:", " }}</strong>. You need them to file your income tax return.</mj-text>
+{% endif %}{% if has_pdf %}        <mj-text padding="0 24px 12px">Your copies are attached as PDFs.</mj-text>
+{% endif %}{% if has_rl1 %}        <mj-text padding="0 24px 12px">Your RL-1 amounts are in self-service.</mj-text>
+{% endif %}{% if link %}        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">See your slips</mj-button>
+{% endif %}        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Questions about your slips? Reply to this email.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

@@ -69,10 +69,21 @@ approval; approved hours go to your next pay run.
 
 ## Pay stubs and tax slips
 
-Your pay stubs are the pay runs your employer has **posted**: take-home pay, gross pay, each
-deduction (CPP or QPP, EI, income tax…), and year-to-date totals. Your T4 / T4A slips appear once
-your employer has generated them for the year. (The full stub viewer with the PDF download comes
-with the pay-stub release; until then the latest pay is on your home.)
+Tap **Latest pay** on your home to see your **Pay stubs**: the pay runs your
+employer has **posted**, newest first, with the pay date, the pay period and your take-home pay
+(a "Corrected" note when your employer re-issued a stub). Choose one to see it in full: take-home
+pay first (net pay), your earnings (hours × rate), taxable benefits, each deduction by its name
+(CPP or QPP, EI, income tax, union dues…), reimbursements, the totals — the same figures as your
+employer's payroll register — year-to-date totals and the account your pay went to (only the last
+four digits). **Download PDF** gives you the stub as your employer issued it; you also receive it
+by email.
+
+Tap **Documents** on your home (or **Tax slips** above your pay stubs) to see your tax slips: your
+T4 (a contractor: T4A) and, in Québec, your RL-1, grouped by tax year. They appear once your
+employer issues them for the year — by the end of February — and you also receive them by email.
+Choose a slip to see every box with its name and amount and **Download PDF** of your copy; an
+"Amended" slip replaces the one you received before. The RL-1 shows the amounts your employer
+reported to Revenu Québec (there's no PDF of it here). You only ever see your own slips.
 
 ## Your details
 

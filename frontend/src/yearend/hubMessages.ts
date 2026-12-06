@@ -63,8 +63,8 @@ export const hubm = defineMessages({
   },
   stepIssue: {
     id: "yearend.hub.stepIssue",
-    defaultMessage: "3 Issue to employees — available with employee self-service",
-    description: "Stepper step not built yet",
+    defaultMessage: "3 Issue to employees",
+    description: "Stepper step",
   },
   stepDone: { id: "yearend.hub.stepDone", defaultMessage: "done", description: "Step state" },
   stepCurrent: {
@@ -204,8 +204,8 @@ export const hubm = defineMessages({
   cancel: { id: "yearend.hub.cancel", defaultMessage: "Cancel slip…", description: "Button" },
   cancelOf: {
     id: "yearend.hub.cancelOf",
-    defaultMessage: "Cancel the slip of {name}",
-    description: "Accessible name",
+    defaultMessage: "Cancel slip of {name}",
+    description: 'Accessible name (starts with the visible "Cancel slip…")',
   },
   changeTitle: {
     id: "yearend.hub.changeTitle",
@@ -301,4 +301,32 @@ export const hubm = defineMessages({
     description: "Download link",
   },
   downloads: { id: "yearend.hub.downloads", defaultMessage: "Downloads", description: "Heading" },
+  issue: {
+    id: "yearend.hub.issue",
+    defaultMessage: "Issue to employees",
+    description: "Button: give the generated slips to the employees (self-service + email)",
+  },
+  issueHelp: {
+    id: "yearend.hub.issueHelp",
+    defaultMessage:
+      "Each employee sees their own slips in self-service and gets one email with their copies, in their language.",
+    description: "Under the Issue button",
+  },
+  issueSummary: {
+    id: "yearend.hub.issueSummary",
+    defaultMessage:
+      "{issued, plural, one {# slip} other {# slips}} issued to {employees, plural, one {# employee} other {# employees}} ({emailed} by email).",
+    description: "What was issued so far",
+  },
+  issuePending: {
+    id: "yearend.hub.issuePending",
+    defaultMessage: "{count, plural, one {# slip} other {# slips}} not issued yet.",
+    description: "Slips still to issue (new or amended)",
+  },
+  issued: {
+    id: "yearend.hub.issued",
+    defaultMessage:
+      "Issued {issued, plural, one {# slip} other {# slips}}; {emailed, plural, one {# email} other {# emails}} sent.",
+    description: "Status after issuing",
+  },
 });

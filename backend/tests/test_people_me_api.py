@@ -19,7 +19,7 @@ import pytest
 from numo9.people import me_api
 from numo9.tenancy.context import org_context
 from tests.entitlement_helpers import package, subscribe
-from tests.me_helpers import claim_payload, self_service_org, send
+from tests.me_helpers import claim_payload, client_for, self_service_org, send
 
 pytestmark = pytest.mark.django_db
 
@@ -30,6 +30,7 @@ ROUTES = (
     "/pay-stubs/{public_id}/pdf",
     "/slips",
     "/slips/{public_id}",
+    "/slips/{public_id}/pdf",
     "/leave",
     "/leave/preview",
     "/leave/requests",
@@ -88,6 +89,22 @@ def test_pay_stubs_are_the_posted_lines_with_items_and_year_to_date(t: dict[str,
     assert (row["gross"], row["deductions"], row["net"]) == ("2615.38", "568.00", "2047.38")
     assert row["pay_date"] == "2026-12-11" and row["pdf_available"] is False
     stub = send(t["c_maya"], "get", f"{t['base']}/pay-stubs/{row['id']}").json()
+    assert stub["totals"] == {"benefits": "0.00", "deductions": "568.00"}
+    # M-06-T07: the stub's figures are the payroll register's (K-01 report of the run)
+    register = send(
+        client_for(t["dana"]),
+        "get",
+        f"/api/v1/o/{t['org'].public_id}/payroll/reports/register",
+        run=t["run"].number,
+    ).json()
+    keys = [c["key"] for c in register["columns"]]
+    maya = next(r for r in register["rows"] if r["kind"] == "row" and "Maya" in r["label"])
+    figures = dict(zip(keys, maya["values"], strict=True))
+    assert (figures["gross"], figures["deductions"], figures["net"]) == (
+        stub["gross"],
+        stub["totals"]["deductions"],
+        stub["net"],
+    )
     assert [i["code"] for i in stub["earnings"]] == ["salary"]
     assert [i["code"] for i in stub["deductions"]] == ["cpp", "ei", "income_tax"]
     assert "cpp_employer" not in json.dumps(stub)  # employer contributions aren't on a stub
@@ -108,32 +125,43 @@ def test_stub_pdf_seam(t: dict[str, Any]) -> None:
     with org_context(t["org"]):
         line = t["run"].lines.get(worker=t["maya"])
     url = f"{t['base']}/pay-stubs/{line.public_id}/pdf"
+    # N-05 registers its source (no stub generated for this line yet → unavailable)
     missing = send(t["c_maya"], "get", url)
     assert (missing.status_code, missing.json()["code"]) == (
         404,
         "self_service.stub_pdf_unavailable",
     )
+    before = list(me_api.STUB_PDF)
     try:
-        me_api.register_stub_pdf(lambda row: (b"%PDF-1.7 stub", f"stub-{row.run.pay_date}.pdf"))
+        me_api.register_stub_pdf(
+            lambda row, download: {"url": f"https://files.test/{row.run.pay_date}", "version": 1}
+        )
         answer = send(t["c_maya"], "get", url)
-        assert answer.status_code == 200 and answer.content == b"%PDF-1.7 stub"
-        assert answer["Content-Disposition"] == 'attachment; filename="stub-2026-12-11.pdf"'
+        assert answer.status_code == 200
+        assert answer.json() == {"url": "https://files.test/2026-12-11", "version": 1}
     finally:
-        me_api.STUB_PDF.clear()
+        me_api.STUB_PDF[:] = before
 
 
-def test_slips_of_generated_years_only_and_never_the_sin(t: dict[str, Any]) -> None:
+def test_issued_slips_only_and_never_the_sin(t: dict[str, Any]) -> None:
     listed = send(t["c_maya"], "get", f"{t['base']}/slips").json()["results"]
     assert [(s["tax_year"], s["slip_type"]) for s in listed] == [(2025, "t4")]
+    assert listed[0]["id"] == str(t["issue_maya"].public_id)
     slip = send(t["c_maya"], "get", f"{t['base']}/slips/{listed[0]['id']}").json()
     assert slip["boxes"] == {"14": "68000.00"}
+    assert slip["box_labels"] == {"14": "Employment income"}
     assert "sin" not in json.dumps(slip).lower()
-    other = send(t["c_maya"], "get", f"{t['base']}/slips/{t['slip_omar'].public_id}")
+    other = send(t["c_maya"], "get", f"{t['base']}/slips/{t['issue_omar'].public_id}")
     assert other.status_code == 404
+    # a generated slip that wasn't issued (N-08-T18) isn't shown, nor is a superseded issue
+    from tests.yearend_helpers import slip as make_slip
+    from tests.yearend_helpers import slip_year
+
+    year = slip_year(t["org"], 2026, status="generated")
+    make_slip(year, slip_type="t4", worker=t["maya"], province="ON", boxes={"14": "1000"})
     with org_context(t["org"]):
-        year = t["slip_maya"].slip_year
-        year.status = "open"
-        year.save()
+        t["issue_maya"].is_current = False
+        t["issue_maya"].save()
     assert send(t["c_maya"], "get", f"{t['base']}/slips").json()["results"] == []
 
 

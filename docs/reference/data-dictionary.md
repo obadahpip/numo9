@@ -3061,8 +3061,20 @@ One live row per organisation: `transmitter_number` (`MM` + 6 digits, BN15, BN9,
 `tax_year`, `milestone` (30, 14, 7, 1, 0 = overdue notice; unique per organisation and tax year),
 `sent_at`, `recipients`. Not audited (the notifications are the record).
 
+### `yearend_slipissue` — Slip issued to an employee {#yearend-slipissue}
+
+N-08-T18 (`yearend.0009_slip_issues`, forced row-level security): what an employee sees in
+self-service and received by email. `slip_year_id`, `worker_id`, `slip_id` (the T4 / T4A slip —
+none for an RL-1; one issue per slip, `yearend_issue_once_per_slip`), `slip_type` (`t4` / `t4a` /
+`rl1`), `report_type` (original / amended), `province`, `boxes` (as issued), `language`,
+`is_current` (one current issue per year, worker, type and province, `yearend_issue_one_current`)
+and `replaces_id`, the employee copy PDF in A-06 storage (`file_key`, `file_name`, `size`,
+`sha256`; none for an RL-1), `emailed_at` / `email_id` (A-07 message, set once), `created_at` /
+`created_by` (issued when, by whom).
+
 Business events (audit viewer, `?scope=yearend`): `yearend.slip_year.reviewed` / `.reopened` /
-`.generated`, `yearend.filing.generated` / `.validated`, `yearend.slip.amended` / `.cancelled`.
+`.generated`, `yearend.filing.generated` / `.validated`, `yearend.slip.amended` / `.cancelled`,
+`yearend.slip_year.issued` (counts only).
 
 ## Records of Employment (`roe`) {#roe}
 
@@ -3161,6 +3173,7 @@ All three tables are organisation-owned with forced row-level security (migratio
 | `file_key`, `file_name`, `size`, `sha256` | varchar, varchar, integer, varchar(64) | no | The PDF in A-06 object storage (`org/<organisation>/…`) |
 | `generated_at` | timestamptz | yes | |
 | `reason`, `replaces_id`, `source_run_id`, `created_by_id` | | yes | Re-issue: why (required), the version it replaces (one-to-one), the correction run, who |
+| `emailed_at`, `email_id` | timestamptz, bigint → `notifications_emailmessage` | yes | When the stub was emailed to the employee and the A-07 message (N-05-T05, `payroll.0018_pay_stub_email`): set once — a stub is emailed at most once |
 
 Index `payroll_stub_worker` (organisation, worker, is_current) serves self-service (M-06).
 Audit: the run's events `payroll.payrun.stubs_generated` / `stubs_reissued` with the counts.

@@ -45,6 +45,12 @@ class PayrollConfig(AppConfig):
         from .preflight import register_td1_lookup
 
         register_td1_lookup(has_td1)
+        # Self-service serves the issued stub PDFs (N-05-T05 → the M-06-T03 seam).
+        from numo9.people.me_api import register_stub_pdf
+
+        from .stubs import stub_link
+
+        register_stub_pdf(stub_link)
         # Saved views of the pay-runs list (N-02-T19).
         from numo9.workspace.saved_views import register_list
 
