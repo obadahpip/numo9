@@ -42,6 +42,20 @@ regex = '''\b(whsec_[A-Za-z0-9]{24,})\b'''
 secretGroup = 1
 keywords = ["whsec_"]
 
+[[rules]]
+id = "numo9-api-key"
+description = "Numo9 public API key (W-01-T35): n9_live_<8-char prefix>_<43-char secret>; test keys are sandbox-only but are secrets too"
+regex = '''\b(n9_(?:live|test)_[A-Za-z0-9]{8}_[A-Za-z0-9_-]{43})\b'''
+secretGroup = 1
+keywords = ["n9_live_", "n9_test_"]
+
+[[rules]]
+id = "numo9-webhook-signing-secret"
+description = "Numo9 webhook signing secret (W-01-T22/T35): whsec_ + 43 chars"
+regex = '''\b(whsec_[A-Za-z0-9_-]{43})\b'''
+secretGroup = 1
+keywords = ["whsec_"]
+
 [allowlist]
 description = "Encrypted SOPS values and documented development placeholders"
 regexes = [
@@ -50,6 +64,12 @@ regexes = [
   '''test-insecure-secret-key''',
   # Browser-session key names (U-06-T09 impersonation), not secrets: SESSION_KEY = "numo9_…"
   '''^numo9_[a-z_]+$''',
+  # W-01-T35: documented placeholders of the developer portal / e2e specs, and Django migration
+  # names in dependency tuples ("0003_idempotency_record" next to "public_api").
+  '''^n9_(?:live|test)_X{8}_your-secret$''',
+  '''^n9_live_Ab3dE5fG_s3cr3tValue$''',
+  '''^YOUR_CLIENT_ID:YOUR_CLIENT_SECRET$''',
+  '''^\d{4}_[a-z0-9_]+$''',
 ]
 paths = [
   '''(^|/)infra/secrets/[^/]+\.sops\.env$''',
