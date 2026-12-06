@@ -971,7 +971,7 @@ export const ORG_MODULES: readonly OrgModule[] = [
   {
     // N-09-T09: Records of Employment — prefilled ROE form, validation, ROE Web export.
     path: "payroll/roe",
-    feature: "payroll.core.read",
+    feature: "payroll.yearend.read",
     label: labels.payrollRoe,
     aliases: ["roe", "record-of-employment", "records-of-employment", "roe-web"],
   },

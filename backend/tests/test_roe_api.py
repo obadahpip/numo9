@@ -1,6 +1,5 @@
-"""N-09-T08 — APIs ``/payroll/roe/`` (feature keys ``payroll.core.read`` / ``.write`` — the
-``payroll.yearend`` key isn't in the catalogue on this branch; permissions ``payroll.roe.view`` /
-``.manage`` / ``.generate``).
+"""N-09-T08 — APIs ``/payroll/roe/`` (feature keys ``payroll.yearend.read`` / ``.write``, catalogue
+0024; permissions ``payroll.roe.view`` / ``.manage`` / ``.generate``).
 
 Acceptance: sweep (tenant sweep of every ROE route clean). Also: prefill from the worker (dates,
 occupation from the primary position, pay-period type from the pay schedule, language, contact);
