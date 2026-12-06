@@ -31119,3 +31119,16 @@ msgstr ""
 
 msgid "Tax payment started again"
 msgstr ""
+
+msgid "Enter an amount like 1234.56."
+msgstr ""
+
+#, python-format
+msgid "This payment is already in progress (started %(time)s by %(person)s). We'll update this page when it's confirmed."
+msgstr ""
+
+msgid "Fix the items below before paying."
+msgstr ""
+
+msgid "Only a failed or cancelled payment can be tried again."
+msgstr ""
