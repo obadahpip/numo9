@@ -30167,6 +30167,12 @@ msgstr "Seuls les propriétaires et les administrateurs de l’organisation peuv
 msgid "on behalf of practice"
 msgstr "pour le compte du cabinet"
 
+msgid "Payroll due / remittances due"
+msgstr "Paie à faire / versements à faire"
+
+msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
+msgstr "Organisations dont une date de paie tombe dans les 14 prochains jours ou est passée, ou qui ont un versement de retenues à la source à faire."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

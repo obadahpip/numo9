@@ -28437,3 +28437,9 @@ msgstr ""
 
 msgid "on behalf of practice"
 msgstr ""
+
+msgid "Payroll due / remittances due"
+msgstr ""
+
+msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
+msgstr ""

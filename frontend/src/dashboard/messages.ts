@@ -48,6 +48,22 @@ export const m = defineMessages({
     defaultMessage: "Open staff: {title}",
     description: "Accessible name of a card link",
   },
+  openPayroll: {
+    id: "dashboard.openPayroll",
+    defaultMessage: "Open payroll",
+    description: "Card link to the practice payroll page (N-10-T07)",
+  },
+  openPayrollLabel: {
+    id: "dashboard.openPayrollLabel",
+    defaultMessage: "Open payroll: {title}",
+    description: "Accessible name of the payroll card link",
+  },
+  payrollSplit: {
+    id: "dashboard.payrollSplit",
+    defaultMessage: "Payroll due {payroll} · remittances due {remittances}",
+    description:
+      "Under the payroll card's number: organisations counted, by reason (each counted once in the number)",
+  },
   widgetFailed: {
     id: "dashboard.widgetFailed",
     defaultMessage: "Couldn't load this figure.",

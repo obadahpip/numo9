@@ -3089,7 +3089,10 @@
     "up": "Up",
     "widgetFailed": "Couldn't load this figure.",
     "workloadEmpty": "No active staff member.",
-    "workloadLine": "{organisations, plural, one {# organisation} other {# organisations}} · {tasks, plural, one {# open task} other {# open tasks}}"
+    "workloadLine": "{organisations, plural, one {# organisation} other {# organisations}} · {tasks, plural, one {# open task} other {# open tasks}}",
+    "openPayroll": "Open payroll",
+    "openPayrollLabel": "Open payroll: {title}",
+    "payrollSplit": "Payroll due {payroll} · remittances due {remittances}"
   },
   "demo": {
     "bar": {

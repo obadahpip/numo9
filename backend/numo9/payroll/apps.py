@@ -143,6 +143,10 @@ class PayrollConfig(AppConfig):
         from .practice_access import register as _register_practice_access
 
         _register_practice_access()
+        # The practice home tile "Payroll due / remittances due" (N-10-T07, V-04 registry).
+        from .practice_widget import register as _register_practice_widget
+
+        _register_practice_widget()
 
         # The T4 / T4A / RL-1 box and code reference table (N-03-T03), re-seeded after every
         # migrate and flush (migration 0010 seeds it first).

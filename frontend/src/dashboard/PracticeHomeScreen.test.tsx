@@ -195,3 +195,30 @@ it("customise: move a card up, hide one, save — the page follows (V-04-T09)", 
   expect(cards.slice(0, 2)).toEqual(["read_only", "trials_ending"]);
   expect(screen.queryByRole("region", { name: "Dormant staff" })).toBeNull();
 });
+
+it("the payroll tile splits its number and opens the practice payroll page (N-10-T07)", async () => {
+  serve(
+    dashboard({
+      widgets: [
+        widget({
+          key: "payroll_due",
+          title: "Payroll due / remittances due",
+          count: 3,
+          href: `/p/${PRACTICE}/payroll?filter=attention`,
+          items: [
+            { organisation_id: "o1", payroll_due: true, remittance_due: false },
+            { organisation_id: "o2", payroll_due: true, remittance_due: true },
+            { organisation_id: "o3", payroll_due: true, remittance_due: true },
+          ],
+        }),
+      ],
+    }),
+  );
+  renderWithIntl(<PracticeHomeScreen practice={PRACTICE} />);
+  const tile = await screen.findByRole("region", { name: "Payroll due / remittances due" });
+  expect(within(tile).getByText("3")).toBeVisible();
+  expect(within(tile).getByText("Payroll due 3 · remittances due 2")).toBeVisible();
+  expect(
+    within(tile).getByRole("link", { name: "Open payroll: Payroll due / remittances due" }),
+  ).toHaveAttribute("href", `/p/${PRACTICE}/payroll?filter=attention`);
+});

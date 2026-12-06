@@ -158,9 +158,14 @@ def practice_organisation_ids(user: Any, practice: Practice, *, mine: bool = Fal
     return set(allowed)
 
 
-def organisations_for(user: Any, practice: Practice, *, mine: bool = False) -> list[Organisation]:
-    """The organisations whose payroll the user runs for ``practice`` (module docstring)."""
+def organisations_for(
+    user: Any, practice: Practice, *, mine: bool = False, among: set[int] | None = None
+) -> list[Organisation]:
+    """The organisations whose payroll the user runs for ``practice`` (module docstring);
+    ``among`` narrows the candidates first (the V-04 tile: the directory rows with Payroll)."""
     ids = practice_organisation_ids(user, practice, mine=mine)
+    if among is not None:
+        ids &= among
     resolver = get_resolver()
     found: QuerySet[Organisation] = Organisation.objects.filter(pk__in=ids).order_by("name", "pk")
     return [
@@ -264,11 +269,18 @@ def org_payroll(organisation: Organisation, today: dt.date) -> OrgPayroll:
 
 
 def payroll_overview(
-    user: Any, practice: Practice, today: dt.date | None = None, *, mine: bool = False
+    user: Any,
+    practice: Practice,
+    today: dt.date | None = None,
+    *,
+    mine: bool = False,
+    among: set[int] | None = None,
 ) -> list[OrgPayroll]:
     """Every organisation the user runs payroll for in ``practice``, most urgent first
-    (``mine``: only those assigned to them, for practice-wide roles too)."""
+    (``mine``: only those assigned to them, for practice-wide roles too; ``among``: only these
+    organisation ids)."""
     today = today or timezone.localdate()
-    rows = [org_payroll(org, today) for org in organisations_for(user, practice, mine=mine)]
+    found = organisations_for(user, practice, mine=mine, among=among)
+    rows = [org_payroll(org, today) for org in found]
     rows.sort(key=urgency)
     return rows
