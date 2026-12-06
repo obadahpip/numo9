@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2079   Remaining: 708   Progress: 74.60%
+TOTAL ATOMIC TASKS: 2787   Completed: 2080   Remaining: 707   Progress: 74.63%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2530,7 +2530,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T19 — Resources/Blog list + article template (CMS), About, Contact (Q-02 form), Legal template ×5
 ❌ Q-01-T22 — Performance pass: image optimisation (AVIF/WebP), font subsetting, JS budget 170 kB gz, no layout shift
 ❌ Q-01-T23 — Accessibility pass WCAG 2.1 AA (focus order, landmarks, reduced motion, alt text, form labels)
-❌ Q-01-T25 — Content entry of client-supplied copy and legal pages (placeholder original copy marked "for client review" until supplied)
+✅ Q-01-T25 — Content entry of client-supplied copy and legal pages (placeholder original copy marked "for client review" until supplied)
 ❌ Q-01-T28 — Docs: website content-editing guide
 
 [W-01]

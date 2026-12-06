@@ -1,5 +1,36 @@
 {
-  "blog": [],
+  "blog": [
+    {
+      "author_name": "Numo9 team",
+      "body": "<p>Every GST/HST registrant has a reporting period: the stretch of time each return covers. The CRA assigns it from your annual taxable supplies, and in some cases you can choose a shorter one.</p><h2>How the CRA assigns your period</h2><ul><li>Annual taxable supplies of $1.5 million or less: annual reporting, unless you choose monthly or quarterly.</li><li>More than $1.5 million up to $6 million: quarterly, or monthly if you choose.</li><li>More than $6 million: monthly.</li></ul><p>Check the CRA's current rules for your situation before you change your period.</p><h2>Why some businesses file more often</h2><p>A business that usually gets refunds — an exporter, for example — may prefer monthly returns to get its money back sooner. Others like smaller, more frequent payments.</p><h2>Keeping track in Numo9</h2><p>Set your reporting period once in Tax settings. Numo9 builds each return from the transactions of the period and reminds you before it is due.</p><p><em>[Placeholder article written for client review.]</em></p>",
+      "cover": null,
+      "excerpt": "How the CRA sets your reporting period, when you can choose a shorter one, and how to keep track of each due date.",
+      "locale": "en-ca",
+      "meta_description": "How the CRA sets your reporting period, when you can choose a shorter one, and how to keep track of each due date.",
+      "publish_at": null,
+      "published_at": "2026-12-01T14:00:00+00:00",
+      "slug": "gst-hst-filing-frequency",
+      "status": "published",
+      "title": "GST/HST filing frequency: monthly, quarterly or annual?",
+      "topic": "sales-tax",
+      "translation_key": "316f9b3d-32ee-518f-bf82-15740c788caa"
+    },
+    {
+      "author_name": "Numo9 team",
+      "body": "<p>Customers ask for changes after an invoice is sent: a new address, a corrected quantity, a discount. Many products make you void the invoice and issue a new one, which leaves gaps and duplicates for your accountant to explain.</p><h2>Revisions keep the story together</h2><p>In Numo9 the change becomes a revision: invoice 101 becomes 101-1, then 101-2 if it changes again. Each version is kept with who changed what and when.</p><h2>What your customer sees</h2><p>The customer always opens the current version, with a note that it replaces the earlier one. Payments already made stay attached to the invoice.</p><h2>What your accountant sees</h2><p>One invoice number, a complete trail, and the tax return built from the current version only.</p><p><em>[Placeholder article written for client review.]</em></p>",
+      "cover": null,
+      "excerpt": "A changed invoice keeps its number and its history, so you, your customer and your accountant always know which version counts.",
+      "locale": "en-ca",
+      "meta_description": "A changed invoice keeps its number and its history, so you, your customer and your accountant always know which version counts.",
+      "publish_at": null,
+      "published_at": "2026-11-24T14:00:00+00:00",
+      "slug": "revise-invoices-instead-of-voiding",
+      "status": "published",
+      "title": "Why Numo9 revises invoices instead of voiding them",
+      "topic": "product",
+      "translation_key": "aa3c56bf-0871-5a5a-8718-8ddc1d9fc1b9"
+    }
+  ],
   "faq": [
     {
       "answer": "<p>No. Accountants and practices use Numo9 free. Each organisation chooses and pays for its own package.</p>",
@@ -49,7 +80,7 @@
           "blocks": [
             {
               "data": {
-                "html": "<h2>About Numo9</h2><p>Numo9 is accounting software for Canadian businesses and the accountants who serve them. Its name comes from our motto: numbers build a brighter tomorrow.</p><p>[Placeholder copy written for client review — replace with Profitex's own story.]</p>"
+                "html": "<p>Numo9 is accounting software for Canadian businesses and the accountants who serve them. Its name comes from our motto: numbers build a brighter tomorrow.</p><h2>What we believe</h2><ul><li>Accountants should never pay to work with their clients.</li><li>Prices should be readable before anyone signs up.</li><li>Canadian sales tax and payroll belong in the product, not in a spreadsheet beside it.</li><li>A correction should leave a trail: invoices are revised, never silently replaced.</li></ul><h2>Who we are</h2><p>Numo9 is built by a small team of accountants and engineers. [Placeholder copy written for client review — replace with Profitex's own story.]</p>"
               },
               "id": "rich-text-1",
               "type": "rich_text"
@@ -78,6 +109,29 @@
           "published": true,
           "slug": "about",
           "title": "About Numo9"
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "kind": "standard",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p>Questions about packages, moving your books from another product, or working with your accountant? We read every message.</p><p>[Placeholder copy written for client review.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Contact Numo9: packages, moving your books, accountants and support.",
+          "meta_title": "",
+          "published": true,
+          "slug": "contact",
+          "title": "Contact us"
         }
       ]
     },
@@ -346,7 +400,7 @@
           "blocks": [
             {
               "data": {
-                "html": "<h2>Acceptable use policy</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+                "html": "<p><strong>Draft for client review.</strong> This placeholder was written by the Numo9 team to show the structure of the page. It is not legal advice and is not in force: Profitex supplies and approves the final text before it is published.</p><h2>Purpose</h2><p>This policy describes what may not be done with Numo9, so the service stays safe and reliable for everyone.</p><h2>Not allowed</h2><ul><li>Breaking the law, including tax, privacy and anti-spam laws.</li><li>Trying to reach another organisation's data or to get around security controls.</li><li>Sending malware or overloading the service.</li><li>Reselling access without an agreement with Numo9.</li></ul><h2>What happens if the policy is broken</h2><p>The steps Numo9 may take, from a warning to suspending an account, and how to appeal.</p>"
               },
               "id": "rich-text-1",
               "type": "rich_text"
@@ -369,7 +423,7 @@
           "blocks": [
             {
               "data": {
-                "html": "<h2>Cookie notice</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+                "html": "<p><strong>Draft for client review.</strong> This placeholder was written by the Numo9 team to show the structure of the page. It is not legal advice and is not in force: Profitex supplies and approves the final text before it is published.</p><h2>Our approach</h2><p>The Numo9 website uses no tracking or advertising cookies. Visits are counted with cookie-less analytics that do not identify you.</p><h2>Cookies the application needs</h2><ul><li>Sign-in session and security cookies, set only when you sign in.</li><li>Your language choice.</li></ul><h2>Your choices</h2><p>Because these cookies are needed for the service to work, they cannot be switched off while you are signed in; you can delete them in your browser at any time.</p>"
               },
               "id": "rich-text-1",
               "type": "rich_text"
@@ -392,7 +446,7 @@
           "blocks": [
             {
               "data": {
-                "html": "<h2>Privacy policy</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+                "html": "<p><strong>Draft for client review.</strong> This placeholder was written by the Numo9 team to show the structure of the page. It is not legal advice and is not in force: Profitex supplies and approves the final text before it is published.</p><h2>Our commitment</h2><p>Numo9 handles personal information in line with the Personal Information Protection and Electronic Documents Act (PIPEDA) and, for Québec, Law 25.</p><h2>What we collect</h2><ul><li>Account details: name, email address, organisation, province.</li><li>The books you keep in Numo9, including information about your customers, suppliers and employees.</li><li>Technical information needed to run the service securely (sign-in records, device and browser type).</li></ul><h2>Why we collect it</h2><p>To provide the service you signed up for, to bill for it, to keep it secure and to meet our legal obligations. We do not sell personal information.</p><h2>Consent and your choices</h2><p>How consent is obtained, how to withdraw it and how to ask for access to or correction of your information.</p><h2>Where information is stored and who processes it</h2><p>The storage locations and service providers are listed in the final version.</p><h2>Retention</h2><p>How long account and accounting records are kept, including the periods Canadian tax law requires.</p><h2>Contact our privacy officer</h2><p>Name and address of the person accountable for privacy — to be supplied by Profitex.</p>"
               },
               "id": "rich-text-1",
               "type": "rich_text"
@@ -415,7 +469,7 @@
           "blocks": [
             {
               "data": {
-                "html": "<h2>Security</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+                "html": "<p><strong>Draft for client review.</strong> This placeholder was written by the Numo9 team to show the structure of the page. It is not legal advice and is not in force: Profitex supplies and approves the final text before it is published.</p><h2>How we protect your books</h2><ul><li>Encrypted connections (HTTPS) everywhere.</li><li>Two-step verification for every account, and a fresh code for sensitive actions such as large tax payments.</li><li>Each organisation's data kept apart from every other's.</li><li>An audit log of every change.</li><li>Regular backups.</li></ul><h2>Reporting a vulnerability</h2><p>How to report a security issue responsibly and what to expect from us — contact details to be supplied by Profitex.</p>"
               },
               "id": "rich-text-1",
               "type": "rich_text"
@@ -438,7 +492,7 @@
           "blocks": [
             {
               "data": {
-                "html": "<h2>Terms of service</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+                "html": "<p><strong>Draft for client review.</strong> This placeholder was written by the Numo9 team to show the structure of the page. It is not legal advice and is not in force: Profitex supplies and approves the final text before it is published.</p><h2>1. Who these terms are between</h2><p>These terms of service apply between Numo9 (Profitex) and the organisation or practice that opens an account, and every person who uses that account.</p><h2>2. Your account</h2><p>You keep your sign-in details private, give accurate information about your organisation and are responsible for the people you invite.</p><h2>3. Packages, trials and payment</h2><p>Organisations choose a package after a free trial. Prices are in Canadian dollars before GST/HST and are billed monthly or annually. Accountants and practices use Numo9 free of charge.</p><h2>4. Your data</h2><p>Your books belong to you. You can export them at any time, including after you cancel, for the period stated in the final terms.</p><h2>5. Acceptable use</h2><p>Use of Numo9 is subject to the Acceptable use policy.</p><h2>6. Availability and changes</h2><p>How the service is maintained, how changes to these terms are announced and how either side can end the agreement.</p><h2>7. Liability and governing law</h2><p>Limits of liability and the province whose laws govern these terms — to be completed by Profitex.</p>"
               },
               "id": "rich-text-1",
               "type": "rich_text"
@@ -556,6 +610,49 @@
             },
             {
               "data": {
+                "columns": 3,
+                "heading": "Built for the way Canadian books really work",
+                "items": [
+                  {
+                    "body": "Change a sent invoice and Numo9 issues a revision (101-1, 101-2) with every version kept — no voiding and re-keying.",
+                    "icon": "document",
+                    "title": "Invoices that keep their history"
+                  },
+                  {
+                    "body": "Record spend, receipts and transfers on any account at once. A bank feed helps, but nothing waits for one.",
+                    "icon": "bank",
+                    "title": "Bank accounts that never lock"
+                  },
+                  {
+                    "body": "Enter supplier bills, attach the receipt and pay them on time; each payment posts to the right account.",
+                    "icon": "receipt",
+                    "title": "Bills and expenses in one place"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions about this product",
+                "items": [
+                  {
+                    "answer": "<p>Yes. Numo9 creates a revision of the invoice with the change, keeps the earlier version and tells your customer which one is current.</p>",
+                    "question": "Can I change an invoice after I have sent it?"
+                  },
+                  {
+                    "answer": "<p>No. Bank, credit card and cash accounts work the moment you add them. Feeds and statement imports are optional.</p>",
+                    "question": "Do I need a bank feed to start?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
                 "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
                 "heading": "Start with your own books",
                 "primary_cta": {
@@ -617,6 +714,45 @@
               },
               "id": "product-highlight-1",
               "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Loans you can follow",
+                "items": [
+                  {
+                    "body": "Record term loans, lines of credit and shareholder loans with their rates and terms.",
+                    "icon": "finance",
+                    "title": "Every loan in one list"
+                  },
+                  {
+                    "body": "See each payment split into principal and interest for the life of the loan.",
+                    "icon": "clock",
+                    "title": "Schedules worked out"
+                  },
+                  {
+                    "body": "Payments post principal and interest to the right accounts, so the balance sheet matches the lender.",
+                    "icon": "ledger",
+                    "title": "Interest posted to your books"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions about this product",
+                "items": [
+                  {
+                    "answer": "<p>Yes. Enter the current balance, rate and remaining term, and Numo9 builds the schedule from there.</p>",
+                    "question": "Can I record a loan I already have?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
             },
             {
               "data": {
@@ -684,6 +820,45 @@
             },
             {
               "data": {
+                "columns": 3,
+                "heading": "Know what is on the shelf",
+                "items": [
+                  {
+                    "body": "Track quantities in each warehouse, store or van, and move stock between them.",
+                    "icon": "inventory",
+                    "title": "Stock by location"
+                  },
+                  {
+                    "body": "Each sale posts its cost of goods to your books at the item's cost, so margins are always current.",
+                    "icon": "chart",
+                    "title": "Costing posted for you"
+                  },
+                  {
+                    "body": "Set a minimum for each item and see what to order before you run out.",
+                    "icon": "check",
+                    "title": "Reorder points"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions about this product",
+                "items": [
+                  {
+                    "answer": "<p>Yes. Items on invoices reduce stock and items on bills add to it, in the same books as everything else.</p>",
+                    "question": "Does Inventory work with my invoices and bills?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
                 "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
                 "heading": "Start with your own books",
                 "primary_cta": {
@@ -748,6 +923,49 @@
             },
             {
               "data": {
+                "columns": 3,
+                "heading": "Pay people right, every pay day",
+                "items": [
+                  {
+                    "body": "CPP, EI and income tax for each province, and QPP and QPIP for Québec employees.",
+                    "icon": "payroll",
+                    "title": "Every province"
+                  },
+                  {
+                    "body": "Employees get their pay stub by email and can open past stubs and slips in their own portal.",
+                    "icon": "people",
+                    "title": "Pay stubs by email"
+                  },
+                  {
+                    "body": "Source deduction remittances on your remitter schedule, then T4, T4A and RL-1 slips at year end.",
+                    "icon": "document",
+                    "title": "Remittances and year-end"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions about this product",
+                "items": [
+                  {
+                    "answer": "<p>Yes. Each run shows every line and how it was calculated; nothing is paid or posted until you approve it.</p>",
+                    "question": "Can I review a pay run before it is final?"
+                  },
+                  {
+                    "answer": "<p>Numo9 produces a direct-deposit file (CPA 005) for your bank, or you record cheques and other payments.</p>",
+                    "question": "How do employees get paid?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
                 "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
                 "heading": "Start with your own books",
                 "primary_cta": {
@@ -809,6 +1027,49 @@
               },
               "id": "product-highlight-1",
               "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Sales tax without the spreadsheet",
+                "items": [
+                  {
+                    "body": "Every sale and purchase carries its tax code, so the return is built line by line from what you already recorded.",
+                    "icon": "tax",
+                    "title": "GST/HST returns from your books"
+                  },
+                  {
+                    "body": "Businesses registered in Québec get the QST return beside the GST/HST one, from the same transactions.",
+                    "icon": "globe",
+                    "title": "QST for Québec"
+                  },
+                  {
+                    "body": "Monthly, quarterly or annual: set the period the CRA assigned you and Numo9 reminds you before each due date.",
+                    "icon": "clock",
+                    "title": "Your filing cycle"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions about this product",
+                "items": [
+                  {
+                    "answer": "<p>Every province and territory: GST, HST at each province's rate, and QST for Québec registrants.</p>",
+                    "question": "Which provinces does Tax support?"
+                  },
+                  {
+                    "answer": "<p>Yes. Your accountant works in your organisation free of charge and can review every line and the transactions behind it.</p>",
+                    "question": "Can my accountant review the return before it is filed?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
             },
             {
               "data": {
