@@ -585,7 +585,9 @@ class PayRunLine(OrgOwnedModel):
       and ``net`` = gross − employee deductions + reimbursements (N-03: non-taxable, paid with
       the net pay);
     - ``bases`` — the taxable / pensionable / insurable bases worked out at calculation
-      (``numo9.payroll.benefits``, N-03-T08) for N-04 and the slips.
+      (``numo9.payroll.benefits``, N-03-T08) for N-04 and the slips;
+    - ``trace`` — the statutory calculation (N-04 ``CalcResult.as_dict``: inputs, results and the
+      formula trace) for "Explain this deduction".
 
     Lines aren't audited one by one: the run's transition events are their record.
     """
@@ -627,6 +629,15 @@ class PayRunLine(OrgOwnedModel):
         blank=True,
         db_default=models.Value({}, models.JSONField()),
         help_text=_("Worked out at calculation from each item's treatment (N-03)."),
+    )
+    trace = models.JSONField(
+        _("calculation trace"),
+        default=dict,
+        blank=True,
+        db_default=models.Value({}, models.JSONField()),
+        help_text=_(
+            "The statutory calculation of the line: results and every formula variable (N-04)."
+        ),
     )
 
     class Meta:

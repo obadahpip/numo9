@@ -79,9 +79,10 @@ The phase plan's `calculate_line(worker, period, items, ytd, constants)` is
   **before** the pre-tax deductions), `pensionable` (*PI*), `insurable` (*IE*),
   `qpip_insurable`, `gross_cash`, `taxable_benefits`, `bonus` (*B1*, the non-periodic part);
 - `deductions` — `Deductions` per pay: `rpp_rrsp` (*F*), `alimony` (*F2*), `union_dues` (*U1*),
-  their provincial counterparts (`rpp_rrsp_provincial`, `union_dues_provincial`), and annual:
-  `prescribed_zone` (*HD*), `authorised` (*F1*), `other_credits` (*K3* amount), `lsvcc` (LCF
-  base), plus `extra: Mapping[str, Decimal]` for jurisdiction-specific inputs;
+  their provincial counterparts (`rpp_rrsp_provincial`, `union_dues_provincial`), `lsvcc` (LSVCC
+  shares withheld this pay — the LCF base), and annual: `prescribed_zone` (*HD*), `authorised`
+  (*F1*), `other_credits` (*K3* amount), plus `extra: Mapping[str, Decimal]` for
+  jurisdiction-specific inputs;
 - `td1` — `TD1Input`: federal and provincial `ClaimInput(code, tc, total, defaulted, exempt)`,
   `additional_tax` (*L*), `prescribed_zone`;
 - `exemptions` — `Exemptions`: `withhold_pension`, `withhold_ei`, `withhold_tax` (N-11
@@ -129,6 +130,8 @@ the substituted expression (`0.0595 × (2,615.38 − 134.62)`). `Trace.to_json()
 - **Income tax intermediates** (*A*, *K*, *K1* … *T3*, *T1*) keep full precision; only the
   per-pay tax (*T1 ÷ P*, *T2 ÷ P*) is rounded, federal and provincial separately (the stub and the
   remittance show them separately), then *L* is added.
+- The CPP / QPP **basic exemption per pay** (exemption ÷ *P*) drops the third decimal (T4127
+  rounding rule, Table 6.1: 3,500 ÷ 26 = 134.61) and stays the same all year.
 - Annual figures derived from the edition (a maximum pro-rated by *PM* ÷ 12, the base-CPP maximum
   for *K2*) are rounded to the cent when derived.
 - A negative contribution, *A*, *T3*, *T1* or tax per pay becomes 0 (T4127); a YTD maximum caps

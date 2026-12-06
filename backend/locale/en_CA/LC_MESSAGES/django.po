@@ -26961,3 +26961,9 @@ msgstr ""
 #, python-format
 msgid "%(worker)s has no pay schedule on %(date)s: income tax is annualised with the pay periods a year. Give the run or the worker's pay a schedule."
 msgstr ""
+
+msgid "calculation trace"
+msgstr ""
+
+msgid "The statutory calculation of the line: results and every formula variable (N-04)."
+msgstr ""

@@ -98,6 +98,11 @@ class PayrollConfig(AppConfig):
         # … with the automatic employer contributions (EHT, WCB) in between (N-03-T11).
         if apply_employer_contributions not in CALCULATORS:
             CALCULATORS.insert(CALCULATORS.index(record_bases), apply_employer_contributions)
+        # … and last, the statutory engine on the bases just recorded (N-04, ADR-0016).
+        from .statutory.engine import apply_statutory
+
+        if apply_statutory not in CALCULATORS:
+            CALCULATORS.append(apply_statutory)
         if apply_pay_items not in POPULATION_HOOKS:
             POPULATION_HOOKS.append(apply_pay_items)
 

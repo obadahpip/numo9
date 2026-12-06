@@ -24,7 +24,7 @@ reads the database (ADR-0016).
 
 Seams (no record exists yet in the people data — ADR-0016): ``register_record_source`` supplies a
 worker's CPT30 election, CPP disability, EI-exempt status, prescribed-zone deduction (*HD*),
-authorised deductions (*F1*), other credits (*K3*), LSVCC acquisitions and exempt income;
+authorised deductions (*F1*), other credits (*K3*), LSVCC shares per pay and exempt income;
 ``register_ei_rate_source`` an organisation's reduced EI employer multiplier. Without a source
 the defaults apply (contributes, insurable, nothing authorised, the edition's multiplier).
 """
@@ -77,7 +77,7 @@ class StatutoryRecord:
     prescribed_zone_deduction: Decimal = ZERO  # HD, annual
     authorised_deductions: Decimal = ZERO  # F1, annual
     other_credits: Decimal = ZERO  # K3 base, annual
-    lsvcc: Decimal = ZERO  # LCF base, annual
+    lsvcc: Decimal = ZERO  # LCF base: LSVCC shares withheld per pay
     tax_exempt_income: Decimal = ZERO
 
 

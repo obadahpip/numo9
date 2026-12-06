@@ -16,7 +16,7 @@ import types
 import typing
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from types import MappingProxyType
 from typing import Any
 
@@ -28,6 +28,11 @@ MONTHS_IN_YEAR = 12  # a calendar fact, not a statutory figure
 def cents(value: Decimal | int | str) -> Decimal:
     """``value`` rounded to the cent, half up (ADR-0016 rounding policy)."""
     return Decimal(value).quantize(CENT, rounding=ROUND_HALF_UP)
+
+
+def cents_down(value: Decimal | int | str) -> Decimal:
+    """``value`` with the third decimal dropped (T4127: the CPP / QPP basic exemption per pay)."""
+    return Decimal(value).quantize(CENT, rounding=ROUND_DOWN)
 
 
 def floor0(value: Decimal) -> Decimal:
@@ -77,7 +82,7 @@ class Deductions:
     prescribed_zone: Decimal = ZERO  # HD — annual prescribed-zone deduction (TD1 / TD1-IN)
     authorised: Decimal = ZERO  # F1 — annual deductions authorised by a tax services office
     other_credits: Decimal = ZERO  # K3 base — annual other credits authorised (federal)
-    lsvcc: Decimal = ZERO  # annual LSVCC share acquisitions (federal LCF base)
+    lsvcc: Decimal = ZERO  # LSVCC share acquisitions withheld this pay (federal LCF base)
     extra: Mapping[str, Decimal] = field(default_factory=_frozen)  # jurisdiction-specific
 
 

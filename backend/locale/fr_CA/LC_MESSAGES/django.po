@@ -28693,6 +28693,12 @@ msgstr "Indiquez si le paiement spécial est par jour ou par semaine."
 msgid "%(worker)s has no pay schedule on %(date)s: income tax is annualised with the pay periods a year. Give the run or the worker's pay a schedule."
 msgstr "%(worker)s n’a pas de calendrier de paie le %(date)s : l’impôt sur le revenu est annualisé selon le nombre de périodes de paie par année. Attribuez un calendrier à la paie ou à la rémunération de l’employé."
 
+msgid "calculation trace"
+msgstr "trace du calcul"
+
+msgid "The statutory calculation of the line: results and every formula variable (N-04)."
+msgstr "Le calcul des retenues obligatoires de la ligne : résultats et chaque variable des formules (N-04)."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
