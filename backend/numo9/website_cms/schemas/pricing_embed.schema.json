@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/pricing_embed.schema.json",
+  "title": "Pricing embed",
+  "description": "Places the live packages and prices (U-02) on the page; nothing about prices is typed into the CMS.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "pricing_embed"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "heading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/short_text"
+        },
+        "intro": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/plain_text"
+        },
+        "default_interval": {
+          "type": "string",
+          "enum": [
+            "monthly",
+            "annual"
+          ],
+          "default": "monthly"
+        },
+        "show_toggle": {
+          "type": "boolean",
+          "default": true
+        },
+        "show_matrix": {
+          "type": "boolean",
+          "default": false
+        },
+        "highlight_package": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,39}$"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "pricing-embed-1",
+      "type": "pricing_embed",
+      "data": {
+        "heading": "Packages and pricing",
+        "default_interval": "annual",
+        "show_toggle": true,
+        "show_matrix": true
+      }
+    }
+  ]
+}

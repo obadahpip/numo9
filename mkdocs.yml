@@ -118,6 +118,7 @@ nav:
       - "Sheets ledger functions": architecture/sheets-ledger-functions.md
       - "People structure: departments, positions, org chart": architecture/people-structure.md
       - "HR documents & letters": architecture/hr-documents.md
+      - "Website CMS": architecture/website-cms.md
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md

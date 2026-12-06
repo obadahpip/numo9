@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/faq.schema.json",
+  "title": "FAQ",
+  "description": "Questions and answers: written in the block, or every published FAQ item of a topic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "faq"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "heading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/short_text"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "inline",
+            "topic"
+          ],
+          "default": "inline"
+        },
+        "topic": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,49}$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "answer"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "answer": {
+                "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/rich_text"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "topic"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "topic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "inline"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "items"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "faq-1",
+      "type": "faq",
+      "data": {
+        "heading": "Questions",
+        "source": "inline",
+        "items": [
+          {
+            "question": "Is Numo9 free for accountants?",
+            "answer": "<p>Yes. Accountants and practices never pay; organisations choose a package.</p>"
+          }
+        ]
+      }
+    }
+  ]
+}

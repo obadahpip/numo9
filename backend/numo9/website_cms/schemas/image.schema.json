@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/image.schema.json",
+  "title": "Image",
+  "description": "One image from the media library with an optional caption.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "image"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media"
+      ],
+      "properties": {
+        "media": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/media"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "content",
+            "wide",
+            "full"
+          ],
+          "default": "content"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "image-1",
+      "type": "image",
+      "data": {
+        "media": "00000000-0000-4000-8000-000000000001",
+        "caption": "The invoice editor",
+        "width": "wide"
+      }
+    }
+  ]
+}
