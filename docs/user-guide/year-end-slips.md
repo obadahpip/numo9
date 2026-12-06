@@ -41,9 +41,13 @@ the screen that fixes it. Colours are never the only sign: every state has its i
 
 ## 1 · Prepare and review the slips
 
-- **T4** slips come from the posted payroll of the year: one slip per employee **per province of
-  employment** (an employee who moved from Ontario to Alberta gets two). They are prepared by the
-  payroll year-end calculation; until it is installed for your organisation the T4 card says so.
+- **T4** slips: "Prepare slips from the year's records" adds up the posted payroll of the year
+  (by pay date): one slip per employee **per province of employment** (an employee who moved from
+  Ontario to Alberta gets two). Each earning, benefit and deduction goes to the box and code of its
+  pay item type (group term life → 14 and code 40, union dues → 44…), CPP / CPP2 / QPP / EI / QPIP
+  and income tax to 16 / 16A / 17 / 17A / 18 / 55 / 22 (Québec income tax goes on the RL-1), and
+  boxes 24, 26 and 56 are the insurable / pensionable earnings up to the year's maximums. Box 29
+  and box 45 you enter on the slip are kept when it is prepared again.
 - **T4A** slips: "Prepare slips from the year's records" adds up the bill payments of the year to
   T4A suppliers and contractors, without GST/HST or PST, box 048 (or the box an expense account is
   mapped to: 020 commissions, 028 other income…).
@@ -56,6 +60,18 @@ Amended, Cancelled — with the CRA letter O / A / C) and what it still needs. T
 **Summary**: computed from the slips, never typed. Use **Change…** to correct a box and **PDF** to
 see the copy the employee gets. SINs and business numbers are always shown masked
 (`*** *** 286`).
+
+Before marking the year reviewed, two checks help (card **CPP and EI review**, and each T4's
+chips): the **caps and consistency checks** — box 24 above the maximum insurable earnings, box 26
+above the YMPE, contributions above the year's maximum or above the rate on the earnings, CPP on a
+Québec slip — and a **PIER-style review**, which works out what each employee should have
+contributed on the year's earnings (CPP, CPP2 or QPP, EI) and lists the **shortfalls**: the amount
+the CRA would assess, the employee's part and the employer's (EI × 1.4). An over-deduction (often
+an employee hired during the year) is shown too; the employee recovers it on their tax return.
+
+The **T4 Summary** adds the slips (line 88 the number of slips), the employer's CPP, CPP2 and EI
+from the year's payroll, the total deductions (line 80), the remittances paid for the year from
+the remittance schedule (line 82) and the balance due (86) or overpayment (84).
 
 When the slips are right, **Mark as reviewed**. To correct something after that, **Reopen** first.
 
@@ -128,14 +144,19 @@ Year-end slips are part of the **Payroll** product (feature keys `payroll.yearen
 ## For developers
 
 - App `numo9.yearend`: models (`SlipYear`, `Slip`, `SlipSummary`, `SlipFiling`,
-  `YearendReminder`…), builders (`t4a`, `t5_slips`; the T4 aggregator registers in
-  `hub.BUILDERS`), `xmlwriter` (CRA XML from `data/cra_xml_layout.json` — element names as data,
+  `YearendReminder`…), builders (`t4` — N-08-T05, `t4a`, `t5_slips`, all in `hub.BUILDERS`),
+  `t4_checks` (caps and consistency, figures from the editions), `pier` (expected vs deducted CPP /
+  EI, shortfall report — `GET …/<year>/t4/review`), `summaries` (T4 / T4A / T5 Summaries), `xmlwriter` (CRA XML from `data/cra_xml_layout.json` — element names as data,
   to confirm against the installed schema), `filings`, `validation` + `manage.py validate_slips
   <year>`, `xsd` + `manage.py yearend_xsd <year> --install <zip>` (the official CRA package, see
   `numo9/yearend/xsd/<year>/README.md`), `amendments`, `rl1` (`data/rl1_layout.json`), `pdf`,
   `reminders` (job `numo9.yearend.daily`), `reconciliation` (Sheets template), `hub` / `api`
   (`/api/v1/o/<org>/payroll/year-end/<year>/…`).
-- Integration seams: `summaries.REMITTANCE_PROVIDERS` (N-07 remittances for the Summary),
-  `hub.BUILDERS["t4"]` (N-08-T05 T4 aggregator), the RL-1 statutory codes in
-  `data/rl1_layout.json` (N-04 engine codes).
+- Integration seams: `summaries.REMITTANCE_PROVIDERS` (registered by N-07:
+  `remittances.summary.remitted_for_year` for the T4), `hub.BUILDERS`, the RL-1 statutory codes in
+  `data/rl1_layout.json` and `t4.STATUTORY_BOXES` (N-04 engine codes).
+- End-to-end fixture of tax year 2026 (N-08-T23): `backend/tests/yearend_fixture.py` — ten
+  employees in Ontario, Québec and British Columbia (benefits, maximum crossings) paid by twelve
+  monthly runs through the statutory engine, three contractors, three T5 recipients — and
+  `tests/test_yearend_e2e_fixture.py` with the expected boxes, Summaries and XML documented.
 - Data dictionary: [Year-end slips](../reference/data-dictionary.md#yearend).
