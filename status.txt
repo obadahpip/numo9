@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1829   Remaining: 958   Progress: 65.63%
+TOTAL ATOMIC TASKS: 2787   Completed: 1830   Remaining: 957   Progress: 65.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2225,7 +2225,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-13-T06 — Premium pay for hours worked on a holiday (multiplier + substitute day option)
 ✅ N-13-T09 — Integration into run population (auto-add stat holiday and vacation items)
 ✅ N-13-T10 — APIs + feature key payroll.core; sweep
-❌ N-13-T11 — Holiday calendar editor UI + run panel
+✅ N-13-T11 — Holiday calendar editor UI + run panel
 ❌ N-13-T13 — i18n + docs (rules table with sources, client confirmation)
 
 [N-04]

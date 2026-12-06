@@ -5,11 +5,13 @@
  * Period & pre-flight for a draft (N-02-T15), Approve for a submitted run, Post & pay for an
  * approved, posted, paid or voided one (N-02-T18) — and the persistent summary rail. A draft or
  * calculated run may go back to earlier steps (`?step=1`); step 2 is hours & earnings (N-02-T16,
- * `?worker=` focuses an employee's row), step 3 (review, N-02-T17 — needs N-04) isn't built yet.
+ * `?worker=` focuses an employee's row, with the "Statutory holidays in this period" panel under it,
+ * N-13-T11), step 3 (review, N-02-T17 — needs N-04) isn't built yet.
  */
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
+import { StatHolidayPanel } from "@/holidays/StatHolidayPanel";
 import { useFormatMessage } from "@/i18n";
 
 import { ApproveStep } from "./ApproveStep";
@@ -95,6 +97,14 @@ export function PayRunWizardScreen({
               onBack={() => goTo(1)}
               onNext={() => goTo(3)}
               focusWorker={focusWorker}
+            />
+          )}
+          {step === 2 && (
+            <StatHolidayPanel
+              key={`${run.status}:${String(run.stale)}`}
+              org={org}
+              runId={run.id}
+              onChanged={() => void load()}
             />
           )}
           {step === 3 && (
