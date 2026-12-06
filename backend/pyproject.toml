@@ -84,6 +84,12 @@ module = ["openpyxl", "openpyxl.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
+# defusedxml ships no type information; xmlschema is typed but optional at import time
+# (N-08-T02 CRA schema bundles).
+module = ["defusedxml", "defusedxml.*", "xmlschema", "xmlschema.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
 # WeasyPrint ships no type information (A-10-T16).
 module = ["weasyprint", "weasyprint.*"]
 ignore_missing_imports = true

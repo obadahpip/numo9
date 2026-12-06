@@ -282,6 +282,11 @@ const labels = defineMessages({
     defaultMessage: "Payroll settings",
     description: "Route label (N-01): Payroll settings (constants in use)",
   },
+  t5Worksheet: {
+    id: "routes.t5Worksheet",
+    defaultMessage: "T5 worksheet",
+    description: "Route label (N-08): dividends and interest paid, recipients (year-end)",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -926,6 +931,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.core.read",
     label: labels.payRuns,
     aliases: ["pay-runs", "payruns", "pay-run", "run-payroll", "payroll/pay-runs"],
+  },
+  {
+    // N-08-T11: the T5 worksheet — dividends and interest paid, recipients (Payroll product).
+    path: "payroll/year-end/t5",
+    feature: "payroll.core.read",
+    label: labels.t5Worksheet,
+    aliases: ["t5", "t5-worksheet", "dividends-paid", "t5-slips"],
   },
   {
     // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).

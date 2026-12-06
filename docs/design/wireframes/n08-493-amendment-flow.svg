@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Amend or cancel a filed slip">
+<title>Numo9 wireframe — Amend or cancel a filed slip</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="588" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Year-end › 2026 › T4 › Priya Nair</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Slip · T4 · Priya Nair (ON)</text>
+<rect x="450" y="105" width="150" height="24" rx="12" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="525.0" y="121" font-size="11" fill="#5B6472" font-weight="600" text-anchor="middle">Generated · filed</text>
+<rect x="24" y="140" width="560" height="420" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="170" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Boxes</text>
+<text x="44" y="200" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Box</text>
+<text x="104" y="200" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Description</text>
+<text x="420" y="200" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Filed</text>
+<text x="560" y="200" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Amended</text>
+<rect x="36" y="208" width="536" height="34" rx="4" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="44" y="230" font-size="13" fill="#111111" font-weight="700" text-anchor="start">14</text>
+<text x="104" y="230" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Employment income</text>
+<text x="420" y="230" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">88,400.00</text>
+<text x="560" y="230" font-size="13" fill="#111111" font-weight="700" text-anchor="end">88,900.00</text>
+<rect x="36" y="248" width="536" height="34" rx="4" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="44" y="270" font-size="13" fill="#111111" font-weight="700" text-anchor="start">16</text>
+<text x="104" y="270" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CPP contributions</text>
+<text x="420" y="270" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">4,118.05</text>
+<text x="560" y="270" font-size="13" fill="#111111" font-weight="700" text-anchor="end">4,230.45</text>
+<text x="44" y="310" font-size="13" fill="#111111" font-weight="700" text-anchor="start">16A</text>
+<text x="104" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CPP2 contributions</text>
+<text x="420" y="310" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">416.00</text>
+<text x="560" y="310" font-size="13" fill="#111111" font-weight="400" text-anchor="end">416.00</text>
+<text x="44" y="350" font-size="13" fill="#111111" font-weight="700" text-anchor="start">18</text>
+<text x="104" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="start">EI premiums</text>
+<text x="420" y="350" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">1,123.07</text>
+<text x="560" y="350" font-size="13" fill="#111111" font-weight="400" text-anchor="end">1,123.07</text>
+<rect x="36" y="368" width="536" height="34" rx="4" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="44" y="390" font-size="13" fill="#111111" font-weight="700" text-anchor="start">22</text>
+<text x="104" y="390" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Income tax deducted</text>
+<text x="420" y="390" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">17,233.90</text>
+<text x="560" y="390" font-size="13" fill="#111111" font-weight="700" text-anchor="end">17,420.15</text>
+<text x="44" y="430" font-size="13" fill="#111111" font-weight="700" text-anchor="start">24</text>
+<text x="104" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="start">EI insurable earnings</text>
+<text x="420" y="430" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">68,900.00</text>
+<text x="560" y="430" font-size="13" fill="#111111" font-weight="400" text-anchor="end">68,900.00</text>
+<text x="44" y="470" font-size="13" fill="#111111" font-weight="700" text-anchor="start">26</text>
+<text x="104" y="470" font-size="13" fill="#111111" font-weight="400" text-anchor="start">CPP pensionable earnings</text>
+<text x="420" y="470" font-size="13" fill="#5B6472" font-weight="400" text-anchor="end">74,600.00</text>
+<text x="560" y="470" font-size="13" fill="#111111" font-weight="400" text-anchor="end">74,600.00</text>
+<circle cx="598" cy="258" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="598" y="262" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="44" y="530" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">3 boxes changed — the run of Dec 18 was corrected after filing.</text>
+<rect x="612" y="140" width="804" height="420" rx="8" fill="#F9FAFB" stroke="#111111" stroke-width="1"/>
+<text x="636" y="172" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Amend this slip</text>
+<circle cx="800" cy="166" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="800" y="170" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="636" y="204" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Report type</text>
+<rect x="636" y="214" width="360" height="32" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="648" y="235" font-size="12" fill="#111111" font-weight="600" text-anchor="start">A — Amended (replaces the filed slip)</text>
+<rect x="1008" y="214" width="384" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1020" y="235" font-size="12" fill="#111111" font-weight="400" text-anchor="start">C — Cancelled (slip should not exist)</text>
+<text x="636" y="276" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Reason (required, kept in the history)</text>
+<rect x="636" y="286" width="756" height="56" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="648" y="310" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Correction run 2026-27 added a retro adjustment of 500.00.</text>
+<text x="636" y="372" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">What happens</text>
+<text x="636" y="396" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• A new amended slip (A) replaces the original in Numo9; the original is kept read-only.</text>
+<text x="636" y="418" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• A new T4 return XML with report type A holds only the amended slips and the amended Summary.</text>
+<text x="636" y="440" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• The employee's copy in self-service is replaced and they are notified in their language.</text>
+<text x="636" y="462" font-size="12" fill="#111111" font-weight="400" text-anchor="start">• You upload the amended XML yourself (Numo9 never files for you).</text>
+<circle cx="1404" cy="404" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="408" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="1040" y="510" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1120.0" y="531" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1212" y="510" width="180" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1302.0" y="531" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Create amended slip</text>
+<rect x="24" y="580" width="1392" height="200" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="610" font-size="15" fill="#111111" font-weight="700" text-anchor="start">History</text>
+<circle cx="130" cy="605" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="130" y="609" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="52" cy="652" r="7" fill="#111111"/>
+<line x1="60" y1="652" x2="376" y2="652" stroke="#111111" stroke-width="1"/>
+<text x="44" y="684" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Original · O</text>
+<text x="44" y="706" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Generated Feb 12, 2027</text>
+<text x="44" y="728" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">XML T4-2026-0001 · validated ✓</text>
+<circle cx="392" cy="652" r="7" fill="#111111"/>
+<line x1="400" y1="652" x2="716" y2="652" stroke="#111111" stroke-width="1"/>
+<text x="384" y="684" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Issued</text>
+<text x="384" y="706" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Feb 13, 2027</text>
+<text x="384" y="728" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Self-service + email (English)</text>
+<circle cx="732" cy="652" r="7" fill="#111111"/>
+<line x1="740" y1="652" x2="1056" y2="652" stroke="#111111" stroke-width="1"/>
+<text x="724" y="684" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Amended · A</text>
+<text x="724" y="706" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Mar 15, 2027 · Omar Haddad</text>
+<text x="724" y="728" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Reason: correction run 2026-27</text>
+<circle cx="1072" cy="652" r="7" fill="#111111"/>
+<text x="1064" y="684" font-size="13" fill="#111111" font-weight="700" text-anchor="start">XML</text>
+<text x="1064" y="706" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">T4-2026-0002 (A)</text>
+<text x="1064" y="728" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Validated ✓ · Download</text>
+<text x="44" y="762" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Amending again makes another A slip; cancelling sends C with the slip's identifiers only. History is never deleted (CRA six-year retention).</text>
+</svg>

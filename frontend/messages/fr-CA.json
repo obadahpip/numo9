@@ -7993,7 +7993,8 @@
     "leave": "Congés",
     "leaveApprovals": "Approbation des congés",
     "policies": "Politiques",
-    "payRuns": "Paies"
+    "payRuns": "Paies",
+    "t5Worksheet": "Feuille de travail T5"
   },
   "sales": {
     "credit": {
@@ -11520,6 +11521,92 @@
       "unit": "En",
       "year": "Année",
       "historyLabel": "{kind} du {date}"
+    }
+  },
+  "yearend": {
+    "transmitter": {
+      "complete": "Prêt pour le T619",
+      "contact": "Personne-ressource technique",
+      "contactEmail": "Courriel",
+      "contactEmail2": "Deuxième courriel (facultatif)",
+      "contactExtension": "Poste",
+      "contactName": "Nom de la personne-ressource",
+      "contactPhone": "Téléphone",
+      "failed": "Les paramètres du transmetteur n’ont pas pu être enregistrés. Corrigez les champs indiqués ci-dessous.",
+      "incomplete": "À vérifier : {count, plural, one {# champ est encore vide} other {# champs sont encore vides}}",
+      "intro": "Figure sur le formulaire T619 de vos déclarations T4, T4A et T5. L’ARC communique avec cette personne au sujet du fichier. Numo9 prépare les fichiers; vous les transmettez vous-même.",
+      "language": "Langue de la déclaration",
+      "maxLength": "Jusqu’à {max} caractères (limite de l’ARC).",
+      "name": "Nom du transmetteur",
+      "notSaved": "Pas encore enregistré — prérempli à partir des paramètres de votre organisation.",
+      "number": "Numéro de transmetteur",
+      "numberHint": "MM suivi de 6 chiffres, ou le numéro de compte sous lequel vous produisez (par exemple 123456789RP0001).",
+      "numberKind": "Reconnu comme : {kind, select, mm {numéro de transmetteur de l’ARC} bn15 {compte de programme (NE15)} bn9 {numéro d’entreprise (NE9)} trust {compte de fiducie} nr4 {compte NR4} other {—}}",
+      "save": "Enregistrer",
+      "saved": "Paramètres du transmetteur enregistrés.",
+      "title": "Transmetteur de fin d’année",
+      "type": "Déclarations que vous transmettez",
+      "unavailable": "Les paramètres du transmetteur n’ont pas pu être chargés. Réessayez plus tard."
+    },
+    "t5": {
+      "account": "Compte",
+      "accounts": "Comptes signalés",
+      "accountsHint": "Les débits à ces comptes sont inscrits comme dividendes ou intérêts versés.",
+      "add": "Ajouter",
+      "addPayment": "Saisir un paiement",
+      "addRecipient": "Ajouter un bénéficiaire",
+      "amount": "Montant",
+      "bn": "Numéro d’entreprise",
+      "businessName": "Nom de l’entreprise",
+      "chooseAccount": "Choisissez un compte",
+      "chooseRecipient": "Choisissez un bénéficiaire",
+      "date": "Date",
+      "description": "Description",
+      "failed": "La modification n’a pas pu être enregistrée. Vérifiez les champs indiqués ci-dessous.",
+      "firstName": "Prénom",
+      "fix": "Corriger",
+      "flag": "Signaler le compte",
+      "identifierHint": "Conservé chiffré et affiché masqué. Vous pouvez l’ajouter plus tard, mais le T5 ne peut pas être produit sans lui.",
+      "income": "Revenu",
+      "intro": "Dividendes et intérêts versés par votre organisation pendant l’année. Les paiements proviennent des comptes signalés ci-dessous, ou vous les saisissez ici. Chacun doit avoir un bénéficiaire avec un NAS ou un numéro d’entreprise avant la préparation des feuillets T5.",
+      "kind": {
+        "eligibleDividend": "Dividendes déterminés",
+        "interest": "Intérêts de source canadienne",
+        "otherDividend": "Dividendes autres que des dividendes déterminés"
+      },
+      "lastName": "Nom de famille",
+      "ledgerSource": "Écriture {number}",
+      "manualSource": "Saisi ici",
+      "noAccounts": "Aucun compte signalé pour l’instant.",
+      "noIdentifier": "Aucun NAS ni NE",
+      "noPayments": "Aucun paiement pour l’instant. Signalez vos comptes de dividendes et d’intérêts, puis actualisez à partir du grand livre — ou saisissez un paiement ci-dessous.",
+      "noRecipients": "Aucun bénéficiaire pour l’instant.",
+      "payments": "Paiements",
+      "problems": "À corriger avant les feuillets T5",
+      "recipient": "Bénéficiaire",
+      "recipientFor": "Bénéficiaire du paiement de {amount} du {date}",
+      "recipientType": "Type de bénéficiaire",
+      "recipients": "Bénéficiaires",
+      "refresh": "Actualiser à partir du grand livre",
+      "refreshed": "{added, plural, =0 {Aucun nouveau paiement} one {# nouveau paiement} other {# nouveaux paiements}} du grand livre; {removed, plural, =0 {aucun retiré} one {# retiré (contrepassé)} other {# retirés (contrepassés)}}.",
+      "remove": "Retirer",
+      "removePayment": "Retirer le paiement de {amount} du {date}",
+      "saved": "Enregistré.",
+      "secondHolder": "Deuxième titulaire (compte conjoint)",
+      "sin": "NAS",
+      "source": "Source",
+      "taxYear": "Année d’imposition",
+      "title": "Feuille de travail T5 · {year}",
+      "totals": "Totaux",
+      "type": {
+        "k1": "Particulier",
+        "k2": "Compte conjoint",
+        "k3": "Société",
+        "k4": "Association, fiducie, club ou société de personnes",
+        "k5": "Gouvernement ou organisation internationale"
+      },
+      "unavailable": "La feuille de travail T5 n’a pas pu être chargée. Réessayez plus tard.",
+      "unflag": "Retirer le signalement de {account}"
     }
   }
 }

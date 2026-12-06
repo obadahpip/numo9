@@ -7993,7 +7993,8 @@
     "leave": "Leave",
     "leaveApprovals": "Leave approvals",
     "policies": "Policies",
-    "payRuns": "Pay runs"
+    "payRuns": "Pay runs",
+    "t5Worksheet": "T5 worksheet"
   },
   "sales": {
     "credit": {
@@ -11520,6 +11521,92 @@
       "unit": "In",
       "year": "Year",
       "historyLabel": "{kind} of {date}"
+    }
+  },
+  "yearend": {
+    "transmitter": {
+      "complete": "Ready for the T619",
+      "contact": "Technical contact",
+      "contactEmail": "Email",
+      "contactEmail2": "Second email (optional)",
+      "contactExtension": "Extension",
+      "contactName": "Contact name",
+      "contactPhone": "Telephone",
+      "failed": "The transmitter settings couldn't be saved. Fix the fields marked below.",
+      "incomplete": "To review: {count, plural, one {# field is} other {# fields are}} still empty",
+      "intro": "Printed on the T619 transmittal of your T4, T4A and T5 returns. The CRA contacts this person about the file. Numo9 prepares the files; you upload them yourself.",
+      "language": "Filing language",
+      "maxLength": "Up to {max} characters (CRA limit).",
+      "name": "Transmitter name",
+      "notSaved": "Not saved yet — prefilled from your organisation settings.",
+      "number": "Transmitter number",
+      "numberHint": "MM followed by 6 digits, or the account number you file under (for example 123456789RP0001).",
+      "numberKind": "Recognised as: {kind, select, mm {CRA transmitter number} bn15 {program account (BN15)} bn9 {business number (BN9)} trust {trust account} nr4 {NR4 account} other {—}}",
+      "save": "Save",
+      "saved": "Transmitter settings saved.",
+      "title": "Year-end transmitter",
+      "type": "Whose returns you transmit",
+      "unavailable": "The transmitter settings couldn't be loaded. Try again later."
+    },
+    "t5": {
+      "account": "Account",
+      "accounts": "Flagged accounts",
+      "accountsHint": "Debits to these accounts are listed as dividends or interest paid.",
+      "add": "Add",
+      "addPayment": "Enter a payment",
+      "addRecipient": "Add a recipient",
+      "amount": "Amount",
+      "bn": "Business Number",
+      "businessName": "Business name",
+      "chooseAccount": "Choose an account",
+      "chooseRecipient": "Choose a recipient",
+      "date": "Date",
+      "description": "Description",
+      "failed": "That couldn't be saved. Review the fields marked below.",
+      "firstName": "First name",
+      "fix": "Fix",
+      "flag": "Flag account",
+      "identifierHint": "Stored encrypted and shown masked. You can add it later, but the T5 can't be issued without it.",
+      "income": "Income",
+      "intro": "Dividends and interest your organisation paid in the year. Payments come from the accounts you flag below, or you enter them here. Each one needs a recipient with a SIN or Business Number before the T5 slips are prepared.",
+      "kind": {
+        "eligibleDividend": "Eligible dividends",
+        "interest": "Interest from Canadian sources",
+        "otherDividend": "Dividends other than eligible dividends"
+      },
+      "lastName": "Last name",
+      "ledgerSource": "Journal {number}",
+      "manualSource": "Entered here",
+      "noAccounts": "No accounts flagged yet.",
+      "noIdentifier": "No SIN or BN",
+      "noPayments": "No payments yet. Flag your dividend and interest accounts, then refresh from the ledger — or enter a payment below.",
+      "noRecipients": "No recipients yet.",
+      "payments": "Payments",
+      "problems": "Fix before the T5 slips",
+      "recipient": "Recipient",
+      "recipientFor": "Recipient of the payment of {amount} on {date}",
+      "recipientType": "Recipient type",
+      "recipients": "Recipients",
+      "refresh": "Refresh from the ledger",
+      "refreshed": "{added, plural, =0 {No new payments} one {# new payment} other {# new payments}} from the ledger; {removed, plural, =0 {none removed} one {# removed (reversed)} other {# removed (reversed)}}.",
+      "remove": "Remove",
+      "removePayment": "Remove the payment of {amount} on {date}",
+      "saved": "Saved.",
+      "secondHolder": "Second holder (joint account)",
+      "sin": "SIN",
+      "source": "Source",
+      "taxYear": "Tax year",
+      "title": "T5 worksheet · {year}",
+      "totals": "Totals",
+      "type": {
+        "k1": "Individual",
+        "k2": "Joint account",
+        "k3": "Corporation",
+        "k4": "Association, trust, club or partnership",
+        "k5": "Government or international organisation"
+      },
+      "unavailable": "The T5 worksheet couldn't be loaded. Try again later.",
+      "unflag": "Unflag {account}"
     }
   }
 }

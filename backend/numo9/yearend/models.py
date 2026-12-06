@@ -1,0 +1,969 @@
+"""Year-end slips (N-08).
+
+``SlipYear`` (N-08-T03) — an organisation's year-end for one tax year. Status machine::
+
+    open ──review──▶ reviewed ──generate──▶ generated ──amend──▶ amended ──amend──▶ amended
+      ▲                 │
+      └─────reopen──────┘
+
+Every other transition raises ``YearendError`` (``yearend.slip_year.transition``). ``due_date``
+is the last day of February after the tax year, moved to the next business day when it falls on
+a weekend (2026 slips: Monday 1 March 2027).
+
+``Slip`` — one T4, T4A or T5 slip: its holder (a worker for T4 and a contractor's T4A, a contact
+for a supplier's T4A, a ``recipient`` for T5 — ``holder_key`` names it), the province of
+employment (T4: one slip per worker per province), ``boxes`` (amounts by CRA box code, strings
+with two decimals, codes from ``numo9.yearend.boxes``), ``details`` (non-amount fields: T4 box 29
+employment code, box 28 exemptions, box 50 RPP number, T5 recipient type…), ``sources`` (where
+each amount came from: pay runs, bill payments, journal lines) and its report type:
+**original** (O), **amended** (A, replaces a filed slip) or **cancelled** (C). An amended or
+cancelled slip points at the slip it ``replaces``; only the latest slip of a holder is
+``is_current`` (one current slip per slip year, type, holder and province). An original or
+amended slip must report an amount (zero-amount slips are not issued).
+
+``SlipSummary`` — the Summary of one slip type for the slip year: slip count, box totals (= Σ the
+current slips that are not cancelled), remittances made (T4: from N-07) and the difference,
+report type original / amended, the current one per slip year and type.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import re
+from decimal import Decimal
+from typing import Any, ClassVar
+
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.orgsettings.validators import Province, normalise_phone
+from numo9.security.fields import EncryptedField
+from numo9.tenancy.models import OrgOwnedModel
+
+from . import boxes as box_catalogue
+
+MIN_TAX_YEAR = 2020
+MAX_TAX_YEAR = 2100
+
+
+class YearendError(ValidationError):
+    """A refused change: ``{field: [error]}`` with stable ``yearend.…`` codes."""
+
+    @classmethod
+    def on(cls, field: str, message: Any, code: str, **params: Any) -> YearendError:
+        return cls({field: ValidationError(message, code=code, params=params or None)})
+
+
+class SlipYearStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    REVIEWED = "reviewed", _("Reviewed")
+    GENERATED = "generated", _("Generated")
+    AMENDED = "amended", _("Amended")
+
+
+#: from → allowed targets
+SLIP_YEAR_TRANSITIONS: dict[str, frozenset[str]] = {
+    SlipYearStatus.OPEN: frozenset({SlipYearStatus.REVIEWED}),
+    SlipYearStatus.REVIEWED: frozenset({SlipYearStatus.OPEN, SlipYearStatus.GENERATED}),
+    SlipYearStatus.GENERATED: frozenset({SlipYearStatus.AMENDED}),
+    SlipYearStatus.AMENDED: frozenset({SlipYearStatus.AMENDED}),
+}
+
+
+class SlipType(models.TextChoices):
+    T4 = box_catalogue.SlipTypeCode.T4, "T4"
+    T4A = box_catalogue.SlipTypeCode.T4A, "T4A"
+    T5 = box_catalogue.SlipTypeCode.T5, "T5"
+
+
+class ReportType(models.TextChoices):
+    """The CRA report type code of a slip or Summary."""
+
+    ORIGINAL = "original", _("Original")
+    AMENDED = "amended", _("Amended")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
+#: The one-letter CRA code of each report type (T619 / return XML).
+REPORT_TYPE_CODES: dict[str, str] = {
+    ReportType.ORIGINAL: "O",
+    ReportType.AMENDED: "A",
+    ReportType.CANCELLED: "C",
+}
+
+
+def due_date(tax_year: int) -> dt.date:
+    """Last day of February after the tax year, moved past a Saturday or Sunday."""
+    day = dt.date(tax_year + 1, 3, 1) - dt.timedelta(days=1)
+    while day.weekday() >= 5:
+        day += dt.timedelta(days=1)
+    return day
+
+
+class SlipYear(AuditedModel, OrgOwnedModel):
+    """An organisation's year-end for one tax year (module docstring)."""
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    status = models.CharField(
+        _("status"), max_length=10, choices=SlipYearStatus.choices, default=SlipYearStatus.OPEN
+    )
+    reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+    )
+    generated_at = models.DateTimeField(_("generated at"), null=True, blank=True)
+    generated_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("generated by"),
+    )
+
+    class Meta:
+        ordering = ("-tax_year",)
+        verbose_name = _("slip year")
+        verbose_name_plural = _("slip years")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "tax_year"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_slipyear_unique_year",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(tax_year__gte=MIN_TAX_YEAR, tax_year__lte=MAX_TAX_YEAR),
+                name="yearend_slipyear_tax_year_range",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=SlipYearStatus.values),
+                name="yearend_slipyear_status_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.tax_year} ({self.status})"
+
+    @property
+    def due_date(self) -> dt.date:
+        return due_date(self.tax_year)
+
+    def clean(self) -> None:
+        super().clean()
+        if not MIN_TAX_YEAR <= int(self.tax_year or 0) <= MAX_TAX_YEAR:
+            raise YearendError.on(
+                "tax_year",
+                _("Choose a tax year between %(min)s and %(max)s."),
+                "yearend.slip_year.tax_year",
+                min=MIN_TAX_YEAR,
+                max=MAX_TAX_YEAR,
+            )
+
+    def transition(self, target: str, user: Any = None) -> SlipYear:
+        """Move to ``target`` if the status machine allows it (audited by the save)."""
+        allowed = SLIP_YEAR_TRANSITIONS.get(self.status, frozenset())
+        if target not in allowed:
+            raise YearendError.on(
+                "status",
+                _("A slip year can't go from %(source)s to %(target)s."),
+                "yearend.slip_year.transition",
+                source=self.status,
+                target=target,
+            )
+        now = timezone.now()
+        fields = ["status", "updated_at"]
+        if target == SlipYearStatus.REVIEWED:
+            self.reviewed_at, self.reviewed_by = now, user
+            fields += ["reviewed_at", "reviewed_by"]
+        elif target == SlipYearStatus.GENERATED:
+            self.generated_at, self.generated_by = now, user
+            fields += ["generated_at", "generated_by"]
+        self.status = target
+        self.save(update_fields=fields)
+        return self
+
+
+def holder_key_for(
+    *, worker_id: Any = None, contact_id: Any = None, recipient_id: Any = None
+) -> str:
+    """``worker:12`` / ``contact:7`` / ``t5recipient:3`` — exactly one holder."""
+    given = [
+        (kind, pk)
+        for kind, pk in (
+            ("worker", worker_id),
+            ("contact", contact_id),
+            ("t5recipient", recipient_id),
+        )
+        if pk is not None
+    ]
+    if len(given) != 1:
+        raise ValueError("A slip has exactly one holder.")
+    return f"{given[0][0]}:{given[0][1]}"
+
+
+class Slip(AuditedModel, OrgOwnedModel):
+    """One T4 / T4A / T5 slip (module docstring)."""
+
+    slip_year = models.ForeignKey(
+        SlipYear, on_delete=models.PROTECT, related_name="slips", verbose_name=_("slip year")
+    )
+    slip_type = models.CharField(_("slip type"), max_length=4, choices=SlipType.choices)
+    report_type = models.CharField(
+        _("report type"), max_length=10, choices=ReportType.choices, default=ReportType.ORIGINAL
+    )
+    worker = models.ForeignKey(
+        "people.Worker",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="year_end_slips",
+        verbose_name=_("worker"),
+    )
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="year_end_slips",
+        verbose_name=_("contact"),
+    )
+    #: The T5 recipient of a T5 slip (N-08-T12).
+    recipient = models.ForeignKey(
+        "yearend.T5Recipient",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="slips",
+        verbose_name=_("T5 recipient"),
+    )
+    holder_key = models.CharField(_("holder"), max_length=40, editable=False)
+    province = models.CharField(
+        _("province of employment"), max_length=2, choices=Province.choices, blank=True
+    )
+    boxes = models.JSONField(_("box amounts"), default=dict, blank=True)
+    details = models.JSONField(_("other slip fields"), default=dict, blank=True)
+    sources = models.JSONField(_("where the amounts come from"), default=list, blank=True)
+    replaces = models.OneToOneField(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="replaced_by",
+        verbose_name=_("replaces"),
+    )
+    reason = models.CharField(_("reason for the change"), max_length=500, blank=True)
+    is_current = models.BooleanField(_("current"), default=True, editable=False)
+
+    class Meta:
+        ordering = ("slip_year", "slip_type", "holder_key", "province", "-created_at")
+        verbose_name = _("slip")
+        verbose_name_plural = _("slips")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(slip_type__in=SlipType.values),
+                name="yearend_slip_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(report_type__in=ReportType.values),
+                name="yearend_slip_report_type_valid",
+            ),
+            # an original replaces nothing; an amended or cancelled slip replaces one
+            models.CheckConstraint(
+                condition=(
+                    models.Q(report_type=ReportType.ORIGINAL, replaces__isnull=True)
+                    | (
+                        ~models.Q(report_type=ReportType.ORIGINAL)
+                        & models.Q(replaces__isnull=False)
+                    )
+                ),
+                name="yearend_slip_replaces_by_type",
+            ),
+            models.UniqueConstraint(
+                fields=("slip_year", "slip_type", "holder_key", "province"),
+                condition=models.Q(is_current=True, deleted_at__isnull=True),
+                name="yearend_slip_one_current",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=["organisation", "slip_year", "slip_type"], name="yearend_slip_type_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_slip_type_display()} {self.slip_year.tax_year} {self.holder_key}"
+
+    @property
+    def report_type_code(self) -> str:
+        return REPORT_TYPE_CODES[self.report_type]
+
+    def amounts(self) -> dict[str, Decimal]:
+        return {code: box_catalogue.money(value) for code, value in (self.boxes or {}).items()}
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        if self.slip_type not in SlipType.values:
+            raise YearendError.on("slip_type", _("Choose T4, T4A or T5."), "yearend.slip.type")
+        try:
+            self.holder_key = holder_key_for(
+                worker_id=self.worker_id,
+                contact_id=self.contact_id,
+                recipient_id=self.recipient_id,
+            )
+        except ValueError as error:
+            raise YearendError.on(
+                "holder",
+                _("A slip belongs to exactly one person or business."),
+                "yearend.slip.holder",
+            ) from error
+        if self.slip_type == SlipType.T4 and (self.worker_id is None or not self.province):
+            raise YearendError.on(
+                "province",
+                _("A T4 slip is for one employee and one province of employment."),
+                "yearend.slip.t4_holder",
+            )
+        if self.slip_type != SlipType.T4:
+            self.province = self.province or ""
+        self.boxes = self._clean_boxes(self.boxes)
+        if not isinstance(self.details, dict):
+            raise YearendError.on(
+                "details", _("Slip fields must be a mapping."), "yearend.slip.details"
+            )
+        if self.report_type != ReportType.CANCELLED and not any(
+            Decimal(v) != 0 for v in self.boxes.values()
+        ):
+            raise YearendError.on(
+                "boxes",
+                _("A slip with no amount is not issued. Cancel it instead if it was filed."),
+                "yearend.slip.zero",
+            )
+        if self.report_type != ReportType.ORIGINAL:
+            if self.replaces_id is None:
+                raise YearendError.on(
+                    "replaces",
+                    _("An amended or cancelled slip must name the slip it replaces."),
+                    "yearend.slip.replaces",
+                )
+            if not (self.reason or "").strip():
+                raise YearendError.on(
+                    "reason",
+                    _("Say why the slip is amended or cancelled."),
+                    "yearend.slip.reason",
+                )
+
+    def _clean_boxes(self, value: Any) -> dict[str, str]:
+        if not isinstance(value, dict):
+            raise YearendError.on(
+                "boxes", _("Box amounts must be a mapping."), "yearend.slip.boxes"
+            )
+        cleaned: dict[str, str] = {}
+        for code, amount in value.items():
+            code = str(code).strip().upper()
+            if not box_catalogue.known_box(self.slip_type, code):
+                raise YearendError.on(
+                    "boxes",
+                    _("Box %(box)s is not a %(type)s box."),
+                    "yearend.slip.unknown_box",
+                    box=code,
+                    type=SlipType(self.slip_type).label,
+                )
+            try:
+                money = box_catalogue.money(amount)
+            except (TypeError, ValueError) as error:
+                raise YearendError.on(
+                    "boxes",
+                    _("Box %(box)s must be an amount."),
+                    "yearend.slip.amount",
+                    box=code,
+                ) from error
+            if money < 0:
+                raise YearendError.on(
+                    "boxes",
+                    _("Box %(box)s can't be negative."),
+                    "yearend.slip.negative",
+                    box=code,
+                )
+            cleaned[code] = f"{money:.2f}"
+        return dict(
+            sorted(
+                cleaned.items(), key=lambda kv: box_catalogue.box_sort_key(self.slip_type, kv[0])
+            )
+        )
+
+
+class SlipSummary(AuditedModel, OrgOwnedModel):
+    """The Summary of one slip type for a slip year (module docstring)."""
+
+    slip_year = models.ForeignKey(
+        SlipYear, on_delete=models.PROTECT, related_name="summaries", verbose_name=_("slip year")
+    )
+    slip_type = models.CharField(_("slip type"), max_length=4, choices=SlipType.choices)
+    report_type = models.CharField(
+        _("report type"), max_length=10, choices=ReportType.choices, default=ReportType.ORIGINAL
+    )
+    slip_count = models.PositiveIntegerField(_("number of slips"), default=0)
+    totals = models.JSONField(_("box totals"), default=dict, blank=True)
+    remittances = models.DecimalField(
+        _("remittances made"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    difference = models.DecimalField(
+        _("difference"), max_digits=18, decimal_places=2, null=True, blank=True
+    )
+    computed_at = models.DateTimeField(_("computed at"), default=timezone.now)
+    is_current = models.BooleanField(_("current"), default=True, editable=False)
+
+    class Meta:
+        ordering = ("slip_year", "slip_type", "-computed_at")
+        verbose_name = _("slip summary")
+        verbose_name_plural = _("slip summaries")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(slip_type__in=SlipType.values),
+                name="yearend_summary_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(report_type__in=[ReportType.ORIGINAL, ReportType.AMENDED]),
+                name="yearend_summary_report_type_valid",
+            ),
+            models.UniqueConstraint(
+                fields=("slip_year", "slip_type"),
+                condition=models.Q(is_current=True, deleted_at__isnull=True),
+                name="yearend_summary_one_current",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_slip_type_display()} Summary {self.slip_year.tax_year}"
+
+    @property
+    def report_type_code(self) -> str:
+        return REPORT_TYPE_CODES[self.report_type]
+
+    def amounts(self) -> dict[str, Decimal]:
+        return {code: box_catalogue.money(value) for code, value in (self.totals or {}).items()}
+
+
+# ---- Transmitter settings (N-08-T04) ----------------------------------------------------------
+
+
+class TransmitterType(models.TextChoices):
+    """Whose returns the organisation transmits (decides which account number the T619 carries)."""
+
+    OWN = "own", _("Our own returns")
+    SERVICE_PROVIDER = "service_provider", _("Returns for clients (accounting practice)")
+
+
+class TransmitterLanguage(models.TextChoices):
+    ENGLISH = "E", _("English")
+    FRENCH = "F", _("French")
+
+
+#: Formats of the T619 transmitter account number (2027 specification) and the CRA-assigned
+#: transmitter number of the phase plan (``MM`` + 6 digits).
+TRANSMITTER_NUMBER_FORMATS: dict[str, Any] = {
+    "bn15": re.compile(r"^\d{9}[A-Z]{2}\d{4}$"),
+    "bn9": re.compile(r"^\d{9}$"),
+    "trust": re.compile(r"^T\d{8}$"),
+    "nr4": re.compile(r"^[A-Z]{3}\d{6}$"),
+    "mm": re.compile(r"^MM\d{6}$"),
+}
+NAME_MAX = 35
+EMAIL_MAX = 60
+
+
+def transmitter_number_kind(value: str) -> str | None:
+    for kind, pattern in TRANSMITTER_NUMBER_FORMATS.items():
+        if pattern.match(value):
+            return kind
+    return None
+
+
+class TransmitterSettings(AuditedModel, OrgOwnedModel):
+    """The organisation's T619 transmitter details, kept with its payroll settings (one per
+    organisation): the transmitter number (``MM`` + 6 digits, or the account number the T619
+    accepts — BN15 ``123456789RP0001``, BN9, trust ``T00000000``, NR4 ``AAA000000``), whose returns
+    it transmits, the transmitter name (default: the legal name), the language of the filing and
+    the technical contact the CRA calls about the file (name, North American telephone with
+    optional extension, email ≤ 60 characters, optional second email). Lengths follow the T619
+    specification (names ≤ 35 characters)."""
+
+    transmitter_number = models.CharField(_("transmitter number"), max_length=15, blank=True)
+    transmitter_type = models.CharField(
+        _("transmitter type"),
+        max_length=20,
+        choices=TransmitterType.choices,
+        default=TransmitterType.OWN,
+    )
+    transmitter_name = models.CharField(_("transmitter name"), max_length=NAME_MAX, blank=True)
+    language = models.CharField(
+        _("filing language"),
+        max_length=1,
+        choices=TransmitterLanguage.choices,
+        default=TransmitterLanguage.ENGLISH,
+    )
+    contact_name = models.CharField(_("contact name"), max_length=NAME_MAX, blank=True)
+    contact_phone = models.CharField(_("contact telephone"), max_length=16, blank=True)
+    contact_extension = models.CharField(_("extension"), max_length=12, blank=True)
+    contact_email = models.EmailField(_("contact email"), max_length=EMAIL_MAX, blank=True)
+    contact_email_2 = models.EmailField(_("second contact email"), max_length=EMAIL_MAX, blank=True)
+
+    class Meta:
+        verbose_name = _("transmitter settings")
+        verbose_name_plural = _("transmitter settings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_transmitter_one_per_org",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(transmitter_type__in=TransmitterType.values),
+                name="yearend_transmitter_type_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(language__in=TransmitterLanguage.values),
+                name="yearend_transmitter_language_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.transmitter_number or str(_("Transmitter settings"))
+
+    @property
+    def number_kind(self) -> str | None:
+        return transmitter_number_kind(self.transmitter_number)
+
+    @property
+    def area_code(self) -> str:
+        """T619 ``cntc_area_cd`` (3 digits) from the E.164 number."""
+        return self.contact_phone[2:5] if self.contact_phone.startswith("+1") else ""
+
+    @property
+    def phone_number(self) -> str:
+        """T619 ``cntc_phn_nbr`` — ``555-0100``."""
+        if not self.contact_phone.startswith("+1"):
+            return ""
+        rest = self.contact_phone[5:]
+        return f"{rest[:3]}-{rest[3:]}"
+
+    @property
+    def complete(self) -> bool:
+        """Everything the T619 requires is filled in."""
+        return bool(
+            self.transmitter_number
+            and self.contact_name
+            and self.contact_phone
+            and self.contact_email
+        )
+
+    def missing(self) -> list[str]:
+        names = ("transmitter_number", "contact_name", "contact_phone", "contact_email")
+        return [name for name in names if not getattr(self, name)]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        errors: dict[str, ValidationError] = {}
+        number = re.sub(r"[\s-]", "", self.transmitter_number or "").upper()
+        self.transmitter_number = number
+        if number and transmitter_number_kind(number) is None:
+            errors["transmitter_number"] = ValidationError(
+                _(
+                    "Enter the CRA transmitter number (MM followed by 6 digits) or the account "
+                    "number you file under, e.g. 123456789RP0001."
+                ),
+                code="yearend.transmitter.number",
+            )
+        self.transmitter_name = " ".join((self.transmitter_name or "").split())
+        self.contact_name = " ".join((self.contact_name or "").split())
+        for field in ("transmitter_name", "contact_name"):
+            if len(getattr(self, field)) > NAME_MAX:
+                errors[field] = ValidationError(
+                    _("Use at most %(max)s characters (CRA limit)."),
+                    code="yearend.transmitter.too_long",
+                    params={"max": NAME_MAX},
+                )
+        if self.transmitter_type not in TransmitterType.values:
+            errors["transmitter_type"] = ValidationError(
+                _("Choose whose returns you transmit."), code="yearend.transmitter.type"
+            )
+        if self.language not in TransmitterLanguage.values:
+            errors["language"] = ValidationError(
+                _("Choose English or French."), code="yearend.transmitter.language"
+            )
+        try:
+            phone = normalise_phone(self.contact_phone or "")
+        except ValidationError:
+            phone = None
+        if phone is None or (phone and not phone.startswith("+1")):
+            errors["contact_phone"] = ValidationError(
+                _("Enter a Canadian or US telephone number with its area code, e.g. 416 555 0100."),
+                code="yearend.transmitter.phone",
+            )
+        else:
+            self.contact_phone = phone
+        self.contact_extension = (self.contact_extension or "").strip()
+        if self.contact_extension and not re.fullmatch(r"\d{1,12}", self.contact_extension):
+            errors["contact_extension"] = ValidationError(
+                _("The extension is up to 12 digits."), code="yearend.transmitter.extension"
+            )
+        self.contact_email = (self.contact_email or "").strip().lower()
+        self.contact_email_2 = (self.contact_email_2 or "").strip().lower()
+        if errors:
+            raise YearendError(errors)
+
+
+# ---- T4A box mapping (N-08-T09) ----------------------------------------------------------------
+
+#: T4A boxes a bill line can be mapped to (not 022: income tax deducted comes from withholding).
+T4A_MAPPABLE_EXCLUDED: frozenset[str] = frozenset({"022"})
+T4A_DEFAULT_BOX = "048"
+
+
+class T4ABoxMapping(AuditedModel, OrgOwnedModel):
+    """Bill lines on ``account`` paid to a T4A recipient go to ``box`` instead of box 048 (fees
+    for services) — e.g. a commissions account → box 020, other income → box 028."""
+
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="t4a_box_mappings",
+        verbose_name=_("account"),
+    )
+    box = models.CharField(_("T4A box"), max_length=3)
+
+    class Meta:
+        ordering = ("box", "account")
+        verbose_name = _("T4A box mapping")
+        verbose_name_plural = _("T4A box mappings")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "account"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_t4abox_one_per_account",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.account_id} → T4A {self.box}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        self.box = (self.box or "").strip()
+        if self.box in T4A_MAPPABLE_EXCLUDED or not box_catalogue.known_box(SlipType.T4A, self.box):
+            raise YearendError.on(
+                "box",
+                _("Choose a T4A box for these payments (for example 048, 020 or 028)."),
+                "yearend.t4a_mapping.box",
+            )
+
+
+# ---- T5 worksheet (N-08-T11) -------------------------------------------------------------------
+
+
+class T5IncomeKind(models.TextChoices):
+    ELIGIBLE_DIVIDEND = "eligible_dividend", _("Eligible dividends")
+    OTHER_DIVIDEND = "other_dividend", _("Dividends other than eligible dividends")
+    INTEREST = "interest", _("Interest from Canadian sources")
+
+
+class T5RecipientType(models.TextChoices):
+    """CRA T5 recipient type codes."""
+
+    INDIVIDUAL = "1", _("Individual")
+    JOINT = "2", _("Joint account")
+    CORPORATION = "3", _("Corporation")
+    ASSOCIATION = "4", _("Association, trust, club or partnership")
+    GOVERNMENT = "5", _("Government or international organisation")
+
+
+#: Recipient types identified by a SIN (the others by a Business Number).
+SIN_RECIPIENT_TYPES: frozenset[str] = frozenset({T5RecipientType.INDIVIDUAL, T5RecipientType.JOINT})
+
+
+class T5AccountFlag(AuditedModel, OrgOwnedModel):
+    """A ledger account whose debits are T5 income paid (dividends declared / paid, interest
+    expense): the worksheet lists its journal lines of the year."""
+
+    account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        related_name="t5_flags",
+        verbose_name=_("account"),
+    )
+    kind = models.CharField(_("income"), max_length=20, choices=T5IncomeKind.choices)
+
+    class Meta:
+        ordering = ("kind", "account")
+        verbose_name = _("T5 account")
+        verbose_name_plural = _("T5 accounts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "account"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="yearend_t5flag_one_per_account",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=T5IncomeKind.values), name="yearend_t5flag_kind_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.account_id} → {self.kind}"
+
+
+class T5Recipient(AuditedModel, OrgOwnedModel):
+    """Someone the organisation paid dividends or interest to: recipient type (CRA code 1–5),
+    name (last / first name for people, the business name otherwise, second holder for a joint
+    account), the SIN (individual, joint) or the Business Number (others) stored with the S-03
+    ``EncryptedField`` — the last digits kept in clear for masked lists, never logged or
+    audited in clear — the B-01 contact journal lines are matched on, and the mailing address."""
+
+    recipient_type = models.CharField(
+        _("recipient type"), max_length=1, choices=T5RecipientType.choices
+    )
+    last_name = models.CharField(_("last name"), max_length=60, blank=True)
+    first_name = models.CharField(_("first name"), max_length=60, blank=True)
+    second_holder = models.CharField(_("second holder (joint account)"), max_length=120, blank=True)
+    business_name = models.CharField(_("business name"), max_length=120, blank=True)
+    sin = EncryptedField(_("SIN"), max_length=9, blank=True, default="", db_default="")
+    bn = EncryptedField(_("Business Number"), max_length=15, blank=True, default="", db_default="")
+    identifier_last = models.CharField(
+        _("last digits of the SIN or BN"), max_length=4, blank=True, editable=False
+    )
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="t5_recipients",
+        verbose_name=_("contact"),
+    )
+    address_line1 = models.CharField(_("address line 1"), max_length=100, blank=True)
+    address_line2 = models.CharField(_("address line 2"), max_length=100, blank=True)
+    city = models.CharField(_("city"), max_length=60, blank=True)
+    province = models.CharField(_("province or territory"), max_length=2, blank=True)
+    postal_code = models.CharField(_("postal code"), max_length=10, blank=True)
+    country = models.CharField(_("country"), max_length=3, default="CAN")
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"identifier_last"})
+    audit_scrub_text = True
+
+    class Meta:
+        ordering = ("last_name", "business_name", "first_name")
+        verbose_name = _("T5 recipient")
+        verbose_name_plural = _("T5 recipients")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(recipient_type__in=T5RecipientType.values),
+                name="yearend_t5recipient_type_valid",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "contact"),
+                condition=models.Q(deleted_at__isnull=True, contact__isnull=False),
+                name="yearend_t5recipient_one_per_contact",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.display_name
+
+    @property
+    def is_person(self) -> bool:
+        return self.recipient_type in SIN_RECIPIENT_TYPES
+
+    @property
+    def display_name(self) -> str:
+        if self.is_person:
+            name = ", ".join(p for p in (self.last_name, self.first_name) if p)
+            return f"{name} & {self.second_holder}" if self.second_holder else name
+        return self.business_name
+
+    @property
+    def identifier_masked(self) -> str:
+        """``*** *** 286`` (SIN) / ``****** 782`` (BN) / empty when missing."""
+        if not self.identifier_last:
+            return ""
+        return (
+            f"*** *** {self.identifier_last[-3:]}"
+            if self.is_person
+            else f"****** {self.identifier_last[-3:]}"
+        )
+
+    @property
+    def has_identifier(self) -> bool:
+        return bool(self.identifier_last)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        from numo9.orgsettings.validators import validate_business_number
+        from numo9.people.sin import check_number
+
+        super().clean()
+        errors: dict[str, ValidationError] = {}
+        for name in ("last_name", "first_name", "second_holder", "business_name"):
+            setattr(self, name, " ".join((getattr(self, name) or "").split()))
+        if self.recipient_type not in T5RecipientType.values:
+            errors["recipient_type"] = ValidationError(
+                _("Choose the recipient type."), code="yearend.t5_recipient.type"
+            )
+        elif self.is_person and not self.last_name:
+            errors["last_name"] = ValidationError(
+                _("Enter the recipient's last name."), code="yearend.t5_recipient.name"
+            )
+        elif not self.is_person and not self.business_name:
+            errors["business_name"] = ValidationError(
+                _("Enter the business name."), code="yearend.t5_recipient.name"
+            )
+        sin = re.sub(r"[\s-]", "", self.sin or "")
+        bn = re.sub(r"[\s-]", "", self.bn or "").upper()
+        if self.is_person:
+            bn = ""
+            if sin:
+                try:
+                    sin = check_number(sin)
+                except ValidationError as error:
+                    errors["sin"] = ValidationError(
+                        error.messages[0], code="yearend.t5_recipient.sin"
+                    )
+        else:
+            sin = ""
+            if bn and not (
+                re.fullmatch(r"\d{9}([A-Z]{2}\d{4})?", bn)
+                and _valid_bn(bn[:9], validate_business_number)
+            ):
+                errors["bn"] = ValidationError(
+                    _(
+                        "Enter the 9-digit Business Number (or its 15-character account), e.g. "
+                        "123456782."
+                    ),
+                    code="yearend.t5_recipient.bn",
+                )
+        if errors:
+            raise YearendError(errors)
+        self.sin, self.bn = sin, bn
+        identifier = sin or bn[:9]
+        self.identifier_last = identifier[-4:] if identifier else ""
+
+
+def _valid_bn(bn: str, validate: Any) -> bool:
+    try:
+        validate(bn)
+    except ValidationError:
+        return False
+    return True
+
+
+class T5PaymentSource(models.TextChoices):
+    LEDGER = "ledger", _("Ledger")
+    MANUAL = "manual", _("Entered on the worksheet")
+
+
+class T5Payment(AuditedModel, OrgOwnedModel):
+    """A dividend or interest payment on the T5 worksheet of a tax year: from a journal line on a
+    flagged account (``source`` ledger: the entry and the line id — journal lines have a composite
+    key, so the id is kept, not a foreign key) or entered by hand. ``recipient`` is matched from
+    the line's contact or chosen on the worksheet; a payment without a recipient blocks the T5."""
+
+    tax_year = models.PositiveSmallIntegerField(_("tax year"))
+    date = models.DateField(_("payment date"))
+    kind = models.CharField(_("income"), max_length=20, choices=T5IncomeKind.choices)
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    recipient = models.ForeignKey(
+        T5Recipient,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("recipient"),
+    )
+    source = models.CharField(
+        _("source"), max_length=10, choices=T5PaymentSource.choices, default=T5PaymentSource.MANUAL
+    )
+    entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal entry"),
+    )
+    journal_line_id = models.BigIntegerField(_("journal line"), null=True, blank=True)
+    description = models.CharField(_("description"), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("tax_year", "date", "pk")
+        verbose_name = _("T5 payment")
+        verbose_name_plural = _("T5 payments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(kind__in=T5IncomeKind.values),
+                name="yearend_t5payment_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=T5PaymentSource.values),
+                name="yearend_t5payment_source_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source=T5PaymentSource.MANUAL, journal_line_id__isnull=True)
+                | models.Q(source=T5PaymentSource.LEDGER, journal_line_id__isnull=False),
+                name="yearend_t5payment_line_by_source",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "journal_line_id"),
+                condition=models.Q(journal_line_id__isnull=False, deleted_at__isnull=True),
+                name="yearend_t5payment_one_per_line",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"T5 {self.tax_year} {self.kind} {self.amount}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.clean()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        super().clean()
+        if self.amount is None or Decimal(self.amount) <= 0:
+            raise YearendError.on(
+                "amount", _("Enter an amount greater than zero."), "yearend.t5_payment.amount"
+            )
+        if self.date is None or self.date.year != int(self.tax_year or 0):
+            raise YearendError.on(
+                "date",
+                _("The payment date must be in the tax year %(year)s."),
+                "yearend.t5_payment.date",
+                year=self.tax_year,
+            )
+        if self.kind not in T5IncomeKind.values:
+            raise YearendError.on(
+                "kind", _("Choose dividends or interest."), "yearend.t5_payment.kind"
+            )

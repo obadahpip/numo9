@@ -70,3 +70,5 @@ regex==2026.11.25
 rapidfuzz==3.14.6
 # Database triggers declared on models: append-only stock movements (H-04-T02)
 django-pgtrigger==4.17.0
+# CRA XML schema bundles of year-end slips: load and validate T619 / T4 / T4A / T5 XML (N-08-T02, T15)
+xmlschema==4.3.2
