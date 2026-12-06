@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1872   Remaining: 915   Progress: 67.17%
+TOTAL ATOMIC TASKS: 2787   Completed: 1873   Remaining: 914   Progress: 67.20%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2383,7 +2383,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-11-T10 — Determination card + history timeline + worker badge
 
 [N-03]
-❌ N-03-T15 — Fixture set: one employee per benefit type → expected T4 boxes
+✅ N-03-T15 — Fixture set: one employee per benefit type → expected T4 boxes
 
 [N-13]
 ✅ N-13-T07 — Vacation pay accrual (% of vacationable earnings each period → M-03 balance in $)
