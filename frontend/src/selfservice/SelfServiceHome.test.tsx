@@ -6,7 +6,7 @@ import { IntlWrapper, renderWithIntl } from "@/test/intl";
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 
 import frCA from "../../messages/fr-CA.json";
-import { me, ORG } from "./fixtures";
+import { me, meFr, ORG } from "./fixtures";
 import { SelfServiceHome } from "./SelfServiceHome";
 
 /**
@@ -127,7 +127,7 @@ describe("SelfServiceHome", () => {
   });
 
   it("reads in French", async () => {
-    serve(me());
+    serve(meFr());
     renderWithIntl(
       <IntlWrapper locale="fr-CA" messages={frCA}>
         <SelfServiceHome org={ORG} />

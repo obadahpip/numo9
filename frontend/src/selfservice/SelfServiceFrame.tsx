@@ -6,7 +6,8 @@
  * employee record linked to this sign-in in this organisation: ask HR for an invitation), error
  * with retry — the "employment ended" notice of a terminated employee (stubs and slips until a
  * date), and the self-service navigation. Mobile first: one column, the bottom tab bar on phones
- * (content padded above it), up to 48 rem wide on larger screens.
+ * (content padded above it), up to 48 rem wide on larger screens. The first visit opens in the
+ * employee's language (worker EN / FR) unless the person already chose one (M-06-T12).
  */
 import { EmptyState, ErrorState, Skeleton, formatDate, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
@@ -15,6 +16,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useFormatMessage } from "@/i18n";
 
 import { isMe, meApi, meCode, type Me } from "./api";
+import { applyEmployeeLocale } from "./language";
 import { snm } from "./messages";
 import { SelfServiceNav, type MeTab } from "./SelfServiceNav";
 
@@ -57,6 +59,10 @@ export function SelfServiceFrame({
   const locale = useLocale() as AppLocale;
   const { state, reload } = useMe(org);
   const date = (iso: string) => formatDate(iso, { locale, timeZone: "America/Toronto" });
+  const language = state.kind === "ready" ? state.me.worker.language : undefined;
+  useEffect(() => {
+    applyEmployeeLocale(language, locale); // the employee's language by default (M-06-T12)
+  }, [language, locale]);
 
   let body: ReactNode;
   if (state.kind === "loading") {

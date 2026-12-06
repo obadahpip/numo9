@@ -24,7 +24,8 @@ Changes (audited — ``WorkerUser`` is an ``AuditedModel`` and each change also 
 - ``invite(worker, *, by, email=None)`` — "Invite to self-service" (M-06-T11): an A-02
   organisation-user invitation with the Employee role to the worker's email (or ``email``),
   recorded as the worker's invited row (a pending one is replaced); accepting it links the user
-  (``on_invitation_accepted``, receiver of ``numo9.tenancy.signals.invitation_accepted``);
+  (``on_invitation_accepted``, receiver of ``numo9.tenancy.signals.invitation_accepted``) and,
+  for a person still on the default language, sets theirs to the worker's (M-06-T12);
 - ``unlink(worker, *, by=None)`` — soft-deletes the live row (the user keeps their membership;
   self-service shows "not linked").
 """
@@ -269,7 +270,7 @@ def complete_tour(row: WorkerUser) -> WorkerUser:
 
 def on_invitation_accepted(sender: Any, invitation: Any, user: Any, **kwargs: Any) -> None:
     """A-02 acceptance (``numo9.tenancy.signals.invitation_accepted``) → link the worker the
-    invitation was sent for."""
+    invitation was sent for; the employee's language becomes the person's default (M-06-T12)."""
     if getattr(invitation, "organisation_id", None) is None:
         return
     with org_context(invitation.organisation):
@@ -280,11 +281,24 @@ def on_invitation_accepted(sender: Any, invitation: Any, user: Any, **kwargs: An
         )
         for row in rows:
             link(row.worker, user, by=user, invitation=invitation)
+            language_default(user, row.worker)
+
+
+def language_default(user: Any, worker: Worker) -> None:
+    """A person who hasn't chosen a language reads self-service in the employee's (EN / FR,
+    M-06-T12): their ``locale`` follows the worker's language while it is still the default
+    (English); a person who already chose French keeps it."""
+    from numo9.accounts.models import Locale
+
+    if worker.language and user.locale == Locale.EN_CA and worker.language != Locale.EN_CA:
+        user.locale = worker.language
+        user.save(update_fields=["locale"])
 
 
 __all__ = [
     "complete_tour",
     "invite",
+    "language_default",
     "assert_own",
     "link",
     "link_of",

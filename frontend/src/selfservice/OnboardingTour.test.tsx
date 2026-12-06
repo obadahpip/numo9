@@ -8,7 +8,7 @@ import { IntlWrapper, renderWithIntl } from "@/test/intl";
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 
 import frCA from "../../messages/fr-CA.json";
-import { me, ORG } from "./fixtures";
+import { me, meFr, ORG } from "./fixtures";
 import { SelfServiceAccess } from "./SelfServiceAccess";
 import { SelfServiceHome } from "./SelfServiceHome";
 
@@ -85,7 +85,7 @@ describe("OnboardingTour", () => {
   });
 
   it("reads in French", async () => {
-    serve(me({ tour_completed: false }));
+    serve(meFr({ tour_completed: false }));
     renderWithIntl(
       <IntlWrapper locale="fr-CA" messages={frCA}>
         <SelfServiceHome org={ORG} />

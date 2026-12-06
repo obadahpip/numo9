@@ -10,7 +10,7 @@ import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 
 import frCA from "../../messages/fr-CA.json";
 import { ClaimFormScreen, ClaimsScreen, TimesheetScreen } from "./ClaimsScreen";
-import { me, ORG } from "./fixtures";
+import { me, meFr, ORG } from "./fixtures";
 
 vi.mock("@/files/upload", async (actual) => ({
   ...(await actual<typeof import("@/files/upload")>()),
@@ -41,7 +41,7 @@ const ROWS = [
 
 type Call = { url: string; method: string; body: unknown };
 
-function serve(): Call[] {
+function serve(who = me()): Call[] {
   const calls: Call[] = [];
   vi.stubGlobal(
     "fetch",
@@ -49,7 +49,7 @@ function serve(): Call[] {
       serveJson((url, init) => {
         const method = init?.method ?? "GET";
         calls.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : null });
-        if (url.endsWith(`/api/v1/o/${ORG}/me`)) return { body: me() };
+        if (url.endsWith(`/api/v1/o/${ORG}/me`)) return { body: who };
         if (url.endsWith("/me/claims"))
           return { body: { counts: { draft: 1, submitted: 1 }, results: ROWS } };
         if (url.endsWith("/expense-claims/categories")) return { body: categoriesFixture() };
@@ -126,7 +126,7 @@ describe("Self-service claims and time", () => {
   });
 
   it("reads in French", async () => {
-    serve();
+    serve(meFr());
     renderWithIntl(
       <IntlWrapper locale="fr-CA" messages={frCA}>
         <ClaimsScreen org={ORG} />

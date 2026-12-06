@@ -61,3 +61,8 @@ export function me(over: Partial<Me> = {}): Me {
     ...over,
   };
 }
+
+/** Maya with French as her language (stubs, slips, letters — and self-service by default). */
+export function meFr(over: Partial<Me> = {}): Me {
+  return me({ worker: { ...me().worker, language: "fr-ca" }, ...over });
+}

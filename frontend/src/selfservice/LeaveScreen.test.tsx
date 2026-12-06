@@ -8,7 +8,7 @@ import { IntlWrapper, renderWithIntl } from "@/test/intl";
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 
 import frCA from "../../messages/fr-CA.json";
-import { me, ORG } from "./fixtures";
+import { me, meFr, ORG } from "./fixtures";
 import { LeaveScreen } from "./LeaveScreen";
 
 /**
@@ -31,7 +31,7 @@ const REJECTED = request({
   allowed_actions: [],
 });
 
-function serve() {
+function serve(who = me()) {
   const seen = { urls: [] as string[], posts: [] as { url: string; body: unknown }[] };
   let filed = false;
   vi.stubGlobal(
@@ -47,7 +47,7 @@ function serve() {
           }
           if (url.endsWith("/cancel")) return { body: { ...SUBMITTED, status: "cancelled" } };
         }
-        if (url.endsWith(`/api/v1/o/${ORG}/me`)) return { body: me() };
+        if (url.endsWith(`/api/v1/o/${ORG}/me`)) return { body: who };
         if (url.includes("/me/leave/preview")) return { body: preview() };
         if (url.endsWith("/me/leave"))
           return {
@@ -151,7 +151,7 @@ describe("Self-service LeaveScreen", () => {
   });
 
   it("reads in French", async () => {
-    serve();
+    serve(meFr());
     renderWithIntl(
       <IntlWrapper locale="fr-CA" messages={frCA}>
         <LeaveScreen org={ORG} />

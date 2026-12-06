@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1847   Remaining: 940   Progress: 66.27%
+TOTAL ATOMIC TASKS: 2787   Completed: 1848   Remaining: 939   Progress: 66.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2369,7 +2369,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-06-T09 — Leave screens (reuse M-03 components)
 ✅ M-06-T10 — Claims and timesheets entry points (reuse E-04/J-02 components in employee scope)
 ✅ M-06-T11 — First-login onboarding tour + invite acceptance
-❌ M-06-T12 — i18n; employee language default
+✅ M-06-T12 — i18n; employee language default
 ❌ M-06-T13 — Usability test (5 employees, SUS ≥ 80)
 ❌ M-06-T14 — Docs: employee guide
 
