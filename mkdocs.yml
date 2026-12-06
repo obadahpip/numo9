@@ -199,6 +199,7 @@ nav:
       - "Statutory holidays and vacation pay": user-guide/statutory-holidays-and-vacation-pay.md
       - "Year-end slips (T4, T4A, T5, RL-1)": user-guide/year-end-slips.md
       - "Running payroll for client organisations (practice)": user-guide/practice-payroll.md
+      - "Editing the Numo9 website (content editors)": user-guide/website-editor-guide.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

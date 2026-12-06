@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1932   Remaining: 855   Progress: 69.32%
+TOTAL ATOMIC TASKS: 2787   Completed: 1933   Remaining: 854   Progress: 69.36%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2523,7 +2523,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-03-T11 — Role content_editor (platform level) + audit
 ✅ Q-03-T12 — Seed command importing initial page set (cms_import) + cms_export JSON
 ✅ Q-03-T13 — Front-end block renderer mapping block types to @numo9/ui web components
-❌ Q-03-T14 — Tests + editor guide
+✅ Q-03-T14 — Tests + editor guide
 
 [Q-01]
 ❌ Q-01-T10 — Product page template ×5 (Accounting, Tax, Payroll, Inventory, Finance) driven by CMS blocks
