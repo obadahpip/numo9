@@ -29735,6 +29735,24 @@ msgstr "Choisissez le dernier jour."
 msgid "The last day can't be before the hire date."
 msgstr "Le dernier jour ne peut pas précéder la date d'embauche."
 
+msgid "constants snapshot"
+msgstr "instantané des constantes"
+
+msgid "The payroll editions and statutory figures the last calculation used, per province (N-01-T04)."
+msgstr "Les éditions des tables de paie et les montants réglementaires utilisés par le dernier calcul, par province (N-01-T04)."
+
+msgid "Pay run calculation"
+msgstr "Calcul de la paie"
+
+#, python-format
+msgid "No payroll tables are in force for %(province)s on %(date)s: CPP, EI and income tax can't be calculated for %(count)d employee. The Platform Owner loads and activates the edition for that date."
+msgid_plural "No payroll tables are in force for %(province)s on %(date)s: CPP, EI and income tax can't be calculated for %(count)d employees. The Platform Owner loads and activates the edition for that date."
+msgstr[0] "Aucune table de paie n’est en vigueur pour %(province)s le %(date)s : le RPC, l’AE et l’impôt sur le revenu ne peuvent pas être calculés pour %(count)d employé. Le propriétaire de la plateforme charge et active l’édition pour cette date."
+msgstr[1] "Aucune table de paie n’est en vigueur pour %(province)s le %(date)s : le RPC, l’AE et l’impôt sur le revenu ne peuvent pas être calculés pour %(count)d employés. Le propriétaire de la plateforme charge et active l’édition pour cette date."
+
+msgid "Payroll tables are in force on the pay date for every province."
+msgstr "Des tables de paie sont en vigueur à la date de paie pour chaque province."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -116,15 +116,14 @@ def calculate_line(inputs: CalcInput, constants: PayrollConstants) -> CalcResult
 
 def apply_statutory(run: Any, line: Any) -> None:
     """The calculator (module docstring)."""
-    from numo9.payroll.constants import constants_for
     from numo9.payroll.models import PayrollError, PayRunItem, PayRunType
 
-    from .inputs import assemble, province_of
+    from .inputs import assemble, province_of, run_constants
 
     if run.run_type == PayRunType.REVERSAL:
         return
     try:
-        constants = constants_for(run.pay_date, province_of(run, line))
+        constants = run_constants(run, province_of(run, line))
     except PayrollError as error:
         line.trace = {
             "status": "not_calculated",
@@ -134,15 +133,20 @@ def apply_statutory(run: Any, line: Any) -> None:
         line.save(update_fields=["trace", "updated_at"])
         return
     result = calculate_line(assemble(run, line, constants=constants), constants)
-    line.items.filter(code__in=OWNED_CODES, manual=False).delete()
-    for sort, (kind, code, amount) in enumerate(result.items(), start=100):
-        PayRunItem.objects.create(
-            organisation_id=line.organisation_id,
-            line=line,
-            kind=kind,
-            code=code,
-            amount=amount,
-            sort=sort,
-        )
+    # By line id, not through the related manager: a plain indexed DELETE (N-04-T19 timing).
+    PayRunItem.objects.filter(line_id=line.pk, code__in=OWNED_CODES, manual=False).delete()
+    PayRunItem.objects.bulk_create(
+        [
+            PayRunItem(
+                organisation_id=line.organisation_id,
+                line=line,
+                kind=kind,
+                code=code,
+                amount=amount,
+                sort=sort,
+            )
+            for sort, (kind, code, amount) in enumerate(result.items(), start=100)
+        ]
+    )
     line.trace = {"status": "calculated", **result.as_dict()}
     line.save(update_fields=["trace", "updated_at"])

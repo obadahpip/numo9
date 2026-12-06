@@ -25,9 +25,12 @@ full run API (N-02-T13).
 - ``POST runs/<id>/import-timesheets`` — the period's approved J-02 timesheet hours become the
   hourly employees' regular hours (``numo9.payroll.timesheet_import``, N-02-T16, gap-51); the
   answer is the import report and the grid. ``payroll.runs.prepare``.
-- ``POST runs/<id>/calculate`` — a regular run is (re)populated, then the registered
-  ``CALCULATORS`` run on every line (N-04's statutory engine registers there; until then only
-  what exists is calculated) and the totals are summed; ``submit`` (``payroll.runs.prepare``);
+- ``POST runs/<id>/calculate`` — ``numo9.payroll.statutory.orchestrator.calculate_run``: a
+  regular run is (re)populated, then the registered ``CALCULATORS`` run on every line (N-04's
+  statutory engine registers there) and the totals are summed, with the constants snapshot
+  (N-04-T19); a run of more than ``ASYNC_LINES`` employees is calculated by the background job
+  ``numo9.payroll.calculate_run`` instead — 202 ``{"job": {"id", "status"}, "run",
+  "employees"}``; ``submit`` (``payroll.runs.prepare``);
   ``approve`` (within the limit; over it, 403 ``approval.limit_exceeded`` with the next approvers
   and ``routed: true``; ``payroll.runs.approve``); ``send-back`` ``{reason}``
   (``payroll.runs.approve``); ``post`` ``{"confirmation": "2026-25", "idempotency_key"}`` (typed
@@ -63,6 +66,7 @@ from .models import ApprovalAction, PayRun, PayRunApproval, PayRunStatus, PayRun
 from .permissions import RUNS_APPROVE, RUNS_POST, RUNS_PREPARE, RUNS_VIEW
 from .posting import post
 from .runs import PayRunRefused, allowed_actions
+from .statutory.orchestrator import ASYNC_LINES
 
 READ = "payroll.core.read"
 WRITE = "payroll.core.write"
@@ -833,13 +837,12 @@ class ReasonInput(serializers.Serializer[Any]):
 
 def _act(action: str, run: PayRun, user: Any, data: dict[str, Any]) -> PayRun:
     from . import runs as machine
-    from .population import populate
     from .reversal import reverse
 
     if action == "calculate":
-        if run.run_type == PayRunType.REGULAR and run.status in ("draft", "calculated"):
-            populate(run)
-        return machine.calculate(run, user)
+        from .statutory.orchestrator import calculate_run
+
+        return calculate_run(run, user)
     if action == "submit":
         return approvals.submit_for_approval(run, user)
     if action == "send_back":
@@ -849,6 +852,24 @@ def _act(action: str, run: PayRun, user: Any, data: dict[str, Any]) -> PayRun:
     if action == "reverse":
         return reverse(run, user, data.get("reason", ""), date=data.get("date"))
     raise ValueError(action)  # pragma: no cover
+
+
+def _start_calculation(run: PayRun, user: Any) -> Response:
+    """A large run is calculated by the background job (N-04-T19): 202 with the job."""
+    from .statutory.orchestrator import start_calculation
+
+    try:
+        job = start_calculation(run, user)
+    except PayRunRefused as error:
+        return refused(error)
+    return Response(
+        {
+            "job": {"id": str(job.public_id), "status": job.status},
+            "run": str(run.public_id),
+            "employees": run.lines.count(),
+        },
+        status=status.HTTP_202_ACCEPTED,
+    )
 
 
 def _action_view(action: str, permission: str, summary_text: str) -> type[APIView]:
@@ -866,6 +887,7 @@ def _action_view(action: str, permission: str, summary_text: str) -> type[APIVie
             responses={
                 200: OpenApiTypes.OBJECT,
                 201: OpenApiTypes.OBJECT,
+                202: OpenApiTypes.OBJECT,
                 409: OpenApiTypes.OBJECT,
             },
         )
@@ -877,6 +899,8 @@ def _action_view(action: str, permission: str, summary_text: str) -> type[APIVie
                 payload.is_valid(raise_exception=True)
                 data = dict(payload.validated_data)
             user = acting_user()
+            if action == "calculate" and run.lines.count() > ASYNC_LINES:
+                return _start_calculation(run, user)
             try:
                 result = _act(action, run, user, data)
             except PayRunRefused as error:

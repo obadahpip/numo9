@@ -159,7 +159,7 @@ export const pfm = defineMessages({
   fixLink: {
     id: "payroll.period.fixLink",
     defaultMessage:
-      "{code, select, td1_missing {Open Tax (TD1) tab} sin_missing {Open the employee} sin_invalid {Open the employee} terminated_with_hours {Open in hours & earnings} negative_net {Open in hours & earnings} gl_mapping {Open GL mapping} bank_missing {Open Bank tab} province_change {View province history} other {Fix it}}",
+      "{code, select, td1_missing {Open Tax (TD1) tab} sin_missing {Open the employee} sin_invalid {Open the employee} tables_missing {Open Tables in use} terminated_with_hours {Open in hours & earnings} negative_net {Open in hours & earnings} gl_mapping {Open GL mapping} bank_missing {Open Bank tab} province_change {View province history} other {Fix it}}",
     description: "The fix link of a check, by rule",
   },
   fixLinkFor: {

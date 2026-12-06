@@ -46,7 +46,7 @@ from django.utils.translation import gettext as _
 from numo9.payroll.constants import PayrollConstants, constants_for
 from numo9.payroll.jurisdictions import QUEBEC
 from numo9.payroll.models import PayItemKind, PayrollError, PayRun, PayRunLine
-from numo9.payroll.runs import PayRunRefused
+from numo9.payroll.runs import PayRunRefused, run_memo
 
 from .dto import (
     EXEMPT_DISABILITY,
@@ -164,9 +164,12 @@ def union_dues(line: PayRunLine, quebec: bool) -> tuple[Decimal, Decimal]:
     from numo9.payroll.benefits import _types_by_code
     from numo9.payroll.treatment import treatment_of
 
-    by_code = _types_by_code(line)
+    deductions = list(line.items.filter(kind=PayItemKind.DEDUCTION).select_related("item_type"))
     federal = provincial = ZERO
-    for item in line.items.filter(kind=PayItemKind.DEDUCTION).select_related("item_type"):
+    if not deductions:
+        return federal, provincial
+    by_code = _types_by_code(line)
+    for item in deductions:
         type_code = item.item_type.code if item.item_type is not None else ""
         if UNION_DUES not in (item.code, type_code):
             continue
@@ -371,6 +374,24 @@ def exemptions_for(
     )
 
 
+# ---- per-run memo -------------------------------------------------------------------------------
+
+
+def run_constants(run: PayRun, province: str) -> PayrollConstants:
+    """``constants_for(run.pay_date, province)`` once per run (a refusal is remembered too)."""
+
+    def look_up() -> PayrollConstants | PayrollError:
+        try:
+            return constants_for(run.pay_date, province)
+        except PayrollError as error:
+            return error
+
+    found = run_memo(run, ("constants", province), look_up)
+    if isinstance(found, PayrollError):
+        raise found
+    return found
+
+
 # ---- assembly ----------------------------------------------------------------------------------
 
 
@@ -394,7 +415,7 @@ def assemble(
     from numo9.payroll.offcycle import calculation_flags
     from numo9.people.td1 import claim_for
 
-    from .ytd import ytd_for
+    from .ytd import payroll_account, ytd_for
 
     pay_date = run.pay_date
     province = province_of(run, line)
@@ -434,7 +455,14 @@ def assemble(
         deductions=deductions_from(bases, union_dues(line, quebec), record),
         td1=td1_from(td1),
         exemptions=exemptions_for(worker, pay_date, constants, record),
-        ytd=ytd or ytd_for(worker, run.organisation, pay_date, before=run),
+        ytd=ytd
+        or ytd_for(
+            worker,
+            run.organisation,
+            pay_date,
+            before=run,
+            account=run_memo(run, "account", lambda: payroll_account(run.organisation, pay_date)),
+        ),
         ei_employer_multiplier=ei_multiplier_for(run.organisation, pay_date),
         warnings=tuple(dict.fromkeys(warnings)),
     )

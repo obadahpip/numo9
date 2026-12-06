@@ -151,20 +151,32 @@ def _bases_of(line: PayRunLine) -> Mapping[str, Any]:
     return bases_for(line).as_dict()
 
 
-def sums(rows: models.QuerySet[PayRunLine]) -> dict[str, Decimal]:
-    """The YTD amount fields summed over ``rows`` (two aggregate queries + lines without bases)."""
+def sums(rows: models.QuerySet[PayRunLine], *, with_counts: bool = False) -> dict[str, Decimal]:
+    """The YTD amount fields summed over ``rows``; ``with_counts`` adds ``_lines`` / ``_pending``
+    (the lines summed, those on runs in progress). The line ids are read first (one indexed
+    query): no earlier line — the first pay of the year — answers zeros at once; otherwise one
+    aggregate over the lines' bases and trace, one over their items by code (N-04-T19: a few
+    cheap queries per line of a 500-employee run)."""
     totals: dict[str, Decimal] = dict.fromkeys([*BASE_FIELDS, *ITEM_FIELDS, *TRACE_FIELDS], ZERO)
-    aggregates = rows.aggregate(
+    found = list(rows.values_list("pk", "run__status"))
+    if with_counts:
+        totals["_lines"] = Decimal(len(found))
+        totals["_pending"] = Decimal(sum(1 for _pk, status in found if status in PENDING_STATUSES))
+    if not found:
+        return totals
+    ids = [pk for pk, _status in found]
+    lines = PayRunLine.objects.filter(pk__in=ids)
+    aggregates = lines.aggregate(
         **{name: models.Sum(Cast(KT(f"bases__{key}"), MONEY)) for name, key in BASE_FIELDS.items()},
         **{name: models.Sum(Cast(KT(path), PRECISE)) for name, path in TRACE_FIELDS.items()},
     )
     for name, value in aggregates.items():
         totals[name] += Decimal(value or 0)
-    for line in _empty_bases(rows):  # lines calculated before N-03 stored the bases
+    for line in _empty_bases(lines):  # lines calculated before N-03 stored the bases
         for name, key in BASE_FIELDS.items():
             totals[name] += Decimal(str(_bases_of(line).get(key) or 0))
     by_code = (
-        PayRunItem.objects.filter(line__in=rows.values("pk"), code__in=_CODE_FIELD)
+        PayRunItem.objects.filter(line_id__in=ids, code__in=_CODE_FIELD)
         .values("code")
         .annotate(total=models.Sum("amount"))
     )
@@ -180,18 +192,22 @@ def ytd_for(
     *,
     before: PayRun | None = None,
     include_pending: bool = True,
+    account: str | None = None,
 ) -> YTD:
-    """The worker's YTD with ``organisation`` in the pay date's tax year (module docstring)."""
+    """The worker's YTD with ``organisation`` in the pay date's tax year (module docstring).
+    ``account`` — the RP account when the caller already looked it up (a run's lines share it)."""
     rows = earlier_lines(
         worker, organisation, pay_date, before=before, include_pending=include_pending
     )
-    totals = sums(rows)
-    count = rows.count()
-    pending = rows.filter(run__status__in=PENDING_STATUSES).count()
+    totals = sums(rows, with_counts=True)
+    count = int(totals.pop("_lines"))
+    pending = int(totals.pop("_pending"))
     return YTD(
         tax_year=pay_date.year,
         employer=int(getattr(organisation, "pk", organisation)),
-        payroll_account=payroll_account(organisation, pay_date),
+        payroll_account=(
+            account if account is not None else payroll_account(organisation, pay_date)
+        ),
         lines=count,
         pending_lines=pending,
         **totals,

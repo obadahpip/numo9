@@ -103,6 +103,12 @@ class PayrollConfig(AppConfig):
 
         if apply_statutory not in CALCULATORS:
             CALCULATORS.append(apply_statutory)
+        # The run's constants snapshot, stored by every calculation (N-04-T19 / N-01-T04).
+        from .runs import CALCULATED_HOOKS
+        from .statutory.orchestrator import store_snapshot
+
+        if store_snapshot not in CALCULATED_HOOKS:
+            CALCULATED_HOOKS.append(store_snapshot)
         if apply_pay_items not in POPULATION_HOOKS:
             POPULATION_HOOKS.append(apply_pay_items)
 
