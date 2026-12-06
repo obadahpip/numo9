@@ -229,6 +229,7 @@ def detail(engagement: Engagement) -> dict[str, Any]:
     return {
         **present(engagement),
         "notes": engagement.notes,
+        "read_only": bool(getattr(engagement, "read_only", False)),
         "lines": [
             {
                 "service": str(line.service.public_id),
@@ -267,7 +268,12 @@ def detail(engagement: Engagement) -> dict[str, Any]:
 # ---- helpers ------------------------------------------------------------------------------------
 
 
-def _engagement(request: Request, engagement_id: Any, permission: Any) -> Engagement:
+def _engagement(
+    request: Request, engagement_id: Any, permission: Any, *, read: bool = False
+) -> Engagement:
+    """The engagement, for a member of its practice who may work on its client. ``read``: a staff
+    member who lost the client (assignment removed mid-engagement) still reads the engagements they
+    own or created — read-only (``read_only`` in the payload); everything else answers 404."""
     row: Engagement | None = (
         Engagement._base_manager.filter(
             public_id=parse_uuid(engagement_id), deleted_at__isnull=True
@@ -275,12 +281,15 @@ def _engagement(request: Request, engagement_id: Any, permission: Any) -> Engage
         .select_related("practice", "organisation", "owner_staff__user")
         .first()
     )
-    if (
-        row is None
-        or not is_member(request.user, row.practice_id)
-        or not engagements.may_work_on(row.practice, request.user, row.organisation)
-    ):
-        raise NotFound  # another practice's, or a client the user doesn't work on
+    if row is None or not is_member(request.user, row.practice_id):
+        raise NotFound  # another practice's
+    if not engagements.may_work_on(row.practice, request.user, row.organisation):
+        own = row.created_by_id == request.user.pk or (
+            row.owner_staff is not None and row.owner_staff.user_id == request.user.pk
+        )
+        if not (read and own):
+            raise NotFound  # a client the user doesn't work on
+        row.read_only = True  # type: ignore[attr-defined]
     require(request, row.practice, permission)
     return row
 
@@ -460,7 +469,7 @@ class EngagementDetailView(APIView):
         responses=PracticeEngagementDetailSerializer,
     )
     def get(self, request: Request, engagement_id: uuid.UUID) -> Response:
-        return Response(detail(_engagement(request, engagement_id, ENGAGEMENTS_VIEW)))
+        return Response(detail(_engagement(request, engagement_id, ENGAGEMENTS_VIEW, read=True)))
 
     @requires_permission(AUTHENTICATED)  # practice.engagements.manage (checked here)
     @checks_practice_permission(ENGAGEMENTS_MANAGE.key)
