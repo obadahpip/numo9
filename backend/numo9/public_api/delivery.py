@@ -265,16 +265,19 @@ def attempt(delivery: WebhookDelivery, endpoint: WebhookEndpoint, now: Any = Non
     delivery.latency_ms = latency
     delivery.response_excerpt = (outcome.body or "")[:EXCERPT_CHARS]
     delivery.error = (outcome.error or "")[:300]
+    # A person's test send or redelivery doesn't move the endpoint's health clock either way.
+    automatic = not delivery.manual
     if outcome.ok:
         delivery.status = DeliveryStatus.SUCCEEDED
-        endpoint.failure_count = 0
-        endpoint.failing_since = None
-        endpoint.last_success_at = now
+        if automatic:
+            endpoint.failure_count = 0
+            endpoint.failing_since = None
+            endpoint.last_success_at = now
     else:
-        endpoint.failure_count += 1
-        endpoint.failing_since = endpoint.failing_since or now
         delivery.status = DeliveryStatus.FAILED
-        if not delivery.manual:
+        if automatic:
+            endpoint.failure_count += 1
+            endpoint.failing_since = endpoint.failing_since or now
             _schedule_retry(delivery, now)
     delivery.save()
     endpoint.save(update_fields=["failure_count", "failing_since", "last_success_at", "updated_at"])

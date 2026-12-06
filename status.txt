@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2062   Remaining: 725   Progress: 73.99%
+TOTAL ATOMIC TASKS: 2787   Completed: 2063   Remaining: 724   Progress: 74.02%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2558,7 +2558,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T22 — WebhookEndpoint (org, url https only, events, secret encrypted, status, failure_count, disabled_at) and WebhookDelivery (event_id, attempt, status_code, latency, response excerpt) models + migration
 ✅ W-01-T23 — Delivery worker: HMAC-SHA256 signature header Numo9-Signature: t=<ts>,v1=<sig>, Numo9-Event-Id, timeout 10 s, exponential retry up to 72 h, ordering by created_at per endpoint
 ✅ W-01-T24 — Auto-disable after 3 days of failures + owner notification; re-enable resends last 72 h [EXTRA E10]
-❌ W-01-T25 — Secret rotation (dual-secret window 24 h) and "send test event"
+✅ W-01-T25 — Secret rotation (dual-secret window 24 h) and "send test event"
 ❌ W-01-T26 — Webhook replay idempotency check (consumer guidance + our redeliver keeps event_id)
 ❌ W-01-T27 — Request log (per key: method, path, status, latency, request_id; 30-day retention; no bodies with PII)
 ❌ W-01-T28 — Developers settings UI: keys (scope picker by product, reveal once, revoke typed confirm), OAuth apps, webhooks (events, test, rotate, delivery log, redeliver), request log
