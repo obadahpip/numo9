@@ -19,6 +19,17 @@ Base contribution (T4127 *C*; *QC* for Quebec)::
 - the employer contributes the same amount;
 - the contribution is rounded half up to the cent (ADR-0016). When the room left under the
   maximum is the smaller amount, the maximum is **reached** this period (``maxima_reached``).
+
+Second additional contribution (T4127 *C2*; QPP2 for Quebec)::
+
+    W  = greater of  PIYTD  and  YMPE × PM ÷ 12
+    C2 = lesser of  (second max × PM ÷ 12) − D2
+                    (PIYTD + PI − W) × second rate           (0 when negative)
+
+*PIYTD* — pensionable earnings year to date with this employer; *D2* — second additional
+contributions year to date. Nothing is due until YTD earnings pass the YMPE; in the period they
+cross it only the part above is assessed; the maximum (= second rate × (YAMPE − YMPE)) stops it
+at the YAMPE. The employer contributes the same amount; the same exemptions apply.
 """
 
 from __future__ import annotations
@@ -29,7 +40,7 @@ from decimal import Decimal
 from numo9.payroll.constants import PayrollConstants
 
 from .dto import MONTHS_IN_YEAR, ZERO, CalcInput, cents, cents_down, floor0
-from .trace import CPP, QPP, Trace, money, number
+from .trace import CPP, CPP2, QPP, QPP2, Trace, money, number
 
 REF = "T4127 Option 1 — "
 
@@ -108,4 +119,68 @@ def base_contribution(inputs: CalcInput, constants: PayrollConstants, trace: Tra
         note=f"payroll.calc.{step}_max_reached" if reached else "",
     )
     trace.add(step, f"{name}_employer", amount, f"{label} employer contribution = {name}")
+    return Amount(amount, amount, reached)
+
+
+def second_step(constants: PayrollConstants) -> str:
+    return QPP2 if constants.pension.plan == "QPP" else CPP2
+
+
+def second_contribution(inputs: CalcInput, constants: PayrollConstants, trace: Trace) -> Amount:
+    """T4127 *C2* (CPP2 or QPP2) — module docstring."""
+    plan = constants.pension
+    step = second_step(constants)
+    label = "QPP2" if step == QPP2 else "CPP2"
+    exemptions = inputs.exemptions
+    if not exemptions.contributes_to_pension:
+        trace.add(
+            step,
+            "C2",
+            ZERO,
+            f"{REF}C2 ({label} contribution)",
+            working=exemptions.pension_exempt_reason,
+            note=f"payroll.calc.pension_exempt.{exemptions.pension_exempt_reason}",
+        )
+        return Amount()
+    months = exemptions.pensionable_months
+    pi = inputs.gross.pensionable
+    piytd = trace.add(step, "PIYTD", inputs.ytd.pensionable, f"{REF}PIYTD (pensionable YTD)")
+    ympe = plan.ympe * Decimal(months) / Decimal(MONTHS_IN_YEAR)
+    w = trace.add(
+        step,
+        "W",
+        max(piytd, ympe),
+        f"{REF}W = greater of PIYTD and YMPE × PM ÷ 12",
+        working=f"max({money(piytd)}, {money(plan.ympe)} × {months} ÷ {MONTHS_IN_YEAR})",
+    )
+    d2 = trace.add(
+        step,
+        "D2",
+        inputs.ytd.qpp2 if step == QPP2 else inputs.ytd.cpp2,
+        f"{REF}D2 ({label} contributions year to date)",
+    )
+    maximum = trace.add(
+        step,
+        "max",
+        pro_rated(plan.second_max_contribution, months),
+        f"{label} maximum contribution × PM ÷ 12",
+    )
+    room = trace.add(step, "room", floor0(maximum - d2), f"{label} maximum − D2")
+    on_earnings = trace.add(
+        step,
+        "rate_x_earnings",
+        cents(floor0((piytd + pi - w) * plan.second_rate)),
+        f"{REF}(PIYTD + PI − W) × {label} rate",
+        working=f"({money(piytd)} + {money(pi)} − {money(w)}) × {number(plan.second_rate)}",
+    )
+    reached = room <= on_earnings and (room > 0 or d2 >= maximum)
+    amount = min(room, on_earnings)
+    trace.add(
+        step,
+        "C2",
+        amount,
+        f"{REF}C2 ({label} contribution) = lesser of room and rate × earnings above W",
+        note=f"payroll.calc.{step}_max_reached" if reached else "",
+    )
+    trace.add(step, "C2_employer", amount, f"{label} employer contribution = C2")
     return Amount(amount, amount, reached)
