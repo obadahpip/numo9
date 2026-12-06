@@ -29821,3 +29821,18 @@ msgstr ""
 
 msgid "it was already sent"
 msgstr ""
+
+msgid "Practice management"
+msgstr ""
+
+msgid "billing organisation"
+msgstr ""
+
+msgid "The organisation whose books are the practice's own: services take their tax codes from it and engagements are invoiced in it."
+msgstr ""
+
+msgid "practice settings"
+msgstr ""
+
+msgid "Choose an organisation this practice serves."
+msgstr ""

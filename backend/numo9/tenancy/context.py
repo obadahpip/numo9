@@ -29,6 +29,9 @@ class TenantContextMissing(RuntimeError):
 
 _current_org: ContextVar[Organisation | None] = ContextVar("numo9_current_org", default=None)
 _acting_practice: ContextVar[Practice | None] = ContextVar("numo9_acting_practice", default=None)
+#: The practice whose own records (``PracticeOwnedModel``, O-01-T02) a request or job works on —
+#: a practice-level page such as Services or Engagements; independent of the organisation context.
+_current_practice: ContextVar[Practice | None] = ContextVar("numo9_current_practice", default=None)
 
 
 def current_org() -> Organisation | None:
@@ -53,3 +56,18 @@ def org_context(
     finally:
         _acting_practice.reset(practice_token)
         _current_org.reset(org_token)
+
+
+def current_practice() -> Practice | None:
+    """The practice whose practice-level records the current request or job works on, if any."""
+    return _current_practice.get()
+
+
+@contextmanager
+def practice_context(practice: Practice | None) -> Iterator[None]:
+    """Run a block on ``practice``'s own records (O-01-T02), then restore the previous value."""
+    token = _current_practice.set(practice)
+    try:
+        yield
+    finally:
+        _current_practice.reset(token)
