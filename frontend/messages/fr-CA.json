@@ -9719,7 +9719,8 @@
       "groups": "Groups & tags",
       "home": "Dashboard",
       "staff": "Staff",
-      "payroll": "Paie"
+      "payroll": "Paie",
+      "services": "Services"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -12948,5 +12949,48 @@
         "tax": "Taxes"
       }
     }
+  },
+  "practiceServices": {
+    "breadcrumb": "Services",
+    "chip": {
+      "archived": "Archivé",
+      "internal": "Interne seulement",
+      "portal": "Portail"
+    },
+    "col": {
+      "billing": "Facturation",
+      "category": "Catégorie",
+      "clientSees": "Ce que voit le client",
+      "nextPrice": "Prochain prix",
+      "price": "Prix aujourd’hui",
+      "service": "Service",
+      "taxCode": "Code de taxe"
+    },
+    "empty": {
+      "body": "Les services sont ce que vous vendez à vos clients : prix, facturation, code de taxe et une liste de livrables qui guide ensuite les mandats, les demandes de documents et les tâches.",
+      "title": "Ajoutez votre premier service"
+    },
+    "failed": "Cela n’a pas fonctionné. Réessayez.",
+    "grid": {
+      "name": "Services",
+      "results": "{shown} sur {total, plural, one {# service} other {# services}}",
+      "search": "Rechercher des services"
+    },
+    "intro": "Ce que vous vendez à vos clients : prix, facturation, code de taxe et la liste qui guide les mandats.",
+    "loadFailed": "Nous n’avons pas pu charger vos services.",
+    "loading": "Chargement des services…",
+    "nextPrice": "{price} à partir du {date}",
+    "noCategory": "Sans catégorie",
+    "noPrice": "Aucun prix aujourd’hui",
+    "noResults": "Aucun service ne correspond à votre recherche.",
+    "perUnit": "{price} / {unit}",
+    "retry": "Réessayer",
+    "showArchived": "Afficher les archivés ({count})",
+    "starter": {
+      "add": "Ajouter l’ensemble de départ (5)",
+      "added": "{count, plural, =0 {Vous avez déjà tous les services de départ.} one {# service de départ ajouté.} other {# services de départ ajoutés.}}",
+      "short": "Ajouter l’ensemble de départ"
+    },
+    "title": "Services"
   }
 }

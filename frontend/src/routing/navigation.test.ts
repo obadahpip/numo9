@@ -90,6 +90,7 @@ describe("practiceNav (V-04)", () => {
       ["Payroll", "/p/firm/payroll", false], // N-10-T06
       ["Groups & tags", "/p/firm/groups", false],
       ["Staff", "/p/firm/staff", true],
+      ["Services", "/p/firm/services", false],
     ]);
     expect(practiceNav(fm, "firm", "/p/firm").find((l) => l.current)?.label).toBe("Dashboard");
   });

@@ -1,0 +1,264 @@
+"use client";
+
+import {
+  Badge,
+  Button,
+  Checkbox,
+  DataGrid,
+  EMPTY_VIEW,
+  EmptyState,
+  ErrorState,
+  formatMoney,
+  type AppLocale,
+  type DataGridColumn,
+  type DataGridLabels,
+  type GridViewState,
+} from "@numo9/ui";
+import { useLocale } from "next-intl";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { lm } from "@/contacts/listMessages";
+import { useFormatMessage, type FormatMessage } from "@/i18n";
+
+import { refusal, servicesApi, type Service, type ServicePrice } from "./api";
+import { m } from "./messages";
+
+function useLabels(t: FormatMessage): DataGridLabels {
+  return useMemo(
+    () => ({
+      grid: t(m.gridName),
+      search: t(m.search),
+      columns: t(lm.columns),
+      density: t(lm.density),
+      comfortable: t(lm.comfortable),
+      compact: t(lm.compact),
+      filterAll: t(lm.all),
+      filterChip: (column, value) => t(lm.chip, { column, value }),
+      clearFilters: t(lm.clear),
+      selectAll: t(lm.selectAll),
+      selectRow: (row) => t(lm.selectRow, { row }),
+      selectedCount: (count) => t(lm.selected, { count }),
+      clearSelection: t(lm.clearSelection),
+      resultCount: (shown, total) => t(m.results, { shown, total }),
+      loading: t(m.loading),
+    }),
+    [t],
+  );
+}
+
+/** "$350.00", "$12.00 / employee". */
+export function priceText(
+  t: FormatMessage,
+  locale: AppLocale,
+  service: Pick<Service, "billing_type" | "unit_label">,
+  price: ServicePrice | null,
+): string {
+  if (!price) return t(m.noPrice);
+  const amount = formatMoney(price.amount, { locale, currency: price.currency });
+  return service.billing_type === "per_unit" && service.unit_label
+    ? t(m.perUnit, { price: amount, unit: service.unit_label })
+    : amount;
+}
+
+function useColumns(services: Service[]): DataGridColumn<Service>[] {
+  const t = useFormatMessage();
+  const locale = useLocale() as AppLocale;
+  return useMemo<DataGridColumn<Service>[]>(() => {
+    const categories = [
+      ...new Set(services.map((s) => s.category?.name ?? t(m.noCategory))),
+    ].sort();
+    return [
+      {
+        id: "name",
+        header: t(m.colService),
+        accessor: (row) => `${row.name} ${row.code}`,
+        sortable: true,
+        hideable: false,
+        cell: (row) => (
+          <span className="flex flex-col">
+            <span className="font-semibold text-fg">
+              {row.name} {row.archived ? <Badge tone="neutral">{t(m.archivedChip)}</Badge> : null}
+            </span>
+            <span className="text-xs text-fg-muted">{row.code}</span>
+          </span>
+        ),
+      },
+      {
+        id: "category",
+        header: t(m.colCategory),
+        accessor: (row) => row.category?.name ?? t(m.noCategory),
+        sortable: true,
+        filterOptions: categories.map((name) => ({ value: name, label: name })),
+      },
+      {
+        id: "billing",
+        header: t(m.colBilling),
+        accessor: (row) => row.billing_type_label,
+        sortable: true,
+      },
+      {
+        id: "price",
+        header: t(m.colPrice),
+        accessor: (row) => Number(row.price_today?.amount ?? -1),
+        cell: (row) => (
+          <span className="font-semibold tabular-nums">
+            {priceText(t, locale, row, row.price_today)}
+          </span>
+        ),
+        sortable: true,
+        align: "end",
+        searchable: false,
+      },
+      {
+        id: "next_price",
+        header: t(m.colNextPrice),
+        accessor: (row) => row.next_price?.effective_from ?? "",
+        cell: (row) =>
+          row.next_price
+            ? t(m.nextPrice, {
+                price: formatMoney(row.next_price.amount, {
+                  locale,
+                  currency: row.next_price.currency,
+                }),
+                date: row.next_price.effective_from,
+              })
+            : "—",
+        searchable: false,
+      },
+      {
+        id: "tax_code",
+        header: t(m.colTaxCode),
+        accessor: (row) => row.default_tax_code,
+      },
+      {
+        id: "client_sees",
+        header: t(m.colClientSees),
+        accessor: (row) => (row.portal_visible ? t(m.portal) : t(m.internal)),
+        cell: (row) => (
+          <Badge tone={row.portal_visible ? "warning" : "neutral"}>
+            {row.portal_visible ? t(m.portal) : t(m.internal)}
+          </Badge>
+        ),
+        filterOptions: [
+          { value: t(m.portal), label: t(m.portal) },
+          { value: t(m.internal), label: t(m.internal) },
+        ],
+      },
+    ];
+  }, [services, t, locale]);
+}
+
+/**
+ * The practice's service catalogue (O-01-T10), `/p/:practice/services`: every live service with
+ * its category, billing, price today, next dated price, tax code and whether clients see it in
+ * the portal; search, category and "client sees" filters, archived services behind a toggle.
+ * With no service yet, the empty state offers the starter set (five Canadian services).
+ */
+export function ServicesScreen({ practice }: { practice: string }) {
+  const t = useFormatMessage();
+  const [services, setServices] = useState<Service[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [showArchived, setShowArchived] = useState(false);
+  const [view, setView] = useState<GridViewState>(EMPTY_VIEW);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    const result = await servicesApi.list(practice, "all");
+    if (result.status === 200 && Array.isArray(result.body.services)) {
+      setServices(result.body.services);
+      setStatus("ready");
+    } else {
+      setStatus("error");
+    }
+  }, [practice]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const addStarter = async () => {
+    setError("");
+    const result = await servicesApi.starter(practice);
+    if (result.status === 200) {
+      setMessage(t(m.starterAdded, { count: result.body.count }));
+      await load();
+    } else {
+      setError(refusal(result) ?? t(m.failed));
+    }
+  };
+
+  const archivedCount = services.filter((s) => s.archived).length;
+  const shown = showArchived ? services : services.filter((s) => !s.archived);
+  const columns = useColumns(shown);
+  const labels = useLabels(t);
+
+  return (
+    <div className="flex flex-col gap-4" data-services-screen="">
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
+          <p className="max-w-prose text-sm text-fg-muted">{t(m.intro)}</p>
+        </div>
+        {services.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => void addStarter()}>
+              {t(m.addStarterShort)}
+            </Button>
+          </div>
+        ) : null}
+      </header>
+      {error ? (
+        <p role="alert" className="text-sm font-medium text-fg-danger">
+          {error}
+        </p>
+      ) : null}
+      <p role="status" className="sr-only">
+        {message}
+      </p>
+      {status === "ready" && services.length === 0 ? (
+        <EmptyState
+          title={t(m.emptyTitle)}
+          body={t(m.emptyBody)}
+          illustration="documents"
+          headingLevel={2}
+          actions={[
+            <Button key="starter" variant="primary" onClick={() => void addStarter()}>
+              {t(m.addStarter)}
+            </Button>,
+          ]}
+        />
+      ) : (
+        <DataGrid
+          data={shown}
+          columns={columns}
+          getRowId={(row) => row.id}
+          getRowLabel={(row) => row.name}
+          labels={labels}
+          view={view}
+          onViewChange={setView}
+          status={status}
+          searchPlaceholder={t(m.search)}
+          errorState={
+            <ErrorState
+              title={t(m.loadFailed)}
+              retryLabel={t(m.retry)}
+              onRetry={() => void load()}
+              headingLevel={2}
+            />
+          }
+          noResultsState={<p className="p-4 text-sm text-fg-muted">{t(m.noResults)}</p>}
+          toolbar={
+            <span className="inline-flex min-h-touch-target items-center text-sm">
+              <Checkbox
+                label={t(m.showArchived, { count: archivedCount })}
+                checked={showArchived}
+                onCheckedChange={(checked) => setShowArchived(checked === true)}
+                data-show-archived=""
+              />
+            </span>
+          }
+        />
+      )}
+    </div>
+  );
+}

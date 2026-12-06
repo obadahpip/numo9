@@ -1275,6 +1275,11 @@ export function practiceStaffUrl(practice: string): string {
   return `/p/${practice}/staff`;
 }
 
+/** The practice's service catalogue (O-01-T10): services, prices, client preview. */
+export function practiceServicesUrl(practice: string): string {
+  return `/p/${practice}/services`;
+}
+
 /** A practice staff member (V-05-T09): activity, assignments, suspend / remove. */
 export function practiceStaffMemberUrl(practice: string, member: string): string {
   return `/p/${practice}/staff/${member}`;

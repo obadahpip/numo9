@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1981   Remaining: 806   Progress: 71.08%
+TOTAL ATOMIC TASKS: 2787   Completed: 1982   Remaining: 805   Progress: 71.12%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2434,7 +2434,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-01-T07 — DRF endpoints /api/v1/practice/services/ (list/create/retrieve/update/archive) + /prices/ sub-resource; filters, search
 ✅ O-01-T08 — Audit hooks for service and price changes (field diffs)
 ✅ O-01-T09 — Seed command seed_practice_services --starter (Monthly bookkeeping, GST/HST return, T2 year-end, Payroll run, T4/T4A slips) with en-CA/fr-CA keys
-❌ O-01-T10 — Services list screen (DataGrid, search /, category filter, portal-visible chip, archived toggle)
+✅ O-01-T10 — Services list screen (DataGrid, search /, category filter, portal-visible chip, archived toggle)
 ❌ O-01-T11 — Service editor drawer (react-hook-form + zod; MoneyInput, TaxCodePicker filtered to sales codes, billing type, deliverables checklist editor, price schedule with future price)
 ❌ O-01-T12 — "Client sees" live preview card (same component the portal uses)
 ❌ O-01-T13 — Archive with undo toast; delete refused when referenced (message names engagements)
