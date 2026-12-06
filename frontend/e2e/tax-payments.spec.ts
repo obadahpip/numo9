@@ -82,7 +82,7 @@ test("G-09-T29: review — pre-flight, Pay $1,234.56 to CRA, a double click crea
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Before you pay" })).toBeVisible();
   await dialog.getByRole("button", { name: "Pay $1,234.56 to CRA" }).dblclick();
-  await expect(dialog.getByRole("status").last()).toHaveText(
+  await expect(dialog.locator("[data-live]")).toHaveText(
     "Payment confirmed. Confirmation number CRA-77881.",
     { timeout: 10_000 },
   );
