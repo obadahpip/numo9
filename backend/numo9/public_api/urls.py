@@ -104,5 +104,6 @@ urlpatterns = [
         name="contact-upsert",
     ),
     # Last: every other path under the prefix answers the problem+json 404.
-    re_path(r"^(?P<rest>.*)$", views.NotFoundView.as_view(), name="not-found"),
+    # [\s\S]: also paths with a newline or other control characters (contract fuzzing, T31).
+    re_path(r"^(?P<rest>[\s\S]*)$", views.NotFoundView.as_view(), name="not-found"),
 ]
