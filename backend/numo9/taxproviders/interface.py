@@ -263,6 +263,25 @@ class TaxPaymentProvider(ABC):
         return Health(self.key, ok=True, configured=True)
 
 
+# ---- resolution (P-06-T04) — G-09 reaches the registry through these only ---------------------
+
+
+def resolve_route(organisation: Any) -> Any:
+    """The organisation's route and adapter: ``registry.Resolution`` (route, provider or None
+    for assisted only, provider key, default source account). Raises ``ProviderUnavailable`` when
+    the configured adapter is unknown or its flag is off for the organisation."""
+    from .registry import registry
+
+    return registry.resolve(organisation)
+
+
+def get_provider(key: str) -> TaxPaymentProvider:
+    """An adapter instance by key (``ProviderUnavailable`` when unknown)."""
+    from .registry import registry
+
+    return registry.get(key)
+
+
 __all__ = [
     "AGENCIES",
     "CRA",
@@ -284,7 +303,9 @@ __all__ = [
     "TaxPaymentProvider",
     "UnknownReference",
     "from_cents",
+    "get_provider",
     "is_final",
     "normalise",
+    "resolve_route",
     "to_cents",
 ]

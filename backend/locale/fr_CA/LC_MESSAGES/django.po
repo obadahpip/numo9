@@ -31017,3 +31017,40 @@ msgstr "Modifier et publier les pages, billets de blogue, FAQ et médias du site
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "Tax-payment providers"
+msgstr "Fournisseurs de paiement des taxes et impôts"
+
+msgid "Payment provider"
+msgstr "Fournisseur de paiement"
+
+msgid "Bank bill-payment file"
+msgstr "Fichier de paiement de factures bancaire"
+
+msgid "Assisted only (pay on the CRA or Revenu Québec site)"
+msgstr "Assisté seulement (payer sur le site de l’ARC ou de Revenu Québec)"
+
+msgid "route"
+msgstr "mode de paiement"
+
+msgid "default bank account"
+msgstr "compte bancaire par défaut"
+
+msgid "tax-payment route"
+msgstr "mode de paiement des taxes et impôts"
+
+msgid "tax-payment routes"
+msgstr "modes de paiement des taxes et impôts"
+
+msgid "Tax-payment route"
+msgstr "Mode de paiement des taxes et impôts"
+
+msgid "Choose a payment provider, a bank file or assisted only."
+msgstr "Choisissez un fournisseur de paiement, un fichier bancaire ou le mode assisté seulement."
+
+msgid "Choose the payment provider."
+msgstr "Choisissez le fournisseur de paiement."
+
+#, python-format
+msgid "%(key)s is not a payment provider Numo9 knows."
+msgstr "%(key)s n’est pas un fournisseur de paiement connu de Numo9."

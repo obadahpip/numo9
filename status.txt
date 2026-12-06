@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1936   Remaining: 851   Progress: 69.47%
+TOTAL ATOMIC TASKS: 2787   Completed: 1937   Remaining: 850   Progress: 69.50%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2469,7 +2469,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T01 — ADR-003 draft (options: CRA-accepted third-party provider, bank bill-payment file, assisted-only; decision recorded when client chooses)
 ✅ P-06-T02 — Interface TaxPaymentProvider (abstract): quote(obligation) → Quote, initiate(request, idempotency_key) → ProviderPayment, status(ref) → ProviderStatus, cancel(ref) → CancelResult; dataclasses with typed money (int cents)
 ✅ P-06-T03 — Normalised status enum + mapping table (provider-specific → initiated/submitted/confirmed/failed/cancelled/needs_review)
-❌ P-06-T04 — ProviderRegistry (by key, per-org config, feature flag) + TaxPaymentRouteConfig model (org, route provider/bank_file/assisted_only, provider_key, source_account default) + migration
+✅ P-06-T04 — ProviderRegistry (by key, per-org config, feature flag) + TaxPaymentRouteConfig model (org, route provider/bank_file/assisted_only, provider_key, source_account default) + migration
 ❌ P-06-T05 — ProviderCall log model (org, operation, idempotency_key, request hash, response encrypted, status, latency) + migration
 ❌ P-06-T06 — Program-account validator (BN checksum Luhn-style per CRA, program identifiers RT/RP/RC configurable as data, reference number format)
 ❌ P-06-T07 — StubTaxPaymentProvider (deterministic; controls: delay, forced outcome, fail-on-nth; respects idempotency)
