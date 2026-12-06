@@ -289,6 +289,40 @@ def remittance_reference(account: Any, period_end: dt.date | None) -> str:
     return program_accounts.remittance_reference(account, period_end)
 
 
+def initiate_tracked(
+    organisation: Any, provider: TaxPaymentProvider, request: PaymentRequest, key: str
+) -> ProviderPayment:
+    """Initiate through the gateway (logged, idempotent per key, tracked for the poller and
+    webhooks — ``service.initiate``); the provider's answer."""
+    from .service import initiate
+
+    payment, _tracked = initiate(organisation, provider, request, key)
+    return payment
+
+
+def refresh_status(organisation: Any, provider_key: str, ref: str) -> None:
+    """Ask the provider now (logged; a change reaches the status listeners)."""
+    from .service import status
+
+    status(organisation, provider_key, ref, source="action")
+
+
+def cancel_payment(organisation: Any, provider_key: str, ref: str) -> CancelResult:
+    from .service import cancel
+
+    return cancel(organisation, provider_key, ref)
+
+
+def add_status_listener(listener: Any) -> None:
+    """Register a callable receiving every provider status change (``service.StatusChange``:
+    organisation_id, provider_key, ref, idempotency_key, previous, status, raw_status,
+    confirmation_no, failure_reason, source). G-09 registers here."""
+    from .service import STATUS_LISTENERS
+
+    if listener not in STATUS_LISTENERS:
+        STATUS_LISTENERS.append(listener)
+
+
 def get_provider(key: str) -> TaxPaymentProvider:
     """An adapter instance by key (``ProviderUnavailable`` when unknown)."""
     from .registry import registry
@@ -317,7 +351,11 @@ __all__ = [
     "TaxPaymentProvider",
     "UnknownReference",
     "from_cents",
+    "add_status_listener",
+    "cancel_payment",
     "get_provider",
+    "initiate_tracked",
+    "refresh_status",
     "is_final",
     "normalise",
     "parse_program_account",

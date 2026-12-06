@@ -29698,3 +29698,21 @@ msgstr ""
 
 msgid "Payments of this size need two-step verification: set up an authenticator app in your account first."
 msgstr ""
+
+msgid "The provider refused the payment."
+msgstr ""
+
+msgid "Only an initiated payment can be sent."
+msgstr ""
+
+msgid "The payment provider isn't available. Nothing was charged. Pay on the CRA or Revenu Québec site and record it here."
+msgstr ""
+
+msgid "This organisation pays on the CRA or Revenu Québec site: record the payment here."
+msgstr ""
+
+msgid "We didn't hear back from the payment provider. Nothing is lost: we'll check the payment's status — don't pay it again elsewhere yet."
+msgstr ""
+
+msgid "The payment provider isn't responding. Nothing was charged. Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr ""

@@ -31555,3 +31555,21 @@ msgstr "Saisissez le code à 6 chiffres de votre application d’authentificatio
 
 msgid "Payments of this size need two-step verification: set up an authenticator app in your account first."
 msgstr "Les paiements de ce montant exigent la vérification en deux étapes : configurez d’abord une application d’authentification dans votre compte."
+
+msgid "The provider refused the payment."
+msgstr "Le fournisseur a refusé le paiement."
+
+msgid "Only an initiated payment can be sent."
+msgstr "Seul un paiement lancé peut être envoyé."
+
+msgid "The payment provider isn't available. Nothing was charged. Pay on the CRA or Revenu Québec site and record it here."
+msgstr "Le fournisseur de paiement n’est pas disponible. Rien n’a été prélevé. Payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "This organisation pays on the CRA or Revenu Québec site: record the payment here."
+msgstr "Cette organisation paie sur le site de l’ARC ou de Revenu Québec : inscrivez le paiement ici."
+
+msgid "We didn't hear back from the payment provider. Nothing is lost: we'll check the payment's status — don't pay it again elsewhere yet."
+msgstr "Le fournisseur de paiement n’a pas répondu. Rien n’est perdu : nous vérifierons le statut du paiement — ne le payez pas ailleurs pour l’instant."
+
+msgid "The payment provider isn't responding. Nothing was charged. Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé. Réessayez dans quelques minutes ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
