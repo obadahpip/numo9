@@ -29863,6 +29863,66 @@ msgstr "Le versement à Revenu Québec de la période %(period)s (RRQ, RQAP, imp
 msgid "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still to remit. Revenu Québec charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
 msgstr "Le versement à Revenu Québec de la période %(period)s était dû le %(due_date)s et il reste %(amount)s à verser. Revenu Québec impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis inscrivez le paiement dans Numo9."
 
+msgid "Overtime"
+msgstr "Heures supplémentaires"
+
+msgid "CPP contributions"
+msgstr "Cotisations au RPC"
+
+msgid "Second CPP contributions (CPP2)"
+msgstr "Deuxièmes cotisations au RPC (RPC2)"
+
+msgid "QPP contributions"
+msgstr "Cotisations au RRQ"
+
+msgid "Second QPP contributions (QPP2)"
+msgstr "Deuxièmes cotisations au RRQ (RRQ2)"
+
+msgid "EI premiums"
+msgstr "Cotisations à l’AE"
+
+msgid "QPIP premiums"
+msgstr "Cotisations au RQAP"
+
+msgid "Federal income tax"
+msgstr "Impôt fédéral sur le revenu"
+
+msgid "CPP (employer)"
+msgstr "RPC (employeur)"
+
+msgid "CPP2 (employer)"
+msgstr "RPC2 (employeur)"
+
+msgid "QPP (employer)"
+msgstr "RRQ (employeur)"
+
+msgid "QPP2 (employer)"
+msgstr "RRQ2 (employeur)"
+
+msgid "EI (employer)"
+msgstr "AE (employeur)"
+
+msgid "QPIP (employer)"
+msgstr "RQAP (employeur)"
+
+msgid "Earnings"
+msgstr "Gains"
+
+msgid "Taxable benefits (not paid in cash)"
+msgstr "Avantages imposables (non versés en espèces)"
+
+msgid "Deductions"
+msgstr "Retenues"
+
+msgid "Reimbursements"
+msgstr "Remboursements"
+
+msgid "Paid by your employer (not deducted)"
+msgstr "Payé par votre employeur (non retenu)"
+
+msgid "Provincial income tax (%(province)s)"
+msgstr "Impôt provincial sur le revenu (%(province)s)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

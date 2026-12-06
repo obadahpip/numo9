@@ -28133,3 +28133,63 @@ msgstr ""
 
 msgid "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still to remit. Revenu Québec charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
 msgstr ""
+
+msgid "Overtime"
+msgstr ""
+
+msgid "CPP contributions"
+msgstr ""
+
+msgid "Second CPP contributions (CPP2)"
+msgstr ""
+
+msgid "QPP contributions"
+msgstr ""
+
+msgid "Second QPP contributions (QPP2)"
+msgstr ""
+
+msgid "EI premiums"
+msgstr ""
+
+msgid "QPIP premiums"
+msgstr ""
+
+msgid "Federal income tax"
+msgstr ""
+
+msgid "CPP (employer)"
+msgstr ""
+
+msgid "CPP2 (employer)"
+msgstr ""
+
+msgid "QPP (employer)"
+msgstr ""
+
+msgid "QPP2 (employer)"
+msgstr ""
+
+msgid "EI (employer)"
+msgstr ""
+
+msgid "QPIP (employer)"
+msgstr ""
+
+msgid "Earnings"
+msgstr ""
+
+msgid "Taxable benefits (not paid in cash)"
+msgstr ""
+
+msgid "Deductions"
+msgstr ""
+
+msgid "Reimbursements"
+msgstr ""
+
+msgid "Paid by your employer (not deducted)"
+msgstr ""
+
+msgid "Provincial income tax (%(province)s)"
+msgstr ""
