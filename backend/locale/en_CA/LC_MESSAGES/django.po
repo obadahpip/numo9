@@ -25115,3 +25115,17 @@ msgstr ""
 
 msgid "Sign in to publish."
 msgstr ""
+
+#, python-format
+msgid "Reminder: please acknowledge %(policy)s"
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s of %(policy)s is waiting for your acknowledgement."
+msgstr ""
+
+msgid "Publish the policy before sending reminders."
+msgstr ""
+
+msgid "Sign in to send reminders."
+msgstr ""

@@ -107,3 +107,79 @@ export function errorText(body: unknown): string {
     .map(String)
     .join(" ");
 }
+
+// ---- policy library (M-05-T09) ---------------------------------------------------------------
+
+export interface PolicyVersionBrief {
+  id: string;
+  version: number;
+  status: "draft" | "published" | "retired";
+  body: string;
+  change_note: string;
+  document: { id: string; name: string; status: string } | null;
+  published_at: string | null;
+  published_by: string;
+}
+
+export interface Policy {
+  id: string;
+  title: string;
+  description: string;
+  audience: "all_employees" | "departments";
+  departments: { id: string; name: string }[];
+  active: boolean;
+  current: PolicyVersionBrief | null;
+  draft: PolicyVersionBrief | null;
+  /** Employees who acknowledged the current version. */
+  acknowledged: number;
+  /** Active employees the policy applies to. */
+  audience_size: number;
+  percent: number;
+  outstanding: number;
+}
+
+export interface Outstanding {
+  worker: { id: string; name: string };
+  worker_status: string;
+  hire_date: string;
+  requested_at: string | null;
+  last_reminded_at: string | null;
+  reminder_count: number;
+}
+
+export interface PolicyDetail extends Policy {
+  versions: (PolicyVersionBrief & { acknowledged: number })[];
+  not_acknowledged: Outstanding[];
+}
+
+export interface NewPolicy {
+  title: string;
+  description?: string;
+  audience?: Policy["audience"];
+  departments?: string[];
+  body?: string;
+}
+
+export const policyApi = {
+  list: (org: string): Promise<ApiResult<{ results: Policy[] }>> =>
+    apiRequest(`${base(org)}/policies`),
+  detail: (org: string, id: string): Promise<ApiResult<PolicyDetail>> =>
+    apiRequest(`${base(org)}/policies/${id}`),
+  create: (org: string, body: NewPolicy): Promise<ApiResult<PolicyDetail>> =>
+    apiRequest(`${base(org)}/policies`, { method: "POST", body }),
+  draft: (org: string, id: string): Promise<ApiResult<PolicyVersionBrief>> =>
+    apiRequest(`${base(org)}/policies/${id}/versions`, { method: "POST", body: {} }),
+  updateVersion: (
+    org: string,
+    id: string,
+    body: { body?: string; change_note?: string },
+  ): Promise<ApiResult<PolicyVersionBrief>> =>
+    apiRequest(`${base(org)}/policy-versions/${id}`, { method: "PATCH", body }),
+  publish: (org: string, versionId: string): Promise<ApiResult<PolicyDetail>> =>
+    apiRequest(`${base(org)}/policy-versions/${versionId}/publish`, { method: "POST", body: {} }),
+  remind: (
+    org: string,
+    id: string,
+  ): Promise<ApiResult<{ reminded: number; policy: PolicyDetail }>> =>
+    apiRequest(`${base(org)}/policies/${id}/remind`, { method: "POST", body: {} }),
+};

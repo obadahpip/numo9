@@ -75,7 +75,23 @@ entered for each letter. Dates and amounts follow the letter's language (`5 Jan 
 Every letter keeps its template, version, language, the values typed in and who made it, and is
 in the audit log.
 
-## Coming next
+## Policy library
 
-The **policy library** (publish policies, track acknowledgements, reminders) arrives with
-employee acknowledgements (onboarding, M-04).
+**People › Policies** lists the policies employees must read and acknowledge.
+
+1. **+ New policy** — title, description, who it applies to (all employees, or the employees of
+   some departments) and the text. It starts as a **draft** (version 1).
+2. **Publish…** — Numo9 asks for confirmation, then asks every active employee the policy applies
+   to (employees on leave included, contractors excluded) to acknowledge it and notifies them
+   (in the app and by email, in their language).
+3. **Acknowledged** shows "37 of 42 (88 %)" with a bar; ✓ at 100 %. Percent = employees who
+   acknowledged the current version ÷ active employees the policy applies to.
+4. **Remind n** sends one reminder to each employee who hasn't acknowledged yet (someone hired
+   after the publication is asked then). Anyone reminded in the last 12 hours is skipped.
+5. **New version** starts a draft from the current text; edit it and say what changed. Publishing
+   it **resets acknowledgements**: everyone is asked again; earlier acknowledgements stay in the
+   history (who, which version, when, from which IP). A published version never changes.
+
+The panel of a policy shows its versions (with how many acknowledged each one before the next)
+and who hasn't acknowledged yet — reminded, on leave, or hired after the publication. Employees
+acknowledge in self-service (M-06); HR can record a signed paper copy.

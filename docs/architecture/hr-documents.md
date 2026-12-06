@@ -100,6 +100,11 @@ address, telephone and email from organisation settings. `letter_html` is the li
 | `letters` | GET, POST (generate) | `hr.documents.view` / `.generate` | read / write |
 | `letters/check` | POST | `hr.documents.generate` | write |
 | `letters/<id>` | GET | `hr.documents.view` | read |
+| `policies` | GET, POST | `hr.documents.view` / `.edit` | read / write |
+| `policies/<id>` | GET, PATCH | `hr.documents.view` / `.edit` | read / write |
+| `policies/<id>/versions`, `policies/<id>/remind` | POST | `hr.documents.edit` | write |
+| `policy-versions/<id>` | PATCH | `hr.documents.edit` | write |
+| `policy-versions/<id>/publish` | POST | `hr.documents.edit` | write |
 
 All routes are covered by the tenant sweep (`tests/test_hrdocs_api.py`). Feature keys are seeded
 by catalogue migration 0020 (the plan's "hr.documents" as area `hr_documents` of Payroll).
@@ -109,6 +114,11 @@ by catalogue migration 0020 (the plan's "hr.documents" as area `hr_documents` of
 `/o/:org/people/hr-documents` — `frontend/src/hrdocs/TemplateEditor.tsx`: template list, editor,
 merge picker (inserts at the cursor), live preview in a sandboxed frame (`sandbox=""`, `srcdoc`),
 tag problems blocking Save, French slot note.
+
+`/o/:org/people/policies` — `frontend/src/hrdocs/PolicyLibrary.tsx` (M-05-T09): policy table with
+acknowledged count, percent and bar (✓ at 100 %), Remind, draft editor, publish confirmation with
+the reset warning, new-policy dialog (all employees or departments), version history and the
+not-acknowledged list.
 
 ## Integration points
 

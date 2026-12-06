@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1734   Remaining: 1053   Progress: 62.22%
+TOTAL ATOMIC TASKS: 2787   Completed: 1735   Remaining: 1052   Progress: 62.25%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2196,7 +2196,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 
 [M-05]
 ✅ M-05-T07 — Policy + PolicyVersion models; publish triggers acknowledgement requests
-❌ M-05-T09 — Policy library UI (acknowledgement %, reminders)
+✅ M-05-T09 — Policy library UI (acknowledgement %, reminders)
 
 [N-13]
 ✅ N-13-T01 — Wireframes: holiday calendar editor, run stat-holiday panel

@@ -31,6 +31,13 @@ ROUTES = (
     "templates/{public_id}",
     "templates/{public_id}/restore",
     "fields",
+    # Policy library (M-05-T09).
+    "policies",
+    "policies/{public_id}",
+    "policies/{public_id}/versions",
+    "policies/{public_id}/remind",
+    "policy-versions/{public_id}",
+    "policy-versions/{public_id}/publish",
 )
 
 

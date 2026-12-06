@@ -16,7 +16,11 @@
   (not contractors), and for a department policy those whose primary assignment is in one of its
   departments that day (M-02);
 - ``summary(policy, day=None)`` → ``AckSummary`` — of the current version: acknowledged / audience
-  and the percent (employees who acknowledged the current version ÷ employees it applies to).
+  and the percent (employees who acknowledged the current version ÷ employees it applies to);
+- ``outstanding(policy)`` — who hasn't acknowledged the current version yet (with their request);
+  ``remind(policy, user)`` — one reminder each (A-07 ``hrdocs.policy_reminder``, category
+  Reminders); someone hired after the publication is asked then; anyone reminded in the last
+  12 hours is skipped (M-05-T09).
 
 Workers reach notifications through their Numo9 user (``numo9.leave.routing.user_for_worker``, the
 M-06 seam); a worker without a user still gets the pending request (HR can record a paper copy).
@@ -187,7 +191,7 @@ def publish(version: PolicyVersion, user: Any, *, day: dt.date | None = None) ->
     return version
 
 
-def _notify(version_id: int, worker_ids: list[int]) -> None:
+def _notify(version_id: int, worker_ids: list[int], event: str = PUBLISHED) -> None:
     from numo9.leave.routing import user_for_worker
     from numo9.notifications.services import notify
     from numo9.people.models import Worker
@@ -199,7 +203,7 @@ def _notify(version_id: int, worker_ids: list[int]) -> None:
     recipients = [u for u in (user_for_worker(w) for w in workers) if u is not None]
     if recipients:
         notify(
-            PUBLISHED,
+            event,
             recipients,
             organisation=version.organisation,
             params=params(version),
@@ -257,3 +261,71 @@ def summary(policy: Policy, day: dt.date | None = None) -> AckSummary:
         worker__in=people,
     ).count()
     return AckSummary(current, done, people.count())
+
+
+# ---- reminders and the library's lists (M-05-T09) ------------------------------------------------
+
+REMINDER = "hrdocs.policy_reminder"
+#: A worker reminded less than this long ago is skipped (a double click sends nothing twice).
+REMIND_GAP = dt.timedelta(hours=12)
+
+register_event(
+    REMINDER, NotificationCategory.REMINDERS, title_key="notifications.hrdocs.policy_reminder"
+)
+register_text(
+    "notifications.hrdocs.policy_reminder",
+    _("Reminder: please acknowledge %(policy)s"),
+    _("Version %(version)s of %(policy)s is waiting for your acknowledgement."),
+)
+
+
+def outstanding(
+    policy: Policy, day: dt.date | None = None
+) -> list[tuple[Any, Acknowledgement | None]]:
+    """Employees the policy applies to who haven't acknowledged its current version, with their
+    request (``None`` for someone who joined after the publication)."""
+    current = policy.current_version
+    if current is None:
+        return []
+    rows = {
+        a.worker_id: a
+        for a in Acknowledgement.objects.filter(
+            document_type=DOCUMENT_TYPE, document_id=current.public_id, deleted_at__isnull=True
+        )
+    }
+    return [
+        (worker, rows.get(worker.pk))
+        for worker in audience(policy, day)
+        if rows.get(worker.pk) is None
+        or rows[worker.pk].status != AcknowledgementStatus.ACKNOWLEDGED
+    ]
+
+
+@transaction.atomic
+def remind(policy: Policy, user: Any, *, day: dt.date | None = None) -> int:
+    """Remind everyone who hasn't acknowledged the current version (one notification each, A-07,
+    in their language); someone without a request yet (hired after the publication) is asked
+    now. Workers reminded in the last 12 hours are skipped. Returns how many were reminded."""
+    from . import acknowledgements
+
+    current = policy.current_version
+    if current is None:
+        raise HrDocsError.on(
+            "policy", _("Publish the policy before sending reminders."), "hrdocs.policy.unpublished"
+        )
+    if not getattr(user, "is_authenticated", False):
+        raise HrDocsError.on("user", _("Sign in to send reminders."), "hrdocs.policy.user")
+    now = timezone.now()
+    reminded: list[int] = []
+    for worker, row in outstanding(policy, day):
+        if row is None:
+            row = acknowledgements.request(worker, current, user)
+        if row.last_reminded_at is not None and now - row.last_reminded_at < REMIND_GAP:
+            continue
+        row.reminder_count += 1
+        row.last_reminded_at = now
+        row.save()
+        reminded.append(worker.pk)
+    if reminded:
+        transaction.on_commit(partial(_notify, current.pk, reminded, REMINDER))
+    return len(reminded)
