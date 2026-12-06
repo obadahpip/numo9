@@ -1,0 +1,842 @@
+{
+  "blog": [],
+  "faq": [
+    {
+      "answer": "<p>No. Accountants and practices use Numo9 free. Each organisation chooses and pays for its own package.</p>",
+      "locale": "en-ca",
+      "position": 1,
+      "question": "Do accountants pay for Numo9?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "6318ca0c-fc02-593e-8a1f-e71a4f5defb6"
+    },
+    {
+      "answer": "<p>No. Prices are shown before GST/HST, which is added according to your province.</p>",
+      "locale": "en-ca",
+      "position": 2,
+      "question": "Do prices include GST/HST?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "e0fd9e65-7374-5749-ab28-74c71500cb56"
+    },
+    {
+      "answer": "<p>Yes. You can move to another package at any time; the change is prorated.</p>",
+      "locale": "en-ca",
+      "position": 3,
+      "question": "Can I change packages later?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "6473b8c8-aa58-58ce-ab54-2fea682bd986"
+    },
+    {
+      "answer": "<p>Yes. Every new organisation can try Numo9 free for 30 days, once per business.</p>",
+      "locale": "en-ca",
+      "position": 4,
+      "question": "Is there a free trial?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "3e884cb6-f98e-5ed5-bd11-d160dd89a486"
+    }
+  ],
+  "format": "numo9-cms",
+  "media": [],
+  "pages": [
+    {
+      "key": "about",
+      "kind": "standard",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<h2>About Numo9</h2><p>Numo9 is accounting software for Canadian businesses and the accountants who serve them. Its name comes from our motto: numbers build a brighter tomorrow.</p><p>[Placeholder copy written for client review — replace with Profitex's own story.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Numo9 is accounting software for Canadian businesses and the accountants who serve them.",
+          "meta_title": "",
+          "published": true,
+          "slug": "about",
+          "title": "About Numo9"
+        }
+      ]
+    },
+    {
+      "key": "for-accountants",
+      "kind": "landing",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "I'm an accountant",
+                "heading": "Free for accountants, for good",
+                "primary_cta": {
+                  "href": "/signup/accountant",
+                  "label": "Create an accountant account"
+                },
+                "subheading": "One workspace for every client organisation, with the tools your practice needs.",
+                "tone": "dark"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "columns": 2,
+                "heading": "Your practice in one place",
+                "items": [
+                  {
+                    "body": "See each organisation's package, filing deadlines and open work at a glance.",
+                    "icon": "people",
+                    "title": "Every client in one directory"
+                  },
+                  {
+                    "body": "Clients approve, sign and upload what you ask for, in one place.",
+                    "icon": "globe",
+                    "title": "A portal for your clients"
+                  },
+                  {
+                    "body": "GST/HST, payroll remittances and corporate deadlines come from each client's settings.",
+                    "icon": "clock",
+                    "title": "Deadlines from filing cycles"
+                  },
+                  {
+                    "body": "Sheets that read the ledger directly, so your numbers tie out.",
+                    "icon": "chart",
+                    "title": "Working papers"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "body": "Invite a client organisation and start working in their books the same day.",
+                "heading": "Bring your clients with you",
+                "primary_cta": {
+                  "href": "/signup/accountant",
+                  "label": "Create an accountant account"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "A free Numo9 account and practice workspace for accountants and their teams.",
+          "meta_title": "",
+          "published": true,
+          "slug": "for-accountants",
+          "title": "For accountants"
+        }
+      ]
+    },
+    {
+      "key": "home",
+      "kind": "standard",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Canadian accounting, built with accountants",
+                "heading": "Numbers build a brighter tomorrow",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "subheading": "Books, GST/HST, payroll and inventory in one place. Accountants and their practices use Numo9 free.",
+                "tone": "dark"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Made for how Canadian businesses work",
+                "items": [
+                  {
+                    "body": "Change an approved invoice and keep every earlier version, with the customer's link always showing the current one.",
+                    "icon": "document",
+                    "title": "Revisions, not voids"
+                  },
+                  {
+                    "body": "Import a statement and keep working. Nothing in your books waits for a bank connection.",
+                    "icon": "bank",
+                    "title": "Bank accounts without feeds"
+                  },
+                  {
+                    "body": "Your accounting book and your tax book side by side, from one set of entries.",
+                    "icon": "ledger",
+                    "title": "Two books"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "body": "Invoices with revisions, bills, bank accounts with or without feeds, and reports your accountant can trust.",
+                "bullets": [
+                  "Revise an approved invoice and keep every version",
+                  "Import a bank statement when there's no feed",
+                  "Close periods without locking your bank"
+                ],
+                "heading": "Books that keep up with you",
+                "image_side": "right",
+                "link": {
+                  "href": "/products/accounting",
+                  "label": "See Accounting"
+                },
+                "product": "accounting"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Returns prepared from posted transactions, filing periods that follow your frequency, and a separate tax book for your accountant.",
+                "bullets": [
+                  "GST/HST and QST returns from your books",
+                  "Filing calendar that follows your frequency",
+                  "Tax book next to the accounting book"
+                ],
+                "heading": "GST/HST and QST from your books",
+                "image_side": "left",
+                "link": {
+                  "href": "/products/tax",
+                  "label": "See Tax"
+                },
+                "product": "tax"
+              },
+              "id": "product-highlight-2",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "CPP, EI and income tax for every province, pay stubs by email, remittances and year-end slips.",
+                "bullets": [
+                  "Pay runs with a review before you approve",
+                  "Direct-deposit file (CPA 005)",
+                  "T4, T4A and RL-1 slips at year end"
+                ],
+                "heading": "Payroll that knows Canada",
+                "image_side": "right",
+                "link": {
+                  "href": "/products/payroll",
+                  "label": "See Payroll"
+                },
+                "product": "payroll"
+              },
+              "id": "product-highlight-3",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Stock by location, average or FIFO costing, reorder suggestions and stock takes.",
+                "bullets": [
+                  "Stock by location",
+                  "Reorder points and suggestions",
+                  "Batches, serial numbers and expiry"
+                ],
+                "heading": "Know what's on the shelf",
+                "image_side": "left",
+                "link": {
+                  "href": "/products/inventory",
+                  "label": "See Inventory"
+                },
+                "product": "inventory"
+              },
+              "id": "product-highlight-4",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Loan schedules, interest postings and finance reports that show where the money goes.",
+                "bullets": [
+                  "Loan register with schedules",
+                  "Interest posted for you",
+                  "Finance KPIs and reports"
+                ],
+                "heading": "Loans and cash, in plain view",
+                "image_side": "right",
+                "link": {
+                  "href": "/products/finance",
+                  "label": "See Finance"
+                },
+                "product": "finance"
+              },
+              "id": "product-highlight-5",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Your Numo9 account and your practice workspace are free, for as long as you use them.",
+                "heading": "Are you an accountant?",
+                "primary_cta": {
+                  "href": "/for-accountants",
+                  "label": "Create an accountant account"
+                },
+                "tone": "light"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-2",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Canadian accounting, tax, payroll and inventory in one place — free for accountants.",
+          "meta_title": "",
+          "published": true,
+          "slug": "home",
+          "title": "Numo9"
+        }
+      ]
+    },
+    {
+      "key": "legal-acceptable-use",
+      "kind": "legal",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<h2>Acceptable use policy</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Acceptable use policy of Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-acceptable-use",
+          "title": "Acceptable use policy"
+        }
+      ]
+    },
+    {
+      "key": "legal-cookies",
+      "kind": "legal",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<h2>Cookie notice</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Cookie notice of Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-cookies",
+          "title": "Cookie notice"
+        }
+      ]
+    },
+    {
+      "key": "legal-privacy",
+      "kind": "legal",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<h2>Privacy policy</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Privacy policy of Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-privacy",
+          "title": "Privacy policy"
+        }
+      ]
+    },
+    {
+      "key": "legal-security",
+      "kind": "legal",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<h2>Security</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Security of Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-security",
+          "title": "Security"
+        }
+      ]
+    },
+    {
+      "key": "legal-terms",
+      "kind": "legal",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<h2>Terms of service</h2><p>[Placeholder for client review. Profitex supplies the final text of this page; it is not published until then.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Terms of service of Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-terms",
+          "title": "Terms of service"
+        }
+      ]
+    },
+    {
+      "key": "pricing",
+      "kind": "standard",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "heading": "Packages and pricing",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "subheading": "One subscription per organisation. Accountants never pay. Prices shown exclude GST/HST.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "default_interval": "annual",
+                "show_matrix": true,
+                "show_toggle": true
+              },
+              "id": "pricing-embed-1",
+              "type": "pricing_embed"
+            },
+            {
+              "data": {
+                "heading": "Questions about pricing",
+                "source": "topic",
+                "topic": "pricing"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Choose the package that fits your business. Prices exclude GST/HST.",
+          "meta_title": "",
+          "published": true,
+          "slug": "pricing",
+          "title": "Packages and pricing"
+        }
+      ]
+    },
+    {
+      "key": "products-accounting",
+      "kind": "product",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Accounting",
+                "heading": "Books that keep up with you",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "See packages"
+                },
+                "subheading": "Invoices with revisions, bills, bank accounts with or without feeds, and reports your accountant can trust.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Revise an approved invoice and keep every version",
+                  "Import a bank statement when there's no feed",
+                  "Close periods without locking your bank"
+                ],
+                "heading": "What Accounting does for you",
+                "product": "accounting"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Invoices with revisions, bills, bank accounts with or without feeds, and reports your accountant can trust.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-accounting",
+          "title": "Accounting"
+        }
+      ]
+    },
+    {
+      "key": "products-finance",
+      "kind": "product",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Finance",
+                "heading": "Loans and cash, in plain view",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "See packages"
+                },
+                "subheading": "Loan schedules, interest postings and finance reports that show where the money goes.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Loan register with schedules",
+                  "Interest posted for you",
+                  "Finance KPIs and reports"
+                ],
+                "heading": "What Finance does for you",
+                "product": "finance"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Loan schedules, interest postings and finance reports that show where the money goes.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-finance",
+          "title": "Finance"
+        }
+      ]
+    },
+    {
+      "key": "products-inventory",
+      "kind": "product",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Inventory",
+                "heading": "Know what's on the shelf",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "See packages"
+                },
+                "subheading": "Stock by location, average or FIFO costing, reorder suggestions and stock takes.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Stock by location",
+                  "Reorder points and suggestions",
+                  "Batches, serial numbers and expiry"
+                ],
+                "heading": "What Inventory does for you",
+                "product": "inventory"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Stock by location, average or FIFO costing, reorder suggestions and stock takes.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-inventory",
+          "title": "Inventory"
+        }
+      ]
+    },
+    {
+      "key": "products-payroll",
+      "kind": "product",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Payroll",
+                "heading": "Payroll that knows Canada",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "See packages"
+                },
+                "subheading": "CPP, EI and income tax for every province, pay stubs by email, remittances and year-end slips.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Pay runs with a review before you approve",
+                  "Direct-deposit file (CPA 005)",
+                  "T4, T4A and RL-1 slips at year end"
+                ],
+                "heading": "What Payroll does for you",
+                "product": "payroll"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "CPP, EI and income tax for every province, pay stubs by email, remittances and year-end slips.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-payroll",
+          "title": "Payroll"
+        }
+      ]
+    },
+    {
+      "key": "products-tax",
+      "kind": "product",
+      "locales": [
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Tax",
+                "heading": "GST/HST and QST from your books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "See packages"
+                },
+                "subheading": "Returns prepared from posted transactions, filing periods that follow your frequency, and a separate tax book for your accountant.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "GST/HST and QST returns from your books",
+                  "Filing calendar that follows your frequency",
+                  "Tax book next to the accounting book"
+                ],
+                "heading": "What Tax does for you",
+                "product": "tax"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Try every product free for 30 days, or explore a ready-made demo company first.",
+                "heading": "Start with your own books",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Start free trial"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Try the demo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "en-ca",
+          "meta_description": "Returns prepared from posted transactions, filing periods that follow your frequency, and a separate tax book for your accountant.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-tax",
+          "title": "Tax"
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

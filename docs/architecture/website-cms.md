@@ -277,3 +277,27 @@ rollback using one is refused by the validation service.
   `cms.media.uploaded`, `cms.media.updated` (alt text before / after), `cms.media.archived`,
   `cms.blog.saved`, `cms.blog.published` (scheduler), `cms.faq.saved` — with the editor as actor
   (the scheduler's publications as the system).
+
+## Import and export (Q-03-T12)
+
+`manage.py cms_export [--output file.json]` and `manage.py cms_import [file.json] [--note …]`
+(`numo9.website_cms.transfer`). Format `numo9-cms` version 1 — editor content only, no database
+ids or timestamps (blog dates excepted), sorted, so the same content exports byte-for-byte the
+same and files move between environments:
+
+- `pages[]` — `key`, `kind`, `locales[]` with `locale`, `slug`, `title`, `meta_title`,
+  `meta_description`, `blocks` (the **latest** revision) and `published` (that revision is live);
+- `faq[]` and `blog[]` — matched on import by `translation_key` + `locale`;
+- `media[]` — the images the content uses (id, file name, alt texts), for reference: images aren't
+  carried, and a block naming an image missing from the target library is refused.
+
+Import runs through the editing services in one transaction (validated and sanitised; a revision
+only when the content differs from the latest; published when the file says so; any invalid page →
+nothing imported). Importing the same file twice changes nothing.
+
+Without a file, `cms_import` loads the **initial page set** shipped in
+`backend/numo9/website_cms/seed/initial_pages.json` (14 English pages: home, pricing, for
+accountants, the five product pages, about — published — and the five legal pages — drafts — plus
+4 pricing FAQ items). The copy is original Numo9 placeholder wording **for client review**
+(revision note "Initial page set: placeholder copy for client review"); legal pages stay drafts
+until Profitex supplies their text; French versions come with Phase 6.
