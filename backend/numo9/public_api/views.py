@@ -32,7 +32,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from numo9.catalogue.drf import CORE
+from numo9.catalogue.drf import CORE, RequiresFeature
 from numo9.rbac.drf import AUTHENTICATED, PUBLIC
 from numo9.tenancy.context import org_context
 
@@ -50,7 +50,8 @@ class PublicAPIView(APIView):
     renderer_classes = [JSONRenderer]
     parser_classes = [JSONParser]
     authentication_classes: list[type] = [ApiKeyAuthentication, OAuthTokenAuthentication]
-    permission_classes: list[type] = [PublicApiPermission]
+    # Credential, scope, product, read-only, delegated permission — then the feature key.
+    permission_classes: list[type] = [PublicApiPermission, RequiresFeature]
     throttle_classes: list[type] = []
     versioning_class = None
 

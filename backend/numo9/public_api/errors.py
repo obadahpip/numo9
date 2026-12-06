@@ -58,6 +58,14 @@ PRODUCT_NOT_IN_PACKAGE = define(
     _("This organisation's package does not include %(product)s."),
     status.HTTP_402_PAYMENT_REQUIRED,
 )
+ORGANISATION_READ_ONLY = define(
+    "public_api.organisation_read_only",
+    _(
+        "This organisation is read-only: the API can read and export its data but not change "
+        "it. The organisation owner can reactivate the subscription."
+    ),
+    status.HTTP_402_PAYMENT_REQUIRED,
+)
 VALIDATION_FAILED = define(
     "public_api.validation_failed",
     _("Some fields need attention. Each error names the field and what to change."),

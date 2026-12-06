@@ -28611,3 +28611,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr ""
+
+msgid "This organisation is read-only: the API can read and export its data but not change it. The organisation owner can reactivate the subscription."
+msgstr ""

@@ -342,6 +342,9 @@ TENANT_SWEEP_EXEMPT = [
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
+# Business routes that must declare a feature key per method (U-01-T07 check_feature_keys): the
+# organisation and practice routes, and the public API (W-01-T07).
+FEATURE_BUSINESS_ROUTES = [r"^api/v1/o/", r"^api/v1/p/", r"^api/public/v1/"]
 # Pepper of the API-key hashes (secrets file); empty = derived from SECRET_KEY.
 NUMO9_API_KEY_PEPPER = env_str("NUMO9_API_KEY_PEPPER", "")
 # OAuth 2.0 (django-oauth-toolkit, W-01-T06): scopes = the public scope catalogue; PKCE (S256)

@@ -1,4 +1,4 @@
-"""Permission class of the public API (W-01-T05; T07 adds scopes and products).
+"""Permission class of the public API (W-01-T05 credential, T07 scopes and products).
 
 ``PublicApiPermission`` subclasses ``RequiresPermission`` so the A-03 system check sees every
 public view enforce its declaration (``rbac.E003``); the semantics are the public API's:
@@ -6,9 +6,21 @@ public view enforce its declaration (``rbac.E003``); the semantics are the publi
 - ``PUBLIC`` — no credential needed (the API root, the 404 view);
 - anything else needs a valid credential (``request.auth`` is a ``Principal``), else **401**;
 - ``AUTHENTICATED`` — any valid credential (credential introspection);
-- a catalogue permission key — additionally, for **delegated** OAuth tokens (authorisation code:
-  an app acting for a person) the person's own permission in the organisation (403 otherwise);
-  API keys and client-credentials tokens are organisation integrations limited by their scopes.
+- a catalogue permission key — the operation's **scope** (``drf.requires_scope``):
+  1. not granted to the credential → **403** ``scope_missing`` naming the scope;
+  2. its product not in the organisation's package now (U-03 engine, same cache as the UI; read
+     scopes also accept products kept for reading) → **402** ``product_not_in_package`` naming
+     the product and the packages that include it — evaluated on every call, so a package
+     downgrade takes effect on the next request (reading a dropped product stays possible
+     exactly as in the UI: read retention, ADR-0004 / U-03-T05);
+  3. an unsafe method while the organisation is read-only → **402**
+     ``organisation_read_only`` (U-03-T08);
+  4. for **delegated** OAuth tokens (authorisation code: an app acting for a person) the person's
+     own permission in the organisation (403 ``permission.denied``); API keys and
+     client-credentials tokens are organisation integrations limited by their scopes.
+
+The operation's own feature key is then checked by ``RequiresFeature`` (next in the view's
+``permission_classes``), exactly as for the UI.
 """
 
 from __future__ import annotations
@@ -16,11 +28,34 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from rest_framework.exceptions import NotAuthenticated
+from rest_framework.permissions import SAFE_METHODS
 from rest_framework.request import Request
 
+from numo9.entitlements.cache import entitlements_for
+from numo9.entitlements.drf import is_allowed_when_read_only
 from numo9.rbac.drf import AUTHENTICATED, PUBLIC, RequiresPermission, declared_permission
 
 from .auth import Principal
+from .drf import declared_scope
+from .errors import ORGANISATION_READ_ONLY, SCOPE_MISSING, catalogue_error
+from .scopes import SCOPES
+
+
+def product_not_in_package(product: str) -> Exception:
+    """402 ``product_not_in_package`` with the product and the packages that include it."""
+    from numo9.catalogue.drf import packages_with
+    from numo9.catalogue.texts import product_name
+
+    from .errors import PRODUCT_NOT_IN_PACKAGE
+
+    error = catalogue_error(PRODUCT_NOT_IN_PACKAGE, product=product_name(product))
+    error.extra = {
+        "product": product,
+        "product_name": product_name(product),
+        "packages": packages_with(product),
+    }
+    return error
+
 
 if TYPE_CHECKING:
     from rest_framework.views import APIView
@@ -46,7 +81,27 @@ class PublicApiPermission(RequiresPermission):
             raise NotAuthenticated
         if key == AUTHENTICATED:
             return True
+        self.check_scope(principal, declared_scope(type(view), method), method)
+        if (
+            method not in SAFE_METHODS
+            and not is_allowed_when_read_only(type(view), method)
+            and entitlements_for(principal.organisation).is_read_only
+        ):
+            raise catalogue_error(ORGANISATION_READ_ONLY)
         return self.check_delegated(principal, key)
+
+    def check_scope(self, principal: Principal, scope_name: str | None, method: str) -> None:
+        scope = SCOPES.get(scope_name or "")
+        if scope is None:  # undeclared: refused (the scope test fails CI first)
+            raise catalogue_error(SCOPE_MISSING, scope=scope_name or "?")
+        if scope.name not in principal.scopes:
+            raise catalogue_error(SCOPE_MISSING, scope=scope.name)
+        answer = entitlements_for(principal.organisation)
+        products = set(answer.products)
+        if scope.access == "read":
+            products |= set(answer.read_products)
+        if scope.product not in products:
+            raise product_not_in_package(scope.product)
 
     def check_delegated(self, principal: Principal, key: str) -> bool:
         if not principal.delegated:

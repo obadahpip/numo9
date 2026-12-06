@@ -30341,6 +30341,9 @@ msgstr "Seulement ce que vous-même avez le droit de faire dans cette organisati
 msgid "Cancel"
 msgstr "Annuler"
 
+msgid "This organisation is read-only: the API can read and export its data but not change it. The organisation owner can reactivate the subscription."
+msgstr "Cette organisation est en lecture seule : l'API peut lire et exporter ses données, mais pas les modifier. Le propriétaire de l'organisation peut réactiver l'abonnement."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
