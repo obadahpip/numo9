@@ -1,10 +1,15 @@
-"""Tax-payment notifications (G-09-T20 / T21 / T23) — A-07 events, in-app and email, to the
-organisation's owners and admins (and accountant delegates), in their language:
+"""Tax-payment notifications (G-09-T20 / T21 / T23 / T33) — A-07 events, in-app and email, to the
+organisation's owners and admins (and accountant delegates), in their language; emails go from
+the organisation's verified sending domain (A-07 ``domains.sender_for``):
 
 - ``tax.payment_due`` — an obligation due in 3 business days / today (reminders);
 - ``tax.payment_scheduled_today`` — a scheduled payment on the assisted route: pay it today;
 - ``tax.payment_needs_review`` — a scheduled payment whose amount changed (not sent);
-- ``tax.payment_failed`` — a payment failed: still owing, with the assisted route suggested.
+- ``tax.payment_failed`` — a payment failed: still owing, with the assisted route suggested;
+- ``tax.payment_needs_approval`` (G-09-T33) — a payment over the initiator's limit waits: to the
+  people who may approve it (``tax.payments.approve``), never the initiator;
+- ``tax.payment_confirmed`` (G-09-T33) — confirmed with the confirmation number (the receipt
+  follows in Documents).
 """
 
 from __future__ import annotations
@@ -68,6 +73,33 @@ register_text(
 )
 
 
+APPROVAL_EVENT = "tax.payment_needs_approval"
+CONFIRMED_EVENT = "tax.payment_confirmed"
+
+register_event(
+    APPROVAL_EVENT, NotificationCategory.APPROVALS, title_key="notifications.tax.needs_approval"
+)
+register_text(
+    "notifications.tax.needs_approval",
+    _("Approve the payment of %(obligation)s: %(amount)s"),
+    _(
+        "%(person)s prepared a payment of %(amount)s for %(obligation)s (%(account)s), due "
+        "%(due_date)s. It is over their approval limit: nothing is sent until you approve it."
+    ),
+)
+register_event(
+    CONFIRMED_EVENT, NotificationCategory.REMINDERS, title_key="notifications.tax.confirmed"
+)
+register_text(
+    "notifications.tax.confirmed",
+    _("Payment confirmed: %(obligation)s"),
+    _(
+        "%(amount)s for %(obligation)s (%(account)s) is confirmed, confirmation %(confirmation)s. "
+        "It is posted to your books and the receipt is in Documents."
+    ),
+)
+
+
 def recipients(organisation: Any) -> list[Any]:
     from numo9.tenancy.models import OrganisationMember
 
@@ -111,3 +143,66 @@ def send(event: str, obligation: Any, **extra: Any) -> int:
             link=link(obligation),
         )
     return len(people)
+
+
+def approvers(payment: Any) -> list[Any]:
+    """Members who may approve ``payment`` (``tax.payments.approve``), never its initiator."""
+    from numo9.rbac.resolver import has_perm
+    from numo9.tenancy.models import OrganisationMember
+
+    from .permissions import PAYMENTS_APPROVE
+
+    organisation = payment.organisation
+    return [
+        member.user
+        for member in OrganisationMember.objects.filter(organisation=organisation)
+        .select_related("user")
+        .order_by("id")
+        if member.user_id != payment.initiated_by_id
+        and has_perm(member.user, organisation, PAYMENTS_APPROVE.key)
+    ]
+
+
+def payment_link(payment: Any) -> str:
+    return f"/o/{payment.organisation.public_id}/tax/payments/{payment.public_id}"
+
+
+def needs_approval(payment: Any) -> int:
+    """Tell the approvers a payment waits for them (G-09-T33)."""
+    from numo9.documents.formatting import format_money
+    from numo9.notifications.services import notify
+
+    people = approvers(payment)
+    if people:
+        notify(
+            APPROVAL_EVENT,
+            people,
+            organisation=payment.organisation,
+            params=params(
+                payment.obligation,
+                amount=format_money(payment.amount),
+                person=payment.initiated_by.name if payment.initiated_by else "Numo9",
+            ),
+            link=payment_link(payment),
+        )
+    return len(people)
+
+
+def on_confirmed(payment: Any) -> None:
+    """``AFTER_CONFIRMED`` hook: the confirmation notice (G-09-T33)."""
+    from numo9.documents.formatting import format_money
+    from numo9.notifications.services import notify
+
+    people = recipients(payment.organisation)
+    if people:
+        notify(
+            CONFIRMED_EVENT,
+            people,
+            organisation=payment.organisation,
+            params=params(
+                payment.obligation,
+                amount=format_money(payment.amount),
+                confirmation=payment.confirmation_no,
+            ),
+            link=payment_link(payment),
+        )

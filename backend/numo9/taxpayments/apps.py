@@ -64,6 +64,12 @@ class TaxPaymentsConfig(AppConfig):
         if on_confirmed not in AFTER_CONFIRMED:
             AFTER_CONFIRMED.append(on_confirmed)
 
+        # The confirmation notice (G-09-T33).
+        from .notices import on_confirmed as notify_confirmed
+
+        if notify_confirmed not in AFTER_CONFIRMED:
+            AFTER_CONFIRMED.append(notify_confirmed)
+
         # The receipt, after posting so it shows the journal (G-09-T24).
         from .receipts import queue_receipt
 

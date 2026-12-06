@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2090   Remaining: 697   Progress: 74.99%
+TOTAL ATOMIC TASKS: 2787   Completed: 2091   Remaining: 696   Progress: 75.03%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2647,7 +2647,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ G-09-T30 — Assisted route panel (copy buttons, deep link opens new tab, "I've paid — record it" form)
 ✅ G-09-T31 — Payment detail: status timeline (events), confirmation, receipt, JE link, cancel/retry
 ✅ G-09-T32 — Portal variant (O-05-T07) and dashboard widget "Taxes due" (K-05)
-❌ G-09-T33 — Notifications (due soon, needs approval, confirmed, failed) EN/FR keys, org domain
+✅ G-09-T33 — Notifications (due soon, needs approval, confirmed, failed) EN/FR keys, org domain
 ❌ G-09-T34 — i18n keys incl. CRA/RQ terms (fr-CA keys: "versement", "acomptes provisionnels" placeholders for Phase 6), a11y pass
 ❌ G-09-T35 — Compliance fixtures: GST quarterly, QST monthly, regular/accelerated payroll remitter, annual GST filer instalments, corporate instalments
 ❌ G-09-T36 — Acceptance tests: 1,234.56 via stub posts exactly and marks period paid; second pay refused; assisted route same posting; remittance calendar paid

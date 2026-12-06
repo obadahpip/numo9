@@ -31138,3 +31138,19 @@ msgstr ""
 
 msgid "Tax amounts owing to the CRA and Revenu Québec, and refunds expected."
 msgstr ""
+
+#, python-format
+msgid "Approve the payment of %(obligation)s: %(amount)s"
+msgstr ""
+
+#, python-format
+msgid "%(person)s prepared a payment of %(amount)s for %(obligation)s (%(account)s), due %(due_date)s. It is over their approval limit: nothing is sent until you approve it."
+msgstr ""
+
+#, python-format
+msgid "Payment confirmed: %(obligation)s"
+msgstr ""
+
+#, python-format
+msgid "%(amount)s for %(obligation)s (%(account)s) is confirmed, confirmation %(confirmation)s. It is posted to your books and the receipt is in Documents."
+msgstr ""
