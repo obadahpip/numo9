@@ -205,6 +205,13 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.payroll.core.write": _(
         "Run payroll: approve pay runs within approval limits and post them to the ledger"
     ),
+    "catalogue.feature.payroll.classification.read": _(
+        "See worker-classification assessments, suggestions, determinations and their history"
+    ),
+    "catalogue.feature.payroll.classification.write": _(
+        "Answer the worker-classification questionnaire, attach evidence and record "
+        "determinations (employee or contractor treatment)"
+    ),
     "catalogue.feature.payroll.hr_core.read": _(
         "See employees and contractors, their employment and province history (SIN and bank "
         "numbers masked)"

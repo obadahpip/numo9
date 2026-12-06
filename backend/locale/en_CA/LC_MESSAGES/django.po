@@ -27303,3 +27303,24 @@ msgstr ""
 
 msgid "Contractor fees"
 msgstr ""
+
+msgid "A determined assessment is kept: start a new assessment instead."
+msgstr ""
+
+msgid "Answer the worker-classification questionnaire, attach evidence and record determinations (employee or contractor treatment)"
+msgstr ""
+
+msgid "Choose a worker."
+msgstr ""
+
+msgid "Record a worker's classification (employee or contractor treatment, audited)"
+msgstr ""
+
+msgid "See worker-classification assessments, suggestions and determinations"
+msgstr ""
+
+msgid "See worker-classification assessments, suggestions, determinations and their history"
+msgstr ""
+
+msgid "Start and answer worker-classification assessments and attach evidence"
+msgstr ""

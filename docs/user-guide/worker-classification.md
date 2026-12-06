@@ -104,5 +104,10 @@ is refused: employees are paid through a pay run.
   pay_date, [ContractorItem(...)], bank_account, user)` / `pay_contractor` (bill + bill payment,
   deductions 0.00), `supplier_contact(worker)`, `t4a_worksheet(worker, year)` (from
   `numo9.yearend.t4a.collect`); refusal codes `people.contractor_payment.*`.
-- Still to come: treatment enforcement in runs and the T4A flag on the linked contact (N-11-T06),
-  the API (T08) and the screens (T09, T10).
+- API (N-11-T08): `/api/v1/o/<org>/people/classifications` — list / start, `guidance`, `badges`,
+  `history?worker=`, `<id>` (get / discard draft), `<id>/answers/<question>` (put / clear),
+  `.../evidence`, `<id>/suggestion`, `<id>/determination`. Feature `payroll.classification.read` /
+  `.write`; permissions `payroll.classification.view` / `.edit` / `.determine` (Payroll role,
+  payroll specialist, owners and admins — not the HR role).
+- Still to come: treatment enforcement in runs and the T4A flag on the linked contact (N-11-T06)
+  and the screens (T09, T10).

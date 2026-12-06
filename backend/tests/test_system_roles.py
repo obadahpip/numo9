@@ -211,6 +211,13 @@ def test_functional_roles_start_small() -> None:
         "payroll.roe.view",
         "payroll.roe.manage",
         "payroll.roe.generate",
+        # N-08 (year-end hub and slips): the test expectation was missing on the branch.
+        "payroll.yearend.view",
+        "payroll.yearend.manage",
+        # N-11-T08: worker classification — questionnaire, evidence and the determination.
+        "payroll.classification.view",
+        "payroll.classification.edit",
+        "payroll.classification.determine",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

@@ -56,6 +56,7 @@ class PeopleConfig(AppConfig):
         SWEEP_FACTORIES["people.Department"] = _sweep_department
         SWEEP_FACTORIES["people.Position"] = _sweep_position
         SWEEP_FACTORIES["people.WorkerAssignment"] = _sweep_assignment
+        SWEEP_FACTORIES["people.ClassificationAssessment"] = _sweep_assessment  # N-11-T08
 
 
 def _sweep_worker(organisation: Any) -> Any:
@@ -114,4 +115,15 @@ def _sweep_assignment(organisation: Any) -> Any:
             worker=_sweep_worker(organisation),
             position=_sweep_position(organisation),
             effective_from=dt.date(2026, 1, 5),
+        )
+
+
+def _sweep_assessment(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .classification_models import ClassificationAssessment, current_set
+
+    with org_context(organisation):
+        return ClassificationAssessment.objects.create(
+            organisation=organisation, worker=_sweep_worker(organisation), factor_set=current_set()
         )
