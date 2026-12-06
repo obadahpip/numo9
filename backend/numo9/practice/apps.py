@@ -17,3 +17,9 @@ class PracticeConfig(AppConfig):
 
         # A service on engagements can't be deleted (O-01-T13 seam, O-02-T02).
         register_usage_counter(usage_count)
+
+        from . import events, states
+
+        # engagement.engaged queued domain event for the O-06 tasks / O-03 requests (O-02-T08).
+        if events.on_transition not in states.TRANSITION_HOOKS:
+            states.TRANSITION_HOOKS.append(events.on_transition)
