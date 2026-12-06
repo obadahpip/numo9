@@ -31869,6 +31869,37 @@ msgstr "ligne de mandat"
 msgid "engagement lines"
 msgstr "lignes de mandat"
 
+msgid "via"
+msgstr "par"
+
+msgid "engagement transition"
+msgstr "transition de mandat"
+
+msgid "engagement transitions"
+msgstr "transitions de mandat"
+
+msgid "Use the letter's Send for signature / signing: that status follows the signature."
+msgstr "Utilisez l’envoi pour signature / la signature de la lettre : ce statut suit la signature."
+
+msgid "Say why the engagement starts without a signed letter."
+msgstr "Précisez pourquoi le mandat commence sans lettre signée."
+
+msgid "Say why the engagement goes back."
+msgstr "Précisez pourquoi le mandat revient en arrière."
+
+msgid "Bill the engagement: it is marked billed when its invoice is created."
+msgstr "Facturez le mandat : il est marqué facturé lorsque sa facture est créée."
+
+msgid "Say why the engagement is cancelled."
+msgstr "Précisez pourquoi le mandat est annulé."
+
+msgid "This engagement was billed: decide first whether to issue a credit note for its invoice."
+msgstr "Ce mandat a été facturé : décidez d’abord s’il faut émettre une note de crédit pour sa facture."
+
+#, python-format
+msgid "An engagement can't go from %(from)s to %(to)s."
+msgstr "Un mandat ne peut pas passer de %(from)s à %(to)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -27,13 +27,17 @@ organisation's books, even when it names an organisation the practice serves.
   for one period, O-02-T09). A line snapshots the service as it was sold: name, billing type, unit,
   tax code key, quantity and the unit price **on the engagement date** (``price_on``), or an
   override with its reason — later price changes never touch it.
+- ``EngagementTransition`` (O-02-T03) — append-only (a database trigger refuses UPDATE and
+  DELETE): one row per status change with from / to, the actor, the reason and how it happened
+  (``via``: by hand, the signature flow, billing, the generator); the engagement's activity.
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import ClassVar
+from typing import Any, ClassVar
 
+import pgtrigger
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
@@ -448,3 +452,30 @@ class EngagementLine(AuditedModel, PracticeOwnedModel):
     @property
     def amount(self) -> Decimal:
         return (self.quantity * self.unit_price).quantize(Decimal("0.01"))
+
+
+class EngagementTransition(PracticeOwnedModel):
+    engagement = models.ForeignKey(
+        Engagement,
+        on_delete=models.PROTECT,
+        related_name="transitions",
+        verbose_name=_("engagement"),
+    )
+    from_status = models.CharField(_("from"), max_length=20, blank=True)
+    to_status = models.CharField(_("to"), max_length=20, choices=EngagementStatus.choices)
+    actor_label = models.CharField(_("by"), max_length=300, blank=True)
+    reason = models.TextField(_("reason"), max_length=1000, blank=True)
+    #: How it happened: "" (by hand), "created", "signature", "billing", "generator".
+    via = models.CharField(_("via"), max_length=20, blank=True)
+    meta = models.JSONField(_("details"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("engagement", "created_at", "pk")
+        verbose_name = _("engagement transition")
+        verbose_name_plural = _("engagement transitions")
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.engagement_id}: {self.from_status or '∅'} → {self.to_status}"

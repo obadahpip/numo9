@@ -182,6 +182,9 @@ def create_engagement(
     engagement.save()
     for position, item in enumerate(lines):
         snapshot_line(engagement, item, position, user=user)
+    from .states import record
+
+    record(engagement, "", engagement.status, user=user, via="created")  # the activity's start
     return engagement
 
 

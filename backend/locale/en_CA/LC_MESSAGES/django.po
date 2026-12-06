@@ -30139,3 +30139,34 @@ msgstr ""
 
 msgid "engagement lines"
 msgstr ""
+
+msgid "via"
+msgstr ""
+
+msgid "engagement transition"
+msgstr ""
+
+msgid "engagement transitions"
+msgstr ""
+
+msgid "Use the letter's Send for signature / signing: that status follows the signature."
+msgstr ""
+
+msgid "Say why the engagement starts without a signed letter."
+msgstr ""
+
+msgid "Say why the engagement goes back."
+msgstr ""
+
+msgid "Bill the engagement: it is marked billed when its invoice is created."
+msgstr ""
+
+msgid "Say why the engagement is cancelled."
+msgstr ""
+
+msgid "This engagement was billed: decide first whether to issue a credit note for its invoice."
+msgstr ""
+
+#, python-format
+msgid "An engagement can't go from %(from)s to %(to)s."
+msgstr ""
