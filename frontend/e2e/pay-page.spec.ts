@@ -15,7 +15,10 @@ import { TEST_CARD } from "./payments-harness";
 const API = `**/api/v1/public/pay/${TOKEN}`;
 const PDF = Buffer.from("%PDF-1.7\n% receipt R-2026-0001\n%%EOF\n");
 
-async function fakeStripe(page: Page, outcome: "succeeded" | "processing" = "succeeded") {
+async function fakeStripe(
+  page: Page,
+  outcome: "succeeded" | "processing" | "declined" = "succeeded",
+) {
   await page.route("https://js.stripe.com/**", (route) => route.abort());
   await page.addInitScript((status) => {
     const element = {
@@ -29,7 +32,12 @@ async function fakeStripe(page: Page, outcome: "succeeded" | "processing" = "suc
     };
     (window as unknown as Record<string, unknown>).Stripe = () => ({
       elements: () => ({ create: () => element }),
-      confirmPayment: () => Promise.resolve({ paymentIntent: { status } }),
+      confirmPayment: () =>
+        Promise.resolve(
+          status === "declined"
+            ? { error: { message: "Your card was declined." } }
+            : { paymentIntent: { status } },
+        ),
     });
   }, outcome);
 }
@@ -126,3 +134,26 @@ for (const [name, body, text] of STATES) {
     await expectAccessible(page);
   });
 }
+
+test("a declined card is announced in the live region and the page stays usable (360 px)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await fakeStripe(page, "declined");
+  await api(page);
+  await page.goto(`/pay/${TOKEN}`);
+  const live = page.locator("[data-pay-live]");
+  await expect(live).toHaveAttribute("aria-live", "polite");
+  await expect(live).toHaveText("Ready to pay.");
+  await page.getByRole("button", { name: "Pay $1,017.00" }).click();
+  await expect(live).toHaveText("The payment didn't go through: Your card was declined.");
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Your card was declined." }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pay $1,017.00" })).toBeEnabled();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  await expectAccessible(page);
+});
