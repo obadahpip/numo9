@@ -27510,6 +27510,29 @@ msgstr "toutes les provinces"
 msgid "maximum assessable earnings per worker"
 msgstr "maximum des gains cotisables par travailleur"
 
+#, python-format
+msgid "%(name)s is a system type: make it inactive instead of archiving it."
+msgstr "%(name)s est un type système : rendez-le inactif plutôt que de l'archiver."
+
+msgid "Add, change and end employees' pay items and taxable benefits"
+msgstr "Ajouter, modifier et terminer les éléments de paie et les avantages imposables des employés"
+
+msgid "Choose T4, T4A or RL1."
+msgstr "Choisissez T4, T4A ou RL1."
+
+msgid "Create and change pay item types (treatment, calculation, slip boxes) and employer contribution rates"
+msgstr "Créer et modifier les types d'éléments de paie (traitement, calcul, cases de feuillet) et les taux de cotisation de l'employeur"
+
+#, python-format
+msgid "Employees have %(name)s in force: end their pay items first."
+msgstr "Des employés ont %(name)s en vigueur : mettez d'abord fin à leurs éléments de paie."
+
+msgid "See pay item types, the T4 / RL-1 boxes they report in, employer contribution rates and employees' pay items and benefits"
+msgstr "Voir les types d'éléments de paie, les cases du T4 et du relevé 1 où ils sont déclarés, les taux de cotisation de l'employeur et les éléments de paie et avantages des employés"
+
+msgid "Write the date as YYYY-MM-DD."
+msgstr "Écrivez la date au format AAAA-MM-JJ."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

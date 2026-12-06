@@ -1,6 +1,7 @@
 """Permissions of the Payroll module (Component N). N-01-T06: see the constants in use; N-02-T18:
 see, approve and post pay runs (approving also needs a pay-run approval limit, A-03); N-02-T13:
-prepare pay runs and manage pay schedules."""
+prepare pay runs and manage pay schedules; N-03-T12: pay item types, employer rates and
+employees' pay items."""
 
 from __future__ import annotations
 
@@ -69,5 +70,41 @@ SCHEDULES_MANAGE = register(
         _("Add, change and archive pay schedules (frequency, period dates, pay date rules)"),
         "payroll",
         Risk.MEDIUM,
+    )
+)
+
+
+# ---- earnings, deductions and benefits (N-03-T12) ------------------------------------------
+
+ITEMS_VIEW = register(
+    Permission(
+        "payroll.items.view",
+        _(
+            "See pay item types, the T4 / RL-1 boxes they report in, employer contribution rates "
+            "and employees' pay items and benefits"
+        ),
+        "payroll",
+        Risk.MEDIUM,
+    )
+)
+
+ITEMS_MANAGE = register(
+    Permission(
+        "payroll.items.manage",
+        _(
+            "Create and change pay item types (treatment, calculation, slip boxes) and employer "
+            "contribution rates"
+        ),
+        "payroll",
+        Risk.HIGH,
+    )
+)
+
+PAY_ITEMS_MANAGE = register(
+    Permission(
+        "payroll.pay_items.manage",
+        _("Add, change and end employees' pay items and taxable benefits"),
+        "payroll",
+        Risk.HIGH,
     )
 )

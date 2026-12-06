@@ -495,6 +495,11 @@ class WorkerPayItem(AuditedModel, OrgOwnedModel):
     def __str__(self) -> str:
         return f"{self.worker} · {self.item_type}"
 
+    @property
+    def worker_public_id(self) -> Any:
+        """The worker's public id (the API route ``workers/<worker>/pay-items/<id>``)."""
+        return self.worker.public_id
+
     def in_force(self, start: Any, end: Any | None = None) -> bool:
         """In force on at least one day from ``start`` to ``end`` (both included)."""
         end = end or start

@@ -25772,3 +25772,26 @@ msgstr ""
 
 msgid "maximum assessable earnings per worker"
 msgstr ""
+
+#, python-format
+msgid "%(name)s is a system type: make it inactive instead of archiving it."
+msgstr ""
+
+msgid "Add, change and end employees' pay items and taxable benefits"
+msgstr ""
+
+msgid "Choose T4, T4A or RL1."
+msgstr ""
+
+msgid "Create and change pay item types (treatment, calculation, slip boxes) and employer contribution rates"
+msgstr ""
+
+#, python-format
+msgid "Employees have %(name)s in force: end their pay items first."
+msgstr ""
+
+msgid "See pay item types, the T4 / RL-1 boxes they report in, employer contribution rates and employees' pay items and benefits"
+msgstr ""
+
+msgid "Write the date as YYYY-MM-DD."
+msgstr ""

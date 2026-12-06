@@ -1,15 +1,18 @@
 """Payroll routes, under /api/v1/: the constants in use (N-01-T06); pay schedules and pay runs
-(N-02-T13; summary, approve and post since N-02-T18)."""
+(N-02-T13; summary, approve and post since N-02-T18); pay item types, box codes, employer rates,
+employees' pay items and the automobile calculator (N-03-T12)."""
 
 from django.urls import path
 
-from . import api, runs_api, schedules_api
+from . import api, items_api, runs_api, schedules_api
 
 ORG = "o/<uuid:org>/payroll/"
 RUN = f"{ORG}runs/<uuid:public_id>"
 SCHEDULE = f"{ORG}schedules/<uuid:public_id>"
 R = runs_api
 S = schedules_api
+PAY_ITEMS = f"{ORG}workers/<uuid:worker_public_id>/pay-items"
+IT = items_api
 
 urlpatterns = [
     path(f"{ORG}constants", api.PayrollConstantsView.as_view(), name="payroll-constants"),
@@ -39,4 +42,25 @@ urlpatterns = [
     path(f"{RUN}/post", R.PayRunPostView.as_view(), name="payroll-run-post"),
     path(f"{RUN}/mark-paid", R.PayRunMarkPaidView.as_view(), name="payroll-run-mark-paid"),
     path(f"{RUN}/reverse", R.PayRunReverseView.as_view(), name="payroll-run-reverse"),
+    # Earnings, deductions and benefits (N-03-T12).
+    path(f"{ORG}item-types", IT.ItemTypeListView.as_view(), name="payroll-item-types"),
+    path(
+        f"{ORG}item-types/<uuid:public_id>",
+        IT.ItemTypeDetailView.as_view(),
+        name="payroll-item-type",
+    ),
+    path(f"{ORG}box-codes", IT.BoxCodeListView.as_view(), name="payroll-box-codes"),
+    path(f"{ORG}employer-rates", IT.RateListView.as_view(), name="payroll-employer-rates"),
+    path(
+        f"{ORG}employer-rates/<uuid:public_id>",
+        IT.RateDetailView.as_view(),
+        name="payroll-employer-rate",
+    ),
+    path(PAY_ITEMS, IT.PayItemListView.as_view(), name="payroll-pay-items"),
+    path(f"{PAY_ITEMS}/<uuid:public_id>", IT.PayItemDetailView.as_view(), name="payroll-pay-item"),
+    path(
+        f"{ORG}automobile-benefit",
+        IT.AutomobileBenefitView.as_view(),
+        name="payroll-automobile-benefit",
+    ),
 ]

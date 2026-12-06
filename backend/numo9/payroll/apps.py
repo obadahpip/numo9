@@ -34,6 +34,9 @@ class PayrollConfig(AppConfig):
 
         register_list("payroll.runs", _("Pay runs"))
         SWEEP_FACTORIES["payroll.PaySchedule"] = _sweep_schedule
+        SWEEP_FACTORIES["payroll.PayItemType"] = _sweep_item_type  # N-03-T12
+        SWEEP_FACTORIES["payroll.WorkerPayItem"] = _sweep_pay_item
+        SWEEP_FACTORIES["payroll.EmployerContributionRate"] = _sweep_rate
 
         # Pay-run transition events in the audit viewer (N-02-T20): labels and ?scope=payroll.
         from numo9.audit.presenter import ACTION_LABELS
@@ -115,6 +118,60 @@ def _seed_box_codes(sender: AppConfig, **kwargs: Any) -> None:
     except LookupError:  # migrated to a state before 0010
         return
     seed_box_codes(model)
+
+
+def _sweep_item_type(organisation: Any) -> Any:
+    """A custom (archivable) reimbursement type for the tenant sweep."""
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PayItemType
+
+    with org_context(organisation):
+        return PayItemType.objects.create(
+            organisation=organisation,
+            code=f"sweep-{uuid.uuid4().hex[:8]}",
+            name="Sweep",
+            category="reimbursement",
+            not_reported=True,
+        )
+
+
+def _sweep_pay_item(organisation: Any) -> Any:
+    """A union-dues pay item of a new worker (N-03-T12 tenant sweep)."""
+    import datetime as dt
+    from decimal import Decimal
+
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.sweep import make_row
+
+    from .item_seed import ensure_system_item_types
+    from .models import PayItemType, WorkerPayItem
+
+    ensure_system_item_types(organisation)
+    from numo9.people.models import Worker
+
+    worker = make_row(Worker, organisation)
+    with org_context(organisation):
+        return WorkerPayItem.objects.create(
+            organisation=organisation,
+            worker=worker,
+            item_type=PayItemType.objects.get(code="union_dues"),
+            amount=Decimal("20.00"),
+            effective_from=dt.date(2026, 1, 1),
+        )
+
+
+def _sweep_rate(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .item_seed import ensure_system_item_types
+    from .models import EmployerContributionRate
+
+    ensure_system_item_types(organisation)
+    with org_context(organisation):
+        return EmployerContributionRate.objects.filter(organisation=organisation).first()
 
 
 def _sweep_run(organisation: Any) -> Any:
