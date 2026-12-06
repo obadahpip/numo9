@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Employee self-service: leave, claims, timesheets">
+<title>Numo9 wireframe — Employee self-service: leave, claims, timesheets</title>
+<rect x="0" y="0" width="1440" height="1080" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="40" y="34" font-size="16" fill="#111111" font-weight="700" text-anchor="start">M-06 · Employee self-service — Leave, expense claims and timesheets (reuses M-03, E-04, J-02)</text>
+<text x="40" y="56" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Same components as the organisation screens, in employee scope (/api/v1/o/:org/me/…)</text>
+<rect x="40" y="82" width="376" height="776" rx="28" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="48" y="90" width="360" height="52" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="60" y="100" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76" y="121" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="102" y="114" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="102" y="130" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">▾ switch organisation</text>
+<rect x="364" y="100" width="32" height="32" rx="16" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="380" y="121" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">MC</text>
+<text x="64" y="174" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Leave</text>
+<line x1="48" y1="790" x2="408" y2="790" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="72.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Home</text>
+<rect x="144.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="156.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Pay</text>
+<rect x="216.0" y="800" width="24" height="18" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="228.0" y="836" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Leave</text>
+<rect x="208.0" y="790" width="40" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="288.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="300.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Claims</text>
+<rect x="360.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="372.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">More</text>
+<rect x="60" y="198" width="336" height="92" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="222" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Vacation (Ontario rule · 4 %)</text>
+<text x="76" y="254" font-size="20" fill="#111111" font-weight="800" text-anchor="start">7.5 days available</text>
+<text x="76" y="276" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">8.5 balance · 1 pending approval</text>
+<circle cx="378" cy="220" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="378" y="224" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="60" y="302" width="336" height="60" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="326" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Personal emergency leave</text>
+<text x="76" y="348" font-size="14" fill="#111111" font-weight="700" text-anchor="start">3 days available</text>
+<rect x="60" y="374" width="336" height="48" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="228.0" y="402.0" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Request time off</text>
+<circle cx="378" cy="398" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="378" y="402" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="64" y="448" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Your requests</text>
+<rect x="60" y="460" width="336" height="58" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="484" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Dec 24 – Dec 31</text>
+<text x="76" y="504" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Vacation · 4 days</text>
+<rect x="276" y="478" width="104" height="22" rx="11" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="328.0" y="493" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">◷ Submitted</text>
+<rect x="60" y="526" width="336" height="58" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="550" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Aug 11 – Aug 15</text>
+<text x="76" y="570" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Vacation · 5 days</text>
+<rect x="276" y="544" width="104" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="328.0" y="559" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Approved</text>
+<rect x="60" y="592" width="336" height="58" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="616" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Mar 3</text>
+<text x="76" y="636" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Sick · 1 day</text>
+<rect x="276" y="610" width="104" height="22" rx="11" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="328.0" y="625" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">✕ Rejected</text>
+<circle cx="378" cy="456" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="378" y="460" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="64" y="666" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Cancel a submitted request from its row (reason optional).</text>
+<text x="64" y="686" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Request sheet = M-03 modal: live preview,</text>
+<text x="64" y="702" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">holidays not counted, no employee picker.</text>
+<circle cx="378" cy="696" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="378" y="700" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="532" y="82" width="376" height="776" rx="28" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="540" y="90" width="360" height="52" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="552" y="100" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="568" y="121" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="594" y="114" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="594" y="130" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">▾ switch organisation</text>
+<rect x="856" y="100" width="32" height="32" rx="16" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="872" y="121" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">MC</text>
+<text x="556" y="174" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Claims</text>
+<line x1="540" y1="790" x2="900" y2="790" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="564.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="576.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Home</text>
+<rect x="636.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="648.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Pay</text>
+<rect x="708.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="720.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Leave</text>
+<rect x="780.0" y="800" width="24" height="18" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="792.0" y="836" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">Claims</text>
+<rect x="772.0" y="790" width="40" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="852.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="864.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">More</text>
+<rect x="552" y="190" width="336" height="56" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="720.0" y="222.0" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">◉  Snap a receipt</text>
+<circle cx="870" cy="218" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="870" y="222" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="556" y="258" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">or  + New claim  ·  + Mileage</text>
+<rect x="552" y="276" width="336" height="68" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="568" y="300" font-size="12" fill="#111111" font-weight="700" text-anchor="start">EC-0042 · Client visit Kingston</text>
+<text x="568" y="320" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Nov 24 · 3 lines</text>
+<text x="872" y="300" font-size="13" fill="#111111" font-weight="700" text-anchor="end">186.40 $</text>
+<rect x="776" y="312" width="96" height="22" rx="11" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="824.0" y="327" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">◷ Submitted</text>
+<rect x="552" y="352" width="336" height="68" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="568" y="376" font-size="12" fill="#111111" font-weight="700" text-anchor="start">EC-0039 · Office supplies</text>
+<text x="568" y="396" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Nov 2 · 1 line</text>
+<text x="872" y="376" font-size="13" fill="#111111" font-weight="700" text-anchor="end">42.15 $</text>
+<rect x="776" y="388" width="96" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="824.0" y="403" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">✓ Approved</text>
+<rect x="552" y="428" width="336" height="68" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="568" y="452" font-size="12" fill="#111111" font-weight="700" text-anchor="start">EC-0036 · Conference</text>
+<text x="568" y="472" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Oct 18 · rejected: receipt missing</text>
+<text x="872" y="452" font-size="13" fill="#111111" font-weight="700" text-anchor="end">310.00 $</text>
+<rect x="776" y="464" width="96" height="22" rx="11" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="824.0" y="479" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">✎ Rejected</text>
+<rect x="552" y="504" width="336" height="68" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="568" y="528" font-size="12" fill="#111111" font-weight="700" text-anchor="start">EC-0044 · Parking</text>
+<text x="568" y="548" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Draft</text>
+<text x="872" y="528" font-size="13" fill="#111111" font-weight="700" text-anchor="end">18.00 $</text>
+<rect x="776" y="540" width="96" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="824.0" y="555" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Draft</text>
+<circle cx="560" cy="280" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="284" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="552" y="586" width="336" height="92" rx="10" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="568" y="610" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Claim form = E-04 editor in employee scope:</text>
+<text x="568" y="630" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">claimant is you (no picker); receipt photo</text>
+<text x="568" y="646" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">upload (camera on phones); categories most</text>
+<text x="568" y="662" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">used first; mileage at the CRA rate.</text>
+<circle cx="870" cy="608" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="870" y="612" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="1024" y="82" width="376" height="776" rx="28" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="1032" y="90" width="360" height="52" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="1044" y="100" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1060" y="121" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="1086" y="114" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="1086" y="130" font-size="10" fill="#D0D5DD" font-weight="400" text-anchor="start">▾ switch organisation</text>
+<rect x="1348" y="100" width="32" height="32" rx="16" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1364" y="121" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">MC</text>
+<text x="1048" y="174" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Timesheet</text>
+<line x1="1032" y1="790" x2="1392" y2="790" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1056.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1068.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Home</text>
+<rect x="1128.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1140.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Pay</text>
+<rect x="1200.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1212.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Leave</text>
+<rect x="1272.0" y="800" width="24" height="18" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1284.0" y="836" font-size="11" fill="#5B6472" font-weight="500" text-anchor="middle">Claims</text>
+<rect x="1344.0" y="800" width="24" height="18" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1356.0" y="836" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">More</text>
+<rect x="1336.0" y="790" width="40" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="1048" y="196" font-size="13" fill="#111111" font-weight="700" text-anchor="start">‹  Week of Nov 30, 2026  ›</text>
+<circle cx="1362" cy="192" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1362" y="196" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="1044" y="212" width="336" height="48" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="241" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Mon 30</text>
+<text x="1182" y="241" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Westbrook fit-out · Install</text>
+<text x="1364" y="241" font-size="14" fill="#111111" font-weight="700" text-anchor="end">7:30</text>
+<rect x="1044" y="268" width="336" height="48" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="297" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Tue 1</text>
+<text x="1182" y="297" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Westbrook fit-out · Install</text>
+<text x="1364" y="297" font-size="14" fill="#111111" font-weight="700" text-anchor="end">7:30</text>
+<rect x="1044" y="324" width="336" height="48" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="353" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Wed 2</text>
+<text x="1182" y="353" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Westbrook fit-out · Install</text>
+<text x="1364" y="353" font-size="14" fill="#111111" font-weight="700" text-anchor="end">8:00</text>
+<rect x="1044" y="380" width="336" height="48" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="409" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Thu 3</text>
+<text x="1182" y="409" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Westbrook fit-out · Install</text>
+<text x="1364" y="409" font-size="14" fill="#111111" font-weight="700" text-anchor="end">8:30</text>
+<rect x="1044" y="436" width="336" height="48" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="465" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Fri 4</text>
+<text x="1182" y="465" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Westbrook fit-out · Install</text>
+<text x="1364" y="465" font-size="14" fill="#111111" font-weight="700" text-anchor="end">—</text>
+<text x="1048" y="502" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Week total 31:30 · target 35:00</text>
+<circle cx="1362" cy="498" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1362" y="502" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<rect x="1044" y="518" width="160" height="48" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1124.0" y="546.0" font-size="13" fill="#111111" font-weight="600" text-anchor="middle">+ Add time</text>
+<rect x="1220" y="518" width="160" height="48" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1300.0" y="546.0" font-size="13" fill="#111111" font-weight="700" text-anchor="middle">Submit week</text>
+<rect x="1044" y="582" width="336" height="92" rx="10" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1060" y="606" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Entry = J-02 time entry form (own time only):</text>
+<text x="1060" y="626" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">project, task, duration ("7.5", "7:30", "7h30"),</text>
+<text x="1060" y="642" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">notes; drafts editable, submitted locked;</text>
+<text x="1060" y="658" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">approved hours feed the next pay run.</text>
+<circle cx="1362" cy="604" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1362" y="608" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+<text x="48" y="900" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="59" cy="922" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="59" y="926" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="78" y="926" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Balance cards per policy: available, balance, pending; the rule in plain words</text>
+<circle cx="739" cy="922" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="739" y="926" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="758" y="926" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Primary action, full width, 48 px: opens the M-03 request sheet for yourself</text>
+<circle cx="59" cy="948" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="59" y="952" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="78" y="952" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Your requests with status chips (icon + word); cancel submitted ones</text>
+<circle cx="739" cy="948" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="739" y="952" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="758" y="952" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Request sheet: live preview, holidays not counted, Review (amber) / Fix (red)</text>
+<circle cx="59" cy="974" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="59" y="978" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="78" y="978" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Camera first: snap a receipt creates a draft claim with the photo attached</text>
+<circle cx="739" cy="974" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="739" y="978" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="758" y="978" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Your claims only (claimant = you); rejected claims say why and can be edited</text>
+<circle cx="59" cy="1000" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="59" y="1004" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="78" y="1004" font-size="12" fill="#111111" font-weight="400" text-anchor="start">E-04 claim editor reused: no claimant picker, receipt upload, mileage calculator</text>
+<circle cx="739" cy="1000" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="739" y="1004" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="758" y="1004" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Week navigator; J-02 week of your own entries</text>
+<circle cx="59" cy="1026" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="59" y="1030" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<text x="78" y="1030" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Week total vs target; Submit week sends drafts for approval</text>
+<circle cx="739" cy="1026" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="739" y="1030" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">10</text>
+<text x="758" y="1030" font-size="12" fill="#111111" font-weight="400" text-anchor="start">J-02 entry form reused; approved hours appear on the draft pay run (gap 51)</text>
+</svg>
