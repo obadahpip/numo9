@@ -321,6 +321,43 @@ class PayrollRegisterReport(ReportDefinition):
             lines=[line.pk for line in lines],
         )
 
+    def alerts(self, organisation: Any, result: Any) -> list[dict[str, Any]]:
+        """The latest failed tie-out (N-05-T07) of a run in the selection: a red alert."""
+        from numo9.documents.formatting import format_money
+
+        from .tieout import failed_checks
+
+        run_ids = list(
+            selection(organisation, result.params).values_list("run_id", flat=True).distinct()
+        )
+        found: list[dict[str, Any]] = []
+        for check in failed_checks(run_ids):
+            accounts = [row for row in check.rows if Decimal(row["difference"])]
+            found.append(
+                {
+                    "code": "payroll.register.tieout_failed",
+                    "level": "error",
+                    "message": _(
+                        "%(run)s doesn't tie to its payroll journal: %(accounts)s. Fix before "
+                        "continuing."
+                    )
+                    % {
+                        "run": str(check.run),
+                        "accounts": "; ".join(
+                            _("%(code)s register %(register)s, journal %(journal)s")
+                            % {
+                                "code": row["code"],
+                                "register": format_money(row["register"]),
+                                "journal": format_money(row["journal"]),
+                            }
+                            for row in accounts
+                        ),
+                    },
+                    "detail": {"run": str(check.run.public_id), "accounts": accounts},
+                }
+            )
+        return found
+
     def totals(self, rows: Sequence[ReportRow], params: dict[str, Any]) -> list[ReportRow]:
         employees = [row for row in rows if row.kind == "row"]
         if not employees:

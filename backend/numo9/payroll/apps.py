@@ -29,6 +29,12 @@ class PayrollConfig(AppConfig):
         post_save.connect(
             _stubs_after_post, sender=_PayRun, dispatch_uid="payroll_stubs_after_post"
         )
+        # N-05-T07: the register is tied out to the payroll journal after every posting.
+        from .tieout import on_run_saved as _tieout_after_post
+
+        post_save.connect(
+            _tieout_after_post, sender=_PayRun, dispatch_uid="payroll_tieout_after_post"
+        )
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
         SWEEP_FACTORIES["payroll.PayRunLine"] = _sweep_line  # N-04-T24 explain

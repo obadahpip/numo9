@@ -614,6 +614,9 @@ from .stub_models import (  # noqa: E402
     PayStubStatus,
 )
 
+# Register ↔ journal tie-out (N-05-T07).
+from .tieout_models import PayrollTieOut, TieOutStatus  # noqa: E402
+
 __all__ = [
     "DEDUCTION_CATEGORIES",
     "BoxKind",
@@ -647,6 +650,7 @@ __all__ = [
     "PayRunStatus",
     "PayRunType",
     "PayrollGLMap",
+    "PayrollTieOut",
     "PaySchedule",
     "PayScheduleError",
     "PayStub",
@@ -655,5 +659,6 @@ __all__ = [
     "PayStubBatchStatus",
     "PayStubStatus",
     "TaxMethod",
+    "TieOutStatus",
     "WorkerPay",
 ]

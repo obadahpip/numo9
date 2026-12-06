@@ -28337,3 +28337,36 @@ msgstr ""
 
 msgid "Total — %(count)s employees"
 msgstr ""
+
+msgid "Payroll register doesn't tie to the journal"
+msgstr ""
+
+msgid "%(run)s doesn't tie to its payroll journal: %(accounts)s. Fix before continuing."
+msgstr ""
+
+msgid "%(code)s register %(register)s, journal %(journal)s"
+msgstr ""
+
+msgid "%(run)s doesn't tie to its payroll journal"
+msgstr ""
+
+msgid "The payroll register and journal %(journal)s differ on %(count)s account(s): %(accounts)s. Review the run before paying the employees or remitting."
+msgstr ""
+
+msgid "Ties to the journal"
+msgstr ""
+
+msgid "Doesn't tie to the journal"
+msgstr ""
+
+msgid "largest difference"
+msgstr ""
+
+msgid "checked by"
+msgstr ""
+
+msgid "payroll register tie-out"
+msgstr ""
+
+msgid "payroll register tie-outs"
+msgstr ""

@@ -30067,6 +30067,39 @@ msgstr "Total %(department)s"
 msgid "Total — %(count)s employees"
 msgstr "Total — %(count)s employés"
 
+msgid "Payroll register doesn't tie to the journal"
+msgstr "Le registre de paie ne concorde pas avec l’écriture"
+
+msgid "%(run)s doesn't tie to its payroll journal: %(accounts)s. Fix before continuing."
+msgstr "%(run)s ne concorde pas avec son écriture de paie : %(accounts)s. Corrigez avant de continuer."
+
+msgid "%(code)s register %(register)s, journal %(journal)s"
+msgstr "%(code)s registre %(register)s, écriture %(journal)s"
+
+msgid "%(run)s doesn't tie to its payroll journal"
+msgstr "%(run)s ne concorde pas avec son écriture de paie"
+
+msgid "The payroll register and journal %(journal)s differ on %(count)s account(s): %(accounts)s. Review the run before paying the employees or remitting."
+msgstr "Le registre de paie et l’écriture %(journal)s diffèrent pour %(count)s compte(s) : %(accounts)s. Vérifiez la paie avant de payer les employés ou de faire les versements."
+
+msgid "Ties to the journal"
+msgstr "Concorde avec l’écriture"
+
+msgid "Doesn't tie to the journal"
+msgstr "Ne concorde pas avec l’écriture"
+
+msgid "largest difference"
+msgstr "plus grand écart"
+
+msgid "checked by"
+msgstr "vérifié par"
+
+msgid "payroll register tie-out"
+msgstr "concordance du registre de paie"
+
+msgid "payroll register tie-outs"
+msgstr "concordances du registre de paie"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
