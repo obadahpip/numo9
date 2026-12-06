@@ -813,3 +813,13 @@ class WorkerAssignment(AuditedModel, OrgOwnedModel):
         if self.effective_to is not None:
             others = others.filter(effective_from__lte=self.effective_to)
         return others.exists()
+
+
+# Worker classification (N-11): models in their own module, registered with the app here.
+from .classification_models import (  # noqa: E402, F401
+    ClassificationAssessment,
+    ClassificationFactorSet,
+    Factor,
+    FactorAnswer,
+    FactorQuestion,
+)

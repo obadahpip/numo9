@@ -865,6 +865,75 @@ M-02. A tree per organisation; archived = soft-deleted. Design:
 | `is_primary` | boolean | no | The primary line drives the org chart, the payroll department and approvals; **at most one live primary per worker on any day** — GiST exclusion `people_assignment_one_primary`; secondary (matrix) lines may overlap |
 | `effective_from`, `effective_to` | date | no, yes | Both days included; empty end = current (`people_assignment_window`); a new primary line closes the current one the day before |
 
+### Worker classification (N-11) {#people-classification}
+
+User guide: [Worker classification](../user-guide/worker-classification.md). The factor-set tables
+are **platform data** (the same for every organisation, tenancy allow-list); assessments and
+answers are organisation-owned with forced row-level security and soft delete, audited (the
+reason and notes are scrubbed of SIN / bank shapes).
+
+#### `people_classificationfactorset` — Classification factor set {#people-classificationfactorset}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `code`, `version` | varchar(40), smallint | no | `cra` v1 seeded (migration `people 0011`); unique together (`people_factor_set_version`); version ≥ 1 |
+| `name` | varchar(200) | no | "CRA factors — employee or self-employed" |
+| `status` | varchar(10) | no | `draft`, `published`, `retired`; a published set is frozen (its factors and questions can't change — `people.classification.set_frozen`) |
+| `effective_from` | date | no | `current_set(code, day)` = highest published version in force |
+| `lean_threshold` | numeric(4,3) | no | Share of the points one side needs for a leaning suggestion; 0.5 < t ≤ 1 (`people_factor_set_threshold`); 0.650 in v1 |
+| `quebec_note`, `source`, `note` | text, varchar(300), varchar(500) | no | Civil Code note; RC4110; confidence note |
+| `client_confirmed` | boolean | no | False until the client confirms the set (phase plan §1.5) |
+| `published_at` | timestamptz | yes | Set by `publish()` |
+
+#### `people_factor` — Classification factor {#people-factor}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `factor_set_id` | bigint → `people_classificationfactorset` | no | `CASCADE` (drafts only — published sets are frozen) |
+| `code`, `position` | varchar(40), smallint | no | Unique per set (`people_factor_code`, `people_factor_position`); v1: intention, control, tools, financial_risk, profit, integration |
+| `title`, `guidance`, `quebec_note` | varchar(120), text, text | no | Shown in the user's language (`classification_copy.localise`) |
+
+#### `people_factorquestion` — Classification question {#people-factorquestion}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `factor_id` | bigint → `people_factor` | no | `CASCADE` |
+| `code`, `position` | varchar(60), smallint | no | Unique per factor |
+| `text`, `help` | varchar(300), text | no | The Yes / No / Not sure question and its help |
+| `weight` | smallint | no | 1–5, multiplies the answer's weight (`people_question_weight`) |
+| `yes_indicates`, `no_indicates` | varchar(10) | no | `employee`, `contractor`, `neither` (`people_question_indicates_valid`) |
+| `yes_weight`, `no_weight` | smallint | no | 0–5 (`people_question_answer_weight`); above 0 when the answer points to a side |
+| `yes_rationale`, `no_rationale` | varchar(300) | no | The "why" sentence of the suggestion; required when the answer points to a side |
+
+#### `people_classificationassessment` — Classification assessment {#people-classificationassessment}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT`; at most one live draft per worker (`people_assessment_one_draft`) |
+| `factor_set_id` | bigint → `people_classificationfactorset` | no | `PROTECT` — the version answered against |
+| `status` | varchar(12) | no | `draft`, `determined`; a determined assessment is read-only (answers and evidence too) |
+| `suggestion` | varchar(20) | no | `employee_leaning`, `contractor_leaning`, `inconclusive` or empty (engine, N-11-T04) |
+| `employee_points`, `contractor_points` | integer | no | Points of the counted answers |
+| `rationale` | jsonb | no | The "why" list: `kind` (answer / not_sure / missing), factor, question, answer, indicates, points, reason |
+| `suggested_at` | timestamptz | yes | |
+| `determination` | varchar(12) | no | `employee`, `contractor` or empty — always a user's decision (N-11-T05) |
+| `treatment` | varchar(16) | no | `statutory` (CPP/QPP, EI, income tax; T4) or `no_withholding` (T4A box 048) |
+| `effective_from` | date | yes | Not before the first day of employment, after the latest determination; one per worker and day (`people_assessment_one_per_day`) |
+| `previous_type` | varchar(12) | no | The type in force the day before (`db_default ''`) |
+| `reason` | text | no | Required for a determination; scrubbed |
+| `determined_by_id`, `determined_at` | bigint → user, timestamptz | yes | A determined row has outcome, treatment, date, reason and time (`people_assessment_determination_complete`) |
+
+#### `people_factoranswer` — Classification answer {#people-factoranswer}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `assessment_id` | bigint → `people_classificationassessment` | no | `PROTECT` |
+| `question_id` | bigint → `people_factorquestion` | no | `PROTECT`; of the assessment's set; once per assessment among live answers (`people_answer_once`) |
+| `answer` | varchar(10) | no | `yes`, `no`, `not_sure` (`people_answer_valid`) |
+| `note` | varchar(1000) | no | Scrubbed of SIN / bank shapes |
+
+Evidence files are A-06 attachments (`files_attachment`) with record type `people.FactorAnswer`.
+
 ## Receipt and bill capture (`capture`) {#capture}
 
 User guide: [Receipt and bill capture](../user-guide/receipt-and-bill-capture.md) (E-05,

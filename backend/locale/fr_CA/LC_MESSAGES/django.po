@@ -25505,6 +25505,489 @@ msgstr "Paie annulée par une paie d’annulation"
 msgid "Reversal run posted"
 msgstr "Paie d’annulation comptabilisée"
 
+msgid "Neither"
+msgstr "Ni l’un ni l’autre"
+
+msgid "Not sure"
+msgstr "Pas certain"
+
+msgid "leaning threshold"
+msgstr "seuil de tendance"
+
+msgid "Share of the points one side needs for a leaning suggestion, e.g. 0.650."
+msgstr "Part des points qu’un côté doit obtenir pour une suggestion penchant de ce côté, p. ex. 0,650."
+
+msgid "Québec note"
+msgstr "Note pour le Québec"
+
+msgid "The guide or ruling the questions follow."
+msgstr "Le guide ou la décision sur lequel reposent les questions."
+
+msgid "Seeded sets stay unconfirmed until the client confirms them."
+msgstr "Les jeux préchargés restent non confirmés jusqu’à ce que le client les confirme."
+
+msgid "classification factor set"
+msgstr "jeu de facteurs de classification"
+
+msgid "classification factor sets"
+msgstr "jeux de facteurs de classification"
+
+msgid "The leaning threshold is more than 0.5 and at most 1."
+msgstr "Le seuil de tendance doit être supérieur à 0,5 et d’au plus 1."
+
+msgid "Only a draft factor set is published."
+msgstr "Seul un jeu de facteurs à l’état de brouillon peut être publié."
+
+msgid "Add at least one factor."
+msgstr "Ajoutez au moins un facteur."
+
+#, python-format
+msgid "Every factor needs a question: %(factors)s."
+msgstr "Chaque facteur doit avoir une question : %(factors)s."
+
+#, python-format
+msgid "Factor set %(set)s is published: create a new version to change it."
+msgstr "Le jeu de facteurs %(set)s est publié : créez une nouvelle version pour le modifier."
+
+msgid "factor set"
+msgstr "jeu de facteurs"
+
+msgid "guidance"
+msgstr "conseils"
+
+msgid "classification factor"
+msgstr "facteur de classification"
+
+msgid "classification factors"
+msgstr "facteurs de classification"
+
+msgid "question"
+msgstr "question"
+
+msgid "help"
+msgstr "aide"
+
+msgid "question weight"
+msgstr "poids de la question"
+
+msgid "Multiplies the answer's weight (1–5)."
+msgstr "Multiplie le poids de la réponse (1 à 5)."
+
+msgid "Yes indicates"
+msgstr "Oui indique"
+
+msgid "Yes weight"
+msgstr "Poids du oui"
+
+msgid "Yes rationale"
+msgstr "Justification du oui"
+
+msgid "No indicates"
+msgstr "Non indique"
+
+msgid "No weight"
+msgstr "Poids du non"
+
+msgid "No rationale"
+msgstr "Justification du non"
+
+msgid "classification question"
+msgstr "question de classification"
+
+msgid "classification questions"
+msgstr "questions de classification"
+
+#, python-format
+msgid "Use a weight from 1 to %(max)s."
+msgstr "Utilisez un poids de 1 à %(max)s."
+
+#, python-format
+msgid "Use a weight from 0 to %(max)s."
+msgstr "Utilisez un poids de 0 à %(max)s."
+
+msgid "Say why this answer points to a side: it is shown in the suggestion."
+msgstr "Indiquez pourquoi cette réponse penche d’un côté : la raison figure dans la suggestion."
+
+msgid "An answer that points to a side needs a weight above 0."
+msgstr "Une réponse qui penche d’un côté doit avoir un poids supérieur à 0."
+
+msgid "This assessment is determined: start a new assessment to change answers."
+msgstr "Cette évaluation est déterminée : commencez une nouvelle évaluation pour changer les réponses."
+
+msgid "This worker is archived."
+msgstr "Ce travailleur est archivé."
+
+msgid "No published classification factor set is in force."
+msgstr "Aucun jeu de facteurs de classification publié n’est en vigueur."
+
+msgid "This question isn't part of the assessment's factor set."
+msgstr "Cette question ne fait pas partie du jeu de facteurs de l’évaluation."
+
+msgid "Answer Yes, No or Not sure."
+msgstr "Répondez Oui, Non ou Pas certain."
+
+msgid "Determined"
+msgstr "Déterminé"
+
+msgid "Employee-leaning"
+msgstr "Tendance employé"
+
+msgid "Contractor-leaning"
+msgstr "Tendance entrepreneur"
+
+msgid "Inconclusive"
+msgstr "Non concluant"
+
+msgid "Statutory deductions — CPP/QPP, EI, income tax; T4"
+msgstr "Retenues à la source — RPC/RRQ, AE, impôt sur le revenu; T4"
+
+msgid "No withholding — payments on a T4A (box 048)"
+msgstr "Aucune retenue — paiements déclarés sur un T4A (case 048)"
+
+msgid "suggestion"
+msgstr "suggestion"
+
+msgid "employee points"
+msgstr "points employé"
+
+msgid "contractor points"
+msgstr "points entrepreneur"
+
+msgid "rationale"
+msgstr "justification"
+
+msgid "The answers that counted: factor, question, side, points, reason."
+msgstr "Les réponses prises en compte : facteur, question, côté, points, raison."
+
+msgid "suggested at"
+msgstr "suggéré le"
+
+msgid "determination"
+msgstr "détermination"
+
+msgid "determined by"
+msgstr "déterminé par"
+
+msgid "determined at"
+msgstr "déterminé le"
+
+msgid "classification assessment"
+msgstr "évaluation de classification"
+
+msgid "classification assessments"
+msgstr "évaluations de classification"
+
+msgid "assessment"
+msgstr "évaluation"
+
+msgid "answer"
+msgstr "réponse"
+
+msgid "classification answer"
+msgstr "réponse de classification"
+
+msgid "classification answers"
+msgstr "réponses de classification"
+
+msgid "A person must confirm the determination: the tool only suggests."
+msgstr "Une personne doit confirmer la détermination : l’outil ne fait que suggérer."
+
+msgid "Choose employee or contractor."
+msgstr "Choisissez employé ou entrepreneur."
+
+msgid "Give the reason for the determination: it is kept with it."
+msgstr "Indiquez la raison de la détermination : elle est conservée avec celle-ci."
+
+msgid "Enter the effective date."
+msgstr "Entrez la date d’entrée en vigueur."
+
+#, python-format
+msgid "A determination can't start before the hire date (%(hire)s)."
+msgstr "Une détermination ne peut pas commencer avant la date d’embauche (%(hire)s)."
+
+#, python-format
+msgid "A new determination starts after the latest one (%(start)s): earlier determinations are never rewritten."
+msgstr "Une nouvelle détermination commence après la plus récente (%(start)s) : les déterminations antérieures ne sont jamais réécrites."
+
+#, python-format
+msgid "Answer at least one question of each factor first: %(factors)s."
+msgstr "Répondez d’abord à au moins une question de chaque facteur : %(factors)s."
+
+msgid "type before"
+msgstr "type précédent"
+
+msgid "The worker type in force the day before the determination took effect."
+msgstr "Le type de travailleur en vigueur la veille de l’entrée en vigueur de la détermination."
+
+msgid "Numo9 records your decision; it is not legal or tax advice. When in doubt, ask the CRA for a ruling (form CPT1) or Revenu Québec."
+msgstr "Numo9 consigne votre décision; il ne s’agit pas d’un conseil juridique ou fiscal. En cas de doute, demandez une décision à l’ARC (formulaire CPT1) ou à Revenu Québec."
+
+msgid "This questionnaire helps you document whether a worker is an employee or a self-employed contractor. Numo9 is software, not a legal or tax adviser: it suggests, you decide, and you remain responsible for the determination and the source deductions that follow. The CRA (ask for a CPP/EI ruling with form CPT1) or, in Québec, Revenu Québec makes the official decision."
+msgstr "Ce questionnaire vous aide à documenter si un travailleur est un employé ou un entrepreneur autonome. Numo9 est un logiciel, pas un conseiller juridique ou fiscal : il suggère, vous décidez, et vous demeurez responsable de la détermination et des retenues à la source qui en découlent. L’ARC (demandez une décision sur le RPC/l’AE avec le formulaire CPT1) ou, au Québec, Revenu Québec rend la décision officielle."
+
+msgid "This is a suggestion from your answers, not a decision. Confirm the outcome yourself, with an effective date and a reason."
+msgstr "Ceci est une suggestion fondée sur vos réponses, pas une décision. Confirmez vous-même le résultat, avec une date d’entrée en vigueur et une raison."
+
+msgid "Answer at least one question of each factor to get a suggestion."
+msgstr "Répondez à au moins une question de chaque facteur pour obtenir une suggestion."
+
+msgid "Most of the points go to employee: the answers point to an employment relationship."
+msgstr "La plupart des points vont à employé : les réponses indiquent une relation d’emploi."
+
+msgid "Most of the points go to contractor: the answers point to a self-employed worker."
+msgstr "La plupart des points vont à entrepreneur : les réponses indiquent un travailleur autonome."
+
+msgid "The answers don't clearly point either way. Review the factors, add evidence, or ask the CRA or Revenu Québec for a ruling."
+msgstr "Les réponses ne penchent clairement d’aucun côté. Revoyez les facteurs, ajoutez des pièces justificatives ou demandez une décision à l’ARC ou à Revenu Québec."
+
+msgid "Contractor treatment selected: no CPP, EI or income tax will be withheld, and payments will appear on a T4A."
+msgstr "Traitement d’entrepreneur choisi : aucune cotisation au RPC ou à l’AE ni aucun impôt sur le revenu ne seront retenus, et les paiements figureront sur un T4A."
+
+msgid "Employee treatment selected: CPP or QPP, EI and income tax will be withheld (QPIP too in Québec), and earnings will appear on a T4 (and an RL-1 in Québec)."
+msgstr "Traitement d’employé choisi : les cotisations au RPC ou au RRQ et à l’AE ainsi que l’impôt sur le revenu seront retenus (et le RQAP au Québec), et la rémunération figurera sur un T4 (et un relevé 1 au Québec)."
+
+msgid "Year-to-date earnings and deductions before the effective date stay on the worker's record and slips."
+msgstr "Les gains et les retenues cumulatifs depuis le début de l’année avant la date d’entrée en vigueur restent au dossier du travailleur et sur ses feuillets."
+
+msgid "A new assessment takes effect from its own date; earlier determinations are never changed."
+msgstr "Une nouvelle évaluation prend effet à sa propre date; les déterminations antérieures ne sont jamais modifiées."
+
+msgid "Attach what supports your answers: the agreement, invoices, a business registration. Files are virus-scanned and kept with the assessment."
+msgstr "Joignez ce qui appuie vos réponses : l’entente, des factures, une inscription d’entreprise. Les fichiers sont analysés contre les virus et conservés avec l’évaluation."
+
+#, python-format
+msgid "Not sure: %(question)s"
+msgstr "Pas certain : %(question)s"
+
+#, python-format
+msgid "No answer yet for %(factor)s."
+msgstr "Aucune réponse pour l’instant pour %(factor)s."
+
+msgid "CRA factors — employee or self-employed"
+msgstr "Facteurs de l’ARC — employé ou travailleur autonome"
+
+msgid "Québec: Revenu Québec decides under the Civil Code — a contract of employment (article 2085: work under the direction or control of the employer) or a contract for services (article 2098). Answer the same questions; subordination weighs most. When in doubt, ask Revenu Québec for a decision."
+msgstr "Québec : Revenu Québec tranche selon le Code civil — contrat de travail (article 2085 : travail sous la direction ou le contrôle de l’employeur) ou contrat de service (article 2098). Répondez aux mêmes questions; le lien de subordination pèse le plus. En cas de doute, demandez une décision à Revenu Québec."
+
+msgid "Intention"
+msgstr "Intention"
+
+msgid "What did both parties mean to create: an employment relationship or a business relationship? A written agreement helps, but the CRA looks at how the parties actually work together; the other factors check the intention."
+msgstr "Qu’est-ce que les deux parties voulaient créer : une relation d’emploi ou une relation d’affaires? Une entente écrite aide, mais l’ARC regarde comment les parties travaillent réellement ensemble; les autres facteurs vérifient l’intention."
+
+msgid "Is there a written agreement that says the worker is self-employed (an independent contractor)?"
+msgstr "Existe-t-il une entente écrite qui indique que le travailleur est autonome (entrepreneur indépendant)?"
+
+msgid "A contract for services, a consulting agreement or a statement in the hiring letter."
+msgstr "Un contrat de service, une entente de consultation ou une mention dans la lettre d’embauche."
+
+msgid "A written agreement says the worker is self-employed."
+msgstr "Une entente écrite indique que le travailleur est autonome."
+
+msgid "No agreement says the worker is self-employed."
+msgstr "Aucune entente n’indique que le travailleur est autonome."
+
+msgid "Does the worker run a business, for example with a business name, a GST/HST number or their own invoices?"
+msgstr "Le travailleur exploite-t-il une entreprise, par exemple avec un nom commercial, un numéro de TPS/TVH ou ses propres factures?"
+
+msgid "Registration with the CRA or the province, a website, business insurance."
+msgstr "Inscription auprès de l’ARC ou de la province, site Web, assurance d’entreprise."
+
+msgid "The worker runs a business: business name, GST/HST number or invoices."
+msgstr "Le travailleur exploite une entreprise : nom commercial, numéro de TPS/TVH ou factures."
+
+msgid "The worker doesn't run a business of their own."
+msgstr "Le travailleur n’exploite pas sa propre entreprise."
+
+msgid "Do both parties act as the agreement says (invoices instead of pay stubs, no vacation pay or benefits)?"
+msgstr "Les deux parties agissent-elles comme le prévoit l’entente (factures plutôt que talons de paie, aucune indemnité de vacances ni avantage)?"
+
+msgid "If the agreement says self-employed but the worker is treated like the staff, the intention isn't confirmed."
+msgstr "Si l’entente parle de travail autonome, mais que le travailleur est traité comme le personnel, l’intention n’est pas confirmée."
+
+msgid "Both parties act as a business relationship."
+msgstr "Les deux parties agissent comme dans une relation d’affaires."
+
+msgid "The parties act like employer and employee, whatever the agreement says."
+msgstr "Les parties agissent comme employeur et employé, quoi qu’en dise l’entente."
+
+msgid "Control"
+msgstr "Contrôle"
+
+msgid "Who decides how, when and where the work is done? An employer usually directs and supervises; a self-employed worker controls their own work and only delivers the agreed result. Hiring helpers or subcontracting at one's own cost is a sign of control too."
+msgstr "Qui décide comment, quand et où le travail est fait? Un employeur dirige et supervise habituellement; un travailleur autonome contrôle son propre travail et ne fait que livrer le résultat convenu. Embaucher des aides ou sous-traiter à ses frais est aussi un signe de contrôle."
+
+msgid "In Québec, a relationship of subordination (the employer's power to direct and control the work) is the key test of a contract of employment (Civil Code, article 2085)."
+msgstr "Au Québec, le lien de subordination (le pouvoir de l’employeur de diriger et de contrôler le travail) est le critère clé du contrat de travail (Code civil, article 2085)."
+
+msgid "Does your organisation decide how, when and where the work is done?"
+msgstr "Votre organisation décide-t-elle comment, quand et où le travail est fait?"
+
+msgid "Your organisation decides how, when and where the work is done."
+msgstr "Votre organisation décide comment, quand et où le travail est fait."
+
+msgid "The worker decides how, when and where to work."
+msgstr "Le travailleur décide comment, quand et où il travaille."
+
+msgid "Can the worker refuse work or set their own hours?"
+msgstr "Le travailleur peut-il refuser du travail ou fixer ses propres heures?"
+
+msgid "The worker can refuse work and sets their own hours."
+msgstr "Le travailleur peut refuser du travail et fixe ses propres heures."
+
+msgid "The worker can't refuse work or set their own hours."
+msgstr "Le travailleur ne peut pas refuser du travail ni fixer ses propres heures."
+
+msgid "Does your organisation train or supervise the worker day to day?"
+msgstr "Votre organisation forme-t-elle ou supervise-t-elle le travailleur au quotidien?"
+
+msgid "Your organisation trains or supervises the worker."
+msgstr "Votre organisation forme ou supervise le travailleur."
+
+msgid "The worker isn't trained or supervised by your organisation."
+msgstr "Le travailleur n’est ni formé ni supervisé par votre organisation."
+
+msgid "Can the worker hire helpers or subcontract the work, at their own cost?"
+msgstr "Le travailleur peut-il embaucher des aides ou sous-traiter le travail, à ses frais?"
+
+msgid "The worker can hire helpers or subcontract at their own cost."
+msgstr "Le travailleur peut embaucher des aides ou sous-traiter à ses frais."
+
+msgid "The worker must do the work personally."
+msgstr "Le travailleur doit faire le travail lui-même."
+
+msgid "Tools and equipment"
+msgstr "Outils et équipement"
+
+msgid "Who provides and pays for the tools and equipment needed for the work? A self-employed worker usually brings their own and bears their cost; an employer usually provides them."
+msgstr "Qui fournit et paie les outils et l’équipement nécessaires au travail? Un travailleur autonome apporte habituellement les siens et en assume le coût; un employeur les fournit habituellement."
+
+msgid "Does the worker supply the main tools and equipment needed for the work?"
+msgstr "Le travailleur fournit-il les principaux outils et l’équipement nécessaires au travail?"
+
+msgid "The worker supplies the main tools and equipment."
+msgstr "Le travailleur fournit les principaux outils et l’équipement."
+
+msgid "Your organisation supplies the tools and equipment."
+msgstr "Votre organisation fournit les outils et l’équipement."
+
+msgid "Does the worker pay to buy, rent or maintain them, without being reimbursed?"
+msgstr "Le travailleur paie-t-il pour les acheter, les louer ou les entretenir, sans être remboursé?"
+
+msgid "The worker pays for the tools and equipment without reimbursement."
+msgstr "Le travailleur paie les outils et l’équipement sans remboursement."
+
+msgid "The tools' costs are paid or reimbursed by your organisation."
+msgstr "Le coût des outils est payé ou remboursé par votre organisation."
+
+msgid "Is the worker's investment in tools and equipment significant (a vehicle, specialised machinery)?"
+msgstr "L’investissement du travailleur dans les outils et l’équipement est-il important (un véhicule, de la machinerie spécialisée)?"
+
+msgid "Small hand tools that employees commonly own don't count as a significant investment."
+msgstr "Les petits outils à main que les employés possèdent couramment ne comptent pas comme un investissement important."
+
+msgid "The worker has a significant investment in tools and equipment."
+msgstr "Le travailleur a investi de façon importante dans les outils et l’équipement."
+
+msgid "Financial risk"
+msgstr "Risque financier"
+
+msgid "Can the worker lose money? A self-employed worker pays their own expenses, may have fixed costs whatever the work, and can lose money on a job. An employee is normally reimbursed and paid whatever the results."
+msgstr "Le travailleur peut-il perdre de l’argent? Un travailleur autonome paie ses propres dépenses, peut avoir des frais fixes peu importe le travail et peut perdre de l’argent sur un contrat. Un employé est normalement remboursé et payé quels que soient les résultats."
+
+msgid "Does the worker pay their own work expenses without reimbursement?"
+msgstr "Le travailleur paie-t-il ses propres dépenses de travail sans remboursement?"
+
+msgid "The worker pays their own expenses."
+msgstr "Le travailleur paie ses propres dépenses."
+
+msgid "Your organisation pays or reimburses the worker's expenses."
+msgstr "Votre organisation paie ou rembourse les dépenses du travailleur."
+
+msgid "Can the worker lose money on the work (for example a fixed price that may not cover their costs)?"
+msgstr "Le travailleur peut-il perdre de l’argent sur le travail (par exemple un prix fixe qui pourrait ne pas couvrir ses coûts)?"
+
+msgid "The worker can lose money on the work."
+msgstr "Le travailleur peut perdre de l’argent sur le travail."
+
+msgid "The worker can't lose money on the work."
+msgstr "Le travailleur ne peut pas perdre d’argent sur le travail."
+
+msgid "Is the worker paid a regular wage or salary, whatever the results?"
+msgstr "Le travailleur reçoit-il un salaire régulier, quels que soient les résultats?"
+
+msgid "The worker is paid a regular wage or salary."
+msgstr "Le travailleur reçoit un salaire régulier."
+
+msgid "The worker is paid by the job or by results."
+msgstr "Le travailleur est payé à la tâche ou selon les résultats."
+
+msgid "Opportunity for profit"
+msgstr "Possibilité de profit"
+
+msgid "Can the worker increase their profit by how they manage the work? A self-employed worker sets or negotiates prices, serves other clients and keeps what they save; an employee's pay doesn't depend on managing costs."
+msgstr "Le travailleur peut-il augmenter son profit par sa façon de gérer le travail? Un travailleur autonome fixe ou négocie ses prix, sert d’autres clients et garde ce qu’il économise; la paie d’un employé ne dépend pas de la gestion des coûts."
+
+msgid "Can the worker set or negotiate the price for the work?"
+msgstr "Le travailleur peut-il fixer ou négocier le prix du travail?"
+
+msgid "The worker sets or negotiates the price."
+msgstr "Le travailleur fixe ou négocie le prix."
+
+msgid "Your organisation sets the pay."
+msgstr "Votre organisation fixe la rémunération."
+
+msgid "Does the worker offer their services to other clients or to the public?"
+msgstr "Le travailleur offre-t-il ses services à d’autres clients ou au public?"
+
+msgid "The worker has other clients or offers services to the public."
+msgstr "Le travailleur a d’autres clients ou offre ses services au public."
+
+msgid "The worker works only for your organisation."
+msgstr "Le travailleur travaille uniquement pour votre organisation."
+
+msgid "Can the worker earn more by working more efficiently or managing their costs?"
+msgstr "Le travailleur peut-il gagner davantage en travaillant plus efficacement ou en gérant ses coûts?"
+
+msgid "The worker can earn more by managing the work and costs."
+msgstr "Le travailleur peut gagner davantage en gérant le travail et les coûts."
+
+msgid "Managing the work doesn't change what the worker earns."
+msgstr "La gestion du travail ne change pas ce que gagne le travailleur."
+
+msgid "Integration"
+msgstr "Intégration"
+
+msgid "Is the work part of your organisation's business, or of the worker's own business? An employee's work is integrated into the employer's activities; a self-employed worker's work is part of their own business."
+msgstr "Le travail fait-il partie des activités de votre organisation ou de la propre entreprise du travailleur? Le travail d’un employé est intégré aux activités de l’employeur; celui d’un travailleur autonome fait partie de sa propre entreprise."
+
+msgid "Is the work part of your organisation's regular, ongoing activities?"
+msgstr "Le travail fait-il partie des activités courantes et continues de votre organisation?"
+
+msgid "The work is part of your organisation's regular activities."
+msgstr "Le travail fait partie des activités courantes de votre organisation."
+
+msgid "The work is outside your organisation's regular activities."
+msgstr "Le travail ne fait pas partie des activités courantes de votre organisation."
+
+msgid "Is the worker presented to customers as part of your team (uniform, company email, business cards)?"
+msgstr "Le travailleur est-il présenté aux clients comme membre de votre équipe (uniforme, courriel de l’entreprise, cartes professionnelles)?"
+
+msgid "The worker is presented as part of your team."
+msgstr "Le travailleur est présenté comme membre de votre équipe."
+
+msgid "The worker isn't presented as part of your team."
+msgstr "Le travailleur n’est pas présenté comme membre de votre équipe."
+
+msgid "Does the worker do the work as part of their own business (own name, own customers)?"
+msgstr "Le travailleur fait-il le travail dans le cadre de sa propre entreprise (son propre nom, ses propres clients)?"
+
+msgid "The work is part of the worker's own business."
+msgstr "Le travail fait partie de la propre entreprise du travailleur."
+
+msgid "The work isn't part of a business of the worker's own."
+msgstr "Le travail ne fait pas partie d’une entreprise appartenant au travailleur."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

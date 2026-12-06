@@ -77,6 +77,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | K-08 | Tax-purpose statements — tax income statement with income-tax popover, side by side with explanation rows, tax balance sheet (UCC, current tax payable, loss carry-forward), stale / draft / no-computation / no-CCA / short-year / loss-year banners | K-08-T01 | TAX BOOK badge and purple accent; tax year picker aligned with the financial year; Tax · Side by side switch; Accounting · Adjustments · Tax columns reconciling per line; expandable plain-language explanation per Schedule 1 category with its journals; income-tax line from the confirmed G-08 computation (popover with the computation summary and link), "Draft estimate" otherwise; assets at UCC with the book value → UCC reconciliation; loss carry-forward disclosure; PDF / XLSX — **sign-off pending: review with project lead** |
 | N-13 | Statutory holidays — holiday calendar editor (per province / territory and year, observed day, organisation holidays, hide for us, platform console) and the pay-run "Statutory holidays in this period" panel | N-13-T01 | Calendar is data (seeded from each employment-standards statute, client to confirm) shown with the observed day off when a holiday falls on a weekend; organisation additions / hidden days per organisation, reason required, audited; missing year named, never silent; run panel lists the holidays of the period per province, each employee eligible or not with the reason, the formula from the rule data with its arithmetic, premium for hours worked, an amber "Check" while the rule is unconfirmed — [N-13 section](#n-13-statutory-holiday-calendar-and-run-panel-n-13-t01) — **sign-off pending: review with project lead** |
 | N-02 | Pay schedules & runs — 5-step pay-run wizard (Period with pre-flight checks, Hours & earnings grid with stale banner, Review with variance panel, Approve with limit indicator / routing / self-approval block, Post & pay with typed confirmation and result card) and the persistent summary rail | N-02-T01 | Stepper with words + numbers (never colour alone); summary rail on every step (gross, deductions, net, employer cost, cash needed, approval amount = gross + employer cost, tables in use); red "Fix before continuing" blocks Next with the reason, amber "Check" doesn't; stale banner inline, Recalculate on `Ctrl+Enter`; joiners / leavers pro-rated by calendar days with the arithmetic shown; approval limit bar in words, over-limit sends the run to the named approver, preparer ≠ approver; posting needs the period typed exactly, a run posts once, links to features not built yet are disabled "Available after …" — [N-02 section](#n-02-pay-schedules-runs-n-02-t01) — **sign-off pending: review with project lead; usability test with 2 users pending (needs people)** |
+| N-11 | Worker classification — questionnaire with factor cards, determination card with suggestion, reasons and history, classification badge on the worker list and profile | N-11-T01 | Six CRA factors (version 1, client to confirm), one card per factor with Yes / No / Not sure, guidance, Québec note, optional evidence and progress; the suggestion (employee-leaning / contractor-leaning / inconclusive) shows its "why" list and is never a decision — the user confirms the outcome with an effective date and a required reason, audited; disclaimer "not legal or tax advice"; badges with icon + word (Undecided, In progress, Employee, Contractor, Needs review) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -3959,6 +3960,16 @@ the statutory holiday calendar editor (payroll settings) and the "Statutory holi
 panel of the pay-run wizard. Same conventions as above (yellow numbered markers, legend under each
 frame, Canadian sample data: Maple & Pine Supply Co., Ontario, December 2026 – January 2027). The
 design is original: Xero has no Canadian payroll (teardown §1, §5.6), so nothing could be copied.
+## N-11 · Worker-classification tool (N-11-T01)
+
+Phase 3, deliverable N-11 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-11 card;
+Agreement 15.1 — the tool records a documented determination, it does not give legal advice).
+Low-fidelity frames for the classification questionnaire, the determination card with its history,
+and the classification badge on the worker list and profile. Same conventions as above (yellow
+numbered markers, legend under each frame, sample data continuing M-01: Maple & Pine Supply Co.;
+Ravi Singh is hired as an employee on 5 Jan 2026 and reclassified as a contractor from
+1 Jul 2026 — the N-11-T12 scenario). Xero has no Canadian payroll or worker classification, so the
+design is original.
 
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
@@ -4124,3 +4135,72 @@ Rules fixed here (binding for N-02-T02 … T20):
 | 2 | Post once | Post disabled after posting; Reverse run… and Mark as paid |
 | 3 | Typed confirmation | The period typed exactly enables "Post 24,850.12" |
 | 4 | Refusals | Payroll lock date and missing GL mapping: cause and fix |
+States covered: questionnaire not started / in progress (draft saved) / complete; suggestion
+employee-leaning / contractor-leaning / inconclusive (incomplete factors); determination same as or
+different from the suggestion; history with one or more determinations; badges Undecided / In
+progress / Employee / Contractor / Needs review; Québec guidance shown for QC workers.
+
+Rules fixed here (binding for N-11-T02 … T13):
+
+- **Factor set = data**, versioned: version 1 holds the six factors of the plan (intention,
+  control, tools & equipment, financial risk, opportunity for profit, integration — CRA guide
+  RC4110 and the CPP/EI "Employee or self-employed?" tests; subcontracting / hiring helpers and
+  investment are asked under Control and Financial risk) with 19 questions, each answer pointing
+  toward employee, contractor or neither with a weight. `client_confirmed` stays false until the
+  client confirms the set (phase plan §1.5). A newer version never changes an existing assessment.
+- **Suggestion**: points per side = answer weight × question weight; leaning when one side has at
+  least the set's threshold (65 % in version 1) of the points, otherwise inconclusive; inconclusive
+  too while a factor has no answer. The "why" list names each answer that counted, with its factor.
+- **Determination is always a user's**: outcome (employee / contractor), effective date (not before
+  the hire date or the latest determination), reason required; the suggestion at the time is kept
+  next to it; audited (`people.classification.determined`). A determination is never edited — a
+  reassessment adds a new one from its date. The worker type follows the determination in force
+  today; payroll reads the treatment in force on each pay date.
+- **Treatment**: employee → CPP/QPP, EI (QPIP in Québec) and income tax withheld, T4; contractor →
+  nothing withheld, payments on a T4A (box 048), not in regular pay runs. Year-to-date amounts
+  before the effective date stay on the worker's record.
+- **Disclaimer** on the questionnaire and the determination: software, not legal or tax advice;
+  the CRA (CPT1 ruling request) or Revenu Québec decide in case of doubt.
+
+### N-11.1 Questionnaire (factor cards)
+
+![Classification questionnaire](wireframes/n11-460-classification-questionnaire.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Disclaimer | Always visible; not legal or tax advice; CPT1 / Revenu Québec |
+| 2 | Factors rail | Six factors with answered / total; current factor highlighted; progress bar; draft saved, resume |
+| 3 | Answers | Yes / No / Not sure per question (keys 1 / 2 / 3) |
+| 4 | Indicator | Each answer says which side it points to (or none) |
+| 5 | Evidence | Optional files per factor (A-06 upload: virus-scanned, 25 MB) |
+| 6 | Québec | Civil Code note (articles 2085 and 2098) for QC workers |
+| 7 | Navigation | Back, Save draft, Next factor (Enter) |
+| 8 | Leaning meter | Points so far; the suggestion appears when every factor has an answer; never a decision |
+
+### N-11.2 Determination card and history
+
+![Classification determination](wireframes/n11-461-classification-determination.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Suggestion | Outcome chip (icon + word), factor-set version, answered count, points per side and threshold |
+| 2 | Why | Each counted answer with the side it points to and its factor |
+| 3 | Decision | Employee / Contractor chosen by the user |
+| 4 | Effective date | Not before the hire date or the latest determination |
+| 5 | Treatment preview | The plan's microcopy for contractor (or employee) treatment |
+| 6 | Differs | Amber "Check" when the choice differs from the suggestion; the reason is kept in the history |
+| 7 | Confirm | Cancel or Confirm determination; disclaimer repeated |
+| 8 | History | Timeline of determinations (outcome, date, suggestion, reason, who); never edited |
+
+### N-11.3 Classification badge
+
+![Classification badge](wireframes/n11-462-classification-badge.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Badge column | Classification state per worker on the list |
+| 2 | Filter | Classification: Undecided · In progress · Employee · Contractor · Needs review |
+| 3 | Row action | View / Review / Continue / Classify |
+| 4 | Badge states | Icon + word; employees without an assessment show no badge |
+| 5 | Profile header | Badge next to the status chip; View determination (`Alt+C`), Reassess |
+| 6 | Popover | Who confirmed, when, suggestion at the time, previous treatment, YTD kept |

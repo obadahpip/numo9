@@ -1,0 +1,72 @@
+{
+ "_note": "N-11-T04 fixture answers for the CRA factor set version 1 (threshold 0.650) with the expected suggestion. Points worked out by hand from data/classification_factor_sets.json (answer weight x question weight 1).",
+ "scenarios": [
+  {
+   "name": "warehouse clerk — every answer the employee way",
+   "answers": {
+    "intention_agreement": "no", "intention_business": "no", "intention_conduct": "no",
+    "control_how": "yes", "control_refuse": "no", "control_supervise": "yes", "control_helpers": "no",
+    "tools_supply": "no", "tools_cost": "no", "tools_significant": "no",
+    "risk_expenses": "no", "risk_loss": "no", "risk_regular_pay": "yes",
+    "profit_price": "no", "profit_clients": "no", "profit_efficiency": "no",
+    "integration_core": "yes", "integration_presented": "yes", "integration_own_business": "no"
+   },
+   "expected": {"outcome": "employee_leaning", "employee_points": 30, "contractor_points": 0, "counted": 18, "not_sure": 0, "missing": []}
+  },
+  {
+   "name": "independent consultant — every answer the contractor way",
+   "answers": {
+    "intention_agreement": "yes", "intention_business": "yes", "intention_conduct": "yes",
+    "control_how": "no", "control_refuse": "yes", "control_supervise": "no", "control_helpers": "yes",
+    "tools_supply": "yes", "tools_cost": "yes", "tools_significant": "yes",
+    "risk_expenses": "yes", "risk_loss": "yes", "risk_regular_pay": "no",
+    "profit_price": "yes", "profit_clients": "yes", "profit_efficiency": "yes",
+    "integration_core": "no", "integration_presented": "no", "integration_own_business": "yes"
+   },
+   "expected": {"outcome": "contractor_leaning", "employee_points": 0, "contractor_points": 33, "counted": 19, "not_sure": 0, "missing": []}
+  },
+  {
+   "name": "Ravi Singh, delivery driver with his own van — two Not sure",
+   "answers": {
+    "intention_agreement": "yes", "intention_business": "yes", "intention_conduct": "not_sure",
+    "control_how": "no", "control_refuse": "yes", "control_supervise": "no", "control_helpers": "yes",
+    "tools_supply": "yes", "tools_cost": "yes", "tools_significant": "yes",
+    "risk_expenses": "yes", "risk_loss": "yes", "risk_regular_pay": "no",
+    "profit_price": "yes", "profit_clients": "yes", "profit_efficiency": "not_sure",
+    "integration_core": "yes", "integration_presented": "no", "integration_own_business": "yes"
+   },
+   "expected": {"outcome": "contractor_leaning", "employee_points": 2, "contractor_points": 29, "counted": 17, "not_sure": 2, "missing": []}
+  },
+  {
+   "name": "mixed signals — 16 points each side",
+   "answers": {
+    "intention_agreement": "yes", "intention_business": "yes", "intention_conduct": "no",
+    "control_how": "yes", "control_refuse": "yes", "control_supervise": "no", "control_helpers": "yes",
+    "tools_supply": "yes", "tools_cost": "no", "tools_significant": "no",
+    "risk_expenses": "no", "risk_loss": "yes", "risk_regular_pay": "yes",
+    "profit_price": "yes", "profit_clients": "no", "profit_efficiency": "no",
+    "integration_core": "yes", "integration_presented": "no", "integration_own_business": "no"
+   },
+   "expected": {"outcome": "inconclusive", "employee_points": 16, "contractor_points": 16, "counted": 18, "not_sure": 0, "missing": []}
+  },
+  {
+   "name": "incomplete — Integration not answered yet",
+   "answers": {
+    "intention_agreement": "yes", "intention_business": "yes", "intention_conduct": "not_sure",
+    "control_how": "no", "control_refuse": "yes", "control_supervise": "no", "control_helpers": "yes",
+    "tools_supply": "yes", "tools_cost": "yes", "tools_significant": "yes",
+    "risk_expenses": "yes", "risk_loss": "yes", "risk_regular_pay": "no",
+    "profit_price": "yes", "profit_clients": "yes", "profit_efficiency": "not_sure"
+   },
+   "expected": {"outcome": "inconclusive", "employee_points": 0, "contractor_points": 26, "counted": 14, "not_sure": 2, "missing": ["integration"]}
+  },
+  {
+   "name": "every answer Not sure",
+   "answers": {
+    "intention_agreement": "not_sure", "control_how": "not_sure", "tools_supply": "not_sure",
+    "risk_loss": "not_sure", "profit_price": "not_sure", "integration_core": "not_sure"
+   },
+   "expected": {"outcome": "inconclusive", "employee_points": 0, "contractor_points": 0, "counted": 0, "not_sure": 6, "missing": []}
+  }
+ ]
+}

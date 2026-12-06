@@ -152,6 +152,7 @@ nav:
       - "Budgets and budget vs actual": user-guide/budgets.md
       - "Sheets: working papers": user-guide/sheets.md
       - "Employees and contractors": user-guide/employees.md
+      - "Worker classification: employee or contractor": user-guide/worker-classification.md
       - "Fixed assets: the asset register": user-guide/fixed-assets.md
       - "Invoicing time and expenses": user-guide/time-and-expense-invoicing.md
       - "Loans": user-guide/loans.md

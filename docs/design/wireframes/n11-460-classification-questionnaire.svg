@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Worker classification questionnaire (factor cards)">
+<title>Numo9 wireframe — Worker classification questionnaire (factor cards)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">People</text>
+<rect x="780" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">People › Contractors › Singh, Ravi › Classification</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Classify Ravi Singh</text>
+<rect x="262" y="110" width="150" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="337.0" y="125.0" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">● In progress · draft</text>
+<rect x="24" y="142" width="1392" height="40" rx="8" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="40" y="167" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">ⓘ Numo9 records your decision; it is not legal or tax advice. When in doubt, ask the CRA for a ruling (CPT1) or Revenu Québec.</text>
+<circle cx="1396" cy="162" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="166" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="24" y="214" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Factors (CRA, version 1)</text>
+<circle cx="220" cy="210" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="220" y="214" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="230" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="257" font-size="13" fill="#111111" font-weight="500" text-anchor="start">✓  1. Intention</text>
+<text x="288" y="257" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">3 of 3</text>
+<rect x="24" y="282" width="276" height="44" rx="6" fill="#F9FAFB" stroke="#111111" stroke-width="2"/>
+<rect x="24" y="282" width="4" height="44" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="40" y="309" font-size="13" fill="#111111" font-weight="700" text-anchor="start">●  2. Control</text>
+<text x="288" y="309" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">2 of 4</text>
+<rect x="24" y="334" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="361" font-size="13" fill="#111111" font-weight="500" text-anchor="start">○  3. Tools &amp; equipment</text>
+<text x="288" y="361" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">0 of 3</text>
+<rect x="24" y="386" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="413" font-size="13" fill="#111111" font-weight="500" text-anchor="start">○  4. Financial risk</text>
+<text x="288" y="413" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">0 of 3</text>
+<rect x="24" y="438" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="465" font-size="13" fill="#111111" font-weight="500" text-anchor="start">○  5. Opportunity for profit</text>
+<text x="288" y="465" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">0 of 3</text>
+<rect x="24" y="490" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="517" font-size="13" fill="#111111" font-weight="500" text-anchor="start">○  6. Integration</text>
+<text x="288" y="517" font-size="11" fill="#5B6472" font-weight="500" text-anchor="end">0 of 3</text>
+<text x="24" y="564" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Progress: 5 of 19 questions answered</text>
+<rect x="24" y="574" width="276" height="8" rx="4" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="574" width="73" height="8" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="24" y="604" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Draft saved 10:42 · resume any time</text>
+<rect x="324" y="200" width="716" height="640" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="348" y="234" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Factor 2 of 6 · Control</text>
+<text x="348" y="258" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Who decides how, when and where the work is done? An employer usually directs and supervises;</text>
+<text x="348" y="276" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">a self-employed worker controls their own work and only delivers the agreed result.</text>
+<text x="348" y="318" font-size="13" fill="#111111" font-weight="600" text-anchor="start">1. Does Maple &amp; Pine decide how, when and where Ravi works?</text>
+<rect x="348" y="330" width="88" height="30" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="392" y="350" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="444" y="330" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="488" y="350" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">No</text>
+<rect x="540" y="330" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="584" y="350" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not sure</text>
+<rect x="668" y="334" width="168" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="752.0" y="349.0" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">→ Points toward employee</text>
+<text x="348" y="396" font-size="13" fill="#111111" font-weight="600" text-anchor="start">2. Can Ravi refuse work or set his own hours?</text>
+<rect x="348" y="408" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="392" y="428" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="444" y="408" width="88" height="30" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="488" y="428" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">No</text>
+<rect x="540" y="408" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="584" y="428" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not sure</text>
+<rect x="668" y="412" width="168" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="752.0" y="427.0" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">→ Points toward employee</text>
+<text x="348" y="474" font-size="13" fill="#111111" font-weight="600" text-anchor="start">3. Does Maple &amp; Pine train or supervise Ravi day to day?</text>
+<rect x="348" y="486" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="392" y="506" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="444" y="486" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="488" y="506" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">No</text>
+<rect x="540" y="486" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="584" y="506" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not sure</text>
+<text x="668" y="506" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Not answered yet</text>
+<text x="348" y="552" font-size="13" fill="#111111" font-weight="600" text-anchor="start">4. Can Ravi hire helpers or subcontract the work at his own cost?</text>
+<rect x="348" y="564" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="392" y="584" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Yes</text>
+<rect x="444" y="564" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="488" y="584" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">No</text>
+<rect x="540" y="564" width="88" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="584" y="584" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not sure</text>
+<text x="668" y="584" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Not answered yet</text>
+<circle cx="648" cy="345" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="648" y="349" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="852" cy="345" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="852" y="349" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="348" y="622" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Note for this factor (optional, kept with the assessment)</text>
+<rect x="348" y="630" width="668" height="30" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="358" y="650" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Dispatch assigns routes each morning; Ravi chooses the order of stops.</text>
+<text x="348" y="690" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Evidence (optional)</text>
+<rect x="348" y="698" width="330" height="56" rx="8" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="513" y="722" font-size="12" fill="#5B6472" font-weight="500" text-anchor="middle">Drop files or browse · PDF, image, Office</text>
+<text x="513" y="740" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">25 MB each, virus-scanned</text>
+<rect x="690" y="698" width="326" height="56" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="704" y="720" font-size="12" fill="#111111" font-weight="600" text-anchor="start">📄 Services agreement 2026.pdf</text>
+<text x="704" y="740" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">214 KB · scanned: clean · Remove</text>
+<circle cx="1028" cy="726" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1028" y="730" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="348" y="790" width="90" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="393.0" y="811.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Back</text>
+<rect x="448" y="790" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="503.0" y="811.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Save draft</text>
+<rect x="816" y="790" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="916.0" y="811.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Next: Tools &amp; equipment</text>
+<circle cx="800" cy="806" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="800" y="810" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="1064" y="200" width="352" height="236" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1084" y="230" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Leaning so far</text>
+<circle cx="1396" cy="226" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="230" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<text x="1084" y="262" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Employee</text>
+<text x="1396" y="262" font-size="11" fill="#5B6472" font-weight="600" text-anchor="end">Contractor</text>
+<rect x="1084" y="272" width="312" height="12" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<line x1="1174" y1="266" x2="1174" y2="290" stroke="#111111" stroke-width="2"/>
+<text x="1174" y="306" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">▲ 29 % toward contractor</text>
+<text x="1084" y="334" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Employee indicators: 3 (5 points)</text>
+<text x="1084" y="354" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Contractor indicators: 1 (2 points) · Not sure: 1</text>
+<text x="1084" y="384" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A suggestion appears when every factor has</text>
+<text x="1084" y="402" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">at least one answer. It is never a decision:</text>
+<text x="1084" y="420" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">you confirm the outcome on the next screen.</text>
+<rect x="1064" y="452" width="352" height="150" rx="10" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="1084" y="480" font-size="13" fill="#175CD3" font-weight="700" text-anchor="start">Québec workers</text>
+<circle cx="1396" cy="476" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="480" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="1084" y="504" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">Revenu Québec applies the Civil Code (contract</text>
+<text x="1084" y="522" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">of employment vs contract for services). Answer</text>
+<text x="1084" y="540" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">the same factors; the guidance notes the Civil</text>
+<text x="1084" y="558" font-size="12" fill="#175CD3" font-weight="400" text-anchor="start">Code tests (articles 2085 and 2098).</text>
+<text x="1084" y="584" font-size="11" fill="#175CD3" font-weight="600" text-anchor="start">Shown when the province of employment is QC.</text>
+<rect x="1064" y="618" width="352" height="120" rx="10" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1084" y="646" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Keyboard</text>
+<text x="1084" y="670" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Alt+C  open classification from the profile</text>
+<text x="1084" y="690" font-size="12" fill="#111111" font-weight="400" text-anchor="start">1 / 2 / 3  Yes · No · Not sure (focused question)</text>
+<text x="1084" y="710" font-size="12" fill="#111111" font-weight="400" text-anchor="start">↑ ↓  previous / next question · Enter  next factor</text>
+</svg>

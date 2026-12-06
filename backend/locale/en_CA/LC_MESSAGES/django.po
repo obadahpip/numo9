@@ -23767,3 +23767,486 @@ msgstr ""
 
 msgid "Reversal run posted"
 msgstr ""
+
+msgid "Neither"
+msgstr ""
+
+msgid "Not sure"
+msgstr ""
+
+msgid "leaning threshold"
+msgstr ""
+
+msgid "Share of the points one side needs for a leaning suggestion, e.g. 0.650."
+msgstr ""
+
+msgid "Québec note"
+msgstr ""
+
+msgid "The guide or ruling the questions follow."
+msgstr ""
+
+msgid "Seeded sets stay unconfirmed until the client confirms them."
+msgstr ""
+
+msgid "classification factor set"
+msgstr ""
+
+msgid "classification factor sets"
+msgstr ""
+
+msgid "The leaning threshold is more than 0.5 and at most 1."
+msgstr ""
+
+msgid "Only a draft factor set is published."
+msgstr ""
+
+msgid "Add at least one factor."
+msgstr ""
+
+#, python-format
+msgid "Every factor needs a question: %(factors)s."
+msgstr ""
+
+#, python-format
+msgid "Factor set %(set)s is published: create a new version to change it."
+msgstr ""
+
+msgid "factor set"
+msgstr ""
+
+msgid "guidance"
+msgstr ""
+
+msgid "classification factor"
+msgstr ""
+
+msgid "classification factors"
+msgstr ""
+
+msgid "question"
+msgstr ""
+
+msgid "help"
+msgstr ""
+
+msgid "question weight"
+msgstr ""
+
+msgid "Multiplies the answer's weight (1–5)."
+msgstr ""
+
+msgid "Yes indicates"
+msgstr ""
+
+msgid "Yes weight"
+msgstr ""
+
+msgid "Yes rationale"
+msgstr ""
+
+msgid "No indicates"
+msgstr ""
+
+msgid "No weight"
+msgstr ""
+
+msgid "No rationale"
+msgstr ""
+
+msgid "classification question"
+msgstr ""
+
+msgid "classification questions"
+msgstr ""
+
+#, python-format
+msgid "Use a weight from 1 to %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Use a weight from 0 to %(max)s."
+msgstr ""
+
+msgid "Say why this answer points to a side: it is shown in the suggestion."
+msgstr ""
+
+msgid "An answer that points to a side needs a weight above 0."
+msgstr ""
+
+msgid "This assessment is determined: start a new assessment to change answers."
+msgstr ""
+
+msgid "This worker is archived."
+msgstr ""
+
+msgid "No published classification factor set is in force."
+msgstr ""
+
+msgid "This question isn't part of the assessment's factor set."
+msgstr ""
+
+msgid "Answer Yes, No or Not sure."
+msgstr ""
+
+msgid "Determined"
+msgstr ""
+
+msgid "Employee-leaning"
+msgstr ""
+
+msgid "Contractor-leaning"
+msgstr ""
+
+msgid "Inconclusive"
+msgstr ""
+
+msgid "Statutory deductions — CPP/QPP, EI, income tax; T4"
+msgstr ""
+
+msgid "No withholding — payments on a T4A (box 048)"
+msgstr ""
+
+msgid "suggestion"
+msgstr ""
+
+msgid "employee points"
+msgstr ""
+
+msgid "contractor points"
+msgstr ""
+
+msgid "rationale"
+msgstr ""
+
+msgid "The answers that counted: factor, question, side, points, reason."
+msgstr ""
+
+msgid "suggested at"
+msgstr ""
+
+msgid "determination"
+msgstr ""
+
+msgid "determined by"
+msgstr ""
+
+msgid "determined at"
+msgstr ""
+
+msgid "classification assessment"
+msgstr ""
+
+msgid "classification assessments"
+msgstr ""
+
+msgid "assessment"
+msgstr ""
+
+msgid "answer"
+msgstr ""
+
+msgid "classification answer"
+msgstr ""
+
+msgid "classification answers"
+msgstr ""
+
+msgid "A person must confirm the determination: the tool only suggests."
+msgstr ""
+
+msgid "Choose employee or contractor."
+msgstr ""
+
+msgid "Give the reason for the determination: it is kept with it."
+msgstr ""
+
+msgid "Enter the effective date."
+msgstr ""
+
+#, python-format
+msgid "A determination can't start before the hire date (%(hire)s)."
+msgstr ""
+
+#, python-format
+msgid "A new determination starts after the latest one (%(start)s): earlier determinations are never rewritten."
+msgstr ""
+
+#, python-format
+msgid "Answer at least one question of each factor first: %(factors)s."
+msgstr ""
+
+msgid "type before"
+msgstr ""
+
+msgid "The worker type in force the day before the determination took effect."
+msgstr ""
+
+msgid "Numo9 records your decision; it is not legal or tax advice. When in doubt, ask the CRA for a ruling (form CPT1) or Revenu Québec."
+msgstr ""
+
+msgid "This questionnaire helps you document whether a worker is an employee or a self-employed contractor. Numo9 is software, not a legal or tax adviser: it suggests, you decide, and you remain responsible for the determination and the source deductions that follow. The CRA (ask for a CPP/EI ruling with form CPT1) or, in Québec, Revenu Québec makes the official decision."
+msgstr ""
+
+msgid "This is a suggestion from your answers, not a decision. Confirm the outcome yourself, with an effective date and a reason."
+msgstr ""
+
+msgid "Answer at least one question of each factor to get a suggestion."
+msgstr ""
+
+msgid "Most of the points go to employee: the answers point to an employment relationship."
+msgstr ""
+
+msgid "Most of the points go to contractor: the answers point to a self-employed worker."
+msgstr ""
+
+msgid "The answers don't clearly point either way. Review the factors, add evidence, or ask the CRA or Revenu Québec for a ruling."
+msgstr ""
+
+msgid "Contractor treatment selected: no CPP, EI or income tax will be withheld, and payments will appear on a T4A."
+msgstr ""
+
+msgid "Employee treatment selected: CPP or QPP, EI and income tax will be withheld (QPIP too in Québec), and earnings will appear on a T4 (and an RL-1 in Québec)."
+msgstr ""
+
+msgid "Year-to-date earnings and deductions before the effective date stay on the worker's record and slips."
+msgstr ""
+
+msgid "A new assessment takes effect from its own date; earlier determinations are never changed."
+msgstr ""
+
+msgid "Attach what supports your answers: the agreement, invoices, a business registration. Files are virus-scanned and kept with the assessment."
+msgstr ""
+
+#, python-format
+msgid "Not sure: %(question)s"
+msgstr ""
+
+#, python-format
+msgid "No answer yet for %(factor)s."
+msgstr ""
+
+msgid "CRA factors — employee or self-employed"
+msgstr ""
+
+msgid "Québec: Revenu Québec decides under the Civil Code — a contract of employment (article 2085: work under the direction or control of the employer) or a contract for services (article 2098). Answer the same questions; subordination weighs most. When in doubt, ask Revenu Québec for a decision."
+msgstr ""
+
+msgid "Intention"
+msgstr ""
+
+msgid "What did both parties mean to create: an employment relationship or a business relationship? A written agreement helps, but the CRA looks at how the parties actually work together; the other factors check the intention."
+msgstr ""
+
+msgid "Is there a written agreement that says the worker is self-employed (an independent contractor)?"
+msgstr ""
+
+msgid "A contract for services, a consulting agreement or a statement in the hiring letter."
+msgstr ""
+
+msgid "A written agreement says the worker is self-employed."
+msgstr ""
+
+msgid "No agreement says the worker is self-employed."
+msgstr ""
+
+msgid "Does the worker run a business, for example with a business name, a GST/HST number or their own invoices?"
+msgstr ""
+
+msgid "Registration with the CRA or the province, a website, business insurance."
+msgstr ""
+
+msgid "The worker runs a business: business name, GST/HST number or invoices."
+msgstr ""
+
+msgid "The worker doesn't run a business of their own."
+msgstr ""
+
+msgid "Do both parties act as the agreement says (invoices instead of pay stubs, no vacation pay or benefits)?"
+msgstr ""
+
+msgid "If the agreement says self-employed but the worker is treated like the staff, the intention isn't confirmed."
+msgstr ""
+
+msgid "Both parties act as a business relationship."
+msgstr ""
+
+msgid "The parties act like employer and employee, whatever the agreement says."
+msgstr ""
+
+msgid "Control"
+msgstr ""
+
+msgid "Who decides how, when and where the work is done? An employer usually directs and supervises; a self-employed worker controls their own work and only delivers the agreed result. Hiring helpers or subcontracting at one's own cost is a sign of control too."
+msgstr ""
+
+msgid "In Québec, a relationship of subordination (the employer's power to direct and control the work) is the key test of a contract of employment (Civil Code, article 2085)."
+msgstr ""
+
+msgid "Does your organisation decide how, when and where the work is done?"
+msgstr ""
+
+msgid "Your organisation decides how, when and where the work is done."
+msgstr ""
+
+msgid "The worker decides how, when and where to work."
+msgstr ""
+
+msgid "Can the worker refuse work or set their own hours?"
+msgstr ""
+
+msgid "The worker can refuse work and sets their own hours."
+msgstr ""
+
+msgid "The worker can't refuse work or set their own hours."
+msgstr ""
+
+msgid "Does your organisation train or supervise the worker day to day?"
+msgstr ""
+
+msgid "Your organisation trains or supervises the worker."
+msgstr ""
+
+msgid "The worker isn't trained or supervised by your organisation."
+msgstr ""
+
+msgid "Can the worker hire helpers or subcontract the work, at their own cost?"
+msgstr ""
+
+msgid "The worker can hire helpers or subcontract at their own cost."
+msgstr ""
+
+msgid "The worker must do the work personally."
+msgstr ""
+
+msgid "Tools and equipment"
+msgstr ""
+
+msgid "Who provides and pays for the tools and equipment needed for the work? A self-employed worker usually brings their own and bears their cost; an employer usually provides them."
+msgstr ""
+
+msgid "Does the worker supply the main tools and equipment needed for the work?"
+msgstr ""
+
+msgid "The worker supplies the main tools and equipment."
+msgstr ""
+
+msgid "Your organisation supplies the tools and equipment."
+msgstr ""
+
+msgid "Does the worker pay to buy, rent or maintain them, without being reimbursed?"
+msgstr ""
+
+msgid "The worker pays for the tools and equipment without reimbursement."
+msgstr ""
+
+msgid "The tools' costs are paid or reimbursed by your organisation."
+msgstr ""
+
+msgid "Is the worker's investment in tools and equipment significant (a vehicle, specialised machinery)?"
+msgstr ""
+
+msgid "Small hand tools that employees commonly own don't count as a significant investment."
+msgstr ""
+
+msgid "The worker has a significant investment in tools and equipment."
+msgstr ""
+
+msgid "Financial risk"
+msgstr ""
+
+msgid "Can the worker lose money? A self-employed worker pays their own expenses, may have fixed costs whatever the work, and can lose money on a job. An employee is normally reimbursed and paid whatever the results."
+msgstr ""
+
+msgid "Does the worker pay their own work expenses without reimbursement?"
+msgstr ""
+
+msgid "The worker pays their own expenses."
+msgstr ""
+
+msgid "Your organisation pays or reimburses the worker's expenses."
+msgstr ""
+
+msgid "Can the worker lose money on the work (for example a fixed price that may not cover their costs)?"
+msgstr ""
+
+msgid "The worker can lose money on the work."
+msgstr ""
+
+msgid "The worker can't lose money on the work."
+msgstr ""
+
+msgid "Is the worker paid a regular wage or salary, whatever the results?"
+msgstr ""
+
+msgid "The worker is paid a regular wage or salary."
+msgstr ""
+
+msgid "The worker is paid by the job or by results."
+msgstr ""
+
+msgid "Opportunity for profit"
+msgstr ""
+
+msgid "Can the worker increase their profit by how they manage the work? A self-employed worker sets or negotiates prices, serves other clients and keeps what they save; an employee's pay doesn't depend on managing costs."
+msgstr ""
+
+msgid "Can the worker set or negotiate the price for the work?"
+msgstr ""
+
+msgid "The worker sets or negotiates the price."
+msgstr ""
+
+msgid "Your organisation sets the pay."
+msgstr ""
+
+msgid "Does the worker offer their services to other clients or to the public?"
+msgstr ""
+
+msgid "The worker has other clients or offers services to the public."
+msgstr ""
+
+msgid "The worker works only for your organisation."
+msgstr ""
+
+msgid "Can the worker earn more by working more efficiently or managing their costs?"
+msgstr ""
+
+msgid "The worker can earn more by managing the work and costs."
+msgstr ""
+
+msgid "Managing the work doesn't change what the worker earns."
+msgstr ""
+
+msgid "Integration"
+msgstr ""
+
+msgid "Is the work part of your organisation's business, or of the worker's own business? An employee's work is integrated into the employer's activities; a self-employed worker's work is part of their own business."
+msgstr ""
+
+msgid "Is the work part of your organisation's regular, ongoing activities?"
+msgstr ""
+
+msgid "The work is part of your organisation's regular activities."
+msgstr ""
+
+msgid "The work is outside your organisation's regular activities."
+msgstr ""
+
+msgid "Is the worker presented to customers as part of your team (uniform, company email, business cards)?"
+msgstr ""
+
+msgid "The worker is presented as part of your team."
+msgstr ""
+
+msgid "The worker isn't presented as part of your team."
+msgstr ""
+
+msgid "Does the worker do the work as part of their own business (own name, own customers)?"
+msgstr ""
+
+msgid "The work is part of the worker's own business."
+msgstr ""
+
+msgid "The work isn't part of a business of the worker's own."
+msgstr ""

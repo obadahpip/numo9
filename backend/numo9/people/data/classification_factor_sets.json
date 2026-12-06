@@ -1,0 +1,318 @@
+{
+ "sets": [
+  {
+   "code": "cra",
+   "version": 1,
+   "name": "CRA factors — employee or self-employed",
+   "effective_from": "2026-01-01",
+   "lean_threshold": "0.650",
+   "source": "CRA guide RC4110 Employee or Self-employed? and the CPP/EI rulings factors (intention, control, tools and equipment, financial risk, opportunity for profit, integration)",
+   "note": "Version 1 seeded by GMA from the phase plan's six factors. Weights are GMA's proposal. Confidence: medium — client to confirm the factor set (phase plan §1.5, Agreement 9.1(c)).",
+   "quebec_note": "Québec: Revenu Québec decides under the Civil Code — a contract of employment (article 2085: work under the direction or control of the employer) or a contract for services (article 2098). Answer the same questions; subordination weighs most. When in doubt, ask Revenu Québec for a decision.",
+   "client_confirmed": false,
+   "factors": [
+    {
+     "code": "intention",
+     "title": "Intention",
+     "guidance": "What did both parties mean to create: an employment relationship or a business relationship? A written agreement helps, but the CRA looks at how the parties actually work together; the other factors check the intention.",
+     "quebec_note": "",
+     "questions": [
+      {
+       "code": "intention_agreement",
+       "text": "Is there a written agreement that says the worker is self-employed (an independent contractor)?",
+       "help": "A contract for services, a consulting agreement or a statement in the hiring letter.",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 1,
+       "yes_rationale": "A written agreement says the worker is self-employed.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "No agreement says the worker is self-employed.",
+       "position": 1
+      },
+      {
+       "code": "intention_business",
+       "text": "Does the worker run a business, for example with a business name, a GST/HST number or their own invoices?",
+       "help": "Registration with the CRA or the province, a website, business insurance.",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker runs a business: business name, GST/HST number or invoices.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "The worker doesn't run a business of their own.",
+       "position": 2
+      },
+      {
+       "code": "intention_conduct",
+       "text": "Do both parties act as the agreement says (invoices instead of pay stubs, no vacation pay or benefits)?",
+       "help": "If the agreement says self-employed but the worker is treated like the staff, the intention isn't confirmed.",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 1,
+       "yes_rationale": "Both parties act as a business relationship.",
+       "no_indicates": "employee",
+       "no_weight": 2,
+       "no_rationale": "The parties act like employer and employee, whatever the agreement says.",
+       "position": 3
+      }
+     ],
+     "position": 1
+    },
+    {
+     "code": "control",
+     "title": "Control",
+     "guidance": "Who decides how, when and where the work is done? An employer usually directs and supervises; a self-employed worker controls their own work and only delivers the agreed result. Hiring helpers or subcontracting at one's own cost is a sign of control too.",
+     "quebec_note": "In Québec, a relationship of subordination (the employer's power to direct and control the work) is the key test of a contract of employment (Civil Code, article 2085).",
+     "questions": [
+      {
+       "code": "control_how",
+       "text": "Does your organisation decide how, when and where the work is done?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "employee",
+       "yes_weight": 3,
+       "yes_rationale": "Your organisation decides how, when and where the work is done.",
+       "no_indicates": "contractor",
+       "no_weight": 3,
+       "no_rationale": "The worker decides how, when and where to work.",
+       "position": 1
+      },
+      {
+       "code": "control_refuse",
+       "text": "Can the worker refuse work or set their own hours?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker can refuse work and sets their own hours.",
+       "no_indicates": "employee",
+       "no_weight": 2,
+       "no_rationale": "The worker can't refuse work or set their own hours.",
+       "position": 2
+      },
+      {
+       "code": "control_supervise",
+       "text": "Does your organisation train or supervise the worker day to day?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "employee",
+       "yes_weight": 2,
+       "yes_rationale": "Your organisation trains or supervises the worker.",
+       "no_indicates": "contractor",
+       "no_weight": 1,
+       "no_rationale": "The worker isn't trained or supervised by your organisation.",
+       "position": 3
+      },
+      {
+       "code": "control_helpers",
+       "text": "Can the worker hire helpers or subcontract the work, at their own cost?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker can hire helpers or subcontract at their own cost.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "The worker must do the work personally.",
+       "position": 4
+      }
+     ],
+     "position": 2
+    },
+    {
+     "code": "tools",
+     "title": "Tools and equipment",
+     "guidance": "Who provides and pays for the tools and equipment needed for the work? A self-employed worker usually brings their own and bears their cost; an employer usually provides them.",
+     "quebec_note": "",
+     "questions": [
+      {
+       "code": "tools_supply",
+       "text": "Does the worker supply the main tools and equipment needed for the work?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker supplies the main tools and equipment.",
+       "no_indicates": "employee",
+       "no_weight": 2,
+       "no_rationale": "Your organisation supplies the tools and equipment.",
+       "position": 1
+      },
+      {
+       "code": "tools_cost",
+       "text": "Does the worker pay to buy, rent or maintain them, without being reimbursed?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker pays for the tools and equipment without reimbursement.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "The tools' costs are paid or reimbursed by your organisation.",
+       "position": 2
+      },
+      {
+       "code": "tools_significant",
+       "text": "Is the worker's investment in tools and equipment significant (a vehicle, specialised machinery)?",
+       "help": "Small hand tools that employees commonly own don't count as a significant investment.",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 1,
+       "yes_rationale": "The worker has a significant investment in tools and equipment.",
+       "no_indicates": "neither",
+       "no_weight": 0,
+       "no_rationale": "",
+       "position": 3
+      }
+     ],
+     "position": 3
+    },
+    {
+     "code": "financial_risk",
+     "title": "Financial risk",
+     "guidance": "Can the worker lose money? A self-employed worker pays their own expenses, may have fixed costs whatever the work, and can lose money on a job. An employee is normally reimbursed and paid whatever the results.",
+     "quebec_note": "",
+     "questions": [
+      {
+       "code": "risk_expenses",
+       "text": "Does the worker pay their own work expenses without reimbursement?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker pays their own expenses.",
+       "no_indicates": "employee",
+       "no_weight": 2,
+       "no_rationale": "Your organisation pays or reimburses the worker's expenses.",
+       "position": 1
+      },
+      {
+       "code": "risk_loss",
+       "text": "Can the worker lose money on the work (for example a fixed price that may not cover their costs)?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 3,
+       "yes_rationale": "The worker can lose money on the work.",
+       "no_indicates": "employee",
+       "no_weight": 2,
+       "no_rationale": "The worker can't lose money on the work.",
+       "position": 2
+      },
+      {
+       "code": "risk_regular_pay",
+       "text": "Is the worker paid a regular wage or salary, whatever the results?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "employee",
+       "yes_weight": 3,
+       "yes_rationale": "The worker is paid a regular wage or salary.",
+       "no_indicates": "contractor",
+       "no_weight": 1,
+       "no_rationale": "The worker is paid by the job or by results.",
+       "position": 3
+      }
+     ],
+     "position": 4
+    },
+    {
+     "code": "profit",
+     "title": "Opportunity for profit",
+     "guidance": "Can the worker increase their profit by how they manage the work? A self-employed worker sets or negotiates prices, serves other clients and keeps what they save; an employee's pay doesn't depend on managing costs.",
+     "quebec_note": "",
+     "questions": [
+      {
+       "code": "profit_price",
+       "text": "Can the worker set or negotiate the price for the work?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker sets or negotiates the price.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "Your organisation sets the pay.",
+       "position": 1
+      },
+      {
+       "code": "profit_clients",
+       "text": "Does the worker offer their services to other clients or to the public?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker has other clients or offers services to the public.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "The worker works only for your organisation.",
+       "position": 2
+      },
+      {
+       "code": "profit_efficiency",
+       "text": "Can the worker earn more by working more efficiently or managing their costs?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The worker can earn more by managing the work and costs.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "Managing the work doesn't change what the worker earns.",
+       "position": 3
+      }
+     ],
+     "position": 5
+    },
+    {
+     "code": "integration",
+     "title": "Integration",
+     "guidance": "Is the work part of your organisation's business, or of the worker's own business? An employee's work is integrated into the employer's activities; a self-employed worker's work is part of their own business.",
+     "quebec_note": "",
+     "questions": [
+      {
+       "code": "integration_core",
+       "text": "Is the work part of your organisation's regular, ongoing activities?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "employee",
+       "yes_weight": 2,
+       "yes_rationale": "The work is part of your organisation's regular activities.",
+       "no_indicates": "contractor",
+       "no_weight": 1,
+       "no_rationale": "The work is outside your organisation's regular activities.",
+       "position": 1
+      },
+      {
+       "code": "integration_presented",
+       "text": "Is the worker presented to customers as part of your team (uniform, company email, business cards)?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "employee",
+       "yes_weight": 2,
+       "yes_rationale": "The worker is presented as part of your team.",
+       "no_indicates": "contractor",
+       "no_weight": 1,
+       "no_rationale": "The worker isn't presented as part of your team.",
+       "position": 2
+      },
+      {
+       "code": "integration_own_business",
+       "text": "Does the worker do the work as part of their own business (own name, own customers)?",
+       "help": "",
+       "weight": 1,
+       "yes_indicates": "contractor",
+       "yes_weight": 2,
+       "yes_rationale": "The work is part of the worker's own business.",
+       "no_indicates": "employee",
+       "no_weight": 1,
+       "no_rationale": "The work isn't part of a business of the worker's own.",
+       "position": 3
+      }
+     ],
+     "position": 6
+    }
+   ]
+  }
+ ]
+}
