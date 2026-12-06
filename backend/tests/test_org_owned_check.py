@@ -163,6 +163,11 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Stat-pay rules (N-13-T03): reviewed — employment-standards formulas per
                 # jurisdiction, the same for every organisation.
                 "holidays.StatPayRule",
+                # ROE reference data (N-09-T02): reviewed — Service Canada codes and
+                # lookback rules, the same for every organisation.
+                "roe.ROEReasonCode",
+                "roe.ROEPayPeriodRule",
+                "roe.ROEMoneyCode",
                 # Classification factor sets (N-11-T02): reviewed — the versioned CRA
                 # questionnaire, the same for every organisation.
                 "people.ClassificationFactorSet",

@@ -2915,3 +2915,48 @@ Figures and status are left out of the generic diff: events `remittances.remitta
 | `journal_id` | FK `ledger_journalentry` (one-to-one) | no | Dr liabilities / Cr bank, type payment, category Payroll |
 | `allocation` | jsonb | no | Split over the liabilities (`cpp_payable`, `ei_payable`, `income_tax_payable`) |
 | `idempotency_key` | varchar(120) | no | Unique per organisation when set |
+## Records of Employment (`roe`) {#roe}
+
+N-09 (Phase 3; [ROE blocks and codes](../payroll/roe.md)). Reference tables are platform data
+(tenancy allow-list) seeded from `numo9/roe/data/roe_reference.json` by migration `roe 0002`;
+the ROE and its lines are organisation-owned with **forced row-level security**, soft-deleted
+only.
+
+### Reference tables {#roe-reference}
+
+| Table | Columns | Unique / checks |
+|---|---|---|
+| `roe_roereasoncode` | `code` (A00 … Z00), `group` (letter), `name_en`, `name_fr`, `recall_allowed` (false for E, G, M), `needs_comment` (K00), `active`, `note`, `sort` | `code`; format `[A-Z][0-9]{2}` |
+| `roe_roepayperiodrule` | `code` (W, B, S, E, M, O, H), `periods_per_year`, `hours_periods` (15A), `earnings_periods` (15C), `total_earnings_periods` (15B), names | `code`; counts 1–53 |
+| `roe_roemoneycode` | `block` (17A, 17C, 19), `code`, names, `note`, `active` | `block`, `code` |
+
+### `roe_roe` — Record of Employment {#roe-roe}
+
+`AuditedModel` (text scrubbed of SIN / bank shapes). Blocks 4, 5, 7, 8, 9 are not stored: they
+are read from the organisation and the worker at export.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT` |
+| `status` | varchar(10) | no | `draft` ⇄ `ready` → `submitted` → `amended`; new ROEs are drafts; submitted / amended never change (`roe.filed`) |
+| `serial_number` | varchar(9) | no (blank) | Block 1, `W`/`M` + 8 digits; required once submitted (`roe_filed_has_serial`) |
+| `amends_id` | bigint → `roe_roe` | yes | Block 2: the ROE amended (same worker) |
+| `payroll_reference` | varchar(15) | no (blank) | Block 3 |
+| `pay_period_type` | varchar(1) | no | Block 6: W, B, S, E, M, O, H |
+| `first_day_worked`, `last_day_paid`, `final_pay_period_end` | date | no | Blocks 10–12, in order (`roe_dates_ordered`); due 5 days after block 12 |
+| `occupation` | varchar(40) | no (blank) | Block 13 |
+| `recall_code`, `recall_date` | varchar(1), date | no / yes | Block 14: U, N, Y; Y ⇔ date (`roe_recall_date_with_code_y`); Y refused for reasons E, G, M |
+| `insurable_hours`, `insurable_earnings` | numeric(7, 2), numeric(12, 2) | yes | Blocks 15A, 15B, ≥ 0 |
+| `reason_id` | bigint → `roe_roereasoncode` | no | Block 16, `PROTECT` |
+| `contact_name`, `contact_phone` | varchar | no (blank) | Block 16 contact |
+| `comments` | varchar(500) | no (blank) | Block 18 |
+| `language` | varchar(1) | no | Block 20: E, F |
+| `issuer_name`, `issuer_phone` | varchar | no (blank) | Blocks 22, 21 |
+| `submitted_at`, `submitted_by_id` | timestamptz, bigint | yes | Recorded submission |
+
+### ROE lines {#roe-lines}
+
+| Table | Columns | Unique / checks |
+|---|---|---|
+| `roe_roepayperiodearning` | `roe_id` (`CASCADE`), `period_number` (1 = final pay period), `amount` ≥ 0 | `roe`, `period_number`; 1–53 |
+| `roe_roepayment` | `roe_id` (`CASCADE`), `block` (17A, 17B, 17C, 19), `code` (from `roe_roemoneycode` for 17A/17C/19; empty for 17B), `start_date`, `end_date`, `amount` ≥ 0, `period` (day / week, block 19) | 17B needs its holiday date; dates in order |

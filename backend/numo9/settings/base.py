@@ -98,6 +98,7 @@ INSTALLED_APPS = [
     "numo9.eft",  # N-06 CPA 005 EFT files (shared: payroll direct deposit, E-06 batches)
     "numo9.yearend",  # N-08 year-end slips T4 / T4A / T5 (Payroll — Canada)
     "numo9.remittances",  # N-07 source-deduction remittances (Payroll — Canada)
+    "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock

@@ -176,6 +176,11 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Statutory holiday pay rules (N-13-T03): per jurisdiction, effective-dated, the same
         # for every organisation (Platform Owner edits).
         "holidays.StatPayRule",
+        # ROE reference data (N-09-T02): Service Canada reason codes, pay-period lookback rules
+        # and block 17/19 codes, the same for every organisation; ROEs themselves are OrgOwned.
+        "roe.ROEReasonCode",
+        "roe.ROEPayPeriodRule",
+        "roe.ROEMoneyCode",
         # Worker-classification factor sets (N-11-T02): versioned CRA questionnaire, the same for
         # every organisation; assessments and determinations are OrgOwned.
         "people.ClassificationFactorSet",
