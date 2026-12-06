@@ -27564,3 +27564,72 @@ msgstr ""
 
 msgid "There are no %(type)s slips to file."
 msgstr ""
+
+msgid "valid"
+msgstr ""
+
+msgid "validation issues"
+msgstr ""
+
+msgid "schema version"
+msgstr ""
+
+msgid "initial"
+msgstr ""
+
+msgid "business number"
+msgstr ""
+
+msgid "box 29 employment code"
+msgstr ""
+
+msgid "box 45 dental benefits code"
+msgstr ""
+
+msgid "box 50 RPP or DPSP registration number"
+msgstr ""
+
+msgid "contact area code"
+msgstr ""
+
+msgid "'%(value)s' is not a valid amount."
+msgstr ""
+
+msgid "'%(value)s' is not in the format the CRA expects."
+msgstr ""
+
+msgid "is longer than %(max)s characters."
+msgstr ""
+
+msgid "is shorter than %(min)s characters."
+msgstr ""
+
+msgid "%(field)s is missing."
+msgstr ""
+
+msgid "%(field)s is not allowed here."
+msgstr ""
+
+msgid "'%(value)s' is out of the range the CRA accepts."
+msgstr ""
+
+msgid "%(type)s slip of %(name)s"
+msgstr ""
+
+msgid "%(type)s slip %(number)s"
+msgstr ""
+
+msgid "box %(box)s (%(label)s)"
+msgstr ""
+
+msgid "line %(box)s"
+msgstr ""
+
+msgid "%(type)s Summary — %(where)s: %(reason)s"
+msgstr ""
+
+msgid "Transmittal (T619)"
+msgstr ""
+
+msgid "File"
+msgstr ""

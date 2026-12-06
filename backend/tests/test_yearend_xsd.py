@@ -88,18 +88,19 @@ def test_install_records_files_checksums_and_root(base: Path) -> None:
         base=base,
     )
     assert manifest.installed and manifest.root == "root.xsd"
-    assert [f.name for f in manifest.files] == ["root.xsd", "types.xsd"]
+    # the package's top folder is dropped, its sub-folders are kept (includes are relative)
+    assert [f.name for f in manifest.files] == ["root.xsd", "sub/types.xsd"]
     assert not (base / "2026" / "readme.txt").exists()
-    assert (base / "2026" / "types.xsd").read_bytes() == TYPES
+    assert (base / "2026" / "sub" / "types.xsd").read_bytes() == TYPES
     raw = json.loads((base / "2026" / "manifest.json").read_text())
     assert raw["package"]["file"] == "xmlschm1-27-1.zip"  # the package entry is kept
     assert raw["root_candidates"] == ["root.xsd"] and len(raw["archive_sha256"]) == 64
     assert xsd.verify(2026, base) == []
-    (base / "2026" / "types.xsd").write_bytes(TYPES.replace(b"decimal", b"string"))
-    assert xsd.verify(2026, base) == ["types.xsd differs from the official file (SHA-256)."]
-    (base / "2026" / "types.xsd").unlink()
-    assert xsd.verify(2026, base) == ["types.xsd is missing."]
-    with pytest.raises(xsd.SchemaBundleMissing, match="types.xsd is missing"):
+    (base / "2026" / "sub" / "types.xsd").write_bytes(TYPES.replace(b"decimal", b"string"))
+    assert xsd.verify(2026, base) == ["sub/types.xsd differs from the official file (SHA-256)."]
+    (base / "2026" / "sub" / "types.xsd").unlink()
+    assert xsd.verify(2026, base) == ["sub/types.xsd is missing."]
+    with pytest.raises(xsd.SchemaBundleMissing, match="sub/types.xsd is missing"):
         xsd.load_schema(2026, base)
 
 
@@ -108,7 +109,8 @@ def test_install_records_files_checksums_and_root(base: Path) -> None:
     [
         ({"../evil.xsd": TYPES}, "Unsafe path"),
         ({"/abs/evil.xsd": TYPES}, "Unsafe path"),
-        ({"a/x.xsd": TYPES, "b/x.xsd": TYPES}, "Two schemas"),
+        ({"a/x.xsd": TYPES, "b/x.xsd": TYPES}, "Name the root schema"),
+        ({"bad dir/x.xsd": TYPES}, "Unexpected schema file name"),
         ({"notes.txt": b"x"}, "no .xsd"),
         ({"a.xsd": TYPES, "b.xsd": TYPES}, "Name the root schema"),
         ({"bad name.xsd": TYPES}, "Unexpected schema file name"),
@@ -118,6 +120,15 @@ def test_install_refusals(base: Path, files: dict[str, bytes], message: str) -> 
     with pytest.raises(xsd.SchemaBundleRefused, match=message):
         xsd.install_bundle(2026, archive(files), base=base)
     assert xsd.read_manifest(2026, base).status == xsd.STATUS_MISSING
+
+
+def test_install_refuses_the_same_path_twice(base: Path) -> None:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z, pytest.warns(UserWarning):
+        z.writestr("pkg/x.xsd", TYPES)
+        z.writestr("pkg/x.xsd", TYPES)
+    with pytest.raises(xsd.SchemaBundleRefused, match="Two schemas are called x.xsd"):
+        xsd.install_bundle(2026, buffer.getvalue(), base=base)
 
 
 def test_install_refuses_a_non_zip(base: Path) -> None:
@@ -134,7 +145,7 @@ def test_root_can_be_named_among_several(base: Path) -> None:
 
 def test_installed_bundle_loads_in_xmlschema(base: Path) -> None:
     xmlschema = pytest.importorskip("xmlschema")
-    xsd.install_bundle(2026, archive({"root.xsd": ROOT, "types.xsd": TYPES}), base=base)
+    xsd.install_bundle(2026, archive({"root.xsd": ROOT, "sub/types.xsd": TYPES}), base=base)
     schema = xsd.load_schema(2026, base)
     assert isinstance(schema, xmlschema.XMLSchema)
     assert schema.is_valid("<Return><Amount>12.50</Amount></Return>")

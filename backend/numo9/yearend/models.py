@@ -1008,6 +1008,19 @@ class SlipFiling(AuditedModel, OrgOwnedModel):
     )
     problems = models.JSONField(_("warnings"), default=list, blank=True)
     layout_version = models.PositiveSmallIntegerField(_("XML layout version"), default=1)
+    #: XSD validation (N-08-T15): when, the result, the issues mapped to slip / box, the CRA
+    #: schema package version used. ``valid`` stays empty until validated.
+    validated_at = models.DateTimeField(_("validated at"), null=True, blank=True)
+    valid = models.BooleanField(_("valid"), null=True, blank=True)
+    validation = models.JSONField(
+        _("validation issues"),
+        default=list,
+        blank=True,
+        db_default=models.Value([], models.JSONField()),
+    )
+    schema_version = models.CharField(
+        _("schema version"), max_length=20, blank=True, default="", db_default=""
+    )
 
     class Meta:
         ordering = ("slip_year", "-created_at")

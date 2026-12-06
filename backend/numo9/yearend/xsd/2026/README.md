@@ -35,6 +35,20 @@ the `.xsd` files and the updated `manifest.json` together.
 
 `--check` fails when a file is missing or differs from the recorded checksum.
 
+The package's top folder is dropped and its sub-folders are kept (a schema includes another by its
+relative path), so `files` may name `sub/types.xsd`.
+
+## Validating the returns
+
+Once installed, `manage.py validate_slips 2026 [--org <id>] [--type t4|t4a|t5]` validates every
+organisation's latest T4 / T4A / T5 filing (or the return written on the fly when there is no
+filing yet) against this bundle, prints each problem with its slip, holder and box, stores the
+result on the filing and exits with status 1 when a return is invalid. Without the bundle it says
+so and exits with status 1 — it never validates against another schema unless `--schema` names
+one explicitly (tests use `tests/fixtures/yearend/t4_test_schema.xsd`, which is not a CRA schema).
+Run it once after installing: the XML layout (`numo9/yearend/data/cra_xml_layout.json`) is
+confirmed against the official schema only then.
+
 ## Every year
 
 Add a folder for the new tax year with its own `manifest.json` (copy this one, change the tax year,

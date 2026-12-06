@@ -29294,6 +29294,75 @@ msgstr "Ajoutez le compte de retenues sur la paie (RP) dans Inscriptions fiscale
 msgid "There are no %(type)s slips to file."
 msgstr "Il n’y a aucun feuillet %(type)s à produire."
 
+msgid "valid"
+msgstr "valide"
+
+msgid "validation issues"
+msgstr "problèmes de validation"
+
+msgid "schema version"
+msgstr "version du schéma"
+
+msgid "initial"
+msgstr "initiale"
+
+msgid "business number"
+msgstr "numéro d’entreprise"
+
+msgid "box 29 employment code"
+msgstr "case 29, code d’emploi"
+
+msgid "box 45 dental benefits code"
+msgstr "case 45, code des prestations dentaires"
+
+msgid "box 50 RPP or DPSP registration number"
+msgstr "case 50, numéro d’agrément du RPA ou du RPDB"
+
+msgid "contact area code"
+msgstr "indicatif régional de la personne-ressource"
+
+msgid "'%(value)s' is not a valid amount."
+msgstr "« %(value)s » n’est pas un montant valide."
+
+msgid "'%(value)s' is not in the format the CRA expects."
+msgstr "« %(value)s » n’est pas dans le format attendu par l’ARC."
+
+msgid "is longer than %(max)s characters."
+msgstr "dépasse %(max)s caractères."
+
+msgid "is shorter than %(min)s characters."
+msgstr "compte moins de %(min)s caractères."
+
+msgid "%(field)s is missing."
+msgstr "%(field)s est manquant."
+
+msgid "%(field)s is not allowed here."
+msgstr "%(field)s n’est pas permis ici."
+
+msgid "'%(value)s' is out of the range the CRA accepts."
+msgstr "« %(value)s » est hors de l’intervalle accepté par l’ARC."
+
+msgid "%(type)s slip of %(name)s"
+msgstr "Feuillet %(type)s de %(name)s"
+
+msgid "%(type)s slip %(number)s"
+msgstr "Feuillet %(type)s nº %(number)s"
+
+msgid "box %(box)s (%(label)s)"
+msgstr "case %(box)s (%(label)s)"
+
+msgid "line %(box)s"
+msgstr "ligne %(box)s"
+
+msgid "%(type)s Summary — %(where)s: %(reason)s"
+msgstr "Sommaire %(type)s — %(where)s : %(reason)s"
+
+msgid "Transmittal (T619)"
+msgstr "Transmission (T619)"
+
+msgid "File"
+msgstr "Fichier"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
