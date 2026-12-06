@@ -2,7 +2,7 @@
 
 import { Badge, Button, Dialog, formatDate, formatDateTime } from "@numo9/ui";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 import type { AppLocale } from "@/i18n/locales";
@@ -49,6 +49,27 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
   const [pending, setPending] = useState<{ item: ChecklistItem; action: ItemAction } | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [attempt, setAttempt] = useState(0);
+  // The control that opened the dialog gets the focus back when it closes (or the heading, when
+  // that control is gone — a completed task offers Reopen instead).
+  const opener = useRef<HTMLElement | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const restore = useRef(false);
+  const closeDialog = useCallback(() => {
+    restore.current = true;
+    setPending(null);
+  }, []);
+  // After the dialog has unmounted (and Radix has put the focus back where it could), so this
+  // timer is queued after Radix's own.
+  useEffect(() => {
+    if (pending !== null || !restore.current) return;
+    restore.current = false;
+    const timer = setTimeout(() => {
+      const target = opener.current;
+      if (target && target.isConnected) target.focus();
+      else heading.current?.focus();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [pending]);
 
   useEffect(() => {
     let cancelled = false;
@@ -129,7 +150,12 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
 
   return (
     <section aria-labelledby={`${id}-heading`} className="flex flex-col gap-4">
-      <h2 id={`${id}-heading`} className="text-lg font-semibold text-fg">
+      <h2
+        id={`${id}-heading`}
+        ref={heading}
+        tabIndex={-1}
+        className="text-lg font-semibold text-fg"
+      >
         {fm(ckm.heading)}
       </h2>
       {summaries.length > 1 ? (
@@ -214,16 +240,21 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
               key={item.code}
               item={item}
               canEdit={canEdit}
-              onOpen={(action) =>
-                action === "reopen" ? void act(item, "reopen") : setPending({ item, action })
-              }
+              onOpen={(action) => {
+                if (action === "reopen") {
+                  void act(item, "reopen");
+                  return;
+                }
+                opener.current = document.activeElement as HTMLElement | null;
+                setPending({ item, action });
+              }}
             />
           ))}
         </ul>
       )}
       <Dialog
         open={pending !== null}
-        onOpenChange={(open) => !open && setPending(null)}
+        onOpenChange={(open) => !open && closeDialog()}
         title={pending ? fm(ckm.dialogTitle, { action: pending.action }) : ""}
         closeLabel={fm(ckm.close)}
         size="sm"
@@ -232,10 +263,10 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
           <ActionForm
             item={pending.item}
             action={pending.action}
-            onCancel={() => setPending(null)}
+            onCancel={closeDialog}
             onConfirm={async (note) => {
               const errors = await act(pending.item, pending.action, note);
-              if (!errors) setPending(null);
+              if (!errors) closeDialog();
               return errors;
             }}
           />

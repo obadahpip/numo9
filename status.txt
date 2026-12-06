@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1824   Remaining: 963   Progress: 65.45%
+TOTAL ATOMIC TASKS: 2787   Completed: 1825   Remaining: 962   Progress: 65.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2154,7 +2154,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-04-T02 — ChecklistTemplate / ChecklistTask models + default onboarding & offboarding templates
 ✅ M-04-T03 — WorkerChecklist instantiation on hire/termination (Celery signal)
 ✅ M-04-T07 — Direct-deposit capture flow (bank fields encrypted, void-cheque upload, verification status)
-❌ M-04-T13 — i18n + a11y
+✅ M-04-T13 — i18n + a11y
 ❌ M-04-T14 — Tests: hire → checklist → TD1 → active; terminate → final run draft
 ✅ M-04-T15 — Docs
 
