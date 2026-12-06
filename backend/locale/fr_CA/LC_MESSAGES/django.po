@@ -26867,6 +26867,135 @@ msgstr "Publiez la politique avant d’envoyer des rappels."
 msgid "Sign in to send reminders."
 msgstr "Connectez-vous pour envoyer des rappels."
 
+#, python-format
+msgid "%(worker)s has no TD1 on file. The basic personal amounts are used until their federal and provincial TD1 are entered."
+msgstr "%(worker)s n’a pas de TD1 au dossier. Les montants personnels de base sont utilisés jusqu’à ce que ses TD1 fédéral et provincial soient saisis."
+
+#, python-format
+msgid "%(worker)s has no SIN. Slips, the ROE and remittances need it."
+msgstr "%(worker)s n’a pas de NAS. Les feuillets, le RE et les versements en ont besoin."
+
+#, python-format
+msgid "%(worker)s's SIN doesn't pass the CRA check digit. Re-check the number."
+msgstr "Le NAS de %(worker)s ne passe pas le chiffre de contrôle de l’ARC. Vérifiez le numéro."
+
+#, python-format
+msgid "%(worker)s's temporary SIN expired on %(expiry)s. Ask for their new SIN or a renewed permit."
+msgstr "Le NAS temporaire de %(worker)s a expiré le %(expiry)s. Demandez son nouveau NAS ou un permis renouvelé."
+
+#, python-format
+msgid "%(worker)s was terminated on %(date)s, before this period, but has hours or earnings in it. Remove them, or pay them in a termination run."
+msgstr "%(worker)s a quitté son emploi le %(date)s, avant cette période, mais a des heures ou des gains dans celle-ci. Retirez-les ou payez-les dans une paie de fin d’emploi."
+
+#, python-format
+msgid "%(worker)s's net pay is negative (%(net)s). Reduce the deductions or add earnings."
+msgstr "La paie nette de %(worker)s est négative (%(net)s). Réduisez les retenues ou ajoutez des gains."
+
+#, python-format
+msgid "%(worker)s is paid by direct deposit but has no bank details."
+msgstr "%(worker)s est payé par dépôt direct, mais n’a aucune coordonnée bancaire."
+
+#, python-format
+msgid "%(worker)s's province of employment changed on %(date)s (%(before)s → %(after)s). This run uses %(used)s, the province on the pay date."
+msgstr "La province d’emploi de %(worker)s a changé le %(date)s (%(before)s → %(after)s). Cette paie utilise %(used)s, la province à la date de paie."
+
+msgid "No terminated employee has hours in this period."
+msgstr "Aucun employé dont l’emploi a pris fin n’a d’heures dans cette période."
+
+msgid "No employee has a negative net pay."
+msgstr "Aucun employé n’a une paie nette négative."
+
+msgid "Every account the payroll journal needs is mapped."
+msgstr "Tous les comptes dont l’écriture de paie a besoin sont associés."
+
+msgid "Everyone paid by direct deposit has bank details."
+msgstr "Toutes les personnes payées par dépôt direct ont des coordonnées bancaires."
+
+msgid "No province of employment changed during the period."
+msgstr "Aucune province d’emploi n’a changé pendant la période."
+
+#, python-format
+msgid "TD1 claim amounts are on file (%(count)d employee)."
+msgid_plural "TD1 claim amounts are on file (%(count)d employees)."
+msgstr[0] "Les montants de demande TD1 sont au dossier (%(count)d employé)."
+msgstr[1] "Les montants de demande TD1 sont au dossier (%(count)d employés)."
+
+#, python-format
+msgid "Every employee has a SIN (%(count)d employee)."
+msgid_plural "Every employee has a SIN (%(count)d employees)."
+msgstr[0] "Chaque employé a un NAS (%(count)d employé)."
+msgstr[1] "Chaque employé a un NAS (%(count)d employés)."
+
+#, python-format
+msgid "SINs pass the CRA check digit (%(count)d employee)."
+msgid_plural "SINs pass the CRA check digit (%(count)d employees)."
+msgstr[0] "Les NAS passent le chiffre de contrôle de l’ARC (%(count)d employé)."
+msgstr[1] "Les NAS passent le chiffre de contrôle de l’ARC (%(count)d employés)."
+
+msgid "Add, change and archive pay schedules (frequency, period dates, pay date rules)"
+msgstr "Ajouter, modifier et archiver des calendriers de paie (fréquence, dates des périodes, règles de date de paie)"
+
+msgid "Choose an employee of this organisation."
+msgstr "Choisissez un employé de cette organisation."
+
+msgid "Choose employees of this organisation."
+msgstr "Choisissez des employés de cette organisation."
+
+msgid "Choose one of this organisation's pay schedules."
+msgstr "Choisissez un des calendriers de paie de cette organisation."
+
+msgid "Choose the pay date."
+msgstr "Choisissez la date de paie."
+
+msgid "Choose the pay period."
+msgstr "Choisissez la période de paie."
+
+msgid "Only hourly employees are paid by the hour; change a salaried amount instead."
+msgstr "Seuls les employés horaires sont payés à l’heure; modifiez plutôt le montant du salaire."
+
+msgid "Pay runs already use this schedule's periods, so its frequency and first period can't change. Add a new schedule instead."
+msgstr "Des paies utilisent déjà les périodes de ce calendrier : sa fréquence et sa première période ne peuvent plus changer. Ajoutez plutôt un nouveau calendrier."
+
+msgid "Prepare pay runs: create them, change hours and earnings, calculate, submit for approval and discard drafts"
+msgstr "Préparer les paies : les créer, modifier les heures et les gains, calculer, soumettre pour approbation et supprimer les brouillons"
+
+msgid "Say what changes."
+msgstr "Indiquez ce qui change."
+
+#, python-format
+msgid "There's already a regular pay run for %(start)s – %(end)s on this schedule."
+msgstr "Il existe déjà une paie régulière du %(start)s au %(end)s pour ce calendrier."
+
+msgid "There's already a regular pay run for this period."
+msgstr "Il existe déjà une paie régulière pour cette période."
+
+msgid "There's no pay schedule with this id in this organisation."
+msgstr "Aucun calendrier de paie ne correspond à cet identifiant dans cette organisation."
+
+msgid "This employee isn't in the run."
+msgstr "Cet employé ne fait pas partie de la paie."
+
+msgid "This item isn't in the run."
+msgstr "Cet élément ne fait pas partie de la paie."
+
+msgid "This pay schedule is inactive: activate it first."
+msgstr "Ce calendrier de paie est inactif : activez-le d’abord."
+
+msgid "Use a date like 2026-12-11."
+msgstr "Utilisez une date comme 2026-12-11."
+
+msgid "Use whole numbers for limit and offset."
+msgstr "Utilisez des nombres entiers pour limit et offset."
+
+msgid "Use year=2026, or from=2026-12-01 and count=6."
+msgstr "Utilisez year=2026, ou from=2026-12-01 et count=6."
+
+msgid "Approved timesheet hours"
+msgstr "Heures approuvées des feuilles de temps"
+
+msgid "Pay runs"
+msgstr "Paies"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

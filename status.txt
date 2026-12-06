@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1735   Remaining: 1052   Progress: 62.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 1742   Remaining: 1045   Progress: 62.50%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2192,7 +2192,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-04-T08 — Acknowledgement model (worker, document version, acknowledged_at, IP)
 
 [N-02]
-❌ N-02-T06 — Pre-flight checks service (TD1 missing, bank missing for DD, invalid SIN, terminated with hours, province change, negative net, missing GL mapping)
+✅ N-02-T06 — Pre-flight checks service (TD1 missing, bank missing for DD, invalid SIN, terminated with hours, province change, negative net, missing GL mapping)
 
 [M-05]
 ✅ M-05-T07 — Policy + PolicyVersion models; publish triggers acknowledgement requests
@@ -2211,12 +2211,12 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ M-03-T14 — Balances tab on profile + manual adjustment with reason (audited)
 
 [N-02]
-❌ N-02-T03 — Period generator (dateutil rrule) incl. holiday adjustment and 27-period year detection
-❌ N-02-T13 — APIs /payroll/schedules/, /payroll/runs/ (+ /calculate/, /submit/, /approve/, /post/, /reverse/) feature payroll.core
-❌ N-02-T14 — Schedules settings UI with period preview list
-❌ N-02-T15 — Wizard step 1 (period, pay date, pre-flight checklist with fix links)
-❌ N-02-T16 — Wizard step 2 hours & earnings grid (virtualised, keyboard, changed-cell highlight, import timesheets J-02)
-❌ N-02-T19 — Pay-runs list (status chips, filters, saved views) + quick-create Alt+P
+✅ N-02-T03 — Period generator (dateutil rrule) incl. holiday adjustment and 27-period year detection
+✅ N-02-T13 — APIs /payroll/schedules/, /payroll/runs/ (+ /calculate/, /submit/, /approve/, /post/, /reverse/) feature payroll.core
+✅ N-02-T14 — Schedules settings UI with period preview list
+✅ N-02-T15 — Wizard step 1 (period, pay date, pre-flight checklist with fix links)
+✅ N-02-T16 — Wizard step 2 hours & earnings grid (virtualised, keyboard, changed-cell highlight, import timesheets J-02)
+✅ N-02-T19 — Pay-runs list (status chips, filters, saved views) + quick-create Alt+P
 
 [N-13]
 ✅ N-13-T03 — StatPayRule model (eligibility params, lookback window, divisor, premium multiplier) seeded ON, BC, AB, QC, NS, MB, SK, federal

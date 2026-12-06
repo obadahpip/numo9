@@ -1,10 +1,11 @@
 "use client";
 
 /**
- * Pay-run wizard, steps 4–5 (N-02-T18), `/o/:org/payroll/runs/:id`: the stepper, the step the
- * run's status belongs to — Approve for a submitted run, Post & pay for an approved, posted, paid
- * or voided one — and the persistent summary rail. Steps 1–3 (period and pre-flight, hours and
- * earnings, review: N-02-T15…T17) aren't built yet: a draft or calculated run says so.
+ * Pay-run wizard, `/o/:org/payroll/runs/:id`: the stepper, the step the run's status belongs to —
+ * Period & pre-flight for a draft (N-02-T15), Approve for a submitted run, Post & pay for an
+ * approved, posted, paid or voided one (N-02-T18) — and the persistent summary rail. A draft or
+ * calculated run may go back to earlier steps (`?step=1`); step 2 is hours & earnings (N-02-T16,
+ * `?worker=` focuses an employee's row), step 3 (review, N-02-T17 — needs N-04) isn't built yet.
  */
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
@@ -13,17 +14,33 @@ import { useFormatMessage } from "@/i18n";
 
 import { ApproveStep } from "./ApproveStep";
 import { formatPeriod } from "./format";
+import { HoursStep } from "./HoursStep";
 import { rm } from "./messages";
+import { PeriodStep } from "./PeriodStep";
 import { PostStep } from "./PostStep";
 import { RunStepper } from "./RunStepper";
 import { payRunApi, stepOf, type PayRunSummary } from "./runApi";
 import { SummaryRail } from "./SummaryRail";
 
-export function PayRunWizardScreen({ org, id }: Readonly<{ org: string; id: string }>) {
+/** The step to open: the one asked for (`?step=`) when the run's status allows it, else its own. */
+export function openingStep(status: PayRunSummary["status"], asked?: number): number {
+  const own = stepOf(status);
+  // A draft may open hours & earnings; a calculated run may go back to steps 1–2.
+  const reachable = status === "draft" ? 2 : status === "calculated" ? 3 : 0;
+  return asked && asked >= 1 && asked <= reachable ? asked : own;
+}
+
+export function PayRunWizardScreen({
+  org,
+  id,
+  initialStep,
+  focusWorker,
+}: Readonly<{ org: string; id: string; initialStep?: number; focusWorker?: string }>) {
   const fm = useFormatMessage();
   const locale = useLocale();
   const [run, setRun] = useState<PayRunSummary | null>(null);
   const [failed, setFailed] = useState(false);
+  const [asked, setAsked] = useState<number | undefined>(initialStep);
 
   const load = useCallback(async () => {
     const answer = await payRunApi.get(org, id);
@@ -49,7 +66,13 @@ export function PayRunWizardScreen({ org, id }: Readonly<{ org: string; id: stri
       </p>
     );
   }
-  const step = stepOf(run.status);
+  const step = openingStep(run.status, asked);
+  const goTo = (next: number) => {
+    setAsked(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("step", String(next));
+    window.history.replaceState(null, "", url.toString());
+  };
   return (
     <div className="flex flex-col gap-4 p-6">
       <h1 className="text-2xl font-semibold text-fg">
@@ -61,9 +84,20 @@ export function PayRunWizardScreen({ org, id }: Readonly<{ org: string; id: stri
       <RunStepper current={step} />
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div>
+          {step === 1 && <PeriodStep org={org} run={run} onNext={() => goTo(2)} />}
           {step === 4 && <ApproveStep org={org} run={run} onChange={setRun} />}
           {step === 5 && <PostStep org={org} run={run} onChange={setRun} />}
-          {step < 4 && (
+          {step === 2 && (
+            <HoursStep
+              org={org}
+              run={run}
+              onChange={setRun}
+              onBack={() => goTo(1)}
+              onNext={() => goTo(3)}
+              focusWorker={focusWorker}
+            />
+          )}
+          {step === 3 && (
             <p className="text-sm text-fg-muted">
               {fm(rm.earlierSteps, { status: run.status_label.toLowerCase() })}
             </p>

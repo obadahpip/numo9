@@ -36,6 +36,8 @@ test("? sheet, N C opens a new contact, inline hints, nothing while typing", asy
     "N A",
     "N T",
     "Alt+T", // F-06-T08: transfer money also has a direct shortcut
+    "N W", // N-02-T19: new pay run, also Alt+P
+    "Alt+P",
     "N U",
   ]);
   await expectAccessible(page);

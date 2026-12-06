@@ -61,6 +61,7 @@ describe("keyboard shortcuts (A-09-T08)", () => {
       "N A",
       "N T",
       "N L",
+      "N W",
       "N U",
     ]);
     expect(rows[10]).toHaveTextContent("Add loan");

@@ -1,5 +1,6 @@
 """Permissions of the Payroll module (Component N). N-01-T06: see the constants in use; N-02-T18:
-see, approve and post pay runs (approving also needs a pay-run approval limit, A-03)."""
+see, approve and post pay runs (approving also needs a pay-run approval limit, A-03); N-02-T13:
+prepare pay runs and manage pay schedules."""
 
 from __future__ import annotations
 
@@ -45,5 +46,28 @@ RUNS_POST = register(
         _("Post approved pay runs to the ledger as payroll journals"),
         "payroll",
         Risk.HIGH,
+    )
+)
+
+# ---- pay schedules and run preparation (N-02-T13) --------------------------------------------
+
+RUNS_PREPARE = register(
+    Permission(
+        "payroll.runs.prepare",
+        _(
+            "Prepare pay runs: create them, change hours and earnings, calculate, submit for "
+            "approval and discard drafts"
+        ),
+        "payroll",
+        Risk.HIGH,
+    )
+)
+
+SCHEDULES_MANAGE = register(
+    Permission(
+        "payroll.schedules.manage",
+        _("Add, change and archive pay schedules (frequency, period dates, pay date rules)"),
+        "payroll",
+        Risk.MEDIUM,
     )
 )

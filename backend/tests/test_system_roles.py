@@ -190,6 +190,9 @@ def test_functional_roles_start_small() -> None:
         "payroll.runs.post",
         "hr.documents.view",  # M-05-T05: HR letters read-only
         "hr.leave.view",  # M-03-T10: leave read-only (vacation flows into pay runs)
+        # N-02-T13: prepare pay runs and manage pay schedules.
+        "payroll.runs.prepare",
+        "payroll.schedules.manage",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

@@ -22,6 +22,17 @@ class PayrollConfig(AppConfig):
         from . import notifications  # noqa: F401  (pay-run approval events, N-02-T08)
 
         SWEEP_FACTORIES["payroll.PayRun"] = _sweep_run
+        # Pre-flight "TD1 missing" reads the TD1 records of M-04-T04 (seam of N-02-T06).
+        from numo9.people.td1 import has_td1
+
+        from .preflight import register_td1_lookup
+
+        register_td1_lookup(has_td1)
+        # Saved views of the pay-runs list (N-02-T19).
+        from numo9.workspace.saved_views import register_list
+
+        register_list("payroll.runs", _("Pay runs"))
+        SWEEP_FACTORIES["payroll.PaySchedule"] = _sweep_schedule
 
         # Pay-run transition events in the audit viewer (N-02-T20): labels and ?scope=payroll.
         from numo9.audit.presenter import ACTION_LABELS
@@ -69,3 +80,24 @@ def _sweep_run(organisation: Any) -> Any:
         )
         run.save()
         return run
+
+
+def _sweep_schedule(organisation: Any) -> Any:
+    """A bi-weekly schedule for the tenant sweep (N-02-T13)."""
+    import datetime as dt
+    import uuid
+
+    from numo9.tenancy.context import org_context
+
+    from .models import PayFrequency, PaySchedule
+
+    with org_context(organisation):
+        row = PaySchedule(
+            organisation=organisation,
+            name=f"Sweep {uuid.uuid4().hex[:8]}",
+            frequency=PayFrequency.BIWEEKLY,
+            anchor_date=dt.date(2026, 1, 4),
+            pay_date_offset_days=6,
+        )
+        row.save()
+        return row
