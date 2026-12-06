@@ -977,6 +977,25 @@ defaults on first read.
 | Column | Type | Null | Rules / meaning |
 |---|---|---|---|
 | `terminated_access_days` | smallint | no | Days after the last day a terminated employee still reads pay stubs and slips (default 90) |
+| `approve_bank_changes`, `approve_td1_changes` | boolean | no | Self-service direct-deposit / TD1 changes wait for HR (default true) or apply at once (M-06-T05) |
+
+#### `people_profilechangerequest` — Profile change request {#people-profilechangerequest}
+
+A direct-deposit or TD1 change an employee asked for in self-service (M-06-T05). Address,
+telephone and emergency contact never wait: they are saved on `people_worker` at once (columns
+`emergency_contact_name`, `emergency_contact_relationship`, `emergency_contact_phone`, E.164) and
+audited old → new.
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `worker_id` | bigint → `people_worker` | no | `PROTECT`; one pending request per worker and kind (`people_profilechange_one_pending`) |
+| `kind` | varchar(8) | no | `bank`, `td1` (`people_profilechange_kind_valid`) |
+| `status` | varchar(10) | no | `pending`, `applied`, `rejected` — a rejection needs a reason (`people_profilechange_rejection_reason`) |
+| `payload` | jsonb | no | TD1: jurisdiction, tax year, total claim amount, additional tax, flags; bank: the masked account only |
+| `direct_deposit_id` | bigint → `people_directdepositsubmission` | yes | The encrypted numbers and the void cheque (bank) |
+| `td1_claim_id` | bigint → `people_td1claim` | yes | The form created when applied (TD1) |
+| `effective_from` | date | no | First pay date not yet processed for the worker (day after the latest pay date of runs past draft, voided excluded) |
+| `requested_by_id`, `reviewed_by_id`, `reviewed_at`, `rejection_reason` | — | no / yes | The decider is never the requester or the employee |
 
 ### Worker classification (N-11) {#people-classification}
 

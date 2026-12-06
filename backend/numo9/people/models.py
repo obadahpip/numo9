@@ -185,6 +185,16 @@ class Worker(AuditedModel, OrgOwnedModel):
         related_name="workers",
         verbose_name=_("linked contact"),
     )
+    # Emergency contact (M-06-T05): kept up to date by the employee in self-service.
+    emergency_contact_name = models.CharField(
+        _("emergency contact"), max_length=150, blank=True, default="", db_default=""
+    )
+    emergency_contact_relationship = models.CharField(
+        _("relationship"), max_length=60, blank=True, default="", db_default=""
+    )
+    emergency_contact_phone = models.CharField(
+        _("emergency contact telephone"), max_length=20, blank=True, default="", db_default=""
+    )
 
     #: The encrypted columns are masked by type ("SIN changed", no value); the cached last three
     #: digits follow the SIN, so they add nothing to the history (M-01-T08).
@@ -298,6 +308,11 @@ class Worker(AuditedModel, OrgOwnedModel):
                 self.phone = normalise_phone(self.phone)
             except ValidationError as error:
                 errors.setdefault("phone", []).append(error)
+        if self.emergency_contact_phone:
+            try:
+                self.emergency_contact_phone = normalise_phone(self.emergency_contact_phone)
+            except ValidationError as error:
+                errors.setdefault("emergency_contact_phone", []).append(error)
         if self.employee_number and self._number_taken(self.employee_number):
             refuse(
                 "employee_number",
@@ -944,6 +959,7 @@ from .classification_models import (  # noqa: E402, F401
     FactorQuestion,
 )
 from .selfservice_models import (  # noqa: E402, F401  (self-service link and settings, M-06)
+    ProfileChangeRequest,
     SelfServiceSettings,
     WorkerUser,
 )

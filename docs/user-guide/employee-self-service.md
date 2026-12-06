@@ -80,6 +80,24 @@ with the pay-stub release; until then the latest pay is on your home.)
 (masked: `•••• 4521`) and TD1 tax credits. Some changes apply at once, others go to HR first —
 see [Changing your details](#changing-your-details).
 
+## Changing your details
+
+| What | When it applies |
+|---|---|
+| Home address, telephone, emergency contact, preferred name, language | **At once** — saved when you press Save; your employer's history records the old and new values |
+| Direct deposit (bank account) | **From your next pay run.** Enter the institution (3 digits), transit (5) and account (7–12) numbers and add a photo or PDF of a void cheque or a bank letter. Usually HR checks it first; once approved, your next pay goes to the new account — a pay already processed doesn't change |
+| TD1 tax credits (federal, or your province's) | **From your next pay run** — the form starts the day after your last processed pay date, so pays already calculated or paid keep the old figures. Usually HR approves it first |
+
+Whether direct-deposit and TD1 changes wait for HR is your organisation's choice. **Your changes**
+on the profile lists them: ◷ Waiting for HR, ✓ Applied, ✕ Rejected — with HR's reason. You're
+notified when HR decides. Sending a new change of the same kind replaces one still waiting. Your
+legal name, SIN and pay can only be changed by HR.
+
+For HR: the pending changes are listed under `GET /api/v1/o/<org>/people/profile-changes` and
+decided with `…/profile-changes/<id>/decision` (approve, or reject with a reason; nobody decides
+their own change). The setting is `…/people/self-service-settings` (approval of direct-deposit
+and TD1 changes — on by default — and the days terminated employees keep their stubs and slips).
+
 ## When your job ends
 
 Your access stays open to read your **pay stubs and tax slips** for a period after your last day

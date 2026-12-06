@@ -44,4 +44,11 @@ urlpatterns = [
     ),
     path(f"{ME}/profile", api.ProfileView.as_view(), name="me-profile"),
     path(f"{ME}/tour", self_service_api.TourView.as_view(), name="me-tour"),
+    path(f"{ME}/profile/changes", api.ProfileChangeListView.as_view(), name="me-profile-changes"),
+    path(f"{ME}/uploads", api.UploadView.as_view(), name="me-uploads"),
+    path(
+        f"{ME}/uploads/<uuid:public_id>/finalize",
+        api.UploadFinalizeView.as_view(),
+        name="me-upload-finalize",
+    ),
 ]

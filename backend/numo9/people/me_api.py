@@ -799,9 +799,35 @@ def api_error_not_found() -> Exception:
 # ---- profile -------------------------------------------------------------------------------------
 
 
-def profile_body(worker: Worker) -> dict[str, Any]:
-    from numo9.people import direct_deposit, td1
+def change_body(row: Any) -> dict[str, Any]:
+    """A profile change request — never a bank number (the masked account only)."""
+    return {
+        "id": str(row.public_id),
+        "kind": row.kind,
+        "status": row.status,
+        "values": row.payload,
+        "effective_from": row.effective_from,
+        "requested_at": row.created_at,
+        "decided_at": row.reviewed_at,
+        "decided_by": (row.reviewed_by.name or row.reviewed_by.email) if row.reviewed_by else None,
+        "rejection_reason": row.rejection_reason,
+    }
 
+
+def recent_changes(worker: Worker) -> list[Any]:
+    from .selfservice_models import ProfileChangeRequest
+
+    return list(
+        ProfileChangeRequest.objects.filter(worker=worker, deleted_at__isnull=True)
+        .select_related("reviewed_by")
+        .order_by("-created_at", "-id")[:20]
+    )
+
+
+def profile_body(worker: Worker) -> dict[str, Any]:
+    from numo9.people import direct_deposit, profile_changes, td1, worker_users
+
+    settings = worker_users.settings_for(worker.organisation)
     year = _today().year
     forms = [
         {
@@ -829,6 +855,11 @@ def profile_body(worker: Worker) -> dict[str, Any]:
             "province": worker.province,
             "postal_code": worker.postal_code,
         },
+        "emergency_contact": {
+            "name": worker.emergency_contact_name,
+            "relationship": worker.emergency_contact_relationship,
+            "phone": worker.emergency_contact_phone,
+        },
         "province_of_employment": worker.province_of_employment,
         "sin": pii.sin_masked(worker),
         "pay_method": worker.pay_method,
@@ -838,7 +869,55 @@ def profile_body(worker: Worker) -> dict[str, Any]:
             "pending": direct_deposit.masked(pending) if pending is not None else None,
         },
         "td1": {"tax_year": year, "forms": forms},
+        "approvals": {
+            "bank": settings.approve_bank_changes,
+            "td1": settings.approve_td1_changes,
+        },
+        "next_effective": profile_changes.effective_day(worker),
+        "changes": [change_body(c) for c in recent_changes(worker)],
     }
+
+
+class ProfileInput(serializers.Serializer[Any]):
+    preferred_name = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    language = serializers.ChoiceField(choices=["en-ca", "fr-ca"], required=False)
+    phone = serializers.CharField(max_length=20, required=False, allow_blank=True)
+    address_line1 = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    address_line2 = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    city = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    province = serializers.CharField(max_length=2, required=False, allow_blank=True)
+    postal_code = serializers.CharField(max_length=7, required=False, allow_blank=True)
+    emergency_contact_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+    emergency_contact_relationship = serializers.CharField(
+        max_length=60, required=False, allow_blank=True
+    )
+    emergency_contact_phone = serializers.CharField(max_length=20, required=False, allow_blank=True)
+
+
+class ChangeInput(serializers.Serializer[Any]):
+    kind = serializers.ChoiceField(choices=["bank", "td1"])
+    institution = serializers.CharField(max_length=3, required=False, allow_blank=True)
+    transit = serializers.CharField(max_length=5, required=False, allow_blank=True)
+    account = serializers.CharField(max_length=12, required=False, allow_blank=True)
+    document = serializers.UUIDField(required=False, allow_null=True)
+    jurisdiction = serializers.CharField(max_length=3, required=False)
+    tax_year = serializers.IntegerField(min_value=2000, max_value=2100, required=False)
+    total_claim_amount = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    additional_tax = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    multiple_employers = serializers.BooleanField(required=False)
+    non_resident = serializers.BooleanField(required=False)
+    exempt = serializers.BooleanField(required=False)
+
+
+def _own_document(user: Any, public_id: Any) -> Any:
+    from numo9.files.models import Document
+
+    found = Document.objects.filter(
+        public_id=public_id, deleted_at__isnull=True, created_by=user
+    ).first()
+    if found is None:
+        raise serializers.ValidationError({"document": [_("Upload the document first.")]})
+    return found
 
 
 class ProfileView(SelfServiceScope, APIView):
@@ -847,6 +926,140 @@ class ProfileView(SelfServiceScope, APIView):
     @extend_schema(operation_id="me_profile_get", responses={200: OpenApiTypes.OBJECT})
     def get(self, request: Request, org: Any) -> Response:
         return Response(profile_body(self.self_worker(request)))
+
+    @requires_permission(MEMBER)
+    @requires_feature(HR_WRITE)
+    @extend_schema(
+        operation_id="me_profile_update", request=ProfileInput, responses={200: OpenApiTypes.OBJECT}
+    )
+    def patch(self, request: Request, org: Any) -> Response:
+        """Address, telephone, emergency contact, preferred name and language: saved at once."""
+        from numo9.contacts.api import drf_errors
+
+        from . import profile_changes
+
+        data = _valid(ProfileInput, request.data)
+        try:
+            worker = profile_changes.update_profile(self.self_worker(request), data, request.user)
+        except DjangoValidationError as error:
+            raise drf_errors(error) from error
+        return Response(profile_body(worker))
+
+
+class ProfileChangeListView(SelfServiceScope, APIView):
+    @requires_permission(MEMBER)
+    @requires_feature(HR_READ)
+    @extend_schema(operation_id="me_profile_changes", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        return Response(
+            {"results": [change_body(c) for c in recent_changes(self.self_worker(request))]}
+        )
+
+    @requires_permission(MEMBER)
+    @requires_feature(HR_WRITE)
+    @extend_schema(
+        operation_id="me_profile_change_create",
+        request=ChangeInput,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        """A direct-deposit or TD1 change: waits for HR, or applies at once (organisation's
+        setting); effective from the next unprocessed pay run."""
+        from numo9.contacts.api import drf_errors
+
+        from . import profile_changes
+
+        data = _valid(ChangeInput, request.data)
+        worker = self.self_worker(request)
+        try:
+            if data["kind"] == "bank":
+                document = (
+                    _own_document(request.user, data["document"]) if data.get("document") else None
+                )
+                row = profile_changes.request_bank(
+                    worker,
+                    request.user,
+                    data.get("institution", ""),
+                    data.get("transit", ""),
+                    data.get("account", ""),
+                    document=document,
+                )
+            else:
+                missing = [
+                    k for k in ("jurisdiction", "tax_year", "total_claim_amount") if k not in data
+                ]
+                if missing:
+                    raise serializers.ValidationError(
+                        {k: [_("This field is required.")] for k in missing}
+                    )
+                extra = {k: data[k] for k in profile_changes.TD1_FIELDS if k in data}
+                row = profile_changes.request_td1(
+                    worker,
+                    request.user,
+                    data["jurisdiction"],
+                    data["tax_year"],
+                    data["total_claim_amount"],
+                    **extra,
+                )
+        except DjangoValidationError as error:
+            raise drf_errors(error) from error
+        return Response(change_body(row), status=status.HTTP_201_CREATED)
+
+
+class UploadInput(serializers.Serializer[Any]):
+    name = serializers.CharField(max_length=255)
+    size = serializers.IntegerField(min_value=0)
+
+
+class UploadView(SelfServiceScope, APIView):
+    """Start an upload of your own document (void cheque, signed TD1): A-06 presigned flow."""
+
+    @requires_permission(MEMBER)
+    @requires_feature(HR_WRITE)
+    @extend_schema(
+        operation_id="me_upload_start", request=UploadInput, responses={201: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.files import services
+        from numo9.files.api import storage_errors
+        from numo9.files.models import MAX_FILE_SIZE
+        from numo9.files.serializers import DocumentSerializer
+
+        self.self_worker(request)
+        data = _valid(UploadInput, request.data)
+        with storage_errors():
+            document, form = services.create_upload(data["name"], data["size"], user=request.user)
+        return Response(
+            {
+                "document": DocumentSerializer(document).data,
+                "upload": {"url": form["url"], "fields": form["fields"]},
+                "max_size": MAX_FILE_SIZE,
+            },
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class UploadFinalizeView(SelfServiceScope, APIView):
+    self_owner, self_field = "user", "created_by"
+
+    @requires_permission(MEMBER)
+    @requires_feature(HR_WRITE)
+    @extend_schema(
+        operation_id="me_upload_finalize", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.files import services, storage
+        from numo9.files.api import storage_errors
+        from numo9.files.models import Document
+        from numo9.files.serializers import DocumentSerializer
+
+        document = self.own(request, Document.objects.filter(deleted_at__isnull=True), public_id)
+        with storage_errors():
+            try:
+                shown = services.finalize_upload(document)
+            except storage.ForeignDocument as exc:
+                raise api_error_not_found() from exc
+        return Response(dict(DocumentSerializer(shown).data))
 
 
 # ---- the root: who you are here and the home cards -------------------------------------------

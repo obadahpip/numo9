@@ -43,6 +43,21 @@ urlpatterns = [
         f"{WORKER}/reveal-sin", reveal_api.RevealSinView.as_view(), name="people-worker-reveal-sin"
     ),
     path(
+        f"{ORG}people/profile-changes",
+        self_service_api.ProfileChangeListView.as_view(),
+        name="people-profile-changes",
+    ),
+    path(
+        f"{ORG}people/profile-changes/<uuid:public_id>/decision",
+        self_service_api.ProfileChangeDecisionView.as_view(),
+        name="people-profile-change-decision",
+    ),
+    path(
+        f"{ORG}people/self-service-settings",
+        self_service_api.SelfServiceSettingsView.as_view(),
+        name="people-self-service-settings",
+    ),
+    path(
         f"{WORKER}/self-service",
         self_service_api.WorkerSelfServiceView.as_view(),
         name="people-worker-self-service",

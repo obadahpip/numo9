@@ -17,6 +17,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import CORE, requires_feature
+from numo9.files.models import Document
 from numo9.leave import requests as leave_requests
 from numo9.people.me_sweep import me_endpoints, run_me_sweep
 from numo9.people.self_service import SelfServiceScope
@@ -43,6 +44,14 @@ def sweep_objects(t: dict[str, Any]) -> dict[str, tuple[str, str]]:
             claim = ExpenseClaim(organisation=org, claimant=user, title=f"Taxi {key}")
             claim.save()
             time = entry(user, t["project"], dt.date(2026, 11, 23), 60)
+            upload = Document.objects.create(
+                organisation=org,
+                file_key=f"org/{key}.pdf",
+                name=f"void-cheque-{key}.pdf",
+                mime="application/pdf",
+                size=1000,
+                created_by=user,
+            )
             for name, value in (
                 ("me-pay-stub", line.public_id),
                 ("me-pay-stub-pdf", line.public_id),
@@ -52,6 +61,7 @@ def sweep_objects(t: dict[str, Any]) -> dict[str, tuple[str, str]]:
                 ("me-claim", claim.public_id),
                 ("me-claim-submit", claim.public_id),
                 ("me-timesheet", time.public_id),
+                ("me-upload-finalize", upload.public_id),
             ):
                 ids.setdefault(name, []).append(str(value))
     return {name: (a, b) for name, (a, b) in ids.items()}
@@ -66,7 +76,7 @@ def test_every_me_endpoint_is_isolated_between_two_employees(t: dict[str, Any]) 
     people = {"a": (t["maya"], t["u_maya"]), "b": (t["omar"], t["u_omar"])}
     objects = sweep_objects(t)
     results = run_me_sweep(ME_URLS, people, objects)
-    assert len(results) == len(me_endpoints(ME_URLS)) == 19
+    assert len(results) == len(me_endpoints(ME_URLS)) == 22
     assert [(r.route, r.problems) for r in results if not r.ok] == []
     stub = next(r for r in results if r.name == "me-pay-stub")
     assert stub.statuses["a:GET"] == 404 and stub.statuses["own:GET"] == 200

@@ -41,6 +41,7 @@ from .models import Worker
 from .permissions import WORKER_EDIT, WORKER_VIEW
 from .reveal_api import live_worker
 from .self_service import SelfServiceScope
+from .selfservice_models import ChangeStatus, ProfileChangeRequest, SelfServiceSettings
 
 READ, WRITE = "payroll.hr_core.read", "payroll.hr_core.write"
 
@@ -122,3 +123,134 @@ class TourView(SelfServiceScope, APIView):
     def post(self, request: Request, org: Any) -> Response:
         row = worker_users.complete_tour(self.self_link(request))
         return Response({"tour_completed": row.tour_completed_at is not None})
+
+
+# ---- profile change requests and settings, for HR (M-06-T05) -------------------------------------
+
+
+def hr_change_body(row: Any) -> dict[str, Any]:
+    from .me_api import change_body
+
+    return {
+        **change_body(row),
+        "worker": {"id": str(row.worker.public_id), "name": row.worker.display_name},
+        "requested_by": row.requested_by.name or row.requested_by.email,
+        "documents": (
+            [d.name for d in direct_deposit_documents(row.direct_deposit)]
+            if row.direct_deposit_id
+            else []
+        ),
+    }
+
+
+def direct_deposit_documents(submission: Any) -> list[Any]:
+    from .direct_deposit import documents
+
+    return documents(submission)
+
+
+class DecisionInput(serializers.Serializer[Any]):
+    decision = serializers.ChoiceField(choices=["approve", "reject"])
+    reason = serializers.CharField(max_length=300, required=False, allow_blank=True, default="")
+
+
+class SettingsInput(serializers.Serializer[Any]):
+    terminated_access_days = serializers.IntegerField(min_value=0, max_value=2555, required=False)
+    approve_bank_changes = serializers.BooleanField(required=False)
+    approve_td1_changes = serializers.BooleanField(required=False)
+
+
+def settings_body(row: Any) -> dict[str, Any]:
+    return {
+        "terminated_access_days": row.terminated_access_days,
+        "approve_bank_changes": row.approve_bank_changes,
+        "approve_td1_changes": row.approve_td1_changes,
+    }
+
+
+class ProfileChangeListView(APIView):
+    """``GET people/profile-changes?status=pending|applied|rejected`` — employees' self-service
+    changes (pending by default), newest first."""
+
+    queryset = ProfileChangeRequest._base_manager.none()
+
+    @requires_permission(WORKER_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(operation_id="people_profile_changes", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any) -> Response:
+        wanted = str(request.query_params.get("status") or ChangeStatus.PENDING)
+        rows = (
+            ProfileChangeRequest.objects.filter(deleted_at__isnull=True, status=wanted)
+            .select_related("worker", "requested_by", "reviewed_by", "direct_deposit")
+            .order_by("-created_at", "-id")[:200]
+        )
+        return Response({"results": [hr_change_body(r) for r in rows]})
+
+
+class ProfileChangeDecisionView(APIView):
+    """``POST people/profile-changes/<id>/decision`` ``{decision: approve | reject, reason}``."""
+
+    queryset = ProfileChangeRequest._base_manager.none()
+
+    @requires_permission(WORKER_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="people_profile_change_decision",
+        request=DecisionInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from rest_framework.exceptions import NotFound
+
+        from . import profile_changes
+        from .selfservice_models import ProfileChangeRequest
+
+        row = ProfileChangeRequest.objects.filter(
+            public_id=public_id, deleted_at__isnull=True
+        ).first()
+        if row is None:
+            raise NotFound
+        incoming = DecisionInput(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        data = incoming.validated_data
+        try:
+            row = profile_changes.decide(row, request.user, data["decision"], data["reason"])
+        except DjangoValidationError as error:
+            raise drf_errors(error) from error
+        return Response(hr_change_body(row))
+
+
+class SelfServiceSettingsView(APIView):
+    """``GET`` / ``PATCH people/self-service-settings`` — HR approval of direct-deposit and TD1
+    changes (optional per organisation, default on) and how long terminated employees keep their
+    stubs and slips."""
+
+    queryset = SelfServiceSettings._base_manager.none()
+
+    @requires_permission(WORKER_VIEW.key)
+    @requires_feature(READ)
+    @extend_schema(
+        operation_id="people_self_service_settings", responses={200: OpenApiTypes.OBJECT}
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.tenancy.context import current_org
+
+        return Response(settings_body(worker_users.settings_for(current_org())))
+
+    @requires_permission(WORKER_EDIT.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="people_self_service_settings_update",
+        request=SettingsInput,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any) -> Response:
+        from numo9.tenancy.context import current_org
+
+        incoming = SettingsInput(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        row = worker_users.settings_for(current_org())
+        for name, value in incoming.validated_data.items():
+            setattr(row, name, value)
+        row.save()
+        return Response(settings_body(row))
