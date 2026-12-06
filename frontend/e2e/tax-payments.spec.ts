@@ -126,3 +126,14 @@ test("G-09-T30: assisted route (F2) — copy, deep link in a new tab, record it,
   expect(records).toHaveLength(1);
   expect(Date.now() - started).toBeLessThan(90_000);
 });
+
+test("G-09-T31: payment detail — the timeline equals the events", async ({ page }) => {
+  await mockCsrf(page);
+  const detail = paymentDetail();
+  await page.route(`${API}/payments/${PAY_ID}`, (route) => route.fulfill({ json: detail }));
+  await page.goto(`${PAGE}/${PAY_ID}`);
+  await expect(page.locator("[data-timeline] li")).toHaveCount(detail.timeline.length);
+  await expect(page.locator("[data-timeline] li").nth(1)).toContainText("Initiated → Submitted");
+  await expect(page.getByRole("button", { name: "Cancel payment" })).toBeVisible();
+  await expectAccessible(page);
+});
