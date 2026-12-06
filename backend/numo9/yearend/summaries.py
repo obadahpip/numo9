@@ -7,7 +7,10 @@ Summary lines follow the CRA forms:
 - **T4A Summary** (RC4157): lines 016 … 048 = the total of each slip box, line **088** = the number
   of slips, line **101** = the "other information" amounts not reported elsewhere (codes outside
   the main boxes), line **022** = income tax deducted, line **082** = remittances made, and the
-  difference — line **086** balance due (022 > 082) or line **084** overpayment.
+  difference — line **086** balance due (022 > 082) or line **084** overpayment;
+- **T5 Summary** (N-08-T13): the total of each slip box (10 / 11 / 12 dividends other than eligible,
+  13 interest, 24 / 25 / 26 eligible dividends, and the other boxes) and line **21** = the number
+  of slips. No tax is withheld on T5 income, so there are no remittances and no difference.
 
 Remittances come from the remittance schedule (N-07) through ``REMITTANCE_PROVIDERS`` — a seam
 N-07 registers (``slip type → callable(organisation, tax_year) → Decimal | None``). Without a
@@ -87,6 +90,8 @@ def summary_lines(
             lines["082"] = box_catalogue.money(remittances)
             difference = box_catalogue.money(totals.get("022", ZERO) - remittances)
             lines["086" if difference >= 0 else "084"] = abs(difference)
+    elif slip_type == SlipType.T5:
+        lines["21"] = count
     return lines
 
 
