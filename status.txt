@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1907   Remaining: 880   Progress: 68.42%
+TOTAL ATOMIC TASKS: 2787   Completed: 1908   Remaining: 879   Progress: 68.46%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2542,7 +2542,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T06 — OAuth 2.0 via django-oauth-toolkit: Application per org (owner), auth code + PKCE, client credentials, refresh rotation, consent screen listing scopes as products
 ✅ W-01-T07 — Scope catalogue ↔ U-01 feature key mapping; scope permission class returning 402 when product missing, 403 when scope missing
 ✅ W-01-T08 — Tenant sweep extended to every /api/public/v1 route with API-key and OAuth clients
-❌ W-01-T09 — Rate limiting per key and per org (Redis token bucket, S-06) with RateLimit-Limit/Remaining/Reset headers
+✅ W-01-T09 — Rate limiting per key and per org (Redis token bucket, S-06) with RateLimit-Limit/Remaining/Reset headers
 ❌ W-01-T10 — Idempotency-Key middleware for POST (store key+request hash+response 24 h)
 ❌ W-01-T11 — Cursor pagination + filtering conventions (updated_since, status, contact_id) shared mixins
 ❌ W-01-T12 — Resources read: organisation, accounts, tax codes, tracking

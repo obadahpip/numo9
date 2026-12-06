@@ -36,7 +36,7 @@ from numo9.catalogue.drf import CORE, RequiresFeature
 from numo9.rbac.drf import AUTHENTICATED, PUBLIC
 from numo9.tenancy.context import org_context
 
-from . import errors
+from . import errors, ratelimit
 from .auth import ApiKeyAuthentication, Principal
 from .oauth import OAuthTokenAuthentication
 from .permissions_drf import PublicApiPermission, principal_of
@@ -84,8 +84,33 @@ class PublicAPIView(APIView):
             self._tenant.enter_context(org_context(principal.organisation))
             # Audit (A-04-T04): events written in this request name the credential.
             request._request.api_client = principal.audit_meta()  # type: ignore[attr-defined]
+        if principal is not None:
+            self.apply_rate_limit(principal)
         self.check_permissions(request)
         self.check_throttles(request)
+
+    def apply_rate_limit(self, principal: Principal) -> None:
+        """Per-credential and per-organisation buckets (T09); 429 when either is empty."""
+        if not ratelimit.enabled():
+            return
+        outcome = ratelimit.take(principal)
+        if outcome is None:
+            return
+        self._ratelimit_headers = outcome.headers()
+        if not outcome.allowed:
+            raise errors.catalogue_error(errors.RATE_LIMITED, seconds=outcome.retry_after)
+
+    def finalize_response(
+        self, request: Request, response: Response, *args: Any, **kwargs: Any
+    ) -> Response:
+        response = super().finalize_response(request, response, *args, **kwargs)
+        for name, value in getattr(self, "_ratelimit_headers", {}).items():
+            response[name] = value
+        if response.status_code == 429 and isinstance(getattr(response, "data", None), dict):
+            retry = getattr(self, "_ratelimit_headers", {}).get("Retry-After")
+            if retry:
+                response.data.setdefault("retry_after", int(retry))
+        return response
 
     def get_exception_handler(self) -> Any:
         return errors.exception_handler

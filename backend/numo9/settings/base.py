@@ -345,6 +345,13 @@ TENANT_SWEEP_EXEMPT = [
 # Business routes that must declare a feature key per method (U-01-T07 check_feature_keys): the
 # organisation and practice routes, and the public API (W-01-T07).
 FEATURE_BUSINESS_ROUTES = [r"^api/v1/o/", r"^api/v1/p/", r"^api/public/v1/"]
+# Rate limits (W-01-T09, numo9/public_api/ratelimit.py): per credential and per organisation
+# (a package can set limits.public_api_requests_per_minute / public_api_burst).
+NUMO9_PUBLIC_API_RATE_LIMIT_ENABLED = env_bool("NUMO9_PUBLIC_API_RATE_LIMIT_ENABLED", True)
+NUMO9_PUBLIC_API_KEY_RATE_PER_MINUTE = env_int("NUMO9_PUBLIC_API_KEY_RATE_PER_MINUTE", 3600)
+NUMO9_PUBLIC_API_KEY_BURST = env_int("NUMO9_PUBLIC_API_KEY_BURST", 200)
+NUMO9_PUBLIC_API_ORG_RATE_PER_MINUTE = env_int("NUMO9_PUBLIC_API_ORG_RATE_PER_MINUTE", 6000)
+NUMO9_PUBLIC_API_ORG_BURST = env_int("NUMO9_PUBLIC_API_ORG_BURST", 300)
 # Pepper of the API-key hashes (secrets file); empty = derived from SECRET_KEY.
 NUMO9_API_KEY_PEPPER = env_str("NUMO9_API_KEY_PEPPER", "")
 # OAuth 2.0 (django-oauth-toolkit, W-01-T06): scopes = the public scope catalogue; PKCE (S256)
