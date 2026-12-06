@@ -197,6 +197,9 @@ def test_functional_roles_start_small() -> None:
         "payroll.items.view",
         "payroll.items.manage",
         "payroll.pay_items.manage",
+        # N-06-T09: create / download the direct-deposit file; set up EFT originators.
+        "payroll.eft.generate",
+        "payroll.eft.settings",
     }
     assert grants("organisation", "hr") == {
         "organisation.profile.view",

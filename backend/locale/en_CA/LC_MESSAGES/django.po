@@ -25996,3 +25996,15 @@ msgstr ""
 
 msgid "No one in %(run)s is paid by direct deposit: there is no file to create."
 msgstr ""
+
+msgid "There's no EFT originator with this id in this organisation."
+msgstr ""
+
+msgid "This pay run has no direct-deposit file yet: create it first."
+msgstr ""
+
+msgid "Create and download the direct-deposit (CPA 005) file of a posted pay run — the file holds employees' bank account numbers"
+msgstr ""
+
+msgid "Set up EFT originators: the bank, originator ID, data centre and return account the bank gave for its EFT service"
+msgstr ""

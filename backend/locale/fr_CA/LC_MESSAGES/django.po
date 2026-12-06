@@ -27861,3 +27861,15 @@ msgstr "Indiquez pourquoi le fichier de dépôt direct est créé de nouveau (pa
 
 msgid "No one in %(run)s is paid by direct deposit: there is no file to create."
 msgstr "Personne dans %(run)s n’est payé par dépôt direct : il n’y a aucun fichier à créer."
+
+msgid "There's no EFT originator with this id in this organisation."
+msgstr "Aucun émetteur TEF ne porte cet identifiant dans cette organisation."
+
+msgid "This pay run has no direct-deposit file yet: create it first."
+msgstr "Cette paie n’a pas encore de fichier de dépôt direct : créez-le d’abord."
+
+msgid "Create and download the direct-deposit (CPA 005) file of a posted pay run — the file holds employees' bank account numbers"
+msgstr "Créer et télécharger le fichier de dépôt direct (CPA 005) d’une paie comptabilisée — le fichier contient les numéros de compte bancaire des employés"
+
+msgid "Set up EFT originators: the bank, originator ID, data centre and return account the bank gave for its EFT service"
+msgstr "Configurer les émetteurs TEF : la banque, l’ID d’émetteur, le centre de traitement et le compte de retour fournis par la banque pour son service TEF"

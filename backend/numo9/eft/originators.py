@@ -19,6 +19,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils.translation import gettext as _
 
@@ -102,9 +103,22 @@ def save_originator(
                 other.save(update_fields=["is_default", "updated_at"])
         elif not row.active:
             row.is_default = False
-        row.full_clean(exclude=["created_by"])
+        try:
+            row.full_clean(exclude=["created_by"])
+        except ValidationError as error:
+            raise _own_codes(error) from None
         row.save()
         return row
+
+
+def _own_codes(error: ValidationError) -> ValidationError:
+    """Keep only the ``eft.originator.*`` message of a field that has one (Django's generic
+    "This field cannot be blank." says less than ours)."""
+    cleaned: dict[str, list[ValidationError]] = {}
+    for field, errors in error.error_dict.items():
+        own = [e for e in errors if str(e.code or "").startswith("eft.")]
+        cleaned[field] = own or list(errors)
+    return ValidationError(cleaned)
 
 
 def archive(originator: EFTOriginator, user: Any = None) -> EFTOriginator:

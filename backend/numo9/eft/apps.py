@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -23,3 +25,29 @@ class EFTConfig(AppConfig):
 
         ACTION_LABELS.update(ACTIONS)
         register_scope("eft", SCOPE_TYPES)
+
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        SWEEP_FACTORIES["eft.EFTOriginator"] = _sweep_originator
+
+
+def _sweep_originator(organisation: Any) -> Any:
+    """A payroll originator for the tenant sweep (N-06-T09)."""
+    import uuid
+
+    from .originators import save_originator
+
+    return save_originator(
+        organisation,
+        {
+            "name": f"Sweep payroll {uuid.uuid4().hex[:8]}",
+            "institution": "003",
+            "originator_id": "SWEEP00001",
+            "data_centre": "00310",
+            "short_name": "SWEEP",
+            "long_name": "Sweep Ltd.",
+            "return_institution": "003",
+            "return_transit": "01234",
+            "return_account": "5550001",
+        },
+    )
