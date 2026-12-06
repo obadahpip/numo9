@@ -31132,3 +31132,9 @@ msgstr ""
 
 msgid "Only a failed or cancelled payment can be tried again."
 msgstr ""
+
+msgid "Taxes due"
+msgstr ""
+
+msgid "Tax amounts owing to the CRA and Revenu Québec, and refunds expected."
+msgstr ""

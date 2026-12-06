@@ -10473,6 +10473,23 @@
         "send": "Envoyer de nouveau",
         "timeline": "Historique des statuts",
         "title": "{amount} — {label}"
+      },
+      "portal": {
+        "approvalItem": "{label} : {amount}, préparé par {person}",
+        "approvals": "En attente de votre approbation",
+        "approve": "Approuver et payer",
+        "approved": "Approuvé et envoyé.",
+        "title": "Taxes et impôts",
+        "viewOnly": "Une personne ayant le droit d’approuver approuve ce paiement."
+      },
+      "widget": {
+        "empty": "Aucune taxe ni aucun impôt à payer pour le moment.",
+        "item": "{label} — {amount}, échéance le {date}",
+        "list": "Taxes et impôts à payer",
+        "open": "Ouvrir les paiements fiscaux",
+        "overdue": "{count, plural, one {# en retard} other {# en retard}} : {amount}",
+        "refunds": "{count, plural, one {# remboursement prévu} other {# remboursements prévus}} : {amount}",
+        "total": "{count, plural, =0 {Rien à payer} one {# montant à payer : {amount}} other {# montants à payer : {amount}}}"
       }
     }
   },

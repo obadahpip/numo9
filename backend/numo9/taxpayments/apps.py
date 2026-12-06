@@ -33,6 +33,11 @@ class TaxPaymentsConfig(AppConfig):
         ACTION_LABELS.update(ACTIONS)
         register_scope("tax_payments", SCOPE_TYPES)
 
+        # The dashboard tile "Taxes due" (G-09-T32, K-05).
+        from .widget import register as register_widget
+
+        register_widget()
+
         # Tenant sweep (G-09-T27): an obligation and a payment for the API routes.
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
