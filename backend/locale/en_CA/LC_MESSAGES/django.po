@@ -30741,3 +30741,42 @@ msgstr ""
 
 msgid "invoice pay links"
 msgstr ""
+
+msgid "Waiting for the payer"
+msgstr ""
+
+msgid "Payment pending"
+msgstr ""
+
+msgid "Disputed"
+msgstr ""
+
+msgid "pay link"
+msgstr ""
+
+msgid "Stripe payment intent"
+msgstr ""
+
+msgid "balance when created"
+msgstr ""
+
+msgid "method shown"
+msgstr ""
+
+msgid "why it failed"
+msgstr ""
+
+msgid "customer payment"
+msgstr ""
+
+msgid "amount in Stripe Clearing (CAD)"
+msgstr ""
+
+msgid "succeeded at"
+msgstr ""
+
+msgid "online payment"
+msgstr ""
+
+msgid "online payments"
+msgstr ""

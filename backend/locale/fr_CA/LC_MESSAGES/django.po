@@ -32471,6 +32471,45 @@ msgstr "lien de paiement de facture"
 msgid "invoice pay links"
 msgstr "liens de paiement de facture"
 
+msgid "Waiting for the payer"
+msgstr "En attente du payeur"
+
+msgid "Payment pending"
+msgstr "Paiement en attente"
+
+msgid "Disputed"
+msgstr "Contesté"
+
+msgid "pay link"
+msgstr "lien de paiement"
+
+msgid "Stripe payment intent"
+msgstr "intention de paiement Stripe"
+
+msgid "balance when created"
+msgstr "solde à la création"
+
+msgid "method shown"
+msgstr "mode affiché"
+
+msgid "why it failed"
+msgstr "raison de l’échec"
+
+msgid "customer payment"
+msgstr "paiement client"
+
+msgid "amount in Stripe Clearing (CAD)"
+msgstr "montant dans le compte d’attente Stripe (CAD)"
+
+msgid "succeeded at"
+msgstr "réussi le"
+
+msgid "online payment"
+msgstr "paiement en ligne"
+
+msgid "online payments"
+msgstr "paiements en ligne"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

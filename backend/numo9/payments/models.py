@@ -504,3 +504,119 @@ class InvoicePayLink(OrgOwnedModel):
 
     def is_expired(self, now: Any = None) -> bool:
         return self.expires_at is not None and self.expires_at <= (now or timezone.now())
+
+
+class OnlinePaymentStatus(models.TextChoices):
+    REQUIRES_PAYMENT = "requires_payment", _("Waiting for the payer")
+    PROCESSING = "processing", _("Payment pending")
+    SUCCEEDED = "succeeded", _("Succeeded")
+    FAILED = "failed", _("Failed")
+    CANCELED = "canceled", _("Cancelled")
+    REFUNDED = "refunded", _("Refunded")
+    DISPUTED = "disputed", _("Disputed")
+
+
+class OnlinePayment(OrgOwnedModel):
+    """One online payment attempt of an invoice (P-02-T04): a Stripe PaymentIntent on the
+    organisation's connected account (direct charge).
+
+    ``revision`` is the invoice revision the intent was created for and ``balance_snapshot`` its
+    balance then: one intent per (revision, balance) — ``idempotency_key``
+    ``<org>:<revision>:<balance hash>`` is unique, so asking again for the same revision and balance
+    returns the same intent (P-02-T05). ``payment_intent_id`` (``pi_…``) is unique. ``status``
+    follows Stripe (``requires_payment`` → ``processing`` (PAD) → ``succeeded`` / ``failed``;
+    ``canceled`` when the invoice changed during checkout, P-02-T06; ``refunded`` / ``disputed``
+    P-05). ``d05_payment`` is the customer payment posted when it succeeded (D-05: Dr Stripe
+    Clearing / Cr AR, allocated to the current revision) — at most once (P-02-T07);
+    ``clearing_amount`` the CAD it put in Stripe Clearing (FX, P-02-T09).
+    """
+
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="online_payments",
+        verbose_name=_("gateway account"),
+    )
+    invoice = models.ForeignKey(
+        "sales.Invoice",
+        on_delete=models.PROTECT,
+        related_name="online_payments",
+        verbose_name=_("invoice"),
+    )
+    revision = models.ForeignKey(
+        "sales.InvoiceRevision",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("revision"),
+    )
+    pay_link = models.ForeignKey(
+        InvoicePayLink,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("pay link"),
+    )
+    payment_intent_id = models.CharField(_("Stripe payment intent"), max_length=64, unique=True)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    balance_snapshot = models.DecimalField(
+        _("balance when created"), max_digits=18, decimal_places=2
+    )
+    method = models.CharField(_("payment method"), max_length=20, blank=True)
+    method_detail = models.CharField(_("method shown"), max_length=40, blank=True)
+    status = models.CharField(
+        _("status"),
+        max_length=20,
+        choices=OnlinePaymentStatus.choices,
+        default=OnlinePaymentStatus.REQUIRES_PAYMENT,
+    )
+    failure_message = models.CharField(_("why it failed"), max_length=255, blank=True)
+    d05_payment = models.OneToOneField(
+        "sales.CustomerPayment",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="online_payment",
+        verbose_name=_("customer payment"),
+    )
+    clearing_amount = models.DecimalField(
+        _("amount in Stripe Clearing (CAD)"),
+        max_digits=18,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+    succeeded_at = models.DateTimeField(_("succeeded at"), null=True, blank=True)
+    stripe_event_created = models.DateTimeField(_("last event at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("online payment")
+        verbose_name_plural = _("online payments")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(payment_intent_id__startswith="pi_"),
+                name="payments_online_intent_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=OnlinePaymentStatus.values),
+                name="payments_online_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0)
+                & models.Q(amount__lte=models.F("balance_snapshot")),
+                name="payments_online_amount_within_balance",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="succeeded") | models.Q(succeeded_at__isnull=False),
+                name="payments_online_succeeded_at",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("invoice", "status"), name="payments_online_invoice"),
+        ]
+
+    def __str__(self) -> str:
+        return self.payment_intent_id
