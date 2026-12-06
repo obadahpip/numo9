@@ -42,3 +42,14 @@ test("API down → home still renders the founding band from the snapshot", asyn
     `${new Intl.NumberFormat("en-CA").format(snapshot.en.founding.remaining)} of`,
   );
 });
+
+test("CMS down → a product page still renders its catalogue copy (Q-01-T10)", async ({ page }) => {
+  const response = await page.goto("/en/products/payroll");
+  expect(response?.status()).toBe(200);
+  await expect(page.locator("main#main")).toHaveAttribute("data-source", "fallback");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Payroll");
+  await expect(page.getByTestId("product-hero").getByRole("link").first()).toHaveAttribute(
+    "href",
+    "/en/start/trial",
+  );
+});

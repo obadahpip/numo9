@@ -13571,6 +13571,18 @@
       "searchHint": "Tapez un mot comme paie, prix ou démo.",
       "serverBody": "Ce n'est pas de votre faute. Réessayez dans un moment ou retournez à la page d'accueil.",
       "serverTitle": "Un problème est survenu de notre côté"
+    },
+    "productPages": {
+      "ctaBody": "30 jours gratuits, tous les produits inclus. Aucune carte requise pour commencer.",
+      "ctaTitle": "Commencez avec vos propres livres",
+      "explore": "Découvrir {product}",
+      "fallbackLead": "{line}. Essayez-le gratuitement pendant 30 jours avec vos propres livres, ou ouvrez d’abord l’entreprise de démonstration.",
+      "otherProducts": "Fonctionne avec le reste de Numo9",
+      "overviewHeading": "Cinq produits. Une seule comptabilité.",
+      "overviewLead": "Choisissez les produits dont votre entreprise a besoin aujourd’hui et ajoutez-en d’autres plus tard. Chaque produit inscrit ses écritures dans le même grand livre : rien n’est saisi deux fois.",
+      "overviewTitle": "Produits",
+      "seePackages": "Voir les forfaits",
+      "startTrial": "Commencer l’essai gratuit"
     }
   },
   "subscribe": {

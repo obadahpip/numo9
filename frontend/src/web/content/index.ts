@@ -8,23 +8,24 @@
  *
  * - `testimonials(segment)` — **genuine, client-supplied** quotes only. The static source has none,
  *   so the home page's social-proof section is not rendered at all (no invented quotes).
- * - `page(segment, slug)` — CMS blocks for a page (product pages, legal pages, articles: Q-01-T10 /
- *   T19), or null.
+ * - `page(segment, slug)` — a published CMS page (or the editor's draft in preview mode) for the
+ *   page's language, or null when there is none or the CMS can't be reached (the page then shows
+ *   its catalogue fallback). Product pages (Q-01-T10), About, Contact and Legal (Q-01-T19).
+ *
+ * The CMS source (`./cms.ts`) is registered by `./register.ts`, imported by every website page
+ * that reads content.
  */
+import type { CmsPage } from "@/website/cms/types";
+
 import type { WebSegment } from "../locale";
+
+export type { CmsPage };
 
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
   organisation: string;
-}
-
-/** A CMS page as Q-03 serves it (typed blocks); the renderer arrives with Q-01-T10. */
-export interface CmsPage {
-  slug: string;
-  title: string;
-  blocks: { type: string; [field: string]: unknown }[];
 }
 
 export interface ContentSource {

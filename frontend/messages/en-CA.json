@@ -13571,6 +13571,18 @@
       "searchHint": "Type a word such as payroll, pricing or demo.",
       "serverBody": "It's not something you did. Try again in a moment, or go back to the home page.",
       "serverTitle": "Something went wrong on our side"
+    },
+    "productPages": {
+      "ctaBody": "30 days free, every product included. No card needed to start.",
+      "ctaTitle": "Start with your own books",
+      "explore": "Explore {product}",
+      "fallbackLead": "{line}. Try it free for 30 days with your own books, or open the demo company first.",
+      "otherProducts": "Works with the rest of Numo9",
+      "overviewHeading": "Five products. One set of books.",
+      "overviewLead": "Pick the products your business needs today and add more later. Every product posts to the same ledger, so nothing is keyed twice.",
+      "overviewTitle": "Products",
+      "seePackages": "See packages",
+      "startTrial": "Start free trial"
     }
   },
   "subscribe": {

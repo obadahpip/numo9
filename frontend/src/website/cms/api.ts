@@ -12,8 +12,16 @@ import { CMS_LOCALES } from "./types";
 
 export const CMS_REVALIDATE_SECONDS = 60;
 
+/** Server-side fetches give up after this long (the website then shows its fallback copy). */
+export const CMS_TIMEOUT_MS = 3000;
+
+/** The backend for server-side reads — the same variable order as the website's catalogue loader. */
 export function backendUrl(): string {
-  return (process.env.NUMO9_BACKEND_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+  return (
+    process.env.NUMO9_PUBLIC_API_URL ??
+    process.env.NUMO9_BACKEND_URL ??
+    "http://localhost:8000"
+  ).replace(/\/+$/, "");
 }
 
 export function isCmsLocale(value: string): value is CmsLocale {
@@ -49,6 +57,7 @@ export async function fetchPublishedPage(locale: string, slug: string): Promise<
     `${backendUrl()}/api/public/v1/cms/pages/${locale.toLowerCase()}/${encodeURIComponent(slug)}/`,
     {
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
       next: { revalidate: CMS_REVALIDATE_SECONDS, tags: [CMS_TAG_ALL, cmsTag(locale, slug)] },
     },
   );
