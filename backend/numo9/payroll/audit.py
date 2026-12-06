@@ -23,6 +23,7 @@ from django.utils.translation import gettext_lazy as _
 #: Audit viewer labels of the pay-run events.
 ACTIONS: dict[str, Promise] = {
     "payroll.payrun.calculated": _("Pay run calculated"),
+    "payroll.payrun.recomputed": _("Pay run recalculated with a new payroll edition"),
     "payroll.payrun.submitted": _("Pay run submitted for approval"),
     "payroll.payrun.routed": _("Pay run sent to the next approver (over the limit)"),
     "payroll.payrun.approved": _("Pay run approved"),

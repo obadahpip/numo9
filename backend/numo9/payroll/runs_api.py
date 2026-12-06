@@ -263,6 +263,8 @@ def computed_with(run: PayRun) -> dict[str, Any] | None:
             for province, row in sorted(snap.get("editions", {}).items())
         ],
         "missing": sorted(snap.get("missing", {})),
+        # N-12-T10: the last recomputation after an activation — the difference report.
+        "recompute": snap.get("recompute"),
     }
 
 

@@ -28037,3 +28037,9 @@ msgstr ""
 
 msgid "Everyone in the run is an employee on the pay date."
 msgstr ""
+
+msgid "Pay run recalculated with a new payroll edition"
+msgstr ""
+
+msgid "Draft pay runs recalculated with a new payroll edition"
+msgstr ""

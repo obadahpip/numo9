@@ -63,6 +63,10 @@ class PayrollConfig(AppConfig):
         from .constants import on_edition_activated
 
         edition_activated.connect(on_edition_activated, dispatch_uid="payroll_constants_cache")
+        # … and the calculated runs it now covers are recomputed by a job (N-12-T10).
+        from .statutory.recompute import start_recompute
+
+        edition_activated.connect(start_recompute, dispatch_uid="payroll_recompute_drafts")
 
         # The system pay item types, seeded the first time an organisation is entitled to
         # Payroll (N-03-T04; also lazily on first use).
