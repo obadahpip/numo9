@@ -26729,3 +26729,21 @@ msgstr ""
 
 msgid "Remittance payment recorded"
 msgstr ""
+
+msgid "The file couldn't be read as an edition template: fix the rows listed and upload it again. Nothing was stored."
+msgstr ""
+
+msgid "Upload, validate and activate the CRA payroll tables (editions) every organisation's payroll uses"
+msgstr ""
+
+msgid "Choose an edition to compare with."
+msgstr ""
+
+msgid "Choose the filled edition template (XLSX, CSV or JSON)."
+msgstr ""
+
+msgid "Choose xlsx or schema."
+msgstr ""
+
+msgid "The file is larger than 25 MB. An edition template is far smaller: check it."
+msgstr ""

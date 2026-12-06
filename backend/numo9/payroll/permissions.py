@@ -1,13 +1,14 @@
 """Permissions of the Payroll module (Component N). N-01-T06: see the constants in use; N-02-T18:
 see, approve and post pay runs (approving also needs a pay-run approval limit, A-03); N-02-T13:
 prepare pay runs and manage pay schedules; N-03-T12: pay item types, employer rates and
-employees' pay items."""
+employees' pay items; N-12-T13: the platform console's CRA tables (upload,
+validate, activate editions)."""
 
 from __future__ import annotations
 
 from django.utils.translation import gettext_lazy as _
 
-from numo9.rbac.catalogue import Permission, Risk, register
+from numo9.rbac.catalogue import Permission, Risk, Scope, register
 
 CONSTANTS_VIEW = register(
     Permission(
@@ -106,5 +107,21 @@ PAY_ITEMS_MANAGE = register(
         _("Add, change and end employees' pay items and taxable benefits"),
         "payroll",
         Risk.HIGH,
+    )
+)
+
+
+# ---- CRA tables, platform console (N-12-T13) -------------------------------------------------
+
+EDITIONS_MANAGE = register(
+    Permission(
+        "platform.payroll_editions.manage",
+        _(
+            "Upload, validate and activate the CRA payroll tables (editions) every organisation's "
+            "payroll uses"
+        ),
+        "platform",
+        Risk.CRITICAL,
+        Scope.PLATFORM,
     )
 )

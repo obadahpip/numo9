@@ -10,6 +10,16 @@ sheets and columns, defined once in `backend/numo9/payroll/edition_template.py`.
 - Blank XLSX template: `python manage.py payroll_edition_template --xlsx edition-template.xlsx`
 - JSON schema (draft 2020-12): `backend/numo9/payroll/data/edition-template.schema.json`
   (regenerate with `--schema`; CI runs `--check` through the test suite)
+- In the platform console: `GET /api/v1/platform/payroll-editions/template?kind=xlsx` (or
+  `kind=schema`) — the same files, behind `platform.console.view` (N-12-T13).
+
+The console API (N-12-T13, `backend/numo9/payroll/editions_api.py`): upload
+(`POST /api/v1/platform/payroll-editions`, multipart `file`), the row-level validation report,
+validate / reopen / delete a draft, the diff against the edition in force before it, and
+activation with an effective date — upload, validate and activate need
+`platform.payroll_editions.manage`, and the person who uploaded an edition can't activate it.
+Organisations read the tables in use with `GET /api/v1/o/<org>/payroll/editions?date=`
+(`payroll.constants.view`, feature `payroll.core.read`).
 
 ## Conventions
 
