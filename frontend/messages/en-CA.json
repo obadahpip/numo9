@@ -13528,6 +13528,31 @@
       "startTrial": "Start my trial",
       "subscribeSubmit": "Create my account and continue to payment",
       "yearly": "Yearly"
+    },
+    "demo": {
+      "ctaBody": "Start a 30-day free trial — no card to start.",
+      "ctaTitle": "Ready for your own books?",
+      "eyebrow": "Demo",
+      "failed": "We couldn't open a demo just now.",
+      "heroLead": "A demo organisation with customers, suppliers, a chart of accounts and bank activity opens in a few seconds. Nothing you do there is sent or charged.",
+      "heroTitle": "See Numo9 with sample books — no account needed",
+      "open": "Open the demo",
+      "progressTitle": "Setting up your demo…",
+      "ready": "Your demo is ready. Opening {name}…",
+      "reference": "Reference for support: {id}",
+      "retry": "Try again",
+      "startTrial": "Start free trial",
+      "stepCreate": "Creating the sample organisation",
+      "stepData": "Adding customers, suppliers and bank activity",
+      "stepDone": "{label} — done",
+      "stepOpen": "Opening the books",
+      "title": "Demo",
+      "tooMany": "Too many demos were opened from your network in the last hour. Try again later, or start a free trial instead.",
+      "usually": "Usually ready in under 10 seconds.",
+      "what1": "Contacts, a chart of accounts, opening balances and bank activity for a sample Canadian business.",
+      "what2": "Create invoices and bills, record bank transactions and run reports — nothing is sent or charged.",
+      "what3": "Reset it to the sample data at any time; it closes after a working day.",
+      "whatTitle": "What's in the demo"
     }
   },
   "subscribe": {

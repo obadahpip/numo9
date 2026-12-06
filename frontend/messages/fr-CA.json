@@ -13528,6 +13528,31 @@
       "startTrial": "Commencer mon essai",
       "subscribeSubmit": "Créer mon compte et passer au paiement",
       "yearly": "Annuel"
+    },
+    "demo": {
+      "ctaBody": "Commencez un essai gratuit de 30 jours — aucune carte pour commencer.",
+      "ctaTitle": "Prêt pour vos propres livres?",
+      "eyebrow": "Démo",
+      "failed": "Nous n'avons pas pu ouvrir une démo pour le moment.",
+      "heroLead": "Une organisation de démonstration avec clients, fournisseurs, plan comptable et activité bancaire s'ouvre en quelques secondes. Rien de ce que vous y faites n'est envoyé ni facturé.",
+      "heroTitle": "Découvrez Numo9 avec des livres d'exemple — sans compte",
+      "open": "Ouvrir la démo",
+      "progressTitle": "Préparation de votre démo…",
+      "ready": "Votre démo est prête. Ouverture de {name}…",
+      "reference": "Référence pour le soutien : {id}",
+      "retry": "Réessayer",
+      "startTrial": "Commencer l'essai gratuit",
+      "stepCreate": "Création de l'organisation d'exemple",
+      "stepData": "Ajout des clients, des fournisseurs et de l'activité bancaire",
+      "stepDone": "{label} — terminé",
+      "stepOpen": "Ouverture des livres",
+      "title": "Démo",
+      "tooMany": "Trop de démos ont été ouvertes à partir de votre réseau dans la dernière heure. Réessayez plus tard ou commencez plutôt un essai gratuit.",
+      "usually": "Habituellement prête en moins de 10 secondes.",
+      "what1": "Des contacts, un plan comptable, des soldes d'ouverture et de l'activité bancaire pour une entreprise canadienne fictive.",
+      "what2": "Créez des factures et des factures fournisseurs, saisissez des opérations bancaires et produisez des rapports — rien n'est envoyé ni facturé.",
+      "what3": "Remettez-la aux données d'exemple en tout temps; elle se ferme après une journée de travail.",
+      "whatTitle": "Ce que contient la démo"
     }
   },
   "subscribe": {
