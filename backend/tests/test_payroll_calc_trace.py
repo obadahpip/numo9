@@ -2,8 +2,8 @@
 
 Acceptance (unit): the trace is serialisable to JSON. Also: exact round trip of every value type,
 look-ups, the result's items (codes the GL mapping knows, zeros left out, CPP vs QPP codes,
-Quebec tax code), ``CalcResult.as_dict`` JSON-ready, and the provincial seam (no tax, pending
-warning, trace entry).
+Quebec tax code), ``CalcResult.as_dict`` JSON-ready, and the provincial seam (its signature, as
+filled by N-04-T12 … T16).
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from numo9.payroll.statutory.dto import (
     CalcInput,
     CalcResult,
     Contributions,
+    Exemptions,
     FederalTax,
     ProvincialTax,
 )
@@ -138,12 +139,24 @@ def test_quebec_codes() -> None:
         assert code in (STATUTORY_CODES if kind == "statutory" else EMPLOYER_CODES)
 
 
-def test_provincial_seam_returns_no_tax_with_a_pending_warning() -> None:
-    trace = Trace(1, EDITION)
-    nothing = cast(Any, None)  # the seam reads no constant yet
-    found = provincial.provincial_tax(
-        inputs(province="QC", quebec=True), nothing, Contributions(), FederalTax(), trace
-    )
-    assert (found.jurisdiction, found.code, found.total) == ("QC", "quebec_tax", D("0"))
-    assert found.warnings == ("payroll.calc.provincial_pending",)
-    assert trace.get("T2", "provincial") is not None
+def test_provincial_seam_dispatches_quebec_and_provinces() -> None:
+    """The seam keeps its signature (N-04-T12 … T16 filled it): a worker paid without withholding
+    gets no tax under the right code — Quebec tax for Quebec, provincial tax elsewhere — with
+    the reason in the trace and no constant read."""
+    nothing = cast(Any, None)  # the no-withholding path reads no constant
+    for province, quebec, code, variable in (
+        ("QC", True, "quebec_tax", "Y"),
+        ("ON", False, "provincial_tax", "T2"),
+    ):
+        trace = Trace(1, EDITION)
+        found = provincial.provincial_tax(
+            inputs(province=province, quebec=quebec, exemptions=Exemptions(withhold_tax=False)),
+            nothing,
+            Contributions(),
+            FederalTax(),
+            trace,
+        )
+        assert (found.jurisdiction, found.code, found.total) == (province, code, D("0"))
+        assert found.warnings == ()
+        entry = trace.get(variable, "provincial")
+        assert entry is not None and entry.note == "payroll.calc.tax_not_withheld"

@@ -7,7 +7,7 @@
   "source": "CRA T4127 July 2026 (federal and provinces), Revenu Québec TP-1015.F (Quebec), Numo9 Project Plan §1.7 (CPP/EI/QPP/QPIP)",
   "confirmation": "as confirmed by client/CRA T4127",
   "confirmed": "no",
-  "notes": "UNCONFIRMED SEED (N-12-T12): every figure must be confirmed by the client against CRA T4127 July 2026 and Revenu Québec TP-1015.F before production use (Agreement 9.1(c)). CPP/CPP2/EI/QPP/QPIP: Numo9 Project Plan §1.7 (2026). Federal: T4127 January 2026 to the best of GMA's knowledge. Provincial 2025 values carried forward (2026 figures NOT entered): BC, NB, NL, NS, NT, NU, PE, QC, SK. Not loaded: claim codes 2-10 (codes 0-1 only; none for QC), LCF; no low-income reduction or surtax other than Ontario's in T4127 January 2026. July edition: a copy of the January figures effective 1 July 2026 — GMA has no confirmed list of the July 2026 T4127 changes (mid-year provincial budget changes go here once the client confirms them). LCF rate / maximum added by N-04-T11 (0.15 / 750, client to confirm)."
+  "notes": "UNCONFIRMED SEED (N-12-T12): every figure must be confirmed by the client against CRA T4127 July 2026 and Revenu Québec TP-1015.F before production use (Agreement 9.1(c)). CPP/CPP2/EI/QPP/QPIP: Numo9 Project Plan §1.7 (2026). Federal: T4127 January 2026 to the best of GMA's knowledge. Provincial 2025 values carried forward (2026 figures NOT entered): BC, NB, NL, NS, NT, NU, PE, SK (QC: 2026 Revenu Québec figures entered by N-04-T16). Not loaded: claim codes 2-10 (codes 0-1 only; none for QC), LCF; no low-income reduction or surtax other than Ontario's in T4127 January 2026. July edition: a copy of the January figures effective 1 July 2026 — GMA has no confirmed list of the July 2026 T4127 changes (mid-year provincial budget changes go here once the client confirms them). LCF rate / maximum added by N-04-T11 (0.15 / 750, client to confirm)."
  },
  "federal": [
   {
@@ -458,34 +458,10 @@
   {
    "jurisdiction": "QC",
    "lower": "0",
-   "upper": "53255",
+   "upper": "54345",
    "rate": "0.14",
    "constant": "0",
-   "note": "2025 TP-1015.F value carried forward: the 2026 Revenu Québec figure is NOT entered — replace from TP-1015.F 2026 before production use — as confirmed by client/CRA T4127"
-  },
-  {
-   "jurisdiction": "QC",
-   "lower": "53255",
-   "upper": "106495",
-   "rate": "0.19",
-   "constant": "2663",
-   "note": "2025 TP-1015.F value carried forward: the 2026 Revenu Québec figure is NOT entered — replace from TP-1015.F 2026 before production use — as confirmed by client/CRA T4127 (constant computed from the brackets)"
-  },
-  {
-   "jurisdiction": "QC",
-   "lower": "106495",
-   "upper": "129590",
-   "rate": "0.24",
-   "constant": "7988",
-   "note": "2025 TP-1015.F value carried forward: the 2026 Revenu Québec figure is NOT entered — replace from TP-1015.F 2026 before production use — as confirmed by client/CRA T4127 (constant computed from the brackets)"
-  },
-  {
-   "jurisdiction": "QC",
-   "lower": "129590",
-   "upper": null,
-   "rate": "0.2575",
-   "constant": "10255",
-   "note": "2025 TP-1015.F value carried forward: the 2026 Revenu Québec figure is NOT entered — replace from TP-1015.F 2026 before production use — as confirmed by client/CRA T4127 (constant computed from the brackets)"
+   "note": "Revenu Québec, Principal Changes for 2026 / TP-1015.F 2026: brackets indexed 2.05 %, rates unchanged; K as printed in TP-1015.F (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
   },
   {
    "jurisdiction": "SK",
@@ -550,6 +526,30 @@
    "rate": "0.15",
    "constant": "18193",
    "note": "2026 value as published in T4127 January 2026 to the best of GMA's knowledge (medium confidence) — as confirmed by client/CRA T4127 (constant computed from the brackets)"
+  },
+  {
+   "jurisdiction": "QC",
+   "lower": "54345",
+   "upper": "108680",
+   "rate": "0.19",
+   "constant": "2717",
+   "note": "Revenu Québec, Principal Changes for 2026 / TP-1015.F 2026: brackets indexed 2.05 %, rates unchanged; K as printed in TP-1015.F (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "jurisdiction": "QC",
+   "lower": "108680",
+   "upper": "132245",
+   "rate": "0.24",
+   "constant": "8151",
+   "note": "Revenu Québec, Principal Changes for 2026 / TP-1015.F 2026: brackets indexed 2.05 %, rates unchanged; K as printed in TP-1015.F (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "jurisdiction": "QC",
+   "lower": "132245",
+   "upper": null,
+   "rate": "0.2575",
+   "constant": "10465",
+   "note": "Revenu Québec, Principal Changes for 2026 / TP-1015.F 2026: brackets indexed 2.05 %, rates unchanged; K as printed in TP-1015.F (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
   }
  ],
  "provincial_constants": [
@@ -640,8 +640,8 @@
   {
    "jurisdiction": "QC",
    "code": "bpa",
-   "value": "18571",
-   "note": "2025 TP-1015.F value carried forward: the 2026 Revenu Québec figure is NOT entered — replace from TP-1015.F 2026 before production use — as confirmed by client/CRA T4127"
+   "value": "18952",
+   "note": "Revenu Québec, Principal Changes for 2026: basic personal amount (TP-1015.3) 18,952 (2025: 18,571) (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
   },
   {
    "jurisdiction": "SK",
@@ -876,6 +876,18 @@
    "code": "bpa_phaseout_end",
    "value": "258482",
    "note": "CRA T4127 January 2026 — Yukon BPAYT follows the federal BPAF: 16,452 reduced to 14,829 between net income 181,440 and 258,482 (N-04-T15) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "jurisdiction": "QC",
+   "code": "worker_deduction_rate",
+   "value": "0.06",
+   "note": "Revenu Québec TP-1015.F 2026 factor H — deduction for workers 6 % of employment income (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
+  },
+  {
+   "jurisdiction": "QC",
+   "code": "worker_deduction_max",
+   "value": "1450",
+   "note": "Revenu Québec, Principal Changes for 2026: maximum deduction for workers 1,450 (TP-1015.F factor H) (N-04-T16) — client to confirm — as confirmed by client/CRA T4127"
   }
  ],
  "statutory": [

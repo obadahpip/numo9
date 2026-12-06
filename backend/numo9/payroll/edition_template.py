@@ -296,6 +296,9 @@ PROVINCIAL_CONSTANT_CODES: dict[str, tuple[bool, str]] = {
     "supplemental_credit_rate": (False, "… are credited at this rate."),
     "lcp_rate": (False, "Labour-sponsored funds credit rate (LCP)."),
     "lcp_max": (False, "Labour-sponsored funds credit maximum (LCP)."),
+    # Quebec deduction for workers (N-04-T16, Revenu Québec TP-1015.F factor H).
+    "worker_deduction_rate": (False, "Quebec deduction for workers: rate of remuneration."),
+    "worker_deduction_max": (False, "Quebec deduction for workers: annual maximum."),
     # Ontario Health Premium (N-04-T13, T4127 factor V2): tier N applies above its threshold —
     # premium = min(max_N, max_(N-1) + rate_N × (A − threshold_N)).
     **{

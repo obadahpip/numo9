@@ -6,7 +6,7 @@ engine calls after the federal tax (the signature and the DTOs are fixed by ADR-
 - provinces and territories other than Quebec — CRA T4127 Option 1 (``generic``: *T4* = V × A −
   KP − K1P − K2P − K3P − K4P, then *T2* = T4 + V1 + V2 − S − LCP with the province-specific items
   of ``specifics``); *A* is the federal ``federal.a``;
-- Quebec — Revenu Québec TP-1015.F (code ``quebec_tax``);
+- Quebec — Revenu Québec TP-1015.F (``quebec``: code ``quebec_tax``, with the TP-1015.3 claim);
 - every figure from the edition (``constants.provincial_brackets`` / ``constants.provincial``),
   every variable written to ``trace`` under step ``provincial``, *T2* annual and the per-pay
   amount rounded with ``dto.cents``; the variables in ``ProvincialTax.details``.
@@ -17,13 +17,10 @@ from __future__ import annotations
 from numo9.payroll.constants import PayrollConstants
 from numo9.payroll.jurisdictions import QUEBEC
 
-from ..dto import QUEBEC_TAX, ZERO, CalcInput, Contributions, FederalTax, ProvincialTax
-from ..trace import PROVINCIAL, Trace
-from . import generic
+from ..dto import CalcInput, Contributions, FederalTax, ProvincialTax
+from ..trace import Trace
+from . import generic, quebec
 from .common import Work
-
-PENDING = "payroll.calc.provincial_pending"
-FORMULA = "T4127 Option 1 — T2 (annual provincial tax)"
 
 
 def provincial_tax(
@@ -34,7 +31,7 @@ def provincial_tax(
     trace: Trace,
 ) -> ProvincialTax:
     """The provincial (or Quebec) income tax of the period (module docstring)."""
+    work = Work(inputs, constants, contributions, federal, trace)
     if inputs.province == QUEBEC:
-        trace.add(PROVINCIAL, "T2", ZERO, FORMULA, note=PENDING)
-        return ProvincialTax(jurisdiction=QUEBEC, code=QUEBEC_TAX, warnings=(PENDING,))
-    return generic.calculate(Work(inputs, constants, contributions, federal, trace))
+        return quebec.calculate(work)
+    return generic.calculate(work)
