@@ -66,6 +66,19 @@ ORGANISATION_READ_ONLY = define(
     ),
     status.HTTP_402_PAYMENT_REQUIRED,
 )
+PRECONDITION_FAILED = define(
+    "public_api.precondition_failed",
+    _(
+        "This record changed since you read it: the If-Match header doesn't match its current "
+        "ETag. Read it again, apply your change to the new version, and resend."
+    ),
+    status.HTTP_412_PRECONDITION_FAILED,
+)
+PRECONDITION_REQUIRED = define(
+    "public_api.precondition_required",
+    _("Send the record's ETag in an If-Match header, so a change never overwrites another."),
+    status.HTTP_428_PRECONDITION_REQUIRED,
+)
 VALIDATION_FAILED = define(
     "public_api.validation_failed",
     _("Some fields need attention. Each error names the field and what to change."),

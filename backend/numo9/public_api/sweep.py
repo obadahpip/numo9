@@ -85,7 +85,12 @@ def _values(endpoint: Endpoint, obj: Any) -> dict[str, str]:
         if obj is not None and name in ("pk", "id"):
             values[name] = str(obj.pk)
         elif obj is not None and hasattr(obj, name):
-            values[name] = str(getattr(obj, name))
+            value = getattr(obj, name)
+            if value in (None, ""):  # e.g. an external id the factory left empty
+                value = f"sweep-{uuid.uuid4().hex[:12]}"
+                type(obj)._base_manager.filter(pk=obj.pk).update(**{name: value})
+                setattr(obj, name, value)
+            values[name] = str(value)
         elif obj is not None and name in ("public_id", "uuid"):
             values[name] = str(obj.public_id)
         else:
@@ -146,7 +151,9 @@ def _sweep(
     except ValueError as exc:
         result.problems.append(str(exc))
         return result
-    has_object = bool(endpoint.groups)
+    # Upsert routes (``sweep_upsert``) take a key of the caller's own namespace, not an object:
+    # they must never reveal or touch the other organisation's row (checked like a list).
+    has_object = bool(endpoint.groups) and not getattr(endpoint.view_class, "sweep_upsert", False)
     foreign = build_path(endpoint, _values(endpoint, row1))
     own = build_path(endpoint, _values(endpoint, row2))
     if foreign is None or own is None:
@@ -166,6 +173,10 @@ def _sweep(
             result.problems.append(
                 f"{verb.upper()} {foreign} with Org 2's {credential} returned Org 1's row"
             )
+    if row1 is not None and getattr(endpoint.view_class, "sweep_upsert", False):
+        fresh = type(row1)._base_manager.get(pk=row1.pk)
+        if getattr(fresh, "updated_at", None) != getattr(row1, "updated_at", None):
+            result.problems.append(f"{foreign} with Org 2's {credential} changed Org 1's row")
     if has_object:
         own_statuses = {v: _call(client, v, own, headers).status_code for v in VERBS}
         result.statuses.update({f"own:{v.upper()}": str(s) for v, s in own_statuses.items()})

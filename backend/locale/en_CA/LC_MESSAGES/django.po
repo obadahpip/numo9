@@ -28662,3 +28662,9 @@ msgstr ""
 
 msgid "This list can't be filtered by contact."
 msgstr ""
+
+msgid "This record changed since you read it: the If-Match header doesn't match its current ETag. Read it again, apply your change to the new version, and resend."
+msgstr ""
+
+msgid "Send the record's ETag in an If-Match header, so a change never overwrites another."
+msgstr ""

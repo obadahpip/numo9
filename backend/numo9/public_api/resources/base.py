@@ -23,6 +23,34 @@ def one(rows: QuerySet[Any], public_id: Any) -> Any:
     return found
 
 
+def etag_of(row: Any) -> str:
+    """A strong ETag from the row's change time (records without a revision ``version``)."""
+    return f'"t{int(row.updated_at.timestamp() * 1_000_000)}"'
+
+
+def check_if_match(request: Any, current: str, required: bool = False) -> None:
+    """``If-Match`` (ADR-0019): absent → fine unless ``required`` (428); ``*`` matches anything;
+    otherwise one of the listed tags must equal the current ETag, else 412."""
+    from ..errors import PRECONDITION_FAILED, PRECONDITION_REQUIRED, catalogue_error
+
+    header = request.headers.get("If-Match")
+    if header is None:
+        if required:
+            raise catalogue_error(PRECONDITION_REQUIRED)
+        return
+    tags = {t.strip().removeprefix("W/") for t in header.split(",") if t.strip()}
+    if "*" in tags or current in tags:
+        return
+    error = catalogue_error(PRECONDITION_FAILED)
+    error.extra = {"etag": current}
+    raise error
+
+
+def with_etag(response: Any, tag: str) -> Any:
+    response["ETag"] = tag
+    return response
+
+
 def money(value: Any) -> str | None:
     return None if value is None else f"{Decimal(value):.2f}"
 

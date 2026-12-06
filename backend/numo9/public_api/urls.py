@@ -3,7 +3,7 @@
 from django.urls import path, re_path
 
 from . import views
-from .resources import accounts, organisation, tax_codes, tracking
+from .resources import accounts, contacts, organisation, tax_codes, tracking
 
 app_name = "public_api"
 
@@ -18,6 +18,13 @@ urlpatterns = [
     path("tax-codes", tax_codes.TaxCodeList.as_view(), name="tax-codes"),
     path("tax-codes/<uuid:public_id>", tax_codes.TaxCodeDetail.as_view(), name="tax-code"),
     path("tracking", tracking.TrackingView.as_view(), name="tracking"),
+    path("contacts", contacts.ContactList.as_view(), name="contacts"),
+    path("contacts/<uuid:public_id>", contacts.ContactDetail.as_view(), name="contact"),
+    path(
+        "contacts/external/<str:external_id>",
+        contacts.ContactUpsert.as_view(),
+        name="contact-upsert",
+    ),
     # Last: every other path under the prefix answers the problem+json 404.
     re_path(r"^(?P<rest>.*)$", views.NotFoundView.as_view(), name="not-found"),
 ]
