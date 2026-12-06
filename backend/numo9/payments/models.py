@@ -502,6 +502,10 @@ class InvoicePayLink(OrgOwnedModel):
     def is_revoked(self) -> bool:
         return self.revoked_at is not None
 
+    @property
+    def invoice_public_id(self) -> Any:
+        return self.invoice.public_id
+
     def is_expired(self, now: Any = None) -> bool:
         return self.expires_at is not None and self.expires_at <= (now or timezone.now())
 

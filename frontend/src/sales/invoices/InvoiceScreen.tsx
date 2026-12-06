@@ -9,6 +9,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { InvoiceOnlinePayments } from "@/payments/InvoiceOnlinePayments";
+
 import { CreditThisInvoice } from "../credit-notes/CreditThisInvoice";
 import { CreditLimitCheck } from "../CreditLimitBanner";
 import { InvoicePaymentPanel } from "../payments/InvoicePaymentPanel";
@@ -127,6 +129,8 @@ export function InvoiceScreen({
         ) : (
           <>
             <InvoicePaymentPanel org={org} invoice={invoice} />
+            {/* P-02-T15: online payments, pending PAD and the pay link */}
+            {invoice ? <InvoiceOnlinePayments org={org} invoice={invoice.id} /> : null}
             {/* D-07-T11: the reminder log, pause and dispute */}
             <InvoiceReminders org={org} invoice={invoice} />
             <InvoiceRevisionHistory org={org} invoice={invoice} diff={diff} />

@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, practice_api
+from . import api, invoice_api, practice_api
 
 ORG = "o/<uuid:org>/"
 
@@ -30,6 +30,22 @@ urlpatterns = [
         f"{ORG}payments/gateway/disconnect",
         api.DisconnectView.as_view(),
         name="payments-disconnect",
+    ),
+    # Online payments and pay links of an invoice (P-02-T15).
+    path(
+        f"{ORG}invoices/<uuid:public_id>/online-payments",
+        invoice_api.OnlinePaymentsView.as_view(),
+        name="invoice-online-payments",
+    ),
+    path(
+        f"{ORG}invoices/<uuid:public_id>/online-payments/links",
+        invoice_api.PayLinksView.as_view(),
+        name="invoice-pay-links",
+    ),
+    path(
+        f"{ORG}invoices/<uuid:invoice_public_id>/online-payments/links/<uuid:public_id>/<str:action>",
+        invoice_api.PayLinkActionView.as_view(),
+        name="invoice-pay-link-action",
     ),
     # A practice's own Stripe account (P-01-T17), for P-03 service sales.
     path(

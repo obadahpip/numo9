@@ -13741,6 +13741,39 @@
       "superseded": "Cette facture a été mise à jour ({to}) le {date}. Vous payez la version actuelle — le montant ci-dessous est celui qui est dû maintenant.",
       "total": "Total",
       "trust": "Les paiements sont traités de façon sécurisée par Stripe. Numo9 ne voit jamais vos renseignements de carte ou bancaires."
+    },
+    "invoice": {
+      "active": "Actif",
+      "amount": "Montant",
+      "copied": "Copié",
+      "copy": "Copier",
+      "create": "Créer un lien de paiement",
+      "date": "Date",
+      "expired": "Expiré",
+      "expires": "Expire le (facultatif)",
+      "linkNote": "Le lien paie toujours la version actuelle de la facture. Copiez-le maintenant : par sécurité, il n’est affiché qu’une fois.",
+      "linkRow": "Lien …{hint} · {views, plural, one {# consultation} other {# consultations}}",
+      "linkTitle": "Lien de paiement",
+      "method": "Mode",
+      "none": "Aucun paiement en ligne pour l’instant.",
+      "partial": "Permettre les paiements partiels",
+      "pending": "Paiement de {amount} en attente — non déduit du montant dû tant qu’il n’est pas compensé.",
+      "regenerate": "Régénérer",
+      "revision": "Révision",
+      "revoke": "Révoquer",
+      "revoked": "Révoqué",
+      "st": {
+        "canceled": "Annulé",
+        "disputed": "Contesté",
+        "failed": "Échoué",
+        "processing": "Paiement en attente",
+        "refunded": "Remboursé",
+        "requires": "Commencé",
+        "succeeded": "Réussi"
+      },
+      "status": "Statut",
+      "title": "Paiements en ligne",
+      "unavailable": "Les paiements en ligne ne sont pas actifs pour cette organisation : les clients verront qu’ils ne peuvent pas encore payer en ligne."
     }
   }
 }

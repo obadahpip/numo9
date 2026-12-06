@@ -178,3 +178,56 @@ export const refreshPracticeGateway = (
   practice: string,
 ): Promise<ApiResult<PracticeGatewayState>> =>
   apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway/refresh"), { method: "POST" });
+
+/** Online payments and pay links of an invoice (P-02-T15). */
+export interface InvoiceOnline {
+  available: boolean;
+  payments: {
+    id: string;
+    created_at: string;
+    succeeded_at: string | null;
+    method: string;
+    method_detail: string;
+    amount: string;
+    currency: string;
+    status: string;
+    revision: string;
+    failure_message: string;
+    receipt_number: string;
+  }[];
+  pending: { count: number; amount: string };
+  links: {
+    id: string;
+    hint: string;
+    created_at: string;
+    expires_at: string | null;
+    allow_partial: boolean;
+    revoked_at: string | null;
+    active: boolean;
+    views: number;
+    last_viewed_at: string | null;
+  }[];
+}
+
+const invoiceOnlineUrl = (org: string, invoice: string, suffix = "") =>
+  `/api/v1/o/${encodeURIComponent(org)}/invoices/${encodeURIComponent(invoice)}/online-payments${suffix}`;
+
+export const getInvoiceOnline = (org: string, invoice: string): Promise<ApiResult<InvoiceOnline>> =>
+  apiRequest<InvoiceOnline>(invoiceOnlineUrl(org, invoice));
+
+export const createPayLink = (
+  org: string,
+  invoice: string,
+  body: { expires_at?: string | null; allow_partial?: boolean },
+): Promise<ApiResult<{ link: InvoiceOnline["links"][number]; url: string }>> =>
+  apiRequest(invoiceOnlineUrl(org, invoice, "/links"), { method: "POST", body });
+
+export const payLinkAction = (
+  org: string,
+  invoice: string,
+  link: string,
+  action: "revoke" | "regenerate",
+): Promise<ApiResult<{ link: InvoiceOnline["links"][number]; url: string | null }>> =>
+  apiRequest(invoiceOnlineUrl(org, invoice, `/links/${encodeURIComponent(link)}/${action}`), {
+    method: "POST",
+  });

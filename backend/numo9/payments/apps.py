@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -28,3 +30,17 @@ class PaymentsConfig(AppConfig):
         fx.register()  # USD invoices: cross-currency payment, payout clearing amounts (P-02-T09)
         receipts.register()  # receipt PDF + email on success (P-02-T10)
         pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
+
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Tenant sweep of the invoice pay-link routes (P-02-T15).
+        SWEEP_FACTORIES["payments.InvoicePayLink"] = _sweep_pay_link
+
+
+def _sweep_pay_link(organisation: Any) -> Any:
+    from numo9.sales.apps import _sweep_invoice
+
+    from .paylinks import issue_link
+
+    link, _token = issue_link(_sweep_invoice(organisation))
+    return link

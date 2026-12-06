@@ -13741,6 +13741,39 @@
       "superseded": "This invoice was updated to {to} on {date}. You're paying the current version — the amount below is what's owed now.",
       "total": "Total",
       "trust": "Payments are processed securely by Stripe. Numo9 never sees your card or bank details."
+    },
+    "invoice": {
+      "active": "Active",
+      "amount": "Amount",
+      "copied": "Copied",
+      "copy": "Copy",
+      "create": "Create pay link",
+      "date": "Date",
+      "expired": "Expired",
+      "expires": "Expires on (optional)",
+      "linkNote": "The link always pays the invoice's current version. Copy it now: for security it's shown only once.",
+      "linkRow": "Link …{hint} · {views, plural, one {# view} other {# views}}",
+      "linkTitle": "Pay link",
+      "method": "Method",
+      "none": "No online payments yet.",
+      "partial": "Allow partial payments",
+      "pending": "{amount} payment pending — not deducted from the amount due until it clears.",
+      "regenerate": "Regenerate",
+      "revision": "Revision",
+      "revoke": "Revoke",
+      "revoked": "Revoked",
+      "st": {
+        "canceled": "Cancelled",
+        "disputed": "Disputed",
+        "failed": "Failed",
+        "processing": "Payment pending",
+        "refunded": "Refunded",
+        "requires": "Started",
+        "succeeded": "Succeeded"
+      },
+      "status": "Status",
+      "title": "Online payments",
+      "unavailable": "Online payments aren't active for this organisation: customers will see that they can't pay online yet."
     }
   }
 }
