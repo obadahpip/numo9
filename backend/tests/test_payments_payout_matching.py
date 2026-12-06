@@ -42,7 +42,7 @@ ARRIVAL = dt.date(2026, 12, 12)
 @pytest.fixture(autouse=True)
 def fake() -> Iterator[None]:
     FakeConnectGateway.reset()
-    FakeConnectGateway.balance_transactions[PAYOUT] = fixture("payout_balance_transactions")  # type: ignore[assignment]
+    FakeConnectGateway.balance_transactions[PAYOUT] = fixture("payout_balance_transactions")
     with override_settings(NUMO9_CONNECT_GATEWAY=FAKE_PATH):
         yield
 

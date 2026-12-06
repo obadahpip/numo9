@@ -17,9 +17,9 @@ FAKE_PATH = "tests.payments_helpers.FakeConnectGateway"
 _ids = itertools.count(1)
 
 
-def fixture(name: str) -> dict[str, Any]:
-    """A recorded Stripe object (``fixtures/stripe_connect/<name>.json``)."""
-    data: dict[str, Any] = json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+def fixture(name: str) -> Any:
+    """A recorded Stripe object or list (``fixtures/stripe_connect/<name>.json``)."""
+    data: Any = json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
     return data
 
 
@@ -61,16 +61,17 @@ class FakeConnectGateway:
     unreachable: bool = False
     balance_transactions: dict[str, list[dict[str, Any]]] = {}
     balances: dict[str, dict[str, Any]] = {}
+    recent_transactions: list[dict[str, Any]] = []
 
     @classmethod
     def reset(cls) -> None:
         cls.calls, cls.accounts, cls.by_key = [], {}, {}
         cls.unreachable = False
-        cls.balance_transactions, cls.balances = {}, {}
+        cls.balance_transactions, cls.balances, cls.recent_transactions = {}, {}, []
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
-        data = fixture(name)
+        data: dict[str, Any] = fixture(name)
         data["id"] = account
         cls.accounts[account] = data
         return data
@@ -127,6 +128,14 @@ class FakeConnectGateway:
     def retrieve_balance(self, account: str) -> dict[str, Any]:
         self._call("retrieve_balance", account=account)
         return copy.deepcopy(type(self).balances.get(account, {"available": [], "pending": []}))
+
+    def balance_transactions_since(self, account: str, created_after: int) -> list[dict[str, Any]]:
+        self._call("balance_transactions_since", account=account, created_after=created_after)
+        return [
+            copy.deepcopy(t)
+            for t in type(self).recent_transactions
+            if int(t.get("created") or 0) > created_after
+        ]
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

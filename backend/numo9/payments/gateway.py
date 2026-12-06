@@ -103,6 +103,10 @@ class OrgPaymentGateway(Protocol):
         """The connected account's Stripe balance (available and pending, per currency)."""
         ...
 
+    def balance_transactions_since(self, account: str, created_after: int) -> list[dict[str, Any]]:
+        """The connected account's balance transactions created after a Unix time."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -224,6 +228,15 @@ class StripeConnectGateway:
         return _plain(
             self._call(lambda: self.client.v1.balance.retrieve(options={"stripe_account": account}))
         )
+
+    def balance_transactions_since(self, account: str, created_after: int) -> list[dict[str, Any]]:
+        page = self._call(
+            lambda: self.client.v1.balance_transactions.list(
+                params={"created": {"gt": created_after}, "limit": 100},
+                options={"stripe_account": account},
+            )
+        )
+        return [_plain(item) for item in self._call(lambda: list(page.auto_paging_iter()))]
 
 
 def connect_enabled() -> bool:

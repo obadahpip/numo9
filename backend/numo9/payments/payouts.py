@@ -181,7 +181,11 @@ def record_payout(
                 for t in _paid_transactions(transactions)
             ],
             bank_account=gateway.payout_account,
-            stripe_created=event_created,
+            stripe_created=(
+                dt.datetime.fromtimestamp(int(data["created"]), tz=dt.UTC)
+                if data.get("created")
+                else event_created
+            ),
         )
         payout.save()
         if gateway.payout_account is None:
