@@ -15,8 +15,9 @@ full run API (N-02-T13).
   **approval amount** = gross + employer cost, cash needed), the **limit indicator** for the
   signed-in user, the approval history, the journal once posted, the result links (journal;
   the EFT file panel once posted, N-06; register and stubs not available yet — N-05), allowed
-  actions and what the user may do. ``DELETE runs/<id>`` discards a draft or calculated run
-  (``payroll.runs.prepare``).
+  actions and what the user may do, and ``computed_with`` — the editions of the last calculation
+  per province (from ``PayRun.constants_snapshot``, N-01-T04; null before one).
+  ``DELETE runs/<id>`` discards a draft or calculated run (``payroll.runs.prepare``).
 - ``GET runs/<id>/lines`` — the hours & earnings grid: one row per employee with pay basis,
   rate, days paid of days in the period, hours, figures and items; ``PATCH`` ``{"changes": [{"op":
   "set_hours" | "add_item" | "change_item" | "remove_item" | "add_worker" | "remove_line", …}]}``
@@ -239,6 +240,29 @@ def summary(run: PayRun, user: Any) -> dict[str, Any]:
         ),
         "allowed_actions": allowed_actions(run),
         "can": may,
+        "computed_with": computed_with(run),
+    }
+
+
+def computed_with(run: PayRun) -> dict[str, Any] | None:
+    """The "computed with edition X" stamp (N-12 rule, N-01-T04): the editions the last
+    calculation used, per province, from the run's constants snapshot; None before a calculation."""
+    snap = run.constants_snapshot or {}
+    if not snap.get("editions") and not snap.get("missing"):
+        return None
+    return {
+        "calculated_at": snap.get("calculated_at"),
+        "editions": [
+            {
+                "province": province,
+                "id": row["public_id"],
+                "name": row["name"],
+                "effective_from": row["effective_from"],
+                "employees": row["lines"],
+            }
+            for province, row in sorted(snap.get("editions", {}).items())
+        ],
+        "missing": sorted(snap.get("missing", {})),
     }
 
 
