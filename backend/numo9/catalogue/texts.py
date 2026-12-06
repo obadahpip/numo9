@@ -245,6 +245,14 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.tax.payments.write": _(
         "Choose the tax-payment route, pay, record and cancel tax payments"
     ),
+    "catalogue.feature.accounting.online_payments.read": _(
+        "See the online-payments status: Stripe connection, requirements, payment volume and "
+        "payouts"
+    ),
+    "catalogue.feature.accounting.online_payments.write": _(
+        "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts "
+        "payments post to"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

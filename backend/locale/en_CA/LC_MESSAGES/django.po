@@ -30693,3 +30693,24 @@ msgstr ""
 
 msgid "incident reference"
 msgstr ""
+
+msgid "See the online-payments status: Stripe connection, requirements, payment volume and payouts"
+msgstr ""
+
+msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts payments post to"
+msgstr ""
+
+msgid "Stripe hasn't enabled this method on your account yet."
+msgstr ""
+
+msgid "Apple Pay and Google Pay need cards turned on."
+msgstr ""
+
+msgid "Stripe hasn't enabled %(methods)s on your account yet."
+msgstr ""
+
+msgid "See the online-payments status: Stripe connection, requirements, volume and payouts"
+msgstr ""
+
+msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts online payments post to"
+msgstr ""

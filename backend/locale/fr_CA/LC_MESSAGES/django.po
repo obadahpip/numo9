@@ -32423,6 +32423,27 @@ msgstr "raison de l’indisponibilité"
 msgid "incident reference"
 msgstr "référence de l’incident"
 
+msgid "See the online-payments status: Stripe connection, requirements, payment volume and payouts"
+msgstr "Voir l’état des paiements en ligne : connexion Stripe, exigences, volume des paiements et versements"
+
+msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts payments post to"
+msgstr "Connecter ou déconnecter Stripe, terminer l’inscription, choisir les modes de paiement et les comptes où les paiements sont comptabilisés"
+
+msgid "Stripe hasn't enabled this method on your account yet."
+msgstr "Stripe n’a pas encore activé ce mode de paiement pour votre compte."
+
+msgid "Apple Pay and Google Pay need cards turned on."
+msgstr "Apple Pay et Google Pay nécessitent que les cartes soient activées."
+
+msgid "Stripe hasn't enabled %(methods)s on your account yet."
+msgstr "Stripe n’a pas encore activé %(methods)s pour votre compte."
+
+msgid "See the online-payments status: Stripe connection, requirements, volume and payouts"
+msgstr "Voir l’état des paiements en ligne : connexion Stripe, exigences, volume et versements"
+
+msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts online payments post to"
+msgstr "Connecter ou déconnecter Stripe, terminer l’inscription, choisir les modes de paiement et les comptes où les paiements en ligne sont comptabilisés"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
