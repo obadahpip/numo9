@@ -13235,7 +13235,32 @@
   },
   "web": {
     "home": {
-      "heroTitle": "Canadian books, taxes and payroll in one place."
+      "heroTitle": "Canadian books, taxes and payroll in one place.",
+      "accountantBody": "A free practice, every client, one workspace. Your clients choose their own package.",
+      "accountantCta": "I'm an accountant",
+      "accountantEyebrow": "For accountants",
+      "accountantTitle": "Accountants never pay.",
+      "bankBody": "Spend, receive and transfer before any reconciliation. Reconcile when it suits you — nothing waits for it.",
+      "bankTitle": "Your bank account works from day one",
+      "booksBody": "Statements for your lender and for CRA from the same records, with every difference explained.",
+      "booksTitle": "Accounting and tax, one set of entries",
+      "ctaBody": "No card to start. Prices before GST/HST, shown up front.",
+      "ctaTitle": "Start your 30-day free trial",
+      "explore": "Explore {product}",
+      "eyebrow": "Canadian books · taxes · payroll",
+      "heroLead": "Free for your accountant, clear for you. GST/HST, QST and payroll built in — with prices you can read before you sign up.",
+      "productsLead": "Choose a package with the products you need. Practice tools and the client portal are always free.",
+      "productsTitle": "Five products, one ledger",
+      "reassurance": "30-day free trial · No card to start · Accountants always free",
+      "revisionBody": "Edit a posted invoice and both versions stay on file: 101 becomes 101-1, with the history attached.",
+      "revisionTitle": "Fix an invoice without starting over",
+      "startTrial": "Start free trial",
+      "taxBody": "Filing cycles you can switch, returns you can check line by line, CRA and Revenu Québec terms throughout.",
+      "taxTitle": "GST/HST, QST and payroll the Canadian way",
+      "testimonialCaption": "{name}, {role} — {organisation}",
+      "testimonialsTitle": "What our clients say",
+      "tryDemo": "Try the demo",
+      "whyTitle": "Built around how Canadian books really work"
     },
     "meta": {
       "description": "Accounting, GST/HST and QST, payroll, inventory and finance for Canadian businesses. Free for accountants.",
@@ -13310,6 +13335,13 @@
         "line": "GST/HST and QST returns on the filing cycle you choose",
         "name": "Tax"
       }
+    },
+    "founding": {
+      "body": "Every product for the first {total} paying organisations.",
+      "complete": "Founding offer complete",
+      "completeBody": "All {total} founding places are taken. Thank you to our first organisations.",
+      "eyebrow": "Founding offer",
+      "remaining": "{remaining} of {total} founding places left"
     }
   }
 }

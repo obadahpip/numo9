@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
+import { headers } from "next/headers";
 import { getLocale, getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { RateLimitToast } from "@/components/RateLimitToast";
 import { defineMessages } from "@/i18n";
 import { getFormatMessage } from "@/i18n/server";
+import { clientMessagesFor } from "@/web/clientMessages";
 
 import "./globals.css";
 
@@ -25,10 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Root layout: the request's locale (A-10-T13) on `<html lang>` and in the i18n provider; the
- * rate-limit toast (S-06-T06) on every page.
+ * rate-limit toast (S-06-T06) on every page. Public website pages (Q-01) send only the `web`,
+ * `common` and `auth` namespaces to the browser (their client components use no others): the full
+ * app catalogue is ~600 kB and would weigh on every marketing page.
  */
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const [locale, catalogue] = await Promise.all([getLocale(), getMessages()]);
+  const [locale, all, headerList] = await Promise.all([getLocale(), getMessages(), headers()]);
+  const catalogue = clientMessagesFor(all, headerList);
   return (
     <html lang={locale}>
       <body className="min-h-screen antialiased">

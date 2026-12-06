@@ -13235,7 +13235,32 @@
   },
   "web": {
     "home": {
-      "heroTitle": "Vos livres, vos taxes et votre paie canadiens, au même endroit."
+      "heroTitle": "Vos livres, vos taxes et votre paie canadiens, au même endroit.",
+      "accountantBody": "Un cabinet gratuit, tous vos clients, un seul espace de travail. Vos clients choisissent leur propre forfait.",
+      "accountantCta": "Je suis comptable",
+      "accountantEyebrow": "Pour les comptables",
+      "accountantTitle": "Les comptables ne paient jamais.",
+      "bankBody": "Dépensez, encaissez et virez avant tout rapprochement. Faites le rapprochement quand cela vous convient : rien ne l'attend.",
+      "bankTitle": "Votre compte bancaire fonctionne dès le premier jour",
+      "booksBody": "Des états pour votre prêteur et pour l'ARC à partir des mêmes écritures, chaque écart expliqué.",
+      "booksTitle": "Comptabilité et fiscalité, une seule série d'écritures",
+      "ctaBody": "Aucune carte pour commencer. Prix avant TPS/TVH, affichés d'avance.",
+      "ctaTitle": "Commencez votre essai gratuit de 30 jours",
+      "explore": "Découvrir {product}",
+      "eyebrow": "Livres · taxes · paie au Canada",
+      "heroLead": "Gratuit pour votre comptable, clair pour vous. TPS/TVH, TVQ et paie intégrées — avec des prix que vous lisez avant de vous inscrire.",
+      "productsLead": "Choisissez un forfait avec les produits dont vous avez besoin. Les outils de cabinet et le portail client sont toujours gratuits.",
+      "productsTitle": "Cinq produits, un seul grand livre",
+      "reassurance": "Essai gratuit de 30 jours · Aucune carte pour commencer · Toujours gratuit pour les comptables",
+      "revisionBody": "Modifiez une facture comptabilisée et les deux versions restent au dossier : 101 devient 101-1, avec l'historique.",
+      "revisionTitle": "Corrigez une facture sans tout recommencer",
+      "startTrial": "Commencer l'essai gratuit",
+      "taxBody": "Des cycles de déclaration que vous pouvez changer, des déclarations vérifiables ligne par ligne, les termes de l'ARC et de Revenu Québec partout.",
+      "taxTitle": "TPS/TVH, TVQ et paie à la canadienne",
+      "testimonialCaption": "{name}, {role} — {organisation}",
+      "testimonialsTitle": "Ce que disent nos clients",
+      "tryDemo": "Essayer la démo",
+      "whyTitle": "Conçu pour la tenue de livres au Canada"
     },
     "meta": {
       "description": "Comptabilité, TPS/TVH et TVQ, paie, stocks et financement pour les entreprises canadiennes. Gratuit pour les comptables.",
@@ -13310,6 +13335,13 @@
         "line": "Déclarations de TPS/TVH et de TVQ selon le cycle que vous choisissez",
         "name": "Taxes"
       }
+    },
+    "founding": {
+      "body": "Tous les produits pour les {total} premières organisations payantes.",
+      "complete": "Offre fondatrice terminée",
+      "completeBody": "Les {total} places fondatrices sont toutes prises. Merci à nos premières organisations.",
+      "eyebrow": "Offre fondatrice",
+      "remaining": "Il reste {remaining} places fondatrices sur {total}"
     }
   }
 }
