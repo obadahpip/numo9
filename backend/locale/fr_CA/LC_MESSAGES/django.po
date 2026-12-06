@@ -30617,6 +30617,156 @@ msgstr "Cette image n’est pas dans la médiathèque (ou a été archivée). Ch
 msgid "This value isn't valid: %(detail)s"
 msgstr "Cette valeur n’est pas valide : %(detail)s"
 
+msgid "Lower-case words joined by hyphens: pricing, products-payroll."
+msgstr "Des mots en minuscules reliés par des traits d’union : tarifs, produits-paie."
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "Search title"
+msgstr "Titre pour les moteurs de recherche"
+
+msgid "70 characters at most; the title when empty."
+msgstr "70 caractères au plus; le titre s’il est vide."
+
+msgid "Search description"
+msgstr "Description pour les moteurs de recherche"
+
+msgid "What changed (optional)"
+msgstr "Ce qui a changé (facultatif)"
+
+msgid "Shown in the page history."
+msgstr "Affiché dans l’historique de la page."
+
+msgid "Publish at (Toronto time)"
+msgstr "Publier le (heure de Toronto)"
+
+msgid "Not written"
+msgstr "Non rédigée"
+
+msgid "unpublished changes"
+msgstr "modifications non publiées"
+
+msgid "Edit “%(page)s” — %(language)s"
+msgstr "Modifier « %(page)s » — %(language)s"
+
+msgid "Review the address and title, then save again."
+msgstr "Vérifiez l’adresse et le titre, puis enregistrez de nouveau."
+
+msgid "Nothing was saved: fix the problems shown on the blocks."
+msgstr "Rien n’a été enregistré : corrigez les problèmes indiqués sur les blocs."
+
+msgid "Version %(number)s saved."
+msgstr "Version %(number)s enregistrée."
+
+msgid "Published: the site shows version %(number)s."
+msgstr "Publiée : le site affiche la version %(number)s."
+
+msgid "Save the page before publishing it."
+msgstr "Enregistrez la page avant de la publier."
+
+msgid "Choose a date and time to publish."
+msgstr "Choisissez une date et une heure de publication."
+
+msgid "Scheduled: the latest version goes live on %(when)s (Toronto time)."
+msgstr "Planifiée : la dernière version sera publiée le %(when)s (heure de Toronto)."
+
+msgid "The schedule is cancelled."
+msgstr "La planification est annulée."
+
+msgid "The page is off the site. Its history is kept."
+msgstr "La page est retirée du site. Son historique est conservé."
+
+msgid "Choose when to publish."
+msgstr "Choisissez quand publier."
+
+msgid "Remove this block"
+msgstr "Retirer ce bloc"
+
+msgid "One item per line: %(columns)s"
+msgstr "Un élément par ligne : %(columns)s"
+
+msgid "One per line."
+msgstr "Un par ligne."
+
+msgid "HTML: headings, paragraphs, lists, links. Sanitised on save."
+msgstr "HTML : titres, paragraphes, listes, liens. Nettoyé à l’enregistrement."
+
+msgid "Another page in this language already uses the address “%(slug)s”. Choose another one."
+msgstr "Une autre page dans cette langue utilise déjà l’adresse « %(slug)s ». Choisissez-en une autre."
+
+msgid "Give the page a title."
+msgstr "Donnez un titre à la page."
+
+msgid "Save the page before publishing it: there is no version yet."
+msgstr "Enregistrez la page avant de la publier : il n’y a encore aucune version."
+
+msgid "Choose a publication time in the future."
+msgstr "Choisissez une heure de publication future."
+
+msgid "This page isn't scheduled."
+msgstr "Cette page n’est pas planifiée."
+
+msgid "This page isn't on the site."
+msgstr "Cette page n’est pas sur le site."
+
+msgid "Languages"
+msgstr "Langues"
+
+msgid "On the site"
+msgstr "Sur le site"
+
+msgid "Version %(number)s, published %(when)s"
+msgstr "Version %(number)s, publiée le %(when)s"
+
+msgid "Latest version"
+msgstr "Dernière version"
+
+msgid "Version %(number)s, saved %(when)s"
+msgstr "Version %(number)s, enregistrée le %(when)s"
+
+msgid "Scheduled for"
+msgstr "Planifiée pour le"
+
+msgid "Publish latest version now"
+msgstr "Publier la dernière version maintenant"
+
+msgid "Cancel schedule"
+msgstr "Annuler la planification"
+
+msgid "Take off the site"
+msgstr "Retirer du site"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Blocks"
+msgstr "Blocs"
+
+msgid "Move block %(n)s up"
+msgstr "Monter le bloc %(n)s"
+
+msgid "Move block %(n)s down"
+msgstr "Descendre le bloc %(n)s"
+
+msgid "No blocks yet. Add the first one below."
+msgstr "Aucun bloc pour l’instant. Ajoutez le premier ci-dessous."
+
+msgid "Add a block"
+msgstr "Ajouter un bloc"
+
+msgid "Add block"
+msgstr "Ajouter le bloc"
+
+msgid "Changes on this screen aren't saved yet."
+msgstr "Les modifications de cet écran ne sont pas encore enregistrées."
+
+msgid "Save and publish"
+msgstr "Enregistrer et publier"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

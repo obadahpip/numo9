@@ -106,3 +106,34 @@ code / pre, hr, simple tables; removed — `script`, `style`, `iframe`, `object`
 (use an `image` block), `target`, and links that aren't `https:`, `mailto:` or relative. Every
 link gets `rel="noopener noreferrer"`. The website still sends a strict Content Security Policy
 (S-03-T02), so even a sanitiser bug can't run a script.
+
+## Editing workflow and the admin editor (Q-03-T04)
+
+`numo9.website_cms.services` is the only way content changes:
+
+| Function | Effect |
+|---|---|
+| `save_revision(page, locale, slug=, title=, blocks=, …)` | validates (`clean_blocks`), checks the slug is free in that language, writes revision *n + 1* under a row lock, points `latest_revision` at it (creates the page language on first save; an archived page becomes a draft again). **Every save is a revision**; the public never sees a save. |
+| `publish(page_locale)` | `published_revision = latest_revision`, status `published`, `published_at = now` |
+| `schedule(page_locale, at)` / `unschedule` | status `scheduled` with `publish_at` in the future / back to `published` or `draft` |
+| `unpublish(page_locale)` | status `archived`, nothing served; history kept |
+
+`services.ON_PUBLISH` hooks run after commit when what the public sees changes (revalidation
+webhook, Q-03-T09).
+
+The Django admin (`/admin/website_cms/`) is the editor:
+
+- **Website pages** — list with each language's status ("Published · unpublished changes"); adding
+  a page (key + kind) opens its English editor; the page screen lists both languages with their
+  address.
+- **Language editor** (`/admin/website_cms/page/<id>/locale/<en-ca|fr-ca>/`) — language tabs; status
+  panel (on the site, latest version, schedule; *Publish latest version now*, *Schedule* (Toronto
+  time), *Cancel schedule*, *Take off the site*); page fields (address, title, search title and
+  description, "what changed"); one typed form per block, generated from the block schema
+  (`editor.py`: text inputs, text areas, link label + address, media picker, selects, checkboxes,
+  "one per line" lists and "one item per line, cells separated by |" item lists); *Add block*,
+  ↑ / ↓ and *Remove this block* re-render the screen without saving; *Save* / *Save and publish*.
+  Problems from the validation service are listed on the block and field they concern and nothing
+  is stored.
+- **Blog posts** and **FAQ items** — standard admin forms; rich text sanitised on save; a scheduled
+  post needs its time.

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1922   Remaining: 865   Progress: 68.96%
+TOTAL ATOMIC TASKS: 2787   Completed: 1923   Remaining: 864   Progress: 69.00%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2513,7 +2513,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-03-T01 — Content model design (block schema JSON Schema per block type)
 ✅ Q-03-T02 — Models Page, PageLocale, PageRevision (append-only), BlogPost, FAQItem, MediaAsset + migrations
 ✅ Q-03-T03 — Block validation service (JSON Schema) + rich-text sanitiser (nh3)
-❌ Q-03-T04 — Admin UI: page editor with block inline forms, reorder, locale tabs, status, schedule
+✅ Q-03-T04 — Admin UI: page editor with block inline forms, reorder, locale tabs, status, schedule
 ❌ Q-03-T05 — Revisions: history list, diff view, rollback creates new revision
 ❌ Q-03-T06 — Scheduled publishing job
 ❌ Q-03-T07 — Public content API /api/public/v1/cms/pages/<locale>/<slug>/, blog, FAQ (published only, cached)

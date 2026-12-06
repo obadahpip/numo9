@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from django.utils.translation import gettext_lazy as _
 
-from numo9.i18n.errors import define
+from numo9.i18n.errors import ErrorMessage, define
 
 CONTENT_INVALID = define(
     "cms.content.invalid",
@@ -53,3 +53,35 @@ MEDIA_NOT_FOUND = define(
     _("This image isn't in the media library (or was archived). Choose another image."),
 )
 INVALID = define("cms.block.invalid", _("This value isn't valid: %(detail)s"))
+
+# ---- workflow (services.py) ---------------------------------------------------------------------
+SLUG_TAKEN = define(
+    "cms.page.slug_taken",
+    _("Another page in this language already uses the address “%(slug)s”. Choose another one."),
+)
+TITLE_REQUIRED = define("cms.page.title_required", _("Give the page a title."))
+NOTHING_TO_PUBLISH = define(
+    "cms.page.nothing_to_publish",
+    _("Save the page before publishing it: there is no version yet."),
+)
+SCHEDULE_IN_PAST = define(
+    "cms.page.schedule_in_past", _("Choose a publication time in the future.")
+)
+NOT_SCHEDULED = define("cms.page.not_scheduled", _("This page isn't scheduled."))
+NOT_PUBLISHED = define("cms.page.not_published", _("This page isn't on the site."))
+
+
+class CmsError(Exception):
+    """A refused CMS action: a catalogue message (code + translated text) with its parameters."""
+
+    def __init__(self, error: ErrorMessage, **params: object) -> None:
+        self.error, self.params = error, params
+        super().__init__(error.code)
+
+    @property
+    def code(self) -> str:
+        return self.error.code
+
+    @property
+    def message(self) -> str:
+        return self.error.text(**self.params)

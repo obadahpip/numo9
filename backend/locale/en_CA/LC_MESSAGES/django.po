@@ -28887,3 +28887,153 @@ msgstr ""
 
 msgid "This value isn't valid: %(detail)s"
 msgstr ""
+
+msgid "Lower-case words joined by hyphens: pricing, products-payroll."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Search title"
+msgstr ""
+
+msgid "70 characters at most; the title when empty."
+msgstr ""
+
+msgid "Search description"
+msgstr ""
+
+msgid "What changed (optional)"
+msgstr ""
+
+msgid "Shown in the page history."
+msgstr ""
+
+msgid "Publish at (Toronto time)"
+msgstr ""
+
+msgid "Not written"
+msgstr ""
+
+msgid "unpublished changes"
+msgstr ""
+
+msgid "Edit “%(page)s” — %(language)s"
+msgstr ""
+
+msgid "Review the address and title, then save again."
+msgstr ""
+
+msgid "Nothing was saved: fix the problems shown on the blocks."
+msgstr ""
+
+msgid "Version %(number)s saved."
+msgstr ""
+
+msgid "Published: the site shows version %(number)s."
+msgstr ""
+
+msgid "Save the page before publishing it."
+msgstr ""
+
+msgid "Choose a date and time to publish."
+msgstr ""
+
+msgid "Scheduled: the latest version goes live on %(when)s (Toronto time)."
+msgstr ""
+
+msgid "The schedule is cancelled."
+msgstr ""
+
+msgid "The page is off the site. Its history is kept."
+msgstr ""
+
+msgid "Choose when to publish."
+msgstr ""
+
+msgid "Remove this block"
+msgstr ""
+
+msgid "One item per line: %(columns)s"
+msgstr ""
+
+msgid "One per line."
+msgstr ""
+
+msgid "HTML: headings, paragraphs, lists, links. Sanitised on save."
+msgstr ""
+
+msgid "Another page in this language already uses the address “%(slug)s”. Choose another one."
+msgstr ""
+
+msgid "Give the page a title."
+msgstr ""
+
+msgid "Save the page before publishing it: there is no version yet."
+msgstr ""
+
+msgid "Choose a publication time in the future."
+msgstr ""
+
+msgid "This page isn't scheduled."
+msgstr ""
+
+msgid "This page isn't on the site."
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "On the site"
+msgstr ""
+
+msgid "Version %(number)s, published %(when)s"
+msgstr ""
+
+msgid "Latest version"
+msgstr ""
+
+msgid "Version %(number)s, saved %(when)s"
+msgstr ""
+
+msgid "Scheduled for"
+msgstr ""
+
+msgid "Publish latest version now"
+msgstr ""
+
+msgid "Cancel schedule"
+msgstr ""
+
+msgid "Take off the site"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Blocks"
+msgstr ""
+
+msgid "Move block %(n)s up"
+msgstr ""
+
+msgid "Move block %(n)s down"
+msgstr ""
+
+msgid "No blocks yet. Add the first one below."
+msgstr ""
+
+msgid "Add a block"
+msgstr ""
+
+msgid "Add block"
+msgstr ""
+
+msgid "Changes on this screen aren't saved yet."
+msgstr ""
+
+msgid "Save and publish"
+msgstr ""
