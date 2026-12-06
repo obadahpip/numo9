@@ -30780,3 +30780,15 @@ msgstr ""
 
 msgid "online payments"
 msgstr ""
+
+msgid "Online payment isn't available for this invoice right now. Nothing was charged."
+msgstr ""
+
+msgid "This invoice can't be paid online: %(reason)s."
+msgstr ""
+
+msgid "Enter an amount more than 0.00 and no more than %(balance)s."
+msgstr ""
+
+msgid "This invoice changed while you were paying. Nothing was charged — the amount below is what's owed now."
+msgstr ""

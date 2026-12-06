@@ -107,6 +107,25 @@ class OrgPaymentGateway(Protocol):
         """The connected account's balance transactions created after a Unix time."""
         ...
 
+    def create_payment_intent(
+        self,
+        account: str,
+        *,
+        amount: int,
+        currency: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+        description: str = "",
+        application_fee: int = 0,
+    ) -> dict[str, Any]:
+        """A PaymentIntent on the connected account (direct charge); amount in cents."""
+        ...
+
+    def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
+
+    def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -237,6 +256,65 @@ class StripeConnectGateway:
             )
         )
         return [_plain(item) for item in self._call(lambda: list(page.auto_paging_iter()))]
+
+    def create_payment_intent(
+        self,
+        account: str,
+        *,
+        amount: int,
+        currency: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+        description: str = "",
+        application_fee: int = 0,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "amount": amount,
+            "currency": currency.lower(),
+            "payment_method_types": methods,
+            "metadata": metadata,
+        }
+        if description:
+            params["description"] = description
+        if application_fee > 0:
+            params["application_fee_amount"] = application_fee
+        if "acss_debit" in methods:
+            params["payment_method_options"] = {
+                "acss_debit": {
+                    "mandate_options": {
+                        "payment_schedule": "sporadic",
+                        "transaction_type": "business",
+                    },
+                    "verification_method": "automatic",
+                }
+            }
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_intents.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_intents.retrieve(
+                    intent, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_intents.cancel(
+                    intent, options={"stripe_account": account}
+                )
+            )
+        )
 
 
 def connect_enabled() -> bool:
