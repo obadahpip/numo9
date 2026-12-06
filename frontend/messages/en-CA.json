@@ -13077,6 +13077,24 @@
       "plusTax": "+ tax",
       "sameAsPortal": "The same card your clients see in the portal.",
       "untitled": "New service"
-    }
+    },
+    "archive": "Archive",
+    "archived": "{name} archived.",
+    "delete": {
+      "archiveInstead": "Archive instead",
+      "body": "It leaves your catalogue with its prices. A service on engagements can't be deleted: archive it instead.",
+      "confirm": "Delete service",
+      "refusedTitle": "{name} can't be deleted",
+      "title": "Delete {name}?"
+    },
+    "deleted": "{name} deleted.",
+    "restored": "{name} restored.",
+    "toast": {
+      "region": "Notifications ({hotkey})"
+    },
+    "unarchive": "Restore",
+    "undo": "Undo",
+    "undoAlt": "Show archived services and restore it from its editor.",
+    "deleteButton": "Delete…"
   }
 }

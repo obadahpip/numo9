@@ -5,10 +5,13 @@ import {
   Button,
   Checkbox,
   DataGrid,
+  Dialog,
   EMPTY_VIEW,
   EmptyState,
   ErrorState,
   formatMoney,
+  ToastProvider,
+  useToast,
   type AppLocale,
   type DataGridColumn,
   type DataGridLabels,
@@ -159,6 +162,19 @@ function useColumns(services: Service[]): DataGridColumn<Service>[] {
  */
 export function ServicesScreen({ practice }: { practice: string }) {
   const t = useFormatMessage();
+  return (
+    <ToastProvider labels={{ region: t(m.toastRegion, { hotkey: "F8" }), close: t(m.close) }}>
+      <Services practice={practice} />
+    </ToastProvider>
+  );
+}
+
+type Deleting = { service: Service; refused: string | null } | null;
+
+function Services({ practice }: { practice: string }) {
+  const t = useFormatMessage();
+  const { toast } = useToast();
+  const [deleting, setDeleting] = useState<Deleting>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [showArchived, setShowArchived] = useState(false);
@@ -203,6 +219,46 @@ export function ServicesScreen({ practice }: { practice: string }) {
         .join(" "),
     );
     await load();
+  };
+
+  const unarchive = async (service: Service) => {
+    const result = await servicesApi.unarchive(service.id);
+    if (result.status === 200) {
+      setMessage(t(m.restored, { name: service.name }));
+      await load();
+    } else setError(refusal(result) ?? t(m.failed));
+  };
+
+  /** Archive with an Undo toast (Phase 4 §3.1 principle 8: undo over confirm — no money moves). */
+  const archive = async (service: Service) => {
+    if (service.archived) {
+      setEditing(null);
+      await unarchive(service);
+      return;
+    }
+    const result = await servicesApi.archive(service.id);
+    if (result.status !== 200) {
+      setError(refusal(result) ?? t(m.failed));
+      return;
+    }
+    setEditing(null);
+    toast({
+      title: t(m.archived, { name: service.name }),
+      undo: { label: t(m.undo), altText: t(m.undoAlt), onUndo: () => void unarchive(service) },
+    });
+    await load();
+  };
+
+  const remove = async (service: Service) => {
+    const result = await servicesApi.remove(service.id);
+    if (result.status === 204) {
+      setDeleting(null);
+      setEditing(null);
+      setMessage(t(m.deleted, { name: service.name }));
+      await load();
+    } else {
+      setDeleting({ service, refused: refusal(result) ?? t(m.failed) });
+    }
   };
 
   const archivedCount = services.filter((s) => s.archived).length;
@@ -290,6 +346,8 @@ export function ServicesScreen({ practice }: { practice: string }) {
         open={editing !== null}
         onOpenChange={(open) => (open ? undefined : setEditing(null))}
         onSaved={(service) => void saved(service)}
+        onArchive={(service) => void archive(service)}
+        onDelete={(service) => setDeleting({ service, refused: null })}
         preview={(values, taxCodes) => (
           <div className="flex flex-col gap-2" data-client-sees="">
             <h3 className="text-sm font-bold text-fg-muted">{t(m.cardClientSees)}</h3>
@@ -301,6 +359,46 @@ export function ServicesScreen({ practice }: { practice: string }) {
           </div>
         )}
       />
+      {deleting ? (
+        <Dialog
+          open
+          onOpenChange={(open) => (open ? undefined : setDeleting(null))}
+          title={
+            deleting.refused
+              ? t(m.deleteRefusedTitle, { name: deleting.service.name })
+              : t(m.deleteTitle, { name: deleting.service.name })
+          }
+          closeLabel={t(m.close)}
+          size="sm"
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setDeleting(null)}>
+                {t(m.cancel)}
+              </Button>
+              {deleting.refused ? (
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    const service = deleting.service;
+                    setDeleting(null);
+                    void archive(service);
+                  }}
+                >
+                  {t(m.archiveInstead)}
+                </Button>
+              ) : (
+                <Button variant="danger" onClick={() => void remove(deleting.service)}>
+                  {t(m.deleteConfirm)}
+                </Button>
+              )}
+            </>
+          }
+        >
+          <p className={deleting.refused ? "text-sm text-fg" : "text-sm text-fg-muted"}>
+            {deleting.refused ?? t(m.deleteBody)}
+          </p>
+        </Dialog>
+      ) : null}
     </div>
   );
 }

@@ -13077,6 +13077,24 @@
       "plusTax": "+ taxes",
       "sameAsPortal": "La même carte que vos clients voient dans le portail.",
       "untitled": "Nouveau service"
-    }
+    },
+    "archive": "Archiver",
+    "archived": "{name} archivé.",
+    "delete": {
+      "archiveInstead": "Archiver plutôt",
+      "body": "Il quitte votre catalogue avec ses prix. Un service présent dans des mandats ne peut pas être supprimé : archivez-le plutôt.",
+      "confirm": "Supprimer le service",
+      "refusedTitle": "{name} ne peut pas être supprimé",
+      "title": "Supprimer {name}?"
+    },
+    "deleted": "{name} supprimé.",
+    "restored": "{name} restauré.",
+    "toast": {
+      "region": "Notifications ({hotkey})"
+    },
+    "unarchive": "Restaurer",
+    "undo": "Annuler",
+    "undoAlt": "Affichez les services archivés et restaurez-le depuis son éditeur.",
+    "deleteButton": "Supprimer…"
   }
 }

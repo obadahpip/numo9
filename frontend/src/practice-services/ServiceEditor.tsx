@@ -206,6 +206,9 @@ export interface ServiceEditorProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSaved: (service: Service) => void;
+  /** Archive / restore and delete an existing service (O-01-T13); shown in the footer. */
+  onArchive?: (service: Service) => void;
+  onDelete?: (service: Service) => void;
   /** Rendered beside the form: the "Client sees" card, fed the live values (O-01-T12). */
   preview?: (values: EditorValues, taxCodes: TaxCodes | null) => ReactNode;
 }
@@ -224,6 +227,8 @@ export function ServiceEditor({
   open,
   onOpenChange,
   onSaved,
+  onArchive,
+  onDelete,
   preview,
 }: ServiceEditorProps) {
   const t = useFormatMessage();
@@ -341,6 +346,16 @@ export function ServiceEditor({
       size="lg"
       footer={
         <>
+          {service && onDelete ? (
+            <Button variant="danger" onClick={() => onDelete(service)}>
+              {t(m.deleteButton)}
+            </Button>
+          ) : null}
+          {service && onArchive ? (
+            <Button variant="secondary" onClick={() => onArchive(service)}>
+              {service.archived ? t(m.unarchive) : t(m.archive)}
+            </Button>
+          ) : null}
           <Button variant="secondary" onClick={() => onOpenChange(false)}>
             {t(m.cancel)}
           </Button>

@@ -466,4 +466,67 @@ export const m = defineMessages({
     defaultMessage: "New service",
     description: "Preview title before a name is typed",
   },
+  toastRegion: {
+    id: "practiceServices.toast.region",
+    defaultMessage: "Notifications ({hotkey})",
+    description: "Name of the toast region; hotkey is F8",
+  },
+  archive: { id: "practiceServices.archive", defaultMessage: "Archive", description: "Button" },
+  unarchive: {
+    id: "practiceServices.unarchive",
+    defaultMessage: "Restore",
+    description: "Button bringing an archived service back to the catalogue",
+  },
+  archived: {
+    id: "practiceServices.archived",
+    defaultMessage: "{name} archived.",
+    description: "Toast after archiving a service",
+  },
+  restored: {
+    id: "practiceServices.restored",
+    defaultMessage: "{name} restored.",
+    description: "Announcement after undoing an archive",
+  },
+  undo: { id: "practiceServices.undo", defaultMessage: "Undo", description: "Toast action" },
+  undoAlt: {
+    id: "practiceServices.undoAlt",
+    defaultMessage: "Show archived services and restore it from its editor.",
+    description: "How to undo without the toast (screen readers)",
+  },
+  deleteButton: {
+    id: "practiceServices.deleteButton",
+    defaultMessage: "Delete…",
+    description: "Button",
+  },
+  deleteTitle: {
+    id: "practiceServices.delete.title",
+    defaultMessage: "Delete {name}?",
+    description: "Delete dialog title",
+  },
+  deleteBody: {
+    id: "practiceServices.delete.body",
+    defaultMessage:
+      "It leaves your catalogue with its prices. A service on engagements can't be deleted: archive it instead.",
+    description: "Delete dialog explanation",
+  },
+  deleteConfirm: {
+    id: "practiceServices.delete.confirm",
+    defaultMessage: "Delete service",
+    description: "Button confirming the delete",
+  },
+  deleteRefusedTitle: {
+    id: "practiceServices.delete.refusedTitle",
+    defaultMessage: "{name} can't be deleted",
+    description: "Dialog title when the service is used",
+  },
+  archiveInstead: {
+    id: "practiceServices.delete.archiveInstead",
+    defaultMessage: "Archive instead",
+    description: "Button in the refused-delete dialog",
+  },
+  deleted: {
+    id: "practiceServices.deleted",
+    defaultMessage: "{name} deleted.",
+    description: "Announcement after deleting a service",
+  },
 });
