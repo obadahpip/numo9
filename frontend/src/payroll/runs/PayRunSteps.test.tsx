@@ -189,13 +189,21 @@ it("posts after the typed confirmation, once, and shows the result card", async 
     "href",
     "/o/org-1/accounting/journals/j-1482",
   );
-  expect(within(card).getByText(/Payroll register/)).toHaveAttribute("aria-disabled", "true");
+  // N-05-T09: the payroll register and the pay stubs are links once posted.
+  expect(within(card).getByRole("link", { name: /Payroll register/ })).toHaveAttribute(
+    "href",
+    "/o/org-1/payroll/register?run=2026-25",
+  );
+  expect(within(card).getByRole("link", { name: /Pay stubs/ })).toHaveAttribute(
+    "href",
+    `/o/org-1/payroll/runs/${RUN_ID}/stubs`,
+  );
   // N-06-T10: the direct-deposit file panel replaces the disabled link.
   expect(
     await within(card).findByRole("heading", { name: "Download direct-deposit file" }),
   ).toBeInTheDocument();
   expect(within(card).queryByText(/comes with N-06/)).toBeNull();
-  expect(within(card).getAllByText("Not available yet — comes with N-05")).toHaveLength(2);
+  expect(within(card).queryByText(/comes with N-05/)).toBeNull();
   expect(within(card).getByRole("button", { name: "Post run…" })).toBeDisabled();
   const postCalls = calls.filter((c) => c.method === "POST");
   expect(postCalls).toHaveLength(1);

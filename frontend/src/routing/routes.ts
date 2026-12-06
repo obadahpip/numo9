@@ -302,6 +302,11 @@ const labels = defineMessages({
     defaultMessage: "Remittances",
     description: "Route label (N-07): source-deduction remittances to the CRA",
   },
+  payrollRegister: {
+    id: "routes.payrollRegister",
+    defaultMessage: "Payroll register",
+    description: "Route label (N-05): employees × pay items per run, tied to the payroll journal",
+  },
   payrollRoe: {
     id: "routes.payrollRoe",
     defaultMessage: "Records of Employment",
@@ -979,6 +984,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.core.read",
     label: labels.payrollRemittances,
     aliases: ["remittances", "source-deductions", "pd7a", "payroll-remittances"],
+  },
+  {
+    // N-05-T09: the payroll register — run or pay dates, tie-out, drill-down (Payroll product).
+    path: "payroll/register",
+    feature: "payroll.core.read",
+    label: labels.payrollRegister,
+    aliases: ["payroll-register", "register", "registre-de-paie"],
   },
   {
     // N-09-T09: Records of Employment — prefilled ROE form, validation, ROE Web export.

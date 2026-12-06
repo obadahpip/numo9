@@ -12,8 +12,8 @@
  *
  * After posting: the result card — status chip, who and when, the journal link, the
  * direct-deposit file panel (N-06-T10: bank selector, summary, create and download), and the
- * payroll register and pay stubs shown as not available yet ("comes with N-05") until that
- * deliverable exists. Post is off from then on.
+ * links to the payroll register and the pay stubs (N-05-T09) — a link the server marks not
+ * available is shown disabled with the deliverable it waits for. Post is off from then on.
  */
 import { Button, Dialog } from "@numo9/ui";
 import Link from "next/link";
