@@ -22,6 +22,8 @@ export interface WebImage {
   width: number;
   height: number;
   srcSet?: string;
+  /** AVIF candidates (same widths); offered first through <picture> when present (Q-01-T22). */
+  avifSrcSet?: string;
   sizes?: string;
 }
 
@@ -116,7 +118,8 @@ function Picture({
   className?: string;
   loading?: "lazy" | "eager";
 }) {
-  return (
+  // width / height always set: the browser reserves the space, so nothing shifts when it loads
+  const img = (
     <img
       src={image.src}
       srcSet={image.srcSet}
@@ -128,6 +131,13 @@ function Picture({
       decoding="async"
       className={cn("h-auto max-w-full rounded-lg", className)}
     />
+  );
+  if (!image.avifSrcSet) return img;
+  return (
+    <picture>
+      <source type="image/avif" srcSet={image.avifSrcSet} sizes={image.sizes} />
+      {img}
+    </picture>
   );
 }
 

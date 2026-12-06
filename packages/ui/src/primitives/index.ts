@@ -1,12 +1,7 @@
 /** Primitives (A-10-T06): Radix-based controls styled with the Numo9 tokens. */
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge";
-export {
-  Button,
-  BUTTON_BASE,
-  type ButtonProps,
-  type ButtonSize,
-  type ButtonVariant,
-} from "./Button";
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
+export { BUTTON_BASE } from "./buttonBase";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 export { cn } from "./cn";
 export { CodeInput, codeDigits, type CodeInputHandle, type CodeInputProps } from "./CodeInput";

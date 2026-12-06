@@ -100,3 +100,36 @@ describe("block renderer (Q-03-T13)", () => {
     );
   });
 });
+
+describe("AVIF renditions (Q-01-T22)", () => {
+  it("offers AVIF first through <picture> when every rendition has one, WebP otherwise", () => {
+    const base = `/api/public/v1/cms/media/${MEDIA_ID}/`;
+    const media = page.media[MEDIA_ID]!;
+    const withAvif = cmsPageFixture({
+      blocks: [{ id: "image-1", type: "image", data: { media: MEDIA_ID } }],
+      media: {
+        [MEDIA_ID]: {
+          ...media,
+          renditions: [
+            { width: 480, url: `${base}?w=480`, avif_url: `${base}?w=480&type=avif` },
+            { width: 960, url: `${base}?w=960`, avif_url: `${base}?w=960&type=avif` },
+          ],
+        },
+      },
+    });
+    expect(imageOf(withAvif, MEDIA_ID)?.avifSrcSet).toBe(
+      `${base}?w=480&type=avif 480w, ${base}?w=960&type=avif 960w`,
+    );
+    const { container } = renderWithIntl(
+      <BlockRenderer page={withAvif} fm={testFormatMessage()} />,
+    );
+    const source = container.querySelector('picture source[type="image/avif"]');
+    expect(source?.getAttribute("srcset")).toContain("type=avif 960w");
+    const img = container.querySelector("picture img");
+    expect(img?.getAttribute("srcset")).toContain(`${base}?w=960 960w`);
+    expect(img?.getAttribute("width")).toBe("2000");
+    expect(img?.getAttribute("height")).toBe("1000");
+    // an older image without AVIF copies: a plain <img>, no <picture>
+    expect(imageOf(page, MEDIA_ID)?.avifSrcSet).toBeUndefined();
+  });
+});

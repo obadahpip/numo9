@@ -1,6 +1,6 @@
 import "@/web/content/register";
 
-import { RichTextBlock } from "@numo9/ui";
+import { RichTextBlock } from "@numo9/ui/server-safe";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";

@@ -3,6 +3,7 @@
 import { Slot } from "@radix-ui/react-slot";
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 
+import { BUTTON_BASE } from "./buttonBase";
 import { cn } from "./cn";
 import { Spinner } from "./Spinner";
 
@@ -35,11 +36,6 @@ const SIZES: Record<ButtonSize, string> = {
   md: "min-h-touch-target px-4 text-sm",
   sm: "min-h-8 px-3 text-xs",
 };
-
-export const BUTTON_BASE =
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap " +
-  "transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 " +
-  "aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
 /**
  * Button (A-10-T06). Labels are verbs ("Save settings", not "OK") — microcopy rule §3.5 (6).

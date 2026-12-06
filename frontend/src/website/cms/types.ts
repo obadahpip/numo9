@@ -139,7 +139,8 @@ export interface CmsMedia {
   content_type: string;
   /** Present once the media endpoint is wired (Q-03-T10). */
   url?: string;
-  renditions?: { width: number; url: string }[];
+  /** WebP renditions; `avif_url` for images uploaded since Q-01-T22 (AVIF, smaller again). */
+  renditions?: { width: number; url: string; avif_url?: string }[];
 }
 
 export interface CmsFaqItem {
