@@ -181,6 +181,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "people.ClassificationFactorSet",
         "people.Factor",
         "people.FactorQuestion",
+        # Remittance rules (N-07-T03): CRA remitting periods and due dates per remitter type,
+        # effective-dated, the same for every organisation; remitter profiles are OrgOwned.
+        "remittances.RemittanceRule",
     }
 )
 

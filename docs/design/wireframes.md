@@ -82,6 +82,7 @@ use the brand tokens from [Brand tokens](brand-tokens.md).
 | M-05 | HR documents & letters — template editor (merge-field picker, live Letter preview, EN / FR slots, versions), generate dialog with the missing-field check and delivery, policy library with acknowledgement % | M-05-T01 | Merge tags only from the registry (unknown tag or SIN / bank refused with the tag named, never executed); preview on Letter with 0.75 in margins and the organisation's logo / accent; saving a changed body makes a new version, letters keep theirs; letter language = the employee's, French slot falls back to English with an amber "Check"; missing fields listed by name with fix links before anything is generated; PDF always saved to the employee's Documents, email optional; policy acknowledgement % = current version ÷ active employees, new version resets — [M-05 section](#m-05-hr-documents-letters-m-05-t01) — **sign-off pending: review with project lead** |
 | N-03 | Earnings, deductions & benefits — types grid with treatment chips, T4 / RL-1 box and code picker, employee Benefits & pay items tab with next-run preview, automobile benefit calculator | N-03-T01 | Category tabs; treatment flags as icon + word chips (Tax, QC, CPP/QPP, EI, QPIP, Vac); system types locked except name, account and box within the rules; refusals name the cause and the fix (non-cash benefit not insurable, reimbursement not taxable, taxable benefit needs a box or code, deduction not pensionable); picker searchable by box number and words, T4 / T4A / RL-1 tabs, "Not reported" chosen explicitly; effective-dated pay items (current / scheduled / ended) with the taxable / pensionable / insurable bases of the next run; calculator shows every step and takes its rates from the edition in force — [N-03 section](#n-03-earnings-deductions-benefits-n-03-t01) — **sign-off pending: review with project lead** |
 | N-08 | Year-end slips — year-end hub (tax year, status, stepper, due-date and e-file notice, readiness cards per slip type, needs-attention list with fix links, transmitter, downloads, Generate), readiness card states with the CPP / EI (PIER-style) review and an item drawer, slip review grid with totals = Summary and the Summary rail (deductions vs remittances, difference), amend / cancel a filed slip with the history | N-08-T01 | One slip per worker per province of employment; red "Fix before continuing" blocks Generate, amber "Check" doesn't; slip totals = Summary, remittances from N-07 with the difference shown; due date = last day of February moved to the next business day; > 5 slips of a type = e-file notice (Numo9 prepares the XML, never files); amended (A) / cancelled (C) slips with a required reason, the original kept read-only; SIN masked everywhere — [N-08 section](#n-08-year-end-slips-n-08-t01) — **sign-off pending: review with project lead** |
+| N-07 | Remittances — calendar with due markers and list, PD7A-style summary card, record-payment dialog, disabled Pay from Numo9 | N-07-T01 | Remitter type per RP account with effective dates; periods and due dates per type as data with the next-business-day roll (federal holidays, observed days); amount = Σ liability postings of runs by pay date, Québec apart; status chips Open / Due / Overdue / Paid with icon + word; recalculated-after-payment flag with the balance; Pay from Numo9 visible but disabled "available in Tax payments"; manual record payment (reference, date, bank) posting Dr liabilities / Cr bank once — [N-07 section](#n-07-remittances-n-07-t01) — **sign-off pending: review with project lead** |
 
 ## 1. Application shell
 
@@ -4381,6 +4382,16 @@ data continuing M-01 … N-13: Maple & Pine Supply Co., Ontario, tax year 2026, 
 from the T4127 January 2026 edition). The design is original: Xero has no Canadian payroll or
 year-end slips (teardown §1, §5.6), so nothing could be copied.
 
+## N-07 · Remittances (N-07-T01)
+
+Phase 3, deliverable N-07 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-07 card; gap 31
+— Canadian terms: source deductions, RP account, PD7A). Low-fidelity frames 490–491 for the
+remittance calendar with its list and the PD7A-style summary card with the record-payment dialog.
+Same conventions as above (yellow numbered markers, legend under each frame, sample data continuing
+N-02: Maple & Pine Supply Co., Ontario, two bi-weekly runs a month of 7,518.70 remittance each).
+Xero has no Canadian payroll (teardown §1, §5.4 — "Source Deductions" accounts with nothing
+posting to them), so the design is original.
+
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
 
@@ -4544,3 +4555,60 @@ Rules fixed here (binding for N-08-T02 … T25):
 | 2 | Report type | A — amended, or C — cancelled |
 | 3 | What happens | New A slip, new return XML with report type A (amended slips + Summary), employee copy replaced; the client uploads it |
 | 4 | History | Original → issued → amended → XML, with who, when and the reason; never deleted |
+States covered: open (period not ended), due, overdue, paid, recalculated after payment (balance
+owing), nothing to remit, no remitter profile (empty state), Pay from Numo9 disabled with its
+reason, a due date rolled past a weekend or holiday, a year without a holiday calendar.
+
+Rules fixed here (binding for N-07-T02 … T14):
+
+- **Remitter profile** per RP program account (A-05 tax registrations): type regular (monthly),
+  quarterly, accelerated threshold 1 or threshold 2, effective dates, the AMWA the CRA based it on;
+  one profile in force per date; a type change starts on the first day of a remitting period of
+  the new type (normally 1 January) and ends the previous profile the day before.
+- **Periods and due dates are data** (`RemittanceRule`, seeded): regular — calendar month, due the
+  15th of the next month; quarterly — calendar quarter, due the 15th of the month after it;
+  threshold 1 — 1st–15th due the 25th, 16th–end due the 10th of the next month; threshold 2 —
+  1st–7th, 8th–14th, 15th–21st, 22nd–end, due the 3rd working day after the period. A due date on a
+  Saturday, Sunday or federal holiday (N-13 calendar, observed days included) moves to the next
+  business day; without a calendar for the year only weekends move it and the date says so.
+- **Amount** = Σ of the liability items (CPP, CPP2, EI — employee and employer — and income tax) of
+  every posted run whose **pay date** is in the period, reversals included; Québec amounts (QPP,
+  QPIP, Québec tax, HSF) are kept apart for the Revenu Québec remittance (N-07-T06, needs N-04).
+  An off-cycle run posted into a period already paid adds to it: the amount is recalculated, the
+  remittance is flagged "recalculated after payment" and goes back to due / overdue for the balance.
+- **Status**: open (period not ended) → due (ended, balance to remit) → paid, or overdue after the
+  due date; reminders 7, 3 and 1 days before the due date and an overdue notice, each once.
+- **Payment**: "Pay from Numo9" stays visible but disabled — "available in Tax payments" (G-09,
+  Phase 4). Until then a payment is recorded with its confirmation / reference, date and bank
+  account: one payment journal Dr each liability / Cr the bank, on the payment date, recorded once
+  per reference, audited. G-09 calls the same hook.
+
+### N-07.1 Remittance calendar and list
+
+![Remittance calendar and list](wireframes/n07-490-remittance-calendar.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Remitter profile | RP account and remitter type chips with the start date; "Change remitter type…" opens the profile history |
+| 2 | Pay from Numo9 | Disabled, explained: "Available in Tax payments (Phase 4)"; Record payment… is the action until then |
+| 3 | Today and pay dates | Today outlined; pay dates of runs shown so people see which runs feed which remittance |
+| 4 | Due marker | Status chip with icon + word, period and amount on the due date (after the business-day roll) |
+| 5 | Legend | Open, Due, Overdue, Paid — icon + word, never colour alone |
+| 6 | List | Period, due date (with "rolled from …" when moved), amount, status; a row opens the PD7A summary |
+| 7 | Rules | How due dates are set per remitter type; holiday roll and the "holidays not checked" note |
+| 8 | Empty state | No remitter profile: "Set your remitter type to see remittance due dates." with the action |
+
+### N-07.2 PD7A-style summary card and record payment
+
+![PD7A-style summary card and record payment](wireframes/n07-491-pd7a-summary-card.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Status chip, due date and days left, RP account and remitter type |
+| 2 | PD7A figures | Gross payroll of the period's runs (earnings + taxable benefits) and employees in the last pay period |
+| 3 | Components | CPP, CPP2, EI (employee / employer) and income tax; total = remittance amount = Σ liability postings |
+| 4 | Québec | QPP, QPIP and Québec tax are remitted to Revenu Québec separately (N-07-T06 seam) |
+| 5 | Recalculated | "Check" when a run posted after payment changed the amount; balance still to remit |
+| 6 | Pay panel | Pay from Numo9 disabled with the reason; Record payment… enabled for people allowed to |
+| 7 | Bank account | Bank account paid from (F-01 accounts); the journal lines are previewed before recording |
+| 8 | Record | Reference + date + bank required; recorded once per reference; audited with the person |

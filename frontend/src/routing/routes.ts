@@ -287,6 +287,11 @@ const labels = defineMessages({
     defaultMessage: "T5 worksheet",
     description: "Route label (N-08): dividends and interest paid, recipients (year-end)",
   },
+  payrollRemittances: {
+    id: "routes.payrollRemittances",
+    defaultMessage: "Remittances",
+    description: "Route label (N-07): source-deduction remittances to the CRA",
+  },
   settingsGeneral: {
     id: "routes.settingsGeneral",
     defaultMessage: "Settings: General",
@@ -938,6 +943,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "payroll.core.read",
     label: labels.t5Worksheet,
     aliases: ["t5", "t5-worksheet", "dividends-paid", "t5-slips"],
+  },
+  {
+    // N-07-T13: Remittances — calendar, list and PD7A-style summary (Payroll product).
+    path: "payroll/remittances",
+    feature: "payroll.core.read",
+    label: labels.payrollRemittances,
+    aliases: ["remittances", "source-deductions", "pd7a", "payroll-remittances"],
   },
   {
     // I-03-T20: the CCA schedule (Schedule 8) per tax year, in the tax book (Tax product).

@@ -189,6 +189,7 @@ nav:
       - "Pay schedules and pay runs": user-guide/pay-runs.md
       - "Earnings, deductions and benefits": user-guide/pay-items.md
       - "Direct-deposit file (CPA 005)": user-guide/direct-deposit-file.md
+      - "Source-deduction remittances": user-guide/remittances.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

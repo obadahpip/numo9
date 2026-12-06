@@ -60,6 +60,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.assets.cca_urls")),  # CCA schedule and claim (I-03)
     path("api/v1/", include("numo9.corptax.urls")),  # corporate tax computation (G-08)
     path("api/v1/", include("numo9.eft.urls")),  # direct-deposit / EFT files (N-06)
+    path("api/v1/", include("numo9.remittances.urls")),  # payroll remittances (N-07)
     path("api/v1/", include("numo9.documents.urls")),  # document calculation (D-01-T09)
     path("api/v1/", include("numo9.billing.urls")),  # subscription billing (U-04)
     path("api/v1/", include("numo9.platform.urls")),  # platform console (U-06)

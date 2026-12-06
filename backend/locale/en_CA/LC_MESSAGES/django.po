@@ -26395,3 +26395,337 @@ msgstr ""
 
 msgid "There are no dividend gross-up and credit rates for %(year)s yet."
 msgstr ""
+
+msgid "Remittances"
+msgstr ""
+
+msgid "Regular (monthly)"
+msgstr ""
+
+msgid "Accelerated — threshold 1"
+msgstr ""
+
+msgid "Accelerated — threshold 2"
+msgstr ""
+
+msgid "RP program account"
+msgstr ""
+
+msgid "remitter type"
+msgstr ""
+
+msgid "average monthly withholding amount (AMWA)"
+msgstr ""
+
+msgid "The AMWA the CRA based the remitter type on (for reference)."
+msgstr ""
+
+msgid "AMWA year"
+msgstr ""
+
+msgid "remitter profile"
+msgstr ""
+
+msgid "remitter profiles"
+msgstr ""
+
+msgid "Another remitter profile is in force for some of these days."
+msgstr ""
+
+msgid "Choose regular, quarterly, accelerated threshold 1 or threshold 2."
+msgstr ""
+
+msgid "Choose the RP payroll program account you remit under."
+msgstr ""
+
+#, python-format
+msgid "%(registration)s isn't a payroll program account (RP) of this organisation. Add the RP account in Settings › Tax registrations first."
+msgstr ""
+
+#, python-format
+msgid "The RP account %(registration)s starts on %(date)s: start the profile then."
+msgstr ""
+
+msgid "Another remitter profile is in force for some of these days. End it the day before this one starts (Change remitter type does it for you)."
+msgstr ""
+
+#, python-format
+msgid "A remitter profile already starts on %(date)s. Change or archive it instead."
+msgstr ""
+
+msgid "A day of the month"
+msgstr ""
+
+msgid "Working days after the period"
+msgstr ""
+
+msgid "segment"
+msgstr ""
+
+msgid "months per period"
+msgstr ""
+
+msgid "1, or 3 for one period per quarter."
+msgstr ""
+
+msgid "Empty: the last day of the month."
+msgstr ""
+
+msgid "due date rule"
+msgstr ""
+
+msgid "months after the period"
+msgstr ""
+
+msgid "due day of the month"
+msgstr ""
+
+msgid "working days after the period"
+msgstr ""
+
+msgid "remittance rule"
+msgstr ""
+
+msgid "remittance rules"
+msgstr ""
+
+msgid "A period is 1 month (or part of it), or a whole calendar quarter (3 months)."
+msgstr ""
+
+msgid "Segments run from day 1–28 to a later day up to the 28th, or to month end."
+msgstr ""
+
+msgid "Give the due day and how many months after the period it is."
+msgstr ""
+
+msgid "Give how many working days after the period the remittance is due."
+msgstr ""
+
+msgid "Choose a due date rule."
+msgstr ""
+
+#, python-format
+msgid "The remittance rules for %(type)s on %(date)s are missing or don't cover the whole month. The Platform Owner must fix them in the console."
+msgstr ""
+
+#, python-format
+msgid "A %(type)s remitter starts on the first day of a remitting period: %(start)s, not %(date)s."
+msgstr ""
+
+msgid "Canada Revenue Agency"
+msgstr ""
+
+msgid "Revenu Québec"
+msgstr ""
+
+msgid "agency"
+msgstr ""
+
+msgid "due date before adjustment"
+msgstr ""
+
+msgid "holidays checked"
+msgstr ""
+
+msgid "CPP — employee"
+msgstr ""
+
+msgid "CPP — employer"
+msgstr ""
+
+msgid "CPP2 — employee"
+msgstr ""
+
+msgid "CPP2 — employer"
+msgstr ""
+
+msgid "EI — employee"
+msgstr ""
+
+msgid "EI — employer"
+msgstr ""
+
+msgid "income tax"
+msgstr ""
+
+msgid "remittance amount"
+msgstr ""
+
+msgid "owed to Revenu Québec"
+msgstr ""
+
+msgid "gross payroll"
+msgstr ""
+
+msgid "employees in the last pay period"
+msgstr ""
+
+msgid "recalculated after payment"
+msgstr ""
+
+msgid "remittance"
+msgstr ""
+
+msgid "remittances"
+msgstr ""
+
+#, python-format
+msgid "Remittance %(start)s – %(end)s"
+msgstr ""
+
+msgid "CPP"
+msgstr ""
+
+msgid "CPP2"
+msgstr ""
+
+msgid "EI"
+msgstr ""
+
+msgid "Income tax (federal + provincial)"
+msgstr ""
+
+#, python-format
+msgid "Québec amounts (QPP, QPIP, Québec income tax) of %(amount)s are owed to Revenu Québec on a separate remittance; they are not part of this CRA remittance."
+msgstr ""
+
+msgid "days before the due date"
+msgstr ""
+
+msgid "remittance reminder"
+msgstr ""
+
+msgid "remittance reminders"
+msgstr ""
+
+#, python-format
+msgid "Source deductions of %(amount)s are due in %(days)s days"
+msgstr ""
+
+#, python-format
+msgid "The %(period)s remittance for RP account %(account)s (%(amount)s) is due on %(due_date)s. Pay it in your bank or CRA My Business Account and record the payment in Numo9."
+msgstr ""
+
+#, python-format
+msgid "Source deductions of %(amount)s are overdue"
+msgstr ""
+
+#, python-format
+msgid "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and %(amount)s is still to remit. The CRA charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
+msgstr ""
+
+msgid "Paid from Numo9 (tax payments)"
+msgstr ""
+
+msgid "Recorded manually"
+msgstr ""
+
+msgid "confirmation or reference"
+msgstr ""
+
+msgid "payment journal"
+msgstr ""
+
+msgid "split over the liabilities"
+msgstr ""
+
+msgid "remittance payment"
+msgstr ""
+
+msgid "remittance payments"
+msgstr ""
+
+msgid "Choose one of this organisation's bank accounts."
+msgstr ""
+
+#, python-format
+msgid "%(liability)s · remittance %(period)s"
+msgstr ""
+
+#, python-format
+msgid "Source deductions paid to the CRA · %(account)s"
+msgstr ""
+
+#, python-format
+msgid "Remittance %(period)s · RP %(account)s · confirmation %(confirmation)s"
+msgstr ""
+
+msgid "Enter the CRA confirmation number or your payment reference."
+msgstr ""
+
+#, python-format
+msgid "%(remittance)s has nothing left to pay."
+msgstr ""
+
+#, python-format
+msgid "Pay more than 0.00 and at most the balance of %(balance)s."
+msgstr ""
+
+msgid "Sign in to record a payment: it is recorded with your name."
+msgstr ""
+
+msgid "Enter the date the payment was made."
+msgstr ""
+
+#, python-format
+msgid "Record a payment once it is made: %(date)s is in the future."
+msgstr ""
+
+#, python-format
+msgid "The payment date is before the remitting period starts (%(start)s)."
+msgstr ""
+
+#, python-format
+msgid "Payroll remittance %(account)s"
+msgstr ""
+
+msgid "Pay from Numo9 — available in Tax payments."
+msgstr ""
+
+msgid "Until then, pay in your bank or CRA My Business Account and record the payment here."
+msgstr ""
+
+msgid "Write the date as 2026-12-15."
+msgstr ""
+
+msgid "There's no remittance with this id in this organisation."
+msgstr ""
+
+msgid "Use open, due, overdue or paid."
+msgstr ""
+
+msgid "Show at most two years, ending after the start."
+msgstr ""
+
+msgid "Set your remitter type to see remittance due dates."
+msgstr ""
+
+msgid "There's no such RP account in this organisation."
+msgstr ""
+
+msgid "See source-deduction remittances: due dates, amounts by component and payments"
+msgstr ""
+
+msgid "Set the remitter type (regular, quarterly, accelerated) of the RP account"
+msgstr ""
+
+msgid "Record remittance payments: posts the payment journal from a bank account"
+msgstr ""
+
+msgid "Remittance recalculated after payment"
+msgstr ""
+
+msgid "Remittance open again"
+msgstr ""
+
+msgid "Remittance due"
+msgstr ""
+
+msgid "Remittance overdue"
+msgstr ""
+
+msgid "Remittance paid"
+msgstr ""
+
+msgid "Remittance payment recorded"
+msgstr ""

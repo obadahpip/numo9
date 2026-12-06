@@ -2850,3 +2850,68 @@ Audit: the encrypted fields and their cached last digits are recorded as `{"mask
 | `status` | varchar(10) | no | `generated` / `superseded`; superseded needs `superseded_at` and `superseded_reason` (`eft_file_superseded_with_reason`) |
 | `superseded_by_id` | bigint → `eft_eftfile` | yes | The file that replaced it |
 | `download_count`, `last_downloaded_at` | integer, timestamptz | no, yes | Every download is also audited (`eft.file.downloaded`) |
+
+## Remittances (`remittances`) {#remittances}
+
+User guide: [Source-deduction remittances](../user-guide/remittances.md) (N-07).
+`remittances_remittancerule` is platform data (tenancy allow-list); the other tables are
+organisation-owned with forced row-level security. Amounts are numeric(18,2).
+
+### `remittances_remitterprofile` — Remitter profile {#remittances-remitterprofile}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `registration_id` | FK `orgsettings_taxregistration` | no | The RP payroll program account of the organisation (PROTECT) |
+| `remitter_type` | varchar(16) | no | `regular`, `quarterly`, `accelerated_1`, `accelerated_2` |
+| `effective_from`, `effective_to` | date | no, yes | Starts on a remitting-period start of its type; one profile in force per date per organisation — GiST `remittances_profile_no_overlap` |
+| `amwa`, `amwa_year` | numeric(14,2), smallint | yes | The CRA's average monthly withholding amount the type is based on (reference) |
+| `note` | varchar(500) | no | |
+
+Audited (created / updated / deleted); archived by soft delete.
+
+### `remittances_remittancerule` — Remittance rule (platform) {#remittances-remittancerule}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `remitter_type`, `sequence` | varchar(16), smallint | no | One row per segment of the month / quarter; unique with `effective_from` |
+| `months` | smallint | no | 1, or 3 (calendar quarter, whole months) |
+| `start_day`, `end_day` | smallint | no, yes | 1–28; empty end = month end; segments must cover the month |
+| `due_kind` | varchar(20) | no | `day_of_month` (`due_day` of the month `due_months_after` later) or `working_days_after` (`due_working_days`) |
+| `effective_from`, `effective_to` | date | no, yes | Seeded from 2020-01-01 (CRA T4001 ch. 8) |
+| `source`, `note`, `client_confirmed` | text, text, boolean | no | False until the client confirms |
+
+### `remittances_remittance` — Remittance {#remittances-remittance}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `profile_id`, `registration_id` | FK | no | The profile in force on the pay dates; its RP account |
+| `agency` | varchar(3) | no | `cra` (`rq` reserved for the Revenu Québec remittance, N-07-T06) |
+| `remitter_type` | varchar(16) | no | Snapshot |
+| `period_start`, `period_end` | date | no | Unique (organisation, agency, registration, period start) among live rows |
+| `nominal_due_date`, `due_date`, `holidays_checked` | date, date, boolean | no | Due date after the next-business-day roll (federal holidays); false when the year's calendar is missing |
+| `status` | varchar(8) | no | `open`, `due`, `overdue`, `paid` |
+| `cpp_employee` … `ei_employer`, `income_tax`, `amount` | numeric | no | Components and their sum = Σ liability postings of the runs paid in the period |
+| `rq_amount` | numeric | no | Québec amounts of those runs (owed to Revenu Québec, not in `amount`) |
+| `gross_payroll`, `employee_count`, `run_count` | numeric, int, int | no | PD7A figures |
+| `paid_amount`, `recalculated_after_payment`, `calculated_at` | numeric, boolean, timestamptz | no, no, yes | Paid so far; a run posted after payment changed the amount |
+
+Figures and status are left out of the generic diff: events `remittances.remittance.recalculated`,
+`.due` / `.overdue` / `.paid` / `.open`, `.payment_recorded`.
+
+### `remittances_remittancereminder` — Reminder sent {#remittances-remittancereminder}
+
+`remittance_id`, `milestone` (7, 3, 1, 0 = overdue notice; unique per remittance), `sent_at`,
+`recipients`.
+
+### `remittances_remittancepayment` — Remittance payment {#remittances-remittancepayment}
+
+| Column | Type | Null | Rules / meaning |
+|---|---|---|---|
+| `remittance_id` | FK | no | |
+| `method` | varchar(8) | no | `g09` (paid from Numo9) or `manual` |
+| `confirmation` | varchar(100) | no | CRA confirmation or the person's reference; unique per remittance (live rows) |
+| `bank_account_id` | FK `banking_bankaccount` | no | Paid from |
+| `amount`, `paid_on` | numeric, date | no | Amount > 0 |
+| `journal_id` | FK `ledger_journalentry` (one-to-one) | no | Dr liabilities / Cr bank, type payment, category Payroll |
+| `allocation` | jsonb | no | Split over the liabilities (`cpp_payable`, `ei_payable`, `income_tax_payable`) |
+| `idempotency_key` | varchar(120) | no | Unique per organisation when set |

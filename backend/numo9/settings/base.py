@@ -97,6 +97,7 @@ INSTALLED_APPS = [
     "numo9.corptax",  # G-08 corporate tax computation (tax book)
     "numo9.eft",  # N-06 CPA 005 EFT files (shared: payroll direct deposit, E-06 batches)
     "numo9.yearend",  # N-08 year-end slips T4 / T4A / T5 (Payroll — Canada)
+    "numo9.remittances",  # N-07 source-deduction remittances (Payroll — Canada)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -760,6 +761,12 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.leave.year_end": {
         "task": "numo9.leave.year_end",
         "schedule": crontab(minute=31, hour=8),  # 08:31 UTC = 03:31 / 04:31 Toronto
+    },
+    # Remittances (N-07-T08): statuses on each organisation's local date (open → due → overdue)
+    # and the 7 / 3 / 1-day and overdue reminders, once each — hourly, like trial reminders.
+    "numo9.remittances.daily": {
+        "task": "numo9.remittances.daily",
+        "schedule": crontab(minute=43),
     },
 }
 

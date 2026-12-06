@@ -1,0 +1,16 @@
+{
+  "description": "CRA remitting periods and due dates per remitter type (N-07-T03). Seeded, client to confirm.",
+  "source": "CRA T4001 Employers' Guide — Payroll Deductions and Remittances, chapter 8 (Remitting source deductions: remitter types and due dates)",
+  "effective_from": "2020-01-01",
+  "note": "Confidence: high. A due date on a Saturday, Sunday or public holiday moves to the next business day (CRA); applied by the generator, not stored here.",
+  "rules": [
+    {"remitter_type": "regular", "sequence": 1, "months": 1, "start_day": 1, "end_day": null, "due_kind": "day_of_month", "due_months_after": 1, "due_day": 15},
+    {"remitter_type": "quarterly", "sequence": 1, "months": 3, "start_day": 1, "end_day": null, "due_kind": "day_of_month", "due_months_after": 1, "due_day": 15},
+    {"remitter_type": "accelerated_1", "sequence": 1, "months": 1, "start_day": 1, "end_day": 15, "due_kind": "day_of_month", "due_months_after": 0, "due_day": 25},
+    {"remitter_type": "accelerated_1", "sequence": 2, "months": 1, "start_day": 16, "end_day": null, "due_kind": "day_of_month", "due_months_after": 1, "due_day": 10},
+    {"remitter_type": "accelerated_2", "sequence": 1, "months": 1, "start_day": 1, "end_day": 7, "due_kind": "working_days_after", "due_working_days": 3},
+    {"remitter_type": "accelerated_2", "sequence": 2, "months": 1, "start_day": 8, "end_day": 14, "due_kind": "working_days_after", "due_working_days": 3},
+    {"remitter_type": "accelerated_2", "sequence": 3, "months": 1, "start_day": 15, "end_day": 21, "due_kind": "working_days_after", "due_working_days": 3},
+    {"remitter_type": "accelerated_2", "sequence": 4, "months": 1, "start_day": 22, "end_day": null, "due_kind": "working_days_after", "due_working_days": 3}
+  ]
+}
