@@ -31311,3 +31311,51 @@ msgstr "compte fournisseur"
 
 msgid "provider accounts"
 msgstr "comptes fournisseurs"
+
+msgid "Tax payments"
+msgstr "Paiements des taxes et impôts"
+
+msgid "Payroll source deductions"
+msgstr "Retenues à la source sur la paie"
+
+msgid "Corporate tax instalment"
+msgstr "Acompte provisionnel d’impôt des sociétés"
+
+msgid "Corporate tax balance due"
+msgstr "Solde d’impôt des sociétés à payer"
+
+msgid "Provincial payroll tax"
+msgstr "Impôt provincial sur la masse salariale"
+
+msgid "Owing"
+msgstr "À payer"
+
+msgid "Partly paid"
+msgstr "Payé en partie"
+
+msgid "Refund expected"
+msgstr "Remboursement attendu"
+
+msgid "Nothing owing"
+msgstr "Rien à payer"
+
+msgid "paid outside tax payments"
+msgstr "payé hors des paiements des taxes et impôts"
+
+msgid "paid through tax payments"
+msgstr "payé par les paiements des taxes et impôts"
+
+msgid "return filed"
+msgstr "déclaration produite"
+
+msgid "source reference"
+msgstr "référence de la source"
+
+msgid "natural key"
+msgstr "clé naturelle"
+
+msgid "tax obligation"
+msgstr "obligation fiscale"
+
+msgid "tax obligations"
+msgstr "obligations fiscales"

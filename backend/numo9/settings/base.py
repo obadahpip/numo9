@@ -102,6 +102,7 @@ INSTALLED_APPS = [
     "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     "numo9.website_cms",  # Q-03 website CMS (platform data, Django admin + public API)
     "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
+    "numo9.taxpayments",  # G-09 tax payments (Tax)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock

@@ -1,0 +1,15 @@
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+
+class TaxPaymentsConfig(AppConfig):
+    """Tax payments (G-09, Tax): every tax amount owing by registration and period
+    (``TaxObligation``, built from the G-03 / G-04 returns, the N-07 remittances and the G-08
+    corporate tax computation) and its payments (``TaxPayment``) through the P-06 provider
+    interface (``numo9.taxproviders.interface`` only — import-linter contract), with status
+    tracking, posting and the downstream "paid" marks. Rules: docs/specs/
+    tax-payments-accounting-rules.md."""
+
+    name = "numo9.taxpayments"
+    label = "taxpayments"
+    verbose_name = _("Tax payments")

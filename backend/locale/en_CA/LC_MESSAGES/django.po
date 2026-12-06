@@ -29454,3 +29454,51 @@ msgstr ""
 
 msgid "provider accounts"
 msgstr ""
+
+msgid "Tax payments"
+msgstr ""
+
+msgid "Payroll source deductions"
+msgstr ""
+
+msgid "Corporate tax instalment"
+msgstr ""
+
+msgid "Corporate tax balance due"
+msgstr ""
+
+msgid "Provincial payroll tax"
+msgstr ""
+
+msgid "Owing"
+msgstr ""
+
+msgid "Partly paid"
+msgstr ""
+
+msgid "Refund expected"
+msgstr ""
+
+msgid "Nothing owing"
+msgstr ""
+
+msgid "paid outside tax payments"
+msgstr ""
+
+msgid "paid through tax payments"
+msgstr ""
+
+msgid "return filed"
+msgstr ""
+
+msgid "source reference"
+msgstr ""
+
+msgid "natural key"
+msgstr ""
+
+msgid "tax obligation"
+msgstr ""
+
+msgid "tax obligations"
+msgstr ""
