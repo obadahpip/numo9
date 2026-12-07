@@ -109,3 +109,23 @@ Rules that bind every later task (they replace the rules in ADR-0001):
   lock, SSE-C); 2026 price list. Re-check before purchase.
 - Client acknowledgement of non-Canadian storage (recommended before real data is loaded):
   _date / reference_.
+
+## Go-live review (T-04-T02, 2026-12-07)
+
+This ADR is the **final** hosting and data-residency decision for release `v1.0.0` (Phase 5 plan
+"ADR-001"). Reviewed against the go-live plan; the decision above is unchanged:
+
+| Question | Final answer |
+|---|---|
+| Provider | Hetzner Cloud (one project, owned by the Client after handover — Agreement §13) |
+| Region | `hel1` Helsinki, Finland — every workload and the primary data stores |
+| Off-site backup copy | `fsn1` Falkenstein, Germany — encrypted backups only |
+| Data residency | EU (GDPR) — **not Canada**; Phase 5 wording "Canadian region" (T-05-T03, S-05) reads "per ADR-0002" |
+| Rationale | Decision-maker's choice: lowest monthly cost for the Client, platform GMA already operates, unchanged deploy pipeline |
+| Consequences carried into go-live | Self-managed PostgreSQL backups/PITR (S-05 restore drill); SOPS + age instead of a KMS; field-level encryption of SIN and bank details mandatory; residency register kept current |
+
+Go-live condition that follows from this ADR (T-05-T12 go/no-go): the Client's written
+acknowledgement that personal and financial data is stored outside Canada is on file **before
+real client data is imported in production** (T-05-T16/T17). Until then only synthetic and
+training data may be loaded.
+

@@ -17,6 +17,16 @@ consequences. ADRs follow [MADR](https://adr.github.io/madr/) and live in `docs/
 4. Open a PR (`docs/<ID>-adr-short-title`). When it is merged, status becomes `accepted`.
 5. Never edit an accepted ADR's decision; supersede it with a new ADR and link both ways.
 
+## Plan numbering and the go-live ADR set { #plan-numbering }
+
+The phase plans number ADRs per phase ("ADR-002", "ADR-004"…); the repository numbers them once,
+sequentially, so each plan ADR has a repository number. The go-live documentation set (Phase 5,
+T-04, "ADR-001…004") is:
+
+| Plan ADR | Topic | Repository ADR | Status at go-live |
+|---|---|---|---|
+| ADR-001 | Hosting and data residency (final) | [ADR-0002](0002-hetzner-helsinki-hosting.md) (supersedes [ADR-0001](0001-hosting-and-data-residency.md)) | accepted |
+
 ## Decisions
 
 | ADR | Title | Status |
