@@ -1,10 +1,10 @@
 # Documentation site (S-01-T17): `pip install -r docs/requirements.txt && mkdocs build`
 mkdocs==1.6.1
-mkdocs-material==9.8.0
+mkdocs-material==9.8.2
 pymdown-extensions==12.3
 # PDF set (T-04-T01): tools/docs/build_pdf.py renders the built site with WeasyPrint.
 # System packages on Ubuntu: libpango-1.0-0 libpangoft2-1.0-0 (see docs-release.yml).
 weasyprint==70.0
 # Docs QA (T-04-T15): typo check of the reader-facing pages.
-codespell==2.4.1
-pyyaml==6.0.3
+codespell==2.4.3
+pyyaml==6.0.4
