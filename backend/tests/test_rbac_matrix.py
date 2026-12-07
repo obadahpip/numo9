@@ -246,6 +246,10 @@ def path_for(declaration: Declaration, world: World) -> str:
         # doesn't exist — allowed members get past the permission check to its 404.
         "engagement_id": "00000000-0000-4000-8000-000000000000",
         "letter_id": "00000000-0000-4000-8000-000000000000",
+        # Document requests (O-03-T07): the acting practice's own sent request and its item
+        # (below), so practice and organisation roles reach their permission checks.
+        "request_id": "00000000-0000-4000-8000-000000000000",
+        "item_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:
@@ -279,6 +283,21 @@ def path_for(declaration: Declaration, world: World) -> str:
             )
             engagement.save()
             values["engagement_id"] = str(engagement.public_id)
+        if "request_id" in endpoint.groups:
+            from numo9.practice.models import DocumentRequest, DocumentRequestItem
+
+            request = DocumentRequest(
+                practice=acting,
+                organisation=world.org,
+                number=f"REQ-9{DocumentRequest._base_manager.count():03d}",
+                title="Matrix request",
+                status="sent",
+            )
+            request.save()
+            item = DocumentRequestItem(practice=acting, request=request, label="Matrix item")
+            item.save()
+            values["request_id"] = str(request.public_id)
+            values["item_id"] = str(item.public_id)
     path = build_path(endpoint, {k: v for k, v in values.items() if k in endpoint.groups})
     assert path is not None, f"cannot build a URL for /{declaration.route}: add its parameter"
     return path

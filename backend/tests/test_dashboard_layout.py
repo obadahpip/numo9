@@ -52,6 +52,7 @@ def test_order_and_hidden_persist_per_user() -> None:
         ("read_only", False),
         ("trials_ending", False),
         ("missing_bn", False),
+        ("document_requests_outstanding", False),  # O-03-T13
         ("missing_lock_date", False),
         ("dormant_staff", False),
         ("deadlines", True),

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2096   Remaining: 691   Progress: 75.21%
+TOTAL ATOMIC TASKS: 2787   Completed: 2111   Remaining: 676   Progress: 75.74%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2666,21 +2666,21 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ D-08-T09 — Tests + docs
 
 [O-03]
-❌ O-03-T01 — Figma: builder, request status view, portal checklist (mobile + desktop)
-❌ O-03-T02 — Models DocumentRequestTemplate, DocumentRequestTemplateItem, DocumentRequest (org, engagement?, title, tax_year/period, status, due_date), DocumentRequestItem (label, required, due_date, status pending/uploaded/accepted/rejected/na, na_reason) + migration
-❌ O-03-T03 — Link DocumentRequestItem ↔ A-06 Document (M2M with uploaded_by, version); period/tax-year tag copied to document
-❌ O-03-T04 — Seed four original templates (Year-end, GST/HST quarter, Payroll onboarding, New client) EN/FR keys
-❌ O-03-T05 — Request service: create from template, send (notify), item state machine, completion % computed, close rule
-❌ O-03-T06 — Upload endpoint (portal) with size/MIME validation, virus-scan hook, SHA-256 duplicate warning
-❌ O-03-T07 — Review endpoints accept/reject(comment)/N/A; permission practice staff only
-❌ O-03-T08 — Reminder beat job (2/5/10 days before/after due; stop rules) with idempotency
-❌ O-03-T09 — Practice builder screen (template picker, add/reorder items, due dates, preview as client)
-❌ O-03-T10 — Request status view for accountant (per-item status chips, review actions, completion bar)
-❌ O-03-T11 — Portal checklist with drag-drop / camera upload, progress, replace, N/A with reason
-❌ O-03-T12 — Auto-create request on engagement engaged when service has a linked template
-❌ O-03-T13 — Cross-practice dashboard tile "Outstanding document requests" (V-04 drill-down)
-❌ O-03-T14 — i18n, audit hooks, A-09 search entries
-❌ O-03-T15 — Tests: isolation (upload to Org 2 impossible), state machine, reminders
+✅ O-03-T01 — Figma: builder, request status view, portal checklist (mobile + desktop)
+✅ O-03-T02 — Models DocumentRequestTemplate, DocumentRequestTemplateItem, DocumentRequest (org, engagement?, title, tax_year/period, status, due_date), DocumentRequestItem (label, required, due_date, status pending/uploaded/accepted/rejected/na, na_reason) + migration
+✅ O-03-T03 — Link DocumentRequestItem ↔ A-06 Document (M2M with uploaded_by, version); period/tax-year tag copied to document
+✅ O-03-T04 — Seed four original templates (Year-end, GST/HST quarter, Payroll onboarding, New client) EN/FR keys
+✅ O-03-T05 — Request service: create from template, send (notify), item state machine, completion % computed, close rule
+✅ O-03-T06 — Upload endpoint (portal) with size/MIME validation, virus-scan hook, SHA-256 duplicate warning
+✅ O-03-T07 — Review endpoints accept/reject(comment)/N/A; permission practice staff only
+✅ O-03-T08 — Reminder beat job (2/5/10 days before/after due; stop rules) with idempotency
+✅ O-03-T09 — Practice builder screen (template picker, add/reorder items, due dates, preview as client)
+✅ O-03-T10 — Request status view for accountant (per-item status chips, review actions, completion bar)
+✅ O-03-T11 — Portal checklist with drag-drop / camera upload, progress, replace, N/A with reason
+✅ O-03-T12 — Auto-create request on engagement engaged when service has a linked template
+✅ O-03-T13 — Cross-practice dashboard tile "Outstanding document requests" (V-04 drill-down)
+✅ O-03-T14 — i18n, audit hooks, A-09 search entries
+✅ O-03-T15 — Tests: isolation (upload to Org 2 impossible), state machine, reminders
 
 [O-04]
 ❌ O-04-T01 — Figma: month/week/agenda, side panel, filter bar, risk badges

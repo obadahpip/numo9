@@ -1,8 +1,8 @@
 """Domain events of engagements (O-02-T08).
 
 When an engagement becomes ``engaged`` its services' deliverables checklists must become staff
-tasks (O-06) and, for ``document`` items, a document request (O-03). Until those deliverables are
-built, the move publishes one **queued domain event** ``engagement.engaged``:
+tasks (O-06) and a document request (O-03). The move publishes one **queued domain event**
+``engagement.engaged``:
 
 - to the transactional outbox (``numo9.jobs.outbox.emit``, D-03b) in the transition's transaction,
   keyed on the transition (``engagement.engaged:<transition id>``) — exactly one event per

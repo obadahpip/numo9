@@ -47,6 +47,9 @@ export interface WorkloadItem {
   open_tasks: number;
 }
 
+/** The document requests tile (O-03-T13): opens the practice's outstanding requests. */
+export const REQUESTS_TILE = "document_requests_outstanding";
+
 /** The payroll tile (N-10-T07): one item per organisation counted. */
 export const PAYROLL_TILE = "payroll_due";
 

@@ -1,0 +1,15 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{{ practice }} asks {{ organisation }} for these documents{% if due_date %} by {{ due_date }}{% endif %} ({{ number }}):
+{% for item in items %}
+- {{ item }}{% endfor %}
+{% if message %}
+{{ message }}
+{% endif %}
+Upload them, or tell us an item doesn't apply: {{ link }}
+
+The files go straight to your organisation's documents in Numo9.
+
+--
+{{ practice }}
+{% endautoescape %}

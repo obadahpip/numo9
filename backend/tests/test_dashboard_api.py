@@ -48,6 +48,7 @@ def test_admin_sees_the_whole_practice_by_default(firm: Firm) -> None:
     assert list(widgets_) == [
         "trials_ending",
         "missing_bn",
+        "document_requests_outstanding",  # O-03-T13
         "missing_lock_date",
         "read_only",
         "dormant_staff",

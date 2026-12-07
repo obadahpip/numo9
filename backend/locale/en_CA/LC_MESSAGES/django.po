@@ -31158,3 +31158,261 @@ msgstr ""
 #, python-format
 msgid "GST/HST instalment %(n)s of 4 — %(start)s to %(end)s"
 msgstr ""
+
+msgid "starter template"
+msgstr ""
+
+msgid "document request template"
+msgstr ""
+
+msgid "document request templates"
+msgstr ""
+
+msgid "French label"
+msgstr ""
+
+msgid "due after (days)"
+msgstr ""
+
+msgid "Due this many days after the request is made; empty = the request's date."
+msgstr ""
+
+msgid "document request template item"
+msgstr ""
+
+msgid "document request template items"
+msgstr ""
+
+msgid "message to the client"
+msgstr ""
+
+msgid "Month the documents belong to, YYYY-MM."
+msgstr ""
+
+msgid "document request"
+msgstr ""
+
+msgid "document requests"
+msgstr ""
+
+msgid "Enter the period as YYYY-MM, e.g. 2026-12."
+msgstr ""
+
+msgid "request"
+msgstr ""
+
+msgid "why not applicable"
+msgstr ""
+
+msgid "reviewer's comment"
+msgstr ""
+
+msgid "document request item"
+msgstr ""
+
+msgid "document request items"
+msgstr ""
+
+msgid "This file belongs to another organisation."
+msgstr ""
+
+msgid "duplicate"
+msgstr ""
+
+msgid "The organisation already had this file (same SHA-256): no second copy."
+msgstr ""
+
+msgid "document request upload"
+msgstr ""
+
+msgid "document request uploads"
+msgstr ""
+
+msgid "What we need from you to close the year and prepare the corporate tax return."
+msgstr ""
+
+msgid "Bank statements for the last month of the year (every account)"
+msgstr ""
+
+msgid "Credit card statements for the last month of the year"
+msgstr ""
+
+msgid "Loan, line of credit and lease statements at year-end"
+msgstr ""
+
+msgid "Shareholder loan and dividend details for the year"
+msgstr ""
+
+msgid "Invoices for equipment or vehicles bought or sold this year"
+msgstr ""
+
+msgid "Inventory count at year-end (if you keep stock)"
+msgstr ""
+
+msgid "Letters or notices from the CRA received this year"
+msgstr ""
+
+msgid "GST/HST quarter"
+msgstr ""
+
+msgid "Documents for the quarter's GST/HST return."
+msgstr ""
+
+msgid "Bank and credit card statements for the quarter"
+msgstr ""
+
+msgid "Sales invoices or a sales summary for the quarter"
+msgstr ""
+
+msgid "Purchase receipts and bills showing the GST/HST paid"
+msgstr ""
+
+msgid "Notes on unusual sales or purchases (exports, exempt sales)"
+msgstr ""
+
+msgid "Payroll onboarding"
+msgstr ""
+
+msgid "What we need to start running your payroll."
+msgstr ""
+
+msgid "Employee list with start dates, pay rates and pay frequency"
+msgstr ""
+
+msgid "Federal and provincial TD1 forms for each employee"
+msgstr ""
+
+msgid "Direct deposit form or void cheque for each employee"
+msgstr ""
+
+msgid "CRA confirmation of your payroll program account (RP)"
+msgstr ""
+
+msgid "Last pay stubs and year-to-date totals from your previous payroll"
+msgstr ""
+
+msgid "New client"
+msgstr ""
+
+msgid "Getting to know your business: records we need when we start working together."
+msgstr ""
+
+msgid "Articles of incorporation and the latest annual return"
+msgstr ""
+
+msgid "CRA letter confirming your Business Number"
+msgstr ""
+
+msgid "Photo ID of the signing officer"
+msgstr ""
+
+msgid "Bank and credit card statements since your last year-end"
+msgstr ""
+
+msgid "Last year's financial statements and tax return"
+msgstr ""
+
+msgid "Every item needs a label."
+msgstr ""
+
+msgid "Choose an organisation the practice serves and you work on."
+msgstr ""
+
+msgid "Choose one of the practice's templates."
+msgstr ""
+
+msgid "Choose an engagement of this organisation."
+msgstr ""
+
+msgid "Only a draft request's items can change."
+msgstr ""
+
+msgid "This request was already sent."
+msgstr ""
+
+msgid "Add at least one item before sending."
+msgstr ""
+
+#, python-format
+msgid "%(organisation)s has no owner to answer the request yet: invite the owner first."
+msgstr ""
+
+msgid "A completed or cancelled request can't be cancelled."
+msgstr ""
+
+msgid "Say why the request is cancelled."
+msgstr ""
+
+msgid "Only a sent request's items can change."
+msgstr ""
+
+#, python-format
+msgid "“%(label)s” can't go from %(from)s to %(to)s."
+msgstr ""
+
+msgid "Only your accountant can do that."
+msgstr ""
+
+msgid "The file is still being checked for viruses (or was quarantined): it can't be accepted yet."
+msgstr ""
+
+msgid "You uploaded this file: someone else must accept it."
+msgstr ""
+
+msgid "Tell the client what to fix."
+msgstr ""
+
+msgid "Say why this item doesn't apply."
+msgstr ""
+
+msgid "Choose a file to upload."
+msgstr ""
+
+#, python-format
+msgid "You already sent this file (%(name)s): Numo9 kept one copy and linked it."
+msgstr ""
+
+msgid "See document requests, their checklists and the files clients sent"
+msgstr ""
+
+msgid "Build, send and cancel document requests and review what clients send"
+msgstr ""
+
+msgid "See the document requests of the clients you work on"
+msgstr ""
+
+msgid "Build, send and cancel document requests"
+msgstr ""
+
+msgid "Accept or reject the documents clients send"
+msgstr ""
+
+msgid "A completed or cancelled request can't change."
+msgstr ""
+
+msgid "due date reminded"
+msgstr ""
+
+msgid "sent on"
+msgstr ""
+
+msgid "people reminded"
+msgstr ""
+
+msgid "document request reminder"
+msgstr ""
+
+msgid "document request reminders"
+msgstr ""
+
+msgid "Choose one of the practice's document request templates."
+msgstr ""
+
+msgid "Sent to the client automatically when an engagement of this service starts."
+msgstr ""
+
+msgid "Outstanding document requests"
+msgstr ""
+
+msgid "Requests sent to clients and not complete yet."
+msgstr ""

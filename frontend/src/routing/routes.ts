@@ -1333,6 +1333,11 @@ export function practiceEngagementsUrl(practice: string): string {
   return `/p/${practice}/engagements`;
 }
 
+/** The practice's document requests (O-03-T10): list, builder, status view. */
+export function practiceRequestsUrl(practice: string): string {
+  return `/p/${practice}/document-requests`;
+}
+
 /** One engagement (O-02-T14): tabs Overview, Letter & signature, Tasks, Requests, Billing, Activity. */
 export function practiceEngagementUrl(practice: string, engagement: string): string {
   return `/p/${practice}/engagements/${engagement}`;

@@ -21,6 +21,7 @@ import {
   practicePayrollUrl,
   practiceEngagementsUrl,
   practiceHomeUrl,
+  practiceRequestsUrl,
   practiceServicesUrl,
   practiceStaffUrl,
 } from "@/routing/routes";
@@ -57,6 +58,11 @@ const labels = defineMessages({
     id: "shell.practiceNav.engagements",
     defaultMessage: "Engagements",
     description: "Practice navigation: the engagements board and list (O-02)",
+  },
+  practiceRequests: {
+    id: "shell.practiceNav.requests",
+    defaultMessage: "Requests",
+    description: "Practice navigation: the document requests sent to clients (O-03)",
   },
   practiceServices: {
     id: "shell.practiceNav.services",
@@ -212,7 +218,7 @@ export function primaryNav(
   });
 }
 
-/** Practice navigation (V-04): dashboard, directory, groups & tags, staff, services (O-01); the item owning
+/** Practice navigation (V-04): dashboard, directory, groups & tags, staff, services (O-01), engagements (O-02), requests (O-03); the item owning
  * `currentPath` (`/p/x/staff/…` → Staff) marked. */
 export function practiceNav(fm: FormatMessage, practice: string, currentPath = ""): NavLink[] {
   const entries = [
@@ -234,6 +240,11 @@ export function practiceNav(fm: FormatMessage, practice: string, currentPath = "
       id: "practice-engagements",
       label: labels.practiceEngagements,
       href: practiceEngagementsUrl(practice),
+    },
+    {
+      id: "practice-requests",
+      label: labels.practiceRequests,
+      href: practiceRequestsUrl(practice),
     },
   ];
   const path = currentPath.replace(/\/+$/, "");

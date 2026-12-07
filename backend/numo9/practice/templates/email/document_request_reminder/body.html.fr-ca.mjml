@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Bonjour {{ first_name }},</mj-text>
+        <mj-text padding="0 24px 12px">{% if overdue %}{{ practice }} attend toujours ces documents de {{ organisation }}; ils étaient attendus le <strong>{{ due_date }}</strong> (il y a {{ days }} jours) :{% else %}{{ practice }} a besoin de ces documents de {{ organisation }} dans {{ days }} jours, d’ici le <strong>{{ due_date }}</strong> :{% endif %}</mj-text>
+        <mj-text padding="0 24px 12px"><ul>{% for item in open_items %}<li>{{ item }}</li>{% endfor %}</ul></mj-text>
+        <mj-button href="{{ link }}" padding="0 24px 12px">Verser les documents</mj-button>{% endblock %}
+{% block footer %}{{ practice }}{% endblock %}

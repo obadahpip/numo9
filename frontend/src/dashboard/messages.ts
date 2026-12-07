@@ -53,6 +53,16 @@ export const m = defineMessages({
     defaultMessage: "Open payroll",
     description: "Card link to the practice payroll page (N-10-T07)",
   },
+  openRequests: {
+    id: "dashboard.openRequests",
+    defaultMessage: "Open the requests",
+    description: "Card link to the practice's outstanding document requests (O-03-T13)",
+  },
+  openRequestsLabel: {
+    id: "dashboard.openRequestsLabel",
+    defaultMessage: "Open the requests: {title}",
+    description: "Accessible name of the document requests card link",
+  },
   openPayrollLabel: {
     id: "dashboard.openPayrollLabel",
     defaultMessage: "Open payroll: {title}",

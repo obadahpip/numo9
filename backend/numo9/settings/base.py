@@ -920,6 +920,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.practice.recurring_engagements",
         "schedule": crontab(minute=23, hour=9),  # 09:23 UTC = 04:23 / 05:23 Toronto
     },
+    # Document request reminders (O-03-T08): 10 / 5 / 2 days before and 2 / 5 / 10 days after the
+    # due date, once per step (DocumentRequestReminder), never after completion or cancellation.
+    "numo9.practice.request_reminders": {
+        "task": "numo9.practice.request_reminders",
+        "schedule": crontab(minute=37, hour=13),  # 13:37 UTC = 08:37 / 09:37 Toronto
+    },
     # Online payments (P-01-T12): every 5 minutes, ask Stripe about each connected account (status
     # and reachability) so the status card reads fresh local data and never calls Stripe itself.
     "numo9.payments.ping_gateways": {

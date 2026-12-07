@@ -5,7 +5,8 @@ from django.utils.translation import gettext_lazy as _
 class PracticeConfig(AppConfig):
     """Practice management (Phase 4, component O — the free Practice set). O-01-T02 adds the
     practice's own settings (its billing organisation) on the ``PracticeOwnedModel`` base; O-01
-    the service catalogue; O-02 engagements (registered as the services' usage counter)."""
+    the service catalogue; O-02 engagements (registered as the services' usage counter); O-03
+    document requests (sent automatically when an engagement starts)."""
 
     name = "numo9.practice"
     label = "practice"
@@ -26,3 +27,19 @@ class PracticeConfig(AppConfig):
         # Owner asked to sign, staff told it's engaged (O-02-T16).
         if notify.on_transition not in states.TRANSITION_HOOKS:
             states.TRANSITION_HOOKS.append(notify.on_transition)
+
+        from . import autorequests
+
+        # The services' document request sent when the engagement starts (O-03-T12).
+        if autorequests.on_engaged not in events.ENGAGED_HOOKS:
+            events.ENGAGED_HOOKS.append(autorequests.on_engaged)
+
+        from .requests_widget import register as register_requests_tile
+
+        # "Outstanding document requests" on the practice home (O-03-T13, V-04).
+        register_requests_tile()
+
+        from .search import register as register_search
+
+        # Sent requests in the organisation's global search (O-03-T14, A-09).
+        register_search()

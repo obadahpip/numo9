@@ -33015,3 +33015,261 @@ msgstr "Acompte provisionnel de TPS/TVH %(n)s sur 4 — du %(start)s au %(end)s"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "starter template"
+msgstr "modèle de départ"
+
+msgid "document request template"
+msgstr "modèle de demande de documents"
+
+msgid "document request templates"
+msgstr "modèles de demande de documents"
+
+msgid "French label"
+msgstr "libellé en français"
+
+msgid "due after (days)"
+msgstr "échéance après (jours)"
+
+msgid "Due this many days after the request is made; empty = the request's date."
+msgstr "Échéance ce nombre de jours après la création de la demande; vide = la date de la demande."
+
+msgid "document request template item"
+msgstr "élément de modèle de demande de documents"
+
+msgid "document request template items"
+msgstr "éléments de modèle de demande de documents"
+
+msgid "message to the client"
+msgstr "message au client"
+
+msgid "Month the documents belong to, YYYY-MM."
+msgstr "Mois auquel les documents se rapportent, AAAA-MM."
+
+msgid "document request"
+msgstr "demande de documents"
+
+msgid "document requests"
+msgstr "demandes de documents"
+
+msgid "Enter the period as YYYY-MM, e.g. 2026-12."
+msgstr "Entrez la période au format AAAA-MM, p. ex. 2026-12."
+
+msgid "request"
+msgstr "demande"
+
+msgid "why not applicable"
+msgstr "raison de la non-applicabilité"
+
+msgid "reviewer's comment"
+msgstr "commentaire du réviseur"
+
+msgid "document request item"
+msgstr "élément de demande de documents"
+
+msgid "document request items"
+msgstr "éléments de demande de documents"
+
+msgid "This file belongs to another organisation."
+msgstr "Ce fichier appartient à une autre organisation."
+
+msgid "duplicate"
+msgstr "doublon"
+
+msgid "The organisation already had this file (same SHA-256): no second copy."
+msgstr "L’organisation avait déjà ce fichier (même SHA-256) : aucune deuxième copie."
+
+msgid "document request upload"
+msgstr "fichier versé à une demande de documents"
+
+msgid "document request uploads"
+msgstr "fichiers versés aux demandes de documents"
+
+msgid "What we need from you to close the year and prepare the corporate tax return."
+msgstr "Ce qu’il nous faut pour clôturer l’exercice et préparer la déclaration de revenus de la société."
+
+msgid "Bank statements for the last month of the year (every account)"
+msgstr "Relevés bancaires du dernier mois de l’exercice (tous les comptes)"
+
+msgid "Credit card statements for the last month of the year"
+msgstr "Relevés de carte de crédit du dernier mois de l’exercice"
+
+msgid "Loan, line of credit and lease statements at year-end"
+msgstr "Relevés de prêts, de marges de crédit et de contrats de location à la fin de l’exercice"
+
+msgid "Shareholder loan and dividend details for the year"
+msgstr "Détail des prêts d’actionnaires et des dividendes de l’exercice"
+
+msgid "Invoices for equipment or vehicles bought or sold this year"
+msgstr "Factures d’équipement ou de véhicules achetés ou vendus pendant l’exercice"
+
+msgid "Inventory count at year-end (if you keep stock)"
+msgstr "Dénombrement des stocks à la fin de l’exercice (si vous avez des stocks)"
+
+msgid "Letters or notices from the CRA received this year"
+msgstr "Lettres ou avis de l’ARC reçus pendant l’exercice"
+
+msgid "GST/HST quarter"
+msgstr "Trimestre de TPS/TVH"
+
+msgid "Documents for the quarter's GST/HST return."
+msgstr "Documents pour la déclaration de TPS/TVH du trimestre."
+
+msgid "Bank and credit card statements for the quarter"
+msgstr "Relevés bancaires et de carte de crédit du trimestre"
+
+msgid "Sales invoices or a sales summary for the quarter"
+msgstr "Factures de vente ou sommaire des ventes du trimestre"
+
+msgid "Purchase receipts and bills showing the GST/HST paid"
+msgstr "Reçus et factures d’achat indiquant la TPS/TVH payée"
+
+msgid "Notes on unusual sales or purchases (exports, exempt sales)"
+msgstr "Notes sur les ventes ou achats inhabituels (exportations, ventes exonérées)"
+
+msgid "Payroll onboarding"
+msgstr "Mise en place de la paie"
+
+msgid "What we need to start running your payroll."
+msgstr "Ce qu’il nous faut pour commencer à faire votre paie."
+
+msgid "Employee list with start dates, pay rates and pay frequency"
+msgstr "Liste des employés avec dates d’entrée, taux de rémunération et fréquence de paie"
+
+msgid "Federal and provincial TD1 forms for each employee"
+msgstr "Formulaires TD1 fédéral et provincial pour chaque employé"
+
+msgid "Direct deposit form or void cheque for each employee"
+msgstr "Formulaire de dépôt direct ou chèque annulé pour chaque employé"
+
+msgid "CRA confirmation of your payroll program account (RP)"
+msgstr "Confirmation de l’ARC de votre compte de programme de retenues sur la paie (RP)"
+
+msgid "Last pay stubs and year-to-date totals from your previous payroll"
+msgstr "Derniers talons de paie et cumuls annuels de votre ancienne paie"
+
+msgid "New client"
+msgstr "Nouveau client"
+
+msgid "Getting to know your business: records we need when we start working together."
+msgstr "Faire connaissance avec votre entreprise : les documents qu’il nous faut pour commencer à travailler ensemble."
+
+msgid "Articles of incorporation and the latest annual return"
+msgstr "Statuts constitutifs et dernière déclaration annuelle"
+
+msgid "CRA letter confirming your Business Number"
+msgstr "Lettre de l’ARC confirmant votre numéro d’entreprise"
+
+msgid "Photo ID of the signing officer"
+msgstr "Pièce d’identité avec photo du signataire autorisé"
+
+msgid "Bank and credit card statements since your last year-end"
+msgstr "Relevés bancaires et de carte de crédit depuis votre dernière fin d’exercice"
+
+msgid "Last year's financial statements and tax return"
+msgstr "États financiers et déclaration de revenus de l’an dernier"
+
+msgid "Every item needs a label."
+msgstr "Chaque élément doit avoir un libellé."
+
+msgid "Choose an organisation the practice serves and you work on."
+msgstr "Choisissez une organisation que le cabinet sert et dont vous vous occupez."
+
+msgid "Choose one of the practice's templates."
+msgstr "Choisissez l’un des modèles du cabinet."
+
+msgid "Choose an engagement of this organisation."
+msgstr "Choisissez un mandat de cette organisation."
+
+msgid "Only a draft request's items can change."
+msgstr "Seuls les éléments d’une demande à l’état de brouillon peuvent être modifiés."
+
+msgid "This request was already sent."
+msgstr "Cette demande a déjà été envoyée."
+
+msgid "Add at least one item before sending."
+msgstr "Ajoutez au moins un élément avant d’envoyer la demande."
+
+#, python-format
+msgid "%(organisation)s has no owner to answer the request yet: invite the owner first."
+msgstr "%(organisation)s n’a pas encore de propriétaire pour répondre à la demande : invitez d’abord le propriétaire."
+
+msgid "A completed or cancelled request can't be cancelled."
+msgstr "Une demande terminée ou annulée ne peut pas être annulée."
+
+msgid "Say why the request is cancelled."
+msgstr "Indiquez pourquoi la demande est annulée."
+
+msgid "Only a sent request's items can change."
+msgstr "Seuls les éléments d’une demande envoyée peuvent changer."
+
+#, python-format
+msgid "“%(label)s” can't go from %(from)s to %(to)s."
+msgstr "« %(label)s » ne peut pas passer de %(from)s à %(to)s."
+
+msgid "Only your accountant can do that."
+msgstr "Seul votre comptable peut faire cela."
+
+msgid "The file is still being checked for viruses (or was quarantined): it can't be accepted yet."
+msgstr "Le fichier est encore en cours de vérification antivirus (ou a été mis en quarantaine) : il ne peut pas encore être accepté."
+
+msgid "You uploaded this file: someone else must accept it."
+msgstr "Vous avez versé ce fichier : une autre personne doit l’accepter."
+
+msgid "Tell the client what to fix."
+msgstr "Indiquez au client ce qu’il doit corriger."
+
+msgid "Say why this item doesn't apply."
+msgstr "Indiquez pourquoi cet élément ne s’applique pas."
+
+msgid "Choose a file to upload."
+msgstr "Choisissez un fichier à verser."
+
+#, python-format
+msgid "You already sent this file (%(name)s): Numo9 kept one copy and linked it."
+msgstr "Vous avez déjà envoyé ce fichier (%(name)s) : Numo9 en a gardé une seule copie et l’a lié."
+
+msgid "See document requests, their checklists and the files clients sent"
+msgstr "Voir les demandes de documents, leurs listes de contrôle et les fichiers envoyés par les clients"
+
+msgid "Build, send and cancel document requests and review what clients send"
+msgstr "Préparer, envoyer et annuler des demandes de documents et vérifier ce que les clients envoient"
+
+msgid "See the document requests of the clients you work on"
+msgstr "Voir les demandes de documents des clients dont vous vous occupez"
+
+msgid "Build, send and cancel document requests"
+msgstr "Préparer, envoyer et annuler des demandes de documents"
+
+msgid "Accept or reject the documents clients send"
+msgstr "Accepter ou refuser les documents envoyés par les clients"
+
+msgid "A completed or cancelled request can't change."
+msgstr "Une demande terminée ou annulée ne peut pas être modifiée."
+
+msgid "due date reminded"
+msgstr "échéance rappelée"
+
+msgid "sent on"
+msgstr "envoyé le"
+
+msgid "people reminded"
+msgstr "personnes relancées"
+
+msgid "document request reminder"
+msgstr "rappel de demande de documents"
+
+msgid "document request reminders"
+msgstr "rappels de demande de documents"
+
+msgid "Choose one of the practice's document request templates."
+msgstr "Choisissez l’un des modèles de demande de documents du cabinet."
+
+msgid "Sent to the client automatically when an engagement of this service starts."
+msgstr "Envoyée automatiquement au client quand un mandat de ce service commence."
+
+msgid "Outstanding document requests"
+msgstr "Demandes de documents en suspens"
+
+msgid "Requests sent to clients and not complete yet."
+msgstr "Demandes envoyées aux clients et pas encore terminées."

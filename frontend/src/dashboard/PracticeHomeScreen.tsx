@@ -8,7 +8,9 @@
  * Practice-wide roles switch between their own organisations and the whole practice.
  * "Customise dashboard" (V-04-T09) reorders and hides cards, saved per person and practice.
  * The "Payroll due / remittances due" card (N-10-T07) splits its number into payroll and
- * remittances and opens the practice payroll page filtered on the organisations it counts.
+ * remittances and opens the practice payroll page filtered on the organisations it counts. The
+ * "Outstanding document requests" card (O-03-T13) opens the practice's request list filtered on
+ * exactly the requests it counts.
  */
 import { Button, ErrorState, formatDate, SkeletonText, type AppLocale } from "@numo9/ui";
 import Link from "next/link";
@@ -21,6 +23,7 @@ import { orgModuleUrl, practiceDirectoryFilteredUrl } from "@/routing/routes";
 import {
   dashboardApi,
   PAYROLL_TILE,
+  REQUESTS_TILE,
   type Dashboard,
   type DashboardScope,
   type DashboardWidget,
@@ -355,16 +358,22 @@ function CountCard({
     : widget.href || null;
   // N-10-T07: the payroll tile drills into the practice payroll page, not the directory.
   const payroll = widget.key === PAYROLL_TILE;
+  // O-03-T13: the document requests tile drills into the practice's outstanding requests.
+  const requests = widget.key === REQUESTS_TILE;
   const linkText = widget.filters
     ? fm(m.openDirectory)
     : payroll
       ? fm(m.openPayroll)
-      : fm(m.openStaff);
+      : requests
+        ? fm(m.openRequests)
+        : fm(m.openStaff);
   const linkLabel = widget.filters
     ? fm(m.openDirectoryLabel, { title: widget.title })
     : payroll
       ? fm(m.openPayrollLabel, { title: widget.title })
-      : fm(m.openStaffLabel, { title: widget.title });
+      : requests
+        ? fm(m.openRequestsLabel, { title: widget.title })
+        : fm(m.openStaffLabel, { title: widget.title });
   const payrollItems = payroll ? (widget.items as unknown as PayrollTileItem[]) : [];
   return (
     <section
