@@ -4326,7 +4326,7 @@ msgid "Version"
 msgstr "Version"
 
 msgid "Book"
-msgstr ""
+msgstr "Livre"
 
 msgid "The file needs an \"Account code\" column."
 msgstr "Le fichier doit avoir une colonne « Code du compte » (Account code)."
@@ -22905,7 +22905,7 @@ msgid "billable hours"
 msgstr "heures facturables"
 
 msgid "utilisation"
-msgstr "utilisation"
+msgstr "taux d’utilisation"
 
 msgid "Hours"
 msgstr "Heures"
