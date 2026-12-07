@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2210   Remaining: 577   Progress: 79.30%
+TOTAL ATOMIC TASKS: 2787   Completed: 2211   Remaining: 576   Progress: 79.33%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2907,7 +2907,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-02-T11 — UAT scripts — Component C (CoA, posting, journal types, recurring/approval, conversion, close, recode)
 ✅ T-02-T12 — UAT scripts — Component D (grid, quotes, invoices, **revisions 101 → 101-1**, recurring, payments, credit notes, reminders, overview, pay link)
 ✅ T-02-T13 — UAT scripts — Component E (PO/GRN/3-way match, bills, recurring/credits, expense claims, OCR capture, batch payments/cheques, early-payment discount)
-❌ T-02-T14 — UAT scripts — Component F (never-locked accounts, import, rules, reconciliation, transfers, negative-balance controls)
+✅ T-02-T14 — UAT scripts — Component F (never-locked accounts, import, rules, reconciliation, transfers, negative-balance controls)
 ❌ T-02-T15 — UAT scripts — Component G (codes, place of supply, GST/HST return, cycle switch, out-of-cycle, stop/restart, QST, tax reports, settings page, GIFI/T2, corporate tax, tax payments)
 ❌ T-02-T16 — UAT scripts — Component H incl. H-09…H-13 analytics/EOQ/price optimisation
 ❌ T-02-T17 — UAT scripts — Finance FN-01…FN-05 (loans, schedules, posting, credit-terms interest, reports)

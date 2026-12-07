@@ -73,3 +73,4 @@ to the figures the row needs.
 - [Component C — General ledger and journals](component-c.md)
 - [Component D — Sales](component-d.md)
 - [Component E — Purchases](component-e.md)
+- [Component F — Banking](component-f.md)
