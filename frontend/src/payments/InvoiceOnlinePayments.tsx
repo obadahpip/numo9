@@ -6,6 +6,8 @@ import { useCallback, useEffect, useId, useState } from "react";
 
 import type { AppLocale } from "@/i18n/locales";
 import { defineMessages, useFormatMessage } from "@/i18n";
+import { m as refundMessages } from "@/refunds-disputes/messages";
+import { RefundDialog } from "@/refunds-disputes/RefundDialog";
 
 import { createPayLink, getInvoiceOnline, payLinkAction, type InvoiceOnline } from "./api";
 
@@ -140,6 +142,7 @@ export function InvoiceOnlinePayments({
   const [expires, setExpires] = useState("");
   const [partial, setPartial] = useState(false);
   const [busy, setBusy] = useState("");
+  const [refunding, setRefunding] = useState("");
   const expiresId = useId();
 
   const load = useCallback(async () => {
@@ -199,6 +202,9 @@ export function InvoiceOnlinePayments({
               <th className="text-end">{fm(m.amount)}</th>
               <th className="text-start">{fm(m.status)}</th>
               <th className="text-start">{fm(m.revision)}</th>
+              <th className="text-end">
+                <span className="sr-only">{fm(refundMessages.refund)}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -215,6 +221,13 @@ export function InvoiceOnlinePayments({
                   </Badge>
                 </td>
                 <td>{row.revision}</td>
+                <td className="text-end">
+                  {row.status === "succeeded" ? (
+                    <Button variant="secondary" onClick={() => setRefunding(row.id)}>
+                      {fm(refundMessages.refund)}
+                    </Button>
+                  ) : null}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -300,6 +313,17 @@ export function InvoiceOnlinePayments({
           ))}
         </ul>
       </div>
+      {refunding ? (
+        <RefundDialog
+          org={org}
+          payment={refunding}
+          open={Boolean(refunding)}
+          onOpenChange={(open) => {
+            if (!open) setRefunding("");
+          }}
+          onDone={() => void load()}
+        />
+      ) : null}
     </section>
   );
 }

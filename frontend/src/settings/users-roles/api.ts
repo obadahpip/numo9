@@ -67,7 +67,14 @@ export interface Catalogue {
 }
 
 export type DocType =
-  "journal" | "invoice" | "bill" | "purchase_order" | "pay_run" | "expense_claim" | "tax_payment";
+  | "journal"
+  | "invoice"
+  | "bill"
+  | "purchase_order"
+  | "pay_run"
+  | "expense_claim"
+  | "tax_payment"
+  | "refund";
 
 export const DOC_TYPES: readonly DocType[] = [
   "journal",
@@ -77,6 +84,7 @@ export const DOC_TYPES: readonly DocType[] = [
   "pay_run",
   "expense_claim",
   "tax_payment",
+  "refund",
 ];
 
 export interface ApprovalLimit {

@@ -71,6 +71,10 @@ class FakeConnectGateway:
         cls.intents = {}
         cls.transactions = {}
         cls.sessions = {}
+        cls.refunds = {}
+        cls.refund_status = "succeeded"
+        cls.disputes = {}
+        cls.files = []
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -177,6 +181,9 @@ class FakeConnectGateway:
         return copy.deepcopy(type(self).intents[intent])
 
     sessions: dict[str, dict[str, Any]] = {}
+    refunds: dict[str, dict[str, Any]] = {}
+    disputes: dict[str, dict[str, Any]] = {}
+    files: list[dict[str, Any]] = []
 
     def create_checkout_session(self, account: str, **params: Any) -> dict[str, Any]:
         self._call("create_checkout_session", account=account, **params)
@@ -211,6 +218,50 @@ class FakeConnectGateway:
     def retrieve_checkout_session(self, account: str, session: str) -> dict[str, Any]:
         self._call("retrieve_checkout_session", account=account, session=session)
         return copy.deepcopy(type(self).sessions[session])
+
+    def create_refund(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call("create_refund", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            refund = f"re_fake{len(cls.refunds) + 1:06d}"
+            cls.refunds[refund] = {
+                "id": refund,
+                "object": "refund",
+                "amount": params["amount"],
+                "payment_intent": params["payment_intent"],
+                "status": cls.refund_status,
+                "reason": params.get("reason") or None,
+                "metadata": params["metadata"],
+            }
+            cls.by_key[key] = refund
+        return copy.deepcopy(cls.refunds[cls.by_key[key]])
+
+    refund_status: str = "succeeded"
+
+    def upload_file(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call(
+            "upload_file", account=account, filename=params["filename"], size=len(params["content"])
+        )
+        cls = type(self)
+        made = {
+            "id": f"file_fake{len(cls.files) + 1:06d}",
+            "object": "file",
+            "filename": params["filename"],
+        }
+        cls.files.append({**made, "content": params["content"], "account": account})
+        return made
+
+    def update_dispute(self, account: str, dispute: str, **params: Any) -> dict[str, Any]:
+        self._call("update_dispute", account=account, dispute=dispute, **params)
+        cls = type(self)
+        cls.disputes[dispute] = {
+            "id": dispute,
+            "object": "dispute",
+            "evidence": params["evidence"],
+            "status": "under_review" if params["submit"] else "needs_response",
+        }
+        return copy.deepcopy(cls.disputes[dispute])
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

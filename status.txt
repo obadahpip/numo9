@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2141   Remaining: 646   Progress: 76.82%
+TOTAL ATOMIC TASKS: 2787   Completed: 2152   Remaining: 635   Progress: 77.22%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2780,17 +2780,17 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ P-04-T13 — Docs: "Collect by pre-authorised debit"
 
 [P-05]
-❌ P-05-T01 — Figma: list, refund dialog with posting preview, dispute detail with evidence checklist
-❌ P-05-T02 — OnlineRefund (payment, amount, reason, stripe_refund_id unique, status, je FK) and PaymentDispute (payment, stripe_dispute_id unique, reason, amount, status, evidence_due_by, outcome, fee) models + migration
-❌ P-05-T03 — Refund service: validate limits/permissions, create Stripe refund (idempotency), posting reversal via D-05/D-06, locked-period rule
-❌ P-05-T04 — Handlers charge.refunded, refund.updated (incl. refunds created in Stripe dashboard) → reconcile local records
-❌ P-05-T05 — Dispute handlers charge.dispute.created/updated/closed → status, notifications, posting on lost (reverse + fee), reinstate on won
-❌ P-05-T06 — Evidence pack builder (invoice PDF current revision + revision history, receipt, emails log, signed engagement if service) and submit to Stripe
-❌ P-05-T07 — API /api/v1/payments/refunds/, /disputes/ + permissions
-❌ P-05-T08 — UI: list with countdown, refund dialog with posting preview, dispute detail
-❌ P-05-T09 — Dashboard/notification: dispute needs response
-❌ P-05-T10 — Tests: refund > remaining refused; PAD processing refund refused; locked period behaviour
-❌ P-05-T11 — Docs + runbook "Responding to a dispute"
+✅ P-05-T01 — Figma: list, refund dialog with posting preview, dispute detail with evidence checklist
+✅ P-05-T02 — OnlineRefund (payment, amount, reason, stripe_refund_id unique, status, je FK) and PaymentDispute (payment, stripe_dispute_id unique, reason, amount, status, evidence_due_by, outcome, fee) models + migration
+✅ P-05-T03 — Refund service: validate limits/permissions, create Stripe refund (idempotency), posting reversal via D-05/D-06, locked-period rule
+✅ P-05-T04 — Handlers charge.refunded, refund.updated (incl. refunds created in Stripe dashboard) → reconcile local records
+✅ P-05-T05 — Dispute handlers charge.dispute.created/updated/closed → status, notifications, posting on lost (reverse + fee), reinstate on won
+✅ P-05-T06 — Evidence pack builder (invoice PDF current revision + revision history, receipt, emails log, signed engagement if service) and submit to Stripe
+✅ P-05-T07 — API /api/v1/payments/refunds/, /disputes/ + permissions
+✅ P-05-T08 — UI: list with countdown, refund dialog with posting preview, dispute detail
+✅ P-05-T09 — Dashboard/notification: dispute needs response
+✅ P-05-T10 — Tests: refund > remaining refused; PAD processing refund refused; locked period behaviour
+✅ P-05-T11 — Docs + runbook "Responding to a dispute"
 
 [Q-04]
 ❌ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)

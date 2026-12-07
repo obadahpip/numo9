@@ -811,3 +811,228 @@ class ServicePurchase(PracticeOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.description} — {self.organisation_id}"
+
+
+# ---- refunds & disputes (P-05) --------------------------------------------------------------
+
+
+class RefundReason(models.TextChoices):
+    REQUESTED = "requested_by_customer", _("Requested by the customer")
+    DUPLICATE = "duplicate", _("Duplicate payment")
+    FRAUDULENT = "fraudulent", _("Fraudulent payment")
+    OTHER = "other", _("Other")
+
+
+class RefundStatus(models.TextChoices):
+    """Stripe's refund status: ``pending`` (sent, the money is on its way back), ``succeeded``,
+    ``failed`` / ``canceled`` (the money stayed: the posting is reversed), ``requires_action``."""
+
+    PENDING = "pending", _("Pending")
+    REQUIRES_ACTION = "requires_action", _("Needs action")
+    SUCCEEDED = "succeeded", _("Succeeded")
+    FAILED = "failed", _("Failed")
+    CANCELED = "canceled", _("Cancelled")
+
+
+class RefundSource(models.TextChoices):
+    NUMO9 = "numo9", _("Numo9")
+    DASHBOARD = "dashboard", _("Stripe dashboard")
+
+
+class OnlineRefund(OrgOwnedModel):
+    """A refund of an online payment (P-05-T02), made in Numo9 or found in Stripe.
+
+    ``payment`` is the ``OnlinePayment`` refunded (an invoice payment, P-02, or a service
+    purchase in the practice's billing organisation, P-03); ``amount`` ≤ what the payment captured
+    less what was already refunded (``refunds.refundable``). ``stripe_refund_id`` (``re_…``) is
+    unique: a refund made in Numo9 and seen again in ``charge.refunded`` / ``refund.updated`` — or
+    one made in the Stripe dashboard — exists once (P-05-T04); ``idempotency_key`` (unique) keeps a
+    double click from refunding twice. ``journal_entry`` is the posting (Dr Accounts receivable /
+    Cr Stripe Clearing through the D-06 credit-refund path, P-05-T03), ``reversal_entry`` its
+    reversal when Stripe reports the refund failed; ``posted_on`` the date it was posted on (the
+    first open day when the payment's period is locked) and ``reference`` the note naming the
+    original payment.
+    """
+
+    payment = models.ForeignKey(
+        OnlinePayment,
+        on_delete=models.PROTECT,
+        related_name="refunds",
+        verbose_name=_("online payment"),
+    )
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    reason = models.CharField(
+        _("reason"), max_length=24, choices=RefundReason.choices, default=RefundReason.REQUESTED
+    )
+    note = models.CharField(_("note"), max_length=255, blank=True)
+    stripe_refund_id = models.CharField(
+        _("Stripe refund"), max_length=64, unique=True, null=True, blank=True
+    )
+    idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
+    status = models.CharField(
+        _("status"), max_length=16, choices=RefundStatus.choices, default=RefundStatus.PENDING
+    )
+    source = models.CharField(
+        _("made in"), max_length=10, choices=RefundSource.choices, default=RefundSource.NUMO9
+    )
+    failure_message = models.CharField(_("why it failed"), max_length=255, blank=True)
+    journal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    reversal_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+    posted_on = models.DateField(_("posted on"), null=True, blank=True)
+    reference = models.CharField(_("reference"), max_length=255, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("online refund")
+        verbose_name_plural = _("online refunds")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(stripe_refund_id__isnull=True)
+                | models.Q(stripe_refund_id__startswith="re_")
+                | models.Q(stripe_refund_id__startswith="pyr_"),
+                name="payments_refund_id_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0), name="payments_refund_amount_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=RefundStatus.values),
+                name="payments_refund_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(reason__in=RefundReason.values),
+                name="payments_refund_reason_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.stripe_refund_id or f"refund {self.public_id}"
+
+
+class DisputeStatus(models.TextChoices):
+    """Stripe's dispute status."""
+
+    WARNING_NEEDS_RESPONSE = "warning_needs_response", _("Inquiry — needs response")
+    WARNING_UNDER_REVIEW = "warning_under_review", _("Inquiry — under review")
+    WARNING_CLOSED = "warning_closed", _("Inquiry closed")
+    NEEDS_RESPONSE = "needs_response", _("Needs response")
+    UNDER_REVIEW = "under_review", _("Under review")
+    WON = "won", _("Won")
+    LOST = "lost", _("Lost")
+
+
+#: Statuses waiting for the organisation's evidence.
+NEEDS_RESPONSE = (DisputeStatus.WARNING_NEEDS_RESPONSE, DisputeStatus.NEEDS_RESPONSE)
+
+
+class DisputeOutcome(models.TextChoices):
+    OPEN = "", _("Open")
+    WON = "won", _("Won")
+    LOST = "lost", _("Lost")
+
+
+class PaymentDispute(OrgOwnedModel):
+    """A card dispute (chargeback) on an online payment (P-05-T02), from Stripe's events.
+
+    ``stripe_dispute_id`` (``dp_…`` / ``du_…``) is unique: each Stripe dispute exists once,
+    whatever events arrive. ``status`` follows Stripe; ``evidence_due_by`` is the response
+    deadline ("Needs response by", P-05-T08); ``outcome`` is set when it closes, with the dispute
+    ``fee`` Stripe charged. Postings (P-05-T05): ``loss_entry`` — a lost dispute reverses the
+    payment (Dr AR / Cr Stripe Clearing) and books the fee (Dr processing fees / Cr Stripe
+    Clearing); ``reinstate_entry`` — a dispute won after a loss was posted puts the payment back.
+    ``evidence`` is the pack built for Stripe (P-05-T06: items, file ids), ``evidence_submitted_at``
+    when it was sent; ``notified_at`` when the people who answer were told (P-05-T09).
+    """
+
+    payment = models.ForeignKey(
+        OnlinePayment,
+        on_delete=models.PROTECT,
+        related_name="disputes",
+        verbose_name=_("online payment"),
+    )
+    stripe_dispute_id = models.CharField(_("Stripe dispute"), max_length=64, unique=True)
+    charge_id = models.CharField(_("Stripe charge"), max_length=64, blank=True)
+    reason = models.CharField(_("reason"), max_length=40, blank=True)
+    amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    status = models.CharField(
+        _("status"),
+        max_length=24,
+        choices=DisputeStatus.choices,
+        default=DisputeStatus.NEEDS_RESPONSE,
+    )
+    evidence_due_by = models.DateTimeField(_("needs response by"), null=True, blank=True)
+    outcome = models.CharField(
+        _("outcome"), max_length=4, choices=DisputeOutcome.choices, default="", blank=True
+    )
+    fee = models.DecimalField(_("dispute fee"), max_digits=18, decimal_places=2, default=0)
+    loss_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("loss journal"),
+    )
+    reinstate_entry = models.ForeignKey(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reinstatement journal"),
+    )
+    evidence = models.JSONField(_("evidence"), default=dict, blank=True)
+    evidence_submitted_at = models.DateTimeField(_("evidence submitted at"), null=True, blank=True)
+    notified_at = models.DateTimeField(_("people told at"), null=True, blank=True)
+    closed_at = models.DateTimeField(_("closed at"), null=True, blank=True)
+    stripe_event_created = models.DateTimeField(_("last event at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("evidence_due_by", "-created_at", "-id")
+        verbose_name = _("payment dispute")
+        verbose_name_plural = _("payment disputes")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(stripe_dispute_id__startswith="dp_")
+                | models.Q(stripe_dispute_id__startswith="du_"),
+                name="payments_dispute_id_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=DisputeStatus.values),
+                name="payments_dispute_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(outcome__in=DisputeOutcome.values),
+                name="payments_dispute_outcome_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount__gt=0) & models.Q(fee__gte=0),
+                name="payments_dispute_amounts",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("status", "evidence_due_by"), name="payments_dispute_due"),
+        ]
+
+    def __str__(self) -> str:
+        return self.stripe_dispute_id
+
+    @property
+    def needs_response(self) -> bool:
+        return self.status in NEEDS_RESPONSE

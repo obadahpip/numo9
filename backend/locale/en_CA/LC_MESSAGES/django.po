@@ -31711,3 +31711,195 @@ msgstr ""
 
 msgid "Buy services from your accountant in the portal and pay for them online"
 msgstr ""
+
+msgid "Requested by the customer"
+msgstr ""
+
+msgid "Duplicate payment"
+msgstr ""
+
+msgid "Fraudulent payment"
+msgstr ""
+
+msgid "Needs action"
+msgstr ""
+
+msgid "Stripe dashboard"
+msgstr ""
+
+msgid "Stripe refund"
+msgstr ""
+
+msgid "made in"
+msgstr ""
+
+msgid "posted on"
+msgstr ""
+
+msgid "online refund"
+msgstr ""
+
+msgid "online refunds"
+msgstr ""
+
+msgid "Inquiry — needs response"
+msgstr ""
+
+msgid "Inquiry — under review"
+msgstr ""
+
+msgid "Inquiry closed"
+msgstr ""
+
+msgid "Needs response"
+msgstr ""
+
+msgid "Under review"
+msgstr ""
+
+msgid "Won"
+msgstr ""
+
+msgid "Lost"
+msgstr ""
+
+msgid "Stripe dispute"
+msgstr ""
+
+msgid "needs response by"
+msgstr ""
+
+msgid "dispute fee"
+msgstr ""
+
+msgid "loss journal"
+msgstr ""
+
+msgid "reinstatement journal"
+msgstr ""
+
+msgid "evidence"
+msgstr ""
+
+msgid "evidence submitted at"
+msgstr ""
+
+msgid "people told at"
+msgstr ""
+
+msgid "payment dispute"
+msgstr ""
+
+msgid "payment disputes"
+msgstr ""
+
+msgid "Refund online payments (card or pre-authorized debit) to customers, within the organisation's approval limit for online refunds"
+msgstr ""
+
+msgid "Respond to card disputes: build and submit the evidence to Stripe"
+msgstr ""
+
+msgid "This pre-authorized debit is still processing, so it can't be refunded yet. Wait until it clears (or fails — then nothing needs refunding)."
+msgstr ""
+
+msgid "Only a payment that went through can be refunded; this one is %(status)s."
+msgstr ""
+
+msgid "This payment is disputed: the card network holds the money until the dispute closes. Respond to the dispute instead of refunding."
+msgstr ""
+
+msgid "Refund between 0.01 and %(left)s — what this payment has left to refund."
+msgstr ""
+
+msgid "refund online payments"
+msgstr ""
+
+msgid "Refund of Stripe %(intent)s paid %(date)s — that period is locked"
+msgstr ""
+
+msgid "Online refund"
+msgstr ""
+
+msgid "Refund of an online payment from Stripe Clearing"
+msgstr ""
+
+msgid "Stripe could not refund %(refund)s: the money stayed in Stripe"
+msgstr ""
+
+msgid "Dispute %(outcome)s: %(customer)s, %(amount)s"
+msgstr ""
+
+msgid "The card dispute on %(invoice)s (%(amount)s) closed: %(outcome)s. %(books)s"
+msgstr ""
+
+msgid "Card dispute %(dispute)s lost"
+msgstr ""
+
+msgid "Dispute fee"
+msgstr ""
+
+msgid "Card dispute lost: Stripe took the money back from the balance"
+msgstr ""
+
+msgid "Card dispute %(dispute)s won: reinstated"
+msgstr ""
+
+msgid "Posted: the payment reversed and the %(fee)s fee recorded."
+msgstr ""
+
+msgid "The payment stands; nothing more to do."
+msgstr ""
+
+msgid "This dispute doesn't take evidence any more (it is %(status)s)."
+msgstr ""
+
+msgid "The evidence was already submitted on %(date)s. Stripe accepts it once."
+msgstr ""
+
+msgid "Add a PDF, PNG or JPG file of 5 MB or less."
+msgstr ""
+
+msgid "Invoice PDF — current revision %(number)s"
+msgstr ""
+
+msgid "Revision history (%(count)d)"
+msgstr ""
+
+msgid "No receipt was issued"
+msgstr ""
+
+msgid "Receipt %(number)s"
+msgstr ""
+
+msgid "Emails sent to the customer (%(count)d)"
+msgstr ""
+
+msgid "Signed engagement letter"
+msgstr ""
+
+msgid "Not a service bought in the portal"
+msgstr ""
+
+msgid "No signed letter"
+msgstr ""
+
+msgid "Files you added (%(count)d)"
+msgstr ""
+
+msgid "Enter an amount, e.g. 200.00."
+msgstr ""
+
+msgid "Choose a file to add."
+msgstr ""
+
+msgid "Dispute needs a response by %(date)s"
+msgstr ""
+
+msgid "%(customer)s disputed %(amount)s paid on %(invoice)s. Stripe holds the money; respond with evidence by %(date)s (%(days)s days left) or the dispute is lost."
+msgstr ""
+
+msgid "Disputes needing a response"
+msgstr ""
+
+msgid "Card disputes waiting for your evidence, with their deadlines."
+msgstr ""

@@ -33441,6 +33441,198 @@ msgstr "Voir les services que votre comptable vend dans le portail, et vos achat
 msgid "Buy services from your accountant in the portal and pay for them online"
 msgstr "Acheter des services à votre comptable dans le portail et les payer en ligne"
 
+msgid "Requested by the customer"
+msgstr "Demandé par le client"
+
+msgid "Duplicate payment"
+msgstr "Paiement en double"
+
+msgid "Fraudulent payment"
+msgstr "Paiement frauduleux"
+
+msgid "Needs action"
+msgstr "Action requise"
+
+msgid "Stripe dashboard"
+msgstr "Tableau de bord Stripe"
+
+msgid "Stripe refund"
+msgstr "remboursement Stripe"
+
+msgid "made in"
+msgstr "effectué dans"
+
+msgid "posted on"
+msgstr "comptabilisé le"
+
+msgid "online refund"
+msgstr "remboursement en ligne"
+
+msgid "online refunds"
+msgstr "remboursements en ligne"
+
+msgid "Inquiry — needs response"
+msgstr "Demande de renseignements — réponse requise"
+
+msgid "Inquiry — under review"
+msgstr "Demande de renseignements — en examen"
+
+msgid "Inquiry closed"
+msgstr "Demande de renseignements fermée"
+
+msgid "Needs response"
+msgstr "Réponse requise"
+
+msgid "Under review"
+msgstr "En examen"
+
+msgid "Won"
+msgstr "Gagné"
+
+msgid "Lost"
+msgstr "Perdu"
+
+msgid "Stripe dispute"
+msgstr "contestation Stripe"
+
+msgid "needs response by"
+msgstr "réponse requise d'ici le"
+
+msgid "dispute fee"
+msgstr "frais de contestation"
+
+msgid "loss journal"
+msgstr "écriture de perte"
+
+msgid "reinstatement journal"
+msgstr "écriture de rétablissement"
+
+msgid "evidence"
+msgstr "preuves"
+
+msgid "evidence submitted at"
+msgstr "preuves soumises le"
+
+msgid "people told at"
+msgstr "personnes avisées le"
+
+msgid "payment dispute"
+msgstr "contestation de paiement"
+
+msgid "payment disputes"
+msgstr "contestations de paiement"
+
+msgid "Refund online payments (card or pre-authorized debit) to customers, within the organisation's approval limit for online refunds"
+msgstr "Rembourser aux clients des paiements en ligne (carte ou prélèvement préautorisé), dans la limite d'approbation de l'organisation pour les remboursements en ligne"
+
+msgid "Respond to card disputes: build and submit the evidence to Stripe"
+msgstr "Répondre aux contestations de paiement par carte : préparer et soumettre les preuves à Stripe"
+
+msgid "This pre-authorized debit is still processing, so it can't be refunded yet. Wait until it clears (or fails — then nothing needs refunding)."
+msgstr "Ce prélèvement préautorisé est encore en traitement : il ne peut pas encore être remboursé. Attendez qu'il soit encaissé (ou refusé — il n'y aura alors rien à rembourser)."
+
+msgid "Only a payment that went through can be refunded; this one is %(status)s."
+msgstr "Seul un paiement qui a abouti peut être remboursé; celui-ci est %(status)s."
+
+msgid "This payment is disputed: the card network holds the money until the dispute closes. Respond to the dispute instead of refunding."
+msgstr "Ce paiement est contesté : le réseau de cartes retient l'argent jusqu'à la fermeture de la contestation. Répondez à la contestation plutôt que de rembourser."
+
+msgid "Refund between 0.01 and %(left)s — what this payment has left to refund."
+msgstr "Remboursez entre 0,01 et %(left)s — ce qu'il reste à rembourser sur ce paiement."
+
+msgid "refund online payments"
+msgstr "rembourser des paiements en ligne"
+
+msgid "Refund of Stripe %(intent)s paid %(date)s — that period is locked"
+msgstr "Remboursement de Stripe %(intent)s payé le %(date)s — cette période est verrouillée"
+
+msgid "Online refund"
+msgstr "Remboursement en ligne"
+
+msgid "Refund of an online payment from Stripe Clearing"
+msgstr "Remboursement d'un paiement en ligne depuis le compte d'attente Stripe"
+
+msgid "Stripe could not refund %(refund)s: the money stayed in Stripe"
+msgstr "Stripe n'a pas pu effectuer le remboursement %(refund)s : l'argent est resté chez Stripe"
+
+msgid "Dispute %(outcome)s: %(customer)s, %(amount)s"
+msgstr "Contestation %(outcome)s : %(customer)s, %(amount)s"
+
+msgid "The card dispute on %(invoice)s (%(amount)s) closed: %(outcome)s. %(books)s"
+msgstr "La contestation de paiement par carte sur %(invoice)s (%(amount)s) est fermée : %(outcome)s. %(books)s"
+
+msgid "Card dispute %(dispute)s lost"
+msgstr "Contestation de paiement %(dispute)s perdue"
+
+msgid "Dispute fee"
+msgstr "Frais de contestation"
+
+msgid "Card dispute lost: Stripe took the money back from the balance"
+msgstr "Contestation perdue : Stripe a repris l'argent sur le solde"
+
+msgid "Card dispute %(dispute)s won: reinstated"
+msgstr "Contestation de paiement %(dispute)s gagnée : paiement rétabli"
+
+msgid "Posted: the payment reversed and the %(fee)s fee recorded."
+msgstr "Comptabilisé : paiement contrepassé et frais de %(fee)s enregistrés."
+
+msgid "The payment stands; nothing more to do."
+msgstr "Le paiement est maintenu; rien d'autre à faire."
+
+msgid "This dispute doesn't take evidence any more (it is %(status)s)."
+msgstr "Cette contestation n'accepte plus de preuves (elle est %(status)s)."
+
+msgid "The evidence was already submitted on %(date)s. Stripe accepts it once."
+msgstr "Les preuves ont déjà été soumises le %(date)s. Stripe ne les accepte qu'une fois."
+
+msgid "Add a PDF, PNG or JPG file of 5 MB or less."
+msgstr "Ajoutez un fichier PDF, PNG ou JPG de 5 Mo ou moins."
+
+msgid "Invoice PDF — current revision %(number)s"
+msgstr "Facture PDF — révision actuelle %(number)s"
+
+msgid "Revision history (%(count)d)"
+msgstr "Historique des révisions (%(count)d)"
+
+msgid "No receipt was issued"
+msgstr "Aucun reçu n'a été émis"
+
+msgid "Receipt %(number)s"
+msgstr "Reçu %(number)s"
+
+msgid "Emails sent to the customer (%(count)d)"
+msgstr "Courriels envoyés au client (%(count)d)"
+
+msgid "Signed engagement letter"
+msgstr "Lettre de mission signée"
+
+msgid "Not a service bought in the portal"
+msgstr "Pas un service acheté dans le portail"
+
+msgid "No signed letter"
+msgstr "Aucune lettre signée"
+
+msgid "Files you added (%(count)d)"
+msgstr "Fichiers que vous avez ajoutés (%(count)d)"
+
+msgid "Enter an amount, e.g. 200.00."
+msgstr "Entrez un montant, p. ex. 200,00."
+
+msgid "Choose a file to add."
+msgstr "Choisissez un fichier à ajouter."
+
+msgid "Dispute needs a response by %(date)s"
+msgstr "Contestation à traiter d'ici le %(date)s"
+
+msgid "%(customer)s disputed %(amount)s paid on %(invoice)s. Stripe holds the money; respond with evidence by %(date)s (%(days)s days left) or the dispute is lost."
+msgstr "%(customer)s a contesté %(amount)s payé sur %(invoice)s. Stripe retient l'argent; répondez avec des preuves d'ici le %(date)s (%(days)s jours restants), sinon la contestation est perdue."
+
+msgid "Disputes needing a response"
+msgstr "Contestations à traiter"
+
+msgid "Card disputes waiting for your evidence, with their deadlines."
+msgstr "Contestations de paiement par carte en attente de vos preuves, avec leurs échéances."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -63,3 +63,24 @@ SHOP_BUY = register(
         Risk.HIGH,
     )
 )
+
+# ---- refunds & disputes (P-05-T07) -----------------------------------------------------------
+REFUND = register(
+    Permission(
+        "payments.refund",
+        _(
+            "Refund online payments (card or pre-authorized debit) to customers, within the "
+            "organisation's approval limit for online refunds"
+        ),
+        "sales",
+        Risk.HIGH,
+    )
+)
+DISPUTES_MANAGE = register(
+    Permission(
+        "payments.disputes.manage",
+        _("Respond to card disputes: build and submit the evidence to Stripe"),
+        "sales",
+        Risk.HIGH,
+    )
+)

@@ -154,6 +154,32 @@ class OrgPaymentGateway(Protocol):
         """The session with its payment intent and latest charge expanded."""
         ...
 
+    def upload_file(
+        self, account: str, *, filename: str, content: bytes, purpose: str = "dispute_evidence"
+    ) -> dict[str, Any]:
+        """A file uploaded to the connected account (dispute evidence, P-05-T06); ``file_…``."""
+        ...
+
+    def update_dispute(
+        self, account: str, dispute: str, *, evidence: dict[str, Any], submit: bool
+    ) -> dict[str, Any]:
+        """Set a dispute's evidence on the connected account and, with ``submit``, send it."""
+        ...
+
+    def create_refund(
+        self,
+        account: str,
+        *,
+        payment_intent: str,
+        amount: int,
+        reason: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """A refund of the payment intent on the connected account (P-05-T03); amount in cents;
+        ``reason``: Stripe's ``requested_by_customer`` / ``duplicate`` / ``fraudulent``, or ""."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -414,6 +440,60 @@ class StripeConnectGateway:
                 lambda: self.client.v1.checkout.sessions.retrieve(
                     session,
                     params={"expand": ["payment_intent.latest_charge"]},
+                    options={"stripe_account": account},
+                )
+            )
+        )
+
+    def create_refund(
+        self,
+        account: str,
+        *,
+        payment_intent: str,
+        amount: int,
+        reason: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "payment_intent": payment_intent,
+            "amount": amount,
+            "metadata": metadata,
+        }
+        if reason:
+            params["reason"] = reason
+        return _plain(
+            self._call(
+                lambda: self.client.v1.refunds.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def upload_file(
+        self, account: str, *, filename: str, content: bytes, purpose: str = "dispute_evidence"
+    ) -> dict[str, Any]:
+        mime = "application/pdf" if filename.lower().endswith(".pdf") else "image/png"
+        params: Any = {"file": (filename, content, mime), "purpose": purpose}
+        return _plain(
+            self._call(
+                lambda: self.client.v1.files.create(
+                    params=params,
+                    options={"stripe_account": account},
+                )
+            )
+        )
+
+    def update_dispute(
+        self, account: str, dispute: str, *, evidence: dict[str, Any], submit: bool
+    ) -> dict[str, Any]:
+        params: Any = {"evidence": evidence, "submit": submit}
+        return _plain(
+            self._call(
+                lambda: self.client.v1.disputes.update(
+                    dispute,
+                    params=params,
                     options={"stripe_account": account},
                 )
             )

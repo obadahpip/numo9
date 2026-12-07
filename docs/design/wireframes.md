@@ -5850,3 +5850,77 @@ Rules fixed here (binding for P-03-T02 … T13):
 | 2 | Filters | Status, client |
 | 3 | Status | Pending, paid (fulfilled), failed, expired |
 | 4 | Links | Practice invoice, engagement, client's bill |
+
+## P-05 · Refunds & disputes (P-05-T01)
+
+Phase 4, deliverable P-05 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+P-05 card; ADR-0020 accounting consequences). Low-fidelity frames 630–632: the organisation's
+Refunds & disputes list with the "Needs response by" countdown, the refund dialog with its posting
+preview, and a dispute's detail with the evidence checklist. Sample: Maple & Pine Supply Co. was
+paid $1,017.00 by card for invoice 101-1 (P-02).
+
+**UNDERSTAND.** Who: an organisation's owner / admin / accountant delegate with the refund
+permission (and an approval limit that covers the amount, A-03); everyone who sees Sales for
+disputes. Outcome: give money back for an online payment, in full or in part, and answer a card
+dispute before Stripe's deadline — with the books right in both cases. Inputs: the online
+payment, the amount and reason; Stripe's dispute events and the organisation's records (invoice
+and its revisions, receipt, emails, signed engagement letter). Outputs: a Stripe refund (or
+evidence submission) and its posting. Rules: refund ≤ captured − already refunded; a PAD still
+processing can't be refunded; a refund in a locked period posts in the open period with a
+reference; lost dispute = reversal + dispute fee, won = reinstated; everything audited. What can
+go wrong: refunds made in the Stripe dashboard (must appear once), a dispute on a payment already
+refunded, missed deadlines, wrong fee mapping. Smallest useful version: refund dialog + webhook
+reconciliation + dispute tracking with evidence submission.
+
+**Sign-off: pending — review with the project lead.** No Figma access here; the SVG frames import
+into Figma as editable layers.
+
+Rules fixed here (binding for P-05-T02 … T11):
+
+- **Disputes needing a response come first**, with the deadline as a date and a countdown (red
+  under 3 days, amber under 7).
+- **The refund dialog shows the posting before anything happens**: date, Dr Accounts receivable /
+  Cr Stripe Clearing, what happens to the invoice, the locked-period note; the maximum is shown
+  next to the amount; refusals (over the remaining amount, PAD processing, over the approval
+  limit) are explicit sentences, never a disabled button without reason.
+- **Evidence is built from Numo9's records** — current invoice PDF, revision history, receipt,
+  emails log, signed engagement (service purchases) — plus files the user adds; submitted once.
+- **The outcome's posting is explained on the dispute**: lost = reversal + fee to the processing
+  fees account; won = the payment stands (reinstated if it had been reversed).
+
+### P-05.1 Refunds & disputes list
+
+![Refunds and disputes list](wireframes/p05-630-refunds-disputes-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Heading | Sales ▸ Refunds & disputes |
+| 2 | Filter | Needs response, refunds, disputes, all |
+| 3 | Urgent card | Disputes needing a response, with Respond |
+| 4 | Countdown | "Dec 18 · 6 days": red < 3 days, amber < 7 |
+| 5 | Posted | The journal of the refund / the outcome |
+
+### P-05.2 Refund dialog
+
+![Refund dialog](wireframes/p05-631-refund-dialog.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Title | Invoice, method, paid, refunded so far |
+| 2 | Amount | ≤ what's left; the maximum shown |
+| 3 | Reason | Requested by customer, duplicate, fraudulent, other + note |
+| 4 | Posting preview | Date, lines, the invoice's balance after, locked-period reference |
+| 5 | Refusal | Explicit reason (PAD processing, over the limit, nothing left) |
+| 6 | Refund | "Refund $amount" — one click, idempotent |
+
+### P-05.3 Dispute detail
+
+![Dispute detail](wireframes/p05-632-dispute-detail.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Invoice, amount, deadline countdown, reason, fee |
+| 2 | Evidence checklist | Built from records; add files |
+| 3 | Submit | Sends the pack to Stripe once; then read-only |
+| 4 | Books | What opened / lost / won post |
+| 5 | Timeline | Stripe's events |

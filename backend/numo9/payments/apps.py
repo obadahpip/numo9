@@ -16,6 +16,8 @@ class PaymentsConfig(AppConfig):
     def ready(self) -> None:
         from . import (
             config,  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
+            dispute_alerts,  # disputes needing a response: alert + dashboard tile (P-05-T09)
+            disputes,  # noqa: F401  (card disputes, P-05-T05)
             fulfilment,  # noqa: F401  (Checkout events of practice accounts, P-03-T04)
             fx,  # foreign-currency payments (P-02-T09)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
@@ -23,6 +25,7 @@ class PaymentsConfig(AppConfig):
             pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
             receipts,  # receipts (P-02-T10)
+            refund_events,  # noqa: F401  (refunds made in Numo9 or in Stripe, P-05-T04)
             service_bills,  # the organisation's bill of a service purchase (P-03-T05)
             service_engagements,  # the engagement a service purchase starts (P-03-T06)
         )
@@ -32,6 +35,7 @@ class PaymentsConfig(AppConfig):
         invoice_payments.register()  # failed counter + pending payments seams (P-02-T07)
         fx.register()  # USD invoices: cross-currency payment, payout clearing amounts (P-02-T09)
         receipts.register()  # receipt PDF + email on success (P-02-T10)
+        dispute_alerts.register()  # the dashboard tile "Disputes needing a response" (P-05-T09)
         pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
         service_bills.register()  # service purchase → the organisation's paid bill (P-03-T05)
         service_engagements.register()  # service purchase → engaged engagement (P-03-T06)

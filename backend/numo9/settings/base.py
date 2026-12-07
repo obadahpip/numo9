@@ -939,6 +939,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.payments.ping_gateways",
         "schedule": crontab(minute="*/5"),
     },
+    # Disputes needing a response (P-05-T09): the owners are told within one cycle (15 minutes).
+    "numo9.payments.dispute_alerts": {
+        "task": "numo9.payments.dispute_alerts",
+        "schedule": crontab(minute="*/15"),
+    },
 }
 
 # ---- File storage and documents inbox (A-06, docs/architecture/files.md) ------------------------
