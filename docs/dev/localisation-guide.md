@@ -107,7 +107,12 @@ your new entries to the `.po` files rather than committing a full re-ordering.)
   *e-mail* → *courriel*; *chéque* → *chèque*; *congé annuel* → *vacances*…
 - Statutory labels follow CRA / Revenu Québec French exactly (*TPS/TVH*, *TVQ*, *CTI/RTI*,
   *numéro d’entreprise (NE)*, *RPC/RRQ*, *AE*, *RQAP*, *Relevé 1*, *DPA*, *FNACC*).
-- The approved glossary (`docs/i18n/glossary_fr-CA.csv`, X-02) is loaded into the TMS and the lint.
+- The glossary `docs/i18n/glossary_fr-CA.csv` (X-02-T02; sources in
+  [French terminology sources](../i18n/sources.md)) is validated by
+  `python backend/tools/glossary_csv.py`. The `avoid` variants of every **approved** row are
+  fr-CA lint errors; rows still in review (`draft`, `open_question`) are warnings with
+  `--with-draft`. `python scripts/i18n/tms_bootstrap.py --glossary-only` replaces the Weblate
+  glossary component `glossary-fr-ca` with the CSV, so translators see the terms as hints.
 
 Checks: `python backend/tools/check_glossary.py` (en-CA) and
 `python scripts/i18n/glossary_lint.py` (en-CA + fr-CA).

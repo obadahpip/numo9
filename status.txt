@@ -3082,7 +3082,7 @@ Phase 6 French Language  (90 atomic tasks)
 
 [X-02]
 ❌ X-02-T03 — Glossary review session #1 with client reviewer; record decisions
-❌ X-02-T04 — Load approved glossary into TMS and glossary lint (X-01-T16)
+❌ X-02-T04 — Load approved glossary into TMS and glossary lint (X-01-T16)   [lint loads the glossary and enforces approved rows on CI; no row is approved yet (review session T03 skipped) and the upload was not run against a live Weblate (fake transport only).]
 ❌ X-02-T05 — Translate shell & navigation (top bar, menus, quick-create, global search labels, notifications centre, shortcuts help)
 ❌ X-02-T06 — Translate auth & onboarding (sign-up, verification, 2FA, invitations, password reset) incl. backend validation messages
 ❌ X-02-T07 — Translate SaaS screens (packages, plan/feature matrix, trial banners, founding badge, billing, dunning notices, demo watermark)

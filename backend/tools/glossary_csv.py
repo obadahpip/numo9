@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,6 +27,7 @@ from pathlib import Path
 if __package__ in (None, ""):  # executed as a script
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from tools.check_glossary import BannedTerm
 from tools.i18n_catalogs import REPO_ROOT
 
 GLOSSARY_CSV = REPO_ROOT / "docs" / "i18n" / "glossary_fr-CA.csv"
@@ -134,6 +136,34 @@ def validate(terms: list[Term], *, min_terms: int = MIN_TERMS) -> list[str]:
         if question not in by_en:
             errors.append(f"open question {question!r} (Phase 6 §1.4) is not listed")
     return errors
+
+
+def _variant_pattern(variant: str) -> re.Pattern[str]:
+    words = r"\s+".join(re.escape(word) for word in variant.split())
+    return re.compile(rf"(?<!\w){words}(?!\w)", re.IGNORECASE)
+
+
+def banned_terms(
+    terms: list[Term] | None = None, statuses: tuple[str, ...] = ("approved",)
+) -> list[BannedTerm]:
+    """The ``avoid`` variants of glossary rows in ``statuses`` as fr-CA lint rules (X-02-T04):
+    approved rows are enforced on CI; drafts can be checked as warnings (--with-draft)."""
+    rules = []
+    for term in load() if terms is None else terms:
+        if term.status not in statuses:
+            continue
+        for variant in term.avoid:
+            rules.append(
+                BannedTerm(
+                    term=f"{variant} ({term.id})",
+                    pattern=_variant_pattern(variant),
+                    exclude=None,
+                    use=f"{term.fr_term} (glossary {term.id}, {term.status})",
+                    gap="gap-38",
+                    allow=frozenset(),
+                )
+            )
+    return rules
 
 
 def tms_rows(terms: list[Term]) -> list[dict[str, str]]:

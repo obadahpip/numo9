@@ -79,6 +79,16 @@ COMPONENTS: tuple[Component, ...] = (
 )
 
 
+#: The fr-CA glossary (X-02-T04): a Weblate glossary component kept in Weblate (``vcs: local``)
+#: and replaced from docs/i18n/glossary_fr-CA.csv by the bootstrap — Git stays the source.
+GLOSSARY = Component(
+    slug="glossary-fr-ca",
+    name="Glossary fr-CA (docs/i18n/glossary_fr-CA.csv)",
+    file_format="csv",
+    filemask="*.csv",
+)
+
+
 class TMSError(RuntimeError):
     """Weblate answered with an error (or could not be reached)."""
 
@@ -141,6 +151,33 @@ class WeblateClient:
         except TMSError:
             payload = component_payload(component, repo=repo, branch=branch, push=push)
             return dict(self.request("POST", f"projects/{self.project}/components/", json=payload))
+
+    def ensure_glossary(self) -> dict[str, Any]:
+        """The glossary component (created empty, local repository) of the project."""
+        path = f"components/{self.project}/{GLOSSARY.slug}/"
+        try:
+            return dict(self.request("GET", path))
+        except TMSError:
+            payload = {
+                "name": GLOSSARY.name,
+                "slug": GLOSSARY.slug,
+                "file_format": GLOSSARY.file_format,
+                "filemask": GLOSSARY.filemask,
+                "vcs": "local",
+                "repo": "local:",
+                "is_glossary": True,
+                "source_language": {"code": LANGUAGES["en-CA"]},
+                "manage_units": True,
+            }
+            return dict(self.request("POST", f"projects/{self.project}/components/", json=payload))
+
+    def upload_glossary(self, csv_bytes: bytes, language: str = "fr-CA") -> dict[str, Any]:
+        """Replace the glossary's terms in ``language`` with the CSV (source, target,
+        explanation) — POST /api/translations/<project>/<glossary>/<lang>/file/."""
+        path = f"translations/{self.project}/{GLOSSARY.slug}/{LANGUAGES[language]}/file/"
+        files = {"file": ("glossary_fr-CA.csv", csv_bytes, "text/csv")}
+        data = {"method": "replace", "conflicts": "replace-translated"}
+        return dict(self.request("POST", path, data=data, files=files) or {})
 
     # -------------------------------------------------------------------- units (workbench)
 
