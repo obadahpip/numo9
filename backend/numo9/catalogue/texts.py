@@ -239,6 +239,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.payroll.yearend.write": _(
         "Prepare, amend and cancel year-end slips, generate and validate the XML returns"
     ),
+    "catalogue.feature.tax.payments.read": _(
+        "See the tax-payment route, tax amounts owing, tax payments, their statuses and receipts"
+    ),
+    "catalogue.feature.tax.payments.write": _(
+        "Choose the tax-payment route, pay, record and cancel tax payments"
+    ),
     "catalogue.feature.tax.codes.read": _("See GST/HST, QST and PST tax codes and rates"),
     "catalogue.feature.tax.codes.write": _("Add and edit tax codes and rates"),
     "catalogue.feature.tax.returns.read": _("See GST/HST and QST returns and filing periods"),

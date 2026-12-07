@@ -101,6 +101,7 @@ INSTALLED_APPS = [
     "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
     "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     "numo9.website_cms",  # Q-03 website CMS (platform data, Django admin + public API)
+    "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -342,6 +343,9 @@ TENANT_SWEEP_EXEMPT = [
     # OAuth 2.0 endpoints of the public API (W-01-T06): the client id names the organisation's
     # client; the consent screen checks the person can open that organisation.
     r"^oauth/",
+    # Tax-payment provider webhooks (P-06-T14): HMAC-signed by the provider; the event's payment
+    # reference names the tracked payment, whose organisation the processing runs in.
+    r"^api/v1/taxpayments/providers/[^/]+/webhook$",
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
@@ -842,6 +846,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.remittances.daily",
         "schedule": crontab(minute=43),
     },
+    # Tax-payment provider status poller (P-06-T13): every 5 minutes; each payment carries its own
+    # next check (5 min for 24 h, then hourly; none once final).
+    "numo9.taxproviders.poll": {
+        "task": "numo9.taxproviders.poll",
+        "schedule": crontab(minute="*/5"),
+    },
     # Records of Employment (N-09-T07): due / overdue ROE reminders on each organisation's local
     # date, once each — hourly.
     "numo9.roe.daily": {
@@ -880,6 +890,24 @@ NUMO9_CLAMD_TIMEOUT = env_int("NUMO9_CLAMD_TIMEOUT", 60)
 # webhook with NUMO9_INBOUND_WEBHOOK_SECRET (HMAC-SHA256). Empty secret = inbound refused.
 NUMO9_INBOUND_DOMAIN = env_str("NUMO9_INBOUND_DOMAIN", "in.numo9.ca")
 NUMO9_INBOUND_WEBHOOK_SECRET = env_str("NUMO9_INBOUND_WEBHOOK_SECRET", "")
+# Tax-payment providers (P-06, ADR-0017): the HTTP timeout of every provider call (seconds) and
+# the sandbox provider over HTTP (the provider-stub service of the dev stack; empty = not set up).
+NUMO9_TAXPAY_HTTP_TIMEOUT = env_int("NUMO9_TAXPAY_HTTP_TIMEOUT", 10)
+NUMO9_TAXPAY_STUB_URL = env_str("NUMO9_TAXPAY_STUB_URL", "")
+NUMO9_TAXPAY_STUB_TOKEN = env_str("NUMO9_TAXPAY_STUB_TOKEN", "")
+# The bank-file route (P-06-T11) builds files only from payee details the Client confirmed; on in
+# development and tests to use the placeholder payees of numo9/taxproviders/data/payees.json.
+NUMO9_TAXPAY_ALLOW_UNCONFIRMED_PAYEES = env_bool("NUMO9_TAXPAY_ALLOW_UNCONFIRMED_PAYEES", False)
+# The production provider (P-06-T12, ADR-0017): empty until the Client chooses one; credentials
+# are platform-level (the client certificate and key are file paths mounted as secrets).
+NUMO9_TAXPAY_PROVIDER_URL = env_str("NUMO9_TAXPAY_PROVIDER_URL", "")
+NUMO9_TAXPAY_PROVIDER_TOKEN = env_str("NUMO9_TAXPAY_PROVIDER_TOKEN", "")
+NUMO9_TAXPAY_PROVIDER_CLIENT_CERT = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_CERT", "")
+NUMO9_TAXPAY_PROVIDER_CLIENT_KEY = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_KEY", "")
+# Provider webhook signing secrets (P-06-T14), one per provider key:
+# NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>. Empty = that provider's webhooks are refused (403).
+NUMO9_TAXPAY_WEBHOOK_SECRET_STUB = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_STUB", "")
+NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION", "")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")

@@ -29160,3 +29160,297 @@ msgstr ""
 
 msgid "Edit and publish the website's pages, blog posts, FAQ and media"
 msgstr ""
+
+msgid "Tax-payment providers"
+msgstr ""
+
+msgid "Payment provider"
+msgstr ""
+
+msgid "Bank bill-payment file"
+msgstr ""
+
+msgid "Assisted only (pay on the CRA or Revenu Québec site)"
+msgstr ""
+
+msgid "route"
+msgstr ""
+
+msgid "default bank account"
+msgstr ""
+
+msgid "tax-payment route"
+msgstr ""
+
+msgid "tax-payment routes"
+msgstr ""
+
+msgid "Tax-payment route"
+msgstr ""
+
+msgid "Choose a payment provider, a bank file or assisted only."
+msgstr ""
+
+msgid "Choose the payment provider."
+msgstr ""
+
+#, python-format
+msgid "%(key)s is not a payment provider Numo9 knows."
+msgstr ""
+
+msgid "Initiate"
+msgstr ""
+
+msgid "Health check"
+msgstr ""
+
+msgid "Webhook"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Timed out"
+msgstr ""
+
+msgid "operation"
+msgstr ""
+
+msgid "provider reference"
+msgstr ""
+
+msgid "request hash"
+msgstr ""
+
+msgid "request (redacted)"
+msgstr ""
+
+msgid "response (encrypted)"
+msgstr ""
+
+msgid "normalised status"
+msgstr ""
+
+msgid "HTTP status"
+msgstr ""
+
+msgid "latency (ms)"
+msgstr ""
+
+msgid "attempt"
+msgstr ""
+
+msgid "provider call"
+msgstr ""
+
+msgid "provider calls"
+msgstr ""
+
+msgid "Provider calls are a log: they are never changed."
+msgstr ""
+
+msgid "Enter the program account number."
+msgstr ""
+
+#, python-format
+msgid "%(value)s isn't a program account: it looks like 123456782 RT 0001 (CRA) or 1234567890 TQ 0001 (Revenu Québec)."
+msgstr ""
+
+#, python-format
+msgid "%(bn)s isn't a valid Business Number: check the 9 digits (the last one is a check digit)."
+msgstr ""
+
+#, python-format
+msgid "This is a %(program)s account: this payment needs a %(expected)s account."
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Fail"
+msgstr ""
+
+msgid "Stay pending"
+msgstr ""
+
+msgid "Unknown status (needs review)"
+msgstr ""
+
+msgid "delay before the outcome (seconds)"
+msgstr ""
+
+msgid "outcome of new payments"
+msgstr ""
+
+msgid "fail the n-th new payment"
+msgstr ""
+
+msgid "The n-th new initiate (counting from 1) answers as if the provider were down."
+msgstr ""
+
+msgid "fee (cents)"
+msgstr ""
+
+msgid "refuse cancellations"
+msgstr ""
+
+msgid "new initiates so far"
+msgstr ""
+
+msgid "sandbox provider settings"
+msgstr ""
+
+msgid "Sandbox provider settings"
+msgstr ""
+
+msgid "obligation"
+msgstr ""
+
+msgid "stub status"
+msgstr ""
+
+msgid "delay (seconds)"
+msgstr ""
+
+msgid "failure reason"
+msgstr ""
+
+msgid "status checks"
+msgstr ""
+
+msgid "final at"
+msgstr ""
+
+msgid "sandbox payment"
+msgstr ""
+
+msgid "sandbox payments"
+msgstr ""
+
+msgid "CPA 005 credit file"
+msgstr ""
+
+msgid "Bank bulk bill-payment CSV"
+msgstr ""
+
+msgid "bank file format"
+msgstr ""
+
+msgid "EFT originator for the bank file"
+msgstr ""
+
+msgid "Choose a CPA 005 file or the bank's CSV."
+msgstr ""
+
+msgid "Choose one of this organisation's EFT services."
+msgstr ""
+
+msgid "Downloaded — upload it to your bank"
+msgstr ""
+
+msgid "Processed by the bank"
+msgstr ""
+
+msgid "Rejected by the bank"
+msgstr ""
+
+msgid "program account"
+msgstr ""
+
+msgid "CPA 005 file"
+msgstr ""
+
+msgid "downloaded at"
+msgstr ""
+
+msgid "bank bill-payment file"
+msgstr ""
+
+msgid "bank bill-payment files"
+msgstr ""
+
+msgid "provider status"
+msgstr ""
+
+msgid "last status check"
+msgstr ""
+
+msgid "next status check"
+msgstr ""
+
+msgid "tracked provider payment"
+msgstr ""
+
+msgid "tracked provider payments"
+msgstr ""
+
+msgid "No change"
+msgstr ""
+
+msgid "event ID"
+msgstr ""
+
+msgid "body SHA-256"
+msgstr ""
+
+msgid "provider webhook event"
+msgstr ""
+
+msgid "provider webhook events"
+msgstr ""
+
+msgid "See the tax-payment route, tax amounts owing, tax payments, their statuses and receipts"
+msgstr ""
+
+msgid "Choose the tax-payment route, pay, record and cancel tax payments"
+msgstr ""
+
+msgid "See how tax payments are sent (provider, bank file or assisted) and test the provider"
+msgstr ""
+
+msgid "Choose how tax payments are sent and the bank account they leave from"
+msgstr ""
+
+#, python-format
+msgid "%(key)s isn't available to this organisation."
+msgstr ""
+
+msgid "Ready: CSV files."
+msgstr ""
+
+msgid "Choose the EFT service the CPA 005 file is sent under."
+msgstr ""
+
+#, python-format
+msgid "Ready: CPA 005 files under %(name)s."
+msgstr ""
+
+msgid "Nothing to connect: you pay online."
+msgstr ""
+
+msgid "Choose a payment provider this organisation may use."
+msgstr ""
+
+msgid "Sandbox"
+msgstr ""
+
+msgid "Production"
+msgstr ""
+
+msgid "environment"
+msgstr ""
+
+msgid "base URL"
+msgstr ""
+
+msgid "credentials (encrypted)"
+msgstr ""
+
+msgid "webhook signing secret (encrypted)"
+msgstr ""
+
+msgid "provider account"
+msgstr ""
+
+msgid "provider accounts"
+msgstr ""

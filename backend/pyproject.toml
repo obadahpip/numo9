@@ -157,3 +157,31 @@ type = "forbidden"
 source_modules = ["numo9.purchases.recurring_bills", "numo9.purchases.recurring_api"]
 forbidden_modules = ["numo9.sales"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+# P-06-T17 (ADR-0017): G-09 tax payments reach the providers through
+# numo9.taxproviders.interface only — never an adapter, the registry, the gateway, the call log,
+# the provider models or the stub — so swapping providers changes no G-09 code or screen.
+name = "Tax payments import only numo9.taxproviders.interface (P-06-T17)"
+type = "forbidden"
+source_modules = ["numo9.taxpayments"]
+forbidden_modules = [
+  "numo9.taxproviders.adapters",
+  "numo9.taxproviders.admin",
+  "numo9.taxproviders.api",
+  "numo9.taxproviders.calls",
+  "numo9.taxproviders.models",
+  "numo9.taxproviders.poller",
+  "numo9.taxproviders.program_accounts",
+  "numo9.taxproviders.registry",
+  "numo9.taxproviders.routes",
+  "numo9.taxproviders.secrets",
+  "numo9.taxproviders.service",
+  "numo9.taxproviders.status",
+  "numo9.taxproviders.stub_engine",
+  "numo9.taxproviders.stubserver",
+  "numo9.taxproviders.tasks",
+  "numo9.taxproviders.urls",
+  "numo9.taxproviders.webhooks",
+]
+allow_indirect_imports = true

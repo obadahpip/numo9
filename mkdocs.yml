@@ -80,6 +80,7 @@ nav:
       - "ADR-0015 — Payroll constants as versioned data": adr/0015-payroll-constants-as-versioned-data.md
       - "ADR-0016 — Statutory calculation architecture": adr/0016-statutory-calculation-architecture.md
       - "ADR-0019 — Public API versioning and webhooks": adr/0019-public-api-versioning-and-webhooks.md
+      - "ADR-0017 — Tax-payment route": adr/0017-tax-payment-route.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -212,6 +213,7 @@ nav:
       - "Pay item treatment table": payroll/pay-item-treatment.md
       - "Vacation and statutory holiday pay rules": payroll/stat-holiday-and-vacation-rules.md
       - "CPA 005 EFT file layout": payments/cpa005.md
+      - "Tax-payment providers (integration guide)": payments/tax-payment-providers.md
       - "Record of Employment (ROE) data": payroll/roe.md
       - "PDOC capture (payroll fixtures)": payroll/pdoc-capture.md
       - "Payroll calculation reference (formula ↔ code)": payroll/calculation-reference.md

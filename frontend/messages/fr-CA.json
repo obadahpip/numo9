@@ -8093,7 +8093,8 @@
     "payrollRoe": "Relevés d’emploi",
     "yearEnd": "Feuillets de fin d’année",
     "selfService": "Mon libre-service",
-    "payrollRegister": "Registre de paie"
+    "payrollRegister": "Registre de paie",
+    "settingsTaxPaymentRoute": "Paramètres : mode de paiement des taxes et impôts"
   },
   "sales": {
     "credit": {
@@ -9155,7 +9156,8 @@
       "subscription": "Abonnement",
       "taxCodes": "Tax codes",
       "usersRoles": "Utilisateurs et rôles",
-      "formulas": "Registre des formules"
+      "formulas": "Registre des formules",
+      "taxPaymentRoute": "Mode de paiement des taxes et impôts"
     },
     "registrations": {
       "actions": "Actions",
@@ -10253,6 +10255,36 @@
       "outOfScope": "Out of scope",
       "taxable": "Taxable",
       "zeroRated": "Zero-rated"
+    },
+    "paymentRoute": {
+      "accountHelp": "Les paiements partent de ce compte, sauf si vous en choisissez un autre au moment de payer.",
+      "accountLabel": "Compte bancaire par défaut",
+      "accountNone": "Aucun compte par défaut — à choisir au moment de payer",
+      "assistedAlways": "Payer sur le site de l’ARC ou de Revenu Québec, puis inscrire le paiement ici, reste possible quel que soit le mode choisi.",
+      "assistedHelp": "Numo9 remplit les renseignements et ouvre Mon paiement de l’ARC ou Revenu Québec; vous payez sur leur site et inscrivez le paiement ici.",
+      "bankFileHelp": "Numo9 prépare un fichier de paiement de factures; vous le versez dans votre site bancaire, puis vous confirmez ici une fois que la banque l’a traité.",
+      "formatLabel": "Format du fichier",
+      "intro": "Choisissez comment Numo9 envoie vos paiements de TPS/TVH, de TVQ, de retenues sur la paie et d’impôt des sociétés. Vous pouvez toujours payer sur le site de l’ARC ou de Revenu Québec et inscrire le paiement ici.",
+      "loadFailed": "Le mode de paiement des taxes et impôts n’a pas pu être chargé.",
+      "originatorLabel": "Service de TEF sous lequel le fichier est envoyé",
+      "originatorPlaceholder": "Choisissez un service de TEF",
+      "providerHelp": "Un fournisseur de paiement verse l’argent à l’ARC ou à Revenu Québec et le confirme. Numo9 inscrit le numéro de confirmation.",
+      "providerLabel": "Fournisseur de paiement",
+      "providerPlaceholder": "Choisissez un fournisseur",
+      "readOnly": "Seules les personnes qui gèrent les paiements des taxes et impôts peuvent changer le mode de paiement.",
+      "retry": "Réessayer",
+      "routeLabel": "Comment les paiements des taxes et impôts sont envoyés",
+      "sandbox": "{label} (bac à sable — aucun argent ne circule)",
+      "save": "Enregistrer le mode de paiement",
+      "saveFailed": "Le mode de paiement n’a pas été enregistré. Réessayez.",
+      "saved": "Mode de paiement des taxes et impôts enregistré.",
+      "test": "Tester la connexion",
+      "testFailed": "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé. {message} Vous pouvez toujours payer sur le site de l’ARC ou de Revenu Québec et inscrire le paiement ici.",
+      "testNotConfigured": "Pas encore configuré. {message}",
+      "testOk": "Connecté. {message}",
+      "testOkLatency": "Connecté en {ms} ms. {message}",
+      "testing": "Test de la connexion en cours…",
+      "title": "Mode de paiement des taxes et impôts"
     }
   },
   "taxReports": {

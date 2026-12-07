@@ -18,6 +18,9 @@ x-dev-env: &dev-env
   NUMO9_CLAMD_HOST: clamav
   NUMO9_INBOUND_DOMAIN: in.localhost
   NUMO9_INBOUND_WEBHOOK_SECRET: numo9-dev-inbound-secret
+  # Sandbox tax-payment provider over HTTP (P-06-T09 / T10).
+  NUMO9_TAXPAY_STUB_URL: http://provider-stub:8090
+  NUMO9_TAXPAY_STUB_TOKEN: numo9-dev-provider-stub-token
 
 services:
   postgres:
@@ -172,6 +175,26 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+  # Sandbox tax-payment provider over HTTP (P-06-T09, ADR-0017): the stub engine behind a small
+  # JSON API, so the adapters' HTTP client path runs end to end with no real provider. The backend
+  # reaches it at http://provider-stub:8090 (NUMO9_TAXPAY_STUB_URL).
+  provider-stub:
+    build:
+      context: ./backend
+      target: dev
+    command: ["python", "-m", "numo9.taxproviders.stubserver", "--host", "0.0.0.0", "--port", "8090"]
+    environment:
+      PROVIDER_STUB_TOKEN: numo9-dev-provider-stub-token
+    ports:
+      - "127.0.0.1:${PROVIDER_STUB_HOST_PORT:-8090}:8090"
+    volumes:
+      - ./backend:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   postgres-data:

@@ -448,7 +448,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 20,
-      "feature_count": 12,
+      "feature_count": 14,
       "features": [
         {
           "key": "tax.codes.read",
@@ -545,6 +545,22 @@
           "area": "gifi",
           "action": "write",
           "is_read_only": false
+        },
+        {
+          "key": "tax.payments.read",
+          "description": "See the tax-payment route, tax amounts owing, tax payments, their statuses and receipts",
+          "description_i18n_key": "catalogue.feature.tax.payments.read",
+          "area": "payments",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "tax.payments.write",
+          "description": "Choose the tax-payment route, pay, record and cancel tax payments",
+          "description_i18n_key": "catalogue.feature.tax.payments.write",
+          "area": "payments",
+          "action": "write",
+          "is_read_only": false
         }
       ]
     },
@@ -558,7 +574,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 30,
-      "feature_count": 4,
+      "feature_count": 12,
       "features": [
         {
           "key": "payroll.hr_core.read",
@@ -577,6 +593,54 @@
           "is_read_only": false
         },
         {
+          "key": "payroll.hr_documents.read",
+          "description": "See HR letter templates, merge fields and the letters generated for employees",
+          "description_i18n_key": "catalogue.feature.payroll.hr_documents.read",
+          "area": "hr_documents",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "payroll.hr_leave.read",
+          "description": "See leave policies, requests, balances and the leave calendar",
+          "description_i18n_key": "catalogue.feature.payroll.hr_leave.read",
+          "area": "hr_leave",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "payroll.hr_documents.write",
+          "description": "Edit HR letter templates and generate letters (saved to the employee's documents, optionally emailed)",
+          "description_i18n_key": "catalogue.feature.payroll.hr_documents.write",
+          "area": "hr_documents",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "payroll.hr_leave.write",
+          "description": "Set up leave policies, file, approve and reject leave and adjust leave balances",
+          "description_i18n_key": "catalogue.feature.payroll.hr_leave.write",
+          "area": "hr_leave",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "payroll.yearend.read",
+          "description": "See year-end slips (T4, T4A, T5), Summaries, XML filings and their validation, the RL-1 export and slip PDFs",
+          "description_i18n_key": "catalogue.feature.payroll.yearend.read",
+          "area": "yearend",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "payroll.yearend.write",
+          "description": "Prepare, amend and cancel year-end slips, generate and validate the XML returns",
+          "description_i18n_key": "catalogue.feature.payroll.yearend.write",
+          "area": "yearend",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
           "key": "payroll.core.read",
           "description": "See the payroll tables in use: CPP, EI, QPP, QPIP and income tax figures by pay date",
           "description_i18n_key": "catalogue.feature.payroll.core.read",
@@ -589,6 +653,22 @@
           "description": "Run payroll: approve pay runs within approval limits and post them to the ledger",
           "description_i18n_key": "catalogue.feature.payroll.core.write",
           "area": "core",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "payroll.classification.read",
+          "description": "See worker-classification assessments, suggestions, determinations and their history",
+          "description_i18n_key": "catalogue.feature.payroll.classification.read",
+          "area": "classification",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "payroll.classification.write",
+          "description": "Answer the worker-classification questionnaire, attach evidence and record determinations (employee or contractor treatment)",
+          "description_i18n_key": "catalogue.feature.payroll.classification.write",
+          "area": "classification",
           "action": "write",
           "is_read_only": false
         }

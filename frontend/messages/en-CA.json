@@ -8093,7 +8093,8 @@
     "payrollRoe": "Records of Employment",
     "yearEnd": "Year-end slips",
     "selfService": "My self-service",
-    "payrollRegister": "Payroll register"
+    "payrollRegister": "Payroll register",
+    "settingsTaxPaymentRoute": "Settings: Tax payment route"
   },
   "sales": {
     "credit": {
@@ -9155,7 +9156,8 @@
       "subscription": "Subscription",
       "taxCodes": "Tax codes",
       "usersRoles": "Users and roles",
-      "formulas": "Formula Registry"
+      "formulas": "Formula Registry",
+      "taxPaymentRoute": "Tax payment route"
     },
     "registrations": {
       "actions": "Actions",
@@ -10253,6 +10255,36 @@
       "outOfScope": "Out of scope",
       "taxable": "Taxable",
       "zeroRated": "Zero-rated"
+    },
+    "paymentRoute": {
+      "accountHelp": "Payments leave from this account unless you choose another one when you pay.",
+      "accountLabel": "Default bank account",
+      "accountNone": "No default — choose when paying",
+      "assistedAlways": "Paying on the CRA or Revenu Québec site and recording it here stays available with every route.",
+      "assistedHelp": "Numo9 fills in the details and opens CRA My Payment or Revenu Québec; you pay there and record the payment here.",
+      "bankFileHelp": "Numo9 prepares a bill-payment file; you upload it to your online banking, then confirm here once the bank has processed it.",
+      "formatLabel": "File format",
+      "intro": "Choose how Numo9 sends your GST/HST, QST, payroll and corporate tax payments. You can always pay on the CRA or Revenu Québec site and record the payment here.",
+      "loadFailed": "The tax payment route couldn't be loaded.",
+      "originatorLabel": "EFT service the file is sent under",
+      "originatorPlaceholder": "Choose an EFT service",
+      "providerHelp": "A payment provider sends the money to the CRA or Revenu Québec and confirms it. Numo9 records the confirmation number.",
+      "providerLabel": "Payment provider",
+      "providerPlaceholder": "Choose a provider",
+      "readOnly": "Only people who manage tax payments can change the route.",
+      "retry": "Try again",
+      "routeLabel": "How tax payments are sent",
+      "sandbox": "{label} (sandbox — no money moves)",
+      "save": "Save route",
+      "saveFailed": "The route wasn't saved. Try again.",
+      "saved": "Tax payment route saved.",
+      "test": "Test connection",
+      "testFailed": "The provider isn't responding. Nothing was charged. {message} You can still pay on the CRA or Revenu Québec site and record it here.",
+      "testNotConfigured": "Not set up yet. {message}",
+      "testOk": "Connected. {message}",
+      "testOkLatency": "Connected in {ms} ms. {message}",
+      "testing": "Testing the connection…",
+      "title": "Tax payment route"
     }
   },
   "taxReports": {

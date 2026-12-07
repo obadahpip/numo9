@@ -1,0 +1,42 @@
+{
+  "_comment": "P-06-T03: provider-specific statuses → Numo9's normalised statuses (initiated, submitted, confirmed, failed, cancelled, needs_review). Keys are compared case-insensitively after trimming. A status not listed for the provider (and not in _common) is needs_review — never guessed. Add the production provider's table here when the Client chooses it (ADR-0017).",
+  "_common": {
+    "initiated": "initiated",
+    "submitted": "submitted",
+    "confirmed": "confirmed",
+    "failed": "failed",
+    "cancelled": "cancelled",
+    "canceled": "cancelled",
+    "needs_review": "needs_review"
+  },
+  "stub": {
+    "created": "initiated",
+    "pending": "submitted",
+    "processing": "submitted",
+    "sent_to_cra": "submitted",
+    "accepted": "confirmed",
+    "completed": "confirmed",
+    "rejected": "failed",
+    "returned": "failed",
+    "voided": "cancelled"
+  },
+  "stub_http": {
+    "created": "initiated",
+    "pending": "submitted",
+    "processing": "submitted",
+    "sent_to_cra": "submitted",
+    "accepted": "confirmed",
+    "completed": "confirmed",
+    "rejected": "failed",
+    "returned": "failed",
+    "voided": "cancelled"
+  },
+  "bank_file": {
+    "file_ready": "initiated",
+    "downloaded": "submitted",
+    "bank_processed": "confirmed",
+    "bank_rejected": "failed",
+    "withdrawn": "cancelled"
+  },
+  "production": {}
+}
