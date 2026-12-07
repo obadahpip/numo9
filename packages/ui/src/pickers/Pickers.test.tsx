@@ -433,3 +433,34 @@ describe("AmountInput — ambiguity hint (X-01-T08)", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 });
+
+describe("DatePicker in French (X-01-T09)", () => {
+  it("shows French month names, weeks starting on Sunday, and accepts ISO entry", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<DateHarness locale="fr-CA" initial="2026-11-07" onChange={onChange} />);
+    const input = screen.getByRole("textbox", { name: "Due date" });
+    expect(input).toHaveValue("7 nov. 2026");
+
+    input.focus();
+    await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
+    const grid = await screen.findByRole("grid", { name: "novembre 2026" });
+    const headers = within(grid).getAllByRole("columnheader");
+    expect(headers).toHaveLength(7);
+    expect(headers[0]!.querySelector("abbr")).toHaveAttribute("title", "dimanche");
+    expect(headers[6]!.querySelector("abbr")).toHaveAttribute("title", "samedi");
+    // 1 November 2026 is a Sunday: first cell of the first week.
+    const firstWeek = within(grid).getAllByRole("row")[1]!;
+    expect(within(firstWeek).getAllByRole("gridcell")[0]).toHaveTextContent("1");
+    await user.keyboard("{Escape}");
+
+    await user.clear(input);
+    await user.type(input, "2026-12-24{Enter}");
+    expect(onChange).toHaveBeenLastCalledWith("2026-12-24");
+    expect(input).toHaveValue("24 déc. 2026");
+    await user.clear(input);
+    await user.type(input, "15 janvier 2027");
+    await user.tab();
+    expect(onChange).toHaveBeenLastCalledWith("2027-01-15");
+  });
+});
