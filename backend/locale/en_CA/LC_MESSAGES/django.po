@@ -32193,3 +32193,34 @@ msgstr ""
 
 msgid "mapping decisions"
 msgstr ""
+
+#, python-format
+msgid "This organisation already has an import in progress (started %(date)s): continue it or undo it first."
+msgstr ""
+
+msgid "Move an organisation's books in from Xero exports: upload the files, review the mappings, run the dry run and the import"
+msgstr ""
+
+#, python-format
+msgid "This import is %(status)s: files can't be added to it any more."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a CSV or Excel file: export it from Xero as CSV or XLSX."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is %(size)s; import files are limited to %(limit)s. Export a shorter date range and upload the files one after the other."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't uploaded. Try again in a few minutes."
+msgstr ""
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't uploaded."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is already uploaded to this import (as %(first)s)."
+msgstr ""

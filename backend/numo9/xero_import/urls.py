@@ -1,0 +1,14 @@
+"""Xero importer routes (T-01), under /api/v1/o/<org>/imports/xero/."""
+
+from django.urls import path
+
+from . import api
+
+BASE = "o/<uuid:org>/imports/xero/"
+BATCH = f"{BASE}batches/<uuid:public_id>"
+
+urlpatterns = [
+    path(f"{BASE}batches", api.BatchListView.as_view(), name="xero-import-batches"),
+    path(BATCH, api.BatchDetailView.as_view(), name="xero-import-batch"),
+    path(f"{BATCH}/files", api.BatchFilesView.as_view(), name="xero-import-files"),
+]

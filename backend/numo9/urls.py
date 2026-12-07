@@ -40,6 +40,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.inventory.urls")),  # stock: locations, levels (H-03-T08)
     path("api/v1/", include("numo9.ledger.urls")),  # journals read API (C-02-T15)
     path("api/v1/", include("numo9.conversion.urls")),  # conversion balances (C-05-T09)
+    path("api/v1/", include("numo9.xero_import.urls")),  # Xero importer (T-01)
     path("api/v1/", include("numo9.banking.urls")),  # bank accounts and transactions (F-01-T07)
     path("api/v1/", include("numo9.purchases.urls")),  # bills (E-02)
     path("api/v1/", include("numo9.sales.urls")),  # invoices: email, PDF, view link (D-03a)

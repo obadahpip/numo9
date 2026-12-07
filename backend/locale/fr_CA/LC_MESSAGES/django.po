@@ -33923,6 +33923,37 @@ msgstr "décision de correspondance"
 msgid "mapping decisions"
 msgstr "décisions de correspondance"
 
+#, python-format
+msgid "This organisation already has an import in progress (started %(date)s): continue it or undo it first."
+msgstr "Cette organisation a déjà une importation en cours (commencée le %(date)s) : poursuivez-la ou annulez-la d’abord."
+
+msgid "Move an organisation's books in from Xero exports: upload the files, review the mappings, run the dry run and the import"
+msgstr "Transférer les livres d’une organisation à partir des exportations Xero : téléverser les fichiers, revoir les correspondances, lancer la simulation et l’importation"
+
+#, python-format
+msgid "This import is %(status)s: files can't be added to it any more."
+msgstr "Cette importation est à l’état « %(status)s » : on ne peut plus y ajouter de fichiers."
+
+#, python-format
+msgid "%(name)s isn't a CSV or Excel file: export it from Xero as CSV or XLSX."
+msgstr "%(name)s n’est pas un fichier CSV ou Excel : exportez-le de Xero en CSV ou en XLSX."
+
+#, python-format
+msgid "%(name)s is %(size)s; import files are limited to %(limit)s. Export a shorter date range and upload the files one after the other."
+msgstr "%(name)s fait %(size)s; les fichiers à importer sont limités à %(limit)s. Exportez une période plus courte et téléversez les fichiers l’un après l’autre."
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't uploaded. Try again in a few minutes."
+msgstr "%(name)s ne peut pas être analysé pour les virus pour l’instant, il n’a donc pas été téléversé. Réessayez dans quelques minutes."
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't uploaded."
+msgstr "%(name)s contient un virus (%(signature)s) et n’a pas été téléversé."
+
+#, python-format
+msgid "%(name)s is already uploaded to this import (as %(first)s)."
+msgstr "%(name)s est déjà téléversé dans cette importation (sous le nom %(first)s)."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
