@@ -284,6 +284,7 @@ nav:
       - "Deadline calendar (practice)": user-guide/deadline-calendar.md
       - "Sell your services through the portal (practice)": user-guide/practice-sell-services.md
       - "Refunds and disputes of online payments (runbook: responding to a dispute)": user-guide/refunds-and-disputes.md
+      - "Your Numo9 portal": user-guide/your-numo9-portal.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
       - "Localisation guide (en-CA / fr-CA)": dev/localisation-guide.md
