@@ -186,3 +186,23 @@ Daily platform job `numo9.leads.retention` (A-08, beat 03:41; `numo9/leads/reten
 
 Idempotent; audit `leads.retention.applied` with the counts and cut-off. The console shows an
 anonymised lead as "Personal data removed".
+
+## Tests (Q-02-T10)
+
+| Suite | Covers |
+|---|---|
+| `backend/tests/test_leads_models.py` | Model, platform allow-list, CASL checks |
+| `backend/tests/test_leads_public_api.py` | Endpoint, validation by type, honeypot, CAPTCHA, 10 / minute |
+| `backend/tests/test_leads_routing.py` | Routing rules, team email once, admin |
+| `backend/tests/test_leads_autoreply.py` | Auto-reply once, EN / FR, every type |
+| `backend/tests/test_leads_console.py` | Console list, filters, export equals list, status / assignee |
+| `backend/tests/test_leads_retention.py` | Anonymisation, spam deletion, beat job |
+| `backend/tests/test_leads_consent_wording.py` | Website consent wording = backend version |
+| `backend/tests/test_leads_acceptance.py` | **Deliverable acceptance: leads stored and notified** |
+| `backend/tests/test_founding_attribution.py` | Sign-up carries the first-touch source (T06) |
+| `frontend/src/web/leads/LeadForm.test.tsx` | The four forms, errors, states, axe |
+| `frontend/src/auth/attribution.test.ts` | First touch in sessionStorage |
+| `frontend/src/console/leads/LeadsScreen.test.tsx` | Console screen |
+| `frontend/e2e/web/leads.spec.ts` | Playwright: forms with axe, source end to end |
+
+User guide for Platform owners: [Website leads](../user-guide/leads.md).
