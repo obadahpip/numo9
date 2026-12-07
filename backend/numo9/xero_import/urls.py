@@ -2,12 +2,19 @@
 
 from django.urls import path
 
-from . import api
+from . import api, board_api
 
 BASE = "o/<uuid:org>/imports/xero/"
 BATCH = f"{BASE}batches/<uuid:public_id>"
 
 urlpatterns = [
+    # The practice's migrations board (T-01-T52): not organisation-scoped, like every
+    # /api/v1/practice/ route.
+    path(
+        "practice/imports/xero/board",
+        board_api.MigrationsBoardView.as_view(),
+        name="practice-migrations-board",
+    ),
     path(f"{BATCH}/dry-run", api.BatchDryRunView.as_view(), name="xero-import-dry-run"),
     path(f"{BATCH}/import", api.BatchImportView.as_view(), name="xero-import-import"),
     path(f"{BATCH}/tieout", api.BatchTieoutView.as_view(), name="xero-import-tieout"),

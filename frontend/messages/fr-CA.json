@@ -16030,5 +16030,32 @@
     "notice": "Vous consultez le portail comme le client — lecture seule ({practice}). Les modifications sont bloquées et cette consultation est consignée au journal d’audit.",
     "exit": "Quitter la vue client",
     "failed": "La vue client n’a pas pu être ouverte."
+  },
+  "migrations": {
+    "all": "Toutes ({count, number})",
+    "colConversion": "Date de conversion",
+    "colDifference": "Écart avec Xero",
+    "colOrganisation": "Organisation",
+    "colReadiness": "Prête",
+    "colStage": "Étape",
+    "crumb": "Migrations",
+    "empty": "Aucune organisation cliente ne transfère ses livres depuis Xero.",
+    "intro": "Les organisations clientes qui transfèrent leurs livres depuis Xero : où en est chacune, son écart avec Xero et son degré de préparation à la finalisation.",
+    "noDifference": "Pas encore comparée",
+    "open": "Ouvrir l’importation de {name}",
+    "readiness": "{percent, number} %",
+    "stage": {
+      "checked": "Fichiers vérifiés",
+      "draft": "Fichiers",
+      "dryRun": "Simulation",
+      "finalised": "Finalisée",
+      "imported": "Importée",
+      "importing": "Importation en cours",
+      "mapped": "Examinée",
+      "undone": "Annulée"
+    },
+    "stageChip": "{stage} ({count, number})",
+    "stages": "Étapes",
+    "title": "Migrations depuis Xero"
   }
 }

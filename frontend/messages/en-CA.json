@@ -16030,5 +16030,32 @@
     "notice": "Viewing as the client — read-only ({practice}). Changes are blocked and this view is recorded in the audit log.",
     "exit": "Exit the client view",
     "failed": "The client view couldn't be opened."
+  },
+  "migrations": {
+    "all": "All ({count, number})",
+    "colConversion": "Conversion date",
+    "colDifference": "Difference with Xero",
+    "colOrganisation": "Organisation",
+    "colReadiness": "Ready",
+    "colStage": "Stage",
+    "crumb": "Migrations",
+    "empty": "No client organisation is moving from Xero.",
+    "intro": "Client organisations moving their books from Xero: where each one is, its difference with Xero and how ready it is to finalise.",
+    "noDifference": "Not compared yet",
+    "open": "Open {name}'s import",
+    "readiness": "{percent, number}%",
+    "stage": {
+      "checked": "Files checked",
+      "draft": "Files",
+      "dryRun": "Dry run",
+      "finalised": "Finalised",
+      "imported": "Imported",
+      "importing": "Importing",
+      "mapped": "Reviewed",
+      "undone": "Undone"
+    },
+    "stageChip": "{stage} ({count, number})",
+    "stages": "Stages",
+    "title": "Migrations from Xero"
   }
 }

@@ -120,5 +120,9 @@ def test_tenant_sweep(s3: str, clamd: Any) -> None:
 
     results = run_sweep(urlconf="tests.xero_import_sweep_urls")
     # + import, tieout, drill, exceptions, fix, undo, finalise, audit + export (T-01-T44 … T50)
-    assert len(results) == 20
+    # and the practice's migrations board (T-01-T52: exempt like every /api/v1/practice/ route)
+    assert len(results) == 21
+    assert [r.route for r in results if r.kind == "exempt"] == [
+        "api/v1/practice/imports/xero/board"
+    ]
     assert [r.problems for r in results if not r.ok] == []
