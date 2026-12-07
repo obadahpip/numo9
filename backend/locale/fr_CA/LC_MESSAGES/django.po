@@ -36005,3 +36005,46 @@ msgstr "Conservez cette lettre et le feuillet avec vos documents fiscaux."
 
 msgid "RL-1 Summary"
 msgstr "Sommaire des relevés 1"
+
+msgid "Source deductions remittance summary"
+msgstr "Sommaire des retenues à la source"
+
+msgid "Source deductions and employer contributions summary"
+msgstr "Sommaire des retenues à la source et des cotisations de l’employeur"
+
+msgid "Agency"
+msgstr "Organisme"
+
+msgid "Remitter type"
+msgstr "Catégorie d’auteur de versement"
+
+msgid "(moved from %(day)s: weekend or holiday)"
+msgstr "(reportée du %(day)s : fin de semaine ou jour férié)"
+
+msgid "Gross payroll"
+msgstr "Masse salariale brute"
+
+msgid "Employees in the last pay period"
+msgstr "Employés de la dernière période de paie"
+
+msgid "Amount by component"
+msgstr "Montant par composante"
+
+msgid "Employer"
+msgstr "Employeur"
+
+msgid "Remittance amount"
+msgstr "Montant du versement"
+
+msgid "Pay runs of the period"
+msgstr "Paies de la période"
+
+msgid "Share of the remittance"
+msgstr "Part du versement"
+
+msgid "off-cycle"
+msgstr "hors cycle"
+
+msgctxt "amount paid so far"
+msgid "Paid"
+msgstr "Payé"

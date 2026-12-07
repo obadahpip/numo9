@@ -34216,3 +34216,46 @@ msgstr ""
 
 msgid "RL-1 Summary"
 msgstr ""
+
+msgid "Source deductions remittance summary"
+msgstr ""
+
+msgid "Source deductions and employer contributions summary"
+msgstr ""
+
+msgid "Agency"
+msgstr ""
+
+msgid "Remitter type"
+msgstr ""
+
+msgid "(moved from %(day)s: weekend or holiday)"
+msgstr ""
+
+msgid "Gross payroll"
+msgstr ""
+
+msgid "Employees in the last pay period"
+msgstr ""
+
+msgid "Amount by component"
+msgstr ""
+
+msgid "Employer"
+msgstr ""
+
+msgid "Remittance amount"
+msgstr ""
+
+msgid "Pay runs of the period"
+msgstr ""
+
+msgid "Share of the remittance"
+msgstr ""
+
+msgid "off-cycle"
+msgstr ""
+
+msgctxt "amount paid so far"
+msgid "Paid"
+msgstr ""

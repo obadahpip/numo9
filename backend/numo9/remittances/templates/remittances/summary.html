@@ -1,0 +1,47 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}X-02-T35 — PD7A-style remittance summary (N-07-T07) on the document baseline.{% endcomment %}
+{% block title %}{% if cra %}{% translate "Source deductions remittance summary" %}{% else %}{% translate "Source deductions and employer contributions summary" %}{% endif %}{% endblock %}
+{% block style %}
+  .meta td { border: 0; padding: 1pt 12pt 1pt 0; }
+  .totals { width: 50%; margin-inline-start: auto; margin-block-start: 12pt; }
+  .totals td { border: 0; }
+  .totals .grand td { border-block-start: 1.5pt solid #111111; font-weight: 700; padding-block-start: 6pt; }
+  .note { font-size: 9pt; margin-block-start: 10pt; }
+  h2 { font-size: 11pt; margin: 16pt 0 6pt; }
+{% endblock %}
+{% block content %}
+  <h1>{% if cra %}{% translate "Source deductions remittance summary" %}{% else %}{% translate "Source deductions and employer contributions summary" %}{% endif %}</h1>
+  <table class="meta" style="width:auto">
+    <tr><td class="muted">{% translate "Agency" %}</td><td>{{ agency_label }}</td></tr>
+    <tr><td class="muted">{% translate "Account number" %}</td><td>{{ rp_account }}</td></tr>
+    <tr><td class="muted">{% translate "Remitter type" %}</td><td>{{ remitter_type_label }}</td></tr>
+    <tr><td class="muted">{% translate "Period" %}</td><td>{{ period_start_date|docdate:document_locale }} – {{ period_end_date|docdate:document_locale }}</td></tr>
+    <tr><td class="muted">{% translate "Due date" %}</td><td>{{ due|docdate:document_locale }}{% if rolled %} {% blocktranslate with day=nominal_due|docdate:document_locale %}(moved from {{ day }}: weekend or holiday){% endblocktranslate %}{% endif %}</td></tr>
+    <tr><td class="muted">{% translate "Status" %}</td><td>{{ status_label }}</td></tr>
+    <tr><td class="muted">{% translate "Gross payroll" %}</td><td>{{ gross|money:document_locale }}</td></tr>
+    <tr><td class="muted">{% translate "Employees in the last pay period" %}</td><td>{{ employee_count }}</td></tr>
+  </table>
+  <h2>{% translate "Amount by component" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Component" %}</th><th class="num">{% translate "Employee" %}</th><th class="num">{% translate "Employer" %}</th><th class="num">{% translate "Total" %}</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr><td>{{ row.label }}</td><td class="num">{% if row.employee is not None %}{{ row.employee|money:document_locale }}{% else %}—{% endif %}</td><td class="num">{% if row.employer is not None %}{{ row.employer|money:document_locale }}{% else %}—{% endif %}</td><td class="num">{{ row.total|money:document_locale }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <table class="totals">
+    <tr class="grand"><td>{% translate "Remittance amount" %}</td><td class="num">{{ total|money:document_locale }}</td></tr>
+    <tr><td>{% translate "Paid" context "amount paid so far" %}</td><td class="num">{{ paid|money:document_locale }}</td></tr>
+    <tr><td>{% translate "Balance" %}</td><td class="num">{{ owing|money:document_locale }}</td></tr>
+  </table>
+  {% if rq_note %}<p class="note">{{ rq_note }}</p>{% endif %}
+  {% if run_rows %}
+  <h2>{% translate "Pay runs of the period" %}</h2>
+  <table>
+    <thead><tr><th>{% translate "Pay run" %}</th><th>{% translate "Pay date" %}</th><th class="num">{% translate "Share of the remittance" %}</th></tr></thead>
+    <tbody>{% for run in run_rows %}<tr><td>{{ run.number }}{% if run.off_cycle %} · {% translate "off-cycle" %}{% endif %}</td><td>{{ run.date|docdate:document_locale }}</td><td class="num">{{ run.share|money:document_locale }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+{% endblock %}
