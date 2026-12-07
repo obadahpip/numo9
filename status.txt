@@ -2978,7 +2978,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-03-T06 — Script + record: Core books — CoA, journals with types/approval, sales incl. invoice revision 101-1, purchases with 3-way match, banking without feeds, rules, reconciliation   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T07 — Script + record: Tax — codes/place of supply, GST/HST + QST returns, cycle switch, out-of-cycle, stop/restart, tax payments   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T08 — Script + record: Two books, CCA (incl. full-CCA-as-loss), corporate tax computation, adjusted TB, Sheets   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
-❌ T-03-T09 — Script + record: Inventory + analytics/EOQ/pricing; Finance module loans
+❌ T-03-T09 — Script + record: Inventory + analytics/EOQ/pricing; Finance module loans   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T10 — Script + record: Payroll & HR — CRA tables upload, worker classification, pay run, remittance, slips
 ❌ T-03-T11 — Script + record: Org owner & portal — dashboard, approvals, subscription view, paying invoices/taxes; Employee self-service
 ❌ T-03-T12 — Script + record: SaaS admin — subscriptions, trials, dunning, cancellations/export
