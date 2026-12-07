@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2359   Remaining: 428   Progress: 84.64%
+TOTAL ATOMIC TASKS: 2787   Completed: 2360   Remaining: 427   Progress: 84.68%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2885,7 +2885,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-01-T51 — Management commands import_xero --org --dir --dry-run, tieout <org> <date>, undo_import_batch <id> for operator-run migrations   [commands built and passing the CI smoke test on the synthetic dataset; running them on staging for Profitex and the pilot client (the acceptance) needs staging access and the real exports (T-01-T57 / T58).]
 ❌ T-01-T52 — Migrations board (practice workspace): orgs in migration with stage, difference, readiness %   [board built and tested on synthetic organisations (named after the two clients);]
 ✅ T-01-T53 — Feature key platform.migration + permission data.import declared; endpoints registered in tenant-isolation sweep; org B cannot read org A batch
-❌ T-01-T54 — i18n keys en-CA/fr-CA for all wizard strings, messages and report headers (FR filled in Phase 6)
+✅ T-01-T54 — i18n keys en-CA/fr-CA for all wizard strings, messages and report headers (FR filled in Phase 6)
 ❌ T-01-T55 — Property test suite: for random generated Xero datasets (Hypothesis) — import then TB equals source TB; re-import changes nothing; undo restores
 ❌ T-01-T56 — Performance: 100k invoice lines + 50k bank lines import < 15 min on staging; parser ≥ 5k rows/s
 ❌ T-01-T57 — Dry-run + import of **Profitex** real exports on staging; resolve all mapping decisions with Profitex accountant; tie-out 0.00

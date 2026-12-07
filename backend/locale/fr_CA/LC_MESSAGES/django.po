@@ -3158,7 +3158,7 @@ msgid "Committed"
 msgstr "Importé"
 
 msgid "Undone"
-msgstr ""
+msgstr "Annulée"
 
 msgid "file name"
 msgstr "nom du fichier"
@@ -3269,10 +3269,10 @@ msgid "decimal separator"
 msgstr "séparateur décimal"
 
 msgid "times used"
-msgstr ""
+msgstr "nombre d’utilisations"
 
 msgid "last used"
-msgstr ""
+msgstr "dernière utilisation"
 
 msgid "statement mappings"
 msgstr "correspondances de relevé"
@@ -5411,7 +5411,7 @@ msgstr ""
 
 #, python-format
 msgid "%(field)s is required."
-msgstr ""
+msgstr "%(field)s est obligatoire."
 
 msgid "text"
 msgstr "texte"
@@ -5629,10 +5629,10 @@ msgid "Contact (External ID or number)"
 msgstr ""
 
 msgid "First name"
-msgstr ""
+msgstr "Prénom"
 
 msgid "Last name"
-msgstr ""
+msgstr "Nom de famille"
 
 #, fuzzy
 #| msgid "job type"
@@ -6696,15 +6696,13 @@ msgstr "Autres soldes"
 msgid "Review"
 msgstr "Vérification"
 
-#, fuzzy
-#| msgid "conversion rate (30 days)"
+#
 msgid "conversion date"
-msgstr "taux de conversion (30 jours)"
+msgstr "date de conversion"
 
-#, fuzzy
-#| msgid "This organisation is not a demo."
+#
 msgid "The first day the organisation's books are kept in Numo9."
-msgstr "Cette organisation n'est pas une démo."
+msgstr "Le premier jour où les livres de l’organisation sont tenus dans Numo9."
 
 msgid "finalised by"
 msgstr "finalisée par"
@@ -8432,7 +8430,7 @@ msgid "Quarantined (virus found)"
 msgstr ""
 
 msgid "Uploaded"
-msgstr ""
+msgstr "Téléversé"
 
 msgid "Emailed to the inbox"
 msgstr ""
@@ -8456,7 +8454,7 @@ msgid "Preview failed"
 msgstr ""
 
 msgid "storage key"
-msgstr ""
+msgstr "clé de stockage"
 
 #, fuzzy
 #| msgid "Record type"
@@ -9057,10 +9055,9 @@ msgstr ""
 msgid "%(name)s isn't a CSV or Excel file. For a PDF statement, type its rows in instead."
 msgstr ""
 
-#, fuzzy
-#| msgid "%(name)s is empty."
+#
 msgid "The file is empty."
-msgstr "%(name)s est vide."
+msgstr "Le fichier est vide."
 
 #, fuzzy
 #| msgid "The file has no lines."
@@ -11336,7 +11333,7 @@ msgid "Column header → field, \"\" for a column that is not imported."
 msgstr ""
 
 msgid "headers fingerprint"
-msgstr ""
+msgstr "empreinte des en-têtes"
 
 msgid "saved import mapping"
 msgstr ""
@@ -11361,10 +11358,10 @@ msgid "Checked (dry run)"
 msgstr ""
 
 msgid "Importing"
-msgstr ""
+msgstr "Importation en cours"
 
 msgid "sheet"
-msgstr ""
+msgstr "feuille"
 
 msgid "column headers"
 msgstr ""
@@ -11391,10 +11388,10 @@ msgid "errors"
 msgstr "erreurs"
 
 msgid "import row"
-msgstr ""
+msgstr "ligne d’importation"
 
 msgid "import rows"
-msgstr ""
+msgstr "lignes d’importation"
 
 #, python-format
 msgid "The file is larger than %(max)d MB. Split it into smaller files."
@@ -11433,7 +11430,7 @@ msgstr ""
 
 #, python-format
 msgid "Column %(letter)s"
-msgstr ""
+msgstr "Colonne %(letter)s"
 
 #, python-format
 msgid "Columns %(first)s and %(second)s in %(sheet)s are both named “%(header)s”. Give each column its own name."
@@ -12553,7 +12550,7 @@ msgid "reverses"
 msgstr "Pour toujours"
 
 msgid "batch"
-msgstr ""
+msgstr "lot"
 
 msgid "cost basis"
 msgstr "origine du coût"
@@ -15574,10 +15571,9 @@ msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisa
 msgid "Manual journal"
 msgstr "Écriture de journal manuelle"
 
-#, fuzzy
-#| msgid "Manual journal"
+#
 msgid "Manual journals"
-msgstr "Écriture de journal manuelle"
+msgstr "Écritures de journal manuelles"
 
 #, python-format
 msgid "%(journal)s isn't waiting for approval."
@@ -15648,10 +15644,9 @@ msgstr ""
 msgid "%(account)s has transactions: archive it instead of deleting it."
 msgstr ""
 
-#, fuzzy
-#| msgid "Accounting"
+#
 msgid "Chart of accounts"
-msgstr "Comptabilité"
+msgstr "Plan comptable"
 
 #, python-format
 msgid "The parent codes in the file form a loop (rows %(rows)s)."
@@ -15932,7 +15927,7 @@ msgid "retired in list version"
 msgstr ""
 
 msgid "GIFI code"
-msgstr ""
+msgstr "Code IGRF"
 
 msgid "GIFI codes"
 msgstr ""
@@ -16553,10 +16548,9 @@ msgstr ""
 msgid "Line"
 msgstr "Ligne"
 
-#, fuzzy
-#| msgid "Changes"
+#
 msgid "Changed"
-msgstr "Modifications"
+msgstr "Modifiée"
 
 #, fuzzy
 #| msgid "Accounting"
@@ -16604,10 +16598,9 @@ msgstr ""
 msgid "Undone by"
 msgstr ""
 
-#, fuzzy
-#| msgid "error code"
+#
 msgid "Tax code"
-msgstr "code d’erreur"
+msgstr "Code de taxe"
 
 #, fuzzy
 #| msgid "Banking"
@@ -19217,7 +19210,7 @@ msgid "Bills"
 msgstr "Facture fournisseur"
 
 msgid "Expense claims"
-msgstr ""
+msgstr "Demandes de remboursement de dépenses"
 
 #, fuzzy, python-format
 #| msgid "%(journal)s isn't waiting for approval."
@@ -21086,10 +21079,9 @@ msgstr ""
 msgid "Edit, publish and save report layouts and notes"
 msgstr ""
 
-#, fuzzy
-#| msgid "their balance"
+#
 msgid "Trial balance"
-msgstr "leur solde"
+msgstr "Balance de vérification"
 
 msgid "Every account's debit or credit balance on a date, in one book."
 msgstr ""
@@ -21851,10 +21843,9 @@ msgstr "étape"
 msgid "amount owing"
 msgstr "montant dû"
 
-#, fuzzy
-#| msgid "message"
+#
 msgid "messages"
-msgstr "message"
+msgstr "messages"
 
 #, fuzzy
 #| msgid "Action"
