@@ -366,6 +366,9 @@ class MovementService:
             StockMovement._base_manager.bulk_create(rows)
             mark_changed(organisation.pk, date)  # H-10-T02: daily snapshots from this date
             tracker.finish(rows)
+            from numo9.public_api.events import stock_moved
+
+            stock_moved(rows)  # W-01-T21: webhook event, in the movements' transaction
             if session is not None:
                 session.finish(rows, person, module)
                 _recalculate(organisation, session, person)
@@ -505,6 +508,9 @@ class MovementService:
             StockMovement._base_manager.bulk_create(rows)
             mark_changed(organisation.pk, date)  # H-10-T02
             tracker.finish(rows)
+            from numo9.public_api.events import stock_moved
+
+            stock_moved(rows)  # W-01-T21: webhook event, in the movements' transaction
             if session is not None:
                 session.finish(rows, person, module)
                 _recalculate(organisation, session, person)

@@ -21,6 +21,7 @@ Unknown paths under the prefix answer the problem+json 404 (``NotFoundView``, la
 from __future__ import annotations
 
 import logging
+import time
 from contextlib import ExitStack
 from typing import Any
 
@@ -71,6 +72,7 @@ class PublicAPIView(APIView):
         return principal
 
     def dispatch(self, request: Any, *args: Any, **kwargs: Any) -> Any:
+        self._started = time.monotonic()
         self._tenant = ExitStack()
         try:
             return super().dispatch(request, *args, **kwargs)
@@ -82,6 +84,16 @@ class PublicAPIView(APIView):
         neg = self.perform_content_negotiation(request)
         request.accepted_renderer, request.accepted_media_type = neg
         request.version, request.versioning_scheme = None, None
+        if not getattr(self, "survives_sunset", False):
+            from .versioning import sunset_passed
+
+            retired = sunset_passed()
+            if retired is not None:  # T34: after the sunset date v1 answers 410 Gone
+                raise errors.catalogue_error(
+                    errors.API_VERSION_SUNSET,
+                    version=API_VERSION,
+                    sunset=retired.sunset.date().isoformat(),
+                )
         self.perform_authentication(request)
         principal = principal_of(request)
         if principal is not None:
@@ -113,6 +125,10 @@ class PublicAPIView(APIView):
         self, request: Request, response: Response, *args: Any, **kwargs: Any
     ) -> Response:
         response = super().finalize_response(request, response, *args, **kwargs)
+        from .versioning import headers as version_headers
+
+        for name, value in version_headers(base_url=request.build_absolute_uri("/")[:-1]).items():
+            response[name] = value  # T34: Numo9-Api-Version (+ Deprecation / Sunset / Link)
         record = self._idempotency
         if record is not None:
             self._idempotency = None
@@ -123,6 +139,13 @@ class PublicAPIView(APIView):
             retry = (self._ratelimit_headers or {}).get("Retry-After")
             if retry:
                 response.data.setdefault("retry_after", int(retry))
+        principal = principal_of(request)
+        if principal is not None:  # T27: one request-log row per authenticated call
+            from . import requestlog
+
+            requestlog.record(
+                principal, request, response, getattr(self, "_started", time.monotonic())
+            )
         return response
 
     def get_exception_handler(self) -> Any:
@@ -141,6 +164,7 @@ class PublicAPIView(APIView):
 class ApiRootView(PublicAPIView):
     """``GET /api/public/v1/`` — what this API is and where its documents are (no credential)."""
 
+    survives_sunset = True
     required_permission = PUBLIC
     required_feature = CORE
 
@@ -158,6 +182,7 @@ class ApiRootView(PublicAPIView):
 class OpenApiView(PublicAPIView):
     """``GET /api/public/v1/openapi.json`` — the OpenAPI 3.1 document of this API."""
 
+    survives_sunset = True
     required_permission = PUBLIC
     required_feature = CORE
     _cached: dict[str, Any] | None = None

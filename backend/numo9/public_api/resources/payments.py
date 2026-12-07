@@ -75,6 +75,10 @@ class PaymentSerializer(serializers.Serializer[Any]):
 class PaymentInSerializer(InternalPaymentIn):
     """Record a payment: customer, bank account, date, amount, optional allocations."""
 
+    # The internal field's default "" contradicts its own pattern in the public document
+    # (T30 lint); left out, the bank account's currency is used, as before.
+    currency = serializers.RegexField(r"^[A-Za-z]{3}$", required=False)
+
 
 def payment_body(payment: CustomerPayment) -> dict[str, Any]:
     allocations = payment.allocations.select_related("invoice", "invoice__current_revision")

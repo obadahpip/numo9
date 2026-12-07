@@ -1,0 +1,52 @@
+# OWASP ZAP automation plan of the public API scan (W-01-T35): imports the served OpenAPI
+# document, passive + active scan with a key holding every read/write scope, JSON + Markdown
+# reports. Variables come from the environment:
+#   NUMO9_ZAP_TARGET=https://staging.numo9.ca NUMO9_ZAP_API_KEY=n9_live_… NUMO9_ZAP_REPORT_DIR=out \
+#   zap.sh -cmd -autorun tools/zap/public-api-plan.yaml
+# Gate: no High / Medium alert.
+env:
+  contexts:
+    - name: numo9-public-api
+      urls:
+        - ${NUMO9_ZAP_TARGET}/api/public/v1
+      includePaths:
+        - "${NUMO9_ZAP_TARGET}/api/public/v1.*"
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: replacer
+    parameters:
+      deleteAllRules: true
+    rules:
+      - description: bearer key
+        matchType: req_header
+        matchString: Authorization
+        replacementString: "Bearer ${NUMO9_ZAP_API_KEY}"
+  - type: openapi
+    parameters:
+      apiUrl: ${NUMO9_ZAP_TARGET}/api/public/v1/openapi.json
+      targetUrl: ${NUMO9_ZAP_TARGET}
+      context: numo9-public-api
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: activeScan
+    parameters:
+      context: numo9-public-api
+      maxRuleDurationInMins: 1
+      maxScanDurationInMins: 12
+      threadPerHost: 2
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: ${NUMO9_ZAP_REPORT_DIR}
+      reportFile: zap-public-api
+  - type: report
+    parameters:
+      template: traditional-md
+      reportDir: ${NUMO9_ZAP_REPORT_DIR}
+      reportFile: zap-public-api

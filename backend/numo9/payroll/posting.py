@@ -239,4 +239,7 @@ def post(run: PayRun, user: Any = None, *, idempotency_key: str = "") -> Posting
             posted_by=person,
             posting_key=key,
         )
+        from numo9.public_api.events import payrun_posted
+
+        payrun_posted(posted, entry)  # W-01-T21: webhook event (totals only), same transaction
         return PostingResult(posted, entry, True)

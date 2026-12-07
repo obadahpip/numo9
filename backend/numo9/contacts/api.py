@@ -337,6 +337,7 @@ def _save(contact: Contact, data: dict[str, Any]) -> Contact:
     people = data.pop("people", None)
     addresses = data.pop("addresses", None)
     with transaction.atomic():
+        creating = contact.pk is None
         _apply(contact, data)
         try:
             contact.save()
@@ -346,6 +347,11 @@ def _save(contact: Contact, data: dict[str, Any]) -> Contact:
             _sync(contact, ContactPerson, people, PERSON_FIELDS, "people")
         if addresses is not None:
             _sync(contact, Address, addresses, ADDRESS_FIELDS, "addresses")
+        from numo9.public_api.events import contact_updated
+
+        changed = [*data, *(["people"] if people is not None else [])]
+        changed += ["addresses"] if addresses is not None else []
+        contact_updated(contact, changed, created=creating)  # W-01-T21: webhook event
     return _one(contact.public_id)
 
 

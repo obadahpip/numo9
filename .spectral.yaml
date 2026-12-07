@@ -1,0 +1,4 @@
+# Spectral ruleset of the public API document (W-01-T30): the standard OpenAPI rules.
+#   cd backend && python manage.py public_api_schema --out /tmp/openapi.json
+#   pnpm dlx @stoplight/spectral-cli@6.15.0 lint /tmp/openapi.json --ruleset .spectral.yaml --fail-severity warn
+extends: ["spectral:oas"]

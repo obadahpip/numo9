@@ -383,6 +383,12 @@ NUMO9_PUBLIC_API_ORG_RATE_PER_MINUTE = env_int("NUMO9_PUBLIC_API_ORG_RATE_PER_MI
 NUMO9_PUBLIC_API_ORG_BURST = env_int("NUMO9_PUBLIC_API_ORG_BURST", 300)
 # Pepper of the API-key hashes (secrets file); empty = derived from SECRET_KEY.
 NUMO9_API_KEY_PEPPER = env_str("NUMO9_API_KEY_PEPPER", "")
+# Webhooks (W-01-T22 …): endpoints must be public HTTPS addresses; development may allow private
+# and loopback hosts (a local webhook sink). Never on in staging or production.
+NUMO9_WEBHOOKS_ALLOW_PRIVATE = env_bool("NUMO9_WEBHOOKS_ALLOW_PRIVATE", False)
+# Deprecation of a public API major version (W-01-T34, numo9/public_api/versioning.py):
+# {"1": {"deprecated_at": ISO, "sunset": ISO ≥ 12 months later}} — empty while v1 is current.
+NUMO9_PUBLIC_API_DEPRECATION: dict[str, dict[str, str]] = {}
 # OAuth 2.0 (django-oauth-toolkit, W-01-T06): scopes = the public scope catalogue; PKCE (S256)
 # required; 1 h access tokens; refresh tokens rotate and a reused one revokes the chain.
 # DOT's swappable models, named explicitly (migrations resolve swappable dependencies by them).
@@ -674,6 +680,11 @@ JOBS_SSE_MAX_SECONDS = 25.0
 JOBS_SSE_RETRY_MS = 2000
 # Code-defined schedules, written to the database when beat starts.
 CELERY_BEAT_SCHEDULE = {
+    # Webhooks (W-01-T23): fan out outbox events and send due deliveries every minute.
+    "numo9.public_api.webhooks": {
+        "task": "numo9.public_api.webhooks",
+        "schedule": crontab(),  # every minute
+    },
     # Public API retention (W-01-T10, T27): idempotency records after 24 h, request log 30 days.
     "numo9.public_api.purge": {
         "task": "numo9.public_api.purge",

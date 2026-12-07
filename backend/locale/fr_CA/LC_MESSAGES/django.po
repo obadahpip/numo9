@@ -32588,6 +32588,206 @@ msgstr "Entrez un montant comme 250,00."
 msgid "The receipt isn't ready yet."
 msgstr "Le reçu n’est pas encore prêt."
 
+msgid "A contact was created or changed (the fields that changed are named)."
+msgstr "Un contact a été créé ou modifié (les champs modifiés sont indiqués)."
+
+msgid "A customer payment was recorded and allocated (or kept as credit)."
+msgstr "Un paiement client a été enregistré et imputé (ou conservé en crédit)."
+
+msgid "A pay run was posted to the ledger (totals only: no SIN, no bank details)."
+msgstr "Une paie a été comptabilisée au grand livre (totaux seulement : aucun NAS ni renseignement bancaire)."
+
+msgid "A posted invoice was changed: a new revision (101-1) supersedes the previous one."
+msgstr "Une facture comptabilisée a été modifiée : une nouvelle révision (101-1) remplace la précédente."
+
+msgid "A posted invoice was voided: its journal is reversed, its number kept."
+msgstr "Une facture comptabilisée a été annulée : son écriture est contrepassée, son numéro conservé."
+
+msgid "A supplier bill was approved and posted to accounts payable."
+msgstr "Une facture fournisseur a été approuvée et comptabilisée aux comptes fournisseurs."
+
+msgid "A tax payment (GST/HST, payroll remittance, corporate tax…) was confirmed paid."
+msgstr "Un paiement d'impôt (TPS/TVH, versement de retenues à la source, impôt des sociétés…) a été confirmé."
+
+msgid "An invoice was approved: it has a number and is in the ledger."
+msgstr "Une facture a été approuvée : elle a un numéro et figure au grand livre."
+
+msgid "Bill approved"
+msgstr "Facture fournisseur approuvée"
+
+msgid "Contact updated"
+msgstr "Contact modifié"
+
+msgid "Invoice posted"
+msgstr "Facture comptabilisée"
+
+msgid "Invoice revised"
+msgstr "Facture révisée"
+
+msgid "Money was paid back to a customer (a credit refund or a card refund)."
+msgstr "De l'argent a été remboursé à un client (remboursement d'un crédit ou d'un paiement par carte)."
+
+msgid "Payment refunded"
+msgstr "Paiement remboursé"
+
+msgid "Sent by “Send test event” to check an endpoint receives and verifies deliveries."
+msgstr "Envoyé par « Envoyer un événement test » pour vérifier qu'un point de terminaison reçoit et vérifie les livraisons."
+
+msgid "Stock moved"
+msgstr "Mouvement de stock"
+
+msgid "Stock of tracked items changed (receipt, sale, adjustment, transfer, reversal)."
+msgstr "Le stock d'articles suivis a changé (réception, vente, ajustement, transfert, contrepassation)."
+
+msgid "Tax payment confirmed"
+msgstr "Paiement d'impôt confirmé"
+
+msgid "Test event"
+msgstr "Événement test"
+
+msgid "Choose at least one event."
+msgstr "Choisissez au moins un événement."
+
+msgid "Delivered"
+msgstr "Livré"
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Don't put a user name or password in the address: verify the signature instead."
+msgstr "N'inscrivez pas de nom d'utilisateur ni de mot de passe dans l'adresse : vérifiez plutôt la signature."
+
+msgid "Enter the full address, with its host name."
+msgstr "Entrez l'adresse complète, avec son nom d'hôte."
+
+msgid "Given up"
+msgstr "Abandonné"
+
+msgid "This address is inside a private network. Use a public HTTPS address."
+msgstr "Cette adresse est dans un réseau privé. Utilisez une adresse HTTPS publique."
+
+msgid "URL"
+msgstr "URL"
+
+#, python-format
+msgid "Unknown event: %(events)s."
+msgstr "Événement inconnu : %(events)s."
+
+msgid "Use an HTTPS address (https://…): webhooks are never sent over plain HTTP."
+msgstr "Utilisez une adresse HTTPS (https://…) : les webhooks ne sont jamais envoyés en HTTP non chiffré."
+
+msgid "attempted"
+msgstr "tentée le"
+
+msgid "consecutive failures"
+msgstr "échecs consécutifs"
+
+msgid "endpoint"
+msgstr "point de terminaison"
+
+msgid "events"
+msgstr "événements"
+
+msgid "failing since"
+msgstr "en échec depuis"
+
+msgid "last delivered"
+msgstr "dernière livraison"
+
+msgid "previous secret valid until"
+msgstr "ancien secret valide jusqu'au"
+
+msgid "previous signing secret"
+msgstr "ancien secret de signature"
+
+msgid "response (first 2 kB)"
+msgstr "réponse (2 premiers ko)"
+
+msgid "response status"
+msgstr "statut de la réponse"
+
+msgid "sent by a person"
+msgstr "envoyée par une personne"
+
+msgid "signing secret"
+msgstr "secret de signature"
+
+msgid "webhook deliveries"
+msgstr "livraisons de webhook"
+
+msgid "webhook delivery"
+msgstr "livraison de webhook"
+
+msgid "webhook endpoint"
+msgstr "point de terminaison de webhook"
+
+msgid "webhook endpoints"
+msgstr "points de terminaison de webhook"
+
+msgid "why disabled"
+msgstr "motif de la désactivation"
+
+#, python-format
+msgid "Deliveries to %(url)s have failed for 3 days (last response: %(last)s), so Numo9 stopped sending events to it. Fix the endpoint, then re-enable it in Settings › Developers › Webhooks: events of the last 72 hours are sent again."
+msgstr "Les livraisons à %(url)s échouent depuis 3 jours (dernière réponse : %(last)s); Numo9 a donc cessé d'y envoyer des événements. Corrigez le point de terminaison, puis réactivez-le dans Paramètres › Développeurs › Webhooks : les événements des 72 dernières heures seront envoyés de nouveau."
+
+#, python-format
+msgid "Webhook endpoint disabled: %(url)s"
+msgstr "Point de terminaison de webhook désactivé : %(url)s"
+
+msgid "This endpoint is disabled. Re-enable it to send events again."
+msgstr "Ce point de terminaison est désactivé. Réactivez-le pour envoyer de nouveau des événements."
+
+msgid "This event is no longer kept and can't be sent again."
+msgstr "Cet événement n'est plus conservé et ne peut pas être renvoyé."
+
+msgid "API request"
+msgstr "Requête API"
+
+msgid "API requests"
+msgstr "Requêtes API"
+
+msgid "Enter a date and time (ISO 8601)."
+msgstr "Entrez une date et une heure (ISO 8601)."
+
+msgid "Enter a number from 1 to 200."
+msgstr "Entrez un nombre de 1 à 200."
+
+msgid "Use 2xx, 3xx, 4xx or 5xx."
+msgstr "Utilisez 2xx, 3xx, 4xx ou 5xx."
+
+msgid "credential name"
+msgstr "nom de l'identifiant"
+
+msgid "credential type"
+msgstr "type d'identifiant"
+
+#, python-format
+msgid "Not in your package: %(products)s."
+msgstr "Pas dans votre forfait : %(products)s."
+
+msgid "Test keys work only in a sandbox organisation; live keys never do."
+msgstr "Les clés de test ne fonctionnent que dans une organisation bac à sable; les clés réelles, jamais."
+
+msgid "Type the name exactly to confirm."
+msgstr "Tapez le nom exactement pour confirmer."
+
+msgid "API sandbox"
+msgstr "Bac à sable API"
+
+msgid "API sandboxes"
+msgstr "Bacs à sable API"
+
+msgid "developer"
+msgstr "développeur"
+
+msgid "sandbox organisation"
+msgstr "organisation bac à sable"
+
+#, python-format
+msgid "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: see the changelog at /developers/changelog."
+msgstr "La version %(version)s de l'API a été retirée le %(sunset)s. Passez à la version actuelle : consultez le journal des changements à /developers/changelog."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

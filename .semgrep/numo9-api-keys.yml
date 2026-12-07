@@ -1,0 +1,64 @@
+# Numo9 custom semgrep rules (W-01-T35): public API keys, OAuth client secrets and webhook signing
+# secrets must never be logged, printed, put in an exception message or hard-coded. Run in CI by
+# the "semgrep" job of .github/workflows/security.yml (--config .semgrep/, ERROR fails the build).
+# tests/test_public_api_key_leakage.py applies the same checks with Python's ast / regex, so they
+# also run where semgrep isn't installed.
+rules:
+  - id: numo9-no-api-key-in-logs
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A plain API key, OAuth client secret, webhook secret or the Authorization header is passed
+      to a logger or print. Log the key's public prefix or id instead — never the secret (W-01-T35).
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.$METHOD(..., <... $SECRET ...>, ...)
+          - pattern: print(..., <... $SECRET ...>, ...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(debug|info|warning|error|exception|critical|log)$
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: ^(plain|plain_key|client_secret|signing_secret|secret|new_secret|previous_secret)$
+  - id: numo9-no-secret-attribute-in-logs
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A webhook endpoint's signing secret (or a key's hash) is passed to a logger or print
+      (W-01-T35).
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.$METHOD(..., <... $X.$FIELD ...>, ...)
+          - pattern: print(..., <... $X.$FIELD ...>, ...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(debug|info|warning|error|exception|critical|log)$
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: ^(secret|previous_secret|key_hash|plain|client_secret)$
+  - id: numo9-no-authorization-header-in-logs
+    languages: [python]
+    severity: ERROR
+    message: The Authorization header carries the credential; never log it (W-01-T35).
+    pattern-either:
+      - pattern: $LOG.$METHOD(..., <... $R.META["HTTP_AUTHORIZATION"] ...>, ...)
+      - pattern: $LOG.$METHOD(..., <... $R.headers["Authorization"] ...>, ...)
+      - pattern: $LOG.$METHOD(..., <... $R.headers.get("Authorization") ...>, ...)
+  - id: numo9-no-api-key-in-exception
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A plain API key or secret is formatted into an exception message (they end up in logs and
+      error reports) (W-01-T35).
+    patterns:
+      - pattern: raise $EXC(..., <... $SECRET ...>, ...)
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: ^(plain|plain_key|client_secret|signing_secret)$
+  - id: numo9-no-hardcoded-live-api-key
+    languages: [python, typescript, javascript]
+    severity: ERROR
+    message: >-
+      A literal that looks like a real Numo9 live API key (n9_live_<8>_<43>) is in the code. Read
+      keys from the environment or the secrets file (W-01-T35).
+    pattern-regex: n9_live_[A-Za-z0-9]{8}_[A-Za-z0-9_-]{43}

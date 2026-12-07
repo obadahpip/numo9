@@ -3,6 +3,7 @@
 - ``ApiKey`` (T04) — an organisation's API key: name, public prefix, keyed hash of the secret
   (the key itself is never stored), scopes, mode (live / test), who created it, when it was last
   used, when and by whom it was revoked, an optional expiry.
+- ``WebhookEndpoint`` / ``WebhookDelivery`` (T22) — signed webhook endpoints and the delivery log.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
+from numo9.security.fields import EncryptedField
 from numo9.tenancy.models import OrgOwnedModel
 
 from . import keys
@@ -321,3 +323,264 @@ class LedgerExport(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"Ledger export {self.book} {self.date_from or '…'}–{self.date_to}"
+
+
+# ---- Webhooks (W-01-T22) -----------------------------------------------------------------------
+
+
+class EndpointStatus(models.TextChoices):
+    ACTIVE = "active", _("Active")
+    DISABLED = "disabled", _("Disabled")
+
+
+class WebhookEndpoint(AuditedModel, OrgOwnedModel):
+    """An HTTPS address of one organisation that receives signed webhook events (W-01-T22,
+    ADR-0019 § Webhooks).
+
+    - ``url`` — HTTPS only; loopback, private and link-local addresses and internal host names
+      are refused (``webhooks.check_url``) unless ``NUMO9_WEBHOOKS_ALLOW_PRIVATE`` (development);
+    - ``events`` — the catalogue types it subscribes to (``numo9.public_api.events``);
+    - ``secret`` — the signing secret, **encrypted at rest** (S-03 ``EncryptedField``), shown in
+      Settings › Developers on request; during a rotation the ``previous_secret`` keeps signing
+      until ``previous_secret_expires_at`` (24 h, T25);
+    - ``status`` / ``failure_count`` / ``failing_since`` / ``disabled_at`` — health: deliveries
+      failing continuously for 3 days disable the endpoint (T24).
+    """
+
+    audit_masked = frozenset({"secret", "previous_secret"})
+    audit_exclude = frozenset({"failure_count", "failing_since", "last_success_at"})
+
+    url = models.URLField(_("URL"), max_length=2000)
+    description = models.CharField(_("description"), max_length=200, blank=True)
+    events = ArrayField(
+        models.CharField(max_length=60), verbose_name=_("events"), default=list, blank=True
+    )
+    secret = EncryptedField(_("signing secret"), max_length=100)
+    previous_secret = EncryptedField(_("previous signing secret"), max_length=100, blank=True)
+    previous_secret_expires_at = models.DateTimeField(
+        _("previous secret valid until"), null=True, blank=True
+    )
+    status = models.CharField(
+        _("status"), max_length=10, choices=EndpointStatus.choices, default=EndpointStatus.ACTIVE
+    )
+    failure_count = models.PositiveIntegerField(_("consecutive failures"), default=0)
+    failing_since = models.DateTimeField(_("failing since"), null=True, blank=True)
+    last_success_at = models.DateTimeField(_("last delivered"), null=True, blank=True)
+    disabled_at = models.DateTimeField(_("disabled"), null=True, blank=True)
+    disabled_reason = models.CharField(_("why disabled"), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "pk")
+        verbose_name = _("webhook endpoint")
+        verbose_name_plural = _("webhook endpoints")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=EndpointStatus.values),
+                name="public_api_webhook_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(url__startswith="https://"),
+                name="public_api_webhook_https",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["organisation", "status"], name="public_api_webhook_org_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return self.url
+
+    @property
+    def is_active(self) -> bool:
+        return self.status == EndpointStatus.ACTIVE and self.deleted_at is None
+
+    def clean(self) -> None:
+        from .events import unknown as unknown_events
+        from .webhooks import check_url
+
+        errors: dict[str, list[Any]] = {}
+        problem = check_url(self.url)
+        if problem is not None:
+            errors["url"] = [problem]
+        bad = unknown_events(list(self.events))
+        if bad:
+            errors["events"] = [
+                ValidationError(
+                    _("Unknown event: %(events)s."),
+                    code="public_api.webhook.unknown_event",
+                    params={"events": ", ".join(bad)},
+                )
+            ]
+        elif not self.events:
+            errors["events"] = [
+                ValidationError(_("Choose at least one event."), code="public_api.webhook.no_event")
+            ]
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if kwargs.get("update_fields") is None:
+            self.full_clean(exclude=["organisation", "created_by", "secret", "previous_secret"])
+            self.events = sorted(set(self.events))
+        super().save(*args, **kwargs)
+
+    def signing_secrets(self, now: Any = None) -> list[str]:
+        """The secrets that sign a delivery now: the current one, and the previous one while
+        its 24-hour rotation window is open (T25)."""
+        now = now or timezone.now()
+        found = [self.secret]
+        if (
+            self.previous_secret
+            and self.previous_secret_expires_at is not None
+            and self.previous_secret_expires_at > now
+        ):
+            found.append(self.previous_secret)
+        return found
+
+
+class DeliveryStatus(models.TextChoices):
+    PENDING = "pending", _("Scheduled")
+    SUCCEEDED = "succeeded", _("Delivered")
+    FAILED = "failed", _("Failed")  # this attempt failed; a later attempt may be scheduled
+    ABANDONED = "abandoned", _("Given up")  # past the 72-hour window, or the endpoint disabled
+
+
+class WebhookDelivery(OrgOwnedModel):
+    """One delivery attempt of one event to one endpoint (W-01-T22): the delivery log.
+
+    A ``pending`` row is a scheduled attempt (``scheduled_at``); the worker (T23) turns it into
+    ``succeeded`` or ``failed`` with the status code, the latency and the first 2 kB of the
+    response, and schedules the next attempt as a new row (``attempt`` + 1) until the event is
+    72 hours old. ``event_id`` is the event's public id — the id consumers deduplicate on; a
+    manual redelivery (T26) is a new row with the **same** ``event_id``.
+    """
+
+    endpoint = models.ForeignKey(
+        WebhookEndpoint,
+        on_delete=models.CASCADE,
+        related_name="deliveries",
+        verbose_name=_("endpoint"),
+    )
+    outbox_event = models.ForeignKey(
+        "jobs.OutboxEvent",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("event"),
+    )
+    event_id = models.UUIDField(_("event ID"))
+    event_type = models.CharField(_("event"), max_length=100)
+    attempt = models.PositiveSmallIntegerField(_("attempt"), default=1)
+    status = models.CharField(
+        _("status"), max_length=10, choices=DeliveryStatus.choices, default=DeliveryStatus.PENDING
+    )
+    manual = models.BooleanField(_("sent by a person"), default=False)
+    scheduled_at = models.DateTimeField(_("scheduled for"))
+    attempted_at = models.DateTimeField(_("attempted"), null=True, blank=True)
+    status_code = models.PositiveSmallIntegerField(_("response status"), null=True, blank=True)
+    latency_ms = models.PositiveIntegerField(_("latency (ms)"), null=True, blank=True)
+    response_excerpt = models.TextField(_("response (first 2 kB)"), blank=True)
+    error = models.CharField(_("error"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("-scheduled_at", "-pk")
+        verbose_name = _("webhook delivery")
+        verbose_name_plural = _("webhook deliveries")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=DeliveryStatus.values),
+                name="public_api_delivery_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(attempt__gte=1), name="public_api_delivery_attempt_positive"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            # The worker: what is due, per endpoint, oldest first.
+            models.Index(
+                fields=["endpoint", "scheduled_at"],
+                condition=models.Q(status="pending"),
+                name="public_api_delivery_due_idx",
+            ),
+            models.Index(fields=["endpoint", "-scheduled_at"], name="public_api_delivery_log_idx"),
+            models.Index(fields=["event_id"], name="public_api_delivery_event_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.event_type} → {self.endpoint_id} #{self.attempt}"
+
+
+# ---- Request log (W-01-T27) --------------------------------------------------------------------
+
+
+class ApiRequestLog(OrgOwnedModel):
+    """One public API call (W-01-T27): which credential, method, path, status, latency and the
+    request id — **never** a body, a query string or a header value (they can carry personal
+    data). Kept 30 days (``tasks.purge``); listed in Settings › Developers › Request log."""
+
+    credential_kind = models.CharField(_("credential type"), max_length=10)
+    credential_id = models.CharField(_("credential"), max_length=64)
+    credential_name = models.CharField(_("credential name"), max_length=100, blank=True)
+    method = models.CharField(_("method"), max_length=8)
+    path = models.CharField(_("path"), max_length=500)
+    status_code = models.PositiveSmallIntegerField(_("status"))
+    latency_ms = models.PositiveIntegerField(_("latency (ms)"))
+    request_id = models.CharField(_("request ID"), max_length=64, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        verbose_name = _("API request")
+        verbose_name_plural = _("API requests")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["organisation", "-created_at"], name="public_api_reqlog_org_idx"),
+            models.Index(
+                fields=["organisation", "credential_id", "-created_at"],
+                name="public_api_reqlog_cred_idx",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.method} {self.path} {self.status_code}"
+
+
+# ---- Developer sandboxes (W-01-T29, [EXTRA E9]) ------------------------------------------------
+
+
+class ApiSandbox(models.Model):
+    """A developer's sandbox organisation (W-01-T29): a demo organisation cloned from the U-07
+    seed in which **test-mode** keys work (and only there). One per developer; it follows the
+    demo life cycle (idle 30 days → purged), API calls keep it alive.
+
+    A plain table, not organisation-owned: the developer finds their sandbox from their own
+    organisation's settings, and authentication checks "is this a sandbox" before any tenant
+    context — it holds no business data (two ids and a date)."""
+
+    organisation = models.OneToOneField(
+        "tenancy.Organisation",
+        on_delete=models.CASCADE,
+        related_name="api_sandbox",
+        verbose_name=_("sandbox organisation"),
+    )
+    developer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="api_sandboxes",
+        verbose_name=_("developer"),
+    )
+    created_from = models.ForeignKey(
+        "tenancy.Organisation",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("created from"),
+    )
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("API sandbox")
+        verbose_name_plural = _("API sandboxes")
+
+    def __str__(self) -> str:
+        return f"sandbox {self.organisation_id} of {self.developer_id}"

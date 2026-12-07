@@ -121,6 +121,14 @@ jobs:
       - name: Feature keys — every business endpoint declares a known key (U-01-T07)
         run: python manage.py check_feature_keys
 
+      - name: Public API contract — Schemathesis against a seeded organisation, 0 violations (W-01-T31)
+        run: pytest -p no:cacheprovider -q tests/test_public_api_contract.py tests/test_public_api_contract_seeded.py
+
+      - name: Public API OpenAPI lint — Spectral spectral:oas, no warnings (W-01-T30)
+        run: |
+          python manage.py public_api_schema --out /tmp/openapi.json
+          npx --yes @stoplight/spectral-cli@6.15.0 lint /tmp/openapi.json --ruleset ../.spectral.yaml --fail-severity warn
+
       - name: Feature keys — canary, an undeclared business endpoint must fail (U-01-T07)
         run: |
           if python manage.py check_feature_keys --quiet --urlconf tests.testapp.feature_urls_ci_canary; then

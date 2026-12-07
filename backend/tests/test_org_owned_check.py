@@ -192,6 +192,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "payments.PaymentGatewayAccount",
                 # Connect webhook events (P-01-T06): reviewed — like billing.StripeEvent.
                 "payments.ConnectEvent",
+                # Developer sandboxes (W-01-T29): reviewed — which demo organisation is whose
+                # API sandbox (two ids and a date).
+                "public_api.ApiSandbox",
             }
         )
         == PLATFORM_MODELS

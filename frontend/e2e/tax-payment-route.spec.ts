@@ -100,7 +100,7 @@ test("choose the provider route, save it and test the connection", async ({ page
   await expectAccessible(page);
 
   await page.getByRole("radio", { name: "Payment provider" }).click();
-  await page.getByLabel("Payment provider", { exact: true }).selectOption("stub");
+  await page.getByRole("combobox", { name: "Payment provider" }).selectOption("stub");
   await page.getByLabel("Default bank account").selectOption("b-1");
   await page.getByRole("button", { name: "Save route" }).click();
   await expect(page.getByText("Tax payment route saved.")).toBeVisible();
@@ -129,7 +129,7 @@ test("a provider outage says nothing was charged and points to the assisted rout
   model.healthy = false;
   await page.goto(PAGE);
   await page.getByRole("radio", { name: "Payment provider" }).click();
-  await page.getByLabel("Payment provider", { exact: true }).selectOption("stub_http");
+  await page.getByRole("combobox", { name: "Payment provider" }).selectOption("stub_http");
   await page.getByRole("button", { name: "Test connection" }).click();
   const result = page.locator("[data-connection]");
   await expect(result).toHaveAttribute("data-connection", "down");

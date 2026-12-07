@@ -364,6 +364,11 @@ const labels = defineMessages({
     defaultMessage: "Settings: Email domain",
     description: "Settings section",
   },
+  settingsDevelopers: {
+    id: "routes.settingsDevelopers",
+    defaultMessage: "Settings: Developers",
+    description: "Settings section (W-01-T28: API keys, OAuth apps, webhooks, request log)",
+  },
   settingsNotifications: {
     id: "routes.settingsNotifications",
     defaultMessage: "Settings: Notifications",
@@ -455,6 +460,11 @@ const sectionLabels = defineMessages({
   emailDomain: {
     id: "settings.nav.emailDomain",
     defaultMessage: "Email domain",
+    description: "Settings section",
+  },
+  developers: {
+    id: "settings.nav.developers",
+    defaultMessage: "Developers",
     description: "Settings section",
   },
   notifications: {
@@ -1159,6 +1169,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsEmailDomain,
     sectionLabel: sectionLabels.emailDomain,
     aliases: ["settings/email"],
+  },
+  {
+    // W-01-T28: API keys, OAuth apps, webhooks and the request log (every organisation).
+    path: "settings/developers",
+    feature: CORE,
+    label: labels.settingsDevelopers,
+    sectionLabel: sectionLabels.developers,
+    aliases: ["developers/settings", "settings/api", "settings/api-keys", "settings/webhooks"],
   },
   {
     path: "settings/notifications",

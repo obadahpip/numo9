@@ -103,6 +103,10 @@ class ApiKeyAuthentication(BaseAuthentication):
         if not key.is_active or not mode_allowed(key.mode, key.organisation):
             raise _failed()
         touch(key)
+        if key.mode == "test":  # T29: API use keeps the developer's sandbox (a demo) alive
+            from numo9.demo.purge import touch as keep_alive
+
+            keep_alive(key.organisation)
         user = key.created_by if key.created_by is not None else AnonymousUser()
         principal = Principal(
             kind="api_key",

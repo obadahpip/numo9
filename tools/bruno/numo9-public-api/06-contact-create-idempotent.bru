@@ -1,0 +1,29 @@
+meta {
+  name: Create a contact with an Idempotency-Key
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/public/v1/contacts
+  body: json
+  auth: inherit
+}
+
+headers {
+  Idempotency-Key: bruno-smoke-create-1
+}
+
+body:json {
+  {
+    "display_name": "Bruno Idempotent Ltd",
+    "roles": ["customer"]
+  }
+}
+
+tests {
+  test("201 the first time, the same answer replayed after", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().display_name).to.equal("Bruno Idempotent Ltd");
+  });
+}

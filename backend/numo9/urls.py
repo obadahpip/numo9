@@ -89,6 +89,7 @@ urlpatterns = [
     path("api/public/v1/", include("numo9.website_cms.public_urls")),
     # Public website API (Q-01): catalogue for the pricing page (Q-01-T06), cached 60 s.
     path("api/public/v1/", include("numo9.packages.public_urls")),
+    path("api/v1/", include("numo9.public_api.settings_urls")),  # Settings › Developers (W-01)
     path("api/public/v1/", include("numo9.public_api.urls")),  # public API v1 (W-01)
     path("oauth/", include("numo9.public_api.oauth_urls")),  # OAuth 2.0 of the public API
     path("api/v1/", include("numo9.practice.urls")),  # practice management (O-01, O-02)

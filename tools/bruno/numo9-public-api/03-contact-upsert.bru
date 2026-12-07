@@ -1,0 +1,30 @@
+meta {
+  name: Upsert a contact by external id
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/public/v1/contacts/external/bruno-smoke-1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "display_name": "Bruno Smoke Café",
+    "roles": ["customer"]
+  }
+}
+
+script:post-response {
+  bru.setVar("contactId", res.getBody().id);
+}
+
+tests {
+  test("201 created or 200 unchanged", function () {
+    expect([200, 201]).to.include(res.getStatus());
+    expect(res.getBody().external_id).to.equal("bruno-smoke-1");
+    expect(res.getHeader("etag")).to.be.a("string");
+  });
+}

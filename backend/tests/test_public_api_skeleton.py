@@ -74,3 +74,17 @@ def test_french_detail() -> None:
     response = Client().get("/api/public/v1/nope", headers={"Accept-Language": "fr-CA"})
     body = _problem(response, 404, "not_found")
     assert body["detail"].startswith("Cette ressource n'existe pas")
+
+
+@pytest.mark.urls("numo9.urls")
+def test_paths_with_control_characters_are_problem_json_404() -> None:
+    """Found by the seeded contract fuzzing (W-01-T31): a newline in a path segment escaped the
+    catch-all route and Django answered its HTML 404."""
+    for path in (
+        "/api/public/v1/payments/%0A/unallocate",
+        "/api/public/v1/x%0Ay",
+        "/api/public/v1/%0D",
+    ):
+        response = Client().post(path)
+        assert response.status_code == 404, path
+        assert response["Content-Type"].startswith("application/problem+json"), path

@@ -92,6 +92,14 @@ RATE_LIMITED = define(
     _("Too many requests. Wait %(seconds)s seconds, then try again."),
     status.HTTP_429_TOO_MANY_REQUESTS,
 )
+API_VERSION_SUNSET = define(
+    "public_api.api_version_sunset",
+    _(
+        "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: "
+        "see the changelog at /developers/changelog."
+    ),
+    status.HTTP_410_GONE,
+)
 SERVER_ERROR = define(
     "public_api.server_error",
     _(

@@ -224,6 +224,10 @@ def merge(contact: Contact, data: dict[str, Any], creating: bool = False) -> lis
             changed += _merge_rows(contact, ContactPerson, people, PERSON_FIELDS, "people")
         if addresses is not None:
             changed += _merge_rows(contact, Address, addresses, ADDRESS_FIELDS, "addresses")
+        if creating or changed:
+            from numo9.public_api.events import contact_updated
+
+            contact_updated(contact, changed, created=creating)  # T21: re-upsert → no event
     return changed
 
 

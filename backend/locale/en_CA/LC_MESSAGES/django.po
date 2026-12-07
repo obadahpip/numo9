@@ -30858,3 +30858,203 @@ msgstr ""
 
 msgid "The receipt isn't ready yet."
 msgstr ""
+
+msgid "A contact was created or changed (the fields that changed are named)."
+msgstr ""
+
+msgid "A customer payment was recorded and allocated (or kept as credit)."
+msgstr ""
+
+msgid "A pay run was posted to the ledger (totals only: no SIN, no bank details)."
+msgstr ""
+
+msgid "A posted invoice was changed: a new revision (101-1) supersedes the previous one."
+msgstr ""
+
+msgid "A posted invoice was voided: its journal is reversed, its number kept."
+msgstr ""
+
+msgid "A supplier bill was approved and posted to accounts payable."
+msgstr ""
+
+msgid "A tax payment (GST/HST, payroll remittance, corporate tax…) was confirmed paid."
+msgstr ""
+
+msgid "An invoice was approved: it has a number and is in the ledger."
+msgstr ""
+
+msgid "Bill approved"
+msgstr ""
+
+msgid "Contact updated"
+msgstr ""
+
+msgid "Invoice posted"
+msgstr ""
+
+msgid "Invoice revised"
+msgstr ""
+
+msgid "Money was paid back to a customer (a credit refund or a card refund)."
+msgstr ""
+
+msgid "Payment refunded"
+msgstr ""
+
+msgid "Sent by “Send test event” to check an endpoint receives and verifies deliveries."
+msgstr ""
+
+msgid "Stock moved"
+msgstr ""
+
+msgid "Stock of tracked items changed (receipt, sale, adjustment, transfer, reversal)."
+msgstr ""
+
+msgid "Tax payment confirmed"
+msgstr ""
+
+msgid "Test event"
+msgstr ""
+
+msgid "Choose at least one event."
+msgstr ""
+
+msgid "Delivered"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Don't put a user name or password in the address: verify the signature instead."
+msgstr ""
+
+msgid "Enter the full address, with its host name."
+msgstr ""
+
+msgid "Given up"
+msgstr ""
+
+msgid "This address is inside a private network. Use a public HTTPS address."
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+#, python-format
+msgid "Unknown event: %(events)s."
+msgstr ""
+
+msgid "Use an HTTPS address (https://…): webhooks are never sent over plain HTTP."
+msgstr ""
+
+msgid "attempted"
+msgstr ""
+
+msgid "consecutive failures"
+msgstr ""
+
+msgid "endpoint"
+msgstr ""
+
+msgid "events"
+msgstr ""
+
+msgid "failing since"
+msgstr ""
+
+msgid "last delivered"
+msgstr ""
+
+msgid "previous secret valid until"
+msgstr ""
+
+msgid "previous signing secret"
+msgstr ""
+
+msgid "response (first 2 kB)"
+msgstr ""
+
+msgid "response status"
+msgstr ""
+
+msgid "sent by a person"
+msgstr ""
+
+msgid "signing secret"
+msgstr ""
+
+msgid "webhook deliveries"
+msgstr ""
+
+msgid "webhook delivery"
+msgstr ""
+
+msgid "webhook endpoint"
+msgstr ""
+
+msgid "webhook endpoints"
+msgstr ""
+
+msgid "why disabled"
+msgstr ""
+
+#, python-format
+msgid "Deliveries to %(url)s have failed for 3 days (last response: %(last)s), so Numo9 stopped sending events to it. Fix the endpoint, then re-enable it in Settings › Developers › Webhooks: events of the last 72 hours are sent again."
+msgstr ""
+
+#, python-format
+msgid "Webhook endpoint disabled: %(url)s"
+msgstr ""
+
+msgid "This endpoint is disabled. Re-enable it to send events again."
+msgstr ""
+
+msgid "This event is no longer kept and can't be sent again."
+msgstr ""
+
+msgid "API request"
+msgstr ""
+
+msgid "API requests"
+msgstr ""
+
+msgid "Enter a date and time (ISO 8601)."
+msgstr ""
+
+msgid "Enter a number from 1 to 200."
+msgstr ""
+
+msgid "Use 2xx, 3xx, 4xx or 5xx."
+msgstr ""
+
+msgid "credential name"
+msgstr ""
+
+msgid "credential type"
+msgstr ""
+
+#, python-format
+msgid "Not in your package: %(products)s."
+msgstr ""
+
+msgid "Test keys work only in a sandbox organisation; live keys never do."
+msgstr ""
+
+msgid "Type the name exactly to confirm."
+msgstr ""
+
+msgid "API sandbox"
+msgstr ""
+
+msgid "API sandboxes"
+msgstr ""
+
+msgid "developer"
+msgstr ""
+
+msgid "sandbox organisation"
+msgstr ""
+
+#, python-format
+msgid "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: see the changelog at /developers/changelog."
+msgstr ""

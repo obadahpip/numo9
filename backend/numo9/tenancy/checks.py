@@ -209,6 +209,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Connect webhook events (P-01-T06): stored before the account is matched, a practice's
         # belong to no organisation — like billing.StripeEvent.
         "payments.ConnectEvent",
+        # Developer sandboxes (W-01-T29): which demo organisation is a developer's API sandbox
+        # (two ids and a date, read before any tenant context to allow test-mode keys).
+        "public_api.ApiSandbox",
     }
 )
 
