@@ -10995,7 +10995,7 @@ msgid "Columns %(first)s and %(second)s in %(sheet)s are both named “%(header)
 msgstr "Les colonnes %(first)s et %(second)s de %(sheet)s s’appellent toutes deux « %(header)s ». Donnez un nom différent à chaque colonne."
 
 msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
-msgstr ""
+msgstr "Ajoutez un compte Marchandises reçues non facturées (passif à court terme) au plan comptable pour recevoir des stocks suivis."
 
 msgid "Class A must be above 0 %, class B 0 % or more, and A + B below 100 % (two decimals at most)."
 msgstr "La classe A doit dépasser 0 %, la classe B être d’au moins 0 %, et A + B rester sous 100 % (deux décimales au plus)."
@@ -11265,10 +11265,8 @@ msgstr "état des instantanés de stock"
 msgid "stock snapshot states"
 msgstr "états des instantanés de stock"
 
-#, fuzzy
-#| msgid "Use sales or purchase."
 msgid "Use true or false."
-msgstr "Utilisez ventes ou achats."
+msgstr "Utilisez true ou false."
 
 #, python-format
 msgid "Enter a number from %(low)s to %(high)s."
@@ -11300,33 +11298,24 @@ msgstr "Les 5 articles à la plus forte marge"
 msgid "The items that made the most gross margin this month."
 msgstr "Les articles qui ont dégagé la plus forte marge brute ce mois-ci."
 
-#, fuzzy
-#| msgid "Use a date like 2026-03-31."
 msgid "Use a date like 2026-11-30."
-msgstr "Utilisez une date comme 2026-03-31."
+msgstr "Utilisez une date comme 2026-11-30."
 
-#, fuzzy
-#| msgid "That category doesn't exist."
 msgid "This location doesn't exist."
-msgstr "Cette catégorie n’existe pas."
+msgstr "Cet emplacement n’existe pas."
 
-#, fuzzy, python-format
-#| msgid "%(parent)s is archived: choose an active location, or restore it first."
+#, python-format
 msgid "%(name)s is archived: choose an active location."
-msgstr "%(parent)s est archivé : choisissez un emplacement actif, ou restaurez-le d’abord."
+msgstr "%(name)s est archivé : choisissez un emplacement actif."
 
 msgid "This item doesn't exist."
 msgstr "Cet article n’existe pas."
 
-#, fuzzy
-#| msgid "Unknown document type %(kind)s."
 msgid "Unknown movement type."
-msgstr "Type de document inconnu : %(kind)s."
+msgstr "Type de mouvement inconnu."
 
-#, fuzzy
-#| msgid "That line isn't on this purchase order."
 msgid "A line isn't on this credit note."
-msgstr "Cette ligne ne fait pas partie de ce bon de commande."
+msgstr "Une ligne ne figure pas sur cette note de crédit."
 
 #, python-format
 msgid "The %(what)s must be a tracked stock item."
@@ -11411,15 +11400,11 @@ msgstr "Utilisez brouillon, actif ou archivé."
 msgid "Choose the assembled item."
 msgstr "Choisissez l’article assemblé."
 
-#, fuzzy
-#| msgid "Enter an amount above zero."
 msgid "Enter a quantity above zero."
-msgstr "Entrez un montant supérieur à zéro."
+msgstr "Entrez une quantité supérieure à zéro."
 
-#, fuzzy
-#| msgid "Use active or archived."
 msgid "Use draft, posted or reversed."
-msgstr "Utilisez actif ou archivé."
+msgstr "Utilisez draft, posted ou reversed."
 
 msgid "Choose the assembled item and the quantity."
 msgstr "Choisissez l’article assemblé et la quantité."
@@ -11462,10 +11447,8 @@ msgstr "La nomenclature n’a aucun composant."
 msgid "Enter the labour / overhead as an amount of zero or more, to the cent."
 msgstr "Saisissez la main-d’œuvre et les frais généraux sous forme de montant de zéro ou plus, au cent près."
 
-#, fuzzy
-#| msgid "Someone else saved this invoice: reload it to see their changes."
 msgid "Someone else changed this document since you opened it: reload it."
-msgstr "Une autre personne a enregistré cette facture : rechargez-la pour voir ses modifications."
+msgstr "Quelqu’un d’autre a modifié ce document depuis que vous l’avez ouvert : rechargez-le."
 
 msgid "The build has no components to issue."
 msgstr "L’assemblage n’a aucun composant à sortir."
@@ -11513,23 +11496,17 @@ msgstr "lignes de nomenclature"
 msgid "labour / overhead"
 msgstr "main-d’œuvre et frais généraux"
 
-#, fuzzy
-#| msgid "Number"
 msgid "batches and serial numbers"
-msgstr "Numéro"
+msgstr "lots et numéros de série"
 
 msgid "components cost"
 msgstr "coût des composants"
 
-#, fuzzy
-#| msgid "totals"
 msgid "total cost"
-msgstr "totaux"
+msgstr "coût total"
 
-#, fuzzy
-#| msgid "unit conversion"
 msgid "unit cost"
-msgstr "conversion d’unités"
+msgstr "coût unitaire"
 
 msgid "labour / overhead journal"
 msgstr "écriture de main-d’œuvre et frais généraux"
@@ -11574,86 +11551,62 @@ msgstr "Le %(date)s est dans une période verrouillée : choisissez un début d�
 msgid "This is already the costing in force on %(date)s: nothing to change."
 msgstr "C’est déjà la méthode de coût en vigueur le %(date)s : rien à changer."
 
-#, fuzzy, python-format
-#| msgid "This override request is already %(status)s."
+#, python-format
 msgid "%(document)s is already %(status)s."
-msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+msgstr "%(document)s est déjà %(status)s."
 
 msgid "Choose why the stock is adjusted (count, damage, expiry…)."
 msgstr "Choisissez le motif de l'ajustement (inventaire, dommages, péremption…)."
 
-#, fuzzy
-#| msgid "Add at least one allocation line."
 msgid "Add at least one line to the adjustment."
-msgstr "Ajoutez au moins une ligne de ventilation."
+msgstr "Ajoutez au moins une ligne à l’ajustement."
 
-#, fuzzy, python-format
-#| msgid "Line %(line)d: the tax is more than the amount."
+#, python-format
 msgid "Line %(line)s: enter a quantity other than zero (+ in, − out)."
-msgstr "Ligne %(line)d : la taxe dépasse le montant."
+msgstr "Ligne %(line)s : entrez une quantité autre que zéro (+ entrée, − sortie)."
 
-#, fuzzy, python-format
-#| msgid "%(customer)s declined quote %(number)s: %(reason)s"
+#, python-format
 msgid "Stock adjustment %(number)s — %(reason)s"
-msgstr "%(customer)s a refusé la soumission %(number)s : %(reason)s"
+msgstr "Ajustement de stock %(number)s — %(reason)s"
 
-#, fuzzy
-#| msgid "The start date must be on or before the end date."
 msgid "Choose a destination other than the source."
-msgstr "La date de début doit être égale ou antérieure à la date de fin."
+msgstr "Choisissez une destination autre que la source."
 
-#, fuzzy
-#| msgid "Add at least one allocation line."
 msgid "Add at least one line to the transfer."
-msgstr "Ajoutez au moins une ligne de ventilation."
+msgstr "Ajoutez au moins une ligne au transfert."
 
-#, fuzzy, python-format
-#| msgid "Line %(line)d: enter an amount."
+#, python-format
 msgid "Line %(line)s: transfer a quantity above zero."
-msgstr "Ligne %(line)d : entrez un montant."
+msgstr "Ligne %(line)s : transférez une quantité supérieure à zéro."
 
-#, fuzzy, python-format
-#| msgid "Number"
+#, python-format
 msgid "Stock transfer %(number)s"
-msgstr "Numéro"
+msgstr "Transfert de stock %(number)s"
 
-#, fuzzy, python-format
-#| msgid "Only an approved purchase order can be received: %(order)s is %(status)s."
+#, python-format
 msgid "Only a posted document can be reversed: %(document)s is %(status)s."
-msgstr "Seul un bon de commande approuvé peut être reçu : %(order)s a le statut « %(status)s »."
+msgstr "Seul un document comptabilisé peut être contrepassé : %(document)s est %(status)s."
 
-#, fuzzy
-#| msgid "Choose an account of the chart for every line."
 msgid "Choose a tracked stock item for every line."
-msgstr "Choisissez un compte du plan comptable pour chaque ligne."
+msgstr "Choisissez un article en stock suivi pour chaque ligne."
 
 msgid "This unit doesn't exist."
 msgstr "Cette unité n’existe pas."
 
-#, fuzzy
-#| msgid "That rule doesn't exist."
 msgid "This reason doesn't exist."
-msgstr "Cette règle n’existe pas."
+msgstr "Ce motif n’existe pas."
 
-#, fuzzy
-#| msgid "Choose the unit to convert from."
 msgid "Choose where the stock goes from and to."
-msgstr "Choisissez l’unité de départ."
+msgstr "Choisissez d’où part le stock et où il va."
 
-#, fuzzy
-#| msgid "A component can't end before it starts."
 msgid "A posted document can't be edited: reverse it instead."
-msgstr "Une composante ne peut pas se terminer avant de commencer."
+msgstr "Un document comptabilisé ne peut pas être modifié : contrepassez-le plutôt."
 
-#, fuzzy
-#| msgid "Only a draft purchase order can be deleted: cancel it instead."
 msgid "A posted document can't be deleted: reverse it instead."
-msgstr "Seul un bon de commande en brouillon peut être supprimé : annulez-le plutôt."
+msgstr "Un document comptabilisé ne peut pas être supprimé : contrepassez-le plutôt."
 
-#, fuzzy
-#| msgid "Not a valid ID."
 msgid "Not a valid id."
-msgstr "ID non valide."
+msgstr "Identifiant non valide."
 
 #, python-format
 msgid "The formula gave a negative result (%(value)s)."
@@ -11855,44 +11808,37 @@ msgstr "Le lot %(batch)s de %(item)s est expiré"
 msgid "%(qty)s in stock expired on %(date)s. Write them off or move them to quarantine."
 msgstr "%(qty)s en stock ont expiré le %(date)s. Radiez-les ou mettez-les en quarantaine."
 
-#, fuzzy, python-format
-#| msgid "Receive money"
+#, python-format
 msgid "Received on %(order)s"
-msgstr "Recevoir de l'argent"
+msgstr "Reçu sur %(order)s"
 
-#, fuzzy, python-format
-#| msgid "Reversal of %(number)s"
+#, python-format
 msgid "Reversal of receipt on %(order)s"
-msgstr "Contrepassation de %(number)s"
+msgstr "Contrepassation de la réception sur %(order)s"
 
-#, fuzzy, python-format
-#| msgid "A line isn't on %(order)s."
+#, python-format
 msgid "Receipt on %(order)s"
-msgstr "Une ligne ne fait pas partie de %(order)s."
+msgstr "Réception sur %(order)s"
 
-#, fuzzy, python-format
-#| msgid "Cheque %(number)s was already used on %(account)s."
+#, python-format
 msgid "Receipt reversed: %(reason)s"
-msgstr "Le chèque %(number)s a déjà été utilisé sur %(account)s."
+msgstr "Réception contrepassée : %(reason)s"
 
 #, python-format
 msgid "GRNI cleared — %(order)s, %(item)s"
-msgstr ""
+msgstr "MRNF soldées — %(order)s, %(item)s"
 
-#, fuzzy, python-format
-#| msgid "invoice number"
+#, python-format
 msgid "Received on bill %(number)s"
-msgstr "numéro de facture"
+msgstr "Reçu sur la facture fournisseur %(number)s"
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
+#, python-format
 msgid "Stock received on bill %(number)s — %(contact)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Stock reçu sur la facture fournisseur %(number)s — %(contact)s"
 
-#, fuzzy, python-format
-#| msgid "invoice number"
+#, python-format
 msgid "Bill %(number)s voided"
-msgstr "numéro de facture"
+msgstr "Facture fournisseur %(number)s annulée"
 
 msgid "Nothing to spread the cost over: the receipts' basis adds up to zero."
 msgstr "Rien sur quoi répartir le coût : la base des réceptions totalise zéro."
@@ -11987,7 +11933,7 @@ msgid "archived"
 msgstr "archivé"
 
 msgid "depth"
-msgstr ""
+msgstr "profondeur"
 
 msgid "locations"
 msgstr "emplacements"
@@ -12088,22 +12034,16 @@ msgid "Landed cost"
 msgstr "Frais d’approche"
 
 msgid "source document type"
-msgstr ""
+msgstr "type de document source"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "source document"
-msgstr "Documents"
+msgstr "document source"
 
-#, fuzzy
-#| msgid "invoice number"
 msgid "source line"
-msgstr "numéro de facture"
+msgstr "ligne source"
 
-#, fuzzy
-#| msgid "Forever"
 msgid "reverses"
-msgstr "Pour toujours"
+msgstr "contrepasse"
 
 msgid "batch"
 msgstr "lot"
@@ -12111,10 +12051,8 @@ msgstr "lot"
 msgid "cost basis"
 msgstr "origine du coût"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "adjusts"
-msgstr "Documents"
+msgstr "ajuste"
 
 msgid "stock movement"
 msgstr "mouvement de stock"
@@ -12125,25 +12063,17 @@ msgstr "mouvements de stock"
 msgid "A stock movement can't be changed: reverse it instead."
 msgstr "Un mouvement de stock ne peut pas être modifié : contrepassez-le plutôt."
 
-#, fuzzy
-#| msgid "started at"
 msgid "posted"
-msgstr "commencée le"
+msgstr "comptabilisé"
 
-#, fuzzy
-#| msgid "Forever"
 msgid "reversed"
-msgstr "Pour toujours"
+msgstr "contrepassé"
 
-#, fuzzy
-#| msgid "reason for the amendment"
 msgid "reason for the reversal"
-msgstr "motif de la modification"
+msgstr "motif de la contrepassation"
 
-#, fuzzy
-#| msgid "released at"
 msgid "reversal date"
-msgstr "libérée le"
+msgstr "date de contrepassation"
 
 msgid "Stock count"
 msgstr "Inventaire physique"
@@ -12163,10 +12093,8 @@ msgstr "Stock d'ouverture"
 msgid "Other"
 msgstr "Autre"
 
-#, fuzzy
-#| msgid "release reason"
 msgid "system reason"
-msgstr "motif de libération"
+msgstr "motif système"
 
 msgid "adjustment reason"
 msgstr "motif d'ajustement"
@@ -12180,15 +12108,11 @@ msgstr "ajustement de stock"
 msgid "stock adjustments"
 msgstr "ajustements de stock"
 
-#, fuzzy
-#| msgid "statement line"
 msgid "stock adjustment line"
-msgstr "ligne de relevé"
+msgstr "ligne d’ajustement de stock"
 
-#, fuzzy
-#| msgid "statement lines"
 msgid "stock adjustment lines"
-msgstr "lignes de relevé"
+msgstr "lignes d’ajustement de stock"
 
 msgid "stock transfer"
 msgstr "transfert de stock"
@@ -12196,70 +12120,44 @@ msgstr "transfert de stock"
 msgid "stock transfers"
 msgstr "transferts de stock"
 
-#, fuzzy
-#| msgid "Transfer"
 msgid "transfer"
-msgstr "Virement"
+msgstr "transfert"
 
-#, fuzzy
-#| msgid "bank transfer"
 msgid "stock transfer line"
-msgstr "virement bancaire"
+msgstr "ligne de transfert de stock"
 
-#, fuzzy
-#| msgid "bank transfers"
 msgid "stock transfer lines"
-msgstr "virements bancaires"
+msgstr "lignes de transfert de stock"
 
-#, fuzzy
-#| msgid "Declined"
 msgid "PO line"
-msgstr "Refusée"
+msgstr "ligne de BC"
 
-#, fuzzy
-#| msgid "bills"
 msgid "bill line"
-msgstr "factures fournisseurs"
+msgstr "ligne de facture fournisseur"
 
-#, fuzzy
-#| msgid "Loan accounts created"
 msgid "account cleared to"
-msgstr "Comptes du prêt créés"
+msgstr "compte soldé vers"
 
-#, fuzzy
-#| msgid "quantity reserved"
 msgid "quantity cleared"
-msgstr "quantité réservée"
+msgstr "quantité soldée"
 
-#, fuzzy
-#| msgid "amounts are"
 msgid "amount cleared"
-msgstr "les montants sont"
+msgstr "montant soldé"
 
-#, fuzzy
-#| msgid "Clearing"
 msgid "GRNI clearing"
-msgstr "Compte d'attente"
+msgstr "solde des MRNF"
 
-#, fuzzy
-#| msgid "Clearing"
 msgid "GRNI clearings"
-msgstr "Compte d'attente"
+msgstr "soldes des MRNF"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "credit note line"
-msgstr "Note de crédit"
+msgstr "ligne de note de crédit"
 
-#, fuzzy
-#| msgid "credit note refund"
 msgid "credit note return"
-msgstr "remboursement de note de crédit"
+msgstr "retour sur note de crédit"
 
-#, fuzzy
-#| msgid "credit note refunds"
 msgid "credit note returns"
-msgstr "remboursements de notes de crédit"
+msgstr "retours sur note de crédit"
 
 msgid "Moving average"
 msgstr "Coût moyen pondéré"
@@ -12284,7 +12182,7 @@ msgid "Costing from %(date)s"
 msgstr "Méthode de coût à partir du %(date)s"
 
 msgid "setting in force from"
-msgstr ""
+msgstr "paramètre en vigueur à compter du"
 
 msgid "average cost"
 msgstr "coût moyen"
@@ -12301,30 +12199,20 @@ msgstr "coût d’article"
 msgid "item costs"
 msgstr "coûts d’articles"
 
-#, fuzzy
-#| msgid "receipt sent at"
 msgid "receipt"
-msgstr "reçu envoyé le"
+msgstr "réception"
 
-#, fuzzy
-#| msgid "sequence number"
 msgid "sequence"
-msgstr "numéro de séquence"
+msgstr "séquence"
 
-#, fuzzy
-#| msgid "Email received"
 msgid "quantity received"
-msgstr "Courriel reçu"
+msgstr "quantité reçue"
 
-#, fuzzy
-#| msgid "quantity precision"
 msgid "quantity remaining"
-msgstr "précision des quantités"
+msgstr "quantité restante"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "value remaining"
-msgstr "Créer des organisations clientes"
+msgstr "valeur restante"
 
 msgid "cost layer"
 msgstr "couche de coût"
@@ -12344,10 +12232,8 @@ msgstr "Selon le poids"
 msgid "Applied"
 msgstr "Appliquée"
 
-#, fuzzy
-#| msgid "tax behaviour"
 msgid "basis"
-msgstr "traitement des taxes"
+msgstr "base"
 
 msgid "landed cost allocation"
 msgstr "répartition de frais d’approche"
@@ -12359,25 +12245,17 @@ msgstr "répartitions de frais d’approche"
 msgid "Landed cost %(amount)s"
 msgstr "Frais d’approche %(amount)s"
 
-#, fuzzy
-#| msgid "location"
 msgid "allocation"
-msgstr "emplacement"
+msgstr "répartition"
 
-#, fuzzy
-#| msgid "Nightly"
 msgid "weight"
-msgstr "Chaque nuit"
+msgstr "poids"
 
-#, fuzzy
-#| msgid "discount value"
 msgid "basis value"
-msgstr "valeur de l’escompte"
+msgstr "valeur de base"
 
-#, fuzzy
-#| msgid "track inventory"
 msgid "to inventory"
-msgstr "suivre l’inventaire"
+msgstr "aux stocks"
 
 msgid "to cost of goods sold"
 msgstr "au coût des ventes"
@@ -12391,118 +12269,80 @@ msgstr "part de frais d’approche"
 msgid "landed cost shares"
 msgstr "parts de frais d’approche"
 
-#, fuzzy
-#| msgid "Number"
 msgid "batch number"
-msgstr "Numéro"
+msgstr "numéro de lot"
 
-#, fuzzy
-#| msgid "Quote date"
 msgid "manufacture date"
-msgstr "Date de la soumission"
+msgstr "date de fabrication"
 
 msgid "expiry date"
 msgstr "date d’expiration"
 
-#, fuzzy
-#| msgid "expiry date"
 msgid "expiry alert sent"
-msgstr "date d’expiration"
+msgstr "alerte d’expiration envoyée"
 
-#, fuzzy
-#| msgid "expiry date"
 msgid "expiry alert for"
-msgstr "date d’expiration"
+msgstr "alerte d’expiration pour"
 
-#, fuzzy
-#| msgid "Matched"
 msgid "batches"
-msgstr "Rapprochée"
+msgstr "lots"
 
-#, fuzzy
-#| msgid "stock level"
 msgid "batch level"
-msgstr "niveau de stock"
+msgstr "niveau du lot"
 
-#, fuzzy
-#| msgid "stock levels"
 msgid "batch levels"
-msgstr "niveaux de stock"
+msgstr "niveaux des lots"
 
-#, fuzzy
-#| msgid "Opening stock"
 msgid "In stock"
-msgstr "Stock d'ouverture"
+msgstr "En stock"
 
 msgid "Issued"
 msgstr "Émis"
 
-#, fuzzy
-#| msgid "Skipped"
 msgid "Scrapped"
-msgstr "Ignoré"
+msgstr "Mis au rebut"
 
-#, fuzzy
-#| msgid "stock movement"
 msgid "last movement"
-msgstr "mouvement de stock"
+msgstr "dernier mouvement"
 
-#, fuzzy
-#| msgid "Number"
 msgid "serial numbers"
-msgstr "Numéro"
+msgstr "numéros de série"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "movement"
-msgstr "Documents"
+msgstr "mouvement"
 
-#, fuzzy
-#| msgid "payment batch"
 msgid "movement batch"
-msgstr "lot de paiements"
+msgstr "lot du mouvement"
 
-#, fuzzy
-#| msgid "payment batches"
 msgid "movement batches"
-msgstr "lots de paiements"
+msgstr "lots du mouvement"
 
-#, fuzzy
-#| msgid "Number"
 msgid "movement serial number"
-msgstr "Numéro"
+msgstr "numéro de série du mouvement"
 
-#, fuzzy
-#| msgid "Number"
 msgid "movement serial numbers"
-msgstr "Numéro"
+msgstr "numéros de série du mouvement"
 
-#, fuzzy
-#| msgid "Banking"
 msgid "line tracking"
-msgstr "Banque"
+msgstr "suivi des lignes"
 
 msgid "Warn and allow"
-msgstr ""
+msgstr "Avertir et permettre"
 
 msgid "issuing an expired batch"
-msgstr ""
+msgstr "sortie d’un lot expiré"
 
 msgid "expiry alert (days before)"
-msgstr ""
+msgstr "alerte d’expiration (jours avant)"
 
 msgid "a different person approves stock takes"
 msgstr "une autre personne approuve les inventaires physiques"
 
-#, fuzzy
-#| msgid "trial settings"
 msgid "batch settings"
-msgstr "paramètres de l’essai"
+msgstr "paramètres des lots"
 
-#, fuzzy
-#| msgid "trial settings"
 msgid "Batch settings"
-msgstr "paramètres de l’essai"
+msgstr "Paramètres des lots"
 
 msgid "A cost revaluation changes value only: its quantity is zero."
 msgstr "Une réévaluation du coût ne change que la valeur : sa quantité est nulle."
@@ -12512,7 +12352,7 @@ msgid "Use at most %(places)s decimals for a stock quantity."
 msgstr "Utilisez au plus %(places)s décimales pour une quantité en stock."
 
 msgid "A stock movement needs a quantity other than zero."
-msgstr ""
+msgstr "Un mouvement de stock exige une quantité autre que zéro."
 
 msgid "A stock change belongs to one organisation."
 msgstr "Une modification de stock appartient à une seule organisation."
@@ -12520,18 +12360,14 @@ msgstr "Une modification de stock appartient à une seule organisation."
 msgid "Say why the stock is reversed."
 msgstr "Indiquez pourquoi le stock est contrepassé."
 
-#, fuzzy
-#| msgid "It is closed: record a new loan instead."
 msgid "A reversal can't be reversed: record a new movement instead."
-msgstr "Il est clos : enregistrez plutôt un nouveau prêt."
+msgstr "Une contrepassation ne peut pas être contrepassée : enregistrez plutôt un nouveau mouvement."
 
-#, fuzzy
-#| msgid "%(name)s is already uploaded."
 msgid "This stock movement was already reversed."
-msgstr "%(name)s est déjà téléversé."
+msgstr "Ce mouvement de stock a déjà été contrepassé."
 
 msgid "Reverse every stock movement of the journal together."
-msgstr ""
+msgstr "Contrepassez ensemble tous les mouvements de stock de l’écriture."
 
 msgid "See locations, stock on hand, stock cards, movements, adjustments and transfers"
 msgstr "Voir les emplacements, les stocks disponibles, les fiches de stock, les mouvements, les ajustements et les transferts"
@@ -13013,48 +12849,38 @@ msgstr "Le solde d'un compte de stock au grand livre ne correspond pas à la val
 msgid "%(account)s has %(gl)s in the general ledger but the stock posting to it is valued at %(valuation)s (difference %(difference)s). Look for a manual journal to the inventory account or a stock journal reversed by hand, and correct it with a stock adjustment or a journal."
 msgstr "%(account)s présente %(gl)s au grand livre, mais les stocks qui y sont comptabilisés valent %(valuation)s (écart %(difference)s). Cherchez une écriture manuelle au compte de stock ou une écriture de stock contrepassée à la main, et corrigez-la par un ajustement de stock ou une écriture."
 
-#, fuzzy, python-format
-#| msgid "invoice number"
+#, python-format
 msgid "Sold on invoice %(number)s"
-msgstr "numéro de facture"
+msgstr "Vendu sur la facture %(number)s"
 
-#, fuzzy, python-format
-#| msgid "invoice number"
+#, python-format
 msgid "Cost of goods sold — invoice %(number)s"
-msgstr "numéro de facture"
+msgstr "Coût des marchandises vendues — facture %(number)s"
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
+#, python-format
 msgid "Invoice %(number)s revised as %(revision)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Facture %(number)s révisée comme %(revision)s"
 
-#, fuzzy, python-format
-#| msgid "Invoice %(number)s"
+#, python-format
 msgid "Invoice %(number)s voided"
-msgstr "Facture %(number)s"
+msgstr "Facture %(number)s annulée"
 
 msgid "Returns to stock are set before the credit note is approved."
-msgstr ""
+msgstr "Les retours en stock sont définis avant l’approbation de la note de crédit."
 
-#, fuzzy
-#| msgid "Only an accepted quote can be turned into an invoice."
 msgid "Only lines of tracked items can return to stock."
-msgstr "Seule une soumission acceptée peut être convertie en facture."
+msgstr "Seules les lignes d’articles suivis peuvent retourner en stock."
 
-#, fuzzy
-#| msgid "Choose a location of this organisation."
 msgid "Choose an active location of this organisation."
-msgstr "Choisissez un emplacement de cette organisation."
+msgstr "Choisissez un emplacement actif de cette organisation."
 
-#, fuzzy, python-format
-#| msgid "Credit note %(number)s"
+#, python-format
 msgid "Returned on credit note %(number)s"
-msgstr "Note de crédit %(number)s"
+msgstr "Retourné sur la note de crédit %(number)s"
 
-#, fuzzy, python-format
-#| msgid "Credit note %(number)s"
+#, python-format
 msgid "Stock returned — credit note %(number)s"
-msgstr "Note de crédit %(number)s"
+msgstr "Stock retourné — note de crédit %(number)s"
 
 msgid "Stock adjustment"
 msgstr "Ajustement de stock"
@@ -13068,15 +12894,13 @@ msgstr "Transfert de stock"
 msgid "Draft stock transfer"
 msgstr "Transfert de stock (brouillon)"
 
-#, fuzzy, python-format
-#| msgid "A line isn't on %(order)s."
+#, python-format
 msgid "Receipt %(order)s"
-msgstr "Une ligne ne fait pas partie de %(order)s."
+msgstr "Réception %(order)s"
 
-#, fuzzy, python-format
-#| msgid "invoice number"
+#, python-format
 msgid "Bill %(number)s"
-msgstr "numéro de facture"
+msgstr "Facture fournisseur %(number)s"
 
 #, python-format
 msgid "Credit note %(number)s"
@@ -13096,7 +12920,7 @@ msgstr "Assemblage %(number)s"
 
 #, python-format
 msgid "SKU %(sku)s"
-msgstr "SKU %(sku)s"
+msgstr "UGS %(sku)s"
 
 #, python-format
 msgid "On %(date)s only %(qty)s units of %(item)s are in %(location)s, so an issue of %(requested)s dated %(as_of)s would leave it short. Date the issue later, reduce the quantity to %(qty)s, or record the receipt first."
@@ -13387,234 +13211,190 @@ msgstr "Compté par"
 msgid "Checked by"
 msgstr "Vérifié par"
 
-#, fuzzy
-#| msgid "Limits must be a list of named values."
 msgid "Batches and serial numbers must be a set of named values."
-msgstr "Les limites doivent être une liste de valeurs nommées."
+msgstr "Les lots et les numéros de série doivent être un ensemble de valeurs nommées."
 
 msgid "Serial numbers must be a list."
-msgstr ""
+msgstr "Les numéros de série doivent être une liste."
 
-#, fuzzy, python-format
-#| msgid "Enter 0 to %(max)s days."
+#, python-format
 msgid "Enter the %(what)s."
-msgstr "Entrez de 0 à %(max)s jours."
+msgstr "Entrez le %(what)s."
 
-#, fuzzy, python-format
-#| msgid "A pattern has at most %(max)d characters."
+#, python-format
 msgid "A %(what)s has at most %(max)s characters: %(value)s"
-msgstr "Un motif compte au plus %(max)d caractères."
+msgstr "Un %(what)s compte au plus %(max)s caractères : %(value)s"
 
 msgid "Enter dates as YYYY-MM-DD."
 msgstr "Entrez les dates au format AAAA-MM-JJ."
 
 msgid "Each batch needs a number and a quantity."
-msgstr ""
+msgstr "Chaque lot doit avoir un numéro et une quantité."
 
-#, fuzzy
-#| msgid "Enter a quantity as a number."
 msgid "Enter the quantity of each batch."
-msgstr "Saisissez une quantité sous forme de nombre."
+msgstr "Entrez la quantité de chaque lot."
 
-#, fuzzy
-#| msgid "Enter a time above zero, or discard the timer."
 msgid "Enter a quantity above zero for each batch."
-msgstr "Saisissez un temps supérieur à zéro, ou abandonnez la minuterie."
+msgstr "Entrez une quantité supérieure à zéro pour chaque lot."
 
-#, fuzzy, python-format
-#| msgid "%(item)s isn't tracked stock: services and untracked items never change stock."
+#, python-format
 msgid "%(item)s isn't tracked by batch or serial number: clear them."
-msgstr "%(item)s n’est pas un article stocké : les services et les articles non suivis ne modifient jamais le stock."
+msgstr "%(item)s n’est pas suivi par lot ni par numéro de série : effacez-les."
 
 #, python-format
 msgid "%(item)s is tracked by batch: enter batches, not serial numbers."
-msgstr ""
+msgstr "%(item)s est suivi par lot : entrez des lots, pas des numéros de série."
 
 #, python-format
 msgid "%(item)s is tracked by serial number: enter serial numbers, not batches."
-msgstr ""
+msgstr "%(item)s est suivi par numéro de série : entrez des numéros de série, pas des lots."
 
 #, python-format
 msgid "%(item)s is tracked by serial number: enter its %(count)s serial numbers."
-msgstr ""
+msgstr "%(item)s est suivi par numéro de série : entrez ses %(count)s numéros de série."
 
 #, python-format
 msgid "%(item)s is tracked by batch: enter the batches of the %(count)s moved."
-msgstr ""
+msgstr "%(item)s est suivi par lot : entrez les lots des %(count)s déplacés."
 
 #, python-format
 msgid "%(item)s: only %(available)s in unexpired batches at %(location)s, %(qty)s needed. Pick the batches."
-msgstr ""
+msgstr "%(item)s : seulement %(available)s dans des lots non expirés à %(location)s, %(qty)s nécessaires. Choisissez les lots."
 
 #, python-format
 msgid "%(item)s: the batches add up to %(total)s, the line moves %(qty)s."
-msgstr ""
+msgstr "%(item)s : les lots totalisent %(total)s, la ligne déplace %(qty)s."
 
-#, fuzzy, python-format
-#| msgid "Add at least one line."
+#, python-format
 msgid "%(item)s: each batch once per line."
-msgstr "Ajoutez au moins une ligne."
+msgstr "%(item)s : chaque lot une seule fois par ligne."
 
-#, fuzzy, python-format
-#| msgid "The expiry date is before the quote date."
+#, python-format
 msgid "Batch %(batch)s: the expiry date is before the manufacture date."
-msgstr "La date d’expiration est antérieure à la date de la soumission."
+msgstr "Lot %(batch)s : la date d’expiration précède la date de fabrication."
 
 #, python-format
 msgid "Batch %(batch)s of %(item)s already has the %(what)s %(known)s: use that date, or another batch number."
-msgstr ""
+msgstr "Le lot %(batch)s de %(item)s a déjà la %(what)s %(known)s : utilisez cette date ou un autre numéro de lot."
 
-#, fuzzy, python-format
-#| msgid "%(rule)s has no parameter %(param)s."
+#, python-format
 msgid "%(item)s has no batch %(batch)s."
-msgstr "%(rule)s n'a pas de paramètre %(param)s."
+msgstr "%(item)s n’a pas de lot %(batch)s."
 
 #, python-format
 msgid "Batch %(batch)s of %(item)s: %(available)s at %(location)s, %(qty)s needed."
-msgstr ""
+msgstr "Lot %(batch)s de %(item)s : %(available)s à %(location)s, %(qty)s nécessaires."
 
 #, python-format
 msgid "Batch %(batch)s of %(item)s expired on %(date)s: the organisation doesn't issue expired batches. Choose another batch."
-msgstr ""
+msgstr "Le lot %(batch)s de %(item)s a expiré le %(date)s : l’organisation ne sort pas de lots expirés. Choisissez un autre lot."
 
-#, fuzzy, python-format
-#| msgid "Enter the weight of %(item)s received on %(date)s."
+#, python-format
 msgid "Batch %(batch)s of %(item)s expired on %(date)s."
-msgstr "Saisissez le poids de %(item)s reçu le %(date)s."
+msgstr "Le lot %(batch)s de %(item)s a expiré le %(date)s."
 
 #, python-format
 msgid "%(item)s is tracked by serial number: move whole units."
-msgstr ""
+msgstr "%(item)s est suivi par numéro de série : déplacez des unités entières."
 
 #, python-format
 msgid "%(item)s: serial numbers entered twice: %(numbers)s"
-msgstr ""
+msgstr "%(item)s : numéros de série saisis deux fois : %(numbers)s"
 
 #, python-format
 msgid "%(item)s: %(given)s serial numbers for a quantity of %(qty)s."
-msgstr ""
+msgstr "%(item)s : %(given)s numéros de série pour une quantité de %(qty)s."
 
 #, python-format
 msgid "Serial %(serial)s of %(item)s is already in stock at %(location)s."
-msgstr ""
+msgstr "Le numéro de série %(serial)s de %(item)s est déjà en stock à %(location)s."
 
-#, fuzzy
-#| msgid "last known cost"
 msgid "isn't known"
-msgstr "dernier coût connu"
+msgstr "n’est pas connu"
 
 msgid "was already issued"
-msgstr ""
+msgstr "a déjà été sorti"
 
 msgid "was scrapped"
-msgstr ""
+msgstr "a été mis au rebut"
 
-#, fuzzy, python-format
-#| msgid "%(loan)s is %(status)s: it can't be opened."
+#, python-format
 msgid "Serial %(serial)s of %(item)s %(state)s: it can't go out again."
-msgstr "%(loan)s est %(status)s : son solde d’ouverture ne peut pas être enregistré."
+msgstr "Le numéro de série %(serial)s de %(item)s %(state)s : il ne peut pas sortir de nouveau."
 
 #, python-format
 msgid "Serial %(serial)s of %(item)s is at %(where)s, not at %(location)s."
-msgstr ""
+msgstr "Le numéro de série %(serial)s de %(item)s se trouve à %(where)s, et non à %(location)s."
 
 #, python-format
 msgid "Batch %(batch)s would go below zero at this location."
-msgstr ""
+msgstr "Le lot %(batch)s passerait sous zéro à cet emplacement."
 
-#, fuzzy
-#| msgid "That match doesn't exist."
 msgid "This batch doesn't exist."
-msgstr "Ce rapprochement n’existe pas."
+msgstr "Ce lot n’existe pas."
 
-#, fuzzy
-#| msgid "Use active or archived."
 msgid "Choose in_stock, issued or scrapped."
-msgstr "Utilisez actif ou archivé."
+msgstr "Choisissez in_stock, issued ou scrapped."
 
-#, fuzzy
-#| msgid "That rule doesn't exist."
 msgid "This serial number doesn't exist."
-msgstr "Cette règle n’existe pas."
+msgstr "Ce numéro de série n’existe pas."
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the source document type and line."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Indiquez le type de document source et la ligne."
 
-#, fuzzy
-#| msgid "Choose at least one tag to add or remove."
 msgid "Choose at least one batch or serial number."
-msgstr "Choisissez au moins une étiquette à ajouter ou à retirer."
+msgstr "Choisissez au moins un lot ou un numéro de série."
 
 msgid "Use tracked, untracked or service."
-msgstr ""
+msgstr "Utilisez tracked, untracked ou service."
 
-#, fuzzy
-#| msgid "That category doesn't exist."
 msgid "This category doesn't exist."
 msgstr "Cette catégorie n’existe pas."
 
 msgid "Order by code, name, sales_price or updated_at."
-msgstr ""
+msgstr "Triez par code, name, sales_price ou updated_at."
 
-#, fuzzy
-#| msgid "That rule doesn't exist."
 msgid "This record doesn't exist."
-msgstr "Cette règle n’existe pas."
+msgstr "Cet enregistrement n’existe pas."
 
-#, fuzzy
-#| msgid "That tax code doesn't exist."
 msgid "This tax code doesn't exist."
-msgstr "Ce code de taxe n'existe pas."
+msgstr "Ce code de taxe n’existe pas."
 
-#, fuzzy
-#| msgid "That rule doesn't exist."
 msgid "This file doesn't exist."
-msgstr "Cette règle n’existe pas."
+msgstr "Ce fichier n’existe pas."
 
 msgid "A tracked item needs an Inventory account and a Cost of goods sold account. Numo9 will create the accounts shown: confirm to continue."
-msgstr ""
+msgstr "Un article suivi exige un compte Stocks et un compte Coût des marchandises vendues. Numo9 créera les comptes affichés : confirmez pour continuer."
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the item a code."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Donnez un code à l’article."
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the item a name."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Donnez un nom à l’article."
 
 msgid "Items"
 msgstr "Articles"
 
-#, fuzzy
-#| msgid "supplier statement lines"
 msgid "item supplier links"
-msgstr "lignes de relevé du fournisseur"
+msgstr "liens fournisseurs des articles"
 
-#, fuzzy
-#| msgid "group staff assignment"
 msgid "price list assignment"
-msgstr "affectation au groupe"
+msgstr "attribution de liste de prix"
 
-#, fuzzy
-#| msgid "customer credits"
 msgid "customer prices"
-msgstr "crédits clients"
+msgstr "prix clients"
 
 msgid "There's no bulk edit with this id."
 msgstr "Aucune modification groupée n’a cet identifiant."
 
 msgid "Choose category, tax codes, accounts, archive or reactivate."
-msgstr ""
+msgstr "Choisissez la catégorie, les codes de taxe, les comptes, l’archivage ou la réactivation."
 
 msgid "Choose what to change."
 msgstr "Choisissez ce qu’il faut changer."
 
 msgid "Items bulk edit"
-msgstr ""
+msgstr "Modification groupée des articles"
 
 msgid "Nothing to change."
 msgstr "Rien à changer."
@@ -13629,30 +13409,27 @@ msgstr "Sélectionnez au moins un article."
 msgid "Select at most %(max)s items at a time."
 msgstr "Sélectionnez au plus %(max)s articles à la fois."
 
-#, fuzzy, python-format
-#| msgid "A group can't move inside itself or one of its sub-groups."
+#, python-format
 msgid "%(name)s still has items or sub-categories. Move them to another category first."
-msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de ses sous-groupes."
+msgstr "%(name)s contient encore des articles ou des sous-catégories. Déplacez-les d’abord dans une autre catégorie."
 
 #, python-format
 msgid "Customers buy from %(name)s. Assign them another list first, then delete it."
-msgstr ""
+msgstr "Des clients achètent à partir de %(name)s. Attribuez-leur d’abord une autre liste, puis supprimez-la."
 
-#, fuzzy
-#| msgid "Enter the number."
 msgid "Enter the price."
-msgstr "Entrez le numéro."
+msgstr "Entrez le prix."
 
 msgid "Enter a change between -100 % and +100 %, other than 0."
-msgstr ""
+msgstr "Entrez une variation entre -100 % et +100 %, autre que 0."
 
 #, python-format
 msgid "%(item)s has stock movements, so it stays tracked stock: Numo9 needs them to value its stock and cost its sales. Archive it instead, and add a new item of the other type."
-msgstr ""
+msgstr "%(item)s a des mouvements de stock : il reste donc un article en stock suivi, car Numo9 en a besoin pour évaluer son stock et calculer le coût de ses ventes. Archivez-le plutôt et ajoutez un nouvel article de l’autre type."
 
 #, python-format
 msgid "%(item)s has stock movements, so its tracking can't change: the movements say which batches or serial numbers moved. Archive it instead, and add a new item with the tracking you need."
-msgstr ""
+msgstr "%(item)s a des mouvements de stock : son suivi ne peut donc pas changer, car les mouvements indiquent quels lots ou numéros de série ont été déplacés. Archivez-le plutôt et ajoutez un nouvel article avec le suivi voulu."
 
 #, python-format
 msgid "%(item)s has stock movements, so its base unit is locked: changing it would restate past quantities. Add a conversion instead, or archive the item and add a new one."
@@ -13668,15 +13445,15 @@ msgstr "Impossible de supprimer %(name)s : %(items)d articles et %(lines)d ligne
 
 #, python-format
 msgid "%(name)s isn't a picture. Choose a PNG, JPEG or HEIC image."
-msgstr ""
+msgstr "%(name)s n’est pas une image. Choisissez une image PNG, JPEG ou HEIC."
 
 #, python-format
 msgid "%(name)s is %(size)s. Item pictures can be 5 MB at most: choose a smaller one."
-msgstr ""
+msgstr "%(name)s fait %(size)s. Les images d’articles peuvent faire 5 Mo au plus : choisissez-en une plus petite."
 
 #, python-format
 msgid "%(name)s is still being checked. Try again in a moment."
-msgstr ""
+msgstr "%(name)s est encore en vérification. Réessayez dans un instant."
 
 #, python-format
 msgid "Import at most %(max)d items at a time."
@@ -13684,7 +13461,7 @@ msgstr "Importez au plus %(max)d articles à la fois."
 
 #, python-format
 msgid "Use tracked, untracked or service, not %(value)s."
-msgstr ""
+msgstr "Utilisez tracked, untracked ou service, et non %(value)s."
 
 msgid "Use active or archived."
 msgstr "Utilisez actif ou archivé."
@@ -13703,10 +13480,10 @@ msgstr "Plusieurs catégories s’appellent %(name)s : indiquez le nom complet."
 
 #, python-format
 msgid "Code %(code)s and SKU %(sku)s are two different items."
-msgstr ""
+msgstr "Le code %(code)s et l’UGS %(sku)s désignent deux articles différents."
 
 msgid "A new item needs a code and a name."
-msgstr ""
+msgstr "Un nouvel article doit avoir un code et un nom."
 
 #, python-format
 msgid "Items import: %(file)s"
@@ -13716,69 +13493,58 @@ msgstr "Importation d’articles : %(file)s"
 msgid "Row %(row)s already has this code."
 msgstr "La ligne %(row)s a déjà ce code."
 
-#, fuzzy
-#| msgid "payment date"
 msgid "parent category"
-msgstr "date de paiement"
+msgstr "catégorie parente"
 
 msgid "path"
-msgstr ""
+msgstr "chemin"
 
 msgid "item category"
-msgstr ""
+msgstr "catégorie d’articles"
 
 msgid "item categories"
-msgstr ""
+msgstr "catégories d’articles"
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the category a name."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Donnez un nom à la catégorie."
 
-#, fuzzy, python-format
-#| msgid "A group can't move inside itself or one of its sub-groups."
+#, python-format
 msgid "%(name)s can't move inside itself or one of its sub-categories. Choose a category outside it."
-msgstr "Un groupe ne peut pas être déplacé dans lui-même ni dans l’un de ses sous-groupes."
+msgstr "%(name)s ne peut pas être déplacée en elle-même ni dans l’une de ses sous-catégories. Choisissez une catégorie à l’extérieur."
 
 #, python-format
 msgid "Categories can be %(max)d levels deep at most: under %(parent)s, %(name)s would reach level %(level)d. Choose a parent closer to the top."
-msgstr ""
+msgstr "Les catégories peuvent compter au plus %(max)d niveaux : sous %(parent)s, %(name)s atteindrait le niveau %(level)d. Choisissez un parent plus près du sommet."
 
 msgid "Tracked stock"
-msgstr ""
+msgstr "Stock suivi"
 
 msgid "Untracked goods"
-msgstr ""
+msgstr "Biens non suivis"
 
-#, fuzzy
-#| msgid "device"
 msgid "Service"
-msgstr "appareil"
+msgstr "Service"
 
 msgid "None"
-msgstr ""
+msgstr "Aucun"
 
 msgid "Batch / lot"
-msgstr ""
+msgstr "Lot"
 
 msgid "Serial number"
 msgstr "Numéro de série"
 
 msgid "SKU"
-msgstr ""
+msgstr "UGS"
 
-#, fuzzy
-#| msgid "code"
 msgid "barcode"
-msgstr "code"
+msgstr "code-barres"
 
-#, fuzzy
-#| msgid "sale price"
 msgid "base sale price"
-msgstr "prix de vente"
+msgstr "prix de vente de base"
 
 msgid "base cost"
-msgstr ""
+msgstr "coût de base"
 
 msgid "sales account"
 msgstr "compte de ventes"
@@ -13786,13 +13552,11 @@ msgstr "compte de ventes"
 msgid "purchase account"
 msgstr "compte d’achats"
 
-#, fuzzy
-#| msgid "to account"
 msgid "inventory account"
-msgstr "compte d'arrivée"
+msgstr "compte de stocks"
 
 msgid "cost of goods sold account"
-msgstr ""
+msgstr "compte du coût des marchandises vendues"
 
 msgid "sales tax code"
 msgstr "code de taxe de vente"
@@ -13800,29 +13564,23 @@ msgstr "code de taxe de vente"
 msgid "purchase tax code"
 msgstr "code de taxe d’achat"
 
-#, fuzzy
-#| msgid "sales tax code"
 msgid "sales tax code key"
-msgstr "code de taxe de vente"
+msgstr "clé du code de taxe de vente"
 
-#, fuzzy
-#| msgid "purchase tax code"
 msgid "purchase tax code key"
-msgstr "code de taxe d’achat"
+msgstr "clé du code de taxe d’achat"
 
 msgid "sold"
-msgstr ""
+msgstr "vendu"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "purchased"
-msgstr "bons de commande"
+msgstr "acheté"
 
 msgid "track inventory"
 msgstr "suivre l’inventaire"
 
 msgid "image"
-msgstr ""
+msgstr "image"
 
 msgid "base unit"
 msgstr "unité de base"
@@ -13849,43 +13607,33 @@ msgid "items"
 msgstr "articles"
 
 msgid "Choose tracked stock, untracked goods or a service."
-msgstr ""
+msgstr "Choisissez un stock suivi, des biens non suivis ou un service."
 
-#, fuzzy
-#| msgid "Limits must be a list of named values."
 msgid "Custom fields must be a set of named values."
-msgstr "Les limites doivent être une liste de valeurs nommées."
+msgstr "Les champs personnalisés doivent être un ensemble de valeurs nommées."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose one of this organisation's records."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez l’un des enregistrements de cette organisation."
 
-#, fuzzy
-#| msgid "Choose an account of the chart for every line."
 msgid "Choose no tracking, batch / lot or serial number."
-msgstr "Choisissez un compte du plan comptable pour chaque ligne."
+msgstr "Choisissez aucun suivi, le suivi par lot ou par numéro de série."
 
 msgid "Only tracked stock can be tracked by batch or serial number."
-msgstr ""
+msgstr "Seul le stock suivi peut être suivi par lot ou par numéro de série."
 
-#, fuzzy
-#| msgid "Enter an amount (0 or more)."
 msgid "Enter a price of zero or more."
-msgstr "Saisissez un montant (0 ou plus)."
+msgstr "Entrez un prix de zéro ou plus."
 
-#, fuzzy, python-format
-#| msgid "%(account)s can't be used on a purchase line: choose an expense or asset account."
+#, python-format
 msgid "%(account)s can't hold inventory: choose an Inventory-type asset account."
-msgstr "%(account)s ne peut pas être utilisé sur une ligne d’achat : choisissez un compte de charges ou d’actif."
+msgstr "%(account)s ne peut pas contenir des stocks : choisissez un compte d’actif de type Stocks."
 
-#, fuzzy, python-format
-#| msgid "%(account)s can't be used on a purchase line: choose an expense or asset account."
+#, python-format
 msgid "%(account)s can't take cost of goods sold: choose a cost-of-sales account."
-msgstr "%(account)s ne peut pas être utilisé sur une ligne d’achat : choisissez un compte de charges ou d’actif."
+msgstr "%(account)s ne peut pas recevoir le coût des marchandises vendues : choisissez un compte de coût des ventes."
 
 msgid "Only tracked stock has an inventory account: clear it, or make the item tracked."
-msgstr ""
+msgstr "Seul le stock suivi a un compte de stocks : effacez-le, ou faites de l’article un article suivi."
 
 msgid "Tracked stock needs a base unit: choose the unit you count it in, e.g. each."
 msgstr "Un article stocké suivi exige une unité de base : choisissez l’unité de comptage, p. ex. unité."
@@ -13899,162 +13647,112 @@ msgstr "Utilisez de 0 à %(max)d décimales pour les quantités."
 
 #, python-format
 msgid "%(other)s already uses the %(field)s %(value)s. Enter another %(field)s, or edit that item."
-msgstr ""
+msgstr "%(other)s utilise déjà le %(field)s %(value)s. Entrez un autre %(field)s, ou modifiez cet article."
 
-#, fuzzy, python-format
-#| msgid "%(code)s is a purchase tax code: choose a sales tax code."
+#, python-format
 msgid "%(code)s can't be the item's %(side)s tax code: choose a %(side)s code."
-msgstr "%(code)s est un code de taxe d’achat : choisissez un code de taxe de vente."
+msgstr "%(code)s ne peut pas être le code de taxe %(side)s de l’article : choisissez un code %(side)s."
 
-#, fuzzy
-#| msgid "Sales"
 msgid "sales"
-msgstr "Ventes"
+msgstr "de vente"
 
-#, fuzzy
-#| msgid "Purchases"
 msgid "purchase"
-msgstr "Achats"
+msgstr "d’achat"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "supplier SKU"
-msgstr "fournisseur"
+msgstr "UGS du fournisseur"
 
-#, fuzzy
-#| msgid "last seen"
 msgid "last cost"
-msgstr "vu pour la dernière fois"
+msgstr "dernier coût"
 
-#, fuzzy
-#| msgid "Minimum amount"
 msgid "minimum order quantity"
-msgstr "Montant minimal"
+msgstr "quantité minimale de commande"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "preferred supplier"
-msgstr "fournisseur"
+msgstr "fournisseur privilégié"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "item supplier"
-msgstr "fournisseur"
+msgstr "fournisseur de l’article"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "item suppliers"
-msgstr "fournisseur"
+msgstr "fournisseurs de l’article"
 
-#, fuzzy
-#| msgid "Use the two-letter country code, e.g. CA."
 msgid "Use a three-letter currency code such as CAD or USD."
-msgstr "Utilisez le code de pays à deux lettres, p. ex. CA."
+msgstr "Utilisez un code de devise à trois lettres comme CAD ou USD."
 
 #, python-format
 msgid "%(item)s already has a preferred supplier (%(supplier)s). Make this one preferred instead, or leave it as another supplier."
-msgstr ""
+msgstr "%(item)s a déjà un fournisseur privilégié (%(supplier)s). Faites plutôt de celui-ci le fournisseur privilégié, ou gardez-le comme autre fournisseur."
 
 msgid "prices include tax"
-msgstr ""
+msgstr "prix taxes incluses"
 
-#, fuzzy
-#| msgid "error code"
 msgid "default price list"
-msgstr "code d’erreur"
+msgstr "liste de prix par défaut"
 
-#, fuzzy
-#| msgid "Export the list"
 msgid "price lists"
-msgstr "Exporter la liste"
+msgstr "listes de prix"
 
-#, fuzzy
-#| msgid "Give the rule a name."
 msgid "Give the price list a name."
-msgstr "Donnez un nom à la règle."
+msgstr "Donnez un nom à la liste de prix."
 
 #, python-format
 msgid "%(name)s is already the default price list. Make this list the default instead, or leave it as another list."
-msgstr ""
+msgstr "%(name)s est déjà la liste de prix par défaut. Faites plutôt de cette liste la liste par défaut, ou gardez-la comme autre liste."
 
-#, fuzzy
-#| msgid "unit price"
 msgid "price"
-msgstr "prix unitaire"
+msgstr "prix"
 
-#, fuzzy
-#| msgid "Minimum amount"
 msgid "minimum quantity"
-msgstr "Montant minimal"
+msgstr "quantité minimale"
 
-#, fuzzy
-#| msgid "period from"
 msgid "valid from"
-msgstr "période du"
+msgstr "valide à compter du"
 
-#, fuzzy
-#| msgid "Valid until"
 msgid "valid to"
-msgstr "Valide jusqu’au"
+msgstr "valide jusqu’au"
 
 msgid "Enter a minimum quantity above zero (1 for every quantity)."
-msgstr ""
+msgstr "Entrez une quantité minimale supérieure à zéro (1 pour toute quantité)."
 
 #, python-format
 msgid "The price can't end before it starts: choose an end date on or after %(start)s."
-msgstr ""
+msgstr "Le prix ne peut pas se terminer avant de commencer : choisissez une date de fin égale ou postérieure au %(start)s."
 
 #, python-format
 msgid "%(owner)s already has a price for %(item)s from a quantity of %(qty)s, valid %(start)s to %(end)s. Change the dates so they don't overlap, or edit that price."
-msgstr ""
+msgstr "%(owner)s a déjà un prix pour %(item)s à partir d’une quantité de %(qty)s, valide du %(start)s au %(end)s. Modifiez les dates pour éviter le chevauchement, ou modifiez ce prix."
 
-#, fuzzy
-#| msgid "period start"
 msgid "from the start"
-msgstr "début de la période"
+msgstr "depuis le début"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "with no end date"
-msgstr "Note de crédit"
+msgstr "sans date de fin"
 
 msgid "Another price for this item and quantity overlaps these dates."
-msgstr ""
+msgstr "Un autre prix pour cet article et cette quantité chevauche ces dates."
 
-#, fuzzy
-#| msgid "saved list view"
 msgid "price list item"
-msgstr "vue de liste enregistrée"
+msgstr "article de liste de prix"
 
-#, fuzzy
-#| msgid "saved list views"
 msgid "price list items"
-msgstr "vues de liste enregistrées"
+msgstr "articles de liste de prix"
 
-#, fuzzy
-#| msgid "Contacts"
 msgid "contact price list"
-msgstr "Contacts"
+msgstr "liste de prix du contact"
 
-#, fuzzy
-#| msgid "Contacts"
 msgid "contact price lists"
-msgstr "Contacts"
+msgstr "listes de prix des contacts"
 
-#, fuzzy, python-format
-#| msgid "This user isn't a member of this organisation. Choose one of its users."
+#, python-format
 msgid "%(name)s isn't a customer of this organisation: add the customer role first."
-msgstr "Cet utilisateur n’est pas membre de cette organisation. Choisissez l’un de ses utilisateurs."
+msgstr "%(name)s n’est pas un client de cette organisation : ajoutez d’abord le rôle Client."
 
-#, fuzzy
-#| msgid "supplier"
 msgid "customer item price"
-msgstr "fournisseur"
+msgstr "prix client de l’article"
 
-#, fuzzy
-#| msgid "Stripe customer"
 msgid "customer item prices"
-msgstr "Client Stripe"
+msgstr "prix clients des articles"
 
 msgid "Count"
 msgstr "Nombre"
@@ -14143,53 +13841,42 @@ msgid "A conversion from %(from)s to %(to)s already exists here: change its fact
 msgstr "Une conversion de %(from)s à %(to)s existe déjà ici : modifiez plutôt son facteur."
 
 msgid "See items, categories, suppliers and price lists"
-msgstr ""
+msgstr "Voir les articles, les catégories, les fournisseurs et les listes de prix"
 
 msgid "Add, edit, import and archive items, categories and price lists"
-msgstr ""
+msgstr "Ajouter, modifier, importer et archiver des articles, des catégories et des listes de prix"
 
 msgid "No price set: enter one on the line, or give the item a base price."
-msgstr ""
+msgstr "Aucun prix fixé : entrez-en un sur la ligne, ou donnez un prix de base à l’article."
 
 #, python-format
 msgid ", from %(qty)s"
-msgstr ""
+msgstr ", à partir de %(qty)s"
 
-#, fuzzy
-#| msgid "customer credits"
 msgid "Customer price"
-msgstr "crédits clients"
+msgstr "Prix client"
 
-#, fuzzy, python-format
-#| msgid "error code"
+#, python-format
 msgid "%(list)s price list"
-msgstr "code d’erreur"
+msgstr "Liste de prix %(list)s"
 
-#, fuzzy
-#| msgid "error code"
 msgid " (default)"
-msgstr "code d’erreur"
+msgstr " (par défaut)"
 
-#, fuzzy
-#| msgid "purchase price"
 msgid "Base price"
-msgstr "prix d’achat"
+msgstr "Prix de base"
 
 msgid "Use sales or purchase."
 msgstr "Utilisez ventes ou achats."
 
-#, fuzzy
-#| msgid "Use a date like 2026-03-31."
 msgid "Use a date like 2026-11-07."
-msgstr "Utilisez une date comme 2026-03-31."
+msgstr "Utilisez une date comme 2026-11-07."
 
-#, fuzzy
-#| msgid "last seen"
 msgid "Base cost"
-msgstr "vu pour la dernière fois"
+msgstr "Coût de base"
 
 msgid "Cost of goods sold"
-msgstr ""
+msgstr "Coût des marchandises vendues"
 
 msgid "Type a quantity such as 24, 2 box or 2bx."
 msgstr "Tapez une quantité comme 24, 2 box ou 2bx."
