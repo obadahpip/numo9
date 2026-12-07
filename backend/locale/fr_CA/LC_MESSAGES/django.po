@@ -33306,6 +33306,21 @@ msgstr "Choisissez un client dont vous vous occupez."
 msgid "See the deadlines of the clients you work on"
 msgstr "Voir les échéances des clients dont vous vous occupez"
 
+msgid "token fingerprint"
+msgstr "empreinte du jeton"
+
+msgid "token hint"
+msgstr "indice du jeton"
+
+msgid "last used at"
+msgstr "dernière utilisation"
+
+msgid "calendar feed"
+msgstr "flux de calendrier"
+
+msgid "calendar feeds"
+msgstr "flux de calendrier"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -31576,3 +31576,18 @@ msgstr ""
 
 msgid "See the deadlines of the clients you work on"
 msgstr ""
+
+msgid "token fingerprint"
+msgstr ""
+
+msgid "token hint"
+msgstr ""
+
+msgid "last used at"
+msgstr ""
+
+msgid "calendar feed"
+msgstr ""
+
+msgid "calendar feeds"
+msgstr ""

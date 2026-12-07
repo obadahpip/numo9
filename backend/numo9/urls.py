@@ -5,6 +5,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
 from numo9.billing.webhooks import stripe_webhook
+from numo9.deadlines.ical_views import feed_view as deadlines_ical
 from numo9.deadlines.nightly import metrics_view as deadlines_metrics
 from numo9.payments.metrics import metrics_view as payments_metrics
 from numo9.payments.webhooks import connect_webhook
@@ -17,6 +18,8 @@ urlpatterns = [
     path("metrics/payments", payments_metrics, name="payments-metrics"),
     # Deadline calendar regeneration metrics (O-04-T10), same bearer token.
     path("metrics/deadlines", deadlines_metrics, name="deadlines-metrics"),
+    # A staff member's read-only iCal feed of deadlines (O-04-T13): the token is the credential.
+    path("ical/<str:token>.ics", deadlines_ical, name="deadlines-ical"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),

@@ -37,7 +37,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
-from numo9.tenancy.models import OrgOwnedModel
+from numo9.tenancy.models import OrgOwnedModel, PracticeOwnedModel
 
 MONEY_DIGITS = 18
 MONEY_PLACES = 2
@@ -258,3 +258,38 @@ class RegenerationRun(models.Model):
     @property
     def changes(self) -> int:
         return self.created + self.updated + self.deleted
+
+
+# ---- personal iCal feeds (O-04-T13, EXTRA E4) --------------------------------------------------
+
+
+class CalendarFeed(PracticeOwnedModel):
+    """A staff member's read-only iCal feed of their deadlines (O-04-T13): the token is shown
+    once and only its SHA-256 is kept (``token_hash``); a feed is revoked (``revoked_at``) — the
+    link answers 404 at once — and replaced by creating a new one. One live feed per member."""
+
+    member = models.ForeignKey(
+        "tenancy.PracticeMember",
+        on_delete=models.CASCADE,
+        related_name="calendar_feeds",
+        verbose_name=_("staff member"),
+    )
+    token_hash = models.CharField(_("token fingerprint"), max_length=64, unique=True)
+    hint = models.CharField(_("token hint"), max_length=8, blank=True)
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    last_used_at = models.DateTimeField(_("last used at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = _("calendar feed")
+        verbose_name_plural = _("calendar feeds")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("member",),
+                condition=models.Q(revoked_at__isnull=True),
+                name="deadline_feed_one_live_per_member",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"iCal feed …{self.hint}"

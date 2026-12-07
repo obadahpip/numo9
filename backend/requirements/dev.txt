@@ -23,5 +23,7 @@ pypdf==6.21.4
 moto[s3,server]==5.2.5
 # Contract tests of the public API from its OpenAPI document (W-01-T12, T31)
 schemathesis==4.35.0
+# iCal feed validation in tests (O-04-T13)
+icalendar==7.3.2
 # Provider HTTP mocking (P-06-T10 adapter client tests)
 respx==0.22.0
