@@ -1,0 +1,72 @@
+"""T-02-T07…T27 — the UAT test scripts in docs/uat/ load into the sheet.
+
+Every script page parses (six columns, valid refs, steps and expected result present, no ref
+scripted twice); each page holds only the components it is named for; every Plan criterion of a
+component the page covers is scripted on it; refs a page defines itself (from the phase plan)
+belong to deliverables that exist in the phase plans; the seed copies the script fields.
+"""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+
+from numo9.uat.plan import component_of, phase_of, plan_rows
+from numo9.uat.scripts import read_scripts
+from numo9.uat.seed import DOCS, seed_run
+
+UAT = DOCS / "uat"
+#: Script page → the components it covers (T-02-T07…T27).
+PAGES: dict[str, set[str]] = {
+    "component-a.md": {"A"},
+}
+PLAN = plan_rows((DOCS / "Numo9_Project_Plan.md").read_text(encoding="utf-8"))
+PHASES = phase_of(DOCS / "phase_plans")
+
+
+def _page_components(script_ref: str) -> set[str]:
+    return PAGES[script_ref.split("#", 1)[0].removeprefix("uat/")]
+
+
+def test_every_page_parses_and_is_listed() -> None:
+    rows = read_scripts(UAT, DOCS)
+    assert rows
+    pages = {path.name for path in UAT.glob("*.md")} - {"index.md"}
+    assert pages == set(PAGES)
+    for row in rows:
+        component = (
+            "GAP" if row.ref.startswith("gap-") else component_of(row.ref.rsplit("-AC", 1)[0])
+        )
+        assert component in _page_components(row.script_ref), row.ref
+
+
+def test_plan_criteria_of_covered_components_are_scripted() -> None:
+    scripted = {row.ref for row in read_scripts(UAT, DOCS)}
+    covered = set().union(*PAGES.values())
+    wanted = {
+        row.ref for row in PLAN if row.component in covered and PHASES.get(row.deliverable, 0) <= 5
+    }
+    assert wanted - scripted == set()
+
+
+def test_script_rows_name_real_deliverables_and_tests() -> None:
+    plan_refs = {row.ref for row in PLAN}
+    backend = DOCS.parent / "backend"
+    for row in read_scripts(UAT, DOCS):
+        if row.ref not in plan_refs and not row.ref.startswith("gap-"):
+            assert row.ref.rsplit("-AC", 1)[0] in PHASES, row.ref
+        for path in re.findall(r"Automated: `([^`]+)`", row.test_data):
+            assert (backend.parent / path).is_file(), f"{row.ref}: {path} doesn't exist"
+
+
+@pytest.mark.django_db
+def test_seed_copies_the_scripts() -> None:
+    result = seed_run("Phase 5 UAT", phase=5)
+    row = result.run.rows.get(ref="A-05-AC1")
+    assert (
+        row.script_ref
+        == "uat/component-a.md#a-05-organisation-settings-fiscal-year-and-per-module-lock-dates"
+    )
+    assert row.deep_link == "/o/<org>/settings/lock-dates"
+    assert "Automated: `backend/tests/test_orgsettings_lock_hooks.py`" in row.test_data

@@ -268,6 +268,9 @@ nav:
       - Project plan: Numo9_Project_Plan.md
       - Project phases: Project_Phases.md
       - Xero teardown: xero_teardown.md
+  - UAT scripts:
+      - "How to use the scripts": uat/index.md
+      - "Component A — Platform core": uat/component-a.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md

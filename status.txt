@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2203   Remaining: 584   Progress: 79.05%
+TOTAL ATOMIC TASKS: 2787   Completed: 2204   Remaining: 583   Progress: 79.08%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2900,7 +2900,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-02-T04 — UAT sheet UI: grouped table, filters, progress rings, evidence paste/upload, defect link creation (GitHub issue template with row ref)
 ✅ T-02-T05 — Sign-off block + XLSX/PDF export of the sheet with evidence index
 ❌ T-02-T06 — UAT environment preparation: staging refreshed from Profitex + pilot dry-run imports (personal data anonymised where not needed), UAT user accounts per tester role
-❌ T-02-T07 — UAT test scripts — Component A (Platform core: tenancy, auth/2FA, RBAC + limits, audit, settings/locks, documents, notifications, jobs, search, design system)
+✅ T-02-T07 — UAT test scripts — Component A (Platform core: tenancy, auth/2FA, RBAC + limits, audit, settings/locks, documents, notifications, jobs, search, design system)
 ❌ T-02-T08 — UAT scripts — Component U (catalogue, packages, entitlements, Stripe billing, trial, console, demo, founding offer)
 ❌ T-02-T09 — UAT scripts — Component V (directory, groups/tags, bulk edit, dashboards, staff)
 ❌ T-02-T10 — UAT scripts — Component B (contacts, statements, import)
