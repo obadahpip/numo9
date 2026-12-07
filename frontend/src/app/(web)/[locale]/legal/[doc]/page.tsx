@@ -13,7 +13,8 @@ import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/local
 import { LEGAL_LINKS } from "@/web/nav";
 import { longDate } from "@/web/resources/date";
 import { Eyebrow, Section } from "@/web/ui";
-import { webAlternates } from "@/web/seo/alternates";
+import { EnglishOnly } from "@/web/content/EnglishOnly";
+import { alternatesFor, cmsPagePaths, englishOnlyAlternates } from "@/web/seo/alternates";
 import { JsonLd } from "@/web/seo/JsonLd";
 import { breadcrumbList } from "@/web/seo/jsonld";
 
@@ -34,19 +35,30 @@ async function resolve(params: Params["params"]) {
   const segment: WebSegment = isWebSegment(locale) ? locale : "en";
   const link = LEGAL_LINKS.find((l) => l.path === `/legal/${doc}`)!;
   const page = await contentSource().page(segment, legalSlug(doc));
-  return { segment, doc: doc as LegalDoc, link, page };
+  // French text not published yet but English is: show English with a notice (X-03).
+  const english =
+    page === null && segment === "fr" ? await contentSource().page("en", legalSlug(doc)) : null;
+  return { segment, doc: doc as LegalDoc, link, page, english };
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const [{ segment, doc, page, link }, fm] = await Promise.all([
+  const [{ segment, doc, page, link, english }, fm] = await Promise.all([
     resolve(params),
     getFormatMessage(),
   ]);
+  const path = `/legal/${doc}`;
+  const shown = page ?? english;
   return {
-    title: page?.meta_title || fm(link.label),
-    description: page?.meta_description || undefined,
-    alternates: webAlternates(segment, `/legal/${doc}`),
-    // a page without its final text is never indexed
+    title: shown?.meta_title || fm(link.label),
+    description: shown?.meta_description || undefined,
+    // hreflang only to the languages whose text is published (X-03-T03); English-only → the
+    // English page is canonical; no text at all → the page's own address
+    alternates: english
+      ? englishOnlyAlternates(webPath("en", path))
+      : page
+        ? alternatesFor(segment, cmsPagePaths(segment, path, page))
+        : { canonical: webPath(segment, path) },
+    // a page without its final text in this language is never indexed
     robots: !page || page.preview ? { index: false, follow: true } : undefined,
   };
 }
@@ -59,11 +71,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * so the footer's legal links are never dead ends.
  */
 export default async function LegalPage({ params }: Params) {
-  const [{ segment, doc, link, page }, fm] = await Promise.all([
+  const [{ segment, doc, link, page, english }, fm] = await Promise.all([
     resolve(params),
     getFormatMessage(),
   ]);
   const path = webPath(segment, `/legal/${doc}`);
+  const englishPath = webPath("en", `/legal/${doc}`);
   const crumbs = breadcrumbList([
     { name: "Numo9", path: webPath(segment, "/") },
     { name: fm(link.label), path },
@@ -73,7 +86,7 @@ export default async function LegalPage({ params }: Params) {
       id="main"
       tabIndex={-1}
       className="outline-none"
-      data-source={page ? "cms" : "pending"}
+      data-source={page ? "cms" : english ? "english-only" : "pending"}
       data-legal={doc}
     >
       {page ? <JsonLd data={crumbs} /> : null}
@@ -93,6 +106,10 @@ export default async function LegalPage({ params }: Params) {
       </Section>
       {page ? (
         <CmsSections page={page} fm={fm} path={path} />
+      ) : english ? (
+        <EnglishOnly fm={fm} englishHref={englishPath}>
+          <CmsSections page={english} fm={fm} path={englishPath} />
+        </EnglishOnly>
       ) : (
         <Section labelledBy="legal-pending" testId="legal-pending">
           <div

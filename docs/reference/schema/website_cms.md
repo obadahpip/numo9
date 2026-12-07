@@ -10,6 +10,7 @@ erDiagram
     website_cms_pagelocale }o--|| website_cms_page : "page"
     website_cms_pagelocale }o--o| website_cms_pagerevision : "latest_revision"
     website_cms_pagelocale }o--o| website_cms_pagerevision : "published_revision"
+    website_cms_pagelocale }o--o| website_cms_pagerevision : "translated_from"
     website_cms_pagerevision }o--|| website_cms_pagelocale : "page_locale"
     website_cms_pagerevision }o--o| website_cms_pagerevision : "restored_from"
 ```
@@ -119,6 +120,7 @@ Model `website_cms.PageLocale` · platform-wide.
 | `published_at` | DateTime | yes | Published at. |  |
 | `latest_revision_id` | ForeignKey | yes | Latest revision. | `website_cms_pagerevision` (PROTECT) |
 | `published_revision_id` | ForeignKey | yes | Published revision. | `website_cms_pagerevision` (PROTECT) |
+| `translated_from_id` | ForeignKey | yes | The version in the other language this translation was written from. | `website_cms_pagerevision` (SET_NULL) |
 | `updated_at` | DateTime | no | Updated at. |  |
 | `updated_by_id` | ForeignKey | yes | Updated by. | `accounts_user` (SET_NULL) |
 

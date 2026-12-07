@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { fetchBlogList, fetchBlogPost, fetchPublishedPage } from "@/website/cms/api";
 
 import { LEGAL_DOCS, legalSlug, PRODUCT_CODES } from "../content/pages";
-import { WEB_SEGMENTS, type WebSegment } from "../locale";
+import { WEB_SEGMENTS, webPath, type WebSegment } from "../locale";
 import { articlePaths, hreflangs, samePaths, type LocalePaths } from "./alternates";
 import { absoluteUrl } from "./site";
 
@@ -91,6 +91,32 @@ export function buildSitemap(
   return entries;
 }
 
+/**
+ * Locale-aware sitemaps (X-03-T04): one file per language — `/sitemaps/en-ca.xml` and
+ * `/sitemaps/fr-ca.xml` (`app/sitemaps/[file]/route.ts`), named in robots.txt and submitted to
+ * Search Console. Each lists only the pages **published in its language** — a legal page or
+ * article that exists in English only is not in the French file (its French address is a
+ * noindex notice, T03) — with the same hreflang alternates as the combined `/sitemap.xml`.
+ */
+export const SITEMAP_FILES: Readonly<Record<string, WebSegment>> = {
+  "en-ca.xml": "en",
+  "fr-ca.xml": "fr",
+};
+
+export function sitemapFile(segment: WebSegment): string {
+  return `/sitemaps/${segment === "fr" ? "fr-ca" : "en-ca"}.xml`;
+}
+
+/** The entries of `segment`'s sitemap: the combined sitemap's URLs in that language tree. */
+export function localeSitemap(
+  segment: WebSegment,
+  entries: MetadataRoute.Sitemap,
+  origin?: string,
+): MetadataRoute.Sitemap {
+  const root = absoluteUrl(`/${segment}`, origin);
+  return entries.filter((entry) => entry.url === root || entry.url.startsWith(`${root}/`));
+}
+
 /** Every published article in both languages, with its translations (CMS public API). */
 export async function collectArticles(
   read = { list: fetchBlogList, post: fetchBlogPost },
@@ -124,7 +150,7 @@ export async function collectLegal(read = fetchPublishedPage): Promise<LocalePat
     for (const segment of WEB_SEGMENTS) {
       const locale = segment === "fr" ? "fr-ca" : "en-ca";
       const page = await read(locale, legalSlug(doc)).catch(() => null);
-      if (page) paths[segment] = `/${segment}/legal/${doc}`;
+      if (page) paths[segment] = webPath(segment, `/legal/${doc}`);
     }
     if (paths.en || paths.fr) out.push(paths);
   }

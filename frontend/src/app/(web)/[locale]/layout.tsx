@@ -9,6 +9,7 @@ import { SiteFooter } from "@/web/layout/SiteFooter";
 import { SiteHeader } from "@/web/layout/SiteHeader";
 import { analyticsDomain, analyticsEndpoint } from "@/web/analyticsConfig";
 import { FirstTouch } from "@/web/layout/FirstTouch";
+import { LanguageSuggestion } from "@/web/layout/LanguageSuggestion";
 import { WebAnalytics } from "@/web/layout/WebAnalytics";
 import { isWebSegment, WEB_SEGMENTS } from "@/web/locale";
 import { indexable, siteUrl, verification } from "@/web/seo/site";
@@ -80,6 +81,8 @@ export default async function WebLayout({
       data-site="web"
       className={`${webFont.className} flex min-h-screen flex-col bg-web-paper text-base text-web-text [overflow-wrap:anywhere]`}
     >
+      {/* a suggestion in the browser's language, never a redirect (X-03-T09) */}
+      <LanguageSuggestion segment={locale} />
       <SiteHeader segment={locale} />
       {children}
       <SiteFooter segment={locale} fm={fm} year={new Date().getFullYear()} />

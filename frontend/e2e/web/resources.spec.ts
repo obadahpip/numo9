@@ -67,13 +67,14 @@ test("draft or unknown article → the website 404", async ({ page }) => {
   expect((await page.goto("/en/resources/no-such-article"))?.status()).toBe(404);
 });
 
-test("no article in French yet → the empty state with the demo", async ({ page }) => {
-  await page.goto("/fr/resources");
-  await expect(page.getByTestId("resources-empty")).toBeVisible();
-  await expect(page.getByTestId("resources-empty").getByRole("link")).toHaveAttribute(
-    "href",
-    "/fr/demo",
-  );
+test("French resources list the French articles (X-03-T06) under French slugs", async ({
+  page,
+}) => {
+  await page.goto("/fr/ressources");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
+  await expect(
+    page.locator('a[href="/fr/ressources/reviser-factures-plutot-qu-annuler"]').first(),
+  ).toBeVisible();
 });
 
 test("about renders the CMS page under its own h1", async ({ page }) => {

@@ -9,8 +9,10 @@ export const foundingMessages = defineMessages({
   },
   remaining: {
     id: "web.founding.remaining",
-    defaultMessage: "{remaining} of {total} founding places left",
-    description: "Founding counter; {remaining} and {total} are formatted numbers",
+    defaultMessage:
+      "{remaining, plural, one {# of {total} founding places left} other {# of {total} founding places left}}",
+    description:
+      "Founding counter; {remaining} is the number of places left (plural), {total} the formatted cap",
   },
   body: {
     id: "web.founding.body",
@@ -44,7 +46,9 @@ export const foundingMessages = defineMessages({
   },
   meterText: {
     id: "web.founding.meterText",
-    defaultMessage: "{taken} of {total} taken · updated every minute",
-    description: "Under the founding bar; {taken} and {total} are formatted numbers",
+    defaultMessage:
+      "{taken, plural, one {# of {total} taken} other {# of {total} taken}} · updated every minute",
+    description:
+      "Under the founding bar; {taken} is the number of places taken (plural), {total} the formatted cap",
   },
 });

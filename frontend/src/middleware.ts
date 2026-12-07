@@ -13,7 +13,12 @@ import {
 } from "@/security/csp";
 import { LOCALE_COOKIE, pseudoLocaleEnabled } from "@/i18n/locales";
 import { PATH_HEADER } from "@/i18n/routeMessages";
-import { WEB_LOCALE_HEADER, webLocaleForPath } from "@/web/locale";
+import {
+  pathWithoutLocale,
+  segmentOfPath,
+  WEB_LOCALE_HEADER,
+  webLocaleForPath,
+} from "@/web/locale";
 import { robotsHeader } from "@/web/seo/site";
 import { resolveWebRedirect, webHosts } from "@/web/redirects";
 
@@ -30,6 +35,8 @@ import { resolveWebRedirect, webHosts } from "@/web/redirects";
  *    only the website and the developer portal are indexable.
  * 5. the page's path in `x-numo9-path` (X-01-T10): the root layout sends the browser only that
  *    route segment's messages.
+ * 6. localised French slugs (X-03-T02): `/fr/tarifs` is rewritten to its route `/fr/pricing`
+ *    (the address bar keeps `/fr/tarifs`); the English spelling was redirected in step 1.
  */
 export function middleware(request: NextRequest): NextResponse {
   const redirect =
@@ -66,15 +73,28 @@ export function middleware(request: NextRequest): NextResponse {
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", policy);
   requestHeaders.delete(WEB_LOCALE_HEADER); // never trust a client-sent value
+  // A localised French address is served by its internal (English-named) route (X-03-T02).
+  const segment = segmentOfPath(request.nextUrl.pathname);
+  const route =
+    segment === null
+      ? request.nextUrl.pathname
+      : `/${segment}${pathWithoutLocale(request.nextUrl.pathname)}`.replace(/\/$/, "");
   // The page's path, for its per-route client catalogue (X-01-T10).
-  requestHeaders.set(PATH_HEADER, request.nextUrl.pathname);
+  requestHeaders.set(PATH_HEADER, route);
   const webLocale = webLocaleForPath(request.nextUrl.pathname, {
     cookie: request.cookies.get(LOCALE_COOKIE)?.value,
     pseudo: pseudoLocaleEnabled(),
   });
   if (webLocale !== null) requestHeaders.set(WEB_LOCALE_HEADER, webLocale);
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  let response: NextResponse;
+  if (segment !== null && route !== request.nextUrl.pathname.replace(/\/$/, "")) {
+    const target = request.nextUrl.clone(); // keeps the query string
+    target.pathname = route;
+    response = NextResponse.rewrite(target, { request: { headers: requestHeaders } });
+  } else {
+    response = NextResponse.next({ request: { headers: requestHeaders } });
+  }
   response.headers.set(cspHeaderName(cspMode(process.env.NUMO9_CSP_MODE)), policy);
   const robots = robotsHeader(request.nextUrl.pathname);
   if (robots) response.headers.set("X-Robots-Tag", robots);
@@ -83,5 +103,5 @@ export function middleware(request: NextRequest): NextResponse {
 
 export const config = {
   // Pages only: skip Next.js internals, API routes and well-known static files.
-  matcher: ["/((?!_next/|api/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)"],
+  matcher: ["/((?!_next/|api/|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|sitemaps/).*)"],
 };

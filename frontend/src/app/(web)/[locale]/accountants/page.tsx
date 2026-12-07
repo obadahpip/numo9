@@ -5,7 +5,7 @@ import { accountantsMessages as m } from "@/web/accountants/messages";
 import { WebIcon, type WebIconName } from "@/web/icons";
 import { captchaConfig } from "@/web/leads/captchaConfig";
 import { LeadForm } from "@/web/leads/LeadForm";
-import { isWebSegment, webPath } from "@/web/locale";
+import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
 import { Faq } from "@/web/pricing/Faq";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
 import { webAlternates } from "@/web/seo/alternates";
@@ -51,7 +51,7 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
   ];
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <JsonLd data={faqPage(faq)} />
+      <JsonLd data={faqPage(faq, WEB_LOCALES[segment])} />
       <Section surface="ink" labelledBy="accountants-hero" testId="accountants-hero">
         <Eyebrow onInk>{fm(m.eyebrow)}</Eyebrow>
         <h1

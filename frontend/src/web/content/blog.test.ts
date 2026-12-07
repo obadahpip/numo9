@@ -70,7 +70,7 @@ describe("blog through the content source", () => {
     expect(posts).toHaveBeenCalledWith("fr-ca", 1);
     const article = await source.post("fr", post.slug);
     expect(read).toHaveBeenCalledWith("fr-ca", post.slug);
-    expect(article?.body).toContain('href="/fr/pricing"');
+    expect(article?.body).toContain('href="/fr/tarifs"');
     expect(article?.body).toContain('href="https://www.canada.ca"');
   });
 });

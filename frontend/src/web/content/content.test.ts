@@ -21,7 +21,7 @@ describe("CMS page ↔ website address", () => {
     expect(productSlug("payroll")).toBe("products-payroll");
     expect(legalSlug("acceptable-use")).toBe("legal-acceptable-use");
     expect(webPathOfCmsPage("en-ca", "products-payroll")).toBe("/en/products/payroll");
-    expect(webPathOfCmsPage("fr-ca", "products-tax")).toBe("/fr/products/tax");
+    expect(webPathOfCmsPage("fr-ca", "products-tax")).toBe("/fr/produits/taxes");
     expect(webPathOfCmsPage("en-ca", "legal-privacy")).toBe("/en/legal/privacy");
     expect(webPathOfCmsPage("en-ca", "about")).toBe("/en/about");
     expect(webPathOfCmsPage("en-ca", "contact")).toBe("/en/contact");
@@ -34,9 +34,9 @@ describe("CMS page ↔ website address", () => {
 
 describe("CMS links in the website's language tree", () => {
   it("rewrites site paths, the trial aliases, keeps app / external / anchors", () => {
-    expect(localizeHref("/pricing", "fr")).toBe("/fr/pricing");
+    expect(localizeHref("/pricing", "fr")).toBe("/fr/tarifs");
     expect(localizeHref("/products/tax?x=1#faq", "en")).toBe("/en/products/tax?x=1#faq");
-    expect(localizeHref("/signup", "fr")).toBe("/fr/start/trial");
+    expect(localizeHref("/signup", "fr")).toBe("/fr/commencer/essai");
     expect(localizeHref("/free-trial/", "en")).toBe("/en/start/trial");
     expect(localizeHref("/", "fr")).toBe("/fr");
     expect(localizeHref("/en/demo", "fr")).toBe("/en/demo");
@@ -90,13 +90,13 @@ describe("CMS links in the website's language tree", () => {
     });
     const html = JSON.stringify(localizePage(page, "fr").blocks);
     for (const href of [
-      "/fr/start/trial",
-      "/fr/pricing",
-      "/fr/products/tax",
+      "/fr/commencer/essai",
+      "/fr/tarifs",
+      "/fr/produits/taxes",
       "/fr/demo",
       '\\"/fr/contact\\"',
-      '\\"/fr/legal/privacy\\"',
-      "/fr/accountants",
+      '\\"/fr/juridique/confidentialite\\"',
+      "/fr/comptables",
     ]) {
       expect(html).toContain(href);
     }
@@ -113,7 +113,9 @@ describe("CMS content source", () => {
     );
     const page = await createCmsContent({ page: load }).page("fr", "products-payroll");
     expect(load).toHaveBeenCalledWith("fr-ca", "products-payroll");
-    expect(page?.blocks[0]).toMatchObject({ data: { primary_cta: { href: "/fr/start/trial" } } });
+    expect(page?.blocks[0]).toMatchObject({
+      data: { primary_cta: { href: "/fr/commencer/essai" } },
+    });
   });
 
   it("no page, or a CMS that can't be reached → null (the page shows its fallback)", async () => {

@@ -13982,10 +13982,10 @@
       "complete": "Founding offer complete",
       "completeBody": "All {total} founding places are taken. Thank you to our first organisations.",
       "eyebrow": "Founding offer",
-      "remaining": "{remaining} of {total} founding places left",
+      "remaining": "{remaining, plural, one {# of {total} founding places left} other {# of {total} founding places left}}",
       "closedHook": "See today's packages",
       "meterLabel": "Founding places taken",
-      "meterText": "{taken} of {total} taken · updated every minute",
+      "meterText": "{taken, plural, one {# of {total} taken} other {# of {total} taken}} · updated every minute",
       "pillBody": "— every product for the first {total}"
     },
     "recommender": {
@@ -14278,6 +14278,16 @@
       "sentTitle": "Thanks — we received it",
       "tooMany": "Too many messages from this connection. Wait a minute and send it again — what you typed is kept.",
       "workEmail": "Work email"
+    },
+    "content": {
+      "englishOnly": "This page isn't available in French yet. Here is the English version in the meantime.",
+      "englishOnlyLink": "Open the English page"
+    },
+    "languageSuggestion": {
+      "label": "{target, select, fr {Langue} other {Language}}",
+      "text": "{target, select, fr {Ce site est aussi offert en français.} other {This site is also available in English.}}",
+      "go": "{target, select, fr {Voir cette page en français} other {View this page in English}}",
+      "stay": "{target, select, fr {Rester en anglais} other {Stay in French}}"
     }
   },
   "subscribe": {

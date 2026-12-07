@@ -28,7 +28,7 @@ test("API down → snapshot rendered with 'Prices as of' (English)", async ({ pa
 });
 
 test("API down → French page shows the French snapshot note", async ({ page }) => {
-  await page.goto("/fr/pricing");
+  await page.goto("/fr/tarifs");
   await expect(page.getByTestId("prices-as-of")).toContainText(
     longDate(snapshot.fr.as_of, "fr-CA"),
   );

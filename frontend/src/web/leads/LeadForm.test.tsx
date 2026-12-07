@@ -205,6 +205,18 @@ describe("lead forms (Q-02-T07)", () => {
     expect(lastBody()).toMatchObject({ locale: "fr-ca" });
   });
 
+  it("French demo request sends locale fr-ca (X-03-T10)", async () => {
+    apiRequest.mockResolvedValue(received);
+    const user = userEvent.setup();
+    wrap(<LeadForm type="demo" locale="fr-CA" />, "fr-CA");
+    await user.type(screen.getByLabelText("Votre nom"), "Élise Tremblay");
+    await user.type(screen.getByLabelText("Courriel professionnel"), "elise@cabinet.ca");
+    await user.type(screen.getByLabelText("Nom de l’entreprise"), "Cabinet Tremblay CPA");
+    await user.selectOptions(screen.getByLabelText("Province ou territoire"), "QC");
+    await user.click(screen.getByRole("button", { name: "Demander ma démo" }));
+    expect(lastBody()).toMatchObject({ type: "demo", province: "QC", locale: "fr-ca" });
+  });
+
   it.each(["contact", "demo", "partner", "newsletter"] as const)(
     "%s form has no axe violations, also with errors shown",
     async (type) => {

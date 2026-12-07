@@ -392,6 +392,7 @@ nav:
       - "Website — brand system": design/website/brand-web.md
       - "Website — usability test (3 visitors)": design/website/usability-test.md
       - "Website — content review checklist": design/website/content-checklist.md
+      - "Website — French copy (draft for approval)": design/website/french-copy.md
   - Security:
       - "Data-residency register": security/data-residency-register.md
       - "Security baseline (S-03)": security/security-baseline.md

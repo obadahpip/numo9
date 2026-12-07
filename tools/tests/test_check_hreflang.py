@@ -44,25 +44,25 @@ def test_parser() -> None:
 
 
 def test_reciprocal_pages_pass_also_on_a_local_server() -> None:
-    pages = good_site("/en/pricing", "/fr/pricing")
-    assert check_page("/fr/pricing", ORIGIN, ORIGIN, server(pages)) == []
+    pages = good_site("/en/pricing", "/fr/tarifs")
+    assert check_page("/fr/tarifs", ORIGIN, ORIGIN, server(pages)) == []
     local = "http://127.0.0.1:3101"
     assert check_page("/en/pricing", local, ORIGIN, server(pages)) == []
 
 
 def test_missing_return_link_and_self_reference() -> None:
-    pages = good_site("/en/pricing", "/fr/pricing")
-    pages["/fr/pricing"] = head(
-        ORIGIN + "/fr/pricing",
+    pages = good_site("/en/pricing", "/fr/tarifs")
+    pages["/fr/tarifs"] = head(
+        ORIGIN + "/fr/tarifs",
         {
             "en-CA": ORIGIN + "/en/about",
-            "fr-CA": ORIGIN + "/fr/pricing",
+            "fr-CA": ORIGIN + "/fr/tarifs",
             "x-default": ORIGIN + "/en/about",
         },
     )
     found = check_page("/en/pricing", ORIGIN, ORIGIN, server(pages))
     assert any("does not link back" in p for p in found)
-    found = check_page("/fr/pricing", ORIGIN, ORIGIN, server(pages))
+    found = check_page("/fr/tarifs", ORIGIN, ORIGIN, server(pages))
     assert any("answers 404" in p for p in found)
 
 
@@ -79,6 +79,20 @@ def test_codes_canonical_absolute_and_x_default() -> None:
     assert any("is not absolute" in p for p in found)
     assert any("does not list itself under en-CA" in p for p in found)
     assert any("x-default must be the English page" in p for p in found)
+
+
+def test_page_published_in_one_language_lists_itself_and_x_default() -> None:
+    """X-03-T03: an English-only legal page or article has en-CA + x-default only."""
+    own = ORIGIN + "/en/legal/terms"
+    pages = {"/en/legal/terms": head(own, {"en-CA": own, "x-default": own})}
+    assert check_page("/en/legal/terms", ORIGIN, ORIGIN, server(pages)) == []
+    fr = ORIGIN + "/fr/ressources/seulement"
+    pages = {"/fr/ressources/seulement": head(fr, {"fr-CA": fr, "x-default": fr})}
+    assert check_page("/fr/ressources/seulement", ORIGIN, ORIGIN, server(pages)) == []
+    pages = {"/en/legal/terms": head(own, {"en-CA": own})}
+    assert any(
+        "hreflang codes" in p for p in check_page("/en/legal/terms", ORIGIN, ORIGIN, server(pages))
+    )
 
 
 def test_sitemap_paths() -> None:

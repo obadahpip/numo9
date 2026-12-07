@@ -12,6 +12,13 @@ Every change goes through these functions (the Django admin editor, rollback, ``
   published revision while the next one waits;
 - ``unpublish`` — status ``archived``: off the site, history kept.
 
+Translations (X-03-T01): the ``Page`` groups its language versions. Each language is written and
+published on its own — publishing (or scheduling) a language whose latest version has no blocks
+is refused (``cms.page.body_required``): a French page needs French content, nothing is copied
+from English. ``save_revision(translated_from=…)`` links a translation to the other-language
+revision it was written from; ``translation_status`` lists every language with its status and
+whether its source has changed since (outdated).
+
 ``on_change`` hooks (``ON_PUBLISH``) run after commit for anything that changes what the public
 sees (the ISR revalidation webhook, Q-03-T09).
 """
@@ -86,10 +93,20 @@ def save_revision(
     note: str = "",
     user: Any = None,
     restored_from: PageRevision | None = None,
+    translated_from: PageRevision | None = None,
 ) -> PageRevision:
-    """Validate and store a new revision of the page in ``locale`` (created on first save)."""
+    """Validate and store a new revision of the page in ``locale`` (created on first save).
+
+    ``translated_from`` — the revision of the same page in another language this one translates;
+    kept on the language version until a later save names another source.
+    """
     if not title.strip():
         raise CmsError(errors.TITLE_REQUIRED)
+    if translated_from is not None and (
+        translated_from.page_locale.page_id != page.pk
+        or translated_from.page_locale.locale == locale
+    ):
+        raise CmsError(errors.TRANSLATION_SOURCE_INVALID)
     cleaned = clean_blocks(blocks)  # ContentInvalid: nothing stored
     _check_slug(page, locale, slug)
     page_locale = PageLocale.objects.select_for_update().filter(page=page, locale=locale).first()
@@ -117,10 +134,19 @@ def save_revision(
     page_locale.latest_revision = revision
     page_locale.slug = slug
     page_locale.updated_by = user
+    if translated_from is not None:
+        page_locale.translated_from = translated_from
     if page_locale.status == ContentStatus.ARCHIVED:
         page_locale.status = ContentStatus.DRAFT
     page_locale.save(
-        update_fields=["latest_revision", "slug", "updated_by", "status", "updated_at"]
+        update_fields=[
+            "latest_revision",
+            "slug",
+            "updated_by",
+            "status",
+            "translated_from",
+            "updated_at",
+        ]
     )
     log(
         "cms.page.saved",
@@ -131,6 +157,11 @@ def save_revision(
             "version": revision.number,
             "note": revision.note,
             "restored_from": restored_from.number if restored_from else None,
+            "translated_from": (
+                [translated_from.page_locale.locale, translated_from.number]
+                if translated_from
+                else None
+            ),
         },
     )
     return revision
@@ -140,12 +171,52 @@ def _locked(page_locale: PageLocale) -> PageLocale:
     return PageLocale.objects.select_for_update().get(pk=page_locale.pk)
 
 
+def _check_publishable(page_locale: PageLocale) -> None:
+    """A language goes on the site with its own content: a latest version with blocks."""
+    revision = page_locale.latest_revision
+    if revision is None:
+        raise CmsError(errors.NOTHING_TO_PUBLISH)
+    if not revision.blocks:
+        raise CmsError(errors.BODY_REQUIRED)
+
+
+def translation_status(page: Page) -> list[dict[str, Any]]:
+    """Every language version of ``page``: address, status, live or not, and translation state.
+
+    ``outdated`` is true when the version was translated from a revision of another language and
+    that language has a newer revision since — the translator should look again.
+    """
+    rows = page.locales.select_related("latest_revision", "translated_from__page_locale")
+    latest_by_locale = {row.locale: row.latest_revision for row in rows}
+    out: list[dict[str, Any]] = []
+    for row in rows.order_by("locale"):
+        source = row.translated_from
+        source_now = latest_by_locale.get(source.page_locale.locale) if source else None
+        out.append(
+            {
+                "locale": row.locale,
+                "slug": row.slug,
+                "status": row.status,
+                "live": row.published_revision_id is not None,
+                "version": row.latest_revision.number if row.latest_revision else None,
+                "translated_from": (
+                    {"locale": source.page_locale.locale, "version": source.number}
+                    if source
+                    else None
+                ),
+                "outdated": bool(
+                    source and source_now is not None and source_now.number > source.number
+                ),
+            }
+        )
+    return out
+
+
 @transaction.atomic
 def publish(page_locale: PageLocale, *, user: Any = None, event: str = "published") -> PageLocale:
     """Put the latest revision on the site now."""
     locked = _locked(page_locale)
-    if locked.latest_revision_id is None:
-        raise CmsError(errors.NOTHING_TO_PUBLISH)
+    _check_publishable(locked)
     locked.published_revision_id = locked.latest_revision_id
     locked.published_at = timezone.now()
     locked.status = ContentStatus.PUBLISHED
@@ -170,8 +241,7 @@ def publish(page_locale: PageLocale, *, user: Any = None, event: str = "publishe
 def schedule(page_locale: PageLocale, at: dt.datetime, *, user: Any = None) -> PageLocale:
     """Publish the latest revision at ``at`` (the scheduler runs every minute)."""
     locked = _locked(page_locale)
-    if locked.latest_revision_id is None:
-        raise CmsError(errors.NOTHING_TO_PUBLISH)
+    _check_publishable(locked)
     at = at.replace(second=0, microsecond=0)  # the scheduler ticks every minute
     if at <= timezone.now():
         raise CmsError(errors.SCHEDULE_IN_PAST)

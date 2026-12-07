@@ -7,7 +7,7 @@ const LOCALE = "x-middleware-request-x-numo9-locale";
 describe("middleware: website locale header (Q-01-T05)", () => {
   it("passes the URL language of website pages to the i18n request config", () => {
     expect(middleware(new NextRequest("http://localhost/en")).headers.get(LOCALE)).toBe("en-CA");
-    expect(middleware(new NextRequest("http://localhost/fr/pricing")).headers.get(LOCALE)).toBe(
+    expect(middleware(new NextRequest("http://localhost/fr/tarifs")).headers.get(LOCALE)).toBe(
       "fr-CA",
     );
   });
@@ -55,5 +55,39 @@ describe("middleware: website redirects (Q-01-T20)", () => {
     const response = middleware(new NextRequest("http://localhost/EN-CA/pricing?x=1"));
     expect(response.status).toBe(301);
     expect(response.headers.get("location")).toBe("http://localhost/en/pricing?x=1");
+  });
+});
+
+describe("middleware: localised French slugs (X-03-T02)", () => {
+  it("serves /fr/tarifs from the pricing route; the address bar keeps the French slug", () => {
+    const response = middleware(new NextRequest("http://localhost/fr/tarifs?x=1"));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-middleware-rewrite")).toBe("http://localhost/fr/pricing?x=1");
+    expect(response.headers.get("x-middleware-request-x-numo9-path")).toBe("/fr/pricing");
+    const product = middleware(new NextRequest("http://localhost/fr/produits/paie"));
+    expect(product.headers.get("x-middleware-rewrite")).toBe(
+      "http://localhost/fr/products/payroll",
+    );
+  });
+
+  it("sends the English spelling of a French page to its French address (301)", () => {
+    const response = middleware(new NextRequest("http://localhost/fr/pricing?x=1"));
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("http://localhost/fr/tarifs?x=1");
+    const legal = middleware(new NextRequest("http://localhost/fr/legal/privacy"));
+    expect(legal.headers.get("location")).toBe("http://localhost/fr/juridique/confidentialite");
+    const english = middleware(new NextRequest("http://localhost/en/tarifs"));
+    expect(english.headers.get("location")).toBe("http://localhost/en/pricing");
+    // one hop from a locale alias too
+    const alias = middleware(new NextRequest("http://localhost/FR-CA/pricing"));
+    expect(alias.headers.get("location")).toBe("http://localhost/fr/tarifs");
+  });
+
+  it("leaves English pages, shared slugs and app paths alone", () => {
+    for (const path of ["/en/pricing", "/fr/demo", "/fr/contact", "/fr", "/o/acme/home"]) {
+      const response = middleware(new NextRequest(`http://localhost${path}`));
+      expect(response.headers.get("location")).toBeNull();
+      expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+    }
   });
 });

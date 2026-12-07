@@ -9,7 +9,7 @@ DNS side is in the [DNS plan](dns-plan.md); go-live steps and routine checks in 
 | | Production (`NUMO9_SITE_ENV=production`) | Staging / anything else |
 |---|---|---|
 | Access | Public | Basic auth in Caddy (`Caddyfile.staging`), except `/healthz` and `/webhooks/*` |
-| `robots.txt` (`frontend/src/app/robots.ts`) | `Allow: /`; `Disallow:` the app (`/o/`, `/p/`, `/console`, `/account`, `/login`, `/signup`, …), `/api/`, `/pay/`, quotes / invoices links, `/cms/`; `Sitemap: https://www.<domain>/sitemap.xml` | `Disallow: /` — no sitemap |
+| `robots.txt` (`frontend/src/app/robots.ts`) | `Allow: /`; `Disallow:` the app (`/o/`, `/p/`, `/console`, `/account`, `/login`, `/signup`, …), `/api/`, `/pay/`, quotes / invoices links, `/cms/`; `Sitemap:` the sitemap of each language, `https://www.<domain>/sitemaps/en-ca.xml` and `…/fr-ca.xml` (X-03-T04) | `Disallow: /` — no sitemap |
 | `X-Robots-Tag` (middleware) | None on the website (`/en`, `/fr`) and the developer portal; `noindex` on every app page | `noindex, nofollow` on every page (and `noindex, nofollow, noarchive` from Caddy) |
 | `<meta name="robots">` | `index, follow` | `noindex, nofollow` |
 
@@ -40,19 +40,37 @@ staging deploy, `tools/ci/check_indexability.py "$STAGING_WEBSITE_URL" --expect 
 Checks: `frontend/src/web/seo/sitemap.test.ts` (entries, reciprocity, the XML Next renders parsed
 as XML with the sitemap and xhtml namespaces, canonical helpers).
 
+**Per-language sitemaps (X-03-T04).** `https://www.<domain>/sitemaps/en-ca.xml` and
+`/sitemaps/fr-ca.xml` (`frontend/src/app/sitemaps/[file]/route.ts`) split the same entries by
+language tree, with the same alternates; a page published in English only (a legal page whose
+French text isn't published, an article without a French translation) is in the English file
+only — its French address is a `noindex` notice. robots.txt names both files and
+`submit_sitemap.py` submits both to Google Search Console and Bing after each production deploy
+(the client's Search Console property; the combined `/sitemap.xml` stays for existing
+references and `check_hreflang.py --sitemap`). Checks: `localeSitemaps.test.ts` — the split,
+English-only exclusion, both files parsed as valid sitemap XML with self-referencing hreflang, the
+route's 404 for any other name.
+
 ## hreflang (Q-04-T06)
 
 Every website page carries, in its `<head>`, `<link rel="alternate" hreflang>` for `en-CA`,
 `fr-CA` and `x-default` (→ the English page) as absolute URLs on the canonical origin, plus its
 canonical (T05) — the same set on both language versions, so every page links to itself and its
-translation links back. Pages share their path across languages (`/en/pricing` ↔ `/fr/pricing`);
-blog articles use the CMS translation pair (different slugs); an article in one language only
-lists itself (and `x-default` → itself). The sitemap carries the same alternates.
+translation links back. French pages use localised slugs (X-03-T02: `/en/pricing` ↔
+`/fr/tarifs`, `/en/products/payroll` ↔ `/fr/produits/paie`; the English spelling under `/fr`
+answers a 301); blog articles use the CMS translation pair (different slugs); a legal page or
+article in one language only lists itself (and `x-default` → itself) — hreflang never points at
+a language whose text is not published (X-03-T03). A page published in English only, opened at
+its French address, shows a French notice and the English text (`lang="en-CA"`), is `noindex`
+and its canonical is the English page. The sitemap carries the same alternates.
 
 Automated checks:
 
 - `frontend/src/web/seo/hreflang.test.ts` — the helpers, and that **every** `page.tsx` of the
   website sets its alternates (a new page without them fails CI);
+- `frontend/src/web/seo/hreflangCheck.ts` (X-03-T03) — the validator's rules as a function, run
+  by `hreflangCheck.test.ts` over every page in both languages (0 errors) and by
+  `e2e/web/hreflang.spec.ts` over rendered pages;
 - `tools/ci/check_hreflang.py <base> [--origin https://www.<domain>] [--sitemap]` — the
   validator run against a running site (CI website job, T11; production after deploy): canonical
   = self, the three codes, absolute URLs, self-reference, return links answering 200 with the same

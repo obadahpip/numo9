@@ -45,6 +45,33 @@ export function webAlternates(current: WebSegment, path: string): Metadata["alte
   return alternatesFor(current, samePaths(path));
 }
 
+/**
+ * A CMS-driven page (legal) in the languages it is **published** in (X-03-T03): its own address
+ * when `page` is published in `current`, plus each language the CMS lists in `page.alternates`.
+ * No hreflang ever points at a language whose text isn't on the site.
+ */
+export function cmsPagePaths(
+  current: WebSegment,
+  path: string,
+  page: { alternates: { locale: string; slug: string }[] } | null,
+): LocalePaths {
+  if (page === null) return {};
+  const paths: LocalePaths = { [current]: webPath(current, path) };
+  for (const other of page.alternates) {
+    const segment: WebSegment = other.locale.toLowerCase().startsWith("fr") ? "fr" : "en";
+    paths[segment] ??= webPath(segment, path);
+  }
+  return paths;
+}
+
+/**
+ * Metadata of the French address of a page that exists in English only (X-03 edge case): the
+ * canonical is the English page, no hreflang, and the French route is not indexed.
+ */
+export function englishOnlyAlternates(englishPath: string): Metadata["alternates"] {
+  return { canonical: englishPath };
+}
+
 /** A blog article's address in its own language and in each translation the CMS knows. */
 export function articlePaths(
   segment: WebSegment,

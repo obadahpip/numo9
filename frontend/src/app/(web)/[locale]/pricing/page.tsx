@@ -59,7 +59,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       description: fm(m.lead),
       language: locale,
     }),
-    faqPage(faq),
+    faqPage(faq, locale),
     breadcrumbList([
       { name: "Numo9", path: webPath(segment, "/") },
       { name: fm(m.title), path: pricingPath },

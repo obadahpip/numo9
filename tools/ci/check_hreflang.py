@@ -1,17 +1,21 @@
-"""check_hreflang — hreflang and canonical tags of a running website (Q-04-T06).
+"""check_hreflang — hreflang and canonical tags of a running website (Q-04-T06, X-03-T03).
 
-    python tools/ci/check_hreflang.py http://127.0.0.1:3101 [--paths /en /fr/pricing …]
+    python tools/ci/check_hreflang.py http://127.0.0.1:3101 [--paths /en /fr/tarifs …]
     python tools/ci/check_hreflang.py https://www.numo9.ca --sitemap
 
 Fetches each page (by default the website's main pages in both languages; ``--sitemap`` reads
 every ``<loc>`` of ``/sitemap.xml``) and checks, like the usual hreflang validators:
 
 - a ``<link rel="canonical">`` that is absolute and points at the page itself (query dropped);
-- ``<link rel="alternate" hreflang>`` for ``en-CA``, ``fr-CA`` and ``x-default``, absolute URLs,
-  valid codes, one URL per code;
+- ``<link rel="alternate" hreflang>`` among ``en-CA``, ``fr-CA`` and ``x-default`` — always its
+  own language and ``x-default``, the other language when the page is published in it (a legal
+  page or article in one language lists only itself, X-03-T03) — absolute URLs, one URL per code;
 - the page lists itself (self-reference) under its own language;
 - **return links**: every alternate page answers 200 and lists the same set back;
-- ``x-default`` is the English page.
+- ``x-default`` is the English page (the only language's page when there is no English one).
+
+French pages use localised slugs (``/fr/tarifs``, X-03-T02); a check of ``/fr/pricing`` fails on
+the canonical, as the address redirects.
 
 ``--origin`` (default: the base URL) is the canonical origin the absolute URLs must use; pass
 the production origin when checking a local server started with ``NUMO9_SITE_URL`` set to it.
@@ -34,10 +38,10 @@ DEFAULT_PATHS = (
     "/en",
     "/fr",
     "/en/pricing",
-    "/fr/pricing",
+    "/fr/tarifs",
     "/en/products",
     "/en/products/payroll",
-    "/fr/products/tax",
+    "/fr/produits/taxes",
     "/en/accountants",
     "/en/demo",
     "/en/resources",
@@ -111,16 +115,18 @@ def check_page(path: str, base: str, origin: str, get: Fetch) -> list[str]:
     if links.canonical != own:
         problems.append(f"{path}: canonical {links.canonical!r}, expected {own!r}")
     codes = set(links.alternates)
-    if codes != EXPECTED:
+    segment = path.strip("/").split("/", 1)[0]
+    lang = LANG_OF_SEGMENT.get(segment)
+    required = {"x-default", *([lang] if lang else [])}
+    if not required <= codes or not codes <= EXPECTED:
         problems.append(f"{path}: hreflang codes {sorted(codes)}, expected {sorted(EXPECTED)}")
     for code, href in links.alternates.items():
         if urlsplit(href).scheme not in ("http", "https") or not href.startswith(origin):
             problems.append(f"{path}: hreflang {code} → {href!r} is not absolute on {origin}")
-    segment = path.strip("/").split("/", 1)[0]
-    lang = LANG_OF_SEGMENT.get(segment)
     if lang and links.alternates.get(lang) != own:
         problems.append(f"{path}: does not list itself under {lang}")
-    if links.alternates.get("x-default") != links.alternates.get("en-CA"):
+    default = links.alternates.get("en-CA") or links.alternates.get("fr-CA")
+    if links.alternates.get("x-default") != default:
         problems.append(f"{path}: x-default must be the English page")
     for code, href in links.alternates.items():
         if code == "x-default" or href == own:

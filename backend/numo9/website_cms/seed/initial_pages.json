@@ -29,6 +29,36 @@
       "title": "Why Numo9 revises invoices instead of voiding them",
       "topic": "product",
       "translation_key": "aa3c56bf-0871-5a5a-8718-8ddc1d9fc1b9"
+    },
+    {
+      "author_name": "L’équipe Numo9",
+      "body": "<p>Chaque inscrit aux fins de la TPS/TVH a une période de déclaration : l’intervalle couvert par chaque déclaration. L’ARC la détermine selon vos fournitures taxables annuelles et, dans certains cas, vous pouvez en choisir une plus courte.</p><h2>Comment l’ARC attribue votre période</h2><ul><li>Fournitures taxables annuelles de 1,5 million de dollars ou moins : déclaration annuelle, à moins que vous ne choisissiez une période mensuelle ou trimestrielle.</li><li>Plus de 1,5 million jusqu’à 6 millions de dollars : déclaration trimestrielle, ou mensuelle si vous le souhaitez.</li><li>Plus de 6 millions de dollars : déclaration mensuelle.</li></ul><p>Vérifiez les règles actuelles de l’ARC pour votre situation avant de changer de période.</p><h2>Pourquoi certaines entreprises produisent plus souvent</h2><p>Une entreprise qui obtient habituellement des remboursements — un exportateur, par exemple — peut préférer des déclarations mensuelles pour récupérer son argent plus vite. D’autres aiment mieux des paiements plus petits et plus fréquents.</p><h2>Suivre tout ça dans Numo9</h2><p>Réglez votre période de déclaration une seule fois dans les paramètres de Taxes. Numo9 prépare chaque déclaration à partir des opérations de la période et vous prévient avant l’échéance.</p><p><em>[Article provisoire rédigé pour la révision du client.]</em></p>",
+      "cover": null,
+      "excerpt": "Comment l’ARC fixe votre période de déclaration, quand vous pouvez en choisir une plus courte et comment suivre chaque échéance.",
+      "locale": "fr-ca",
+      "meta_description": "Comment l’ARC fixe votre période de déclaration, quand vous pouvez en choisir une plus courte et comment suivre chaque échéance.",
+      "publish_at": null,
+      "published_at": "2026-12-01T14:00:00+00:00",
+      "slug": "frequence-declaration-tps-tvh",
+      "status": "published",
+      "title": "Fréquence de déclaration de la TPS/TVH : mensuelle, trimestrielle ou annuelle?",
+      "topic": "sales-tax",
+      "translation_key": "316f9b3d-32ee-518f-bf82-15740c788caa"
+    },
+    {
+      "author_name": "L’équipe Numo9",
+      "body": "<p>Les clients demandent des changements après l’envoi d’une facture : une nouvelle adresse, une quantité corrigée, un rabais. Bien des logiciels vous obligent alors à annuler la facture et à en émettre une nouvelle, ce qui laisse des trous et des doublons que votre comptable doit expliquer.</p><h2>Les révisions gardent le fil</h2><p>Dans Numo9, le changement devient une révision : la facture 101 devient 101-1, puis 101-2 si elle change encore. Chaque version est conservée, avec qui a modifié quoi et quand.</p><h2>Ce que voit votre client</h2><p>Votre client ouvre toujours la version en vigueur, avec une mention indiquant qu’elle remplace la précédente. Les paiements déjà reçus restent rattachés à la facture.</p><h2>Ce que voit votre comptable</h2><p>Un seul numéro de facture, une piste complète et une déclaration de taxes établie uniquement à partir de la version en vigueur.</p><p><em>[Article provisoire rédigé pour la révision du client.]</em></p>",
+      "cover": null,
+      "excerpt": "Une facture modifiée garde son numéro et son historique : vous, votre client et votre comptable savez toujours quelle version compte.",
+      "locale": "fr-ca",
+      "meta_description": "Une facture modifiée garde son numéro et son historique : vous, votre client et votre comptable savez toujours quelle version compte.",
+      "publish_at": null,
+      "published_at": "2026-11-24T14:00:00+00:00",
+      "slug": "reviser-factures-plutot-qu-annuler",
+      "status": "published",
+      "title": "Pourquoi Numo9 révise les factures au lieu de les annuler",
+      "topic": "product",
+      "translation_key": "aa3c56bf-0871-5a5a-8718-8ddc1d9fc1b9"
     }
   ],
   "faq": [
@@ -64,6 +94,42 @@
       "locale": "en-ca",
       "position": 4,
       "question": "Is there a free trial?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "3e884cb6-f98e-5ed5-bd11-d160dd89a486"
+    },
+    {
+      "answer": "<p>Non. Les comptables et les cabinets utilisent Numo9 gratuitement. Chaque organisation choisit et paie son propre forfait.</p>",
+      "locale": "fr-ca",
+      "position": 1,
+      "question": "Les comptables paient-ils pour Numo9?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "6318ca0c-fc02-593e-8a1f-e71a4f5defb6"
+    },
+    {
+      "answer": "<p>Non. Les prix sont affichés avant la TPS/TVH, qui s’ajoute selon votre province.</p>",
+      "locale": "fr-ca",
+      "position": 2,
+      "question": "Les prix incluent-ils la TPS/TVH?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "e0fd9e65-7374-5749-ab28-74c71500cb56"
+    },
+    {
+      "answer": "<p>Oui. Vous pouvez passer à un autre forfait en tout temps; le changement est calculé au prorata.</p>",
+      "locale": "fr-ca",
+      "position": 3,
+      "question": "Puis-je changer de forfait plus tard?",
+      "status": "published",
+      "topic": "pricing",
+      "translation_key": "6473b8c8-aa58-58ce-ab54-2fea682bd986"
+    },
+    {
+      "answer": "<p>Oui. Chaque nouvelle organisation peut essayer Numo9 gratuitement pendant 30 jours, une fois par entreprise.</p>",
+      "locale": "fr-ca",
+      "position": 4,
+      "question": "Y a-t-il un essai gratuit?",
       "status": "published",
       "topic": "pricing",
       "translation_key": "3e884cb6-f98e-5ed5-bd11-d160dd89a486"
@@ -109,6 +175,40 @@
           "published": true,
           "slug": "about",
           "title": "About Numo9"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p>Numo9 est un logiciel de comptabilité pour les entreprises canadiennes et les comptables qui les accompagnent. Son nom vient de notre devise : les chiffres bâtissent un avenir meilleur.</p><h2>Ce en quoi nous croyons</h2><ul><li>Un comptable ne devrait jamais payer pour travailler avec ses clients.</li><li>Les prix devraient se lire avant de s’inscrire.</li><li>Les taxes de vente et la paie canadiennes ont leur place dans le logiciel, pas dans un chiffrier à côté.</li><li>Une correction doit laisser une trace : une facture se révise, elle n’est jamais remplacée en silence.</li></ul><h2>Qui nous sommes</h2><p>Numo9 est conçu par une petite équipe de comptables et d’ingénieurs. [Texte provisoire rédigé pour la révision du client — à remplacer par l’histoire de Profitex.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Numo9 est un logiciel de comptabilité pour les entreprises canadiennes et les comptables qui les accompagnent.",
+          "meta_title": "",
+          "published": true,
+          "slug": "about",
+          "title": "À propos de Numo9"
         }
       ]
     },
@@ -132,6 +232,23 @@
           "published": true,
           "slug": "contact",
           "title": "Contact us"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p>Des questions sur les forfaits, le transfert de vos livres depuis un autre logiciel ou le travail avec votre comptable? Nous lisons chaque message.</p><p>[Texte provisoire rédigé pour la révision du client.]</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Joindre Numo9 : forfaits, transfert de vos livres, comptables et soutien.",
+          "meta_title": "",
+          "published": true,
+          "slug": "contact",
+          "title": "Nous joindre"
         }
       ]
     },
@@ -205,6 +322,73 @@
           "published": true,
           "slug": "for-accountants",
           "title": "For accountants"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Je suis comptable",
+                "heading": "Gratuit pour les comptables, pour de bon",
+                "primary_cta": {
+                  "href": "/signup/accountant",
+                  "label": "Créer un compte comptable gratuit"
+                },
+                "subheading": "Un seul espace de travail pour toutes vos organisations clientes, avec les outils dont votre cabinet a besoin.",
+                "tone": "dark"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "columns": 2,
+                "heading": "Tout votre cabinet au même endroit",
+                "items": [
+                  {
+                    "body": "Voyez d’un coup d’œil le forfait, les échéances de production et les travaux en cours de chaque organisation.",
+                    "icon": "people",
+                    "title": "Tous vos clients dans un seul répertoire"
+                  },
+                  {
+                    "body": "Vos clients approuvent, signent et téléversent ce que vous leur demandez, au même endroit.",
+                    "icon": "globe",
+                    "title": "Un portail pour vos clients"
+                  },
+                  {
+                    "body": "Les échéances de TPS/TVH, de versements de retenues et d’impôt des sociétés découlent des paramètres de chaque client.",
+                    "icon": "clock",
+                    "title": "Des échéances tirées des cycles de production"
+                  },
+                  {
+                    "body": "Des feuilles de travail branchées directement sur le grand livre : vos chiffres concordent.",
+                    "icon": "chart",
+                    "title": "Dossiers de travail"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "body": "Invitez une organisation cliente et commencez à travailler dans ses livres le jour même.",
+                "heading": "Amenez vos clients avec vous",
+                "primary_cta": {
+                  "href": "/signup/accountant",
+                  "label": "Créer un compte comptable gratuit"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Un compte Numo9 et un espace de cabinet gratuits pour les comptables et leurs équipes.",
+          "meta_title": "",
+          "published": true,
+          "slug": "for-accountants",
+          "title": "Pour les comptables"
         }
       ]
     },
@@ -389,6 +573,184 @@
           "published": true,
           "slug": "home",
           "title": "Numo9"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "La comptabilité canadienne, conçue avec des comptables",
+                "heading": "Les chiffres bâtissent un avenir meilleur",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "subheading": "Livres, TPS/TVH, paie et inventaire réunis au même endroit. Les comptables et leurs cabinets utilisent Numo9 gratuitement.",
+                "tone": "dark"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Pensé pour la réalité des entreprises canadiennes",
+                "items": [
+                  {
+                    "body": "Modifiez une facture approuvée sans perdre les versions précédentes; le lien de votre client affiche toujours la version à jour.",
+                    "icon": "document",
+                    "title": "Des révisions, pas des annulations"
+                  },
+                  {
+                    "body": "Importez un relevé et continuez votre travail. Rien dans vos livres n’attend une connexion bancaire.",
+                    "icon": "bank",
+                    "title": "Des comptes bancaires sans flux obligatoire"
+                  },
+                  {
+                    "body": "Votre livre comptable et votre livre fiscal côte à côte, à partir des mêmes écritures.",
+                    "icon": "ledger",
+                    "title": "Deux livres, une saisie"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "body": "Factures révisables, factures fournisseurs, comptes bancaires avec ou sans flux et rapports fiables pour votre comptable.",
+                "bullets": [
+                  "Révisez une facture approuvée et gardez toutes ses versions",
+                  "Importez un relevé bancaire quand il n’y a pas de flux",
+                  "Fermez vos périodes sans bloquer votre compte bancaire"
+                ],
+                "heading": "Des livres qui suivent votre rythme",
+                "image_side": "right",
+                "link": {
+                  "href": "/products/accounting",
+                  "label": "Découvrir Comptabilité"
+                },
+                "product": "accounting"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Des déclarations préparées à partir des opérations comptabilisées, des périodes qui suivent votre fréquence de production et un livre fiscal distinct pour votre comptable.",
+                "bullets": [
+                  "Déclarations de TPS/TVH et de TVQ tirées de vos livres",
+                  "Un calendrier de production réglé sur votre fréquence",
+                  "Le livre fiscal à côté du livre comptable"
+                ],
+                "heading": "La TPS/TVH et la TVQ, directement de vos livres",
+                "image_side": "left",
+                "link": {
+                  "href": "/products/tax",
+                  "label": "Découvrir Taxes"
+                },
+                "product": "tax"
+              },
+              "id": "product-highlight-2",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "RPC, AE et impôt pour chaque province, talons de paie par courriel, versements et feuillets de fin d’année.",
+                "bullets": [
+                  "Des paies que vous vérifiez avant de les approuver",
+                  "Fichier de dépôt direct (CPA 005)",
+                  "Feuillets T4, T4A et relevés 1 en fin d’année"
+                ],
+                "heading": "Une paie qui connaît le Canada",
+                "image_side": "right",
+                "link": {
+                  "href": "/products/payroll",
+                  "label": "Découvrir Paie"
+                },
+                "product": "payroll"
+              },
+              "id": "product-highlight-3",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Stocks par emplacement, coût moyen ou PEPS, suggestions de réapprovisionnement et dénombrements.",
+                "bullets": [
+                  "Stocks par emplacement",
+                  "Seuils et suggestions de réapprovisionnement",
+                  "Lots, numéros de série et dates d’expiration"
+                ],
+                "heading": "Sachez ce qu’il y a sur vos tablettes",
+                "image_side": "left",
+                "link": {
+                  "href": "/products/inventory",
+                  "label": "Découvrir Inventaire"
+                },
+                "product": "inventory"
+              },
+              "id": "product-highlight-4",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Échéanciers de prêts, intérêts comptabilisés et rapports financiers qui montrent où va l’argent.",
+                "bullets": [
+                  "Registre des prêts avec échéanciers",
+                  "Intérêts comptabilisés pour vous",
+                  "Indicateurs et rapports financiers"
+                ],
+                "heading": "Vos prêts et votre trésorerie, en toute clarté",
+                "image_side": "right",
+                "link": {
+                  "href": "/products/finance",
+                  "label": "Découvrir Finance"
+                },
+                "product": "finance"
+              },
+              "id": "product-highlight-5",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "body": "Votre compte Numo9 et l’espace de travail de votre cabinet sont gratuits, aussi longtemps que vous les utilisez.",
+                "heading": "Vous êtes comptable?",
+                "primary_cta": {
+                  "href": "/for-accountants",
+                  "label": "Créer un compte comptable gratuit"
+                },
+                "tone": "light"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-2",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Comptabilité, taxes, paie et inventaire canadiens au même endroit — gratuit pour les comptables.",
+          "meta_title": "",
+          "published": true,
+          "slug": "home",
+          "title": "Numo9"
         }
       ]
     },
@@ -412,6 +774,23 @@
           "published": false,
           "slug": "legal-acceptable-use",
           "title": "Acceptable use policy"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Objet</h2><p>Cette politique décrit ce qu’il est interdit de faire avec Numo9, afin que le service demeure sûr et fiable pour tous.</p><h2>Interdictions</h2><ul><li>Enfreindre la loi, notamment les lois fiscales, les lois sur la protection des renseignements personnels et la Loi canadienne anti-pourriel.</li><li>Tenter d’accéder aux données d’une autre organisation ou de contourner les mesures de sécurité.</li><li>Transmettre des logiciels malveillants ou surcharger le service.</li><li>Revendre l’accès au service sans entente avec Numo9.</li></ul><h2>En cas de manquement</h2><p>Selon la gravité du manquement, Numo9 peut vous adresser un avertissement, restreindre certaines fonctions ou suspendre le compte. Sauf urgence, nous vous avisons avant d’agir et vous pouvez contester la décision en nous écrivant à partir de la page <a href=\"/contact\" rel=\"noopener noreferrer\">Nous joindre</a>.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Politique d’utilisation acceptable de Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-acceptable-use",
+          "title": "Politique d’utilisation acceptable"
         }
       ]
     },
@@ -435,6 +814,23 @@
           "published": false,
           "slug": "legal-cookies",
           "title": "Cookie notice"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Notre approche</h2><p>Le site Web de Numo9 n’utilise aucun témoin de suivi ni de publicité. Les visites sont comptées au moyen d’une mesure d’audience sans témoin, qui ne permet pas de vous identifier.</p><h2>Témoins nécessaires à l’application</h2><ul><li>Les témoins de session et de sécurité, déposés seulement lorsque vous vous connectez.</li><li>Votre choix de langue, pour vous présenter le site et l’application dans la langue que vous avez choisie.</li></ul><h2>Vos choix</h2><p>Comme ces témoins sont nécessaires au fonctionnement du service, ils ne peuvent pas être désactivés pendant que vous êtes connecté. Vous pouvez les supprimer en tout temps dans les paramètres de votre navigateur.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Avis sur les témoins (cookies) de Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-cookies",
+          "title": "Avis sur les témoins"
         }
       ]
     },
@@ -458,6 +854,23 @@
           "published": false,
           "slug": "legal-privacy",
           "title": "Privacy policy"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Notre engagement</h2><p>Numo9 traite les renseignements personnels conformément à la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) et, au Québec, à la Loi sur la protection des renseignements personnels dans le secteur privé, telle que modifiée par la Loi 25.</p><h2>Renseignements que nous recueillons</h2><ul><li>Les renseignements de votre compte : nom, adresse courriel, organisation, province.</li><li>Les livres que vous tenez dans Numo9, y compris les renseignements sur vos clients, vos fournisseurs et vos employés.</li><li>Les renseignements techniques nécessaires au fonctionnement sécuritaire du service : historique des connexions, type d’appareil et de navigateur.</li></ul><h2>Pourquoi nous les recueillons</h2><p>Pour fournir le service auquel vous êtes abonné, le facturer, en assurer la sécurité et respecter nos obligations légales. Nous ne vendons aucun renseignement personnel et ne l’utilisons pas à des fins publicitaires.</p><h2>Consentement et vos droits</h2><p>Nous recueillons vos renseignements avec votre consentement, pour les fins décrites ici. Vous pouvez retirer votre consentement, demander l’accès à vos renseignements, les faire rectifier ou, au Québec, en demander la portabilité. Nous répondons à toute demande dans les 30 jours.</p><h2>Technologies de suivi</h2><p>Le site Web de Numo9 n’utilise aucun témoin de suivi ni de publicité. Aucune technologie permettant de vous identifier, de vous localiser ou d’établir votre profil n’est activée sans votre consentement. Les témoins nécessaires au service sont décrits dans notre <a href=\"/legal/cookies\" rel=\"noopener noreferrer\">avis sur les témoins</a>.</p><h2>Hébergement et fournisseurs de services</h2><p>Nous confions certains traitements à des fournisseurs de services (hébergement, envoi de courriels, paiement) liés par contrat à des obligations de confidentialité et de sécurité équivalentes aux nôtres. Avant toute communication de renseignements personnels à l’extérieur du Québec, nous procédons à une évaluation des facteurs relatifs à la vie privée, comme l’exige la Loi 25.</p><h2>Conservation</h2><p>Nous conservons les renseignements de votre compte tant qu’il est actif, puis pendant les délais exigés par les lois fiscales canadiennes pour les registres comptables, généralement six ans après la fin de l’exercice visé. Ils sont ensuite détruits de façon sécuritaire.</p><h2>Incidents de confidentialité</h2><p>Nous tenons un registre des incidents de confidentialité et avisons sans délai les personnes concernées et les autorités compétentes de tout incident présentant un risque de préjudice sérieux.</p><h2>Responsable de la protection des renseignements personnels</h2><p>La personne ayant la plus haute autorité au sein de Numo9 agit comme responsable de la protection des renseignements personnels. Pour exercer vos droits ou poser une question, écrivez-nous à partir de la page <a href=\"/contact\" rel=\"noopener noreferrer\">Nous joindre</a> en indiquant « Confidentialité » dans votre message.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Comment Numo9 protège vos renseignements personnels (LPRPDE et Loi 25).",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-privacy",
+          "title": "Politique de confidentialité"
         }
       ]
     },
@@ -481,6 +894,23 @@
           "published": false,
           "slug": "legal-security",
           "title": "Security"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Comment nous protégeons vos livres</h2><ul><li>Des connexions chiffrées (HTTPS) partout.</li><li>La vérification en deux étapes pour chaque compte, et un nouveau code pour les actions sensibles comme les paiements d’impôt importants.</li><li>Les données de chaque organisation séparées de celles des autres.</li><li>Un journal d’audit de chaque modification.</li><li>Des sauvegardes régulières, dont la restauration est testée.</li></ul><h2>Signaler une vulnérabilité</h2><p>Si vous croyez avoir trouvé une faille de sécurité, écrivez-nous à partir de la page <a href=\"/contact\" rel=\"noopener noreferrer\">Nous joindre</a> en indiquant « Sécurité » dans votre message, sans divulguer publiquement la faille ni accéder aux données d’autrui. Nous accusons réception dans un délai de deux jours ouvrables et vous tenons informé jusqu’à la correction.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Comment Numo9 protège vos livres.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-security",
+          "title": "Sécurité"
         }
       ]
     },
@@ -504,6 +934,23 @@
           "published": false,
           "slug": "legal-terms",
           "title": "Terms of service"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>1. Parties</h2><p>Les présentes conditions d’utilisation lient Numo9 et l’organisation ou le cabinet qui ouvre un compte, ainsi que chaque personne qui utilise ce compte. En créant un compte ou en utilisant Numo9, vous acceptez ces conditions.</p><h2>2. Votre compte</h2><p>Vous gardez vos identifiants confidentiels, fournissez des renseignements exacts sur votre organisation et êtes responsable des personnes que vous invitez. Avisez-nous sans délai de toute utilisation non autorisée de votre compte.</p><h2>3. Forfaits, essais et paiement</h2><p>Chaque organisation peut essayer Numo9 gratuitement pendant 30 jours, une fois par entreprise, puis choisit un forfait. Les prix sont en dollars canadiens, avant TPS/TVH et TVQ, et sont facturés mensuellement ou annuellement selon la période choisie. Les comptables et les cabinets utilisent Numo9 gratuitement. Un changement de forfait est calculé au prorata.</p><h2>4. Vos données</h2><p>Vos livres vous appartiennent. Vous pouvez les exporter en tout temps, y compris pendant les 90 jours qui suivent la résiliation de votre abonnement. Nous traitons les renseignements personnels conformément à notre <a href=\"/legal/privacy\" rel=\"noopener noreferrer\">politique de confidentialité</a>.</p><h2>5. Utilisation acceptable</h2><p>L’utilisation de Numo9 est soumise à la <a href=\"/legal/acceptable-use\" rel=\"noopener noreferrer\">politique d’utilisation acceptable</a>.</p><h2>6. Disponibilité et modifications</h2><p>Nous maintenons le service avec diligence et annonçons à l’avance les entretiens planifiés sur notre page d’état du système. Toute modification importante des présentes conditions vous est communiquée au moins 30 jours avant son entrée en vigueur. Vous pouvez résilier votre abonnement en tout temps à partir des paramètres de votre organisation.</p><h2>7. Responsabilité et droit applicable</h2><p>Dans la mesure permise par la loi, la responsabilité de Numo9 est limitée aux sommes payées pour le service au cours des 12 mois précédant l’événement en cause. Les présentes conditions sont régies par les lois de la province où Numo9 a son siège et par les lois fédérales du Canada qui s’y appliquent. Si vous résidez au Québec, les règles d’ordre public de la Loi sur la protection du consommateur demeurent applicables, le cas échéant.</p><h2>8. Langue</h2><p>Les présentes conditions sont offertes en français et en anglais; les deux versions ont la même valeur.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Conditions d’utilisation de Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-terms",
+          "title": "Conditions d’utilisation"
         }
       ]
     },
@@ -568,6 +1015,64 @@
           "published": true,
           "slug": "pricing",
           "title": "Packages and pricing"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "heading": "Forfaits et tarifs",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "subheading": "Un abonnement par organisation. Les comptables ne paient jamais. Les prix affichés excluent la TPS/TVH.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "default_interval": "annual",
+                "show_matrix": true,
+                "show_toggle": true
+              },
+              "id": "pricing-embed-1",
+              "type": "pricing_embed"
+            },
+            {
+              "data": {
+                "heading": "Questions sur les tarifs",
+                "source": "topic",
+                "topic": "pricing"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Choisissez le forfait qui convient à votre entreprise. Prix avant TPS/TVH.",
+          "meta_title": "",
+          "published": true,
+          "slug": "pricing",
+          "title": "Forfaits et tarifs"
         }
       ]
     },
@@ -675,6 +1180,107 @@
           "published": true,
           "slug": "products-accounting",
           "title": "Accounting"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Comptabilité",
+                "heading": "Des livres qui suivent votre rythme",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "Voir les forfaits"
+                },
+                "subheading": "Factures révisables, factures fournisseurs, comptes bancaires avec ou sans flux et rapports fiables pour votre comptable.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Révisez une facture approuvée et gardez toutes ses versions",
+                  "Importez un relevé bancaire quand il n’y a pas de flux",
+                  "Fermez vos périodes sans bloquer votre compte bancaire"
+                ],
+                "heading": "Ce que Comptabilité fait pour vous",
+                "product": "accounting"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Conçu pour la tenue de livres à la canadienne",
+                "items": [
+                  {
+                    "body": "Modifiez une facture déjà envoyée : Numo9 émet une révision (101-1, 101-2) et conserve chaque version — sans annuler ni tout ressaisir.",
+                    "icon": "document",
+                    "title": "Des factures qui gardent leur historique"
+                  },
+                  {
+                    "body": "Inscrivez dépenses, encaissements et virements sur n’importe quel compte, tout de suite. Un flux bancaire aide, mais rien ne l’attend.",
+                    "icon": "bank",
+                    "title": "Des comptes bancaires jamais bloqués"
+                  },
+                  {
+                    "body": "Saisissez vos factures fournisseurs, joignez le reçu et payez à temps; chaque paiement va au bon compte.",
+                    "icon": "receipt",
+                    "title": "Factures fournisseurs et dépenses au même endroit"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions sur ce produit",
+                "items": [
+                  {
+                    "answer": "<p>Oui. Numo9 crée une révision de la facture qui intègre le changement, conserve la version précédente et indique à votre client laquelle est en vigueur.</p>",
+                    "question": "Puis-je modifier une facture après l’avoir envoyée?"
+                  },
+                  {
+                    "answer": "<p>Non. Vos comptes bancaires, de carte de crédit et de caisse fonctionnent dès que vous les ajoutez. Les flux et l’importation de relevés sont facultatifs.</p>",
+                    "question": "Ai-je besoin d’un flux bancaire pour commencer?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Factures révisables, factures fournisseurs, comptes bancaires avec ou sans flux et rapports fiables pour votre comptable.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-accounting",
+          "title": "Comptabilité"
         }
       ]
     },
@@ -774,6 +1380,103 @@
           ],
           "locale": "en-ca",
           "meta_description": "Loan schedules, interest postings and finance reports that show where the money goes.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-finance",
+          "title": "Finance"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Finance",
+                "heading": "Vos prêts et votre trésorerie, en toute clarté",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "Voir les forfaits"
+                },
+                "subheading": "Échéanciers de prêts, intérêts comptabilisés et rapports financiers qui montrent où va l’argent.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Registre des prêts avec échéanciers",
+                  "Intérêts comptabilisés pour vous",
+                  "Indicateurs et rapports financiers"
+                ],
+                "heading": "Ce que Finance fait pour vous",
+                "product": "finance"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Des prêts faciles à suivre",
+                "items": [
+                  {
+                    "body": "Inscrivez vos prêts à terme, marges de crédit et prêts d’actionnaires avec leurs taux et leurs modalités.",
+                    "icon": "finance",
+                    "title": "Tous vos prêts dans une seule liste"
+                  },
+                  {
+                    "body": "Voyez chaque versement réparti entre capital et intérêts, pour toute la durée du prêt.",
+                    "icon": "clock",
+                    "title": "Des échéanciers calculés pour vous"
+                  },
+                  {
+                    "body": "Les versements comptabilisent capital et intérêts dans les bons comptes : votre bilan concorde avec celui du prêteur.",
+                    "icon": "ledger",
+                    "title": "Des intérêts inscrits dans vos livres"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions sur ce produit",
+                "items": [
+                  {
+                    "answer": "<p>Oui. Entrez le solde actuel, le taux et la durée restante : Numo9 établit l’échéancier à partir de là.</p>",
+                    "question": "Puis-je inscrire un prêt que j’ai déjà?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Échéanciers de prêts, intérêts comptabilisés et rapports financiers qui montrent où va l’argent.",
           "meta_title": "",
           "published": true,
           "slug": "products-finance",
@@ -881,6 +1584,103 @@
           "published": true,
           "slug": "products-inventory",
           "title": "Inventory"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Inventaire",
+                "heading": "Sachez ce qu’il y a sur vos tablettes",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "Voir les forfaits"
+                },
+                "subheading": "Stocks par emplacement, coût moyen ou PEPS, suggestions de réapprovisionnement et dénombrements.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Stocks par emplacement",
+                  "Seuils et suggestions de réapprovisionnement",
+                  "Lots, numéros de série et dates d’expiration"
+                ],
+                "heading": "Ce qu’Inventaire fait pour vous",
+                "product": "inventory"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Sachez ce qu’il y a sur vos tablettes",
+                "items": [
+                  {
+                    "body": "Suivez les quantités dans chaque entrepôt, magasin ou camionnette, et transférez des stocks de l’un à l’autre.",
+                    "icon": "inventory",
+                    "title": "Stocks par emplacement"
+                  },
+                  {
+                    "body": "Chaque vente inscrit le coût des marchandises vendues au coût de l’article : vos marges sont toujours à jour.",
+                    "icon": "chart",
+                    "title": "Le coût comptabilisé pour vous"
+                  },
+                  {
+                    "body": "Fixez un minimum pour chaque article et voyez quoi commander avant d’être en rupture.",
+                    "icon": "check",
+                    "title": "Seuils de réapprovisionnement"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions sur ce produit",
+                "items": [
+                  {
+                    "answer": "<p>Oui. Les articles facturés diminuent les stocks et ceux des factures fournisseurs les augmentent, dans les mêmes livres que tout le reste.</p>",
+                    "question": "Inventaire fonctionne-t-il avec mes factures clients et fournisseurs?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Stocks par emplacement, coût moyen ou PEPS, suggestions de réapprovisionnement et dénombrements.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-inventory",
+          "title": "Inventaire"
         }
       ]
     },
@@ -988,6 +1788,107 @@
           "published": true,
           "slug": "products-payroll",
           "title": "Payroll"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Paie",
+                "heading": "Une paie qui connaît le Canada",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "Voir les forfaits"
+                },
+                "subheading": "RPC, AE et impôt pour chaque province, talons de paie par courriel, versements et feuillets de fin d’année.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Des paies que vous vérifiez avant de les approuver",
+                  "Fichier de dépôt direct (CPA 005)",
+                  "Feuillets T4, T4A et relevés 1 en fin d’année"
+                ],
+                "heading": "Ce que Paie fait pour vous",
+                "product": "payroll"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Payez juste, à chaque jour de paie",
+                "items": [
+                  {
+                    "body": "RPC, AE et impôt pour chaque province, ainsi que RRQ et RQAP pour les employés du Québec.",
+                    "icon": "payroll",
+                    "title": "Toutes les provinces"
+                  },
+                  {
+                    "body": "Vos employés reçoivent leur talon de paie par courriel et retrouvent talons et feuillets antérieurs dans leur propre portail.",
+                    "icon": "people",
+                    "title": "Talons de paie par courriel"
+                  },
+                  {
+                    "body": "Versements des retenues à la source selon votre catégorie d’auteur de versements, puis feuillets T4, T4A et relevés 1 en fin d’année.",
+                    "icon": "document",
+                    "title": "Versements et fin d’année"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions sur ce produit",
+                "items": [
+                  {
+                    "answer": "<p>Oui. Chaque paie montre toutes les lignes et la façon dont elles ont été calculées; rien n’est payé ni comptabilisé avant votre approbation.</p>",
+                    "question": "Puis-je vérifier une paie avant qu’elle soit finale?"
+                  },
+                  {
+                    "answer": "<p>Numo9 produit un fichier de dépôt direct (CPA 005) pour votre banque, ou vous inscrivez des chèques et d’autres modes de paiement.</p>",
+                    "question": "Comment les employés sont-ils payés?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "RPC, AE et impôt pour chaque province, talons de paie par courriel, versements et feuillets de fin d’année.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-payroll",
+          "title": "Paie"
         }
       ]
     },
@@ -1095,6 +1996,107 @@
           "published": true,
           "slug": "products-tax",
           "title": "Tax"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "eyebrow": "Taxes",
+                "heading": "La TPS/TVH et la TVQ, directement de vos livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/pricing",
+                  "label": "Voir les forfaits"
+                },
+                "subheading": "Des déclarations préparées à partir des opérations comptabilisées, des périodes qui suivent votre fréquence de production et un livre fiscal distinct pour votre comptable.",
+                "tone": "light"
+              },
+              "id": "hero-1",
+              "type": "hero"
+            },
+            {
+              "data": {
+                "bullets": [
+                  "Déclarations de TPS/TVH et de TVQ tirées de vos livres",
+                  "Un calendrier de production réglé sur votre fréquence",
+                  "Le livre fiscal à côté du livre comptable"
+                ],
+                "heading": "Ce que Taxes fait pour vous",
+                "product": "tax"
+              },
+              "id": "product-highlight-1",
+              "type": "product_highlight"
+            },
+            {
+              "data": {
+                "columns": 3,
+                "heading": "Les taxes de vente, sans chiffrier",
+                "items": [
+                  {
+                    "body": "Chaque vente et chaque achat porte son code de taxe : la déclaration se construit ligne par ligne à partir de ce que vous avez déjà inscrit.",
+                    "icon": "tax",
+                    "title": "Déclarations de TPS/TVH tirées de vos livres"
+                  },
+                  {
+                    "body": "Les entreprises inscrites au Québec obtiennent la déclaration de TVQ à côté de celle de TPS/TVH, à partir des mêmes opérations.",
+                    "icon": "globe",
+                    "title": "La TVQ pour le Québec"
+                  },
+                  {
+                    "body": "Mensuelle, trimestrielle ou annuelle : indiquez la période que l’ARC vous a attribuée et Numo9 vous le rappelle avant chaque échéance.",
+                    "icon": "clock",
+                    "title": "Votre cycle de production"
+                  }
+                ]
+              },
+              "id": "feature-grid-1",
+              "type": "feature_grid"
+            },
+            {
+              "data": {
+                "heading": "Questions sur ce produit",
+                "items": [
+                  {
+                    "answer": "<p>Toutes les provinces et tous les territoires : la TPS, la TVH au taux de chaque province et la TVQ pour les inscrits au Québec.</p>",
+                    "question": "Quelles provinces Taxes prend-il en charge?"
+                  },
+                  {
+                    "answer": "<p>Oui. Votre comptable travaille gratuitement dans votre organisation et peut vérifier chaque ligne ainsi que les opérations qui la composent.</p>",
+                    "question": "Mon comptable peut-il vérifier la déclaration avant sa production?"
+                  }
+                ],
+                "source": "inline"
+              },
+              "id": "faq-1",
+              "type": "faq"
+            },
+            {
+              "data": {
+                "body": "Essayez tous les produits gratuitement pendant 30 jours, ou explorez d’abord une entreprise de démonstration toute prête.",
+                "heading": "Lancez-vous avec vos propres livres",
+                "primary_cta": {
+                  "href": "/signup",
+                  "label": "Essai gratuit de 30 jours"
+                },
+                "secondary_cta": {
+                  "href": "/demo",
+                  "label": "Essayer la démo"
+                },
+                "tone": "brand"
+              },
+              "id": "cta-1",
+              "type": "cta"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Des déclarations préparées à partir des opérations comptabilisées, selon votre fréquence, et un livre fiscal distinct pour votre comptable.",
+          "meta_title": "",
+          "published": true,
+          "slug": "products-tax",
+          "title": "Taxes"
         }
       ]
     }

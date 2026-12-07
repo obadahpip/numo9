@@ -7,7 +7,7 @@ import { buildSitemap, collectArticles, collectLegal, SITEMAP_PATHS } from "./si
 const ORIGIN = "https://www.numo9.ca";
 const article = {
   segment: "en" as const,
-  paths: { en: "/en/resources/gst-basics", fr: "/fr/resources/tps-notions" },
+  paths: { en: "/en/resources/gst-basics", fr: "/fr/ressources/tps-notions" },
   publishedAt: "2026-11-30T15:00:00Z",
 };
 
@@ -18,7 +18,7 @@ describe("sitemap (Q-04-T05)", () => {
     expect(urls).toHaveLength(SITEMAP_PATHS.length * 2);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain("https://www.numo9.ca/en");
-    expect(urls).toContain("https://www.numo9.ca/fr/products/payroll");
+    expect(urls).toContain("https://www.numo9.ca/fr/produits/paie");
     expect(urls.some((u) => u.includes("/legal/"))).toBe(false); // none published here
     expect(urls.some((u) => u.includes("/start/") || u.includes("/o/"))).toBe(false);
     for (const url of urls) expect(url.startsWith(`${ORIGIN}/`)).toBe(true);
@@ -59,7 +59,7 @@ describe("sitemap (Q-04-T05)", () => {
         "x-default",
       ]);
     }
-    expect(xml).toContain("https://www.numo9.ca/fr/resources/tps-notions");
+    expect(xml).toContain("https://www.numo9.ca/fr/ressources/tps-notions");
     expect(xml.length).toBeLessThan(50 * 1024 * 1024); // the protocol's 50 MB limit
   });
 
@@ -106,7 +106,8 @@ describe("sitemap (Q-04-T05)", () => {
     expect(down).toEqual([]);
     // the same article reached from both languages is listed once per language
     const entries = buildSitemap(articles, { origin: ORIGIN });
-    expect(entries.filter((e) => e.url.includes("/resources/"))).toHaveLength(2);
+    // (French articles live under /fr/ressources/, X-03-T02)
+    expect(entries.filter((e) => /\/(resources|ressources)\//.test(e.url))).toHaveLength(2);
   });
 });
 
@@ -129,14 +130,14 @@ describe("legal pages in the sitemap only once published", () => {
 
 describe("canonical tags (Q-04-T05)", () => {
   it("a page's canonical is its own address in its language, without query", () => {
-    expect(webAlternates("fr", "/pricing")?.canonical).toBe("/fr/pricing");
+    expect(webAlternates("fr", "/pricing")?.canonical).toBe("/fr/tarifs");
     expect(webAlternates("en", "/")?.canonical).toBe("/en");
     const paths = articlePaths("fr", {
       slug: "tps-notions",
       alternates: [{ locale: "en-ca", slug: "gst-basics" }],
     });
-    expect(paths).toEqual({ fr: "/fr/resources/tps-notions", en: "/en/resources/gst-basics" });
-    expect(alternatesFor("fr", paths)?.canonical).toBe("/fr/resources/tps-notions");
+    expect(paths).toEqual({ fr: "/fr/ressources/tps-notions", en: "/en/resources/gst-basics" });
+    expect(alternatesFor("fr", paths)?.canonical).toBe("/fr/ressources/tps-notions");
     expect(alternatesFor("en", {})).toEqual({});
   });
 });

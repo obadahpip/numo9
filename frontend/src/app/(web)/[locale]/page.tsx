@@ -48,7 +48,7 @@ export default async function WebHomePage({ params }: { params: Promise<{ locale
     { icon: "books", title: fm(m.booksTitle), body: fm(m.booksBody) },
   ];
   const structured = [
-    organization({ email: contactEmail() }),
+    organization({ email: contactEmail(), language: WEB_LOCALES[segment] }),
     softwareApplication({
       catalogue,
       path: webPath(segment, "/pricing"),

@@ -4,20 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
-import { defineMessages, useFormatMessage } from "@/i18n";
+import { useFormatMessage } from "@/i18n";
 
 import { WebIcon } from "../icons";
-import { switchLocalePath, webPath, type WebSegment } from "../locale";
+import { pathWithoutLocale, segmentOfPath, webPath, type WebSegment } from "../locale";
 import { MAIN_LINKS, navMessages, WEB_PRODUCTS } from "../nav";
+import { LanguageToggle } from "./LanguageToggle";
 import { Logo } from "./Logo";
-
-const messages = defineMessages({
-  otherLanguage: {
-    id: "web.nav.otherLanguage",
-    defaultMessage: "{segment, select, fr {Français} other {English}}",
-    description: "Locale switch link text: the name of the other language, in that language",
-  },
-});
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus-on-ink";
@@ -25,14 +18,18 @@ const focusRing =
 /**
  * Website header (Q-01-T08): skip link, logo, the Products mega-nav (a disclosure: Enter / Space
  * opens, ↓ ↑ move between products, Esc closes and returns focus, Tab out or a click outside
- * closes), Pricing, For accountants, Demo, Resources, the locale switch (the same page in the
- * other language), Sign in and Start free trial. Below 1024 px: the trial button and a Menu
+ * closes), Pricing, For accountants, Demo, Resources, the language toggle (the translated
+ * equivalent of the page, X-03-T09), Sign in and Start free trial. Below 1024 px: the trial button and a Menu
  * disclosure with the same links.
  */
 export function SiteHeader({ segment }: { segment: WebSegment }) {
   const fm = useFormatMessage();
-  const pathname = usePathname() ?? webPath(segment);
-  const other: WebSegment = segment === "en" ? "fr" : "en";
+  const rawPathname = usePathname() ?? webPath(segment);
+  // Either spelling of the address (localised or the internal route, X-03-T02) → the public one.
+  const pathname =
+    segmentOfPath(rawPathname) === null
+      ? rawPathname
+      : webPath(segment, pathWithoutLocale(rawPathname));
   const [productsOpen, setProductsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const productsId = useId();
@@ -200,14 +197,10 @@ export function SiteHeader({ segment }: { segment: WebSegment }) {
         </nav>
 
         <div className="ms-auto flex items-center gap-2 lg:ms-0">
-          <a
-            href={switchLocalePath(pathname, other)}
-            hrefLang={other === "fr" ? "fr-CA" : "en-CA"}
-            lang={other === "fr" ? "fr-CA" : "en-CA"}
+          <LanguageToggle
+            segment={segment}
             className={`hidden min-h-11 items-center rounded-md px-2 text-sm font-semibold text-web-text-on-ink-muted hover:text-web-accent-on-ink md:inline-flex ${focusRing}`}
-          >
-            {fm(messages.otherLanguage, { segment: other })}
-          </a>
+          />
           <Link
             href="/login"
             className={`hidden min-h-11 items-center rounded-md px-2 text-[15px] font-semibold text-web-text-on-ink hover:text-web-accent-on-ink md:inline-flex ${focusRing}`}
@@ -291,14 +284,10 @@ export function SiteHeader({ segment }: { segment: WebSegment }) {
               </Link>
             </li>
             <li>
-              <a
-                href={switchLocalePath(pathname, other)}
-                hrefLang={other === "fr" ? "fr-CA" : "en-CA"}
-                lang={other === "fr" ? "fr-CA" : "en-CA"}
+              <LanguageToggle
+                segment={segment}
                 className={`flex min-h-11 items-center rounded-md px-2 font-medium ${focusRing}`}
-              >
-                {fm(messages.otherLanguage, { segment: other })}
-              </a>
+              />
             </li>
           </ul>
         </nav>

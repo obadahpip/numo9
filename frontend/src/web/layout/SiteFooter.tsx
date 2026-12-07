@@ -4,6 +4,7 @@ import type { FormatMessage } from "@/i18n";
 
 import { webPath, type WebSegment } from "../locale";
 import { footerMessages, LEGAL_LINKS, MAIN_LINKS, navMessages, WEB_PRODUCTS } from "../nav";
+import { LanguageToggle } from "./LanguageToggle";
 import { Logo } from "./Logo";
 
 /**
@@ -23,7 +24,10 @@ export function statusUrl(env: Record<string, string | undefined> = process.env)
 const link =
   "rounded-sm text-web-text-on-ink-muted hover:text-web-accent-on-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus-on-ink";
 
-/** Website footer (Q-01-T08): products, Numo9, legal and help columns; status link; no cookies. */
+/**
+ * Website footer (Q-01-T08): products, Numo9, legal and help columns; status link; no cookies;
+ * the language toggle (X-03-T09) — the page's translated equivalent, choice remembered.
+ */
 export function SiteFooter({
   segment,
   fm,
@@ -95,6 +99,10 @@ export function SiteFooter({
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-web-rule-on-ink pt-6 text-xs text-web-text-on-ink-muted md:flex-row md:justify-between">
           <p>{fm(footerMessages.copyright, { year })}</p>
+          <LanguageToggle
+            segment={segment}
+            className={`inline-flex min-h-11 items-center font-semibold underline md:min-h-0 ${link}`}
+          />
           <p>{fm(footerMessages.noCookies)}</p>
         </div>
       </div>

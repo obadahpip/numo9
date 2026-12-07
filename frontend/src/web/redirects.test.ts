@@ -29,12 +29,12 @@ describe("website redirects (Q-01-T20)", () => {
   it("legacy marketing paths land in the locale tree; French aliases are permanent", () => {
     expect(resolveWebRedirect("/pricing", WEB)).toEqual({ location: "/en/pricing", status: 307 });
     expect(resolveWebRedirect("/Plans/", WEB)).toEqual({ location: "/en/pricing", status: 307 });
-    expect(resolveWebRedirect("/tarifs", WEB)).toEqual({ location: "/fr/pricing", status: 301 });
+    expect(resolveWebRedirect("/tarifs", WEB)).toEqual({ location: "/fr/tarifs", status: 301 });
     expect(resolveWebRedirect("/free-trial", WEB)?.location).toBe("/en/start/trial");
     expect(resolveWebRedirect("/products/payroll", WEB)?.location).toBe("/en/products/payroll");
     expect(resolveWebRedirect("/terms", WEB)?.location).toBe("/en/legal/terms");
     expect(resolveWebRedirect("/accountants", { ...WEB, acceptLanguage: "fr" })?.location).toBe(
-      "/fr/accountants",
+      "/fr/comptables",
     );
   });
 
@@ -49,6 +49,22 @@ describe("website redirects (Q-01-T20)", () => {
     expect(resolveWebRedirect("/o/acme/home", WEB)).toBeNull();
     expect(resolveWebRedirect("/products/%2F%2Fevil.example", WEB)).toBeNull();
     expect(resolveWebRedirect("/EN/..%2F..", WEB)).toBeNull();
+  });
+
+  it("sends a page spelt in the other language's slugs to its canonical address (X-03-T02)", () => {
+    expect(resolveWebRedirect("/fr/pricing")).toEqual({ location: "/fr/tarifs", status: 301 });
+    expect(resolveWebRedirect("/fr/products/payroll")?.location).toBe("/fr/produits/paie");
+    expect(resolveWebRedirect("/fr/start/trial")?.location).toBe("/fr/commencer/essai");
+    expect(resolveWebRedirect("/en/produits/paie")?.location).toBe("/en/products/payroll");
+    expect(resolveWebRedirect("/fr/tarifs")).toBeNull();
+    expect(resolveWebRedirect("/fr/ressources/tps-notions")).toBeNull();
+    expect(resolveWebRedirect("/fr/resources/tps-notions")?.location).toBe(
+      "/fr/ressources/tps-notions",
+    );
+    expect(resolveWebRedirect("/products/payroll", { ...WEB, acceptLanguage: "fr" })).toEqual({
+      location: "/fr/produits/paie",
+      status: 307,
+    });
   });
 
   it("reads the website hosts from NUMO9_WEB_HOSTS", () => {

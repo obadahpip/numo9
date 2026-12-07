@@ -55,7 +55,13 @@ def test_production_submits_where_credentials_exist(monkeypatch: pytest.MonkeyPa
     monkeypatch.delenv("BING_WEBMASTER_API_KEY", raising=False)
     calls, transport = fake({})
     assert main([SITE, "--env", "production"], transport=transport) == 0  # type: ignore[arg-type]
-    assert [c.method for c in calls] == ["GET", "PUT"]
+    # both language sitemaps (X-03-T04) are checked, then submitted
+    assert [c.method for c in calls] == ["GET", "GET", "PUT", "PUT"]
+    assert [c.url for c in calls[:2]] == [
+        f"{SITE}/sitemaps/en-ca.xml",
+        f"{SITE}/sitemaps/fr-ca.xml",
+    ]
+    assert calls[3].url.endswith("%2Fsitemaps%2Ffr-ca.xml")
     monkeypatch.setenv("BING_WEBMASTER_API_KEY", "key")
     calls, transport = fake({"bing": 400})
     assert main([SITE, "--env", "production"], transport=transport) == 1  # type: ignore[arg-type]

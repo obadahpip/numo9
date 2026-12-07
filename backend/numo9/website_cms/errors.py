@@ -65,6 +65,17 @@ NOTHING_TO_PUBLISH = define(
     "cms.page.nothing_to_publish",
     _("Save the page before publishing it: there is no version yet."),
 )
+BODY_REQUIRED = define(
+    "cms.page.body_required",
+    _(
+        "Add this language's own content before publishing it: the page has no blocks in this "
+        "language, and content is never copied from the other language."
+    ),
+)
+TRANSLATION_SOURCE_INVALID = define(
+    "cms.page.translation_source_invalid",
+    _("A translation is written from a version of the same page in the other language."),
+)
 SCHEDULE_IN_PAST = define(
     "cms.page.schedule_in_past", _("Choose a publication time in the future.")
 )

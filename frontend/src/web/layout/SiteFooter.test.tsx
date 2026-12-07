@@ -1,4 +1,7 @@
 import { render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+
+import messages from "../../../messages/en-CA.json";
 
 import type { FormatMessage } from "@/i18n";
 
@@ -9,13 +12,24 @@ const fm: FormatMessage = (descriptor, values) =>
 
 describe("SiteFooter (Q-01-T08)", () => {
   it("lists the products, the five legal pages and the status page", () => {
-    render(<SiteFooter segment="fr" fm={fm} year={2026} status="https://status.numo9.example" />);
+    render(
+      <NextIntlClientProvider locale="en-CA" messages={messages}>
+        <SiteFooter segment="fr" fm={fm} year={2026} status="https://status.numo9.example" />
+      </NextIntlClientProvider>,
+    );
     expect(screen.getByRole("link", { name: "Payroll" })).toHaveAttribute(
       "href",
-      "/fr/products/payroll",
+      "/fr/produits/paie",
     );
-    for (const path of ["terms", "privacy", "acceptable-use", "cookies", "security"]) {
-      expect(document.querySelector(`a[href="/fr/legal/${path}"]`)).not.toBeNull();
+    // French addresses use the localised slugs (X-03-T02)
+    for (const path of [
+      "conditions-utilisation",
+      "confidentialite",
+      "utilisation-acceptable",
+      "temoins",
+      "securite",
+    ]) {
+      expect(document.querySelector(`a[href="/fr/juridique/${path}"]`)).not.toBeNull();
     }
     expect(screen.getByRole("link", { name: "System status" })).toHaveAttribute(
       "href",
@@ -23,6 +37,8 @@ describe("SiteFooter (Q-01-T08)", () => {
     );
     expect(screen.getByText(/© 2026 Numo9/)).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Site" })).toBeInTheDocument();
+    // the language toggle (X-03-T09): the same page in English
+    expect(screen.getByTestId("language-toggle")).toHaveAttribute("hreflang", "en-CA");
   });
 
   it("links the status page only for an https URL", () => {
@@ -32,7 +48,11 @@ describe("SiteFooter (Q-01-T08)", () => {
     expect(statusUrl({ NUMO9_STATUS_URL: "http://status.example" })).toBeNull();
     expect(statusUrl({ NUMO9_STATUS_URL: "javascript:alert(1)" })).toBeNull();
     expect(statusUrl({})).toBeNull();
-    render(<SiteFooter segment="en" fm={fm} year={2026} status={null} />);
+    render(
+      <NextIntlClientProvider locale="en-CA" messages={messages}>
+        <SiteFooter segment="en" fm={fm} year={2026} status={null} />
+      </NextIntlClientProvider>,
+    );
     expect(screen.queryByRole("link", { name: "System status" })).toBeNull();
   });
 });

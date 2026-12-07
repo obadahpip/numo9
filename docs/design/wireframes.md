@@ -5880,6 +5880,7 @@ Rules fixed here (binding for O-03-T02 … T15):
 | 1 | Progress | Same bar, compact |
 | 2 | Item card | Tap to choose a file, "Take a photo" (`capture="environment"`), Not applicable… |
 | 3 | Targets | One column, every target ≥ 44 px |
+
 ## P-03 · Pay-per-service checkout (P-03-T01)
 
 Phase 4, deliverable P-03 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
@@ -6042,6 +6043,7 @@ Rules fixed here (binding for P-05-T02 … T11):
 | 3 | Submit | Sends the pack to Stripe once; then read-only |
 | 4 | Books | What opened / lost / won post |
 | 5 | Timeline | Stripe's events |
+
 ## Q-02 · Lead capture & demo requests (Q-02-T01)
 
 Phase 4, deliverable Q-02 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
@@ -6113,6 +6115,7 @@ Rules fixed here (binding for Q-02-T02 … T10):
 | 5 | Export CSV | Same rows as the filtered list |
 | 6 | Filters | Type, status, province, search |
 | 7 | Row actions | Status and assignee (audited) |
+
 ## T-01 · Move to Numo9 (Xero importer) (T-01-T03)
 
 Phase 5, deliverable T-01 (`docs/phase_plans/Phase_5_Migration_UAT_and_Go-Live.md`, T-01 card,
@@ -6244,6 +6247,7 @@ Rules fixed here (binding for T-01-T25 … T30 and the later screens):
 | 2 | Lock dates | Per module at the conversion date |
 | 3 | Typed confirmation | FINALISE; owner notified |
 | 4 | History | Audit report per batch; Undo until finalised |
+
 ## D-08 · Online invoice pay link (D-08-T01)
 
 Phase 4, deliverable D-08 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,

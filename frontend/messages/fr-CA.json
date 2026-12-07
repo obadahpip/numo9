@@ -13546,7 +13546,7 @@
       "product": {
         "accounting": "Comptabilité",
         "finance": "Finances",
-        "inventory": "Stocks",
+        "inventory": "Inventaire",
         "payroll": "Paie",
         "portal": "Portail client",
         "practice": "Cabinet",
@@ -13852,7 +13852,7 @@
       "reassurance": "Essai gratuit de 30 jours · Aucune carte pour commencer · Toujours gratuit pour les comptables",
       "revisionBody": "Modifiez une facture comptabilisée et les deux versions restent au dossier : 101 devient 101-1, avec l'historique.",
       "revisionTitle": "Corrigez une facture sans tout recommencer",
-      "startTrial": "Commencer l'essai gratuit",
+      "startTrial": "Essai gratuit de 30 jours",
       "taxBody": "Des cycles de déclaration que vous pouvez changer, des déclarations vérifiables ligne par ligne, les termes de l'ARC et de Revenu Québec partout.",
       "taxTitle": "TPS/TVH, TVQ et paie à la canadienne",
       "testimonialCaption": "{name}, {role} — {organisation}",
@@ -13861,7 +13861,7 @@
       "whyTitle": "Conçu pour la tenue de livres au Canada"
     },
     "meta": {
-      "description": "Comptabilité, TPS/TVH et TVQ, paie, stocks et financement pour les entreprises canadiennes. Gratuit pour les comptables.",
+      "description": "Comptabilité, TPS/TVH et TVQ, paie, inventaire et finance pour les entreprises canadiennes. Gratuit pour les comptables.",
       "title": "Numo9 — Comptabilité, taxes et paie au Canada",
       "titleTemplate": "{page} · Numo9"
     },
@@ -13872,12 +13872,12 @@
     "pricing": {
       "beforeTax": "Prix en dollars canadiens, avant TPS/TVH.",
       "noPackages": "Les forfaits sont en cours de finalisation. Écrivez-nous pour connaître les prix actuels.",
-      "perMonth": "par mois",
-      "title": "Forfaits et prix",
+      "perMonth": "/ mois",
+      "title": "Forfaits et tarifs",
       "billing": "Période de facturation",
       "collapseAll": "Tout fermer",
       "expandAll": "Tout ouvrir",
-      "eyebrow": "Prix",
+      "eyebrow": "Tarifs",
       "faq": {
         "accountantsA": "Non. Les cabinets et leur personnel sont toujours gratuits. Chaque organisation cliente choisit et paie son propre forfait.",
         "accountantsQ": "Les comptables paient-ils?",
@@ -13906,7 +13906,7 @@
       "notMonthly": "Vendu à l'année seulement",
       "notYearly": "Vendu au mois seulement",
       "packagesNav": "Forfaits",
-      "perYear": "par année",
+      "perYear": "/ an",
       "readOnly": "consultation",
       "save": "Économisez {percent} avec la facturation annuelle",
       "startTrial": "Commencer l'essai gratuit",
@@ -13947,7 +13947,7 @@
       "mainLabel": "Principale",
       "menu": "Menu",
       "otherLanguage": "{segment, select, fr {Français} other {English}}",
-      "pricing": "Prix",
+      "pricing": "Tarifs",
       "products": "Produits",
       "resources": "Ressources",
       "signIn": "Se connecter",
@@ -13962,11 +13962,11 @@
       },
       "finance": {
         "line": "Prêts, échéanciers et intérêts, comptabilisés dans vos livres",
-        "name": "Financement"
+        "name": "Finance"
       },
       "inventory": {
         "line": "Articles, stocks par emplacement, coûts et seuils de réapprovisionnement",
-        "name": "Stocks"
+        "name": "Inventaire"
       },
       "payroll": {
         "line": "RPC, AE, RRQ et RQAP, talons de paie, feuillets T4 et RL-1",
@@ -13982,10 +13982,10 @@
       "complete": "Offre fondatrice terminée",
       "completeBody": "Les {total} places fondatrices sont toutes prises. Merci à nos premières organisations.",
       "eyebrow": "Offre fondatrice",
-      "remaining": "Il reste {remaining} places fondatrices sur {total}",
+      "remaining": "{remaining, plural, one {Il reste # place sur {total}} other {Il reste # places sur {total}}}",
       "closedHook": "Voir les forfaits actuels",
       "meterLabel": "Places fondatrices prises",
-      "meterText": "{taken} sur {total} prises · mis à jour chaque minute",
+      "meterText": "{taken, plural, one {# place prise sur {total}} other {# places prises sur {total}}} · mise à jour chaque minute",
       "pillBody": "— tous les produits pour les {total} premières"
     },
     "recommender": {
@@ -14007,7 +14007,7 @@
     "accountants": {
       "booksBody": "Des états comptables et fiscaux à partir des mêmes écritures, avec des ajustements que vous pouvez expliquer.",
       "booksTitle": "Livres comptables et fiscaux",
-      "createPractice": "Créer mon cabinet gratuit",
+      "createPractice": "Créer un compte comptable gratuit",
       "ctaBody": "Créez votre cabinet en deux minutes.",
       "ctaTitle": "Gratuit pour les comptables, toujours",
       "directoryBody": "Toutes vos organisations clientes dans une liste consultable, avec groupes, étiquettes, vues enregistrées et actions groupées.",
@@ -14120,8 +14120,8 @@
       "packageNote": "Votre essai comprend tous les produits pendant 30 jours. Vous payez ce forfait seulement quand vous vous abonnez.",
       "packageTitle": "Choisissez un forfait",
       "pageTitle": "Commencer votre essai gratuit",
-      "perMonth": "{price} par mois, avant TPS/TVH",
-      "perYear": "{price} par année, avant TPS/TVH",
+      "perMonth": "{price} / mois, avant TPS/TVH",
+      "perYear": "{price} / an, avant TPS/TVH",
       "sentNextSubscribe": "Une fois connecté, nous vous mènerons au paiement sécurisé du forfait choisi (Stripe Checkout).",
       "startTrial": "Commencer mon essai",
       "subscribeSubmit": "Créer mon compte et passer au paiement",
@@ -14162,7 +14162,7 @@
       "results": "{count, plural, =0 {Aucune page ne correspond — essayez un autre mot.} one {# page correspond} other {# pages correspondent}}",
       "retry": "Réessayer",
       "search": "Chercher dans le site Numo9",
-      "searchHint": "Tapez un mot comme paie, prix ou démo.",
+      "searchHint": "Tapez un mot comme paie, tarifs ou démo.",
       "serverBody": "Ce n'est pas de votre faute. Réessayez dans un moment ou retournez à la page d'accueil.",
       "serverTitle": "Un problème est survenu de notre côté"
     },
@@ -14278,6 +14278,16 @@
       "sentTitle": "Merci — nous l’avons bien reçu",
       "tooMany": "Trop de messages proviennent de cette connexion. Attendez une minute et envoyez-le de nouveau — ce que vous avez tapé est conservé.",
       "workEmail": "Courriel professionnel"
+    },
+    "content": {
+      "englishOnly": "Cette page n’est pas encore offerte en français. Voici la version anglaise en attendant.",
+      "englishOnlyLink": "Ouvrir la page en anglais"
+    },
+    "languageSuggestion": {
+      "label": "{target, select, fr {Langue} other {Language}}",
+      "text": "{target, select, fr {Ce site est aussi offert en français.} other {This site is also available in English.}}",
+      "go": "{target, select, fr {Voir cette page en français} other {View this page in English}}",
+      "stay": "{target, select, fr {Rester en anglais} other {Stay in French}}"
     }
   },
   "subscribe": {
