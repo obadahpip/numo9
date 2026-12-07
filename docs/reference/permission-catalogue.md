@@ -256,8 +256,8 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | `practice.clients.assign` | Assign staff to client organisations | Affecter du personnel aux organisations clientes | high | practice | Practice admin |
 | `practice.clients.create` | Create client organisations | Créer des organisations clientes | medium | practice | Practice admin, Accountant |
 | `practice.clients.invite_owner` | Invite a client organisation's owner | Inviter le propriétaire d’une organisation cliente | high | practice | Practice admin |
-| `practice.deadlines.manage` | Add, change and delete custom deadline entries | Add, change and delete custom deadline entries | medium | practice | Practice admin, Accountant |
-| `practice.deadlines.view` | See the deadlines of the clients you work on | See the deadlines of the clients you work on | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
+| `practice.deadlines.manage` | Add, change and delete custom deadline entries | Ajouter, modifier et supprimer des échéances personnalisées | medium | practice | Practice admin, Accountant |
+| `practice.deadlines.view` | See the deadlines of the clients you work on | Voir les échéances des clients dont vous vous occupez | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
 | `practice.directory.view` | See the practice's client organisations in the directory | Voir les organisations clientes du cabinet dans le répertoire | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
 | `practice.engagements.bill` | Bill completed engagements in the practice's books | Facturer les mandats terminés dans les livres du cabinet | high | practice | Practice admin |
 | `practice.engagements.manage` | Create engagements, move them along and send their letters for signature | Créer des mandats, les faire avancer et envoyer leurs lettres pour signature | medium | practice | Practice admin, Accountant |
@@ -265,9 +265,9 @@ Risk: low · medium · high · critical (what misuse could do). Scope: where it 
 | `practice.groups.manage` | Organise the practice's clients into groups and tags, and assign staff to groups | Organiser les clients du cabinet en groupes et en étiquettes, et affecter le personnel aux groupes | high | practice | Practice admin |
 | `practice.payments.manage` | Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status | Connecter le compte Stripe du cabinet pour vendre des services aux organisations clientes (P-03), terminer l’inscription et voir son statut | critical | practice | Practice admin |
 | `practice.profile.view` | View the practice | Voir le cabinet | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
-| `practice.requests.manage` | Build, send and cancel document requests | Build, send and cancel document requests | medium | practice | Practice admin, Accountant |
-| `practice.requests.review` | Accept or reject the documents clients send | Accept or reject the documents clients send | medium | practice | Practice admin, Accountant, Reviewer |
-| `practice.requests.view` | See the document requests of the clients you work on | See the document requests of the clients you work on | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
+| `practice.requests.manage` | Build, send and cancel document requests | Préparer, envoyer et annuler des demandes de documents | medium | practice | Practice admin, Accountant |
+| `practice.requests.review` | Accept or reject the documents clients send | Accepter ou refuser les documents envoyés par les clients | medium | practice | Practice admin, Accountant, Reviewer |
+| `practice.requests.view` | See the document requests of the clients you work on | Voir les demandes de documents des clients dont vous vous occupez | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
 | `practice.roles.manage` | Create, edit and give the practice's roles | Créer, modifier et attribuer les rôles du cabinet | critical | practice | Practice admin |
 | `practice.services.manage` | Add, change, price and archive the practice's services | Ajouter, modifier, tarifer et archiver les services du cabinet | medium | practice | Practice admin |
 | `practice.services.view` | See the practice's services and their prices | Voir les services du cabinet et leurs prix | low | practice | Practice admin, Accountant, Reviewer, Payroll specialist, Read-only staff |
