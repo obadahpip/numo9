@@ -120,9 +120,14 @@ def _lines(context: dict[str, Any]) -> list[dict[str, Any]]:
 
 def live_view(invoice: Invoice) -> dict[str, Any]:
     """An invoice without revisions yet (not posted): its figures now, as the only version."""
+    from django.core.exceptions import ValidationError
+
     from numo9.sales.pdf import invoice_context
 
-    context = invoice_context(invoice)
+    try:
+        context = invoice_context(invoice)
+    except ValidationError:  # books not set up yet (no receivables account): the header only
+        context = {}
     return {
         "id": str(invoice.public_id),
         "revision": 0,

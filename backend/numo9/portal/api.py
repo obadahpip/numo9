@@ -68,10 +68,11 @@ HOME = "portal.home.read"
 
 
 class PortalView(APIView):
-    """Base of the portal's organisation views: ``PortalMember`` right after the permission
-    check, so a person without portal access gets the 404 before any 402."""
+    """Base of the portal's organisation views: ``PortalMember`` first, so anyone without portal
+    access to the organisation — a stranger, a member whose portal access is off, practice staff
+    not viewing as the client — gets the same 404 before any 403 / 402 (O-05-T19)."""
 
-    permission_classes = [RequiresPermission, PortalMember, ReadOnlyGuard, RequiresFeature]
+    permission_classes = [PortalMember, RequiresPermission, ReadOnlyGuard, RequiresFeature]
 
 
 def role_label(role: str | None) -> str | None:
