@@ -78,3 +78,4 @@ to the figures the row needs.
 - [Component H — Inventory (incl. analytics, EOQ, pricing)](component-h.md)
 - [Finance — FN-01 … FN-05 (loans, credit terms)](component-fn.md)
 - [Component I — Fixed assets and CCA](component-i.md)
+- [Components J and L — Projects and time, Sheets](component-j-l.md)
