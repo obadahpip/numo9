@@ -1,0 +1,15 @@
+{% autoescape off %}{% if name %}Hello {{ name }},{% else %}Hello,{% endif %}
+
+{% if type == "newsletter" %}Thanks for subscribing to the Numo9 newsletter. You'll get about one email a month about Numo9 and Canadian bookkeeping.
+
+You can unsubscribe at any time: reply to this email with "unsubscribe".{% elif type == "demo" %}Thanks for asking for a guided demo of Numo9. A specialist will email you within one business day to set a time{% if preferred_time %} ({{ preferred_time|lower }}{% if preferred_date %}, {{ preferred_date }}{% endif %}, Eastern time){% endif %}.
+
+Can't wait? Open the instant demo now: {{ demo_link }}{% elif type == "partner" %}Thanks for your interest in serving your clients on Numo9. Our partnerships team will email you within two business days.
+
+Accountants use Numo9 free: {{ accountants_link }}{% else %}Thanks for contacting Numo9. We received your message and will reply within one business day.{% endif %}
+
+This is an automatic reply: we send it once, to confirm we received what you sent.
+
+--
+Numo9 · {{ site_link }}
+{% endautoescape %}

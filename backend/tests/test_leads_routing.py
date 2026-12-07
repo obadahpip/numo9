@@ -98,7 +98,8 @@ def test_submitted_lead_notifies_routed_recipients_once(
     assert response.status_code == 202
     lead = Lead.objects.get()
     assert lead.notified_at is not None
-    sent = sorted(mail.outbox, key=lambda m: m.to[0])
+    team = [m for m in mail.outbox if m.to != ["dana@mapleleafcpa.ca"]]  # not the auto-reply
+    sent = sorted(team, key=lambda m: m.to[0])
     assert [m.to for m in sent] == [["demos@numo9.ca"], ["owner@numo9.ca"]]
     message = sent[0]
     assert message.subject == "New guided demo lead: Dana Lee (Birch Lane Bakery Ltd.)"
@@ -114,8 +115,8 @@ def test_submitted_lead_notifies_routed_recipients_once(
     # once: a second call (retried hook, second worker) sends nothing
     with django_capture_on_commit_callbacks(execute=True):
         assert notify.notify_team(lead) == 0
-    assert len(mail.outbox) == 2
-    assert len(mail_worker) == 2 and all(r.result == "sent" for r in mail_worker)
+    assert len(mail.outbox) == 3  # two team emails + the visitor's auto-reply (T05)
+    assert len(mail_worker) == 3 and all(r.result == "sent" for r in mail_worker)
     event = AuditEvent._base_manager.get(action="leads.lead.notified")
     assert event.meta == {"recipients": 2}
 

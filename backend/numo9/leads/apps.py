@@ -15,8 +15,10 @@ class LeadsConfig(AppConfig):
     def ready(self) -> None:
         from numo9.audit.query import register_scope
 
-        from . import notify, permissions, services  # noqa: F401 — registers the permission
+        from . import autoreply, notify, permissions, services  # noqa: F401 — registers the permission
 
         if notify.notify_team not in services.ON_SUBMITTED:
             services.ON_SUBMITTED.append(notify.notify_team)  # routed team email (Q-02-T04)
+        if autoreply.send_auto_reply not in services.ON_SUBMITTED:
+            services.ON_SUBMITTED.append(autoreply.send_auto_reply)  # to the visitor (Q-02-T05)
         register_scope("leads", ("leads.Lead", "leads.LeadRoutingRule"))  # ?scope=leads

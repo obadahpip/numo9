@@ -556,6 +556,8 @@ NUMO9_LEADS_RATE_PER_MINUTE = 10
 # Who is told about a new lead when no routing rule matches (Q-02-T04): comma-separated addresses
 # (the Platform owner inbox); empty = every platform user holding platform.leads.manage.
 NUMO9_LEADS_NOTIFY_EMAILS = env_str("NUMO9_LEADS_NOTIFY_EMAILS", "")
+# Reply-To of the auto-reply sent to the visitor (Q-02-T05); empty = the default sender.
+NUMO9_LEADS_REPLY_TO = env_str("NUMO9_LEADS_REPLY_TO", "")
 ACCOUNT_EMAIL_NOTIFICATIONS = True
 
 # ---- Social sign-in (A-02-T16, numo9/accounts/social.py) ----------------------------------------

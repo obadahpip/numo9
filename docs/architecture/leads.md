@@ -88,3 +88,21 @@ visitor. It shows the enquiry, the source and a link to the lead in **Console �
 (`/console/leads?lead=<id>`, Q-02-T08) — the lead's console entry. `notified_at` is stamped in the
 same transaction (never twice); audit `leads.lead.notified` with the recipient count. Visitor text
 is escaped in the HTML part.
+
+## Auto-reply (Q-02-T05)
+
+`autoreply.send_auto_reply(lead)` is the second `ON_SUBMITTED` hook: one email to the address the
+visitor typed, **once** (row lock; `auto_reply_sent_at` stamped in the same transaction; an
+anonymised lead or a honeypot hit never gets one), kind `leads.lead.auto_reply`, `Reply-To`
+`NUMO9_LEADS_REPLY_TO` when set. Template `email/lead_auto_reply/` with **EN / FR variants**
+(`subject|body|body.html` × `en-ca|fr-ca`), chosen by `lead.locale` (the language of the page the
+form was on); wording per type:
+
+| Type | Subject (EN) | Body |
+|---|---|---|
+| contact | We received your message — Numo9 | Reply within one business day |
+| demo | We received your demo request — Numo9 | A specialist sets a time (preferred time repeated, Eastern) + "Open the instant demo" |
+| partner | We received your partnership enquiry — Numo9 | Partnerships team within two business days + accountants page |
+| newsletter | You're subscribed to the Numo9 newsletter | About one email a month; how to unsubscribe |
+
+Addresses on the A-07 suppression list (recent bounce or complaint) are logged, not sent.
