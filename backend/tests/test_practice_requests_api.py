@@ -96,6 +96,9 @@ def test_flow_from_template_to_completion(w: EngagementWorld) -> None:
     templates = sam.get(f"{API}/document-request-templates?practice={w.firm.public_id}").json()
     names = [t["name"] for t in templates["templates"]]
     assert names == ["GST/HST quarter", "New client", "Payroll onboarding", "Year-end"]
+    assert templates["organisations"] == [
+        {"id": str(w.maple.public_id), "name": "Maple & Pine Supply Co.", "has_owner": True}
+    ]
     year_end = next(t for t in templates["templates"] if t["seed_key"] == "year_end")
     from_template = _create(w, sam, template=year_end["id"], items=None)
     assert from_template.status_code == 400  # items: null is not a list

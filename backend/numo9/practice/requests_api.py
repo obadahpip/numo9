@@ -20,7 +20,8 @@ Organisation side — the client's checklist (portal; organisation-scoped, tenan
 Practice side, under ``/api/v1/practice/`` (not organisation-scoped: practice sweep), O-03-T07:
 
 - ``GET  document-request-templates?practice=…`` — the practice's templates with their items (the
-  four originals are seeded on first use, O-03-T04);
+  four originals are seeded on first use, O-03-T04) and the builder's client list: organisations
+  the user works on, each with ``has_owner`` (O-03-T09);
 - ``GET  document-requests?practice=…`` — requests of the organisations the user may access
   (A-01): filters ``organisation``, ``engagement``, ``status`` (repeatable), ``outstanding=yes``
   (sent, not complete — the V-04 tile's drill-down, O-03-T13), ``scope=mine`` (the organisations
@@ -63,7 +64,13 @@ from numo9.files.models import Document
 from numo9.files.services import check_name_and_size, store_received
 from numo9.rbac.drf import AUTHENTICATED, checks_practice_permission, requires_permission
 from numo9.tenancy.context import current_org, practice_context
-from numo9.tenancy.models import Organisation, Practice, PracticeMember
+from numo9.tenancy.models import (
+    Organisation,
+    OrganisationMember,
+    OrganisationRole,
+    Practice,
+    PracticeMember,
+)
 
 from . import docrequests
 from .api_common import Conflict, Refused, data, is_member, parse_uuid, practice_for, require
@@ -518,6 +525,7 @@ class PracticeRequestListSerializer(serializers.Serializer[Any]):
 
 class PracticeTemplateListSerializer(serializers.Serializer[Any]):
     templates = serializers.ListField(child=serializers.DictField())
+    organisations = serializers.ListField(child=serializers.DictField())
 
 
 def _date(value: Any) -> dt.date | None:
@@ -588,7 +596,25 @@ class TemplateListView(APIView):
         rows = DocumentRequestTemplate.objects.for_practice(practice).filter(
             deleted_at__isnull=True, archived_at__isnull=True
         )
-        return Response({"templates": [template_payload(t) for t in rows.order_by("name")]})
+        # The builder's client picker (O-03-T09): organisations the user works on, and whether
+        # each has an owner to answer (none → "invite the owner first").
+        served = _engagements_module().served_organisations(practice, request.user)
+        with_owner = set(
+            OrganisationMember.objects.filter(
+                organisation__in=served.values("pk"),
+                role=OrganisationRole.OWNER,
+                user__is_active=True,
+            ).values_list("organisation_id", flat=True)
+        )
+        return Response(
+            {
+                "templates": [template_payload(t) for t in rows.order_by("name")],
+                "organisations": [
+                    {"id": str(o.public_id), "name": o.name, "has_owner": o.pk in with_owner}
+                    for o in served.order_by("name")
+                ],
+            }
+        )
 
 
 class RequestListView(APIView):
