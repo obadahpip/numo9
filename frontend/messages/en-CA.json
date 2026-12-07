@@ -15366,5 +15366,21 @@
       "retry": "Try again",
       "loading": "Loading your language settings"
     }
+  },
+  "help": {
+    "button": "Help",
+    "title": "Help",
+    "close": "Close",
+    "searchLabel": "Search the guides",
+    "searchHint": "For example: lock date, revise an invoice, pay run",
+    "loading": "Loading the guides…",
+    "results": "{count, plural, =0 {No section matches} one {# section} other {# sections}}",
+    "noResults": "Nothing matches “{query}”. Try fewer or different words.",
+    "start": "Type what you want to do. Guides open on the documentation site in a new tab.",
+    "allGuides": "All guides",
+    "training": "Training videos",
+    "apiDocs": "API documentation",
+    "newTab": "(opens in a new tab)",
+    "settingsLink": "Help with this page"
   }
 }

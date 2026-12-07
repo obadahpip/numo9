@@ -15366,5 +15366,21 @@
       "retry": "Réessayer",
       "loading": "Chargement de vos paramètres de langue"
     }
+  },
+  "help": {
+    "button": "Aide",
+    "title": "Aide",
+    "close": "Fermer",
+    "searchLabel": "Rechercher dans les guides",
+    "searchHint": "Par exemple : date de verrouillage, réviser une facture, cycle de paie",
+    "loading": "Chargement des guides…",
+    "results": "{count, plural, =0 {Aucune section ne correspond} one {# section} other {# sections}}",
+    "noResults": "Aucun résultat pour « {query} ». Essayez avec moins de mots ou d’autres mots.",
+    "start": "Indiquez ce que vous voulez faire. Les guides s’ouvrent sur le site de documentation dans un nouvel onglet.",
+    "allGuides": "Tous les guides",
+    "training": "Vidéos de formation",
+    "apiDocs": "Documentation de l’API",
+    "newTab": "(s’ouvre dans un nouvel onglet)",
+    "settingsLink": "Aide pour cette page"
   }
 }
