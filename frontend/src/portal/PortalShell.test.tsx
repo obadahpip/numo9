@@ -39,7 +39,7 @@ it("renders the shell with six navigation items, the switcher and the person", a
     </PortalShell>,
   );
   await screen.findByRole("heading", { name: "Page" });
-  const nav = screen.getAllByRole("navigation", { name: "Portal" })[0];
+  const nav = screen.getAllByRole("navigation", { name: "Portal" })[0]!;
   const links = within(nav).getAllByRole("link");
   expect(links.map((l) => l.textContent)).toEqual([
     "Home",

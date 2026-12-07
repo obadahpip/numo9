@@ -25,7 +25,8 @@ export function PortalPicker() {
     void portalApi.organisations().then((answer) => {
       if (answer.status !== 200 || !Array.isArray(answer.body)) return setFailed(true);
       setOrgs(answer.body);
-      if (answer.body.length === 1) router.replace(portalHref(answer.body[0].id));
+      const only = answer.body.length === 1 ? answer.body[0] : undefined;
+      if (only) router.replace(portalHref(only.id));
     });
   }, [router]);
   useEffect(load, [load]);

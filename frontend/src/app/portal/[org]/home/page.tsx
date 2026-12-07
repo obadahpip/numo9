@@ -1,4 +1,5 @@
 import { getFormatMessage } from "@/i18n/server";
+import { PortalHome } from "@/portal/home/PortalHome";
 import { ps } from "@/portal/shellMessages";
 
 export async function generateMetadata() {
@@ -6,7 +7,7 @@ export async function generateMetadata() {
   return { title: `${fm(ps.navHome)} · ${fm(ps.brand)}` };
 }
 
-/** `/portal/<org>/home` — the home screen arrives with O-05-T05. */
+/** `/portal/<org>/home` — what needs you (O-05-T05). */
 export default function PortalHomePage() {
-  return null;
+  return <PortalHome />;
 }

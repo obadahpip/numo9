@@ -4,6 +4,7 @@
  * branch on `status`; a person without portal access to the organisation gets 404.
  */
 import { apiRequest } from "@/auth/client";
+import type { MiniCalendarData } from "@/deadlines/api";
 
 export const PORTAL_ORGS_URL = "/api/v1/me/portal-organisations";
 
@@ -24,6 +25,51 @@ export interface PortalSession {
   view_as: { practice: string | null; read_only: boolean } | null;
 }
 
+export interface FeedItem {
+  kind: string;
+  source: string;
+  id: string;
+  title: string;
+  subtitle: string;
+  action: string;
+  href: string;
+  priority: number;
+  amount: string | null;
+  due_date: string | null;
+  overdue: boolean;
+  can_act: boolean;
+  blocked: string | null;
+  [extra: string]: unknown;
+}
+
+export interface Kpi {
+  key: "cash" | "owed_to_you" | "to_pay" | "next_deadline";
+  state: "available" | "gated" | "forbidden";
+  amount?: string;
+  overdue?: string;
+  count?: number;
+  href?: string | null;
+  deadline?: {
+    id: string;
+    type: string;
+    label: string;
+    due_date: string;
+    status: string;
+    amount: string | null;
+  } | null;
+  product?: string;
+  product_name?: string;
+  packages?: { code: string; name: string }[];
+}
+
+export interface PortalHome {
+  as_of: string;
+  feed: { items: FeedItem[]; count: number; actionable: number };
+  kpis: Kpi[];
+  calendar: MiniCalendarData | null;
+  counts: { approvals: number; messages?: number };
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -33,6 +79,7 @@ export interface ApiFailure {
 export const portalApi = {
   organisations: () => apiRequest<PortalOrganisation[]>(PORTAL_ORGS_URL),
   session: (org: string) => apiRequest<PortalSession>(portalUrl(org, "session")),
+  home: (org: string) => apiRequest<PortalHome>(portalUrl(org, "home")),
 };
 
 /** The first readable message of a refusal body, if any. */
