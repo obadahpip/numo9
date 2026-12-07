@@ -114,3 +114,22 @@ the **blog list** (description and title length). Tests: `backend/tests/test_cms
   property) and Bing (Webmaster API, secret `BING_WEBMASTER_API_KEY`); repository variable
   `PRODUCTION_WEBSITE_URL`. An engine without its secret is skipped; staging is never
   submitted (the script refuses any other environment).
+
+## CI gate: Lighthouse SEO and broken links (Q-04-T11)
+
+CI job **website SEO** (`.github/workflows/ci.yml`, `website-seo`) on every push and pull request:
+
+1. builds the frontend and starts it **as production** (`NUMO9_SITE_ENV=production`,
+   `NUMO9_SITE_URL=http://127.0.0.1:3101`) against the mock public API (sample catalogue, the CMS
+   seed and fixtures — `frontend/e2e/web/mock-public-api.mjs`);
+2. **Lighthouse CI** (`@lhci/cli`, `frontend/lighthouserc.seo.json`): the SEO category of 13 main
+   pages in both languages (home, products, two product pages, pricing ×2, accountants, demo,
+   resources, about, contact, a published legal page) must score **≥ 90**, else the job fails;
+3. **hreflang / canonical** of every sitemap URL (`check_hreflang.py --sitemap`);
+4. **lychee** on every sitemap page (saved as HTML, links resolved against the local origin):
+   no broken internal or external link (`mailto:` and the placeholder status host excluded;
+   429 tolerated).
+
+The full Lighthouse run (all four categories, two pages) stays in `frontend/lighthouserc.json`.
+Legal pages enter the sitemap only once their text is published in the CMS (a page "being
+finalised" is `noindex`).

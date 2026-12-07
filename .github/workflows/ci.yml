@@ -266,6 +266,77 @@ jobs:
       - name: Playwright (@numo9/ui on the built Storybook — A-10-T10 DataGrid 10k rows at 60 fps, A-10-T19 axe + gap-60 on every story)
         run: pnpm --filter @numo9/ui run test:e2e
 
+  website-seo:
+    # Q-04-T11: the public website's SEO gate — Lighthouse SEO ≥ 90 on every main page (both
+    # languages), no broken link (lychee) and valid hreflang / canonical (Q-04-T06) on a production
+    # build answering as production (indexable), with the sample catalogue.
+    name: website SEO (Lighthouse SEO ≥ 90, lychee, hreflang)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: next build
+        run: pnpm --filter @numo9/frontend run build
+
+      - name: Start the website as production (sample catalogue)
+        working-directory: frontend
+        env:
+          NUMO9_PUBLIC_API_URL: http://127.0.0.1:3199
+          NUMO9_SITE_ENV: production
+          NUMO9_SITE_URL: http://127.0.0.1:3101
+        run: |
+          node e2e/web/mock-public-api.mjs 3199 &
+          pnpm exec next start --hostname 127.0.0.1 --port 3101 &
+          for _ in $(seq 1 60); do curl -sf http://127.0.0.1:3101/en >/dev/null && break; sleep 2; done
+          curl -sf http://127.0.0.1:3101/robots.txt
+          curl -sf http://127.0.0.1:3101/sitemap.xml | head -c 600
+
+      - name: Lighthouse SEO ≥ 90 (Q-04-T11)
+        working-directory: frontend
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=lighthouserc.seo.json
+
+      - name: hreflang and canonical (Q-04-T06)
+        run: python tools/ci/check_hreflang.py http://127.0.0.1:3101 --sitemap
+
+      - name: Pages to link-check (every sitemap URL, saved as HTML)
+        run: |
+          mkdir -p lychee-site
+          curl -sf http://127.0.0.1:3101/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' |
+            while read -r url; do
+              curl -sf "$url" -o "lychee-site/$(echo "$url" | sed 's#[^a-z0-9]#_#g').html"
+            done
+          ls lychee-site | wc -l
+
+      - name: Broken links (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --base-url http://127.0.0.1:3101
+            --accept 200,204,206,301,302,307,308,429
+            --exclude '^mailto:' --exclude 'status\.numo9\.example'
+            'lychee-site/*.html'
+          fail: true
+
   visual:
     # A-10-T18: visual regression — every @numo9/ui story (built Storybook) and every Phase 0 page
     # (Next.js production build) against the committed Linux baselines. Pinned Ubuntu 24.04 +

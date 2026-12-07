@@ -1,7 +1,7 @@
 import { resolveSitemap } from "next/dist/build/webpack/loaders/metadata/resolve-route-data";
 
 import { webAlternates, articlePaths, alternatesFor } from "./alternates";
-import { buildSitemap, collectArticles, SITEMAP_PATHS } from "./sitemap";
+import { buildSitemap, collectArticles, collectLegal, SITEMAP_PATHS } from "./sitemap";
 
 /** Q-04-T05 — sitemap with locale alternates validates; canonical tags. */
 const ORIGIN = "https://www.numo9.ca";
@@ -19,7 +19,7 @@ describe("sitemap (Q-04-T05)", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain("https://www.numo9.ca/en");
     expect(urls).toContain("https://www.numo9.ca/fr/products/payroll");
-    expect(urls).toContain("https://www.numo9.ca/fr/legal/privacy");
+    expect(urls.some((u) => u.includes("/legal/"))).toBe(false); // none published here
     expect(urls.some((u) => u.includes("/start/") || u.includes("/o/"))).toBe(false);
     for (const url of urls) expect(url.startsWith(`${ORIGIN}/`)).toBe(true);
   });
@@ -107,6 +107,23 @@ describe("sitemap (Q-04-T05)", () => {
     // the same article reached from both languages is listed once per language
     const entries = buildSitemap(articles, { origin: ORIGIN });
     expect(entries.filter((e) => e.url.includes("/resources/"))).toHaveLength(2);
+  });
+});
+
+describe("legal pages in the sitemap only once published", () => {
+  it("lists a legal page in the languages it is published in", async () => {
+    const read = vi.fn(async (locale: string, slug: string) =>
+      slug === "legal-cookies" && locale === "en-ca" ? ({ slug } as never) : null,
+    );
+    const legal = await collectLegal(read);
+    expect(legal).toEqual([{ en: "/en/legal/cookies" }]);
+    const entries = buildSitemap([], { origin: ORIGIN, legal });
+    const cookies = entries.filter((e) => e.url.includes("/legal/"));
+    expect(cookies.map((e) => e.url)).toEqual(["https://www.numo9.ca/en/legal/cookies"]);
+    expect(cookies[0]!.alternates!.languages).toEqual({
+      "en-CA": "https://www.numo9.ca/en/legal/cookies",
+      "x-default": "https://www.numo9.ca/en/legal/cookies",
+    });
   });
 });
 

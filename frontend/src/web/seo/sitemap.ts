@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { fetchBlogList, fetchBlogPost } from "@/website/cms/api";
+import { fetchBlogList, fetchBlogPost, fetchPublishedPage } from "@/website/cms/api";
 
-import { LEGAL_DOCS, PRODUCT_CODES } from "../content/pages";
+import { LEGAL_DOCS, legalSlug, PRODUCT_CODES } from "../content/pages";
 import { WEB_SEGMENTS, type WebSegment } from "../locale";
 import { articlePaths, hreflangs, samePaths, type LocalePaths } from "./alternates";
 import { absoluteUrl } from "./site";
@@ -10,8 +10,9 @@ import { absoluteUrl } from "./site";
 /**
  * The website's sitemap (Q-04-T05): every indexable page in both languages, each entry with its
  * language alternates (`<xhtml:link rel="alternate" hreflang>` for en-CA, fr-CA and x-default →
- * English), absolute URLs on the canonical origin. Sign-up funnels (`/start/*`, noindex) and app
- * pages are not listed. Built with Next's metadata route (`app/sitemap.ts`) rather than the
+ * English), absolute URLs on the canonical origin. Sign-up funnels (`/start/*`, noindex), app
+ * pages and legal pages whose text is not published yet (they say "being finalised", noindex)
+ * are not listed. Built with Next's metadata route (`app/sitemap.ts`) rather than the
  * next-sitemap post-build step: the blog lives in the CMS and changes without a build, so the
  * sitemap is generated on request (cached) from the same public content API the pages read.
  */
@@ -25,7 +26,6 @@ export const SITEMAP_PATHS: readonly string[] = [
   "/resources",
   "/about",
   "/contact",
-  ...LEGAL_DOCS.map((doc) => `/legal/${doc}`),
 ];
 
 export interface Article {
@@ -43,7 +43,11 @@ function languages(paths: LocalePaths, origin?: string): Record<string, string> 
 
 export function buildSitemap(
   articles: Article[],
-  { origin, now = new Date() }: { origin?: string; now?: Date } = {},
+  {
+    origin,
+    now = new Date(),
+    legal = [],
+  }: { origin?: string; now?: Date; legal?: LocalePaths[] } = {},
 ): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
   for (const path of SITEMAP_PATHS) {
@@ -54,6 +58,19 @@ export function buildSitemap(
         lastModified: now,
         changeFrequency: path === "/pricing" ? "daily" : "weekly",
         priority: path === "/" ? 1 : path.split("/").length > 2 ? 0.6 : 0.8,
+        alternates: { languages: languages(paths, origin) },
+      });
+    }
+  }
+  for (const paths of legal) {
+    for (const segment of WEB_SEGMENTS) {
+      const path = paths[segment];
+      if (!path) continue;
+      entries.push({
+        url: absoluteUrl(path, origin),
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.3,
         alternates: { languages: languages(paths, origin) },
       });
     }
@@ -97,4 +114,19 @@ export async function collectArticles(
     }
   }
   return articles;
+}
+
+/** The legal pages whose text is published, in the languages it is published in. */
+export async function collectLegal(read = fetchPublishedPage): Promise<LocalePaths[]> {
+  const out: LocalePaths[] = [];
+  for (const doc of LEGAL_DOCS) {
+    const paths: LocalePaths = {};
+    for (const segment of WEB_SEGMENTS) {
+      const locale = segment === "fr" ? "fr-ca" : "en-ca";
+      const page = await read(locale, legalSlug(doc)).catch(() => null);
+      if (page) paths[segment] = `/${segment}/legal/${doc}`;
+    }
+    if (paths.en || paths.fr) out.push(paths);
+  }
+  return out;
 }
