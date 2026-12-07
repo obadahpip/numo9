@@ -1,0 +1,415 @@
+{
+  "description": "Shared locale-format cases (X-01-T07, ADR-0021): @numo9/i18n-format (Vitest) and numo9.i18n.fmt (pytest) must both produce `expected`. U+00A0 in numbers, plain spaces in times.",
+  "cases": [
+    {
+      "fn": "money",
+      "value": "1234.56",
+      "locale": "en-CA",
+      "expected": "$1,234.56"
+    },
+    {
+      "fn": "money",
+      "value": "1234.56",
+      "locale": "fr-CA",
+      "expected": "1\u00a0234,56\u00a0$"
+    },
+    {
+      "fn": "money",
+      "value": "-1234.56",
+      "locale": "en-CA",
+      "expected": "-$1,234.56"
+    },
+    {
+      "fn": "money",
+      "value": "-1234.56",
+      "locale": "fr-CA",
+      "expected": "-1\u00a0234,56\u00a0$"
+    },
+    {
+      "fn": "money",
+      "value": "-1234.56",
+      "locale": "en-CA",
+      "options": {
+        "accounting": true
+      },
+      "expected": "($1,234.56)"
+    },
+    {
+      "fn": "money",
+      "value": "-1234.56",
+      "locale": "fr-CA",
+      "options": {
+        "accounting": true
+      },
+      "expected": "(1\u00a0234,56\u00a0$)"
+    },
+    {
+      "fn": "money",
+      "value": "1234.56",
+      "locale": "en-CA",
+      "options": {
+        "currency": "USD"
+      },
+      "expected": "US$1,234.56"
+    },
+    {
+      "fn": "money",
+      "value": "1234.56",
+      "locale": "fr-CA",
+      "options": {
+        "currency": "USD"
+      },
+      "expected": "1\u00a0234,56\u00a0$\u00a0US"
+    },
+    {
+      "fn": "money",
+      "value": "2.675",
+      "locale": "en-CA",
+      "expected": "$2.68"
+    },
+    {
+      "fn": "money",
+      "value": "2.675",
+      "locale": "fr-CA",
+      "expected": "2,68\u00a0$"
+    },
+    {
+      "fn": "money",
+      "value": "-0.004",
+      "locale": "en-CA",
+      "expected": "$0.00"
+    },
+    {
+      "fn": "money",
+      "value": "-0.004",
+      "locale": "fr-CA",
+      "expected": "0,00\u00a0$"
+    },
+    {
+      "fn": "money",
+      "value": "0",
+      "locale": "en-CA",
+      "expected": "$0.00"
+    },
+    {
+      "fn": "money",
+      "value": "0",
+      "locale": "fr-CA",
+      "expected": "0,00\u00a0$"
+    },
+    {
+      "fn": "money",
+      "value": "1000000",
+      "locale": "en-CA",
+      "expected": "$1,000,000.00"
+    },
+    {
+      "fn": "money",
+      "value": "1000000",
+      "locale": "fr-CA",
+      "expected": "1\u00a0000\u00a0000,00\u00a0$"
+    },
+    {
+      "fn": "money",
+      "value": "-0.5",
+      "locale": "en-CA",
+      "options": {
+        "accounting": true
+      },
+      "expected": "($0.50)"
+    },
+    {
+      "fn": "money",
+      "value": "-0.5",
+      "locale": "fr-CA",
+      "options": {
+        "accounting": true
+      },
+      "expected": "(0,50\u00a0$)"
+    },
+    {
+      "fn": "decimal",
+      "value": "1234.5",
+      "locale": "en-CA",
+      "expected": "1,234.5"
+    },
+    {
+      "fn": "decimal",
+      "value": "1234.5",
+      "locale": "fr-CA",
+      "expected": "1\u00a0234,5"
+    },
+    {
+      "fn": "decimal",
+      "value": "0.123456",
+      "locale": "en-CA",
+      "expected": "0.1235"
+    },
+    {
+      "fn": "decimal",
+      "value": "0.123456",
+      "locale": "fr-CA",
+      "expected": "0,1235"
+    },
+    {
+      "fn": "decimal",
+      "value": "1000",
+      "locale": "en-CA",
+      "expected": "1,000"
+    },
+    {
+      "fn": "decimal",
+      "value": "1000",
+      "locale": "fr-CA",
+      "expected": "1\u00a0000"
+    },
+    {
+      "fn": "decimal",
+      "value": "-42.125",
+      "locale": "en-CA",
+      "options": {
+        "maxFractionDigits": 2
+      },
+      "expected": "-42.13"
+    },
+    {
+      "fn": "decimal",
+      "value": "-42.125",
+      "locale": "fr-CA",
+      "options": {
+        "maxFractionDigits": 2
+      },
+      "expected": "-42,13"
+    },
+    {
+      "fn": "percent",
+      "value": "0.125",
+      "locale": "en-CA",
+      "expected": "12.5%"
+    },
+    {
+      "fn": "percent",
+      "value": "0.125",
+      "locale": "fr-CA",
+      "expected": "12,5\u00a0%"
+    },
+    {
+      "fn": "percent",
+      "value": "0.05",
+      "locale": "en-CA",
+      "expected": "5%"
+    },
+    {
+      "fn": "percent",
+      "value": "0.05",
+      "locale": "fr-CA",
+      "expected": "5\u00a0%"
+    },
+    {
+      "fn": "percent",
+      "value": "1",
+      "locale": "en-CA",
+      "expected": "100%"
+    },
+    {
+      "fn": "percent",
+      "value": "1",
+      "locale": "fr-CA",
+      "expected": "100\u00a0%"
+    },
+    {
+      "fn": "percent",
+      "value": "0.14975",
+      "locale": "en-CA",
+      "expected": "14.98%"
+    },
+    {
+      "fn": "percent",
+      "value": "0.14975",
+      "locale": "fr-CA",
+      "expected": "14,98\u00a0%"
+    },
+    {
+      "fn": "date",
+      "value": "2026-11-07",
+      "locale": "en-CA",
+      "expected": "2026-11-07"
+    },
+    {
+      "fn": "date",
+      "value": "2026-11-07",
+      "locale": "fr-CA",
+      "expected": "2026-11-07"
+    },
+    {
+      "fn": "date",
+      "value": "2026-11-07",
+      "locale": "en-CA",
+      "options": {
+        "style": "long"
+      },
+      "expected": "November 7, 2026"
+    },
+    {
+      "fn": "date",
+      "value": "2026-11-07",
+      "locale": "fr-CA",
+      "options": {
+        "style": "long"
+      },
+      "expected": "7 novembre 2026"
+    },
+    {
+      "fn": "date",
+      "value": "2026-01-01",
+      "locale": "en-CA",
+      "options": {
+        "style": "long"
+      },
+      "expected": "January 1, 2026"
+    },
+    {
+      "fn": "date",
+      "value": "2026-01-01",
+      "locale": "fr-CA",
+      "options": {
+        "style": "long"
+      },
+      "expected": "1 janvier 2026"
+    },
+    {
+      "fn": "time",
+      "value": "16:33",
+      "locale": "en-CA",
+      "expected": "4:33 p.m."
+    },
+    {
+      "fn": "time",
+      "value": "16:33",
+      "locale": "fr-CA",
+      "expected": "16 h 33"
+    },
+    {
+      "fn": "time",
+      "value": "09:05",
+      "locale": "en-CA",
+      "expected": "9:05 a.m."
+    },
+    {
+      "fn": "time",
+      "value": "09:05",
+      "locale": "fr-CA",
+      "expected": "09 h 05"
+    },
+    {
+      "fn": "time",
+      "value": "00:00",
+      "locale": "en-CA",
+      "expected": "12:00 a.m."
+    },
+    {
+      "fn": "time",
+      "value": "00:00",
+      "locale": "fr-CA",
+      "expected": "00 h 00"
+    },
+    {
+      "fn": "time",
+      "value": "12:00",
+      "locale": "en-CA",
+      "expected": "12:00 p.m."
+    },
+    {
+      "fn": "time",
+      "value": "12:00",
+      "locale": "fr-CA",
+      "expected": "12 h 00"
+    },
+    {
+      "fn": "time",
+      "value": "16:33",
+      "locale": "en-CA",
+      "options": {
+        "timeFormat": "24h"
+      },
+      "expected": "16:33"
+    },
+    {
+      "fn": "time",
+      "value": "16:33",
+      "locale": "fr-CA",
+      "options": {
+        "timeFormat": "24h"
+      },
+      "expected": "16 h 33"
+    },
+    {
+      "fn": "time",
+      "value": "16:33",
+      "locale": "en-CA",
+      "options": {
+        "timeFormat": "12h"
+      },
+      "expected": "4:33 p.m."
+    },
+    {
+      "fn": "time",
+      "value": "16:33",
+      "locale": "fr-CA",
+      "options": {
+        "timeFormat": "12h"
+      },
+      "expected": "4 h 33 p.m."
+    },
+    {
+      "fn": "dateTime",
+      "value": "2026-11-07T21:33:00+00:00",
+      "locale": "en-CA",
+      "expected": "November 7, 2026, 4:33 p.m."
+    },
+    {
+      "fn": "dateTime",
+      "value": "2026-11-07T21:33:00+00:00",
+      "locale": "fr-CA",
+      "expected": "7 novembre 2026, 16 h 33"
+    },
+    {
+      "fn": "dateTime",
+      "value": "2027-01-01T04:30:00+00:00",
+      "locale": "en-CA",
+      "options": {
+        "style": "short"
+      },
+      "expected": "2026-12-31, 11:30 p.m."
+    },
+    {
+      "fn": "dateTime",
+      "value": "2027-01-01T04:30:00+00:00",
+      "locale": "fr-CA",
+      "options": {
+        "style": "short"
+      },
+      "expected": "2026-12-31, 23 h 30"
+    },
+    {
+      "fn": "dateTime",
+      "value": "2026-11-07T21:33:00+00:00",
+      "locale": "en-CA",
+      "options": {
+        "timeZone": "America/Regina",
+        "timeFormat": "24h"
+      },
+      "expected": "November 7, 2026, 15:33"
+    },
+    {
+      "fn": "dateTime",
+      "value": "2026-11-07T21:33:00+00:00",
+      "locale": "fr-CA",
+      "options": {
+        "timeZone": "America/Regina",
+        "timeFormat": "24h"
+      },
+      "expected": "7 novembre 2026, 15 h 33"
+    }
+  ]
+}

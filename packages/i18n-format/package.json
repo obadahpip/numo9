@@ -1,0 +1,23 @@
+{
+  "name": "@numo9/i18n-format",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Locale formatting on Intl.* with the same output as the backend's numo9.i18n.fmt (X-01-T07, ADR-0021)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./cases.json": "./i18n_format_cases.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

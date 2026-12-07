@@ -239,6 +239,11 @@ jobs:
       - name: vitest (@numo9/ui)
         run: pnpm --filter @numo9/ui run test
 
+      - name: "@numo9/i18n-format — typecheck and shared format cases (X-01-T07)"
+        run: |
+          pnpm --filter @numo9/i18n-format run typecheck
+          pnpm --filter @numo9/i18n-format run test
+
       - name: Storybook build (@numo9/ui)
         run: pnpm --filter @numo9/ui run build-storybook
 
