@@ -130,6 +130,7 @@ nav:
       - "Webhooks — receiving Numo9 events": api/webhooks.md
   - Operations:
       - "Operations runbook": operations/runbook.md
+      - "SLOs and alert catalogue": operations/slo.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
       - "PII key rotation (SIN and bank details)": operations/pii-key-rotation.md
       - "Webhook backlog (public API)": operations/webhook-backlog.md
