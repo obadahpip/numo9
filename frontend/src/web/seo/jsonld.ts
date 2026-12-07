@@ -33,28 +33,47 @@ export type { WithContext };
 
 const CONTEXT = "https://schema.org" as const;
 
+/**
+ * The organisation behind the site. `language` (X-03-T05): the page's language — `url` is the
+ * home page in that language (`/fr` on French pages); the same `@id` in both languages, and
+ * `knowsLanguage` names both.
+ */
 export function organization({
   origin,
   name = "Numo9",
   email,
+  language = "en-CA",
 }: {
   origin?: string;
   name?: string;
   email?: string | null;
+  language?: string;
 }): WithContext<Organization> {
   return {
     "@context": CONTEXT,
     "@type": "Organization",
     "@id": absoluteUrl("/#organization", origin),
     name,
-    url: absoluteUrl("/en", origin),
+    url: absoluteUrl(isFrench(language) ? "/fr" : "/en", origin),
     logo: absoluteUrl("/icon.svg", origin),
+    knowsLanguage: ["en-CA", "fr-CA"],
     areaServed: { "@type": "Country", name: "Canada" },
     ...(email
       ? { contactPoint: { "@type": "ContactPoint", contactType: "customer support", email } }
       : {}),
   };
 }
+
+const isFrench = (language: string) => language.toLowerCase().startsWith("fr");
+
+/** Interval in an offer's name, in the page's language (structured data is not catalogue copy). */
+const INTERVAL_NAME: Record<"en" | "fr", Record<Interval, string>> = {
+  en: { month: "monthly", year: "yearly" },
+  fr: { month: "mensuel", year: "annuel" },
+};
+
+/** Prices are in Canadian dollars (U-02 catalogue); CAD when a price doesn't say. */
+const CURRENCY = "CAD";
 
 const UNIT: Record<Interval, string> = { month: "MON", year: "ANN" };
 const DURATION: Record<Interval, string> = { month: "P1M", year: "P1Y" };
@@ -64,7 +83,8 @@ export function priceText(cents: number): string {
   return (cents / 100).toFixed(2);
 }
 
-export function offers(catalogue: Catalogue, url: string): Offer[] {
+export function offers(catalogue: Catalogue, url: string, language = "en-CA"): Offer[] {
+  const names = INTERVAL_NAME[isFrench(language) ? "fr" : "en"];
   const out: Offer[] = [];
   for (const pkg of catalogue.packages) {
     for (const interval of ["month", "year"] as const) {
@@ -72,17 +92,17 @@ export function offers(catalogue: Catalogue, url: string): Offer[] {
       if (!price) continue;
       out.push({
         "@type": "Offer",
-        name: `${pkg.name} (${interval === "month" ? "monthly" : "yearly"})`,
+        name: `${pkg.name} (${names[interval]})`,
         sku: `${pkg.code}-${interval}`,
         url,
         price: priceText(price.amount_cents),
-        priceCurrency: price.currency || catalogue.currency,
+        priceCurrency: price.currency || catalogue.currency || CURRENCY,
         availability: "https://schema.org/InStock",
         eligibleRegion: { "@type": "Country", name: "CA" },
         priceSpecification: {
           "@type": "UnitPriceSpecification",
           price: priceText(price.amount_cents),
-          priceCurrency: price.currency || catalogue.currency,
+          priceCurrency: price.currency || catalogue.currency || CURRENCY,
           unitCode: UNIT[interval],
           billingDuration: DURATION[interval],
           valueAddedTaxIncluded: false,
@@ -118,7 +138,7 @@ export function softwareApplication({
     applicationSubCategory: "Accounting",
     operatingSystem: "Web",
     publisher: { "@id": absoluteUrl("/#organization", origin) },
-    offers: offers(catalogue, url),
+    offers: offers(catalogue, url, language),
   };
 }
 
@@ -136,10 +156,14 @@ export function plainText(html: string): string {
     .trim();
 }
 
-export function faqPage(items: { question: string; answer: string }[]): WithContext<FAQPage> {
+export function faqPage(
+  items: { question: string; answer: string }[],
+  language?: string,
+): WithContext<FAQPage> {
   return {
     "@context": CONTEXT,
     "@type": "FAQPage",
+    ...(language ? { inLanguage: language } : {}),
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: plainText(item.question),
