@@ -183,10 +183,14 @@ class SignupForm(forms.Form):
                 practice=practice, source=AcquisitionSource.ACCOUNTANT_SIGNUP, data=data
             )
         else:
+            # The funnel's language (X-03-T10: locale=fr-ca from the French site) is also the
+            # new organisation's interface and document default (X-01-T03).
             organisation = Organisation.objects.create(
                 name=data["organisation_name"],
                 status=OrganisationStatus.TRIAL,
                 locale=user.locale,
+                default_ui_locale=user.locale,
+                default_document_locale=user.locale,
             )
             OrganisationMember.objects.create(
                 organisation=organisation, user=user, role=OrganisationRole.OWNER

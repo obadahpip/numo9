@@ -14,6 +14,8 @@ import {
 } from "@/i18n";
 
 import { trackEvent } from "../analytics";
+import { rememberLanguage } from "../languageChoice";
+import { segmentForLocale } from "../locale";
 import { ErrorSummary, PasswordInput, TextInput } from "./fields";
 import { funnelMessages as m } from "./messages";
 
@@ -117,7 +119,7 @@ function AccountFields({ values, set, errors }: StepProps) {
   );
 }
 
-/** "en-CA" | "fr-CA" | "en-XA" → the sign-up API's locale. */
+/** "en-CA" | "fr-CA" | "en-XA" → the sign-up API's locale (`fr-ca` from the French site, X-03-T10). */
 const apiLocale = (locale: string) => (locale.toLowerCase().startsWith("fr") ? "fr-ca" : "en-ca");
 
 const local = defineMessages({
@@ -225,6 +227,9 @@ export function SignupFunnel({
       trackEvent("signup_completed", { path: config.path });
       // Analytics goals (Q-04-T09): trial started / accountant sign-up.
       trackEvent(config.path === "organisation" ? "trial_started" : "accountant_signup");
+      // The funnel's language is the visitor's choice (X-03-T10): the verify / sign-in pages and
+      // the first app screen open in it before the profile is read.
+      if (locale === "fr-CA" || locale === "en-CA") rememberLanguage(segmentForLocale(locale));
       onSent?.(values);
       setSent(values.email.trim());
       return;
