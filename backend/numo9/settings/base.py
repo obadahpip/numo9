@@ -104,6 +104,7 @@ INSTALLED_APPS = [
     "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
     "numo9.taxpayments",  # G-09 tax payments (Tax)
     "numo9.practice",  # O-01… practice management: services, engagements (the free Practice set)
+    "numo9.deadlines",  # O-04 deadline calendar (the free Practice set; dashboard widget)
     "numo9.payments",  # P-01…P-05 online payments — Stripe Connect (Phase 4)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
@@ -890,6 +891,12 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.taxpayments.refresh_obligations": {
         "task": "numo9.taxpayments.refresh_obligations",
         "schedule": crontab(minute=7, hour=8),  # 08:07 UTC = 03:07 / 04:07 Toronto
+    },
+    # Deadline calendar (O-04-T10): every organisation regenerated nightly (events keep it current
+    # during the day); duration and changes go to /metrics/deadlines.
+    "numo9.deadlines.regenerate_all": {
+        "task": "numo9.deadlines.regenerate_all",
+        "schedule": crontab(minute=37, hour=8),  # 08:37 UTC = 03:37 / 04:37 Toronto
     },
     # Scheduled tax payments and due reminders (G-09-T20): hourly — organisations' days start at
     # different UTC hours; each payment sent once, each reminder once.

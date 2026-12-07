@@ -6656,7 +6656,9 @@
       "engagements": "Mandats",
       "engagementsHint": "Page du cabinet — tableau et liste des mandats · g e",
       "requests": "Demandes de documents",
-      "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r"
+      "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r",
+      "deadlines": "Échéances",
+      "deadlinesHint": "Page du cabinet — dates de production et de paiement de chaque client"
     }
   },
   "periodClose": {
@@ -9738,7 +9740,8 @@
       "payroll": "Paie",
       "services": "Services",
       "engagements": "Mandats",
-      "requests": "Demandes"
+      "requests": "Demandes",
+      "deadlines": "Échéances"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -14348,5 +14351,151 @@
     },
     "taxYearValue": "Année d’imposition {year}",
     "title": "Demandes de documents"
+  },
+  "deadlines": {
+    "agenda": {
+      "overdue": "En retard",
+      "today": "Aujourd’hui · {date}",
+      "day": "{date}"
+    },
+    "amount": "Montant",
+    "breadcrumb": "Échéances",
+    "count": "{count, plural, =0 {Aucune échéance} one {# échéance} other {# échéances}}, {overdue} en retard",
+    "empty": "Aucune échéance à ces dates. Modifiez les filtres ou les dates.",
+    "filter": {
+      "allClients": "Tous les clients",
+      "allGroups": "Tous les groupes",
+      "allStatuses": "Tous les statuts",
+      "allTypes": "Tous les types",
+      "client": "Client",
+      "everyone": "Tout le monde",
+      "group": "Groupe",
+      "label": "Filtres",
+      "me": "Mes clients",
+      "staff": "Personnel",
+      "status": "Statut",
+      "type": "Type"
+    },
+    "intro": "Toutes les dates de production et de paiement des clients dont vous vous occupez, tirées de leurs dossiers de taxes, de paie et de mandats. Les échéances tombent à 23 h 59, heure de chaque client.",
+    "keys": "Clavier : ← et → dates précédentes et suivantes, T aujourd’hui, M mois, W semaine, A agenda, Entrée ouvre une échéance, Échap la ferme.",
+    "legend": {
+      "corporate": "Impôt des sociétés",
+      "custom": "Personnalisées",
+      "engagement": "Mandats",
+      "payroll": "Versements des retenues à la source",
+      "qst": "TVQ",
+      "salesTax": "TPS/TVH",
+      "slips": "Feuillets et relevés (T4, T4A, T5, RL-1)",
+      "title": "Légende"
+    },
+    "loadFailed": "Les échéances n’ont pas pu être chargées.",
+    "loading": "Chargement des échéances…",
+    "month": {
+      "day": "{date}, {count, plural, =0 {aucune échéance} one {# échéance} other {# échéances}}",
+      "more": "+{count} de plus"
+    },
+    "nav": {
+      "label": "Dates",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "range": "Du {from} au {to}",
+      "today": "Aujourd’hui"
+    },
+    "retry": "Réessayer",
+    "risk": {
+      "badge": "À risque",
+      "dueWithin7Days": "Échéance dans 7 jours ou moins.",
+      "notStarted": "Travail non commencé : aucune déclaration préparée ni aucun paiement prévu.",
+      "overdue": "La date d’échéance est passée."
+    },
+    "row": "{type}, {client}, échéance le {date}, {status}",
+    "rowLabel": "{client} · {label}",
+    "status": {
+      "dueSoon": "Échéance proche",
+      "filed": "Produite",
+      "overdue": "En retard",
+      "paid": "Payée",
+      "upcoming": "À venir"
+    },
+    "title": "Calendrier des échéances",
+    "type": {
+      "corpBalanceDue": "Solde d’impôt des sociétés",
+      "corpInstalment": "Acompte provisionnel d’impôt des sociétés",
+      "custom": "Personnalisée",
+      "engagement": "Mandat",
+      "gstHstPayment": "Paiement de TPS/TVH",
+      "gstHstReturn": "Déclaration de TPS/TVH",
+      "payrollRemittance": "Versement des retenues à la source",
+      "qstPayment": "Paiement de TVQ",
+      "qstReturn": "Déclaration de TVQ",
+      "rl1": "Relevés 1",
+      "t2": "Déclaration T2",
+      "t4": "Feuillets T4",
+      "t4a": "Feuillets T4A",
+      "t5": "Feuillets T5"
+    },
+    "view": {
+      "agenda": "Agenda",
+      "label": "Affichage",
+      "month": "Mois",
+      "week": "Semaine"
+    },
+    "action": {
+      "openEngagement": "Ouvrir le mandat",
+      "openReturn": "Ouvrir la déclaration",
+      "openSource": "Ouvrir le dossier",
+      "pay": "Payer"
+    },
+    "custom": {
+      "add": "Ajouter une échéance",
+      "addTitle": "Ajouter une échéance personnalisée",
+      "cancel": "Annuler",
+      "chooseClient": "Choisissez un client",
+      "date": "Date d’échéance",
+      "delete": "Supprimer",
+      "note": "Note",
+      "save": "Enregistrer",
+      "title": "Titre"
+    },
+    "ical": {
+      "create": "Créer un lien de flux",
+      "intro": "Abonnez-vous depuis Outlook, Google ou Apple Calendrier. En lecture seule, et seulement vos clients. Toute personne qui a le lien peut le lire : révoquez-le s’il est divulgué.",
+      "live": "Un flux se terminant par …{hint} est actif depuis le {date}.",
+      "none": "Aucun flux pour l’instant.",
+      "replace": "Révoquer et créer un nouveau lien",
+      "revoke": "Révoquer le lien",
+      "revoked": "Le lien est révoqué.",
+      "title": "Mon flux de calendrier (iCal)",
+      "url": "Le lien de votre flux (affiché une seule fois — copiez-le maintenant)"
+    },
+    "panel": {
+      "account": "Compte de programme",
+      "actions": "Actions",
+      "client": "Client",
+      "close": "Fermer",
+      "customSource": "Ajoutée à la main : vous pouvez la modifier ou la supprimer.",
+      "derived": "Tirée des dossiers du client : modifiez-la à sa source.",
+      "due": "Échéance",
+      "dueAt": "{date}, 23 h 59 ({zone})",
+      "facts": "Détails",
+      "holidaysUnchecked": "Jours fériés non vérifiés pour cette année : fins de semaine seulement.",
+      "period": "Période",
+      "periodRange": "Du {from} au {to}",
+      "risk": "Risque",
+      "rolled": "Reportée du",
+      "rolledWhy": "{date} — {reasons} : due le jour ouvrable suivant",
+      "source": "Source",
+      "weekend": "fin de semaine"
+    },
+    "failed": "Cela n’a pas fonctionné. Réessayez.",
+    "mini": {
+      "day": "Le {date}",
+      "empty": "Rien à remettre dans les trois prochains mois. Vous êtes à jour.",
+      "line": "{type} · {date}",
+      "next": "Mois suivant",
+      "nextDue": "Prochaines échéances",
+      "previous": "Mois précédent",
+      "title": "Échéances du mois"
+    }
   }
 }

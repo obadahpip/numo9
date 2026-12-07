@@ -8,7 +8,12 @@
 import { normaliseForSearch } from "@numo9/ui";
 
 import { defineMessages, type FormatMessage, type MessageDescriptor } from "@/i18n";
-import { practiceEngagementsUrl, practiceRequestsUrl, practiceServicesUrl } from "@/routing/routes";
+import {
+  practiceDeadlinesUrl,
+  practiceEngagementsUrl,
+  practiceRequestsUrl,
+  practiceServicesUrl,
+} from "@/routing/routes";
 
 const labels = defineMessages({
   services: {
@@ -35,6 +40,16 @@ const labels = defineMessages({
     id: "palette.practicePages.requestsHint",
     defaultMessage: "Practice page — checklists of documents sent to clients · g r",
     description: "Under the Document requests result in global search",
+  },
+  deadlines: {
+    id: "palette.practicePages.deadlines",
+    defaultMessage: "Deadlines",
+    description: "Global search result: the practice's deadline calendar (O-04)",
+  },
+  deadlinesHint: {
+    id: "palette.practicePages.deadlinesHint",
+    defaultMessage: "Practice page — every client's filing and payment due dates",
+    description: "Under the Deadlines result in global search",
   },
   servicesHint: {
     id: "palette.practicePages.servicesHint",
@@ -82,6 +97,22 @@ export const PRACTICE_PAGES: PracticePage[] = [
       "pièces",
     ],
     href: practiceRequestsUrl,
+  },
+  {
+    id: "practice-deadlines",
+    label: labels.deadlines,
+    hint: labels.deadlinesHint,
+    keywords: [
+      "deadline",
+      "deadlines",
+      "calendar",
+      "due",
+      "ical",
+      "échéance",
+      "échéances",
+      "calendrier",
+    ],
+    href: practiceDeadlinesUrl,
   },
 ];
 

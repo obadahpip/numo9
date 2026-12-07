@@ -304,6 +304,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.practice.requests.write": _(
         "Build, send and cancel document requests and review what clients send"
     ),
+    "catalogue.feature.practice.deadlines.read": _(
+        "See the deadline calendar of the clients you serve"
+    ),
+    "catalogue.feature.practice.deadlines.write": _(
+        "Add, change and delete custom deadline entries"
+    ),
     "catalogue.feature.portal.documents.read": _(
         "Clients see the documents their accountant shares"
     ),

@@ -6656,7 +6656,9 @@
       "engagements": "Engagements",
       "engagementsHint": "Practice page — engagements board and list · g e",
       "requests": "Document requests",
-      "requestsHint": "Practice page — checklists of documents sent to clients · g r"
+      "requestsHint": "Practice page — checklists of documents sent to clients · g r",
+      "deadlines": "Deadlines",
+      "deadlinesHint": "Practice page — every client's filing and payment due dates"
     }
   },
   "periodClose": {
@@ -9738,7 +9740,8 @@
       "payroll": "Payroll",
       "services": "Services",
       "engagements": "Engagements",
-      "requests": "Requests"
+      "requests": "Requests",
+      "deadlines": "Deadlines"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -14348,5 +14351,151 @@
     },
     "taxYearValue": "Tax year {year}",
     "title": "Document requests"
+  },
+  "deadlines": {
+    "agenda": {
+      "overdue": "Overdue",
+      "today": "Today · {date}",
+      "day": "{date}"
+    },
+    "amount": "Amount",
+    "breadcrumb": "Deadlines",
+    "count": "{count, plural, =0 {No deadlines} one {# deadline} other {# deadlines}}, {overdue} overdue",
+    "empty": "No deadlines in these dates. Change the filters or the dates.",
+    "filter": {
+      "allClients": "All clients",
+      "allGroups": "All groups",
+      "allStatuses": "All statuses",
+      "allTypes": "All types",
+      "client": "Client",
+      "everyone": "Everyone",
+      "group": "Group",
+      "label": "Filters",
+      "me": "My clients",
+      "staff": "Staff",
+      "status": "Status",
+      "type": "Type"
+    },
+    "intro": "Every filing and payment due date of the clients you work on, from their tax, payroll and engagement records. Due dates are 11:59 p.m. in each client's time zone.",
+    "keys": "Keyboard: ← and → previous and next dates, T today, M month, W week, A agenda, Enter opens a deadline, Esc closes it.",
+    "legend": {
+      "corporate": "Corporate tax",
+      "custom": "Custom",
+      "engagement": "Engagements",
+      "payroll": "Payroll remittances",
+      "qst": "QST",
+      "salesTax": "GST/HST",
+      "slips": "Slips (T4, T4A, T5, RL-1)",
+      "title": "Legend"
+    },
+    "loadFailed": "The deadlines couldn't load.",
+    "loading": "Loading deadlines…",
+    "month": {
+      "day": "{date}, {count, plural, =0 {no deadlines} one {# deadline} other {# deadlines}}",
+      "more": "+{count} more"
+    },
+    "nav": {
+      "label": "Dates",
+      "next": "Next",
+      "previous": "Previous",
+      "range": "{from} to {to}",
+      "today": "Today"
+    },
+    "retry": "Try again",
+    "risk": {
+      "badge": "At risk",
+      "dueWithin7Days": "Due within 7 days.",
+      "notStarted": "Work not started: no return prepared or payment scheduled.",
+      "overdue": "The due date has passed."
+    },
+    "row": "{type}, {client}, due {date}, {status}",
+    "rowLabel": "{client} · {label}",
+    "status": {
+      "dueSoon": "Due soon",
+      "filed": "Filed",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "upcoming": "Upcoming"
+    },
+    "title": "Deadline calendar",
+    "type": {
+      "corpBalanceDue": "Corporate tax balance due",
+      "corpInstalment": "Corporate tax instalment",
+      "custom": "Custom",
+      "engagement": "Engagement",
+      "gstHstPayment": "GST/HST payment",
+      "gstHstReturn": "GST/HST return",
+      "payrollRemittance": "Payroll remittance",
+      "qstPayment": "QST payment",
+      "qstReturn": "QST return",
+      "rl1": "RL-1 slips",
+      "t2": "T2 return",
+      "t4": "T4 slips",
+      "t4a": "T4A slips",
+      "t5": "T5 slips"
+    },
+    "view": {
+      "agenda": "Agenda",
+      "label": "View",
+      "month": "Month",
+      "week": "Week"
+    },
+    "action": {
+      "openEngagement": "Open engagement",
+      "openReturn": "Open return",
+      "openSource": "Open the record",
+      "pay": "Pay"
+    },
+    "custom": {
+      "add": "Add a deadline",
+      "addTitle": "Add a custom deadline",
+      "cancel": "Cancel",
+      "chooseClient": "Choose a client",
+      "date": "Due date",
+      "delete": "Delete",
+      "note": "Note",
+      "save": "Save",
+      "title": "Title"
+    },
+    "ical": {
+      "create": "Create a feed link",
+      "intro": "Subscribe from Outlook, Google or Apple Calendar. Read-only, and only your clients. Anyone with the link can read it: revoke it if it leaks.",
+      "live": "A feed ending in …{hint} is live since {date}.",
+      "none": "No feed yet.",
+      "replace": "Revoke and create a new link",
+      "revoke": "Revoke the link",
+      "revoked": "The link is revoked.",
+      "title": "My calendar feed (iCal)",
+      "url": "Your feed link (shown once — copy it now)"
+    },
+    "panel": {
+      "account": "Program account",
+      "actions": "Actions",
+      "client": "Client",
+      "close": "Close",
+      "customSource": "Added by hand: you can change or delete it.",
+      "derived": "From the client's records: change it at its source.",
+      "due": "Due",
+      "dueAt": "{date}, 11:59 p.m. ({zone})",
+      "facts": "Details",
+      "holidaysUnchecked": "Holidays not checked for this year: weekends only.",
+      "period": "Period",
+      "periodRange": "{from} to {to}",
+      "risk": "Risk",
+      "rolled": "Moved from",
+      "rolledWhy": "{date} — {reasons}: due the next business day",
+      "source": "Source",
+      "weekend": "weekend"
+    },
+    "failed": "That didn't work. Try again.",
+    "mini": {
+      "day": "On {date}",
+      "empty": "Nothing due in the next three months. You're all caught up.",
+      "line": "{type} · {date}",
+      "next": "Next month",
+      "nextDue": "Next due",
+      "previous": "Previous month",
+      "title": "Deadlines this month"
+    }
   }
 }

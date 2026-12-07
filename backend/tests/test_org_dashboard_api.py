@@ -40,8 +40,9 @@ def test_layout_save_and_reset(books: dict[str, Any]) -> None:
     layout = client.get(base).json()
     assert [w["key"] for w in layout["widgets"]] == list(ROLE_DEFAULTS["owner"])
     assert layout["role"] == "owner" and not layout["customised"]
-    # 9 K-05 widgets + FN-03-T17 loan payments + H-09-T11 top items by margin
-    assert len(layout["library"]) == 11
+    # 9 K-05 widgets + FN-03-T17 loan payments + H-09-T11 top items by margin + H-13-T10 / FN-05-T13
+    # KPIs + G-09-T32 taxes due + O-04-T16 deadline calendar
+    assert len(layout["library"]) == 15
     assert all(w["state"] == "available" for w in layout["widgets"])
     assert {w["key"]: w["on_dashboard"] for w in layout["library"]}["account_watchlist"] is False
 

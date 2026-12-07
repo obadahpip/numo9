@@ -5243,6 +5243,104 @@ Rules fixed here (binding for O-02-T02 … T19):
 | 3 | Consent | Checkbox with the consent text; signing records the evidence |
 | 4 | Re-issue | A new version withdraws the pending signature; a signed letter is locked |
 | 5 | Certificate | Signer, time, IP, browser, fingerprint; verification detects an altered PDF |
+
+## O-04 · Deadline calendar (O-04-T01)
+
+Phase 4, deliverable O-04 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+O-04 card; gap #4 deadlines on the dashboard, V-04). Low-fidelity frames 630–633 for the month view
+with its filter bar and legend, the agenda (default) and week views, the side panel with its actions
+and risk badge [EXTRA E3] and the iCal link [EXTRA E4], and the organisation mini-calendar widget of
+the dashboard (K-05) and the client portal (O-05). Same conventions as above. Sample data continues
+O-01 / O-02 (Lakeview CPA, Ontario; clients Maple & Pine Supply Co., Northwind Ltd, Birch Dental,
+Lac-Brome Inc.). Xero has no deadline calendar in the ledger (card "current behaviour"), so the
+design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task.
+
+UNDERSTAND note (O-04):
+
+- **Who:** practice staff see the deadlines of the organisations they may access (A-01 / V-02:
+  admins every served client, staff their assigned ones and their groups'); an organisation's
+  people see their own on the dashboard (K-05) and later in the portal (O-05).
+- **What exists:** G-03a filing periods with return and payment due dates (stub periods, cycle
+  switches), G-03b stop / restart, N-07 remitter profiles, periods and remittances (accelerated
+  threshold 1 and 2), G-08 confirmed corporate computations (balance due, next year's instalments),
+  N-08 slip years and filings, O-02 engagement due dates, G-09 tax obligations and their "paid"
+  seam (`PAID_HOOKS`), the N-13 statutory holiday tables (`numo9.holidays`, federal and provincial),
+  the K-05 deadlines widget.
+- **Rules:** due 23:59 in the organisation's time zone; a weekend or holiday rolls to the next
+  business day (configurable rule table); derived entries are read-only (only custom entries can
+  be edited); regeneration never duplicates (natural key `org:type:registration:period`);
+  statuses upcoming / due soon / overdue / filed / paid.
+
+Rules fixed here (binding for O-04-T02 … T17):
+
+- **Views:** agenda (default, densest), week and month; `←` / `→` previous / next period, `t`
+  today, `m` / `w` / `a` switch view; Enter opens the focused deadline, Esc closes the panel.
+- **Filter bar:** organisation, group, staff (default: everyone the person may see), type, status;
+  the range follows the view.
+- **Type** is shown by colour **and** icon (never colour alone): GST/HST ◆, QST ◇, payroll
+  remittance ●, corporate tax ▲, slips ■, engagement ★, custom ✎; a legend sits under the grid.
+- **Risk badge** [E3]: *At risk* when overdue, or due within 7 days while the work is not started
+  (return not prepared / no payment scheduled); the panel lists the reasons.
+- **Side panel:** organisation, registration and period, due date and time zone, the date before
+  the roll and why, amount when known, status, source; actions *Open return*, *Pay* (G-09, unpaid
+  payment types only) and *Open engagement*, each only when it applies.
+- **iCal** [E4]: one read-only, revocable feed per staff member, only their assigned organisations;
+  a revoked link answers 404.
+- **Mini-calendar:** month grid with type icons on the days, the next rows below (the same rows as
+  the list), a link to the full list; days with deadlines are keyboard-operable buttons.
+
+### O-04.1 Month view, filter bar and legend
+
+![Deadline calendar — month](wireframes/o04-630-deadline-calendar-month.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Navigation and views | ← Today → and the period; Agenda / Week / Month (`a`, `w`, `m`) |
+| 2 | Filters | Organisation, group, staff, type, status |
+| 3 | Day cell | Chips with type colour and icon; today outlined; weekends shaded |
+| 4 | Risk badge | *At risk* on the day and the entry |
+| 5 | Legend | Every type with colour and icon |
+| 6 | Keyboard | `←` `→` `t` `m` `w` `a`, Enter, Esc |
+
+### O-04.2 Agenda (default) and week
+
+![Deadline calendar — agenda and week](wireframes/o04-631-deadline-agenda-week.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Views | Agenda is the default |
+| 2 | Overdue group | Overdue entries first, with days late |
+| 3 | Rows | Type chip, organisation and deadline, amount when known, status / risk badge |
+| 4 | Scope | Unassigned organisations vanish on the next request; nothing after a stop date |
+| 5 | Week | Seven day columns, weekends shaded |
+| 6 | States | Empty, loading, error with retry; due 23:59 organisation time |
+
+### O-04.3 Side panel, actions and risk
+
+![Deadline side panel](wireframes/o04-632-deadline-side-panel.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Type, organisation, registration and period |
+| 2 | Facts | Due (time zone), rolled-from date and reason, amount, status, source, staff |
+| 3 | Risk [E3] | Badge and reasons |
+| 4 | Actions | Open return, Pay → G-09, Open engagement (each only when it applies) |
+| 5 | Custom entry | Only custom entries are editable |
+| 6 | iCal [E4] | Personal read-only feed; revoke replaces the link (old one 404) |
+
+### O-04.4 Mini-calendar widget (K-05, O-05)
+
+![Deadlines mini-calendar widget](wireframes/o04-633-mini-calendar-widget.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Month and ‹ › |
+| 2 | Grid | Type icons on the days; days with deadlines are buttons |
+| 3 | List | The next rows — the same rows as the deadlines list |
+| 4 | Portal | The same exported component on the O-05 home |
+
 ## Q-01 · Public website (Q-01-T03)
 
 Phase 4, deliverable Q-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,

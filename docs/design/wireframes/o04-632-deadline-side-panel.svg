@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Deadline calendar — side panel, actions and risk badge">
+<title>Numo9 wireframe — Deadline calendar — side panel, actions and risk badge</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Lakeview CPA</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Dashboard</text>
+<text x="407.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Directory</text>
+<text x="515.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Staff</text>
+<text x="592.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Services</text>
+<text x="692.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Engagements</text>
+<text x="815.0" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Deadlines</text>
+<rect x="815.0" y="52" width="67.5" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Practice › Deadlines</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Deadline calendar</text>
+<rect x="24" y="146" width="860" height="680" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="176" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">(agenda behind the panel, dimmed)</text>
+<rect x="900" y="70" width="516" height="810" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="920" y="92" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1"/>
+<rect x="920" y="92" width="4" height="20" rx="0" fill="#1F6FEB" stroke="#1F6FEB" stroke-width="1"/>
+<text x="930" y="106" font-size="10" fill="#111111" font-weight="500" text-anchor="start">◆ GST/HST payment</text>
+<text x="1396" y="106" font-size="12" fill="#5B6472" font-weight="600" text-anchor="end">✕  Esc</text>
+<text x="920" y="146" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="920" y="168" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">GST/HST 123456782RT0001 · Jul 1 – Sep 30, 2026</text>
+<circle cx="1404" cy="146" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="150" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="920" y="200" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Due</text>
+<text x="1060" y="200" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Mon Nov 2, 2026, 23:59 (America/Toronto)</text>
+<text x="920" y="228" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Rolled from</text>
+<text x="1060" y="228" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Sat Oct 31, 2026 — weekend (next business day rule)</text>
+<text x="920" y="256" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Amount</text>
+<text x="1060" y="256" font-size="12" fill="#111111" font-weight="500" text-anchor="start">$12,904.00 (from the prepared return)</text>
+<text x="920" y="284" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Status</text>
+<text x="1060" y="284" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Overdue</text>
+<text x="920" y="312" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Source</text>
+<text x="1060" y="312" font-size="12" fill="#111111" font-weight="500" text-anchor="start">G-03a filing period · derived (read-only)</text>
+<text x="920" y="340" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Assigned staff</text>
+<text x="1060" y="340" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Sam Patel, Ana Ruiz</text>
+<circle cx="1404" cy="228" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="232" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="920" y="380" width="476" height="96" rx="6" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<rect x="932" y="392" width="51.4" height="18" rx="9" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="957.7" y="405" font-size="10" fill="#B42318" font-weight="700" text-anchor="middle">At risk</text>
+<text x="932" y="432" font-size="11" fill="#B42318" font-weight="400" text-anchor="start">Why: due in 3 days · return not prepared · no payment scheduled</text>
+<text x="932" y="452" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Risk = overdue, or due ≤ 7 days with the work not started</text>
+<circle cx="1404" cy="392" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="396" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="920" y="512" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Actions</text>
+<rect x="920" y="524" width="150" height="34" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="995" y="546" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Open return</text>
+<rect x="1082" y="524" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1142" y="546" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Pay → G-09</text>
+<rect x="1214" y="524" width="182" height="34" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1305" y="546" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">Open engagement</text>
+<text x="920" y="580" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Shown only when they apply: Pay for unpaid payment types,</text>
+<text x="920" y="594" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Open engagement for engagement entries (dimmed here).</text>
+<circle cx="1404" cy="540" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="544" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="920" y="630" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Custom entry</text>
+<text x="920" y="652" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Only custom entries can be edited or deleted; derived entries change at their source.</text>
+<rect x="920" y="668" width="476" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="932" y="689" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Title · date · organisation · note   [Save] [Delete]</text>
+<circle cx="1404" cy="684" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="688" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="920" y="730" width="476" height="120" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="932" y="752" font-size="12" fill="#111111" font-weight="700" text-anchor="start">My iCal feed</text>
+<text x="932" y="774" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">https://app.numo9.ca/ical/••••••••.ics  [Copy]</text>
+<text x="932" y="794" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Read-only; shows only your assigned organisations. [Revoke and create new]</text>
+<text x="932" y="814" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Revoked links answer 404 at once.</text>
+<circle cx="1404" cy="752" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="756" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

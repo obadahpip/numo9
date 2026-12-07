@@ -11,12 +11,13 @@ obligation's amount paid is current), once per confirmation:
   period ``paid`` (``FilingPeriod.status``; the return can still be marked filed later — G-03's
   filing keeps *paid*). A part payment leaves the period as it is (the obligation shows
   *partly paid*).
-- **O-04 deadline → paid** (seam: the deadline calendar is not built yet): the hooks of
+- **O-04 deadline → paid**: the hooks of
   ``PAID_HOOKS`` (``hook(obligation, payload)``) run when the obligation becomes paid, with O-04's
   natural key ``<org>:<deadline type>:<registration>:<period start>`` (deadline types
   ``gst_hst_payment``, ``qst_payment``, ``payroll_remittance``, ``corp_instalment``,
-  ``corp_balance_due``) — O-04-T09 / T11 subscribe here; ``deadline_key(obligation)`` gives the
-  key for its status resolver.
+  ``corp_balance_due``; an annual filer's GST/HST or QST instalment adds ``:i<n>``) — the O-04
+  calendar subscribes (``numo9.deadlines.events.on_obligation_paid`` marks the deadline paid and
+  regenerates); ``deadline_key(obligation)`` gives the key for its status resolver.
 - **W-01 event**: ``tax_payment.confirmed`` published through W-01's catalogue
   (``numo9.public_api.events.tax_payment_confirmed`` → the transactional outbox), keyed by the
   payment so a replayed confirmation writes it once; delivery (signed webhooks) is W-01's.
@@ -63,6 +64,9 @@ def deadline_key(obligation: TaxObligation) -> str:
     )
     if obligation.kind == ObligationKind.PAYROLL_REMITTANCE and obligation.agency == "rq":
         key = f"{key}:rq"  # as N-07's own deadline key
+    instalment = (obligation.details or {}).get("instalment")
+    if instalment and obligation.kind in (ObligationKind.GST_HST, ObligationKind.QST):
+        key = f"{key}:i{int(instalment)}"  # an annual filer's instalment (O-04 suffix i1 … i4)
     return key
 
 

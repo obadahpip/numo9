@@ -189,6 +189,12 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Remittance rules (N-07-T03): CRA remitting periods and due dates per remitter type,
         # effective-dated, the same for every organisation; remitter profiles are OrgOwned.
         "remittances.RemittanceRule",
+        # Deadline roll rules (O-04-T03): how each deadline type moves off a weekend or holiday,
+        # the same for every organisation (Platform Owner edits, accountant confirms).
+        "deadlines.DeadlineRule",
+        # Nightly calendar regeneration runs (O-04-T10): durations and counts, no organisation's
+        # data (the calendar_regen_seconds metric).
+        "deadlines.RegenerationRun",
         # Website CMS (Q-03-T02): the public website's pages, revisions, blog posts, FAQ items and
         # media library — Numo9's own marketing content, no organisation's data.
         "website_cms.Page",

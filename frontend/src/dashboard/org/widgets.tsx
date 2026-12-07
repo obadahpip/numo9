@@ -18,6 +18,8 @@ import {
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import type { MiniCalendarData } from "@/deadlines/api";
+import { MiniCalendar } from "@/deadlines/MiniCalendar";
 import { LoanPaymentsBody, type LoanPaymentsData } from "@/finance/postings/LoanPaymentsWidget";
 import { TopItemsByMarginBody, type TopItemsData } from "@/inventory/TopItemsByMarginWidget";
 import { ManagementKpisBody, type ManagementKpisData } from "@/kpis/ManagementKpisWidget";
@@ -273,6 +275,16 @@ export function WidgetBody(props: BodyProps): ReactNode {
           data={props.data as LoanPaymentsData}
           locale={props.locale}
           fm={props.fm}
+        />
+      );
+    case "deadline_calendar": // O-04-T16 (also exported for the O-05 portal home)
+      return (
+        <MiniCalendar
+          org={props.org}
+          data={props.data as unknown as MiniCalendarData}
+          locale={props.locale}
+          t={props.fm}
+          today={props.data.as_of}
         />
       );
     case "taxes_due": // G-09-T32

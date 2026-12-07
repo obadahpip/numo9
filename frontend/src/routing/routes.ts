@@ -1343,6 +1343,11 @@ export function practiceEngagementUrl(practice: string, engagement: string): str
   return `/p/${practice}/engagements/${engagement}`;
 }
 
+/** The practice's deadline calendar (O-04-T14): agenda, week, month and the side panel. */
+export function practiceDeadlinesUrl(practice: string): string {
+  return `/p/${practice}/deadlines`;
+}
+
 /** A practice staff member (V-05-T09): activity, assignments, suspend / remove. */
 export function practiceStaffMemberUrl(practice: string, member: string): string {
   return `/p/${practice}/staff/${member}`;

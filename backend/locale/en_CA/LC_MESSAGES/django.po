@@ -31416,3 +31416,181 @@ msgstr ""
 
 msgid "Requests sent to clients and not complete yet."
 msgstr ""
+
+msgid "Deadline calendar"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "GST/HST return"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "GST/HST payment"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "QST return"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "QST payment"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "Payroll remittance"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "Corporate tax instalment"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "Corporate tax balance due"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "T2 corporation income tax return"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "T4 slips and summary"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "T4A slips and summary"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "T5 slips and summary"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "RL-1 slips and summary"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "Engagement"
+msgstr ""
+
+msgctxt "deadline type"
+msgid "Custom"
+msgstr ""
+
+msgctxt "deadline status"
+msgid "Upcoming"
+msgstr ""
+
+msgctxt "deadline status"
+msgid "Due soon"
+msgstr ""
+
+msgctxt "deadline status"
+msgid "Overdue"
+msgstr ""
+
+msgctxt "deadline status"
+msgid "Filed"
+msgstr ""
+
+msgctxt "deadline status"
+msgid "Paid"
+msgstr ""
+
+msgid "due date before the business-day roll"
+msgstr ""
+
+msgid "due at"
+msgstr ""
+
+msgid "derived from a source"
+msgstr ""
+
+msgid "deadline"
+msgstr ""
+
+msgid "deadlines"
+msgstr ""
+
+msgid "Give the due date."
+msgstr ""
+
+msgid "No roll"
+msgstr ""
+
+msgid "deadline type"
+msgstr ""
+
+msgid "roll"
+msgstr ""
+
+msgid "holiday calendars"
+msgstr ""
+
+msgid "deadline rule"
+msgstr ""
+
+msgid "deadline rules"
+msgstr ""
+
+msgid "Give the deadline a title."
+msgstr ""
+
+msgid "Keep the title to %(max)s characters."
+msgstr ""
+
+msgid "This deadline comes from its source: change it there."
+msgstr ""
+
+msgid "seconds"
+msgstr ""
+
+msgid "created"
+msgstr ""
+
+msgid "updated"
+msgstr ""
+
+msgid "deleted"
+msgstr ""
+
+msgid "calendar regeneration run"
+msgstr ""
+
+msgid "calendar regeneration runs"
+msgstr ""
+
+msgid "See the deadline calendar of the clients you serve"
+msgstr ""
+
+msgid "Add, change and delete custom deadline entries"
+msgstr ""
+
+msgid "The range can't end before it starts."
+msgstr ""
+
+msgid "Ask for at most %(days)s days at a time."
+msgstr ""
+
+msgid "Choose a client you work on."
+msgstr ""
+
+msgid "See the deadlines of the clients you work on"
+msgstr ""
+
+msgid "token fingerprint"
+msgstr ""
+
+msgid "token hint"
+msgstr ""
+
+msgid "last used at"
+msgstr ""
+
+msgid "calendar feed"
+msgstr ""
+
+msgid "calendar feeds"
+msgstr ""
+
+msgid "This month's filing and payment deadlines on a calendar, with the next ones due."
+msgstr ""
