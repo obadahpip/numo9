@@ -123,12 +123,19 @@ def statement_context(document: StatementDocument) -> dict[str, Any]:
     }
 
 
-def render_statement_html(document: StatementDocument, *, locale: str | None = None) -> str:
-    return render_html(TEMPLATE, statement_context(document), locale=locale)
+def render_statement_html(
+    document: StatementDocument, *, locale: str | None = None, secondary: str | None = None
+) -> str:
+    context = {**statement_context(document), "secondary_locale": secondary or ""}
+    return render_html(TEMPLATE, context, locale=locale)
 
 
-def render_statement_pdf(document: StatementDocument, *, locale: str | None = None) -> bytes:
-    return render_pdf(TEMPLATE, statement_context(document), locale=locale)
+def render_statement_pdf(
+    document: StatementDocument, *, locale: str | None = None, secondary: str | None = None
+) -> bytes:
+    """``secondary`` — the second language of a bilingual statement (X-02-T39)."""
+    context = {**statement_context(document), "secondary_locale": secondary or ""}
+    return render_pdf(TEMPLATE, context, locale=locale)
 
 
 def sample_statement(kind: StatementKind = StatementKind.OUTSTANDING) -> StatementDocument:

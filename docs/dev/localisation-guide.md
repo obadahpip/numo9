@@ -88,6 +88,12 @@ your new entries to the `.po` files rather than committing a full re-ordering.)
   (`« … »`). `<html lang>` is the BCP 47 tag (`fr-CA`), so prose (`p`, `.notes`, `td.text`) is
   hyphenated in the document's language; amounts (`.num`) never are. The Inter / DejaVu Sans
   fonts are embedded and carry every French glyph.
+- Bilingual layout (X-02-T39): the invoice, quote, credit note and statement load
+  `{% load i18n documents bilingual %}`. When the document has a second language
+  (`secondary_locale`: the contact chose « bilingual », or a bilingual rendition), each
+  `{% translate %}` label prints in both languages: « Facture / Invoice », stacked in table
+  headers. Sentences (`{% blocktranslate %}`) stay in the document's language. In `<title>`,
+  attributes and CSS, use `{% translate "…" as var %}`, which keeps one language.
 
 ## 3. ICU rules
 

@@ -1,7 +1,7 @@
 {% extends "documents/base.html" %}
-{% load i18n documents %}
+{% load i18n documents bilingual %}
 {% comment %}D-02-T10 — quote on the document baseline (Letter, 1 in margins, gap-43): a tax column, optional lines and alternatives marked, totals of the selected lines.{% endcomment %}
-{% block title %}{% translate "Quote" %} {{ document_number }}{% endblock %}
+{% block title %}{% translate "Quote" as title_label %}{{ title_label }} {{ document_number }}{% endblock %}
 {% block style %}
   .acceptance { break-inside: avoid; margin-block-start: 18pt; border-block-start: 1pt solid #D9DCE1; padding-block-start: 8pt; font-size: 9pt; }
   .acceptance h2 { font-size: 11pt; margin: 0 0 4pt; }

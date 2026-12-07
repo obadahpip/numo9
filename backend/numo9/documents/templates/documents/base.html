@@ -71,6 +71,13 @@
     color: rgba(17, 17, 17, 0.12);
     z-index: 10;
   }
+  /* X-02-T39: bilingual labels (documents/templatetags/bilingual.py): « Facture / Invoice »;
+     stacked in table headers so columns keep their width. */
+  .bi-s { font-weight: 400; color: #5B6472; }
+  .bi-s::before { content: " / "; }
+  th .bi-s { display: block; text-transform: none; }
+  th .bi-s::before { content: none; }
+  h1 .bi-s { font-size: 11pt; }
   {% block style %}{% endblock %}
 </style>
 </head>

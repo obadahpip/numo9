@@ -337,7 +337,7 @@ def _render_statement(sent: Any, revision: int, locales: DocumentLocales) -> byt
     document = build_statement(
         sent.contact, sent.kind, sent.as_at, start=sent.period_start, issue_date=sent.as_at
     )
-    return render_statement_pdf(document, locale=locales.primary)
+    return render_statement_pdf(document, locale=locales.primary, secondary=locales.secondary)
 
 
 def _name(prefix: str) -> Callable[[Any, int], str]:

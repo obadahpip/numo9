@@ -1,10 +1,10 @@
 {% extends "documents/base.html" %}
-{% load i18n documents %}
+{% load i18n documents bilingual %}
 {% comment %}
   B-02-T05 — contact statement (outstanding or activity) on the A-10 baseline: Letter, 1 in
   margins, brand header with the issuer. Amounts in the contact's currency.
 {% endcomment %}
-{% block title %}{% translate "Statement" %} {{ contact.legal_name }}{% endblock %}
+{% block title %}{% translate "Statement" as title_label %}{{ title_label }} {{ contact.legal_name }}{% endblock %}
 {% block style %}
   .parties { display: flex; justify-content: space-between; margin-block-end: 18pt; }
   .meta td { border: 0; padding: 1pt 0 1pt 12pt; }

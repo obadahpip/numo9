@@ -1,7 +1,7 @@
 {% extends "documents/base.html" %}
-{% load i18n documents %}
+{% load i18n documents bilingual %}
 {% comment %}D-03a-T09 — invoice on the document baseline (Letter, 1 in margins, gap-43).{% endcomment %}
-{% block title %}{% translate "Invoice" %} {{ document_number }}{% endblock %}
+{% block title %}{% translate "Invoice" as title_label %}{{ title_label }} {{ document_number }}{% endblock %}
 {% block style %}
   h1 { border-block-end: 3pt solid {{ accent }}; padding-block-end: 4pt; display: inline-block; }
   th { color: {{ accent }}; }
@@ -100,7 +100,7 @@
     {% if payment_instructions %}<div class="notes">{{ payment_instructions }}</div>{% endif %}
   </section>
   {% endif %}
-  <section class="pay-advice" aria-label="{% translate 'Payment advice' %}">
+  {% translate 'Payment advice' as advice_label %}<section class="pay-advice" aria-label="{{ advice_label }}">
     <h2>{% translate "Payment advice — detach and return with your payment" %}</h2>
     <table style="width:auto">
       <tr><td class="muted">{% translate "To" context "payee" %}</td><td>{{ issuer.legal_name }}</td></tr>
