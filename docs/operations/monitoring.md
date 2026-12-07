@@ -149,3 +149,33 @@ CI (`monitoring` job): `tools/ci/check_alert_rules.py` (structure, durations, ba
 expressions, labels/annotations, runbook URL ↔ id, and the rules equal the catalogue: same
 alerts, runbook ids, severities and durations) and `promtool check rules` from the pinned
 Prometheus image. Change a threshold in the catalogue, the rule and the runbook entry together.
+
+## Alert routing — Alertmanager (S-04-T10)
+
+`infra/monitoring/alertmanager/alertmanager.yml.tmpl`, rendered by `render.sh` (fills only the
+`ALERT_*` recipients from the SOPS `.env`, refuses when one is missing; the rendered file is
+git-ignored) before `docker compose up`. Message templates: `alertmanager/templates/numo9.tmpl`
+(subject with status, severity, alert and service; body lists metric, threshold, duration, start
+time, description and the runbook link of every alert).
+
+| Route | Receiver | Channels | Timing |
+|---|---|---|---|
+| `alertname="NUMO9Watchdog"` | `heartbeat` | webhook to the external heartbeat service (`ALERT_HEARTBEAT_URL`) | every 1 min |
+| `severity="critical"` | `critical` | email `ALERT_EMAIL_CRITICAL` (on-call + platform owner) **and** chat/SMS webhook `ALERT_WEBHOOK_URL` | wait 10 s, repeat 1 h |
+| `severity="warning"` (and default) | `oncall-email` | email `ALERT_EMAIL_ONCALL` | wait 30 s, group 5 min, repeat 4 h |
+| `severity="info"` | `drill` | email `ALERT_EMAIL_ONCALL` | wait 5 s |
+
+- **Grouping:** by `alertname` + `service` (an alert storm on one service is one message).
+- **Inhibition:** a critical silences warnings of the same service; API down silences latency,
+  error-rate, burn-rate and synthetic alerts; Postgres down silences connections, replica lag,
+  WAL archive and the latency/error consequences; disk critical silences disk low on the same
+  filesystem. The watchdog is never inhibited.
+- **Dead-man's switch:** `NUMO9Watchdog` always fires; Alertmanager pings the heartbeat URL every
+  minute. Configure the external check (for example a Healthchecks-style service) to alert the
+  same critical recipients when no ping arrives for 5 minutes — that covers Prometheus,
+  Alertmanager or the whole server being down.
+- **Muted channel:** critical alerts go to two independent channels.
+
+At deployment: the Client provides the recipients and the webhook/heartbeat accounts; put them in
+the SOPS file, run `render.sh`, start the stack, then stop Alertmanager for 6 minutes and confirm
+the heartbeat service's alert arrives (S-04-T10 acceptance, repeated in the S-04-T13 drill).

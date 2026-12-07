@@ -33,3 +33,11 @@ datasources:
         query: '{service=~"backend|worker"} | json | org_id="${__span.tags["numo9.org_id"]}"'
       serviceMap:
         datasourceUid: prometheus
+  - name: Alertmanager
+    uid: alertmanager
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    editable: false
+    jsonData:
+      implementation: prometheus

@@ -1,0 +1,96 @@
+# Alertmanager routing (S-04-T10). A template: render.sh fills the ALERT_* placeholders from the
+# SOPS-decrypted .env (recipients are client-provided, never committed) into alertmanager.yml.
+#
+# Severity routing (docs/operations/slo.md §2):
+#   critical → on-call + platform owner by email AND the chat/SMS webhook; repeat every 1 h
+#   warning  → on-call email; repeat every 4 h
+#   info     → ops email (drills)
+#   NUMO9Watchdog → heartbeat ping every minute (dead-man's switch at the external service)
+# Grouping by alertname + service; inhibition so one outage pages once.
+global:
+  resolve_timeout: 5m
+  smtp_smarthost: '${ALERT_SMTP_HOST}'
+  smtp_from: '${ALERT_EMAIL_FROM}'
+  smtp_auth_username: '${ALERT_SMTP_USER}'
+  smtp_auth_password_file: /run/secrets/alert_smtp_password
+  smtp_require_tls: true
+
+templates:
+  - /etc/alertmanager/templates/*.tmpl
+
+route:
+  receiver: oncall-email
+  group_by: [alertname, service]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    # Dead-man's switch: the always-firing watchdog pings the heartbeat service; when the pings
+    # stop (Prometheus, Alertmanager or the server down) that service alerts the recipients.
+    - receiver: heartbeat
+      matchers: ['alertname = "NUMO9Watchdog"']
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 1m
+    - receiver: critical
+      matchers: ['severity = "critical"']
+      group_wait: 10s
+      repeat_interval: 1h
+    - receiver: oncall-email
+      matchers: ['severity = "warning"']
+    - receiver: drill
+      matchers: ['severity = "info"']
+      group_wait: 5s
+      repeat_interval: 12h
+
+inhibit_rules:
+  # A critical alert silences the warning of the same alert family on the same service.
+  - source_matchers: ['severity = "critical"']
+    target_matchers: ['severity = "warning"']
+    equal: [service]
+  # The API is down: latency and error alerts are consequences, not news.
+  - source_matchers: ['alertname = "NUMO9ApiDown"']
+    target_matchers:
+      - alertname =~ "NUMO9(AvailabilityBudgetBurn|ErrorRateHigh|ApiLatencyHigh|ReportLatencyHigh|DashboardLatencyHigh|SyntheticGoldenPathFailing)"
+  # The database is down: connection, replica, archive and verification alerts follow from it.
+  - source_matchers: ['alertname = "NUMO9PostgresDown"']
+    target_matchers:
+      - alertname =~ "NUMO9(PostgresConnectionsHigh|PostgresReplicaLagHigh|WalArchiveStale|ApiLatencyHigh|ErrorRateHigh)"
+  # Disk critical silences disk low for the same filesystem.
+  - source_matchers: ['alertname = "NUMO9DiskSpaceCritical"']
+    target_matchers: ['alertname = "NUMO9DiskSpaceLow"']
+    equal: [instance, mountpoint]
+
+receivers:
+  - name: critical
+    email_configs:
+      - to: '${ALERT_EMAIL_CRITICAL}'
+        send_resolved: true
+        headers:
+          Subject: '{{ template "numo9.subject" . }}'
+        html: '{{ template "numo9.html" . }}'
+        text: '{{ template "numo9.text" . }}'
+    # Second channel (chat or SMS gateway webhook): a muted mailbox can't hide a critical alert.
+    webhook_configs:
+      - url_file: /run/secrets/alert_webhook_url
+        send_resolved: true
+        max_alerts: 20
+  - name: oncall-email
+    email_configs:
+      - to: '${ALERT_EMAIL_ONCALL}'
+        send_resolved: true
+        headers:
+          Subject: '{{ template "numo9.subject" . }}'
+        html: '{{ template "numo9.html" . }}'
+        text: '{{ template "numo9.text" . }}'
+  - name: drill
+    email_configs:
+      - to: '${ALERT_EMAIL_ONCALL}'
+        send_resolved: false
+        headers:
+          Subject: '{{ template "numo9.subject" . }}'
+        text: '{{ template "numo9.text" . }}'
+  - name: heartbeat
+    webhook_configs:
+      - url_file: /run/secrets/heartbeat_url
+        send_resolved: false

@@ -2953,7 +2953,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-04-T07 — OpenTelemetry traces for report runs and import jobs   [report-run and import-job spans built and verified with an in-memory exporter; missing for ✅: the manual check "trace of a 12-month report visible" in Grafana/Tempo on the production server (bought at deployment, ADR-0002).]
 ✅ S-04-T08 — Grafana dashboards: Platform overview, API, Workers & queues, Database, Billing & payments, Imports
 ❌ S-04-T09 — Alert rules as code (availability, error rate, latency, queue lag, DB connections/replica lag/disk, Redis memory, backup age, cert expiry, webhook failures, provider errors, import failures)   [rules + lint built and verified here; missing for ✅: "rules loaded" in a running Prometheus and the promtool run (no server until deployment, ADR-0002; promtool binary not obtainable offline — CI step added, not executed).]
-❌ S-04-T10 — Alert routing (Alertmanager) to client-provided recipients; severity routing; grouping/inhibition; dead-man's switch heartbeat
+❌ S-04-T10 — Alert routing (Alertmanager) to client-provided recipients; severity routing; grouping/inhibition; dead-man's switch heartbeat   [routing, inhibition, heartbeat and recipient rendering built and tested with a route simulator; missing for ✅: "heartbeat missing → alert received" — needs the server, the Client's recipients and the external heartbeat account (deployment, ADR-0002); amtool not run here (CI step added).]
 ❌ S-04-T12 — Platform-owner console "Operations › Monitoring" page reading status/alerts/incidents via internal API
 
 [S-05]

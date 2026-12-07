@@ -1,0 +1,33 @@
+{{/* Numo9 alert messages (S-04-T10): every message names the metric, threshold, duration and
+     runbook link of each alert (S-04 UI/UX rule). */}}
+
+{{ define "numo9.subject" -}}
+[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.severity | toUpper }} {{ .CommonLabels.alertname }}{{ if .CommonLabels.service }} ({{ .CommonLabels.service }}){{ end }}
+{{- end }}
+
+{{ define "numo9.text" -}}
+{{ range .Alerts -}}
+{{ .Status | toUpper }} — {{ .Annotations.summary }}
+  Metric:    {{ .Annotations.metric }}
+  Threshold: {{ .Annotations.threshold }}
+  Duration:  {{ .Annotations.duration }}
+  Since:     {{ .StartsAt.Format "2006-01-02 15:04 MST" }}
+  {{ .Annotations.description }}
+  Runbook:   {{ .Annotations.runbook_url }}
+
+{{ end -}}
+{{- end }}
+
+{{ define "numo9.html" -}}
+{{ range .Alerts -}}
+<p><strong>{{ .Status | toUpper }} — {{ .Annotations.summary }}</strong></p>
+<ul>
+  <li>Metric: {{ .Annotations.metric }}</li>
+  <li>Threshold: {{ .Annotations.threshold }}</li>
+  <li>Duration: {{ .Annotations.duration }}</li>
+  <li>Since: {{ .StartsAt.Format "2006-01-02 15:04 MST" }}</li>
+</ul>
+<p>{{ .Annotations.description }}</p>
+<p><a href="{{ .Annotations.runbook_url }}">Runbook {{ .Labels.runbook }}</a></p>
+{{ end -}}
+{{- end }}

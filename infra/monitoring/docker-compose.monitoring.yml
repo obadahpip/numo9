@@ -22,12 +22,21 @@ volumes:
   loki-data:
   tempo-data:
   grafana-data:
+  alertmanager-data:
   node-textfile:
     name: numo9-node-textfile # backup + synthetic jobs write *.prom files here (S-05, S-04-T11)
 
 secrets:
   metrics_token:
     environment: NUMO9_METRICS_TOKEN
+  # S-04-T10: alert delivery secrets (SOPS .env): SMTP password, the chat/SMS webhook URL of the
+  # critical channel and the dead-man's-switch heartbeat URL.
+  alert_smtp_password:
+    environment: ALERT_SMTP_PASSWORD
+  alert_webhook_url:
+    environment: ALERT_WEBHOOK_URL
+  heartbeat_url:
+    environment: ALERT_HEARTBEAT_URL
 
 services:
   prometheus:
@@ -146,4 +155,27 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     depends_on: [prometheus, loki, tempo]
+    networks: [app]
+
+  # Alert routing (S-04-T10): config rendered by alertmanager/render.sh before `up`.
+  alertmanager:
+    <<: *restart
+    image: prom/alertmanager:v0.28.1
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --data.retention=120h
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./alertmanager/templates:/etc/alertmanager/templates:ro
+      - alertmanager-data:/alertmanager
+    secrets:
+      - source: alert_smtp_password
+        target: /run/secrets/alert_smtp_password
+      - source: alert_webhook_url
+        target: /run/secrets/alert_webhook_url
+      - source: heartbeat_url
+        target: /run/secrets/heartbeat_url
+    ports:
+      - "127.0.0.1:9093:9093"
     networks: [app]

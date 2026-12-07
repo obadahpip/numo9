@@ -405,3 +405,169 @@ def test_the_linter_refuses_a_broken_rule(tmp_path: Path, change: Any, message: 
     (tmp_path / "rules.yml").write_text(yaml.safe_dump(data), encoding="utf-8")
     errors = _checker().check(tmp_path, SLO)
     assert any(message in error for error in errors), errors
+
+
+# ---- alert routing (S-04-T10) ------------------------------------------------------------------
+
+AM = MON / "alertmanager"
+RECIPIENTS = {
+    "ALERT_SMTP_HOST": "smtp.example.invalid:587",
+    "ALERT_EMAIL_FROM": "alerts@example.invalid",
+    "ALERT_SMTP_USER": "alerts",
+    "ALERT_EMAIL_CRITICAL": "oncall@example.invalid, owner@example.invalid",
+    "ALERT_EMAIL_ONCALL": "oncall@example.invalid",
+}
+MATCHER_RE = re.compile(r'^\s*(\w+)\s*(=~|!~|!=|=)\s*"(.*)"\s*$')
+
+
+def render_alertmanager(tmp_path: Path, env: dict[str, str]) -> Any:
+    import shutil
+    import subprocess
+
+    work = tmp_path / "am"
+    shutil.copytree(AM, work)
+    result = subprocess.run(
+        ["bash", str(work / "render.sh")],
+        env={"PATH": "/usr/bin:/bin", **env},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result, work / "alertmanager.yml"
+
+
+def _matches(matchers: list[str], labels: dict[str, str]) -> bool:
+    for matcher in matchers:
+        found = MATCHER_RE.match(matcher)
+        assert found, f"bad matcher {matcher!r}"
+        name, op, value = found.groups()
+        actual = labels.get(name, "")
+        ok = {
+            "=": actual == value,
+            "!=": actual != value,
+            "=~": re.fullmatch(value, actual) is not None,
+            "!~": re.fullmatch(value, actual) is None,
+        }[op]
+        if not ok:
+            return False
+    return True
+
+
+def route(config: dict[str, Any], labels: dict[str, str]) -> str:
+    """Alertmanager's routing for these flat routes: the first matching child, else the root."""
+    for child in config["route"].get("routes", []):
+        if _matches(child.get("matchers", []), labels):
+            return str(child["receiver"])
+    return str(config["route"]["receiver"])
+
+
+def inhibited(config: dict[str, Any], target: dict[str, str], source: dict[str, str]) -> bool:
+    for rule in config["inhibit_rules"]:
+        if (
+            _matches(rule["source_matchers"], source)
+            and _matches(rule["target_matchers"], target)
+            and all(source.get(k) == target.get(k) for k in rule.get("equal", []))
+        ):
+            return True
+    return False
+
+
+@pytest.fixture
+def alertmanager(tmp_path: Path) -> dict[str, Any]:
+    result, rendered = render_alertmanager(tmp_path, RECIPIENTS)
+    assert result.returncode == 0, result.stderr
+    return load(rendered)
+
+
+def test_render_fills_recipients_and_keeps_templates(tmp_path: Path) -> None:
+    result, rendered = render_alertmanager(tmp_path, RECIPIENTS)
+    assert result.returncode == 0, result.stderr
+    text = rendered.read_text(encoding="utf-8")
+    assert "${" not in text
+    assert "oncall@example.invalid, owner@example.invalid" in text
+    assert '{{ template "numo9.subject" . }}' in text  # Alertmanager's own syntax untouched
+
+
+def test_render_refuses_without_recipients(tmp_path: Path) -> None:
+    env = dict(RECIPIENTS)
+    env.pop("ALERT_EMAIL_CRITICAL")
+    result, rendered = render_alertmanager(tmp_path, env)
+    assert result.returncode == 1
+    assert "ALERT_EMAIL_CRITICAL" in result.stderr
+    assert not rendered.exists()
+
+
+def test_every_rule_routes_by_severity(alertmanager: dict[str, Any]) -> None:
+    expected = {"critical": "critical", "warning": "oncall-email", "info": "drill"}
+    rules = [r for g in load(RULES / "numo9.yml")["groups"] for r in g["rules"]]
+    for rule in rules:
+        labels = {"alertname": rule["alert"], **rule["labels"]}
+        receiver = route(alertmanager, labels)
+        if rule["alert"] == "NUMO9Watchdog":
+            assert receiver == "heartbeat"
+        else:
+            assert receiver == expected[rule["labels"]["severity"]], rule["alert"]
+
+
+def test_dead_mans_switch_pings_every_minute(alertmanager: dict[str, Any]) -> None:
+    heartbeat = next(r for r in alertmanager["route"]["routes"] if r["receiver"] == "heartbeat")
+    assert heartbeat["repeat_interval"] == "1m" and heartbeat["group_interval"] == "1m"
+    receiver = next(r for r in alertmanager["receivers"] if r["name"] == "heartbeat")
+    assert receiver["webhook_configs"][0]["url_file"] == "/run/secrets/heartbeat_url"
+
+
+def test_grouping_and_repeat_intervals(alertmanager: dict[str, Any]) -> None:
+    assert alertmanager["route"]["group_by"] == ["alertname", "service"]
+    critical = next(r for r in alertmanager["route"]["routes"] if r["receiver"] == "critical")
+    assert critical["repeat_interval"] == "1h"
+    assert alertmanager["route"]["repeat_interval"] == "4h"
+
+
+def test_critical_goes_to_two_channels(alertmanager: dict[str, Any]) -> None:
+    critical = next(r for r in alertmanager["receivers"] if r["name"] == "critical")
+    assert (
+        critical["email_configs"] and critical["webhook_configs"]
+    )  # a muted mailbox can't hide it
+
+
+def test_inhibition(alertmanager: dict[str, Any]) -> None:
+    down = {"alertname": "NUMO9ApiDown", "severity": "critical", "service": "api"}
+    for name in ("NUMO9ErrorRateHigh", "NUMO9ApiLatencyHigh", "NUMO9ReportLatencyHigh"):
+        assert inhibited(alertmanager, {"alertname": name, "severity": "warning"}, down)
+    db_down = {"alertname": "NUMO9PostgresDown", "severity": "critical", "service": "database"}
+    lag = {"alertname": "NUMO9PostgresReplicaLagHigh", "severity": "warning", "service": "database"}
+    assert inhibited(alertmanager, lag, db_down)
+    disk_low = {"alertname": "NUMO9DiskSpaceLow", "instance": "a", "mountpoint": "/"}
+    disk_crit = {"alertname": "NUMO9DiskSpaceCritical", "instance": "a", "mountpoint": "/"}
+    assert inhibited(alertmanager, disk_low, disk_crit)
+    other_mount = {**disk_low, "mountpoint": "/var"}
+    assert not inhibited(alertmanager, other_mount, disk_crit)
+    # A critical never silences an unrelated service's warning.
+    queue = {"alertname": "NUMO9QueueLagHigh", "severity": "warning", "service": "workers"}
+    assert not inhibited(alertmanager, queue, db_down)
+    # The watchdog is never inhibited.
+    watchdog = {"alertname": "NUMO9Watchdog", "severity": "none", "service": "monitoring"}
+    for source in (down, db_down):
+        assert not inhibited(alertmanager, watchdog, source)
+
+
+def test_receivers_exist_and_secret_files_are_mounted(
+    alertmanager: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    names = {r["name"] for r in alertmanager["receivers"]}
+    routes = [alertmanager["route"], *alertmanager["route"]["routes"]]
+    assert {r["receiver"] for r in routes} <= names
+    mounted = {s["target"] for s in compose["services"]["alertmanager"]["secrets"]}
+    text = (AM / "alertmanager.yml.tmpl").read_text(encoding="utf-8")
+    for path in re.findall(r"/run/secrets/[a-z_]+", text):
+        assert path in mounted, path
+    assert "alertmanager:9093" in str(load(PROMETHEUS)["alerting"])
+
+
+def test_message_template_names_metric_threshold_duration_runbook() -> None:
+    template = (AM / "templates" / "numo9.tmpl").read_text(encoding="utf-8")
+    for name in ("numo9.subject", "numo9.text", "numo9.html"):
+        assert f'define "{name}"' in template
+    for field in ("metric", "threshold", "duration", "runbook_url"):
+        assert f".Annotations.{field}" in template
+    assert template.count("{{") == template.count("}}")

@@ -1,0 +1,3 @@
+# Rendered from alertmanager.yml.tmpl by render.sh: holds the client's recipients.
+alertmanager.yml
+alertmanager.yml.new

@@ -524,6 +524,16 @@ jobs:
             -v "$PWD/infra/monitoring/prometheus/rules:/rules:ro" \
             prom/prometheus:v3.5.0 check rules /rules/numo9.yml
 
+      - name: amtool check-config (S-04-T10, placeholder recipients)
+        run: |
+          set -euo pipefail
+          ALERT_SMTP_HOST=smtp.example.invalid:587 ALERT_EMAIL_FROM=alerts@example.invalid \
+            ALERT_SMTP_USER=ci ALERT_EMAIL_CRITICAL=ci@example.invalid \
+            ALERT_EMAIL_ONCALL=ci@example.invalid infra/monitoring/alertmanager/render.sh
+          docker run --rm --entrypoint amtool \
+            -v "$PWD/infra/monitoring/alertmanager:/etc/alertmanager:ro" \
+            prom/alertmanager:v0.28.1 check-config /etc/alertmanager/alertmanager.yml
+
   tenant-sweep:
     # A-01-T09: router sweep over every URL of the real URLconf (`manage.py tenant_sweep`: each
     # organisation-scoped endpoint requested as another organisation's user, every verb -> 404)
