@@ -12,6 +12,7 @@ import {
   generateNonce,
 } from "@/security/csp";
 import { LOCALE_COOKIE, pseudoLocaleEnabled } from "@/i18n/locales";
+import { PATH_HEADER } from "@/i18n/routeMessages";
 import { WEB_LOCALE_HEADER, webLocaleForPath } from "@/web/locale";
 import { robotsHeader } from "@/web/seo/site";
 import { resolveWebRedirect, webHosts } from "@/web/redirects";
@@ -27,6 +28,8 @@ import { resolveWebRedirect, webHosts } from "@/web/redirects";
  *    `x-numo9-locale` request header, read by the next-intl request config;
  * 4. `X-Robots-Tag` (Q-04-T04): `noindex, nofollow` everywhere outside production; in production
  *    only the website and the developer portal are indexable.
+ * 5. the page's path in `x-numo9-path` (X-01-T10): the root layout sends the browser only that
+ *    route segment's messages.
  */
 export function middleware(request: NextRequest): NextResponse {
   const redirect =
@@ -63,6 +66,8 @@ export function middleware(request: NextRequest): NextResponse {
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", policy);
   requestHeaders.delete(WEB_LOCALE_HEADER); // never trust a client-sent value
+  // The page's path, for its per-route client catalogue (X-01-T10).
+  requestHeaders.set(PATH_HEADER, request.nextUrl.pathname);
   const webLocale = webLocaleForPath(request.nextUrl.pathname, {
     cookie: request.cookies.get(LOCALE_COOKIE)?.value,
     pseudo: pseudoLocaleEnabled(),

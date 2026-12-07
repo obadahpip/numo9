@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/web-catalogue-snapshot.mjs && next build",
+    "build": "node scripts/web-catalogue-snapshot.mjs && node scripts/i18n-route-namespaces.mjs && next build",
+    "i18n:routes": "node scripts/i18n-route-namespaces.mjs",
+    "i18n:routes:report": "node scripts/i18n-route-namespaces.mjs --report --budget 60",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",

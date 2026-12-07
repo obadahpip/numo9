@@ -239,6 +239,9 @@ jobs:
       - name: vitest (@numo9/ui)
         run: pnpm --filter @numo9/ui run test
 
+      - name: Per-route catalogues under 60 kB gzip per locale (X-01-T10)
+        run: pnpm --filter @numo9/frontend run i18n:routes:report
+
       - name: "@numo9/i18n-format — typecheck and shared format cases (X-01-T07)"
         run: |
           pnpm --filter @numo9/i18n-format run typecheck

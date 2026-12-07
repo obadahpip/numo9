@@ -26,10 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Root layout: the request's locale (A-10-T13) on `<html lang>` and in the i18n provider; the
- * rate-limit toast (S-06-T06) on every page. Public website pages (Q-01) send only the `web`,
- * `common` and `auth` namespaces to the browser (their client components use no others): the full
- * app catalogue is ~600 kB and would weigh on every marketing page.
+ * Root layout: the request's locale (A-10-T13; profile → cookie → browser, ADR-0021) on
+ * `<html lang>` and in the i18n provider; the rate-limit toast (S-06-T06) on every page. The
+ * browser receives only the messages its page needs: the `web`, `common` and `auth` namespaces on
+ * public website pages (Q-01), the route segment's message units on app pages (X-01-T10,
+ * src/i18n/routeMessages.ts) — the whole catalogue is ~170 kB gzip.
  */
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const [locale, all, headerList] = await Promise.all([getLocale(), getMessages(), headers()]);

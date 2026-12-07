@@ -151,3 +151,22 @@ def test_api_requests_carry_the_users_locale() -> None:
     response = client.get("/api/v1/me/organisations", HTTP_ACCEPT_LANGUAGE="en-CA")
     assert response.status_code == 200
     assert response["Content-Language"] == "fr-ca"
+
+
+@pytest.mark.django_db
+def test_profile_locale_is_copied_to_the_web_apps_cookie() -> None:
+    """X-01-T10: the web app (which reads numo9_locale) follows the user's profile language."""
+    user = User.objects.create_user(f"{uuid.uuid4().hex[:8]}@example.ca", name="Élise")
+    user.locale = Locale.FR_CA
+    user.save()
+    client = APIClient()
+    client.force_login(user)
+    client.cookies["numo9_locale"] = "en-CA"
+    response = client.get("/api/v1/me/organisations")
+    cookie = response.cookies["numo9_locale"]
+    assert cookie.value == "fr-CA" and cookie["path"] == "/" and not cookie["httponly"]
+    client.cookies["numo9_locale"] = "fr-CA"
+    assert "numo9_locale" not in client.get("/api/v1/me/organisations").cookies  # already right
+    anonymous = APIClient()
+    anonymous.cookies["numo9_locale"] = "en-CA"
+    assert "numo9_locale" not in anonymous.get("/api/v1/me/organisations").cookies
