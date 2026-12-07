@@ -82,3 +82,4 @@ to the figures the row needs.
 - [Component K — Reporting (two books)](component-k.md)
 - [Components M and N — HR and payroll](component-m-n.md)
 - [Components O and P — Practice and portal, online payments](component-o-p.md)
+- [Components Q, R and W — Website, multi-currency, public API](component-q-r-w.md)
