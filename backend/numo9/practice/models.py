@@ -52,6 +52,11 @@ organisation's books, even when it names an organisation the practice serves.
 - ``DocumentRequestItem`` (O-03-T02) — one line of a request: label (EN / FR), required, own due
   date, status pending → uploaded → accepted / rejected, or ``na`` (not applicable) with its
   reason; the reviewer's comment, who reviewed and when.
+- ``DocumentRequestUpload`` (O-03-T03) — the item ↔ A-06 ``Document`` link (the items'
+  ``documents`` many-to-many): who uploaded it, its version on the item (1, 2… — replacing a file
+  keeps the earlier one, ``replaced_at``) and whether it was a duplicate of a file the
+  organisation already had (SHA-256). The document lives in the requested organisation's inbox,
+  tagged with the request's period and tax year (``docrequests.link_document``).
 """
 
 from __future__ import annotations
@@ -887,6 +892,12 @@ class DocumentRequestItem(AuditedModel, PracticeOwnedModel):
         verbose_name=_("reviewed by"),
     )
     reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
+    documents = models.ManyToManyField(
+        "files.Document",
+        through="DocumentRequestUpload",
+        related_name="request_items",
+        verbose_name=_("documents"),
+    )
 
     class Meta:
         ordering = ("request", "position", "id")
@@ -917,3 +928,53 @@ class DocumentRequestItem(AuditedModel, PracticeOwnedModel):
         if str(language).lower().startswith("fr") and self.label_fr:
             return self.label_fr
         return self.label
+
+
+class DocumentRequestUpload(AuditedModel, PracticeOwnedModel):
+    item = models.ForeignKey(
+        DocumentRequestItem,
+        on_delete=models.PROTECT,
+        related_name="uploads",
+        verbose_name=_("item"),
+    )
+    document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        related_name="request_uploads",
+        verbose_name=_("document"),
+    )
+    uploaded_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("uploaded by"),
+    )
+    version = models.PositiveSmallIntegerField(_("version"), default=1)
+    #: Set when a newer file replaced this one on the item (the history is kept).
+    replaced_at = models.DateTimeField(_("replaced at"), null=True, blank=True)
+    duplicate = models.BooleanField(
+        _("duplicate"),
+        default=False,
+        help_text=_("The organisation already had this file (same SHA-256): no second copy."),
+    )
+
+    class Meta:
+        ordering = ("item", "-version")
+        verbose_name = _("document request upload")
+        verbose_name_plural = _("document request uploads")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["item", "version"], name="practice_request_upload_version_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["item", "document"], name="practice_request_upload_document_once"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1), name="practice_request_upload_version_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item} v{self.version}"

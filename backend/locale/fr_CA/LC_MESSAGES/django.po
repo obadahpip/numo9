@@ -33069,3 +33069,18 @@ msgstr "élément de demande de documents"
 
 msgid "document request items"
 msgstr "éléments de demande de documents"
+
+msgid "This file belongs to another organisation."
+msgstr "Ce fichier appartient à une autre organisation."
+
+msgid "duplicate"
+msgstr "doublon"
+
+msgid "The organisation already had this file (same SHA-256): no second copy."
+msgstr "L’organisation avait déjà ce fichier (même SHA-256) : aucune deuxième copie."
+
+msgid "document request upload"
+msgstr "fichier versé à une demande de documents"
+
+msgid "document request uploads"
+msgstr "fichiers versés aux demandes de documents"

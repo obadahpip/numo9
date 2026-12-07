@@ -31212,3 +31212,18 @@ msgstr ""
 
 msgid "document request items"
 msgstr ""
+
+msgid "This file belongs to another organisation."
+msgstr ""
+
+msgid "duplicate"
+msgstr ""
+
+msgid "The organisation already had this file (same SHA-256): no second copy."
+msgstr ""
+
+msgid "document request upload"
+msgstr ""
+
+msgid "document request uploads"
+msgstr ""
