@@ -510,6 +510,8 @@ jobs:
         run: |
           shellcheck infra/monitoring/alertmanager/render.sh infra/monitoring/synthetic/*.sh infra/monitoring/synthetic/tests/*.sh
           bash infra/monitoring/synthetic/tests/test_run_golden_path.sh
+          shellcheck infra/monitoring/drill/*.sh infra/monitoring/drill/tests/*.sh
+          bash infra/monitoring/drill/tests/test_alert_drill.sh
 
       - name: promtool check config
         run: |

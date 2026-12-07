@@ -8,9 +8,14 @@ modules:
       valid_status_codes: [200]
       preferred_ip_protocol: ip4
       fail_if_body_not_matches_regexp: ['"status":\s*"ok"']
+  # Certificate expiry only (alert NUMO9CertificateExpiringSoon): the chain is not verified here,
+  # so an expired or expiring certificate still reports its date (the S-04-T13 drill uses an
+  # already-expired host); trust and availability are checked by http_2xx.
   tls_connect:
     prober: tcp
     timeout: 5s
     tcp:
       tls: true
       preferred_ip_protocol: ip4
+      tls_config:
+        insecure_skip_verify: true

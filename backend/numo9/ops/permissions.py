@@ -15,3 +15,12 @@ OPS_VIEW = register(
         Scope.PLATFORM,
     )
 )
+OPS_DRILL = register(
+    Permission(
+        "platform.ops.drill",
+        _("Raise a test alert for an alert drill"),
+        "platform",
+        Risk.HIGH,
+        Scope.PLATFORM,
+    )
+)

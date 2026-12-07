@@ -642,3 +642,19 @@ def test_every_alert_but_the_watchdog_is_recorded_for_the_console(
     assert hook["send_resolved"] is True
     urls = (ROOT / "backend" / "numo9" / "urls.py").read_text(encoding="utf-8")
     assert 'path("webhooks/alertmanager"' in urls
+
+
+# ---- alert drill (S-04-T13) --------------------------------------------------------------------
+
+
+def test_drill_covers_every_alert_class_the_card_names() -> None:
+    script = (MON / "drill" / "alert_drill.sh").read_text(encoding="utf-8")
+    rules = {r["alert"] for g in load(RULES / "numo9.yml")["groups"] for r in g["rules"]}
+    for alert in (
+        "NUMO9TestAlert", "NUMO9CeleryWorkersDown", "NUMO9PostgresDown",
+        "NUMO9CertificateExpiringSoon",
+    ):  # fmt: skip
+        assert alert in script and alert in rules
+    assert "stop alertmanager" in script  # heartbeat / dead-man's switch
+    tls = load(MON / "exporters" / "blackbox.yml")["modules"]["tls_connect"]["tcp"]
+    assert tls["tls_config"]["insecure_skip_verify"] is True  # an expired cert still reports

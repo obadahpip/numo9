@@ -33075,3 +33075,6 @@ msgstr ""
 
 msgid "threshold"
 msgstr ""
+
+msgid "Raise a test alert for an alert drill"
+msgstr ""

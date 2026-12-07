@@ -214,3 +214,29 @@ support), backed by `GET /api/v1/platform/ops/monitoring` (`backend/numo9/ops/mo
   its runbook link.
 - **Top errors** — the endpoints answering 5xx in the last hour; **latency** — API p95 every
   15 minutes over 24 hours.
+
+## Alert drill (S-04-T13)
+
+Proves that every alert class fires **and is received**. Run before go-live (T-05-T12 needs
+"S-04 alerts tested") and after any change to routing or recipients, in a maintenance window
+(the database class pauses Postgres).
+
+- **Test alert switch** (`/ops/test-alert`): `POST /api/v1/platform/ops/test-alert`
+  `{"minutes": 15}` (permission `platform.ops.drill`, platform owner; audited) or on the server
+  `python manage.py ops_test_alert --minutes 15` / `--clear` / `--status`. While raised,
+  `numo9_test_alert_active{raised_by}` is 1 and `NUMO9TestAlert` (info) travels the full path:
+  metric → rule → Alertmanager → drill recipients and the console's incident list.
+- **Script:** `infra/monitoring/drill/alert_drill.sh` triggers, waits for Alertmanager to list
+  the alert, asks the operator when each recipient received it, restores, and writes
+  `docs/operations/drills/<date>-alert-drill.md`:
+
+| Class | How it is triggered | Alert |
+|---|---|---|
+| test-alert | `ops_test_alert --minutes 15` | NUMO9TestAlert |
+| worker | `docker compose stop worker` | NUMO9CeleryWorkersDown |
+| database | `docker compose pause postgres` | NUMO9PostgresDown |
+| certificate | an already-expired host in `targets/tls.yml` | NUMO9CertificateExpiringSoon |
+| heartbeat | `stop alertmanager` for 6 minutes | the external heartbeat service's alert |
+
+`--dry-run` prints the plan; `--only <class>` runs one class. A class without both times
+(active in Alertmanager, received by recipients) is a finding: fix it and drill that class again.

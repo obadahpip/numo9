@@ -3004,7 +3004,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 
 [S-04]
 ❌ S-04-T11 — Synthetic golden-path monitor (Playwright script: login smoke user → dashboard → run TB) every 5 min + status page   [journey, 5-minute runner, metrics and alert built and unit-tested; missing for ✅: running against production (needs T-05-T13 deploy + smoke user) so "failure triggers alert" is observed, and the public status page (not built).]
-❌ S-04-T13 — Test-incident drill: trigger each alert class (/ops/test-alert, kill worker, block DB, expire test cert) and record receipt time
+❌ S-04-T13 — Test-incident drill: trigger each alert class (/ops/test-alert, kill worker, block DB, expire test cert) and record receipt time   [drill switch, command, script and report format built and tested with stubs; missing for ✅: executing the drill on the production stack with the Client's recipients and filing the report with receipt times (no server until deployment, ADR-0002).]
 
 [T-05]
 ❌ T-05-T14 — Create Profitex practice, organisations, users (2FA enforced for platform owner/practice admin), subscriptions in production

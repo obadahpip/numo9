@@ -21,7 +21,9 @@ aggregates, scraped once a minute:
   ``numo9_dunning_reminders_sent_total`` — dunning steps taken (U-04-T09);
 - ``numo9_jobs{status}`` — job runs still going (queued / running / retrying);
   ``numo9_job_queue_lag_seconds{queue}`` — age of the oldest job waiting to start in each queue
-  (SLO-5: < 60 s).
+  (SLO-5: < 60 s);
+- ``numo9_test_alert_active{raised_by}`` — 1 while an alert drill's test alert is raised
+  (S-04-T13, ``numo9.ops.drill``).
 
 Bearer token as every ``/metrics/*`` endpoint (``numo9.ops.scrape.check_token``).
 """
@@ -252,6 +254,17 @@ class BusinessCollector(Collector):
         )
         sent.add_metric([], reminders)
         yield sent
+
+        from .drill import current as drill_state
+
+        drill = drill_state()
+        test_alert = GaugeMetricFamily(
+            "numo9_test_alert_active",
+            "1 while an alert drill's test alert is raised (S-04-T13, /ops/test-alert).",
+            labels=["raised_by"],
+        )
+        test_alert.add_metric([drill["raised_by"] if drill else ""], 1 if drill else 0)
+        yield test_alert
 
         counts, queue_lag = jobs(now)
         active = GaugeMetricFamily("numo9_jobs", "Job runs still going.", labels=["status"])
