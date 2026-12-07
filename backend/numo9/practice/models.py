@@ -68,7 +68,8 @@ organisation's books, even when it names an organisation the practice serves.
   most 50 ``{"label", "done"}``) and its source — ``manual``, or the engagement deliverable,
   deadline or document request it was generated from (``source_type`` + ``source_id``, unique per
   practice: generators are idempotent, O-06-T04) with the source's label at the time
-  (``source_label``, kept when the source is deleted).
+  (``source_label``, kept when the source is deleted); ``needs_reassignment`` (O-06-T06) — set
+  when the assignee loses access to the organisation (the assignee is cleared).
 """
 
 from __future__ import annotations
@@ -1172,6 +1173,10 @@ class PracticeTask(AuditedModel, PracticeOwnedModel):
         _("checklist"), default=list, blank=True, validators=[validate_checklist]
     )
     completed_at = models.DateTimeField(_("completed at"), null=True, blank=True)
+    #: The assignee lost access to the organisation (O-06-T06): the task waits for a new assignee.
+    needs_reassignment = models.BooleanField(
+        _("needs reassignment"), default=False, db_default=False
+    )
 
     class Meta:
         ordering = ("due_date", "created_at", "id")

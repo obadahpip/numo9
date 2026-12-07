@@ -50,6 +50,11 @@ class PracticeConfig(AppConfig):
         # A done source (deadline paid, engagement completed…) completes its tasks (O-06-T05).
         task_rules.connect()
 
+        from . import task_access
+
+        # An assignee who loses access flags the task "needs reassignment" (O-06-T06).
+        task_access.connect()
+
         from .search import register as register_search
 
         # Sent requests in the organisation's global search (O-03-T14, A-09).

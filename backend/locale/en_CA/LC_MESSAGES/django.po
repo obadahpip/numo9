@@ -33501,3 +33501,6 @@ msgstr ""
 
 msgid "complete tasks when their source is done"
 msgstr ""
+
+msgid "needs reassignment"
+msgstr ""
