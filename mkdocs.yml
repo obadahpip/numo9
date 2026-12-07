@@ -83,6 +83,7 @@ nav:
       - "ADR-0018 — Engagement e-signature evidence": adr/0018-engagement-esignature-evidence.md
       - "ADR-0019 — Public API versioning and webhooks": adr/0019-public-api-versioning-and-webhooks.md
       - "ADR-0020 — Stripe Connect topology": adr/0020-stripe-connect-topology.md
+      - "ADR-0021 — i18n architecture": adr/0021-i18n-architecture.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
