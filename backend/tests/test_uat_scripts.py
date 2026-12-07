@@ -28,6 +28,7 @@ PAGES: dict[str, set[str]] = {
     "component-e.md": {"E"},
     "component-f.md": {"F"},
     "component-g.md": {"G"},
+    "component-h.md": {"H"},
 }
 PLAN = plan_rows((DOCS / "Numo9_Project_Plan.md").read_text(encoding="utf-8"))
 PHASES = phase_of(DOCS / "phase_plans")

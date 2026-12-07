@@ -75,3 +75,4 @@ to the figures the row needs.
 - [Component E — Purchases](component-e.md)
 - [Component F — Banking](component-f.md)
 - [Component G — Tax engine and tax payments](component-g.md)
+- [Component H — Inventory (incl. analytics, EOQ, pricing)](component-h.md)
