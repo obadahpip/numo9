@@ -14282,6 +14282,12 @@
     "content": {
       "englishOnly": "Cette page n’est pas encore offerte en français. Voici la version anglaise en attendant.",
       "englishOnlyLink": "Ouvrir la page en anglais"
+    },
+    "languageSuggestion": {
+      "label": "{target, select, fr {Langue} other {Language}}",
+      "text": "{target, select, fr {Ce site est aussi offert en français.} other {This site is also available in English.}}",
+      "go": "{target, select, fr {Voir cette page en français} other {View this page in English}}",
+      "stay": "{target, select, fr {Rester en anglais} other {Stay in French}}"
     }
   },
   "subscribe": {
