@@ -1,7 +1,7 @@
 # Reorder points, suggestions and stock takes
 
-*For owners, purchasing and warehouse staff (H-07). Closes Xero gap #18 (no reorder level, only
-basic item reports) and adds a mobile stock take (EXTRA X3) and grouped suggestions (EXTRA X4).*
+*For owners, purchasing and warehouse staff (H-07). Reorder levels, purchase suggestions
+(grouped by supplier) and a mobile stock take.*
 
 Numo9 tells you when a tracked item runs low at a location, suggests how much to order and from
 whom, turns the suggestions into draft purchase orders, counts your stock with a phone, and

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2287   Remaining: 500   Progress: 82.06%
+TOTAL ATOMIC TASKS: 2787   Completed: 2288   Remaining: 499   Progress: 82.10%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3036,7 +3036,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 
 [T-04]
 ❌ T-04-T13 — Cut-over runbook (T-05) and rollback plan as a dedicated runbook chapter   [chapter written; missing for ✅: rehearsal on staging (T-05-T10/T11) — needs the staging/production environment and the team; not possible here.]
-❌ T-04-T15 — Docs QA: link checker, spell check en-CA (Canadian spelling list), "no Xero wording" check
+✅ T-04-T15 — Docs QA: link checker, spell check en-CA (Canadian spelling list), "no Xero wording" check
 ❌ T-04-T16 — PDF set exported and added to acceptance package
 
 [T-03]

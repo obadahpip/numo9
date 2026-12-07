@@ -1238,6 +1238,7 @@ Rules fixed here (binding for J-01-T02 … T12):
 | 3 | Picker | Type the code or name; only active and on-hold projects are offered |
 | 4 | Required project | An account set to "Require a project" refuses a line without one, naming the line and the account |
 | 5 | Rules | Keyboard as in every grid; split a line to split its cost between projects |
+
 ## H-03 · Locations & stock on hand (H-03-T01)
 
 Phase 2, deliverable H-03 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-03
@@ -1317,6 +1318,7 @@ Rules fixed here (binding for H-03-T02 … T15):
 | 3 | Include inside | Whether zones and bins are included in a parent's figures |
 | 4 | Insufficient stock | "Only 6 units of SKU CH-100 are in Montréal Store. Reduce the quantity to 6, choose another location, or turn on back-ordering for this item." with where else the item is |
 | 5 | Back-dated | A back-dated issue is checked at its date and against later movements, with a message naming the date, quantity and location |
+
 ## FN-01 · Loan register (FN-01-T02)
 
 Phase 2, deliverable FN-01 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, §6.3
@@ -1422,6 +1424,7 @@ Rules fixed here (binding for FN-01-T03 … T16):
 | 3 | Tabs | Summary · Schedule · Payments · Postings · Documents (Schedule, Payments and Postings are FN-02 / FN-03) |
 | 4 | Terms | The terms as agreed, the disbursement entry, security, financed asset (I-01) |
 | 5 | Accounts and history | Linked accounts and the audit trail of the loan |
+
 ## FN-02 · Payment calculator & amortisation schedule (FN-02-T01)
 
 Phase 2, deliverable FN-02 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, FN-02
@@ -1970,6 +1973,7 @@ Rules fixed here (binding for J-03-T02 … T11):
 | 3 | Billed badge | A billed entry links to its invoice; billed time can't be unapproved |
 | 4 | Unbilled WIP report | K-01 report as at a date, grouped by project or customer |
 | 5 | Totals | Equal the unbilled entries; mark-up isn't applied (expenses at cost) |
+
 ## H-06 · Batch/serial & expiry (H-06-T01)
 
 Phase 2, deliverable H-06 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, H-06
@@ -2043,6 +2047,7 @@ Rules fixed here (binding for H-06-T02 … T13):
 | 4 | Forward | Every movement out: document, customer or destination, quantity |
 | 5 | Customers | Who received the batch and how much — the recall list |
 | 6 | Serial chain | In date order, including a return and the re-sale |
+
 ## I-02 · Book depreciation runs (I-02-T01)
 
 Phase 2, deliverable I-02 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, I-02
@@ -2429,6 +2434,7 @@ Rules fixed here (binding for I-03-T02 … T24):
 | 5 | Post | One transaction: journal, claim set Posted, loss carry-forward row |
 | 6 | Reopen reason | Required (10 characters at least), kept in the audit log |
 | 7 | Reopen | Reverses the journal (never edits or deletes it), removes the year's carry-forward, claim set Reopened, G-08 marked out of date |
+
 ## E-05 · Receipt & bill capture (E-05-T01)
 
 Phase 2, deliverable E-05 (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`, E-05
@@ -2525,6 +2531,7 @@ Rules fixed here (binding for E-05-T03 … T22):
 | 1 | Forwarding address | The organisation's A-06 inbound address with a Copy button |
 | 2 | Upload | A-06 upload, and a link to the documents inbox |
 | 3 | Data residency | Read on Numo9's servers (ADR-0002) unless a paid reader is turned on; nothing created until confirmed |
+
 ## H-09 · Best-selling SKU rankings (H-09-T01)
 
 Phase 2, deliverable H-09 [v2.1] (`docs/phase_plans/Phase_2_Operations_Finance_and_Two_Books.md`,
@@ -3969,6 +3976,7 @@ the statutory holiday calendar editor (payroll settings) and the "Statutory holi
 panel of the pay-run wizard. Same conventions as above (yellow numbered markers, legend under each
 frame, Canadian sample data: Maple & Pine Supply Co., Ontario, December 2026 – January 2027). The
 design is original: Xero has no Canadian payroll (teardown §1, §5.6), so nothing could be copied.
+
 ## N-11 · Worker-classification tool (N-11-T01)
 
 Phase 3, deliverable N-11 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-11 card;
@@ -4038,6 +4046,7 @@ calendar):
 | 6 | Check (amber) | The province's rule is seeded but not confirmed by the client; calculation still possible |
 | 7 | Substitute day | Give a substitute day off instead of premium where the rule allows it |
 | 8 | Summary rail | Statutory holiday pay and premium included in gross; Ctrl+Enter recalculates |
+
 ## N-02 · Pay schedules & runs (N-02-T01)
 
 Phase 3, deliverable N-02 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-02 card and §3.1
@@ -4376,6 +4385,7 @@ the T4 / RL-1 box and code picker, the employee's Benefits & pay items tab and t
 benefit calculator. Same conventions as above (yellow numbered markers, legend under each frame,
 sample data continuing M-01 / N-02: Maple & Pine Supply Co., Maya Chen, Ontario, bi-weekly). The
 design is original: Xero has no Canadian payroll (teardown §1), so nothing could be copied.
+
 ## N-08 · Year-end slips (N-08-T01)
 
 Phase 3, deliverable N-08 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-08 card; gaps 31
@@ -4718,6 +4728,7 @@ Rules fixed here (binding for M-06-T02 … T14):
 | 7 | Tour | Four steps, Skip / Next / Done; remembered per person and organisation |
 | 8 | Accessibility | Focus trapped, Esc skips, the step is announced |
 | 9 | Invitation | Accepting the invitation from the worker record links the sign-in and opens self-service |
+
 ## N-05 · Stubs & register (N-05-T01)
 
 Phase 3, deliverable N-05 (`docs/phase_plans/Phase_3_People_HR_and_Payroll.md`, N-05 card and §3.1
@@ -4833,6 +4844,7 @@ Dec 6, 2026 (Harbour Café's weekly pay date Fri Dec 4 is 2 days late; Maple & P
 Dental's monthly pay date is Thu Dec 31; Cedar Ridge has no pay schedule). November remittances are
 due Tue Dec 15, 2026 (CRA regular remitters: the 15th of the following month). Xero has no practice
 payroll for Canadian clients, so the design is original.
+
 ## G-09 · Tax Payments (G-09-T02)
 
 Phase 4, deliverable G-09 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
@@ -4844,6 +4856,7 @@ its status timeline and the receipt, and the portal variant with the "Taxes due"
 conventions as above (yellow numbered markers, legend under each frame; sample data continuing
 N-07: Maple & Pine Supply Co., Ontario, RT / RP / RC 123456782, QST 1234567890 TQ 0001). Xero
 has no tax payment at all (decision 10, beyond-Xero), so the design is original.
+
 ## O-01 · Service catalog (O-01-T01)
 
 Phase 4, deliverable O-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
@@ -4852,6 +4865,7 @@ O-01 card, §3.1 principles 8–12, §3.3 "Services list & editor" row; gap 51).
 empty state with the starter set and the client card states. Same conventions as above (yellow
 numbered markers, legend under each frame). Sample practice: Lakeview CPA (Ontario, HST 13 %).
 Xero's ledger app has no practice service catalogue (teardown §7), so the design is original.
+
 ## P-01 · Stripe connection (P-01-T01 … P-01-T02)
 
 Phase 4, deliverable P-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
@@ -4928,6 +4942,7 @@ Rules fixed here (binding for N-10-T02 … T09):
 | 4 | Save | Effective on the next request; the change is an audit event |
 | 5 | Approval limits | Delegated approval still needs a pay-run limit (role or person); preparer never approves |
 | 6 | Who can change | Organisation owners and admins; practice staff read-only |
+
 ## W-01 · Developers settings and developer portal (W-01-T02)
 
 Phase 4, deliverable W-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
@@ -5011,6 +5026,7 @@ Rules fixed here (binding for W-01-T28 and T32):
 | 3 | Sandbox | Create my sandbox (demo seed, < 10 s); test keys only there |
 | 4 | Quick start | curl / Python / JavaScript tabs with a working first call |
 | 5 | Reference | Rendered from the generated OpenAPI 3.1 document incl. webhook payloads |
+
 ### G-09.1 Tax payments — obligations by due date
 
 ![Tax payments list](wireframes/g09-520-tax-payments-list.svg)

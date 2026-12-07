@@ -438,6 +438,9 @@ jobs:
       - name: PDF books reference existing nav pages (T-04-T01)
         run: python tools/docs/build_pdf.py --check
 
+      - name: Docs QA — en-CA spelling, typos, no Xero wording (T-04-T15)
+        run: python tools/docs/docs_qa.py
+
       - name: In-app Help index up to date with the guides (T-04-T14)
         run: python tools/docs/build_help_index.py --check
 

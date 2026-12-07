@@ -1,7 +1,6 @@
 # EOQ: how much to order and when
 
-*For owners, purchasing staff and the accountants who set up the formulas (H-11). Beyond Xero —
-EXTRA X4.*
+*For owners, purchasing staff and the accountants who set up the formulas (H-11).*
 
 Numo9 can suggest **how much** to reorder — the economic order quantity (EOQ) — and **when** — the
 reorder point, with a safety stock for demand swings during the supplier's lead time. The

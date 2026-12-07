@@ -1,7 +1,7 @@
 # Assemblies and bills of materials
 
-*For bookkeepers and warehouse staff (H-08). Closes Xero gap #18 (no bills of materials or
-assemblies).*
+*For bookkeepers and warehouse staff (H-08). Bills of materials and
+assemblies.*
 
 Some of what you sell is put together from other items you stock: an **Oak dining set** (SET-5)
 is one Oak table, four Oak dining chairs, a hardware kit and a little wood stain. Numo9 keeps a

@@ -1,7 +1,7 @@
 # Batches, serial numbers and expiry
 
-*For bookkeepers and warehouse staff (H-06). Closes Xero gap #18 (no lot, serial or expiry
-tracking).*
+*For bookkeepers and warehouse staff (H-06). Lot, serial-number and expiry
+tracking.*
 
 Numo9 can follow each unit of a tracked item from the day it is received to the day it is sold:
 **by batch** (a lot number with manufacture and expiry dates — paint, food, cosmetics,

@@ -5,4 +5,6 @@ pymdown-extensions==12.3
 # PDF set (T-04-T01): tools/docs/build_pdf.py renders the built site with WeasyPrint.
 # System packages on Ubuntu: libpango-1.0-0 libpangoft2-1.0-0 (see docs-release.yml).
 weasyprint==70.0
+# Docs QA (T-04-T15): typo check of the reader-facing pages.
+codespell==2.4.1
 pyyaml==6.0.3

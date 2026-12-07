@@ -6,6 +6,12 @@ edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: site
 strict: true
+# Docs QA (T-04-T15): a broken page link or a missing anchor fails the strict build.
+validation:
+  omitted_files: info
+  absolute_links: info
+  unrecognized_links: warn
+  anchors: warn
 
 # Client contracts (.docx) and tooling files are never published to the site.
 exclude_docs: |
