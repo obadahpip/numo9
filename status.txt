@@ -3135,7 +3135,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-03-T03 — hreflang alternates (en-CA, fr-CA, x-default) and canonical tags on every page
 ✅ X-03-T04 — Locale-aware sitemaps (next-sitemap) and robots; EN-only pages excluded from FR sitemap
 ❌ X-03-T05 — FR structured data JSON-LD (Organization, SoftwareApplication, Offer with priceCurrency CAD, inLanguage fr-CA)   [French structured data built and checked against Google's required properties in Vitest; the online Rich Results Test was not run here, and the SoftwareApplication rich result also needs genuine ratings/reviews (aggregateRating/review — never invented) before Google lists it as eligible.]
-❌ X-03-T06 — FR copy for Home, Products (Comptabilité, Taxes, Paie, Inventaire, Finance), Forfaits et tarifs, Offre fondatrice, Pour les comptables, Démo, Essai gratuit, Ressources, À propos, Contact
+❌ X-03-T06 — FR copy for Home, Products (Comptabilité, Taxes, Paie, Inventaire, Finance), Forfaits et tarifs, Offre fondatrice, Pour les comptables, Démo, Essai gratuit, Ressources, À propos, Contact   [original Canadian French copy written (CMS seed fr-ca versions of every non-legal page, FAQ, articles; catalogue polish) and documented for review; acceptance "client approves FR copy" needs the client's reviewer sign-off.]
 ❌ X-03-T07 — FR legal pages (conditions d'utilisation, politique de confidentialité PIPEDA/Loi 25 notice, cookies) — client-supplied/approved text
 ❌ X-03-T08 — Live pricing and founding counter in fr-CA formatting ("Il reste 734 places sur 1 000")
 ❌ X-03-T09 — Language toggle in site header/footer preserving current page; first-visit suggestion banner by Accept-Language; cookie persistence

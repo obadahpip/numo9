@@ -60,12 +60,15 @@ test("mega-nav → product page; products overview lists the five", async ({ pag
   await expect(page.locator("main#main")).toHaveAttribute("data-source", "cms");
 });
 
-test("no published French page yet → the French catalogue copy, never English blocks", async ({
+test("French product page renders its own French CMS copy (X-03-T06), never English blocks", async ({
   page,
 }) => {
   await page.goto("/fr/produits/taxes");
   const main = page.locator("main#main");
-  await expect(main).toHaveAttribute("data-source", "fallback");
+  await expect(main).toHaveAttribute("data-source", "cms");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "La TPS/TVH et la TVQ, directement de vos livres",
+  );
   await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
   await expect(page.getByTestId("product-hero").getByRole("link").first()).toHaveAttribute(
     "href",

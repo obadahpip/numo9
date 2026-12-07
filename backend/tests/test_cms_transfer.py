@@ -36,7 +36,9 @@ def test_initial_page_set_round_trips_identically() -> None:
     out = StringIO()
     call_command("cms_import", stdout=out)
     assert (
-        "15 pages created, 15 revisions saved, 10 published, 4 FAQ items, 2 blog posts written"
+        # X-03-T06: French versions of the 10 non-legal pages (published like the English ones),
+        # of the 4 pricing FAQ items and of the 2 articles
+        "15 pages created, 25 revisions saved, 20 published, 8 FAQ items, 4 blog posts written"
         in out.getvalue()
     )
     seed = json.loads(SEED.read_text(encoding="utf-8"))
@@ -45,7 +47,11 @@ def test_initial_page_set_round_trips_identically() -> None:
         SEED.read_text(encoding="utf-8")
         == json.dumps(exported(), indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     )
-    note = PageRevision.objects.filter(page_locale__page__key="home").get().note
+    note = (
+        PageRevision.objects.filter(page_locale__page__key="home", page_locale__locale="en-ca")
+        .get()
+        .note
+    )
     assert note == "Initial page set: placeholder copy for client review"
     # legal pages stay drafts until the client's text arrives; the home page is live
     assert Client().get("/api/public/v1/cms/pages/en-ca/legal-privacy/").status_code == 404
@@ -60,8 +66,8 @@ def test_reimport_changes_nothing() -> None:
     revisions = PageRevision.objects.count()
     report = import_data(json.loads(SEED.read_text(encoding="utf-8")))
     assert (report.pages_created, report.revisions_saved, report.published) == (0, 0, 0)
-    assert report.unchanged == 15 and PageRevision.objects.count() == revisions
-    assert FAQItem.objects.count() == 4
+    assert report.unchanged == 25 and PageRevision.objects.count() == revisions
+    assert FAQItem.objects.count() == 8
 
 
 def test_edited_content_export_import_export(tmp_path: Path) -> None:
@@ -150,11 +156,15 @@ def test_initial_page_set_has_content_for_every_page() -> None:
     for key in ("about", "contact"):
         assert pages[key]["published"]
         assert "for client review" in pages[key]["blocks"][0]["data"]["html"]
-    assert len(seed["blog"]) == 2
+    english = [p for p in seed["blog"] if p["locale"] == "en-ca"]
+    assert len(english) == 2
     assert all(
-        p["status"] == "published" and "written for client review" in p["body"]
-        for p in seed["blog"]
+        p["status"] == "published" and "written for client review" in p["body"] for p in english
     )
+    # X-03-T06: their French versions are marked the same way
+    french = [p for p in seed["blog"] if p["locale"] == "fr-ca"]
+    assert len(french) == 2
+    assert all("rédigé pour la révision du client" in p["body"] for p in french)
     call_command("cms_import", stdout=StringIO())
     client = Client()
     assert client.get("/api/public/v1/cms/pages/en-ca/contact/").status_code == 200
@@ -164,6 +174,46 @@ def test_initial_page_set_has_content_for_every_page() -> None:
         "gst-hst-filing-frequency",
         "revise-invoices-instead-of-voiding",
     ]
-    assert PageRevision.objects.filter(page_locale__page__key="contact").get().note == (
+    contact = PageRevision.objects.filter(page_locale__page__key="contact")
+    assert contact.count() == 2  # English + French (X-03-T06)
+    assert contact.filter(page_locale__locale="en-ca").get().note == (
         "Initial page set: placeholder copy for client review"
     )
+
+
+def test_initial_page_set_has_french_copy_linked_to_english() -> None:
+    """X-03-T06: the French site copy — every non-legal page, the pricing FAQ and the articles."""
+    call_command("cms_import", stdout=StringIO())
+    browser = Client()
+    for slug in (
+        "home",
+        "pricing",
+        "for-accountants",
+        "about",
+        "contact",
+        *(f"products-{c}" for c in ("accounting", "tax", "payroll", "inventory", "finance")),
+    ):
+        fr = browser.get(f"/api/public/v1/cms/pages/fr-ca/{slug}/")
+        assert fr.status_code == 200, slug
+        body = fr.json()
+        assert body["alternates"] == [{"locale": "en-ca", "slug": slug}]
+        en = browser.get(f"/api/public/v1/cms/pages/en-ca/{slug}/").json()
+        assert [b["type"] for b in body["blocks"]] == [b["type"] for b in en["blocks"]]
+        assert body["blocks"] != en["blocks"] and body["title"]  # own French content
+    products = browser.get("/api/public/v1/cms/pages/fr-ca/products-inventory/").json()
+    assert products["title"] == "Inventaire"
+    assert products["blocks"][0]["data"]["primary_cta"]["label"] == "Essai gratuit de 30 jours"
+    accountants = browser.get("/api/public/v1/cms/pages/fr-ca/for-accountants/").json()
+    assert accountants["blocks"][0]["data"]["primary_cta"]["label"] == (
+        "Créer un compte comptable gratuit"
+    )
+    pricing = browser.get("/api/public/v1/cms/pages/fr-ca/pricing/").json()
+    assert pricing["title"] == "Forfaits et tarifs"
+    assert [q["question"] for q in pricing["faq_topics"]["pricing"]][0] == (
+        "Les comptables paient-ils pour Numo9?"
+    )
+    articles = browser.get("/api/public/v1/cms/blog/fr-ca/").json()["results"]
+    assert {a["slug"] for a in articles} == {
+        "frequence-declaration-tps-tvh",
+        "reviser-factures-plutot-qu-annuler",
+    }
