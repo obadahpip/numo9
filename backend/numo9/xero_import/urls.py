@@ -11,4 +11,5 @@ urlpatterns = [
     path(f"{BASE}batches", api.BatchListView.as_view(), name="xero-import-batches"),
     path(BATCH, api.BatchDetailView.as_view(), name="xero-import-batch"),
     path(f"{BATCH}/files", api.BatchFilesView.as_view(), name="xero-import-files"),
+    path(f"{BATCH}/files/<uuid:file_id>", api.BatchFileView.as_view(), name="xero-import-file"),
 ]

@@ -2,7 +2,8 @@
 
 ``inspect_upload(file, data)`` runs the dialect detector (T-01-T09, the XLSX sheet picked by the
 best signature score) and the export-type detector (T-01-T10) on the bytes and saves on the
-``ImportFile`` what they found — export type, encoding, delimiter, sheet, header row, row count —
+``ImportFile`` what they found — export type, date format (T-01-T11, from the date columns),
+encoding, delimiter, sheet, header row, row count —
 then returns the card the wizard shows (``file_check``): the detection (type, score, columns
 matched, required fields missing, suggestions for an unknown file), those values, the title rows
 skipped, the headers and the first 20 rows. A file that can't be read keeps its record with the
@@ -15,14 +16,25 @@ from typing import Any
 
 from numo9.imports.parser import ImportFileError
 
+from .dates import DateDecision, detect_format
 from .dialect import Inspection, inspect
 from .models import ImportFile
 from .signatures import Detection, detect_type, sheet_score
 
 #: Fields of ImportFile that inspection writes.
-INSPECTED_FIELDS = ("encoding", "delimiter", "sheet", "header_row", "row_count", "export_type")
+INSPECTED_FIELDS = (
+    "encoding",
+    "delimiter",
+    "sheet",
+    "header_row",
+    "row_count",
+    "export_type",
+    "date_format",
+)
 #: Rows read to tell look-alike exports apart by their values (T-01-T10).
 SAMPLE_ROWS = 50
+#: Field keys holding dates, whatever the export type (T-01-T11).
+DATE_FIELDS = frozenset({"date", "due_date", "purchase_date", "depreciation_start", "posted_on"})
 
 
 def detect(found: Inspection) -> Detection:
@@ -30,8 +42,22 @@ def detect(found: Inspection) -> Detection:
     return detect_type(found.headers, found.title_rows, sample)
 
 
-def apply_inspection(file: ImportFile, found: Inspection, detection: Detection) -> None:
+def date_values(found: Inspection, columns: dict[str, str]) -> list[tuple[int, str]]:
+    """``(row, value)`` of every date column, row by row (T-01-T11)."""
+    headers = [header for header, key in columns.items() if key in DATE_FIELDS]
+    return [(number, cells[h]) for number, cells in found.records() for h in headers]
+
+
+def decide_dates(found: Inspection, detection: Detection) -> DateDecision | None:
+    values = date_values(found, detection.columns)
+    return detect_format(values) if values else None
+
+
+def apply_inspection(
+    file: ImportFile, found: Inspection, detection: Detection, dates: DateDecision | None
+) -> None:
     file.export_type = detection.export_type
+    file.date_format = dates.format if dates is not None else ""
     file.encoding = found.encoding
     file.delimiter = found.delimiter
     file.sheet = found.sheet if found.format == "xlsx" else ""
@@ -40,9 +66,12 @@ def apply_inspection(file: ImportFile, found: Inspection, detection: Detection) 
     file.save(update_fields=[*INSPECTED_FIELDS, "updated_at"])
 
 
-def file_check(found: Inspection, detection: Detection) -> dict[str, Any]:
+def file_check(
+    found: Inspection, detection: Detection, dates: DateDecision | None
+) -> dict[str, Any]:
     return {
         "detection": detection.as_dict(),
+        "dates": dates.as_dict() if dates is not None else None,
         "format": found.format,
         "encoding": found.encoding,
         "bom": found.bom,
@@ -63,5 +92,6 @@ def inspect_upload(file: ImportFile, data: bytes, *, sheet: str | None = None) -
     except ImportFileError as error:
         return {"error": {"code": error.code, "detail": " ".join(error.messages)}}
     detection = detect(found)
-    apply_inspection(file, found, detection)
-    return file_check(found, detection)
+    dates = decide_dates(found, detection)
+    apply_inspection(file, found, detection, dates)
+    return file_check(found, detection, dates)

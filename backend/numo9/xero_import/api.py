@@ -4,7 +4,8 @@ declared ``CORE``, U-01).
 
 - ``GET batches`` — the organisation's batches, newest first · ``POST batches``
   ``{conversion_date}`` — start one (201; a second active batch → 400 ``xero_import.batch.exists``);
-- ``GET batches/<id>`` — the batch with its files;
+- ``GET batches/<id>`` — the batch with its files; ``GET`` / ``PATCH batches/<id>/files/<file>``
+  ``{export_type?, date_format?}`` — correct the detected type or date format (T-01-T10 / T11);
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
@@ -35,10 +36,11 @@ from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from .batches import start_batch
+from .dates import FORMATS as DATE_FORMATS
 from .inspection import inspect_upload
-from .models import ImportBatch, ImportFile
+from .models import ExportType, ImportBatch, ImportFile
 from .permissions import DATA_IMPORT
-from .uploads import add_file
+from .uploads import add_file, check_batch_open
 
 #: The plan's feature key ``platform.migration`` is in every package and the trial (never
 #: gated — migration is the acquisition funnel): the endpoints are part of every organisation.
@@ -152,6 +154,52 @@ class BatchDetailView(APIView):
 
 class UploadSerializer(serializers.Serializer[Any]):
     file = serializers.FileField()
+
+
+class FileChangeSerializer(serializers.Serializer[Any]):
+    export_type = serializers.ChoiceField(choices=ExportType.choices, required=False)
+    date_format = serializers.ChoiceField(choices=DATE_FORMATS, required=False)
+
+
+def get_file(batch: ImportBatch, public_id: Any) -> ImportFile:
+    found: ImportFile | None = ImportFile.objects.filter(
+        batch=batch, public_id=public_id, deleted_at__isnull=True
+    ).first()
+    if found is None:
+        raise NotFound
+    return found
+
+
+class BatchFileView(APIView):
+    """``GET`` / ``PATCH batches/<id>/files/<file>`` — the file; the person may correct the
+    detected export type and date format (T-01-T10 / T11), audited."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_file", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any, file_id: Any) -> Response:
+        return Response(file_body(get_file(get_batch(public_id), file_id)))
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_file_change",
+        request=FileChangeSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any, public_id: Any, file_id: Any) -> Response:
+        batch = get_batch(public_id)
+        check_batch_open(batch)
+        file = get_file(batch, file_id)
+        payload = FileChangeSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        changed = [k for k in ("export_type", "date_format") if k in payload.validated_data]
+        for key in changed:
+            setattr(file, key, payload.validated_data[key])
+        if changed:
+            file.save(update_fields=[*changed, "updated_at"])
+        return Response(file_body(file))
 
 
 class BatchFilesView(APIView):

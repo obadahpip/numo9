@@ -119,5 +119,5 @@ def test_tenant_sweep(s3: str, clamd: Any) -> None:
     from numo9.tenancy.sweep import run_sweep
 
     results = run_sweep(urlconf="tests.xero_import_sweep_urls")
-    assert len(results) == 3
+    assert len(results) == 4
     assert [r.problems for r in results if not r.ok] == []
