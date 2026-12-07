@@ -4,7 +4,10 @@
 Status per key lives in ``i18n/state/<surface>.json`` — ``{key: {"hash", "status"}}`` with
 ``hash`` = SHA-256 (12 hex) of the English source the French was made from:
 
-- ``missing``       no French (absent, empty, or still the English placeholder);
+- ``missing``       no French (absent, empty, or still the English placeholder — except a text
+                    that is the same in French by design: only placeholders and punctuation, or
+                    a key listed in ``i18n/same-in-french.json`` with the reviewer's reason,
+                    X-03-T12);
 - ``translated``    French present for the current English;
 - ``needs_review``  French present but the **English changed since** (hash differs) — or a
                     gettext entry marked ``fuzzy``;
@@ -40,6 +43,36 @@ from tools.i18n_catalogs import (
 )
 
 STATE_DIR = REPO_ROOT / "i18n" / "state"
+#: Keys whose French is the same text as the English by design (Documents, Total, Messages…),
+#: reviewed one by one with a reason (X-03-T12): ``{"frontend": {key: reason}, "backend": {…}}``.
+SAME_IN_FRENCH_FILE = REPO_ROOT / "i18n" / "same-in-french.json"
+_PLACEHOLDERS = re.compile(r"\{[^{}]*\}|%\([^)]*\)[sdif]|%[sd]|<[^>]+>")
+
+
+def same_in_french_keys(path: Path = SAME_IN_FRENCH_FILE) -> set[str]:
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {key for surface in data.values() for key in surface}
+
+
+_SAME_IN_FRENCH = same_in_french_keys()
+
+
+def has_words(text: str) -> bool:
+    """Whether a message has words of its own (not only placeholders, numbers, punctuation)."""
+    return bool(re.search(r"[A-Za-zÀ-ÿ]{2,}", _PLACEHOLDERS.sub(" ", text)))
+
+
+def same_by_design(entry: Entry) -> bool:
+    """A French text identical to the English that is correct French (X-03-T12)."""
+    return (
+        entry.key in _SAME_IN_FRENCH
+        or entry.source in _SAME_IN_FRENCH
+        or not has_words(entry.source)
+    )
+
+
 XLIFF_DIR = REPO_ROOT / "build" / "i18n"
 STATUSES = ("missing", "translated", "needs_review", "approved")
 XLIFF_NS = "urn:oasis:names:tc:xliff:document:2.0"
@@ -144,7 +177,9 @@ def merge_state(
         current, french = source_hash(entry.source), source_hash(entry.target)
         before = previous.get(entry.key)
         untranslated = not entry.target.strip() or (
-            entry.target == entry.source and not (before and before.get("status") == "approved")
+            entry.target == entry.source
+            and not (before and before.get("status") == "approved")
+            and not same_by_design(entry)
         )
         if untranslated:
             state[entry.key] = {"hash": current, "fr": "", "status": "missing"}

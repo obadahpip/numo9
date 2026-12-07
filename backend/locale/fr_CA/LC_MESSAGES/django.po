@@ -5042,7 +5042,7 @@ msgid "Finance"
 msgstr ""
 
 msgid "Client portal"
-msgstr ""
+msgstr "Portail client"
 
 msgid "Numo9 Commerce"
 msgstr ""
@@ -7975,10 +7975,8 @@ msgstr ""
 msgid "HTML"
 msgstr "HTML"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "attachments"
-msgstr "événements du journal d’audit"
+msgstr "pièces jointes"
 
 msgid "demo outbox email"
 msgstr ""
@@ -17013,10 +17011,8 @@ msgstr "détails"
 msgid "link"
 msgstr ""
 
-#, fuzzy
-#| msgid "started at"
 msgid "read at"
-msgstr "commencée le"
+msgstr "lu le"
 
 #, fuzzy
 #| msgid "organisation"
@@ -21297,10 +21293,8 @@ msgstr "Sélectionnez au moins une organisation."
 msgid "Select at most %(max)s invoices at a time."
 msgstr "Sélectionnez au plus %(max)s documents à la fois."
 
-#, fuzzy
-#| msgid "Invoice"
 msgid "Draft invoice"
-msgstr "Facture"
+msgstr "Facture brouillon"
 
 msgid "This row has nothing to act on."
 msgstr ""
@@ -35285,11 +35279,11 @@ msgstr "Les clients approuvent ou refusent factures fournisseurs, cycles de paie
 msgid "The person may open the organisation's client portal."
 msgstr "La personne peut ouvrir le portail client de l’organisation."
 
-#, fuzzy, python-format
+#, python-format
 msgid "Pay run paid on %(date)s"
 msgstr "Paie versée le %(date)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Period %(start)s to %(end)s"
 msgstr "Période du %(start)s au %(end)s"
 
@@ -35314,27 +35308,27 @@ msgstr[1] "Votre essai se termine dans %(days)s jours"
 msgid "Choose a package to keep working without a break."
 msgstr "Choisissez un forfait pour continuer sans interruption."
 
-#, fuzzy, python-format
+#, python-format
 msgid "Sign the engagement letter: %(title)s"
 msgstr "Signez la lettre de mission : %(title)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%(practice)s · version %(version)s"
 msgstr "%(practice)s · version %(version)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Approve the tax payment: %(label)s"
 msgstr "Approuvez le paiement d’impôt : %(label)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Started by %(person)s"
 msgstr "Lancé par %(person)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Send documents: %(title)s"
 msgstr "Envoyez des documents : %(title)s"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%(practice)s · %(done)s of %(total)s done"
 msgstr "%(practice)s · %(done)s sur %(total)s terminés"
 

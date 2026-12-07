@@ -17,6 +17,9 @@ Surfaces and what counts as one key:
   alt text); CMS export JSON — the seed by default, the database in ``manage.py i18n_report``;
 - mobile — an ICU message id of the exported catalogue (mobile/locales/{en-CA,fr-CA}.json).
 
+Areas (``--area portal``, X-03-T12): the client portal on its own — the frontend ``portal*``
+message ids and the gettext msgids written in ``numo9/portal`` — "0 missing in portal/*".
+
 Statuses: missing / needs_review / translated / approved (i18n_sync). CI runs the report on
 every build (artefact) and, on ``release/*``, with ``--fail-on-missing`` (blocking gate).
 """
@@ -44,6 +47,12 @@ PO_FILE = BACKEND_DIR / "locale" / "fr_CA" / "LC_MESSAGES" / "django.po"
 CMS_SEED = APPS_DIR / "website_cms" / "seed" / "initial_pages.json"
 MOBILE_DIR = REPO_ROOT / "mobile" / "locales"
 SURFACES = ("backend", "frontend", "emails", "pdfs", "cms", "mobile")
+#: Areas reported across surfaces: frontend id prefix, backend app directory.
+AREAS = {"portal": ("portal", APPS_DIR / "portal")}
+_GETTEXT = re.compile(
+    r"(?<![\w.])(?:_|gettext|gettext_lazy|pgettext_lazy)\(\s*((?:\"(?:[^\"\\]|\\.)*\"\s*)+)"
+)
+_LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 EXAMPLES = 20
 
 
@@ -209,6 +218,34 @@ def cms_surface(data: dict[str, Any] | None = None, source: str = "seed") -> Sur
     return report
 
 
+def source_msgids(directory: Path) -> set[str]:
+    """The msgids of ``_("…")`` / ``gettext_lazy("…")`` calls in the Python files of an app."""
+    found: set[str] = set()
+    for path in sorted(directory.rglob("*.py")):
+        if "migrations" in path.parts:
+            continue
+        for call in _GETTEXT.finditer(path.read_text(encoding="utf-8")):
+            parts = _LITERAL.findall(call.group(1))
+            found.add("".join(json.loads(f'"{part}"') for part in parts))
+    return found
+
+
+def area_report(area: str) -> SurfaceReport:
+    """One area of the product across the frontend and backend catalogues (X-03-T12)."""
+    prefix, app = AREAS[area]
+    entries = [e for e in i18n_sync.frontend_entries() if e.key.split(".")[0].startswith(prefix)]
+    state = i18n_sync.merge_state(
+        entries, i18n_sync.load_state(i18n_sync.STATE_DIR / "frontend.json")
+    )
+    report = SurfaceReport(area)
+    for entry in entries:
+        report.add(entry.key, state[entry.key]["status"])
+    statuses = _po_statuses()
+    for msgid in sorted(source_msgids(app)):
+        report.add(f"backend:{msgid}", statuses.get(msgid, "missing"))
+    return report
+
+
 def build_report(
     surfaces: Iterable[str] = SURFACES,
     cms_data: dict[str, Any] | None = None,
@@ -266,6 +303,7 @@ def to_markdown(reports: list[SurfaceReport]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--surface", action="append", choices=SURFACES)
+    parser.add_argument("--area", action="append", choices=sorted(AREAS))
     parser.add_argument("--json-out", type=Path)
     parser.add_argument("--md-out", type=Path)
     parser.add_argument(
@@ -274,7 +312,11 @@ def main(argv: list[str] | None = None) -> int:
         help="exit 1 when any key of the selected surfaces lacks French (release gate)",
     )
     args = parser.parse_args(argv)
-    reports = build_report(args.surface or SURFACES)
+    reports = (
+        [area_report(a) for a in args.area]
+        if args.area and not args.surface
+        else build_report(args.surface or SURFACES) + [area_report(a) for a in args.area or []]
+    )
     markdown = to_markdown(reports)
     if args.json_out:
         args.json_out.write_text(to_json(reports), encoding="utf-8")

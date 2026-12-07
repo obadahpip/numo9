@@ -1,0 +1,31 @@
+{
+  "frontend": {
+    "portalServices.back": "« Services » — same word in French",
+    "portalServices.title": "« Services » — same word in French",
+    "portalServices.col.date": "« Date » — same word in French",
+    "portalServices.col.service": "« Service » — same word in French",
+    "portalServices.col.total": "« Total » — same word in French",
+    "portalServices.total": "« Total » — same word in French",
+    "portalServices.statusWithEngagement": "two values joined by « · »",
+    "portalShell.navDocuments": "« Documents » — same word in French",
+    "portalShell.navMessages": "« Messages » — same word in French",
+    "portalHome.kindDocuments": "« Documents » — same word in French",
+    "portalMoney.colTotal": "« Total » — same word in French",
+    "portalMoney.total": "« Total » — same word in French",
+    "portalMoney.versions": "« Versions » — same word in French",
+    "portalMoney.lineDescription": "« Description » — same word in French",
+    "portalAccount.tabNotifications": "« Notifications » — same word in French",
+    "portalAccount.notificationsTitle": "« Notifications » — same word in French",
+    "portalChat.title": "« Messages » — same word in French",
+    "portalChat.threads": "« Conversations » — same word in French",
+    "portalChat.body": "« Message » — same word in French",
+    "portalDocs.title": "« Documents » — same word in French",
+    "portalSign.facts": "values joined by « · » with « version » (same word in French)",
+    "portalDocs.letterMeta": "values joined by « · » with « version » (same word in French)"
+  },
+  "backend": {
+    "message": "« message » — same word in French",
+    "participants": "« participants » — same word in French",
+    "%(practice)s · version %(version)s": "values joined by « · » with « version » (same word in French)"
+  }
+}
