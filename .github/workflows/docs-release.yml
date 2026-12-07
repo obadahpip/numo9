@@ -82,4 +82,4 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || \
             gh release create "$TAG" --draft --verify-tag --title "$TAG" \
               --notes "Documentation for $TAG (site and PDF set)."
-          gh release upload "$TAG" dist/pdf/*.pdf "dist/numo9-docs-site-${TAG}.zip" --clobber
+          gh release upload "$TAG" dist/pdf/*.pdf dist/pdf/SHA256SUMS "dist/numo9-docs-site-${TAG}.zip" --clobber

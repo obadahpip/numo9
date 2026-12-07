@@ -258,6 +258,19 @@ def build(
     return results
 
 
+def write_manifest(results: list[BuildResult], directory: Path) -> Path:
+    """``SHA256SUMS`` of the PDF set (``sha256sum -c`` format) for the acceptance package."""
+    import hashlib
+
+    lines = []
+    for result in sorted(results, key=lambda r: r.path.name):
+        digest = hashlib.sha256(result.path.read_bytes()).hexdigest()
+        lines.append(f"{digest}  {result.path.name}")
+    manifest = directory / "SHA256SUMS"
+    manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return manifest
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--books", type=Path, default=BOOKS_FILE)
@@ -301,6 +314,8 @@ def main(argv: list[str] | None = None) -> int:
     except BookError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
+    if results and not args.book and not args.kind:
+        print(f"{write_manifest(results, results[0].path.parent)}: checksums of the PDF set")
     failed = False
     for result in results:
         print(f"{result.path}: {result.pages} pages")

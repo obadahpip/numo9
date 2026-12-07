@@ -35,5 +35,19 @@ as workflow artefacts (`.github/workflows/docs-release.yml`). To build them loca
 ```bash
 pip install -r docs/requirements.txt
 mkdocs build --strict
-python tools/docs/build_pdf.py           # writes site/pdf/numo9-<book>.pdf
+python tools/docs/build_pdf.py           # writes site/pdf/numo9-<book>.pdf and SHA256SUMS
 ```
+
+The set handed over in the acceptance package (T-05-T24) is the one attached to the release tag:
+
+| PDF | Contents |
+|---|---|
+| `numo9-platform-owner-guide.pdf` | Platform-owner guide |
+| `numo9-organisation-admin-guide.pdf` | Organisation admin guide |
+| `numo9-accountant-guide-1.pdf`, `numo9-accountant-guide-2.pdf` | Accountant guide, parts 1 and 2 |
+| `numo9-user-guide.pdf` | Every user-guide page |
+| `numo9-runbook.pdf` | Runbook, including cut-over and rollback |
+| `numo9-api.pdf` | Public API reference, engineering guide, webhooks |
+| `numo9-architecture-decisions.pdf` | ADR-0001 … ADR-0020 |
+| `numo9-data-dictionary.pdf` | Data dictionary notes |
+| `SHA256SUMS` | Checksums of the set (`sha256sum -c SHA256SUMS`) |

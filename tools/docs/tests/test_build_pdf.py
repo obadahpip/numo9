@@ -145,3 +145,20 @@ def test_render_pdf_writes_a_pdf(tmp_path: Path) -> None:
     assert all(r.path.read_bytes().startswith(b"%PDF") for r in results)
     assert results[0].pages >= 3  # cover, contents, pages
     assert results[1].pages == 1 and results[1].problems == []
+
+
+def test_manifest_lists_every_pdf_with_its_sha256(tmp_path: Path) -> None:
+    import hashlib
+
+    from build_pdf import BuildResult, write_manifest
+
+    files = []
+    for name in ("numo9-b.pdf", "numo9-a.pdf"):
+        path = tmp_path / name
+        path.write_bytes(name.encode())
+        files.append(BuildResult(Book(id=name, title=name, pages=("x.md",)), path, pages=1))
+    manifest = write_manifest(files, tmp_path)
+    assert manifest.read_text(encoding="utf-8").splitlines() == [
+        f"{hashlib.sha256(b'numo9-a.pdf').hexdigest()}  numo9-a.pdf",
+        f"{hashlib.sha256(b'numo9-b.pdf').hexdigest()}  numo9-b.pdf",
+    ]
