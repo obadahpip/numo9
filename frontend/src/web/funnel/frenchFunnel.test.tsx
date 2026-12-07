@@ -77,7 +77,7 @@ describe("French sign-up funnels (X-03-T10)", () => {
       />,
     );
     await account(user);
-    await user.type(screen.getByLabelText("Nom de l'entreprise"), "Boulangerie Laval inc.");
+    await user.type(screen.getByLabelText("Nom de l’entreprise"), "Boulangerie Laval inc.");
     await user.selectOptions(screen.getByLabelText("Province ou territoire"), "QC");
     await user.click(screen.getByRole("button", { name: "Continuer" }));
     await user.click(screen.getByRole("button", { name: "Commencer mon essai" }));

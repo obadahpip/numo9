@@ -38,7 +38,7 @@ describe("termsSummary", () => {
 
   it("writes it in French with French numbers", () => {
     expect(termsSummary(twoTen, fr, frAmount)).toBe(
-      "Escompte de 2 % si payé dans les 10 jours, sinon payable dans les 30 jours; intérêts de 1,5 % par mois après un délai de grâce de 15 jours",
+      "Escompte de 2 % si payé dans les 10 jours, sinon payable dans les 30 jours; intérêts de 1,5 % par mois après un délai de grâce de 15 jours",
     );
   });
 
@@ -112,7 +112,7 @@ describe("termsSummary", () => {
         late_interest_method: "compound",
         late_interest_minimum: "10",
       },
-      "Payable dans les 30 jours; intérêts de 18 % par année, composés, minimum de 10,00",
+      "Payable dans les 30 jours; intérêts de 18 % par année, composés, minimum de 10,00",
     ],
   ])("French: %j", (term, expected) => {
     expect(termsSummary(term, fr, frAmount)).toBe(expected);

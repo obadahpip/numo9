@@ -71,12 +71,12 @@ it("the dialog in French", async () => {
     />,
     french,
   );
-  const dialog = await screen.findByRole("dialog", { name: "Virer de l'argent" });
+  const dialog = await screen.findByRole("dialog", { name: "Virer de l’argent" });
   await waitFor(() =>
     expect(within(dialog).getByRole("combobox", { name: "De" })).toHaveValue(CHEQUING.id),
   );
   expect(within(dialog).getByRole("combobox", { name: "De" })).toHaveAccessibleDescription(
-    /^Solde : 12\s450,30\s\$$/,
+    /^Solde\s: 12\s450,30\s\$$/,
   );
   expect(within(dialog).getByRole("combobox", { name: "Vers" })).toBeInTheDocument();
   expect(within(dialog).getByRole("button", { name: "Intervertir les comptes" })).toBeVisible();
