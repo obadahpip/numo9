@@ -35351,6 +35351,62 @@ msgstr "%(overdue)s en retard · les autres dues d’ici 7 jours"
 msgid "This version was replaced. It is kept read-only for your records."
 msgstr "Cette version a été remplacée. Elle est conservée en lecture seule pour vos dossiers."
 
+msgid "Read the client portal conversations of the clients you serve"
+msgstr "Lire les conversations du portail client des clients que vous servez"
+
+msgid "Reply to clients in their portal"
+msgstr "Répondre aux clients dans leur portail"
+
+msgid "Attach files of this organisation that passed the virus check."
+msgstr "Joignez des fichiers de cette organisation qui ont passé l’analyse antivirus."
+
+msgid "You can't write in this thread."
+msgstr "Vous ne pouvez pas écrire dans cette conversation."
+
+msgid "Write a message."
+msgstr "Écrivez un message."
+
+msgid "Give the conversation a subject."
+msgstr "Donnez un objet à la conversation."
+
+msgid "That practice doesn't serve this organisation."
+msgstr "Ce cabinet ne sert pas cette organisation."
+
+#, fuzzy, python-format
+msgid "%(person)s: %(subject)s"
+msgstr "%(person)s : %(subject)s"
+
+#, python-format
+msgid "%(excerpt)s"
+msgstr "%(excerpt)s"
+
+msgid "participants"
+msgstr "participants"
+
+msgid "last message at"
+msgstr "dernier message le"
+
+msgid "portal thread"
+msgstr "conversation du portail"
+
+msgid "portal threads"
+msgstr "conversations du portail"
+
+msgid "thread"
+msgstr "conversation"
+
+msgid "portal message"
+msgstr "message du portail"
+
+msgid "portal messages"
+msgstr "messages du portail"
+
+msgid "portal thread read marker"
+msgstr "marqueur de lecture de conversation"
+
+msgid "portal thread read markers"
+msgstr "marqueurs de lecture de conversation"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

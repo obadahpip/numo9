@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api
+from . import api, messages_api
 
 ORG = "o/<uuid:org>/portal/"
 
@@ -19,6 +19,28 @@ urlpatterns = [
     path(f"{ORG}taxes", api.PortalTaxesView.as_view(), name="portal-taxes"),
     path(f"{ORG}loans", api.PortalLoansView.as_view(), name="portal-loans"),
     path(f"{ORG}account", api.PortalAccountView.as_view(), name="portal-account"),
+    # Messages (O-05-T10).
+    path(f"{ORG}threads", messages_api.PortalThreadListView.as_view(), name="portal-threads"),
+    path(
+        f"{ORG}threads/<uuid:public_id>",
+        messages_api.PortalThreadDetailView.as_view(),
+        name="portal-thread",
+    ),
+    path(
+        f"{ORG}threads/<uuid:public_id>/messages",
+        messages_api.PortalThreadMessagesView.as_view(),
+        name="portal-thread-messages",
+    ),
+    path(
+        "practice/portal-threads",
+        messages_api.PracticeThreadListView.as_view(),
+        name="practice-portal-threads",
+    ),
+    path(
+        "practice/portal-threads/<uuid:public_id>",
+        messages_api.PracticeThreadDetailView.as_view(),
+        name="practice-portal-thread",
+    ),
     path(
         f"{ORG}invoices/<uuid:public_id>",
         api.PortalInvoiceDetailView.as_view(),

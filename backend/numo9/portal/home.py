@@ -12,7 +12,8 @@
   open it — no figure);
 - ``calendar`` — the O-04 mini-calendar's data (``deadline_calendar``) when available, else
   ``None``;
-- ``counts`` — the navigation badges: ``approvals`` (what the person may approve now).
+- ``counts`` — the navigation badges: ``approvals`` (what the person may approve now) and
+  ``messages`` (unread messages of the organisation's threads, O-05-T10).
 
 Every figure is read in the organisation's context: another organisation's data is never read.
 """
@@ -110,6 +111,19 @@ def calendar(organisation: Organisation, user: Any, today: dt.date) -> dict[str,
         return deadline_calendar(organisation, today)
 
 
+def unread_messages(organisation: Organisation, user: Any) -> int:
+    from numo9.catalogue.entitlements import get_resolver
+
+    from .messages import unread
+    from .models import PortalThread
+
+    if not get_resolver().allows(organisation, "portal.messages.read"):
+        return 0
+    with org_context(organisation):
+        threads = list(PortalThread.objects.filter(deleted_at__isnull=True))
+    return sum(unread(thread, user) for thread in threads)
+
+
 def home(organisation: Organisation, user: Any, today: dt.date) -> dict[str, Any]:
     feed = action_feed(organisation, user, today)
     approvals = sum(1 for i in feed["items"] if i["action"] == "approve" and i["can_act"])
@@ -118,5 +132,5 @@ def home(organisation: Organisation, user: Any, today: dt.date) -> dict[str, Any
         "feed": feed,
         "kpis": kpis(organisation, user, today),
         "calendar": calendar(organisation, user, today),
-        "counts": {"approvals": approvals},
+        "counts": {"approvals": approvals, "messages": unread_messages(organisation, user)},
     }

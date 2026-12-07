@@ -6,7 +6,9 @@ seeded ``portal.documents.*`` and ``portal.requests.*`` (0003).
 - ``portal.messages.read`` / ``portal.messages.write`` — read and write the organisation's threads
   with its accountant (O-05-T10);
 - ``portal.approvals.write`` — approve or reject from the portal's inbox (O-05-T11; the item's own
-  approve key is still required).
+  approve key is still required);
+- ``practice.messages.read`` / ``practice.messages.write`` — the practice side of those threads
+  (O-05-T10; the free Practice set, always included on practice endpoints).
 
 Like 0003 … 0030, ``seed`` is idempotent and re-run after every migrate / flush
 (CatalogueConfig.ready).
@@ -23,6 +25,7 @@ FEATURES: tuple[tuple[str, str, tuple[str, ...], int], ...] = (
     ("portal", "home", ("read",), 591),  # after portal.requests (580, 590)
     ("portal", "messages", ("read", "write"), 592),
     ("portal", "approvals", ("write",), 594),
+    ("practice", "messages", ("read", "write"), 566),  # after practice.tasks (564, 565)
 )
 
 

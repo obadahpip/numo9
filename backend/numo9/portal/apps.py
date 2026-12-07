@@ -17,3 +17,8 @@ class PortalConfig(AppConfig):
         from .feed import register_sources
 
         register_sources()
+
+        # Messages (O-05-T10): the A-07 event "portal.message" and its text.
+        from .messages import register
+
+        register()

@@ -327,6 +327,10 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
         "Clients read their messages with their accountant"
     ),
     "catalogue.feature.portal.messages.write": _("Clients write to their accountant"),
+    "catalogue.feature.practice.messages.read": _(
+        "Read the client portal conversations of the clients you serve"
+    ),
+    "catalogue.feature.practice.messages.write": _("Reply to clients in their portal"),
     "catalogue.feature.portal.approvals.write": _(
         "Clients approve or reject bills, pay runs and tax payments from their portal"
     ),

@@ -81,7 +81,7 @@ def test_home_has_the_feed_tiles_calendar_and_counts(w: EngagementWorld) -> None
     assert tiles["cash"]["amount"] == cash["total"]
     assert tiles["owed_to_you"]["amount"] == "0.00"
     assert body["calendar"]["month"] == "2026-12"
-    assert body["counts"] == {"approvals": 2}  # the tax payment and the bill
+    assert body["counts"] == {"approvals": 2, "messages": 0}  # the tax payment and the bill
 
 
 @freeze_time("2026-12-06 15:00:00")
@@ -90,7 +90,7 @@ def test_a_role_without_the_figures_gets_forbidden_tiles(w: EngagementWorld) -> 
     body = browser(w.clerk).get(f"/api/v1/o/{ctx['org'].public_id}/portal/home").json()
     tiles = {t["key"]: t for t in body["kpis"]}
     assert tiles["cash"] == {"key": "cash", "state": "forbidden"}
-    assert body["calendar"] is None and body["counts"] == {"approvals": 0}
+    assert body["calendar"] is None and body["counts"] == {"approvals": 0, "messages": 0}
 
 
 @freeze_time("2026-12-06 15:00:00")

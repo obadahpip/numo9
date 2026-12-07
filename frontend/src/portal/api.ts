@@ -203,6 +203,28 @@ export interface PortalAccount {
   compare_href: string;
 }
 
+export interface ThreadRow {
+  id: string;
+  subject: string;
+  organisation: { id: string; name: string };
+  practice: { id: string; name: string } | null;
+  last_message_at: string | null;
+  last_message: { author: string; excerpt: string } | null;
+  unread: number;
+}
+
+export interface ThreadMessage {
+  id: string;
+  author: { id: string; name: string; side: "organisation" | "practice" };
+  body: string;
+  created_at: string;
+  attachments: { id: string; name: string; size: number; mime: string }[];
+}
+
+export interface ThreadDetail extends ThreadRow {
+  messages: ThreadMessage[];
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -222,6 +244,21 @@ export const portalApi = {
   taxes: (org: string) => apiRequest<PortalTaxes>(portalUrl(org, "taxes")),
   loans: (org: string) => apiRequest<PortalLoans>(portalUrl(org, "loans")),
   account: (org: string) => apiRequest<PortalAccount>(portalUrl(org, "account")),
+  threads: (org: string) =>
+    apiRequest<{ threads: ThreadRow[]; unread: number; practices: { id: string; name: string }[] }>(
+      portalUrl(org, "threads"),
+    ),
+  thread: (org: string, id: string) => apiRequest<ThreadDetail>(portalUrl(org, `threads/${id}`)),
+  startThread: (org: string, body: { subject: string; body: string; attachments: string[] }) =>
+    apiRequest<ThreadDetail & Record<string, unknown>>(portalUrl(org, "threads"), {
+      method: "POST",
+      body,
+    }),
+  post: (org: string, id: string, body: { body: string; attachments: string[] }) =>
+    apiRequest<ThreadMessage & Record<string, unknown>>(portalUrl(org, `threads/${id}/messages`), {
+      method: "POST",
+      body,
+    }),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(

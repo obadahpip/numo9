@@ -840,7 +840,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 17,
+      "feature_count": 19,
       "features": [
         {
           "key": "practice.directory.read",
@@ -963,12 +963,28 @@
           "is_read_only": false
         },
         {
+          "key": "practice.messages.read",
+          "description": "Read the client portal conversations of the clients you serve",
+          "description_i18n_key": "catalogue.feature.practice.messages.read",
+          "area": "messages",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
           "key": "practice.tasks.read",
           "description": "See the staff task board, task list and workload of the clients you serve",
           "description_i18n_key": "catalogue.feature.practice.tasks.read",
           "area": "tasks",
           "action": "read",
           "is_read_only": true
+        },
+        {
+          "key": "practice.messages.write",
+          "description": "Reply to clients in their portal",
+          "description_i18n_key": "catalogue.feature.practice.messages.write",
+          "area": "messages",
+          "action": "write",
+          "is_read_only": false
         },
         {
           "key": "practice.tasks.write",

@@ -33621,3 +33621,59 @@ msgstr ""
 
 msgid "This version was replaced. It is kept read-only for your records."
 msgstr ""
+
+msgid "Read the client portal conversations of the clients you serve"
+msgstr ""
+
+msgid "Reply to clients in their portal"
+msgstr ""
+
+msgid "Attach files of this organisation that passed the virus check."
+msgstr ""
+
+msgid "You can't write in this thread."
+msgstr ""
+
+msgid "Write a message."
+msgstr ""
+
+msgid "Give the conversation a subject."
+msgstr ""
+
+msgid "That practice doesn't serve this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(person)s: %(subject)s"
+msgstr ""
+
+#, python-format
+msgid "%(excerpt)s"
+msgstr ""
+
+msgid "participants"
+msgstr ""
+
+msgid "last message at"
+msgstr ""
+
+msgid "portal thread"
+msgstr ""
+
+msgid "portal threads"
+msgstr ""
+
+msgid "thread"
+msgstr ""
+
+msgid "portal message"
+msgstr ""
+
+msgid "portal messages"
+msgstr ""
+
+msgid "portal thread read marker"
+msgstr ""
+
+msgid "portal thread read markers"
+msgstr ""
