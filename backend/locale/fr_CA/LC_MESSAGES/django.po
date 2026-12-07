@@ -35654,6 +35654,21 @@ msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de plus dans Numo9. L
 msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
 msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de moins dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
 
+msgid "Imported cash account below zero"
+msgstr "Compte de caisse importé sous zéro"
+
+msgid "There is no correcting journal to propose for this exception."
+msgstr "Il n’y a pas d’écriture de correction à proposer pour cette exception."
+
+msgid "There's no such exception."
+msgstr "Cette exception n’existe pas."
+
+msgid "%(account)s is %(balance)s after the import: cash on hand can't be negative — money was spent from it that was never put in (in Xero it was kept as a current asset, so nothing stopped it)."
+msgstr "%(account)s est à %(balance)s après l’importation : l’encaisse ne peut pas être négative — on y a dépensé de l’argent qui n’y a jamais été déposé (dans Xero, elle était un actif à court terme, donc rien ne l’empêchait)."
+
+msgid "Correct %(account)s below zero: the money came from the shareholder (Xero import)"
+msgstr "Correction de %(account)s sous zéro : l’argent provenait de l’actionnaire (importation Xero)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

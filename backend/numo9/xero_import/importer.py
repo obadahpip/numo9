@@ -14,7 +14,8 @@ transaction per loader, resumable, idempotent, every record attributed to its so
    (``stats["import"]["done"]``): a worker killed mid-run leaves whole loaders done or not
    started — never half a loader — and the next run (``resume``) carries on with the first one
    not done. Loaders are idempotent anyway (``ExternalRef``: a re-run creates 0, updates 0);
-4. ends ``imported`` with each loader's report (``stats["import"]["steps"]``) and the counts.
+4. ends ``imported`` with each loader's report (``stats["import"]["steps"]``) and the counts,
+   then runs the exceptions check (T-01-T47, ``exceptions.check_import``).
 
 A loader that raises is rolled back alone; the batch stays ``importing`` with the error
 (``stats["import"]["error"]``) and the next run retries it. ``stop_after`` (tests, the chaos
@@ -139,4 +140,11 @@ def run_import(
     }
     state["finished_at"] = timezone.now().isoformat()
     _save_state(batch, state, status=BatchStatus.IMPORTED)
+    # T-01-T47: the exceptions engine runs for the organisation once the import is in.
+    from .exceptions import check_import
+
+    try:
+        check_import(batch, user=user)
+    except Exception:  # noqa: BLE001 - the import is done; the list can be run again
+        logger.exception("xero_import.import.exceptions_failed")
     return state

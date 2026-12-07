@@ -623,6 +623,71 @@ class BatchTieoutDrillView(APIView):
         return Response(drill(batch, code, day))
 
 
+class BatchExceptionsView(APIView):
+    """``POST exceptions`` — run the exceptions engine for the organisation and the importer's
+    own checks (T-01-T47); ``GET exceptions`` — the last list (404 before the first)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_exceptions_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        found = get_batch(public_id).stats.get("exceptions")
+        if not found:
+            raise NotFound
+        return Response(found)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_exceptions", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .exceptions import check_import
+
+        batch = get_batch(public_id)
+        check_import(batch, user=request.user)
+        return Response(batch.stats["exceptions"])
+
+
+class FixSerializer(serializers.Serializer[Any]):
+    key = serializers.CharField(max_length=200)
+
+
+class BatchExceptionFixView(APIView):
+    """``POST exceptions/fix`` ``{key}`` — the exception's correcting journal as a **draft**
+    (never posted here); 201 with the draft journal."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_exception_fix",
+        request=FixSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .exceptions import draft_fix
+
+        batch = get_batch(public_id)
+        payload = FixSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            entry = draft_fix(batch, payload.validated_data["key"], user=request.user)
+        except DjangoValidationError as refused:
+            return Response(
+                {
+                    "code": getattr(refused, "code", None) or "xero_import.fix.refused",
+                    "detail": " ".join(refused.messages),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response(
+            {"journal": str(entry.public_id), "status": entry.status},
+            status=status.HTTP_201_CREATED,
+        )
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 

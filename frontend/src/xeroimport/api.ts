@@ -217,6 +217,18 @@ export interface ImportState {
   error?: { loader: string; detail: string };
 }
 
+export interface ImportException {
+  key: string;
+  rule: string;
+  rule_name: string;
+  severity: "critical" | "warning" | "info";
+  subject: string;
+  amount: string | null;
+  explanation: string;
+  can_fix: boolean;
+  fix_entry?: string | null;
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -297,6 +309,20 @@ export const xeroImportApi = {
     apiRequest<{ job: string } | Refusal>(`${batchUrl(org, batch)}/import`, { method: "POST" }),
   importState: (org: string, batch: string) =>
     apiRequest<ImportState>(`${batchUrl(org, batch)}/import`),
+  exceptions: (org: string, batch: string) =>
+    apiRequest<{ checked_at: string; items: ImportException[] }>(
+      `${batchUrl(org, batch)}/exceptions`,
+    ),
+  checkExceptions: (org: string, batch: string) =>
+    apiRequest<{ checked_at: string; items: ImportException[] }>(
+      `${batchUrl(org, batch)}/exceptions`,
+      { method: "POST" },
+    ),
+  draftFix: (org: string, batch: string, key: string) =>
+    apiRequest<{ journal: string; status: string } | Refusal>(
+      `${batchUrl(org, batch)}/exceptions/fix`,
+      { method: "POST", body: { key } },
+    ),
   tieout: (org: string, batch: string) =>
     apiRequest<Tieout>(`${batchUrl(org, batch)}/tieout`, { method: "POST" }),
   tieoutReport: (org: string, batch: string) =>

@@ -33930,3 +33930,18 @@ msgstr ""
 
 msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
 msgstr ""
+
+msgid "Imported cash account below zero"
+msgstr ""
+
+msgid "There is no correcting journal to propose for this exception."
+msgstr ""
+
+msgid "There's no such exception."
+msgstr ""
+
+msgid "%(account)s is %(balance)s after the import: cash on hand can't be negative — money was spent from it that was never put in (in Xero it was kept as a current asset, so nothing stopped it)."
+msgstr ""
+
+msgid "Correct %(account)s below zero: the money came from the shareholder (Xero import)"
+msgstr ""

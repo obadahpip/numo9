@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2354   Remaining: 433   Progress: 84.46%
+TOTAL ATOMIC TASKS: 2787   Completed: 2355   Remaining: 432   Progress: 84.50%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2878,7 +2878,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T44 — Import orchestrator job: runs loaders in dependency order, per-type transaction, resumable, idempotent, audit source=xero_import with file + row reference on every record
 ✅ T-01-T45 — Tie-out engine: Xero TB (from TB export) vs Numo9 TB by account, at conversion date and at every month-end through the latest TB date; AR/AP aging vs control per contact; difference ranking
 ✅ T-01-T46 — Reconciliation UI: hero difference, comparison table sorted by code with opening/movement/closing, month strip, drill-down drawer to source rows and Numo9 records, "Explain this difference"
-❌ T-01-T47 — Exceptions on import: trigger K-09 for the org after import; list with severity; "Create draft correcting journal" (e.g. Dr 1000 Petty Cash 994.17 / Cr 2900 Shareholder Loan 994.17 left as draft)
+✅ T-01-T47 — Exceptions on import: trigger K-09 for the org after import; list with severity; "Create draft correcting journal" (e.g. Dr 1000 Petty Cash 994.17 / Cr 2900 Shareholder Loan 994.17 left as draft)
 ❌ T-01-T48 — Undo batch (before finalise): reverse/delete every record created by the batch through services, ExternalRefs removed, audit entry; disabled after finalise
 ❌ T-01-T49 — Finalise: preconditions (difference 0.00, 0 rejects, all decisions made, GIFI unmapped = 0 or accepted), typed confirmation, set per-module lock dates at conversion date (A-05), status finalised, notification to org owner
 ❌ T-01-T50 — Import audit report (per batch): every created/updated record with source file/row and before/after, export CSV/XLSX/PDF (gap #37)

@@ -15447,6 +15447,18 @@
       "startImport": "Import now",
       "tiesOut": "Every account ties out to Xero.",
       "xeroRows": "In Xero's trial balance"
+    },
+    "exceptions": {
+      "check": "Check again",
+      "critical": "Critical",
+      "draftFix": "Create draft correcting journal",
+      "drafted": "Draft journal created: review and post it in Journals.",
+      "info": "Info",
+      "item": "{rule} — {subject}",
+      "none": "No exceptions: nothing looks wrong in the imported books.",
+      "refused": "No draft made: {reason}",
+      "title": "Exceptions found after the import",
+      "warning": "Warning"
     }
   },
   "profile": {

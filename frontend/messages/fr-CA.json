@@ -15447,6 +15447,18 @@
       "startImport": "Importer maintenant",
       "tiesOut": "Tous les comptes concordent avec Xero.",
       "xeroRows": "Dans la balance de vérification de Xero"
+    },
+    "exceptions": {
+      "check": "Vérifier de nouveau",
+      "critical": "Critique",
+      "draftFix": "Créer une écriture de correction provisoire",
+      "drafted": "Écriture provisoire créée : vérifiez-la et comptabilisez-la dans Écritures de journal.",
+      "info": "Information",
+      "item": "{rule} — {subject}",
+      "none": "Aucune exception : rien ne semble anormal dans les livres importés.",
+      "refused": "Aucune écriture provisoire : {reason}",
+      "title": "Exceptions relevées après l’importation",
+      "warning": "Avertissement"
     }
   },
   "profile": {
