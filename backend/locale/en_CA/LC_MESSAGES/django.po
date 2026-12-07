@@ -33792,3 +33792,6 @@ msgstr ""
 
 msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
 msgstr ""
+
+msgid "Imported from Xero: the source books show this balance on this day."
+msgstr ""

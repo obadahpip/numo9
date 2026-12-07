@@ -35516,6 +35516,9 @@ msgstr "Un remboursement d’un fournisseur (%(amount)s) : inscrivez-le sur le c
 msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
 msgstr "%(amount)s de ce paiement à %(supplier)s ne règle aucune facture fournisseur ouverte : Numo9 ne conserve pas de paiement anticipé fournisseur à partir d’un paiement — saisissez d’abord la facture ou un crédit fournisseur."
 
+msgid "Imported from Xero: the source books show this balance on this day."
+msgstr "Importé de Xero : les livres d’origine présentent ce solde à cette date."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

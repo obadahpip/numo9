@@ -14,8 +14,9 @@ records it finds again and how each write is attributed.
   **on the document's date** (T-01-T19 ``code_for_date``: an expired rate is never mapped to a
   current code), ``None`` for no tax;
 - ``written(source, record)`` — the row's ``target`` (drill-down from a row to its record);
-- ``attributed(batch, source)`` — every audit event in the block says ``source=xero_import``
-  with the batch, file and row it came from (T-01-T44).
+- ``attributed(batch, source)`` — every audit event in the block carries
+  ``import_source=xero_import`` with ``import_batch``, ``import_file`` and ``import_row`` (where
+  it came from, T-01-T44) in its meta — next to the event's own keys, never replacing them.
 
 ``LoadError`` is a row's refusal with the reason people read; ``each(report, source, write)``
 runs one row (or one document) in its own savepoint: a refusal rejects that row only.
@@ -277,11 +278,11 @@ def link(batch: ImportBatch, record: Any, external_type: str, external_id: str) 
 
 @contextmanager
 def attributed(batch: ImportBatch, source: SourceRow | None = None, **meta: Any) -> Iterator[None]:
-    """Audit events in the block carry ``source=xero_import`` and where they came from."""
+    """Audit events in the block carry ``import_source=xero_import`` and where they came from."""
     actor = current_actor()
-    extra = {"source": SOURCE, "import_batch": str(batch.public_id), **meta}
+    extra = {"import_source": SOURCE, "import_batch": str(batch.public_id), **meta}
     if source is not None:
-        extra.update(source.where)
+        extra.update({"import_file": source.file, "import_row": source.row})
     with audit_context(
         kind=actor.kind,
         user=actor.user,
