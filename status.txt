@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2237   Remaining: 550   Progress: 80.27%
+TOTAL ATOMIC TASKS: 2787   Completed: 2238   Remaining: 549   Progress: 80.30%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3050,7 +3050,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-01-T01 — Write ADR-005 "i18n architecture": locales, catalogue formats (ICU JSON / .po / XLIFF), precedence rules, URL strategy, fallback policy, RTL-readiness
 ❌ X-01-T02 — Select and deploy translation management system (Weblate or Tolgee self-hosted) via Docker; connect to repo with bot account   [Weblate stack, config, bootstrap and checks built and validated; missing for ✅: deploy on the staging subdomain, run tms_bootstrap, first bot sync PR (README steps 1–9).]
 ✅ X-01-T03 — Add/confirm User.locale, Organisation.default_ui_locale, Organisation.default_document_locale, Organisation.qc_contacts_default_fr fields + migration (choices en-CA,fr-CA)
-❌ X-01-T04 — LocaleResolver service (backend) implementing UI precedence; DRF middleware sets request.locale and activates Django translation
+✅ X-01-T04 — LocaleResolver service (backend) implementing UI precedence; DRF middleware sets request.locale and activates Django translation
 ❌ X-01-T05 — DocumentLocaleResolver (contact → org → en-CA; bilingual flag) returning {primary, secondary?}
 ❌ X-01-T06 — Backend formatting module numo9.i18n.fmt (Babel): money, decimal, percent, date (short/long), time, datetime with tz, account-style negatives
 ❌ X-01-T07 — Frontend formatting package @numo9/i18n-format wrapping Intl.* with identical outputs to backend for shared cases

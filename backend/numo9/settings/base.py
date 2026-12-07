@@ -166,13 +166,16 @@ MIDDLEWARE = [
     # Impersonation (U-06-T09): inside an open, time-boxed session the request acts as the user
     # (one organisation, blocked endpoints refused); after the 2FA policy (the staff member's).
     "numo9.platform.middleware.ImpersonationMiddleware",
-    # Request language: user's locale → numo9_locale cookie → Accept-Language (A-10-T14).
+    # Request language (A-10-T14, X-01-T04, ADR-0021): user's locale → numo9_locale cookie →
+    # (organisation default, below) → Accept-Language → en-CA; sets request.locale.
     "numo9.i18n.middleware.LocaleMiddleware",
     # Audit context (A-04-T04): request id, client IP, device and the request's user for every
     # audit event; X-Request-ID on every response.
     "numo9.audit.context.AuditContextMiddleware",
     # Active organisation + acting practice into contextvars (A-01-T03); needs request.user.
     "numo9.tenancy.middleware.TenantContextMiddleware",
+    # The organisation's default interface language when only the browser decided (X-01-T04).
+    "numo9.i18n.middleware.OrganisationLocaleMiddleware",
     # Per-organisation rate limit (S-06-T05): token bucket per organisation (needs the tenant).
     "numo9.scale.ratelimit.OrgRateLimitMiddleware",
     # Demo organisations (U-07-T09): a signed-in request keeps the demo alive (last_active_at).

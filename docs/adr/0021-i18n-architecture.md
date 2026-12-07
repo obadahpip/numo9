@@ -111,7 +111,7 @@ uses the recorded language unless the user explicitly regenerates it (X-02). Rev
 ISO dates and decimals).
 
 **Work without a request** (jobs, notifications to a user): the recipient user's locale, else the
-organisation's default UI locale, else en-CA (`locale_for`).
+organisation's `locale`, else en-CA (`locale_for`).
 
 ### Formatting
 
