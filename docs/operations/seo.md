@@ -1,7 +1,8 @@
 # Search engines and indexing (Q-04)
 
 How the public website is made discoverable in production and invisible everywhere else. The
-DNS side is in the [DNS plan](dns-plan.md).
+DNS side is in the [DNS plan](dns-plan.md); go-live steps and routine checks in the
+[DNS & SEO runbook](dns-seo-runbook.md).
 
 ## Environments and robots (Q-04-T04)
 

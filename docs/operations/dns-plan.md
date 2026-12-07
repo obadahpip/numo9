@@ -74,7 +74,7 @@ python tools/ci/check_dns_plan.py infra/dns/zone.toml --strict --bind --values v
 
 `values.toml` holds `PLACEHOLDER = "value"` lines (not committed). Most DNS providers import a
 BIND zone file; otherwise copy the table. Verification after the change: the
-DNS & SEO runbook (Q-04-T13).
+[DNS & SEO runbook](dns-seo-runbook.md).
 
 ## Edge: Caddy (Q-04-T02)
 
