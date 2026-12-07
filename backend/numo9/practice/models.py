@@ -1136,6 +1136,10 @@ def validate_checklist(value: Any) -> list[dict[str, Any]]:
 
 
 class PracticeTask(AuditedModel, PracticeOwnedModel):
+    """A task on a practice's task board (O-06): title, client organisation (or the practice's own
+    work), status, assignee, due date, priority, checklist and the record that generated it
+    (source); flagged when its assignee loses access and it needs reassigning."""
+
     organisation = models.ForeignKey(
         Organisation,
         on_delete=models.PROTECT,

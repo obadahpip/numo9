@@ -779,7 +779,8 @@
       "engagements": "Mandats",
       "requests": "Demandes",
       "deadlines": "Échéances",
-      "serviceSales": "Ventes de services"
+      "serviceSales": "Ventes de services",
+      "tasks": "Tâches"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
