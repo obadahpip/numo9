@@ -1,0 +1,85 @@
+name: Docs release
+
+# T-04-T01: every release tag builds the documentation site (strict) and the PDF set
+# (tools/docs/build_pdf.py, books in docs/pdf/books.yml), keeps both as workflow artefacts and
+# attaches the PDFs and a zipped HTML site to the GitHub release of the tag (created as a draft
+# when it does not exist yet). Mobile tags (mobile-vX.Y.Z) don't match.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build the docs for (vX.Y.Z)"
+        required: true
+        type: string
+
+permissions:
+  contents: write # attach the PDFs to the release
+
+concurrency:
+  group: docs-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  NO_MKDOCS_2_WARNING: "1"
+
+jobs:
+  docs:
+    name: site + PDF set
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Validate release tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]] || {
+            echo "::error::$TAG is not a release tag vX.Y.Z[-rc.N]"; exit 1; }
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+
+      - name: System libraries for WeasyPrint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+
+      - name: Install MkDocs and WeasyPrint
+        run: pip install -r docs/requirements.txt pytest==9.2.0
+
+      - name: Docs tooling tests
+        run: python -m pytest -q -p no:cacheprovider tools/docs/tests
+
+      - name: mkdocs build --strict
+        run: mkdocs build --strict
+
+      - name: Build the PDF set
+        env:
+          DOCS_VERSION: ${{ env.TAG }}
+        run: python tools/docs/build_pdf.py --out dist/pdf
+
+      - name: Zip the HTML site
+        run: (cd site && zip -qr "../dist/numo9-docs-site-${TAG}.zip" .)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: numo9-docs-${{ env.TAG }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Attach to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --draft --verify-tag --title "$TAG" \
+              --notes "Documentation for $TAG (site and PDF set)."
+          gh release upload "$TAG" dist/pdf/*.pdf "dist/numo9-docs-site-${TAG}.zip" --clobber

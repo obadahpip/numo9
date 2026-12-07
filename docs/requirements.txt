@@ -2,3 +2,7 @@
 mkdocs==1.6.1
 mkdocs-material==9.8.0
 pymdown-extensions==12.3
+# PDF set (T-04-T01): tools/docs/build_pdf.py renders the built site with WeasyPrint.
+# System packages on Ubuntu: libpango-1.0-0 libpangoft2-1.0-0 (see docs-release.yml).
+weasyprint==70.0
+pyyaml==6.0.3

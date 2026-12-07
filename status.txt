@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2276   Remaining: 511   Progress: 81.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 2277   Remaining: 510   Progress: 81.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2930,7 +2930,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-02-T34 — Sign-off meeting with decision-maker; sheet signed or minor-defect list agreed (7.5)
 
 [T-04]
-❌ T-04-T01 — MkDocs Material site skeleton in docs/ with nav (guides, runbook, API, ADR, data dictionary), PDF build via WeasyPrint plugin, CI job publishing artefacts on tag
+✅ T-04-T01 — MkDocs Material site skeleton in docs/ with nav (guides, runbook, API, ADR, data dictionary), PDF build via WeasyPrint plugin, CI job publishing artefacts on tag
 ❌ T-04-T02 — ADR-001 Hosting & data residency (final: region, provider, rationale, consequences)
 ❌ T-04-T03 — ADR-002 Invoice revisions (reversal + re-post, numbering, filed-period rules)
 ❌ T-04-T04 — ADR-003 Tax-payment route/provider (chosen provider, assisted fallback, idempotency)

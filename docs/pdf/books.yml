@@ -1,0 +1,39 @@
+# PDF set of the documentation (T-04-T01, T-04-T16, T-03-T14).
+# Built from the MkDocs site by tools/docs/build_pdf.py into site/pdf/numo9-<id>.pdf.
+# kind: guide (cover + contents) | quickref (1–2 pages, max_pages enforced).
+books:
+  - id: architecture-decisions
+    title: Architecture decision records
+    subtitle: ADR-0001 … ADR-0020
+    pages:
+      - adr/index.md
+      - adr/0001-hosting-and-data-residency.md
+      - adr/0002-hetzner-helsinki-hosting.md
+      - adr/0003-posting-engine-and-book-dimension.md
+      - adr/0004-entitlement-resolution-and-caching.md
+      - adr/0005-partitioning-strategy.md
+      - adr/0006-invoice-revisions.md
+      - adr/0007-bank-accounts-never-depend-on-a-feed.md
+      - adr/0008-two-book-model.md
+      - adr/0009-unit-conversion-precision-and-rounding.md
+      - adr/0010-loan-engine.md
+      - adr/0011-inventory-costing-model.md
+      - adr/0012-document-extraction-provider.md
+      - adr/0013-sheets-grid-and-formula-engine.md
+      - adr/0014-formula-registry.md
+      - adr/0015-payroll-constants-as-versioned-data.md
+      - adr/0016-statutory-calculation-architecture.md
+      - adr/0017-tax-payment-route.md
+      - adr/0018-engagement-esignature-evidence.md
+      - adr/0019-public-api-versioning-and-webhooks.md
+      - adr/0020-stripe-connect-topology.md
+  - id: api
+    title: Public API
+    subtitle: Engineering guide and webhooks
+    pages:
+      - api/index.md
+      - api/webhooks.md
+  - id: data-dictionary
+    title: Data dictionary
+    pages:
+      - reference/data-dictionary.md
