@@ -19,7 +19,7 @@ went where. Runs in the organisation's tenant context (the active one, or ``orga
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -140,6 +140,22 @@ class Sent:
         return len(self.deliveries)
 
 
+#: Finer preferences than the categories (O-05-T17: the client portal's per-event-type choices):
+#: ``hook(user, event_key, channel, organisation) -> bool | None`` — ``False`` turns the channel
+#: off for that event; ``None`` / ``True`` leave the category's choice. Never consulted for
+#: mandatory events.
+PREFERENCE_HOOKS: list[Callable[[Any, str, str, Any], bool | None]] = []
+
+
+def event_allows(user: Any, event_key: str, channel: str, organisation: Any = None) -> bool:
+    """Whether the registered ``PREFERENCE_HOOKS`` let ``event_key`` reach ``user`` on
+    ``channel`` — also for emails sent without ``notify()`` (their ``kind`` is the key)."""
+    organisation = organisation or current_org()
+    return all(
+        hook(user, event_key, channel, organisation) is not False for hook in PREFERENCE_HOOKS
+    )
+
+
 def channels_for(user: Any, event_key: str, requested: Iterable[str] | None = None) -> list[str]:
     """The channels ``event_key`` reaches ``user`` on, in the active organisation."""
     event = get_event(event_key)
@@ -147,7 +163,7 @@ def channels_for(user: Any, event_key: str, requested: Iterable[str] | None = No
     if event.mandatory:
         return channels
     preference = preferences_for(user)[event.category]
-    return [c for c in channels if preference.allows(c)]
+    return [c for c in channels if preference.allows(c) and event_allows(user, event_key, c)]
 
 
 def _unique(recipients: Iterable[Any]) -> list[Any]:

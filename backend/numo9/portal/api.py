@@ -28,6 +28,8 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
   evidence (O-05-T12, ``signatures.py``); an Owner signs: the O-02 flow (engaged).
 - ``POST / DELETE o/<org>/portal/view-as`` — practice staff start / end "view as client"
   (O-05-T16, ``viewas.py``): read-only, audited; 404 for anyone who may not.
+- ``GET / PUT o/<org>/portal/notifications`` — the person's notification choices per event type
+  (O-05-T17, ``preferences.py``): ``{event_type, in_app?, email?}``.
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -441,6 +443,55 @@ class PortalViewAsView(APIView):
         if organisation is None or not stop(request, organisation):
             raise NotFound
         return Response(status=204)
+
+
+class PreferenceWriteSerializer(serializers.Serializer[Any]):
+    event_type = serializers.CharField(max_length=32)
+    in_app = serializers.BooleanField(required=False, allow_null=True, default=None)
+    email = serializers.BooleanField(required=False, allow_null=True, default=None)
+
+
+class PortalNotificationsView(PortalView):
+    required_feature = HOME
+    allowed_when_read_only = True  # the person's own settings, not the organisation's data
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_notification_preferences",
+        summary="My notification choices per event type (in the app, by email)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from .preferences import preferences
+
+        access = portal_of(request)
+        return Response({"preferences": preferences(request.user, access.organisation)})
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_notification_preference_set",
+        summary="Turn one event type on or off, in the app or by email",
+        request=PreferenceWriteSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def put(self, request: Request, org: Any) -> Response:
+        from .models import PortalEventType
+        from .preferences import set_preference
+
+        access = portal_of(request)
+        payload = PreferenceWriteSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        values = payload.validated_data
+        if values["event_type"] not in PortalEventType.values:
+            raise serializers.ValidationError({"event_type": ["unknown"]})
+        row = set_preference(
+            request.user,
+            access.organisation,
+            values["event_type"],
+            in_app=values["in_app"],
+            email=values["email"],
+        )
+        return Response(row)
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

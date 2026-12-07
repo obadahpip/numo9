@@ -35432,6 +35432,30 @@ msgstr "Tapez votre nom complet tel qu’il figure dans votre compte : %(name)s.
 msgid "You're viewing the portal as the client: it's read-only. Exit the view to make changes."
 msgstr "Vous consultez le portail comme le client : il est en lecture seule. Quittez cette vue pour faire des modifications."
 
+msgid "Messages from your accountant"
+msgstr "Messages de votre comptable"
+
+msgid "Engagement letters to sign"
+msgstr "Lettres de mission à signer"
+
+msgid "Document requests and reminders"
+msgstr "Demandes de documents et rappels"
+
+msgid "Things waiting for your approval"
+msgstr "Ce qui attend votre approbation"
+
+msgid "Tax deadlines and tax payments"
+msgstr "Échéances fiscales et paiements d’impôt"
+
+msgid "Your Numo9 subscription"
+msgstr "Votre abonnement Numo9"
+
+msgid "portal notification preference"
+msgstr "préférence de notification du portail"
+
+msgid "portal notification preferences"
+msgstr "préférences de notification du portail"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

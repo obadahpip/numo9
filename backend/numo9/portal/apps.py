@@ -23,6 +23,11 @@ class PortalConfig(AppConfig):
 
         register_view_as()
 
+        # Per-event-type notification preferences (O-05-T17): the A-07 preference hook.
+        from .preferences import register as register_preferences
+
+        register_preferences()
+
         # Messages (O-05-T10): the A-07 event "portal.message" and its text.
         from .messages import register
 

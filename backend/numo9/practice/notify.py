@@ -87,7 +87,14 @@ def on_transition(engagement: Engagement, transition: EngagementTransition) -> N
         owners = OrganisationMember.objects.filter(
             organisation=engagement.organisation, role=OrganisationRole.OWNER
         ).select_related("user")
+        from numo9.notifications.services import event_allows
+
         for member in owners:
+            # The owner may have turned these emails off in the portal (O-05-T17).
+            if not event_allows(
+                member.user, "practice.engagement.signature", "email", engagement.organisation
+            ):
+                continue
             _send(
                 "engagement_signature",
                 member.user,

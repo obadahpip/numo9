@@ -202,4 +202,55 @@ export const pa = defineMessages({
     defaultMessage: "{when} · {price}",
     description: "Renewal / end date followed by the price",
   },
+  notificationsTitle: {
+    id: "portalAccount.notificationsTitle",
+    defaultMessage: "Notifications",
+    description: "Heading of the notification settings",
+  },
+  notificationsIntro: {
+    id: "portalAccount.notificationsIntro",
+    defaultMessage:
+      "Choose what reaches you, in the app and by email. Security and payment problems always do.",
+    description: "Under the heading",
+  },
+  colEvent: {
+    id: "portalAccount.colEvent",
+    defaultMessage: "What",
+    description: "Column: event type",
+  },
+  colInApp: {
+    id: "portalAccount.colInApp",
+    defaultMessage: "In the app",
+    description: "Column: in-app notifications",
+  },
+  colEmail: {
+    id: "portalAccount.colEmail",
+    defaultMessage: "By email",
+    description: "Column: email notifications",
+  },
+  inAppFor: {
+    id: "portalAccount.inAppFor",
+    defaultMessage: "{event} in the app",
+    description: "Accessible name of the in-app switch",
+  },
+  emailFor: {
+    id: "portalAccount.emailFor",
+    defaultMessage: "{event} by email",
+    description: "Accessible name of the email switch",
+  },
+  saved: {
+    id: "portalAccount.saved",
+    defaultMessage: "Saved.",
+    description: "Status after a change",
+  },
+  saveFailed: {
+    id: "portalAccount.saveFailed",
+    defaultMessage: "The change couldn't be saved.",
+    description: "Error after a change",
+  },
+  notificationsFailed: {
+    id: "portalAccount.notificationsFailed",
+    defaultMessage: "Your notification settings couldn't be loaded.",
+    description: "Error state",
+  },
 });

@@ -295,6 +295,13 @@ export interface PortalLetter {
   may_sign?: boolean;
 }
 
+export interface PortalPreference {
+  event_type: string;
+  label: string;
+  in_app: boolean;
+  email: boolean;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -353,6 +360,10 @@ export const portalApi = {
     apiRequest<PortalSession>(portalUrl(org, "view-as"), { method: "POST" }),
   viewAsStop: (org: string) =>
     apiRequest<Record<string, never>>(portalUrl(org, "view-as"), { method: "DELETE" }),
+  preferences: (org: string) =>
+    apiRequest<{ preferences: PortalPreference[] }>(portalUrl(org, "notifications")),
+  setPreference: (org: string, body: { event_type: string; in_app?: boolean; email?: boolean }) =>
+    apiRequest<PortalPreference>(portalUrl(org, "notifications"), { method: "PUT", body }),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(

@@ -15785,7 +15785,17 @@
     "loading": "Loading…",
     "featureYes": "{feature} — included",
     "featureNo": "{feature} — not included",
-    "whenPrice": "{when} · {price}"
+    "whenPrice": "{when} · {price}",
+    "notificationsTitle": "Notifications",
+    "notificationsIntro": "Choose what reaches you, in the app and by email. Security and payment problems always do.",
+    "colEvent": "What",
+    "colInApp": "In the app",
+    "colEmail": "By email",
+    "inAppFor": "{event} in the app",
+    "emailFor": "{event} by email",
+    "saved": "Saved.",
+    "saveFailed": "The change couldn't be saved.",
+    "notificationsFailed": "Your notification settings couldn't be loaded."
   },
   "portalChat": {
     "title": "Messages",

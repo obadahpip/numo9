@@ -15785,7 +15785,17 @@
     "loading": "Chargement…",
     "featureYes": "{feature} — inclus",
     "featureNo": "{feature} — non inclus",
-    "whenPrice": "{when} · {price}"
+    "whenPrice": "{when} · {price}",
+    "notificationsTitle": "Notifications",
+    "notificationsIntro": "Choisissez ce qui vous parvient, dans l’application et par courriel. Les avis de sécurité et les problèmes de paiement arrivent toujours.",
+    "colEvent": "Quoi",
+    "colInApp": "Dans l’application",
+    "colEmail": "Par courriel",
+    "inAppFor": "{event} dans l’application",
+    "emailFor": "{event} par courriel",
+    "saved": "Enregistré.",
+    "saveFailed": "La modification n’a pas pu être enregistrée.",
+    "notificationsFailed": "Vos paramètres de notification n’ont pas pu être chargés."
   },
   "portalChat": {
     "title": "Messages",

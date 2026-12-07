@@ -33702,3 +33702,27 @@ msgstr ""
 
 msgid "You're viewing the portal as the client: it's read-only. Exit the view to make changes."
 msgstr ""
+
+msgid "Messages from your accountant"
+msgstr ""
+
+msgid "Engagement letters to sign"
+msgstr ""
+
+msgid "Document requests and reminders"
+msgstr ""
+
+msgid "Things waiting for your approval"
+msgstr ""
+
+msgid "Tax deadlines and tax payments"
+msgstr ""
+
+msgid "Your Numo9 subscription"
+msgstr ""
+
+msgid "portal notification preference"
+msgstr ""
+
+msgid "portal notification preferences"
+msgstr ""

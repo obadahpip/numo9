@@ -124,3 +124,46 @@ class PortalThreadRead(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.thread_id} · {self.user_id}"
+
+
+class PortalEventType(models.TextChoices):
+    """What a portal user can turn on or off, per channel (O-05-T17)."""
+
+    MESSAGES = "messages", _("Messages from your accountant")
+    SIGNATURES = "signatures", _("Engagement letters to sign")
+    DOCUMENT_REQUESTS = "document_requests", _("Document requests and reminders")
+    APPROVALS = "approvals", _("Things waiting for your approval")
+    TAX_PAYMENTS = "tax_payments", _("Tax deadlines and tax payments")
+    SUBSCRIPTION = "subscription", _("Your Numo9 subscription")
+
+
+class PortalNotificationPreference(OrgOwnedModel):
+    """One portal user's choice for one event type in one organisation (O-05-T17): in the app
+    and by email. No row = both on (the A-07 category choices still apply)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="+",
+        verbose_name=_("person"),
+    )
+    event_type = models.CharField(_("event type"), max_length=32, choices=PortalEventType.choices)
+    in_app = models.BooleanField(_("in the app"), default=True)
+    email = models.BooleanField(_("by email"), default=True)
+
+    class Meta:
+        verbose_name = _("portal notification preference")
+        verbose_name_plural = _("portal notification preferences")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["organisation", "user", "event_type"],
+                name="portal_one_preference_per_event_type",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(event_type__in=PortalEventType.values),
+                name="portal_preference_event_type_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user_id} · {self.event_type}"
