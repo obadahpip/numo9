@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2336   Remaining: 451   Progress: 83.82%
+TOTAL ATOMIC TASKS: 2787   Completed: 2337   Remaining: 450   Progress: 83.85%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3140,7 +3140,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-03-T08 — Live pricing and founding counter in fr-CA formatting ("Il reste 734 places sur 1 000")
 ✅ X-03-T09 — Language toggle in site header/footer preserving current page; first-visit suggestion banner by Accept-Language; cookie persistence
 ✅ X-03-T10 — FR sign-up funnels (accountant + organisation trial + demo request) passing locale=fr-CA to account creation
-❌ X-03-T11 — Portal language switcher + PortalUser.locale; portal emails follow portal user language
+✅ X-03-T11 — Portal language switcher + PortalUser.locale; portal emails follow portal user language
 ❌ X-03-T12 — Portal content FR: dashboard, messaging, approvals, e-signature, subscription/package view, loan and tax-payment views, revision badges ("Révisée")
 ❌ X-03-T13 — E-signature page and consent text FR (legal wording reviewed)
 ❌ X-03-T14 — Lighthouse CI on both locales (home, pricing, sign-up, blog post) with budgets SEO ≥ 90, a11y ≥ 90, perf ≥ 90

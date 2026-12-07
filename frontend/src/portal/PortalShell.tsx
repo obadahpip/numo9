@@ -178,9 +178,16 @@ function NavLinks({
   );
 }
 
-/** The person's language (O-05-T18): the portal opens in it, and the button switches it — the
- * account's language changes (emails and documents follow) and the page reloads in it. */
-function LanguageButton({ org }: { org: string }) {
+/** The person's language (O-05-T18, X-03-T11): the portal opens in it, and the button switches it
+ * — the account's language (`User.locale`) changes, so the portal's emails and documents follow —
+ * then the page reloads in it. The cookie is written only once the change is saved. */
+export function LanguageButton({
+  org,
+  reload = () => window.location.reload(),
+}: {
+  org: string;
+  reload?: () => void;
+}) {
   const fm = useFormatMessage();
   const current = useLocale();
   const other = current.toLowerCase().startsWith("fr") ? "en-ca" : "fr-ca";
@@ -191,9 +198,10 @@ function LanguageButton({ org }: { org: string }) {
       aria-label={fm(ps.languageLabel)}
       className={`${BUTTON_BASE} min-h-touch-target px-2 text-sm underline`}
       onClick={() =>
-        void portalApi.language(org, other).then(() => {
+        void portalApi.language(org, other).then((answer) => {
+          if (answer.status !== 200) return; // not saved (e.g. view-as): nothing changes
           document.cookie = `${LOCALE_COOKIE}=${other === "fr-ca" ? "fr-CA" : "en-CA"}; path=/; max-age=31536000; samesite=lax`;
-          window.location.reload();
+          reload();
         })
       }
     >

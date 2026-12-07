@@ -35372,7 +35372,7 @@ msgstr "Donnez un objet à la conversation."
 msgid "That practice doesn't serve this organisation."
 msgstr "Ce cabinet ne sert pas cette organisation."
 
-#, fuzzy, python-format
+#, python-format
 msgid "%(person)s: %(subject)s"
 msgstr "%(person)s : %(subject)s"
 

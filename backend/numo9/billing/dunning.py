@@ -72,7 +72,7 @@ def _owners(subscription: Subscription) -> list[Any]:
     ]
 
 
-def _amount(subscription: Subscription) -> str:
+def _amount_cents(subscription: Subscription) -> int:
     with org_context(subscription.organisation):
         invoice = (
             PlatformInvoice.objects.filter(
@@ -82,8 +82,12 @@ def _amount(subscription: Subscription) -> str:
             .order_by("-issued_at", "-pk")
             .first()
         )
-    cents = invoice.amount_due_cents if invoice is not None else 0
-    return format_money(Decimal(cents) / 100)
+    return invoice.amount_due_cents if invoice is not None else 0
+
+
+def _amount(cents: int, locale: str | None) -> str:
+    """The amount in the owner's language (X-03-T11: ``1 234,56 $`` for a French owner)."""
+    return format_money(Decimal(cents) / 100, locale)
 
 
 def _tell(subscription: Subscription, day: int) -> int:
@@ -97,16 +101,21 @@ def _tell(subscription: Subscription, day: int) -> int:
     link_path = f"/o/{organisation.public_id}/settings/subscription"
     context = {
         "organisation": organisation.name,
-        "amount": _amount(subscription),
+        "amount": "",
         "failed_on": timezone.localdate(failed_on(subscription)).isoformat(),
         "grace_until": timezone.localdate(subscription.grace_until).isoformat(),
         "day": day,
         "link": f"{settings.FRONTEND_URL}{link_path}",
     }
     owners = _owners(subscription)
+    cents = _amount_cents(subscription)
     for owner in owners:
+        language = getattr(owner, "locale", None)
         email = render_system(
-            "dunning", context, language=getattr(owner, "locale", None), organisation=organisation
+            "dunning",
+            {**context, "amount": _amount(cents, language)},
+            language=language,
+            organisation=organisation,
         )
         queue_email(
             owner.email,
