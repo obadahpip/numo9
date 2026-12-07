@@ -11984,7 +11984,7 @@ msgstr "Choisissez des articles stockés à calculer."
 
 #, python-format
 msgid "Reorder digest: %(count)s items to order"
-msgstr "Résumé de réapprovisionnement : %(count)s articles à commander"
+msgstr "Résumé de réapprovisionnement : %(count)s articles à commander"
 
 #, python-format
 msgid "%(count)s items are below their reorder point and still need ordering (%(items)s); %(eoq)s use the economic order quantity. Open the reorder suggestions to create the purchase orders."
@@ -12101,23 +12101,21 @@ msgstr "dernier envoi du résumé de réapprovisionnement"
 msgid "EOQ settings"
 msgstr "paramètres de QEC de l’organisation"
 
-#, fuzzy, python-format
-#| msgid "Enter the weight of %(item)s received on %(date)s."
+#, python-format
 msgid "Batch %(batch)s of %(item)s expires %(date)s"
-msgstr "Saisissez le poids de %(item)s reçu le %(date)s."
+msgstr "Le lot %(batch)s de %(item)s expire le %(date)s"
 
 #, python-format
 msgid "%(qty)s in stock expire on %(date)s (in %(days)s days). Sell or use them first."
-msgstr ""
+msgstr "%(qty)s en stock expirent le %(date)s (dans %(days)s jours). Vendez-les ou utilisez-les en premier."
 
 #, python-format
 msgid "Batch %(batch)s of %(item)s has expired"
-msgstr ""
+msgstr "Le lot %(batch)s de %(item)s est expiré"
 
-#, fuzzy, python-format
-#| msgid "This invitation expired on %(date)s. Ask the person who sent it to resend it."
+#, python-format
 msgid "%(qty)s in stock expired on %(date)s. Write them off or move them to quarantine."
-msgstr "Cette invitation a expiré le %(date)s. Demandez à la personne qui l’a envoyée de la renvoyer."
+msgstr "%(qty)s en stock ont expiré le %(date)s. Radiez-les ou mettez-les en quarantaine."
 
 #, fuzzy, python-format
 #| msgid "Receive money"
@@ -15336,7 +15334,7 @@ msgstr "Indiquez pourquoi la demande est refusée : l’employé le lira."
 
 #, python-format
 msgid "%(employee)s asked for leave: %(policy)s, %(dates)s"
-msgstr "%(employee)s demande un congé : %(policy)s, %(dates)s"
+msgstr "%(employee)s demande un congé : %(policy)s, %(dates)s"
 
 #, python-format
 msgid "%(days)s working days, waiting for your approval. %(note)s"
@@ -15344,7 +15342,7 @@ msgstr "%(days)s jours ouvrables, en attente de votre approbation. %(note)s"
 
 #, python-format
 msgid "Your leave was approved: %(policy)s, %(dates)s"
-msgstr "Votre congé a été approuvé : %(policy)s, %(dates)s"
+msgstr "Votre congé a été approuvé : %(policy)s, %(dates)s"
 
 #, python-format
 msgid "%(person)s approved %(days)s working days."
@@ -15352,11 +15350,11 @@ msgstr "%(person)s a approuvé %(days)s jours ouvrables."
 
 #, python-format
 msgid "Your leave was rejected: %(policy)s, %(dates)s"
-msgstr "Votre congé a été refusé : %(policy)s, %(dates)s"
+msgstr "Votre congé a été refusé : %(policy)s, %(dates)s"
 
 #, python-format
 msgid "%(person)s rejected the request: %(reason)s"
-msgstr "%(person)s a refusé la demande : %(reason)s"
+msgstr "%(person)s a refusé la demande : %(reason)s"
 
 #, python-format
 msgid "This request waits for %(who)s: only they or HR can decide it."
@@ -16095,7 +16093,7 @@ msgstr "%(journal)s attend votre approbation"
 
 #, python-format
 msgid "%(person)s submitted a journal of %(total)s dated %(date)s: %(narration)s"
-msgstr "%(person)s a soumis une écriture de %(total)s datée du %(date)s : %(narration)s"
+msgstr "%(person)s a soumis une écriture de %(total)s datée du %(date)s : %(narration)s"
 
 #, python-format
 msgid "%(journal)s was approved and posted"
@@ -16111,7 +16109,7 @@ msgstr "%(journal)s a été renvoyée"
 
 #, python-format
 msgid "%(person)s sent your journal back: %(reason)s"
-msgstr "%(person)s a renvoyé votre écriture : %(reason)s"
+msgstr "%(person)s a renvoyé votre écriture : %(reason)s"
 
 msgid "A person must close or reopen a period: it is recorded with their name."
 msgstr ""
@@ -17018,7 +17016,7 @@ msgstr "%(job)s est terminé"
 
 #, python-format
 msgid "%(summary)s"
-msgstr ""
+msgstr "%(summary)s"
 
 #, python-format
 msgid "%(job)s didn't finish"
@@ -17030,10 +17028,10 @@ msgstr "%(error)s Ouvrez le panneau des tâches pour réessayer."
 
 #, python-format
 msgid "%(file)s was blocked"
-msgstr ""
+msgstr "%(file)s a été bloqué"
 
 msgid "The virus scan found a threat: the file can't be opened. Ask the sender for a clean copy."
-msgstr ""
+msgstr "L’analyse antivirus a détecté une menace : le fichier ne peut pas être ouvert. Demandez à l’expéditeur une copie saine."
 
 #, python-format
 msgid "New sign-in on %(device)s"
@@ -17060,11 +17058,11 @@ msgstr "Le paiement de l’abonnement est en retard. Tout le monde peut encore c
 
 #, python-format
 msgid "Receipt: %(amount)s paid for %(organisation)s"
-msgstr "Reçu : %(amount)s payé pour %(organisation)s"
+msgstr "Reçu : %(amount)s payé pour %(organisation)s"
 
 #, python-format
 msgid "Numo9 invoice %(number)s is paid. Thank you. The invoice is on the Subscription page."
-msgstr "La facture Numo9 %(number)s est payée. Merci. La facture se trouve sur la page Abonnement."
+msgstr "La facture Numo9 %(number)s est payée. Merci. La facture se trouve sur la page Abonnement."
 
 #, python-format
 msgid "Your trial ends on %(ends_on)s"
@@ -17075,11 +17073,11 @@ msgstr "Choisissez un forfait pour continuer sans interruption. Tout ce que vous
 
 #, python-format
 msgid "%(module)s lock date changed"
-msgstr "Date de verrouillage modifiée : %(module)s"
+msgstr "Date de verrouillage modifiée : %(module)s"
 
 #, python-format
 msgid "%(person)s set the %(level)s lock to %(date)s."
-msgstr "%(person)s a fixé le verrouillage « %(level)s » au %(date)s."
+msgstr "%(person)s a fixé le verrouillage « %(level)s » au %(date)s."
 
 #, python-format
 msgid "Credit limit override requested for %(contact)s"
@@ -17087,7 +17085,7 @@ msgstr "Dérogation à la limite de crédit demandée pour %(contact)s"
 
 #, python-format
 msgid "%(person)s asks to go %(over)s over the credit limit of %(limit)s: %(reason)s"
-msgstr "%(person)s demande de dépasser de %(over)s la limite de crédit de %(limit)s : %(reason)s"
+msgstr "%(person)s demande de dépasser de %(over)s la limite de crédit de %(limit)s : %(reason)s"
 
 #, python-format
 msgid "Credit limit override approved for %(contact)s"
@@ -17107,7 +17105,7 @@ msgstr "%(person)s a refusé un dépassement de %(over)s de la limite de crédit
 
 #, python-format
 msgid "%(practice)s: %(subject)s"
-msgstr "%(practice)s : %(subject)s"
+msgstr "%(practice)s : %(subject)s"
 
 #, python-format
 msgid "%(body)s"
@@ -17127,7 +17125,7 @@ msgstr "Soumission %(number)s refusée"
 
 #, python-format
 msgid "%(customer)s declined quote %(number)s: %(reason)s"
-msgstr "%(customer)s a refusé la soumission %(number)s : %(reason)s"
+msgstr "%(customer)s a refusé la soumission %(number)s : %(reason)s"
 
 #, python-format
 msgid "Recurring invoice %(name)s needs attention"
@@ -17135,7 +17133,7 @@ msgstr "La facture récurrente %(name)s demande votre attention"
 
 #, python-format
 msgid "The invoice of %(date)s was created but not finished: %(reason)s"
-msgstr "La facture du %(date)s a été créée mais pas terminée : %(reason)s"
+msgstr "La facture du %(date)s a été créée mais pas terminée : %(reason)s"
 
 #, python-format
 msgid "Recurring invoice %(name)s skipped %(date)s"
@@ -17143,23 +17141,22 @@ msgstr "La facture récurrente %(name)s a sauté le %(date)s"
 
 #, python-format
 msgid "No invoice was created for %(date)s: %(reason)s"
-msgstr "Aucune facture n’a été créée pour le %(date)s : %(reason)s"
+msgstr "Aucune facture n’a été créée pour le %(date)s : %(reason)s"
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
+#, python-format
 msgid "Invoice %(number)s for %(contact)s: %(amount)s still owing"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Facture %(number)s pour %(contact)s : %(amount)s encore dû"
 
 #, python-format
 msgid "The %(step)s reminder went out on %(date)s. %(actions)s"
-msgstr ""
+msgstr "Le rappel %(step)s a été envoyé le %(date)s. %(actions)s"
 
 #, python-format
 msgid "Recurring invoice %(name)s has ended"
 msgstr "La facture récurrente %(name)s est terminée"
 
 msgid "Its schedule has no more dates: no more invoices will be created."
-msgstr "Son calendrier n’a plus de dates : aucune autre facture ne sera créée."
+msgstr "Son calendrier n’a plus de dates : aucune autre facture ne sera créée."
 
 #, python-format
 msgid "Recurring bill %(name)s needs attention"
@@ -17167,7 +17164,7 @@ msgstr "La facture fournisseur récurrente %(name)s demande votre attention"
 
 #, python-format
 msgid "The bill of %(date)s was created but not approved: %(reason)s"
-msgstr "La facture fournisseur du %(date)s a été créée mais pas approuvée : %(reason)s"
+msgstr "La facture fournisseur du %(date)s a été créée mais pas approuvée : %(reason)s"
 
 #, python-format
 msgid "Recurring bill %(name)s skipped %(date)s"
@@ -17175,14 +17172,14 @@ msgstr "La facture fournisseur récurrente %(name)s a sauté le %(date)s"
 
 #, python-format
 msgid "No bill was created for %(date)s: %(reason)s"
-msgstr "Aucune facture fournisseur n’a été créée pour le %(date)s : %(reason)s"
+msgstr "Aucune facture fournisseur n’a été créée pour le %(date)s : %(reason)s"
 
 #, python-format
 msgid "Recurring bill %(name)s has ended"
 msgstr "La facture fournisseur récurrente %(name)s est terminée"
 
 msgid "Its schedule has no more dates: no more bills will be created."
-msgstr "Son calendrier n’a plus de dates : aucune autre facture fournisseur ne sera créée."
+msgstr "Son calendrier n’a plus de dates : aucune autre facture fournisseur ne sera créée."
 
 #, python-format
 msgid "%(registration)s return due %(due_date)s"
@@ -17198,7 +17195,7 @@ msgstr "Déclaration %(registration)s en retard"
 
 #, python-format
 msgid "The return for %(period)s was due on %(due_date)s and isn't filed."
-msgstr "La déclaration de la période %(period)s devait être produite le %(due_date)s et ne l'est pas encore."
+msgstr "La déclaration de la période %(period)s devait être produite le %(due_date)s et ne l’est pas encore."
 
 #, python-format
 msgid "Your timer on %(project)s is still running"
@@ -17206,23 +17203,23 @@ msgstr "Votre minuterie sur %(project)s tourne encore"
 
 #, python-format
 msgid "It has been running for %(hours)s hours since %(started)s. Stop it, or adjust the time if you forgot it."
-msgstr "Elle tourne depuis %(hours)s heures, depuis %(started)s. Arrêtez-la, ou ajustez le temps si vous l'avez oubliée."
+msgstr "Elle tourne depuis %(hours)s heures, depuis %(started)s. Arrêtez-la, ou ajustez le temps si vous l’avez oubliée."
 
 #, python-format
 msgid "Loan payment held: %(loan)s"
-msgstr "Paiement de prêt en attente : %(loan)s"
+msgstr "Paiement de prêt en attente : %(loan)s"
 
 #, python-format
 msgid "Payment %(n)s of %(amount)s due %(date)s is held: %(reason)s"
-msgstr "Le paiement %(n)s de %(amount)s dû le %(date)s est en attente : %(reason)s"
+msgstr "Le paiement %(n)s de %(amount)s dû le %(date)s est en attente : %(reason)s"
 
 #, python-format
 msgid "Loan payment overdue: %(loan)s"
-msgstr "Paiement de prêt en retard : %(loan)s"
+msgstr "Paiement de prêt en retard : %(loan)s"
 
 #, python-format
 msgid "Payment %(n)s of %(amount)s was due on %(date)s and isn't recorded. Find its bank line or post it now."
-msgstr "Le paiement %(n)s de %(amount)s était dû le %(date)s et n'est pas enregistré. Trouvez sa ligne bancaire ou comptabilisez-le maintenant."
+msgstr "Le paiement %(n)s de %(amount)s était dû le %(date)s et n’est pas enregistré. Trouvez sa ligne bancaire ou comptabilisez-le maintenant."
 
 msgid "Journal entries not posted (draft or awaiting approval)"
 msgstr "Écritures de journal non comptabilisées (brouillon ou en attente d’approbation)"
@@ -24887,7 +24884,7 @@ msgstr "%(run)s a été renvoyée"
 
 #, python-format
 msgid "%(person)s sent your pay run back: %(reason)s"
-msgstr "%(person)s a renvoyé votre paie : %(reason)s"
+msgstr "%(person)s a renvoyé votre paie : %(reason)s"
 
 msgid "Submitted for approval"
 msgstr "Soumise pour approbation"
@@ -26391,7 +26388,7 @@ msgstr "Le texte de la politique est trop long (au plus %(max)s caractères)."
 
 #, python-format
 msgid "Please read and acknowledge: %(policy)s"
-msgstr "À lire et à confirmer : %(policy)s"
+msgstr "À lire et à confirmer : %(policy)s"
 
 #, python-format
 msgid "%(organisation)s published version %(version)s of %(policy)s. Read it and acknowledge it."
@@ -26411,7 +26408,7 @@ msgstr "Connectez-vous pour publier."
 
 #, python-format
 msgid "Reminder: please acknowledge %(policy)s"
-msgstr "Rappel : veuillez confirmer la prise de connaissance de %(policy)s"
+msgstr "Rappel : veuillez confirmer la prise de connaissance de %(policy)s"
 
 #, python-format
 msgid "Version %(version)s of %(policy)s is waiting for your acknowledgement."
@@ -27903,7 +27900,7 @@ msgstr "Des retenues à la source de %(amount)s sont en retard"
 
 #, python-format
 msgid "The %(period)s remittance for RP account %(account)s was due on %(due_date)s and %(amount)s is still to remit. The CRA charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
-msgstr "Le versement de la période %(period)s pour le compte RP %(account)s était exigible le %(due_date)s et il reste %(amount)s à verser. L’ARC impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis enregistrez le paiement dans Numo9."
+msgstr "Le versement de la période %(period)s pour le compte RP %(account)s était exigible le %(due_date)s et il reste %(amount)s à verser. L’ARC impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis enregistrez le paiement dans Numo9."
 
 msgid "Paid from Numo9 (tax payments)"
 msgstr "Payé depuis Numo9 (paiements d’impôts)"
@@ -29081,7 +29078,7 @@ msgid "Year-end slips for %(year)s are overdue"
 msgstr "Les feuillets de fin d’année %(year)s sont en retard"
 
 msgid "The slips and Summaries for %(year)s were due on %(due_date)s. The CRA charges a penalty for late slips: generate the XML returns in Numo9 and upload them as soon as possible (%(slips)s slips prepared so far)."
-msgstr "Les feuillets et sommaires de %(year)s devaient être produits au plus tard le %(due_date)s. L’ARC impose une pénalité pour les feuillets en retard : produisez les déclarations XML dans Numo9 et téléversez-les dès que possible (%(slips)s feuillets préparés jusqu’ici)."
+msgstr "Les feuillets et sommaires de %(year)s devaient être produits au plus tard le %(due_date)s. L’ARC impose une pénalité pour les feuillets en retard : produisez les déclarations XML dans Numo9 et téléversez-les dès que possible (%(slips)s feuillets préparés jusqu’ici)."
 
 msgid "Year-end slips %(year)s (T4, T4A, T5)"
 msgstr "Feuillets de fin d’année %(year)s (T4, T4A, T5)"
@@ -29197,7 +29194,7 @@ msgstr "Votre modification (%(change)s) a été %(decision)s"
 
 #, python-format
 msgid "%(person)s %(decision)s it. %(reason)s"
-msgstr "Décision de %(person)s : %(decision)s. %(reason)s"
+msgstr "Décision de %(person)s : %(decision)s. %(reason)s"
 
 #, python-format
 msgid "Every %(year)s pay run is already processed: send your TD1 for the next year."
@@ -29419,7 +29416,7 @@ msgid "The %(period)s Revenu Québec remittance (QPP, QPIP, Québec income tax, 
 msgstr "Le versement à Revenu Québec de la période %(period)s (RRQ, RQAP, impôt du Québec, Fonds des services de santé) de %(amount)s est dû le %(due_date)s. Payez-le à votre banque ou dans Mon dossier pour les entreprises, puis inscrivez le paiement dans Numo9."
 
 msgid "The %(period)s Revenu Québec remittance was due on %(due_date)s and %(amount)s is still to remit. Revenu Québec charges penalties and interest on late remittances: pay it as soon as possible, then record the payment in Numo9."
-msgstr "Le versement à Revenu Québec de la période %(period)s était dû le %(due_date)s et il reste %(amount)s à verser. Revenu Québec impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis inscrivez le paiement dans Numo9."
+msgstr "Le versement à Revenu Québec de la période %(period)s était dû le %(due_date)s et il reste %(amount)s à verser. Revenu Québec impose des pénalités et des intérêts sur les versements en retard : payez-le dès que possible, puis inscrivez le paiement dans Numo9."
 
 msgid "Overtime"
 msgstr "Heures supplémentaires"
@@ -29638,7 +29635,7 @@ msgid "%(run)s doesn't tie to its payroll journal"
 msgstr "%(run)s ne concorde pas avec son écriture de paie"
 
 msgid "The payroll register and journal %(journal)s differ on %(count)s account(s): %(accounts)s. Review the run before paying the employees or remitting."
-msgstr "Le registre de paie et l’écriture %(journal)s diffèrent pour %(count)s compte(s) : %(accounts)s. Vérifiez la paie avant de payer les employés ou de faire les versements."
+msgstr "Le registre de paie et l’écriture %(journal)s diffèrent pour %(count)s compte(s) : %(accounts)s. Vérifiez la paie avant de payer les employés ou de faire les versements."
 
 msgid "Ties to the journal"
 msgstr "Concorde avec l’écriture"
@@ -31056,11 +31053,11 @@ msgstr "%(obligation)s — %(amount)s à payer le %(due_date)s"
 
 #, python-format
 msgid "%(obligation)s (%(account)s) has %(amount)s owing, due on %(due_date)s. Pay it from Tax payments, or on the CRA or Revenu Québec site and record it."
-msgstr "%(obligation)s (%(account)s) : %(amount)s à payer au plus tard le %(due_date)s. Payez à partir des paiements des taxes et impôts, ou sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement."
+msgstr "%(obligation)s (%(account)s) : %(amount)s à payer au plus tard le %(due_date)s. Payez à partir des paiements des taxes et impôts, ou sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement."
 
 #, python-format
 msgid "Pay %(obligation)s today: %(amount)s"
-msgstr "Payez %(obligation)s aujourd’hui : %(amount)s"
+msgstr "Payez %(obligation)s aujourd’hui : %(amount)s"
 
 #, python-format
 msgid "You scheduled %(amount)s for %(obligation)s today. Pay it on the agency's site and record the payment in Tax payments."
@@ -31796,7 +31793,7 @@ msgid "Stripe needs information before you can keep accepting online payments"
 msgstr "Stripe a besoin de renseignements pour que vous puissiez continuer à accepter les paiements en ligne"
 
 msgid "Stripe has limited your account (%(account)s). Still needed: %(items)s. Finish setup in Settings ▸ Payments — customers can't pay online until it's done."
-msgstr "Stripe a limité votre compte (%(account)s). Encore requis : %(items)s. Terminez la configuration dans Paramètres ▸ Paiements — vos clients ne peuvent pas payer en ligne d’ici là."
+msgstr "Stripe a limité votre compte (%(account)s). Encore requis : %(items)s. Terminez la configuration dans Paramètres ▸ Paiements — vos clients ne peuvent pas payer en ligne d’ici là."
 
 msgid "see Settings ▸ Payments"
 msgstr "voir Paramètres ▸ Paiements"
@@ -32287,11 +32284,11 @@ msgstr "motif de la désactivation"
 
 #, python-format
 msgid "Deliveries to %(url)s have failed for 3 days (last response: %(last)s), so Numo9 stopped sending events to it. Fix the endpoint, then re-enable it in Settings › Developers › Webhooks: events of the last 72 hours are sent again."
-msgstr "Les livraisons à %(url)s échouent depuis 3 jours (dernière réponse : %(last)s); Numo9 a donc cessé d'y envoyer des événements. Corrigez le point de terminaison, puis réactivez-le dans Paramètres › Développeurs › Webhooks : les événements des 72 dernières heures seront envoyés de nouveau."
+msgstr "Les livraisons à %(url)s échouent depuis 3 jours (dernière réponse : %(last)s); Numo9 a donc cessé d’y envoyer des événements. Corrigez le point de terminaison, puis réactivez-le dans Paramètres › Développeurs › Webhooks : les événements des 72 dernières heures seront envoyés de nouveau."
 
 #, python-format
 msgid "Webhook endpoint disabled: %(url)s"
-msgstr "Point de terminaison de webhook désactivé : %(url)s"
+msgstr "Point de terminaison de webhook désactivé : %(url)s"
 
 msgid "This endpoint is disabled. Re-enable it to send events again."
 msgstr "Ce point de terminaison est désactivé. Réactivez-le pour envoyer de nouveau des événements."
@@ -32428,15 +32425,15 @@ msgstr "Les montants de taxes et d’impôts dus à l’ARC et à Revenu Québec
 
 #, python-format
 msgid "Approve the payment of %(obligation)s: %(amount)s"
-msgstr "Approuvez le paiement de %(obligation)s : %(amount)s"
+msgstr "Approuvez le paiement de %(obligation)s : %(amount)s"
 
 #, python-format
 msgid "%(person)s prepared a payment of %(amount)s for %(obligation)s (%(account)s), due %(due_date)s. It is over their approval limit: nothing is sent until you approve it."
-msgstr "%(person)s a préparé un paiement de %(amount)s pour %(obligation)s (%(account)s), échéance le %(due_date)s. Il dépasse sa limite d’approbation : rien n’est envoyé avant votre approbation."
+msgstr "%(person)s a préparé un paiement de %(amount)s pour %(obligation)s (%(account)s), échéance le %(due_date)s. Il dépasse sa limite d’approbation : rien n’est envoyé avant votre approbation."
 
 #, python-format
 msgid "Payment confirmed: %(obligation)s"
-msgstr "Paiement confirmé : %(obligation)s"
+msgstr "Paiement confirmé : %(obligation)s"
 
 #, python-format
 msgid "%(amount)s for %(obligation)s (%(account)s) is confirmed, confirmation %(confirmation)s. It is posted to your books and the receipt is in Documents."
