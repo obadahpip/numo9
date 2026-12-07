@@ -62,3 +62,21 @@ known file and compare its checksum with the original.
 5. publish `numo9_backup_verify_success`, `…_last_run_timestamp_seconds`, `…_duration_seconds`,
    `numo9_backup_verify_rows{table}` (alert `NUMO9BackupVerificationFailed`), report to the
    console, remove the scratch copy (always).
+
+## Retention lifecycle and yearly archives (S-05-T05)
+
+- **Bucket rules** (`infra/backup/buckets/backups-lifecycle.json`, applied with
+  `apply-bucket-policies.sh backups`, which also prints the object-lock configuration):
+  `pgbackrest/` old versions 7 days (pgBackRest expires its own backups: 5 fulls / 35 days),
+  `monthly/` expires after 400 days (13 months), `yearly/` expires after 2,588 days (7 years +
+  margin) — after its lock has ended.
+- **Archive job** (`infra/backup/archive/archive-backup.sh`, timers on the 8th of each month and
+  on 8 January): server-side copy of the first full backup of the month / year (self-contained:
+  `archive-copy=y`) plus `backup.info` / `archive.info` into `monthly/YYYY-MM/` or
+  `yearly/YYYY/`; yearly copies carry **object lock COMPLIANCE for 7 years** (nobody, including
+  the account owner, can delete or shorten it). Still encrypted with the repository cipher —
+  the escrowed key (S-05-T06) is needed to restore one.
+- **Check a lock:** `archive-backup.sh verify yearly/2027` prints the retention mode and date of
+  an archived object (S-05-T05 acceptance "test object locked").
+- The `numo9-backups` bucket must be **created with object lock enabled** (it can't be switched
+  on later) — part of T-05-T03 provisioning.

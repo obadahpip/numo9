@@ -46,7 +46,7 @@ Prometheus metrics (30 days), container images (rebuilt from tags).
 | Daily (differential + WAL for PITR) | **35 days** | pgBackRest `repo1-retention-diff`, WAL expires with its backups |
 | Weekly full | **5 weeks** (covers the 35-day daily window) | `repo1-retention-full=5` |
 | Monthly | **13 months** | the first full backup of each month is copied to `monthly/` with lifecycle expiry 400 days |
-| Yearly | **7 years** (≥ CRA six-year retention, Income Tax Act s. 230(4)) | the first full backup of each fiscal year + the documents snapshot are archived to `yearly/` under **object lock (compliance, 7 years)** — cannot be deleted early by anyone |
+| Yearly | **7 years** (≥ CRA six-year retention, Income Tax Act s. 230(4)) | the first full backup of each calendar year is archived to `yearly/` under **object lock (compliance, 7 years)** — cannot be deleted early by anyone (organisations' fiscal years differ; a yearly copy kept 7 years covers six years after any fiscal year end); documents keep 7 yearly restic snapshots |
 | Documents (restic) | 35 daily, 13 monthly, 7 yearly snapshots | `restic forget --keep-daily 35 --keep-monthly 13 --keep-yearly 7` |
 
 Soft-delete only inside the application (records are never removed, S-03 / A-01 rule); the

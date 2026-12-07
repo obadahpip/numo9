@@ -1,0 +1,10 @@
+# monthly archive schedule (S-05-T05): *-*-08 06:15:00 UTC.
+[Unit]
+Description=Numo9 monthly backup archive schedule
+
+[Timer]
+OnCalendar=*-*-08 06:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

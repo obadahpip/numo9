@@ -1,0 +1,10 @@
+# yearly archive schedule (S-05-T05): *-01-08 06:45:00 UTC.
+[Unit]
+Description=Numo9 yearly backup archive schedule
+
+[Timer]
+OnCalendar=*-01-08 06:45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

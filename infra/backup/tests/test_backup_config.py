@@ -126,3 +126,29 @@ def test_verification_runs_nightly_after_the_backup_and_feeds_the_alert() -> Non
     # The scratch restore never archives into the production repository.
     assert "--archive-mode=off" in script and "archive_mode=off" in script
     assert "pgbackrest --stanza=numo9 check" in script
+
+
+# ---- retention lifecycle and archives (S-05-T05) -----------------------------------------------
+
+
+def test_backups_bucket_lifecycle_matches_the_retention_tiers() -> None:
+    rules = {rule["ID"]: rule for rule in _lifecycle("backups")["Rules"]}  # type: ignore[attr-defined]
+    monthly = rules["numo9-monthly-13-months"]
+    yearly = rules["numo9-yearly-7-years"]
+    assert monthly["Filter"]["Prefix"] == "monthly/" and monthly["Expiration"]["Days"] >= 13 * 30
+    assert yearly["Filter"]["Prefix"] == "yearly/"
+    assert yearly["Expiration"]["Days"] >= 7 * 365  # never before the 7-year lock ends
+    assert 7 * 365 >= 6 * 366  # 7 years covers the CRA six-year retention
+
+
+def test_yearly_archives_are_locked_seven_years_and_scheduled() -> None:
+    script = (BACKUP / "archive" / "archive-backup.sh").read_text(encoding="utf-8")
+    assert "--object-lock-mode COMPLIANCE" in script
+    assert 'retain_years="${ARCHIVE_RETAIN_YEARS:-7}"' in script
+    monthly = (BACKUP / "systemd" / "numo9-archive-monthly.timer").read_text(encoding="utf-8")
+    yearly = (BACKUP / "systemd" / "numo9-archive-yearly.timer").read_text(encoding="utf-8")
+    assert "OnCalendar=*-*-08 06:15:00" in monthly
+    assert "OnCalendar=*-01-08 06:45:00" in yearly
+    assert "archive-copy=y" in (BACKUP / "pgbackrest" / "pgbackrest.conf").read_text(
+        encoding="utf-8"
+    )

@@ -1,0 +1,25 @@
+{
+  "Rules": [
+    {
+      "ID": "numo9-pgbackrest-noncurrent-7d",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "pgbackrest/" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 7 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    },
+    {
+      "ID": "numo9-monthly-13-months",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "monthly/" },
+      "Expiration": { "Days": 400 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 1 }
+    },
+    {
+      "ID": "numo9-yearly-7-years",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "yearly/" },
+      "Expiration": { "Days": 2588 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 1 }
+    }
+  ]
+}
