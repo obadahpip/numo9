@@ -25,6 +25,14 @@ default); ``due_at`` is 23:59:59 of the rolled date in the organisation's time z
   remittances themselves give the past and the Revenu Québec rows (key suffix ``rq``, as N-07's
   ``events.natural_key``). Amounts are the remittances' amounts.
 
+- **Corporate tax** (T06, ``corporate``) — for a corporation (business structure
+  "corporation", an RC program account, a G-08 tax profile or computation): per tax year ending
+  in the history window up to a year ahead, the **T2 return** six months after the year end
+  (31 Dec → 30 Jun) and the **balance due** — from the G-08 confirmed computation when there is
+  one (its due date and total tax), else estimated with G-08's rule data (two months after the
+  year end, three for a CCPC, ``details.estimated``); and the **instalments** of the confirmed
+  computation's schedule for the next year (one per due date, G-09's key: the due date).
+
 Deadlines of periods ended before the history window (``Context.window_start``) are left out
 unless still open (an unfiled old period stays overdue); the future is bounded by the sources'
 own horizons (G-03a keeps 24 months of periods).
@@ -345,10 +353,142 @@ def payroll(ctx: Context) -> list[Planned]:
     return list(planned.values())
 
 
+# ---- corporate tax (T06) ------------------------------------------------------------------------
+
+T2_MONTHS = 6
+
+
+def _year_end(year: int, month: int, day_: int) -> dt.date:
+    return dt.date(year, month, min(day_, _calendar.monthrange(year, month)[1]))
+
+
+def corporate(ctx: Context) -> list[Planned]:
+    """Corporate T2, balance due and instalments (module docstring)."""
+    from numo9.corptax.models import TaxComputation, TaxProfile
+    from numo9.corptax.rates import rules
+    from numo9.corptax.steps import add_months
+    from numo9.orgsettings.models import TaxRegistration
+
+    settings = ctx.settings
+    rc = (
+        TaxRegistration.objects.filter(type="rc", deleted_at__isnull=True)
+        .order_by("-effective_from", "-pk")
+        .first()
+    )
+    profile = TaxProfile.objects.filter(deleted_at__isnull=True).first()
+    computations = {
+        c.year_end: c
+        for c in TaxComputation.objects.filter(deleted_at__isnull=True).select_related(
+            "confirmed_version"
+        )
+    }
+    corporation = str(getattr(settings, "structure", "") or "") == "corporation"
+    if not (corporation or rc is not None or profile is not None or computations):
+        return []
+    fye = (
+        int(getattr(settings, "fye_month", 12) or 12),
+        int(getattr(settings, "fye_day", 31) or 31),
+    )
+    due = rules()["balance_due"]
+    ccpc = bool(profile.ccpc) if profile is not None else True
+    estimated_months = int(
+        due["ccpc_sbd_months_after_year_end"] if ccpc else due["months_after_year_end"]
+    )
+    first_start = getattr(profile, "first_tax_year_start", None)
+    last = ctx.today + relativedelta(months=12)
+    year_ends = {_year_end(y, *fye) for y in range(ctx.window_start.year, last.year + 1)} | set(
+        computations
+    )
+    planned: list[Planned] = []
+    for year_end in sorted(year_ends):
+        if year_end < ctx.window_start or year_end > last:
+            continue
+        computation = computations.get(year_end)
+        if computation is not None:
+            year_start = computation.year_start
+        else:
+            year_start = _year_end(year_end.year - 1, *fye) + ONE_DAY
+            if first_start and year_start < first_start <= year_end:
+                year_start = first_start  # a short first tax year
+            elif first_start and year_end < first_start:
+                continue  # before the corporation's first tax year
+        common = {
+            "registration": rc,
+            "period": year_start,
+            "label": span_label(rc, year_start, year_end),
+            "period_start": year_start,
+            "period_end": year_end,
+        }
+        source = (
+            {"source_type": "corptax.computation", "source_ref": str(computation.public_id)}
+            if computation is not None
+            else {"source_type": "orgsettings.fiscal_year", "source_ref": year_end.isoformat()}
+        )
+        planned.append(
+            ctx.plan(
+                DeadlineType.T2,
+                add_months(year_end, T2_MONTHS),
+                details={"tax_year": year_end.year},
+                **common,
+                **source,
+            )
+        )
+        steps = (
+            (computation.confirmed_version.steps or {})
+            if computation is not None and computation.confirmed_version is not None
+            else None
+        )
+        balance = (steps or {}).get("balance") or {}
+        if balance.get("due_date"):
+            planned.append(
+                ctx.plan(
+                    DeadlineType.CORP_BALANCE_DUE,
+                    dt.date.fromisoformat(balance["due_date"]),
+                    amount=Decimal(str(balance.get("total_tax") or "0")),
+                    details={"tax_year": year_end.year, "estimated": False},
+                    **common,
+                    **source,
+                )
+            )
+        else:
+            planned.append(
+                ctx.plan(
+                    DeadlineType.CORP_BALANCE_DUE,
+                    add_months(year_end, estimated_months),
+                    details={
+                        "tax_year": year_end.year,
+                        "estimated": True,
+                        "due_months": estimated_months,
+                    },
+                    **common,
+                    **source,
+                )
+            )
+        schedule = ((steps or {}).get("instalments") or {}).get("schedule") or []
+        for item in schedule:
+            when = dt.date.fromisoformat(item["due_date"])
+            planned.append(
+                ctx.plan(
+                    DeadlineType.CORP_INSTALMENT,
+                    when,
+                    registration=rc,
+                    period=when,
+                    label=span_label(rc, None, None),
+                    period_start=when,
+                    period_end=when,
+                    amount=Decimal(str(item.get("amount") or "0")),
+                    details={"tax_year": year_end.year + 1, "based_on_year": year_end.year},
+                    **source,
+                )
+            )
+    return planned
+
+
 #: Every generator, in order (T05 … T07 add theirs).
 GENERATORS: dict[str, Callable[[Context], list[Planned]]] = {
     "sales_tax": sales_tax,
     "payroll": payroll,
+    "corporate": corporate,
 }
 
 
