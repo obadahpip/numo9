@@ -35207,6 +35207,12 @@ msgstr "liste de contrôle"
 msgid "tasks"
 msgstr "tâches"
 
+msgid "This person can't access the organisation, so the task can't be assigned to them."
+msgstr "Cette personne n’a pas accès à l’organisation : la tâche ne peut pas lui être confiée."
+
+msgid "Choose a valid status."
+msgstr "Choisissez un statut valide."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

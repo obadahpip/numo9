@@ -33477,3 +33477,9 @@ msgstr ""
 
 msgid "tasks"
 msgstr ""
+
+msgid "This person can't access the organisation, so the task can't be assigned to them."
+msgstr ""
+
+msgid "Choose a valid status."
+msgstr ""
