@@ -79,3 +79,4 @@ to the figures the row needs.
 - [Finance — FN-01 … FN-05 (loans, credit terms)](component-fn.md)
 - [Component I — Fixed assets and CCA](component-i.md)
 - [Components J and L — Projects and time, Sheets](component-j-l.md)
+- [Component K — Reporting (two books)](component-k.md)
