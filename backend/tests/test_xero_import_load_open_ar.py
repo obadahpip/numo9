@@ -11,6 +11,7 @@ import pytest
 
 from numo9.conversion.difference import difference
 from numo9.conversion.services import current_session
+from numo9.reports.aging import age_side
 from numo9.sales.current import ar_aging
 from numo9.sales.models import Invoice
 from numo9.tenancy.context import org_context
@@ -44,6 +45,10 @@ def test_open_invoices_tie_to_the_control_and_the_aged_total() -> None:
         assert ar.matches and ar.count == 2
         aging = ar_aging(org, dt.date(2026, 6, 30))  # AR aging at the conversion date
         assert sum((sum(b.values()) for b in aging.values()), Decimal("0")) == Decimal("2390.00")
+        k03 = age_side(org, "receivables", dt.date(2026, 6, 30))  # K-03 aged receivables
+        assert sum((sum(r.amounts.values()) for r in k03.rows.values()), Decimal("0")) == Decimal(
+            "2390.00"
+        )
     again = run_loaders(batch, "open_receivables")["open_receivables"]
     assert (again.counts["create"], again.counts["update"]) == (0, 0)
 
