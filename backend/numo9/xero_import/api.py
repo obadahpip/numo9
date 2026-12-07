@@ -688,6 +688,41 @@ class BatchExceptionFixView(APIView):
         )
 
 
+class UndoSerializer(serializers.Serializer[Any]):
+    reason = serializers.CharField(max_length=500, required=False, allow_blank=True)
+
+
+class BatchUndoView(APIView):
+    """``POST undo`` ``{reason}`` — undo the import before it is finalised (T-01-T48): 200 with
+    what was done; 409 once finalised."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_undo",
+        request=UndoSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .undo import UndoRefused, undo_batch
+
+        batch = get_batch(public_id)
+        payload = UndoSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            summary = undo_batch(
+                batch, user=request.user, reason=payload.validated_data.get("reason", "")
+            )
+        except UndoRefused as refused:
+            return Response(
+                {"code": refused.code, "detail": " ".join(refused.messages)},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(summary)
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 

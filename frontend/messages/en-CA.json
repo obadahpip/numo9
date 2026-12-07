@@ -15459,6 +15459,15 @@
       "refused": "No draft made: {reason}",
       "title": "Exceptions found after the import",
       "warning": "Warning"
+    },
+    "undo": {
+      "confirm": "Undo the import",
+      "done": "The import is undone. You can start a new one.",
+      "explain": "Everything the import wrote is reversed or removed: documents voided, journals reversed, opening balances taken out. Not possible once the import is finalised.",
+      "finalised": "This import is finalised: it can't be undone.",
+      "reason": "Why are you undoing it?",
+      "refused": "Not undone: {reason}",
+      "title": "Undo this import"
     }
   },
   "profile": {

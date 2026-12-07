@@ -33945,3 +33945,18 @@ msgstr ""
 
 msgid "Correct %(account)s below zero: the money came from the shareholder (Xero import)"
 msgstr ""
+
+msgid "This import is finalised: correct the books with journals instead of undoing it."
+msgstr ""
+
+msgid "This import is already closed."
+msgstr ""
+
+msgid "Undo of the Xero import"
+msgstr ""
+
+msgid "Xero import undone"
+msgstr ""
+
+msgid "Undo of the Xero import: %(why)s"
+msgstr ""

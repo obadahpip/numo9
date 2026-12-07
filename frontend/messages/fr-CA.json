@@ -15459,6 +15459,15 @@
       "refused": "Aucune écriture provisoire : {reason}",
       "title": "Exceptions relevées après l’importation",
       "warning": "Avertissement"
+    },
+    "undo": {
+      "confirm": "Annuler l’importation",
+      "done": "L’importation est annulée. Vous pouvez en commencer une nouvelle.",
+      "explain": "Tout ce que l’importation a écrit est contrepassé ou retiré : documents annulés, écritures contrepassées, soldes d’ouverture retirés. Impossible une fois l’importation finalisée.",
+      "finalised": "Cette importation est finalisée : elle ne peut pas être annulée.",
+      "reason": "Pourquoi l’annulez-vous?",
+      "refused": "Non annulée : {reason}",
+      "title": "Annuler cette importation"
     }
   },
   "profile": {

@@ -6,6 +6,7 @@ import { DryRunReport } from "./DryRunReport";
 import { ImportExceptions } from "./ImportExceptions";
 import { ImportStep } from "./ImportStep";
 import { ReviewStep } from "./ReviewStep";
+import { UndoImport } from "./UndoImport";
 
 export function MoveToNumo9Screen({ org }: { org: string }) {
   return (
@@ -21,7 +22,12 @@ export function MoveToNumo9Screen({ org }: { org: string }) {
             org={org}
             batch={slot.batch}
             reload={slot.reload}
-            extra={<ImportExceptions org={org} batch={slot.batch} />}
+            extra={
+              <>
+                <ImportExceptions org={org} batch={slot.batch} />
+                <UndoImport org={org} batch={slot.batch} onUndone={slot.reload} />
+              </>
+            }
           />
         ) : null
       }

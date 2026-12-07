@@ -323,6 +323,11 @@ export const xeroImportApi = {
       `${batchUrl(org, batch)}/exceptions/fix`,
       { method: "POST", body: { key } },
     ),
+  undo: (org: string, batch: string, reason: string) =>
+    apiRequest<{ counts: Record<string, number> } | Refusal>(`${batchUrl(org, batch)}/undo`, {
+      method: "POST",
+      body: { reason },
+    }),
   tieout: (org: string, batch: string) =>
     apiRequest<Tieout>(`${batchUrl(org, batch)}/tieout`, { method: "POST" }),
   tieoutReport: (org: string, batch: string) =>
