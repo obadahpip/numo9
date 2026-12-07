@@ -135,7 +135,6 @@ def _post(org: Organisation, user: User, day: dt.date, lines: list[Any], narrati
 
 
 def _filed_gst_periods(org: Organisation, trainer: User, accountant: User) -> list[str]:
-    from numo9.ledger.validation import LineSpec
     from numo9.orgsettings.models import TaxRegistration
     from numo9.tax import returns
     from numo9.tax.filing_service import switch_frequency
@@ -151,36 +150,55 @@ def _filed_gst_periods(org: Organisation, trainer: User, accountant: User) -> li
     periods, _warnings = switch_frequency(
         registration, "quarterly", dt.date(YEAR, 1, 1), today=dt.date(YEAR, 1, 2)
     )
-    payable = _account(org, system_role="gst_hst_payable")
-    itc = _account(org, system_role="itc_receivable")
-    revenue = _account(org, type="revenue", system_role="")
-    expense = _account(org, type="expense", system_role="")
-    bank = _bank(org)
+    from numo9.banking.models import BankAccount
+    from numo9.banking.transactions import MoneyLine, MoneySpec, TaxPortion, record_bank_transaction
+
+    revenue = _account(org, code="4000")
+    expense = _account(org, code="6100")
+    with org_context(org):
+        chequing = BankAccount.objects.get(gl_account=_bank(org))
     filed: list[str] = []
     for n, (sale_day, purchase_day) in enumerate(QUARTERS):
         sale = Decimal("2400.00") + 600 * n
         purchase = Decimal("800.00") + 200 * n
-        _post(
-            org,
-            trainer,
-            sale_day,
-            [
-                LineSpec(bank, debit=sale * Decimal("1.13")),
-                LineSpec(revenue, credit=sale),
-                LineSpec(payable, credit=sale * Decimal("0.13")),
-            ],
-            f"Training: cash sales Q{n + 1}",
+        # Tax-coded bank transactions (not plain journals): their tax lines feed the return.
+        record_bank_transaction(
+            MoneySpec(
+                kind="receive",
+                bank_account=chequing,
+                date=sale_day,
+                reference=f"Training: counter sales Q{n + 1}",
+                tax_mode="exclusive",
+                lines=[
+                    MoneyLine(
+                        revenue,
+                        sale,
+                        description="Counter sales",
+                        tax_code="sales.ON.standard",
+                        taxes=[TaxPortion("gst_hst_payable", sale * Decimal("0.13"))],
+                    )
+                ],
+            ),
+            user=trainer,
         )
-        _post(
-            org,
-            trainer,
-            purchase_day,
-            [
-                LineSpec(expense, debit=purchase),
-                LineSpec(itc, debit=purchase * Decimal("0.13")),
-                LineSpec(bank, credit=purchase * Decimal("1.13")),
-            ],
-            f"Training: supplies Q{n + 1}",
+        record_bank_transaction(
+            MoneySpec(
+                kind="spend",
+                bank_account=chequing,
+                date=purchase_day,
+                reference=f"Training: supplies Q{n + 1}",
+                tax_mode="exclusive",
+                lines=[
+                    MoneyLine(
+                        expense,
+                        purchase,
+                        description="Shop supplies",
+                        tax_code="purchase.ON.standard",
+                        taxes=[TaxPortion("itc_receivable", purchase * Decimal("0.13"))],
+                    )
+                ],
+            ),
+            user=trainer,
         )
         period = periods[n]
         prepared = returns.prepare(period, trainer)

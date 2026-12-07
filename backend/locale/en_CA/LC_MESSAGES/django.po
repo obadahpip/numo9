@@ -33420,3 +33420,12 @@ msgstr ""
 
 msgid "Only a rolled-back step can be reopened."
 msgstr ""
+
+msgid "Produce the parallel-run reconciliation report"
+msgstr ""
+
+msgid "The file is larger than 2 MB."
+msgstr ""
+
+msgid "Send a JSON object of key → text."
+msgstr ""

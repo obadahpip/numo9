@@ -36,7 +36,7 @@ Names are filled in by the project lead before rehearsal 1 and kept on the check
 | Week 8, day 5, 12:00 | **Go/no-go meeting** (T-05-T12) | Project lead + Profitex |
 | Week 8, day 5, 13:00 – 19:00 | **Cut-over window**: steps CO-01 … CO-13 of the runbook | All |
 | Week 8, day 5, 19:00 | "You're live" messages; hypercare starts | Communicator |
-| Week 9 | Parallel GST/HST period and parallel pay period in Xero/legacy and Numo9; reconciliation report (T-05-T20…T22) | Migration lead + Profitex |
+| Week 9 | Parallel GST/HST period and parallel pay period in Xero/legacy and Numo9; [reconciliation report](parallel-run.md) (T-05-T20…T22) | Migration lead + Profitex |
 | End of week 9 | Acceptance package and written acceptance request (T-05-T24) | Project lead |
 
 Planned durations per step are in the runbook table; after each rehearsal they are replaced with

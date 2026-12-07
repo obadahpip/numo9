@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2295   Remaining: 492   Progress: 82.35%
+TOTAL ATOMIC TASKS: 2787   Completed: 2296   Remaining: 491   Progress: 82.38%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3028,7 +3028,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-05-T19 — Production smoke suite (Playwright, read-only + sandbox actions on a dedicated smoke org)
 ❌ T-05-T20 — Parallel GST period setup: same period processed in Xero and Numo9 for both orgs (where registered)
 ❌ T-05-T21 — Parallel payroll period setup: one pay period run in legacy payroll tool and Numo9 (with imported YTD)
-❌ T-05-T22 — Parallel-run reconciliation report: GST return lines 101–115 and payroll register (gross, CPP, CPP2, EI, tax, net per employee) compared, differences explained
+✅ T-05-T22 — Parallel-run reconciliation report: GST return lines 101–115 and payroll register (gross, CPP, CPP2, EI, tax, net per employee) compared, differences explained
 ❌ T-05-T23 — Go-live communication: "You're live" notifications, support contact, hypercare schedule
 ❌ T-05-T24 — Acceptance package: release notes, test results, UAT signed sheet, tie-out reports, parallel-run report, exceptions reports, restore-drill and scale reports, training + docs
 ❌ T-05-T25 — Milestone 2 invoice prepared upon written (or deemed, 7.4) acceptance
