@@ -92,3 +92,29 @@ def test_no_opening_trial_balance_is_a_reject() -> None:
     report = run_loaders(batch, *LOAD)["opening_balances"]
     assert report.counts["reject"] == 1
     assert "2026-06-30" in report.rejects[0]["reason"]
+
+
+def test_opening_is_posted_through_c05_and_refused_when_unbalanced() -> None:
+    from numo9.ledger.models import JournalEntry
+
+    data = sample()
+    org = import_org()
+    batch = decided_batch(org, opening_only(data))
+    steps = (*LOAD, "open_receivables", "open_payables", "opening_post")
+    report = run_loaders(batch, *steps)["opening_post"]
+    assert report.counts["create"] == 1, report.rejects
+    with org_context(org):
+        session = current_session(org)
+        assert session is not None and session.is_finalised
+        assert JournalEntry.objects.filter(type="opening").count() == 1
+    assert run_loaders(batch, "opening_post")["opening_post"].counts["skip"] == 1
+    other = import_org("Unbalanced Ltd")
+    tampered = decided_batch(other, opening_only(data))
+    with org_context(other):
+        row = ImportRow.objects.filter(
+            batch=tampered, file__export_type="trial_balance", parsed__account_code="1010"
+        ).get()
+        row.parsed = {**row.parsed, "debit": "25000.10"}
+        row.save(update_fields=["parsed"])
+    refused = run_loaders(tampered, *steps)["opening_post"]
+    assert refused.counts["reject"] == 1 and "0.10" in refused.rejects[0]["reason"]
