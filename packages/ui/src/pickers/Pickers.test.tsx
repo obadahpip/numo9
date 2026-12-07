@@ -8,7 +8,7 @@ import type { AppLocale } from "../format/locale";
 import { expectNoAxeViolations } from "../test/axe";
 import { AccountPicker, type AccountType } from "./AccountPicker";
 import { ContactPicker } from "./ContactPicker";
-import { CurrencyInput } from "./CurrencyInput";
+import { AmountInput, CurrencyInput } from "./CurrencyInput";
 import { DatePicker } from "./DatePicker";
 import { dateLabels, sampleAccounts, sampleContacts, typeLabels } from "./fixtures";
 import { formatPostalCode, isValidPostalCode, postalCodeMatchesProvince } from "./postalCode";
@@ -389,5 +389,47 @@ describe("ContactPicker (A-10-T09)", () => {
     await user.type(screen.getByRole("combobox", { name: "Customer" }), "mapel");
     expect(onSearch).toHaveBeenLastCalledWith("mapel");
     expect(screen.getAllByRole("option")).toHaveLength(1);
+  });
+});
+
+describe("AmountInput — ambiguity hint (X-01-T08)", () => {
+  function AmountHarness({ onChange }: { onChange: (v: string | null) => void }) {
+    const [value, setValue] = useState<string | null>(null);
+    return (
+      <>
+        <label htmlFor="amount">Montant</label>
+        <AmountInput
+          id="amount"
+          locale="fr-CA"
+          value={value}
+          onChange={(next) => {
+            setValue(next);
+            onChange(next);
+          }}
+          unreadableMessage="Entrez un montant, p. ex. 1 234,56."
+          ambiguousMessage={({ thousands }) =>
+            `Voulez-vous dire ${thousands} ? Tapez 1 234 (espace) pour mille.`
+          }
+        />
+      </>
+    );
+  }
+
+  it("shows a hint for 1,234 in French and never stores 1234", async () => {
+    const onChange = vi.fn();
+    render(<AmountHarness onChange={onChange} />);
+    const field = screen.getByLabelText("Montant");
+    await userEvent.type(field, "1,234");
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByRole("status").textContent).toBe(
+      "Voulez-vous dire 1 234,00 ? Tapez 1 234 (espace) pour mille.",
+    );
+    await userEvent.clear(field);
+    await userEvent.type(field, "1 234");
+    await userEvent.tab();
+    expect(onChange).toHaveBeenLastCalledWith("1234.00");
+    expect(screen.queryByRole("status")).toBeNull();
   });
 });

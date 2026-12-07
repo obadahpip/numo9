@@ -20,6 +20,7 @@ import { useEffect, useId, useState, type ReactNode } from "react";
 import { Controller, useFieldArray, useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
 
+import { useAmountHint } from "@/components/useAmountHint";
 import { useFormatMessage, type FormatMessage } from "@/i18n";
 
 import {
@@ -232,6 +233,7 @@ export function ServiceEditor({
   preview,
 }: ServiceEditorProps) {
   const t = useFormatMessage();
+  const amountHint = useAmountHint();
   const locale = useLocale() as AppLocale;
   const creating = service === null;
   const formId = useId();
@@ -491,6 +493,7 @@ export function ServiceEditor({
                     onChange={field.onChange}
                     locale={locale}
                     unreadableMessage={t(m.unreadable)}
+                    ambiguousMessage={amountHint}
                     invalid={!!fieldError("price")}
                   />
                 )}
@@ -540,6 +543,7 @@ export function ServiceEditor({
                     onChange={(amount) => setNewPrice({ ...newPrice, amount })}
                     locale={locale}
                     unreadableMessage={t(m.unreadable)}
+                    ambiguousMessage={amountHint}
                   />
                 </FieldRow>
                 <FieldRow id={id("new-from")} label={t(m.scheduleFrom)}>

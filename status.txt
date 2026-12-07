@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2241   Remaining: 546   Progress: 80.41%
+TOTAL ATOMIC TASKS: 2787   Completed: 2242   Remaining: 545   Progress: 80.44%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3054,7 +3054,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-01-T05 — DocumentLocaleResolver (contact → org → en-CA; bilingual flag) returning {primary, secondary?}
 ✅ X-01-T06 — Backend formatting module numo9.i18n.fmt (Babel): money, decimal, percent, date (short/long), time, datetime with tz, account-style negatives
 ✅ X-01-T07 — Frontend formatting package @numo9/i18n-format wrapping Intl.* with identical outputs to backend for shared cases
-❌ X-01-T08 — Locale-aware amount input parser (1 234,56, 1234,56, 1,234.56, 1234.56) with ambiguity rule and inline hint; integrated in design-system AmountInput
+✅ X-01-T08 — Locale-aware amount input parser (1 234,56, 1234,56, 1,234.56, 1234.56) with ambiguity rule and inline hint; integrated in design-system AmountInput
 ❌ X-01-T09 — Localised DatePicker/DateInput (month names, first day Sunday per CA convention, ISO entry accepted)
 ❌ X-01-T10 — next-intl provider wiring: locale from profile/cookie, server components load catalogue per route segment (code-split)
 ❌ X-01-T11 — Top-bar language switcher component + PATCH /api/v1/me {locale}; keeps unsaved form state; Alt+L shortcut

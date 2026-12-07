@@ -100,6 +100,71 @@ export function parseMoney(
   return negative && !isZero ? `-${result}` : result;
 }
 
+// ---------------------------------------------------------------------------- amount input
+
+/** Two readings of an amount that could be read either way (X-01-T08). */
+export interface AmountReadings {
+  /** The separator read as a thousands separator: `"1234.00"`. */
+  thousands: string;
+  /** The separator read as the decimal mark, or null when that has too many decimals. */
+  decimal: string | null;
+}
+
+export interface ParsedAmount {
+  /** Normalised decimal string, or null when unreadable or ambiguous. */
+  value: string | null;
+  /** Set when the input could be read two ways: the field shows a hint, nothing is guessed. */
+  ambiguous: AmountReadings | null;
+}
+
+// One separator (`,` or `.`) between 1–3 digits and exactly 3 digits, nothing else: "1,234".
+const ONE_SEPARATOR_THREE_DIGITS = /^([(+\-−]?\s*\$?\s*)(\d{1,3})([.,])(\d{3})(\s*\$?\s*\)?-?)$/;
+
+/**
+ * Amount typed in a field (X-01-T08), accepted in both conventions: `1 234,56`, `1234,56`,
+ * `1,234.56`, `1234.56`, `1.234,56`, `$1 234,56`, `(12.00)`.
+ *
+ * Ambiguity rule — a single `,` or `.` followed by exactly three digits (`1,234`, `1.234`):
+ * - read as thousands when it is the locale's own grouping mark (`,` in en-CA): `1,234` = 1234;
+ * - read as decimals when it is the locale's own decimal mark and the field allows three or more
+ *   decimals (`,` in fr-CA for a unit price): `1,234` = 1.234;
+ * - otherwise it is **ambiguous**: no value (never a silent ×1000 or ÷1000) and both readings
+ *   for the field's hint, e.g. `1,234` in a fr-CA money field → "1 234,00" or "1,234".
+ */
+export function parseAmount(
+  input: string,
+  { locale, fractionDigits = 2 }: ParseMoneyOptions,
+): ParsedAmount {
+  const match = ONE_SEPARATOR_THREE_DIGITS.exec(input.trim());
+  if (match) {
+    const [, before = "", whole = "", mark, digits = ""] = match;
+    const french = locale === "fr-CA";
+    const groupMark = french ? null : ",";
+    const decimalMark = french ? "," : ".";
+    const sign = /[-−(]/.test(before) || /[)-]/.test(match[5] ?? "") ? "-" : "";
+    if (mark === groupMark) {
+      return {
+        value: parseMoney(`${sign}${whole}${digits}`, { locale, fractionDigits }),
+        ambiguous: null,
+      };
+    }
+    if (mark === decimalMark && fractionDigits >= 3) {
+      return {
+        value: parseMoney(`${sign}${whole}.${digits}`, { locale: "en-CA", fractionDigits }),
+        ambiguous: null,
+      };
+    }
+    return {
+      value: null,
+      ambiguous: {
+        thousands: parseMoney(`${sign}${whole}${digits}`, { locale: "en-CA", fractionDigits })!,
+        decimal: parseMoney(`${sign}${whole}.${digits}`, { locale: "en-CA", fractionDigits }),
+      },
+    };
+  }
+  return { value: parseMoney(input, { locale, fractionDigits }), ambiguous: null };
+}
+
 // ---------------------------------------------------------------------------- dates
 
 export interface ParseDateOptions {

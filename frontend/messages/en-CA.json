@@ -4641,7 +4641,8 @@
     "save": "Save",
     "saving": "Saving…",
     "stay": "Stay on this page",
-    "unsavedChanges": "You have unsaved changes."
+    "unsavedChanges": "You have unsaved changes.",
+    "amountAmbiguous": "This amount can be read two ways. For {thousands}, type it with a space (1 234) or without a separator; for decimals, use the decimal mark of your language."
   },
   "gifi": {
     "export": {

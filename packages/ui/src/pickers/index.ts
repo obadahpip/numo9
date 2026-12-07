@@ -15,7 +15,12 @@ export {
   type ContactRole,
   type PickerContact,
 } from "./ContactPicker";
-export { CurrencyInput, type CurrencyInputProps } from "./CurrencyInput";
+export {
+  AmountInput,
+  CurrencyInput,
+  type AmountInputProps,
+  type CurrencyInputProps,
+} from "./CurrencyInput";
 export { ItemPicker, type ItemPickerProps, type PickerItem } from "./ItemPicker";
 export {
   ProjectPicker,
