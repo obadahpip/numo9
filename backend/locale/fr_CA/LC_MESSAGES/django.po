@@ -407,10 +407,8 @@ msgstr "Il n'y a pas de catégorie de DPA %(n)s."
 msgid "Class %(n)s isn't available for property put in service on %(day)s."
 msgstr "La catégorie %(n)s n'est pas offerte pour un bien mis en service le %(day)s."
 
-#, fuzzy
-#| msgid "Choose the contact to set."
 msgid "Choose the asset type."
-msgstr "Choisissez le contact à attribuer."
+msgstr "Choisissez le type d’immobilisation."
 
 msgid "Use a date like 2026-12-31."
 msgstr "Utilisez une date comme 2026-12-31."
@@ -423,10 +421,8 @@ msgstr "%(asset)s est aliéné : sa fiche est en lecture seule."
 msgid "%(asset)s is in the register: only a draft is deleted."
 msgstr "%(asset)s est au registre : seul un brouillon peut être supprimé."
 
-#, fuzzy
-#| msgid "That bill doesn't exist."
 msgid "That bill line doesn't exist."
-msgstr "Cette facture fournisseur n’existe pas."
+msgstr "Cette ligne de facture fournisseur n’existe pas."
 
 msgid "That journal doesn't exist."
 msgstr "Cette écriture de journal n'existe pas."
@@ -434,10 +430,8 @@ msgstr "Cette écriture de journal n'existe pas."
 msgid "That document doesn't exist."
 msgstr "Ce document n'existe pas."
 
-#, fuzzy
-#| msgid "financed asset"
 msgid "Fixed assets"
-msgstr "bien financé"
+msgstr "Immobilisations"
 
 #, python-format
 msgid "There is no CCA schedule for the tax year %(year)s."
@@ -475,7 +469,7 @@ msgid "additions"
 msgstr "acquisitions"
 
 msgid "dispositions"
-msgstr "dispositions"
+msgstr "cessions"
 
 msgid "half-year / AII adjustment"
 msgstr "redressement demi-année / ACCII"
@@ -509,7 +503,7 @@ msgid "CCA class %(class_no)s, tax year %(year)s"
 msgstr "Catégorie de DPA %(class_no)s, année d'imposition %(year)s"
 
 msgid "Enter the class number as the CRA writes it, e.g. 8 or 10.1."
-msgstr ""
+msgstr "Entrez le numéro de catégorie tel que l’écrit l’ARC, p. ex. 8 ou 10.1."
 
 #, python-format
 msgid "Claim between 0.00 and the class's maximum CCA, %(max)s."
@@ -543,13 +537,13 @@ msgid "reversal journal"
 msgstr "écriture de contrepassation"
 
 msgid "reopened at"
-msgstr ""
+msgstr "rouverte le"
 
 msgid "reopened by"
-msgstr ""
+msgstr "rouverte par"
 
 msgid "reason for reopening"
-msgstr ""
+msgstr "motif de la réouverture"
 
 msgid "data version"
 msgstr "version des données"
@@ -693,7 +687,7 @@ msgid "Additions"
 msgstr "Acquisitions"
 
 msgid "Dispositions"
-msgstr "Dispositions"
+msgstr "Cessions"
 
 msgid "Half-year / AII adjustment"
 msgstr "Redressement demi-année / ACCII"
@@ -792,17 +786,13 @@ msgid "Lost or stolen"
 msgstr "Perte ou vol"
 
 msgid "Reversed"
-msgstr ""
+msgstr "Contrepassée"
 
-#, fuzzy
-#| msgid "rate type"
 msgid "asset"
-msgstr "type de taux"
+msgstr "immobilisation"
 
-#, fuzzy
-#| msgid "rate type"
 msgid "asset type"
-msgstr "type de taux"
+msgstr "type d’immobilisation"
 
 msgid "disposal date"
 msgstr "date de disposition"
@@ -879,20 +869,14 @@ msgstr "disposition (moindre du produit et du coût en capital)"
 msgid "capital gain"
 msgstr "gain en capital"
 
-#, fuzzy
-#| msgid "released at"
 msgid "reversed at"
-msgstr "libérée le"
+msgstr "contrepassée le"
 
-#, fuzzy
-#| msgid "Forever"
 msgid "reversed by"
-msgstr "Pour toujours"
+msgstr "contrepassée par"
 
-#, fuzzy
-#| msgid "release reason"
 msgid "reversal reason"
-msgstr "motif de libération"
+msgstr "motif de la contrepassation"
 
 msgid "asset disposal"
 msgstr "disposition d’immobilisation"
@@ -1018,10 +1002,8 @@ msgstr "Saisissez le produit en %(currency)s (0,00 ou plus)."
 msgid "Enter a rate above zero."
 msgstr "Saisissez un taux supérieur à zéro."
 
-#, fuzzy
-#| msgid "Draft"
 msgid "draft"
-msgstr "Brouillon"
+msgstr "brouillon"
 
 #, python-format
 msgid "Receive money %(date)s%(reference)s"
@@ -1030,10 +1012,8 @@ msgstr "Réception d’argent du %(date)s%(reference)s"
 msgid "Link the invoice or the receive money the proceeds came in by, not both."
 msgstr "Liez la facture ou la réception d’argent par laquelle le produit est arrivé, pas les deux."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose a document of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez un document de cette organisation."
 
 #, python-format
 msgid "%(document)s puts nothing in the asset disposal proceeds clearing account: code the sale's line to that account (and post it), or record the disposal without the link."
@@ -1145,7 +1125,7 @@ msgid "%(name)s (%(n)s of %(count)s)"
 msgstr "%(name)s (%(n)s sur %(count)s)"
 
 msgid "Wait until the file has been checked for viruses."
-msgstr ""
+msgstr "Attendez la fin de l’analyse antivirus du fichier."
 
 msgid "Add an asset type first: it says where the asset's cost is kept."
 msgstr "Ajoutez d'abord un type d'immobilisation : il indique où le coût est inscrit."
@@ -1236,30 +1216,26 @@ msgstr "La ligne a inscrit %(available)s au compte et ses autres immobilisations
 
 #, python-format
 msgid "%(bill)s can't be voided: %(why)s"
-msgstr ""
+msgstr "%(bill)s ne peut pas être annulée : %(why)s"
 
 #, python-format
 msgid "fixed assets are registered from it (%(assets)s) — remove them from the register first."
 msgstr "des immobilisations en sont enregistrées (%(assets)s) — retirez-les d'abord du registre."
 
-#, fuzzy
-#| msgid "opening balance"
 msgid "Declining balance"
-msgstr "solde d’ouverture"
+msgstr "Dégressif"
 
 msgid "Straight-line"
-msgstr ""
+msgstr "Linéaire"
 
-#, fuzzy
-#| msgid "Reclass"
 msgid "class"
-msgstr "Reclassement"
+msgstr "catégorie"
 
 msgid "rate (%)"
 msgstr "taux (%)"
 
 msgid "The CCA rate in percent; empty for a straight-line class over a term."
-msgstr ""
+msgstr "Le taux de DPA en pourcentage; vide pour une catégorie linéaire sur une durée."
 
 msgid "method"
 msgstr "méthode"
@@ -1268,18 +1244,16 @@ msgid "half-year rule"
 msgstr "règle de la demi-année"
 
 msgid "AII eligible"
-msgstr ""
+msgstr "admissible à l’incitatif à l’investissement accéléré"
 
 msgid "immediate expensing eligible"
-msgstr ""
+msgstr "admissible à la passation en charges immédiate"
 
-#, fuzzy
-#| msgid "credit limit"
 msgid "cost limit"
-msgstr "limite de crédit"
+msgstr "plafond du coût"
 
 msgid "The prescribed cost limit before sales tax (e.g. Class 10.1)."
-msgstr ""
+msgstr "Le plafond du coût prescrit avant taxes de vente (p. ex. catégorie 10.1)."
 
 msgid "effective from"
 msgstr "en vigueur du"
@@ -1288,190 +1262,144 @@ msgid "effective to"
 msgstr "en vigueur jusqu’au"
 
 msgid "order"
-msgstr ""
+msgstr "ordre"
 
 msgid "CCA classes"
-msgstr ""
+msgstr "catégories de DPA"
 
-#, fuzzy, python-format
-#| msgid "Choose the contact to set."
+#, python-format
 msgid "%(method)s over the term"
-msgstr "Choisissez le contact à attribuer."
+msgstr "%(method)s sur la durée"
 
 msgid "Describe what the class holds."
-msgstr ""
+msgstr "Décrivez ce que contient la catégorie."
 
 msgid "Choose declining balance or straight-line."
-msgstr ""
+msgstr "Choisissez dégressif ou linéaire."
 
 msgid "Enter a rate above 0 % and up to 100 %."
 msgstr "Indiquez un taux supérieur à 0 % et d'au plus 100 %."
 
 msgid "A declining-balance class needs a rate."
-msgstr ""
+msgstr "Une catégorie à solde dégressif exige un taux."
 
-#, fuzzy
-#| msgid "Enter a factor above zero."
 msgid "Enter a cost limit above zero."
-msgstr "Entrez un facteur supérieur à zéro."
+msgstr "Entrez un plafond du coût supérieur à zéro."
 
-#, fuzzy
-#| msgid "The end date is before the start date."
 msgid "The last day is before the first day."
-msgstr "La date de fin est antérieure à la date de début."
+msgstr "Le dernier jour précède le premier jour."
 
-#, fuzzy, python-format
-#| msgid "%(component)s already has a version in force from %(start)s: versions of a component can't overlap."
+#, python-format
 msgid "Class %(class_no)s already has a version in force from %(start)s: end it the day before this one starts."
-msgstr "%(component)s a déjà une version en vigueur depuis le %(start)s : les versions d'une composante ne peuvent pas se chevaucher."
+msgstr "La catégorie %(class_no)s a déjà une version en vigueur à compter du %(start)s : terminez-la la veille du début de celle-ci."
 
 msgid "Choose straight-line or declining balance."
-msgstr ""
+msgstr "Choisissez linéaire ou dégressif."
 
-#, fuzzy
-#| msgid "Enter a target margin between -100 % and 100 %."
 msgid "Enter a useful life between 1 and 1,200 months."
-msgstr "Saisissez une marge visée entre -100 % et 100 %."
+msgstr "Entrez une durée de vie utile de 1 à 1 200 mois."
 
 msgid "Straight-line needs a useful life: enter it in months, e.g. 60 for five years."
-msgstr ""
+msgstr "La méthode linéaire exige une durée de vie utile : entrez-la en mois, p. ex. 60 pour cinq ans."
 
 msgid "Declining balance needs a rate: enter it in percent, e.g. 20."
-msgstr ""
+msgstr "La méthode du solde dégressif exige un taux : entrez-le en pourcentage, p. ex. 20."
 
-#, fuzzy
-#| msgid "to account"
 msgid "cost account"
-msgstr "compte d'arrivée"
+msgstr "compte du coût"
 
-#, fuzzy
-#| msgid "ledger account"
 msgid "accumulated amortization account"
-msgstr "compte du grand livre"
+msgstr "compte de l’amortissement cumulé"
 
-#, fuzzy
-#| msgid "amortization (months)"
 msgid "amortization expense account"
-msgstr "amortissement (mois)"
+msgstr "compte de la charge d’amortissement"
 
-#, fuzzy
-#| msgid "default location"
 msgid "default book method"
-msgstr "emplacement par défaut"
+msgstr "méthode comptable par défaut"
 
-#, fuzzy
-#| msgid "new annual rate (%)"
 msgid "default book rate (%)"
-msgstr "nouveau taux annuel (%)"
+msgstr "taux comptable par défaut (%)"
 
 msgid "default useful life (months)"
-msgstr ""
+msgstr "durée de vie utile par défaut (mois)"
 
-#, fuzzy
-#| msgid "error code"
 msgid "default CCA class"
-msgstr "code d’erreur"
+msgstr "catégorie de DPA par défaut"
 
-#, fuzzy
-#| msgid "version"
 msgid "template type"
-msgstr "version"
+msgstr "type du modèle"
 
-#, fuzzy
-#| msgid "rate type"
 msgid "asset types"
-msgstr "type de taux"
+msgstr "types d’immobilisations"
 
-#, fuzzy
-#| msgid "Give the tag a name."
 msgid "Give the asset type a name."
-msgstr "Donnez un nom à l’étiquette."
+msgstr "Donnez un nom au type d’immobilisation."
 
-#, fuzzy, python-format
-#| msgid "There's already a tag called %(name)s."
+#, python-format
 msgid "There is already an asset type called %(name)s."
-msgstr "Il y a déjà une étiquette nommée %(name)s."
+msgstr "Il existe déjà un type d’immobilisation appelé %(name)s."
 
-#, fuzzy, python-format
-#| msgid "There's no %(side)s tax code %(code)s."
+#, python-format
 msgid "There is no CCA class %(class_no)s."
-msgstr "Il n'y a pas de code de taxe %(code)s (%(side)s)."
+msgstr "Il n’y a pas de catégorie de DPA %(class_no)s."
 
-#, fuzzy, python-format
-#| msgid "%(account)s can't be used on a purchase line: choose an expense or asset account."
+#, python-format
 msgid "%(account)s can't hold the cost of an asset: choose a Fixed asset or Intangible asset account."
-msgstr "%(account)s ne peut pas être utilisé sur une ligne d’achat : choisissez un compte de charges ou d’actif."
+msgstr "%(account)s ne peut pas contenir le coût d’une immobilisation : choisissez un compte d’immobilisation corporelle ou incorporelle."
 
-#, fuzzy, python-format
-#| msgid "%(account)s can't be used on a purchase line: choose an expense or asset account."
+#, python-format
 msgid "%(account)s can't hold accumulated amortization: choose an Accumulated amortization account."
-msgstr "%(account)s ne peut pas être utilisé sur une ligne d’achat : choisissez un compte de charges ou d’actif."
+msgstr "%(account)s ne peut pas contenir l’amortissement cumulé : choisissez un compte d’amortissement cumulé."
 
 #, python-format
 msgid "%(account)s can't take amortization expense: choose an Expense account, e.g. Amortization of tangible assets."
-msgstr ""
+msgstr "%(account)s ne peut pas recevoir la charge d’amortissement : choisissez un compte de charges, p. ex. Amortissement des immobilisations corporelles."
 
-#, fuzzy
-#| msgid "Choose the contact to set."
 msgid "Choose the account."
-msgstr "Choisissez le contact à attribuer."
+msgstr "Choisissez le compte."
 
 msgid "Choose an account of this organisation."
 msgstr "Choisissez un compte de cette organisation."
 
 #, python-format
 msgid "%(account)s is archived: choose an active account."
-msgstr ""
+msgstr "%(account)s est archivé : choisissez un compte actif."
 
 msgid "Registered"
 msgstr "Inscrit"
 
 msgid "Disposed"
-msgstr ""
+msgstr "Cédée"
 
-#, fuzzy
-#| msgid "months"
 msgid "Full month"
-msgstr "mois"
+msgstr "Mois complet"
 
-#, fuzzy
-#| msgid "months"
 msgid "Half month"
-msgstr "mois"
+msgstr "Demi-mois"
 
-#, fuzzy
-#| msgid "Number"
 msgid "serial number"
-msgstr "Numéro"
+msgstr "numéro de série"
 
 msgid "location"
 msgstr "emplacement"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "purchase date"
-msgstr "bons de commande"
+msgstr "date d’achat"
 
-#, fuzzy
-#| msgid "invoice page"
 msgid "in-service date"
-msgstr "page de la facture"
+msgstr "date de mise en service"
 
-#, fuzzy
-#| msgid "unit conversion"
 msgid "cost"
-msgstr "conversion d’unités"
+msgstr "coût"
 
 msgid "residual value"
-msgstr ""
+msgstr "valeur résiduelle"
 
 msgid "book method"
 msgstr "méthode comptable"
 
-#, fuzzy
-#| msgid "rate (%)"
 msgid "book rate (%)"
-msgstr "taux (%)"
+msgstr "taux comptable (%)"
 
 msgid "useful life (months)"
 msgstr "durée de vie utile (mois)"
@@ -1480,15 +1408,13 @@ msgid "convention"
 msgstr "convention"
 
 msgid "accelerated investment incentive"
-msgstr ""
+msgstr "incitatif à l’investissement accéléré"
 
 msgid "immediate expensing"
-msgstr ""
+msgstr "passation en charges immédiate"
 
-#, fuzzy
-#| msgid "invoice number"
 msgid "source bill line"
-msgstr "numéro de facture"
+msgstr "ligne de facture fournisseur source"
 
 msgid "opening accumulated amortization"
 msgstr "amortissement cumulé d’ouverture"
@@ -1505,15 +1431,11 @@ msgstr "enregistrée le"
 msgid "registered by"
 msgstr "enregistrée par"
 
-#, fuzzy
-#| msgid "financed asset"
 msgid "fixed asset"
-msgstr "bien financé"
+msgstr "immobilisation"
 
-#, fuzzy
-#| msgid "financed asset"
 msgid "fixed assets"
-msgstr "bien financé"
+msgstr "immobilisations"
 
 msgid "See fixed assets, asset types, schedules and the register's reconciliation"
 msgstr "Voir les immobilisations, leurs types, les tableaux et le rapprochement du registre"
@@ -1567,10 +1489,8 @@ msgstr "clé d’idempotence"
 msgid "total"
 msgstr "total"
 
-#, fuzzy
-#| msgid "rate type"
 msgid "assets"
-msgstr "type de taux"
+msgstr "immobilisations"
 
 msgid "rolled back at"
 msgstr "annulée le"
@@ -1975,88 +1895,72 @@ msgstr "%(type)s a des immobilisations : déplacez-les d'abord vers un autre typ
 msgid "Use a date like 2026-07-01."
 msgstr "Utilisez une date comme 2026-07-01."
 
-#, fuzzy
-#| msgid "Use a short code without spaces that starts with a letter or a digit, e.g. RENO-24 (20 characters at most)."
 msgid "Use a short number without spaces that starts with a letter or a digit, e.g. FA-0012 (20 characters at most)."
-msgstr "Utilisez un code court sans espace qui commence par une lettre ou un chiffre, par exemple RENO-24 (20 caractères au plus)."
+msgstr "Utilisez un numéro court sans espace qui commence par une lettre ou un chiffre, p. ex. FA-0012 (20 caractères au plus)."
 
-#, fuzzy, python-format
-#| msgid "The code %(code)s is already used by the unit %(name)s."
+#, python-format
 msgid "The number %(number)s is already used by %(name)s."
-msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
+msgstr "Le numéro %(number)s est déjà utilisé par %(name)s."
 
-#, fuzzy
-#| msgid "Give the task a name."
 msgid "Give the asset a name."
-msgstr "Donnez un nom à la tâche."
+msgstr "Donnez un nom à l’immobilisation."
 
-#, fuzzy
-#| msgid "Use active or archived."
 msgid "Choose draft, registered or disposed."
-msgstr "Utilisez actif ou archivé."
+msgstr "Choisissez brouillon, inscrite ou cédée."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose an asset type of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez un type d’immobilisation de cette organisation."
 
-#, fuzzy
-#| msgid "Enter a rate of zero or more."
 msgid "Enter a cost of zero or more."
-msgstr "Saisissez un taux de zéro ou plus."
+msgstr "Entrez un coût de zéro ou plus."
 
 msgid "Enter the cost: an asset is registered with a cost above zero."
-msgstr ""
+msgstr "Entrez le coût : une immobilisation est inscrite avec un coût supérieur à zéro."
 
-#, fuzzy
-#| msgid "Enter a rate of zero or more."
 msgid "Enter a residual value of zero or more."
-msgstr "Saisissez un taux de zéro ou plus."
+msgstr "Entrez une valeur résiduelle de zéro ou plus."
 
 #, python-format
 msgid "The residual value (%(residual)s) is above the cost (%(cost)s)."
-msgstr ""
+msgstr "La valeur résiduelle (%(residual)s) dépasse le coût (%(cost)s)."
 
-#, fuzzy
-#| msgid "Enter a rate of zero or more."
 msgid "Enter opening accumulated amortization of zero or more."
-msgstr "Saisissez un taux de zéro ou plus."
+msgstr "Entrez un amortissement cumulé d’ouverture de zéro ou plus."
 
 #, python-format
 msgid "Opening accumulated amortization (%(opening)s) is more than the amount to amortize (cost less residual value: %(base)s)."
-msgstr ""
+msgstr "L’amortissement cumulé d’ouverture (%(opening)s) dépasse le montant à amortir (coût moins valeur résiduelle : %(base)s)."
 
-#, fuzzy, python-format
-#| msgid "A credit can't be applied before its own date (%(date)s)."
+#, python-format
 msgid "The asset can't be in service before it was bought (%(day)s)."
-msgstr "Un crédit ne peut pas être appliqué avant sa propre date (%(date)s)."
+msgstr "L’immobilisation ne peut pas être mise en service avant son achat (%(day)s)."
 
 msgid "Enter the date the asset was put in service: amortization and CCA start then."
-msgstr ""
+msgstr "Entrez la date de mise en service de l’immobilisation : l’amortissement et la DPA commencent à cette date."
 
 msgid "Straight-line uses a useful life, not a rate: clear the rate."
-msgstr ""
+msgstr "La méthode linéaire utilise une durée de vie utile, pas un taux : effacez le taux."
 
 msgid "Declining balance uses a rate, not a useful life: clear the useful life."
-msgstr ""
+msgstr "La méthode du solde dégressif utilise un taux, pas une durée de vie utile : effacez la durée de vie utile."
 
 msgid "Choose the CCA class: the tax book needs it to register the asset."
-msgstr ""
+msgstr "Choisissez la catégorie de DPA : le livre fiscal en a besoin pour inscrire l’immobilisation."
 
 #, python-format
 msgid "Class %(class_no)s isn't available for property put in service on %(day)s."
-msgstr ""
+msgstr "La catégorie %(class_no)s n’est pas offerte pour les biens mis en service le %(day)s."
 
 #, python-format
 msgid "Class %(class_no)s property doesn't get the Accelerated Investment Incentive."
-msgstr ""
+msgstr "Les biens de la catégorie %(class_no)s ne donnent pas droit à l’incitatif à l’investissement accéléré."
 
 #, python-format
 msgid "Class %(class_no)s property can't be designated for immediate expensing."
-msgstr ""
+msgstr "Les biens de la catégorie %(class_no)s ne peuvent pas être désignés pour la passation en charges immédiate."
 
 msgid "Immediate expensing already deducts the full cost: turn off the Accelerated Investment Incentive, or immediate expensing."
-msgstr ""
+msgstr "La passation en charges immédiate déduit déjà le coût total : désactivez l’incitatif à l’investissement accéléré ou la passation en charges immédiate."
 
 #, python-format
 msgid "Line %(line)d: enter an amount."
