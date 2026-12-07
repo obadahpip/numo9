@@ -33252,3 +33252,14 @@ msgstr ""
 
 msgid "Choose a bank account (PAD) or a card."
 msgstr ""
+
+#, python-format
+msgid "%(customer)s's automatic payment method was cancelled"
+msgstr ""
+
+#, python-format
+msgid "The %(method)s on file for %(customer)s (%(shown)s) can't be charged any more. Automatic collection is turned off for them; send a new setup link from the contact to resume."
+msgstr ""
+
+msgid "collect automatically"
+msgstr ""

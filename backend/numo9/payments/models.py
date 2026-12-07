@@ -1135,6 +1135,10 @@ class PaymentPreference(OrgOwnedModel):
         verbose_name=_("invoice"),
     )
     include_pay_link = models.BooleanField(_("include the pay link"), null=True, blank=True)
+    #: P-04: charge the payment method on file when the invoice is approved (``None`` = as the level
+    #: above; the organisation's default is off). Turned off on the contact when its mandate is
+    #: revoked (P-04-T05).
+    auto_collect = models.BooleanField(_("collect automatically"), null=True, blank=True)
 
     class Meta:
         verbose_name = _("payment preference")

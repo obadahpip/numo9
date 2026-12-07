@@ -96,3 +96,29 @@ def set_pay_link(
             actor=user if getattr(user, "is_authenticated", False) else None,
         )
     return pay_link_setting(organisation, contact, invoice)
+
+
+def set_auto_collect(
+    organisation: Any,
+    value: bool | None,
+    *,
+    contact: Any = None,
+    invoice: Any = None,
+    user: Any = None,
+) -> None:
+    """Store a level's "collect automatically" choice (P-04; inheritance and API in P-04-T06)."""
+    with org_context(organisation):
+        row = _row(organisation, contact, invoice)
+        before = row.auto_collect if row is not None else None
+        if row is None:
+            row = PaymentPreference(organisation=organisation, contact=contact, invoice=invoice)
+        row.auto_collect = value
+        row.save()
+        target = invoice or contact
+        record(
+            "payments.auto_collect_setting",
+            obj=target if target is not None else row,
+            changes={"auto_collect": [before, value]},
+            meta={"level": "invoice" if invoice else "contact" if contact else "organisation"},
+            actor=user if getattr(user, "is_authenticated", False) else None,
+        )

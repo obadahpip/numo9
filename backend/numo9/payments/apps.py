@@ -22,6 +22,7 @@ class PaymentsConfig(AppConfig):
             fx,  # foreign-currency payments (P-02-T09)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
             invoice_payments,  # payment intent events (P-02-T07)
+            mandate_events,  # noqa: F401  (setup intent / mandate / payment method events, P-04-T05)
             pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
             receipts,  # receipts (P-02-T10)
