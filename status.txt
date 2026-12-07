@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2171   Remaining: 616   Progress: 77.90%
+TOTAL ATOMIC TASKS: 2787   Completed: 2172   Remaining: 615   Progress: 77.93%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2835,7 +2835,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T01 — Restate T-01 objective and acceptance in PR description; inventory existing services the importer must reuse (posting engine, conversion balances, B-03 contact importer, F-02 statement importer) and record "reuse, don't duplicate" list
 ❌ T-01-T02 — Collect real Xero export samples (REFINED teardown org + anonymised Profitex samples) and build tests/fixtures/xero/ with one folder per export type and a README describing each file's columns   [synthetic fixtures built; real REFINED/Profitex samples pending from client]
 ✅ T-01-T03 — Wireframes in Figma for wizard steps 1–6, reconciliation screen, mapping review grids; review with Profitex accountant
-❌ T-01-T04 — Models ImportBatch (org, source=xero, conversion_date, status draft/checked/mapped/dry_run/importing/imported/finalised/undone, created_by, stats JSON) and ImportFile (batch, export_type, storage key, encoding, date_format, row_count, sha256) extending OrgOwnedModel
+✅ T-01-T04 — Models ImportBatch (org, source=xero, conversion_date, status draft/checked/mapped/dry_run/importing/imported/finalised/undone, created_by, stats JSON) and ImportFile (batch, export_type, storage key, encoding, date_format, row_count, sha256) extending OrgOwnedModel
 ❌ T-01-T05 — Model ImportRow (file, row_no, raw JSON, parsed JSON, status ok/warning/rejected/skipped, messages[], target_ct + target_id) with index on (batch, status); partitioned by batch for large files
 ❌ T-01-T06 — Model ExternalRef (org, source, external_type, external_id, target_ct, target_id, unique(org, source, external_type, external_id)) used for idempotent matching
 ❌ T-01-T07 — Model MappingDecision (batch, kind account/tax/gifi/contact/item/asset/column, source_key, suggestion JSON, reason text, decision accepted/changed/skipped, final JSON, decided_by, decided_at)

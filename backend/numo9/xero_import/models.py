@@ -1,0 +1,169 @@
+"""Xero importer models (T-01).
+
+- ``ImportBatch`` (T-01-T04) — one migration of an organisation's books from Xero: the
+  conversion date, the status along the wizard (draft → checked → mapped → dry_run →
+  importing → imported → finalised, or undone), who started it and the latest figures
+  (``stats``). **One active batch per organisation** (not finalised, not undone — database
+  constraint ``xero_batch_one_active``); ``kind`` is ``conversion`` (the first migration) or
+  ``history`` (a later import into unlocked periods, T-01-T49 rule).
+- ``ImportFile`` (T-01-T04) — one uploaded export of a batch: what it is (``export_type``, from
+  the T-01-T10 detector or chosen), where it is stored (``file_key`` under the organisation's
+  A-06 prefix), how it is read (``encoding``, ``delimiter``, ``sheet``, ``header_row``,
+  ``date_format``), its ``row_count`` and ``sha256`` — the same file twice in a batch is refused
+  (``xero_file_unique_sha``).
+
+Organisation records (``OrgOwnedModel``, forced row-level security) with their changes in the
+audit log (A-04).
+"""
+
+from __future__ import annotations
+
+from typing import Any, ClassVar
+
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+from numo9.audit.mixins import AuditedModel
+from numo9.tenancy.managers import OrgScopedManager
+from numo9.tenancy.models import OrgOwnedModel
+
+
+class ImportSource(models.TextChoices):
+    XERO = "xero", _("Xero")
+
+
+class BatchKind(models.TextChoices):
+    CONVERSION = "conversion", _("Conversion import")
+    HISTORY = "history", _("History import")
+
+
+class BatchStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    CHECKED = "checked", _("Files checked")
+    MAPPED = "mapped", _("Mappings reviewed")
+    DRY_RUN = "dry_run", _("Dry run done")
+    IMPORTING = "importing", _("Importing")
+    IMPORTED = "imported", _("Imported")
+    FINALISED = "finalised", _("Finalised")
+    UNDONE = "undone", _("Undone")
+
+
+#: A batch in one of these is over: the organisation may start another.
+CLOSED_STATUSES: frozenset[str] = frozenset({BatchStatus.FINALISED, BatchStatus.UNDONE})
+
+
+class ExportType(models.TextChoices):
+    """The Xero exports the importer reads (phase plan §1.2(3)) and the tax rates list."""
+
+    CHART_OF_ACCOUNTS = "chart_of_accounts", _("Chart of accounts")
+    CONTACTS = "contacts", _("Contacts")
+    ITEMS = "items", _("Items")
+    SALES_INVOICES = "sales_invoices", _("Sales invoices and credit notes")
+    BILLS = "bills", _("Bills and supplier credits")
+    MANUAL_JOURNALS = "manual_journals", _("Manual journals")
+    ACCOUNT_TRANSACTIONS = "account_transactions", _("Account transactions (bank lines)")
+    FIXED_ASSETS = "fixed_assets", _("Fixed asset register")
+    TRIAL_BALANCE = "trial_balance", _("Trial balance")
+    AGED_RECEIVABLES = "aged_receivables", _("Aged receivables detail")
+    AGED_PAYABLES = "aged_payables", _("Aged payables detail")
+    TAX_RATES = "tax_rates", _("Tax rates list")
+    UNKNOWN = "unknown", _("Unknown file")
+
+
+class ImportBatchQuerySet(models.QuerySet["ImportBatch"]):
+    def active(self) -> ImportBatchQuerySet:
+        return self.filter(deleted_at__isnull=True).exclude(status__in=CLOSED_STATUSES)
+
+
+#: Organisation-scoped (A-01-T04) with ``active()``.
+ImportBatchManager = OrgScopedManager.from_queryset(ImportBatchQuerySet)
+
+
+class ImportBatch(AuditedModel, OrgOwnedModel):
+    source = models.CharField(
+        _("source"), max_length=10, choices=ImportSource.choices, default=ImportSource.XERO
+    )
+    kind = models.CharField(
+        _("kind"), max_length=12, choices=BatchKind.choices, default=BatchKind.CONVERSION
+    )
+    conversion_date = models.DateField(
+        _("conversion date"),
+        help_text=_("The first day the organisation's books are kept in Numo9."),
+    )
+    status = models.CharField(
+        _("status"), max_length=12, choices=BatchStatus.choices, default=BatchStatus.DRAFT
+    )
+    stats = models.JSONField(_("figures"), default=dict, blank=True)
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"stats"})
+
+    objects: ClassVar[Any] = ImportBatchManager()
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = _("import batch")
+        verbose_name_plural = _("import batches")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["organisation"],
+                condition=models.Q(deleted_at__isnull=True)
+                & ~models.Q(status__in=sorted(CLOSED_STATUSES)),
+                name="xero_batch_one_active",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=BatchStatus.values), name="xero_batch_status_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source__in=ImportSource.values),
+                name="xero_batch_source_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.get_source_display()} · {self.conversion_date.isoformat()}"
+
+    @property
+    def is_active(self) -> bool:
+        return self.deleted_at is None and self.status not in CLOSED_STATUSES
+
+
+class ImportFile(AuditedModel, OrgOwnedModel):
+    batch = models.ForeignKey(
+        ImportBatch, on_delete=models.PROTECT, related_name="files", verbose_name=_("batch")
+    )
+    name = models.CharField(_("file name"), max_length=255)
+    export_type = models.CharField(
+        _("export type"), max_length=24, choices=ExportType.choices, default=ExportType.UNKNOWN
+    )
+    file_key = models.CharField(_("storage key"), max_length=500)
+    size = models.PositiveBigIntegerField(_("size"))
+    mime = models.CharField(_("type"), max_length=120, blank=True)
+    sha256 = models.CharField(_("SHA-256"), max_length=64)
+    encoding = models.CharField(_("encoding"), max_length=20, blank=True)
+    delimiter = models.CharField(_("delimiter"), max_length=2, blank=True)
+    sheet = models.CharField(_("sheet"), max_length=100, blank=True)
+    header_row = models.PositiveIntegerField(_("header row"), null=True, blank=True)
+    date_format = models.CharField(_("date format"), max_length=20, blank=True)
+    row_count = models.PositiveIntegerField(_("rows"), default=0)
+
+    class Meta:
+        ordering = ("batch", "created_at")
+        verbose_name = _("import file")
+        verbose_name_plural = _("import files")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["batch", "sha256"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="xero_file_unique_sha",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(export_type__in=ExportType.values),
+                name="xero_file_type_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"name": self.name, "export_type": self.export_type, "rows": self.row_count}

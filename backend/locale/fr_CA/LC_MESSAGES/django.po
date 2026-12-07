@@ -33814,6 +33814,78 @@ msgstr "Description de recherche courte (%(length)s caractères) : visez de %(mi
 msgid "how this page appears in search results. You can still save and publish."
 msgstr "l’apparence de cette page dans les résultats de recherche. Vous pouvez quand même enregistrer et publier."
 
+msgid "Xero importer"
+msgstr "Importateur Xero"
+
+msgid "Xero"
+msgstr "Xero"
+
+msgid "Conversion import"
+msgstr "Importation de conversion"
+
+msgid "History import"
+msgstr "Importation d’historique"
+
+msgid "Files checked"
+msgstr "Fichiers vérifiés"
+
+msgid "Mappings reviewed"
+msgstr "Correspondances revues"
+
+msgid "Dry run done"
+msgstr "Simulation effectuée"
+
+msgid "Sales invoices and credit notes"
+msgstr "Factures de vente et notes de crédit"
+
+msgid "Bills and supplier credits"
+msgstr "Factures fournisseurs et crédits fournisseurs"
+
+msgid "Account transactions (bank lines)"
+msgstr "Opérations par compte (lignes bancaires)"
+
+msgid "Fixed asset register"
+msgstr "Registre des immobilisations"
+
+msgid "Aged receivables detail"
+msgstr "Détail chronologique des comptes clients"
+
+msgid "Aged payables detail"
+msgstr "Détail chronologique des comptes fournisseurs"
+
+msgid "Tax rates list"
+msgstr "Liste des taux de taxe"
+
+msgid "Unknown file"
+msgstr "Fichier inconnu"
+
+msgid "figures"
+msgstr "chiffres"
+
+msgid "import batch"
+msgstr "lot d’importation"
+
+msgid "import batches"
+msgstr "lots d’importation"
+
+msgid "export type"
+msgstr "type d’exportation"
+
+msgid "size"
+msgstr "taille"
+
+msgid "encoding"
+msgstr "encodage"
+
+msgid "delimiter"
+msgstr "séparateur"
+
+msgid "import file"
+msgstr "fichier importé"
+
+msgid "import files"
+msgstr "fichiers importés"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

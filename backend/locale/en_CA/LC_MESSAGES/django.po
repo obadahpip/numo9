@@ -32084,3 +32084,75 @@ msgstr ""
 
 msgid "how this page appears in search results. You can still save and publish."
 msgstr ""
+
+msgid "Xero importer"
+msgstr ""
+
+msgid "Xero"
+msgstr ""
+
+msgid "Conversion import"
+msgstr ""
+
+msgid "History import"
+msgstr ""
+
+msgid "Files checked"
+msgstr ""
+
+msgid "Mappings reviewed"
+msgstr ""
+
+msgid "Dry run done"
+msgstr ""
+
+msgid "Sales invoices and credit notes"
+msgstr ""
+
+msgid "Bills and supplier credits"
+msgstr ""
+
+msgid "Account transactions (bank lines)"
+msgstr ""
+
+msgid "Fixed asset register"
+msgstr ""
+
+msgid "Aged receivables detail"
+msgstr ""
+
+msgid "Aged payables detail"
+msgstr ""
+
+msgid "Tax rates list"
+msgstr ""
+
+msgid "Unknown file"
+msgstr ""
+
+msgid "figures"
+msgstr ""
+
+msgid "import batch"
+msgstr ""
+
+msgid "import batches"
+msgstr ""
+
+msgid "export type"
+msgstr ""
+
+msgid "size"
+msgstr ""
+
+msgid "encoding"
+msgstr ""
+
+msgid "delimiter"
+msgstr ""
+
+msgid "import file"
+msgstr ""
+
+msgid "import files"
+msgstr ""
