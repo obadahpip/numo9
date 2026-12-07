@@ -35925,3 +35925,6 @@ msgstr "Payer en ligne : %(link)s"
 msgctxt "payee"
 msgid "To"
 msgstr "À"
+
+msgid "%(stamp)s — supersedes the version issued on %(date)s"
+msgstr "%(stamp)s — remplace la version émise le %(date)s"

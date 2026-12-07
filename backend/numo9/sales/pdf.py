@@ -141,6 +141,7 @@ def _body(document: Any, result: Any) -> dict[str, Any]:
                     else None
                 ),
                 "tax_code": line.tax_code.name if line.tax_code else "",
+                "tax_code_id": line.tax_code_id,  # X-02-T28: relabelled in another language
                 "amount": figures.net,
             }
             for line, figures in zip(lines, result.lines, strict=True)
@@ -180,6 +181,7 @@ def invoice_context(invoice: Invoice) -> dict[str, Any]:
             **_body(invoice, result),
             "due_date": invoice.due_date,
             "terms": invoice.terms.name if invoice.terms_id and invoice.terms else "",
+            "terms_id": invoice.terms_id,
             "amount_paid": invoice.amount_paid,
             "amount_due": result.total - Decimal(invoice.amount_paid),
             "early_discount": early_discount_line(invoice, result.total),
@@ -323,13 +325,38 @@ def revision_context(revision: Any) -> dict[str, Any]:
     with org_context(revision.organisation):
         invoice = Invoice.objects.get(pk=revision.invoice_id)  # its current revision, as now
         kept = (revision.snapshot or {}).get("pdf")
-        context = restore(kept) if kept else invoice_context(invoice)
+        context = relabel(restore(kept)) if kept else invoice_context(invoice)
         context.update(stamp_context(invoice, revision))
         # D-08-T05: every revision's PDF carries the invoice's one chain link (pays the current)
         context.update(
             pay_box_context(invoice, superseded=revision.pk != invoice.current_revision_id)
         )
     return dict(context)
+
+
+def relabel(context: dict[str, Any]) -> dict[str, Any]:
+    """A kept revision's names in the active language (X-02-T28): its amounts and numbers are
+    what was issued; tax component, tax code and payment-term names are stored per language, so
+    a French rendition of a revision issued from an English screen reads TPS / TVQ, not GST /
+    QST. Snapshots older than X-02 (no ids kept) print as stored."""
+    from numo9.contacts.models import PaymentTerm
+    from numo9.tax.models import TaxCode, TaxComponent
+
+    for tax in context.get("taxes") or []:
+        component = (
+            TaxComponent.objects.filter(key=tax.get("key")).order_by("-effective_from").first()
+        )
+        if component is not None:
+            tax["name"] = component.name
+    for line in context.get("lines") or []:
+        code = TaxCode.objects.filter(pk=line.get("tax_code_id")).first()
+        if line.get("tax_code_id") and code is not None:
+            line["tax_code"] = code.name
+    if context.get("terms_id"):
+        term = PaymentTerm.objects.filter(pk=context["terms_id"]).first()
+        if term is not None:
+            context["terms"] = term.name
+    return context
 
 
 def render_revision_pdf(revision: Any, *, locales: Any = None) -> bytes:

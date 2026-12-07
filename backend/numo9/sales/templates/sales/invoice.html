@@ -31,7 +31,7 @@
 {% block content %}
   {% if superseded %}<div class="superseded">{{ superseded_label }}</div>{% endif %}
   <h1>{% translate "Invoice" %}</h1>
-  {% if revision_stamp %}<p class="revision-stamp">{{ revision_stamp }}{% if revision_superseded_on %} — {% translate "supersedes the version issued on" %} {{ revision_superseded_on|docdate:document_locale }}{% endif %}</p>{% endif %}
+  {% if revision_stamp %}<p class="revision-stamp">{% if revision_superseded_on %}{% blocktranslate with stamp=revision_stamp date=revision_superseded_on|docdate:document_locale %}{{ stamp }} — supersedes the version issued on {{ date }}{% endblocktranslate %}{% else %}{{ revision_stamp }}{% endif %}</p>{% endif %}
   <div class="parties">
     <div>
       <div class="muted">{% translate "Bill to" %}</div>

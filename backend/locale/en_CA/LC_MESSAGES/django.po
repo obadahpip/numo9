@@ -34111,3 +34111,6 @@ msgstr ""
 msgctxt "payee"
 msgid "To"
 msgstr ""
+
+msgid "%(stamp)s — supersedes the version issued on %(date)s"
+msgstr ""
