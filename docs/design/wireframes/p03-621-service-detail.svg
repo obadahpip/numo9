@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — P-03 · Service detail — what's included, tax preview, Buy">
+<title>Numo9 wireframe — P-03 · Service detail — what's included, tax preview, Buy</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">P-03 · Service detail — what's included, tax preview, Buy</text>
+<text x="24" y="62" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">One service · price snapshot taken when checkout starts · tax for the organisation's province</text>
+<rect x="40" y="100" width="900" height="780" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="40" y="90" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Desktop</text>
+<text x="64" y="140" font-size="11" fill="#175CD3" font-weight="600" text-anchor="start">◂ Services</text>
+<text x="64" y="176" font-size="22" fill="#111111" font-weight="800" text-anchor="start">T2 year-end package</text>
+<circle cx="420" cy="170" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="420" y="174" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="64" y="198" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Lakeview CPA · one-off</text>
+<text x="64" y="236" font-size="13" fill="#111111" font-weight="700" text-anchor="start">What's included</text>
+<circle cx="220" cy="231" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="220" y="235" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="80" y="262" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓  Year-end adjusting entries</text>
+<text x="80" y="284" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓  T2 corporate return (filed)</text>
+<text x="80" y="306" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓  Financial statements (notice to reader)</text>
+<text x="80" y="328" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓  Review meeting</text>
+<rect x="560" y="220" width="350" height="260" rx="10" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="900" cy="232" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="900" y="236" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="580" y="250" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Price</text>
+<text x="890" y="250" font-size="11" fill="#111111" font-weight="400" text-anchor="end">$1,850.00</text>
+<text x="580" y="276" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">HST 13 % (Ontario)</text>
+<text x="890" y="276" font-size="11" fill="#111111" font-weight="400" text-anchor="end">$240.50</text>
+<rect x="580" y="290" width="310" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="580" y="316" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Total</text>
+<text x="890" y="316" font-size="13" fill="#111111" font-weight="800" text-anchor="end">$2,090.50</text>
+<text x="580" y="344" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Quebec: GST 5 % $92.50 + QST 9.975 % $184.54</text>
+<rect x="580" y="380" width="310" height="44" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="735.0" y="406.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Buy — $2,090.50</text>
+<circle cx="900" cy="400" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="900" y="404" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="580" y="446" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">You'll pay on Stripe's secure page.</text>
+<text x="580" y="462" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">An engagement starts with Lakeview CPA when payment clears.</text>
+<text x="64" y="400" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Engagement letter</text>
+<circle cx="220" cy="395" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="220" y="399" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="64" y="422" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Lakeview CPA asks for a signed engagement letter: you'll sign it in the portal after paying.</text>
+<rect x="64" y="520" width="846" height="120" rx="8" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<circle cx="900" cy="532" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="900" y="536" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="80" y="548" font-size="12" fill="#B54708" font-weight="700" text-anchor="start">Price changed</text>
+<text x="80" y="570" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Lakeview CPA changed this price since you opened the page. The new total is $2,147.00.</text>
+<rect x="80" y="590" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="180.0" y="610.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Continue at $2,147.00</text>
+</svg>

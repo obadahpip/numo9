@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2128   Remaining: 659   Progress: 76.35%
+TOTAL ATOMIC TASKS: 2787   Completed: 2129   Remaining: 658   Progress: 76.39%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2702,7 +2702,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-04-T17 — i18n (type labels CRA/RQ terms EN/FR keys), docs
 
 [P-03]
-❌ P-03-T01 — Figma: portal shop, service detail, success/failure pages
+✅ P-03-T01 — Figma: portal shop, service detail, success/failure pages
 ❌ P-03-T02 — ServicePurchase model (org, practice, service, price snapshot, tax snapshot, checkout_session_id unique, status, invoice FK, bill FK, engagement FK) + migration
 ❌ P-03-T03 — Checkout session creation on practice Connect account with tax lines from G-02, success/cancel URLs, idempotency key
 ❌ P-03-T04 — Fulfilment handler checkout.session.completed / async_payment_succeeded → practice invoice + payment (D-03a/D-05)

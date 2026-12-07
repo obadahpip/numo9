@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — P-03 · After checkout — success, pending, failed or expired; gated and not-onboarded states">
+<title>Numo9 wireframe — P-03 · After checkout — success, pending, failed or expired; gated and not-onboarded states</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">P-03 · After checkout — success, pending, failed or expired; gated and not-onboarded states</text>
+<text x="24" y="62" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Never a silent redirect: every state says what happened, whether money moved and what to do next</text>
+<rect x="40" y="100" width="440" height="370" rx="12" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1.5"/>
+<text x="60" y="140" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Payment received</text>
+<text x="60" y="176" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Paid $2,090.50 to Lakeview CPA · Visa •••• 4242</text>
+<text x="60" y="198" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Receipt emailed · engagement ENG-0012 started</text>
+<text x="60" y="220" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Bill recorded in your books, marked paid</text>
+<rect x="60" y="400" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="150.0" y="422.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Open engagement</text>
+<rect x="260" y="400" width="180" height="36" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="350.0" y="422.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Back to services</text>
+<circle cx="460" cy="120" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="460" y="124" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="500" y="100" width="440" height="370" rx="12" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1.5"/>
+<text x="520" y="140" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Payment pending (PAD)</text>
+<text x="520" y="176" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Pre-authorized debit takes 3–5 business days.</text>
+<text x="520" y="198" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Your engagement starts when it clears.</text>
+<text x="520" y="220" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nothing to do now.</text>
+<rect x="520" y="400" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="610.0" y="422.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Back to services</text>
+<circle cx="920" cy="120" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="920" y="124" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="960" y="100" width="440" height="370" rx="12" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1.5"/>
+<text x="980" y="140" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Payment didn't go through</text>
+<text x="980" y="176" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nothing was charged. Reason: card declined.</text>
+<text x="980" y="198" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Try another card or method.</text>
+<text x="980" y="220" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="980" y="400" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1070.0" y="422.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Try again</text>
+<circle cx="1380" cy="120" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1380" y="124" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="40" y="500" width="440" height="370" rx="12" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1.5"/>
+<text x="60" y="540" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Checkout expired</text>
+<text x="60" y="576" font-size="11" fill="#111111" font-weight="400" text-anchor="start">The checkout page closed before payment.</text>
+<text x="60" y="598" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nothing was charged and nothing was created.</text>
+<text x="60" y="620" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="60" y="800" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="150.0" y="822.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Start again</text>
+<circle cx="460" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="460" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="500" y="500" width="440" height="370" rx="12" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1.5"/>
+<text x="520" y="540" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Contact your accountant to buy</text>
+<text x="520" y="576" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Lakeview CPA hasn't set up online payments yet.</text>
+<text x="520" y="598" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Services are shown; Buy is replaced by this message.</text>
+<text x="520" y="620" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<rect x="520" y="800" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="610.0" y="822.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Message Lakeview CPA</text>
+<circle cx="920" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="920" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="960" y="500" width="440" height="370" rx="12" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1.5"/>
+<text x="980" y="540" font-size="16" fill="#111111" font-weight="800" text-anchor="start">Your books aren't in Numo9</text>
+<text x="980" y="576" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Bought without Accounting: no bill is recorded.</text>
+<text x="980" y="598" font-size="11" fill="#111111" font-weight="400" text-anchor="start">The receipt is in Documents.</text>
+<text x="980" y="620" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Compare packages ▸</text>
+<rect x="980" y="800" width="180" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1070.0" y="822.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Open receipt</text>
+<circle cx="1380" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1380" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

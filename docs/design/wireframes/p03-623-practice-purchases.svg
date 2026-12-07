@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — P-03 · Practice ▸ Service sales — purchases list">
+<title>Numo9 wireframe — P-03 · Practice ▸ Service sales — purchases list</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">P-03 · Practice ▸ Service sales — purchases list</text>
+<text x="24" y="62" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">What clients bought in the portal · status · links to invoice, engagement and the client's bill</text>
+<rect x="40" y="100" width="1360" height="600" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="40" y="90" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Desktop</text>
+<text x="64" y="140" font-size="20" fill="#111111" font-weight="800" text-anchor="start">Service sales</text>
+<circle cx="250" cy="134" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="250" y="138" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="64" y="160" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="181" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Status: all ▾</text>
+<rect x="336" y="160" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="348" y="181" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Client: all ▾</text>
+<circle cx="610" cy="176" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="610" y="180" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="64" y="210" width="1312" height="36" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="188" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Client</text>
+<text x="408" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Service</text>
+<text x="648" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Total</text>
+<text x="768" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<text x="908" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Invoice</text>
+<text x="1038" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Engagement</text>
+<text x="1188" y="233" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Client bill</text>
+<text x="72" y="270" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dec 3</text>
+<text x="188" y="270" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="408" y="270" font-size="11" fill="#111111" font-weight="400" text-anchor="start">T2 year-end package</text>
+<text x="648" y="270" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$2,090.50</text>
+<text x="768" y="270" font-size="11" fill="#111111" font-weight="600" text-anchor="start">Fulfilled</text>
+<text x="908" y="270" font-size="11" fill="#175CD3" font-weight="400" text-anchor="start">INV-0042 ▸</text>
+<text x="1038" y="270" font-size="11" fill="#175CD3" font-weight="400" text-anchor="start">ENG-0012 ▸</text>
+<text x="1188" y="270" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Recorded</text>
+<rect x="64" y="284" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dec 2</text>
+<text x="188" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Érable Bakery Inc.</text>
+<text x="408" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Monthly bookkeeping</text>
+<text x="648" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$402.41</text>
+<text x="768" y="310" font-size="11" fill="#111111" font-weight="600" text-anchor="start">Pending (PAD)</text>
+<text x="908" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1038" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1188" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="64" y="324" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nov 28</text>
+<text x="188" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="408" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Monthly bookkeeping</text>
+<text x="648" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$395.50</text>
+<text x="768" y="350" font-size="11" fill="#111111" font-weight="600" text-anchor="start">Expired</text>
+<text x="908" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1038" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1188" y="350" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="64" y="364" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nov 20</text>
+<text x="188" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Birch Lane Bakery Ltd.</text>
+<text x="408" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Payroll run</text>
+<text x="648" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$50.85</text>
+<text x="768" y="390" font-size="11" fill="#111111" font-weight="600" text-anchor="start">Failed</text>
+<text x="908" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1038" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<text x="1188" y="390" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="64" y="404" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="430" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nov 18</text>
+<text x="188" y="430" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Cedar Works Ltd.</text>
+<text x="408" y="430" font-size="11" fill="#111111" font-weight="400" text-anchor="start">T2 year-end package</text>
+<text x="648" y="430" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$2,090.50</text>
+<text x="768" y="430" font-size="11" fill="#111111" font-weight="600" text-anchor="start">Fulfilled</text>
+<text x="908" y="430" font-size="11" fill="#175CD3" font-weight="400" text-anchor="start">INV-0039 ▸</text>
+<text x="1038" y="430" font-size="11" fill="#175CD3" font-weight="400" text-anchor="start">ENG-0010 ▸</text>
+<text x="1188" y="430" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Skipped (no Accounting)</text>
+<rect x="64" y="444" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="800" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="800" y="266" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="940" cy="262" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="940" y="266" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="64" y="500" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Rows equal the purchases recorded; the list never calls Stripe. Links open the practice's invoice (billing organisation),</text>
+<text x="64" y="518" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">the engagement, and — only for people who can see the client — the client's bill.</text>
+</svg>
