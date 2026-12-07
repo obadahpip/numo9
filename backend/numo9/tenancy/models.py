@@ -40,7 +40,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.accounts.models import Locale, normalise_email
 
-from .managers import OrgScopedManager
+from .managers import OrgScopedManager, PracticeScopedManager
 
 DEFAULT_TIME_ZONE = "America/Toronto"
 
@@ -419,6 +419,62 @@ class OrgOwnedModel(models.Model):
     deleted_at = models.DateTimeField(_("deleted at"), null=True, blank=True, editable=False)
 
     objects: ClassVar[OrgScopedManager[Any]] = OrgScopedManager()
+
+    class Meta:
+        abstract = True
+
+    @property
+    def is_deleted(self) -> bool:
+        return self.deleted_at is not None
+
+    def soft_delete(self) -> None:
+        """Mark the row deleted (idempotent: the first deletion time is kept)."""
+        if self.deleted_at is None:
+            self.deleted_at = timezone.now()
+            self.save(update_fields=["deleted_at", "updated_at"])
+
+    def restore(self) -> None:
+        if self.deleted_at is not None:
+            self.deleted_at = None
+            self.save(update_fields=["deleted_at", "updated_at"])
+
+
+class PracticeOwnedModel(models.Model):
+    """Abstract base for a practice's own records (O-01-T02): services, engagements, tasks…
+
+    The practice twin of ``OrgOwnedModel``. Every row belongs to exactly one practice and carries
+    ``practice`` (never cascade-deleted), ``public_id`` (used in URLs and APIs), ``created_by``,
+    ``created_at`` / ``updated_at`` and ``deleted_at`` (soft delete — ``soft_delete()`` /
+    ``restore()``). A practice record may *name* an organisation the practice serves (an
+    engagement does), but it is the practice's record: it lives outside the organisation's
+    row-level security and every read goes through the practice's API, which limits it to the
+    practices the user is a member of (and, where it names one, to organisations they may access).
+
+    ``objects`` is a ``PracticeScopedManager``: queries are limited to the active practice
+    (``practice_context``) and fail without one. The A-01-T08 check accepts these models as
+    tenant-owned (``numo9.tenancy.checks``).
+    """
+
+    practice = models.ForeignKey(
+        Practice,
+        on_delete=models.PROTECT,
+        related_name="%(app_label)s_%(class)s_set",
+        verbose_name=_("practice"),
+    )
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("created by"),
+    )
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+    deleted_at = models.DateTimeField(_("deleted at"), null=True, blank=True, editable=False)
+
+    objects: ClassVar[PracticeScopedManager[Any]] = PracticeScopedManager()
 
     class Meta:
         abstract = True

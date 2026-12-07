@@ -201,6 +201,7 @@ nav:
       - "Year-end slips (T4, T4A, T5, RL-1)": user-guide/year-end-slips.md
       - "Running payroll for client organisations (practice)": user-guide/practice-payroll.md
       - "Editing the Numo9 website (content editors)": user-guide/website-editor-guide.md
+      - "Set up your services (practice)": user-guide/practice-services.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:

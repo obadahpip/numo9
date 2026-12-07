@@ -213,8 +213,9 @@ def business_app_prefixes() -> tuple[str, ...]:
 def models_violating_org_ownership(
     app_configs: Iterable[AppConfig], prefixes: Sequence[str]
 ) -> list[type[models.Model]]:
-    """Concrete models of business apps that neither inherit OrgOwnedModel nor are allow-listed."""
-    from .models import OrgOwnedModel
+    """Concrete models of business apps that inherit neither OrgOwnedModel nor PracticeOwnedModel
+    (a practice's own records, O-01-T02) and are not allow-listed."""
+    from .models import OrgOwnedModel, PracticeOwnedModel
 
     violations: list[type[models.Model]] = []
     for app_config in app_configs:
@@ -224,7 +225,7 @@ def models_violating_org_ownership(
         for model in app_config.get_models():
             if model._meta.proxy or model._meta.label in PLATFORM_MODELS:
                 continue
-            if not issubclass(model, OrgOwnedModel):
+            if not issubclass(model, (OrgOwnedModel, PracticeOwnedModel)):
                 violations.append(model)
     return violations
 

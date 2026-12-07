@@ -18,7 +18,7 @@ from numo9.tenancy.checks import (
     check_business_models_are_org_owned,
     models_violating_org_ownership,
 )
-from numo9.tenancy.models import OrgOwnedModel
+from numo9.tenancy.models import OrgOwnedModel, PracticeOwnedModel
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 
@@ -204,7 +204,8 @@ def test_project_business_models_are_org_owned() -> None:
         if model._meta.label not in PLATFORM_MODELS
     ]
     assert checked  # the test app's Widget/Gadget are covered
-    assert all(issubclass(model, OrgOwnedModel) for model in checked)
+    # A practice's own records (O-01-T02) are tenant-owned too: PracticeOwnedModel.
+    assert all(issubclass(model, (OrgOwnedModel, PracticeOwnedModel)) for model in checked)
 
 
 def test_plain_model_is_reported_and_org_owned_or_abstract_or_proxy_are_not() -> None:

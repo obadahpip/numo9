@@ -6646,7 +6646,11 @@
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
-    "title": "Search"
+    "title": "Search",
+    "practicePages": {
+      "services": "Services",
+      "servicesHint": "Page du cabinet — catalogue des services et prix"
+    }
   },
   "periodClose": {
     "adviserOnly": "Only your accountant (an adviser) can reopen a closed period.",
@@ -9719,7 +9723,8 @@
       "groups": "Groups & tags",
       "home": "Dashboard",
       "staff": "Staff",
-      "payroll": "Paie"
+      "payroll": "Paie",
+      "services": "Services"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -12948,5 +12953,153 @@
         "tax": "Taxes"
       }
     }
+  },
+  "practiceServices": {
+    "breadcrumb": "Services",
+    "chip": {
+      "archived": "Archivé",
+      "internal": "Interne seulement",
+      "portal": "Portail"
+    },
+    "col": {
+      "billing": "Facturation",
+      "category": "Catégorie",
+      "clientSees": "Ce que voit le client",
+      "nextPrice": "Prochain prix",
+      "price": "Prix aujourd’hui",
+      "service": "Service",
+      "taxCode": "Code de taxe"
+    },
+    "empty": {
+      "body": "Les services sont ce que vous vendez à vos clients : prix, facturation, code de taxe et une liste de livrables qui guide ensuite les mandats, les demandes de documents et les tâches.",
+      "title": "Ajoutez votre premier service"
+    },
+    "failed": "Cela n’a pas fonctionné. Réessayez.",
+    "grid": {
+      "name": "Services",
+      "results": "{shown} sur {total, plural, one {# service} other {# services}}",
+      "search": "Rechercher des services"
+    },
+    "intro": "Ce que vous vendez à vos clients : prix, facturation, code de taxe et la liste qui guide les mandats.",
+    "loadFailed": "Nous n’avons pas pu charger vos services.",
+    "loading": "Chargement des services…",
+    "nextPrice": "{price} à partir du {date}",
+    "noCategory": "Sans catégorie",
+    "noPrice": "Aucun prix aujourd’hui",
+    "noResults": "Aucun service ne correspond à votre recherche.",
+    "perUnit": "{price} / {unit}",
+    "retry": "Réessayer",
+    "showArchived": "Afficher les archivés ({count})",
+    "starter": {
+      "add": "Ajouter l’ensemble de départ (5)",
+      "added": "{count, plural, =0 {Vous avez déjà tous les services de départ.} one {# service de départ ajouté.} other {# services de départ ajoutés.}}",
+      "short": "Ajouter l’ensemble de départ"
+    },
+    "title": "Services",
+    "billing": {
+      "annual": "Annuelle",
+      "monthly": "Mensuelle",
+      "oneOff": "Ponctuelle",
+      "perUnit": "À l’unité",
+      "quarterly": "Trimestrielle"
+    },
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "deliverables": {
+      "add": "Ajouter un élément",
+      "days": "Jours avant l’échéance après le début, élément {n}",
+      "hint": "Chaque élément devient une tâche, une demande de documents ou une revue dans les mandats de ce service.",
+      "kind": "Type de l’élément {n}",
+      "label": "Élément {n}",
+      "remove": "Retirer l’élément {n}",
+      "title": "Liste des livrables",
+      "up": "Monter l’élément {n}"
+    },
+    "duplicateName": "Un autre service porte le même nom — enregistré quand même.",
+    "editor": {
+      "editTitle": "Modifier {name}",
+      "newTitle": "Nouveau service"
+    },
+    "field": {
+      "billing": "Facturation",
+      "category": "Catégorie",
+      "code": "Code",
+      "codeHint": "Laissez vide pour le prochain numéro SVC.",
+      "description": "Description (visible par les clients)",
+      "name": "Nom",
+      "portal": "Les clients peuvent l’acheter dans le portail",
+      "price": "Prix",
+      "taxCode": "Code de taxe (codes de vente en vigueur aujourd’hui)",
+      "unit": "Unité (employé, feuillet, heure…)"
+    },
+    "kind": {
+      "document": "Document",
+      "review": "Revue",
+      "task": "Tâche"
+    },
+    "new": "Nouveau service",
+    "notRegistered": {
+      "body": "Votre organisation de facturation n’a pas d’inscription à la TPS/TVH (RT) en vigueur : les services sont donc hors champ et aucune TPS/TVH n’est facturée.",
+      "title": "Non inscrit à la TPS/TVH"
+    },
+    "priceInvalid": "Entrez un prix de 0,00 ou plus.",
+    "required": "Remplissez ce champ.",
+    "save": "Enregistrer",
+    "saved": "{name} enregistré.",
+    "saving": "Enregistrement…",
+    "schedule": {
+      "add": "Ajouter un prix futur",
+      "amount": "Nouveau prix",
+      "from": "À partir du",
+      "future": "prix futur",
+      "hint": "Les mandats en cours gardent le prix auquel ils ont été conclus.",
+      "row": "{price} à partir du {date}",
+      "title": "Calendrier des prix",
+      "today": "en vigueur aujourd’hui",
+      "withdraw": "Retirer le prix à partir du {date}"
+    },
+    "tax": {
+      "all": "Codes de vente",
+      "exempt": "Exonéré",
+      "expired": "Pas en vigueur aujourd’hui",
+      "noMatch": "Aucun code de taxe de vente ne correspond.",
+      "outOfScope": "Hors champ",
+      "taxable": "Taxable",
+      "zeroRated": "Détaxé"
+    },
+    "unitRequired": "Précisez ce qu’est une unité (employé, feuillet, heure…).",
+    "unreadable": "Ce n’est pas un montant.",
+    "card": {
+      "archived": "Archivé — ne peut pas être acheté",
+      "buy": "Acheter",
+      "clientSees": "Ce que voit le client",
+      "noPrice": "Prix à venir",
+      "perMonth": "/ mois",
+      "perQuarter": "/ trimestre",
+      "perUnit": "/ {unit}",
+      "perYear": "/ an",
+      "plusTax": "+ taxes",
+      "sameAsPortal": "La même carte que vos clients voient dans le portail.",
+      "untitled": "Nouveau service"
+    },
+    "archive": "Archiver",
+    "archived": "{name} archivé.",
+    "delete": {
+      "archiveInstead": "Archiver plutôt",
+      "body": "Il quitte votre catalogue avec ses prix. Un service présent dans des mandats ne peut pas être supprimé : archivez-le plutôt.",
+      "confirm": "Supprimer le service",
+      "refusedTitle": "{name} ne peut pas être supprimé",
+      "title": "Supprimer {name}?"
+    },
+    "deleted": "{name} supprimé.",
+    "restored": "{name} restauré.",
+    "toast": {
+      "region": "Notifications ({hotkey})"
+    },
+    "unarchive": "Restaurer",
+    "undo": "Annuler",
+    "undoAlt": "Affichez les services archivés et restaurez-le depuis son éditeur.",
+    "deleteButton": "Supprimer…",
+    "shortcuts": "Raccourcis : N nouveau service · / rechercher · Échap fermer l’éditeur"
   }
 }

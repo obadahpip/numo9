@@ -82,6 +82,7 @@ urlpatterns = [
     path("api/public/v1/", include("numo9.website_cms.public_urls")),
     path("api/public/v1/", include("numo9.public_api.urls")),  # public API v1 (W-01)
     path("oauth/", include("numo9.public_api.oauth_urls")),  # OAuth 2.0 of the public API
+    path("api/v1/", include("numo9.practice.urls")),  # practice management (O-01, O-02)
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,
     # browser client only (/_allauth/browser/v1/…). OpenAPI: /_allauth/openapi.html in dev.
     path("_allauth/", include("numo9.accounts.urls")),

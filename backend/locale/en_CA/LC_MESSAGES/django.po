@@ -29821,3 +29821,245 @@ msgstr ""
 
 msgid "it was already sent"
 msgstr ""
+
+msgid "Practice management"
+msgstr ""
+
+msgid "billing organisation"
+msgstr ""
+
+msgid "The organisation whose books are the practice's own: services take their tax codes from it and engagements are invoiced in it."
+msgstr ""
+
+msgid "practice settings"
+msgstr ""
+
+msgid "Choose an organisation this practice serves."
+msgstr ""
+
+msgid "The deliverables checklist must be a list of items."
+msgstr ""
+
+#, python-format
+msgid "A checklist has at most %(max)d items."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d isn't a valid item."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d needs a key of lower-case letters, digits and _."
+msgstr ""
+
+#, python-format
+msgid "Two checklist items use the key %(key)s."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d needs a label of 1 to %(max)d characters."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d must be a task, a document or a review."
+msgstr ""
+
+#, python-format
+msgid "Checklist item %(n)d: the due date is 0 to 365 days after the start."
+msgstr ""
+
+msgid "One-off"
+msgstr ""
+
+msgid "Per unit"
+msgstr ""
+
+msgid "service category"
+msgstr ""
+
+msgid "service categories"
+msgstr ""
+
+msgid "Short reference, unique in the practice: SVC-001."
+msgstr ""
+
+msgid "billing"
+msgstr ""
+
+msgid "What one unit is when billed per unit: employee, slip, hour."
+msgstr ""
+
+msgid "A sales tax code of the practice's billing organisation: sales.ON.standard."
+msgstr ""
+
+msgid "clients can buy it in the portal"
+msgstr ""
+
+msgid "deliverables checklist"
+msgstr ""
+
+msgid "starter service"
+msgstr ""
+
+msgid "service"
+msgstr ""
+
+msgid "services"
+msgstr ""
+
+msgid "Give the service a name."
+msgstr ""
+
+msgid "Give the service a code."
+msgstr ""
+
+msgid "Say what one unit is (employee, slip, hour…)."
+msgstr ""
+
+msgid "service price"
+msgstr ""
+
+msgid "service prices"
+msgstr ""
+
+msgid "Another price of this service is already in force on some of these days."
+msgstr ""
+
+msgid "Choose a sales tax code — purchase codes can't be charged to clients."
+msgstr ""
+
+#, python-format
+msgid "%(code)s isn't a sales tax code in force on %(date)s in %(organisation)s."
+msgstr ""
+
+msgid "Enter the price as an amount, e.g. 350.00."
+msgstr ""
+
+msgid "A price is 0.00 or more."
+msgstr ""
+
+msgid "A price change starts today or later — past prices are never rewritten."
+msgstr ""
+
+#, python-format
+msgid "A later price starts on %(date)s: remove it first."
+msgstr ""
+
+msgid "Only a price that hasn't started yet can be removed."
+msgstr ""
+
+msgid "Remove the later prices first."
+msgstr ""
+
+msgid "Choose one of the practice's categories."
+msgstr ""
+
+#, python-format
+msgid "Another service already uses the code %(code)s."
+msgstr ""
+
+msgid "Give the service a price (0.00 for free)."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is on %(count)d engagements, so it can't be deleted. Archive it instead: it stays on those engagements and can't be bought."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is archived and can't be bought."
+msgstr ""
+
+#, python-format
+msgid "%(name)s has no price on that day."
+msgstr ""
+
+msgid "See the practice's services and prices"
+msgstr ""
+
+msgid "Add, change, price and archive the practice's services"
+msgstr ""
+
+msgid "See the practice's services and their prices"
+msgstr ""
+
+#, python-format
+msgid "There's already a category called %(name)s."
+msgstr ""
+
+msgid "Monthly bookkeeping"
+msgstr ""
+
+msgid "Bank and card transactions coded and reconciled every month."
+msgstr ""
+
+msgid "Bank and card statements for the month"
+msgstr ""
+
+msgid "Code and reconcile the month"
+msgstr ""
+
+msgid "Reviewer sign-off"
+msgstr ""
+
+msgid "GST/HST return prepared from your books and filed with the CRA."
+msgstr ""
+
+msgid "Tax filings"
+msgstr ""
+
+msgid "Confirm the period's sales and purchases"
+msgstr ""
+
+msgid "Prepare the GST/HST return"
+msgstr ""
+
+msgid "Reviewer sign-off before filing"
+msgstr ""
+
+msgid "T2 year-end package"
+msgstr ""
+
+msgid "Year-end financial statements and the T2 corporation income tax return."
+msgstr ""
+
+msgid "Year-end"
+msgstr ""
+
+msgid "Year-end documents (bank, loans, assets)"
+msgstr ""
+
+msgid "Year-end adjustments and financial statements"
+msgstr ""
+
+msgid "Prepare the T2 return and schedules"
+msgstr ""
+
+msgid "Partner review and client approval"
+msgstr ""
+
+msgid "Payroll run"
+msgstr ""
+
+msgid "Pay run processed with source deductions, stubs and remittance."
+msgstr ""
+
+msgid "Hours and changes for the pay period"
+msgstr ""
+
+msgid "Process the pay run"
+msgstr ""
+
+msgid "T4 / T4A slips"
+msgstr ""
+
+msgid "T4 and T4A slips and summaries prepared and filed for the year."
+msgstr ""
+
+msgid "Contractor payments for T4A slips"
+msgstr ""
+
+msgid "Prepare and file the slips"
+msgstr ""
+
+msgid "Out of scope (not GST/HST-registered)"
+msgstr ""

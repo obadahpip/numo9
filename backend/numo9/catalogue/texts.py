@@ -280,6 +280,10 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     ),
     "catalogue.feature.practice.staff.read": _("See practice staff and who is assigned where"),
     "catalogue.feature.practice.staff.write": _("Invite staff and assign them to organisations"),
+    "catalogue.feature.practice.services.read": _("See the practice's services and prices"),
+    "catalogue.feature.practice.services.write": _(
+        "Add, change, price and archive the practice's services"
+    ),
     "catalogue.feature.portal.documents.read": _(
         "Clients see the documents their accountant shares"
     ),

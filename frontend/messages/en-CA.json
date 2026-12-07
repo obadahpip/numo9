@@ -6646,7 +6646,11 @@
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
-    "title": "Search"
+    "title": "Search",
+    "practicePages": {
+      "services": "Services",
+      "servicesHint": "Practice page — service catalogue and prices"
+    }
   },
   "periodClose": {
     "adviserOnly": "Only your accountant (an adviser) can reopen a closed period.",
@@ -9719,7 +9723,8 @@
       "groups": "Groups & tags",
       "home": "Dashboard",
       "staff": "Staff",
-      "payroll": "Payroll"
+      "payroll": "Payroll",
+      "services": "Services"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -12948,5 +12953,153 @@
         "tax": "Tax"
       }
     }
+  },
+  "practiceServices": {
+    "breadcrumb": "Services",
+    "chip": {
+      "archived": "Archived",
+      "internal": "Internal only",
+      "portal": "Portal"
+    },
+    "col": {
+      "billing": "Billing",
+      "category": "Category",
+      "clientSees": "Client sees",
+      "nextPrice": "Next price",
+      "price": "Price today",
+      "service": "Service",
+      "taxCode": "Tax code"
+    },
+    "empty": {
+      "body": "Services are what you sell to your clients: price, billing, tax code and a deliverables checklist that later drives engagements, document requests and tasks.",
+      "title": "Add your first service"
+    },
+    "failed": "That didn't work. Try again.",
+    "grid": {
+      "name": "Services",
+      "results": "{shown} of {total, plural, one {# service} other {# services}}",
+      "search": "Search services"
+    },
+    "intro": "What you sell to your clients: price, billing, tax code and the checklist that drives engagements.",
+    "loadFailed": "We couldn't load your services.",
+    "loading": "Loading services…",
+    "nextPrice": "{price} from {date}",
+    "noCategory": "No category",
+    "noPrice": "No price today",
+    "noResults": "No service matches your search.",
+    "perUnit": "{price} / {unit}",
+    "retry": "Try again",
+    "showArchived": "Show archived ({count})",
+    "starter": {
+      "add": "Add the starter set (5)",
+      "added": "{count, plural, =0 {You already have every starter service.} one {# starter service added.} other {# starter services added.}}",
+      "short": "Add starter set"
+    },
+    "title": "Services",
+    "billing": {
+      "annual": "Annual",
+      "monthly": "Monthly",
+      "oneOff": "One-off",
+      "perUnit": "Per unit",
+      "quarterly": "Quarterly"
+    },
+    "cancel": "Cancel",
+    "close": "Close",
+    "deliverables": {
+      "add": "Add item",
+      "days": "Due days after start, item {n}",
+      "hint": "Each item becomes a task, a document request or a review on the engagements of this service.",
+      "kind": "Kind of item {n}",
+      "label": "Item {n}",
+      "remove": "Remove item {n}",
+      "title": "Deliverables checklist",
+      "up": "Move item {n} up"
+    },
+    "duplicateName": "Another service has the same name — saved anyway.",
+    "editor": {
+      "editTitle": "Edit {name}",
+      "newTitle": "New service"
+    },
+    "field": {
+      "billing": "Billing",
+      "category": "Category",
+      "code": "Code",
+      "codeHint": "Leave empty for the next SVC number.",
+      "description": "Description (clients see it)",
+      "name": "Name",
+      "portal": "Clients can buy it in the portal",
+      "price": "Price",
+      "taxCode": "Tax code (sales codes in force today)",
+      "unit": "Unit (employee, slip, hour…)"
+    },
+    "kind": {
+      "document": "Document",
+      "review": "Review",
+      "task": "Task"
+    },
+    "new": "New service",
+    "notRegistered": {
+      "body": "Your billing organisation has no GST/HST (RT) registration in force, so services are out of scope: no GST/HST is charged.",
+      "title": "Not GST/HST-registered"
+    },
+    "priceInvalid": "Enter a price of 0.00 or more.",
+    "required": "Fill in this field.",
+    "save": "Save",
+    "saved": "{name} saved.",
+    "saving": "Saving…",
+    "schedule": {
+      "add": "Add a future price",
+      "amount": "New price",
+      "from": "From",
+      "future": "future price",
+      "hint": "Open engagements keep the price they were made at.",
+      "row": "{price} from {date}",
+      "title": "Price schedule",
+      "today": "in force today",
+      "withdraw": "Withdraw the price from {date}"
+    },
+    "tax": {
+      "all": "Sales codes",
+      "exempt": "Exempt",
+      "expired": "Not in force today",
+      "noMatch": "No sales tax code matches.",
+      "outOfScope": "Out of scope",
+      "taxable": "Taxable",
+      "zeroRated": "Zero-rated"
+    },
+    "unitRequired": "Say what one unit is (employee, slip, hour…).",
+    "unreadable": "That isn't an amount.",
+    "card": {
+      "archived": "Archived — can't be bought",
+      "buy": "Buy",
+      "clientSees": "Client sees",
+      "noPrice": "Price to come",
+      "perMonth": "/ month",
+      "perQuarter": "/ quarter",
+      "perUnit": "/ {unit}",
+      "perYear": "/ year",
+      "plusTax": "+ tax",
+      "sameAsPortal": "The same card your clients see in the portal.",
+      "untitled": "New service"
+    },
+    "archive": "Archive",
+    "archived": "{name} archived.",
+    "delete": {
+      "archiveInstead": "Archive instead",
+      "body": "It leaves your catalogue with its prices. A service on engagements can't be deleted: archive it instead.",
+      "confirm": "Delete service",
+      "refusedTitle": "{name} can't be deleted",
+      "title": "Delete {name}?"
+    },
+    "deleted": "{name} deleted.",
+    "restored": "{name} restored.",
+    "toast": {
+      "region": "Notifications ({hotkey})"
+    },
+    "unarchive": "Restore",
+    "undo": "Undo",
+    "undoAlt": "Show archived services and restore it from its editor.",
+    "deleteButton": "Delete…",
+    "shortcuts": "Shortcuts: N new service · / search · Esc close the editor"
   }
 }
