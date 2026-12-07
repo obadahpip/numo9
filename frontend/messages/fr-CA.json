@@ -3946,7 +3946,7 @@
       "total": "Total"
     },
     "warnings": {
-      "title": "Review before saving"
+      "title": "Vérifier avant d’enregistrer"
     },
     "language": {
       "renditions": "Langues de ce document",
@@ -8529,22 +8529,22 @@
   },
   "sales": {
     "credit": {
-      "blockBody": "This invoice can't be approved unless an override is approved for it.",
-      "blockTitle": "Credit limit reached",
-      "cancel": "Cancel",
-      "dialogBody": "{contact} would owe {projected}, {over} over the limit of {limit}. The people who approve overrides are notified.",
-      "dialogTitle": "Request a credit limit override",
-      "failed": "The request wasn't sent: {reason}",
-      "overrideBody": "An approved override covers this invoice; it's used when you approve it.",
-      "overrideTitle": "Override approved",
-      "pending": "Override requested {date}: waiting for approval.",
-      "reason": "Reason",
-      "reasonRequired": "Say why the sale should go ahead over the credit limit.",
-      "request": "Request override",
-      "requested": "Override requested.",
-      "send": "Send request",
-      "warnBody": "You can still approve this invoice.",
-      "warnTitle": "Over the credit limit"
+      "blockBody": "Cette facture ne peut pas être approuvée sans qu’une dérogation soit approuvée pour elle.",
+      "blockTitle": "Limite de crédit atteinte",
+      "cancel": "Annuler",
+      "dialogBody": "{contact} devrait {projected}, soit {over} de plus que la limite de {limit}. Les personnes qui approuvent les dérogations sont avisées.",
+      "dialogTitle": "Demander une dérogation à la limite de crédit",
+      "failed": "La demande n’a pas été envoyée : {reason}",
+      "overrideBody": "Une dérogation approuvée couvre cette facture; elle est utilisée lorsque vous l’approuvez.",
+      "overrideTitle": "Dérogation approuvée",
+      "pending": "Dérogation demandée le {date} : en attente d’approbation.",
+      "reason": "Motif",
+      "reasonRequired": "Indiquez pourquoi la vente devrait avoir lieu malgré la limite de crédit.",
+      "request": "Demander une dérogation",
+      "requested": "Dérogation demandée.",
+      "send": "Envoyer la demande",
+      "warnBody": "Vous pouvez quand même approuver cette facture.",
+      "warnTitle": "Au-delà de la limite de crédit"
     },
     "creditNote": {
       "add": "Nouvelle note de crédit",
@@ -8662,30 +8662,30 @@
       "totalLeft": "Crédit restant : {amount}"
     },
     "email": {
-      "attachment": "Attached: {file}",
-      "failed": "The invoice wasn't sent: {reason}",
-      "hidePreview": "Hide preview",
-      "history": "Sent before",
-      "historyLine": "{date} to {to}",
-      "invalid": "Review these addresses: {addresses}",
-      "loadFailed": "The email couldn't load.",
+      "attachment": "Pièce jointe : {file}",
+      "failed": "La facture n’a pas été envoyée : {reason}",
+      "hidePreview": "Masquer l’aperçu",
+      "history": "Envoyée précédemment",
+      "historyLine": "{date} à {to}",
+      "invalid": "Vérifiez ces adresses : {addresses}",
+      "loadFailed": "Le courriel n’a pas pu être chargé.",
       "message": "Message",
-      "noRecipient": "Add at least one email address.",
-      "notSendable": "Approve the invoice before you email it.",
-      "notViewed": "Not viewed yet",
-      "previewFailed": "The PDF couldn't load.",
-      "previewTitle": "Invoice PDF preview",
-      "retry": "Try again",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Invoice sent to {to}.",
-      "showPreview": "Preview PDF",
-      "subject": "Subject",
-      "subjectRequired": "Add a subject.",
-      "title": "Email invoice",
-      "to": "To",
-      "toHint": "Separate addresses with commas.",
-      "viewed": "Viewed {date}",
+      "noRecipient": "Ajoutez au moins une adresse courriel.",
+      "notSendable": "Approuvez la facture avant de l’envoyer par courriel.",
+      "notViewed": "Pas encore consultée",
+      "previewFailed": "Le PDF n’a pas pu être chargé.",
+      "previewTitle": "Aperçu du PDF de la facture",
+      "retry": "Réessayer",
+      "send": "Envoyer",
+      "sending": "Envoi…",
+      "sent": "Facture envoyée à {to}.",
+      "showPreview": "Aperçu du PDF",
+      "subject": "Objet",
+      "subjectRequired": "Ajoutez un objet.",
+      "title": "Envoyer la facture par courriel",
+      "to": "À",
+      "toHint": "Séparez les adresses par des virgules.",
+      "viewed": "Consultée le {date}",
       "language": "Langue du courriel",
       "languageChanged": "Changée pour ce courriel seulement. Le PDF garde la langue de la facture.",
       "languageCustomer": "La langue du client est {language, select, fr {le français} other {l’anglais}}.",
@@ -8820,8 +8820,8 @@
       "viewNotSaved": "La vue n’a pas pu être enregistrée. Choisissez un autre nom et réessayez."
     },
     "newQuote": {
-      "placeholder": "The quote editor arrives with the next release of Sales.",
-      "title": "New quote"
+      "placeholder": "L’éditeur de soumissions arrive avec la prochaine version du module Ventes.",
+      "title": "Nouvelle soumission"
     },
     "overview": {
       "aging": {

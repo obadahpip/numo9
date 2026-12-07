@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2396   Remaining: 391   Progress: 85.97%
+TOTAL ATOMIC TASKS: 2787   Completed: 2397   Remaining: 390   Progress: 86.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3089,7 +3089,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-02-T08 — Translate accountant workspace (directory, filters, groups, tags, bulk actions, cross-org dashboards, staff management)
 ✅ X-02-T09 — Translate contacts (editor, roles, terms master, statements, import wizard incl. column-mapping labels and dry-run report)
 ✅ X-02-T10 — Translate ledger (CoA, account types, GIFI editor, journals, journal types, approvals, period close, conversion balances, find & recode)
-❌ X-02-T11 — Translate sales (overview, quotes, invoices, revisions panel, recurring, payments, credit notes, reminders settings)
+✅ X-02-T11 — Translate sales (overview, quotes, invoices, revisions panel, recurring, payments, credit notes, reminders settings)
 ❌ X-02-T12 — Translate purchases (POs, GRN, 3-way match, bills, duplicate review, expense claims, batch payments, cheque register)
 ❌ X-02-T13 — Translate banking (accounts, types, import mapping, rules builder conditions, reconciliation, transfers, negative-balance warnings)
 ❌ X-02-T14 — Translate tax (codes, place-of-supply hints, GST/HST and QST worksheets UI with official line names, filing-cycle engine, stop/restart, tax settings, tax payments)
