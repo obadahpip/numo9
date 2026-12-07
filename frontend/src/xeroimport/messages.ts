@@ -559,4 +559,78 @@ export const xm = defineMessages({
       "{done, plural, one {# decision saved} other {# decisions saved}}; {left, plural, one {# needs} other {# need}} your review one by one.",
     description: "Bulk result",
   },
+  tabTax: { id: "xeroImport.tabTax", defaultMessage: "Tax codes", description: "Review tab" },
+  tabContacts: {
+    id: "xeroImport.tabContacts",
+    defaultMessage: "Contacts",
+    description: "Review tab",
+  },
+  tabItems: { id: "xeroImport.tabItems", defaultMessage: "Items", description: "Review tab" },
+  tabAssets: {
+    id: "xeroImport.tabAssets",
+    defaultMessage: "Fixed assets",
+    description: "Review tab",
+  },
+  versionPill: {
+    id: "xeroImport.versionPill",
+    defaultMessage: "{code} · {from} → {to}",
+    description: "Effective-dated code",
+  },
+  zeroOrExempt: {
+    id: "xeroImport.zeroOrExempt",
+    defaultMessage: "Zero-rated or exempt?",
+    description: "Question",
+  },
+  exempt: {
+    id: "xeroImport.exempt",
+    defaultMessage: "Exempt (no input tax credits)",
+    description: "Choice",
+  },
+  zeroRated: {
+    id: "xeroImport.zeroRated",
+    defaultMessage: "Zero-rated (input tax credits allowed)",
+    description: "Choice",
+  },
+  duplicateTitle: {
+    id: "xeroImport.duplicateTitle",
+    defaultMessage: "Possible duplicate contacts",
+    description: "Card title",
+  },
+  merge: { id: "xeroImport.merge", defaultMessage: "Merge", description: "Button" },
+  keepBoth: { id: "xeroImport.keepBoth", defaultMessage: "Keep both", description: "Button" },
+  contactLine: {
+    id: "xeroImport.contactLine",
+    defaultMessage:
+      "{action, select, create {New contact} update {Updates the existing contact} other {No change}} · province {province} · {currency}",
+    description: "What the import does with a contact",
+  },
+  roles: { id: "xeroImport.roles", defaultMessage: "Role", description: "Role picker legend" },
+  customer: { id: "xeroImport.customer", defaultMessage: "Customer", description: "Role" },
+  supplier: { id: "xeroImport.supplier", defaultMessage: "Supplier", description: "Role" },
+  itemTracked: {
+    id: "xeroImport.itemTracked",
+    defaultMessage: "{code} {name} · tracked on {account} · {quantity} on hand worth {value}",
+    description: "Item row",
+  },
+  itemService: {
+    id: "xeroImport.itemService",
+    defaultMessage: "{code} {name} · not tracked (never affects stock)",
+    description: "Item row",
+  },
+  assetLine: {
+    id: "xeroImport.assetLine",
+    defaultMessage: "{number} {name} · cost {cost} · in service {date}",
+    description: "Asset row",
+  },
+  ccaClass: { id: "xeroImport.ccaClass", defaultMessage: "CCA class", description: "Picker label" },
+  noClass: {
+    id: "xeroImport.noClass",
+    defaultMessage: "None (not depreciable)",
+    description: "Option",
+  },
+  classOption: {
+    id: "xeroImport.classOption",
+    defaultMessage: "Class {class}",
+    description: "Option",
+  },
 });

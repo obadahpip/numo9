@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2195   Remaining: 592   Progress: 78.76%
+TOTAL ATOMIC TASKS: 2787   Completed: 2196   Remaining: 591   Progress: 78.79%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2859,7 +2859,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T25 — Wizard step 1–2 UI: start screen, conversion date, file checklist with help, drop zone, file cards with detected type/encoding/date format/preview
 ✅ T-01-T26 — Column-mapping UI (MappingGrid) with saved profiles
 ✅ T-01-T27 — Review UI — Accounts tab: retype/renumber/split/GIFI suggestion chips with reason tooltips, accept/change/skip, bulk accept per group, keyboard shortcuts
-❌ T-01-T28 — Review UI — Tax codes, Contacts (duplicates merge cards, role picker), Items, Fixed assets (CCA class picker) tabs
+✅ T-01-T28 — Review UI — Tax codes, Contacts (duplicates merge cards, role picker), Items, Fixed assets (CCA class picker) tabs
 ❌ T-01-T29 — Dry-run engine: runs all loaders inside a transaction that is rolled back (SAVEPOINT per type) and records would-create/update/skip/reject counts, totals, projected TB
 ❌ T-01-T30 — Dry-run report UI + export (CSV/XLSX/PDF): summary tiles, virtualised row table, filters, rejects block "Import"
 ❌ T-01-T31 — Loader — Chart of accounts + GIFI + account tax defaults, applying accepted decisions; sub-accounts preserved

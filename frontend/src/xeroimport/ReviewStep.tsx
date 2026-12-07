@@ -13,6 +13,16 @@ import { useFormatMessage } from "@/i18n";
 import { xeroImportApi, type Batch } from "./api";
 import { xm } from "./messages";
 import { ReviewAccounts } from "./ReviewAccounts";
+import { DecisionTab } from "./ReviewTabs";
+
+const TABS = ["account", "tax", "contact", "item", "asset"] as const;
+const TAB_LABELS = {
+  account: xm.tabAccounts,
+  tax: xm.tabTax,
+  contact: xm.tabContacts,
+  item: xm.tabItems,
+  asset: xm.tabAssets,
+} as const;
 
 export interface ReviewStepProps {
   org: string;
@@ -24,6 +34,7 @@ export function ReviewStep({ org, batch, reload }: ReviewStepProps) {
   const fm = useFormatMessage();
   const [built, setBuilt] = useState(Boolean(batch.stats.decisions));
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("account");
 
   if (!built) {
     return (
@@ -46,5 +57,29 @@ export function ReviewStep({ org, batch, reload }: ReviewStepProps) {
       </div>
     );
   }
-  return <ReviewAccounts org={org} batchId={batch.id} />;
+  return (
+    <div className="grid gap-3">
+      <div role="tablist" aria-label={fm(xm.reviewTabs)} className="flex flex-wrap gap-2">
+        {TABS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            className={tab === key ? "rounded bg-accent px-3" : "rounded border px-3"}
+            onClick={() => setTab(key)}
+          >
+            {fm(TAB_LABELS[key])}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel">
+        {tab === "account" ? (
+          <ReviewAccounts org={org} batchId={batch.id} />
+        ) : (
+          <DecisionTab key={tab} org={org} batchId={batch.id} kind={tab} />
+        )}
+      </div>
+    </div>
+  );
 }

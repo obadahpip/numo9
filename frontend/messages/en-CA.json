@@ -14918,6 +14918,27 @@
     "stateChanged": "Changed",
     "statePending": "To review",
     "stateSkipped": "Skipped",
-    "tabAccounts": "Accounts"
+    "tabAccounts": "Accounts",
+    "assetLine": "{number} {name} · cost {cost} · in service {date}",
+    "ccaClass": "CCA class",
+    "classOption": "Class {class}",
+    "contactLine": "{action, select, create {New contact} update {Updates the existing contact} other {No change}} · province {province} · {currency}",
+    "customer": "Customer",
+    "duplicateTitle": "Possible duplicate contacts",
+    "exempt": "Exempt (no input tax credits)",
+    "itemService": "{code} {name} · not tracked (never affects stock)",
+    "itemTracked": "{code} {name} · tracked on {account} · {quantity} on hand worth {value}",
+    "keepBoth": "Keep both",
+    "merge": "Merge",
+    "noClass": "None (not depreciable)",
+    "roles": "Role",
+    "supplier": "Supplier",
+    "tabAssets": "Fixed assets",
+    "tabContacts": "Contacts",
+    "tabItems": "Items",
+    "tabTax": "Tax codes",
+    "versionPill": "{code} · {from} → {to}",
+    "zeroOrExempt": "Zero-rated or exempt?",
+    "zeroRated": "Zero-rated (input tax credits allowed)"
   }
 }
