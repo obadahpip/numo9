@@ -7825,20 +7825,18 @@ msgstr "Réévaluation de change non réalisée au %(date)s"
 
 #, python-format
 msgid "The dashboard layout wasn't saved: %(problem)s."
-msgstr ""
+msgstr "La disposition du tableau de bord n’a pas été enregistrée : %(problem)s."
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "There's no such widget."
-msgstr "bons de commande"
+msgstr "Ce widget n’existe pas."
 
 #, python-format
 msgid "%(widget)s comes with %(product)s."
-msgstr ""
+msgstr "%(widget)s fait partie de %(product)s."
 
 #, python-format
 msgid "Your role doesn't include what %(widget)s shows."
-msgstr ""
+msgstr "Votre rôle ne donne pas accès à ce que montre %(widget)s."
 
 msgid "GST/HST"
 msgstr "TPS/TVH"
@@ -7883,10 +7881,10 @@ msgid "changed by the person"
 msgstr "modifiée par la personne"
 
 msgid "dashboard layout"
-msgstr ""
+msgstr "disposition du tableau de bord"
 
 msgid "dashboard layouts"
-msgstr ""
+msgstr "dispositions du tableau de bord"
 
 msgid "Bank & cash balances"
 msgstr "Soldes bancaires et encaisse"
@@ -7931,7 +7929,7 @@ msgid "The balances of up to 10 accounts you choose."
 msgstr "Les soldes de 10 comptes au plus, choisis par vous."
 
 msgid "Exceptions"
-msgstr "Exceptions"
+msgstr "Anomalies"
 
 msgid "Open exceptions by severity."
 msgstr "Les exceptions ouvertes, par gravité."
@@ -8396,205 +8394,180 @@ msgid "A free trial was already used with this email address. Choose a package t
 msgstr "Un essai gratuit a déjà été utilisé avec cette adresse courriel. Choisissez un forfait pour commencer à utiliser Numo9 avec cette organisation."
 
 msgid "This action reads PDF files and images only."
-msgstr ""
+msgstr "Cette action lit uniquement les fichiers PDF et les images."
 
-#, fuzzy
-#| msgid "Created"
 msgid "Create a bill"
-msgstr "Créé"
+msgstr "Créer une facture fournisseur"
 
 msgid "Create an expense claim"
-msgstr ""
+msgstr "Créer une demande de remboursement de dépenses"
 
 msgid "Expense claims arrive with Purchases in Phase 1."
-msgstr ""
+msgstr "Les demandes de remboursement de dépenses arrivent avec le module Achats à la phase 1."
 
 msgid "Create a fixed asset"
-msgstr ""
+msgstr "Créer une immobilisation"
 
 msgid "Uploading"
-msgstr ""
+msgstr "Téléversement en cours"
 
 msgid "Checking for viruses"
-msgstr ""
+msgstr "Recherche de virus en cours"
 
 msgid "Ready"
 msgstr "Prêt"
 
 msgid "Quarantined (virus found)"
-msgstr ""
+msgstr "En quarantaine (virus détecté)"
 
 msgid "Uploaded"
 msgstr "Téléversé"
 
 msgid "Emailed to the inbox"
-msgstr ""
+msgstr "Envoyé par courriel à la boîte de réception"
 
 msgid "Inbox"
-msgstr ""
+msgstr "Boîte de réception"
 
 msgid "Preview being made"
-msgstr ""
+msgstr "Aperçu en préparation"
 
 msgid "Preview ready"
-msgstr ""
+msgstr "Aperçu prêt"
 
 msgid "No preview for this type"
-msgstr ""
+msgstr "Aucun aperçu pour ce type"
 
 msgid "Password-protected PDF: no preview"
-msgstr ""
+msgstr "PDF protégé par mot de passe : aucun aperçu"
 
 msgid "Preview failed"
-msgstr ""
+msgstr "Échec de l’aperçu"
 
 msgid "storage key"
 msgstr "clé de stockage"
 
-#, fuzzy
-#| msgid "Record type"
 msgid "file type"
-msgstr "Type de fiche"
+msgstr "type de fichier"
 
 msgid "size (bytes)"
-msgstr ""
+msgstr "taille (octets)"
 
 msgid "SHA-256"
 msgstr "SHA-256"
 
 msgid "sender"
-msgstr ""
+msgstr "expéditeur"
 
 msgid "known sender"
-msgstr ""
+msgstr "expéditeur connu"
 
 msgid "False when an emailed document came from an address the organisation doesn't know (accepted and flagged)."
-msgstr ""
+msgstr "Faux lorsqu’un document reçu par courriel provient d’une adresse que l’organisation ne connaît pas (accepté et signalé)."
 
 msgid "inbound email"
-msgstr ""
+msgstr "courriel entrant"
 
 msgid "period"
-msgstr ""
+msgstr "période"
 
 msgid "Month the document belongs to, YYYY-MM."
-msgstr ""
+msgstr "Mois auquel le document se rapporte, AAAA-MM."
 
 msgid "tags"
 msgstr "étiquettes"
 
 msgid "folder"
-msgstr ""
+msgstr "dossier"
 
-#, fuzzy
-#| msgid "result"
 msgid "scan result"
-msgstr "résultat"
+msgstr "résultat de l’analyse"
 
-#, fuzzy
-#| msgid "started at"
 msgid "scanned at"
-msgstr "commencée le"
+msgstr "analysé le"
 
-#, fuzzy
-#| msgid "Reviewer"
 msgid "preview"
-msgstr "Réviseur"
+msgstr "aperçu"
 
-#, fuzzy
-#| msgid "Reviewer"
 msgid "preview key"
-msgstr "Réviseur"
+msgstr "clé de l’aperçu"
 
 msgid "thumbnail key"
-msgstr ""
+msgstr "clé de la vignette"
 
 msgid "password-protected"
-msgstr ""
+msgstr "protégé par mot de passe"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "documents"
-msgstr "Documents"
+msgstr "documents"
 
-#, fuzzy
-#| msgid "Enter dates as YYYY-MM-DD, e.g. 2026-10-26."
 msgid "Enter the period as YYYY-MM, e.g. 2026-10."
-msgstr "Entrez les dates au format AAAA-MM-JJ, p. ex. 2026-10-26."
+msgstr "Entrez la période au format AAAA-MM, p. ex. 2026-10."
 
-#, fuzzy, python-format
-#| msgid "Enter a number of months from 1 to %(max)s."
+#, python-format
 msgid "Enter a tax year from %(min)d to %(max)d."
-msgstr "Entrez un nombre de mois de 1 à %(max)s."
+msgstr "Entrez une année d’imposition de %(min)d à %(max)d."
 
 #, python-format
 msgid "A document has up to %(max)d tags."
-msgstr ""
+msgstr "Un document peut avoir au plus %(max)d étiquettes."
 
 #, python-format
 msgid "Tags use letters, digits, spaces and . & / - (up to 40 characters): %(tags)s."
-msgstr ""
+msgstr "Les étiquettes contiennent des lettres, des chiffres, des espaces et . & / - (40 caractères au plus) : %(tags)s."
 
 msgid "Files are limited to 25 MB."
-msgstr ""
+msgstr "Les fichiers sont limités à 25 Mo."
 
-#, fuzzy
-#| msgid "audit events"
 msgid "attachment"
-msgstr "événements du journal d’audit"
+msgstr "pièce jointe"
 
 msgid "Message-ID"
-msgstr ""
+msgstr "Message-ID"
 
 msgid "recipient"
 msgstr "destinataire"
 
 msgid "raw message key"
-msgstr ""
+msgstr "clé du message brut"
 
 msgid "refused attachments"
-msgstr ""
+msgstr "pièces jointes refusées"
 
 msgid "Attachments that were not stored: name and reason code."
-msgstr ""
+msgstr "Pièces jointes qui n’ont pas été stockées : nom et code de motif."
 
 msgid "inbound emails"
-msgstr ""
+msgstr "courriels entrants"
 
 msgid "token"
-msgstr ""
+msgstr "jeton"
 
-#, fuzzy
-#| msgid "started at"
 msgid "retired at"
-msgstr "commencée le"
+msgstr "retiré le"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "inbound address"
-msgstr "Adresse IP"
+msgstr "adresse de réception"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "inbound addresses"
-msgstr "Adresse IP"
+msgstr "adresses de réception"
 
 msgid "See the documents inbox, attached files and their previews"
-msgstr ""
+msgstr "Voir la boîte de réception des documents, les fichiers joints et leurs aperçus"
 
 msgid "Upload documents and see the inbox's email address"
-msgstr ""
+msgstr "Téléverser des documents et voir l’adresse courriel de la boîte de réception"
 
 msgid "Tag, archive and attach documents, and change the inbox's email address"
-msgstr ""
+msgstr "Étiqueter, archiver et joindre des documents, et changer l’adresse courriel de la boîte de réception"
 
 #, python-format
 msgid "A file was quarantined: %(name)s"
-msgstr ""
+msgstr "Un fichier a été mis en quarantaine : %(name)s"
 
 #, python-format
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
-msgstr ""
+msgstr "%(name)s, ajouté à %(organisation)s, contient un virus (%(signature)s). Il a été mis en quarantaine et ne peut être ni ouvert ni téléchargé. Si vous attendiez ce fichier, demandez à l’expéditeur une copie saine."
 
 #, python-format
 msgid "%(loan)s has no interest or accrued interest account, so its interest can't be accrued. Confirm its accounts first."
@@ -16788,63 +16761,47 @@ msgstr ""
 msgid "metering stream offsets"
 msgstr ""
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Account and system"
-msgstr "Comptable"
+msgstr "Compte et système"
 
 msgid "Security"
 msgstr "Sécurité"
 
-#, fuzzy
-#| msgid "Background job"
 msgid "Background jobs"
-msgstr "Tâche en arrière-plan"
+msgstr "Tâches en arrière-plan"
 
-#, fuzzy
-#| msgid "Approval limit set"
 msgid "Approvals"
-msgstr "Limite d’approbation fixée"
+msgstr "Approbations"
 
 msgid "Reminders"
-msgstr ""
+msgstr "Rappels"
 
-#, fuzzy
-#| msgid "Description"
 msgid "Billing and subscription"
-msgstr "Description"
+msgstr "Facturation et abonnement"
 
-#, fuzzy
-#| msgid "details"
 msgid "message details"
-msgstr "détails"
+msgstr "détails du message"
 
 msgid "link"
-msgstr ""
+msgstr "lien"
 
 msgid "read at"
 msgstr "lu le"
 
-#, fuzzy
-#| msgid "organisation"
 msgid "notification"
-msgstr "organisation"
+msgstr "notification"
 
-#, fuzzy
-#| msgid "organisation"
 msgid "notifications"
-msgstr "organisation"
+msgstr "notifications"
 
 msgid "A message key looks like notifications.job.finished."
-msgstr ""
+msgstr "Une clé de message ressemble à notifications.job.finished."
 
 msgid "A notification links to a page of the app (a path such as /o/…)."
-msgstr ""
+msgstr "Une notification mène à une page de l’application (un chemin comme /o/…)."
 
-#, fuzzy
-#| msgid "Limits must be a list of named values."
 msgid "Message details are a set of named values."
-msgstr "Les limites doivent être une liste de valeurs nommées."
+msgstr "Les détails du message sont un ensemble de valeurs nommées."
 
 msgid "In the app"
 msgstr "Dans l’application"
@@ -16946,13 +16903,13 @@ msgid "Found, but not right"
 msgstr "Trouvé, mais incorrect"
 
 msgid "SPF"
-msgstr ""
+msgstr "SPF"
 
 msgid "DKIM"
-msgstr ""
+msgstr "DKIM"
 
 msgid "DMARC"
-msgstr ""
+msgstr "DMARC"
 
 msgid "Return path"
 msgstr "Chemin de retour"
@@ -17005,10 +16962,8 @@ msgstr "suppression de courriels"
 msgid "email suppressions"
 msgstr "suppressions de courriels"
 
-#, fuzzy
-#| msgid "organisation"
 msgid "Notification"
-msgstr "organisation"
+msgstr "Notification"
 
 #, python-format
 msgid "%(job)s finished"
@@ -22163,32 +22118,22 @@ msgstr "Acompte à l’acceptation"
 
 #, python-format
 msgid "Part of %(product)s, which isn't in this organisation's package."
-msgstr ""
+msgstr "Fait partie de %(product)s, qui n’est pas compris dans le forfait de cette organisation."
 
-#, fuzzy
-#| msgid "Your role in this organisation can't make this change."
 msgid "Not in this organisation's package."
-msgstr "Votre rôle dans cette organisation ne permet pas ce changement."
+msgstr "Non compris dans le forfait de cette organisation."
 
-#, fuzzy
-#| msgid "record"
 msgid "record id"
-msgstr "fiche"
+msgstr "identifiant de l’enregistrement"
 
-#, fuzzy
-#| msgid "subtotal"
 msgid "subtitle"
-msgstr "sous-total"
+msgstr "sous-titre"
 
-#, fuzzy
-#| msgid "Number"
 msgid "code or number"
-msgstr "Numéro"
+msgstr "code ou numéro"
 
-#, fuzzy
-#| msgid "feature flag"
 msgid "feature"
-msgstr "indicateur de fonctionnalité"
+msgstr "fonctionnalité"
 
 msgid "search vector"
 msgstr "vecteur de recherche"
@@ -22196,180 +22141,122 @@ msgstr "vecteur de recherche"
 msgid "exact keys"
 msgstr "clés exactes"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "search document"
-msgstr "Documents"
+msgstr "document de recherche"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "search documents"
-msgstr "Documents"
+msgstr "documents de recherche"
 
-#, fuzzy
-#| msgid "trial settings"
 msgid "General settings"
-msgstr "paramètres de l’essai"
+msgstr "Paramètres généraux"
 
-#, fuzzy
-#| msgid "organisation group"
 msgid "organisation profile"
-msgstr "groupe d’organisations"
+msgstr "profil de l’organisation"
 
-#, fuzzy
-#| msgid "fiscal year end day"
 msgid "fiscal year end"
-msgstr "jour de fin d’exercice"
+msgstr "fin d’exercice"
 
 msgid "year end"
-msgstr ""
+msgstr "fin d’année"
 
-#, fuzzy
-#| msgid "tax registrations"
 msgid "Tax registrations"
-msgstr "inscriptions fiscales"
+msgstr "Inscriptions aux taxes"
 
 msgid "BN"
-msgstr ""
+msgstr "NE"
 
-#, fuzzy
-#| msgid "GST/HST cycle"
 msgid "GST/HST number"
-msgstr "Périodicité TPS/TVH"
+msgstr "numéro de TPS/TVH"
 
 msgid "QST number"
 msgstr "Numéro d’inscription à la TVQ"
 
-#, fuzzy
-#| msgid "lock dates"
 msgid "Lock dates"
-msgstr "dates de verrouillage"
+msgstr "Dates de verrouillage"
 
-#, fuzzy
-#| msgid "Close the organisation"
 msgid "close the period"
-msgstr "Fermer l’organisation"
+msgstr "clôturer la période"
 
-#, fuzzy
-#| msgid "period to"
 msgid "period lock"
-msgstr "période au"
+msgstr "verrouillage de période"
 
 msgid "invite"
-msgstr ""
+msgstr "inviter"
 
-#, fuzzy
-#| msgid "Permissions"
 msgid "permissions"
-msgstr "Autorisations"
+msgstr "autorisations"
 
-#, fuzzy
-#| msgid "organisation settings"
 msgid "Notification settings"
-msgstr "paramètres de l’organisation"
+msgstr "Paramètres des notifications"
 
-#, fuzzy
-#| msgid "email address"
 msgid "email alerts"
-msgstr "adresse courriel"
+msgstr "alertes par courriel"
 
-#, fuzzy
-#| msgid "subscription"
 msgid "Subscription and billing"
-msgstr "abonnement"
+msgstr "Abonnement et facturation"
 
-#, fuzzy
-#| msgid "trials"
 msgid "trial"
-msgstr "essais"
+msgstr "essai"
 
 msgid "history"
-msgstr ""
+msgstr "historique"
 
-#, fuzzy
-#| msgid "changes"
 msgid "who changed"
-msgstr "modifications"
+msgstr "qui a modifié"
 
-#, fuzzy
-#| msgid "sending domain"
 msgid "Email sending domain"
-msgstr "domaine d’envoi"
+msgstr "Domaine d’envoi des courriels"
 
-#, fuzzy
-#| msgid "package prices"
 msgid "Package features"
-msgstr "prix de forfaits"
+msgstr "Fonctionnalités du forfait"
 
 msgid "what's included"
-msgstr ""
+msgstr "ce qui est compris"
 
-#, fuzzy
-#| msgid "feature flag"
 msgid "feature matrix"
-msgstr "indicateur de fonctionnalité"
+msgstr "matrice des fonctionnalités"
 
-#, fuzzy
-#| msgid "supplier statements"
 msgid "Customer statements"
-msgstr "relevés des fournisseurs"
+msgstr "États de compte des clients"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "statement"
-msgstr "événements du journal d’audit"
+msgstr "état de compte"
 
 msgid "aging"
-msgstr ""
+msgstr "classement chronologique"
 
 msgid "dashboard"
-msgstr ""
+msgstr "tableau de bord"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "report home"
-msgstr "Note de crédit"
+msgstr "accueil des rapports"
 
-#, fuzzy
-#| msgid "Stripe customer"
 msgid "customers"
-msgstr "Client Stripe"
+msgstr "clients"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "suppliers"
-msgstr "fournisseur"
+msgstr "fournisseurs"
 
 msgid "GIFI"
-msgstr ""
+msgstr "IGRF"
 
-#, fuzzy
-#| msgid "Number"
 msgid "Journals"
-msgstr "Numéro"
+msgstr "Journaux"
 
-#, fuzzy
-#| msgid "manual journals"
 msgid "manual journal"
-msgstr "écritures de journal manuelles"
+msgstr "écriture manuelle"
 
-#, fuzzy
-#| msgid "General ledger"
 msgid "general ledger"
-msgstr "Grand livre"
+msgstr "grand livre"
 
-#, fuzzy
-#| msgid "file"
 msgid "files"
-msgstr "fichier"
+msgstr "fichiers"
 
-#, fuzzy
-#| msgid "receipt sent at"
 msgid "receipts"
-msgstr "reçu envoyé le"
+msgstr "reçus"
 
 msgid "inbox"
-msgstr ""
+msgstr "boîte de réception"
 
 msgid "Reveal hidden values such as SIN and bank account numbers (password confirmed, logged)"
 msgstr "Afficher les valeurs masquées comme le NAS et les numéros de compte bancaire (mot de passe confirmé, journalisé)"
