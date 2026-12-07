@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2405   Remaining: 382   Progress: 86.29%
+TOTAL ATOMIC TASKS: 2787   Completed: 2406   Remaining: 381   Progress: 86.33%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3098,7 +3098,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-02-T17 — Translate fixed assets & CCA (register, SL/DB, CCA classes (catégories de DPA), UCC (FNACC), half-year rule, full-CCA-as-loss option, disposals, templates importer)
 ✅ X-02-T18 — Translate finance module (loan register, amortisation schedule, early repayment, credit-terms interest, finance KPIs)
 ✅ X-02-T19 — Translate projects & time, Sheets (menus, function names kept in EN syntax =GL() with FR help text), budgets, multi-currency
-❌ X-02-T20 — Translate HR & payroll screens (employee master, TD1 labels, leave, onboarding, pay runs, benefits with T4 box labels, worker-classification factors, remittances, year-end slips, ROE)
+✅ X-02-T20 — Translate HR & payroll screens (employee master, TD1 labels, leave, onboarding, pay runs, benefits with T4 box labels, worker-classification factors, remittances, year-end slips, ROE)
 ❌ X-02-T21 — Translate practice management & settings (service catalogue, engagements, document requests, deadline calendar, task board, all settings pages incl. lock dates)
 ❌ X-02-T22 — Translate backend API error catalogue and enum labels (numo9/errors.py, choices) + DRF validation messages
 ✅ X-02-T23 — Contact.document_language (en-CA/fr-CA/bilingual) + email_language, QC-address default rule, migration, API, contact editor field with auto-suggest hint

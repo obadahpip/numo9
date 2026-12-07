@@ -17281,7 +17281,7 @@ msgid "The figures of a validated, active or superseded edition can't change. Re
 msgstr "Les données d’une édition validée, en vigueur ou remplacée ne peuvent pas changer. Rouvrez une édition validée comme brouillon, ou téléversez une édition corrigée."
 
 msgid "up to"
-msgstr ""
+msgstr "jusqu’à"
 
 msgid "constant"
 msgstr "constante"
@@ -22592,7 +22592,7 @@ msgid "last sent at"
 msgstr "dernier envoi le"
 
 msgid "invitation"
-msgstr ""
+msgstr "invitation"
 
 msgid "invitations"
 msgstr "invitations"
