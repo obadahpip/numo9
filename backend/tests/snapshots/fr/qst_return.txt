@@ -1,0 +1,25 @@
+Boulangerie Laval Inc.
+NUMO9
+Les chiffres bâtissent un avenir meilleur
+Déclaration de TVQ
+Numéro d’inscription à la TVQ : 1234567890TQ0001
+Formulaire de Revenu Québec FPZ-500 (FPZ-500-V)
+Période de déclaration : du 1 juin 2026 au 30 juin 2026
+Date limite : 31 juill. 2026
+Méthode normale · Brouillon · version 1
+LIGNE DESCRIPTION MONTANT
+101 Total des fournitures 1 200,00 $
+203 TVQ perçue ou à percevoir 99,75 $
+204 Redressements à ajouter à la TVQ nette 0,00 $
+205 Total de la TVQ et des redressements 99,75 $
+206 Remboursements de la taxe sur les intrants (RTI) 44,89 $
+207 Redressements à déduire 0,00 $
+208 Total des RTI et des redressements 44,89 $
+209 Taxe nette (TVQ) 54,86 $
+210 Acomptes provisionnels 0,00 $
+211 Remboursements 0,00 $
+212 Total des autres crédits 0,00 $
+213 Solde (ligne 209 moins ligne 212) 54,86 $
+214 Remboursement demandé 0,00 $
+215 Paiement 54,86 $
+Préparé avec Numo9 Page 1 de 1

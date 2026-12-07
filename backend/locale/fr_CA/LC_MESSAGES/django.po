@@ -2349,10 +2349,8 @@ msgstr "%(bill)s de %(supplier)s (%(date)s, %(total)s) ressemble à %(other)s (%
 msgid "Total within %"
 msgstr "Total à moins de %"
 
-#, fuzzy
-#| msgid "Created"
 msgid "A draft bill"
-msgstr "Créé"
+msgstr "Une facture fournisseur en brouillon"
 
 msgid "the same invoice number"
 msgstr "le même numéro de facture"
@@ -2481,10 +2479,9 @@ msgstr "Les soldes d'ouverture repris de l'ancien système sont vides, ne s'équ
 msgid "The conversion at %(conversion_date)s: %(problem)s. Opening balances are where the balance sheet starts — debits %(debit)s, credits %(credit)s."
 msgstr "La conversion au %(conversion_date)s : %(problem)s. Le bilan part des soldes d'ouverture — débits %(debit)s, crédits %(credit)s."
 
-#, fuzzy, python-format
-#| msgid "conversion rate (30 days)"
+#, python-format
 msgid "Conversion at %(date)s"
-msgstr "taux de conversion (30 jours)"
+msgstr "Conversion au %(date)s"
 
 msgid "no opening balances were entered"
 msgstr "aucun solde d'ouverture n'a été saisi"
@@ -6267,10 +6264,8 @@ msgstr "Facture"
 msgid "Credit note"
 msgstr "Note de crédit"
 
-#, fuzzy
-#| msgid "arguments"
 msgid "Payment"
-msgstr "arguments"
+msgstr "Paiement"
 
 msgid "Statement sent"
 msgstr ""
@@ -8601,20 +8596,17 @@ msgstr ""
 msgid "%(name)s, added to %(organisation)s, contains a virus (%(signature)s). It was moved to quarantine and can't be opened or downloaded. If you expected this file, ask the sender for a clean copy."
 msgstr ""
 
-#, fuzzy, python-format
-#| msgid "%(loan)s has no loan account yet. Confirm its accounts first."
+#, python-format
 msgid "%(loan)s has no interest or accrued interest account, so its interest can't be accrued. Confirm its accounts first."
-msgstr "%(loan)s n’a pas encore de compte de prêt. Confirmez d’abord ses comptes."
+msgstr "%(loan)s n’a pas de compte d’intérêts ni d’intérêts courus : ses intérêts ne peuvent donc pas être comptabilisés d’avance. Confirmez d’abord ses comptes."
 
-#, fuzzy, python-format
-#| msgid "Reporting period: %(start)s to %(end)s"
+#, python-format
 msgid "Interest accrued on %(loan)s from %(start)s to %(end)s"
-msgstr "Période de déclaration : du %(start)s au %(end)s"
+msgstr "Intérêts courus sur %(loan)s du %(start)s au %(end)s"
 
-#, fuzzy, python-format
-#| msgid "The statement line of %(date)s (%(amount)s) is already reconciled."
+#, python-format
 msgid "The interest accrual of %(loan)s at %(date)s (%(amount)s) is held: %(reason)s"
-msgstr "La ligne de relevé du %(date)s (%(amount)s) est déjà rapprochée."
+msgstr "La comptabilisation des intérêts courus de %(loan)s au %(date)s (%(amount)s) est retenue : %(reason)s"
 
 #, python-format
 msgid "Enter the rate as a number, for example 6.99, 6.99% or 0.0699."
@@ -8666,74 +8658,62 @@ msgstr "Ce bien n’existe pas dans cette organisation."
 
 #, python-format
 msgid "The spend of %(amount)s on %(date)s is already reconciled. Unreconcile it first, then confirm it as the loan payment."
-msgstr ""
+msgstr "La dépense de %(amount)s du %(date)s est déjà rapprochée. Annulez d’abord son rapprochement, puis confirmez-la comme paiement du prêt."
 
-#, fuzzy, python-format
-#| msgid "%(date)s isn't one of the schedule's dates."
+#, python-format
 msgid "Payment %(n)s isn't in the schedule."
-msgstr "Le %(date)s n’est pas l’une des dates du calendrier."
+msgstr "Le versement %(n)s ne figure pas au tableau."
 
 #, python-format
 msgid "Extra payment of %(amount)s with payment %(n)s (bank line of %(date)s)"
-msgstr ""
+msgstr "Paiement supplémentaire de %(amount)s avec le versement %(n)s (ligne bancaire du %(date)s)"
 
 #, python-format
 msgid "With the extra payment, payment %(n)s would be %(payment)s, not the bank's %(amount)s. Choose a fee or a variance account for the difference instead."
-msgstr ""
+msgstr "Avec le paiement supplémentaire, le versement %(n)s serait de %(payment)s, et non de %(amount)s comme à la banque. Choisissez plutôt un compte de frais ou d’écart pour la différence."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose a bank line of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez une ligne bancaire de cette organisation."
 
-#, fuzzy, python-format
-#| msgid "The statement line of %(date)s (%(amount)s) is already reconciled."
+#, python-format
 msgid "The bank line of %(date)s (%(amount)s) is already matched, coded or used by a loan payment."
-msgstr "La ligne de relevé du %(date)s (%(amount)s) est déjà rapprochée."
+msgstr "La ligne bancaire du %(date)s (%(amount)s) est déjà rapprochée, imputée ou utilisée par un versement de prêt."
 
 #, python-format
 msgid "Money %(direction)s can't be a payment of %(loan)s: a borrowed loan is paid out of the bank, a lent loan is paid into it."
-msgstr ""
+msgstr "Un montant %(direction)s ne peut pas être un versement de %(loan)s : un prêt emprunté est remboursé à partir de la banque, un prêt consenti y est remboursé."
 
-#, fuzzy
-#| msgid "kind"
 msgid "in"
-msgstr "type"
+msgstr "reçu"
 
-#, fuzzy
-#| msgid "Count"
 msgid "out"
-msgstr "Nombre"
+msgstr "sorti"
 
 #, python-format
 msgid "Payment %(n)s of %(loan)s isn't waiting to be posted%(posted)s."
-msgstr ""
+msgstr "Le versement %(n)s de %(loan)s n’est pas en attente de comptabilisation%(posted)s."
 
-#, fuzzy, python-format
-#| msgid "Write and post manual journals"
+#, python-format
 msgid " (it is posted by journal %(journal)s)"
-msgstr "Rédiger et passer des écritures manuelles"
+msgstr " (il est comptabilisé par l’écriture %(journal)s)"
 
 #, python-format
 msgid "The bank line is %(amount)s, %(gap)s %(more)s than payment %(n)s (%(payment)s). Choose where the difference goes: extra principal, a loan fee or a variance account."
-msgstr ""
+msgstr "La ligne bancaire est de %(amount)s, soit %(gap)s de %(more)s que le versement %(n)s (%(payment)s). Choisissez où va la différence : capital supplémentaire, frais de prêt ou compte d’écart."
 
-#, fuzzy
-#| msgid "Before tax"
 msgid "more"
-msgstr "Avant taxes"
+msgstr "plus"
 
 msgid "less"
-msgstr ""
+msgstr "moins"
 
 #, python-format
 msgid "The bank line is %(gap)s less than payment %(n)s: only a variance account can take a shortfall."
-msgstr ""
+msgstr "La ligne bancaire est inférieure de %(gap)s au versement %(n)s : seul un compte d’écart peut recevoir un manque."
 
-#, fuzzy, python-format
-#| msgid "Choose the bank account the money comes from or goes to."
+#, python-format
 msgid "Choose the account the difference of %(gap)s goes to."
-msgstr "Choisissez le compte bancaire d’où vient ou où va l’argent."
+msgstr "Choisissez le compte où va la différence de %(gap)s."
 
 msgid "interest income"
 msgstr "revenus d’intérêts"
@@ -9031,68 +9011,61 @@ msgstr "Jusqu’à quatre indicateurs financiers (dette, couverture, escomptes),
 
 #, python-format
 msgid "Row %(row)s: “%(value)s” in %(column)s isn't an amount. Enter it like 1,234.56."
-msgstr ""
+msgstr "Ligne %(row)s : « %(value)s » dans %(column)s n’est pas un montant. Entrez-le comme 1 234,56."
 
 #, python-format
 msgid "Row %(row)s has no date. Every row needs the payment date."
-msgstr ""
+msgstr "La ligne %(row)s n’a pas de date. Chaque ligne exige la date du versement."
 
 #, python-format
 msgid "Row %(row)s: “%(value)s” isn't a date. Enter it like 2027-02-01 or 1 Feb 2027."
-msgstr ""
+msgstr "Ligne %(row)s : « %(value)s » n’est pas une date. Entrez-la comme 2027-02-01 ou 1 févr. 2027."
 
 msgid "The file has no date column. Name the columns Date, Payment, Interest, Principal and Balance (any of them but the date may be missing)."
-msgstr ""
+msgstr "Le fichier n’a pas de colonne de date. Nommez les colonnes Date, Versement, Intérêts, Capital et Solde (toutes sauf la date peuvent manquer)."
 
 msgid "The file has no payment, interest, principal or balance column."
-msgstr ""
+msgstr "Le fichier n’a pas de colonne de versement, d’intérêts, de capital ni de solde."
 
 #, python-format
 msgid "%(name)s can't be read as an Excel workbook."
-msgstr ""
+msgstr "%(name)s ne peut pas être lu comme classeur Excel."
 
 #, python-format
 msgid "%(name)s isn't a CSV or Excel file. For a PDF statement, type its rows in instead."
-msgstr ""
+msgstr "%(name)s n’est pas un fichier CSV ou Excel. Pour un relevé en PDF, tapez plutôt ses lignes."
 
-#
 msgid "The file is empty."
 msgstr "Le fichier est vide."
 
-#, fuzzy
-#| msgid "The file has no lines."
 msgid "The file has no rows with figures."
-msgstr "Le fichier ne contient aucune ligne."
+msgstr "Le fichier n’a aucune ligne avec des chiffres."
 
 #, python-format
 msgid "Row %(row)s has no figures. Enter at least the balance or the payment."
-msgstr ""
+msgstr "La ligne %(row)s n’a pas de chiffres. Entrez au moins le solde ou le versement."
 
-#, fuzzy
-#| msgid "Enter a factor above zero."
 msgid "Enter at least one row."
-msgstr "Entrez un facteur supérieur à zéro."
+msgstr "Entrez au moins une ligne."
 
-#, fuzzy
-#| msgid "The lender's stated payment, for a custom payment."
 msgid "The lender's statement agrees with the schedule."
-msgstr "Le versement indiqué par le prêteur, pour un versement personnalisé."
+msgstr "Le relevé du prêteur concorde avec le tableau."
 
 #, python-format
 msgid "The lender's statement shows a balance of %(lender)s, but the schedule shows %(schedule)s after the %(date)s payment. Review the payment or record a rate change."
-msgstr ""
+msgstr "Le relevé du prêteur indique un solde de %(lender)s, mais le tableau indique %(schedule)s après le versement du %(date)s. Vérifiez le versement ou enregistrez un changement de taux."
 
 #, python-format
 msgid "The lender's statement shows interest of %(lender)s on the %(date)s payment, but the schedule shows %(schedule)s. Review the payment or record a rate change."
-msgstr ""
+msgstr "Le relevé du prêteur indique des intérêts de %(lender)s sur le versement du %(date)s, mais le tableau indique %(schedule)s. Vérifiez le versement ou enregistrez un changement de taux."
 
 #, python-format
 msgid "The lender's statement shows principal of %(lender)s on the %(date)s payment, but the schedule shows %(schedule)s. Review the payment or record a rate change."
-msgstr ""
+msgstr "Le relevé du prêteur indique un capital de %(lender)s sur le versement du %(date)s, mais le tableau indique %(schedule)s. Vérifiez le versement ou enregistrez un changement de taux."
 
 #, python-format
 msgid "The lender's statement shows a payment of %(lender)s on %(date)s, but the schedule shows %(schedule)s. Review the payment or record a rate change."
-msgstr ""
+msgstr "Le relevé du prêteur indique un versement de %(lender)s le %(date)s, mais le tableau indique %(schedule)s. Vérifiez le versement ou enregistrez un changement de taux."
 
 msgid "Vehicle loan"
 msgstr "Prêt automobile"
@@ -9181,16 +9154,14 @@ msgstr "Refinancé"
 msgid "Written off"
 msgstr "Radié"
 
-#, fuzzy
-#| msgid "Reversed automatically on its reversal date"
 msgid "Automatically on the payment date"
-msgstr "Contrepassée automatiquement à sa date de contrepassation"
+msgstr "Automatiquement à la date du versement"
 
 msgid "When the bank line is matched"
-msgstr ""
+msgstr "Lorsque la ligne bancaire est rapprochée"
 
 msgid "Only when someone confirms"
-msgstr ""
+msgstr "Seulement lorsqu’une personne confirme"
 
 msgid "Conversion balances"
 msgstr "Soldes de conversion"
@@ -9324,20 +9295,14 @@ msgstr "solde d’ouverture enregistré par"
 msgid "opening entry"
 msgstr "écriture d’ouverture"
 
-#, fuzzy
-#| msgid "payments left"
 msgid "payments post"
-msgstr "versements restants"
+msgstr "les versements sont comptabilisés"
 
-#, fuzzy
-#| msgid "overdue items"
 msgid "overdue after (days)"
-msgstr "éléments en retard"
+msgstr "en souffrance après (jours)"
 
-#, fuzzy
-#| msgid "loan fee"
 msgid "late fee"
-msgstr "frais de prêt"
+msgstr "frais de retard"
 
 msgid "loan"
 msgstr "prêt"
@@ -9381,10 +9346,8 @@ msgstr "Remboursement"
 msgid "memo"
 msgstr "mémo"
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "journal entry"
-msgstr "Comptabilité"
+msgstr "écriture de journal"
 
 msgid "loan event"
 msgstr "événement du prêt"
@@ -9406,7 +9369,7 @@ msgid "Payment %(n)s is posted: it can't be changed or deleted. Reverse its jour
 msgstr "Le paiement %(n)s est comptabilisé : il ne peut être ni modifié ni supprimé. Contrepassez son écriture, puis recalculez le calendrier."
 
 msgid "line ID"
-msgstr ""
+msgstr "ID de la ligne"
 
 msgid "schedule version"
 msgstr "version du calendrier"
@@ -9417,10 +9380,8 @@ msgstr "numéro du paiement"
 msgid "payment date"
 msgstr "date de paiement"
 
-#, fuzzy
-#| msgid "arguments"
 msgid "payment"
-msgstr "arguments"
+msgstr "versement"
 
 msgid "interest"
 msgstr "intérêts"
@@ -9431,15 +9392,11 @@ msgstr "capital"
 msgid "cumulative interest"
 msgstr "intérêts cumulés"
 
-#, fuzzy
-#| msgid "first payment"
 msgid "extra payment"
-msgstr "premier paiement"
+msgstr "paiement supplémentaire"
 
-#, fuzzy
-#| msgid "journal"
 msgid "posted journal"
-msgstr "écriture"
+msgstr "écriture comptabilisée"
 
 msgid "loan schedule line"
 msgstr "ligne du calendrier de prêt"
@@ -9447,35 +9404,23 @@ msgstr "ligne du calendrier de prêt"
 msgid "loan schedule lines"
 msgstr "lignes du calendrier de prêt"
 
-#, fuzzy
-#| msgid "loan rate change"
 msgid "Rate change"
-msgstr "changement de taux du prêt"
+msgstr "Changement de taux"
 
-#, fuzzy
-#| msgid "Bank payment"
 msgid "Extra payment"
-msgstr "Paiement bancaire"
+msgstr "Paiement supplémentaire"
 
-#, fuzzy
-#| msgid "payment method"
 msgid "Payment holiday"
-msgstr "mode de paiement"
+msgstr "Congé de versement"
 
-#, fuzzy
-#| msgid "business structure"
 msgid "Restructure"
-msgstr "structure de l’entreprise"
+msgstr "Restructuration"
 
-#, fuzzy
-#| msgid "first payment"
 msgid "from payment"
-msgstr "premier paiement"
+msgstr "à partir du versement"
 
-#, fuzzy
-#| msgid "recurring bill"
 msgid "recurring"
-msgstr "facture fournisseur récurrente"
+msgstr "récurrent"
 
 msgid "until"
 msgstr "jusqu’au"
@@ -9485,99 +9430,65 @@ msgstr "jusqu’au"
 msgid "payments"
 msgstr "arguments"
 
-#, fuzzy
-#| msgid "loan rate change"
 msgid "rate change"
-msgstr "changement de taux du prêt"
+msgstr "changement de taux"
 
-#, fuzzy
-#| msgid "loan schedule version"
 msgid "loan schedule event"
-msgstr "version du calendrier de prêt"
+msgstr "événement du tableau du prêt"
 
-#, fuzzy
-#| msgid "loan schedule versions"
 msgid "loan schedule events"
-msgstr "versions du calendrier de prêt"
+msgstr "événements du tableau du prêt"
 
-#, fuzzy
-#| msgid "interest account"
 msgid "Interest accrual"
-msgstr "compte d’intérêts"
+msgstr "Intérêts courus"
 
-#, fuzzy
-#| msgid "statement lines"
 msgid "Statement interest"
-msgstr "lignes de relevé"
+msgstr "Intérêts du relevé"
 
 msgid "Held"
-msgstr ""
+msgstr "Retenue"
 
 msgid "Overdue"
 msgstr "En retard"
 
-#, fuzzy
-#| msgid "Daily"
 msgid "Daily job"
-msgstr "Quotidienne"
+msgstr "Tâche quotidienne"
 
-#, fuzzy
-#| msgid "changed by the person"
 msgid "Posted by a person"
-msgstr "modifiée par la personne"
+msgstr "Comptabilisée par une personne"
 
-#, fuzzy
-#| msgid "Bank and cash"
 msgid "Bank match"
-msgstr "Banque et encaisse"
+msgstr "Rapprochement bancaire"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "Lender statement"
-msgstr "événements du journal d’audit"
+msgstr "Relevé du prêteur"
 
-#, fuzzy
-#| msgid "principal"
 msgid "extra principal"
-msgstr "capital"
+msgstr "capital supplémentaire"
 
 msgid "fee"
 msgstr "frais"
 
-#, fuzzy
-#| msgid "Balance"
 msgid "variance"
-msgstr "Solde"
+msgstr "écart"
 
-#, fuzzy
-#| msgid "transfer account"
 msgid "variance account"
-msgstr "compte de virement"
+msgstr "compte d’écart"
 
-#, fuzzy
-#| msgid "finished at"
 msgid "notified at"
-msgstr "terminée le"
+msgstr "avisé le"
 
-#, fuzzy
-#| msgid "cumulative interest"
 msgid "calculated interest"
-msgstr "intérêts cumulés"
+msgstr "intérêts calculés"
 
-#, fuzzy
-#| msgid "On posting"
 msgid "loan posting"
-msgstr "À la comptabilisation"
+msgstr "écriture de prêt"
 
-#, fuzzy
-#| msgid "On posting"
 msgid "loan postings"
-msgstr "À la comptabilisation"
+msgstr "écritures de prêt"
 
-#, fuzzy
-#| msgid "accrued interest account"
 msgid "accrue loan interest at month end"
-msgstr "compte d’intérêts courus"
+msgstr "comptabiliser les intérêts courus des prêts à la fin du mois"
 
 msgid "charge late interest automatically each month"
 msgstr "facturer les intérêts de retard automatiquement chaque mois"
@@ -9597,28 +9508,20 @@ msgstr "compte des frais d’intérêts"
 msgid "penalties account (not deductible)"
 msgstr "compte des pénalités (non déductibles)"
 
-#, fuzzy
-#| msgid "Change settings"
 msgid "finance settings"
-msgstr "Modifier les paramètres"
+msgstr "paramètres des finances"
 
-#, fuzzy
-#| msgid "Change settings"
 msgid "Finance settings"
-msgstr "Modifier les paramètres"
+msgstr "Paramètres des finances"
 
-#, fuzzy
-#| msgid "file"
 msgid "CSV file"
-msgstr "fichier"
+msgstr "Fichier CSV"
 
-#, fuzzy
-#| msgid "result file"
 msgid "Excel file"
-msgstr "fichier de résultats"
+msgstr "Fichier Excel"
 
 msgid "Typed in from a PDF or paper statement"
-msgstr ""
+msgstr "Tapé à partir d’un relevé en PDF ou papier"
 
 msgid "reviewed at"
 msgstr "révisée le"
@@ -9626,33 +9529,23 @@ msgstr "révisée le"
 msgid "reviewed by"
 msgstr "révisée par"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "lender statement"
-msgstr "événements du journal d’audit"
+msgstr "relevé du prêteur"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "lender statements"
-msgstr "événements du journal d’audit"
+msgstr "relevés du prêteur"
 
 msgid "row"
 msgstr "ligne"
 
-#, fuzzy
-#| msgid "Balance"
 msgid "balance"
-msgstr "Solde"
+msgstr "solde"
 
-#, fuzzy
-#| msgid "supplier statement line"
 msgid "lender statement line"
-msgstr "ligne de relevé du fournisseur"
+msgstr "ligne du relevé du prêteur"
 
-#, fuzzy
-#| msgid "supplier statement lines"
 msgid "lender statement lines"
-msgstr "lignes de relevé du fournisseur"
+msgstr "lignes du relevé du prêteur"
 
 msgid "A line of the supplier's statement"
 msgstr "Une ligne du relevé du fournisseur"
@@ -9743,69 +9636,58 @@ msgstr "Voir les intérêts et escomptes des conditions de crédit : l’aperçu
 msgid "Run late interest, record supplier interest and change the credit-terms accounts (they post journals)"
 msgstr "Calculer les intérêts de retard, inscrire les intérêts des fournisseurs et modifier les comptes des conditions de crédit (des écritures sont comptabilisées)"
 
-#, fuzzy, python-format
-#| msgid "%(loan)s is %(status)s: it can't be opened."
+#, python-format
 msgid "%(loan)s is %(status)s: only an active loan's payments are posted."
-msgstr "%(loan)s est %(status)s : son solde d’ouverture ne peut pas être enregistré."
+msgstr "%(loan)s est %(status)s : seuls les versements d’un prêt actif sont comptabilisés."
 
-#, fuzzy, python-format
-#| msgid "%(loan)s has no loan account yet. Confirm its accounts first."
+#, python-format
 msgid "%(loan)s has no %(accounts)s. Confirm its accounts first, then post the payment."
-msgstr "%(loan)s n’a pas encore de compte de prêt. Confirmez d’abord ses comptes."
+msgstr "%(loan)s n’a pas %(accounts)s. Confirmez d’abord ses comptes, puis comptabilisez le versement."
 
 msgid " and "
-msgstr ""
+msgstr " et "
 
-#, fuzzy, python-format
-#| msgid "%(loan)s is in %(currency)s. Loans in another currency than %(base)s can be activated once foreign-currency posting (R-02) is available."
+#, python-format
 msgid "%(loan)s is in %(currency)s: its payments are posted in %(currency)s with the foreign-currency revaluation (R-02), not automatically."
-msgstr "%(loan)s est en %(currency)s. Les prêts dans une autre devise que %(base)s pourront être activés lorsque les écritures en devises (R-02) seront offertes."
+msgstr "%(loan)s est en %(currency)s : ses versements sont comptabilisés en %(currency)s avec la réévaluation en devises (R-02), pas automatiquement."
 
-#, fuzzy, python-format
-#| msgid "Choose the account the money leaves and the account it goes to."
+#, python-format
 msgid "Choose the account the difference of %(amount)s goes to."
-msgstr "Choisissez le compte d'où part l'argent et le compte où il arrive."
+msgstr "Choisissez le compte où va la différence de %(amount)s."
 
-#, fuzzy, python-format
-#| msgid "This finding is %(status)s: there is nothing to fix."
+#, python-format
 msgid "The payment is %(amount)s: there is nothing to post."
-msgstr "Ce constat est %(status)s : il n'y a rien à corriger."
+msgstr "Le versement est de %(amount)s : il n’y a rien à comptabiliser."
 
 #, python-format
 msgid "Payment %(n)s of %(loan)s (%(date)s, %(amount)s) is held: %(reason)s It posts by itself once that date is open again; Numo9 never moves it to another date."
-msgstr ""
+msgstr "Le versement %(n)s de %(loan)s (%(date)s, %(amount)s) est retenu : %(reason)s Il sera comptabilisé automatiquement dès que cette date sera de nouveau ouverte; Numo9 ne le déplace jamais à une autre date."
 
-#, fuzzy, python-format
-#| msgid "This comparison applies to amounts only."
+#, python-format
 msgid "%(loan)s has no payment %(n)s in its schedule."
-msgstr "Cette comparaison s’applique aux montants seulement."
+msgstr "%(loan)s n’a pas de versement %(n)s dans son tableau."
 
-#, fuzzy, python-format
-#| msgid "The code %(code)s is already used by the unit %(name)s."
+#, python-format
 msgid "Payment %(n)s of %(loan)s is already posted by journal %(journal)s."
-msgstr "Le code %(code)s est déjà utilisé par l’unité %(name)s."
+msgstr "Le versement %(n)s de %(loan)s est déjà comptabilisé par l’écriture %(journal)s."
 
 #, python-format
 msgid "Payment %(n)s of %(loan)s is skipped (a payment holiday): nothing to post."
-msgstr ""
+msgstr "Le versement %(n)s de %(loan)s est sauté (un congé de versement) : rien à comptabiliser."
 
-#, fuzzy, python-format
-#| msgid "%(account)s isn't a bank account. Choose the bank account payments come from."
+#, python-format
 msgid "%(loan)s has no bank account. Choose the account its payments come from."
-msgstr "%(account)s n’est pas un compte bancaire. Choisissez le compte bancaire d’où partent les versements."
+msgstr "%(loan)s n’a pas de compte bancaire. Choisissez le compte à partir duquel ses versements sont faits."
 
-#, fuzzy, python-format
-#| msgid "Correction of the opening balances at %(date)s — %(reason)s"
+#, python-format
 msgid "Payment %(n)s of %(count)s — %(loan)s"
-msgstr "Correction des soldes d’ouverture au %(date)s — %(reason)s"
+msgstr "Versement %(n)s sur %(count)s — %(loan)s"
 
-#, fuzzy
-#| msgid "%(name)s has no statement lines. Download the statement again for a period with transactions."
 msgid "Name one bank line: a statement line or a bank transaction."
-msgstr "%(name)s ne contient aucune ligne de relevé. Téléchargez de nouveau le relevé pour une période qui comporte des opérations."
+msgstr "Indiquez une ligne bancaire : une ligne de relevé ou une opération bancaire."
 
 msgid "Upload a file or type the statement's rows in."
-msgstr ""
+msgstr "Téléversez un fichier ou tapez les lignes du relevé."
 
 msgid "Lines of credit"
 msgstr "Marges de crédit"
@@ -9951,7 +9833,7 @@ msgid "Tax share"
 msgstr "Part des taxes"
 
 msgid "GL"
-msgstr "GL"
+msgstr "Grand livre"
 
 msgid "One-book entries"
 msgstr "Écritures d’un seul livre"
@@ -10072,190 +9954,134 @@ msgstr "Le solde d'un compte de prêt au grand livre ne correspond pas à ce que
 msgid "%(loan)s: %(account)s shows %(ledger)s owed in the general ledger but the schedule shows %(schedule)s after the payments posted (difference %(difference)s). Look for a payment posted by hand to the loan account or a loan journal reversed without recalculating; post the payment from the loan's Postings tab or record the change on the schedule."
 msgstr "%(loan)s : %(account)s présente %(ledger)s dû au grand livre, mais l'échéancier indique %(schedule)s après les paiements comptabilisés (écart %(difference)s). Cherchez un paiement comptabilisé à la main au compte du prêt ou une écriture de prêt contrepassée sans recalcul; comptabilisez le paiement depuis l'onglet Écritures du prêt ou consignez le changement dans l'échéancier."
 
-#, fuzzy
-#| msgid "new annual rate (%)"
 msgid "Enter the new annual rate."
-msgstr "nouveau taux annuel (%)"
+msgstr "Entrez le nouveau taux annuel."
 
-#, fuzzy
-#| msgid "Enter an amount above zero."
 msgid "Enter an extra amount above zero."
-msgstr "Entrez un montant supérieur à zéro."
+msgstr "Entrez un montant supplémentaire supérieur à zéro."
 
-#, fuzzy
-#| msgid "The start date must be on or before the end date."
 msgid "The last extra payment can't be before the first."
-msgstr "La date de début doit être égale ou antérieure à la date de fin."
+msgstr "Le dernier paiement supplémentaire ne peut pas précéder le premier."
 
 msgid "Say what the restructure changes: the rate, the number of payments left, the payment type or the payment."
-msgstr ""
+msgstr "Indiquez ce que change la restructuration : le taux, le nombre de versements restants, le type de versement ou le versement."
 
-#, fuzzy
-#| msgid "Enter the English name."
 msgid "Enter the lender's payment."
-msgstr "Entrez le nom anglais."
+msgstr "Entrez le versement du prêteur."
 
-#, fuzzy
-#| msgid "Enter a percentage from 1 to 100."
 msgid "Enter a rate from 0 % to 100 %."
-msgstr "Entrez un pourcentage de 1 à 100."
+msgstr "Entrez un taux de 0 % à 100 %."
 
-#, fuzzy
-#| msgid "Enter an amount (0 or more)."
 msgid "Enter an amount, for example 100."
-msgstr "Saisissez un montant (0 ou plus)."
+msgstr "Entrez un montant, par exemple 100."
 
-#, fuzzy
-#| msgid "Enter a rate of zero or more."
 msgid "Enter an amount of zero or more."
-msgstr "Saisissez un taux de zéro ou plus."
+msgstr "Entrez un montant de zéro ou plus."
 
-#, fuzzy
-#| msgid "Use csv or xlsx."
 msgid "Use pdf or xlsx."
-msgstr "Utilisez csv ou xlsx."
+msgstr "Utilisez pdf ou xlsx."
 
-#, fuzzy
-#| msgid "No"
 msgid "No."
-msgstr "Non"
+msgstr "N°"
 
 msgid "Payment date"
 msgstr "Date du versement"
 
 msgid "Extra"
-msgstr ""
+msgstr "Supplémentaire"
 
-#, fuzzy
-#| msgid "interest"
 msgid "Interest"
-msgstr "intérêts"
+msgstr "Intérêts"
 
-#, fuzzy
-#| msgid "principal"
 msgid "Principal"
-msgstr "capital"
+msgstr "Capital"
 
-#, fuzzy
-#| msgid "Opening balance"
 msgid "Closing balance"
-msgstr "Solde d’ouverture"
+msgstr "Solde de clôture"
 
-#, fuzzy
-#| msgid "cumulative interest"
 msgid "Cumulative interest"
-msgstr "intérêts cumulés"
+msgstr "Intérêts cumulés"
 
-#, fuzzy
-#| msgid "Annual"
 msgid "Annual rate"
-msgstr "Annuel"
+msgstr "Taux annuel"
 
-#, fuzzy
-#| msgid "schedule version"
 msgid "Schedule version"
-msgstr "version du calendrier"
+msgstr "Version du tableau"
 
-#, fuzzy
-#| msgid "Number of months"
 msgid "Number of payments"
-msgstr "Nombre de mois"
+msgstr "Nombre de versements"
 
-#, fuzzy
-#| msgid "Late interest"
 msgid "Total interest"
-msgstr "Intérêts de retard"
+msgstr "Total des intérêts"
 
-#, fuzzy
-#| msgid "totals"
 msgid "Total cost"
-msgstr "totaux"
+msgstr "Coût total"
 
 msgid "Interest this year (calendar)"
-msgstr ""
+msgstr "Intérêts de l’année (civile)"
 
-#, fuzzy
-#| msgid "fiscal year end day"
 msgid "Interest this fiscal year"
-msgstr "jour de fin d’exercice"
+msgstr "Intérêts de l’exercice"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "Interest remaining"
-msgstr "Créer des organisations clientes"
+msgstr "Intérêts restants"
 
-#, fuzzy
-#| msgid "payment date"
 msgid "Payoff date"
-msgstr "date de paiement"
+msgstr "Date de remboursement final"
 
 msgid "As of"
-msgstr ""
+msgstr "Au"
 
-#, fuzzy
-#| msgid "Scheduled"
 msgid "Schedule"
-msgstr "Prévu"
+msgstr "Tableau"
 
 msgid "A revolving line of credit has no payment schedule: its interest is worked out on each statement from the draws and repayments."
-msgstr ""
+msgstr "Une marge de crédit renouvelable n’a pas de tableau de versements : ses intérêts sont calculés sur chaque relevé à partir des avances et des remboursements."
 
-#, fuzzy
-#| msgid "Enter the disbursement date and the first payment date before activating %(loan)s: the schedule starts from them."
 msgid "Enter the amount, the term and the first payment date to see the schedule."
-msgstr "Entrez la date de décaissement et la date du premier versement avant d’activer %(loan)s : le calendrier part de ces dates."
+msgstr "Entrez le montant, la durée et la date du premier versement pour voir le tableau."
 
 msgid "A draft loan's terms are edited directly; recalculation events are for active loans."
-msgstr ""
+msgstr "Les conditions d’un prêt en brouillon se modifient directement; les événements de recalcul s’appliquent aux prêts actifs."
 
-#, fuzzy
-#| msgid "Say why the rate changes (the lender's notice, a prime rate change…)."
 msgid "Say why the schedule changes (the lender's notice, an extra payment…)."
-msgstr "Indiquez pourquoi le taux change (avis du prêteur, variation du taux préférentiel…)."
+msgstr "Indiquez pourquoi le tableau change (l’avis du prêteur, un paiement supplémentaire…)."
 
-#, fuzzy
-#| msgid "Enter a rate of zero or more."
 msgid "Enter an extra amount of zero or more."
-msgstr "Saisissez un taux de zéro ou plus."
+msgstr "Entrez un montant supplémentaire de zéro ou plus."
 
 msgid "Every payment of this loan is made; there is nothing left to pay early."
-msgstr ""
+msgstr "Tous les versements de ce prêt sont faits; il ne reste rien à rembourser par anticipation."
 
 msgid "The loan is paid off."
-msgstr ""
+msgstr "Le prêt est remboursé."
 
-#, fuzzy, python-format
-#| msgid "The end date is before the start date."
+#, python-format
 msgid "The statement date %(end)s is before the period start %(start)s."
-msgstr "La date de fin est antérieure à la date de début."
+msgstr "La date du relevé %(end)s précède le début de la période %(start)s."
 
 #, python-format
 msgid "%(loan)s has no draws yet: there is no interest to post."
-msgstr ""
+msgstr "%(loan)s n’a pas encore d’avances : il n’y a pas d’intérêts à comptabiliser."
 
-#, fuzzy, python-format
-#| msgid "%(loan)s isn't a revolving line of credit: record its disbursement and payments instead of draws."
+#, python-format
 msgid "%(loan)s isn't a line of credit: its interest posts with its scheduled payments."
-msgstr "%(loan)s n’est pas une marge de crédit renouvelable : enregistrez son décaissement et ses versements plutôt que des prélèvements."
+msgstr "%(loan)s n’est pas une marge de crédit : ses intérêts sont comptabilisés avec ses versements prévus."
 
-#, fuzzy
-#| msgid "Enter the fee's amount, above zero."
 msgid "Enter the interest the statement charged, above zero."
-msgstr "Entrez le montant des frais, supérieur à zéro."
+msgstr "Entrez les intérêts facturés sur le relevé, supérieurs à zéro."
 
-#, fuzzy, python-format
-#| msgid "%(account)s isn't a bank account. Choose the bank account payments come from."
+#, python-format
 msgid "%(loan)s has no bank account. Choose the account the interest was taken from."
-msgstr "%(account)s n’est pas un compte bancaire. Choisissez le compte bancaire d’où partent les versements."
+msgstr "%(loan)s n’a pas de compte bancaire. Choisissez le compte duquel les intérêts ont été prélevés."
 
 #, python-format
 msgid "Interest on the %(date)s statement — %(loan)s"
-msgstr ""
+msgstr "Intérêts du relevé du %(date)s — %(loan)s"
 
-#, fuzzy, python-format
-#| msgid "The invoice of %(date)s was created but not finished: %(reason)s"
+#, python-format
 msgid "The interest of the %(date)s statement (%(amount)s) is held: %(reason)s"
-msgstr "La facture du %(date)s a été créée mais pas terminée : %(reason)s"
+msgstr "Les intérêts du relevé du %(date)s (%(amount)s) sont retenus : %(reason)s"
 
 #, python-format
 msgid "%(loan)s is %(status)s, so its terms are fixed (%(fields)s). Record a rate change or a restructure instead."
@@ -10318,15 +10144,11 @@ msgstr "Intérêts facturés par %(supplier)s"
 msgid "Interest on %(bill)s: %(start)s – %(end)s, %(days)d days on %(balance)s"
 msgstr "Intérêts sur %(bill)s : du %(start)s au %(end)s, %(days)d jours sur %(balance)s"
 
-#, fuzzy
-#| msgid "organisation"
 msgid "Amortization schedule"
-msgstr "organisation"
+msgstr "Tableau d’amortissement"
 
-#, fuzzy
-#| msgid "This comparison applies to amounts only."
 msgid "This loan has no payments yet."
-msgstr "Cette comparaison s’applique aux montants seulement."
+msgstr "Ce prêt n’a pas encore de versements."
 
 msgid "Enter the yearly interest rate from the contract, 0 or more (for example 6.99)."
 msgstr "Entrez le taux d’intérêt annuel du contrat, 0 ou plus (par exemple 6,99)."
@@ -18158,7 +17980,7 @@ msgid "Contents"
 msgstr "Table des matières"
 
 msgid "No activity in this period"
-msgstr ""
+msgstr "Aucune activité pendant cette période"
 
 #, python-format
 msgid "Only a validated edition can be activated (this one is %(status)s)."
@@ -20826,118 +20648,87 @@ msgstr "Les tranches d’âge sont des jours entiers croissants, p. ex. 30, 60, 
 msgid "Age by due date or invoice date."
 msgstr "Classez par date d’échéance ou par date de facture."
 
-#, fuzzy
-#| msgid "Choose a contact."
 msgid "Choose a valid date."
-msgstr "Choisissez un contact."
+msgstr "Choisissez une date valide."
 
 msgid "There's no such report."
-msgstr ""
+msgstr "Ce rapport n’existe pas."
 
-#, fuzzy
-#| msgid "Choose one of the practice's groups."
 msgid "Choose one of the report's books."
-msgstr "Choisissez l’un des groupes du cabinet."
+msgstr "Choisissez l’un des livres du rapport."
 
 msgid "Accounting-only entries (no category)"
-msgstr ""
+msgstr "Écritures comptables seulement (sans catégorie)"
 
 msgid "Tax-only entries (no category)"
-msgstr ""
+msgstr "Écritures fiscales seulement (sans catégorie)"
 
 #, python-format
 msgid "The two books don't reconcile: %(amount)s isn't explained by accounting-only or tax-only entries."
-msgstr ""
+msgstr "Les deux livres ne concordent pas : %(amount)s n’est pas expliqué par les écritures comptables seulement ou fiscales seulement."
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "Accounting only"
-msgstr "Comptabilité"
+msgstr "Comptable seulement"
 
-#, fuzzy
-#| msgid "Sales only"
 msgid "Tax only"
-msgstr "Ventes seulement"
+msgstr "Fiscal seulement"
 
-#, fuzzy
-#| msgid "Balance"
 msgid "Balance sheet"
-msgstr "Solde"
+msgstr "Bilan"
 
-#, fuzzy
-#| msgid "error code"
 msgid "Tax net income"
-msgstr "code d’erreur"
+msgstr "Bénéfice net fiscal"
 
 #, python-format
 msgid "The net change in cash for %(period)s (%(flow)s) doesn't equal the change in the cash accounts (%(cash)s) — the books need a look before this is used."
-msgstr ""
+msgstr "La variation nette de la trésorerie pour %(period)s (%(flow)s) n’est pas égale à la variation des comptes de trésorerie (%(cash)s) — les livres doivent être vérifiés avant que ce rapport soit utilisé."
 
-#, fuzzy
-#| msgid "cancels at the end of the period"
 msgid "Cash at the beginning of the period"
-msgstr "prend fin à la fin de la période"
+msgstr "Trésorerie au début de la période"
 
-#, fuzzy
-#| msgid "cancels at the end of the period"
 msgid "Cash at the end of the period"
-msgstr "prend fin à la fin de la période"
+msgstr "Trésorerie à la fin de la période"
 
 msgid "Net change in cash"
-msgstr ""
+msgstr "Variation nette de la trésorerie"
 
-#, fuzzy, python-format
-#| msgid "Amount due (%(currency)s)"
+#, python-format
 msgid "Net cash from %(section)s"
-msgstr "Montant dû (%(currency)s)"
+msgstr "Flux de trésorerie nets liés aux %(section)s"
 
-#, fuzzy
-#| msgid "organisation"
 msgid "Add back amortization"
-msgstr "organisation"
+msgstr "Réintégrer l’amortissement"
 
-#, fuzzy
-#| msgid "Opening balance"
 msgid "Operating activities"
-msgstr "Solde d’ouverture"
+msgstr "Activités d’exploitation"
 
 msgid "Investing activities"
-msgstr ""
+msgstr "Activités d’investissement"
 
 msgid "Financing activities"
-msgstr ""
+msgstr "Activités de financement"
 
-#, fuzzy
-#| msgid "Opening balance"
 msgid "Net cash from operating activities"
-msgstr "Solde d’ouverture"
+msgstr "Flux de trésorerie nets liés aux activités d’exploitation"
 
-#, fuzzy
-#| msgid "Accountant delegate"
 msgid "Accounts receivable control balance"
-msgstr "Délégué comptable"
+msgstr "Solde du compte de contrôle des comptes clients"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Accounts payable control balance"
-msgstr "Comptable"
+msgstr "Solde du compte de contrôle des comptes fournisseurs"
 
 msgid "Open items (sub-ledger)"
-msgstr ""
+msgstr "Éléments ouverts (grand livre auxiliaire)"
 
-#, fuzzy
-#| msgid "Expense journal without a contact"
 msgid "Journals on the control account without a contact"
-msgstr "Écriture de dépense sans contact"
+msgstr "Écritures sur le compte de contrôle sans contact"
 
-#, fuzzy
-#| msgid "Explained by"
 msgid "Not explained"
-msgstr "Expliqué par"
+msgstr "Non expliqué"
 
 #, python-format
 msgid "The control account differs from the open items by %(amount)s. Journals without a contact found: %(count)s."
-msgstr ""
+msgstr "Le compte de contrôle diffère des éléments ouverts de %(amount)s. Écritures sans contact trouvées : %(count)s."
 
 msgid "Realised gain (loss)"
 msgstr "Gain (perte) réalisé"
@@ -20952,168 +20743,128 @@ msgstr "Total — %(what)s"
 msgid "Net exchange gain (loss)"
 msgstr "Gain (perte) de change net"
 
-#, fuzzy, python-format
-#| msgid "conversion rate (30 days)"
+#, python-format
 msgid "As at %(date)s"
-msgstr "taux de conversion (30 jours)"
+msgstr "Au %(date)s"
 
 msgid "Year to date — unaudited"
-msgstr ""
+msgstr "Cumul annuel — non audité"
 
 msgid "Accounting and tax books, side by side"
-msgstr ""
+msgstr "Livres comptable et fiscal, côte à côte"
 
-#, fuzzy, python-format
-#| msgid "There's no %(side)s tax code %(code)s."
+#, python-format
 msgid "There's no account %(code)s."
-msgstr "Il n'y a pas de code de taxe %(code)s (%(side)s)."
+msgstr "Il n’y a pas de compte %(code)s."
 
-#, fuzzy
-#| msgid "Stripe customer"
 msgid "Custom"
-msgstr "Client Stripe"
+msgstr "Personnalisé"
 
-#, fuzzy
-#| msgid "Reports"
 msgid "report"
-msgstr "Rapports"
+msgstr "rapport"
 
 msgid "layout"
-msgstr ""
+msgstr "mise en page"
 
 msgid "{\"rows\": [{\"key\", \"label\", \"hidden\"}], \"text_blocks\": [{\"after\", \"text\"}]}"
-msgstr ""
+msgstr "{\"rows\": [{\"key\", \"label\", \"hidden\"}], \"text_blocks\": [{\"after\", \"text\"}]}"
 
-#, fuzzy
-#| msgid "note"
 msgid "footnotes"
-msgstr "note"
+msgstr "notes de bas de page"
 
 msgid "published snapshot"
-msgstr ""
+msgstr "instantané publié"
 
 msgid "report layout"
-msgstr ""
+msgstr "mise en page du rapport"
 
 msgid "report layouts"
-msgstr ""
+msgstr "mises en page des rapports"
 
-#, fuzzy
-#| msgid "columns"
 msgid "column"
-msgstr "colonnes"
+msgstr "colonne"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "report note"
-msgstr "Note de crédit"
+msgstr "note du rapport"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "report notes"
-msgstr "Note de crédit"
+msgstr "notes du rapport"
 
 msgid "added at"
 msgstr "ajoutée le"
 
 msgid "favourite report"
-msgstr ""
+msgstr "rapport favori"
 
-#, fuzzy
-#| msgid "Reports"
 msgid "favourite reports"
-msgstr "Rapports"
+msgstr "rapports favoris"
 
-#, fuzzy
-#| msgid "version"
 msgid "chosen at"
-msgstr "version"
+msgstr "choisi le"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "report book choice"
-msgstr "Note de crédit"
+msgstr "choix du livre du rapport"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "report book choices"
-msgstr "Note de crédit"
+msgstr "choix des livres des rapports"
 
 msgid "Invoice date"
 msgstr "Date de facturation"
 
 msgid "aging buckets"
-msgstr ""
+msgstr "tranches d’âge"
 
-#, fuzzy
-#| msgid "made by"
 msgid "age by"
-msgstr "fait par"
+msgstr "classer par âge selon"
 
-#, fuzzy
-#| msgid "Change settings"
 msgid "aging settings"
-msgstr "Modifier les paramètres"
+msgstr "paramètres du classement chronologique"
 
-#, fuzzy
-#| msgid "first payment"
 msgid "Overpayment"
-msgstr "premier paiement"
+msgstr "Paiement en trop"
 
 msgid "Run reports and drill down to their lines"
-msgstr ""
+msgstr "Produire des rapports et consulter le détail de leurs lignes"
 
 msgid "Edit, publish and save report layouts and notes"
-msgstr ""
+msgstr "Modifier, publier et enregistrer les mises en page et les notes des rapports"
 
-#
 msgid "Trial balance"
 msgstr "Balance de vérification"
 
 msgid "Every account's debit or credit balance on a date, in one book."
-msgstr ""
+msgstr "Le solde débiteur ou créditeur de chaque compte à une date, dans un livre."
 
 msgid "TB"
-msgstr ""
+msgstr "BV"
 
-#, fuzzy
-#| msgid "Balance"
 msgid "balances"
-msgstr "Solde"
+msgstr "soldes"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Account activity"
-msgstr "Comptable"
+msgstr "Mouvements des comptes"
 
 msgid "Debits, credits and net movement of each account for a period."
-msgstr ""
+msgstr "Débits, crédits et mouvement net de chaque compte pour une période."
 
-#, fuzzy
-#| msgid "Documents"
 msgid "movements"
-msgstr "Documents"
+msgstr "mouvements"
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "account summary"
-msgstr "Comptabilité"
+msgstr "sommaire des comptes"
 
 msgid "Net movement"
-msgstr ""
+msgstr "Mouvement net"
 
-#, fuzzy, python-format
-#| msgid "Amount due (%(currency)s)"
+#, python-format
 msgid "Total %(section)s"
-msgstr "Montant dû (%(currency)s)"
+msgstr "Total — %(section)s"
 
-#, fuzzy
-#| msgid "Opening balance"
 msgid "Operating income"
-msgstr "Solde d’ouverture"
+msgstr "Bénéfice d’exploitation"
 
 msgid "Income before income taxes"
-msgstr ""
+msgstr "Bénéfice avant impôts sur le revenu"
 
 msgid "Overdrawn bank and cash accounts are presented as current liabilities (ASPE 1510)."
 msgstr "Les comptes bancaires et les caisses à découvert sont présentés dans les passifs à court terme (NCECF 1510)."
@@ -21129,33 +20880,25 @@ msgstr "Découvert bancaire — %(name)s"
 msgid "Current portion of long-term debt — %(name)s"
 msgstr "Partie courante de la dette à long terme — %(name)s"
 
-#, fuzzy
-#| msgid "currency"
 msgid "Non-current assets"
-msgstr "devise"
+msgstr "Actif à long terme"
 
-#, fuzzy
-#| msgid "cancels at the end of the period"
 msgid "Retained earnings at the beginning of the period"
-msgstr "prend fin à la fin de la période"
+msgstr "Bénéfices non répartis au début de la période"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "Other movements"
-msgstr "Documents"
+msgstr "Autres mouvements"
 
-#, fuzzy
-#| msgid "cancels at the end of the period"
 msgid "Retained earnings at the end of the period"
-msgstr "prend fin à la fin de la période"
+msgstr "Bénéfices non répartis à la fin de la période"
 
 #, python-format
 msgid "The balance sheet at %(date)s doesn't balance by %(difference)s — the books need a look before this is used."
-msgstr ""
+msgstr "Le bilan au %(date)s présente un déséquilibre de %(difference)s — les livres doivent être vérifiés avant que ce rapport soit utilisé."
 
 #, python-format
 msgid "Net income for %(period)s (%(income)s) doesn't equal the change in retained and current year earnings (%(change)s) — the books need a look before this is used."
-msgstr ""
+msgstr "Le bénéfice net de %(period)s (%(income)s) n’est pas égal à la variation des bénéfices non répartis et du bénéfice de l’exercice (%(change)s) — les livres doivent être vérifiés avant que ce rapport soit utilisé."
 
 msgid "A void payment can't be allocated."
 msgstr ""
@@ -23039,62 +22782,61 @@ msgid "Choose a date after %(start)s, inside the version in force: the new versi
 msgstr "Choisissez une date après le %(start)s, pendant la version en vigueur : la nouvelle version commence à cette date et la version actuelle se termine la veille."
 
 msgid "Type the registration number exactly to confirm."
-msgstr ""
+msgstr "Tapez exactement le numéro d’inscription pour confirmer."
 
 msgid "Choose the registration's filing frequency first."
-msgstr ""
+msgstr "Choisissez d’abord la fréquence de production de l’inscription."
 
 msgid "Enter the registration's effective date first."
-msgstr ""
+msgstr "Entrez d’abord la date d’entrée en vigueur de l’inscription."
 
 msgid "Choose monthly, quarterly or annual."
-msgstr ""
+msgstr "Choisissez mensuelle, trimestrielle ou annuelle."
 
 #, python-format
 msgid "The registration isn't registered on %(date)s: restart filing instead."
-msgstr ""
+msgstr "L’inscription n’est pas en vigueur le %(date)s : reprenez plutôt la production."
 
 #, python-format
 msgid "The change can't take effect before the registration starts (%(start)s)."
-msgstr ""
+msgstr "La modification ne peut pas prendre effet avant le début de l’inscription (%(start)s)."
 
 #, python-format
 msgid "%(date)s is inside the filed period %(period)s: a filed period can't change. Choose a date after %(end)s."
-msgstr ""
+msgstr "Le %(date)s se trouve dans la période produite %(period)s : une période produite ne peut pas changer. Choisissez une date après le %(end)s."
 
 #, python-format
 msgid "%(period)s is filed: the change must take effect after it."
-msgstr ""
+msgstr "%(period)s est produite : la modification doit prendre effet après."
 
 #, python-format
 msgid "A filing frequency already takes effect on %(date)s."
-msgstr ""
+msgstr "Une fréquence de production prend déjà effet le %(date)s."
 
 msgid "A change during the financial year needs the CRA or Revenu Québec approval reference."
-msgstr ""
+msgstr "Une modification en cours d’exercice exige la référence de l’approbation de l’ARC ou de Revenu Québec."
 
 #, python-format
 msgid "%(date)s isn't the start of your financial year. The switch is saved with approval %(ref)s."
-msgstr ""
+msgstr "Le %(date)s n’est pas le début de votre exercice. Le changement est enregistré avec l’approbation %(ref)s."
 
-#, fuzzy, python-format
-#| msgid "The end date is before the start date."
+#, python-format
 msgid "The period starts before the registration (%(start)s)."
-msgstr "La date de fin est antérieure à la date de début."
+msgstr "La période commence avant l’inscription (%(start)s)."
 
 msgid "The period covers days the registration isn't registered."
-msgstr ""
+msgstr "La période couvre des jours où l’inscription n’est pas en vigueur."
 
 #, python-format
 msgid "The period overlaps the filed period %(period)s."
-msgstr ""
+msgstr "La période chevauche la période produite %(period)s."
 
 #, python-format
 msgid "The period overlaps the out-of-cycle period %(period)s."
-msgstr ""
+msgstr "La période chevauche la période hors cycle %(period)s."
 
 msgid "Only an out-of-cycle period that isn't filed can be deleted."
-msgstr ""
+msgstr "Seule une période hors cycle non produite peut être supprimée."
 
 msgid "That period no longer exists."
 msgstr "Cette période n'existe plus."
@@ -23324,115 +23066,87 @@ msgid "A zero-rated code only holds components with a rate of zero."
 msgstr "Un code détaxé ne contient que des composantes au taux zéro."
 
 msgid "Cash"
-msgstr ""
+msgstr "Comptabilité de caisse"
 
-#, fuzzy
-#| msgid "Declined"
 msgid "Per line"
-msgstr "Refusée"
+msgstr "Par ligne"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "Per document"
-msgstr "Documents"
+msgstr "Par document"
 
-#, fuzzy
-#| msgid "tax behaviour"
 msgid "tax basis"
-msgstr "traitement des taxes"
+msgstr "méthode de comptabilité des taxes"
 
 msgid "quick method elected"
-msgstr ""
+msgstr "méthode rapide choisie"
 
 msgid "sales after a GST/HST stop default to out of scope"
-msgstr ""
+msgstr "les ventes après un arrêt de la TPS/TVH sont par défaut hors du champ d’application"
 
 msgid "After filing stops (G-03b), new sales lines default to Out of scope instead of charging GST/HST."
-msgstr ""
+msgstr "Après l’arrêt de la production (G-03b), les nouvelles lignes de vente sont par défaut Hors du champ d’application au lieu d’exiger la TPS/TVH."
 
 msgid "quick method from"
-msgstr ""
+msgstr "méthode rapide à compter du"
 
-#, fuzzy
-#| msgid "Quick method"
 msgid "quick method rates"
-msgstr "Méthode rapide"
+msgstr "taux de la méthode rapide"
 
-#, fuzzy
-#| msgid "device"
 msgid "Services"
-msgstr "appareil"
+msgstr "Services"
 
 msgid "Goods for resale"
-msgstr ""
+msgstr "Biens destinés à la revente"
 
-#, fuzzy
-#| msgid "error code"
 msgid "default codes"
-msgstr "code d’erreur"
+msgstr "codes par défaut"
 
-#, fuzzy
-#| msgid "trial settings"
 msgid "tax settings"
-msgstr "paramètres de l’essai"
+msgstr "paramètres des taxes"
 
-#, fuzzy
-#| msgid "trial settings"
 msgid "Tax settings"
-msgstr "paramètres de l’essai"
+msgstr "Paramètres des taxes"
 
 msgid "Give the date the quick method starts."
-msgstr ""
+msgstr "Indiquez la date de début de la méthode rapide."
 
 msgid "Default codes are kept for the sales and purchase sides only."
-msgstr ""
+msgstr "Les codes par défaut ne sont conservés que pour les ventes et les achats."
 
 #, python-format
 msgid "No default %(side)s code is kept for %(type)s accounts."
-msgstr ""
+msgstr "Aucun code %(side)s par défaut n’est conservé pour les comptes de type %(type)s."
 
 #, python-format
 msgid "There's no %(side)s tax code %(code)s."
 msgstr "Il n'y a pas de code de taxe %(code)s (%(side)s)."
 
-#, fuzzy
-#| msgid "tax registration"
 msgid "registration"
-msgstr "inscription fiscale"
+msgstr "inscription"
 
 msgid "frequency"
 msgstr "fréquence"
 
-#, fuzzy
-#| msgid "CRA approval reference"
 msgid "approval reference"
-msgstr "Référence d’approbation de l’ARC"
+msgstr "référence de l’approbation"
 
-#, fuzzy
-#| msgid "applied at"
 msgid "approval date"
-msgstr "appliqué le"
+msgstr "date de l’approbation"
 
-#, fuzzy
-#| msgid "billing interval"
 msgid "filing cycle"
-msgstr "fréquence de facturation"
+msgstr "cycle de production"
 
-#, fuzzy
-#| msgid "billing interval"
 msgid "filing cycles"
-msgstr "fréquence de facturation"
+msgstr "cycles de production"
 
 msgid "Regular"
 msgstr "Régulière"
 
-#, fuzzy
-#| msgid "Out of scope"
 msgid "Out of cycle"
-msgstr "Hors champ"
+msgstr "Hors cycle"
 
 msgid "Stub"
-msgstr ""
+msgstr "Période partielle"
 
 msgid "Filed"
 msgstr "Produite"
@@ -23440,64 +23154,50 @@ msgstr "Produite"
 msgid "Due soon"
 msgstr "À produire bientôt"
 
-#, fuzzy
-#| msgid "started"
 msgid "start"
-msgstr "commencée"
+msgstr "début"
 
-#, fuzzy
-#| msgid "ended"
 msgid "end"
-msgstr "terminée"
+msgstr "fin"
 
-#, fuzzy
-#| msgid "amount due"
 msgid "return due"
-msgstr "montant dû"
+msgstr "échéance de la déclaration"
 
-#, fuzzy
-#| msgid "amount due"
 msgid "payment due"
-msgstr "montant dû"
+msgstr "échéance du paiement"
 
-#, fuzzy
-#| msgid "finished at"
 msgid "filed at"
-msgstr "terminée le"
+msgstr "produite le"
 
-#, fuzzy
-#| msgid "billing interval"
 msgid "filing period"
-msgstr "fréquence de facturation"
+msgstr "période de déclaration"
 
-#, fuzzy
-#| msgid "billing interval"
 msgid "filing periods"
-msgstr "fréquence de facturation"
+msgstr "périodes de déclaration"
 
 msgid "Stopped filing"
-msgstr ""
+msgstr "Production arrêtée"
 
 msgid "Restarted filing"
-msgstr ""
+msgstr "Production reprise"
 
 msgid "Registration cancelled"
-msgstr ""
+msgstr "Inscription annulée"
 
 msgid "Small supplier"
-msgstr ""
+msgstr "Petit fournisseur"
 
 msgid "Suspended by the CRA or Revenu Québec"
-msgstr ""
+msgstr "Suspendue par l’ARC ou Revenu Québec"
 
 msgid "recorded at"
-msgstr ""
+msgstr "consigné le"
 
 msgid "registration status change"
-msgstr ""
+msgstr "changement de statut de l’inscription"
 
 msgid "registration status changes"
-msgstr ""
+msgstr "changements de statut de l’inscription"
 
 msgid "Amended"
 msgstr "Modifiée"
@@ -23550,38 +23250,26 @@ msgstr "redressement tardif"
 msgid "late adjustments"
 msgstr "redressements tardifs"
 
-#, fuzzy
-#| msgid "tax portions"
 msgid "tax point"
-msgstr "parts de taxe"
+msgstr "moment de l’assujettissement"
 
-#, fuzzy
-#| msgid "recoverable %"
 msgid "recoverable"
-msgstr "% récupérable"
+msgstr "récupérable"
 
-#, fuzzy
-#| msgid "recoverable %"
 msgid "non-recoverable"
-msgstr "% récupérable"
+msgstr "non récupérable"
 
-#, fuzzy
-#| msgid "tax changed from the default"
 msgid "code changed from the default"
-msgstr "taxe modifiée par rapport à la valeur par défaut"
+msgstr "code modifié par rapport au code par défaut"
 
 msgid "restricted ITC/ITR"
-msgstr ""
+msgstr "CTI/RTI restreint"
 
-#, fuzzy
-#| msgid "started at"
 msgid "posted tax line"
-msgstr "commencée le"
+msgstr "ligne de taxe comptabilisée"
 
-#, fuzzy
-#| msgid "version"
 msgid "posted tax lines"
-msgstr "version"
+msgstr "lignes de taxe comptabilisées"
 
 msgid "From the books"
 msgstr "Tiré des livres"
@@ -23633,7 +23321,7 @@ msgstr "lignes de déclaration"
 
 #, python-format
 msgid "%(message)s Example: %(example)s."
-msgstr ""
+msgstr "%(message)s Exemple : %(example)s."
 
 msgid "See tax codes, rates and their history"
 msgstr "Voir les codes de taxe, les taux et leur historique"
@@ -23655,7 +23343,7 @@ msgstr "Voir les correspondances IGRF et l’exportation T2 (annexes 100, 125, 1
 
 #, python-format
 msgid "%(registration)s wasn't registered on %(date)s (filing stopped after %(stop)s): this document shouldn't use its tax codes."
-msgstr ""
+msgstr "%(registration)s n’était pas en vigueur le %(date)s (production arrêtée après le %(stop)s) : ce document ne devrait pas utiliser ses codes de taxe."
 
 #, python-format
 msgid "%(component)s has no control account: add the %(role)s account first."
@@ -23663,11 +23351,11 @@ msgstr "%(component)s n'a pas de compte de contrôle : ajoutez d'abord le compte
 
 #, python-format
 msgid "There's no quick-method rate for %(component)s on %(day)s: enter it first."
-msgstr ""
+msgstr "Il n’y a pas de taux de la méthode rapide pour %(component)s le %(day)s : saisissez-le d’abord."
 
 #, python-format
 msgid "The tax period %(start)s to %(end)s is filed: lines with tax in it can't be recoded."
-msgstr ""
+msgstr "La période de taxes du %(start)s au %(end)s est produite : les lignes comportant de la taxe dans cette période ne peuvent pas être reclassées."
 
 msgid "Returns are already filed: the effective date can't change any more."
 msgstr "Des déclarations sont déjà produites : la date d’effet ne peut plus changer."
@@ -23679,168 +23367,124 @@ msgstr "La période se terminant le %(end)s est produite : l’inscription ne pe
 msgid "Returns are filed under this registration: end it instead of removing it."
 msgstr "Des déclarations sont produites sous cette inscription : mettez-y fin au lieu de la supprimer."
 
-#, fuzzy
-#| msgid "sales tax code"
 msgid "Sales — tax collected"
-msgstr "code de taxe de vente"
+msgstr "Ventes — taxe perçue"
 
 msgid "Purchases — ITCs and ITRs"
-msgstr ""
+msgstr "Achats — CTI et RTI"
 
 msgid "Basis"
-msgstr ""
+msgstr "Assiette"
 
-#, fuzzy
-#| msgid "recoverable %"
 msgid "Recoverable"
-msgstr "% récupérable"
+msgstr "Récupérable"
 
-#, fuzzy
-#| msgid "recoverable %"
 msgid "Non-recoverable"
-msgstr "% récupérable"
+msgstr "Non récupérable"
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "Tax summary"
-msgstr "Comptabilité"
+msgstr "Sommaire des taxes"
 
 msgid "Tax collected and claimed by component and tax code, tied to the ledger."
-msgstr ""
+msgstr "Taxe perçue et demandée par composante et par code de taxe, rapprochée du grand livre."
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "GST summary"
-msgstr "Comptabilité"
+msgstr "Sommaire de la TPS"
 
-#, fuzzy
-#| msgid "Reports"
 msgid "HST report"
-msgstr "Rapports"
+msgstr "Rapport de TVH"
 
-#, fuzzy
-#| msgid "Sales tax"
 msgid "sales tax"
-msgstr "Taxes de vente"
+msgstr "taxe de vente"
 
-#, fuzzy
-#| msgid "error code"
 msgid "No tax code"
-msgstr "code d’erreur"
+msgstr "Aucun code de taxe"
 
-#, fuzzy
-#| msgid "sales tax code"
 msgid "Total tax collected"
-msgstr "code de taxe de vente"
+msgstr "Total de la taxe perçue"
 
 msgid "Total ITCs and ITRs"
-msgstr ""
+msgstr "Total des CTI et des RTI"
 
 msgid "Net tax (collected − recoverable)"
-msgstr ""
+msgstr "Taxe nette (perçue − récupérable)"
 
-#, fuzzy
-#| msgid "Tax adjustment"
 msgid "Tax detail by document"
-msgstr "Ajustement fiscal"
+msgstr "Détail des taxes par document"
 
 msgid "Every document's tax, by component, with a link to the document."
-msgstr ""
+msgstr "La taxe de chaque document, par composante, avec un lien vers le document."
 
-#, fuzzy
-#| msgid "detail"
 msgid "GST detail"
-msgstr "détail"
+msgstr "Détail de la TPS"
 
-#, fuzzy
-#| msgid "Invoice"
 msgid "tax by invoice"
-msgstr "Facture"
+msgstr "taxe par facture"
 
-#, fuzzy
-#| msgid "Reports"
 msgid "Tax audit report"
-msgstr "Rapports"
+msgstr "Rapport d’audit des taxes"
 
 msgid "Every tax line with its code, rate and who posted it, flags as chips."
-msgstr ""
+msgstr "Chaque ligne de taxe avec son code, son taux et qui l’a comptabilisée, indicateurs sous forme de pastilles."
 
 msgid "GST audit"
-msgstr ""
+msgstr "Audit de la TPS"
 
-#, fuzzy
-#| msgid "tax authority"
 msgid "tax audit trail"
-msgstr "autorité fiscale"
+msgstr "piste de vérification des taxes"
 
-#, fuzzy
-#| msgid "rate (%)"
 msgid "Rate %"
-msgstr "taux (%)"
+msgstr "Taux %"
 
 msgid "ITC and ITR detail"
-msgstr ""
+msgstr "Détail des CTI et des RTI"
 
 msgid "Input tax credits and refunds by line, with restricted and non-recoverable tax."
-msgstr ""
+msgstr "Crédits de taxe sur les intrants et remboursements de la taxe sur les intrants par ligne, avec la taxe restreinte et non récupérable."
 
-#, fuzzy
-#| msgid "Line of credit"
 msgid "input tax credits"
-msgstr "Marge de crédit"
+msgstr "crédits de taxe sur les intrants"
 
 msgid "ITC"
-msgstr ""
+msgstr "CTI"
 
 msgid "ITR"
-msgstr ""
+msgstr "RTI"
 
 #, python-format
 msgid "%(share)s %% claimable"
-msgstr ""
+msgstr "%(share)s %% récupérable"
 
-#, fuzzy
-#| msgid "recoverable %"
 msgid "Not recoverable"
-msgstr "% récupérable"
+msgstr "Non récupérable"
 
 msgid "Tax-to-GL tie-out"
-msgstr ""
+msgstr "Rapprochement des taxes et du grand livre"
 
 msgid "Each tax control account's movement against the tax reports, and why not."
-msgstr ""
+msgstr "Le mouvement de chaque compte de contrôle des taxes comparé aux rapports de taxes, et les raisons des écarts."
 
-#, fuzzy
-#| msgid "tax registration"
 msgid "tax reconciliation"
-msgstr "inscription fiscale"
+msgstr "rapprochement des taxes"
 
-#, fuzzy
-#| msgid "reconciliation tracked"
 msgid "GST reconciliation"
-msgstr "rapprochement suivi"
+msgstr "rapprochement de la TPS"
 
-#, fuzzy
-#| msgid "Documents"
 msgid "GL movement"
-msgstr "Documents"
+msgstr "Mouvement au grand livre"
 
-#, fuzzy
-#| msgid "Reports"
 msgid "Tax report"
-msgstr "Rapports"
+msgstr "Rapport de taxes"
 
-#, fuzzy
-#| msgid "CRA approval reference"
 msgid "Total difference"
-msgstr "Référence d’approbation de l’ARC"
+msgstr "Écart total"
 
 msgid "Ties to GL"
-msgstr ""
+msgstr "Concorde avec le grand livre"
 
 #, python-format
 msgid "The tax reports don't tie to the ledger: %(accounts)s."
-msgstr ""
+msgstr "Les rapports de taxes ne concordent pas avec le grand livre : %(accounts)s."
 
 #, python-format
 msgid "%(code)s (%(name)s) is in force %(range)s, not on %(date)s: pick the code again for this date."
@@ -24043,56 +23687,53 @@ msgstr "Normes comptables utilisées"
 
 #, python-format
 msgid "The fiscal year started on %(start)s: changing to the %(basis)s basis during the year leaves the returns already filed on the %(current)s basis."
-msgstr ""
+msgstr "L’exercice a commencé le %(start)s : passer à la comptabilité %(basis)s en cours d’exercice laisse les déclarations déjà produites selon la comptabilité %(current)s."
 
-#, fuzzy
-#| msgid "Choose a role for this group."
 msgid "Choose accrual or cash."
-msgstr "Choisissez un rôle pour ce groupe."
+msgstr "Choisissez la comptabilité d’exercice ou de caisse."
 
-#, fuzzy, python-format
-#| msgid "Say why the journal is sent back (at least %(min)d characters)."
+#, python-format
 msgid "Say why the tax basis changes (at least %(min)d characters)."
-msgstr "Indiquez pourquoi l'écriture est renvoyée (au moins %(min)d caractères)."
+msgstr "Indiquez pourquoi la méthode de comptabilité des taxes change (au moins %(min)d caractères)."
 
 #, python-format
 msgid "Basis: %(basis)s (organisation default)"
-msgstr ""
+msgstr "Méthode : %(basis)s (par défaut de l’organisation)"
 
 #, python-format
 msgid "Basis: %(basis)s (this report)"
-msgstr ""
+msgstr "Méthode : %(basis)s (ce rapport)"
 
 msgid "A person must make this change: it is recorded with their name."
-msgstr ""
+msgstr "Une personne doit faire cette modification : elle est consignée sous son nom."
 
 msgid "Only GST/HST and QST registrations file returns."
-msgstr ""
+msgstr "Seules les inscriptions à la TPS/TVH et à la TVQ produisent des déclarations."
 
 msgid "Choose why filing stops."
-msgstr ""
+msgstr "Choisissez pourquoi la production s’arrête."
 
 #, python-format
 msgid "Filing is already stopped (last day %(day)s): restart it first."
-msgstr ""
+msgstr "La production est déjà arrêtée (dernier jour : %(day)s) : reprenez-la d’abord."
 
 msgid "The last day registered can't be before the registration starts."
-msgstr ""
+msgstr "Le dernier jour d’inscription ne peut pas précéder le début de l’inscription."
 
 #, python-format
 msgid "Filing restarted on %(day)s: the last day registered can't be before it."
-msgstr ""
+msgstr "La production a repris le %(day)s : le dernier jour d’inscription ne peut pas précéder cette date."
 
 #, python-format
 msgid "The period up to %(end)s is already filed: the last day registered can't be before it."
-msgstr ""
+msgstr "La période jusqu’au %(end)s est déjà produite : le dernier jour d’inscription ne peut pas précéder cette date."
 
 msgid "Filing isn't stopped."
-msgstr ""
+msgstr "La production n’est pas arrêtée."
 
 #, python-format
 msgid "Registered again from must be after the last day registered (%(day)s)."
-msgstr ""
+msgstr "« Inscrite de nouveau à compter du » doit suivre le dernier jour d’inscription (%(day)s)."
 
 #, python-format
 msgid "QST number: %(number)s"
@@ -24890,10 +24531,8 @@ msgstr ""
 msgid "Organisations per staff member and their open tasks."
 msgstr ""
 
-#, fuzzy
-#| msgid "Statement of activity"
 msgid "statement of financial position"
-msgstr "Relevé des opérations"
+msgstr "état de la situation financière"
 
 msgid "Statutory holidays"
 msgstr "Jours fériés"
