@@ -11,7 +11,7 @@ Regular salary 75.00 2,615.38 2,615.38
 Gross pay 2,615.38 2,615.38
 Taxable benefits (not paid in cash)
 DESCRIPTION CURRENT YEAR TO DATE
-group_term_life 18.40 18.40
+Group term life insurance 18.40 18.40
 Deductions
 DESCRIPTION CURRENT YEAR TO DATE
 CPP contributions 147.61 147.61

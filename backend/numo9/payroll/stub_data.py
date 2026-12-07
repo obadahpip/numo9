@@ -87,6 +87,7 @@ CODE_LABELS: dict[str, Any] = {
     "overtime": gettext_lazy("Overtime"),
     "bonus": gettext_lazy("Bonus"),
     "vacation_pay": gettext_lazy("Vacation pay"),
+    "group_term_life": gettext_lazy("Group term life insurance"),
     "cpp": gettext_lazy("CPP contributions"),
     "cpp2": gettext_lazy("Second CPP contributions (CPP2)"),
     "qpp": gettext_lazy("QPP contributions"),

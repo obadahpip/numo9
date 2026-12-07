@@ -15774,7 +15774,7 @@ msgid "Operating expense"
 msgstr ""
 
 msgid "Income tax"
-msgstr ""
+msgstr "Impôt sur le revenu"
 
 msgid "Other expense"
 msgstr ""
@@ -26372,7 +26372,7 @@ msgid "Commission"
 msgstr "Commission"
 
 msgid "Vacation pay"
-msgstr "Paie de vacances"
+msgstr "Indemnité de vacances"
 
 msgid "Statutory holiday pay"
 msgstr "Indemnité de jour férié"
