@@ -34422,6 +34422,153 @@ msgstr "Simulation"
 msgid "Dry run report"
 msgstr "Rapport de simulation"
 
+msgid "UAT sign-off"
+msgstr "Approbation des essais d’acceptation (UAT)"
+
+msgid "Use a criterion reference like D-03b-AC1 or gap-27."
+msgstr "Utilisez une référence de critère comme D-03b-AC1 ou gap-27."
+
+msgid "Accepted and signed"
+msgstr "Accepté et signé"
+
+msgid "Accepted with minor defects listed"
+msgstr "Accepté avec la liste des défauts mineurs"
+
+msgid "Deemed accepted (no response in 10 business days)"
+msgstr "Réputé accepté (aucune réponse en 10 jours ouvrables)"
+
+msgid "Staging"
+msgstr "Préproduction"
+
+msgid "Local / demo"
+msgstr "Local / démo"
+
+msgid "Acceptance criterion"
+msgstr "Critère d’acceptation"
+
+msgid "Gap row"
+msgstr "Ligne d’écart"
+
+msgid "Project Plan"
+msgstr "Plan de projet"
+
+msgid "UAT script"
+msgstr "Scénario d’essai d’acceptation"
+
+msgid "Not started"
+msgstr "Non commencé"
+
+msgid "Passed"
+msgstr "Réussi"
+
+msgid "Blocked"
+msgstr "Bloqué"
+
+msgid "Waiting for client input"
+msgstr "En attente d’information du client"
+
+msgid "Environment problem"
+msgstr "Problème d’environnement"
+
+msgid "Depends on a failed row"
+msgstr "Dépend d’une ligne en échec"
+
+msgid "Pasted text"
+msgstr "Texte collé"
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "delivery phase"
+msgstr "phase de livraison"
+
+msgid "environment address"
+msgstr "adresse de l’environnement"
+
+msgid "Base address for the rows' deep links, e.g. https://staging.numo9.ca."
+msgstr "Adresse de base des liens directs des lignes, p. ex. https://staging.numo9.ca."
+
+msgid "delivered to the client on"
+msgstr "livré au client le"
+
+msgid "Starts the 10-business-day deemed-acceptance period (Agreement 7.4)."
+msgstr "Fait démarrer la période d’acceptation réputée de 10 jours ouvrables (Convention 7.4)."
+
+msgid "typed name of the signatory"
+msgstr "nom du signataire, saisi"
+
+msgid "minor defects agreed"
+msgstr "défauts mineurs convenus"
+
+msgid "Remaining defects the client lists as minor (Agreement 7.5)."
+msgstr "Défauts restants que le client qualifie de mineurs (Convention 7.5)."
+
+msgid "UAT run"
+msgstr "Campagne d’essais d’acceptation"
+
+msgid "UAT runs"
+msgstr "Campagnes d’essais d’acceptation"
+
+msgid "Plan component: A, U, D, FN… or GAP."
+msgstr "Composante du plan : A, U, D, FN… ou GAP."
+
+msgid "deliverable"
+msgstr "livrable"
+
+msgid "criterion source"
+msgstr "source du critère"
+
+msgid "criterion"
+msgstr "critère"
+
+msgid "script"
+msgstr "scénario"
+
+msgid "steps"
+msgstr "étapes"
+
+msgid "test data"
+msgstr "données d’essai"
+
+msgid "expected result"
+msgstr "résultat attendu"
+
+msgid "gap rows"
+msgstr "lignes d’écart"
+
+msgid "deep link"
+msgstr "lien direct"
+
+msgid "Path in the environment."
+msgstr "Chemin dans l’environnement."
+
+msgid "blocked because"
+msgstr "bloqué parce que"
+
+msgid "tester"
+msgstr "testeur"
+
+msgid "tested at"
+msgstr "testé le"
+
+msgid "defect link"
+msgstr "lien vers le défaut"
+
+msgid "UAT row"
+msgstr "Ligne d’essai d’acceptation"
+
+msgid "UAT rows"
+msgstr "Lignes d’essai d’acceptation"
+
+msgid "pasted text"
+msgstr "texte collé"
+
+msgid "added by"
+msgstr "ajouté par"
+
+msgid "UAT evidence"
+msgstr "Preuves d’essai d’acceptation"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

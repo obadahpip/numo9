@@ -108,6 +108,7 @@ INSTALLED_APPS = [
     "numo9.deadlines",  # O-04 deadline calendar (the free Practice set; dashboard widget)
     "numo9.payments",  # P-01…P-05 online payments — Stripe Connect (Phase 4)
     "numo9.xero_import",  # T-01 Xero importer — Move to Numo9 (Phase 5)
+    "numo9.uat",  # T-02 UAT sign-off sheet (platform data, platform console)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock

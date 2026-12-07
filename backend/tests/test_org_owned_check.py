@@ -68,6 +68,11 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "platform.ImpersonationSession",
                 # Feature flags (U-06-T12): reviewed — platform switches, no tenant data.
                 "platform.FeatureFlag",
+                # UAT sign-off sheet (T-02-T01): reviewed — the acceptance test's runs, rows and
+                # evidence, no organisation data.
+                "uat.UATRun",
+                "uat.UATRow",
+                "uat.UATEvidence",
                 # CCA classes (I-01-T02): reviewed — CRA Schedule II rates, the same for everyone.
                 "assets.CCAClass",
                 # Depreciation templates (I-04-T02): reviewed — a method set of an organisation

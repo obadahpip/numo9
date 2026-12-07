@@ -32692,3 +32692,150 @@ msgstr ""
 
 msgid "Dry run report"
 msgstr ""
+
+msgid "UAT sign-off"
+msgstr ""
+
+msgid "Use a criterion reference like D-03b-AC1 or gap-27."
+msgstr ""
+
+msgid "Accepted and signed"
+msgstr ""
+
+msgid "Accepted with minor defects listed"
+msgstr ""
+
+msgid "Deemed accepted (no response in 10 business days)"
+msgstr ""
+
+msgid "Staging"
+msgstr ""
+
+msgid "Local / demo"
+msgstr ""
+
+msgid "Acceptance criterion"
+msgstr ""
+
+msgid "Gap row"
+msgstr ""
+
+msgid "Project Plan"
+msgstr ""
+
+msgid "UAT script"
+msgstr ""
+
+msgid "Not started"
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Blocked"
+msgstr ""
+
+msgid "Waiting for client input"
+msgstr ""
+
+msgid "Environment problem"
+msgstr ""
+
+msgid "Depends on a failed row"
+msgstr ""
+
+msgid "Pasted text"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "delivery phase"
+msgstr ""
+
+msgid "environment address"
+msgstr ""
+
+msgid "Base address for the rows' deep links, e.g. https://staging.numo9.ca."
+msgstr ""
+
+msgid "delivered to the client on"
+msgstr ""
+
+msgid "Starts the 10-business-day deemed-acceptance period (Agreement 7.4)."
+msgstr ""
+
+msgid "typed name of the signatory"
+msgstr ""
+
+msgid "minor defects agreed"
+msgstr ""
+
+msgid "Remaining defects the client lists as minor (Agreement 7.5)."
+msgstr ""
+
+msgid "UAT run"
+msgstr ""
+
+msgid "UAT runs"
+msgstr ""
+
+msgid "Plan component: A, U, D, FN… or GAP."
+msgstr ""
+
+msgid "deliverable"
+msgstr ""
+
+msgid "criterion source"
+msgstr ""
+
+msgid "criterion"
+msgstr ""
+
+msgid "script"
+msgstr ""
+
+msgid "steps"
+msgstr ""
+
+msgid "test data"
+msgstr ""
+
+msgid "expected result"
+msgstr ""
+
+msgid "gap rows"
+msgstr ""
+
+msgid "deep link"
+msgstr ""
+
+msgid "Path in the environment."
+msgstr ""
+
+msgid "blocked because"
+msgstr ""
+
+msgid "tester"
+msgstr ""
+
+msgid "tested at"
+msgstr ""
+
+msgid "defect link"
+msgstr ""
+
+msgid "UAT row"
+msgstr ""
+
+msgid "UAT rows"
+msgstr ""
+
+msgid "pasted text"
+msgstr ""
+
+msgid "added by"
+msgstr ""
+
+msgid "UAT evidence"
+msgstr ""

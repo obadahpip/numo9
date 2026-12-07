@@ -61,6 +61,11 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "platform.ImpersonationSession",
         # Feature flags (U-06-T12): platform settings naming organisations/practices they apply to.
         "platform.FeatureFlag",
+        # UAT sign-off sheet (T-02-T01): runs, rows and evidence of the client's acceptance test —
+        # platform records about the delivery, no organisation data.
+        "uat.UATRun",
+        "uat.UATRow",
+        "uat.UATEvidence",
         "waffle.Switch",
         "waffle.Sample",
         "catalogue.FeatureKey",
