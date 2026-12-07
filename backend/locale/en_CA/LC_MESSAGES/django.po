@@ -33504,3 +33504,39 @@ msgstr ""
 
 msgid "needs reassignment"
 msgstr ""
+
+msgid "See the staff task board, task list and workload of the clients you serve"
+msgstr ""
+
+msgid "Create, move, assign and reassign staff tasks"
+msgstr ""
+
+msgid "See the staff tasks of the clients you work on"
+msgstr ""
+
+msgid "Create, change, move and assign staff tasks"
+msgstr ""
+
+msgid "Reassign many staff tasks at once"
+msgstr ""
+
+msgid "Choose a valid due filter."
+msgstr ""
+
+msgid "This task doesn't exist or you can't see it."
+msgstr ""
+
+msgid "The task is done: it isn't reassigned."
+msgstr ""
+
+msgid "The new assignee can't access this task's organisation."
+msgstr ""
+
+msgid "Select at most %(max)d tasks."
+msgstr ""
+
+msgid "Choose an active member of the practice."
+msgstr ""
+
+msgid "Something went wrong with this task. Nothing was changed."
+msgstr ""

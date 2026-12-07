@@ -310,6 +310,10 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.practice.deadlines.write": _(
         "Add, change and delete custom deadline entries"
     ),
+    "catalogue.feature.practice.tasks.read": _(
+        "See the staff task board, task list and workload of the clients you serve"
+    ),
+    "catalogue.feature.practice.tasks.write": _("Create, move, assign and reassign staff tasks"),
     "catalogue.feature.portal.documents.read": _(
         "Clients see the documents their accountant shares"
     ),

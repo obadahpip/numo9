@@ -70,7 +70,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 15
+      "feature_count": 17
     },
     {
       "code": "portal",
@@ -1327,6 +1327,28 @@
       "description": "Add, change and delete custom deadline entries",
       "description_i18n_key": "catalogue.feature.practice.deadlines.write",
       "area": "deadlines",
+      "action": "write",
+      "is_read_only": false,
+      "product": "practice",
+      "product_name": "Practice",
+      "packages": []
+    },
+    {
+      "key": "practice.tasks.read",
+      "description": "See the staff task board, task list and workload of the clients you serve",
+      "description_i18n_key": "catalogue.feature.practice.tasks.read",
+      "area": "tasks",
+      "action": "read",
+      "is_read_only": true,
+      "product": "practice",
+      "product_name": "Practice",
+      "packages": []
+    },
+    {
+      "key": "practice.tasks.write",
+      "description": "Create, move, assign and reassign staff tasks",
+      "description_i18n_key": "catalogue.feature.practice.tasks.write",
+      "area": "tasks",
       "action": "write",
       "is_read_only": false,
       "product": "practice",
