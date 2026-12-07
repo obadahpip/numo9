@@ -525,6 +525,9 @@ jobs:
       - name: Alert rules lint (S-04-T09) — catalogue, labels, runbook URLs
         run: python tools/ci/check_alert_rules.py infra/monitoring/prometheus/rules --catalogue docs/operations/slo.md
 
+      - name: Every alert rule has a runbook entry (S-04-T14)
+        run: python tools/ci/check_alert_runbooks.py infra/monitoring/prometheus/rules docs/operations/alerts.md
+
       - name: promtool check rules
         run: |
           docker run --rm --entrypoint promtool \

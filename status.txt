@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2230   Remaining: 557   Progress: 80.01%
+TOTAL ATOMIC TASKS: 2787   Completed: 2231   Remaining: 556   Progress: 80.05%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3022,7 +3022,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)
 
 [S-04]
-❌ S-04-T14 — CI check: every alert rule has a runbook entry in T-04
+✅ S-04-T14 — CI check: every alert rule has a runbook entry in T-04
 
 [T-05]
 ❌ T-05-T19 — Production smoke suite (Playwright, read-only + sandbox actions on a dedicated smoke org)

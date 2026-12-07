@@ -658,3 +658,64 @@ def test_drill_covers_every_alert_class_the_card_names() -> None:
     assert "stop alertmanager" in script  # heartbeat / dead-man's switch
     tls = load(MON / "exporters" / "blackbox.yml")["modules"]["tls_connect"]["tcp"]
     assert tls["tls_config"]["insecure_skip_verify"] is True  # an expired cert still reports
+
+
+# ---- every alert has a runbook entry (S-04-T14) ------------------------------------------------
+
+RUNBOOK = ROOT / "docs" / "operations" / "alerts.md"
+
+
+def _runbook_checker() -> Any:
+    import importlib.util
+
+    _checker()  # check_alert_runbooks imports check_alert_rules
+    spec = importlib.util.spec_from_file_location(
+        "check_alert_runbooks", ROOT / "tools" / "ci" / "check_alert_runbooks.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_every_alert_rule_has_its_runbook_entry() -> None:
+    checker = _runbook_checker()
+    assert checker.check(RULES, RUNBOOK) == []
+    assert len(checker.entries(RUNBOOK.read_text(encoding="utf-8"))) == 26
+
+
+def _broken(tmp_path: Path, old: str, new: str) -> Path:
+    text = RUNBOOK.read_text(encoding="utf-8")
+    assert old in text
+    path = tmp_path / "alerts.md"
+    path.write_text(text.replace(old, new), encoding="utf-8")
+    return path
+
+
+def test_ci_fails_on_a_missing_entry(tmp_path: Path) -> None:
+    runbook = _broken(tmp_path, "## RB-09 · NUMO9PostgresDown { #rb-09 }", "## Postgres down")
+    errors = _runbook_checker().check(RULES, runbook)
+    assert any("NUMO9PostgresDown: no runbook entry" in e for e in errors), errors
+
+
+def test_ci_fails_on_an_entry_for_another_alert(tmp_path: Path) -> None:
+    runbook = _broken(tmp_path, "RB-09 · NUMO9PostgresDown", "RB-09 · NUMO9DatabaseDown")
+    errors = _runbook_checker().check(RULES, runbook)
+    assert any("entry #rb-09 is headed 'NUMO9DatabaseDown'" in e for e in errors), errors
+
+
+def test_ci_fails_on_an_empty_entry_or_an_orphan(tmp_path: Path) -> None:
+    text = RUNBOOK.read_text(encoding="utf-8")
+    path = tmp_path / "alerts.md"
+    path.write_text(text + "\n## RB-99 · NUMO9Gone { #rb-99 }\n\nNothing.\n", encoding="utf-8")
+    errors = _runbook_checker().check(RULES, path)
+    assert any("#rb-99 (NUMO9Gone) has no alert rule" in e for e in errors), errors
+    gutted = _broken(tmp_path, "- **Means:** the read replica is more than 60 s behind", "- lag")
+    errors = _runbook_checker().check(RULES, gutted)
+    assert any("NUMO9PostgresReplicaLagHigh: entry #rb-11 needs" in e for e in errors), errors
+
+
+def test_ci_runs_the_runbook_check() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "python tools/ci/check_alert_runbooks.py" in workflow

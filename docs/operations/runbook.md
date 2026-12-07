@@ -3,7 +3,8 @@
 Incidents the on-call engineer handles, by area: what you see, what to check, what to do. Keep
 each section short and executable. Secrets (keys, rotation) are in the
 [secrets runbook](../security/secrets-runbook.md). Outgoing webhooks of the public API waiting
-too long: [webhook backlog runbook](webhook-backlog.md).
+too long: [webhook backlog runbook](webhook-backlog.md). Every monitoring alert links to its
+entry in the [alert runbook](alerts.md) (RB-01 … RB-26, S-04).
 
 ## Stripe billing incidents (U-04-T17)
 

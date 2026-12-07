@@ -3,7 +3,7 @@
 What "healthy" means for Numo9 in production, how it is measured, and every alert that fires when
 it isn't. The alert rules as code (`infra/monitoring/prometheus/rules/`, S-04-T09) implement this
 catalogue one-for-one, and CI fails when a rule and this table disagree or when a rule has no
-runbook entry (alert runbook `docs/operations/alerts.md`, S-04-T14).
+runbook entry ([alert runbook](alerts.md), S-04-T14).
 
 > **Status:** proposed by GMA, to be approved by the project lead with the Client (S-04-T01
 > acceptance "Catalogue approved"). The production server is bought at deployment (ADR-0002):
@@ -47,8 +47,7 @@ rule). Grouping by `alertname` + `service`, and inhibition (a `critical` silence
 
 ## 3. Alert catalogue
 
-`RB-nn` is the runbook entry in the alert runbook (`docs/operations/alerts.md`, anchors `rb-01` …
-`rb-26`).
+`RB-nn` is the runbook entry in the [alert runbook](alerts.md#rb-01) (anchors `rb-01` … `rb-26`).
 
 | Runbook | Alert | Severity | Signal | Threshold | For |
 |---|---|---|---|---|---|

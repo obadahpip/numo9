@@ -131,6 +131,7 @@ nav:
   - Operations:
       - "Operations runbook": operations/runbook.md
       - "SLOs and alert catalogue": operations/slo.md
+      - "Alert runbook (RB-01…RB-26)": operations/alerts.md
       - "Monitoring and logging stack": operations/monitoring.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
       - "PII key rotation (SIN and bank details)": operations/pii-key-rotation.md
