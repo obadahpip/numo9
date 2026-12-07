@@ -113,6 +113,27 @@ urlpatterns = [
         preferences_api.InvoicePayLinkSettingView.as_view(),
         name="invoice-pay-link-setting",
     ),
+    # Automatic collection (P-04-T06): organisation, contact, recurring invoice, invoice.
+    path(
+        f"{ORG}payments/auto-collect-setting",
+        preferences_api.OrgAutoCollectView.as_view(),
+        name="payments-auto-collect-setting",
+    ),
+    path(
+        f"{ORG}contacts/<uuid:public_id>/auto-collect-setting",
+        preferences_api.ContactAutoCollectView.as_view(),
+        name="contact-auto-collect-setting",
+    ),
+    path(
+        f"{ORG}recurring-invoices/<uuid:public_id>/auto-collect-setting",
+        preferences_api.TemplateAutoCollectView.as_view(),
+        name="recurring-auto-collect-setting",
+    ),
+    path(
+        f"{ORG}invoices/<uuid:public_id>/auto-collect-setting",
+        preferences_api.InvoiceAutoCollectView.as_view(),
+        name="invoice-auto-collect-setting",
+    ),
     # A practice's own Stripe account (P-01-T17), for P-03 service sales.
     path(
         "practice/payments/gateway",

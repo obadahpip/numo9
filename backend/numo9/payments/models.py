@@ -1109,13 +1109,14 @@ class PaymentDispute(OrgOwnedModel):
 
 
 class PaymentPreference(OrgOwnedModel):
-    """How an organisation's invoices are paid online, set at three levels (D-08-T06).
+    """How an organisation's invoices are paid online, set by level (D-08-T06, P-04-T06).
 
-    One row per level: the **organisation default** (no contact, no invoice), a **contact**
-    override, or one **invoice**'s choice. ``include_pay_link`` — put the chain pay link (Pay now
-    block, PDF payment box with QR) on the invoice's emails and PDF: ``None`` means "as the level
-    above" (invoice → contact → organisation; the organisation's default is on when it has no
-    row). Read by ``numo9.payments.preferences``.
+    One row per level: the **organisation default** (no target), a **contact** override, one
+    **recurring invoice** (P-04: the invoices it generates) or one **invoice**'s choice.
+    ``include_pay_link`` — put the chain pay link (Pay now block, PDF payment box with QR) on the
+    invoice's emails and PDF; ``auto_collect`` — charge the payment method on file (P-04). ``None``
+    means "as the level above" (invoice → recurring invoice → contact → organisation). Read by
+    ``numo9.payments.preferences``.
     """
 
     contact = models.ForeignKey(
@@ -1134,6 +1135,14 @@ class PaymentPreference(OrgOwnedModel):
         related_name="+",
         verbose_name=_("invoice"),
     )
+    recurring_template = models.ForeignKey(
+        "sales.RecurringInvoiceTemplate",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("recurring invoice"),
+    )
     include_pay_link = models.BooleanField(_("include the pay link"), null=True, blank=True)
     #: P-04: charge the payment method on file when the invoice is approved (``None`` = as the level
     #: above; the organisation's default is off). Turned off on the contact when its mandate is
@@ -1145,13 +1154,24 @@ class PaymentPreference(OrgOwnedModel):
         verbose_name_plural = _("payment preferences")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.CheckConstraint(
-                condition=models.Q(contact__isnull=True) | models.Q(invoice__isnull=True),
+                condition=(
+                    models.Q(contact__isnull=True, recurring_template__isnull=True)
+                    | models.Q(invoice__isnull=True, recurring_template__isnull=True)
+                    | models.Q(contact__isnull=True, invoice__isnull=True)
+                ),
                 name="payments_preference_one_level",
             ),
             models.UniqueConstraint(
                 fields=("organisation",),
-                condition=models.Q(contact__isnull=True, invoice__isnull=True),
+                condition=models.Q(
+                    contact__isnull=True, invoice__isnull=True, recurring_template__isnull=True
+                ),
                 name="payments_preference_one_default",
+            ),
+            models.UniqueConstraint(
+                fields=("recurring_template",),
+                condition=models.Q(recurring_template__isnull=False),
+                name="payments_preference_one_per_template",
             ),
             models.UniqueConstraint(
                 fields=("contact",),

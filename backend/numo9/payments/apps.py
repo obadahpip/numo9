@@ -51,6 +51,8 @@ class PaymentsConfig(AppConfig):
 
         # Tenant sweep of the invoice pay-link routes (P-02-T15).
         SWEEP_FACTORIES["payments.InvoicePayLink"] = _sweep_pay_link
+        # The organisation-level settings views (D-08-T06, P-04-T06) share the default row.
+        SWEEP_FACTORIES["payments.PaymentPreference"] = _sweep_preference
 
 
 def _sweep_pay_link(organisation: Any) -> Any:
@@ -60,3 +62,12 @@ def _sweep_pay_link(organisation: Any) -> Any:
 
     link, _token = issue_link(_sweep_invoice(organisation))
     return link
+
+
+def _sweep_preference(organisation: Any) -> Any:
+    from .models import PaymentPreference
+
+    row, _created = PaymentPreference._base_manager.get_or_create(
+        organisation=organisation, contact=None, invoice=None, recurring_template=None
+    )
+    return row
