@@ -32545,3 +32545,19 @@ msgstr ""
 #, python-format
 msgid "Archived in Xero with a balance of %(balance)s: imported active, archived after the import."
 msgstr ""
+
+#, python-format
+msgid "Named “%(name)s” but typed Current Asset: Numo9 tracks stock only on an Inventory account."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is an intangible asset, not a fixed (tangible) asset: it belongs with the non-current intangibles (GIFI 1900–2178)."
+msgstr ""
+
+#, python-format
+msgid "Accumulated amortization of %(asset)s: kept next to %(code)s."
+msgstr ""
+
+#, python-format
+msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
+msgstr ""

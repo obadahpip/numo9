@@ -21,7 +21,8 @@ rounding, tracking transfers (no Numo9 role: a plain current liability, usually 
 retained earnings.
 
 ``map_chart(rows)`` returns one ``AccountMapping`` per row; ``propose_accounts(batch)`` writes
-one ``account`` decision per Xero code (T-01-T07).
+one ``account`` decision per Xero code (T-01-T07) with the retype, renumber and pair proposals
+of T-01-T16.
 """
 
 from __future__ import annotations
@@ -115,7 +116,9 @@ class AccountMapping:
     def as_suggestion(self) -> dict[str, Any]:
         data = asdict(self)
         data.pop("reasons")
-        data.pop("source")
+        source = data.pop("source")
+        data["proposals"] = source.get("proposals", [])  # T-01-T16 retype / renumber / pair
+        data["pair_with"] = source.get("pair_with", "")
         return data
 
 
@@ -187,6 +190,9 @@ def propose_accounts(batch: ImportBatch, rows: list[dict[str, Any]] | None = Non
     mappings = map_chart(
         rows if rows is not None else parsed_rows(batch, ExportType.CHART_OF_ACCOUNTS)
     )
+    from .retype import apply_rules  # T-01-T16
+
+    apply_rules(mappings)
     return [
         propose(batch, DecisionKind.ACCOUNT, m.xero_code, m.as_suggestion(), " ".join(m.reasons))
         for m in mappings

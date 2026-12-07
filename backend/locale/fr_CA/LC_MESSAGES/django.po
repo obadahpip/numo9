@@ -34275,6 +34275,22 @@ msgstr "virements de suivi"
 msgid "Archived in Xero with a balance of %(balance)s: imported active, archived after the import."
 msgstr "Archivé dans Xero avec un solde de %(balance)s : importé actif, puis archivé après l’importation."
 
+#, python-format
+msgid "Named “%(name)s” but typed Current Asset: Numo9 tracks stock only on an Inventory account."
+msgstr "Nommé « %(name)s » mais classé comme actif à court terme : Numo9 ne suit les stocks que dans un compte de type Stocks."
+
+#, python-format
+msgid "%(name)s is an intangible asset, not a fixed (tangible) asset: it belongs with the non-current intangibles (GIFI 1900–2178)."
+msgstr "%(name)s est une immobilisation incorporelle, et non corporelle : elle va avec les immobilisations incorporelles non courantes (IGRF 1900–2178)."
+
+#, python-format
+msgid "Accumulated amortization of %(asset)s: kept next to %(code)s."
+msgstr "Amortissement cumulé de %(asset)s : gardé à côté de %(code)s."
+
+#, python-format
+msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
+msgstr "Un code système Xero à 3 chiffres dans un plan à 4 chiffres : %(old)s devient %(new)s pour être classé avec sa section."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
