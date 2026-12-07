@@ -121,3 +121,20 @@ def register() -> None:
     if on_invoice_approved not in APPROVAL_LISTENERS:
         APPROVAL_LISTENERS.append(on_invoice_approved)
 
+
+#: Invoice statuses whose emails and PDFs carry the pay link: posted and not settled.
+OPEN = ("approved", "sent", "partially_paid")
+
+
+def invoice_pay_url(invoice: Any) -> str:
+    """The URL the invoice's emails and PDF print (D-08-T03, T04): its chain link when the invoice
+    is open with something owing and online payments are active, else ``""`` (no Pay now block)."""
+    from numo9.sales.current import open_balance
+
+    if invoice.status not in OPEN or not invoice.current_revision_id:
+        return ""
+    with org_context(invoice.organisation):
+        if open_balance(invoice) <= 0:
+            return ""
+        link = ensure_chain_link(invoice)
+        return chain_url(link) if link is not None else ""

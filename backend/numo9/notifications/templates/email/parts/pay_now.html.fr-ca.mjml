@@ -1,0 +1,5 @@
+
+        <mj-text font-size="16px" font-weight="700" padding="8px 24px 0">Payer en ligne</mj-text>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 4px">Carte, Apple Pay / Google Pay ou débit préautorisé.</mj-text>
+        <mj-button href="{{ pay_url }}" align="left" padding="4px 24px 4px">Payer {{ pay_amount }} maintenant</mj-button>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 16px">{% if pay_scope == "statement" %}Règle vos factures impayées, de la plus ancienne à la plus récente.{% else %}Règle toujours la version à jour de la facture.{% endif %}</mj-text>

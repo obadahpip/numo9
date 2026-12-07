@@ -156,7 +156,17 @@ def send_invoice(
         file_name=file_name,
         sent_by=user,
     )
-    context = {**_figures(invoice, defaults.language), "message": message, "link": view_link(row)}
+    from numo9.payments.chain import invoice_pay_url
+
+    figures = _figures(invoice, defaults.language)
+    context = {
+        **figures,
+        "message": message,
+        "link": view_link(row),
+        # D-08-T03: the "Pay now" block (chain pay link), when online payments are active
+        "pay_url": invoice_pay_url(invoice),
+        "pay_amount": figures["amount_due"],
+    }
     email = render_email("invoice", context, language=defaults.language, organisation=organisation)
     attachment = {"key": key, "filename": file_name, "content_type": "application/pdf"}
     messages = [

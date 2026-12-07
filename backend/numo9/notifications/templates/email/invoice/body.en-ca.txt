@@ -4,7 +4,9 @@ Invoice {{ number }}
 Amount due: {{ amount_due }}{% if due_date %}
 Due: {{ due_date }}{% endif %}
 
-View the invoice: {{ link }}
+{% if pay_url %}Pay {{ pay_amount }} online: {{ pay_url }}
+
+{% endif %}View the invoice: {{ link }}
 
 --
 {{ organisation }}

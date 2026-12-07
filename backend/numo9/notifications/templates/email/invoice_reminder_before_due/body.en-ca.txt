@@ -4,7 +4,9 @@ This is a friendly reminder that invoice {{ number }} for {{ amount_due }} is du
 
 Amount owing: {{ amount_due }}
 
-View the invoice: {{ link }}
+{% if pay_url %}Pay {{ pay_amount }} online: {{ pay_url }}
+
+{% endif %}View the invoice: {{ link }}
 
 If you have already paid, thank you — please disregard this reminder.
 
