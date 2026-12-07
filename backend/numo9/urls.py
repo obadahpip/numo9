@@ -80,6 +80,8 @@ urlpatterns = [
     # Public website API (Phase 4): the CMS content of the Numo9 website (Q-03-T07) — before the
     # public API v1, whose catch-all answers every other /api/public/v1/ path with problem+json.
     path("api/public/v1/", include("numo9.website_cms.public_urls")),
+    # Public website API (Q-01): catalogue for the pricing page (Q-01-T06), cached 60 s.
+    path("api/public/v1/", include("numo9.packages.public_urls")),
     path("api/public/v1/", include("numo9.public_api.urls")),  # public API v1 (W-01)
     path("oauth/", include("numo9.public_api.oauth_urls")),  # OAuth 2.0 of the public API
     path("api/v1/", include("numo9.practice.urls")),  # practice management (O-01, O-02)

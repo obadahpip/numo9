@@ -32096,6 +32096,27 @@ msgstr "affichage enregistré des mandats"
 msgid "saved engagements views"
 msgstr "affichages enregistrés des mandats"
 
+msgid "Province or territory"
+msgstr "Province ou territoire"
+
+msgid "Billing interval"
+msgstr "Période de facturation"
+
+msgid "Enter the 9-digit Business Number from your CRA letters, e.g. 123456782 — or leave it empty and add it later."
+msgstr "Entrez le numéro d'entreprise à 9 chiffres inscrit sur vos lettres de l'ARC, p. ex. 123456782 — ou laissez le champ vide et ajoutez-le plus tard."
+
+msgid "Package"
+msgstr "Forfait"
+
+msgid "That package isn't on sale any more. Choose one of today's packages."
+msgstr "Ce forfait n'est plus en vente. Choisissez l'un des forfaits actuels."
+
+msgid "chosen billing interval"
+msgstr "période de facturation choisie"
+
+msgid "chosen package"
+msgstr "forfait choisi"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

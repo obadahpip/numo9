@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1906" viewBox="0 0 1440 1906" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Packages and pricing">
+<title>Numo9 wireframe — Packages and pricing</title>
+<rect x="0" y="0" width="1440" height="1906" fill="#FFFFFF"/>
+<text x="40" y="34" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Q-01 · Website — Packages &amp; Pricing (live U-02 prices, U-08 counter, U-01 matrix), recommender, fallback snapshot</text>
+<text x="40" y="56" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Desktop: three cards side by side, sticky matrix header with expandable groups · Mobile: stacked cards with a sticky package selector</text>
+<rect x="40" y="110" width="640" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="64" y="120" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="76.0" y="136.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="96" y="136.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<text x="170" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Products ▾</text>
+<text x="236.0" y="137" font-size="10" fill="#FFD100" font-weight="600" text-anchor="start">Pricing</text>
+<text x="286.4" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">For accountants</text>
+<text x="378.4" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Demo</text>
+<text x="413.2" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">Resources</text>
+<text x="470" y="137" font-size="10" fill="#D0D5DD" font-weight="600" text-anchor="start">EN | FR</text>
+<text x="520" y="137" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="start">Sign in</text>
+<rect x="562" y="121" width="96" height="22" rx="11.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="610.0" y="135.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="40" y="154" width="640" height="110" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="64" y="184" font-size="9" fill="#5B6472" font-weight="700" text-anchor="start" letter-spacing="1">PRICING</text>
+<text x="64" y="208" font-size="21" fill="#111111" font-weight="800" text-anchor="start">Packages and prices</text>
+<text x="64" y="236" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Pick the products you need. Accountants always free.</text>
+<rect x="40" y="264" width="640" height="54" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="64" y="274" width="592" height="34" rx="17" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="80" y="296" font-size="9" fill="#FFD100" font-weight="700" text-anchor="start">★ 412 of 1,000 founding places left — every product for the first 1,000</text>
+<circle cx="664" cy="280" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="284" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="318" width="640" height="76" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="250.0" y="336" width="220" height="30" rx="15" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="252.0" y="338" width="108" height="26" rx="13" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="306.0" y="355" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">Monthly</text>
+<text x="414.0" y="355" font-size="10" fill="#111111" font-weight="600" text-anchor="middle">Yearly · save</text>
+<text x="360.0" y="382" font-size="9" fill="#5B6472" font-weight="400" text-anchor="middle">Prices in CAD before GST/HST · live, updated within 60 s</text>
+<rect x="40" y="394" width="640" height="190" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<rect x="64" y="406" width="592" height="156" rx="12" fill="#FFF3BF" stroke="#111111" stroke-width="1.5"/>
+<text x="78" y="430" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Find my package — 3 questions</text>
+<text x="78" y="454" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">1  Do you pay employees?  ( ) Yes  ( ) No</text>
+<text x="78" y="474" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">2  Do you track stock?  ( ) Yes  ( ) No</text>
+<text x="78" y="494" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">3  Do you have loans or financing?  ( ) Yes  ( ) No</text>
+<rect x="78" y="522" width="564" height="28" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="90" y="540" font-size="9" fill="#FFD100" font-weight="700" text-anchor="start">→ Package B covers Payroll + Inventory · see card</text>
+<circle cx="664" cy="410" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="414" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="584" width="640" height="250" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="64.0" y="594" width="190.66666666666666" height="230" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76.0" y="620" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Package A</text>
+<rect x="162.66666666666666" y="608" width="80" height="16" rx="8" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="202.66666666666666" y="619" font-size="8" fill="#111111" font-weight="700" text-anchor="middle">Founding</text>
+<text x="76.0" y="650" font-size="22" fill="#111111" font-weight="800" text-anchor="start">$—</text>
+<text x="116.0" y="650" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">/month before GST/HST</text>
+<text x="76.0" y="666" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting · Tax · Payroll (live list)</text>
+<text x="76.0" y="680" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">+ Practice and Client portal free · up to — users</text>
+<rect x="76.0" y="758" width="166.66666666666666" height="24" rx="12.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="159.33333333333331" y="773.42" font-size="9.5" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="76.0" y="788" width="166.66666666666666" height="24" rx="12.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="159.33333333333331" y="803.42" font-size="9.5" fill="#111111" font-weight="600" text-anchor="middle">Subscribe now</text>
+<rect x="264.66666666666663" y="594" width="190.66666666666666" height="230" rx="12" fill="#FFF3BF" stroke="#111111" stroke-width="1.5"/>
+<rect x="274.66666666666663" y="585" width="92" height="18" rx="9" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="320.66666666666663" y="598" font-size="8" fill="#FFD100" font-weight="700" text-anchor="middle">Suggested for you</text>
+<text x="276.66666666666663" y="620" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Package B</text>
+<rect x="363.33333333333326" y="608" width="80" height="16" rx="8" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="403.33333333333326" y="619" font-size="8" fill="#111111" font-weight="700" text-anchor="middle">Founding</text>
+<text x="276.66666666666663" y="650" font-size="22" fill="#111111" font-weight="800" text-anchor="start">$—</text>
+<text x="316.66666666666663" y="650" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">/month before GST/HST</text>
+<text x="276.66666666666663" y="666" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting · Tax · Payroll (live list)</text>
+<text x="276.66666666666663" y="680" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">+ Practice and Client portal free · up to — users</text>
+<rect x="276.66666666666663" y="758" width="166.66666666666666" height="24" rx="12.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="359.99999999999994" y="773.42" font-size="9.5" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="276.66666666666663" y="788" width="166.66666666666666" height="24" rx="12.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="359.99999999999994" y="803.42" font-size="9.5" fill="#111111" font-weight="600" text-anchor="middle">Subscribe now</text>
+<rect x="465.3333333333333" y="594" width="190.66666666666666" height="230" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="477.3333333333333" y="620" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Package C</text>
+<rect x="564.0" y="608" width="80" height="16" rx="8" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="604.0" y="619" font-size="8" fill="#111111" font-weight="700" text-anchor="middle">Founding</text>
+<text x="477.3333333333333" y="650" font-size="22" fill="#111111" font-weight="800" text-anchor="start">$—</text>
+<text x="517.3333333333333" y="650" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">/month before GST/HST</text>
+<text x="477.3333333333333" y="666" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting · Tax · Payroll (live list)</text>
+<text x="477.3333333333333" y="680" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">+ Practice and Client portal free · up to — users</text>
+<rect x="477.3333333333333" y="758" width="166.66666666666666" height="24" rx="12.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="560.6666666666666" y="773.42" font-size="9.5" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="477.3333333333333" y="788" width="166.66666666666666" height="24" rx="12.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="560.6666666666666" y="803.42" font-size="9.5" fill="#111111" font-weight="600" text-anchor="middle">Subscribe now</text>
+<circle cx="664" cy="600" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="604" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="40" y="834" width="640" height="40" rx="0" fill="#FFFAEB" stroke="#FFFAEB" stroke-width="1"/>
+<text x="64" y="858" font-size="9" fill="#93370D" font-weight="600" text-anchor="start">Prices as of 2026-12-06 (shown only when the live catalogue is unreachable)</text>
+<circle cx="664" cy="850" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="854" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="40" y="874" width="640" height="330" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="64" y="898" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Compare every feature</text>
+<text x="64" y="914" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Same matrix as inside Numo9 (U-01) — gap-61</text>
+<rect x="64" y="926" width="592" height="28" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="74" y="944" font-size="9" fill="#FFFFFF" font-weight="700" text-anchor="start">Feature  (sticky header)</text>
+<text x="360.0" y="944" font-size="9" fill="#FFD100" font-weight="700" text-anchor="middle">Package A</text>
+<text x="478.4" y="944" font-size="9" fill="#FFD100" font-weight="700" text-anchor="middle">Package B</text>
+<text x="596.8000000000001" y="944" font-size="9" fill="#FFD100" font-weight="700" text-anchor="middle">Package C</text>
+<rect x="64" y="954" width="592" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="970" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▾ Accounting</text>
+<rect x="64" y="978" width="592" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="994" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Invoices with revisions</text>
+<text x="360.0" y="994" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="478.4" y="994" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="596.8000000000001" y="994" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="64" y="1002" width="592" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1018" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Bank accounts, never locked</text>
+<text x="360.0" y="1018" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="478.4" y="1018" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="596.8000000000001" y="1018" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="64" y="1026" width="592" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1042" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▸ Tax (expand)</text>
+<rect x="64" y="1050" width="592" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1066" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▾ Payroll</text>
+<rect x="64" y="1074" width="592" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1090" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Pay runs</text>
+<text x="360.0" y="1090" font-size="10" fill="#5B6472" font-weight="700" text-anchor="middle">—</text>
+<text x="478.4" y="1090" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="596.8000000000001" y="1090" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="64" y="1098" width="592" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1114" font-size="9" fill="#111111" font-weight="400" text-anchor="start">T4 / RL-1 slips</text>
+<text x="360.0" y="1114" font-size="10" fill="#5B6472" font-weight="700" text-anchor="middle">—</text>
+<text x="478.4" y="1114" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="596.8000000000001" y="1114" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="64" y="1122" width="592" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1138" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▸ Inventory</text>
+<rect x="64" y="1146" width="592" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="74" y="1162" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▸ Finance</text>
+<circle cx="664" cy="890" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="894" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="40" y="1204" width="640" height="162" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="64" y="1230" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Questions</text>
+<line x1="64" y1="1244" x2="656" y2="1244" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="1262" font-size="10" fill="#111111" font-weight="600" text-anchor="start">Are prices before GST/HST?</text>
+<text x="656" y="1262" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<line x1="64" y1="1272" x2="656" y2="1272" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="1290" font-size="10" fill="#111111" font-weight="600" text-anchor="start">Can I switch packages later?</text>
+<text x="656" y="1290" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<line x1="64" y1="1300" x2="656" y2="1300" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="1318" font-size="10" fill="#111111" font-weight="600" text-anchor="start">What happens after the trial?</text>
+<text x="656" y="1318" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<line x1="64" y1="1328" x2="656" y2="1328" stroke="#D0D5DD" stroke-width="1"/>
+<text x="64" y="1346" font-size="10" fill="#111111" font-weight="600" text-anchor="start">Do accountants pay?</text>
+<text x="656" y="1346" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<circle cx="664" cy="1220" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="664" y="1224" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="40" y="1366" width="640" height="100" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="64" y="1390" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products</text>
+<rect x="64" y="1400" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1410" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="64" y="1420" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="184" y="1390" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company</text>
+<rect x="184" y="1400" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1410" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="184" y="1420" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="304" y="1390" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal</text>
+<rect x="304" y="1400" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1410" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="304" y="1420" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="424" y="1390" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help</text>
+<rect x="424" y="1400" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1410" width="80" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<rect x="424" y="1420" width="48.0" height="4" rx="3" fill="#3A4049" stroke="#3A4049" stroke-width="1"/>
+<text x="64" y="1452" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="656" y="1452" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="39" y="88" width="642" height="1379" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="40" y="89" width="640" height="20" rx="0" fill="#EBEDF0" stroke="#EBEDF0" stroke-width="1"/>
+<circle cx="50" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="62" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="74" cy="99" r="3.5" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Desktop · /en/pricing</text>
+<rect x="760" y="120" width="300" height="44" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="772" y="130" width="24" height="24" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="784.0" y="146.32" font-size="10.08" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="804" y="146.8" font-size="13.200000000000001" fill="#FFFFFF" font-weight="800" text-anchor="start">Numo9</text>
+<rect x="1022" y="132" width="22" height="20" rx="4" fill="#111111" stroke="#5B6472" stroke-width="1"/>
+<text x="1033" y="146" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">≡</text>
+<rect x="940" y="132" width="76" height="20" rx="10.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="978.0" y="145.24" font-size="9" fill="#111111" font-weight="700" text-anchor="middle">Free trial</text>
+<rect x="760" y="164" width="300" height="140" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<text x="772" y="194" font-size="9" fill="#5B6472" font-weight="700" text-anchor="start" letter-spacing="1">PRICING</text>
+<text x="772" y="218" font-size="17" fill="#111111" font-weight="800" text-anchor="start">Packages and prices</text>
+<text x="772" y="242" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Pick the products you need. Accountants always</text>
+<text x="772" y="256" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">free.</text>
+<rect x="760" y="304" width="300" height="54" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="772" y="314" width="276" height="34" rx="17" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="788" y="336" font-size="7.5" fill="#FFD100" font-weight="700" text-anchor="start">★ 412 of 1,000 founding places left — every product for the first 1,000</text>
+<circle cx="1044" cy="320" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="324" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="760" y="358" width="300" height="76" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="800.0" y="376" width="220" height="30" rx="15" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="802.0" y="378" width="108" height="26" rx="13" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="856.0" y="395" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="middle">Monthly</text>
+<text x="964.0" y="395" font-size="10" fill="#111111" font-weight="600" text-anchor="middle">Yearly · save</text>
+<text x="910.0" y="422" font-size="9" fill="#5B6472" font-weight="400" text-anchor="middle">Prices in CAD before GST/HST · live, updated within 60 s</text>
+<rect x="760" y="434" width="300" height="220" rx="0" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="1"/>
+<rect x="772" y="446" width="276" height="196" rx="12" fill="#FFF3BF" stroke="#111111" stroke-width="1.5"/>
+<text x="786" y="470" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Find my package — 3 questions</text>
+<text x="786" y="494" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">1  Do you pay employees?  ( ) Yes …</text>
+<text x="786" y="514" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">2  Do you track stock?  ( ) Yes  (…</text>
+<text x="786" y="534" font-size="9.5" fill="#111111" font-weight="400" text-anchor="start">3  Do you have loans or financing?…</text>
+<rect x="786" y="566" width="248" height="28" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="798" y="584" font-size="9" fill="#FFD100" font-weight="700" text-anchor="start">→ Package B covers Payroll + Inventory · see card</text>
+<text x="786" y="618" font-size="8" fill="#5B6472" font-weight="400" text-anchor="start">aria-live result · from live data</text>
+<circle cx="1044" cy="450" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="454" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="760" y="654" width="300" height="560" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="760" y="654" width="300" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="772.0" y="660" width="88.0" height="22" rx="11" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="816.0" y="675" font-size="8.5" fill="#111111" font-weight="700" text-anchor="middle">Package A</text>
+<rect x="864.0" y="660" width="88.0" height="22" rx="11" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="908.0" y="675" font-size="8.5" fill="#111111" font-weight="700" text-anchor="middle">Package B</text>
+<rect x="956.0" y="660" width="88.0" height="22" rx="11" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1000.0" y="675" font-size="8.5" fill="#111111" font-weight="700" text-anchor="middle">Package C</text>
+<text x="1056" y="700" font-size="7.5" fill="#5B6472" font-weight="400" text-anchor="end">sticky while scrolling ↑</text>
+<rect x="772" y="708" width="276" height="158" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="784" y="734" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Package A</text>
+<rect x="956" y="722" width="80" height="16" rx="8" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="996" y="733" font-size="8" fill="#111111" font-weight="700" text-anchor="middle">Founding</text>
+<text x="784" y="764" font-size="22" fill="#111111" font-weight="800" text-anchor="start">$—</text>
+<text x="824" y="764" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">/month before GST/HST</text>
+<text x="784" y="780" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting · Tax · Payroll (live list)</text>
+<text x="784" y="794" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">+ Practice and Client portal free · up to — users</text>
+<rect x="784" y="800" width="252" height="24" rx="12.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="910.0" y="815.42" font-size="9.5" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="784" y="830" width="252" height="24" rx="12.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="910.0" y="845.42" font-size="9.5" fill="#111111" font-weight="600" text-anchor="middle">Subscribe now</text>
+<rect x="772" y="876" width="276" height="158" rx="12" fill="#FFF3BF" stroke="#111111" stroke-width="1.5"/>
+<rect x="782" y="867" width="92" height="18" rx="9" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="828" y="880" font-size="8" fill="#FFD100" font-weight="700" text-anchor="middle">Suggested for you</text>
+<text x="784" y="902" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Package B</text>
+<rect x="956" y="890" width="80" height="16" rx="8" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="996" y="901" font-size="8" fill="#111111" font-weight="700" text-anchor="middle">Founding</text>
+<text x="784" y="932" font-size="22" fill="#111111" font-weight="800" text-anchor="start">$—</text>
+<text x="824" y="932" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">/month before GST/HST</text>
+<text x="784" y="948" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting · Tax · Payroll (live list)</text>
+<text x="784" y="962" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">+ Practice and Client portal free · up to — users</text>
+<rect x="784" y="968" width="252" height="24" rx="12.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="910.0" y="983.42" font-size="9.5" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="784" y="998" width="252" height="24" rx="12.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="910.0" y="1013.42" font-size="9.5" fill="#111111" font-weight="600" text-anchor="middle">Subscribe now</text>
+<rect x="772" y="1044" width="276" height="158" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="784" y="1070" font-size="12" fill="#111111" font-weight="800" text-anchor="start">Package C</text>
+<rect x="956" y="1058" width="80" height="16" rx="8" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="996" y="1069" font-size="8" fill="#111111" font-weight="700" text-anchor="middle">Founding</text>
+<text x="784" y="1100" font-size="22" fill="#111111" font-weight="800" text-anchor="start">$—</text>
+<text x="824" y="1100" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">/month before GST/HST</text>
+<text x="784" y="1116" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Accounting · Tax · Payroll (live list)</text>
+<text x="784" y="1130" font-size="8.5" fill="#5B6472" font-weight="400" text-anchor="start">+ Practice and Client portal free · up to — users</text>
+<rect x="784" y="1136" width="252" height="24" rx="12.0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="910.0" y="1151.42" font-size="9.5" fill="#111111" font-weight="700" text-anchor="middle">Start free trial</text>
+<rect x="784" y="1166" width="252" height="24" rx="12.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="910.0" y="1181.42" font-size="9.5" fill="#111111" font-weight="600" text-anchor="middle">Subscribe now</text>
+<circle cx="1044" cy="670" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="674" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="760" y="1214" width="300" height="40" rx="0" fill="#FFFAEB" stroke="#FFFAEB" stroke-width="1"/>
+<text x="772" y="1238" font-size="7.2" fill="#93370D" font-weight="600" text-anchor="start">Prices as of 2026-12-06 (shown only when the live catalogue is unreachable)</text>
+<circle cx="1044" cy="1230" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1234" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="760" y="1254" width="300" height="330" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="772" y="1278" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Compare every feature</text>
+<text x="772" y="1294" font-size="9" fill="#5B6472" font-weight="400" text-anchor="start">Same matrix as inside Numo9 (U-01) — gap-61</text>
+<rect x="772" y="1306" width="276" height="28" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="782" y="1324" font-size="9" fill="#FFFFFF" font-weight="700" text-anchor="start">Feature  (sticky header)</text>
+<text x="923.8000000000001" y="1324" font-size="9" fill="#FFD100" font-weight="700" text-anchor="middle">A</text>
+<text x="973.48" y="1324" font-size="9" fill="#FFD100" font-weight="700" text-anchor="middle">B</text>
+<text x="1023.1600000000001" y="1324" font-size="9" fill="#FFD100" font-weight="700" text-anchor="middle">C</text>
+<rect x="772" y="1334" width="276" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1350" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▾ Accounting</text>
+<rect x="772" y="1358" width="276" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1374" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Invoices with revisions</text>
+<text x="923.8000000000001" y="1374" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="973.48" y="1374" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="1023.1600000000001" y="1374" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="772" y="1382" width="276" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1398" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Bank accounts, never locked</text>
+<text x="923.8000000000001" y="1398" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="973.48" y="1398" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="1023.1600000000001" y="1398" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="772" y="1406" width="276" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1422" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▸ Tax (expand)</text>
+<rect x="772" y="1430" width="276" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1446" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▾ Payroll</text>
+<rect x="772" y="1454" width="276" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1470" font-size="9" fill="#111111" font-weight="400" text-anchor="start">Pay runs</text>
+<text x="923.8000000000001" y="1470" font-size="10" fill="#5B6472" font-weight="700" text-anchor="middle">—</text>
+<text x="973.48" y="1470" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="1023.1600000000001" y="1470" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="772" y="1478" width="276" height="24" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1494" font-size="9" fill="#111111" font-weight="400" text-anchor="start">T4 / RL-1 slips</text>
+<text x="923.8000000000001" y="1494" font-size="10" fill="#5B6472" font-weight="700" text-anchor="middle">—</text>
+<text x="973.48" y="1494" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="1023.1600000000001" y="1494" font-size="10" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<rect x="772" y="1502" width="276" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1518" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▸ Inventory</text>
+<rect x="772" y="1526" width="276" height="24" rx="0" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="782" y="1542" font-size="9" fill="#111111" font-weight="700" text-anchor="start">▸ Finance</text>
+<circle cx="1044" cy="1270" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1274" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="760" y="1584" width="300" height="162" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="772" y="1610" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Questions</text>
+<line x1="772" y1="1624" x2="1048" y2="1624" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="1642" font-size="10" fill="#111111" font-weight="600" text-anchor="start">Are prices before GST/HST?</text>
+<text x="1048" y="1642" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<line x1="772" y1="1652" x2="1048" y2="1652" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="1670" font-size="10" fill="#111111" font-weight="600" text-anchor="start">Can I switch packages later?</text>
+<text x="1048" y="1670" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<line x1="772" y1="1680" x2="1048" y2="1680" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="1698" font-size="10" fill="#111111" font-weight="600" text-anchor="start">What happens after the trial?</text>
+<text x="1048" y="1698" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<line x1="772" y1="1708" x2="1048" y2="1708" stroke="#D0D5DD" stroke-width="1"/>
+<text x="772" y="1726" font-size="10" fill="#111111" font-weight="600" text-anchor="start">Do accountants pay?</text>
+<text x="1048" y="1726" font-size="12" fill="#111111" font-weight="700" text-anchor="end">+</text>
+<circle cx="1044" cy="1600" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1044" y="1604" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="760" y="1746" width="300" height="120" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="772.0" y="1770" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Products ▾</text>
+<text x="922.0" y="1770" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Company ▾</text>
+<text x="772.0" y="1804" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Legal ▾</text>
+<text x="922.0" y="1804" font-size="10" fill="#FFFFFF" font-weight="700" text-anchor="start">Help ▾</text>
+<text x="772" y="1852" font-size="8.5" fill="#D0D5DD" font-weight="400" text-anchor="start">© Numo9 · Prices before GST/HST · System status ●</text>
+<text x="1048" y="1852" font-size="8.5" fill="#D0D5DD" font-weight="600" text-anchor="end">EN | FR</text>
+<rect x="752" y="90" width="316" height="1792" rx="22" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="760" y="80" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Mobile · /en/pricing</text>
+</svg>

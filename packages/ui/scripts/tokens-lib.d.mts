@@ -13,3 +13,4 @@ export function cssValue(token: Token): string;
 export function renderTokensCss(tokens: Token[]): string;
 export function themeVar(path: string[]): string | null;
 export function renderThemeCss(tokens: Token[]): string;
+export function renderWebCss(all: Token[], web: Token[]): string;

@@ -27,13 +27,20 @@ FIELDS: dict[str, int] = {
     "utm_content": 100,
     "promo_code": 64,
     "referrer": 500,
+    # The package and billing interval chosen on the website's pricing page (Q-01-T16).
+    "chosen_package": 32,
+    "chosen_interval": 8,
 }
 
 
 def clean(data: Mapping[str, Any] | None) -> dict[str, str]:
     values: dict[str, str] = {}
+    source = dict(data or {})
+    # The sign-up form names them package / interval.
+    source.setdefault("chosen_package", source.get("package"))
+    source.setdefault("chosen_interval", source.get("interval"))
     for name, limit in FIELDS.items():
-        raw = (data or {}).get(name)
+        raw = source.get(name)
         if raw in (None, ""):
             continue
         text = " ".join(str(raw).split())[:limit]

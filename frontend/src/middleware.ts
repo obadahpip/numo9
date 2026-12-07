@@ -3,17 +3,31 @@ import { NextResponse, type NextRequest } from "next/server";
 import { resolveRedirect } from "@/routing/redirects";
 import { CURRENT_ORG_COOKIE } from "@/routing/routes";
 import { buildCsp, connectSources, cspHeaderName, cspMode, generateNonce } from "@/security/csp";
+import { LOCALE_COOKIE, pseudoLocaleEnabled } from "@/i18n/locales";
+import { WEB_LOCALE_HEADER, webLocaleForPath } from "@/web/locale";
+import { resolveWebRedirect, webHosts } from "@/web/redirects";
 
 /**
  * Every page request:
- * 1. redirect map (S-01-T14): root, `/o/:org` and legacy-style URLs land on the right module;
+ * 1. redirect maps: the website's (Q-01-T20: locale aliases, and on the website hosts of
+ *    NUMO9_WEB_HOSTS the root and legacy marketing paths), then the app's (S-01-T14): root,
+ *    `/o/:org` and legacy-style URLs land on the right module;
  * 2. Content Security Policy with a fresh nonce (S-03-T02). The nonce goes to Next.js in the
- *    request's CSP header (it adds it to its inline scripts) and to the browser in the response.
+ *    request's CSP header (it adds it to its inline scripts) and to the browser in the response;
+ * 3. public website pages (`/en/…`, `/fr/…`, Q-01-T05): the locale of the URL prefix in the
+ *    `x-numo9-locale` request header, read by the next-intl request config.
  */
 export function middleware(request: NextRequest): NextResponse {
-  const redirect = resolveRedirect(request.nextUrl.pathname, {
-    currentOrg: request.cookies.get(CURRENT_ORG_COOKIE)?.value,
-  });
+  const redirect =
+    resolveWebRedirect(request.nextUrl.pathname, {
+      host: request.headers.get("host") ?? request.nextUrl.host,
+      webHosts: webHosts(process.env.NUMO9_WEB_HOSTS),
+      cookie: request.cookies.get(LOCALE_COOKIE)?.value,
+      acceptLanguage: request.headers.get("accept-language"),
+    }) ??
+    resolveRedirect(request.nextUrl.pathname, {
+      currentOrg: request.cookies.get(CURRENT_ORG_COOKIE)?.value,
+    });
   if (redirect !== null) {
     const url = request.nextUrl.clone(); // keeps the query string
     url.pathname = redirect.location;
@@ -30,6 +44,12 @@ export function middleware(request: NextRequest): NextResponse {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", policy);
+  requestHeaders.delete(WEB_LOCALE_HEADER); // never trust a client-sent value
+  const webLocale = webLocaleForPath(request.nextUrl.pathname, {
+    cookie: request.cookies.get(LOCALE_COOKIE)?.value,
+    pseudo: pseudoLocaleEnabled(),
+  });
+  if (webLocale !== null) requestHeaders.set(WEB_LOCALE_HEADER, webLocale);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set(cspHeaderName(cspMode(process.env.NUMO9_CSP_MODE)), policy);

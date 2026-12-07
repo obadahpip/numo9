@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2008   Remaining: 779   Progress: 72.05%
+TOTAL ATOMIC TASKS: 2787   Completed: 2025   Remaining: 762   Progress: 72.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2487,26 +2487,26 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T19 — Docs: provider integration guide (how to add an adapter) + runbook
 
 [Q-01]
-❌ Q-01-T01 — Content strategy & sitemap (audiences: accountants, owners; key messages: free for accountants, Canadian tax, revisions, never-locked bank, two books) — original wording
-❌ Q-01-T02 — Brand system for web: tokens (yellow/black, neutrals, type scale, spacing), contrast audit, iconography style, illustration direction (original)
-❌ Q-01-T03 — Wireframes (mobile + desktop) for every page and both funnels
+✅ Q-01-T01 — Content strategy & sitemap (audiences: accountants, owners; key messages: free for accountants, Canadian tax, revisions, never-locked bank, two books) — original wording
+✅ Q-01-T02 — Brand system for web: tokens (yellow/black, neutrals, type scale, spacing), contrast audit, iconography style, illustration direction (original)
+✅ Q-01-T03 — Wireframes (mobile + desktop) for every page and both funnels
 ❌ Q-01-T04 — Hi-fi Figma for Home, Products template, Pricing, For Accountants, Demo/Trial, Blog, Legal template
-❌ Q-01-T05 — apps/web route group setup: Next.js ISR, next-intl locale routing (/en, /fr, default en-CA), shared @numo9/ui + web tokens, security headers
-❌ Q-01-T06 — Public catalogue API /api/public/v1/catalogue/ (packages, products, prices monthly/annual, feature matrix, founding remaining) cached 60 s
-❌ Q-01-T07 — Static fallback snapshot generation at build + "prices as of" display when API unavailable
-❌ Q-01-T08 — Layout components: header with locale switch, mega-nav (Products), footer (legal, status link [EXTRA E12]), cookie-less analytics hook
+✅ Q-01-T05 — apps/web route group setup: Next.js ISR, next-intl locale routing (/en, /fr, default en-CA), shared @numo9/ui + web tokens, security headers
+✅ Q-01-T06 — Public catalogue API /api/public/v1/catalogue/ (packages, products, prices monthly/annual, feature matrix, founding remaining) cached 60 s
+✅ Q-01-T07 — Static fallback snapshot generation at build + "prices as of" display when API unavailable
+✅ Q-01-T08 — Layout components: header with locale switch, mega-nav (Products), footer (legal, status link [EXTRA E12]), cookie-less analytics hook
 ❌ Q-01-T09 — Home page (hero, product tiles, differentiators, accountant band, founding counter band, social proof placeholder for client-supplied genuine testimonials only, CTA band)
-❌ Q-01-T11 — Packages & Pricing page: monthly/annual toggle, package cards, full feature matrix (sticky header, expandable groups), GST/HST note, FAQ
-❌ Q-01-T12 — Founding counter component (live remaining "x of 1,000 left", closed state)
-❌ Q-01-T13 — Package recommender (3 questions → suggested package from live data) [EXTRA E11]
-❌ Q-01-T14 — For Accountants page (free account, workspace, portal, practice tools) + accountant sign-up CTA
-❌ Q-01-T15 — Accountant sign-up funnel (≤ 3 steps: account, practice name/province, verify email) via A-02
-❌ Q-01-T16 — Organisation trial funnel (≤ 3 steps: account, organisation + province + BN optional, package) via U-05; duplicate BN/email messages
+✅ Q-01-T11 — Packages & Pricing page: monthly/annual toggle, package cards, full feature matrix (sticky header, expandable groups), GST/HST note, FAQ
+✅ Q-01-T12 — Founding counter component (live remaining "x of 1,000 left", closed state)
+✅ Q-01-T13 — Package recommender (3 questions → suggested package from live data) [EXTRA E11]
+✅ Q-01-T14 — For Accountants page (free account, workspace, portal, practice tools) + accountant sign-up CTA
+✅ Q-01-T15 — Accountant sign-up funnel (≤ 3 steps: account, practice name/province, verify email) via A-02
+✅ Q-01-T16 — Organisation trial funnel (≤ 3 steps: account, organisation + province + BN optional, package) via U-05; duplicate BN/email messages
 ❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout
-❌ Q-01-T18 — Demo page → instant demo org (U-07) with progress state
-❌ Q-01-T20 — Error pages (404 with search + key links, 500), redirects for root/legacy paths (gap #2 pattern)
-❌ Q-01-T21 — Original OG images per page (satori) and favicon set from logo
-❌ Q-01-T24 — i18n: all copy via CMS locale fields or message keys; pseudo-locale +30 % layout check
+✅ Q-01-T18 — Demo page → instant demo org (U-07) with progress state
+✅ Q-01-T20 — Error pages (404 with search + key links, 500), redirects for root/legacy paths (gap #2 pattern)
+✅ Q-01-T21 — Original OG images per page (satori) and favicon set from logo
+✅ Q-01-T24 — i18n: all copy via CMS locale fields or message keys; pseudo-locale +30 % layout check
 ❌ Q-01-T27 — Usability test with 3 visitors (find Payroll package, start trial)
 
 [Q-03]

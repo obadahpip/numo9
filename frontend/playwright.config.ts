@@ -14,6 +14,8 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: "e2e",
+  // The public website (Q-01) has its own servers and mock API: playwright.web.config.ts.
+  testIgnore: ["web/**"],
   timeout: 30_000,
   forbidOnly: Boolean(process.env.CI),
   // Visual regression (A-10-T18): one Linux baseline per screenshot, no platform suffix; run

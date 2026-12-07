@@ -115,6 +115,10 @@ class Practice(models.Model):
     dormant_days = models.PositiveSmallIntegerField(
         _("dormant after (days without signing in)"), default=60, db_default=60
     )
+    # Where the practice is (Q-01-T15 accountant sign-up): two-letter code (ON, QC…), may be empty.
+    province = models.CharField(
+        _("province or territory"), max_length=2, blank=True, default="", db_default=""
+    )
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
     updated_at = models.DateTimeField(_("updated at"), auto_now=True)
 

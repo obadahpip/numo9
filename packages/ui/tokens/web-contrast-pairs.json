@@ -1,0 +1,113 @@
+{
+  "$description": "Foreground/background pairs the website may combine (Q-01-T02), checked with the core tokens (pnpm --filter @numo9/ui run contrast:web). Every pair >= 4.5:1 (WCAG 2.1 AA); pairs that put black on yellow or yellow on black must reach 7:1 (the Q card's brand rule). Yellow text on white is absent on purpose (1.46:1).",
+  "minRatio": 4.5,
+  "pairs": [
+    {
+      "foreground": "web.color.text",
+      "background": "web.color.paper",
+      "use": "Body text and headings"
+    },
+    {
+      "foreground": "web.color.textMuted",
+      "background": "web.color.paper",
+      "use": "Secondary text"
+    },
+    {
+      "foreground": "web.color.link",
+      "background": "web.color.paper",
+      "use": "Links"
+    },
+    {
+      "foreground": "web.color.text",
+      "background": "web.color.mist",
+      "use": "Body text on alternate sections"
+    },
+    {
+      "foreground": "web.color.textMuted",
+      "background": "web.color.mist",
+      "use": "Secondary text on alternate sections"
+    },
+    {
+      "foreground": "web.color.link",
+      "background": "web.color.mist",
+      "use": "Links on alternate sections"
+    },
+    {
+      "foreground": "web.color.text",
+      "background": "web.color.sunSoft",
+      "use": "Text in highlighted cards"
+    },
+    {
+      "foreground": "web.color.textMuted",
+      "background": "web.color.sunSoft",
+      "use": "Secondary text in highlighted cards"
+    },
+    {
+      "foreground": "web.color.textOnInk",
+      "background": "web.color.ink",
+      "use": "Text on hero, header, footer"
+    },
+    {
+      "foreground": "web.color.textOnInkMuted",
+      "background": "web.color.ink",
+      "use": "Secondary text on ink"
+    },
+    {
+      "foreground": "web.color.accentOnInk",
+      "background": "web.color.ink",
+      "use": "Yellow accent text and icons on ink",
+      "minRatio": 7
+    },
+    {
+      "foreground": "web.color.textOnInk",
+      "background": "web.color.inkRaised",
+      "use": "Text on cards on ink"
+    },
+    {
+      "foreground": "web.color.textOnInkMuted",
+      "background": "web.color.inkRaised",
+      "use": "Secondary text on cards on ink"
+    },
+    {
+      "foreground": "web.color.accentOnInk",
+      "background": "web.color.inkRaised",
+      "use": "Yellow accent on cards on ink",
+      "minRatio": 7
+    },
+    {
+      "foreground": "web.color.textOnSun",
+      "background": "web.color.sun",
+      "use": "Text on yellow bands and primary buttons",
+      "minRatio": 7
+    },
+    {
+      "foreground": "web.color.textOnSunMuted",
+      "background": "web.color.sun",
+      "use": "Secondary text on yellow",
+      "minRatio": 7
+    },
+    {
+      "foreground": "web.color.textOnSun",
+      "background": "web.color.sunHover",
+      "use": "Primary button hover",
+      "minRatio": 7
+    },
+    {
+      "foreground": "web.color.focus",
+      "background": "web.color.paper",
+      "use": "Focus ring on light surfaces (non-text, 3:1 needed; kept >= 4.5:1)"
+    },
+    {
+      "foreground": "web.color.focusOnInk",
+      "background": "web.color.ink",
+      "use": "Focus ring on ink",
+      "minRatio": 7
+    },
+    {
+      "foreground": "web.color.sun",
+      "background": "web.color.ink",
+      "use": "Yellow badge or button on the ink surface",
+      "minRatio": 7
+    }
+  ]
+}

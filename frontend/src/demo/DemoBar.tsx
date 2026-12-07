@@ -8,6 +8,7 @@
  * emails it would have sent). Nothing shows outside a demo.
  */
 import { Button, Dialog, Drawer, formatDateTime, Input, type AppLocale } from "@numo9/ui";
+import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useState } from "react";
 
@@ -170,9 +171,9 @@ function DemoBarContent({ org }: { org: string }) {
         </label>
         {signUp ? (
           <p className="mt-2 text-sm">
-            <a href="/signup" className="font-semibold underline">
+            <Link href="/signup" className="font-semibold underline">
               {fm(dm.signUpFirst)}
-            </a>
+            </Link>
           </p>
         ) : null}
       </Dialog>

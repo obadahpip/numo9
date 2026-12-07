@@ -27,6 +27,8 @@ export function contrastRatio(a, b) {
 /**
  * Check every pair of contrast-pairs.json against the tokens.
  * Returns one result per pair: { foreground, background, fg, bg, ratio, min, pass, use }.
+ * A pair may raise its own threshold with `minRatio` (the website's yellow/black pairs need 7:1,
+ * Q-01-T02); otherwise the document's `minRatio` (default 4.5) applies.
  * Throws when a pair names an unknown or non-colour token.
  */
 export function evaluatePairs(tokens, pairsDoc) {
@@ -37,10 +39,11 @@ export function evaluatePairs(tokens, pairsDoc) {
     if (token.type !== "color") throw new Error(`contrast pair token "${path}" is not a colour`);
     return String(resolveAlias(tokens, token.value));
   };
-  return pairsDoc.pairs.map(({ foreground, background, use }) => {
+  return pairsDoc.pairs.map(({ foreground, background, use, minRatio }) => {
     const fg = colour(foreground);
     const bg = colour(background);
     const ratio = contrastRatio(fg, bg);
-    return { foreground, background, fg, bg, ratio, min, pass: ratio >= min, use };
+    const need = Math.max(min, minRatio ?? min);
+    return { foreground, background, fg, bg, ratio, min: need, pass: ratio >= need, use };
   });
 }

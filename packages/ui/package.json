@@ -12,12 +12,15 @@
     "./styles.css": "./src/styles/index.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./theme.css": "./src/styles/theme.css",
-    "./tokens.json": "./tokens/tokens.json"
+    "./tokens.json": "./tokens/tokens.json",
+    "./web.css": "./src/styles/web.css",
+    "./web-tokens.json": "./tokens/web-tokens.json"
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "contrast": "node scripts/check-contrast.mjs",
+    "contrast:web": "node scripts/check-contrast.mjs --with tokens/web-tokens.json --pairs tokens/web-contrast-pairs.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "storybook": "storybook dev --port 6006 --no-open",

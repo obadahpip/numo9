@@ -10,17 +10,22 @@
  * theme.css   Tailwind v4 `@theme inline` block mapping Tailwind's namespaces (colours, fonts, text
  *             sizes, radius, shadows, spacing, breakpoints) to the `--n9-*` properties. Tailwind's
  *             default colour palette and breakpoints are removed, so only token values exist.
+ * web.css     the public website's tokens (Q-01-T02, tokens/web-tokens.json, aliases of the core
+ *             tokens): `--n9-web-*` properties and their Tailwind entries (bg-web-ink,
+ *             text-web-display-xl …). Imported by the website layout only (`@numo9/ui/web.css`).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { flatten, renderThemeCss, renderTokensCss } from "./tokens-lib.mjs";
+import { flatten, renderThemeCss, renderTokensCss, renderWebCss } from "./tokens-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const TOKENS_FILE = join(ROOT, "tokens", "tokens.json");
 export const TOKENS_CSS = join(ROOT, "src", "styles", "tokens.css");
 export const THEME_CSS = join(ROOT, "src", "styles", "theme.css");
+export const WEB_TOKENS_FILE = join(ROOT, "tokens", "web-tokens.json");
+export const WEB_CSS = join(ROOT, "src", "styles", "web.css");
 
 export function loadTokens(file = TOKENS_FILE) {
   return flatten(JSON.parse(readFileSync(file, "utf8")));
@@ -28,9 +33,11 @@ export function loadTokens(file = TOKENS_FILE) {
 
 export function build({ check = false } = {}) {
   const tokens = loadTokens();
+  const web = loadTokens(WEB_TOKENS_FILE);
   const outputs = [
     [TOKENS_CSS, renderTokensCss(tokens)],
     [THEME_CSS, renderThemeCss(tokens)],
+    [WEB_CSS, renderWebCss([...tokens, ...web], web)],
   ];
   const stale = [];
   for (const [file, content] of outputs) {

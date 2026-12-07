@@ -348,6 +348,8 @@ TENANT_SWEEP_EXEMPT = [
     # Tax-payment provider webhooks (P-06-T14): HMAC-signed by the provider; the event's payment
     # reference names the tracked payment, whose organisation the processing runs in.
     r"^api/v1/taxpayments/providers/[^/]+/webhook$",
+    # Public website catalogue (Q-01-T06): packages, prices, matrix, counter; same for everyone.
+    r"^api/public/v1/catalogue/$",
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------

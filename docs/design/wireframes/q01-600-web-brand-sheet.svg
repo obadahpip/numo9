@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1090" viewBox="0 0 1440 1090" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 website brand sheet (Q-01-T02): palette, type scale, icons, illustration motif">
+<title>Numo9 website brand sheet (Q-01-T02): palette, type scale, icons, illustration motif</title>
+<rect x="0" y="0" width="1440" height="1090" fill="#FFFFFF"/>
+<text x="40" y="34" font-size="16" fill="#111111" font-weight="700" text-anchor="start">Q-01 · Website brand system — palette, type scale, iconography, illustration direction</text>
+<text x="40" y="56" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Original Numo9 design on the client's yellow/black identity · every colour is an alias of a core token (web-tokens.json) · all text pairs ≥ 4.5:1, yellow/black pairs ≥ 7:1</text>
+<text x="40" y="96" font-size="14" fill="#111111" font-weight="700" text-anchor="start">1  Palette</text>
+<circle cx="130" cy="91" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="130" y="95" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="112" width="256" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="54" y="150" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Aa  #111111</text>
+<text x="40" y="194" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.ink</text>
+<rect x="312" y="112" width="256" height="64" rx="10" fill="#1F2329" stroke="#1F2329" stroke-width="1"/>
+<text x="326" y="150" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Aa  #1F2329</text>
+<text x="312" y="194" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.inkRaised</text>
+<rect x="584" y="112" width="256" height="64" rx="10" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="598" y="150" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Aa  #FFD100</text>
+<text x="584" y="194" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.sun</text>
+<rect x="856" y="112" width="256" height="64" rx="10" fill="#FFDB33" stroke="#FFDB33" stroke-width="1"/>
+<text x="870" y="150" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Aa  #FFDB33</text>
+<text x="856" y="194" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.sunHover</text>
+<rect x="1128" y="112" width="256" height="64" rx="10" fill="#FFF3BF" stroke="#FFF3BF" stroke-width="1"/>
+<text x="1142" y="150" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Aa  #FFF3BF</text>
+<text x="1128" y="194" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.sunSoft</text>
+<rect x="40" y="216" width="256" height="64" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="54" y="254" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Aa  #FFFFFF</text>
+<text x="40" y="298" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.paper</text>
+<rect x="312" y="216" width="256" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="326" y="254" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Aa  #F5F6F8</text>
+<text x="312" y="298" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.mist</text>
+<rect x="584" y="216" width="256" height="64" rx="10" fill="#4B5563" stroke="#4B5563" stroke-width="1"/>
+<text x="598" y="254" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Aa  #4B5563</text>
+<text x="584" y="298" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.textMuted</text>
+<rect x="856" y="216" width="256" height="64" rx="10" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+<text x="870" y="254" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Aa  #1D4ED8</text>
+<text x="856" y="298" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.link</text>
+<rect x="1128" y="216" width="256" height="64" rx="10" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1142" y="254" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Aa  #D0D5DD</text>
+<text x="1128" y="298" font-size="11" fill="#5B6472" font-weight="500" text-anchor="start">web.color.rule</text>
+<text x="40" y="340" font-size="14" fill="#111111" font-weight="700" text-anchor="start">2  Contrast rules</text>
+<circle cx="170" cy="335" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="170" y="339" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="356" width="256" height="56" rx="10" fill="#FFD100" stroke="#D0D5DD" stroke-width="1"/>
+<text x="54" y="382" font-size="16" fill="#111111" font-weight="800" text-anchor="start">12.92:1  ✓</text>
+<text x="54" y="400" font-size="11" fill="#111111" font-weight="500" text-anchor="start">#111111 on #FFD100</text>
+<rect x="312" y="356" width="256" height="56" rx="10" fill="#111111" stroke="#D0D5DD" stroke-width="1"/>
+<text x="326" y="382" font-size="16" fill="#FFD100" font-weight="800" text-anchor="start">12.92:1  ✓</text>
+<text x="326" y="400" font-size="11" fill="#FFD100" font-weight="500" text-anchor="start">#FFD100 on #111111</text>
+<rect x="584" y="356" width="256" height="56" rx="10" fill="#111111" stroke="#D0D5DD" stroke-width="1"/>
+<text x="598" y="382" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="start">18.88:1  ✓</text>
+<text x="598" y="400" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">#FFFFFF on #111111</text>
+<rect x="856" y="356" width="256" height="56" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="870" y="382" font-size="16" fill="#4B5563" font-weight="800" text-anchor="start">7.56:1  ✓</text>
+<text x="870" y="400" font-size="11" fill="#4B5563" font-weight="500" text-anchor="start">#4B5563 on #FFFFFF</text>
+<rect x="1128" y="356" width="256" height="56" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1142" y="382" font-size="16" fill="#1D4ED8" font-weight="800" text-anchor="start">6.20:1  ✓</text>
+<text x="1142" y="400" font-size="11" fill="#1D4ED8" font-weight="500" text-anchor="start">#1D4ED8 on #F5F6F8</text>
+<rect x="40" y="424" width="520" height="30" rx="8" fill="#FEF3F2" stroke="#FDA29B" stroke-width="1"/>
+<text x="54" y="444" font-size="12" fill="#912018" font-weight="600" text-anchor="start">Never: yellow text on white (1.46:1) — yellow is a surface or an accent on black only</text>
+<text x="40" y="490" font-size="14" fill="#111111" font-weight="700" text-anchor="start">3  Type scale (Inter, provisional until the client's typeface)</text>
+<circle cx="470" cy="485" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="470" y="489" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="40" y="530" font-size="40" fill="#111111" font-weight="800" text-anchor="start">Accountants never pay.</text>
+<text x="560" y="530" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">display-xl 56/64 · Home hero</text>
+<text x="40" y="592" font-size="32" fill="#111111" font-weight="800" text-anchor="start">Accountants never pay.</text>
+<text x="560" y="592" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">display-lg 44/52 · Page H1</text>
+<text x="40" y="646" font-size="26" fill="#111111" font-weight="700" text-anchor="start">Accountants never pay.</text>
+<text x="560" y="646" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">display-md 36/44 · Section</text>
+<text x="40" y="694" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Accountants never pay.</text>
+<text x="560" y="694" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">display-sm 30/38 · Mobile hero</text>
+<text x="40" y="738" font-size="17" fill="#111111" font-weight="400" text-anchor="start">Accountants never pay.</text>
+<text x="560" y="738" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">lead 20/30 · Intro paragraph</text>
+<text x="40" y="777" font-size="12" fill="#111111" font-weight="700" text-anchor="start" letter-spacing="1.2">FOR ACCOUNTANTS</text>
+<text x="560" y="777" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">EYEBROW 13/16 · +0.08em</text>
+<text x="840" y="490" font-size="14" fill="#111111" font-weight="700" text-anchor="start">4  Icons — 24 px grid, 1.75 stroke, round joins, outline only</text>
+<circle cx="1300" cy="485" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1300" y="489" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="840" y="512" width="76" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(860,526) scale(1.5)"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="878" y="592" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">accounting</text>
+<rect x="932" y="512" width="76" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(952,526) scale(1.5)"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15l6-6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 14.5h.01" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="970" y="592" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">tax</text>
+<rect x="1024" y="512" width="76" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(1044,526) scale(1.5)"><path d="M3 7h18v10H3z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13.5h6" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5h3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 10v4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11.25h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12.75h2.5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1062" y="592" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">payroll</text>
+<rect x="1116" y="512" width="76" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(1136,526) scale(1.5)"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 4 8-4" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v8" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1154" y="592" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">inventory</text>
+<rect x="1208" y="512" width="76" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(1228,526) scale(1.5)"><path d="M4 20h16" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16v-3" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16V9" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16V5" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7l2-2 2 2" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1246" y="592" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">finance</text>
+<rect x="1300" y="512" width="76" height="64" rx="10" fill="#F5F6F8" stroke="#D0D5DD" stroke-width="1"/>
+<g transform="translate(1320,526) scale(1.5)"><path d="M4 8h16v11H4z" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8V5.5h6V8" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13h16" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v2" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1338" y="592" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">practice</text>
+<rect x="840" y="612" width="76" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<g transform="translate(860,626) scale(1.5)"><path d="M4 5h16v11H4z" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20h6" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v4" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10l2.5 2.5L16 8" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="878" y="692" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">portal</text>
+<rect x="932" y="612" width="76" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<g transform="translate(952,626) scale(1.5)"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8.5v7l6-3.5z" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="970" y="692" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">demo</text>
+<rect x="1024" y="612" width="76" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<g transform="translate(1044,626) scale(1.5)"><path d="M5 12.5l4 4L19 6.5" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1062" y="692" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">check</text>
+<rect x="1116" y="612" width="76" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<g transform="translate(1136,626) scale(1.5)"><path d="M7 4h8l4 4v12H7z" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 4v4h4" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13h6" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.5h4" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8v12h2" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1154" y="692" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">revision</text>
+<rect x="1208" y="612" width="76" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<g transform="translate(1228,626) scale(1.5)"><path d="M3 9l9-5 9 5" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9v8" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9v8" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 9v8" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 9v8" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1246" y="692" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">bank</text>
+<rect x="1300" y="612" width="76" height="64" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<g transform="translate(1320,626) scale(1.5)"><path d="M4 6h7v13H4z" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 6h7v13h-7z" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10h2" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 10h2" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13h2" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 13h2" fill="none" stroke="#FFD100" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1338" y="692" font-size="10" fill="#5B6472" font-weight="500" text-anchor="middle">books</text>
+<text x="840" y="728" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Black on light surfaces, yellow on ink; one icon per idea; never filled pictograms or emoji.</text>
+<text x="40" y="840" font-size="14" fill="#111111" font-weight="700" text-anchor="start">5  Illustration direction — “ledger lines”</text>
+<circle cx="330" cy="835" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="330" y="839" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="40" y="856" width="640" height="190" rx="16" fill="#111111" stroke="#111111" stroke-width="1"/>
+<line x1="70" y1="886" x2="650" y2="886" stroke="#3A4049" stroke-width="1"/>
+<line x1="70" y1="908" x2="650" y2="908" stroke="#3A4049" stroke-width="1"/>
+<line x1="70" y1="930" x2="650" y2="930" stroke="#3A4049" stroke-width="1"/>
+<line x1="70" y1="952" x2="650" y2="952" stroke="#3A4049" stroke-width="1"/>
+<line x1="70" y1="974" x2="650" y2="974" stroke="#3A4049" stroke-width="1"/>
+<line x1="70" y1="996" x2="650" y2="996" stroke="#3A4049" stroke-width="1"/>
+<line x1="70" y1="1018" x2="650" y2="1018" stroke="#3A4049" stroke-width="1"/>
+<rect x="110" y="978" width="40" height="40" rx="4" fill="#2B3038" stroke="#5B6472" stroke-width="1"/>
+<line x1="130" y1="1024" x2="130" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<rect x="180" y="956" width="40" height="62" rx="4" fill="#2B3038" stroke="#5B6472" stroke-width="1"/>
+<line x1="200" y1="1024" x2="200" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<rect x="250" y="964" width="40" height="54" rx="4" fill="#2B3038" stroke="#5B6472" stroke-width="1"/>
+<line x1="270" y1="1024" x2="270" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<rect x="320" y="930" width="40" height="88" rx="4" fill="#2B3038" stroke="#5B6472" stroke-width="1"/>
+<line x1="340" y1="1024" x2="340" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<rect x="390" y="942" width="40" height="76" rx="4" fill="#2B3038" stroke="#5B6472" stroke-width="1"/>
+<line x1="410" y1="1024" x2="410" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<rect x="460" y="900" width="40" height="118" rx="4" fill="#2B3038" stroke="#5B6472" stroke-width="1"/>
+<line x1="480" y1="1024" x2="480" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<rect x="530" y="886" width="40" height="132" rx="4" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<line x1="550" y1="1024" x2="550" y2="1032" stroke="#A3A9B3" stroke-width="1"/>
+<text x="500" y="886" font-size="13" fill="#FFD100" font-weight="700" text-anchor="end">101 → 101-1</text>
+<text x="720" y="880" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Ruled ledger lines, tick marks and columns of figures build every illustration.</text>
+<text x="720" y="902" font-size="12" fill="#111111" font-weight="400" text-anchor="start">One shape per illustration is yellow — the thing the section is about.</text>
+<text x="720" y="924" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Product screens are drawn from the real Numo9 UI (simplified), never stock photos.</text>
+<text x="720" y="946" font-size="12" fill="#111111" font-weight="400" text-anchor="start">No people stock, no borrowed art, no other company's screenshots or layouts.</text>
+<text x="720" y="968" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Motion: a single 300 ms rise of the yellow column; none with prefers-reduced-motion.</text>
+</svg>

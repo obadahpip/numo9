@@ -6,6 +6,9 @@
  *   node scripts/check-contrast.mjs                     table of all pairs
  *   node scripts/check-contrast.mjs --markdown          the same table as Markdown (for docs)
  *   node scripts/check-contrast.mjs --tokens a.json --pairs b.json
+ *   node scripts/check-contrast.mjs --with tokens/web-tokens.json --pairs tokens/web-contrast-pairs.json
+ *                                                       website pairs (Q-01-T02): extra token files
+ *                                                       are loaded on top of the core tokens
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,10 +26,15 @@ function arg(name, fallback) {
 
 const tokensFile = arg("--tokens", join(ROOT, "tokens", "tokens.json"));
 const pairsFile = arg("--pairs", join(ROOT, "tokens", "contrast-pairs.json"));
+const extraFiles = process.argv.flatMap((value, i) =>
+  process.argv[i - 1] === "--with" ? [value] : [],
+);
 
 let results;
 try {
-  const tokens = flatten(JSON.parse(readFileSync(tokensFile, "utf8")));
+  const tokens = [tokensFile, ...extraFiles].flatMap((file) =>
+    flatten(JSON.parse(readFileSync(file, "utf8"))),
+  );
   results = evaluatePairs(tokens, JSON.parse(readFileSync(pairsFile, "utf8")));
 } catch (error) {
   console.error(`check-contrast: ${error.message}`);
@@ -35,6 +43,8 @@ try {
 
 const short = (path) => path.replace(/^semantic\./, "");
 const ratio = (r) => `${r.ratio.toFixed(2)}:1`;
+/** Raised per-pair minimum (website brand pairs), shown next to the ratio. */
+const raisedMin = (r) => (r.min > 4.5 ? ` (min ${r.min}:1)` : "");
 const failed = results.filter((r) => !r.pass);
 
 if (process.argv.includes("--markdown")) {
@@ -42,21 +52,27 @@ if (process.argv.includes("--markdown")) {
   console.log("|---|---|---|---|---|");
   for (const r of results) {
     console.log(
-      `| \`${short(r.foreground)}\` | \`${short(r.background)}\` | \`${r.fg}\` on \`${r.bg}\` | ${ratio(r)}${r.pass ? "" : " ✗"} | ${r.use} |`,
+      `| \`${short(r.foreground)}\` | \`${short(r.background)}\` | \`${r.fg}\` on \`${r.bg}\` | ${ratio(r)}${raisedMin(r)}${r.pass ? "" : " ✗"} | ${r.use} |`,
     );
   }
 } else {
   for (const r of results) {
     const mark = r.pass ? "ok  " : "FAIL";
     console.log(
-      `${mark} ${ratio(r).padStart(8)}  ${short(r.foreground)} on ${short(r.background)} (${r.fg} on ${r.bg})`,
+      `${mark} ${ratio(r).padStart(8)}  ${short(r.foreground)} on ${short(r.background)} (${r.fg} on ${r.bg})${raisedMin(r)}`,
     );
   }
 }
 
-const min = results[0]?.min ?? 4.5;
+const min = Math.min(...results.map((r) => r.min), 4.5);
 if (failed.length) {
-  console.error(`check-contrast: ${failed.length} of ${results.length} pairs below ${min}:1`);
+  console.error(
+    `check-contrast: ${failed.length} of ${results.length} pairs below their minimum (${min}:1 or more)`,
+  );
   process.exit(1);
 }
-console.error(`check-contrast: all ${results.length} pairs ≥ ${min}:1`);
+const raised = results.filter((r) => r.min > min).length;
+console.error(
+  `check-contrast: all ${results.length} pairs ≥ ${min}:1` +
+    (raised ? ` (${raised} brand pairs ≥ their raised minimum)` : ""),
+);
