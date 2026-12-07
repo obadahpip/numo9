@@ -14939,6 +14939,27 @@
     "tabTax": "Tax codes",
     "versionPill": "{code} · {from} → {to}",
     "zeroOrExempt": "Zero-rated or exempt?",
-    "zeroRated": "Zero-rated (input tax credits allowed)"
+    "zeroRated": "Zero-rated (input tax credits allowed)",
+    "all": "All",
+    "colAction": "Action",
+    "colFile": "File · row",
+    "colReason": "Reason",
+    "colRecord": "Record",
+    "colType": "Type",
+    "exportAs": "Export {format}",
+    "fileRow": "{file} · {row}",
+    "filters": "Filter the rows",
+    "importBlocked": "Import is blocked: {count, plural, one {# row is} other {# rows are}} rejected. Fix or skip them, then run the dry run again.",
+    "importButton": "Import",
+    "rejected": "Rejected",
+    "rowsRegion": "Dry run rows ({count})",
+    "runAgain": "Run the dry run again",
+    "runDryRun": "Run the dry run",
+    "skipped": "Skipped",
+    "summary": "Dry run summary",
+    "tbDifference": "Trial balance difference",
+    "tile": "{label}: {value}",
+    "wouldCreate": "Would create",
+    "wouldUpdate": "Would update"
   }
 }

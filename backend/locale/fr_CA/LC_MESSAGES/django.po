@@ -34404,6 +34404,24 @@ msgstr "Refusée."
 msgid "This part couldn't be loaded: %(error)s"
 msgstr "Cette partie n’a pas pu être chargée : %(error)s"
 
+msgid "Choose CSV, XLSX or PDF."
+msgstr "Choisissez CSV, XLSX ou PDF."
+
+msgid "Would create"
+msgstr "Seraient créés"
+
+msgid "Would update"
+msgstr "Seraient mis à jour"
+
+msgid "Trial balance difference"
+msgstr "Écart de la balance de vérification"
+
+msgid "Dry run"
+msgstr "Simulation"
+
+msgid "Dry run report"
+msgstr "Rapport de simulation"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

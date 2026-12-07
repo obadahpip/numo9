@@ -633,4 +633,70 @@ export const xm = defineMessages({
     defaultMessage: "Class {class}",
     description: "Option",
   },
+  runDryRun: {
+    id: "xeroImport.runDryRun",
+    defaultMessage: "Run the dry run",
+    description: "Button",
+  },
+  runAgain: {
+    id: "xeroImport.runAgain",
+    defaultMessage: "Run the dry run again",
+    description: "Button",
+  },
+  summary: {
+    id: "xeroImport.summary",
+    defaultMessage: "Dry run summary",
+    description: "Tiles list name",
+  },
+  tile: { id: "xeroImport.tile", defaultMessage: "{label}: {value}", description: "Summary tile" },
+  wouldCreate: {
+    id: "xeroImport.wouldCreate",
+    defaultMessage: "Would create",
+    description: "Action",
+  },
+  wouldUpdate: {
+    id: "xeroImport.wouldUpdate",
+    defaultMessage: "Would update",
+    description: "Action",
+  },
+  skipped: { id: "xeroImport.skipped", defaultMessage: "Skipped", description: "Action" },
+  rejected: { id: "xeroImport.rejected", defaultMessage: "Rejected", description: "Action" },
+  tbDifference: {
+    id: "xeroImport.tbDifference",
+    defaultMessage: "Trial balance difference",
+    description: "Tile",
+  },
+  filters: {
+    id: "xeroImport.filters",
+    defaultMessage: "Filter the rows",
+    description: "Filter group",
+  },
+  all: { id: "xeroImport.all", defaultMessage: "All", description: "Filter" },
+  rowsRegion: {
+    id: "xeroImport.rowsRegion",
+    defaultMessage: "Dry run rows ({count})",
+    description: "Region name",
+  },
+  colFile: { id: "xeroImport.colFile", defaultMessage: "File · row", description: "Column" },
+  colType: { id: "xeroImport.colType", defaultMessage: "Type", description: "Column" },
+  colRecord: { id: "xeroImport.colRecord", defaultMessage: "Record", description: "Column" },
+  colAction: { id: "xeroImport.colAction", defaultMessage: "Action", description: "Column" },
+  colReason: { id: "xeroImport.colReason", defaultMessage: "Reason", description: "Column" },
+  fileRow: {
+    id: "xeroImport.fileRow",
+    defaultMessage: "{file} · {row}",
+    description: "Source of a row",
+  },
+  exportAs: {
+    id: "xeroImport.exportAs",
+    defaultMessage: "Export {format}",
+    description: "Export link",
+  },
+  importButton: { id: "xeroImport.importButton", defaultMessage: "Import", description: "Button" },
+  importBlocked: {
+    id: "xeroImport.importBlocked",
+    defaultMessage:
+      "Import is blocked: {count, plural, one {# row is} other {# rows are}} rejected. Fix or skip them, then run the dry run again.",
+    description: "Why Import is disabled",
+  },
 });

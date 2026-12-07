@@ -129,6 +129,26 @@ export interface DecisionChange {
   final?: Record<string, unknown>;
 }
 
+export type RowAction = "create" | "update" | "skip" | "reject";
+
+export interface DryRunReport {
+  ran_at: string;
+  counts: Record<RowAction, number>;
+  by_type: { name: string; counts: Record<RowAction, number>; planned: boolean }[];
+  totals: Record<string, string>;
+  projected_tb: { debit: string; credit: string; difference: string };
+  can_import: boolean;
+}
+
+export interface ReportRow {
+  file: string;
+  row: number;
+  export_type: ExportType;
+  record: string;
+  action: RowAction;
+  reason: string;
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -201,4 +221,26 @@ export const xeroImportApi = {
       `${batchUrl(org, batch)}/decisions`,
       { method: "PATCH", body: change },
     ),
+  dryRun: (org: string, batch: string) =>
+    apiRequest<DryRunReport>(`${batchUrl(org, batch)}/dry-run`, { method: "POST" }),
+  dryRunReport: (org: string, batch: string) =>
+    apiRequest<DryRunReport>(`${batchUrl(org, batch)}/dry-run`),
+  dryRunRows: (org: string, batch: string, filters: { export_type?: string; action?: string }) => {
+    const params = new URLSearchParams({ limit: "1000" });
+    for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+    return apiRequest<{ count: number; results: ReportRow[] }>(
+      `${batchUrl(org, batch)}/dry-run/rows?${params.toString()}`,
+    );
+  },
 };
+
+export function dryRunExportUrl(
+  org: string,
+  batch: string,
+  fileType: "csv" | "xlsx" | "pdf",
+  filters: { export_type?: string; action?: string },
+): string {
+  const params = new URLSearchParams({ file_type: fileType });
+  for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+  return `${batchUrl(org, batch)}/dry-run/export?${params.toString()}`;
+}

@@ -12,6 +12,8 @@ declared ``CORE``, U-01).
 - ``POST batches/<id>/decisions/build`` — run the mappers; ``GET`` / ``PATCH
   batches/<id>/decisions`` — review and answer the mapping decisions (T-01-T24);
 - ``POST`` / ``GET batches/<id>/dry-run`` — the dry run and its report (T-01-T29);
+  ``GET batches/<id>/dry-run/rows`` and ``…/dry-run/export?file_type=csv|xlsx|pdf`` — its rows
+  and the same rows as a file (T-01-T30);
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
@@ -28,6 +30,7 @@ from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Q
+from django.http import HttpResponse
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -42,6 +45,7 @@ from numo9.catalogue.drf import CORE
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
+from . import report
 from .batches import start_batch
 from .columns import confirm_columns, practice_for, suggest_columns
 from .dates import FORMATS as DATE_FORMATS
@@ -519,6 +523,66 @@ class BatchDryRunView(APIView):
         batch = get_batch(public_id)
         check_batch_open(batch)
         return Response(run_dry_run(batch, user=request.user))
+
+
+class BatchDryRunRowsView(APIView):
+    """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_dry_run_rows",
+        parameters=[
+            OpenApiParameter("export_type", str),
+            OpenApiParameter("action", str, enum=["create", "update", "skip", "reject"]),
+            OpenApiParameter("offset", int),
+            OpenApiParameter("limit", int),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        rows, total = report.page(
+            batch,
+            export_type=request.query_params.get("export_type", ""),
+            action=request.query_params.get("action", ""),
+            offset=_int(request.query_params.get("offset"), 0, 0, 10_000_000),
+            limit=_int(request.query_params.get("limit"), 200, 1, 1000),
+        )
+        return Response({"count": total, "results": [r.as_dict() for r in rows]})
+
+
+class BatchDryRunExportView(APIView):
+    """``GET dry-run/export?file_type=csv|xlsx|pdf&export_type=&action=`` — the rows on screen
+    (the same filters) as a file (T-01-T30)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_dry_run_export",
+        parameters=[
+            OpenApiParameter("file_type", str, enum=["csv", "xlsx", "pdf"]),
+            OpenApiParameter("export_type", str),
+            OpenApiParameter("action", str),
+        ],
+        responses={200: OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        batch = get_batch(public_id)
+        file_type = request.query_params.get("file_type", "csv")
+        if file_type not in ("csv", "xlsx", "pdf"):
+            raise serializers.ValidationError({"file_type": [_("Choose CSV, XLSX or PDF.")]})
+        content, mime, name = report.export(
+            batch,
+            file_type,
+            export_type=request.query_params.get("export_type", ""),
+            action=request.query_params.get("action", ""),
+        )
+        response = HttpResponse(content, content_type=mime)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response
 
 
 class BatchFilesView(APIView):

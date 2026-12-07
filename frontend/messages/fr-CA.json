@@ -14939,6 +14939,27 @@
     "tabTax": "Codes de taxe",
     "versionPill": "{code} · {from} → {to}",
     "zeroOrExempt": "Détaxé ou exonéré?",
-    "zeroRated": "Détaxé (crédits de taxe sur les intrants permis)"
+    "zeroRated": "Détaxé (crédits de taxe sur les intrants permis)",
+    "all": "Tous",
+    "colAction": "Action",
+    "colFile": "Fichier · ligne",
+    "colReason": "Motif",
+    "colRecord": "Enregistrement",
+    "colType": "Type",
+    "exportAs": "Exporter en {format}",
+    "fileRow": "{file} · {row}",
+    "filters": "Filtrer les lignes",
+    "importBlocked": "L’importation est bloquée : {count, plural, one {# ligne est refusée} other {# lignes sont refusées}}. Corrigez-les ou ignorez-les, puis relancez la simulation.",
+    "importButton": "Importer",
+    "rejected": "Refusés",
+    "rowsRegion": "Lignes de la simulation ({count})",
+    "runAgain": "Relancer la simulation",
+    "runDryRun": "Lancer la simulation",
+    "skipped": "Ignorés",
+    "summary": "Sommaire de la simulation",
+    "tbDifference": "Écart de la balance de vérification",
+    "tile": "{label} : {value}",
+    "wouldCreate": "Seraient créés",
+    "wouldUpdate": "Seraient mis à jour"
   }
 }

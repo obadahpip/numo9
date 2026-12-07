@@ -32674,3 +32674,21 @@ msgstr ""
 #, python-format
 msgid "This part couldn't be loaded: %(error)s"
 msgstr ""
+
+msgid "Choose CSV, XLSX or PDF."
+msgstr ""
+
+msgid "Would create"
+msgstr ""
+
+msgid "Would update"
+msgstr ""
+
+msgid "Trial balance difference"
+msgstr ""
+
+msgid "Dry run"
+msgstr ""
+
+msgid "Dry run report"
+msgstr ""
