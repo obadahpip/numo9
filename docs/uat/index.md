@@ -68,3 +68,4 @@ to the figures the row needs.
 
 - [Component A — Platform core](component-a.md)
 - [Component U — SaaS, packages and billing](component-u.md)
+- [Component V — Accountant workspace](component-v.md)
