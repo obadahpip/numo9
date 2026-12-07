@@ -5924,3 +5924,74 @@ Rules fixed here (binding for P-05-T02 … T11):
 | 3 | Submit | Sends the pack to Stripe once; then read-only |
 | 4 | Books | What opened / lost / won post |
 | 5 | Timeline | Stripe's events |
+## Q-02 · Lead capture & demo requests (Q-02-T01)
+
+Phase 4, deliverable Q-02 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+Q-02 card; dependencies Q-01, A-07, U-06, U-08). Low-fidelity frames 620–621: the four website
+forms (Contact, Book a guided demo, Accountant partnership, Newsletter) with inline validation and
+the error summary, their success and failure states, the auto-reply, and the platform console's
+Leads list. Same conventions as above; sample people and businesses are invented.
+
+**UNDERSTAND.** *Who*: website visitors (business owners, accountants, newsletter readers) send an
+enquiry; Platform owner roles read, assign and export them. *Outcome*: every genuine enquiry is
+stored once with where it came from (UTM / referral, first touch), routed to the right inbox, and
+acknowledged in the visitor's language; bots are dropped. *Inputs*: type, name, email, phone,
+company, province, message, preferred demo time, consent boxes, hidden honeypot and source fields,
+CAPTCHA token. *Outputs*: a `Lead` row, a notification email to the routed recipients, one
+auto-reply, a console row. *Rules*: CASL — newsletter consent explicit (unticked by default),
+timestamped, with the wording's version; PII minimal (only the fields shown); leads visible only to
+Platform owner roles; retention configurable. *What could go wrong*: spam floods (honeypot,
+CAPTCHA, 10 per minute per address), duplicate submits (button disabled while sending), network
+failure (values kept), a visitor without JavaScript-free CAPTCHA (widget hidden when no site key).
+
+The design is **original**: no layout, copy or code is taken from Xero or from any other company's
+site, including sites shown only as a quality reference.
+
+**Sign-off: pending — review with the project lead.** No Figma access was available for this task;
+the SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for Q-02-T02 … T10):
+
+- **Labels above fields**; required fields carry no marker, optional ones say "(optional)".
+- **Inline validation** on blur and on submit: red 2 px border + icon + text under the field (never
+  colour alone), and an error summary at the top (`role="alert"`, focused, entries link to fields).
+- **One primary button** per form, disabled while sending (a double click sends once).
+- **Consent (CASL)**: the newsletter box is unticked by default and required to subscribe; the
+  optional "product news" box on the other forms is unticked; the stored record is the box state,
+  the time and the version of the wording shown.
+- **Hidden fields**: honeypot `website` (filled → silently accepted and dropped), `utm_*` and `ref`
+  from the visitor's first touch (sessionStorage, no cookie — Q-02-T06).
+- **Success replaces the form**: heading focused and announced, repeats the address the auto-reply
+  went to, offers "Send another message".
+- **Failures keep what was typed**: 429 says to wait a minute; network / 5xx says try again.
+- **Console → Leads**: filters (type, status, province, search), status and assignee changes on the
+  row (audited), "Export CSV" exports exactly the filtered list.
+
+### Q-02.1 The four forms
+
+![Lead forms — Contact, Demo, Partner, Newsletter](wireframes/q02-620-lead-forms.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Labels | Required plain, optional "(optional)"; real `<label>` elements |
+| 2 | Inline error | Under the field, border + icon + text |
+| 3 | CAPTCHA | Turnstile or hCaptcha widget; the server verifies the token; hidden without a site key |
+| 4 | Hidden fields | Honeypot, UTM and referral from first touch |
+| 5 | Demo time | Radio group morning / afternoon / any time, optional date, Eastern time |
+| 6 | Partner | Firm name required; routed to the partnerships recipients |
+| 7 | Newsletter consent | Unticked, required; version + time stored |
+| 8 | Error summary | `role="alert"`, focused, links to fields |
+
+### Q-02.2 States, auto-reply and Console → Leads
+
+![Lead states and console list](wireframes/q02-621-lead-states-console.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Success | Focus on heading; address repeated; send another |
+| 2 | Rate limited | 10 per minute per address; values kept |
+| 3 | Failure | Network / server error; values kept; try again |
+| 4 | Auto-reply | EN / FR templates, once per lead |
+| 5 | Export CSV | Same rows as the filtered list |
+| 6 | Filters | Type, status, province, search |
+| 7 | Row actions | Status and assignee (audited) |
