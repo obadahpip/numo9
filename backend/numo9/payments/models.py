@@ -522,6 +522,52 @@ class InvoicePayLink(OrgOwnedModel):
         return self.expires_at is not None and self.expires_at <= (now or timezone.now())
 
 
+class StatementPayLink(OrgOwnedModel):
+    """A contact's statement pay link (D-08-T07): ``/pay/statement/<token>`` pays the contact's
+    open invoices in ``currency``, **oldest due first** (``numo9.payments.statement_links``).
+
+    Like an invoice's chain link (``InvoicePayLink.is_chain``): only the token's SHA-256 is stored
+    and the token is derived from the row's public id with a keyed HMAC of the server secret, so
+    every statement email prints the same URL. At most one active link per (contact, currency).
+    """
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("contact"),
+    )
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    token_hash = models.CharField(_("token hash"), max_length=64, unique=True, editable=False)
+    token_hint = models.CharField(_("token ends with"), max_length=8, blank=True)
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    views = models.PositiveIntegerField(_("views"), default=0)
+    last_viewed_at = models.DateTimeField(_("last viewed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("statement pay link")
+        verbose_name_plural = _("statement pay links")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
+                name="payments_statementlink_hash_format",
+            ),
+            models.UniqueConstraint(
+                fields=("contact", "currency"),
+                condition=models.Q(revoked_at__isnull=True, deleted_at__isnull=True),
+                name="payments_statementlink_one_active",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"statement pay link …{self.token_hint}"
+
+    @property
+    def is_revoked(self) -> bool:
+        return self.revoked_at is not None
+
+
 class OnlinePaymentStatus(models.TextChoices):
     REQUIRES_PAYMENT = "requires_payment", _("Waiting for the payer")
     PROCESSING = "processing", _("Payment pending")
@@ -573,6 +619,18 @@ class OnlinePayment(OrgOwnedModel):
         related_name="payments",
         verbose_name=_("pay link"),
     )
+    #: D-08-T07: a payment of a statement link pays the contact's open invoices oldest due first;
+    #: ``invoice`` / ``revision`` are then the oldest open invoice when the intent was made, and
+    #: ``statement_items`` the (invoice, revision, balance) snapshot the confirm check compares.
+    statement_link = models.ForeignKey(
+        StatementPayLink,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("statement pay link"),
+    )
+    statement_items = models.JSONField(_("statement items"), default=list, blank=True)
     payment_intent_id = models.CharField(_("Stripe payment intent"), max_length=64, unique=True)
     idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
     amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)

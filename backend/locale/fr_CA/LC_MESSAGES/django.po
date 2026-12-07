@@ -34898,6 +34898,26 @@ msgstr "préférences de paiement"
 msgid "Choose on or off."
 msgstr "Choisissez activé ou désactivé."
 
+msgid "statement pay link"
+msgstr "lien de paiement du relevé"
+
+msgid "statement pay links"
+msgstr "liens de paiement du relevé"
+
+msgid "statement items"
+msgstr "éléments du relevé"
+
+#, python-format
+msgid "Statement — %(numbers)s"
+msgstr "Relevé — %(numbers)s"
+
+#, python-format
+msgid "Invoice %(number)s, due %(due)s"
+msgstr "Facture %(number)s, échéance %(due)s"
+
+msgid "That payment isn't on this statement."
+msgstr "Ce paiement ne figure pas sur ce relevé."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

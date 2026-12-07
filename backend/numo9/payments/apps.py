@@ -42,6 +42,9 @@ class PaymentsConfig(AppConfig):
         from .chain import register as register_chain
 
         register_chain()  # chain pay link on invoice approval (D-08-T02)
+        from .statement_links import register as register_statement
+
+        register_statement()  # the statement email's pay link (D-08-T07)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

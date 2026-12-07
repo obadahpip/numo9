@@ -4,6 +4,8 @@ import { apiRequest, type ApiResult } from "@/auth/client";
 export type PayState = "payable" | "paid" | "void" | "expired" | "revoked" | "draft";
 
 export interface PayPageData {
+  /** D-08-T07: a statement link's page lists the open invoices (oldest due first) as lines. */
+  kind?: "invoice" | "statement";
   state: PayState;
   organisation: { name: string };
   redirect: boolean;
@@ -59,29 +61,41 @@ export interface PaymentStatus {
   balance: string;
 }
 
-const base = (token: string, suffix = "") =>
-  `/api/v1/public/pay/${encodeURIComponent(token)}${suffix}`;
+/** Which public link: an invoice pay link (P-02) or a statement pay link (D-08-T07). */
+export type PayScope = "invoice" | "statement";
 
-export const getPayPage = (token: string, revision?: string): Promise<ApiResult<PayPageData>> =>
-  apiRequest<PayPageData>(base(token, revision ? `?revision=${encodeURIComponent(revision)}` : ""));
+const base = (token: string, suffix = "", scope: PayScope = "invoice") =>
+  `/api/v1/public/${scope === "statement" ? "statement-pay" : "pay"}/${encodeURIComponent(token)}${suffix}`;
+
+export const getPayPage = (
+  token: string,
+  revision?: string,
+  scope: PayScope = "invoice",
+): Promise<ApiResult<PayPageData>> =>
+  apiRequest<PayPageData>(
+    base(token, revision ? `?revision=${encodeURIComponent(revision)}` : "", scope),
+  );
 
 export const createIntent = (
   token: string,
   amount?: string,
+  scope: PayScope = "invoice",
 ): Promise<ApiResult<IntentData & { code?: string; detail?: string }>> =>
-  apiRequest(base(token, "/intent"), { method: "POST", body: amount ? { amount } : {} });
+  apiRequest(base(token, "/intent", scope), { method: "POST", body: amount ? { amount } : {} });
 
 export const confirmCheck = (
   token: string,
   payment: string,
+  scope: PayScope = "invoice",
 ): Promise<ApiResult<{ ok?: boolean; code?: string; detail?: string; page?: PayPageData }>> =>
-  apiRequest(base(token, "/confirm"), { method: "POST", body: { payment } });
+  apiRequest(base(token, "/confirm", scope), { method: "POST", body: { payment } });
 
 export const getPaymentStatus = (
   token: string,
   payment: string,
+  scope: PayScope = "invoice",
 ): Promise<ApiResult<PaymentStatus>> =>
-  apiRequest<PaymentStatus>(base(token, `/status?payment=${encodeURIComponent(payment)}`));
+  apiRequest<PaymentStatus>(base(token, `/status?payment=${encodeURIComponent(payment)}`, scope));
 
-export const receiptUrl = (token: string, payment: string) =>
-  base(token, `/receipt?payment=${encodeURIComponent(payment)}`);
+export const receiptUrl = (token: string, payment: string, scope: PayScope = "invoice") =>
+  base(token, `/receipt?payment=${encodeURIComponent(payment)}`, scope);

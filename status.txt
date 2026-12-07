@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2261   Remaining: 526   Progress: 81.13%
+TOTAL ATOMIC TASKS: 2787   Completed: 2262   Remaining: 525   Progress: 81.16%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2661,7 +2661,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ D-08-T04 — PDF template payment box with URL + QR (qrcode), Letter/inch layout check
 ✅ D-08-T05 — Revision PDF keeps chain link; superseded banner handled by P-02
 ✅ D-08-T06 — Settings: include pay link (org default, contact override, per-invoice toggle)
-❌ D-08-T07 — Statement (B-02) pay link pays oldest-first allocation across open invoices (P-02 multi-invoice intent)
+✅ D-08-T07 — Statement (B-02) pay link pays oldest-first allocation across open invoices (P-02 multi-invoice intent)
 ❌ D-08-T08 — Invoice editor/viewer: copy link, QR preview, link status
 ❌ D-08-T09 — Tests + docs
 

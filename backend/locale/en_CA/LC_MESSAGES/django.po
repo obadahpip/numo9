@@ -33168,3 +33168,23 @@ msgstr ""
 
 msgid "Choose on or off."
 msgstr ""
+
+msgid "statement pay link"
+msgstr ""
+
+msgid "statement pay links"
+msgstr ""
+
+msgid "statement items"
+msgstr ""
+
+#, python-format
+msgid "Statement — %(numbers)s"
+msgstr ""
+
+#, python-format
+msgid "Invoice %(number)s, due %(due)s"
+msgstr ""
+
+msgid "That payment isn't on this statement."
+msgstr ""

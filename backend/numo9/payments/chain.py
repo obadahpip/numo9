@@ -42,18 +42,23 @@ SALT = "numo9.payments.chain-link"
 POSTED = ("approved", "sent", "partially_paid", "paid")
 
 
-def _derive(public_id: Any, secret: str | None = None) -> str:
-    digest = salted_hmac(SALT, str(public_id), secret=secret, algorithm="sha256").digest()
+def _derive(public_id: Any, secret: str | None = None, salt: str = SALT) -> str:
+    digest = salted_hmac(salt, str(public_id), secret=secret, algorithm="sha256").digest()
     return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
 
 
-def chain_token(link: InvoicePayLink) -> str | None:
-    """The link's token, rebuilt from its public id (current key, then fallbacks)."""
+def derived_token(link: Any, salt: str = SALT) -> str | None:
+    """A derived link's token, rebuilt from its public id (current key, then fallbacks) and
+    checked against the stored hash."""
     for secret in (settings.SECRET_KEY, *getattr(settings, "SECRET_KEY_FALLBACKS", [])):
-        token = _derive(link.public_id, secret)
+        token = _derive(link.public_id, secret, salt)
         if hash_token(token) == link.token_hash:
             return token
     return None
+
+
+def chain_token(link: InvoicePayLink) -> str | None:
+    return derived_token(link)
 
 
 def chain_url(link: InvoicePayLink) -> str:

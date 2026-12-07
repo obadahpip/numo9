@@ -14393,7 +14393,10 @@
       "summaryLine": "Résumé de la facture · {count, plural, one {# article} other {# articles}}",
       "superseded": "Cette facture a été mise à jour ({to}) le {date}. Vous payez la version actuelle — le montant ci-dessous est celui qui est dû maintenant.",
       "total": "Total",
-      "trust": "Les paiements sont traités de façon sécurisée par Stripe. Numo9 ne voit jamais vos renseignements de carte ou bancaires."
+      "trust": "Les paiements sont traités de façon sécurisée par Stripe. Numo9 ne voit jamais vos renseignements de carte ou bancaires.",
+      "statementHeader": "Relevé de {customer} · {count, plural, one {# facture impayée} other {# factures impayées}}, de la plus ancienne échéance à la plus récente",
+      "statementPageTitle": "Payer votre relevé",
+      "statementSummary": "Factures impayées · {count, plural, one {# facture} other {# factures}}"
     },
     "invoice": {
       "active": "Actif",

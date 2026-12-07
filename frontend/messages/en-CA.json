@@ -14393,7 +14393,10 @@
       "summaryLine": "Invoice summary · {count, plural, one {# item} other {# items}}",
       "superseded": "This invoice was updated to {to} on {date}. You're paying the current version — the amount below is what's owed now.",
       "total": "Total",
-      "trust": "Payments are processed securely by Stripe. Numo9 never sees your card or bank details."
+      "trust": "Payments are processed securely by Stripe. Numo9 never sees your card or bank details.",
+      "statementHeader": "Statement for {customer} · {count, plural, one {# open invoice} other {# open invoices}}, oldest due first",
+      "statementPageTitle": "Pay your statement",
+      "statementSummary": "Open invoices · {count, plural, one {# invoice} other {# invoices}}"
     },
     "invoice": {
       "active": "Active",
