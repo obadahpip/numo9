@@ -106,3 +106,22 @@ form was on); wording per type:
 | newsletter | You're subscribed to the Numo9 newsletter | About one email a month; how to unsubscribe |
 
 Addresses on the A-07 suppression list (recent bounce or complaint) are logged, not sent.
+
+## First-touch source (Q-02-T06)
+
+The website remembers where a visit came from **without cookies**: `<FirstTouch>` (in the website
+layout) calls `rememberFirstTouch()` (`frontend/src/auth/attribution.ts`) on every page; the first
+page of a tab stores, in that tab's `sessionStorage` (key `numo9.firstTouch`), its `utm_*`,
+referral (`ref` / `referral_source`), promo code, the **external** referrer without query string
+and the landing path. Nothing is stored in a cookie or `localStorage`, nothing is sent until a form
+is submitted, and it disappears with the tab.
+
+- **Lead forms** send it as hidden fields (`leadSource()`: `utm_*`, `referral_code`, `referrer`,
+  `landing_path`) → `Lead`.
+- **Sign-up funnels** (accountant and organisation, and the app's `/signup`) send it with the
+  sign-up (`currentAttribution()`: the stored first touch, completed by the current page) → U-08
+  `AcquisitionAttribution` (new column `landing_path`, founding migration
+  `0005_attribution_landing_path`; `referral_code` accepted as `referral_source`; query strings
+  dropped server-side too).
+
+First touch wins: a later page with other UTM parameters in the same tab does not replace it.

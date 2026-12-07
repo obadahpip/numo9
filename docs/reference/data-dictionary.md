@@ -3320,3 +3320,9 @@ Platform owner roles read them (`platform.leads.manage`). Design: [Lead capture]
 | `recipients` | varchar(254)[] | no | At least one address (`leads_rule_has_recipients`) |
 | `active` | boolean | no | |
 | `created_at`, `updated_at` | timestamptz | no | |
+
+### `founding_acquisitionattribution.landing_path` (Q-02-T06) {#founding-attribution-landing-path}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `landing_path` | varchar(300) | no | First page of the website visit (first touch, path only); blank when unknown |

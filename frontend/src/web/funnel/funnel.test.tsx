@@ -66,6 +66,28 @@ describe("accountant funnel (Q-01-T15)", () => {
     expect(steps[2]).toHaveAttribute("aria-current", "step");
   });
 
+  it("sends the visit's first touch (Q-02-T06), not the funnel page's", async () => {
+    window.sessionStorage.setItem(
+      "numo9.firstTouch",
+      JSON.stringify({ utm_source: "google", utm_medium: "cpc", landing_path: "/en/accountants" }),
+    );
+    window.history.pushState({}, "", "/en/start/accountant?utm_source=other");
+    authRequest.mockResolvedValue(pending);
+    const user = userEvent.setup();
+    wrap(<AccountantFunnel locale="en-CA" />);
+    await account(user);
+    await user.type(screen.getByLabelText("Practice name"), "Maple Leaf CPA");
+    await user.selectOptions(screen.getByLabelText("Province or territory"), "ON");
+    await user.click(screen.getByRole("button", { name: "Create my practice" }));
+    expect(authRequest.mock.calls[0]![1].body).toMatchObject({
+      utm_source: "google",
+      utm_medium: "cpc",
+      landing_path: "/en/accountants",
+    });
+    window.sessionStorage.clear();
+    window.history.pushState({}, "", "/");
+  });
+
   it("client checks show an error summary; values survive Back", async () => {
     const user = userEvent.setup();
     wrap(<AccountantFunnel locale="en-CA" />);

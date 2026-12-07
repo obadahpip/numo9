@@ -7,6 +7,7 @@ import { getFormatMessage } from "@/i18n/server";
 import { webFont } from "@/web/fonts";
 import { SiteFooter } from "@/web/layout/SiteFooter";
 import { SiteHeader } from "@/web/layout/SiteHeader";
+import { FirstTouch } from "@/web/layout/FirstTouch";
 import { WebAnalytics } from "@/web/layout/WebAnalytics";
 import { isWebSegment, WEB_SEGMENTS } from "@/web/locale";
 
@@ -84,6 +85,7 @@ export default async function WebLayout({
       <SiteHeader segment={locale} />
       {children}
       <SiteFooter segment={locale} fm={fm} year={new Date().getFullYear()} />
+      <FirstTouch />
       <WebAnalytics
         endpoint={analyticsEndpoint()}
         domain={process.env.NUMO9_ANALYTICS_DOMAIN ?? "numo9"}
