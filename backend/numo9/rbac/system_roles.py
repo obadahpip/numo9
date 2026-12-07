@@ -115,6 +115,7 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         _keys(
             "platform.console.view",
             "platform.jobs.view",
+            "platform.ops.view",  # S-04-T12 / S-05-T09: monitoring and backups (read only)
             "platform.impersonate",
             "platform.audit.view",
         ),

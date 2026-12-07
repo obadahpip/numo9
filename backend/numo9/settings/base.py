@@ -322,6 +322,11 @@ NUMO9_CONNECT_APPLICATION_FEE_BPS = env_int("NUMO9_CONNECT_APPLICATION_FEE_BPS",
 # Prometheus scrape of the online-payments metrics (P-01-T18): GET /metrics/payments with
 # "Authorization: Bearer <token>"; empty = the endpoint answers 404.
 NUMO9_METRICS_TOKEN = env_str("NUMO9_METRICS_TOKEN", "")
+# Console "Operations › Monitoring" (S-04-T12): Prometheus' HTTP API on the monitoring network
+# (empty = tiles "unknown") and the bearer token Alertmanager sends to /webhooks/alertmanager
+# (empty = the endpoint answers 404).
+NUMO9_PROMETHEUS_URL = env_str("NUMO9_PROMETHEUS_URL", "")
+NUMO9_ALERT_WEBHOOK_TOKEN = env_str("NUMO9_ALERT_WEBHOOK_TOKEN", "")
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of
@@ -372,6 +377,8 @@ TENANT_SWEEP_EXEMPT = [
     # Stripe webhooks (U-04-T06): signed by Stripe; events name their customer, whose
     # organisation the handlers then act on.
     r"^webhooks/stripe/",
+    # Alertmanager notifications (S-04-T12): bearer-token platform incidents, no tenant data.
+    r"^webhooks/alertmanager$",
     # Platform console (A-08-T08 job dashboard): no organisation; platform.* permissions only.
     r"^api/v1/platform/",
     # Organisation directory and saved views of a practice (V-01): no organisation in the URL; rows

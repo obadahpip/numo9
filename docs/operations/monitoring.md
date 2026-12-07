@@ -197,3 +197,20 @@ organisation only, no 2FA requirement), put `SYNTHETIC_BASE_URL`, `SYNTHETIC_EMA
 `SYNTHETIC_PASSWORD`, `SYNTHETIC_ORG` in `/opt/numo9/.env.synthetic` (from SOPS), install the
 units, and break the smoke user's password once to see the alert arrive. **Status page:** not
 built yet (a public status page on the `status` host of T-05-T05 is still to be chosen).
+
+## Console — Operations › Monitoring (S-04-T12)
+
+`/console/operations/monitoring` (permission `platform.ops.view`: platform owner and platform
+support), backed by `GET /api/v1/platform/ops/monitoring` (`backend/numo9/ops/monitoring.py`):
+
+- **Status tiles** — the six SLOs from Prometheus' HTTP API (`NUMO9_PROMETHEUS_URL`, e.g.
+  `http://prometheus:9090` on the monitoring network): value, target and a worded traffic light
+  (on target / off target / unknown). Prometheus not configured or unreachable → every tile is
+  *Unknown* and the page says why; nothing else fails.
+- **Open alerts and incidents** — Alertmanager sends every notification (route `numo9-console`,
+  `continue: true`, watchdog excluded) to `POST /webhooks/alertmanager` with
+  `Authorization: Bearer <NUMO9_ALERT_WEBHOOK_TOKEN>`; each alert fingerprint is one `Incident`
+  (firing → resolved, notification count). Each open alert shows metric, threshold, duration and
+  its runbook link.
+- **Top errors** — the endpoints answering 5xx in the last hour; **latency** — API p95 every
+  15 minutes over 24 hours.

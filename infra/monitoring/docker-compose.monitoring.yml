@@ -37,6 +37,9 @@ secrets:
     environment: ALERT_WEBHOOK_URL
   heartbeat_url:
     environment: ALERT_HEARTBEAT_URL
+  # S-04-T12: bearer token of /webhooks/alertmanager (= the backend's NUMO9_ALERT_WEBHOOK_TOKEN).
+  alert_console_token:
+    environment: NUMO9_ALERT_WEBHOOK_TOKEN
 
 services:
   prometheus:
@@ -176,6 +179,8 @@ services:
         target: /run/secrets/alert_webhook_url
       - source: heartbeat_url
         target: /run/secrets/heartbeat_url
+      - source: alert_console_token
+        target: /run/secrets/alert_console_token
     ports:
       - "127.0.0.1:9093:9093"
     networks: [app]

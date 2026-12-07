@@ -8,6 +8,7 @@ from numo9.billing.webhooks import stripe_webhook
 from numo9.deadlines.ical_views import feed_view as deadlines_ical
 from numo9.deadlines.nightly import metrics_view as deadlines_metrics
 from numo9.ops.business import business_metrics_view
+from numo9.ops.monitoring import alertmanager_webhook
 from numo9.ops.scrape import django_metrics_view
 from numo9.payments.metrics import metrics_view as payments_metrics
 from numo9.payments.webhooks import connect_webhook
@@ -27,11 +28,15 @@ urlpatterns = [
     # Business metrics for Prometheus (S-04-T05): posting rate, imports, webhook lag, tax
     # payments, dunning, job queues; same bearer token.
     path("metrics/business", business_metrics_view, name="business-metrics"),
+    # Alertmanager notifications → incidents of the console's Monitoring page (S-04-T12);
+    # bearer token NUMO9_ALERT_WEBHOOK_TOKEN.
+    path("webhooks/alertmanager", alertmanager_webhook, name="alertmanager-webhook"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),
     path("api/v1/", include("numo9.security.urls")),
     path("api/v1/", include("numo9.rbac.urls")),  # roles, assignments, limits (A-03-T09)
+    path("api/v1/", include("numo9.ops.urls")),  # console Operations pages (S-04-T12, S-05-T09)
     path("api/v1/", include("numo9.jobs.urls")),  # job tray: progress, events, retry (A-08-T06)
     path("api/v1/", include("numo9.audit.urls")),  # audit log and record history (A-04-T07)
     path("api/v1/", include("numo9.catalogue.urls")),  # products and feature keys (U-01-T09)

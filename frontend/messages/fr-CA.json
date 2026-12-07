@@ -2346,7 +2346,8 @@
       "twoFactorTitle": "Turn on two-factor authentication",
       "payrollEditions": "Tables de paie de l’ARC",
       "leads": "Prospects",
-      "uat": "UAT"
+      "uat": "UAT",
+      "operations": "Exploitation"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2586,6 +2587,64 @@
       "ciRun": "Ouvrir l’exécution CI",
       "ciSummary": "{passed} réussis · {failed} en échec · {skipped} ignorés — commit {commit}, {date}",
       "ciTest": "{outcome} : {test}"
+    },
+    "ops": {
+      "crumb": "Console de la plateforme · Exploitation",
+      "sections": "Exploitation",
+      "monitoringTab": "Surveillance",
+      "monitoring": {
+        "title": "Surveillance",
+        "intro": "État de la production par rapport aux objectifs de niveau de service, alertes ouvertes et incidents récents. Mis à jour le {time}.",
+        "prometheusDown": "Le serveur de métriques est injoignable : l’état des tuiles est donc inconnu. Les alertes et les incidents ci-dessous restent à jour.",
+        "prometheusOff": "Le serveur de métriques n’est pas configuré dans cet environnement : l’état des tuiles est donc inconnu.",
+        "statusHeading": "Objectifs de niveau de service",
+        "tile": {
+          "availability": "Disponibilité (30 jours)",
+          "errorRate": "Taux d’erreur",
+          "apiP95": "Temps de réponse de l’API (p95)",
+          "reportP95": "Exécution des rapports (p95)",
+          "dashboardP95": "Tableaux de bord (p95)",
+          "queueLag": "Tâche en attente la plus ancienne"
+        },
+        "targetHigher": "Cible : au moins {target}",
+        "targetLower": "Cible : moins de {target}",
+        "state": {
+          "ok": "Cible atteinte",
+          "breach": "Cible manquée",
+          "unknown": "Inconnu"
+        },
+        "seconds": "{value} s",
+        "alertsHeading": "Alertes ouvertes",
+        "noAlerts": "Aucune alerte n’est déclenchée.",
+        "alertLine": "{metric} {threshold} pendant {duration}",
+        "since": "Depuis le {time}",
+        "runbook": "Procédure {id}",
+        "severity": {
+          "critical": "Critique",
+          "warning": "Avertissement",
+          "info": "Information"
+        },
+        "errorsHeading": "Principales erreurs (dernière heure)",
+        "noErrors": "Aucune erreur du serveur dans la dernière heure.",
+        "view": "Point de terminaison",
+        "errors": "Erreurs",
+        "latencyHeading": "Temps de réponse de l’API (p95), dernières 24 heures",
+        "latencyChart": "Temps de réponse p95 de l’API toutes les 15 minutes, dernières 24 heures",
+        "noLatency": "Aucune donnée de latence.",
+        "incidentsHeading": "Incidents",
+        "noIncidents": "Aucun incident enregistré pour l’instant.",
+        "alert": "Alerte",
+        "status": "État",
+        "started": "Début",
+        "ended": "Fin",
+        "firing": "En cours",
+        "resolved": "Résolue",
+        "loading": "Lecture de l’état de la production…",
+        "loadFailed": "Nous n’avons pas pu charger l’état de la production",
+        "retry": "Réessayer",
+        "none": "—",
+        "alertTitle": "{severity} · {summary}"
+      }
     }
   },
   "contacts": {

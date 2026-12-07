@@ -453,12 +453,21 @@ def _matches(matchers: list[str], labels: dict[str, str]) -> bool:
     return True
 
 
-def route(config: dict[str, Any], labels: dict[str, str]) -> str:
-    """Alertmanager's routing for these flat routes: the first matching child, else the root."""
+def routes(config: dict[str, Any], labels: dict[str, str]) -> list[str]:
+    """Alertmanager's routing for these flat routes: matching children in order, stopping at the
+    first one without ``continue``; the root's receiver when none stopped."""
+    receivers: list[str] = []
     for child in config["route"].get("routes", []):
         if _matches(child.get("matchers", []), labels):
-            return str(child["receiver"])
-    return str(config["route"]["receiver"])
+            receivers.append(str(child["receiver"]))
+            if not child.get("continue", False):
+                return receivers
+    return [*receivers, str(config["route"]["receiver"])]
+
+
+def route(config: dict[str, Any], labels: dict[str, str]) -> str:
+    """The notifying receiver (the console's incident recorder aside)."""
+    return [r for r in routes(config, labels) if r != "numo9-console"][-1]
 
 
 def inhibited(config: dict[str, Any], target: dict[str, str], source: dict[str, str]) -> bool:
@@ -615,3 +624,21 @@ def test_synthetic_timer_runs_every_five_minutes() -> None:
     spec = (ROOT / "frontend" / "synthetic" / "golden-path.spec.ts").read_text(encoding="utf-8")
     for step in ("sign in", "dashboard", "trial balance", "trial_balance"):
         assert step in spec
+
+
+def test_every_alert_but_the_watchdog_is_recorded_for_the_console(
+    alertmanager: dict[str, Any],
+) -> None:
+    rules = [r for g in load(RULES / "numo9.yml")["groups"] for r in g["rules"]]
+    for rule in rules:
+        receivers = routes(alertmanager, {"alertname": rule["alert"], **rule["labels"]})
+        if rule["alert"] == "NUMO9Watchdog":
+            assert receivers == ["heartbeat"]
+        else:
+            assert receivers[0] == "numo9-console" and len(receivers) == 2, rule["alert"]
+    console = next(r for r in alertmanager["receivers"] if r["name"] == "numo9-console")
+    hook = console["webhook_configs"][0]
+    assert hook["url"] == "http://backend:8000/webhooks/alertmanager"
+    assert hook["send_resolved"] is True
+    urls = (ROOT / "backend" / "numo9" / "urls.py").read_text(encoding="utf-8")
+    assert 'path("webhooks/alertmanager"' in urls

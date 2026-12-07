@@ -266,6 +266,7 @@ def test_platform_roles() -> None:
     assert grants("platform", "platform_support") == {
         "platform.console.view",
         "platform.jobs.view",
+        "platform.ops.view",  # S-04-T12: Operations › Monitoring / Backups (read only)
         "platform.impersonate",
         "platform.audit.view",  # A-04-T07
     }

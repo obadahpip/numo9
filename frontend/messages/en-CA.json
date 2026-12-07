@@ -2346,7 +2346,8 @@
       "twoFactorTitle": "Turn on two-factor authentication",
       "payrollEditions": "CRA payroll tables",
       "leads": "Leads",
-      "uat": "UAT"
+      "uat": "UAT",
+      "operations": "Operations"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2586,6 +2587,64 @@
       "ciRun": "Open the CI run",
       "ciSummary": "{passed} passed · {failed} failed · {skipped} skipped — commit {commit}, {date}",
       "ciTest": "{outcome}: {test}"
+    },
+    "ops": {
+      "crumb": "Platform console · Operations",
+      "sections": "Operations",
+      "monitoringTab": "Monitoring",
+      "monitoring": {
+        "title": "Monitoring",
+        "intro": "Production health against the service level objectives, open alerts and recent incidents. Updated {time}.",
+        "prometheusDown": "The metrics server can't be reached, so the status tiles are unknown. Alerts and incidents below are still current.",
+        "prometheusOff": "The metrics server isn't configured in this environment, so the status tiles are unknown.",
+        "statusHeading": "Service level objectives",
+        "tile": {
+          "availability": "Availability (30 days)",
+          "errorRate": "Error rate",
+          "apiP95": "API response time (p95)",
+          "reportP95": "Report runs (p95)",
+          "dashboardP95": "Dashboards (p95)",
+          "queueLag": "Oldest waiting job"
+        },
+        "targetHigher": "Target at least {target}",
+        "targetLower": "Target under {target}",
+        "state": {
+          "ok": "On target",
+          "breach": "Off target",
+          "unknown": "Unknown"
+        },
+        "seconds": "{value} s",
+        "alertsHeading": "Open alerts",
+        "noAlerts": "No alert is firing.",
+        "alertLine": "{metric} {threshold} for {duration}",
+        "since": "Since {time}",
+        "runbook": "Runbook {id}",
+        "severity": {
+          "critical": "Critical",
+          "warning": "Warning",
+          "info": "Information"
+        },
+        "errorsHeading": "Top errors (last hour)",
+        "noErrors": "No server errors in the last hour.",
+        "view": "Endpoint",
+        "errors": "Errors",
+        "latencyHeading": "API response time (p95), last 24 hours",
+        "latencyChart": "API response time p95 every 15 minutes, last 24 hours",
+        "noLatency": "No latency data.",
+        "incidentsHeading": "Incidents",
+        "noIncidents": "No incident recorded yet.",
+        "alert": "Alert",
+        "status": "Status",
+        "started": "Started",
+        "ended": "Ended",
+        "firing": "Firing",
+        "resolved": "Resolved",
+        "loading": "Reading production status…",
+        "loadFailed": "We couldn't load the production status",
+        "retry": "Try again",
+        "none": "—",
+        "alertTitle": "{severity} · {summary}"
+      }
     }
   },
   "contacts": {

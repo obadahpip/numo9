@@ -33039,3 +33039,39 @@ msgstr ""
 
 msgid "UAT automated test results"
 msgstr ""
+
+msgid "Firing"
+msgstr ""
+
+msgid "See production monitoring, alerts, incidents and backups"
+msgstr ""
+
+msgid "alert"
+msgstr ""
+
+msgid "ended at"
+msgstr ""
+
+msgid "incident"
+msgstr ""
+
+msgid "incidents"
+msgstr ""
+
+msgid "labels"
+msgstr ""
+
+msgid "last notified at"
+msgstr ""
+
+msgid "metric"
+msgstr ""
+
+msgid "runbook link"
+msgstr ""
+
+msgid "runbook"
+msgstr ""
+
+msgid "threshold"
+msgstr ""

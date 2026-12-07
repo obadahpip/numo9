@@ -25,6 +25,14 @@ route:
   group_interval: 5m
   repeat_interval: 4h
   routes:
+    # Every alert (not the watchdog) is also recorded as an incident of the console's
+    # "Operations › Monitoring" page (S-04-T12); continue: the severity routes below still apply.
+    - receiver: numo9-console
+      matchers: ['alertname != "NUMO9Watchdog"']
+      continue: true
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 1h
     # Dead-man's switch: the always-firing watchdog pings the heartbeat service; when the pings
     # stop (Prometheus, Alertmanager or the server down) that service alerts the recipients.
     - receiver: heartbeat
@@ -62,6 +70,13 @@ inhibit_rules:
     equal: [instance, mountpoint]
 
 receivers:
+  - name: numo9-console
+    webhook_configs:
+      - url: http://backend:8000/webhooks/alertmanager
+        send_resolved: true
+        http_config:
+          authorization:
+            credentials_file: /run/secrets/alert_console_token
   - name: critical
     email_configs:
       - to: '${ALERT_EMAIL_CRITICAL}'
