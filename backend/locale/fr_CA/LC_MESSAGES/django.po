@@ -35540,6 +35540,81 @@ msgstr "L’article n’a pas été enregistré."
 msgid "The asset's account %(code)s isn't in the imported chart of accounts."
 msgstr "Le compte %(code)s de l’immobilisation ne figure pas dans le plan comptable importé."
 
+msgid "%(employee)s isn't an employee in Numo9: add the worker, then import again."
+msgstr "%(employee)s n’est pas un employé dans Numo9 : ajoutez la personne salariée, puis importez de nouveau."
+
+msgid "amounts"
+msgstr "montants"
+
+msgid "year-to-date opening"
+msgstr "cumul annuel d’ouverture"
+
+msgid "year-to-date openings"
+msgstr "cumuls annuels d’ouverture"
+
+msgid "The last day paid by the other payroll system."
+msgstr "Le dernier jour payé par l’autre système de paie."
+
+msgid "Payroll year-to-date by employee"
+msgstr "Cumuls annuels de paie par employé"
+
+msgid "Gross pay (box 14)"
+msgstr "Rémunération brute (case 14)"
+
+msgid "Pensionable earnings (box 26)"
+msgstr "Gains ouvrant droit à pension (case 26)"
+
+msgid "Insurable earnings (box 24)"
+msgstr "Gains assurables (case 24)"
+
+msgid "QPIP insurable earnings (box 56)"
+msgstr "Gains assurables du RQAP (case 56)"
+
+msgid "Taxable income (federal)"
+msgstr "Revenu imposable (fédéral)"
+
+msgid "Taxable income (provincial)"
+msgstr "Revenu imposable (provincial)"
+
+msgid "CPP (box 16)"
+msgstr "RPC (case 16)"
+
+msgid "CPP2 (box 16A)"
+msgstr "RPC2 (case 16A)"
+
+msgid "QPP (box 17)"
+msgstr "RRQ (case 17)"
+
+msgid "QPP2 (box 17A)"
+msgstr "RRQ2 (case 17A)"
+
+msgid "EI (box 18)"
+msgstr "AE (case 18)"
+
+msgid "QPIP (box 55)"
+msgstr "RQAP (case 55)"
+
+msgid "CPP employer"
+msgstr "RPC — employeur"
+
+msgid "CPP2 employer"
+msgstr "RPC2 — employeur"
+
+msgid "QPP employer"
+msgstr "RRQ — employeur"
+
+msgid "QPP2 employer"
+msgstr "RRQ2 — employeur"
+
+msgid "EI employer"
+msgstr "AE — employeur"
+
+msgid "QPIP employer"
+msgstr "RQAP — employeur"
+
+msgid "Income tax (box 22)"
+msgstr "Impôt sur le revenu (case 22)"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

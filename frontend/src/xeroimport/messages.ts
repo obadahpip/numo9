@@ -302,6 +302,11 @@ export const xm = defineMessages({
     defaultMessage: "Tax rates list",
     description: "Export type",
   },
+  typePayroll: {
+    id: "xeroImport.type.payrollYtd",
+    defaultMessage: "Payroll year-to-date by employee",
+    description: "Export type (the client's payroll system, not Xero)",
+  },
   typeUnknown: {
     id: "xeroImport.type.unknown",
     defaultMessage: "Unknown file",
@@ -323,6 +328,12 @@ export const xm = defineMessages({
     defaultMessage:
       "Copy the tax rates page into a spreadsheet with its name, rate and component columns.",
     description: "How to export: tax rates",
+  },
+  helpPayroll: {
+    id: "xeroImport.help.payroll",
+    defaultMessage:
+      "From the payroll system you used until now, export each employee's year-to-date totals (gross pay, CPP, EI, income tax…) as at the day before your conversion date.",
+    description: "How to export: payroll year-to-date",
   },
   mapTitle: {
     id: "xeroImport.mapTitle",

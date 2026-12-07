@@ -37,8 +37,9 @@ def test_each_fixture_detected(folder: str) -> None:
 
 
 def test_twelve_signatures() -> None:
-    assert len(SIGNATURES) == 12
-    assert {s.export_type for s in SIGNATURES} == set(EXPORT_FOLDERS)
+    # The 11 Xero exports and the tax rates list, plus the client's payroll YTD (T-01-T43).
+    assert len(SIGNATURES) == 13
+    assert {s.export_type for s in SIGNATURES} == {*EXPORT_FOLDERS, "payroll_ytd"}
 
 
 def test_twins_settled_by_title_or_values() -> None:

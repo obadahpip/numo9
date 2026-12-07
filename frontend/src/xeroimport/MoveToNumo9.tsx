@@ -24,6 +24,7 @@ import { useFormatMessage } from "@/i18n";
 
 import {
   EXPORT_TYPES,
+  OTHER_TYPES,
   xeroImportApi,
   type Batch,
   type DateFormat,
@@ -201,7 +202,7 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
   }
 
   const percent = Math.round((done.length / STEPS.length) * 100);
-  const typeOptions = [...EXPORT_TYPES, "unknown" as const].map((t) => ({
+  const typeOptions = [...EXPORT_TYPES, ...OTHER_TYPES, "unknown" as const].map((t) => ({
     value: t,
     label: fm(TYPE_LABELS[t]),
   }));

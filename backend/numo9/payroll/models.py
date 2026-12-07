@@ -666,3 +666,5 @@ __all__ = [
     "TieOutStatus",
     "WorkerPay",
 ]
+
+from .ytd_opening import YtdOpening  # noqa: E402,F401 - T-01-T43 (registered with the app)

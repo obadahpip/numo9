@@ -30,6 +30,7 @@ MODULES: tuple[str, ...] = (
     "journals",
     "bank_lines",
     "fixed_assets",
+    "payroll_ytd",
 )
 
 

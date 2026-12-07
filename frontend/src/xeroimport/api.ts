@@ -19,7 +19,9 @@ export const EXPORT_TYPES = [
   "aged_payables",
   "tax_rates",
 ] as const;
-export type ExportType = (typeof EXPORT_TYPES)[number] | "unknown";
+/** Files that don't come from Xero (T-01-T43: the payroll system's year-to-date): optional. */
+export const OTHER_TYPES = ["payroll_ytd"] as const;
+export type ExportType = (typeof EXPORT_TYPES)[number] | (typeof OTHER_TYPES)[number] | "unknown";
 export type DateFormat = "dmy" | "mdy" | "ymd" | "text";
 export type BatchStatus =
   "draft" | "checked" | "mapped" | "dry_run" | "importing" | "imported" | "finalised" | "undone";

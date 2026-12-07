@@ -15263,7 +15263,8 @@
     "help": {
       "list": "In Xero, open the list, choose Export and save the CSV file as it is.",
       "rates": "Copy the tax rates page into a spreadsheet with its name, rate and component columns.",
-      "report": "In Xero, open the report, set the date to the day before your conversion date, then Export as Excel."
+      "report": "In Xero, open the report, set the date to the day before your conversion date, then Export as Excel.",
+      "payroll": "From the payroll system you used until now, export each employee's year-to-date totals (gross pay, CPP, EI, income tax…) as at the day before your conversion date."
     },
     "howTo": "How to export",
     "intro": "Export your files from Xero, drop them here and check what Numo9 found. Nothing is written to your books until you import.",
@@ -15310,7 +15311,8 @@
       "salesInvoices": "Sales invoices and credit notes",
       "taxRates": "Tax rates list",
       "trialBalance": "Trial balance at the conversion date",
-      "unknown": "Unknown file"
+      "unknown": "Unknown file",
+      "payrollYtd": "Payroll year-to-date by employee"
     },
     "unreadable": "{name} can't be read",
     "ymd": "Year first (2026-12-31)",

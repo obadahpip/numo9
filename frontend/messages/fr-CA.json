@@ -15263,7 +15263,8 @@
     "help": {
       "list": "Dans Xero, ouvrez la liste, choisissez Exporter et enregistrez le fichier CSV tel quel.",
       "rates": "Copiez la page des taux de taxe dans un tableur avec les colonnes du nom, du taux et des composantes.",
-      "report": "Dans Xero, ouvrez le rapport, réglez la date à la veille de votre date de conversion, puis exportez-le en Excel."
+      "report": "Dans Xero, ouvrez le rapport, réglez la date à la veille de votre date de conversion, puis exportez-le en Excel.",
+      "payroll": "À partir du système de paie utilisé jusqu’ici, exportez les cumuls annuels de chaque employé (rémunération brute, RPC, AE, impôt…) à la veille de votre date de conversion."
     },
     "howTo": "Comment l’exporter",
     "intro": "Exportez vos fichiers de Xero, déposez-les ici et vérifiez ce que Numo9 a trouvé. Rien n’est inscrit dans vos livres avant l’importation.",
@@ -15310,7 +15311,8 @@
       "salesInvoices": "Factures de vente et notes de crédit",
       "taxRates": "Liste des taux de taxe",
       "trialBalance": "Balance de vérification à la date de conversion",
-      "unknown": "Fichier inconnu"
+      "unknown": "Fichier inconnu",
+      "payrollYtd": "Cumuls annuels de paie par employé"
     },
     "unreadable": "{name} est illisible",
     "ymd": "Année en premier (2026-12-31)",

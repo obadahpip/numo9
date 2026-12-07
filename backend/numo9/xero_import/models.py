@@ -69,6 +69,9 @@ class ExportType(models.TextChoices):
     AGED_RECEIVABLES = "aged_receivables", _("Aged receivables detail")
     AGED_PAYABLES = "aged_payables", _("Aged payables detail")
     TAX_RATES = "tax_rates", _("Tax rates list")
+    #: Not a Xero export (Xero Canada has no payroll): the client's payroll system's
+    #: year-to-date per employee (T-01-T43).
+    PAYROLL_YTD = "payroll_ytd", _("Payroll year-to-date by employee")
     UNKNOWN = "unknown", _("Unknown file")
 
 

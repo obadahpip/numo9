@@ -384,6 +384,35 @@ class TaxRateRow(XeroRow):
     on_tax_return: Flag = None
 
 
+class PayrollYtdRow(XeroRow):
+    """The client's payroll export (T-01-T43): one row per employee, year-to-date amounts."""
+
+    employee: Required
+    employee_number: Text = None
+    email: Text = None
+    tax_year: Number = None
+    gross: Money = None
+    pensionable: Money = None
+    insurable: Money = None
+    qpip_insurable: Money = None
+    taxable_federal: Money = None
+    taxable_provincial: Money = None
+    cpp: Money = None
+    cpp2: Money = None
+    qpp: Money = None
+    qpp2: Money = None
+    ei: Money = None
+    qpip: Money = None
+    cpp_employer: Money = None
+    cpp2_employer: Money = None
+    qpp_employer: Money = None
+    qpp2_employer: Money = None
+    ei_employer: Money = None
+    qpip_employer: Money = None
+    federal_tax: Money = None
+    provincial_tax: Money = None
+
+
 SCHEMAS: dict[str, type[XeroRow]] = {
     T.CHART_OF_ACCOUNTS: AccountRow,
     T.CONTACTS: ContactRow,
@@ -397,6 +426,7 @@ SCHEMAS: dict[str, type[XeroRow]] = {
     T.AGED_RECEIVABLES: AgedRow,
     T.AGED_PAYABLES: AgedRow,
     T.TAX_RATES: TaxRateRow,
+    T.PAYROLL_YTD: PayrollYtdRow,
 }
 
 # ---- outcome ------------------------------------------------------------------------------------

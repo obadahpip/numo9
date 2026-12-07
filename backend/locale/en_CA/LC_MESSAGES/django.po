@@ -33816,3 +33816,78 @@ msgstr ""
 
 msgid "The asset's account %(code)s isn't in the imported chart of accounts."
 msgstr ""
+
+msgid "%(employee)s isn't an employee in Numo9: add the worker, then import again."
+msgstr ""
+
+msgid "amounts"
+msgstr ""
+
+msgid "year-to-date opening"
+msgstr ""
+
+msgid "year-to-date openings"
+msgstr ""
+
+msgid "The last day paid by the other payroll system."
+msgstr ""
+
+msgid "Payroll year-to-date by employee"
+msgstr ""
+
+msgid "Gross pay (box 14)"
+msgstr ""
+
+msgid "Pensionable earnings (box 26)"
+msgstr ""
+
+msgid "Insurable earnings (box 24)"
+msgstr ""
+
+msgid "QPIP insurable earnings (box 56)"
+msgstr ""
+
+msgid "Taxable income (federal)"
+msgstr ""
+
+msgid "Taxable income (provincial)"
+msgstr ""
+
+msgid "CPP (box 16)"
+msgstr ""
+
+msgid "CPP2 (box 16A)"
+msgstr ""
+
+msgid "QPP (box 17)"
+msgstr ""
+
+msgid "QPP2 (box 17A)"
+msgstr ""
+
+msgid "EI (box 18)"
+msgstr ""
+
+msgid "QPIP (box 55)"
+msgstr ""
+
+msgid "CPP employer"
+msgstr ""
+
+msgid "CPP2 employer"
+msgstr ""
+
+msgid "QPP employer"
+msgstr ""
+
+msgid "QPP2 employer"
+msgstr ""
+
+msgid "EI employer"
+msgstr ""
+
+msgid "QPIP employer"
+msgstr ""
+
+msgid "Income tax (box 22)"
+msgstr ""
