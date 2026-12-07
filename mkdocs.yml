@@ -338,6 +338,7 @@ nav:
           - "Payroll (payroll)": reference/schema/payroll.md
           - "People (people)": reference/schema/people.md
           - "Platform console (platform)": reference/schema/platform.md
+          - "Client portal (portal)": reference/schema/portal.md
           - "Practice management (practice)": reference/schema/practice.md
           - "Projects (projects)": reference/schema/projects.md
           - "Public API (public_api)": reference/schema/public_api.md

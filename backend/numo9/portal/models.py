@@ -43,6 +43,9 @@ def sanitise_body(text: str) -> str:
 
 
 class PortalThread(OrgOwnedModel):
+    """A message thread between an organisation and its practice in the client portal (O-05-T10):
+    subject, participants and when the last message was written."""
+
     practice = models.ForeignKey(
         Practice,
         on_delete=models.PROTECT,
@@ -74,6 +77,9 @@ class PortalThread(OrgOwnedModel):
 
 
 class PortalMessage(OrgOwnedModel):
+    """One message of a portal thread (O-05-T10): author, sanitised body and attachments (A-06
+    documents)."""
+
     thread = models.ForeignKey(
         PortalThread, on_delete=models.CASCADE, related_name="messages", verbose_name=_("thread")
     )
@@ -104,6 +110,8 @@ class PortalMessage(OrgOwnedModel):
 
 
 class PortalThreadRead(OrgOwnedModel):
+    """When a user last read a portal thread (O-05-T10), for unread counts."""
+
     thread = models.ForeignKey(
         PortalThread, on_delete=models.CASCADE, related_name="reads", verbose_name=_("thread")
     )
