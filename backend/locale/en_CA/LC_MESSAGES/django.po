@@ -31311,3 +31311,69 @@ msgstr ""
 
 msgid "Last year's financial statements and tax return"
 msgstr ""
+
+#, fuzzy
+msgid "Every item needs a label."
+msgstr ""
+
+#, fuzzy
+msgid "Choose an organisation the practice serves and you work on."
+msgstr ""
+
+#, fuzzy
+msgid "Choose one of the practice's templates."
+msgstr ""
+
+#, fuzzy
+msgid "Choose an engagement of this organisation."
+msgstr ""
+
+#, fuzzy
+msgid "Only a draft request's items can change."
+msgstr ""
+
+#, fuzzy
+msgid "This request was already sent."
+msgstr ""
+
+#, fuzzy
+msgid "Add at least one item before sending."
+msgstr ""
+
+#, python-format
+msgid "%(organisation)s has no owner to answer the request yet: invite the owner first."
+msgstr ""
+
+#, fuzzy
+msgid "A completed or cancelled request can't be cancelled."
+msgstr ""
+
+#, fuzzy
+msgid "Say why the request is cancelled."
+msgstr ""
+
+#, fuzzy
+msgid "Only a sent request's items can change."
+msgstr ""
+
+#, fuzzy, python-format
+msgid "“%(label)s” can't go from %(from)s to %(to)s."
+msgstr ""
+
+msgid "Only your accountant can do that."
+msgstr ""
+
+#, fuzzy
+msgid "The file is still being checked for viruses (or was quarantined): it can't be accepted yet."
+msgstr ""
+
+#, fuzzy
+msgid "You uploaded this file: someone else must accept it."
+msgstr ""
+
+msgid "Tell the client what to fix."
+msgstr ""
+
+#, fuzzy
+msgid "Say why this item doesn't apply."
+msgstr ""

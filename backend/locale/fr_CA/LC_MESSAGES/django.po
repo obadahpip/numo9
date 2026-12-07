@@ -33168,3 +33168,69 @@ msgstr "Relevés bancaires et de carte de crédit depuis votre dernière fin d�
 
 msgid "Last year's financial statements and tax return"
 msgstr "États financiers et déclaration de revenus de l’an dernier"
+
+#, fuzzy
+msgid "Every item needs a label."
+msgstr "Chaque élément doit avoir un libellé."
+
+#, fuzzy
+msgid "Choose an organisation the practice serves and you work on."
+msgstr "Choisissez une organisation que le cabinet sert et dont vous vous occupez."
+
+#, fuzzy
+msgid "Choose one of the practice's templates."
+msgstr "Choisissez l’un des modèles du cabinet."
+
+#, fuzzy
+msgid "Choose an engagement of this organisation."
+msgstr "Choisissez un mandat de cette organisation."
+
+#, fuzzy
+msgid "Only a draft request's items can change."
+msgstr "Seuls les éléments d’une demande à l’état de brouillon peuvent être modifiés."
+
+#, fuzzy
+msgid "This request was already sent."
+msgstr "Cette demande a déjà été envoyée."
+
+#, fuzzy
+msgid "Add at least one item before sending."
+msgstr "Ajoutez au moins un élément avant d’envoyer la demande."
+
+#, python-format
+msgid "%(organisation)s has no owner to answer the request yet: invite the owner first."
+msgstr "%(organisation)s n’a pas encore de propriétaire pour répondre à la demande : invitez d’abord le propriétaire."
+
+#, fuzzy
+msgid "A completed or cancelled request can't be cancelled."
+msgstr "Une demande terminée ou annulée ne peut pas être annulée."
+
+#, fuzzy
+msgid "Say why the request is cancelled."
+msgstr "Indiquez pourquoi la demande est annulée."
+
+#, fuzzy
+msgid "Only a sent request's items can change."
+msgstr "Seuls les éléments d’une demande envoyée peuvent changer."
+
+#, fuzzy, python-format
+msgid "“%(label)s” can't go from %(from)s to %(to)s."
+msgstr "« %(label)s » ne peut pas passer de %(from)s à %(to)s."
+
+msgid "Only your accountant can do that."
+msgstr "Seul votre comptable peut faire cela."
+
+#, fuzzy
+msgid "The file is still being checked for viruses (or was quarantined): it can't be accepted yet."
+msgstr "Le fichier est encore en cours de vérification antivirus (ou a été mis en quarantaine) : il ne peut pas encore être accepté."
+
+#, fuzzy
+msgid "You uploaded this file: someone else must accept it."
+msgstr "Vous avez versé ce fichier : une autre personne doit l’accepter."
+
+msgid "Tell the client what to fix."
+msgstr "Indiquez au client ce qu’il doit corriger."
+
+#, fuzzy
+msgid "Say why this item doesn't apply."
+msgstr "Indiquez pourquoi cet élément ne s’applique pas."

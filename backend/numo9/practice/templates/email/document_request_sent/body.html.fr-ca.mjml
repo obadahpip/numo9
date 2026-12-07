@@ -1,0 +1,8 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Bonjour {{ first_name }},</mj-text>
+        <mj-text padding="0 24px 12px">{{ practice }} demande à {{ organisation }} les documents suivants{% if due_date %} d’ici le <strong>{{ due_date }}</strong>{% endif %} ({{ number }}) :</mj-text>
+        <mj-text padding="0 24px 12px"><ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul></mj-text>{% if message %}
+        <mj-text padding="0 24px 12px">{{ message|linebreaksbr }}</mj-text>{% endif %}
+        <mj-button href="{{ link }}" padding="0 24px 12px">Verser les documents</mj-button>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Les fichiers vont directement dans les documents de votre organisation dans Numo9.</mj-text>{% endblock %}
+{% block footer %}{{ practice }}{% endblock %}
