@@ -14470,6 +14470,32 @@
       },
       "title": "Pay link on emails and PDF",
       "views": "{views, plural, =0 {Not opened yet} one {Opened # time} other {Opened # times}}{last, select, none {} other { · last opened {last}}}"
+    },
+    "mandate": {
+      "authorizeBank": "Authorize debits",
+      "authorizeCard": "Save card for automatic payments",
+      "bank": "Bank account (PAD)",
+      "card": "Card",
+      "done": "Automatic payments are set up — {method}.",
+      "doneChip": "Authorized",
+      "doneNext": "Invoices from {org} will be collected on their due date.",
+      "expired": "This setup link no longer works. Ask {org} for a new one.",
+      "expiredChip": "Link expired",
+      "failed": "The authorization didn't go through: {reason}",
+      "forContact": "For {contact}",
+      "intro": "Your invoices will be collected automatically. You'll get each invoice by email first, and you can cancel at any time.",
+      "loading": "Loading…",
+      "methodLabel": "Pay with",
+      "notFound": "This setup link isn't valid.",
+      "pageTitle": "Set up automatic payments",
+      "pending": "We sent two small deposits to your bank account.",
+      "pendingChip": "Verification pending",
+      "pendingNext": "Enter their amounts from the email Stripe sent you (1–2 business days) to finish.",
+      "ready": "Ready to authorize.",
+      "title": "Set up automatic payments",
+      "trust": "Your bank or card details go to Stripe, never to {org} or Numo9. You can cancel this authorization at any time.",
+      "unavailable": "Automatic payments can't be set up right now. Try again later.",
+      "working": "Authorizing…"
     }
   },
   "developers": {

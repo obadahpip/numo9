@@ -14470,6 +14470,32 @@
       },
       "title": "Lien de paiement dans les courriels et le PDF",
       "views": "{views, plural, =0 {Pas encore ouvert} one {Ouvert # fois} other {Ouvert # fois}}{last, select, none {} other { · dernière ouverture le {last}}}"
+    },
+    "mandate": {
+      "authorizeBank": "Autoriser les débits",
+      "authorizeCard": "Enregistrer la carte pour les paiements automatiques",
+      "bank": "Compte bancaire (DPA)",
+      "card": "Carte",
+      "done": "Les paiements automatiques sont configurés — {method}.",
+      "doneChip": "Autorisé",
+      "doneNext": "Les factures de {org} seront prélevées à leur date d’échéance.",
+      "expired": "Ce lien de configuration ne fonctionne plus. Demandez-en un nouveau à {org}.",
+      "expiredChip": "Lien expiré",
+      "failed": "L’autorisation n’a pas abouti : {reason}",
+      "forContact": "Pour {contact}",
+      "intro": "Vos factures seront prélevées automatiquement. Vous recevrez d’abord chaque facture par courriel, et vous pouvez annuler en tout temps.",
+      "loading": "Chargement…",
+      "methodLabel": "Payer par",
+      "notFound": "Ce lien de configuration n’est pas valide.",
+      "pageTitle": "Configurer les paiements automatiques",
+      "pending": "Nous avons envoyé deux petits dépôts dans votre compte bancaire.",
+      "pendingChip": "Vérification en attente",
+      "pendingNext": "Saisissez leurs montants à partir du courriel de Stripe (1 à 2 jours ouvrables) pour terminer.",
+      "ready": "Prêt pour l’autorisation.",
+      "title": "Configurer les paiements automatiques",
+      "trust": "Vos coordonnées bancaires ou de carte sont transmises à Stripe, jamais à {org} ni à Numo9. Vous pouvez annuler cette autorisation en tout temps.",
+      "unavailable": "Les paiements automatiques ne peuvent pas être configurés pour le moment. Réessayez plus tard.",
+      "working": "Autorisation en cours…"
     }
   },
   "developers": {

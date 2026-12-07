@@ -2773,7 +2773,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-04-T06 — Auto-collect setting on contact, recurring template (D-04) and invoice
 ✅ P-04-T07 — Charge job: after recurring invoice approval, create off-session PaymentIntent (reuse P-02-T05) with idempotency mandate:rev:date
 ✅ P-04-T08 — Retry policy + failure notifications (org + payer)
-❌ P-04-T09 — Mandate setup page UI (public) + success
+❌ P-04-T09 — Mandate setup page UI (public) + success   [page, Stripe setup element and all outcomes built and component-tested with mocked Stripe.js; the test-mode PAD verification run (Playwright against Stripe) is missing for ✅.]
 ❌ P-04-T10 — Contact "Payment method on file" panel (status, last4, send setup link, remove) + invoice toggle
 ❌ P-04-T11 — Security review: no mandate/bank numbers stored or logged
 ❌ P-04-T12 — Tests: recurring invoice auto-charges once per tick after worker restart (gap-13)
