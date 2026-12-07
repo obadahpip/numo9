@@ -684,7 +684,7 @@ jobs:
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: No hard-coded strings (eslint formatjs rules)
+      - name: No hard-coded strings, valid ICU, no concatenation (eslint formatjs + numo9-i18n)
         run: pnpm --filter @numo9/frontend run lint:i18n
 
       - name: FormatJS extract
@@ -699,6 +699,9 @@ jobs:
           (cd backend && python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap)
           python backend/tools/check_i18n.py backend \
             --committed "$RUNNER_TEMP/locale-committed" --generated backend/locale
+
+      - name: ICU validity and placeholder parity (JSON + .po, X-01-T15)
+        run: python backend/tools/check_icu.py
 
       - name: Glossary lint (catalogues + design-system stories/fixtures, gap-26/gap-31/gap-38)
         run: python backend/tools/check_glossary.py

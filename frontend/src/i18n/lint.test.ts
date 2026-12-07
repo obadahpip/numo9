@@ -44,3 +44,39 @@ describe("i18n lint (A-10-T13)", () => {
     expect(await lint(code)).toEqual([]);
   });
 });
+
+describe("ICU validity and no concatenation (X-01-T15)", () => {
+  const descriptor = (message: string) =>
+    `import { defineMessages } from "@/i18n";\n` +
+    `export const m = defineMessages({ a: { id: "x.a", defaultMessage: ${JSON.stringify(
+      message,
+    )}, description: "d" } });\n`;
+
+  it("rejects invalid ICU and plurals without an other case", async () => {
+    expect(await lint(descriptor("Invoice {number"))).toEqual(
+      expect.arrayContaining([expect.stringContaining("formatjs/no-invalid-icu")]),
+    );
+    expect(await lint(descriptor("{count, plural, one {# invoice}}"))).toEqual(
+      expect.arrayContaining([expect.stringContaining("formatjs/enforce-plural-rules")]),
+    );
+    expect(await lint(descriptor("{count, plural, one {# invoice} other {# invoices}}"))).toEqual(
+      [],
+    );
+  });
+
+  it("rejects sentences built by concatenation, allows separators and the product name", async () => {
+    const component = (body: string) =>
+      `import { defineMessages, useFormatMessage } from "@/i18n";\n` +
+      `const m = defineMessages({ a: { id: "x.a", defaultMessage: "Due", description: "d" } });\n` +
+      `const SEP = " · ";\n` +
+      `export function A({ x }: { x: string }) {\n  const fm = useFormatMessage();\n  return <p>{${body}}</p>;\n}\n`;
+    const concat = async (body: string) =>
+      (await lint(component(body))).filter((p) => p.startsWith("numo9-i18n/no-message-concat"));
+    expect(await concat("fm(m.a) + x")).toHaveLength(1);
+    expect(await concat('"Total: " + fm(m.a)')).toHaveLength(1);
+    expect(await concat("`${fm(m.a)} on ${x}`")).toHaveLength(1);
+    expect(await concat("SEP + fm(m.a)")).toEqual([]);
+    expect(await concat("`${fm(m.a)} · ${x}`")).toEqual([]);
+    expect(await concat("`${fm(m.a)} · Numo9`")).toEqual([]);
+  });
+});

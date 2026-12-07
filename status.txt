@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2247   Remaining: 540   Progress: 80.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 2248   Remaining: 539   Progress: 80.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3061,7 +3061,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-01-T12 — Profile › Language and region page with live format preview
 ✅ X-01-T13 — Catalogue sync script scripts/i18n/sync_catalogues.py: extract (formatjs + makemessages), merge, mark stale FR when EN source changed (hash), emit XLIFF
 ❌ X-01-T14 — CI missing-key gate switched from report-only to blocking for fr-CA on release branches; report artefact per surface (backend, frontend, emails, PDFs, CMS, mobile)   [report + gate + CI steps built and tested locally; missing for ✅: one CI run on a release/* branch showing the failing gate and the artefact.]
-❌ X-01-T15 — ICU validity lint (eslint-plugin-formatjs) + Python ICU validator for .po/JSON; reject concatenation patterns (t('a') + x)
+✅ X-01-T15 — ICU validity lint (eslint-plugin-formatjs) + Python ICU validator for .po/JSON; reject concatenation patterns (t('a') + x)
 ❌ X-01-T17 — Pseudo-locale en-XA (+30 % length, accented chars, bracket markers) selectable in dev/staging
 ❌ X-01-T18 — Visual regression suite in en-XA and fr-CA for all design-system components and top 40 screens (Storybook + Chromatic/Playwright screenshots)
 ❌ X-01-T19 — Runtime fallback: missing FR key renders EN value, never raw key; Sentry event missing_i18n_key with key + route (rate-limited)
