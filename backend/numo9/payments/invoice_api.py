@@ -126,9 +126,22 @@ def summary(invoice: Any) -> dict[str, Any]:
     payments = OnlinePayment.objects.filter(invoice=invoice).select_related("revision")
     links = InvoicePayLink.objects.filter(invoice=invoice, deleted_at__isnull=True)
     available = payable_gateway(current_org()) is not None
+    from .models import AutoCollection
+
+    collection = AutoCollection.objects.filter(invoice=invoice).first()
     return {
         "available": available,
         "chain": chain_summary(invoice, available),
+        # P-04-T10: the automatic collection of the invoice, if any
+        "collection": None
+        if collection is None
+        else {
+            "status": collection.status,
+            "attempts": collection.attempts,
+            "next_attempt_on": _iso(collection.next_attempt_on),
+            "last_error": collection.last_error,
+            "stop_reason": collection.stop_reason,
+        },
         "payments": [payment_row(p) for p in payments.order_by("-created_at")],
         "pending": pending_online(invoice),
         "links": [link_row(link) for link in links.order_by("-created_at")],

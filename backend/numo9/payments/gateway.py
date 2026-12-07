@@ -216,6 +216,10 @@ class OrgPaymentGateway(Protocol):
         """The payment method (what the screens show: bank name / brand and last 4)."""
         ...
 
+    def detach_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        """Remove a saved payment method from its customer (P-04-T10 "Remove")."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -614,6 +618,15 @@ class StripeConnectGateway:
         return _plain(
             self._call(
                 lambda: self.client.v1.payment_methods.retrieve(
+                    payment_method, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def detach_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_methods.detach(
                     payment_method, options={"stripe_account": account}
                 )
             )

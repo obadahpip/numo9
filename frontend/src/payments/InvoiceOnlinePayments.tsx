@@ -9,6 +9,7 @@ import { defineMessages, useFormatMessage } from "@/i18n";
 import { m as refundMessages } from "@/refunds-disputes/messages";
 import { RefundDialog } from "@/refunds-disputes/RefundDialog";
 
+import { AutoCollectSetting } from "./AutoCollect";
 import { ChainPayLink } from "./ChainPayLink";
 import { InvoicePayLinkSetting } from "./PayLinkSettings";
 import {
@@ -21,6 +22,12 @@ import {
 } from "./api";
 
 const m = defineMessages({
+  collection: {
+    id: "payments.invoice.collection",
+    defaultMessage:
+      "Automatic collection: {status, select, scheduled {scheduled} processing {debit pending} succeeded {collected} other {stopped}}{next, select, none {} other { · next try {next}}}",
+    description: "The invoice's automatic collection (P-04-T10)",
+  },
   title: {
     id: "payments.invoice.title",
     defaultMessage: "Online payments",
@@ -273,6 +280,15 @@ export function InvoiceOnlinePayments({
           />
         )}
         <InvoicePayLinkSetting org={org} invoice={invoice} onChange={reloadOnSettingChange} />
+        <AutoCollectSetting org={org} scope={{ kind: "invoice", id: invoice }} />
+        {data.collection && (
+          <p className="text-sm" data-invoice-collection={data.collection.status}>
+            {fm(m.collection, {
+              status: data.collection.status,
+              next: data.collection.next_attempt_on ?? "none",
+            })}
+          </p>
+        )}
         <h3 className="font-semibold">{fm(m.linkTitle)}</h3>
         {url && (
           <div className="flex flex-col gap-1" data-new-link="">

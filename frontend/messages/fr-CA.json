@@ -14429,7 +14429,8 @@
       },
       "status": "Statut",
       "title": "Paiements en ligne",
-      "unavailable": "Les paiements en ligne ne sont pas actifs pour cette organisation : les clients verront qu’ils ne peuvent pas encore payer en ligne."
+      "unavailable": "Les paiements en ligne ne sont pas actifs pour cette organisation : les clients verront qu’ils ne peuvent pas encore payer en ligne.",
+      "collection": "Prélèvement automatique : {status, select, scheduled {planifié} processing {débit en attente} succeeded {encaissé} other {arrêté}}{next, select, none {} other { · prochaine tentative {next}}}"
     },
     "payLink": {
       "always": "Toujours inclure",
@@ -14496,6 +14497,43 @@
       "trust": "Vos coordonnées bancaires ou de carte sont transmises à Stripe, jamais à {org} ni à Numo9. Vous pouvez annuler cette autorisation en tout temps.",
       "unavailable": "Les paiements automatiques ne peuvent pas être configurés pour le moment. Réessayez plus tard.",
       "working": "Autorisation en cours…"
+    },
+    "auto": {
+      "contactLabel": "Prélever automatiquement les factures de ce client",
+      "failed": "Le réglage n’a pas pu être enregistré. Réessayez.",
+      "from": "{source, select, recurring_invoice {Selon la facture récurrente} contact {Selon le contact} organisation {Selon le réglage par défaut de l’organisation} other {Par défaut}} : {state, select, on {activé} other {désactivé}}.",
+      "help": "Débité à l’approbation de la facture, au plus une fois par jour.",
+      "label": "Prélever automatiquement",
+      "orgLabel": "Prélever automatiquement les factures sur le mode de paiement enregistré",
+      "own": "Réglé ici.",
+      "reset": "Utiliser le réglage hérité",
+      "retries": "Nouvelles tentatives après un débit refusé",
+      "retryDays": "Jours entre les tentatives",
+      "retryHelp": "Après la dernière tentative, les propriétaires sont avisés et le client reçoit un lien de paiement par courriel.",
+      "saveRetries": "Enregistrer la politique de nouvelles tentatives",
+      "saved": "Enregistré."
+    },
+    "methods": {
+      "active": "Actif",
+      "card": "Carte",
+      "collectionLine": "{number} · {status, select, scheduled {planifié} processing {débit en attente} succeeded {encaissé} other {arrêté}}{next, select, none {} other { · prochaine tentative {next}}}{error, select, none {} other { · dernier échec : {error}}}",
+      "collections": "Prélèvements automatiques",
+      "copyLink": "Obtenir le lien de configuration à copier",
+      "failedChip": "Échec de la configuration",
+      "linkNote": "Copiez-le maintenant : pour des raisons de sécurité, il n’est affiché qu’une fois.",
+      "none": "Aucun mode de paiement enregistré.",
+      "pad": "Débit préautorisé",
+      "remove": "Retirer",
+      "removed": "Retiré",
+      "removedNote": "Mode de paiement retiré.",
+      "revoked": "Révoqué",
+      "send": "Envoyer le lien de configuration",
+      "sent": "Lien de configuration envoyé au client par courriel.",
+      "setupPending": "Lien de configuration envoyé",
+      "title": "Mode de paiement enregistré",
+      "unavailable": "Activez les paiements en ligne dans Paramètres ▸ Paiements pour prélever automatiquement.",
+      "verification": "Vérification en attente",
+      "shown": "{method}{last4, select, none {} other { · {bank} •••• {last4}}}"
     }
   },
   "developers": {

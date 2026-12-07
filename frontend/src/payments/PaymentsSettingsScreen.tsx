@@ -31,6 +31,7 @@ import {
   type StepKey,
 } from "./api";
 import { DisconnectSection } from "./DisconnectSection";
+import { AutoCollectSetting } from "./AutoCollect";
 import { OrgPayLinkSetting } from "./PayLinkSettings";
 import { mountOnboarding, type EmbeddedOnboarding } from "./onboarding";
 
@@ -672,6 +673,11 @@ export function PaymentsSettingsScreen({ org }: Readonly<{ org: string }>) {
         </div>
       )}
       {gateway && <OrgPayLinkSetting org={org} canManage={manage} />}
+      {gateway && (
+        <div className="rounded-lg border border-border p-6" data-auto-collect-settings="">
+          <AutoCollectSetting org={org} scope={{ kind: "organisation" }} canManage={manage} />
+        </div>
+      )}
       {gateway && manage && <DisconnectSection org={org} onDisconnected={() => void load()} />}
     </section>
   );

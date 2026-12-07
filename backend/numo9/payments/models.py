@@ -1343,6 +1343,14 @@ class PaymentMandate(OrgOwnedModel):
     def is_active(self) -> bool:
         return self.status == MandateStatus.ACTIVE
 
+    @property
+    def is_live_link(self) -> bool:
+        """A setup link that still works (setup pending, not expired)."""
+        expires = self.setup_expires_at
+        return self.status == MandateStatus.SETUP_PENDING and (
+            expires is None or expires > timezone.now()
+        )
+
 
 class ConnectCustomer(OrgOwnedModel):
     """The Stripe Customer of a contact on the organisation's connected account (P-04-T03) — the

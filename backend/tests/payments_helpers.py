@@ -332,6 +332,12 @@ class FakeConnectGateway:
         self._call("retrieve_payment_method", account=account, payment_method=payment_method)
         return copy.deepcopy(type(self).payment_methods[payment_method])
 
+    def detach_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        self._call("detach_payment_method", account=account, payment_method=payment_method)
+        detached = copy.deepcopy(type(self).payment_methods[payment_method])
+        detached["customer"] = None
+        return detached
+
     @classmethod
     def complete_setup(
         cls, setup_intent: str, *, microdeposits: bool = False, card: bool = False

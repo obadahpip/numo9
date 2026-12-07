@@ -286,3 +286,44 @@ def refresh(mandate: PaymentMandate) -> PaymentMandate:
         mandate.gateway.stripe_account_id, mandate.setup_intent_id
     )
     return apply_setup_intent(mandate, intent)
+
+
+def remove_mandate(mandate: PaymentMandate, user: Any = None) -> PaymentMandate:
+    """The organisation removes a payment method on file (P-04-T10): detached at Stripe (when one
+    was saved), status ``removed``; with no other active method the contact's automatic collection
+    is turned off; audited ``payments.mandate.removed``."""
+    from .gateway import gateway_for
+    from .preferences import set_auto_collect
+
+    organisation = mandate.organisation
+    if mandate.payment_method_id and mandate.status in (
+        MandateStatus.ACTIVE,
+        MandateStatus.VERIFICATION_PENDING,
+    ):
+        gateway_for(mandate.gateway).detach_payment_method(
+            mandate.gateway.stripe_account_id, mandate.payment_method_id
+        )
+    with org_context(organisation), transaction.atomic():
+        row: PaymentMandate = PaymentMandate.objects.select_for_update().get(pk=mandate.pk)
+        if row.status in (MandateStatus.REMOVED, MandateStatus.REVOKED):
+            return row
+        row.status, row.revoked_at, row.revoked_reason = (
+            MandateStatus.REMOVED,
+            timezone.now(),
+            "removed",
+        )
+        if row.setup_expires_at is not None:  # an unused setup link stops working too
+            row.setup_expires_at = min(row.setup_expires_at, timezone.now())
+        row.save()
+        others = PaymentMandate.objects.filter(
+            contact=row.contact, status=MandateStatus.ACTIVE
+        ).exists()
+        if not others:
+            set_auto_collect(organisation, False, contact=row.contact, user=user)
+        record(
+            "payments.mandate.removed",
+            obj=row.contact,
+            meta={"mandate": str(row.public_id), "auto_collect_off": not others},
+            actor=user if getattr(user, "is_authenticated", False) else None,
+        )
+    return row

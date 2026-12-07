@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { RecurringTabs } from "@/documents/recurring/RecurringParts";
 import { useFormatMessage } from "@/i18n";
+import { AutoCollectSetting } from "@/payments/AutoCollect";
 
 import { RecurringHistory } from "./RecurringInvoiceList";
 import { RecurringInvoiceEditor } from "./RecurringInvoiceEditor";
@@ -23,7 +24,10 @@ export function RecurringInvoiceScreen({ org, id }: { org: string; id?: string }
       id={id}
       navigate={(href) => router.replace(href)}
       aside={(template, refresh) => (
-        <RecurringPreview org={org} id={template.id} refresh={refresh} />
+        <div className="flex flex-col gap-4">
+          <RecurringPreview org={org} id={template.id} refresh={refresh} />
+          <AutoCollectSetting org={org} scope={{ kind: "recurring", id: template.id }} />
+        </div>
       )}
     />
   );
