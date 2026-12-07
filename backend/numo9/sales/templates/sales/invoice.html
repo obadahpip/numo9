@@ -23,6 +23,9 @@
   .pay-box p { margin: 0 0 3pt; font-size: 9pt; }
   .pay-box .pay-url { color: {{ accent }}; font-weight: 600; word-break: break-all; }
   .revision-stamp { font-size: 9pt; font-weight: 700; margin: 2pt 0 10pt; }
+  .how-to-pay { margin-block-start: 14pt; font-size: 9pt; }
+  .how-to-pay h2 { font-size: 10pt; margin: 0 0 4pt; }
+  .pay-link { font-weight: 600; overflow-wrap: anywhere; }
   .superseded { position: fixed; inset-block-start: 38%; inset-inline: 0; text-align: center; font-size: 64pt; font-weight: 700; color: #B42318; opacity: 0.18; transform: rotate(-24deg); }
 {% endblock %}
 {% block content %}
@@ -90,10 +93,17 @@
       {% if not pay_box.superseded %}<p><strong>{% translate "Amount due" %}: {{ amount_due|money:document_locale }}</strong></p>{% endif %}
     </div>
   </section>{% endif %}
+  {% if pay_link and not pay_box or payment_instructions %}
+  <section class="how-to-pay">
+    <h2>{% translate "How to pay" %}</h2>
+    {% if pay_link and not pay_box %}<p class="pay-link">{% blocktranslate with link=pay_link %}Pay online: {{ link }}{% endblocktranslate %}</p>{% endif %}
+    {% if payment_instructions %}<div class="notes">{{ payment_instructions }}</div>{% endif %}
+  </section>
+  {% endif %}
   <section class="pay-advice" aria-label="{% translate 'Payment advice' %}">
     <h2>{% translate "Payment advice — detach and return with your payment" %}</h2>
     <table style="width:auto">
-      <tr><td class="muted">{% translate "To" %}</td><td>{{ issuer.legal_name }}</td></tr>
+      <tr><td class="muted">{% translate "To" context "payee" %}</td><td>{{ issuer.legal_name }}</td></tr>
       <tr><td class="muted">{% translate "Customer" %}</td><td>{{ customer.legal_name }}</td></tr>
       <tr><td class="muted">{% translate "Invoice number" %}</td><td>{{ document_number }}</td></tr>
       {% if due_date %}<tr><td class="muted">{% translate "Due date" %}</td><td>{{ due_date|docdate:document_locale }}</td></tr>{% endif %}

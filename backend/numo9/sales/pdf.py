@@ -28,6 +28,7 @@ import re
 from decimal import Decimal
 from typing import Any
 
+from django.utils import translation
 from django.utils.translation import gettext as _
 
 from numo9.documents.pdf import render_pdf
@@ -182,7 +183,16 @@ def invoice_context(invoice: Invoice) -> dict[str, Any]:
             "amount_paid": invoice.amount_paid,
             "amount_due": result.total - Decimal(invoice.amount_paid),
             "early_discount": early_discount_line(invoice, result.total),
+            # X-02-T27: the organisation's payment instructions, when it keeps any.
+            "payment_instructions": _payment_instructions(invoice.organisation),
         }
+
+
+def _payment_instructions(organisation: Any) -> str:
+    from numo9.orgsettings.service import get_settings
+
+    settings = get_settings(organisation)
+    return str(getattr(settings, "payment_instructions", "") or "")
 
 
 def early_discount_line(invoice: Invoice, total: Decimal) -> dict[str, Any] | None:
@@ -280,18 +290,29 @@ def _render(template: str, context: dict[str, Any], locales: Any) -> bytes:
     return render_pdf(template, context, locale=locales.primary)
 
 
-def render_invoice_pdf(invoice: Invoice, *, locales: Any = None) -> bytes:
-    """The invoice as it stands: its current revision, stamped when it is a revision (≥ 1)."""
+def _in_language(locales: Any, build: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
+    """Build a PDF context with the document's language active (X-02-T27): names stored per
+    language (tax components, payment terms, accounts) and gettext labels come out in it."""
+    with translation.override(locales.primary):
+        return dict(build(*args, **kwargs))
+
+
+def render_invoice_pdf(invoice: Invoice, *, locales: Any = None, pay_link: str = "") -> bytes:
+    """The invoice as it stands: its current revision, stamped when it is a revision (≥ 1).
+    ``pay_link`` — the online payment address to print (the send path knows it, P-02)."""
     from .revisions import stamp_context
 
-    context = invoice_context(invoice)
     with org_context(invoice.organisation):
         current = invoice.current_revision if invoice.current_revision_id else None
+    revision = current.revision if current is not None else 0
+    locales = locales or _locales("invoice", invoice, revision)
+    context = _in_language(locales, invoice_context, invoice)
+    with org_context(invoice.organisation), translation.override(locales.primary):
         if current is not None:
             context.update(stamp_context(invoice, current))
-        context.update(pay_box_context(invoice))
-    revision = current.revision if current is not None else 0
-    return _render(TEMPLATE, context, locales or _locales("invoice", invoice, revision))
+        context.update(pay_box_context(invoice))  # D-08-T04: the chain pay link and its QR code
+    context["pay_link"] = pay_link
+    return _render(TEMPLATE, context, locales)
 
 
 def revision_context(revision: Any) -> dict[str, Any]:
@@ -313,12 +334,12 @@ def revision_context(revision: Any) -> dict[str, Any]:
 
 def render_revision_pdf(revision: Any, *, locales: Any = None) -> bytes:
     locales = locales or _locales("invoice", revision.invoice, revision.revision)
-    return _render(TEMPLATE, revision_context(revision), locales)
+    return _render(TEMPLATE, _in_language(locales, revision_context, revision), locales)
 
 
 def render_credit_note_pdf(note: CreditNote, *, locales: Any = None) -> bytes:
     locales = locales or _locales("credit_note", note)
-    return _render(CREDIT_NOTE_TEMPLATE, credit_note_context(note), locales)
+    return _render(CREDIT_NOTE_TEMPLATE, _in_language(locales, credit_note_context, note), locales)
 
 
 # ---- quotes (D-02-T10) -------------------------------------------------------------------------
@@ -394,4 +415,5 @@ def quote_context(quote: Any) -> dict[str, Any]:
 
 
 def render_quote_pdf(quote: Any, *, locales: Any = None) -> bytes:
-    return _render(QUOTE_TEMPLATE, quote_context(quote), locales or _locales("quote", quote))
+    locales = locales or _locales("quote", quote)
+    return _render(QUOTE_TEMPLATE, _in_language(locales, quote_context, quote), locales)

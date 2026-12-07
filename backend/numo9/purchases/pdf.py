@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from django.utils import translation
 from django.utils.translation import gettext as _
 
 from numo9.documents.pdf import render_pdf
@@ -110,5 +111,6 @@ def render_purchase_order_pdf(order: PurchaseOrder, *, locales: Any = None) -> b
     if locales is None:
         with org_context(order.organisation):
             locales = issue_locales("purchase_order", order)
-    context = {**purchase_order_context(order), "secondary_locale": locales.secondary or ""}
+    with translation.override(locales.primary):  # names stored per language come out in it
+        context = {**purchase_order_context(order), "secondary_locale": locales.secondary or ""}
     return render_pdf(TEMPLATE, context, locale=locales.primary)

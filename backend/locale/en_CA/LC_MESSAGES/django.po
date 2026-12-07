@@ -34101,3 +34101,13 @@ msgstr ""
 
 msgid "This document has been issued: its language is kept. Regenerate it in the other language instead."
 msgstr ""
+
+msgid "How to pay"
+msgstr ""
+
+msgid "Pay online: %(link)s"
+msgstr ""
+
+msgctxt "payee"
+msgid "To"
+msgstr ""

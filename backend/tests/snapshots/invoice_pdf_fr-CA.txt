@@ -1,0 +1,31 @@
+NUMO9
+Les chiffres bâtissent un avenir meilleur
+Refined Interiors Inc.
+200 King Street West, Suite 1200
+Toronto ON  M5V 2T6
+Numéro d’inscription à la TPS/TVH : 123456782 RT 0001
+Facture
+Facturer à
+QC Customer Ltd
+Somewhere QC
+Numéro de facture INV-0001
+Date de facturation 15 juin 2026
+DESCRIPTION QUANTITÉ PRIX UNITAIREREMISETAXES MONTANT
+Line 1 3 250,00 $ TPS 5 % + TVQ 9,975 % (Québec) sur les ventes 750,00 $
+Line 2 1 120,00 $ TPS 5 % + TVQ 9,975 % (Québec) sur les ventes 120,00 $
+Sous-total 870,00 $
+TPS 43,50 $
+TVQ 86,78 $
+Total (CAD) 1 000,28 $
+Montant dû 1 000,28 $
+Numéro d’inscription à la TVQ : 1234567890 TQ 0001
+Merci de votre confiance.
+Comment payer
+Payer en ligne : https://pay.numo9.ca/p/abc123
+Avis de paiement — à détacher et à retourner avec votre paiement
+À Refined Interiors Inc.
+Client QC Customer Ltd
+Numéro de facture INV-0001
+Montant dû 1 000,28 $
+Montant joint ______________________
+Préparé avec Numo9 Page 1 de 1

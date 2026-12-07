@@ -8110,7 +8110,7 @@ msgstr "Les chiffres bâtissent un avenir meilleur"
 
 #, python-format
 msgid "GST/HST registration: %(bn)s"
-msgstr "Inscription TPS/TVH : %(bn)s"
+msgstr "Numéro d’inscription à la TPS/TVH : %(bn)s"
 
 msgid "Sample document"
 msgstr "Document type"
@@ -20528,7 +20528,7 @@ msgid "Your invoice"
 msgstr "Votre facture"
 
 msgid "Discount"
-msgstr "Escompte"
+msgstr "Remise"
 
 #, fuzzy
 #| msgid "Number"
@@ -20556,12 +20556,11 @@ msgstr "institution"
 
 #, python-format
 msgid "Includes %(name)s"
-msgstr ""
+msgstr "Comprend la %(name)s"
 
-#, fuzzy, python-format
-#| msgid "Amount due (%(currency)s)"
+#, python-format
 msgid "Total (%(currency)s)"
-msgstr "Montant dû (%(currency)s)"
+msgstr "Total (%(currency)s)"
 
 #, python-format
 msgid "%(name)s asks for access in %(organisation)s"
@@ -21050,10 +21049,8 @@ msgstr "Note de crédit"
 msgid "report book choices"
 msgstr "Note de crédit"
 
-#, fuzzy
-#| msgid "invoice page"
 msgid "Invoice date"
-msgstr "page de la facture"
+msgstr "Date de facturation"
 
 msgid "aging buckets"
 msgstr ""
@@ -21291,10 +21288,8 @@ msgstr "Facture brouillon"
 msgid "This row has nothing to act on."
 msgstr ""
 
-#, fuzzy
-#| msgid "amount due"
 msgid "Amount due"
-msgstr "montant dû"
+msgstr "Montant dû"
 
 #, fuzzy
 #| msgid "Email invoices to customers"
@@ -22424,40 +22419,32 @@ msgstr "terminée"
 msgid "Credit remaining"
 msgstr "Créer des organisations clientes"
 
-#, fuzzy, python-format
-#| msgid "GST/HST registration: %(bn)s"
+#, python-format
 msgid "QST registration: %(qst)s"
-msgstr "Inscription TPS/TVH : %(bn)s"
+msgstr "Numéro d’inscription à la TVQ : %(qst)s"
 
 msgid "supersedes the version issued on"
 msgstr "remplace la version émise le"
 
-#, fuzzy
-#| msgid "terms"
 msgid "Terms"
-msgstr "modalités"
+msgstr "Conditions"
 
 #, python-format
 msgid "Pay %(pay)s by %(until)s to save %(saving)s."
-msgstr ""
+msgstr "Payez %(pay)s d’ici le %(until)s pour économiser %(saving)s."
 
-#, fuzzy
-#| msgid "arguments"
 msgid "Payment advice"
-msgstr "arguments"
+msgstr "Avis de paiement"
 
 msgid "Payment advice — detach and return with your payment"
-msgstr ""
+msgstr "Avis de paiement — à détacher et à retourner avec votre paiement"
 
-#, fuzzy, python-format
-#| msgid "Valid until"
+#, python-format
 msgid "Paid by %(until)s"
-msgstr "Valide jusqu’au"
+msgstr "Payé d’ici le %(until)s"
 
-#, fuzzy
-#| msgid "amount (cents)"
 msgid "Amount enclosed"
-msgstr "montant (cents)"
+msgstr "Montant joint"
 
 msgid "Prepared for"
 msgstr "Préparée pour"
@@ -35928,3 +35915,13 @@ msgstr "Choisie pour ce document"
 
 msgid "This document has been issued: its language is kept. Regenerate it in the other language instead."
 msgstr "Ce document a été émis : sa langue est conservée. Générez-le plutôt de nouveau dans l’autre langue."
+
+msgid "How to pay"
+msgstr "Comment payer"
+
+msgid "Pay online: %(link)s"
+msgstr "Payer en ligne : %(link)s"
+
+msgctxt "payee"
+msgid "To"
+msgstr "À"
