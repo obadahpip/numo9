@@ -24,7 +24,7 @@ describe("robots per environment (Q-04-T04)", () => {
     expect(robots()).toEqual({ rules: [{ userAgent: "*", disallow: "/" }] });
   });
 
-  it("production robots.txt allows the website, keeps crawlers out of the app, names the sitemap", () => {
+  it("production robots.txt allows the website, keeps crawlers out of the app, names the sitemaps", () => {
     vi.stubEnv("NUMO9_SITE_ENV", "production");
     vi.stubEnv("NUMO9_SITE_URL", "https://www.numo9.ca/");
     const file = robots();
@@ -34,7 +34,11 @@ describe("robots per environment (Q-04-T04)", () => {
       expect(rule!.disallow).toContain(path);
     }
     expect(rule!.disallow.some((p) => p.startsWith("/en") || p.startsWith("/fr"))).toBe(false);
-    expect(file.sitemap).toBe("https://www.numo9.ca/sitemap.xml");
+    // one sitemap per language (X-03-T04)
+    expect(file.sitemap).toEqual([
+      "https://www.numo9.ca/sitemaps/en-ca.xml",
+      "https://www.numo9.ca/sitemaps/fr-ca.xml",
+    ]);
   });
 
   it("X-Robots-Tag: noindex everywhere on staging; app pages only in production", () => {

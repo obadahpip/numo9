@@ -9,7 +9,7 @@ DNS side is in the [DNS plan](dns-plan.md); go-live steps and routine checks in 
 | | Production (`NUMO9_SITE_ENV=production`) | Staging / anything else |
 |---|---|---|
 | Access | Public | Basic auth in Caddy (`Caddyfile.staging`), except `/healthz` and `/webhooks/*` |
-| `robots.txt` (`frontend/src/app/robots.ts`) | `Allow: /`; `Disallow:` the app (`/o/`, `/p/`, `/console`, `/account`, `/login`, `/signup`, …), `/api/`, `/pay/`, quotes / invoices links, `/cms/`; `Sitemap: https://www.<domain>/sitemap.xml` | `Disallow: /` — no sitemap |
+| `robots.txt` (`frontend/src/app/robots.ts`) | `Allow: /`; `Disallow:` the app (`/o/`, `/p/`, `/console`, `/account`, `/login`, `/signup`, …), `/api/`, `/pay/`, quotes / invoices links, `/cms/`; `Sitemap:` the sitemap of each language, `https://www.<domain>/sitemaps/en-ca.xml` and `…/fr-ca.xml` (X-03-T04) | `Disallow: /` — no sitemap |
 | `X-Robots-Tag` (middleware) | None on the website (`/en`, `/fr`) and the developer portal; `noindex` on every app page | `noindex, nofollow` on every page (and `noindex, nofollow, noarchive` from Caddy) |
 | `<meta name="robots">` | `index, follow` | `noindex, nofollow` |
 
@@ -39,6 +39,17 @@ staging deploy, `tools/ci/check_indexability.py "$STAGING_WEBSITE_URL" --expect 
 
 Checks: `frontend/src/web/seo/sitemap.test.ts` (entries, reciprocity, the XML Next renders parsed
 as XML with the sitemap and xhtml namespaces, canonical helpers).
+
+**Per-language sitemaps (X-03-T04).** `https://www.<domain>/sitemaps/en-ca.xml` and
+`/sitemaps/fr-ca.xml` (`frontend/src/app/sitemaps/[file]/route.ts`) split the same entries by
+language tree, with the same alternates; a page published in English only (a legal page whose
+French text isn't published, an article without a French translation) is in the English file
+only — its French address is a `noindex` notice. robots.txt names both files and
+`submit_sitemap.py` submits both to Google Search Console and Bing after each production deploy
+(the client's Search Console property; the combined `/sitemap.xml` stays for existing
+references and `check_hreflang.py --sitemap`). Checks: `localeSitemaps.test.ts` — the split,
+English-only exclusion, both files parsed as valid sitemap XML with self-referencing hreflang, the
+route's 404 for any other name.
 
 ## hreflang (Q-04-T06)
 

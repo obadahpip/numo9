@@ -1,4 +1,7 @@
-"""submit_sitemap — submit the production sitemap to Google Search Console and Bing (Q-04-T10).
+"""submit_sitemap — submit the production sitemaps to Google Search Console and Bing (Q-04-T10).
+
+Since X-03-T04 the website has one sitemap per language — ``/sitemaps/en-ca.xml`` and
+``/sitemaps/fr-ca.xml`` (the ones robots.txt names) — and both are submitted.
 
     python tools/ci/submit_sitemap.py https://www.numo9.ca --env production [--dry-run]
 
@@ -12,8 +15,8 @@ verified). For each engine whose credentials are set:
 - **Bing** — Webmaster API ``POST https://ssl.bing.com/webmaster/api.svc/json/SubmitFeed`` with
   ``BING_WEBMASTER_API_KEY`` (site verified by the plan's CNAME).
 
-An engine without credentials is skipped with a note. Before sending, the sitemap must answer
-200 and contain at least one ``<loc>``. Exit 1 when a submission fails.
+An engine without credentials is skipped with a note. Before sending, every sitemap must answer
+200 and contain at least one ``<loc>`` (none is sent otherwise). Exit 1 when a submission fails.
 """
 
 from __future__ import annotations
@@ -27,6 +30,9 @@ import urllib.parse
 import urllib.request
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+
+#: The sitemap of each language (X-03-T04), as robots.txt names them.
+SITEMAPS = ("/sitemaps/en-ca.xml", "/sitemaps/fr-ca.xml")
 
 
 @dataclass(frozen=True)
@@ -87,20 +93,21 @@ def main(argv: Sequence[str] | None = None, transport: Send = send) -> int:
         print(f"submit_sitemap: {args.env} is not production; nothing submitted")
         return 0
     site = args.site.rstrip("/")
-    sitemap = f"{site}/sitemap.xml"
-    status, body = transport(Call("GET", sitemap, None, {"User-Agent": "numo9-sitemap-submit"}))
-    if status != 200 or "<loc>" not in body:
-        print(f"error: {sitemap} answers {status} without <loc> entries", file=sys.stderr)
-        return 1
+    sitemaps = [f"{site}{path}" for path in SITEMAPS]
+    for sitemap in sitemaps:
+        status, body = transport(Call("GET", sitemap, None, {"User-Agent": "numo9-sitemap-submit"}))
+        if status != 200 or "<loc>" not in body:
+            print(f"error: {sitemap} answers {status} without <loc> entries", file=sys.stderr)
+            return 1
     calls: list[tuple[str, Call]] = []
     token = os.environ.get("GOOGLE_SEARCH_CONSOLE_TOKEN", "")
     key = os.environ.get("BING_WEBMASTER_API_KEY", "")
     if token:
-        calls.append(("google", google_call(site, sitemap, token)))
+        calls += [("google", google_call(site, sitemap, token)) for sitemap in sitemaps]
     else:
         print("note: GOOGLE_SEARCH_CONSOLE_TOKEN not set; Google skipped")
     if key:
-        calls.append(("bing", bing_call(site, sitemap, key)))
+        calls += [("bing", bing_call(site, sitemap, key)) for sitemap in sitemaps]
     else:
         print("note: BING_WEBMASTER_API_KEY not set; Bing skipped")
     failed = 0
