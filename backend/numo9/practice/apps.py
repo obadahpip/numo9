@@ -33,3 +33,8 @@ class PracticeConfig(AppConfig):
         # The services' document request sent when the engagement starts (O-03-T12).
         if autorequests.on_engaged not in events.ENGAGED_HOOKS:
             events.ENGAGED_HOOKS.append(autorequests.on_engaged)
+
+        from .requests_widget import register as register_requests_tile
+
+        # "Outstanding document requests" on the practice home (O-03-T13, V-04).
+        register_requests_tile()

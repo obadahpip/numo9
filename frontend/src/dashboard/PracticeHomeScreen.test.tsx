@@ -222,3 +222,26 @@ it("the payroll tile splits its number and opens the practice payroll page (N-10
     within(tile).getByRole("link", { name: "Open payroll: Payroll due / remittances due" }),
   ).toHaveAttribute("href", `/p/${PRACTICE}/payroll?filter=attention`);
 });
+
+it("the document requests tile opens the outstanding requests (O-03-T13)", async () => {
+  const href = `/p/${PRACTICE}/document-requests?outstanding=yes&scope=mine`;
+  serve(
+    dashboard({
+      widgets: [
+        widget({
+          key: "document_requests_outstanding",
+          title: "Outstanding document requests",
+          description: "Requests sent to clients and not complete yet.",
+          count: 4,
+          href,
+        }),
+      ],
+    }),
+  );
+  renderWithIntl(<PracticeHomeScreen practice={PRACTICE} />);
+  const tile = await screen.findByRole("region", { name: "Outstanding document requests" });
+  expect(within(tile).getByText("4")).toBeVisible();
+  expect(
+    within(tile).getByRole("link", { name: "Open the requests: Outstanding document requests" }),
+  ).toHaveAttribute("href", href);
+});

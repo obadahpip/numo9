@@ -38,12 +38,19 @@ def test_practice_wide_counts_equal_the_fixture(firm: Firm) -> None:
         "missing_lock_date": 2,  # Maple, Pine
         "read_only": 2,  # Cedar, Spruce
         "dormant_staff": 1,  # Lina, 61 days
+        "document_requests_outstanding": 0,  # O-03-T13: no request in the fixture
     }
 
 
 def test_my_organisations(firm: Firm) -> None:
     sam = counts(firm, firm.sam, MINE)
-    assert sam == {"trials_ending": 1, "missing_bn": 2, "missing_lock_date": 1, "read_only": 1}
+    assert sam == {
+        "trials_ending": 1,
+        "missing_bn": 2,
+        "missing_lock_date": 1,
+        "read_only": 1,
+        "document_requests_outstanding": 0,
+    }
     assert "dormant_staff" not in sam  # staff management only
     assert counts(firm, admin(firm), MINE) == {
         "trials_ending": 0,  # the admin isn't assigned to any client: 0, not empty
@@ -51,6 +58,7 @@ def test_my_organisations(firm: Firm) -> None:
         "missing_lock_date": 0,
         "read_only": 0,
         "dormant_staff": 1,
+        "document_requests_outstanding": 0,
     }
 
 

@@ -3077,6 +3077,8 @@
     "openDirectoryLabel": "Open in directory: {title}",
     "openPayroll": "Ouvrir la paie",
     "openPayrollLabel": "Ouvrir la paie : {title}",
+    "openRequests": "Ouvrir les demandes",
+    "openRequestsLabel": "Ouvrir les demandes : {title}",
     "openStaff": "Open staff",
     "openStaffLabel": "Open staff: {title}",
     "payrollSplit": "Paie à faire {payroll} · versements à faire {remittances}",
