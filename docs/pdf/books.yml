@@ -68,6 +68,7 @@ books:
       - runbook/stripe-webhook-replay.md
       - runbook/tax-provider-outage.md
       - runbook/cra-tables-update.md
+      - golive/cutover-plan.md
       - runbook/cutover.md
       - operations/runbook.md
   - id: user-guide

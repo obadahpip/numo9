@@ -74,6 +74,8 @@ nav:
       - "Organisation admin guide": guides/organisation-admin.md
       - "Accountant guide — part 1": guides/accountant-part-1.md
       - "Accountant guide — part 2": guides/accountant-part-2.md
+  - Go-live:
+      - "Cut-over plan": golive/cutover-plan.md
   - Training:
       - "Training plan": training/plan.md
       - "S01 — Platform owner: the console": training/scripts/s01-platform-owner.md

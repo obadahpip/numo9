@@ -2,7 +2,7 @@
 
 The technical procedure for the go-live cut-over (Phase 5, T-05): every step in order with its
 owner, planned duration, the check that proves it worked and the rollback if it didn't. The
-timeline, go/no-go criteria and communication plan are in the cut-over plan (T-05-T01).
+timeline, go/no-go criteria and communication plan are in the [cut-over plan](../golive/cutover-plan.md).
 The **Cut-over checklist** screen (Console › Go-live) is seeded from the table below
 (`manage.py seed_cutover_checklist`): keep the step ids stable — the seed updates steps by id.
 
