@@ -123,6 +123,7 @@ nav:
       - "HR documents & letters": architecture/hr-documents.md
       - "Website CMS": architecture/website-cms.md
       - "Lead capture": architecture/leads.md
+      - "Website analytics and funnel": architecture/website-analytics.md
   - Public API:
       - "Public API v1 — engineering guide": api/index.md
       - "Webhooks — receiving Numo9 events": api/webhooks.md

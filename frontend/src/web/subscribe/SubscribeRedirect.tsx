@@ -8,6 +8,7 @@ import { startCheckout } from "@/billing/api";
 import { defineMessages, useFormatMessage } from "@/i18n";
 import { loadMyOrganisations, type MyOrganisation } from "@/org/myOrganisations";
 
+import { trackEvent } from "../analytics";
 import {
   clearPendingSubscription,
   readPendingSubscription,
@@ -132,6 +133,7 @@ export function SubscribeRedirect() {
       if (cancelled) return;
       if (result.status === 200 || result.status === 201) {
         clearPendingSubscription();
+        trackEvent("checkout_started", { package: choice.package, interval: choice.interval });
         window.location.assign(result.body.url);
         return;
       }

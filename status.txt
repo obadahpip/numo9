@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2162   Remaining: 625   Progress: 77.57%
+TOTAL ATOMIC TASKS: 2787   Completed: 2163   Remaining: 624   Progress: 77.61%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2807,7 +2807,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ Q-04-T13 — Docs: DNS & SEO runbook
 
 [Q-01]
-❌ Q-01-T26 — Funnel analytics events (page → CTA → sign-up step → completed) without cookies
+✅ Q-01-T26 — Funnel analytics events (page → CTA → sign-up step → completed) without cookies
 
 [Q-02]
 ✅ Q-02-T06 — UTM/referral capture on site (first-touch cookie-less via sessionStorage → form hidden fields) and on sign-up (U-08 hooks)

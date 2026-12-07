@@ -7,6 +7,7 @@ import { getFormatMessage } from "@/i18n/server";
 import { webFont } from "@/web/fonts";
 import { SiteFooter } from "@/web/layout/SiteFooter";
 import { SiteHeader } from "@/web/layout/SiteHeader";
+import { analyticsDomain, analyticsEndpoint } from "@/web/analyticsConfig";
 import { FirstTouch } from "@/web/layout/FirstTouch";
 import { WebAnalytics } from "@/web/layout/WebAnalytics";
 import { isWebSegment, WEB_SEGMENTS } from "@/web/locale";
@@ -56,17 +57,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Cookie-less analytics endpoint (Q-01-T08): an https URL in NUMO9_ANALYTICS_URL, else none. */
-function analyticsEndpoint(): string | null {
-  const raw = process.env.NUMO9_ANALYTICS_URL?.trim();
-  if (!raw) return null;
-  try {
-    return new URL(raw).protocol === "https:" ? raw : null;
-  } catch {
-    return null;
-  }
-}
-
 export default async function WebLayout({
   children,
   params,
@@ -86,10 +76,7 @@ export default async function WebLayout({
       {children}
       <SiteFooter segment={locale} fm={fm} year={new Date().getFullYear()} />
       <FirstTouch />
-      <WebAnalytics
-        endpoint={analyticsEndpoint()}
-        domain={process.env.NUMO9_ANALYTICS_DOMAIN ?? "numo9"}
-      />
+      <WebAnalytics endpoint={analyticsEndpoint()} domain={analyticsDomain()} />
     </div>
   );
 }
