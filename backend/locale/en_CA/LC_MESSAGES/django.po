@@ -33738,3 +33738,18 @@ msgstr ""
 
 msgid "A translation is written from a version of the same page in the other language."
 msgstr ""
+
+msgid "Code %(code)s is already Numo9's %(role)s account: give this Xero account another code on the Accounts tab."
+msgstr ""
+
+msgid "%(account)s already has transactions: its type can't change to %(subtype)s."
+msgstr ""
+
+msgid "The tax rate “%(name)s” has no Numo9 code: decide it on the Tax codes tab."
+msgstr ""
+
+msgid "The tax rate “%(name)s” has no mapping decision."
+msgstr ""
+
+msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
+msgstr ""

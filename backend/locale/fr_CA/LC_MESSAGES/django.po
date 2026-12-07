@@ -35462,6 +35462,21 @@ msgstr "Ajoutez le contenu propre à cette langue avant de la publier : la page 
 msgid "A translation is written from a version of the same page in the other language."
 msgstr "Une traduction se rédige à partir d’une version de la même page dans l’autre langue."
 
+msgid "Code %(code)s is already Numo9's %(role)s account: give this Xero account another code on the Accounts tab."
+msgstr "Le code %(code)s est déjà le compte %(role)s de Numo9 : donnez un autre code à ce compte Xero dans l’onglet Comptes."
+
+msgid "%(account)s already has transactions: its type can't change to %(subtype)s."
+msgstr "%(account)s a déjà des opérations : son type ne peut pas devenir %(subtype)s."
+
+msgid "The tax rate “%(name)s” has no Numo9 code: decide it on the Tax codes tab."
+msgstr "Le taux de taxe « %(name)s » n’a pas de code Numo9 : choisissez-le dans l’onglet Codes de taxe."
+
+msgid "The tax rate “%(name)s” has no mapping decision."
+msgstr "Le taux de taxe « %(name)s » n’a pas de décision de correspondance."
+
+msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
+msgstr "Le taux de taxe « %(name)s » n’était pas en vigueur le %(date)s : choisissez le code à utiliser."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
