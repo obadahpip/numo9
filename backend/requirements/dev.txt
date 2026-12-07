@@ -4,6 +4,8 @@ pytest==9.2.0
 pytest-django==4.14.0
 pytest-cov==7.1.0
 hypothesis==6.170.10
+# TMS deployment check (scripts/i18n/tms_check.py, X-01-T02).
+PyYAML==6.0.4
 # Loan schedule cross-check against numpy-financial pmt / ipmt / fv (FN-02-T11, tests only)
 numpy==2.5.5
 numpy-financial==1.0.0

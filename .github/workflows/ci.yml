@@ -467,6 +467,11 @@ jobs:
           pip install pytest==9.2.0
           python -m pytest -q tools/tests
 
+      - name: Translation management system stack check (X-01-T02, docker compose config)
+        run: |
+          pip install PyYAML==6.0.4
+          python scripts/i18n/tms_check.py --compose
+
       - uses: opentofu/setup-opentofu@v2
         with:
           tofu_version: ${{ env.TOFU_VERSION }}

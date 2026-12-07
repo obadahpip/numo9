@@ -1,0 +1,109 @@
+# Numo9 translation management system (X-01-T02, ADR-0021): self-hosted Weblate on the staging
+# host, served at https://${TMS_DOMAIN} (translate.staging.numo9.ca) by its own Caddy (TLS).
+#
+#   cp infra/tms/tms.env.template infra/tms/.env   # fill in on the host, never commit .env
+#   docker compose -f infra/tms/docker-compose.tms.yml --env-file infra/tms/.env up -d --wait
+#   python scripts/i18n/tms_bootstrap.py            # project, components, glossary (README)
+#
+# Git stays the source of truth: Weblate clones the repository read-only over HTTPS and pushes
+# translators' commits to weblate/<component> branches with the bot account, opening a PR.
+# Validate without starting anything: python scripts/i18n/tms_check.py (also runs in CI).
+name: numo9-tms
+
+services:
+  database:
+    image: postgres:16.15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: weblate
+      POSTGRES_USER: weblate
+      POSTGRES_PASSWORD: ${WEBLATE_POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - tms-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weblate -d weblate"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  cache:
+    image: redis:7.4.12-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
+    volumes:
+      - tms-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  weblate:
+    # Pin the exact 5.x release at deploy time (WEBLATE_IMAGE in .env); the default is the
+    # series this configuration was written for.
+    image: ${WEBLATE_IMAGE:-weblate/weblate:5}
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    environment:
+      WEBLATE_SITE_DOMAIN: ${TMS_DOMAIN:?set in .env}
+      WEBLATE_SITE_TITLE: Numo9 translations
+      WEBLATE_ENABLE_HTTPS: "1"
+      WEBLATE_IP_PROXY_HEADER: HTTP_X_FORWARDED_FOR
+      WEBLATE_ADMIN_NAME: Numo9 platform
+      WEBLATE_ADMIN_EMAIL: ${WEBLATE_ADMIN_EMAIL:?set in .env}
+      WEBLATE_ADMIN_PASSWORD: ${WEBLATE_ADMIN_PASSWORD:?set in .env}
+      WEBLATE_SERVER_EMAIL: ${WEBLATE_SERVER_EMAIL:?set in .env}
+      WEBLATE_DEFAULT_FROM_EMAIL: ${WEBLATE_SERVER_EMAIL:?set in .env}
+      WEBLATE_REGISTRATION_OPEN: "0"
+      WEBLATE_REQUIRE_LOGIN: "1"
+      WEBLATE_TIME_ZONE: America/Toronto
+      POSTGRES_HOST: database
+      POSTGRES_DB: weblate
+      POSTGRES_USER: weblate
+      POSTGRES_PASSWORD: ${WEBLATE_POSTGRES_PASSWORD:?set in .env}
+      REDIS_HOST: cache
+      # Bot account (machine user) that pushes branches and opens the sync pull requests.
+      WEBLATE_GITHUB_USERNAME: ${WEBLATE_GITHUB_USERNAME:?set in .env}
+      WEBLATE_GITHUB_TOKEN: ${WEBLATE_GITHUB_TOKEN:?set in .env}
+      WEBLATE_GITHUB_HOST: github.com
+      # Machine translation drafts only (Phase 6 §1.4 #6): never auto-published.
+      WEBLATE_MT_DEEPL_KEY: ${WEBLATE_MT_DEEPL_KEY:-}
+    volumes:
+      - tms-data:/app/data
+      - tms-cache:/app/cache
+    tmpfs:
+      - /run
+      - /tmp
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/healthz/"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    depends_on:
+      - weblate
+    environment:
+      TMS_DOMAIN: ${TMS_DOMAIN:?set in .env}
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tms-caddy-data:/data
+      - tms-caddy-config:/config
+
+volumes:
+  tms-postgres:
+  tms-redis:
+  tms-data:
+  tms-cache:
+  tms-caddy-data:
+  tms-caddy-config:

@@ -1067,6 +1067,12 @@ NUMO9_CAPTURE_AZURE_REGION = env_str("NUMO9_CAPTURE_AZURE_REGION", "")
 # client IP (Caddy in staging/prod: 1). 0 = use REMOTE_ADDR.
 NUMO9_TRUSTED_PROXY_COUNT = env_int("NUMO9_TRUSTED_PROXY_COUNT", 0)
 
+# Translation management system (X-01-T02, ADR-0021): Weblate on the staging subdomain
+# (infra/tms). Empty URL = not configured (the translator workbench says so; nothing is sent).
+NUMO9_TMS_URL = env_str("NUMO9_TMS_URL", "")
+NUMO9_TMS_TOKEN = env_str("NUMO9_TMS_TOKEN", "")
+NUMO9_TMS_PROJECT = env_str("NUMO9_TMS_PROJECT", "numo9")
+
 LANGUAGE_CODE = "en-ca"
 LANGUAGES = [("en-ca", _("English (Canada)")), ("fr-ca", _("French (Canada)"))]
 # gettext catalogues: backend/locale/<en_CA|fr_CA>/LC_MESSAGES/django.po (S-01-T10); the .mo
