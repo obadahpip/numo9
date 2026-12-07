@@ -11,12 +11,13 @@ Automation: `infra/deploy/deploy.sh`, `.github/workflows/deploy-staging.yml` and
 2. **Staging** deploys by itself: images are built once and pushed to GHCR, then `deploy.sh`
    runs on the staging host: pull → migrate (new tag) → switch services → health gate → record
    the tag. The docs site and PDF set are built for the tag in parallel (`docs-release.yml`).
-3. **Check staging**: the smoke suite (`frontend/e2e/smoke/`) against staging, plus any manual
-   checks the release notes list.
+3. **Check staging**: the smoke suite (`frontend/smoke/`, `pnpm --filter @numo9/frontend run
+   test:smoke` with `SMOKE_BASE_URL` set to staging) plus any manual checks the release notes list.
 4. **Production** waits for the **project lead's approval** in GitHub (Environment
    `production`). Only after approval does the job receive the production secrets. It runs the
    same `deploy.sh` with the **same images** that staging ran — nothing is rebuilt.
-5. **After the deploy**: run the production smoke suite against the smoke organisation; watch
+5. **After the deploy**: run the production smoke suite against the smoke organisation
+   (created once with `manage.py seed_smoke_org --email <smoke user>`; it prints `SMOKE_ORG`); watch
    the monitoring dashboard for 30 minutes (error rate, latency, queue lag).
 
 `deploy.sh` exit codes: **0** deployed and healthy · **1** failed and safe (rolled back, or
