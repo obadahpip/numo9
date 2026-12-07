@@ -723,6 +723,61 @@ class BatchUndoView(APIView):
         return Response(summary)
 
 
+class FinaliseSerializer(serializers.Serializer[Any]):
+    confirm = serializers.CharField(max_length=300, required=False, allow_blank=True)
+
+
+class BatchFinaliseView(APIView):
+    """``GET finalise`` — the checklist (T-01-T49); ``POST finalise`` ``{confirm}`` (the
+    organisation's name typed) — finalise: 200 with the locks set / 409 with the first failed
+    check's code and every reason."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_finalise_checklist", responses={200: OpenApiTypes.OBJECT}
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .finalise import readiness
+
+        batch = get_batch(public_id)
+        items = readiness(batch)
+        return Response(
+            {
+                "status": batch.status,
+                "organisation": batch.organisation.name,
+                "items": items,
+                "ready": all(i["ok"] for i in items),
+                "finalise": batch.stats.get("finalise"),
+            }
+        )
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_finalise",
+        request=FinaliseSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .finalise import FinaliseRefused, finalise
+
+        batch = get_batch(public_id)
+        payload = FinaliseSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            result = finalise(
+                batch, user=request.user, confirm=payload.validated_data.get("confirm", "")
+            )
+        except FinaliseRefused as refused:
+            return Response(
+                {"code": refused.code, "detail": " ".join(refused.messages)},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(result)
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 

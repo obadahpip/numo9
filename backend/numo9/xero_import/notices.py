@@ -12,6 +12,7 @@ from numo9.notifications.texts import register_text
 
 PARSED_EVENT = "xero_import.files_parsed"
 IMPORTED_EVENT = "xero_import.imported"
+FINALISED_EVENT = "xero_import.finalised"
 
 register_event(
     PARSED_EVENT, NotificationCategory.JOBS, title_key="notifications.xero_import.parsed"
@@ -34,5 +35,17 @@ register_text(
     _(
         "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to "
         "Numo9 to check the tie-out."
+    ),
+)
+
+register_event(
+    FINALISED_EVENT, NotificationCategory.JOBS, title_key="notifications.xero_import.finalised"
+)
+register_text(
+    "notifications.xero_import.finalised",
+    _("Your books are now in Numo9"),
+    _(
+        "The move from Xero is finalised: the books tie out to Xero and everything up to "
+        "%(date)s is locked."
     ),
 )

@@ -229,6 +229,14 @@ export interface ImportException {
   fix_entry?: string | null;
 }
 
+export interface FinaliseChecklist {
+  status: BatchStatus;
+  organisation: string;
+  items: { code: string; ok: boolean; message: string }[];
+  ready: boolean;
+  finalise: { locks: string[]; lock_date: string; archived: string[] } | null;
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -328,6 +336,13 @@ export const xeroImportApi = {
       method: "POST",
       body: { reason },
     }),
+  finaliseChecklist: (org: string, batch: string) =>
+    apiRequest<FinaliseChecklist>(`${batchUrl(org, batch)}/finalise`),
+  finalise: (org: string, batch: string, confirm: string) =>
+    apiRequest<{ locks: string[]; lock_date: string } | Refusal>(
+      `${batchUrl(org, batch)}/finalise`,
+      { method: "POST", body: { confirm } },
+    ),
   tieout: (org: string, batch: string) =>
     apiRequest<Tieout>(`${batchUrl(org, batch)}/tieout`, { method: "POST" }),
   tieoutReport: (org: string, batch: string) =>

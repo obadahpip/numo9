@@ -35684,6 +35684,51 @@ msgstr "Importation Xero annulée"
 msgid "Undo of the Xero import: %(why)s"
 msgstr "Annulation de l’importation Xero : %(why)s"
 
+msgid "Books moved from Xero: finalised at %(date)s."
+msgstr "Livres transférés depuis Xero : finalisés au %(date)s."
+
+msgid "This import is already finalised."
+msgstr "Cette importation est déjà finalisée."
+
+msgid "The import has run."
+msgstr "L’importation a été effectuée."
+
+msgid "Import the files first."
+msgstr "Importez d’abord les fichiers."
+
+msgid "The difference with Xero is 0.00."
+msgstr "L’écart avec Xero est de 0,00."
+
+msgid "No row was rejected."
+msgstr "Aucune ligne n’a été rejetée."
+
+msgid "Every mapping decision is made."
+msgstr "Toutes les décisions de correspondance sont prises."
+
+msgid "Every account has its GIFI code (or a decision)."
+msgstr "Chaque compte a son code IGRF (ou une décision)."
+
+msgid "Type the organisation's name, %(name)s, to confirm."
+msgstr "Tapez le nom de l’organisation, %(name)s, pour confirmer."
+
+msgid "The difference with Xero is %(difference)s: it must be 0.00."
+msgstr "L’écart avec Xero est de %(difference)s : il doit être de 0,00."
+
+msgid "%(count)s rows were rejected."
+msgstr "%(count)s lignes ont été rejetées."
+
+msgid "%(count)s mapping decisions are still to review."
+msgstr "%(count)s décisions de correspondance restent à examiner."
+
+msgid "%(count)s accounts have no GIFI code and no decision."
+msgstr "%(count)s comptes n’ont ni code IGRF ni décision."
+
+msgid "Your books are now in Numo9"
+msgstr "Vos livres sont maintenant dans Numo9"
+
+msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
+msgstr "Le transfert depuis Xero est finalisé : les livres concordent avec Xero et tout est verrouillé jusqu’au %(date)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -3,6 +3,7 @@
 /** The Move to Numo9 screen (T-01-T25 …): the wizard with the later steps plugged in. */
 import { MoveToNumo9 } from "./MoveToNumo9";
 import { DryRunReport } from "./DryRunReport";
+import { FinaliseStep } from "./FinaliseStep";
 import { ImportExceptions } from "./ImportExceptions";
 import { ImportStep } from "./ImportStep";
 import { ReviewStep } from "./ReviewStep";
@@ -29,6 +30,8 @@ export function MoveToNumo9Screen({ org }: { org: string }) {
               </>
             }
           />
+        ) : step === "finalise" ? (
+          <FinaliseStep org={org} batch={slot.batch} reload={slot.reload} />
         ) : null
       }
     />

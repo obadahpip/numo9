@@ -33960,3 +33960,48 @@ msgstr ""
 
 msgid "Undo of the Xero import: %(why)s"
 msgstr ""
+
+msgid "Books moved from Xero: finalised at %(date)s."
+msgstr ""
+
+msgid "This import is already finalised."
+msgstr ""
+
+msgid "The import has run."
+msgstr ""
+
+msgid "Import the files first."
+msgstr ""
+
+msgid "The difference with Xero is 0.00."
+msgstr ""
+
+msgid "No row was rejected."
+msgstr ""
+
+msgid "Every mapping decision is made."
+msgstr ""
+
+msgid "Every account has its GIFI code (or a decision)."
+msgstr ""
+
+msgid "Type the organisation's name, %(name)s, to confirm."
+msgstr ""
+
+msgid "The difference with Xero is %(difference)s: it must be 0.00."
+msgstr ""
+
+msgid "%(count)s rows were rejected."
+msgstr ""
+
+msgid "%(count)s mapping decisions are still to review."
+msgstr ""
+
+msgid "%(count)s accounts have no GIFI code and no decision."
+msgstr ""
+
+msgid "Your books are now in Numo9"
+msgstr ""
+
+msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
+msgstr ""

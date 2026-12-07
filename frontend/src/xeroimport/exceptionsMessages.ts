@@ -9,7 +9,7 @@ export const em = defineMessages({
   },
   check: {
     id: "xeroImport.exceptions.check",
-    defaultMessage: "Check again",
+    defaultMessage: "Verify again",
     description: "Button: run the exceptions check",
   },
   none: {

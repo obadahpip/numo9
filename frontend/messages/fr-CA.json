@@ -15468,6 +15468,16 @@
       "reason": "Pourquoi l’annulez-vous?",
       "refused": "Non annulée : {reason}",
       "title": "Annuler cette importation"
+    },
+    "finalise": {
+      "button": "Finaliser",
+      "checklist": "Avant de finaliser",
+      "confirmLabel": "Tapez {name} pour confirmer",
+      "done": "Finalisé. Verrouillé jusqu’au {date} : {modules}.",
+      "explain": "La finalisation verrouille tous les modules jusqu’à la veille de votre date de conversion. L’importation ne pourra plus être annulée.",
+      "notOk": "À faire : {message}",
+      "ok": "Fait : {message}",
+      "refused": "Non finalisé : {reason}"
     }
   },
   "profile": {
