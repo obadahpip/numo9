@@ -119,9 +119,10 @@ organisation's `locale`, else en-CA (`locale_for`).
   date-time in a time zone, accounting negatives `(1 234,56 $)`.
 - Frontend: `@numo9/i18n-format` on `Intl.*`, same functions and names.
 - Both are checked against one fixture file, `packages/i18n-format/i18n_format_cases.json`
-  (Vitest and pytest). Space characters are normalised in both: group separator and the space
-  before `$` / `%` / `a.m.`·`p.m.` are U+00A0 (no U+202F, whose use differs between ICU
-  versions and browsers).
+  (Vitest and pytest). Space characters are normalised in both: in numbers, amounts and
+  percentages the group separator and the space before `$` / `%` are U+00A0 (no U+202F, whose
+  use differs between ICU versions and browsers); times use plain spaces (`16 h 33`,
+  `4:33 p.m.`).
 - Amount input accepts `1 234,56`, `1234,56`, `1,234.56`, `1234.56`; an input that could be
   read both ways (`1,234` in fr-CA) is never guessed — the field shows a hint (X-01-T08).
 
