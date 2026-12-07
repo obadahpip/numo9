@@ -137,6 +137,8 @@ def test_functional_roles_start_small() -> None:
                 "sales.payments.view",
                 "sales.payments.write",
                 "sales.payments.delete",
+                "payments.refund",  # online refunds within the approval limit (P-05-T07)
+                "payments.disputes.manage",  # responds to card disputes (P-05-T07)
                 "reports.reports.view",
                 "purchases.expenses.own",  # self-service (E-04-T08)
                 "accounting.time.own",  # their own time on projects (J-02)
