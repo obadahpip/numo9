@@ -82,6 +82,9 @@ ImportBatchManager = OrgScopedManager.from_queryset(ImportBatchQuerySet)
 
 
 class ImportBatch(AuditedModel, OrgOwnedModel):
+    """An organisation's import of its books from Xero exports (T-01, Move to Numo9): source,
+    kind, conversion date, status and figures."""
+
     source = models.CharField(
         _("source"), max_length=10, choices=ImportSource.choices, default=ImportSource.XERO
     )
@@ -137,6 +140,9 @@ class FileStatus(models.TextChoices):
 
 
 class ImportFile(AuditedModel, OrgOwnedModel):
+    """One export file uploaded to a Xero import batch (T-01): detected export type, stored
+    file, encoding / delimiter / sheet, header row, date format, row count and parse status."""
+
     audit_exclude: ClassVar[frozenset[str]] = frozenset({"parsed_chunks", "row_stats", "parse_key"})
 
     batch = models.ForeignKey(

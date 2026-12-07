@@ -49,6 +49,9 @@ Model `tenancy.Organisation` · platform-wide.
 | `status` | Char(16) | no | Status. Choices: `demo`, `trial`, `active`, `grace`, `read_only`, `cancelled`. |  |
 | `time_zone` | Char(64) | no | Time zone. |  |
 | `locale` | Char(5) | no | Language. Choices: `en-ca`, `fr-ca`. |  |
+| `default_ui_locale` | Char(5) | no | Default interface language. Choices: `en-ca`, `fr-ca`. |  |
+| `default_document_locale` | Char(5) | no | Default document language. Choices: `en-ca`, `fr-ca`. |  |
+| `qc_contacts_default_fr` | Boolean | no | Quebec contacts default to French. |  |
 | `is_demo` | Boolean | no | Demo organisation. |  |
 | `demo_seed_version` | PositiveSmallInteger | yes | Version of the sample data the demo was built from (numo9/demo). |  |
 | `last_active_at` | DateTime | yes | Last signed-in request to the organisation (demo inactivity purge). |  |

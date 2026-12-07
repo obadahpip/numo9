@@ -6,10 +6,7 @@
 
 ```mermaid
 erDiagram
-    orgsettings_lockdate
-    orgsettings_numberingsequence
-    orgsettings_organisationsettings
-    orgsettings_taxregistration
+    orgsettings_organisationsettings }o--o| banking_bankaccount : "service_purchase_paid_from"
 ```
 
 ## `orgsettings_lockdate` — Lock date { #orgsettings-lockdate }
@@ -100,6 +97,8 @@ Hand-written notes: [data dictionary](../data-dictionary.md#orgsettings-organisa
 | `journal_expense_requires_attachment` | Boolean | no | A journal with a line on an expense account can be posted only with a supporting document attached. |  |
 | `journal_expense_requires_contact` | Boolean | no | Every line of a journal on an expense account must name a contact. |  |
 | `bill_requires_supplier_invoice_no` | Boolean | no | A bill can be approved only with the supplier's invoice number, which must not be on another bill from the same supplier. |  |
+| `service_purchase_bills` | Boolean | no | When you buy a service from your accountant in the portal, a bill from them is recorded in your books and marked paid. |  |
+| `service_purchase_paid_from_id` | ForeignKey | yes | The bank or credit card account those bills are paid from. Empty: Stripe Clearing. | `banking_bankaccount` (SET_NULL) |
 | `documents_show_currency_code` | Boolean | no | Amounts on invoices, credit notes and quotes print with their currency code (“CAD 1,000.00”), not only those in another currency (“USD 1,000.00”). |  |
 | `cash_definition` | JSON | no | The bank account types the cash flow statement counts as cash: chequing, savings and cash by default; credit cards, lines of credit, loans and clearing accounts only when chosen. |  |
 | `journal_approval_threshold` | Decimal(18,2) | yes | Manual journals of this total or more must be approved by someone other than their author before they post. Empty: journals never need approval (people's own approval limits still apply). |  |

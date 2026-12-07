@@ -48,7 +48,7 @@ Model `rbac.ApprovalLimit` · organisation-owned (row-level security by organisa
 | `deleted_at` | DateTime | yes | Deleted at. |  |
 | `user_id` | ForeignKey | yes | User. | `accounts_user` (CASCADE) |
 | `role_id` | ForeignKey | yes | Role. | `rbac_role` (CASCADE) |
-| `doc_type` | Char(32) | no | Document type. Choices: `journal`, `invoice`, `bill`, `purchase_order`, `pay_run`, `expense_claim`, `tax_payment`. |  |
+| `doc_type` | Char(32) | no | Document type. Choices: `journal`, `invoice`, `bill`, `purchase_order`, `pay_run`, `expense_claim`, `tax_payment`, `refund`. |  |
 | `max_amount` | Decimal(18,2) | no | Maximum amount (CAD) |  |
 
 ## `rbac_role` — Role { #rbac-role }

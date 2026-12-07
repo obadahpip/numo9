@@ -690,6 +690,9 @@ ITEM_LABEL_MAX = 200
 
 
 class DocumentRequestTemplate(AuditedModel, PracticeOwnedModel):
+    """A practice's reusable checklist of documents to ask clients for (O-03), optionally seeded
+    from a starter template (year end, GST/HST quarter…)."""
+
     name = models.CharField(_("name"), max_length=120)
     description = models.CharField(_("description"), max_length=500, blank=True)
     #: The original template it was seeded from (``year_end``, ``gst_hst_quarter``…), else empty.
@@ -713,6 +716,8 @@ class DocumentRequestTemplate(AuditedModel, PracticeOwnedModel):
 
 
 class DocumentRequestTemplateItem(AuditedModel, PracticeOwnedModel):
+    """One document line of a document request template (O-03)."""
+
     template = models.ForeignKey(
         DocumentRequestTemplate,
         on_delete=models.CASCADE,
@@ -763,6 +768,9 @@ class DocumentRequestItemStatus(models.TextChoices):
 
 
 class DocumentRequest(AuditedModel, PracticeOwnedModel):
+    """A request sent by a practice to a client organisation for a checklist of documents
+    (O-03): number, title, due date, status (draft, sent, completed, cancelled)."""
+
     number = models.CharField(_("number"), max_length=20)
     title = models.CharField(_("title"), max_length=200)
     organisation = models.ForeignKey(
@@ -881,6 +889,9 @@ class DocumentRequest(AuditedModel, PracticeOwnedModel):
 
 
 class DocumentRequestItem(AuditedModel, PracticeOwnedModel):
+    """One document asked for in a document request (O-03), with its status (pending, uploaded,
+    accepted, rejected) and the reviewer's note."""
+
     request = models.ForeignKey(
         DocumentRequest, on_delete=models.CASCADE, related_name="items", verbose_name=_("request")
     )
@@ -946,6 +957,9 @@ class DocumentRequestItem(AuditedModel, PracticeOwnedModel):
 
 
 class DocumentRequestUpload(AuditedModel, PracticeOwnedModel):
+    """A file a client uploaded for a document request item (O-03), linked to the stored
+    document."""
+
     item = models.ForeignKey(
         DocumentRequestItem,
         on_delete=models.PROTECT,
@@ -996,6 +1010,9 @@ class DocumentRequestUpload(AuditedModel, PracticeOwnedModel):
 
 
 class DocumentRequestReminder(PracticeOwnedModel):
+    """A reminder sent for a document request (O-03): reminder step, the due date reminded, the
+    day it was sent and how many people were reminded; one per request, step and due date."""
+
     request = models.ForeignKey(
         DocumentRequest,
         on_delete=models.CASCADE,

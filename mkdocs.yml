@@ -308,6 +308,7 @@ nav:
           - "Corporate tax (corptax)": reference/schema/corptax.md
           - "Currencies (currencies)": reference/schema/currencies.md
           - "Dashboard (dashboard)": reference/schema/dashboard.md
+          - "Deadline calendar (deadlines)": reference/schema/deadlines.md
           - "Demo organisations (demo)": reference/schema/demo.md
           - "EFT files (eft)": reference/schema/eft.md
           - "Entitlements (entitlements)": reference/schema/entitlements.md
@@ -323,10 +324,12 @@ nav:
           - "Background jobs (jobs)": reference/schema/jobs.md
           - "Management KPIs (kpis)": reference/schema/kpis.md
           - "Leave (leave)": reference/schema/leave.md
+          - "Leads (leads)": reference/schema/leads.md
           - "Go-live (golive)": reference/schema/golive.md
           - "General ledger (ledger)": reference/schema/ledger.md
           - "Usage metering (metering)": reference/schema/metering.md
           - "Notifications (notifications)": reference/schema/notifications.md
+          - "Operations (ops)": reference/schema/ops.md
           - "Organisation settings (orgsettings)": reference/schema/orgsettings.md
           - "Packages and pricing (packages)": reference/schema/packages.md
           - "Management packs (packs)": reference/schema/packs.md
@@ -352,8 +355,10 @@ nav:
           - "Tenancy (tenancy)": reference/schema/tenancy.md
           - "Timesheets (timesheets)": reference/schema/timesheets.md
           - "Training (training)": reference/schema/training.md
+          - "UAT sign-off (uat)": reference/schema/uat.md
           - "Website CMS (website_cms)": reference/schema/website_cms.md
           - "Accountant workspace (workspace)": reference/schema/workspace.md
+          - "Xero importer (xero_import)": reference/schema/xero_import.md
           - "Year-end slips (yearend)": reference/schema/yearend.md
       - "Assurance rules reference": reference/assurance-rules.md
       - "Engagement report wording": reference/engagement-report-wording.md

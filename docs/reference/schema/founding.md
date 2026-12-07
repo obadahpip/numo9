@@ -31,6 +31,7 @@ Model `founding.AcquisitionAttribution` · organisation-owned (row-level securit
 | `utm_content` | Char(100) | no | UTM content. |  |
 | `promo_code` | Char(64) | no | Promo code. |  |
 | `referrer` | Char(500) | no | Referring page. |  |
+| `landing_path` | Char(300) | no | Landing page. |  |
 | `chosen_package` | Char(32) | no | Chosen package. |  |
 | `chosen_interval` | Char(8) | no | Chosen billing interval. |  |
 | `captured_at` | DateTime | no | Captured at. |  |

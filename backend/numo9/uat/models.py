@@ -82,6 +82,9 @@ class EvidenceKind(models.TextChoices):
 
 
 class UATRun(models.Model):
+    """A user-acceptance test run (T-02): the sign-off sheet of one delivery phase on one
+    environment, with its delivery date (starts the deemed-acceptance period) and sign-off."""
+
     public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
     name = models.CharField(_("name"), max_length=120, unique=True)
     phase = models.PositiveSmallIntegerField(_("delivery phase"))
@@ -158,6 +161,9 @@ class UATRun(models.Model):
 
 
 class UATRow(models.Model):
+    """One acceptance criterion of a UAT run (T-02): plan component, deliverable, reference,
+    criterion, test script, result and tester."""
+
     public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
     run = models.ForeignKey(
         UATRun, on_delete=models.CASCADE, related_name="rows", verbose_name=_("run")
@@ -241,6 +247,9 @@ class UATRow(models.Model):
 
 
 class UATEvidence(models.Model):
+    """Evidence attached to a UAT row (T-02): a stored file, pasted text or a link, with who
+    added it."""
+
     public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
     row = models.ForeignKey(
         UATRow, on_delete=models.CASCADE, related_name="evidence", verbose_name=_("row")
