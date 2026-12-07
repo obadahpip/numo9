@@ -33726,3 +33726,15 @@ msgstr ""
 
 msgid "portal notification preferences"
 msgstr ""
+
+msgid "translated from"
+msgstr ""
+
+msgid "The version in the other language this translation was written from."
+msgstr ""
+
+msgid "Add this language's own content before publishing it: the page has no blocks in this language, and content is never copied from the other language."
+msgstr ""
+
+msgid "A translation is written from a version of the same page in the other language."
+msgstr ""

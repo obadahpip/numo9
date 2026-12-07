@@ -6,7 +6,11 @@
   locale), ``status`` (draft / scheduled / published / archived), ``publish_at`` for a scheduled
   publication, ``latest_revision`` (what editors and the preview see) and ``published_revision``
   (what the public content API serves). Saving never changes what the public sees; only
-  publishing moves ``published_revision``.
+  publishing moves ``published_revision``. Translations (X-03-T01): the ``Page`` is the
+  translation group — its ``PageLocale`` rows are the linked language versions, each with its own
+  localised slug and status — and ``translated_from`` records the other-language revision a
+  translation was written from, so a translation whose source changed since shows as outdated
+  (``services.translation_status``). A language is never copied from another one.
 - ``PageRevision`` — one saved version of a page locale: ``number`` 1, 2, 3… per locale, title,
   SEO title / description and the ordered typed ``blocks`` (``blocks.py``). **Append-only**: a
   ``django-pgtrigger`` trigger refuses every UPDATE and DELETE; a rollback writes a new revision
@@ -123,6 +127,15 @@ class PageLocale(models.Model):
         null=True,
         blank=True,
         related_name="+",
+    )
+    translated_from = models.ForeignKey(
+        "PageRevision",
+        verbose_name=_("translated from"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        help_text=_("The version in the other language this translation was written from."),
     )
     updated_at = models.DateTimeField(_("updated at"), auto_now=True)
     updated_by = models.ForeignKey(
