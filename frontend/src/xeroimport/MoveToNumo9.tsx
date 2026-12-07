@@ -32,7 +32,15 @@ import {
   type ImportFile,
   type Refusal,
 } from "./api";
-import { DATE_LABELS, STEP_LABELS, STEPS, TYPE_HELP, TYPE_LABELS, type StepKey } from "./labels";
+import {
+  DATE_LABELS,
+  MOVE_GUIDE_URL,
+  STEP_LABELS,
+  STEPS,
+  TYPE_HELP,
+  TYPE_LABELS,
+  type StepKey,
+} from "./labels";
 import { MappingGrid } from "./MappingGrid";
 import { xm } from "./messages";
 
@@ -241,6 +249,11 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
       <section className="grid gap-4">
         <h1 className="text-2xl font-semibold">{fm(xm.title)}</h1>
         <p>{fm(xm.intro)}</p>
+        <p className="text-sm">
+          <a className="underline" href={MOVE_GUIDE_URL} target="_blank" rel="noreferrer">
+            {fm(xm.guide)}
+          </a>
+        </p>
         {finalised && !batch ? (
           <p role="status">{fm(xm.locked, { date: finalised.conversion_date })}</p>
         ) : null}

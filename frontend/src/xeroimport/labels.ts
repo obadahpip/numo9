@@ -39,6 +39,9 @@ export const TYPE_HELP: Record<ExportType, MessageDescriptor> = {
   unknown: xm.helpList,
 };
 
+/** The user guide (T-01-T59, docs/user-guide/move-from-xero.md) on the documentation site. */
+export const MOVE_GUIDE_URL = "/docs/user-guide/move-from-xero/";
+
 export const DATE_LABELS: Record<DateFormat, MessageDescriptor> = {
   dmy: xm.dmy,
   mdy: xm.mdy,

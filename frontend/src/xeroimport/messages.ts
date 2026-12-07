@@ -13,6 +13,11 @@ export const xm = defineMessages({
       "Export your files from Xero, drop them here and check what Numo9 found. Nothing is written to your books until you import.",
     description: "Text under the heading",
   },
+  guide: {
+    id: "xeroImport.guide",
+    defaultMessage: "Read the guide: how to export each file from Xero and what each step does",
+    description: "Link to the Move from Xero to Numo9 guide",
+  },
   steps: {
     id: "xeroImport.steps",
     defaultMessage: "Move to Numo9 steps",

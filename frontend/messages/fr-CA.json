@@ -15495,7 +15495,8 @@
       "source": "{file}, ligne {row}",
       "title": "Ce que l’importation a écrit",
       "updated": "Modifiés"
-    }
+    },
+    "guide": "Lire le guide : comment exporter chaque fichier de Xero et à quoi sert chaque étape"
   },
   "profile": {
     "language": {

@@ -15495,7 +15495,8 @@
       "source": "{file}, row {row}",
       "title": "What the import wrote",
       "updated": "Updated"
-    }
+    },
+    "guide": "Read the guide: how to export each file from Xero and what each step does"
   },
   "profile": {
     "language": {

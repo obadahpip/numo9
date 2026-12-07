@@ -206,3 +206,9 @@ it("verify step opens the column mapping of a file", async () => {
   );
   await waitFor(() => expect(calls.some((c) => c.url.includes("/files/f1/columns"))).toBe(true));
 });
+
+it("links the Move from Xero guide from step 1 (T-01-T59)", async () => {
+  renderWithIntl(<MoveToNumo9 org="acme" />);
+  const link = await screen.findByRole("link", { name: /Read the guide/ });
+  expect(link).toHaveAttribute("href", "/docs/user-guide/move-from-xero/");
+});

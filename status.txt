@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2360   Remaining: 427   Progress: 84.68%
+TOTAL ATOMIC TASKS: 2787   Completed: 2361   Remaining: 426   Progress: 84.71%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2890,7 +2890,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-01-T56 — Performance: 100k invoice lines + 50k bank lines import < 15 min on staging; parser ≥ 5k rows/s
 ❌ T-01-T57 — Dry-run + import of **Profitex** real exports on staging; resolve all mapping decisions with Profitex accountant; tie-out 0.00
 ❌ T-01-T58 — Dry-run + import of **pilot client** real exports on staging; tie-out 0.00
-❌ T-01-T59 — Self-service documentation: "Move from Xero to Numo9" guide (how to export each file, wizard walkthrough, troubleshooting) — original wording, no Xero screenshots
+✅ T-01-T59 — Self-service documentation: "Move from Xero to Numo9" guide (how to export each file, wizard walkthrough, troubleshooting) — original wording, no Xero screenshots
 ❌ T-01-T60 — ADR note in data dictionary: ExternalRef matching and conversion rules
 
 [T-02]
