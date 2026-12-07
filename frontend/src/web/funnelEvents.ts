@@ -13,6 +13,11 @@
  * | lead | `lead_submitted` | `type` | lead forms (Q-02) |
  * | subscribe | `checkout_started` | `package`, `interval` | `/subscribe` before Stripe Checkout |
  *
+ * **Goals** (Q-04-T09, set up in the analytics service): `trial_started` and `accountant_signup`
+ * (sent with `signup_completed`), `demo_created`, and `subscription_started` — sent by the server
+ * when Stripe confirms the subscription (`numo9.platform.analytics`), since the browser has left
+ * for Checkout by then.
+ *
  * No event carries a personal value: no name, email, organisation or query string (URLs are sent
  * without it, `analytics.ts`); nothing is stored on the visitor's device.
  */
@@ -25,6 +30,16 @@ export const FUNNEL_EVENTS = [
   "demo_created",
   "lead_submitted",
   "checkout_started",
+  "trial_started",
+  "accountant_signup",
+] as const;
+
+/** The analytics goals (Q-04-T09); `subscription_started` comes from the server. */
+export const GOALS = [
+  "trial_started",
+  "accountant_signup",
+  "demo_created",
+  "subscription_started",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

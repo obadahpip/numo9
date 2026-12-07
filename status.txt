@@ -2813,7 +2813,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-02-T06 — UTM/referral capture on site (first-touch cookie-less via sessionStorage → form hidden fields) and on sign-up (U-08 hooks)
 
 [Q-04]
-❌ Q-04-T09 — Analytics (Plausible self-hosted or client choice) with goals: trial started, accountant sign-up, demo created, subscription started
+❌ Q-04-T09 — Analytics (Plausible self-hosted or client choice) with goals: trial started, accountant sign-up, demo created, subscription started   [service stack, goals file and script, browser and server goal events are delivered and tested; "goals recorded on staging" is a manual check on the deployed staging Plausible (no server here).]
 
 ================================================================================
 Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 server tasks

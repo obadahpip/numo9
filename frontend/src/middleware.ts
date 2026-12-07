@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { resolveRedirect } from "@/routing/redirects";
 import { CURRENT_ORG_COOKIE } from "@/routing/routes";
 import {
+  analyticsOrigin,
   buildCsp,
   captchaProvider,
   connectSources,
@@ -48,7 +49,11 @@ export function middleware(request: NextRequest): NextResponse {
   const policy = buildCsp({
     nonce,
     dev: process.env.NODE_ENV === "development",
-    connectSrc: connectSources(process.env.NUMO9_CSP_CONNECT_SRC),
+    // The cookie-less analytics endpoint (Q-04-T09) is called from every website page.
+    connectSrc: [
+      ...connectSources(process.env.NUMO9_CSP_CONNECT_SRC),
+      ...analyticsOrigin(process.env.NUMO9_ANALYTICS_URL),
+    ],
     storageSrc: connectSources(process.env.NUMO9_CSP_STORAGE_SRC),
     captcha: process.env.NUMO9_CAPTCHA_SITE_KEY
       ? captchaProvider(process.env.NUMO9_CAPTCHA_PROVIDER)

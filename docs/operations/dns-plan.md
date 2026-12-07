@@ -50,6 +50,7 @@ go-live gate) refuses any left:
 | `pay` | CNAME | `@` | Invoice pay pages and receipts (P-02) |
 | `developers` | CNAME | `@` | Developer portal and OpenAPI docs (W-01) |
 | `status` | CNAME | `@` | Status page (Uptime Kuma, Q-04-T12) |
+| `stats` | CNAME | `@` | Cookie-less analytics (self-hosted Plausible, Q-04-T09) |
 | `staging` | A | `{STAGING_IPV4}` | Staging (basic auth, noindex — Q-04-T04) |
 | `staging` | AAAA | `{STAGING_IPV6}` | Staging over IPv6 |
 | `*.staging` | CNAME | `staging` | Staging subdomains (www.staging, app.staging, api.staging …) |
@@ -89,6 +90,7 @@ plan; `NUMO9_DOMAIN` and `NUMO9_ACME_EMAIL` come from the environment.
 | `pay` | as `www` | `X-Robots-Tag: noindex, nofollow` |
 | `developers` | as `www`; `/` → `/developers` | Developer portal |
 | `status` | Uptime Kuma | Q-04-T12 |
+| `stats` | Plausible | Q-04-T09; `noindex` |
 
 Every site: automatic Let's Encrypt certificate and HTTP → HTTPS, TLS 1.2 / 1.3 only, HTTP/3,
 HSTS `max-age=63072000; includeSubDomains; preload` (preload-ready — submit to the preload list
@@ -97,8 +99,8 @@ Permissions-Policy, COOP, no `Server` / `X-Powered-By`, zstd / gzip, JSON access
 application's own headers (CSP with nonces from Next.js, Django's) pass through.
 
 Staging: the same hosts under `staging.<domain>`, basic auth (`NUMO9_STAGING_USER` +
-`NUMO9_STAGING_PASSWORD_HASH`, a bcrypt hash from `caddy hash-password`) except `/healthz` and
-`/webhooks/*`, and `X-Robots-Tag: noindex, nofollow, noarchive` on every response.
+`NUMO9_STAGING_PASSWORD_HASH`, a bcrypt hash from `caddy hash-password`) except `/healthz`,
+`/webhooks/*` and the analytics beacon `/api/event`, and `X-Robots-Tag: noindex, nofollow, noarchive` on every response.
 
 Checked in CI: `tools/ci/check_caddyfile.py` (the rules above, the hosts against this plan, the
 backend paths against the frontend's) and `caddy validate`. The external grades (SSL Labs A+,

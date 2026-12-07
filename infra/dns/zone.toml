@@ -72,6 +72,12 @@ value = "@"
 purpose = "Status page (Uptime Kuma, Q-04-T12)"
 
 [[record]]
+name = "stats"
+type = "CNAME"
+value = "@"
+purpose = "Cookie-less analytics (self-hosted Plausible, Q-04-T09)"
+
+[[record]]
 name = "staging"
 type = "A"
 value = "{STAGING_IPV4}"

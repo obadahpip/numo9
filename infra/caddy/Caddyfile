@@ -108,3 +108,11 @@ status.{$NUMO9_DOMAIN} {
 	import common
 	reverse_proxy uptime-kuma:3001
 }
+
+# Cookie-less analytics (self-hosted Plausible, Q-04-T09): the website's events endpoint
+# (/api/event) and the dashboard; infra/analytics/docker-compose.plausible.yml.
+stats.{$NUMO9_DOMAIN} {
+	import common
+	header X-Robots-Tag "noindex"
+	reverse_proxy plausible:8000
+}

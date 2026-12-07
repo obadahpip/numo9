@@ -1,0 +1,68 @@
+# Plausible Community Edition — Numo9's self-hosted, cookie-less analytics (Q-04-T09), next to the
+# app on the production host (hel1, ADR-0002: visitor data stays in Numo9's region). Caddy serves
+# it at https://stats.<domain> (infra/caddy/Caddyfile → plausible:8000).
+#
+#   docker compose -f infra/analytics/docker-compose.plausible.yml --env-file plausible.env up -d
+#
+# plausible.env (not committed; template: plausible.env.template) holds BASE_URL and
+# SECRET_KEY_BASE. Registration is closed after the first (owner) account. Goals: goals.json,
+# applied with tools/ci/plausible_goals.py. Runbook: docs/operations/dns-seo-runbook.md.
+name: numo9-analytics
+
+services:
+  plausible_db:
+    image: postgres:16.15-alpine
+    restart: unless-stopped
+    volumes:
+      - plausible-db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: ${PLAUSIBLE_DB_PASSWORD:?set in plausible.env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      retries: 10
+
+  plausible_events_db:
+    image: clickhouse/clickhouse-server:24.12-alpine
+    restart: unless-stopped
+    volumes:
+      - plausible-events:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 -O - http://127.0.0.1:8123/ping || exit 1"]
+      interval: 10s
+      retries: 10
+
+  plausible:
+    image: ghcr.io/plausible/community-edition:v3.0.1
+    restart: unless-stopped
+    command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
+    depends_on:
+      plausible_db:
+        condition: service_healthy
+      plausible_events_db:
+        condition: service_healthy
+    environment:
+      BASE_URL: ${BASE_URL:?https://stats.<domain>}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?openssl rand -base64 48}
+      DATABASE_URL: postgres://postgres:${PLAUSIBLE_DB_PASSWORD}@plausible_db:5432/plausible_db
+      CLICKHOUSE_DATABASE_URL: http://plausible_events_db:8123/plausible_events_db
+      DISABLE_REGISTRATION: invite_only
+      # Caddy terminates TLS; it reaches Plausible on the shared network.
+      HTTP_PORT: "8000"
+    networks:
+      - default
+      - edge
+
+volumes:
+  plausible-db:
+  plausible-events:
+
+networks:
+  # The network Caddy is on (created by the app stack), so the stats site can proxy here.
+  edge:
+    external: true
+    name: numo9_edge

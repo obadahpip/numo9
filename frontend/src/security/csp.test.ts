@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 import { middleware } from "@/middleware";
 
 import {
+  analyticsOrigin,
   buildCsp,
   captchaProvider,
   connectSources,
@@ -192,5 +193,22 @@ describe("CAPTCHA sources (Q-02-T07)", () => {
     expect(captchaProvider("hcaptcha")).toBe("hcaptcha");
     expect(captchaProvider("recaptcha")).toBeNull();
     expect(captchaProvider(undefined)).toBeNull();
+  });
+});
+
+describe("analytics origin in connect-src (Q-04-T09)", () => {
+  it("keeps the https origin of the analytics endpoint only", () => {
+    expect(analyticsOrigin("https://stats.numo9.ca/api/event")).toEqual(["https://stats.numo9.ca"]);
+    expect(analyticsOrigin("http://stats.numo9.ca/api/event")).toEqual([]);
+    expect(analyticsOrigin(undefined)).toEqual([]);
+  });
+
+  it("the middleware allows it", () => {
+    vi.stubEnv("NUMO9_ANALYTICS_URL", "https://stats.numo9.ca/api/event");
+    const csp = middleware(new NextRequest("http://localhost/en")).headers.get(
+      "Content-Security-Policy",
+    );
+    expect(csp).toMatch(/connect-src[^;]*https:\/\/stats\.numo9\.ca/);
+    vi.unstubAllEnvs();
   });
 });

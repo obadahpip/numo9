@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 
 import { configureAnalytics } from "./analytics";
 import { analyticsDomain, analyticsEndpoint } from "./analyticsConfig";
-import { ctaOf, FUNNEL_EVENTS } from "./funnelEvents";
+import { ctaOf, FUNNEL_EVENTS, GOALS } from "./funnelEvents";
 import { WebAnalytics } from "./layout/WebAnalytics";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/en/pricing" }));
@@ -92,6 +92,18 @@ describe("funnel events (Q-01-T26)", () => {
   it("the event catalogue covers the funnel stages", () => {
     for (const stage of ["pageview", "cta_click", "signup_step", "signup_completed"]) {
       expect(FUNNEL_EVENTS).toContain(stage);
+    }
+  });
+
+  it("the four goals of Q-04-T09; the browser sends all but subscription_started", () => {
+    expect([...GOALS]).toEqual([
+      "trial_started",
+      "accountant_signup",
+      "demo_created",
+      "subscription_started",
+    ]);
+    for (const goal of GOALS.filter((g) => g !== "subscription_started")) {
+      expect(FUNNEL_EVENTS).toContain(goal);
     }
   });
 

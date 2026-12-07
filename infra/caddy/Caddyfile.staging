@@ -8,7 +8,8 @@
 #   NUMO9_STAGING_PASSWORD_HASH  its bcrypt hash: `caddy hash-password` (never the password)
 #
 # Paths reached by machines are left without basic auth: provider webhooks (/webhooks/* — Stripe,
-# email delivery; signed or with their own credentials) and the health check.
+# email delivery; signed or with their own credentials), the health check, and the analytics
+# events endpoint (/api/event — beacons from the staging website, another origin).
 
 {
 	email {$NUMO9_ACME_EMAIL}
@@ -27,7 +28,7 @@
 		-X-Powered-By
 	}
 	encode zstd gzip
-	@public not path /healthz /webhooks/*
+	@public not path /healthz /webhooks/* /api/event
 	basic_auth @public {
 		{$NUMO9_STAGING_USER} {$NUMO9_STAGING_PASSWORD_HASH}
 	}
@@ -56,4 +57,11 @@ api.staging.{$NUMO9_DOMAIN} {
 status.staging.{$NUMO9_DOMAIN} {
 	import staging_common
 	reverse_proxy uptime-kuma:3001
+}
+
+# Staging analytics: /api/event answers the website's beacons without basic auth (see above); the
+# dashboard keeps basic auth and Plausible's own login.
+stats.staging.{$NUMO9_DOMAIN} {
+	import staging_common
+	reverse_proxy plausible:8000
 }
