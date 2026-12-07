@@ -31654,3 +31654,15 @@ msgstr ""
 
 msgid "service purchases"
 msgstr ""
+
+msgid "This service can't be bought in the portal. Contact your accountant."
+msgstr ""
+
+msgid "%(practice)s hasn't set up online payments yet, so this service can't be bought here. Contact your accountant to buy it."
+msgstr ""
+
+msgid "%(practice)s hasn't finished setting up its billing, so this service can't be bought here yet. Contact your accountant."
+msgstr ""
+
+msgid "The price of %(service)s changed since you opened the page. The total is now %(total)s — check it and buy again."
+msgstr ""

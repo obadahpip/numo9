@@ -33384,6 +33384,18 @@ msgstr "achat de service"
 msgid "service purchases"
 msgstr "achats de services"
 
+msgid "This service can't be bought in the portal. Contact your accountant."
+msgstr "Ce service ne peut pas être acheté dans le portail. Communiquez avec votre comptable."
+
+msgid "%(practice)s hasn't set up online payments yet, so this service can't be bought here. Contact your accountant to buy it."
+msgstr "%(practice)s n'a pas encore configuré les paiements en ligne : ce service ne peut donc pas être acheté ici. Communiquez avec votre comptable pour l'acheter."
+
+msgid "%(practice)s hasn't finished setting up its billing, so this service can't be bought here yet. Contact your accountant."
+msgstr "%(practice)s n'a pas fini de configurer sa facturation : ce service ne peut pas encore être acheté ici. Communiquez avec votre comptable."
+
+msgid "The price of %(service)s changed since you opened the page. The total is now %(total)s — check it and buy again."
+msgstr "Le prix de %(service)s a changé depuis l'ouverture de la page. Le total est maintenant de %(total)s — vérifiez-le et achetez de nouveau."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

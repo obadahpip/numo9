@@ -1,7 +1,8 @@
 """World for the pay-per-service tests (P-03, P-05): Lakeview CPA (the O-02 ``EngagementWorld``)
 with its billing organisation's chart of accounts, its own Stripe account connected and active
-(the fake gateway), its services visible in the portal, and two client organisations with books:
-Maple & Pine Supply Co. in Ontario (owner Ana) and Bleuet Conseil inc. in Quebec (owner Lucie)."""
+(the fake gateway), its services visible in the portal, and two client organisations: Maple &
+Pine Supply Co. in Ontario (owner Ana) and Bleuet Conseil inc. in Quebec (owner Lucie) — with
+their charts of accounts when ``client_books``."""
 
 from __future__ import annotations
 
@@ -25,7 +26,9 @@ def set_province(organisation: Any, province: str) -> None:
 
 
 class ShopWorld(EngagementWorld):
-    def __init__(self, *, connect: bool = True, qst: bool = True) -> None:
+    def __init__(
+        self, *, connect: bool = True, qst: bool = True, client_books: bool = False
+    ) -> None:
         super().__init__()
         from numo9.ledger.template import load_template
         from numo9.orgsettings.models import TaxRegistration
@@ -43,14 +46,15 @@ class ShopWorld(EngagementWorld):
                     number="1234567890TQ0001",
                     effective_from=dt.date(2020, 1, 1),
                 ).save()
-        load_template(self.maple, "ON")
         set_province(self.maple, "ON")
         self.lucie = user("lucie@bleuet.qc.ca", "Lucie Gagnon")
         self.bleuet = client_org(
             self.firm, "Bleuet Conseil inc.", staff=[self.sam_member], owner=self.lucie
         )
-        load_template(self.bleuet, "QC")
         set_province(self.bleuet, "QC")
+        if client_books:  # a chart of accounts for the clients' bills (P-03-T05): ~6 s each
+            load_template(self.maple, "ON")
+            load_template(self.bleuet, "QC")
         with practice_context(self.firm):
             Service.objects.filter(pk__in=[self.bookkeeping.pk, self.year_end.pk]).update(
                 portal_visible=True
@@ -73,3 +77,36 @@ class ShopWorld(EngagementWorld):
         gateway.save(update_fields=["methods_enabled", "updated_at"])
         self.gateway = gateway
         return gateway
+
+
+def checkout_event(
+    w: ShopWorld, purchase: Any, kind: str = "completed", *, event_id: str = "", **changes: Any
+) -> str:
+    """Deliver ``checkout.session.<kind>`` for the purchase's session through the Connect
+    processor (stored once, processed once); returns the processing outcome. A ``completed``
+    session is paid (card) unless ``payment_status="unpaid"`` (PAD)."""
+    import copy
+
+    from numo9.payments.events import record_event
+    from numo9.payments.processing import process_event
+    from tests.payments_helpers import connect_event
+
+    session = copy.deepcopy(FakeConnectGateway.sessions[purchase.checkout_session_id])
+    session["status"] = "expired" if kind == "expired" else "complete"
+    session["payment_status"] = {
+        "completed": "paid",
+        "async_payment_succeeded": "paid",
+        "async_payment_failed": "unpaid",
+        "expired": "unpaid",
+    }[kind]
+    session.pop("line_items", None)
+    session.update(changes)
+    row, _created = record_event(
+        connect_event(
+            f"checkout.session.{kind}",
+            session,
+            account=w.gateway.stripe_account_id,
+            event_id=event_id,
+        )
+    )
+    return process_event(row.pk)
