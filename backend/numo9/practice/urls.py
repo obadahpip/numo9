@@ -1,8 +1,8 @@
-"""Practice management API routes, mounted under /api/v1/ (O-01, O-02)."""
+"""Practice management API routes, mounted under /api/v1/ (O-01, O-02, O-03)."""
 
 from django.urls import path
 
-from . import engagements_api, services_api
+from . import engagements_api, requests_api, services_api
 
 urlpatterns = [
     # Service catalogue (O-01-T07).
@@ -93,5 +93,26 @@ urlpatterns = [
         "o/<uuid:org>/engagement-letters/<uuid:letter_id>/sign",
         engagements_api.OrganisationLetterSignView.as_view(),
         name="engagement-letter-sign",
+    ),
+    # The organisation's document requests (portal checklist, O-03-T06).
+    path(
+        "o/<uuid:org>/document-requests",
+        requests_api.OrganisationRequestListView.as_view(),
+        name="document-requests-portal",
+    ),
+    path(
+        "o/<uuid:org>/document-requests/<uuid:request_id>",
+        requests_api.OrganisationRequestDetailView.as_view(),
+        name="document-request-portal",
+    ),
+    path(
+        "o/<uuid:org>/document-requests/<uuid:request_id>/items/<uuid:item_id>/upload",
+        requests_api.OrganisationItemUploadView.as_view(),
+        name="document-request-portal-upload",
+    ),
+    path(
+        "o/<uuid:org>/document-requests/<uuid:request_id>/items/<uuid:item_id>/not-applicable",
+        requests_api.OrganisationItemNotApplicableView.as_view(),
+        name="document-request-portal-na",
     ),
 ]

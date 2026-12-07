@@ -33234,3 +33234,11 @@ msgstr "Indiquez au client ce qu’il doit corriger."
 #, fuzzy
 msgid "Say why this item doesn't apply."
 msgstr "Indiquez pourquoi cet élément ne s’applique pas."
+
+#, fuzzy
+msgid "Choose a file to upload."
+msgstr "Choisissez un fichier à verser."
+
+#, python-format
+msgid "You already sent this file (%(name)s): Numo9 kept one copy and linked it."
+msgstr "Vous avez déjà envoyé ce fichier (%(name)s) : Numo9 en a gardé une seule copie et l’a lié."

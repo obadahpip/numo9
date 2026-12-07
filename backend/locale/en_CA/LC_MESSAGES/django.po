@@ -31377,3 +31377,11 @@ msgstr ""
 #, fuzzy
 msgid "Say why this item doesn't apply."
 msgstr ""
+
+#, fuzzy
+msgid "Choose a file to upload."
+msgstr ""
+
+#, python-format
+msgid "You already sent this file (%(name)s): Numo9 kept one copy and linked it."
+msgstr ""
