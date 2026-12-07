@@ -9,7 +9,9 @@
 - ``PATCH rows/<id>`` (``uat.test``) — a row's result: status, blocked reason, defect link, notes;
 - ``POST rows/<id>/evidence`` (``uat.test``) — multipart ``file``, or JSON ``text`` / ``url``;
 - ``DELETE evidence/<id>`` (``uat.test``) — remove evidence;
-- ``GET evidence/<id>/file`` (``uat.test``) — 302 to a 5-minute signed address of the file.
+- ``GET evidence/<id>/file`` (``uat.test``) — 302 to a 5-minute signed address of the file;
+- ``GET runs/<id>/export/<xlsx|pdf>`` (``uat.test``) — the sheet with the screen's filters, the
+  evidence index and the sign-off block (T-02-T05).
 
 Platform console only: anyone without a platform permission gets 404, a platform user without
 two-factor authentication 403 (``numo9.platform.api.platform_user``); a tester calling ``sign``
@@ -21,7 +23,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.db.models import Q, QuerySet
-from django.http import HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -398,3 +400,44 @@ class EvidenceFileView(APIView):
             raise NotFound
         signed = signed_key_url(item.file_key, name=item.filename, mime=item.content_type)
         return HttpResponseRedirect(signed.url)
+
+
+class RunExportView(APIView):
+    required_feature = CORE
+
+    @requires_permission(UAT_TEST.key)
+    @extend_schema(
+        operation_id="platform_uat_run_export",
+        summary="Export the sheet (screen's filters) with its evidence index: XLSX or PDF",
+        parameters=[
+            OpenApiParameter("component", OpenApiTypes.STR, many=True),
+            OpenApiParameter("status", OpenApiTypes.STR, many=True, enum=RowStatus.values),
+            OpenApiParameter("mine", OpenApiTypes.BOOL),
+            OpenApiParameter("q", OpenApiTypes.STR),
+        ],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, run_id: Any, kind: str) -> HttpResponse:
+        from . import export
+        from .audit import log
+
+        user, _permissions = platform_user(request)
+        if kind not in export.FORMATS:
+            from rest_framework.exceptions import NotFound
+
+            raise NotFound
+        run = _run(run_id)
+        rows = list(filtered_rows(run, request.query_params, user))
+        locale = user.locale or "en-CA"
+        writer = export.write_xlsx if kind == "xlsx" else export.write_pdf
+        content = writer(run, rows, locale)
+        log(
+            "uat.run.exported",
+            run,
+            user=user,
+            meta={"format": kind, "rows": len(rows), "filters": dict(request.query_params.lists())},
+        )
+        response = HttpResponse(content, content_type=export.CONTENT_TYPES[kind])
+        stamp = run.name.lower().replace(" ", "-")
+        response["Content-Disposition"] = f'attachment; filename="uat-{stamp}.{kind}"'
+        return response

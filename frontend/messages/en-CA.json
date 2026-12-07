@@ -2557,7 +2557,28 @@
       "testData": "Test data",
       "testedBy": "{status} by {name} on {date}",
       "title": "UAT sign-off sheet",
-      "upload": "Upload a file (PDF, image, spreadsheet, CSV)"
+      "upload": "Upload a file (PDF, image, spreadsheet, CSV)",
+      "signoff": {
+        "accept": "Accepted: every row passed (or waits for client input)",
+        "acceptMinor": "Accepted with minor defects (list them below)",
+        "dateLine": "Signed on {date}",
+        "decision": "Decision",
+        "deemed": "Deemed accepted on, without a response (10 business days)",
+        "delivered": "Delivered to the client on",
+        "exportHint": "The rows shown above, with the evidence index and this sign-off block, for the acceptance package.",
+        "exportPdf": "Export PDF",
+        "exportXlsx": "Export XLSX",
+        "failed": "That didn't save. Try again.",
+        "minor": "Minor defects the client accepts",
+        "name": "Your full name (typed signature)",
+        "notRecorded": "Not recorded",
+        "saveDelivered": "Save delivery date",
+        "sign": "Sign off",
+        "signedLine": "Accepted and signed by {name} on {date}.",
+        "signedMinorLine": "Accepted with minor defects and signed by {name} on {date}:",
+        "title": "Sign-off",
+        "waiting": "Waiting for the client's decision-maker to sign."
+      }
     }
   },
   "contacts": {

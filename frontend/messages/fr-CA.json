@@ -2557,7 +2557,28 @@
       "testData": "Données d’essai",
       "testedBy": "{status} par {name} le {date}",
       "title": "Feuille d’approbation des essais d’acceptation (UAT)",
-      "upload": "Téléverser un fichier (PDF, image, classeur, CSV)"
+      "upload": "Téléverser un fichier (PDF, image, classeur, CSV)",
+      "signoff": {
+        "accept": "Accepté : toutes les lignes sont réussies (ou attendent une information du client)",
+        "acceptMinor": "Accepté avec défauts mineurs (énumérez-les ci-dessous)",
+        "dateLine": "Signé le {date}",
+        "decision": "Décision",
+        "deemed": "Réputé accepté le, sans réponse (10 jours ouvrables)",
+        "delivered": "Livré au client le",
+        "exportHint": "Les lignes affichées ci-dessus, avec l’index des preuves et ce bloc d’approbation, pour le dossier d’acceptation.",
+        "exportPdf": "Exporter en PDF",
+        "exportXlsx": "Exporter en XLSX",
+        "failed": "L’enregistrement a échoué. Réessayez.",
+        "minor": "Défauts mineurs que le client accepte",
+        "name": "Votre nom complet (signature saisie)",
+        "notRecorded": "Non consigné",
+        "saveDelivered": "Enregistrer la date de livraison",
+        "sign": "Approuver",
+        "signedLine": "Accepté et signé par {name} le {date}.",
+        "signedMinorLine": "Accepté avec défauts mineurs et signé par {name} le {date} :",
+        "title": "Approbation",
+        "waiting": "En attente de la signature du décideur du client."
+      }
     }
   },
   "contacts": {

@@ -8,6 +8,11 @@ urlpatterns = [
     path("platform/uat/runs", api.RunListView.as_view(), name="uat-runs"),
     path("platform/uat/runs/<uuid:run_id>", api.RunDetailView.as_view(), name="uat-run"),
     path("platform/uat/runs/<uuid:run_id>/sign", api.RunSignView.as_view(), name="uat-run-sign"),
+    path(
+        "platform/uat/runs/<uuid:run_id>/export/<str:kind>",
+        api.RunExportView.as_view(),
+        name="uat-run-export",
+    ),
     path("platform/uat/rows/<uuid:row_id>", api.RowDetailView.as_view(), name="uat-row"),
     path(
         "platform/uat/rows/<uuid:row_id>/evidence",

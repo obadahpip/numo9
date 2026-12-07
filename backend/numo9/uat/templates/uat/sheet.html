@@ -1,0 +1,75 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}
+  T-02-T05 — UAT sign-off sheet (PDF) for the acceptance package: the screen's rows for the same
+  filters, the evidence index and the signature block (Agreement 7.4 / 7.5).
+{% endcomment %}
+{% block title %}{% translate "UAT sign-off sheet" %}{% endblock %}
+{% block style %}
+  .sheet td, .sheet th { padding-inline-end: 5pt; font-size: 7.5pt; }
+  .sheet td.criterion { width: 34%; }
+  .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 6.5pt; color: #5B6472; }
+  h2 { font-size: 12pt; margin: 14pt 0 6pt; }
+  .signoff th { width: 34%; text-transform: none; font-size: 9pt; color: #111111; }
+  .signature { margin-block-start: 24pt; border: 1pt solid #111111; padding: 12pt; page-break-inside: avoid; }
+  .signature .line { border-block-end: 1pt solid #111111; height: 22pt; margin-block-end: 4pt; }
+{% endblock %}
+{% block content %}
+  <h1>{% translate "UAT sign-off sheet" %}</h1>
+  <p class="muted">{% blocktranslate with when=generated count=index|length %}Exported {{ when }} · {{ count }} pieces of evidence indexed{% endblocktranslate %}</p>
+
+  <table class="signoff">
+    <tbody>
+      {% for label, value in signoff %}<tr><th>{{ label }}</th><td>{{ value|linebreaksbr }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  {% for group in groups %}
+  <h2>{% if group.component == "GAP" %}{% translate "Gap rows (Xero gap closure)" %}{% else %}{% blocktranslate with component=group.component %}Component {{ component }}{% endblocktranslate %}{% endif %}</h2>
+  <table class="sheet">
+    <thead><tr><th>{{ headers.1 }}</th><th>{{ headers.2 }}</th><th>{{ headers.3 }}</th><th>{{ headers.4 }}</th><th>{{ headers.6 }}</th><th>{{ headers.7 }}</th></tr></thead>
+    <tbody>
+      {% for row in group.rows %}
+      <tr>
+        <td class="mono">{{ row.1 }}</td>
+        <td class="criterion">{{ row.2 }}{% if row.8 %}<br><span class="muted">{{ row.8 }}</span>{% endif %}</td>
+        <td>{{ row.3 }}</td>
+        <td>{{ row.4 }}<br><span class="muted">{{ row.5 }}</span></td>
+        <td class="mono">{{ row.6 }}</td>
+        <td>{{ row.7 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% empty %}
+  <p>{% translate "No rows match these filters." %}</p>
+  {% endfor %}
+
+  <h2>{% translate "Evidence index" %}</h2>
+  <table class="sheet">
+    <thead><tr><th>{{ index_headers.0 }}</th><th>{{ index_headers.1 }}</th><th>{{ index_headers.2 }}</th><th>{{ index_headers.3 }}</th><th>{{ index_headers.5 }}</th><th>{{ index_headers.6 }}</th></tr></thead>
+    <tbody>
+      {% for entry in index %}
+      <tr>
+        <td class="mono">{{ entry.0 }}</td><td class="mono">{{ entry.1 }}</td><td>{{ entry.2 }}</td>
+        <td>{{ entry.3|truncatechars:300 }}{% if entry.4 %}<br><span class="mono">SHA-256 {{ entry.4 }}</span>{% endif %}</td>
+        <td>{{ entry.5 }}</td><td>{{ entry.6 }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">{% translate "No evidence yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <section class="signature">
+    <h2>{% translate "Client sign-off" %}</h2>
+    {% if signed %}
+      <p>{% blocktranslate with name=run.signed_name when=signed_at decision=run.get_status_display %}Signed by {{ name }} on {{ when }} — {{ decision }}.{% endblocktranslate %}</p>
+      {% if run.minor_defects %}<p><strong>{% translate "Minor defects agreed" %}</strong><br>{{ run.minor_defects|linebreaksbr }}</p>{% endif %}
+    {% else %}
+      <p class="muted">{% translate "Not signed yet." %}</p>
+      <div class="line"></div><p class="muted">{% translate "Name of the client's decision-maker" %}</p>
+      <div class="line"></div><p class="muted">{% translate "Signature and date" %}</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -162,3 +162,22 @@ export function defectIssueUrl(run: Pick<UatRun, "name">, row: UatRow): string {
   });
   return `https://github.com/${DEFECT_REPO}/issues/new?${params.toString()}`;
 }
+
+export interface SignRequest {
+  name: string;
+  decision: "signed" | "accepted_minor";
+  minor_defects?: string;
+}
+
+export const signRun = (id: string, body: SignRequest): Promise<ApiResult<UatRun | ApiErrorBody>> =>
+  apiRequest(`${API}/runs/${id}/sign`, { method: "POST", body });
+
+export const updateRun = (
+  id: string,
+  body: { delivered_at?: string | null; environment_url?: string },
+): Promise<ApiResult<UatRun | ApiErrorBody>> =>
+  apiRequest(`${API}/runs/${id}`, { method: "PATCH", body });
+
+/** The sheet as XLSX or PDF with the screen's filters ("export equals screen", T-02-T05). */
+export const exportUrl = (id: string, kind: "xlsx" | "pdf", filters: RowFilters = {}): string =>
+  `${API}/runs/${id}/export/${kind}${runQuery(filters)}`;

@@ -44,6 +44,7 @@ import {
   type UatRunDetail,
 } from "./api";
 import { m } from "./messages";
+import { SignOffBlock } from "./SignOffBlock";
 
 type Preset = "all" | "mine" | "failed" | "blocked" | "todo";
 
@@ -239,6 +240,11 @@ export function UatScreen() {
               />
             ))
           )}
+          <SignOffBlock
+            run={detail}
+            filters={filtersFor(preset, component, search)}
+            onChange={load}
+          />
         </>
       ) : null}
     </div>

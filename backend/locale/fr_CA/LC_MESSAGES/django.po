@@ -34627,6 +34627,121 @@ msgstr "Effectuer l’UAT : consigner les résultats des lignes, les preuves et 
 msgid "Sign the UAT sheet off as the client's decision-maker"
 msgstr "Signer la feuille d’UAT à titre de décideur du client"
 
+msgid "Component"
+msgstr "Composante"
+
+msgid "Ref"
+msgstr "Réf."
+
+msgid "Criterion"
+msgstr "Critère"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Tester"
+msgstr "Testeur"
+
+msgid "Tested at"
+msgstr "Testé le"
+
+msgid "Defect link"
+msgstr "Lien vers le défaut"
+
+msgid "Evidence"
+msgstr "Preuves"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Script"
+msgstr "Scénario"
+
+msgid "File, link or text"
+msgstr "Fichier, lien ou texte"
+
+msgid "Added by"
+msgstr "Ajouté par"
+
+msgid "Added at"
+msgstr "Ajouté le"
+
+msgid "Phase"
+msgstr "Phase"
+
+msgid "Environment"
+msgstr "Environnement"
+
+msgid "Delivered on"
+msgstr "Livré le"
+
+msgid "Deemed accepted on (no response)"
+msgstr "Réputé accepté le (sans réponse)"
+
+msgid "Rows"
+msgstr "Lignes"
+
+#, python-format
+msgid "%(total)s rows: %(passed)s passed, %(failed)s failed, %(blocked)s blocked, %(todo)s not started"
+msgstr "%(total)s lignes : %(passed)s réussies, %(failed)s en échec, %(blocked)s bloquées, %(todo)s non commencées"
+
+msgid "Rows in this export"
+msgstr "Lignes de cette exportation"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Signed by (typed name)"
+msgstr "Signé par (nom saisi)"
+
+msgid "Signed by (user)"
+msgstr "Signé par (utilisateur)"
+
+msgid "Minor defects agreed"
+msgstr "Défauts mineurs convenus"
+
+msgid "Evidence index"
+msgstr "Index des preuves"
+
+msgid "Sign-off"
+msgstr "Approbation"
+
+msgid "UAT sign-off sheet"
+msgstr "Feuille d’approbation des essais d’acceptation (UAT)"
+
+#, python-format
+msgid "Exported %(when)s · %(count)s pieces of evidence indexed"
+msgstr "Exporté le %(when)s · %(count)s preuves indexées"
+
+msgid "Gap rows (Xero gap closure)"
+msgstr "Lignes d’écart (comblement des écarts Xero)"
+
+#, fuzzy, python-format
+msgid "Component %(component)s"
+msgstr "Composante %(component)s"
+
+msgid "No rows match these filters."
+msgstr "Aucune ligne ne correspond à ces filtres."
+
+msgid "No evidence yet."
+msgstr "Aucune preuve pour l’instant."
+
+msgid "Client sign-off"
+msgstr "Approbation du client"
+
+#, fuzzy, python-format
+msgid "Signed by %(name)s on %(when)s — %(decision)s."
+msgstr "Signé par %(name)s le %(when)s — %(decision)s."
+
+msgid "Not signed yet."
+msgstr "Pas encore signé."
+
+msgid "Name of the client's decision-maker"
+msgstr "Nom du décideur du client"
+
+msgid "Signature and date"
+msgstr "Signature et date"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
