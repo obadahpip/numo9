@@ -290,6 +290,7 @@ nav:
       - "Components T and S — Importer, infrastructure and security": uat/component-t-s.md
       - "Gap-closure checks gap-01 … gap-20": uat/gaps-01-20.md
       - "Gap-closure checks gap-21 … gap-40": uat/gaps-21-40.md
+      - "Gap-closure checks gap-41 … gap-61": uat/gaps-41-61.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md

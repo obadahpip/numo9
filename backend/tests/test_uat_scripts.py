@@ -42,6 +42,7 @@ PAGES: dict[str, set[str]] = {
 GAP_PAGES: dict[str, range] = {
     "gaps-01-20.md": range(1, 21),
     "gaps-21-40.md": range(21, 41),
+    "gaps-41-61.md": range(41, 62),
 }
 PLAN = plan_rows((DOCS / "Numo9_Project_Plan.md").read_text(encoding="utf-8"))
 PHASES = phase_of(DOCS / "phase_plans")
@@ -83,6 +84,20 @@ def test_script_rows_name_real_deliverables_and_tests() -> None:
             assert row.ref.rsplit("-AC", 1)[0] in PHASES, row.ref
         for path in re.findall(r"Automated: `([^`]+)`", row.test_data):
             assert (backend.parent / path).is_file(), f"{row.ref}: {path} doesn't exist"
+
+
+def test_every_gap_row_has_a_check() -> None:
+    covered = set().union(*GAP_PAGES.values())
+    assert covered == set(range(1, 62))
+
+
+@pytest.mark.django_db
+def test_phase5_run_is_fully_scripted() -> None:
+    """``uat_seed --check`` passes on the repository: every row of a Phase 5 run has a script."""
+    result = seed_run("Phase 5 UAT", phase=5)
+    assert result.unscripted == []
+    assert result.run.rows.filter(kind="gap").count() == 61
+    assert not result.run.rows.filter(steps="").exists()
 
 
 @pytest.mark.django_db

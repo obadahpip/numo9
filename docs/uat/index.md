@@ -86,3 +86,4 @@ to the figures the row needs.
 - [Components T and S — Importer, infrastructure and security](component-t-s.md)
 - [Gap-closure checks gap-01 … gap-20](gaps-01-20.md)
 - [Gap-closure checks gap-21 … gap-40](gaps-21-40.md)
+- [Gap-closure checks gap-41 … gap-61](gaps-41-61.md)
