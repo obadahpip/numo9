@@ -424,6 +424,12 @@ TENANT_SWEEP_EXEMPT = [
     r"^api/public/v1/catalogue/$",
     # Prometheus metrics (P-01-T18): bearer-token scrape of platform-wide counters, no tenant data.
     r"^metrics/",
+    # A staff member's iCal feed of deadlines (O-04-T13): the token is the credential and names
+    # its practice member; the feed lists only the organisations that member serves.
+    r"^ical/",
+    # Training library (T-03-T15): the same catalogue for every signed-in person; "watched" is the
+    # caller's own flag, no organisation data.
+    r"^api/v1/training/",
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
