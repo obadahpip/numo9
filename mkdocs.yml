@@ -136,6 +136,7 @@ nav:
       - "Backup and retention policy": operations/backup-policy.md
       - "Backup system": operations/backups.md
       - "Backup key management": operations/backup-keys.md
+      - "Scale target proof": perf/scale-target.md
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
       - "PII key rotation (SIN and bank details)": operations/pii-key-rotation.md
       - "Webhook backlog (public API)": operations/webhook-backlog.md
