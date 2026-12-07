@@ -29,7 +29,8 @@ export function counterFrom(body: unknown): CounterValue | null {
 }
 
 /**
- * Founding offer counter (Q-01-T12): "412 of 1,000 founding places left" with a bar of the places
+ * Founding offer counter (Q-01-T12): "412 of 1,000 founding places left" (fr-CA, X-03-T08: "Il reste
+ * 734 places sur 1 000", ICU plural — "Il reste 1 place sur 1 000") with a bar of the places
  * taken, rendered on the server from the public catalogue (U-08 value) and refreshed in the
  * browser every minute from `GET /api/v1/public/founding` — a failed refresh keeps the shown
  * value. At 0 it switches to the closed state "Founding offer complete" and the strategy hook (a
@@ -86,7 +87,7 @@ export function FoundingCounter({
     value.total > 0 ? Math.round(((value.total - value.remaining) / value.total) * 100) : 100;
   const headline = value.complete
     ? fm(fm_.complete)
-    : fm(fm_.remaining, { remaining: number(value.remaining), total });
+    : fm(fm_.remaining, { remaining: value.remaining, total }); // # formats it (X-03-T08)
 
   if (variant === "pill") {
     return (
@@ -148,16 +149,13 @@ export function FoundingCounter({
             aria-valuemin={0}
             aria-valuemax={value.total}
             aria-valuenow={value.total - value.remaining}
-            aria-valuetext={fm(fm_.meterText, {
-              taken: number(value.total - value.remaining),
-              total,
-            })}
+            aria-valuetext={fm(fm_.meterText, { taken: value.total - value.remaining, total })}
             className="h-3.5 overflow-hidden rounded-full bg-neutral-800"
           >
             <div className="h-full rounded-full bg-web-sun" style={{ width: `${taken}%` }} />
           </div>
           <p className="mt-2 text-end text-sm text-web-text-on-ink-muted">
-            {fm(fm_.meterText, { taken: number(value.total - value.remaining), total })}
+            {fm(fm_.meterText, { taken: value.total - value.remaining, total })}
           </p>
         </div>
       )}
