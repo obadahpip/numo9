@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2188   Remaining: 599   Progress: 78.51%
+TOTAL ATOMIC TASKS: 2787   Completed: 2189   Remaining: 598   Progress: 78.54%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2852,7 +2852,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T18 — GIFI suggestion engine (Numo9 template match by code range, type, rapidfuzz on name) with confidence score; unmapped count
 ✅ T-01-T19 — Tax-code mapper: each Xero rate (36 on REFINED) → effective-dated Numo9 codes; date-dependent mapping (pre-1 Jul 2019 MB RST, pre-1 Apr 2025 NS 15 %); zero-rated vs exempt question for "Exempt Sales"/"Tax Exempt"; non-recoverable component → recoverable split
 ✅ T-01-T20 — "Exempt on taxable expense account" detector proposing home-province purchase code as account default (gap #45)
-❌ T-01-T21 — Contact mapper: ContactID → ExternalRef; role inferred from documents then shown for explicit confirmation; Province from address; currency; duplicate detection (same name/email/tax ID, different IDs) with merge/keep proposal; unlimited people; blank cells never clear fields
+✅ T-01-T21 — Contact mapper: ContactID → ExternalRef; role inferred from documents then shown for explicit confirmation; Province from address; currency; duplicate detection (same name/email/tax ID, different IDs) with merge/keep proposal; unlimited people; blank cells never clear fields
 ❌ T-01-T22 — Item mapper: code, name, purchase/sale accounts and tax, tracked flag → H-01 items; inventory account auto-assigned when tracked; opening quantities/costs from Items export at conversion date
 ❌ T-01-T23 — Fixed-asset mapper: register → I-01 assets with cost, in-service date, accumulated depreciation; book method mapping; CCA class suggestion (keyword + account → class, e.g. furniture → Class 8 20 %, computers → Class 50 55 %, vehicles → Class 10 / 10.1 by cost) with UCC opening entered/derived
 ❌ T-01-T24 — Mapping review API: GET/PATCH /api/v1/imports/xero/batches/{id}/decisions?kind= with bulk accept, filter by status, keyboard-friendly pagination; permission data.import

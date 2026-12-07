@@ -34348,6 +34348,20 @@ msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’
 msgid "On %(xero)s in Xero, so no input tax credit is claimed: %(code)s is proposed."
 msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé : %(code)s est proposé."
 
+msgid "No invoice or bill names this contact: confirm its role."
+msgstr "Aucune facture de vente ou d’achat ne nomme ce contact : confirmez son rôle."
+
+msgid "Already imported from this Xero contact (matched on its ContactID, not its name)."
+msgstr "Déjà importé à partir de ce contact Xero (associé par son ContactID, et non par son nom)."
+
+#, python-format
+msgid "Looks like %(name)s, already in Numo9 (%(why)s): update it instead of a new contact?"
+msgstr "Ressemble à %(name)s, déjà dans Numo9 (%(why)s) : le mettre à jour au lieu de créer un nouveau contact?"
+
+#, python-format
+msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
+msgstr "Deux contacts Xero nommés %(name)s ont le même %(why)s : les fusionner ou garder les deux?"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

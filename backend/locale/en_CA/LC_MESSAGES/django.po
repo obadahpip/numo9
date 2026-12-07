@@ -32618,3 +32618,17 @@ msgstr ""
 #, python-format
 msgid "On %(xero)s in Xero, so no input tax credit is claimed: %(code)s is proposed."
 msgstr ""
+
+msgid "No invoice or bill names this contact: confirm its role."
+msgstr ""
+
+msgid "Already imported from this Xero contact (matched on its ContactID, not its name)."
+msgstr ""
+
+#, python-format
+msgid "Looks like %(name)s, already in Numo9 (%(why)s): update it instead of a new contact?"
+msgstr ""
+
+#, python-format
+msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
+msgstr ""

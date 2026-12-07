@@ -660,7 +660,7 @@ SAMPLE_CONTACTS: tuple[tuple[object, ...], ...] = (
         "L5T 1C4",
         "Canada",
         "905-555-0177",
-        "812345673RT0001",
+        "812345676RT0001",
         "CAD",
         "ACTIVE",
         "",
