@@ -33,6 +33,9 @@ SAME_IN_FRENCH = {
     "Production", "Provinces", "Ratio (×)", "Revenu Québec", "Service", "Services", "Simple",
     "Standard", "Stripe", "Taxable", "Test", "Variable", "Violet", "Volume", "Webhook",
     "WhatsApp",
+    # Stacked after X-02: O-06 task priority "Normal" (the same word in French); T-01's import
+    # source "Xero" (a brand name).
+    "Normal", "Xero",
     # KpiCostAccount.subtype: raw codes, admin only (the API labels them, kpis.costs).
     "amortisation", "cost_of_sales", "operating_expense", "other_expense",
 }  # fmt: skip

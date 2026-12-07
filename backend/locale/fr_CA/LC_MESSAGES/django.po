@@ -32983,7 +32983,7 @@ msgstr "Exporté le %(when)s · %(count)s preuves indexées"
 msgid "Gap rows (Xero gap closure)"
 msgstr "Lignes d’écart (comblement des écarts Xero)"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Component %(component)s"
 msgstr "Composante %(component)s"
 
@@ -32996,7 +32996,7 @@ msgstr "Aucune preuve pour l’instant."
 msgid "Client sign-off"
 msgstr "Approbation du client"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Signed by %(name)s on %(when)s — %(decision)s."
 msgstr "Signé par %(name)s le %(when)s — %(decision)s."
 
@@ -33572,7 +33572,7 @@ msgstr "Votre paiement Numo9 a échoué"
 msgid "Update the payment method before the grace period ends."
 msgstr "Mettez à jour le mode de paiement avant la fin du délai de grâce."
 
-#, fuzzy, python-format
+#, python-format
 msgid "Your trial ends in %(days)s day"
 msgid_plural "Your trial ends in %(days)s days"
 msgstr[0] "Votre essai se termine dans %(days)s jour"
@@ -33605,7 +33605,7 @@ msgstr "Envoyez des documents : %(title)s"
 msgid "%(practice)s · %(done)s of %(total)s done"
 msgstr "%(practice)s · %(done)s sur %(total)s terminés"
 
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)s bill to pay"
 msgid_plural "%(count)s bills to pay"
 msgstr[0] "%(count)s facture fournisseur à payer"
