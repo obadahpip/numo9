@@ -32661,3 +32661,9 @@ msgstr ""
 
 msgid "UCC opening derived as capital cost less opening accumulated depreciation: enter the figure from the last T2 Schedule 8 if it differs."
 msgstr ""
+
+msgid "Choose the decisions, or a kind with all_pending."
+msgstr ""
+
+msgid "A change applies to one decision at a time."
+msgstr ""

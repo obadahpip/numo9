@@ -9,6 +9,8 @@ declared ``CORE``, U-01).
 - ``GET`` / ``PUT batches/<id>/files/<file>/columns`` — suggested column mapping and its
   confirmation, saved as a practice profile on request (T-01-T12);
 - ``POST batches/<id>/files/<file>/parse`` — read the rows in the background (T-01-T14);
+- ``POST batches/<id>/decisions/build`` — run the mappers; ``GET`` / ``PATCH
+  batches/<id>/decisions`` — review and answer the mapping decisions (T-01-T24);
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
@@ -24,9 +26,10 @@ from __future__ import annotations
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db.models import Q
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
@@ -41,10 +44,12 @@ from numo9.tenancy.context import current_org
 from .batches import start_batch
 from .columns import confirm_columns, practice_for, suggest_columns
 from .dates import FORMATS as DATE_FORMATS
+from .decisions import decide
 from .dialect import inspect
 from .inspection import inspect_upload
-from .models import ExportType, ImportBatch, ImportFile
+from .models import Decision, DecisionKind, ExportType, ImportBatch, ImportFile, MappingDecision
 from .permissions import DATA_IMPORT
+from .review import build_decisions, bulk_decide, mark_mapped, one_by_one
 from .signatures import BY_TYPE, sheet_score
 from .tasks import start_parse
 from .uploads import add_file, check_batch_open, read_bytes
@@ -332,6 +337,159 @@ class FileParseView(APIView):
         return Response(
             {"file": file_body(file), "job": str(run.public_id)}, status=status.HTTP_202_ACCEPTED
         )
+
+
+# ---- mapping review (T-01-T24) ------------------------------------------------------------------
+
+PAGE = 50
+PAGE_MAX = 200
+
+
+def decision_body(decision: MappingDecision) -> dict[str, Any]:
+    return {
+        "id": str(decision.public_id),
+        "kind": decision.kind,
+        "source_key": decision.source_key,
+        "suggestion": decision.suggestion,
+        "reason": decision.reason,
+        "decision": decision.decision,
+        "final": decision.final,
+        "one_by_one": one_by_one(decision),
+        "decided_by": decision.decided_by.email if decision.decided_by else None,
+        "decided_at": decision.decided_at,
+    }
+
+
+def _int(value: Any, default: int, low: int, high: int) -> int:
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(low, min(number, high))
+
+
+class DecisionChangeSerializer(serializers.Serializer[Any]):
+    action = serializers.ChoiceField(choices=["accepted", "changed", "skipped"])
+    ids = serializers.ListField(child=serializers.UUIDField(), required=False)
+    kind = serializers.ChoiceField(choices=DecisionKind.choices, required=False)
+    all_pending = serializers.BooleanField(required=False, default=False)
+    final = serializers.DictField(required=False)
+
+
+class BatchDecisionsView(APIView):
+    """``GET decisions?kind=&decision=&q=&offset=&limit=`` — a page of decisions (offset paging
+    with ``next_offset`` / ``prev_offset`` for ↑/↓ review) and the counts per decision;
+    ``PATCH decisions`` ``{action, ids | kind + all_pending, final?}`` — accept / change / skip one
+    or many (each audited); bulk accept leaves retypes, renumbers and the 820 split for one-by-one
+    review (``left``)."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_decisions",
+        parameters=[
+            OpenApiParameter("kind", str, enum=DecisionKind.values),
+            OpenApiParameter("decision", str, enum=Decision.values),
+            OpenApiParameter("q", str),
+            OpenApiParameter("offset", int),
+            OpenApiParameter("limit", int),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        rows = MappingDecision.objects.filter(batch=batch, deleted_at__isnull=True)
+        kind = request.query_params.get("kind")
+        if kind:
+            rows = rows.filter(kind=kind)
+        counts = {d: rows.filter(decision=d).count() for d in Decision.values}
+        chosen = request.query_params.get("decision")
+        if chosen:
+            rows = rows.filter(decision=chosen)
+        query = (request.query_params.get("q") or "").strip()
+        if query:
+            rows = rows.filter(Q(source_key__icontains=query) | Q(reason__icontains=query))
+        total = rows.count()
+        limit = _int(request.query_params.get("limit"), PAGE, 1, PAGE_MAX)
+        offset = _int(request.query_params.get("offset"), 0, 0, max(total - 1, 0))
+        page = list(rows.order_by("kind", "source_key")[offset : offset + limit])
+        return Response(
+            {
+                "count": total,
+                "counts": counts,
+                "offset": offset,
+                "limit": limit,
+                "next_offset": offset + limit if offset + limit < total else None,
+                "prev_offset": max(offset - limit, 0) if offset else None,
+                "results": [decision_body(d) for d in page],
+                "stats": batch.stats,
+            }
+        )
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_decisions_change",
+        request=DecisionChangeSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def patch(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        check_batch_open(batch)
+        payload = DecisionChangeSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        data = payload.validated_data
+        rows = MappingDecision.objects.filter(batch=batch, deleted_at__isnull=True)
+        if data.get("ids"):
+            rows = rows.filter(public_id__in=data["ids"])
+        elif data.get("kind") and data.get("all_pending"):
+            rows = rows.filter(kind=data["kind"], decision=Decision.PENDING)
+        else:
+            raise serializers.ValidationError(
+                {"ids": [_("Choose the decisions, or a kind with all_pending.")]}
+            )
+        rows = rows.order_by("kind", "source_key")
+        try:
+            if data["action"] == Decision.CHANGED:
+                single = list(rows[:2])
+                if len(single) != 1:
+                    raise serializers.ValidationError(
+                        {"ids": [_("A change applies to one decision at a time.")]}
+                    )
+                done = [
+                    decide(single[0], Decision.CHANGED, final=data.get("final"), user=request.user)
+                ]
+                left: list[MappingDecision] = []
+            else:
+                done, left = bulk_decide(rows, data["action"], user=request.user)
+        except DjangoValidationError as error:
+            return refused(error)
+        mark_mapped(batch)
+        return Response(
+            {
+                "updated": len(done),
+                "results": [decision_body(d) for d in done],
+                "left": [decision_body(d) for d in left],
+            }
+        )
+
+
+class BatchDecisionsBuildView(APIView):
+    """``POST decisions/build`` — run every mapper on the parsed rows (T-01-T15 … T23)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_decisions_build",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        check_batch_open(batch)
+        return Response(build_decisions(batch))
 
 
 class BatchFilesView(APIView):
