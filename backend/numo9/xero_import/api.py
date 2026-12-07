@@ -19,9 +19,23 @@ declared ``CORE``, U-01).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
   422, 503). Each file is read straight away (T-01-T09): its ``check`` holds the encoding, BOM,
   delimiter, sheet, header row, title rows skipped, headers, row count and the first 20 rows, or
-  the ``error`` that made it unreadable.
+  the ``error`` that made it unreadable;
+- ``POST`` / ``GET batches/<id>/import`` — start (resume) the import job / where it is (T-01-T44);
+- ``POST`` / ``GET batches/<id>/tieout`` and ``GET …/tieout/drill?code=&date=`` — the tie-out
+  with Xero and one row's drill-down with its explanation (T-01-T45 / T46);
+- ``POST`` / ``GET batches/<id>/exceptions`` and ``POST …/exceptions/fix`` — exceptions after the
+  import and a draft correcting journal (T-01-T47);
+- ``POST batches/<id>/undo`` (T-01-T48); ``GET`` / ``POST batches/<id>/finalise`` (T-01-T49);
+- ``GET batches/<id>/audit`` and ``…/audit/export`` — the import audit report (T-01-T50).
 
-Another organisation's batch is 404.
+Another organisation's batch is 404 (``tests/test_xero_import_isolation.py``: every batch route,
+under either organisation's URL). The practice's migrations board (T-01-T52) is
+``board_api`` (``/api/v1/practice/imports/xero/board``).
+
+Feature key (T-01-T53): every endpoint is ``CORE`` — part of every organisation, never gated.
+That is the plan's ``platform.migration`` rule ("in every package and the trial — never
+gated"); a separate catalogue key would add nothing a package could switch off, and one left
+out of a package would gate the acquisition funnel, so none is added.
 """
 
 from __future__ import annotations
