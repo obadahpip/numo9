@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2233   Remaining: 554   Progress: 80.12%
+TOTAL ATOMIC TASKS: 2787   Completed: 2234   Remaining: 553   Progress: 80.16%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2965,7 +2965,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-05-T06 — Key management: backup keys in secrets manager, escrow copy procedure with client, rotation procedure   [procedure and escrow/test-decrypt tooling built and proven with generated age keys; missing for ✅: the real escrow handover to the Client and the drill with the Client's escrow key on production keys (deployment, ADR-0002).]
 ✅ S-05-T09 — Console page "Operations › Backups & restores"
 ❌ S-05-T10 — make_scale_practice --orgs 500 --lines 100000 fixture generator (realistic distribution of documents, journals, bank lines, tax codes) on a staging-sized database   [generator built and tested on a small N (3 orgs × 40 lines); missing for ✅: the full 500 × 100,000 run on a staging-sized database (50 M lines; staging server bought at deployment, ADR-0002 — not feasible on this 2-CPU container).]
-❌ S-05-T11 — k6 scale scenarios: 12-month P&L/BS/TB per org (read replica), directory search over 2,000 orgs, dashboard, 50 concurrent users per org on sampled orgs
+✅ S-05-T11 — k6 scale scenarios: 12-month P&L/BS/TB per org (read replica), directory search over 2,000 orgs, dashboard, 50 concurrent users per org on sampled orgs
 ❌ S-05-T12 — Scale run + tuning loop (indexes, partition pruning, query plans, cache) until targets met: report p95 < 3 s, directory < 300 ms, dashboard < 1.5 s
 ❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart
 

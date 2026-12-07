@@ -6,7 +6,7 @@ WAIT_TIMEOUT ?= 900
 PYTHON ?= python
 MAKEMESSAGES := python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap
 
-.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard scale-fixture fixtures-phase1
+.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard perf-scale scale-fixture fixtures-phase1
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -100,6 +100,9 @@ perf-kpi-dashboard: ## k6: KPI grid p95 < 1.5 s on the analytics seed (100k line
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_stock_movements
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_kpi_books
 	k6 run -e BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} -e PASSWORD="$$SEED_PASSWORD" tools/perf/k6/kpi-dashboard.js
+
+perf-scale: ## S-05-T11: k6 scale scenarios (reports, directory, dashboards, 50 users per org) on the scale fixture; needs k6
+	BASE_URL=$${BASE_URL:-http://127.0.0.1:8000} PASSWORD="$${SEED_PASSWORD:?set SEED_PASSWORD}" tests/perf/run-scale.sh
 
 scale-fixture: ## S-05-T10: 500 organisations × 100,000 journal lines (+ tax codes, bank lines, documents) on a staging-sized scratch DB
 	$(COMPOSE_DEV) exec -T -e NUMO9_ALLOW_FIXTURES=1 backend python manage.py make_scale_practice --orgs $${ORGS:-500} --lines $${LINES:-100000} --scratch --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"

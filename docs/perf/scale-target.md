@@ -25,3 +25,23 @@ organisation at `--lines` (the target). Deterministic by `--seed`; scratch / sta
 
 At full size this is 50 million journal lines, 2.5 million statement lines and 1 million
 documents: run it on the staging-sized server, not on a laptop.
+
+## k6 scale scenarios (S-05-T11)
+
+In `tests/perf/` (shared helpers `tests/perf/lib/scale.js`; every script signs in as the scale
+practice's admin, `EMAIL` / `PASSWORD`):
+
+| Script | Load | Thresholds |
+|---|---|---|
+| `scale-reports.js` | 12-month P&L, balance sheet and trial balance as at today on a random organisation of a 50-organisation sample (`SAMPLE`), 20 users | report p95 < 3 s (each report too), no failed request |
+| `scale-directory.js` | practice directory over 2,000 organisations: full list, first page + facets, word and Business Number searches, filters and sorts | p95 < 300 ms |
+| `scale-dashboard.js` | practice home (`scope=all/mine`) and organisation home (layout + all widgets in parallel) on sampled organisations | p95 < 1.5 s (practice dashboard, organisation page load) |
+| `scale-concurrency.js` | **50 concurrent users per organisation** (`USERS`) on 5 sampled organisations (`ORGS`): dashboard, journal and invoice lists, 12-month P&L, trial balance; think 4–6 s keeps each organisation near its 600/min rate limit | report < 3 s, dashboard < 1.5 s, lists < 1 s, no 5xx; `rate_limited` reported |
+
+`tests/perf/run-scale.sh [OUT_DIR]` runs all four and keeps k6's JSON summaries
+(`--summary-export`) for the nightly trend (S-05-T13). `make perf-scale` does the same.
+
+**Read replica:** the scenarios assume reports read the replica (`DATABASE_REPLICA_URL`,
+`numo9.replica.using_replica`, S-06-T10). Finding while writing them: the report engine
+(`numo9.reports`) doesn't yet wrap its runs in `using_replica()`, so reports still read the
+primary — first item of the S-05-T12 tuning loop.
