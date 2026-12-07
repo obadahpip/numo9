@@ -36,7 +36,7 @@ Every role has at least one core session.
 | S05 | Tax: codes and place of supply, GST/HST and QST returns, cycle switch, out-of-cycle, stop/restart, tax payments | [Script](scripts/s05-tax.md) | 6 | 40 min | 30 min |
 | S06 | Two books, CCA (incl. full CCA as a loss), corporate tax, adjusted TB, Sheets | [Script](scripts/s06-two-books.md) | 5 | 40 min | 30 min |
 | S07 | Inventory, analytics, EOQ, pricing; loans | [Script](scripts/s07-inventory-finance.md) | 5 | 35 min | 20 min |
-| S08 | Payroll and HR: CRA tables, worker classification, pay run, remittance, slips | `scripts/s08-payroll.md` | 6 | 45 min | 30 min |
+| S08 | Payroll and HR: CRA tables, worker classification, pay run, remittance, slips | [Script](scripts/s08-payroll.md) | 6 | 45 min | 30 min |
 | S09 | Org owner and portal: dashboard, approvals, subscription, paying invoices and taxes; employee self-service | `scripts/s09-owner-and-employee.md` | 5 | 25 min | 20 min |
 | S10 | SaaS administration: subscriptions, trials, dunning, cancellation and export | `scripts/s10-saas-admin.md` | 4 | 20 min | 20 min |
 
