@@ -26,3 +26,22 @@ are bought at deployment (ADR-0002).
 `pgbackrest --stanza=numo9 stanza-create`, `pgbackrest --stanza=numo9 check` (WAL archiving
 green), `run-backup.sh full` (first full backup), and confirm `pgbackrest info` lists it in both
 repositories (S-05-T02 acceptance).
+
+## Documents — restic (S-05-T03)
+
+- **What:** the `numo9-files` bucket (hel1): receipts, attachments, generated PDFs.
+- **How:** `infra/backup/restic/run-restic.sh` (timer `numo9-backup-documents`, daily 03:15 UTC):
+  rclone mirrors the bucket incrementally (read-only key) to `/var/lib/numo9/files-mirror`, then
+  `restic backup` into `s3:https://fsn1.your-objectstorage.com/numo9-documents-backup` — a
+  **separate bucket under a separate account**, AES-256 encrypted with `RESTIC_PASSWORD`;
+  `restic forget --keep-daily 35 --keep-monthly 13 --keep-yearly 7`; on Sundays `prune` and
+  `check --read-data-subset=5%`. Metrics `numo9_backup_*{kind="documents"}`.
+- **Versioning + lifecycle:** `infra/backup/buckets/apply-bucket-policies.sh files` (source:
+  versioning on, old versions kept 30 days) and `… documents-backup` (restic bucket: versioning
+  on, old versions 7 days); the script prints the policy read back from the bucket.
+- **Restore a file:** `infra/backup/restic/restore-file.sh <path in bucket> [snapshot|latest]
+  [target dir]` restores into a scratch directory (never into the live bucket) and prints its
+  SHA-256; upload it back with rclone after checking it.
+
+At deployment (S-05-T03 acceptance): run the backup once, `restic snapshots` lists it, restore one
+known file and compare its checksum with the original.

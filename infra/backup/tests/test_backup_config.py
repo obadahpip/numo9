@@ -84,3 +84,28 @@ def test_postgres_image_ships_pgbackrest_and_the_config() -> None:
     assert re.search(r"^FROM postgres:16\.\d+", dockerfile, re.MULTILINE)
     assert "pgbackrest" in dockerfile
     assert "COPY pgbackrest/pgbackrest.conf /etc/pgbackrest/pgbackrest.conf" in dockerfile
+
+
+# ---- documents: restic (S-05-T03) --------------------------------------------------------------
+
+
+def _lifecycle(name: str) -> dict[str, object]:
+    import json
+
+    return json.loads((BACKUP / "buckets" / f"{name}-lifecycle.json").read_text(encoding="utf-8"))
+
+
+def test_documents_go_to_a_separate_bucket_with_the_policy_retention() -> None:
+    script = (BACKUP / "restic" / "run-restic.sh").read_text(encoding="utf-8")
+    assert "s3:https://fsn1.your-objectstorage.com/numo9-documents-backup" in script
+    assert "--keep-daily 35 --keep-monthly 13 --keep-yearly 7" in script
+    timer = (BACKUP / "systemd" / "numo9-backup-documents.timer").read_text(encoding="utf-8")
+    assert "OnCalendar=*-*-* 03:15:00" in timer
+
+
+def test_source_bucket_keeps_versions_and_expires_old_ones() -> None:
+    [rule] = _lifecycle("files")["Rules"]  # type: ignore[misc]
+    assert rule["Status"] == "Enabled"
+    assert rule["NoncurrentVersionExpiration"]["NoncurrentDays"] == 30
+    [backup_rule] = _lifecycle("documents-backup")["Rules"]  # type: ignore[misc]
+    assert backup_rule["NoncurrentVersionExpiration"]["NoncurrentDays"] == 7
