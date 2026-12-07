@@ -85,3 +85,4 @@ to the figures the row needs.
 - [Components Q, R and W — Website, multi-currency, public API](component-q-r-w.md)
 - [Components T and S — Importer, infrastructure and security](component-t-s.md)
 - [Gap-closure checks gap-01 … gap-20](gaps-01-20.md)
+- [Gap-closure checks gap-21 … gap-40](gaps-21-40.md)

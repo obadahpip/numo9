@@ -41,6 +41,7 @@ PAGES: dict[str, set[str]] = {
 #: Gap-closure pages (T-02-T25…T27) → the gap rows they script.
 GAP_PAGES: dict[str, range] = {
     "gaps-01-20.md": range(1, 21),
+    "gaps-21-40.md": range(21, 41),
 }
 PLAN = plan_rows((DOCS / "Numo9_Project_Plan.md").read_text(encoding="utf-8"))
 PHASES = phase_of(DOCS / "phase_plans")

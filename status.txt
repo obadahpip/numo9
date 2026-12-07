@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2222   Remaining: 565   Progress: 79.73%
+TOTAL ATOMIC TASKS: 2787   Completed: 2223   Remaining: 564   Progress: 79.76%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2919,7 +2919,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-02-T23 — UAT scripts — Components Q, R, W (website on staging, multi-currency, public API/webhooks)
 ✅ T-02-T24 — UAT scripts — Component T and S (importer, monitoring, backups, scale)
 ✅ T-02-T25 — Gap-closure checklist scripts gap-01 … gap-20 (one check per row, expected closing behaviour from Plan §4)
-❌ T-02-T26 — Gap-closure scripts gap-21 … gap-40
+✅ T-02-T26 — Gap-closure scripts gap-21 … gap-40
 ❌ T-02-T27 — Gap-closure scripts gap-41 … gap-61
 ❌ T-02-T28 — Automated evidence pull: CI job attaches latest Playwright/pytest results for rows tagged gap-NN or criterion IDs to the sheet
 ❌ T-02-T29 — UAT kickoff session with testers (30 min): how to use sheet, severity definitions, defect workflow
