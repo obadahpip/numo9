@@ -2980,7 +2980,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-03-T08 — Script + record: Two books, CCA (incl. full-CCA-as-loss), corporate tax computation, adjusted TB, Sheets   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T09 — Script + record: Inventory + analytics/EOQ/pricing; Finance module loans   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T10 — Script + record: Payroll & HR — CRA tables upload, worker classification, pay run, remittance, slips   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
-❌ T-03-T11 — Script + record: Org owner & portal — dashboard, approvals, subscription view, paying invoices/taxes; Employee self-service
+❌ T-03-T11 — Script + record: Org owner & portal — dashboard, approvals, subscription view, paying invoices/taxes; Employee self-service   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T12 — Script + record: SaaS admin — subscriptions, trials, dunning, cancellations/export
 ❌ T-03-T13 — Edit videos (chapters), generate captions (Whisper → reviewed SRT), export MP4 + transcript
 ❌ T-03-T15 — In-app Training library (Help › Training): list, search, player with chapters/transcript, watched tick; contextual "Watch how" links

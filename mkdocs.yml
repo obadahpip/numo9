@@ -84,6 +84,7 @@ nav:
       - "S06 — Two books, CCA, corporate tax, Sheets": training/scripts/s06-two-books.md
       - "S07 — Inventory and finance": training/scripts/s07-inventory-finance.md
       - "S08 — Payroll and HR": training/scripts/s08-payroll.md
+      - "S09 — Owner and employee self-service": training/scripts/s09-owner-and-employee.md
   - Runbook:
       - runbook/index.md
       - "Incident response": runbook/incident-response.md
