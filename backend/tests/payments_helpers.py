@@ -59,6 +59,8 @@ class FakeConnectGateway:
     accounts: dict[str, dict[str, Any]] = {}
     by_key: dict[str, str] = {}
     unreachable: bool = False
+    #: P-04: an off-session charge is declined with this message (e.g. "Your card was declined.").
+    decline: str = ""
     balance_transactions: dict[str, list[dict[str, Any]]] = {}
     balances: dict[str, dict[str, Any]] = {}
     recent_transactions: list[dict[str, Any]] = []
@@ -67,6 +69,7 @@ class FakeConnectGateway:
     def reset(cls) -> None:
         cls.calls, cls.accounts, cls.by_key = [], {}, {}
         cls.unreachable = False
+        cls.decline = ""
         cls.balance_transactions, cls.balances, cls.recent_transactions = {}, {}, []
         cls.intents = {}
         cls.transactions = {}
@@ -165,6 +168,17 @@ class FakeConnectGateway:
                 "metadata": params["metadata"],
                 "payment_method_types": params["methods"],
             }
+            if params.get("off_session"):
+                # P-04-T07: confirmed at once — a debit is pending, a card succeeds or is declined
+                if cls.decline:
+                    from numo9.payments.errors import GatewayError
+
+                    del cls.intents[intent]
+                    raise GatewayError(cls.decline)
+                pad = params["methods"] == ["acss_debit"]
+                cls.intents[intent]["status"] = "processing" if pad else "succeeded"
+                cls.intents[intent]["customer"] = params.get("customer")
+                cls.intents[intent]["payment_method"] = params.get("payment_method")
             cls.by_key[key] = intent
         return copy.deepcopy(cls.intents[cls.by_key[key]])
 

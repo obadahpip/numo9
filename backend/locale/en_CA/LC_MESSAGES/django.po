@@ -33263,3 +33263,30 @@ msgstr ""
 
 msgid "collect automatically"
 msgstr ""
+
+msgid "Debit pending"
+msgstr ""
+
+msgid "Collected"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "next attempt on"
+msgstr ""
+
+msgid "last attempt on"
+msgstr ""
+
+msgid "last failure"
+msgstr ""
+
+msgid "why it stopped"
+msgstr ""
+
+msgid "automatic collection"
+msgstr ""
+
+msgid "automatic collections"
+msgstr ""

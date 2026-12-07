@@ -34993,6 +34993,33 @@ msgstr "Le %(method)s enregistré pour %(customer)s (%(shown)s) ne peut plus êt
 msgid "collect automatically"
 msgstr "prélever automatiquement"
 
+msgid "Debit pending"
+msgstr "Débit en attente"
+
+msgid "Collected"
+msgstr "Encaissé"
+
+msgid "Stopped"
+msgstr "Arrêté"
+
+msgid "next attempt on"
+msgstr "prochaine tentative le"
+
+msgid "last attempt on"
+msgstr "dernière tentative le"
+
+msgid "last failure"
+msgstr "dernier échec"
+
+msgid "why it stopped"
+msgstr "motif de l’arrêt"
+
+msgid "automatic collection"
+msgstr "prélèvement automatique"
+
+msgid "automatic collections"
+msgstr "prélèvements automatiques"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

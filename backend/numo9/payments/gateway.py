@@ -118,8 +118,14 @@ class OrgPaymentGateway(Protocol):
         idempotency_key: str,
         description: str = "",
         application_fee: int = 0,
+        customer: str = "",
+        payment_method: str = "",
+        mandate: str = "",
+        off_session: bool = False,
     ) -> dict[str, Any]:
-        """A PaymentIntent on the connected account (direct charge); amount in cents."""
+        """A PaymentIntent on the connected account (direct charge); amount in cents. With
+        ``off_session`` (P-04-T07) it charges the customer's saved payment method (and PAD
+        mandate) at once: confirmed, no payer present."""
         ...
 
     def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
@@ -352,6 +358,10 @@ class StripeConnectGateway:
         idempotency_key: str,
         description: str = "",
         application_fee: int = 0,
+        customer: str = "",
+        payment_method: str = "",
+        mandate: str = "",
+        off_session: bool = False,
     ) -> dict[str, Any]:
         params: dict[str, Any] = {
             "amount": amount,
@@ -363,7 +373,7 @@ class StripeConnectGateway:
             params["description"] = description
         if application_fee > 0:
             params["application_fee_amount"] = application_fee
-        if "acss_debit" in methods:
+        if "acss_debit" in methods and not off_session:
             params["payment_method_options"] = {
                 "acss_debit": {
                     "mandate_options": {
@@ -373,6 +383,12 @@ class StripeConnectGateway:
                     "verification_method": "automatic",
                 }
             }
+        if off_session:
+            # P-04-T07: charge the saved method now — its PAD mandate covers a debit
+            params.update({"customer": customer, "payment_method": payment_method})
+            params.update({"confirm": True, "off_session": True})
+            if mandate:
+                params["mandate"] = mandate
         return _plain(
             self._call(
                 lambda: self.client.v1.payment_intents.create(

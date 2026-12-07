@@ -107,6 +107,64 @@ def _locked_balance(invoice: Any) -> tuple[Any, Decimal, Any]:
     return locked, open_balance(locked), locked.current_revision
 
 
+def create_invoice_intent(
+    gateway: Any,
+    invoice: Any,
+    revision: Any,
+    amount: Decimal,
+    balance: Decimal,
+    key: str,
+    *,
+    methods: list[str],
+    pay_link: Any = None,
+    off_session: dict[str, Any] | None = None,
+    mandate: Any = None,
+) -> tuple[OnlinePayment, dict[str, Any]]:
+    """The P-02-T05 PaymentIntent of an invoice revision (direct charge on the connected account,
+    metadata, Stripe idempotency key ``numo9-pay-<key>``) and its ``OnlinePayment`` — shared by the
+    pay page (``prepare_intent``) and the automatic collection of P-04-T07, which passes
+    ``off_session`` (customer, payment method, mandate: confirmed at once, no payer present)."""
+    organisation = invoice.organisation
+    cents = int((amount * 100).to_integral_value())
+    extra = dict(off_session or {})
+    intent = gateway_for(gateway).create_payment_intent(
+        gateway.stripe_account_id,
+        amount=cents,
+        currency=invoice.currency,
+        methods=methods,
+        metadata={
+            "numo9_org": str(organisation.public_id),
+            "numo9_invoice": str(invoice.public_id),
+            "numo9_revision": str(revision.public_id),
+            "numo9_number": revision.number_display or invoice.number,
+            "numo9_key": key,
+        },
+        idempotency_key=f"numo9-pay-{key}",
+        description=str(revision.number_display or invoice.number),
+        application_fee=application_fee(cents),
+        **extra,
+    )
+    status = {
+        "processing": OnlinePaymentStatus.PROCESSING,
+    }.get(str(intent.get("status") or ""), OnlinePaymentStatus.REQUIRES_PAYMENT)
+    payment = OnlinePayment.objects.create(
+        organisation=organisation,
+        gateway=gateway,
+        invoice=invoice,
+        revision=revision,
+        pay_link=pay_link,
+        mandate=mandate,
+        payment_intent_id=str(intent["id"]),
+        idempotency_key=key,
+        amount=amount,
+        currency=invoice.currency,
+        balance_snapshot=balance,
+        method=methods[0] if off_session else "",
+        status=status,
+    )
+    return payment, intent
+
+
 def prepare_intent(state: Any, amount: Decimal | None = None) -> tuple[OnlinePayment, str]:
     """The intent for paying the link's invoice (module docstring); ``(payment, client secret)``."""
     if not state.payable:
@@ -139,34 +197,8 @@ def prepare_intent(state: Any, amount: Decimal | None = None) -> tuple[OnlinePay
                 gateway.stripe_account_id, existing.payment_intent_id
             )
             return existing, str(intent.get("client_secret") or "")
-        cents = int((wanted * 100).to_integral_value())
-        intent = stripe.create_payment_intent(
-            gateway.stripe_account_id,
-            amount=cents,
-            currency=invoice.currency,
-            methods=methods,
-            metadata={
-                "numo9_org": str(organisation.public_id),
-                "numo9_invoice": str(invoice.public_id),
-                "numo9_revision": str(revision.public_id),
-                "numo9_number": revision.number_display or invoice.number,
-                "numo9_key": key,
-            },
-            idempotency_key=f"numo9-pay-{key}",
-            description=str(revision.number_display or invoice.number),
-            application_fee=application_fee(cents),
-        )
-        payment = OnlinePayment.objects.create(
-            organisation=organisation,
-            gateway=gateway,
-            invoice=invoice,
-            revision=revision,
-            pay_link=link,
-            payment_intent_id=str(intent["id"]),
-            idempotency_key=key,
-            amount=wanted,
-            currency=invoice.currency,
-            balance_snapshot=balance,
+        payment, intent = create_invoice_intent(
+            gateway, invoice, revision, wanted, balance, key, methods=methods, pay_link=link
         )
         return payment, str(intent.get("client_secret") or "")
 

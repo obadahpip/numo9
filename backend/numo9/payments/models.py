@@ -631,6 +631,15 @@ class OnlinePayment(OrgOwnedModel):
         verbose_name=_("statement pay link"),
     )
     statement_items = models.JSONField(_("statement items"), default=list, blank=True)
+    #: P-04-T07: an automatic collection charges the mandate on file (off-session).
+    mandate = models.ForeignKey(
+        "payments.PaymentMandate",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("payment mandate"),
+    )
     payment_intent_id = models.CharField(_("Stripe payment intent"), max_length=64, unique=True)
     idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
     amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
@@ -1361,3 +1370,65 @@ class ConnectCustomer(OrgOwnedModel):
 
     def __str__(self) -> str:
         return self.customer_id
+
+
+class CollectionStatus(models.TextChoices):
+    SCHEDULED = "scheduled", _("Scheduled")
+    PROCESSING = "processing", _("Debit pending")
+    SUCCEEDED = "succeeded", _("Collected")
+    STOPPED = "stopped", _("Stopped")
+
+
+class AutoCollection(OrgOwnedModel):
+    """The automatic collection of one invoice (P-04-T07, T08): which mandate, how many attempts,
+    when the next one is due. One row per invoice. ``scheduled`` → the charge job tries on
+    ``next_attempt_on`` (at most once per invoice revision per day — the OnlinePayment idempotency
+    key ``mandate:<mandate>:<revision>:<date>``); ``processing`` while a debit is pending;
+    ``succeeded``; or ``stopped`` (paid another way, no method on file, retries used up —
+    ``stop_reason``)."""
+
+    invoice = models.OneToOneField(
+        "sales.Invoice",
+        on_delete=models.PROTECT,
+        related_name="auto_collection",
+        verbose_name=_("invoice"),
+    )
+    mandate = models.ForeignKey(
+        PaymentMandate,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="collections",
+        verbose_name=_("payment mandate"),
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=12,
+        choices=CollectionStatus.choices,
+        default=CollectionStatus.SCHEDULED,
+    )
+    attempts = models.PositiveSmallIntegerField(_("attempts"), default=0)
+    next_attempt_on = models.DateField(_("next attempt on"), null=True, blank=True)
+    last_attempt_on = models.DateField(_("last attempt on"), null=True, blank=True)
+    last_error = models.CharField(_("last failure"), max_length=255, blank=True)
+    stop_reason = models.CharField(_("why it stopped"), max_length=40, blank=True)
+
+    class Meta:
+        verbose_name = _("automatic collection")
+        verbose_name_plural = _("automatic collections")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=CollectionStatus.values),
+                name="payments_collection_status_valid",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("next_attempt_on",),
+                condition=models.Q(status="scheduled"),
+                name="payments_collection_due",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"auto-collection of {self.invoice_id}"

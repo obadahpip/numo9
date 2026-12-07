@@ -46,6 +46,9 @@ class PaymentsConfig(AppConfig):
         from .statement_links import register as register_statement
 
         register_statement()  # the statement email's pay link (D-08-T07)
+        from .autocollect import register as register_autocollect
+
+        register_autocollect()  # automatic collection on approval (P-04-T07)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
