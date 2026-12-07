@@ -31681,3 +31681,12 @@ msgstr ""
 
 msgid "Bought in the portal from %(practice)s and paid by card or debit."
 msgstr ""
+
+msgid "Price when bought in the portal"
+msgstr ""
+
+msgid "Bought in the portal and paid online (invoice %(invoice)s)."
+msgstr ""
+
+msgid "Bought and paid in the portal: the purchase is the acceptance."
+msgstr ""

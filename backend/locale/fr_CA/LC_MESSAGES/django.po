@@ -33411,6 +33411,15 @@ msgstr "Le compte bancaire ou de carte de crédit qui paie ces factures. Vide : 
 msgid "Bought in the portal from %(practice)s and paid by card or debit."
 msgstr "Acheté dans le portail auprès de %(practice)s et payé par carte ou par prélèvement."
 
+msgid "Price when bought in the portal"
+msgstr "Prix au moment de l'achat dans le portail"
+
+msgid "Bought in the portal and paid online (invoice %(invoice)s)."
+msgstr "Acheté dans le portail et payé en ligne (facture %(invoice)s)."
+
+msgid "Bought and paid in the portal: the purchase is the acceptance."
+msgstr "Acheté et payé dans le portail : l'achat vaut acceptation."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -24,6 +24,7 @@ class PaymentsConfig(AppConfig):
             payouts,  # noqa: F401  (payout events, P-01-T09)
             receipts,  # receipts (P-02-T10)
             service_bills,  # the organisation's bill of a service purchase (P-03-T05)
+            service_engagements,  # the engagement a service purchase starts (P-03-T06)
         )
         from .matching import register
 
@@ -33,6 +34,7 @@ class PaymentsConfig(AppConfig):
         receipts.register()  # receipt PDF + email on success (P-02-T10)
         pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
         service_bills.register()  # service purchase → the organisation's paid bill (P-03-T05)
+        service_engagements.register()  # service purchase → engaged engagement (P-03-T06)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
