@@ -94,6 +94,41 @@ export interface ColumnsProposal {
   export_types: { key: ExportType; label: string }[];
 }
 
+export type DecisionKind = "account" | "tax" | "gifi" | "contact" | "item" | "asset" | "column";
+export type DecisionState = "pending" | "accepted" | "changed" | "skipped";
+
+export interface Decision {
+  id: string;
+  kind: DecisionKind;
+  source_key: string;
+  suggestion: Record<string, unknown>;
+  reason: string;
+  decision: DecisionState;
+  final: Record<string, unknown>;
+  one_by_one: boolean;
+  decided_by: string | null;
+  decided_at: string | null;
+}
+
+export interface DecisionPage {
+  count: number;
+  counts: Record<DecisionState, number>;
+  offset: number;
+  limit: number;
+  next_offset: number | null;
+  prev_offset: number | null;
+  results: Decision[];
+  stats: Record<string, unknown>;
+}
+
+export interface DecisionChange {
+  action: "accepted" | "changed" | "skipped";
+  ids?: string[];
+  kind?: DecisionKind;
+  all_pending?: boolean;
+  final?: Record<string, unknown>;
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -139,5 +174,31 @@ export const xeroImportApi = {
     apiRequest<ImportFile | (Refusal & { errors?: { message: string }[] })>(
       `${fileUrl(org, batch, file)}/columns`,
       { method: "PUT", body },
+    ),
+  build: (org: string, batch: string) =>
+    apiRequest<Record<string, unknown>>(`${batchUrl(org, batch)}/decisions/build`, {
+      method: "POST",
+    }),
+  decisions: (
+    org: string,
+    batch: string,
+    query: {
+      kind: DecisionKind;
+      decision?: DecisionState;
+      q?: string;
+      offset?: number;
+      limit?: number;
+    },
+  ) => {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== undefined && value !== "") params.set(key, String(value));
+    }
+    return apiRequest<DecisionPage>(`${batchUrl(org, batch)}/decisions?${params.toString()}`);
+  },
+  decide: (org: string, batch: string, change: DecisionChange) =>
+    apiRequest<{ updated: number; results: Decision[]; left: Decision[] }>(
+      `${batchUrl(org, batch)}/decisions`,
+      { method: "PATCH", body: change },
     ),
 };

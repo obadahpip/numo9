@@ -424,4 +424,139 @@ export const xm = defineMessages({
     defaultMessage: "Map columns of {name}",
     description: "Button on a file card",
   },
+  prepare: {
+    id: "xeroImport.prepare",
+    defaultMessage: "Prepare the review",
+    description: "Button: run the mappers",
+  },
+  prepareIntro: {
+    id: "xeroImport.prepareIntro",
+    defaultMessage:
+      "Numo9 reads your files and proposes every mapping with its reason: account types and numbers, GIFI, tax codes, contacts, items and fixed assets.",
+    description: "Review step intro",
+  },
+  reviewTabs: {
+    id: "xeroImport.reviewTabs",
+    defaultMessage: "What to review",
+    description: "Tab list name",
+  },
+  tabAccounts: {
+    id: "xeroImport.tabAccounts",
+    defaultMessage: "Accounts",
+    description: "Review tab",
+  },
+  acceptGifi: {
+    id: "xeroImport.acceptGifi",
+    defaultMessage: "Accept all GIFI suggestions",
+    description: "Bulk button",
+  },
+  acceptSafe: {
+    id: "xeroImport.acceptSafe",
+    defaultMessage: "Accept all safe account mappings",
+    description: "Bulk button",
+  },
+  oneByOne: {
+    id: "xeroImport.oneByOne",
+    defaultMessage: "Retypes, renumbers and the 820 split are confirmed one by one.",
+    description: "Bulk bar note",
+  },
+  search: {
+    id: "xeroImport.search",
+    defaultMessage: "Search accounts",
+    description: "Search field",
+  },
+  keyboard: {
+    id: "xeroImport.keyboard",
+    defaultMessage:
+      "Keyboard: ↑ / ↓ row · Enter accept · E change · S skip · / search · Shift+A accept the GIFI group",
+    description: "Keyboard help",
+  },
+  accountsCaption: {
+    id: "xeroImport.accountsCaption",
+    defaultMessage: "Xero accounts and Numo9's suggestions",
+    description: "Table caption",
+  },
+  colAccount: {
+    id: "xeroImport.colAccount",
+    defaultMessage: "Xero account",
+    description: "Column",
+  },
+  colSuggestions: {
+    id: "xeroImport.colSuggestions",
+    defaultMessage: "Suggestions",
+    description: "Column",
+  },
+  colDecision: { id: "xeroImport.colDecision", defaultMessage: "Decision", description: "Column" },
+  accountRow: {
+    id: "xeroImport.accountRow",
+    defaultMessage: "Account {code} {name}",
+    description: "Row name",
+  },
+  split820: {
+    id: "xeroImport.split820",
+    defaultMessage: "820 Sales Tax split",
+    description: "Row name of the split",
+  },
+  chipRetype: {
+    id: "xeroImport.chipRetype",
+    defaultMessage: "Retype → {to}",
+    description: "Suggestion chip",
+  },
+  chipRenumber: {
+    id: "xeroImport.chipRenumber",
+    defaultMessage: "Renumber → {to}",
+    description: "Suggestion chip",
+  },
+  chipPair: {
+    id: "xeroImport.chipPair",
+    defaultMessage: "Kept next to {to}",
+    description: "Suggestion chip",
+  },
+  chipSplit: {
+    id: "xeroImport.chipSplit",
+    defaultMessage: "Split into 5 tax accounts",
+    description: "Suggestion chip",
+  },
+  chipGifi: {
+    id: "xeroImport.chipGifi",
+    defaultMessage: "GIFI {code} · {confidence} %",
+    description: "Suggestion chip",
+  },
+  accept: { id: "xeroImport.accept", defaultMessage: "Accept", description: "Button" },
+  change: { id: "xeroImport.change", defaultMessage: "Change", description: "Button" },
+  skip: { id: "xeroImport.skip", defaultMessage: "Skip", description: "Button" },
+  save: { id: "xeroImport.save", defaultMessage: "Save", description: "Button" },
+  editCode: { id: "xeroImport.editCode", defaultMessage: "Code", description: "Field" },
+  editSubtype: { id: "xeroImport.editSubtype", defaultMessage: "Sub-type", description: "Field" },
+  statePending: {
+    id: "xeroImport.statePending",
+    defaultMessage: "To review",
+    description: "Decision state",
+  },
+  stateAccepted: {
+    id: "xeroImport.stateAccepted",
+    defaultMessage: "Accepted",
+    description: "Decision state",
+  },
+  stateChanged: {
+    id: "xeroImport.stateChanged",
+    defaultMessage: "Changed",
+    description: "Decision state",
+  },
+  stateSkipped: {
+    id: "xeroImport.stateSkipped",
+    defaultMessage: "Skipped",
+    description: "Decision state",
+  },
+  bulkDone: {
+    id: "xeroImport.bulkDone",
+    defaultMessage: "{done, plural, one {# decision saved} other {# decisions saved}}.",
+    description: "Bulk result",
+  },
+  bulkLeft: {
+    id: "xeroImport.bulkLeft",
+    defaultMessage:
+      "{done, plural, one {# decision saved} other {# decisions saved}}; {left, plural, one {# needs} other {# need}} your review one by one.",
+    description: "Bulk result",
+  },
 });
