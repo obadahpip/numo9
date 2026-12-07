@@ -31227,3 +31227,87 @@ msgstr ""
 
 msgid "document request uploads"
 msgstr ""
+
+msgid "What we need from you to close the year and prepare the corporate tax return."
+msgstr ""
+
+msgid "Bank statements for the last month of the year (every account)"
+msgstr ""
+
+msgid "Credit card statements for the last month of the year"
+msgstr ""
+
+msgid "Loan, line of credit and lease statements at year-end"
+msgstr ""
+
+msgid "Shareholder loan and dividend details for the year"
+msgstr ""
+
+msgid "Invoices for equipment or vehicles bought or sold this year"
+msgstr ""
+
+msgid "Inventory count at year-end (if you keep stock)"
+msgstr ""
+
+msgid "Letters or notices from the CRA received this year"
+msgstr ""
+
+msgid "GST/HST quarter"
+msgstr ""
+
+msgid "Documents for the quarter's GST/HST return."
+msgstr ""
+
+msgid "Bank and credit card statements for the quarter"
+msgstr ""
+
+msgid "Sales invoices or a sales summary for the quarter"
+msgstr ""
+
+msgid "Purchase receipts and bills showing the GST/HST paid"
+msgstr ""
+
+msgid "Notes on unusual sales or purchases (exports, exempt sales)"
+msgstr ""
+
+msgid "Payroll onboarding"
+msgstr ""
+
+msgid "What we need to start running your payroll."
+msgstr ""
+
+msgid "Employee list with start dates, pay rates and pay frequency"
+msgstr ""
+
+msgid "Federal and provincial TD1 forms for each employee"
+msgstr ""
+
+msgid "Direct deposit form or void cheque for each employee"
+msgstr ""
+
+msgid "CRA confirmation of your payroll program account (RP)"
+msgstr ""
+
+msgid "Last pay stubs and year-to-date totals from your previous payroll"
+msgstr ""
+
+msgid "New client"
+msgstr ""
+
+msgid "Getting to know your business: records we need when we start working together."
+msgstr ""
+
+msgid "Articles of incorporation and the latest annual return"
+msgstr ""
+
+msgid "CRA letter confirming your Business Number"
+msgstr ""
+
+msgid "Photo ID of the signing officer"
+msgstr ""
+
+msgid "Bank and credit card statements since your last year-end"
+msgstr ""
+
+msgid "Last year's financial statements and tax return"
+msgstr ""

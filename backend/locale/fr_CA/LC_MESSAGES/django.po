@@ -33084,3 +33084,87 @@ msgstr "fichier versé à une demande de documents"
 
 msgid "document request uploads"
 msgstr "fichiers versés aux demandes de documents"
+
+msgid "What we need from you to close the year and prepare the corporate tax return."
+msgstr "Ce qu’il nous faut pour clôturer l’exercice et préparer la déclaration de revenus de la société."
+
+msgid "Bank statements for the last month of the year (every account)"
+msgstr "Relevés bancaires du dernier mois de l’exercice (tous les comptes)"
+
+msgid "Credit card statements for the last month of the year"
+msgstr "Relevés de carte de crédit du dernier mois de l’exercice"
+
+msgid "Loan, line of credit and lease statements at year-end"
+msgstr "Relevés de prêts, de marges de crédit et de contrats de location à la fin de l’exercice"
+
+msgid "Shareholder loan and dividend details for the year"
+msgstr "Détail des prêts d’actionnaires et des dividendes de l’exercice"
+
+msgid "Invoices for equipment or vehicles bought or sold this year"
+msgstr "Factures d’équipement ou de véhicules achetés ou vendus pendant l’exercice"
+
+msgid "Inventory count at year-end (if you keep stock)"
+msgstr "Dénombrement des stocks à la fin de l’exercice (si vous avez des stocks)"
+
+msgid "Letters or notices from the CRA received this year"
+msgstr "Lettres ou avis de l’ARC reçus pendant l’exercice"
+
+msgid "GST/HST quarter"
+msgstr "Trimestre de TPS/TVH"
+
+msgid "Documents for the quarter's GST/HST return."
+msgstr "Documents pour la déclaration de TPS/TVH du trimestre."
+
+msgid "Bank and credit card statements for the quarter"
+msgstr "Relevés bancaires et de carte de crédit du trimestre"
+
+msgid "Sales invoices or a sales summary for the quarter"
+msgstr "Factures de vente ou sommaire des ventes du trimestre"
+
+msgid "Purchase receipts and bills showing the GST/HST paid"
+msgstr "Reçus et factures d’achat indiquant la TPS/TVH payée"
+
+msgid "Notes on unusual sales or purchases (exports, exempt sales)"
+msgstr "Notes sur les ventes ou achats inhabituels (exportations, ventes exonérées)"
+
+msgid "Payroll onboarding"
+msgstr "Mise en place de la paie"
+
+msgid "What we need to start running your payroll."
+msgstr "Ce qu’il nous faut pour commencer à faire votre paie."
+
+msgid "Employee list with start dates, pay rates and pay frequency"
+msgstr "Liste des employés avec dates d’entrée, taux de rémunération et fréquence de paie"
+
+msgid "Federal and provincial TD1 forms for each employee"
+msgstr "Formulaires TD1 fédéral et provincial pour chaque employé"
+
+msgid "Direct deposit form or void cheque for each employee"
+msgstr "Formulaire de dépôt direct ou chèque annulé pour chaque employé"
+
+msgid "CRA confirmation of your payroll program account (RP)"
+msgstr "Confirmation de l’ARC de votre compte de programme de retenues sur la paie (RP)"
+
+msgid "Last pay stubs and year-to-date totals from your previous payroll"
+msgstr "Derniers talons de paie et cumuls annuels de votre ancienne paie"
+
+msgid "New client"
+msgstr "Nouveau client"
+
+msgid "Getting to know your business: records we need when we start working together."
+msgstr "Faire connaissance avec votre entreprise : les documents qu’il nous faut pour commencer à travailler ensemble."
+
+msgid "Articles of incorporation and the latest annual return"
+msgstr "Statuts constitutifs et dernière déclaration annuelle"
+
+msgid "CRA letter confirming your Business Number"
+msgstr "Lettre de l’ARC confirmant votre numéro d’entreprise"
+
+msgid "Photo ID of the signing officer"
+msgstr "Pièce d’identité avec photo du signataire autorisé"
+
+msgid "Bank and credit card statements since your last year-end"
+msgstr "Relevés bancaires et de carte de crédit depuis votre dernière fin d’exercice"
+
+msgid "Last year's financial statements and tax return"
+msgstr "États financiers et déclaration de revenus de l’an dernier"
