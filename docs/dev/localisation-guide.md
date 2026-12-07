@@ -80,7 +80,14 @@ your new entries to the `.po` files rather than committing a full re-ordering.)
   `body.en-ca.txt`, `body.html.en-ca.mjml`… — add the French file next to each English one.
 - PDF templates use `{% translate "Invoice" %}` / `{% blocktranslate with number=… %}`; the
   document's language comes from `DocumentLocaleResolver` (contact → Quebec rule → organisation →
-  en-CA), never from the sender's interface language.
+  en-CA), never from the sender's interface language, and is frozen when the document is issued
+  (`numo9.documents.issued`, X-02-T24).
+- Formats in PDFs (X-02-T26): `{% load documents %}` then `|money:document_locale`
+  (`1 234,56 $`), `|docdate:document_locale` (`7 nov. 2026`), `|date_long:document_locale`
+  (`7 novembre 2026`), `|percent:document_locale` (`13 %`) and `|quoted:document_locale`
+  (`« … »`). `<html lang>` is the BCP 47 tag (`fr-CA`), so prose (`p`, `.notes`, `td.text`) is
+  hyphenated in the document's language; amounts (`.num`) never are. The Inter / DejaVu Sans
+  fonts are embedded and carry every French glyph.
 
 ## 3. ICU rules
 

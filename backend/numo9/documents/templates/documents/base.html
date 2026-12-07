@@ -4,8 +4,11 @@
   Page geometry is fixed here: Letter 8.5 × 11 in, 1 in margins (gap-43). Self-contained:
   inline CSS only, no external URLs (the renderer refuses them).
   Brand colours mirror packages/ui/tokens/tokens.json (checked by tests/test_documents_pdf.py).
+  X-02-T26: lang is the BCP 47 tag (fr-CA) so WeasyPrint hyphenates text in the document's
+  language (hyphens: auto on prose; never on amounts, codes or numbers); fonts are the
+  embedded Inter / DejaVu Sans subsets, which carry é è à ç ô « » and the no-break spaces.
 {% endcomment %}
-<html lang="{{ document_locale }}">
+<html lang="{{ document_lang_tag|default:document_locale }}">
 <head>
 <meta charset="utf-8">
 <title>{% block title %}{% endblock %}</title>
@@ -52,7 +55,8 @@
   th { text-align: start; font-size: 8pt; text-transform: uppercase; color: #5B6472;
        border-block-end: 1pt solid #D9DCE1; padding: 4pt 0; }
   td { padding: 4pt 0; border-block-end: 0.5pt solid #EEF0F3; vertical-align: top; }
-  .num { text-align: end; font-variant-numeric: tabular-nums; }
+  .num { text-align: end; font-variant-numeric: tabular-nums; hyphens: manual; }
+  p, li, .notes, td.text, .hyphenate { hyphens: auto; overflow-wrap: break-word; }
   /* U-07-T08: watermark of a demo (or other flagged) document — repeated on every page. */
   .document-watermark {
     position: fixed;
