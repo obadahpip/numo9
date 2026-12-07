@@ -1,7 +1,7 @@
 # Runtime dependencies (all environments)
 Django==5.2.19
 dj-database-url==2.3.0
-psycopg[binary]==3.3.8
+psycopg[binary]==3.3.9
 gunicorn==26.2.0
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
@@ -13,54 +13,54 @@ cryptography==50.0.2
 structlog==26.1.0
 sentry-sdk[django]==2.73.0
 # Sign-up, email verification, login, password reset, 2FA — headless API (A-02)
-django-allauth==65.21.1
+django-allauth==65.23.0
 # allauth.socialaccount: OpenID Connect ID tokens of Google and Microsoft (A-02-T16)
 pyjwt[crypto]==2.15.1
 requests==2.34.2
 # Argon2id password hashing (A-02-T02)
 argon2-cffi==25.1.0
 # Redis client for the shared cache: login rate limits and lockouts (A-02-T03, S-03-T07)
-redis==8.1.0
+redis==8.2.0
 # allauth.mfa (A-02-T05): QR codes (SVG) for TOTP enrolment; fido2 is imported by allauth's MFA
 # API even though passkeys are not enabled
 qrcode==8.2
 fido2==2.2.1
 # Background jobs: Celery with Redis broker and results (A-08-T01)
-celery==5.6.3
+celery==5.7.0
 # Schedules in the database for Celery beat (A-08-T05)
 django-celery-beat==2.9.0
 # Telephone numbers: parse, validate and store as E.164 (A-05-T02 organisation settings)
-phonenumbers==9.0.43
+phonenumbers==9.0.44
 # Transactional email through the provider's API + delivery webhooks (A-07-T03, T08)
-django-anymail==15.2
+django-anymail==15.3
 # Feature flags per organisation, practice, user or percentage (U-06-T12)
 django-waffle==5.0.0
 # Hierarchical practice groups of organisations, materialised path (V-02-T02)
 django-treebeard==7.0.3
 # Email templates: MJML compiled to email HTML by mrml (Rust; no Node.js at runtime) (A-07-T04)
-mrml==0.2.4
+mrml==0.2.5
 # DNS checks of sending domains: SPF, DKIM, DMARC, return path (A-07-T06)
 dnspython==2.9.2
 # Spreadsheet exports (A-04-T08 audit log; B-03 contact import/export)
 openpyxl==3.1.5
 # Typed rows with row-level errors for payroll edition uploads (N-12-T04)
 pydantic==2.14.4
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
 defusedxml==0.7.1
 # Stripe Product/Price sync of package prices (U-02-T12); subscription billing (U-04)
-stripe==17.0.0
+stripe==17.1.0
 # Documents (A-06): S3-compatible object storage (Hetzner Object Storage, MinIO in dev)
 django-storages[s3]==1.14.6
-boto3==1.44.3
+boto3==1.44.15
 # File type from the content, not the name (A-06-T03); needs libmagic1 in the image
 python-magic==0.4.27
 # Previews and thumbnails (A-06-T05): images incl. HEIC, and the first page of PDFs
 pillow==13.0.0
-pillow-heif==1.8.1
+pillow-heif==1.9.0
 pypdfium2==5.15.2
 # Receipt and bill capture (E-05, ADR-0012): PDF text layer with word boxes, Tesseract OCR (needs
 # tesseract-ocr + tesseract-ocr-eng + tesseract-ocr-fra in the image)
-pdfplumber==0.11.10
+pdfplumber==0.11.11
 pytesseract==0.3.13
 # Recurring journal schedules: RFC 5545 RRULE parsing and occurrences (C-04-T04, T05)
 python-dateutil==2.9.0.post0
@@ -83,5 +83,5 @@ jsonschema==4.26.0
 nh3==0.3.8
 # Tax-payment provider adapters (P-06, ADR-0017): HTTP client with timeouts / mTLS, retries with
 # backoff on idempotent operations only
-httpx==0.28.1
-tenacity==9.1.2
+httpx==0.29.0
+tenacity==9.2.1
