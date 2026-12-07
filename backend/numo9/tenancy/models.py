@@ -318,6 +318,14 @@ class OrganisationMember(models.Model):
         verbose_name=_("user"),
     )
     role = models.CharField(_("role"), max_length=32, choices=OrganisationRole.choices)
+    # The client portal (O-05-T02): members open ``/portal/<org>`` unless this is turned off for
+    # them (the person keeps the full app their role allows; only the portal is closed).
+    portal_access = models.BooleanField(
+        _("client portal access"),
+        default=True,
+        db_default=True,
+        help_text=_("The person may open the organisation's client portal."),
+    )
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta:

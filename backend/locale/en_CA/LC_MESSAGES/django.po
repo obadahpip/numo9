@@ -33540,3 +33540,18 @@ msgstr ""
 
 msgid "Something went wrong with this task. Nothing was changed."
 msgstr ""
+
+msgid "Clients open their portal: what needs them, invoices, loans and their package"
+msgstr ""
+
+msgid "Clients read their messages with their accountant"
+msgstr ""
+
+msgid "Clients write to their accountant"
+msgstr ""
+
+msgid "Clients approve or reject bills, pay runs and tax payments from their portal"
+msgstr ""
+
+msgid "The person may open the organisation's client portal."
+msgstr ""

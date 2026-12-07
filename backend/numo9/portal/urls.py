@@ -1,0 +1,17 @@
+"""Client portal routes, mounted under /api/v1/ (O-05)."""
+
+from django.urls import path
+
+from . import api
+
+ORG = "o/<uuid:org>/portal/"
+
+urlpatterns = [
+    # The portal's organisation switcher (O-05-T02): the person's own memberships.
+    path(
+        "me/portal-organisations",
+        api.MyPortalOrganisationsView.as_view(),
+        name="me-portal-organisations",
+    ),
+    path(f"{ORG}session", api.PortalSessionView.as_view(), name="portal-session"),
+]
