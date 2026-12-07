@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2288   Remaining: 499   Progress: 82.10%
+TOTAL ATOMIC TASKS: 2787   Completed: 2289   Remaining: 498   Progress: 82.13%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2970,7 +2970,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart   [workflow, trend script and chart built and tested on sample summaries; missing for ✅: a nightly result actually posted from the 500-org fixture (needs the staging-sized server + its URL/password in the `scale` environment; ADR-0002, at deployment).]
 
 [T-03]
-❌ T-03-T01 — Training plan: roles × modules matrix (platform owner, practice admin, accountant, payroll specialist, org owner, org user, employee), session list and durations
+✅ T-03-T01 — Training plan: roles × modules matrix (platform owner, practice admin, accountant, payroll specialist, org owner, org user, employee), session list and durations
 ❌ T-03-T02 — Prepare training org from U-07 demo seed with revision, filed GST periods, payroll, assets, loans
 ❌ T-03-T03 — Script + record: Platform-owner — packages/prices, founding counter, demo manager, impersonation audit, feature flags, monitoring/backups screens
 ❌ T-03-T04 — Script + record: Accountant workspace — directory, groups/tags, saved views, bulk edit, cross-org dashboards, staff assignment

@@ -74,6 +74,8 @@ nav:
       - "Organisation admin guide": guides/organisation-admin.md
       - "Accountant guide — part 1": guides/accountant-part-1.md
       - "Accountant guide — part 2": guides/accountant-part-2.md
+  - Training:
+      - "Training plan": training/plan.md
   - Runbook:
       - runbook/index.md
       - "Incident response": runbook/incident-response.md
