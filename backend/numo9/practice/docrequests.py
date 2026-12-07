@@ -136,6 +136,29 @@ def link_document(
     return upload, True
 
 
+# ---- audit (O-03-T14) ---------------------------------------------------------------------------
+
+
+def audit(action: str, request: DocumentRequest, *, user: Any = None, **meta: Any) -> None:
+    """One audit event of the request in the requested organisation's log (and the practice's):
+    ``practice.request.<action>`` — created, sent, cancelled, completed, item_uploaded,
+    item_accepted, item_rejected, item_not_applicable, item_reopened, reminder_sent."""
+    from numo9.audit.service import record
+
+    record(
+        f"practice.request.{action}",
+        obj=request,
+        organisation=request.organisation,
+        practice=request.practice,
+        actor=user,
+        meta={"number": request.number, **meta},
+    )
+
+
+def _audit_item(action: str, item: DocumentRequestItem, user: Any, **meta: Any) -> None:
+    audit(action, item.request, user=user, item=str(item.public_id), label=item.label, **meta)
+
+
 # ---- creating and editing (O-03-T05) ------------------------------------------------------------
 
 
@@ -273,6 +296,7 @@ def create_request(
             request.full_clean(exclude=["practice", "created_by", "organisation", "number"])
         request.save()
         _write_items(request, cleaned, user)
+        audit("created", request, user=user, items=len(cleaned), source=source_key)
     return request
 
 
@@ -342,6 +366,7 @@ def close_if_complete(request: DocumentRequest, *, user: Any = None) -> bool:
     request.status = Status.COMPLETED
     request.completed_at = timezone.now()
     request.save(update_fields=["status", "completed_at", "updated_at"])
+    audit("completed", request, user=user)
     for hook in COMPLETED_HOOKS:
         hook(request)
     return True
@@ -425,6 +450,7 @@ def send(request: DocumentRequest, *, user: Any = None) -> list[Any]:
         request.save(update_fields=["status", "sent_at", "sent_by", "updated_at"])
         for person in recipients:
             email("document_request_sent", person, request, "practice.request.sent")
+        audit("sent", request, user=user, recipients=len(recipients))
     return recipients
 
 
@@ -442,6 +468,7 @@ def cancel(request: DocumentRequest, *, user: Any = None, reason: str = "") -> N
     request.cancelled_at = timezone.now()
     request.cancelled_reason = reason[:1000]
     request.save(update_fields=["status", "cancelled_at", "cancelled_reason", "updated_at"])
+    audit("cancelled", request, user=user, reason=request.cancelled_reason)
 
 
 # ---- the item state machine ---------------------------------------------------------------------
@@ -514,6 +541,14 @@ def upload_received(
         row.status = Item.UPLOADED
         row.review_comment = ""
         row.na_reason = ""
+        _audit_item(
+            "item_uploaded",
+            row,
+            user,
+            document=str(document.public_id),
+            version=upload.version,
+            duplicate=duplicate or not created,
+        )
         _moved(row, ["status", "review_comment", "na_reason"], user)
     return row, upload, created
 
@@ -539,6 +574,7 @@ def accept(item: DocumentRequestItem, *, user: Any) -> DocumentRequestItem:
         row.status = Item.ACCEPTED
         row.review_comment = ""
         row.reviewed_by, row.reviewed_at = user, timezone.now()
+        _audit_item("item_accepted", row, user, document=str(upload.document.public_id))
         return _moved(row, ["status", "review_comment", "reviewed_by", "reviewed_at"], user)
 
 
@@ -552,6 +588,7 @@ def reject(item: DocumentRequestItem, *, user: Any, comment: str) -> DocumentReq
         row.status = Item.REJECTED
         row.review_comment = comment[:1000]
         row.reviewed_by, row.reviewed_at = user, timezone.now()
+        _audit_item("item_rejected", row, user, comment=row.review_comment)
         return _moved(row, ["status", "review_comment", "reviewed_by", "reviewed_at"], user)
 
 
@@ -572,6 +609,7 @@ def mark_not_applicable(
         if staff:
             row.reviewed_by, row.reviewed_at = user, timezone.now()
             fields += ["reviewed_by", "reviewed_at"]
+        _audit_item("item_not_applicable", row, user, reason=row.na_reason, by_staff=staff)
         return _moved(row, fields, user)
 
 
@@ -582,4 +620,5 @@ def reopen(item: DocumentRequestItem, *, user: Any) -> DocumentRequestItem:
         _check_move(row, Item.PENDING, staff=True)
         row.status = Item.PENDING
         row.na_reason = ""
+        _audit_item("item_reopened", row, user)
         return _moved(row, ["status", "na_reason"], user)

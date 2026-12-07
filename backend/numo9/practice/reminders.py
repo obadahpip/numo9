@@ -24,7 +24,7 @@ from typing import Any
 
 from django.db import IntegrityError, transaction
 
-from .docrequests import email, items_of, owners
+from .docrequests import audit, email, items_of, owners
 from .models import (
     DocumentRequest,
     DocumentRequestItemStatus,
@@ -86,6 +86,7 @@ def remind(request: DocumentRequest, today: dt.date) -> str | None:
                 sent_on=today,
                 recipients=len(people),
             ).save()
+            audit("reminder_sent", request, step=step, due_date=due.isoformat(), people=len(people))
             for person in people:
                 email(
                     "document_request_reminder",

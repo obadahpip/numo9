@@ -7223,6 +7223,8 @@
     "practicePages": {
       "engagements": "Mandats",
       "engagementsHint": "Page du cabinet — tableau et liste des mandats · g e",
+      "requests": "Demandes de documents",
+      "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r",
       "services": "Services",
       "servicesHint": "Page du cabinet — catalogue des services et prix"
     },

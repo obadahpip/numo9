@@ -2,13 +2,13 @@
  * Practice pages in global search (A-09 registry for the practice context; O-01-T15): typing a
  * page's name or one of its keywords in the "Go to…" dialog (Ctrl/⌘+K on practice pages) lists
  * the page before the organisations; Enter opens it. Later practice deliverables (engagements,
- * O-02) add their entry here. Matching ignores case and accents; every typed word must start a
+ * O-02; document requests, O-03) add their entry here. Matching ignores case and accents; every typed word must start a
  * word of the label or a keyword (English and French keywords both count).
  */
 import { normaliseForSearch } from "@numo9/ui";
 
 import { defineMessages, type FormatMessage, type MessageDescriptor } from "@/i18n";
-import { practiceEngagementsUrl, practiceServicesUrl } from "@/routing/routes";
+import { practiceEngagementsUrl, practiceRequestsUrl, practiceServicesUrl } from "@/routing/routes";
 
 const labels = defineMessages({
   services: {
@@ -25,6 +25,16 @@ const labels = defineMessages({
     id: "palette.practicePages.engagementsHint",
     defaultMessage: "Practice page — engagements board and list · g e",
     description: "Under the Engagements result in global search",
+  },
+  requests: {
+    id: "palette.practicePages.requests",
+    defaultMessage: "Document requests",
+    description: "Global search result: the practice's document requests (O-03)",
+  },
+  requestsHint: {
+    id: "palette.practicePages.requestsHint",
+    defaultMessage: "Practice page — checklists of documents sent to clients · g r",
+    description: "Under the Document requests result in global search",
   },
   servicesHint: {
     id: "palette.practicePages.servicesHint",
@@ -57,11 +67,28 @@ export const PRACTICE_PAGES: PracticePage[] = [
     keywords: ["engagement", "engagements", "pipeline", "board", "letters", "mandat", "mandats"],
     href: practiceEngagementsUrl,
   },
+  {
+    id: "practice-requests",
+    label: labels.requests,
+    hint: labels.requestsHint,
+    keywords: [
+      "request",
+      "requests",
+      "documents",
+      "checklist",
+      "uploads",
+      "demande",
+      "demandes",
+      "pièces",
+    ],
+    href: practiceRequestsUrl,
+  },
 ];
 
 /** Two-key "go to" shortcuts of the practice pages (O-02-T17): `g` then the letter. */
 export const PRACTICE_GO_KEYS: Record<string, (practice: string) => string> = {
   e: practiceEngagementsUrl,
+  r: practiceRequestsUrl,
 };
 
 /** How long after `g` the second key counts. */

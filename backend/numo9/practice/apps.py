@@ -38,3 +38,8 @@ class PracticeConfig(AppConfig):
 
         # "Outstanding document requests" on the practice home (O-03-T13, V-04).
         register_requests_tile()
+
+        from .search import register as register_search
+
+        # Sent requests in the organisation's global search (O-03-T14, A-09).
+        register_search()

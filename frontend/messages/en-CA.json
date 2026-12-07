@@ -7223,6 +7223,8 @@
     "practicePages": {
       "engagements": "Engagements",
       "engagementsHint": "Practice page — engagements board and list · g e",
+      "requests": "Document requests",
+      "requestsHint": "Practice page — checklists of documents sent to clients · g r",
       "services": "Services",
       "servicesHint": "Practice page — service catalogue and prices"
     },
