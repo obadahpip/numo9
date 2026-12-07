@@ -11,7 +11,8 @@ days before or after it, the link to the invoice).
   transaction commits, kind ``sales.invoice_reminder``). Bounced addresses are suppressed by the
   mail service and come back as failed messages. No address → ``skipped`` (``no_email``).
 - ``sms`` and ``whatsapp`` — ``StubTextChannel``: no provider is connected yet, so a reminder is
-  **recorded, never sent**: the text it would send and to which numbers (E.164) come back as
+  **recorded, never sent**: the text it would send (``reminder_texts``, X-02-T42: EN/FR within
+  the SMS segment budget) and to which numbers (E.164) come back as
   ``would_send``; no valid number → ``skipped`` (``no_phone``). A real adapter registers under
   the same name (``register_reminder_channel``) once a provider is chosen.
 
@@ -24,7 +25,7 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from numo9.notifications.messaging import compose, e164
+from numo9.notifications.messaging import e164
 
 from .models import ReminderChannelKind
 
@@ -130,10 +131,11 @@ class StubTextChannel:
         numbers = phone_recipients(message.contact)
         if not numbers:
             return ReminderResult(self.name, "skipped", reason="no_phone")
-        context = message.context
-        title = str(context.get("subject") or context.get("title") or "")
-        body = str(context.get("text") or "")
-        text = compose(title, body, str(context.get("link") or ""))
+        # X-02-T42: a short text per reminder template in the customer's language, within the SMS
+        # segment budget (one segment when it fits, else multipart; the link is never cut).
+        from .reminder_texts import reminder_text
+
+        text = reminder_text(message.template, message.language, message.context)
         logger.info(
             "reminder.would_send",
             extra={"channel": self.name, "invoice": str(message.invoice.public_id)},

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2384   Remaining: 403   Progress: 85.54%
+TOTAL ATOMIC TASKS: 2787   Completed: 2385   Remaining: 402   Progress: 85.58%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3120,7 +3120,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-02-T39 — Bilingual PDF layout option (two-column EN/FR labels) for invoice, quote, credit note, statement [EXTRA]
 ✅ X-02-T40 — Email templates FR (MJML): invoice, revision, quote, credit note, statement, reminders before/after due, receipt, PO, remittance, payment failed, trial 7/3/1, dunning 3/5/7, invitations, 2FA, password reset, tax-payment confirmation, payroll ready
 ✅ X-02-T41 — Email language selection wiring: send path uses DocumentLocaleResolver; compose dialog shows/overrides language; sent-email log stores language
-❌ X-02-T42 — SMS/WhatsApp reminder templates FR within 70-char UCS-2 budget or multipart rule
+✅ X-02-T42 — SMS/WhatsApp reminder templates FR within 70-char UCS-2 budget or multipart rule
 ❌ X-02-T43 — In-app notifications and push payload FR (notification registry)
 ❌ X-02-T44 — Custom fields EN/FR labels (B-01) + send-time warning when FR label missing
 ❌ X-02-T45 — Template editor: side-by-side EN/FR preview with Canadian sample data (Montréal FR contact, Toronto EN contact)
