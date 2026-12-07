@@ -34150,3 +34150,69 @@ msgstr ""
 
 msgid "EFT file %(number)s"
 msgstr ""
+
+msgid "Total number of T4 slips filed"
+msgstr ""
+
+msgid "Employer's CPP contributions"
+msgstr ""
+
+msgid "Employer's second CPP contributions"
+msgstr ""
+
+msgid "Employer's EI premiums"
+msgstr ""
+
+msgid "Total deductions reported"
+msgstr ""
+
+msgid "Minus: remittances"
+msgstr ""
+
+msgid "Balance due"
+msgstr ""
+
+msgid "Total number of T4A slips filed"
+msgstr ""
+
+msgid "Other information amounts not reported in another box"
+msgstr ""
+
+msgid "Total number of T5 slips filed"
+msgstr ""
+
+msgid "T4 Summary"
+msgstr ""
+
+msgid "T4A Summary"
+msgstr ""
+
+msgid "T5 Summary"
+msgstr ""
+
+msgid "Tax year %(year)s"
+msgstr ""
+
+msgid "Remittances for the year are not available yet: the balance due or overpayment is shown once they are."
+msgstr ""
+
+msgid "This is a readable copy of the Summary. The Summary filed with the Canada Revenue Agency is the XML return."
+msgstr ""
+
+msgid "Your %(slip)s slip for %(year)s"
+msgstr ""
+
+msgid "Hello %(name)s,"
+msgstr ""
+
+msgid "Enclosed is your %(title)s for the %(year)s tax year. Use it to complete your income tax and benefit return."
+msgstr ""
+
+msgid "We filed the same information with the Canada Revenue Agency. If something looks wrong, contact us before you file your return."
+msgstr ""
+
+msgid "Keep this letter and the slip with your tax records."
+msgstr ""
+
+msgid "RL-1 Summary"
+msgstr ""

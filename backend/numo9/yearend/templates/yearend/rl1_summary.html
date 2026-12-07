@@ -1,0 +1,21 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}X-02-T34 — RL-1 Summary totals: Revenu Québec's French box titles in both locales (RLZ-1.S).{% endcomment %}
+{% block title %}Sommaire des relevés 1 {{ tax_year }}{% endblock %}
+{% block style %}
+  .note { font-size: 9pt; margin-block-start: 12pt; }
+  .en { color: #5B6472; font-size: 8pt; }
+{% endblock %}
+{% block content %}
+  <h1>Sommaire des relevés 1 (RLZ-1.S){% if rows and rows.0.title_en %} <span class="en">({% translate "RL-1 Summary" %})</span>{% endif %}</h1>
+  <p>Année d’imposition {{ tax_year }} · {{ count }} relevé{{ count|pluralize }} 1</p>
+  <table>
+    <thead><tr><th>Case</th><th>Description</th><th class="num">Montant</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr><td>{{ row.box }}</td><td class="text">{{ row.title_fr }}{% if row.title_en %} <span class="en">({{ row.title_en }})</span>{% endif %}</td><td class="num">{{ row.amount|money:document_locale }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">Copie lisible du sommaire. Le sommaire produit auprès de Revenu Québec est le fichier transmis.</p>
+{% endblock %}

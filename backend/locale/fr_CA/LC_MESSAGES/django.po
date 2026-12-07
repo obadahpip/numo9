@@ -35939,3 +35939,69 @@ msgstr "Ce paiement règle les factures énumérées ci-dessus. Merci."
 
 msgid "EFT file %(number)s"
 msgstr "Fichier TEF %(number)s"
+
+msgid "Total number of T4 slips filed"
+msgstr "Nombre total de feuillets T4 produits"
+
+msgid "Employer's CPP contributions"
+msgstr "Cotisations de l’employeur au RPC"
+
+msgid "Employer's second CPP contributions"
+msgstr "Deuxièmes cotisations de l’employeur au RPC"
+
+msgid "Employer's EI premiums"
+msgstr "Cotisations de l’employeur à l’AE"
+
+msgid "Total deductions reported"
+msgstr "Total des retenues déclarées"
+
+msgid "Minus: remittances"
+msgstr "Moins : versements"
+
+msgid "Balance due"
+msgstr "Solde dû"
+
+msgid "Total number of T4A slips filed"
+msgstr "Nombre total de feuillets T4A produits"
+
+msgid "Other information amounts not reported in another box"
+msgstr "Montants des autres renseignements non déclarés dans une autre case"
+
+msgid "Total number of T5 slips filed"
+msgstr "Nombre total de feuillets T5 produits"
+
+msgid "T4 Summary"
+msgstr "Sommaire T4"
+
+msgid "T4A Summary"
+msgstr "Sommaire T4A"
+
+msgid "T5 Summary"
+msgstr "Sommaire T5"
+
+msgid "Tax year %(year)s"
+msgstr "Année d’imposition %(year)s"
+
+msgid "Remittances for the year are not available yet: the balance due or overpayment is shown once they are."
+msgstr "Les versements de l’année ne sont pas encore disponibles : le solde dû ou le paiement en trop s’affichera ensuite."
+
+msgid "This is a readable copy of the Summary. The Summary filed with the Canada Revenue Agency is the XML return."
+msgstr "Ceci est une copie lisible du sommaire. Le sommaire produit auprès de l’Agence du revenu du Canada est la déclaration XML."
+
+msgid "Your %(slip)s slip for %(year)s"
+msgstr "Votre feuillet %(slip)s de %(year)s"
+
+msgid "Hello %(name)s,"
+msgstr "Bonjour %(name)s,"
+
+msgid "Enclosed is your %(title)s for the %(year)s tax year. Use it to complete your income tax and benefit return."
+msgstr "Vous trouverez ci-joint votre %(title)s pour l’année d’imposition %(year)s. Utilisez-le pour remplir votre déclaration de revenus et de prestations."
+
+msgid "We filed the same information with the Canada Revenue Agency. If something looks wrong, contact us before you file your return."
+msgstr "Nous avons transmis les mêmes renseignements à l’Agence du revenu du Canada. Si quelque chose vous semble inexact, communiquez avec nous avant de produire votre déclaration."
+
+msgid "Keep this letter and the slip with your tax records."
+msgstr "Conservez cette lettre et le feuillet avec vos documents fiscaux."
+
+msgid "RL-1 Summary"
+msgstr "Sommaire des relevés 1"
