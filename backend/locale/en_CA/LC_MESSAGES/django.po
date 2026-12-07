@@ -34556,3 +34556,6 @@ msgstr ""
 
 msgid "Hello,\n\nHere is revised invoice %(number)s (revision %(revision)s) for %(amount_due)s, due %(due_date)s. It replaces the version sent before. The PDF is attached.\n\nThank you for your business."
 msgstr ""
+
+msgid "These custom fields have no French label, so French readers see the English one: %(fields)s. Add the French label in Settings › Custom fields."
+msgstr ""

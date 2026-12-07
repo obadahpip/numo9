@@ -163,6 +163,20 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
             </span>
           ) : null}
         </div>
+        {(data.warnings ?? [])
+          .filter((warning) => warning.code === "custom_field_label_missing")
+          .map((warning) => (
+            <p
+              key={warning.code}
+              role="note"
+              className="rounded-md border border-border-warning p-3 text-sm"
+              data-warning={warning.code}
+            >
+              {fm(em.frenchLabelsMissing, {
+                fields: (warning.fields ?? []).map((field) => field.label).join(", "),
+              })}
+            </p>
+          ))}
         <div className="flex flex-col gap-1 text-sm" data-email-language={language}>
           <span id={`${ids}-language`} className="font-medium">
             {fm(em.language)}

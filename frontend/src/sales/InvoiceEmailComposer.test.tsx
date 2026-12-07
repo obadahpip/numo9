@@ -158,6 +158,24 @@ describe("InvoiceEmailComposer", () => {
     });
   });
 
+  it("warns when custom fields have no French label (X-02-T44)", async () => {
+    serve(
+      defaults({
+        warnings: [
+          {
+            code: "custom_field_label_missing",
+            message: "…",
+            fields: [{ key: "industry", label: "Industry", missing: ["label"] }],
+          },
+        ],
+      }),
+    );
+    render();
+    const note = await screen.findByText(/These custom fields have no French label/);
+    expect(note).toHaveTextContent("French readers see the English one: Industry.");
+    expect(screen.getByRole("button", { name: "Send" })).toBeEnabled(); // a warning, not a block
+  });
+
   it("explains that a draft can't be sent", async () => {
     serve(defaults({ sendable: false }));
     render();

@@ -83,6 +83,28 @@ def _revision(invoice: Invoice) -> int:
         return int(getattr(invoice.current_revision, "revision", 0) or 0)
 
 
+def send_warnings(invoice: Invoice, language: str) -> list[dict[str, Any]]:
+    """Non-blocking warnings for the composer (X-02-T44). ``custom_field_label_missing``: the
+    customer's filled custom fields without a French label, when the email or the invoice is in
+    French."""
+    from numo9.contacts.custom_fields import missing_label_warnings
+    from numo9.i18n.documents import document_locales
+
+    documents = document_locales(invoice.contact, invoice.organisation)
+    languages = {language, documents.primary, documents.secondary or ""}
+    if "fr-ca" not in languages:
+        return []
+    fields = missing_label_warnings(invoice.contact, "fr-ca")
+    if not fields:
+        return []
+    # In the sender's language (the request's), not the email's: the warning is for the sender.
+    message = _(
+        "These custom fields have no French label, so French readers see the English one: "
+        "%(fields)s. Add the French label in Settings › Custom fields."
+    ) % {"fields": ", ".join(f["label"] for f in fields)}
+    return [{"code": "custom_field_label_missing", "message": message, "fields": fields}]
+
+
 def default_email_language(invoice: Invoice) -> str:
     """The language the composer starts with: the contact's (no pick)."""
     return _locale(invoice)

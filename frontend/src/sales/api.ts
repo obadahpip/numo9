@@ -12,6 +12,12 @@ export interface InvoiceSend {
   viewed_at: string | null;
 }
 
+export interface SendWarning {
+  code: string;
+  message: string;
+  fields?: { key: string; label: string; missing: string[] }[];
+}
+
 export interface InvoiceEmailDefaults {
   to: string[];
   subject: string;
@@ -21,6 +27,8 @@ export interface InvoiceEmailDefaults {
   language_default?: string;
   /** The languages the composer offers (en-ca, fr-ca). */
   languages?: string[];
+  /** X-02-T44: non-blocking warnings, e.g. custom fields without a French label. */
+  warnings?: SendWarning[];
   file_name: string;
   sendable: boolean;
   sent_at: string | null;

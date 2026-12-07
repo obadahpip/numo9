@@ -111,6 +111,7 @@ class InvoiceEmailView(APIView):
                 "message": defaults.message,
                 "language": defaults.language,
                 "language_default": service.default_email_language(invoice),
+                "warnings": service.send_warnings(invoice, defaults.language),
                 "languages": list(SUPPORTED),
                 "file_name": service.pdf_file_name(invoice),
                 "sendable": invoice.status in service.SENDABLE,

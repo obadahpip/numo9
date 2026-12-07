@@ -35865,3 +35865,6 @@ msgstr "Facture révisée %(number)s de %(organisation)s"
 
 msgid "Hello,\n\nHere is revised invoice %(number)s (revision %(revision)s) for %(amount_due)s, due %(due_date)s. It replaces the version sent before. The PDF is attached.\n\nThank you for your business."
 msgstr "Bonjour,\n\nVoici la facture révisée %(number)s (révision %(revision)s) de %(amount_due)s, payable le %(due_date)s. Elle remplace la version envoyée précédemment. Le PDF est joint.\n\nMerci de votre confiance."
+
+msgid "These custom fields have no French label, so French readers see the English one: %(fields)s. Add the French label in Settings › Custom fields."
+msgstr "Ces champs personnalisés n’ont pas de libellé français : les lecteurs francophones voient le libellé anglais. Champs : %(fields)s. Ajoutez le libellé français dans Paramètres › Champs personnalisés."

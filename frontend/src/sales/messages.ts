@@ -81,6 +81,12 @@ export const em = defineMessages({
     defaultMessage: "Sent in {language, select, fr {French} other {English}}",
     description: "Accessible name of the language chip of an earlier send; language = fr / en",
   },
+  frenchLabelsMissing: {
+    id: "sales.email.frenchLabelsMissing",
+    defaultMessage:
+      "These custom fields have no French label, so French readers see the English one: {fields}. Add the French label in Settings › Custom fields.",
+    description: "Warning before sending (X-02-T44); fields = the fields' English labels",
+  },
   send: { id: "sales.email.send", defaultMessage: "Send", description: "Button" },
   sending: { id: "sales.email.sending", defaultMessage: "Sending…", description: "Busy button" },
   sent: {

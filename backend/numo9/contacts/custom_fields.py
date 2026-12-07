@@ -175,3 +175,44 @@ def _mismatch(definition: Any, problem: str, value: Any) -> ValidationError:
         code="contacts.custom_field.type_mismatch",
         params={"field": definition.label, "expected": expected, "value": repr(value)[:60]},
     )
+
+
+def missing_label_warnings(contact: Any, language: str) -> list[dict[str, Any]]:
+    """X-02-T44: the contact's filled custom fields that have no label in ``language``.
+
+    A field is listed when its own label, or the label of the option chosen on the contact (a
+    select), is missing in that language: printed or emailed in French, it would show the
+    English text. English is the source language and always present, so only French is
+    checked. Deleted fields are ignored. Each entry is ``{"key", "label", "missing":
+    ["label"] | ["option"] | both}``.
+    """
+    from .models import SOURCE_LANGUAGE, CustomFieldDefinition, CustomFieldRecordType
+
+    lang = str(language or "").lower().replace("_", "-")
+    values = getattr(contact, "custom_fields", None) or {}
+    if lang == SOURCE_LANGUAGE or not values:
+        return []
+    found: list[dict[str, Any]] = []
+    definitions = CustomFieldDefinition._base_manager.filter(
+        organisation_id=contact.organisation_id,
+        record_type=CustomFieldRecordType.CONTACT,
+        deleted_at__isnull=True,
+        key__in=list(values),
+    ).order_by("position", "id")
+    for definition in definitions:
+        missing = []
+        if not (definition.label_i18n or {}).get(lang):
+            missing.append("label")
+        chosen = values.get(definition.key)
+        for option in definition.options or []:
+            if option.get("value") == chosen and not (option.get("labels") or {}).get(lang):
+                missing.append("option")
+        if missing:
+            found.append(
+                {
+                    "key": definition.key,
+                    "label": definition.label_in(SOURCE_LANGUAGE),
+                    "missing": missing,
+                }
+            )
+    return found

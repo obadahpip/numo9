@@ -8678,7 +8678,8 @@
       "languageCustomer": "The customer's language is {language, select, fr {French} other {English}}.",
       "languageEnglish": "English",
       "languageFrench": "French",
-      "sentIn": "Sent in {language, select, fr {French} other {English}}"
+      "sentIn": "Sent in {language, select, fr {French} other {English}}",
+      "frenchLabelsMissing": "These custom fields have no French label, so French readers see the English one: {fields}. Add the French label in Settings › Custom fields."
     },
     "invoice": {
       "account": "Account",
