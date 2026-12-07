@@ -156,3 +156,52 @@ books:
       - user-guide/website-content-guide.md
       - user-guide/practice-services.md
       - user-guide/practice-engagements.md
+  - id: quickref-platform-owner
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — platform owner
+    audience: platform-owner
+    pages:
+      - training/quickref/platform-owner.md
+  - id: quickref-practice-admin
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — practice admin
+    audience: practice-admin
+    pages:
+      - training/quickref/practice-admin.md
+  - id: quickref-accountant
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — accountant
+    audience: accountant
+    pages:
+      - training/quickref/accountant.md
+  - id: quickref-payroll-specialist
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — payroll specialist
+    audience: payroll-specialist
+    pages:
+      - training/quickref/payroll-specialist.md
+  - id: quickref-org-owner
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — organisation owner
+    audience: org-owner
+    pages:
+      - training/quickref/org-owner.md
+  - id: quickref-org-user
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — organisation user
+    audience: org-user
+    pages:
+      - training/quickref/org-user.md
+  - id: quickref-employee
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — employee
+    audience: employee
+    pages:
+      - training/quickref/employee.md

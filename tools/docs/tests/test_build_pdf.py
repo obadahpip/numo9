@@ -162,3 +162,34 @@ def test_manifest_lists_every_pdf_with_its_sha256(tmp_path: Path) -> None:
         f"{hashlib.sha256(b'numo9-a.pdf').hexdigest()}  numo9-a.pdf",
         f"{hashlib.sha256(b'numo9-b.pdf').hexdigest()}  numo9-b.pdf",
     ]
+
+
+def test_every_role_has_a_quick_reference_card_of_at_most_two_pages() -> None:
+    cards = [b for b in load_books(ROOT / "docs" / "pdf" / "books.yml") if b.kind == "quickref"]
+    assert {b.id.removeprefix("quickref-") for b in cards} == {
+        "platform-owner",
+        "practice-admin",
+        "accountant",
+        "payroll-specialist",
+        "org-owner",
+        "org-user",
+        "employee",
+    }
+    assert all(b.max_pages == 2 and len(b.pages) == 1 for b in cards)
+    assert all(b.pages[0].startswith("training/quickref/") for b in cards)
+
+
+def test_a_card_over_its_page_limit_is_reported(tmp_path: Path) -> None:
+    pytest.importorskip("weasyprint")
+    from build_pdf import build
+
+    root = site(tmp_path)
+    long_page = root / "long"
+    long_page.mkdir()
+    filler = "".join(f"<p>Line {n} of a long card.</p>" for n in range(400))
+    (long_page / "index.html").write_text(
+        ARTICLE.replace("<h1", filler + "<h1", 1), encoding="utf-8"
+    )
+    card = Book(id="long", title="Long", pages=("long.md",), kind="quickref", max_pages=2)
+    [result] = build([card], site_dir=root, out_dir=tmp_path / "out")
+    assert result.pages > 2 and result.problems == [f"long: {result.pages} pages, the limit is 2"]

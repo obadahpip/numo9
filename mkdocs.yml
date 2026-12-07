@@ -86,6 +86,14 @@ nav:
       - "S08 — Payroll and HR": training/scripts/s08-payroll.md
       - "S09 — Owner and employee self-service": training/scripts/s09-owner-and-employee.md
       - "S10 — SaaS administration": training/scripts/s10-saas-admin.md
+      - "Quick-reference cards":
+          - "Platform owner": training/quickref/platform-owner.md
+          - "Practice admin": training/quickref/practice-admin.md
+          - "Accountant": training/quickref/accountant.md
+          - "Payroll specialist": training/quickref/payroll-specialist.md
+          - "Organisation owner": training/quickref/org-owner.md
+          - "Organisation user": training/quickref/org-user.md
+          - "Employee": training/quickref/employee.md
   - Runbook:
       - runbook/index.md
       - "Incident response": runbook/incident-response.md

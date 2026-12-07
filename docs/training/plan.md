@@ -54,6 +54,15 @@ Total recordings ≈ 5 h 50 min; live Q&A ≈ 4 h 45 min, grouped by audience ov
 | Organisation user | S04 | 50 min |
 | Employee | S09 chapter "Employee self-service" | 5 min |
 
+## Quick-reference cards { #quickref }
+
+One or two pages per role, generated from these pages as PDFs (`python tools/docs/build_pdf.py
+--kind quickref`; a card over two pages fails the build) and attached to each release:
+[platform owner](quickref/platform-owner.md) · [practice admin](quickref/practice-admin.md) ·
+[accountant](quickref/accountant.md) · [payroll specialist](quickref/payroll-specialist.md) ·
+[organisation owner](quickref/org-owner.md) · [organisation user](quickref/org-user.md) ·
+[employee](quickref/employee.md).
+
 ## Rules { #rules }
 
 - Record after the UAT freeze (T-02 day 1); a feature that changes afterwards gets only its

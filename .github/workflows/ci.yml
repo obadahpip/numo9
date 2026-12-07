@@ -453,6 +453,12 @@ jobs:
       - name: mkdocs build --strict
         run: mkdocs build --strict
 
+      - name: System libraries for WeasyPrint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+
+      - name: Quick-reference cards build within 2 pages each (T-03-T14)
+        run: python tools/docs/build_pdf.py --kind quickref --out /tmp/quickref
+
   infra:
     # S-02-T02: OpenTofu fmt/validate/test (mocked hcloud provider, no credentials) and the
     # ADR-0002 location fitness check (only Hetzner hel1 / fsn1 may appear under infra/).

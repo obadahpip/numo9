@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2291   Remaining: 496   Progress: 82.20%
+TOTAL ATOMIC TASKS: 2787   Completed: 2292   Remaining: 495   Progress: 82.24%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3040,7 +3040,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-04-T16 — PDF set exported and added to acceptance package   [PDF set builds and is published per release tag; missing for ✅: adding it to the acceptance package (T-05-T24, assembled at go-live with the client) and a release tag run of docs-release.yml on GitHub.]
 
 [T-03]
-❌ T-03-T14 — Quick-reference PDFs (1–2 pages) per role, generated from MkDocs
+✅ T-03-T14 — Quick-reference PDFs (1–2 pages) per role, generated from MkDocs
 
 ================================================================================
 Phase 6 French Language  (90 atomic tasks)
