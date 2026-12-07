@@ -15640,7 +15640,9 @@
     "pickerIntro": "Choose the organisation to open.",
     "pickerRole": "Your role: {role}",
     "pickerEmpty": "You don't have a client portal yet. When an organisation's owner invites you, it appears here.",
-    "noPractice": "No accounting practice serves this organisation yet, so there are no requests, letters or messages from an accountant here."
+    "noPractice": "No accounting practice serves this organisation yet, so there are no requests, letters or messages from an accountant here.",
+    "languageOther": "Français",
+    "languageLabel": "Switch to French"
   },
   "portalHome": {
     "title": "Hello, {name}",

@@ -25,6 +25,7 @@ def test_member_with_portal_access_opens_the_session() -> None:
         "name": "Ana Ruiz",
         "role": "owner",
         "role_label": "Owner",
+        "locale": "en-ca",
     }
     assert body["practices"] == [{"id": str(w["practice"].public_id), "name": "Lakeview CPA"}]
     assert body["view_as"] is None
@@ -71,3 +72,22 @@ def test_tenant_sweep_of_the_portal_routes() -> None:
     results = run_sweep(urlconf="tests.portal_sweep_urls")
     assert [r.problems for r in results if not r.ok] == []
     assert any(r.kind == "scoped" for r in results)
+
+
+def test_language_per_user() -> None:
+    from numo9.audit.models import AuditEvent
+    from numo9.tenancy.context import org_context
+
+    w = portal_world()
+    url = f"/api/v1/o/{w['org'].public_id}/portal/language"
+    client = browser(w["sales"])
+    assert client.put(url, {"locale": "xx"}, content_type="application/json").status_code == 400
+    done = client.put(url, {"locale": "fr-ca"}, content_type="application/json")
+    assert done.status_code == 200 and done.json() == {"locale": "fr-ca"}
+    w["sales"].refresh_from_db()
+    assert w["sales"].locale == "fr-ca"
+    session = client.get(f"/api/v1/o/{w['org'].public_id}/portal/session")
+    assert session.json()["person"]["locale"] == "fr-ca"
+    assert session.json()["person"]["role_label"] == "Ventes"  # the session answers in French
+    with org_context(w["org"]):
+        assert AuditEvent.objects.filter(action="accounts.user.locale_changed").exists()

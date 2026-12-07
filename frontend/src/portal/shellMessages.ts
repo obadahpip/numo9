@@ -191,4 +191,14 @@ export const ps = defineMessages({
       "No accounting practice serves this organisation yet, so there are no requests, letters or messages from an accountant here.",
     description: "Shown in practice sections (documents, messages) when no practice is assigned",
   },
+  languageOther: {
+    id: "portalShell.languageOther",
+    defaultMessage: "Français",
+    description: "Language button: the other language's own name (switches the portal to it)",
+  },
+  languageLabel: {
+    id: "portalShell.languageLabel",
+    defaultMessage: "Switch to French",
+    description: "Accessible name of the language button",
+  },
 });

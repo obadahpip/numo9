@@ -21,7 +21,14 @@ export interface PortalOrganisation {
 
 export interface PortalSession {
   organisation: { id: string; name: string; status: string; time_zone: string; locale: string };
-  person: { id: string; name: string; role: string | null; role_label: string | null };
+  person: {
+    id: string;
+    name: string;
+    role: string | null;
+    role_label: string | null;
+    /** The person's language (en-ca / fr-ca, O-05-T18). */
+    locale?: string;
+  };
   practices: { id: string; name: string }[];
   state: PortalState;
   view_as: { practice: string | null; read_only: boolean } | null;
@@ -364,6 +371,8 @@ export const portalApi = {
     apiRequest<{ preferences: PortalPreference[] }>(portalUrl(org, "notifications")),
   setPreference: (org: string, body: { event_type: string; in_app?: boolean; email?: boolean }) =>
     apiRequest<PortalPreference>(portalUrl(org, "notifications"), { method: "PUT", body }),
+  language: (org: string, locale: "en-ca" | "fr-ca") =>
+    apiRequest<{ locale: string }>(portalUrl(org, "language"), { method: "PUT", body: { locale } }),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(

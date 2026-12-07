@@ -30,6 +30,8 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
   (O-05-T16, ``viewas.py``): read-only, audited; 404 for anyone who may not.
 - ``GET / PUT o/<org>/portal/notifications`` — the person's notification choices per event type
   (O-05-T17, ``preferences.py``): ``{event_type, in_app?, email?}``.
+- ``PUT o/<org>/portal/language`` ``{locale}`` — the person's language (en-ca / fr-ca): the portal,
+  emails and documents use it (O-05-T18); audited.
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -42,7 +44,7 @@ Not organisation-scoped (the signed-in person's own memberships, exempt like ``m
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, cast
 
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -128,6 +130,7 @@ def session_payload(access: PortalAccess) -> dict[str, Any]:
             "name": user.name,
             "role": access.role,
             "role_label": role_label(access.role),
+            "locale": getattr(user, "locale", "") or "en-ca",
         },
         "practices": practices_of(access),
         "state": state_payload(access),
@@ -492,6 +495,44 @@ class PortalNotificationsView(PortalView):
             email=values["email"],
         )
         return Response(row)
+
+
+class LanguageSerializer(serializers.Serializer[Any]):
+    locale = serializers.ChoiceField(choices=["en-ca", "fr-ca"])
+
+
+class PortalLanguageView(PortalView):
+    required_feature = HOME
+    allowed_when_read_only = True  # the person's own setting
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_language",
+        summary="Set my language (the portal, emails and documents)",
+        request=LanguageSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def put(self, request: Request, org: Any) -> Response:
+        from numo9.audit.service import record
+
+        payload = LanguageSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        from numo9.accounts.models import User
+
+        user = cast(User, request.user)
+        before = user.locale
+        wanted = payload.validated_data["locale"]
+        if before != wanted:
+            user.locale = wanted
+            user.save(update_fields=["locale"])
+            record(
+                "accounts.user.locale_changed",
+                obj=user,
+                organisation=portal_of(request).organisation,
+                changes={"locale": [before, wanted]},
+                actor=user,
+            )
+        return Response({"locale": wanted})
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

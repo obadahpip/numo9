@@ -15640,7 +15640,9 @@
     "pickerIntro": "Choisissez l’organisation à ouvrir.",
     "pickerRole": "Votre rôle : {role}",
     "pickerEmpty": "Vous n’avez pas encore de portail client. Il apparaîtra ici lorsque le propriétaire d’une organisation vous invitera.",
-    "noPractice": "Aucun cabinet comptable ne sert encore cette organisation : il n’y a donc ici ni demandes, ni lettres, ni messages d’un comptable."
+    "noPractice": "Aucun cabinet comptable ne sert encore cette organisation : il n’y a donc ici ni demandes, ni lettres, ni messages d’un comptable.",
+    "languageOther": "English",
+    "languageLabel": "Passer à l’anglais"
   },
   "portalHome": {
     "title": "Bonjour, {name}",

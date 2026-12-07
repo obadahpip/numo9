@@ -14,6 +14,7 @@
 import { BUTTON_BASE, cn, ErrorState, ExplainPanel, OrgSwitcher, Skeleton } from "@numo9/ui";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 import {
   createContext,
   useCallback,
@@ -25,7 +26,9 @@ import {
 } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { LOCALE_COOKIE } from "@/i18n/locales";
 import { loadMyOrganisations } from "@/org/myOrganisations";
+import { applyEmployeeLocale } from "@/selfservice/language";
 
 import { portalApi, type PortalOrganisation, type PortalSession } from "./api";
 import { PORTAL_NAV, PORTAL_ROOT, portalHref, sectionOf, type PortalSection } from "./nav";
@@ -175,6 +178,30 @@ function NavLinks({
   );
 }
 
+/** The person's language (O-05-T18): the portal opens in it, and the button switches it — the
+ * account's language changes (emails and documents follow) and the page reloads in it. */
+function LanguageButton({ org }: { org: string }) {
+  const fm = useFormatMessage();
+  const current = useLocale();
+  const other = current.toLowerCase().startsWith("fr") ? "en-ca" : "fr-ca";
+  return (
+    <button
+      type="button"
+      lang={other === "fr-ca" ? "fr-CA" : "en-CA"}
+      aria-label={fm(ps.languageLabel)}
+      className={`${BUTTON_BASE} min-h-touch-target px-2 text-sm underline`}
+      onClick={() =>
+        void portalApi.language(org, other).then(() => {
+          document.cookie = `${LOCALE_COOKIE}=${other === "fr-ca" ? "fr-CA" : "en-CA"}; path=/; max-age=31536000; samesite=lax`;
+          window.location.reload();
+        })
+      }
+    >
+      {fm(ps.languageOther)}
+    </button>
+  );
+}
+
 function Switcher({ org, session }: { org: string; session: PortalSession }) {
   const fm = useFormatMessage();
   const router = useRouter();
@@ -231,6 +258,7 @@ export function PortalShell({
 }) {
   const fm = useFormatMessage();
   const pathname = usePathname() ?? "";
+  const locale = useLocale();
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [counts, setCounts] = useState<PortalCounts>({});
   const [menu, setMenu] = useState(false);
@@ -241,13 +269,18 @@ export function PortalShell({
     let live = true;
     void portalApi.session(org).then((answer) => {
       if (!live) return;
-      if (answer.status === 200) setLoad({ kind: "ready", session: answer.body });
-      else if ([401, 403, 404].includes(answer.status)) setLoad({ kind: "notFound" });
+      if (answer.status === 200) {
+        // The portal opens in the person's own language unless they already chose one here.
+        if (applyEmployeeLocale(answer.body.person.locale, locale)) return;
+        setLoad({ kind: "ready", session: answer.body });
+      } else if ([401, 403, 404].includes(answer.status)) setLoad({ kind: "notFound" });
       else setLoad({ kind: "error" });
     });
     return () => {
       live = false;
     };
+    // The locale is read once per session load; a change reloads the page anyway.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [org, attempt]);
 
   const session = load.kind === "ready" ? load.session : null;
@@ -327,6 +360,7 @@ export function PortalShell({
             >
               {fm(menu ? ps.closeMenu : ps.openMenu)}
             </button>
+            <LanguageButton org={org} />
             <p className="hidden text-sm text-fg-muted md:ml-auto md:block">
               {role ? fm(ps.person, { name: session.person.name, role }) : session.person.name}
             </p>

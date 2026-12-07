@@ -16,6 +16,7 @@ urlpatterns = [
     path(f"{ORG}session", api.PortalSessionView.as_view(), name="portal-session"),
     path(f"{ORG}home", api.PortalHomeView.as_view(), name="portal-home"),
     path(f"{ORG}view-as", api.PortalViewAsView.as_view(), name="portal-view-as"),
+    path(f"{ORG}language", api.PortalLanguageView.as_view(), name="portal-language"),
     path(f"{ORG}invoices", api.PortalInvoiceListView.as_view(), name="portal-invoices"),
     path(f"{ORG}taxes", api.PortalTaxesView.as_view(), name="portal-taxes"),
     path(f"{ORG}loans", api.PortalLoansView.as_view(), name="portal-loans"),
