@@ -1,0 +1,35 @@
+# Grafana datasources (S-04-T08), provisioned read-only. The uids are referenced by the
+# dashboards' variables and by the trace ↔ log links.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 30s
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    editable: false
+    jsonData:
+      maxLines: 1000
+  - name: Tempo
+    uid: tempo
+    type: tempo
+    access: proxy
+    url: http://tempo:3200
+    editable: false
+    jsonData:
+      tracesToLogsV2:
+        datasourceUid: loki
+        filterByTraceID: false
+        customQuery: true
+        query: '{service=~"backend|worker"} | json | org_id="${__span.tags["numo9.org_id"]}"'
+      serviceMap:
+        datasourceUid: prometheus

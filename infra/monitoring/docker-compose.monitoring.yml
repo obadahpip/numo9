@@ -21,6 +21,7 @@ volumes:
   prometheus-data:
   loki-data:
   tempo-data:
+  grafana-data:
   node-textfile:
     name: numo9-node-textfile # backup + synthetic jobs write *.prom files here (S-05, S-04-T11)
 
@@ -125,4 +126,24 @@ services:
     volumes:
       - ./tempo/tempo.yml:/etc/tempo/tempo.yml:ro
       - tempo-data:/var/tempo
+    networks: [app]
+
+  # Dashboards (S-04-T08): provisioned datasources and dashboards, no anonymous access.
+  grafana:
+    <<: *restart
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set in .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:3000}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [prometheus, loki, tempo]
     networks: [app]

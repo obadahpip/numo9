@@ -12,6 +12,7 @@ runs ``promtool check config`` / ``amtool check-config`` from the pinned images 
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Any
@@ -165,3 +166,162 @@ def test_tempo_receives_otlp_http_and_keeps_a_week(compose: dict[str, Any]) -> N
     assert tempo["compactor"]["compaction"]["block_retention"] == "168h"
     assert "tempo" in compose["services"]
     assert not compose["services"]["tempo"].get("ports")  # Compose network only
+
+
+# ---- dashboards (S-04-T08) ---------------------------------------------------------------------
+
+GRAFANA = MON / "grafana"
+DASHBOARDS = sorted((GRAFANA / "dashboards").glob("*.json"))
+REQUIRED_DASHBOARDS = {
+    "numo9-overview": "Platform overview",
+    "numo9-api": "API",
+    "numo9-workers": "Workers & queues",
+    "numo9-database": "Database",
+    "numo9-billing": "Billing & payments",
+    "numo9-imports": "Imports",
+}
+# A subset of Grafana's dashboard model: what provisioning needs and what the review relies on.
+DASHBOARD_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "required": ["title", "uid", "schemaVersion", "panels", "templating", "time"],
+    "properties": {
+        "uid": {"type": "string", "pattern": "^numo9-[a-z-]+$", "maxLength": 40},
+        "title": {"type": "string", "pattern": "^Numo9 — "},
+        "schemaVersion": {"type": "integer", "minimum": 36},
+        "templating": {
+            "type": "object",
+            "required": ["list"],
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {"type": "object", "required": ["name", "type", "query"]},
+                }
+            },
+        },
+        "panels": {
+            "type": "array",
+            "minItems": 4,
+            "items": {
+                "type": "object",
+                "required": ["id", "type", "title", "gridPos", "datasource", "targets"],
+                "properties": {
+                    "id": {"type": "integer", "minimum": 1},
+                    "type": {"enum": ["stat", "timeseries", "table", "logs", "gauge", "bargauge"]},
+                    "gridPos": {
+                        "type": "object",
+                        "required": ["x", "y", "w", "h"],
+                        "properties": {
+                            "x": {"type": "integer", "minimum": 0, "maximum": 23},
+                            "w": {"type": "integer", "minimum": 1, "maximum": 24},
+                        },
+                    },
+                    "datasource": {
+                        "type": "object",
+                        "required": ["type", "uid"],
+                        "properties": {"uid": {"enum": ["${datasource}", "${logs}"]}},
+                    },
+                    "targets": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {"type": "object", "required": ["refId", "expr"]},
+                    },
+                },
+            },
+        },
+    },
+}
+# Metrics a PromQL expression may use: the backend's own endpoints, the exporters of S-04-T04,
+# the node textfile collector (backups S-05, synthetic checks S-04-T11) and Prometheus' ALERTS.
+EXPORTER_PREFIXES = (
+    "django_http_",
+    "celery_",
+    "pg_",
+    "redis_",
+    "node_",
+    "caddy_",
+    "probe_",
+    "payments_",
+    "stripe_events_",
+    "numo9_pg_archiver_",
+    "numo9_backup_",
+    "numo9_synthetic_",
+    "numo9_test_alert_",
+)
+PROMQL_WORDS = {
+    "histogram_quantile", "avg_over_time", "max_over_time", "min_over_time", "clamp_min",
+    "label_replace", "count_over_time", "sum_over_time", "absent_over_time", "last_over_time",
+}  # fmt: skip
+
+
+def backend_metric_names() -> set[str]:
+    sources = [
+        ROOT / "backend" / "numo9" / "ops" / "business.py",
+        ROOT / "backend" / "numo9" / "payments" / "metrics.py",
+    ]
+    names: set[str] = set()
+    for source in sources:
+        text = source.read_text(encoding="utf-8")
+        for name in re.findall(r'"(numo9_[a-z0-9_]+|payments_[a-z_]+|stripe_[a-z_]+)"', text):
+            names |= {name, f"{name}_total", f"{name}_sum", f"{name}_count"}
+    return names
+
+
+def metric_names(expr: str) -> set[str]:
+    stripped = re.sub(r"\{[^}]*\}", "", expr)  # label matchers
+    stripped = re.sub(r"\b(?:by|without|on|ignoring)\s*\([^)]*\)", "", stripped)  # groupings
+    stripped = re.sub(r"\[[^\]]*\]", "", stripped)  # ranges
+    words = set(re.findall(r"\b[a-zA-Z_:][a-zA-Z0-9_:]*\b", stripped))
+    return {w for w in words if "_" in w and w not in PROMQL_WORDS}
+
+
+def test_the_six_dashboards_exist_and_are_generated_from_code() -> None:
+    import subprocess
+    import sys
+
+    uids = {json.loads(p.read_text(encoding="utf-8"))["uid"] for p in DASHBOARDS}
+    assert set(REQUIRED_DASHBOARDS) <= uids
+    result = subprocess.run(
+        [sys.executable, str(GRAFANA / "build_dashboards.py"), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout
+
+
+@pytest.mark.parametrize("path", DASHBOARDS, ids=lambda p: p.name)
+def test_dashboard_matches_the_schema_and_uses_known_metrics(path: Path) -> None:
+    jsonschema = pytest.importorskip("jsonschema")
+    board = json.loads(path.read_text(encoding="utf-8"))
+    jsonschema.validate(board, DASHBOARD_SCHEMA)
+    ids = [panel["id"] for panel in board["panels"]]
+    assert len(ids) == len(set(ids)), "panel ids must be unique"
+    variables = {v["name"] for v in board["templating"]["list"]}
+    known = backend_metric_names()
+    for panel in board["panels"]:
+        assert panel["datasource"]["uid"].strip("${}") in variables
+        assert panel["gridPos"]["x"] + panel["gridPos"]["w"] <= 24
+        for target in panel["targets"]:
+            expr = target["expr"]
+            assert expr.count("(") == expr.count(")"), expr
+            assert expr.count("{") == expr.count("}"), expr
+            if panel["datasource"]["type"] != "prometheus":
+                continue
+            for name in metric_names(expr):
+                assert name in known or name.startswith(EXPORTER_PREFIXES) or name == "ALERTS", (
+                    f"{path.name} · {panel['title']}: unknown metric {name}"
+                )
+
+
+def test_grafana_provisioning_points_at_the_stack(compose: dict[str, Any]) -> None:
+    datasources = load(GRAFANA / "provisioning" / "datasources" / "datasources.yml")["datasources"]
+    for source in datasources:
+        host = source["url"].split("//")[1].split(":")[0]
+        assert host in compose["services"], source["name"]
+    assert {s["uid"] for s in datasources} >= {"prometheus", "loki", "tempo"}
+    providers = load(GRAFANA / "provisioning" / "dashboards" / "dashboards.yml")["providers"]
+    assert providers[0]["options"]["path"] == "/var/lib/grafana/dashboards"
+    assert providers[0]["allowUiUpdates"] is False
+    grafana = compose["services"]["grafana"]
+    assert "./grafana/dashboards:/var/lib/grafana/dashboards:ro" in grafana["volumes"]
+    assert grafana["environment"]["GF_AUTH_ANONYMOUS_ENABLED"] == "false"

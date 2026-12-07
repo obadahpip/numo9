@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2228   Remaining: 559   Progress: 79.94%
+TOTAL ATOMIC TASKS: 2787   Completed: 2229   Remaining: 558   Progress: 79.98%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2951,7 +2951,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ S-04-T05 — Business metrics: posting rate, import job duration/failures, webhook processing lag, tax-payment status counts, dunning queue
 ❌ S-04-T06 — Log aggregation (Loki/Promtail or hosted) with retention policy   [Loki/Alloy config with 90-day retention and org_id as searchable metadata built and statically tested; missing for ✅: running the stack on the production server and the manual "logs searchable by org_id" check in Grafana (no server until deployment, ADR-0002; `alloy fmt`/`loki -verify-config` not available offline here).]
 ❌ S-04-T07 — OpenTelemetry traces for report runs and import jobs   [report-run and import-job spans built and verified with an in-memory exporter; missing for ✅: the manual check "trace of a 12-month report visible" in Grafana/Tempo on the production server (bought at deployment, ADR-0002).]
-❌ S-04-T08 — Grafana dashboards: Platform overview, API, Workers & queues, Database, Billing & payments, Imports
+✅ S-04-T08 — Grafana dashboards: Platform overview, API, Workers & queues, Database, Billing & payments, Imports
 ❌ S-04-T09 — Alert rules as code (availability, error rate, latency, queue lag, DB connections/replica lag/disk, Redis memory, backup age, cert expiry, webhook failures, provider errors, import failures)
 ❌ S-04-T10 — Alert routing (Alertmanager) to client-provided recipients; severity routing; grouping/inhibition; dead-man's switch heartbeat
 ❌ S-04-T12 — Platform-owner console "Operations › Monitoring" page reading status/alerts/incidents via internal API

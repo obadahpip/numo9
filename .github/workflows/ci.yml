@@ -503,7 +503,7 @@ jobs:
 
       - name: Static checks (infra/monitoring/tests)
         run: |
-          pip install pytest==9.2.0 PyYAML==6.0.4
+          pip install pytest==9.2.0 PyYAML==6.0.4 jsonschema==4.26.0
           python -m pytest -q -p no:cacheprovider infra/monitoring/tests
 
       - name: promtool check config

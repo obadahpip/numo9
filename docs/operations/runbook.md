@@ -146,7 +146,7 @@ accounts send their events to a **separate Connect endpoint** `https://<host>/we
 with its own signing secret `STRIPE_CONNECT_WEBHOOK_SECRET` (subscription billing keeps
 `/webhooks/stripe/`, above). Tools: Stripe dashboard (Developers → Webhooks → the *Connect*
 endpoint / Events), the Grafana dashboard *Numo9 — Online payments*
-(`infra/monitoring/grafana/payments-dashboard.json`, metrics at `/metrics/payments`), Sentry
+(`infra/monitoring/grafana/dashboards/payments.json`, metrics at `/metrics/payments`), Sentry
 (tags `payments.event_type`, `payments.account`, `payments.gateway`), and on the server
 `docker compose exec backend python manage.py …`:
 
