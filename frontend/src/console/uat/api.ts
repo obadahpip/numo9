@@ -22,6 +22,29 @@ export interface Evidence {
   created_by: UserRef | null;
 }
 
+export interface AutomatedResult {
+  runner: "pytest" | "playwright";
+  test: string;
+  file: string;
+  outcome: "passed" | "failed" | "skipped" | "error";
+  matched_by: "file" | "tag";
+  run_url: string;
+  commit: string;
+  recorded_at: string;
+}
+
+export interface AutomatedSummary {
+  passed: number;
+  failed: number;
+  skipped: number;
+  error: number;
+  /** Linked tests and none failed (T-02-T28). */
+  green: boolean;
+  run_url: string;
+  commit: string;
+  recorded_at: string | null;
+}
+
 export interface UatRow {
   id: string;
   ref: string;
@@ -43,6 +66,9 @@ export interface UatRow {
   defect_url: string;
   notes: string;
   evidence: Evidence[];
+  /** Latest CI results linked to the row (evidence pull, T-02-T28). */
+  automated: AutomatedResult[];
+  automated_summary: AutomatedSummary;
 }
 
 export interface Progress {

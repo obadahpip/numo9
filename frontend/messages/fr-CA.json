@@ -2578,7 +2578,14 @@
         "signedMinorLine": "Accepté avec défauts mineurs et signé par {name} le {date} :",
         "title": "Approbation",
         "waiting": "En attente de la signature du décideur du client."
-      }
+      },
+      "ci": "Preuves de l’intégration continue",
+      "ciGreen": "CI réussie",
+      "ciNone": "Aucun test automatisé n’est encore lié à cette ligne.",
+      "ciRed": "CI en échec",
+      "ciRun": "Ouvrir l’exécution CI",
+      "ciSummary": "{passed} réussis · {failed} en échec · {skipped} ignorés — commit {commit}, {date}",
+      "ciTest": "{outcome} : {test}"
     }
   },
   "contacts": {

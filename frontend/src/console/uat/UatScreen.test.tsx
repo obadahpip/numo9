@@ -38,6 +38,17 @@ const row = (overrides: Partial<UatRow> = {}): UatRow => ({
   defect_url: "",
   notes: "",
   evidence: [],
+  automated: [],
+  automated_summary: {
+    passed: 0,
+    failed: 0,
+    skipped: 0,
+    error: 0,
+    green: false,
+    run_url: "",
+    commit: "",
+    recorded_at: null,
+  },
   ...overrides,
 });
 
@@ -52,6 +63,28 @@ const gapRow = row({
   defect_url: "https://github.com/obadahpip/numo9/issues/41",
   tester: { id: "u1", name: "Rana Tester" },
   tested_at: "2026-12-07T15:00:00Z",
+  automated: [
+    {
+      runner: "playwright",
+      test: "gap-27.spec.ts::new organisation spends from a new chequing account @gap-27",
+      file: "frontend/e2e/gap-27.spec.ts",
+      outcome: "passed",
+      matched_by: "tag",
+      run_url: "https://github.com/obadahpip/numo9/actions/runs/4242",
+      commit: "abc1234def",
+      recorded_at: "2026-12-07T15:00:00Z",
+    },
+  ],
+  automated_summary: {
+    passed: 1,
+    failed: 0,
+    skipped: 0,
+    error: 0,
+    green: true,
+    run_url: "https://github.com/obadahpip/numo9/actions/runs/4242",
+    commit: "abc1234def",
+    recorded_at: "2026-12-07T15:00:00Z",
+  },
 });
 
 const detail = (rows: UatRow[]): UatRunDetail => ({
@@ -214,4 +247,19 @@ test("a pasted screenshot is uploaded as a file named after the row", async () =
   });
   const upload = calls.find((c) => c.body instanceof FormData)?.body as FormData;
   expect((upload.get("file") as File).name).toMatch(/^D-03b-AC1-.*\.png$/);
+});
+
+test("rows show their linked CI run (evidence pull, T-02-T28)", async () => {
+  const user = userEvent.setup();
+  renderWithIntl(<UatScreen />);
+  expect(await screen.findByText("CI green")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Open gap-27" }));
+  const panel = document.querySelector('[data-row-panel="gap-27"]') as HTMLElement;
+  expect(within(panel).getByText(/1 passed · 0 failed · 0 skipped — commit abc1234/)).toBeVisible();
+  expect(within(panel).getByRole("link", { name: "Open the CI run" })).toHaveAttribute(
+    "href",
+    "https://github.com/obadahpip/numo9/actions/runs/4242",
+  );
+  await user.click(screen.getByRole("button", { name: "Open D-03b-AC1" }));
+  expect(screen.getByText("No automated test is linked to this row yet.")).toBeVisible();
 });

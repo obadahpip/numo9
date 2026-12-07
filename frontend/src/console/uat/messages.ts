@@ -250,6 +250,30 @@ export const m = defineMessages({
     defaultMessage: "Evidence added to {ref}",
     description: "Screen-reader status",
   },
+  ci: {
+    id: "console.uat.ci",
+    defaultMessage: "CI evidence",
+    description: "Row section (T-02-T28)",
+  },
+  ciNone: {
+    id: "console.uat.ciNone",
+    defaultMessage: "No automated test is linked to this row yet.",
+    description: "Empty CI evidence",
+  },
+  ciSummary: {
+    id: "console.uat.ciSummary",
+    defaultMessage:
+      "{passed} passed · {failed} failed · {skipped} skipped — commit {commit}, {date}",
+    description: "Latest CI run linked to the row",
+  },
+  ciRun: { id: "console.uat.ciRun", defaultMessage: "Open the CI run", description: "Link" },
+  ciGreen: { id: "console.uat.ciGreen", defaultMessage: "CI green", description: "Row badge" },
+  ciRed: { id: "console.uat.ciRed", defaultMessage: "CI failing", description: "Row badge" },
+  ciTest: {
+    id: "console.uat.ciTest",
+    defaultMessage: "{outcome}: {test}",
+    description: "One linked test and its outcome",
+  },
   locked: {
     id: "console.uat.locked",
     defaultMessage: "This run is signed off: rows are read-only.",

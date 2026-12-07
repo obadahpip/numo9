@@ -66,6 +66,8 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "uat.UATRun",
         "uat.UATRow",
         "uat.UATEvidence",
+        # CI results attached to UAT rows (T-02-T28): test names and outcomes, no tenant data.
+        "uat.UATTestResult",
         "waffle.Switch",
         "waffle.Sample",
         "catalogue.FeatureKey",

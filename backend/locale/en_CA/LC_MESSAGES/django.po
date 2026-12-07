@@ -33012,3 +33012,30 @@ msgstr ""
 
 msgid "Signature and date"
 msgstr ""
+
+msgid "pytest (backend)"
+msgstr ""
+
+msgid "Playwright (browser)"
+msgstr ""
+
+msgid "test"
+msgstr ""
+
+msgid "test file"
+msgstr ""
+
+msgid "duration (s)"
+msgstr ""
+
+msgid "CI run"
+msgstr ""
+
+msgid "commit"
+msgstr ""
+
+msgid "UAT automated test result"
+msgstr ""
+
+msgid "UAT automated test results"
+msgstr ""

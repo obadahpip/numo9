@@ -263,6 +263,14 @@ jobs:
       - name: Playwright (gap-02 redirect crawl, A-10-T05 shell 360–1440 px, A-01-T14 org switcher, gap-12 no banners, A-10-T19 axe + gap-60, S-03-T02 CSP, S-03-T10 headers)
         run: pnpm --filter @numo9/frontend run test:e2e
 
+      - name: Upload Playwright JUnit report (UAT evidence pull, T-02-T28)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-junit
+          path: frontend/e2e-junit.xml
+          if-no-files-found: ignore
+
       - name: Playwright (@numo9/ui on the built Storybook — A-10-T10 DataGrid 10k rows at 60 fps, A-10-T19 axe + gap-60 on every story)
         run: pnpm --filter @numo9/ui run test:e2e
 
@@ -557,7 +565,15 @@ jobs:
       - name: Install Pango and fonts (WeasyPrint, gap-43 document tests), Tesseract en/fr (E-05 gap tests)
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-inter fonts-dejavu-core libmagic1 tesseract-ocr tesseract-ocr-eng tesseract-ocr-fra
       - name: Gap-closure tests (marker gap)
-        run: bash tools/ci/pytest_marker.sh gap -v
+        run: bash tools/ci/pytest_marker.sh gap -v --junitxml=gap-junit.xml
+
+      - name: Upload gap-tests JUnit report (UAT evidence pull, T-02-T28)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gap-junit
+          path: backend/gap-junit.xml
+          if-no-files-found: ignore
 
   i18n:
     name: i18n (formatjs, makemessages, glossary)

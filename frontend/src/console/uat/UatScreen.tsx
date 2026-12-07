@@ -429,9 +429,16 @@ function RowGroup({ name, rows, run, locked, onRow }: RowGroupProps) {
                   </td>
                   <td className="py-2 pe-3">{row.criterion}</td>
                   <td className="py-2">
-                    <Badge tone={STATUS_TONE[row.status]} dot>
-                      {fm(STATUS_LABEL[row.status])}
-                    </Badge>
+                    <span className="flex flex-col items-start gap-1">
+                      <Badge tone={STATUS_TONE[row.status]} dot>
+                        {fm(STATUS_LABEL[row.status])}
+                      </Badge>
+                      {row.automated.length ? (
+                        <Badge tone={row.automated_summary.green ? "success" : "danger"}>
+                          {fm(row.automated_summary.green ? m.ciGreen : m.ciRed)}
+                        </Badge>
+                      ) : null}
+                    </span>
                   </td>
                   <td className="py-2">{row.tester?.name ?? ""}</td>
                 </tr>
@@ -641,6 +648,47 @@ export function RowPanel({ row, run, locked, onRow }: RowPanelProps) {
               </Button>
             </form>
           </div>
+        )}
+      </section>
+
+      <section aria-label={fm(m.ci)} className="flex flex-col gap-1 text-sm" data-ci="">
+        <h3 className="font-semibold">{fm(m.ci)}</h3>
+        {row.automated.length === 0 ? (
+          <p className="text-fg-muted">{fm(m.ciNone)}</p>
+        ) : (
+          <>
+            <p className="flex flex-wrap gap-2">
+              {fm(m.ciSummary, {
+                passed: row.automated_summary.passed,
+                failed: row.automated_summary.failed + row.automated_summary.error,
+                skipped: row.automated_summary.skipped,
+                commit: row.automated_summary.commit.slice(0, 7),
+                date: row.automated_summary.recorded_at
+                  ? formatDate(new Date(row.automated_summary.recorded_at), {
+                      locale,
+                      timeZone: "America/Toronto",
+                    })
+                  : "",
+              })}
+              {row.automated_summary.run_url ? (
+                <a
+                  href={row.automated_summary.run_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline"
+                >
+                  {fm(m.ciRun)}
+                </a>
+              ) : null}
+            </p>
+            <ul className="text-xs text-fg-muted">
+              {row.automated.map((item) => (
+                <li key={`${item.runner}:${item.test}`}>
+                  {fm(m.ciTest, { outcome: item.outcome, test: item.test })}
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </section>
 

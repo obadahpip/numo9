@@ -18,6 +18,16 @@ def pytest_configure(config: pytest.Config) -> None:
     compile_messages(["--quiet"])
 
 
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """UAT evidence pull (T-02-T28): every ``gap`` / ``uat`` marker id becomes a ``uat_ref``
+    property of the test in the JUnit report, so CI results reach the sheet rows they prove."""
+    for item in items:
+        for name in ("gap", "uat"):
+            for marker in item.iter_markers(name):
+                for ref in marker.args:
+                    item.user_properties.append(("uat_ref", str(ref)))
+
+
 @pytest.fixture(autouse=True)
 def _clear_cache() -> None:
     """Rate-limit counters and lockouts live in the cache (A-02): no test inherits another's."""

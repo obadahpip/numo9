@@ -73,6 +73,8 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "uat.UATRun",
                 "uat.UATRow",
                 "uat.UATEvidence",
+                # UAT CI results (T-02-T28): reviewed — test names and outcomes only.
+                "uat.UATTestResult",
                 # CCA classes (I-01-T02): reviewed — CRA Schedule II rates, the same for everyone.
                 "assets.CCAClass",
                 # Depreciation templates (I-04-T02): reviewed — a method set of an organisation

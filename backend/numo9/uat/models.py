@@ -279,3 +279,50 @@ class UATEvidence(models.Model):
 
     def __str__(self) -> str:
         return self.filename or self.url or self.text[:40]
+
+
+class TestSource(models.TextChoices):
+    PYTEST = "pytest", _("pytest (backend)")
+    PLAYWRIGHT = "playwright", _("Playwright (browser)")
+
+
+class TestOutcome(models.TextChoices):
+    PASSED = "passed", _("Passed")
+    FAILED = "failed", _("Failed")
+    SKIPPED = "skipped", _("Skipped")
+    ERROR = "error", _("Error")
+
+
+class UATTestResult(models.Model):
+    """The latest CI result of one automated test linked to a row (T-02-T28): the test named in
+    the row's script ("Automated: `backend/tests/test_x.py`") or a test tagged with the row's
+    ref (``@pytest.mark.gap("gap-27")``, ``@pytest.mark.uat("D-03b-AC1")``, ``@gap-27`` in a
+    Playwright title). One row per (row, source, test); a newer CI run replaces the result."""
+
+    __test__ = False  # not a pytest test class
+
+    row = models.ForeignKey(
+        UATRow, on_delete=models.CASCADE, related_name="test_results", verbose_name=_("row")
+    )
+    source = models.CharField(_("source"), max_length=12, choices=TestSource.choices)
+    test_id = models.CharField(_("test"), max_length=500)
+    file = models.CharField(_("test file"), max_length=300, blank=True)
+    outcome = models.CharField(_("outcome"), max_length=8, choices=TestOutcome.choices)
+    duration = models.FloatField(_("duration (s)"), default=0)
+    matched_by = models.CharField(_("matched by"), max_length=8)  # "file" | "tag"
+    run_url = models.URLField(_("CI run"), blank=True, max_length=500)
+    commit = models.CharField(_("commit"), max_length=40, blank=True)
+    recorded_at = models.DateTimeField(_("recorded at"))
+
+    class Meta:
+        ordering = ("row", "source", "test_id")
+        verbose_name = _("UAT automated test result")
+        verbose_name_plural = _("UAT automated test results")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("row", "source", "test_id"), name="uat_test_result_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.row.ref} · {self.test_id} · {self.outcome}"

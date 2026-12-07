@@ -2578,7 +2578,14 @@
         "signedMinorLine": "Accepted with minor defects and signed by {name} on {date}:",
         "title": "Sign-off",
         "waiting": "Waiting for the client's decision-maker to sign."
-      }
+      },
+      "ci": "CI evidence",
+      "ciGreen": "CI green",
+      "ciNone": "No automated test is linked to this row yet.",
+      "ciRed": "CI failing",
+      "ciRun": "Open the CI run",
+      "ciSummary": "{passed} passed · {failed} failed · {skipped} skipped — commit {commit}, {date}",
+      "ciTest": "{outcome}: {test}"
     }
   },
   "contacts": {

@@ -34742,6 +34742,33 @@ msgstr "Nom du décideur du client"
 msgid "Signature and date"
 msgstr "Signature et date"
 
+msgid "pytest (backend)"
+msgstr "pytest (serveur)"
+
+msgid "Playwright (browser)"
+msgstr "Playwright (navigateur)"
+
+msgid "test"
+msgstr "test"
+
+msgid "test file"
+msgstr "fichier de test"
+
+msgid "duration (s)"
+msgstr "durée (s)"
+
+msgid "CI run"
+msgstr "exécution CI"
+
+msgid "commit"
+msgstr "commit"
+
+msgid "UAT automated test result"
+msgstr "Résultat de test automatisé UAT"
+
+msgid "UAT automated test results"
+msgstr "Résultats de tests automatisés UAT"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

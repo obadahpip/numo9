@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="9.1">
+  <testsuite name="gap-27.spec.ts" timestamp="2026-12-07T10:05:00" hostname="chromium" tests="1" failures="0" skipped="0" time="4.2" errors="0">
+    <testcase name="new organisation spends from a new chequing account @gap-27" classname="gap-27.spec.ts" time="4.2"></testcase>
+  </testsuite>
+  <testsuite name="visual.spec.ts" timestamp="2026-12-07T10:05:00" hostname="chromium" tests="1" failures="0" skipped="0" time="4.9" errors="0">
+    <testcase name="invoice editor matches its baseline" classname="visual.spec.ts" time="4.9"></testcase>
+  </testsuite>
+</testsuites>

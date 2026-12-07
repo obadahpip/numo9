@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="1" skipped="1" tests="5" time="12.3" timestamp="2026-12-07T10:00:00" hostname="ci">
+    <testcase classname="tests.test_orgsettings_lock_hooks" name="test_posting_before_the_lock_is_refused" time="0.41"/>
+    <testcase classname="tests.test_orgsettings_lock_hooks" name="test_adviser_passes_advisers_only_lock" time="0.38"/>
+    <testcase classname="tests.test_banking_cash_teardown" name="test_teardown_journals_blocked" time="1.20">
+      <properties><property name="uat_ref" value="gap-27"/><property name="uat_ref" value="gap-33"/></properties>
+    </testcase>
+    <testcase classname="tests.test_invoice_revision_golden.TestGolden" name="test_golden_101_to_101_1" time="2.02">
+      <failure message="AR changed by -112.99">assert ...</failure>
+    </testcase>
+    <testcase classname="tests.test_unrelated" name="test_something[D-03b-AC2]" time="0.01">
+      <skipped message="not executed — no provider"/>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -38,6 +38,7 @@ from numo9.platform.api import platform_user
 from numo9.rbac.drf import requires_permission
 
 from . import services
+from .evidence import summary as automated_summary
 from .models import BlockedReason, RowStatus, RunStatus, UATEvidence, UATRow, UATRun
 from .permissions import UAT_SIGN, UAT_TEST
 
@@ -57,6 +58,28 @@ class EvidenceSerializer(serializers.Serializer[Any]):
     url = serializers.CharField()
     created_at = serializers.DateTimeField()
     created_by = UserRefSerializer(allow_null=True)
+
+
+class TestResultSerializer(serializers.Serializer[Any]):
+    runner = serializers.CharField(help_text="pytest or playwright")
+    test = serializers.CharField()
+    file = serializers.CharField()
+    outcome = serializers.CharField()
+    matched_by = serializers.CharField(help_text="file (named in the script) or tag (the ref)")
+    run_url = serializers.CharField()
+    commit = serializers.CharField()
+    recorded_at = serializers.DateTimeField()
+
+
+class AutomatedSummarySerializer(serializers.Serializer[Any]):
+    passed = serializers.IntegerField()
+    failed = serializers.IntegerField()
+    skipped = serializers.IntegerField()
+    error = serializers.IntegerField()
+    green = serializers.BooleanField(help_text="Linked tests, none failed (T-02-T28).")
+    run_url = serializers.CharField()
+    commit = serializers.CharField()
+    recorded_at = serializers.DateTimeField(allow_null=True)
 
 
 class RowSerializer(serializers.Serializer[Any]):
@@ -80,6 +103,8 @@ class RowSerializer(serializers.Serializer[Any]):
     defect_url = serializers.CharField()
     notes = serializers.CharField()
     evidence = EvidenceSerializer(many=True)
+    automated = TestResultSerializer(many=True, help_text="Latest CI results linked to the row.")
+    automated_summary = AutomatedSummarySerializer()
 
 
 class ProgressSerializer(serializers.Serializer[Any]):
@@ -191,6 +216,20 @@ def row_data(row: UATRow, run: UATRun) -> dict[str, Any]:
         "defect_url": row.defect_url,
         "notes": row.notes,
         "evidence": [evidence_data(item) for item in row.evidence.all()],
+        "automated": [
+            {
+                "runner": item.source,
+                "test": item.test_id,
+                "file": item.file,
+                "outcome": item.outcome,
+                "matched_by": item.matched_by,
+                "run_url": item.run_url,
+                "commit": item.commit,
+                "recorded_at": item.recorded_at,
+            }
+            for item in row.test_results.all()
+        ],
+        "automated_summary": automated_summary(row.test_results.all()),
     }
 
 
@@ -213,7 +252,9 @@ def run_data(run: UATRun) -> dict[str, Any]:
 
 
 def filtered_rows(run: UATRun, params: Any, user: Any) -> QuerySet[UATRow]:
-    rows = run.rows.select_related("tester").prefetch_related("evidence__created_by")
+    rows = run.rows.select_related("tester").prefetch_related(
+        "evidence__created_by", "test_results"
+    )
     components = [c for c in params.getlist("component") if c]
     if components:
         rows = rows.filter(component__in=components)
