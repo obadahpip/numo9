@@ -93,6 +93,7 @@ describe("practiceNav (V-04)", () => {
       ["Services", "/p/firm/services", false],
       ["Engagements", "/p/firm/engagements", false],
       ["Requests", "/p/firm/document-requests", false], // O-03
+      ["Deadlines", "/p/firm/deadlines", false], // O-04-T14
     ]);
     expect(practiceNav(fm, "firm", "/p/firm").find((l) => l.current)?.label).toBe("Dashboard");
   });

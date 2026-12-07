@@ -19,6 +19,7 @@ import {
   practiceDirectoryUrl,
   practiceGroupsUrl,
   practicePayrollUrl,
+  practiceDeadlinesUrl,
   practiceEngagementsUrl,
   practiceHomeUrl,
   practiceRequestsUrl,
@@ -63,6 +64,11 @@ const labels = defineMessages({
     id: "shell.practiceNav.requests",
     defaultMessage: "Requests",
     description: "Practice navigation: the document requests sent to clients (O-03)",
+  },
+  practiceDeadlines: {
+    id: "shell.practiceNav.deadlines",
+    defaultMessage: "Deadlines",
+    description: "Practice navigation: the deadline calendar (O-04)",
   },
   practiceServices: {
     id: "shell.practiceNav.services",
@@ -245,6 +251,11 @@ export function practiceNav(fm: FormatMessage, practice: string, currentPath = "
       id: "practice-requests",
       label: labels.practiceRequests,
       href: practiceRequestsUrl(practice),
+    },
+    {
+      id: "practice-deadlines",
+      label: labels.practiceDeadlines,
+      href: practiceDeadlinesUrl(practice),
     },
   ];
   const path = currentPath.replace(/\/+$/, "");

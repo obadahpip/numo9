@@ -9738,7 +9738,8 @@
       "payroll": "Paie",
       "services": "Services",
       "engagements": "Mandats",
-      "requests": "Demandes"
+      "requests": "Demandes",
+      "deadlines": "Échéances"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -14348,5 +14349,90 @@
     },
     "taxYearValue": "Année d’imposition {year}",
     "title": "Demandes de documents"
+  },
+  "deadlines": {
+    "agenda": {
+      "overdue": "En retard",
+      "today": "Aujourd’hui · {date}"
+    },
+    "amount": "Montant",
+    "breadcrumb": "Échéances",
+    "count": "{count, plural, =0 {Aucune échéance} one {# échéance} other {# échéances}}, {overdue} en retard",
+    "empty": "Aucune échéance à ces dates. Modifiez les filtres ou les dates.",
+    "filter": {
+      "allClients": "Tous les clients",
+      "allGroups": "Tous les groupes",
+      "allStatuses": "Tous les statuts",
+      "allTypes": "Tous les types",
+      "client": "Client",
+      "everyone": "Tout le monde",
+      "group": "Groupe",
+      "label": "Filtres",
+      "me": "Mes clients",
+      "staff": "Personnel",
+      "status": "Statut",
+      "type": "Type"
+    },
+    "intro": "Toutes les dates de production et de paiement des clients dont vous vous occupez, tirées de leurs dossiers de taxes, de paie et de mandats. Les échéances tombent à 23 h 59, heure de chaque client.",
+    "keys": "Clavier : ← et → dates précédentes et suivantes, T aujourd’hui, M mois, W semaine, A agenda, Entrée ouvre une échéance, Échap la ferme.",
+    "legend": {
+      "corporate": "Impôt des sociétés",
+      "custom": "Personnalisées",
+      "engagement": "Mandats",
+      "payroll": "Versements des retenues à la source",
+      "qst": "TVQ",
+      "salesTax": "TPS/TVH",
+      "slips": "Feuillets et relevés (T4, T4A, T5, RL-1)",
+      "title": "Légende"
+    },
+    "loadFailed": "Les échéances n’ont pas pu être chargées.",
+    "loading": "Chargement des échéances…",
+    "month": {
+      "day": "{date}, {count, plural, =0 {aucune échéance} one {# échéance} other {# échéances}}",
+      "more": "+{count} de plus"
+    },
+    "nav": {
+      "label": "Dates",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "range": "Du {from} au {to}",
+      "today": "Aujourd’hui"
+    },
+    "retry": "Réessayer",
+    "risk": {
+      "badge": "À risque"
+    },
+    "row": "{type}, {client}, échéance le {date}, {status}",
+    "rowLabel": "{client} · {label}",
+    "status": {
+      "dueSoon": "Échéance proche",
+      "filed": "Produite",
+      "overdue": "En retard",
+      "paid": "Payée",
+      "upcoming": "À venir"
+    },
+    "title": "Calendrier des échéances",
+    "type": {
+      "corpBalanceDue": "Solde d’impôt des sociétés",
+      "corpInstalment": "Acompte provisionnel d’impôt des sociétés",
+      "custom": "Personnalisée",
+      "engagement": "Mandat",
+      "gstHstPayment": "Paiement de TPS/TVH",
+      "gstHstReturn": "Déclaration de TPS/TVH",
+      "payrollRemittance": "Versement des retenues à la source",
+      "qstPayment": "Paiement de TVQ",
+      "qstReturn": "Déclaration de TVQ",
+      "rl1": "Relevés 1",
+      "t2": "Déclaration T2",
+      "t4": "Feuillets T4",
+      "t4a": "Feuillets T4A",
+      "t5": "Feuillets T5"
+    },
+    "view": {
+      "agenda": "Agenda",
+      "label": "Affichage",
+      "month": "Mois",
+      "week": "Semaine"
+    }
   }
 }

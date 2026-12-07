@@ -9738,7 +9738,8 @@
       "payroll": "Payroll",
       "services": "Services",
       "engagements": "Engagements",
-      "requests": "Requests"
+      "requests": "Requests",
+      "deadlines": "Deadlines"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -14348,5 +14349,90 @@
     },
     "taxYearValue": "Tax year {year}",
     "title": "Document requests"
+  },
+  "deadlines": {
+    "agenda": {
+      "overdue": "Overdue",
+      "today": "Today · {date}"
+    },
+    "amount": "Amount",
+    "breadcrumb": "Deadlines",
+    "count": "{count, plural, =0 {No deadlines} one {# deadline} other {# deadlines}}, {overdue} overdue",
+    "empty": "No deadlines in these dates. Change the filters or the dates.",
+    "filter": {
+      "allClients": "All clients",
+      "allGroups": "All groups",
+      "allStatuses": "All statuses",
+      "allTypes": "All types",
+      "client": "Client",
+      "everyone": "Everyone",
+      "group": "Group",
+      "label": "Filters",
+      "me": "My clients",
+      "staff": "Staff",
+      "status": "Status",
+      "type": "Type"
+    },
+    "intro": "Every filing and payment due date of the clients you work on, from their tax, payroll and engagement records. Due dates are 11:59 p.m. in each client's time zone.",
+    "keys": "Keyboard: ← and → previous and next dates, T today, M month, W week, A agenda, Enter opens a deadline, Esc closes it.",
+    "legend": {
+      "corporate": "Corporate tax",
+      "custom": "Custom",
+      "engagement": "Engagements",
+      "payroll": "Payroll remittances",
+      "qst": "QST",
+      "salesTax": "GST/HST",
+      "slips": "Slips (T4, T4A, T5, RL-1)",
+      "title": "Legend"
+    },
+    "loadFailed": "The deadlines couldn't load.",
+    "loading": "Loading deadlines…",
+    "month": {
+      "day": "{date}, {count, plural, =0 {no deadlines} one {# deadline} other {# deadlines}}",
+      "more": "+{count} more"
+    },
+    "nav": {
+      "label": "Dates",
+      "next": "Next",
+      "previous": "Previous",
+      "range": "{from} to {to}",
+      "today": "Today"
+    },
+    "retry": "Try again",
+    "risk": {
+      "badge": "At risk"
+    },
+    "row": "{type}, {client}, due {date}, {status}",
+    "rowLabel": "{client} · {label}",
+    "status": {
+      "dueSoon": "Due soon",
+      "filed": "Filed",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "upcoming": "Upcoming"
+    },
+    "title": "Deadline calendar",
+    "type": {
+      "corpBalanceDue": "Corporate tax balance due",
+      "corpInstalment": "Corporate tax instalment",
+      "custom": "Custom",
+      "engagement": "Engagement",
+      "gstHstPayment": "GST/HST payment",
+      "gstHstReturn": "GST/HST return",
+      "payrollRemittance": "Payroll remittance",
+      "qstPayment": "QST payment",
+      "qstReturn": "QST return",
+      "rl1": "RL-1 slips",
+      "t2": "T2 return",
+      "t4": "T4 slips",
+      "t4a": "T4A slips",
+      "t5": "T5 slips"
+    },
+    "view": {
+      "agenda": "Agenda",
+      "label": "View",
+      "month": "Month",
+      "week": "Week"
+    }
   }
 }

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2124   Remaining: 663   Progress: 76.21%
+TOTAL ATOMIC TASKS: 2787   Completed: 2125   Remaining: 662   Progress: 76.25%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2696,7 +2696,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-04-T11 — Status resolver (filed from G-03/G-04 mark-filed, paid from G-09, overdue by now > due_at)
 ✅ O-04-T12 — API /api/v1/practice/deadlines/ (range, filters org/group/staff/type/status) scoped to assignments
 ✅ O-04-T13 — iCal feed /ical/<token>.ics per staff (read-only token, revocable) [EXTRA E4]
-❌ O-04-T14 — Calendar UI (month/week/agenda; keyboard ← → t m w a; filter bar; colour+icon legend)
+✅ O-04-T14 — Calendar UI (month/week/agenda; keyboard ← → t m w a; filter bar; colour+icon legend)
 ❌ O-04-T15 — Side panel with actions (Open return, Pay → G-09, Open engagement) and risk badge [EXTRA E3]
 ❌ O-04-T16 — Org-level mini-calendar widget for dashboard (K-05) and portal (O-05)
 ❌ O-04-T17 — i18n (type labels CRA/RQ terms EN/FR keys), docs
