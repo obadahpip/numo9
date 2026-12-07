@@ -81,3 +81,4 @@ to the figures the row needs.
 - [Components J and L — Projects and time, Sheets](component-j-l.md)
 - [Component K — Reporting (two books)](component-k.md)
 - [Components M and N — HR and payroll](component-m-n.md)
+- [Components O and P — Practice and portal, online payments](component-o-p.md)

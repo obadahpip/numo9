@@ -285,6 +285,7 @@ nav:
       - "Components J and L — Projects and time, Sheets": uat/component-j-l.md
       - "Component K — Reporting (two books)": uat/component-k.md
       - "Components M and N — HR and payroll": uat/component-m-n.md
+      - "Components O and P — Practice and portal, online payments": uat/component-o-p.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md
