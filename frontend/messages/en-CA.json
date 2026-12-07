@@ -15562,6 +15562,33 @@
       "label": "Add a task",
       "noDue": "No due date",
       "submit": "Add"
-    }
+    },
+    "bulk": {
+      "assignee": "New assignee",
+      "bar": "Selected tasks",
+      "clear": "Clear selection",
+      "confirm": "{count, plural, =0 {Nothing to reassign} one {Reassign # task} other {Reassign # tasks}}",
+      "lines": "One line per selected task",
+      "move": "{before} → {after}",
+      "outcome": {
+        "change": "Change",
+        "changed": "Reassigned",
+        "failed": "Failed",
+        "noChange": "No change",
+        "skipped": "Skipped"
+      },
+      "preview": "Preview",
+      "previewTotals": "{change} will change · {same} already assigned · {skipped} skipped",
+      "reassign": "Reassign…",
+      "resultTotals": "Done: {changed} reassigned · {same} unchanged · {skipped} skipped · {failed} failed",
+      "select": "Select “{title}”",
+      "selectAll": "Select every task shown",
+      "selected": "{count, plural, one {# selected} other {# selected}}",
+      "stepPreview": "Step 1 — Preview: nothing is changed yet.",
+      "stepResult": "Step 2 — Result for each task.",
+      "title": "{count, plural, one {Reassign # task} other {Reassign # tasks}}",
+      "unknownTask": "Unknown task"
+    },
+    "cancel": "Cancel"
   }
 }

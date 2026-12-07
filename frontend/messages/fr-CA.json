@@ -15562,6 +15562,33 @@
       "label": "Ajouter une tâche",
       "noDue": "Sans échéance",
       "submit": "Ajouter"
-    }
+    },
+    "bulk": {
+      "assignee": "Nouvelle personne responsable",
+      "bar": "Tâches sélectionnées",
+      "clear": "Effacer la sélection",
+      "confirm": "{count, plural, =0 {Rien à réattribuer} one {Réattribuer # tâche} other {Réattribuer # tâches}}",
+      "lines": "Une ligne par tâche sélectionnée",
+      "move": "{before} → {after}",
+      "outcome": {
+        "change": "Changement",
+        "changed": "Réattribuée",
+        "failed": "Échec",
+        "noChange": "Aucun changement",
+        "skipped": "Ignorée"
+      },
+      "preview": "Aperçu",
+      "previewTotals": "{change} changeront · {same} déjà attribuées · {skipped} ignorées",
+      "reassign": "Réattribuer…",
+      "resultTotals": "Terminé : {changed} réattribuées · {same} inchangées · {skipped} ignorées · {failed} en échec",
+      "select": "Sélectionner « {title} »",
+      "selectAll": "Sélectionner toutes les tâches affichées",
+      "selected": "{count, plural, one {# sélectionnée} other {# sélectionnées}}",
+      "stepPreview": "Étape 1 — Aperçu : rien n’est encore modifié.",
+      "stepResult": "Étape 2 — Résultat pour chaque tâche.",
+      "title": "{count, plural, one {Réattribuer # tâche} other {Réattribuer # tâches}}",
+      "unknownTask": "Tâche inconnue"
+    },
+    "cancel": "Annuler"
   }
 }

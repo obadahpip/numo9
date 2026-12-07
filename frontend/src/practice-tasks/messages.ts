@@ -302,4 +302,118 @@ export const m = defineMessages({
     defaultMessage: "Keyboard: j / k next / previous row · x done · Enter open · n new task.",
     description: "Keyboard help under the list",
   },
+  // ---- bulk select + reassign (T10) ----
+  select: {
+    id: "practiceTasks.bulk.select",
+    defaultMessage: "Select “{title}”",
+    description: "Row checkbox label",
+  },
+  selectAll: {
+    id: "practiceTasks.bulk.selectAll",
+    defaultMessage: "Select every task shown",
+    description: "Header checkbox label",
+  },
+  selected: {
+    id: "practiceTasks.bulk.selected",
+    defaultMessage: "{count, plural, one {# selected} other {# selected}}",
+    description: "Bulk bar count",
+  },
+  bulkBar: {
+    id: "practiceTasks.bulk.bar",
+    defaultMessage: "Selected tasks",
+    description: "Accessible name of the bulk action bar",
+  },
+  reassign: {
+    id: "practiceTasks.bulk.reassign",
+    defaultMessage: "Reassign…",
+    description: "Bulk bar button",
+  },
+  clearSelection: {
+    id: "practiceTasks.bulk.clear",
+    defaultMessage: "Clear selection",
+    description: "Bulk bar button",
+  },
+  bulkTitle: {
+    id: "practiceTasks.bulk.title",
+    defaultMessage: "{count, plural, one {Reassign # task} other {Reassign # tasks}}",
+    description: "Bulk reassign dialog title",
+  },
+  bulkStepPreview: {
+    id: "practiceTasks.bulk.stepPreview",
+    defaultMessage: "Step 1 — Preview: nothing is changed yet.",
+    description: "Bulk reassign dialog step",
+  },
+  bulkStepResult: {
+    id: "practiceTasks.bulk.stepResult",
+    defaultMessage: "Step 2 — Result for each task.",
+    description: "Bulk reassign dialog step",
+  },
+  bulkAssignee: {
+    id: "practiceTasks.bulk.assignee",
+    defaultMessage: "New assignee",
+    description: "Bulk reassign picker",
+  },
+  bulkPreview: {
+    id: "practiceTasks.bulk.preview",
+    defaultMessage: "Preview",
+    description: "Button",
+  },
+  bulkConfirm: {
+    id: "practiceTasks.bulk.confirm",
+    defaultMessage:
+      "{count, plural, =0 {Nothing to reassign} one {Reassign # task} other {Reassign # tasks}}",
+    description: "Confirm button with the number of tasks that will change",
+  },
+  bulkPreviewTotals: {
+    id: "practiceTasks.bulk.previewTotals",
+    defaultMessage: "{change} will change · {same} already assigned · {skipped} skipped",
+    description: "Preview totals",
+  },
+  bulkResultTotals: {
+    id: "practiceTasks.bulk.resultTotals",
+    defaultMessage:
+      "Done: {changed} reassigned · {same} unchanged · {skipped} skipped · {failed} failed",
+    description: "Result totals",
+  },
+  outcome_change: {
+    id: "practiceTasks.bulk.outcome.change",
+    defaultMessage: "Change",
+    description: "Preview line outcome",
+  },
+  outcome_no_change: {
+    id: "practiceTasks.bulk.outcome.noChange",
+    defaultMessage: "No change",
+    description: "Preview / result line outcome",
+  },
+  outcome_skipped: {
+    id: "practiceTasks.bulk.outcome.skipped",
+    defaultMessage: "Skipped",
+    description: "Line outcome",
+  },
+  outcome_changed: {
+    id: "practiceTasks.bulk.outcome.changed",
+    defaultMessage: "Reassigned",
+    description: "Result line outcome",
+  },
+  outcome_failed: {
+    id: "practiceTasks.bulk.outcome.failed",
+    defaultMessage: "Failed",
+    description: "Result line outcome",
+  },
+  bulkMove: {
+    id: "practiceTasks.bulk.move",
+    defaultMessage: "{before} → {after}",
+    description: "Preview line: current assignee → new one",
+  },
+  bulkUnknownTask: {
+    id: "practiceTasks.bulk.unknownTask",
+    defaultMessage: "Unknown task",
+    description: "A selected task that no longer exists",
+  },
+  bulkLinesCaption: {
+    id: "practiceTasks.bulk.lines",
+    defaultMessage: "One line per selected task",
+    description: "Caption of the preview / result table",
+  },
+  cancel: { id: "practiceTasks.cancel", defaultMessage: "Cancel", description: "Button" },
 });
