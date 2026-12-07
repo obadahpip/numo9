@@ -32644,3 +32644,20 @@ msgstr ""
 #, python-format
 msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
 msgstr ""
+
+#, python-format
+msgid "A passenger vehicle costing %(cost)s, above the %(limit)s prescribed limit of %(year)s: Class 10.1, capital cost capped at the limit."
+msgstr ""
+
+msgid "A passenger vehicle within the prescribed cost limit: Class 10."
+msgstr ""
+
+#, python-format
+msgid "“%(words)s” reads as Class %(class)s (%(rate)s %%)."
+msgstr ""
+
+msgid "Land isn't depreciable: no CCA class."
+msgstr ""
+
+msgid "UCC opening derived as capital cost less opening accumulated depreciation: enter the figure from the last T2 Schedule 8 if it differs."
+msgstr ""

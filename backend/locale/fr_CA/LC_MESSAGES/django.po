@@ -34374,6 +34374,23 @@ msgstr "Stock d’ouverture au %(date)s : %(qty)s en main d’une valeur de %(va
 msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
 msgstr "Non suivi dans Xero : un service ou un article non suivi n’a jamais de stock — la quantité %(qty)s n’est pas importée."
 
+#, python-format
+msgid "A passenger vehicle costing %(cost)s, above the %(limit)s prescribed limit of %(year)s: Class 10.1, capital cost capped at the limit."
+msgstr "Une voiture de tourisme de %(cost)s, au-dessus du plafond prescrit de %(limit)s pour %(year)s : catégorie 10.1, coût en capital plafonné."
+
+msgid "A passenger vehicle within the prescribed cost limit: Class 10."
+msgstr "Une voiture de tourisme sous le plafond prescrit : catégorie 10."
+
+#, python-format
+msgid "“%(words)s” reads as Class %(class)s (%(rate)s %%)."
+msgstr "« %(words)s » correspond à la catégorie %(class)s (%(rate)s %%)."
+
+msgid "Land isn't depreciable: no CCA class."
+msgstr "Un terrain n’est pas amortissable : aucune catégorie de DPA."
+
+msgid "UCC opening derived as capital cost less opening accumulated depreciation: enter the figure from the last T2 Schedule 8 if it differs."
+msgstr "FNACC d’ouverture calculée comme le coût en capital moins l’amortissement cumulé d’ouverture : entrez le montant de la dernière annexe 8 de la T2 s’il diffère."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
