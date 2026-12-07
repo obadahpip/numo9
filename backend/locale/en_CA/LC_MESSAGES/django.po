@@ -32224,3 +32224,11 @@ msgstr ""
 #, python-format
 msgid "%(name)s is already uploaded to this import (as %(first)s)."
 msgstr ""
+
+#, python-format
+msgid "Two columns are named “%(header)s”. Give each column its own name."
+msgstr ""
+
+#, python-format
+msgid "The workbook has no sheet named %(sheet)s."
+msgstr ""

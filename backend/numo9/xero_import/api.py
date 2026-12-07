@@ -8,7 +8,9 @@ declared ``CORE``, U-01).
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
-  422, 503).
+  422, 503). Each file is read straight away (T-01-T09): its ``check`` holds the encoding, BOM,
+  delimiter, sheet, header row, title rows skipped, headers, row count and the first 20 rows, or
+  the ``error`` that made it unreadable.
 
 Another organisation's batch is 404.
 """
@@ -33,6 +35,7 @@ from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from .batches import start_batch
+from .inspection import inspect_upload
 from .models import ImportBatch, ImportFile
 from .permissions import DATA_IMPORT
 from .uploads import add_file
@@ -166,8 +169,10 @@ class BatchFilesView(APIView):
         uploads = request.FILES.getlist("file")
         if not uploads:
             raise serializers.ValidationError({"file": [_("Choose a file to upload.")]})
-        made = [
-            add_file(batch, upload.name or "", upload.read(), user=request.user)
-            for upload in uploads
-        ]
-        return Response({"files": [file_body(f) for f in made]}, status=status.HTTP_201_CREATED)
+        bodies = []
+        for upload in uploads:
+            data = upload.read()
+            file = add_file(batch, upload.name or "", data, user=request.user)
+            check = inspect_upload(file, data)  # T-01-T09: encoding, dialect, sheet, preview
+            bodies.append({**file_body(file), "check": check})
+        return Response({"files": bodies}, status=status.HTTP_201_CREATED)

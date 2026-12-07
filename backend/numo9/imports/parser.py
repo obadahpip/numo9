@@ -124,12 +124,18 @@ class ParsedFile:
 # ---- entry point -------------------------------------------------------------------------------
 
 
-def parse_file(data: bytes, filename: str) -> ParsedFile:
-    if len(data) > MAX_FILE_SIZE:
+def parse_file(
+    data: bytes, filename: str, *, max_size: int | None = None, max_rows: int | None = None
+) -> ParsedFile:
+    """``max_size`` / ``max_rows`` default to the A-06 limit and ``MAX_ROWS``; the Xero importer
+    (T-01) passes its own, larger limits (100 MB files, 1,000,000 rows)."""
+    max_size = MAX_FILE_SIZE if max_size is None else max_size
+    max_rows = MAX_ROWS if max_rows is None else max_rows
+    if len(data) > max_size:
         raise ImportFileError(
             _("The file is larger than %(max)d MB. Split it into smaller files."),
             code="imports.file.too_large",
-            params={"max": MAX_FILE_SIZE // (1024 * 1024)},
+            params={"max": max_size // (1024 * 1024)},
         )
     if not data.strip():
         raise ImportFileError(_("The file is empty."), code="imports.file.empty")
@@ -146,10 +152,10 @@ def parse_file(data: bytes, filename: str) -> ParsedFile:
     if data.startswith(ZIP_MAGIC):
         if extension and extension not in XLSX_EXTENSIONS:
             raise _wrong_type(filename)
-        return _parse_xlsx(data, filename)
+        return _parse_xlsx(data, filename, max_rows)
     if extension and extension not in CSV_EXTENSIONS:
         raise _wrong_type(filename)
-    return _parse_csv(data, filename)
+    return _parse_csv(data, filename, max_rows)
 
 
 def _wrong_type(filename: str) -> ImportFileError:
@@ -181,7 +187,7 @@ def detect_encoding(data: bytes) -> str:
     return str(best.encoding)
 
 
-def _parse_csv(data: bytes, filename: str) -> ParsedFile:
+def _parse_csv(data: bytes, filename: str, max_rows: int | None = None) -> ParsedFile:
     encoding = detect_encoding(data)
     try:
         text = data.decode(encoding)
@@ -202,7 +208,9 @@ def _parse_csv(data: bytes, filename: str) -> ParsedFile:
             code="imports.file.malformed",
             params={"line": reader.line_num, "reason": str(exc)},
         ) from exc
-    sheet = _build_sheet(PurePath(filename).stem or "Sheet1", enumerate(records, start=1))
+    sheet = _build_sheet(
+        PurePath(filename).stem or "Sheet1", enumerate(records, start=1), max_rows=max_rows
+    )
     return ParsedFile(filename, "csv", encoding, delimiter, (sheet,))
 
 
@@ -248,7 +256,7 @@ def _unreadable(filename: str) -> ImportFileError:
     )
 
 
-def _parse_xlsx(data: bytes, filename: str) -> ParsedFile:
+def _parse_xlsx(data: bytes, filename: str, max_rows: int | None = None) -> ParsedFile:
     from openpyxl import load_workbook
 
     _check_archive(data, filename)
@@ -265,7 +273,7 @@ def _parse_xlsx(data: bytes, filename: str) -> ParsedFile:
                 (number, [xlsx_text(value) for value in values])
                 for number, values in enumerate(worksheet.iter_rows(values_only=True), start=1)
             )
-            sheet = _build_sheet(worksheet.title, records, allow_empty=True)
+            sheet = _build_sheet(worksheet.title, records, allow_empty=True, max_rows=max_rows)
             if sheet.headers:
                 sheets.append(sheet)
     finally:
@@ -311,7 +319,10 @@ def column_letter(index: int) -> str:
     return letters
 
 
-def _build_sheet(name: str, records: Any, *, allow_empty: bool = False) -> Sheet:
+def _build_sheet(
+    name: str, records: Any, *, allow_empty: bool = False, max_rows: int | None = None
+) -> Sheet:
+    max_rows = MAX_ROWS if max_rows is None else max_rows
     header_row = 0
     raw_headers: list[str] = []
     data: list[tuple[int, list[str]]] = []
@@ -323,11 +334,11 @@ def _build_sheet(name: str, records: Any, *, allow_empty: bool = False) -> Sheet
             header_row, raw_headers = number, cells
             continue
         data.append((number, cells))
-        if len(data) > MAX_ROWS:
+        if len(data) > max_rows:
             raise ImportFileError(
                 _("The sheet %(sheet)s has more than %(max)d rows. Split it into smaller files."),
                 code="imports.file.too_many_rows",
-                params={"sheet": name, "max": MAX_ROWS},
+                params={"sheet": name, "max": max_rows},
             )
     if not header_row:
         if allow_empty:

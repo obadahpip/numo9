@@ -33954,6 +33954,14 @@ msgstr "%(name)s contient un virus (%(signature)s) et n’a pas été télévers
 msgid "%(name)s is already uploaded to this import (as %(first)s)."
 msgstr "%(name)s est déjà téléversé dans cette importation (sous le nom %(first)s)."
 
+#, python-format
+msgid "Two columns are named “%(header)s”. Give each column its own name."
+msgstr "Deux colonnes s’appellent « %(header)s ». Donnez un nom distinct à chaque colonne."
+
+#, python-format
+msgid "The workbook has no sheet named %(sheet)s."
+msgstr "Le classeur n’a pas de feuille nommée %(sheet)s."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
