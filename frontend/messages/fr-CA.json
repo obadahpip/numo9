@@ -7005,7 +7005,15 @@
       "help": "Single-key shortcuts don't work while you're typing in a field.",
       "keys": "Keys",
       "later": "Coming soon",
-      "title": "Keyboard shortcuts"
+      "title": "Keyboard shortcuts",
+      "taskDone": "Marquer comme terminée / rouvrir",
+      "taskGo": "Aller aux tâches (depuis toute page du cabinet)",
+      "taskMove": "Déplacer la tâche vers la colonne précédente / suivante",
+      "taskNew": "Nouvelle tâche (ajout rapide)",
+      "taskNext": "Tâche suivante / précédente",
+      "taskOpen": "Ouvrir la tâche",
+      "taskViews": "Tableau / liste",
+      "tasks": "Tableau des tâches du cabinet (page Tâches)"
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
@@ -7018,7 +7026,9 @@
       "requests": "Demandes de documents",
       "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r",
       "deadlines": "Échéances",
-      "deadlinesHint": "Page du cabinet — dates de production et de paiement de chaque client"
+      "deadlinesHint": "Page du cabinet — dates de production et de paiement de chaque client",
+      "tasks": "Tâches",
+      "tasksHint": "Page du cabinet — tableau des tâches, liste et charge de travail · g t"
     }
   },
   "periodClose": {

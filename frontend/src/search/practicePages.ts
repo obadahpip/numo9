@@ -2,7 +2,7 @@
  * Practice pages in global search (A-09 registry for the practice context; O-01-T15): typing a
  * page's name or one of its keywords in the "Go to…" dialog (Ctrl/⌘+K on practice pages) lists
  * the page before the organisations; Enter opens it. Later practice deliverables (engagements,
- * O-02; document requests, O-03) add their entry here. Matching ignores case and accents; every typed word must start a
+ * O-02; document requests, O-03; tasks, O-06) add their entry here. Matching ignores case and accents; every typed word must start a
  * word of the label or a keyword (English and French keywords both count).
  */
 import { normaliseForSearch } from "@numo9/ui";
@@ -13,6 +13,7 @@ import {
   practiceEngagementsUrl,
   practiceRequestsUrl,
   practiceServicesUrl,
+  practiceTasksUrl,
 } from "@/routing/routes";
 
 const labels = defineMessages({
@@ -50,6 +51,16 @@ const labels = defineMessages({
     id: "palette.practicePages.deadlinesHint",
     defaultMessage: "Practice page — every client's filing and payment due dates",
     description: "Under the Deadlines result in global search",
+  },
+  tasks: {
+    id: "palette.practicePages.tasks",
+    defaultMessage: "Tasks",
+    description: "Global search result: the practice's staff task board (O-06)",
+  },
+  tasksHint: {
+    id: "palette.practicePages.tasksHint",
+    defaultMessage: "Practice page — staff task board, list and workload · g t",
+    description: "Under the Tasks result in global search",
   },
   servicesHint: {
     id: "palette.practicePages.servicesHint",
@@ -114,12 +125,20 @@ export const PRACTICE_PAGES: PracticePage[] = [
     ],
     href: practiceDeadlinesUrl,
   },
+  {
+    id: "practice-tasks",
+    label: labels.tasks,
+    hint: labels.tasksHint,
+    keywords: ["task", "tasks", "todo", "to-do", "workload", "tâche", "tâches", "travail"],
+    href: practiceTasksUrl,
+  },
 ];
 
 /** Two-key "go to" shortcuts of the practice pages (O-02-T17): `g` then the letter. */
 export const PRACTICE_GO_KEYS: Record<string, (practice: string) => string> = {
   e: practiceEngagementsUrl,
   r: practiceRequestsUrl,
+  t: practiceTasksUrl,
 };
 
 /** How long after `g` the second key counts. */

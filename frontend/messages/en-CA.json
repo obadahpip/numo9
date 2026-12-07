@@ -7005,7 +7005,15 @@
       "help": "Single-key shortcuts don't work while you're typing in a field.",
       "keys": "Keys",
       "later": "Coming soon",
-      "title": "Keyboard shortcuts"
+      "title": "Keyboard shortcuts",
+      "taskDone": "Mark done / reopen",
+      "taskGo": "Go to the tasks (from any practice page)",
+      "taskMove": "Move the task to the previous / next column",
+      "taskNew": "New task (focus quick-add)",
+      "taskNext": "Next / previous task",
+      "taskOpen": "Open the task",
+      "taskViews": "Board / list",
+      "tasks": "Practice task board (Tasks page)"
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
@@ -7018,7 +7026,9 @@
       "requests": "Document requests",
       "requestsHint": "Practice page — checklists of documents sent to clients · g r",
       "deadlines": "Deadlines",
-      "deadlinesHint": "Practice page — every client's filing and payment due dates"
+      "deadlinesHint": "Practice page — every client's filing and payment due dates",
+      "tasks": "Tasks",
+      "tasksHint": "Practice page — staff task board, list and workload · g t"
     }
   },
   "periodClose": {

@@ -18,8 +18,12 @@ idempotent ``generate`` the generators (O-06-T04) call.
   backs it up against a concurrent run), else a new one. A proposed assignee without access is
   dropped (the task is created unassigned) rather than failing the generator.
 
-Every change is a ``save`` of the ``AuditedModel`` (field diff in the audit log); the named
-events (``practice.task.*``) are written by ``audit`` (O-06-T12).
+Every change is a ``save`` of the ``AuditedModel`` (field diff in the audit log) plus one named
+event (``audit``, O-06-T12) in the organisation's log (the practice's for its own tasks):
+``practice.task.created`` (source, assignee), ``updated`` (the fields), ``moved`` (before /
+after), ``assigned`` (before / after), ``deleted`` (API), ``auto_completed`` /
+``reopened_by_source`` (``task_rules``), ``needs_reassignment`` (``task_access``) and
+``bulk_reassigned`` (bulk API).
 """
 
 from __future__ import annotations
@@ -168,12 +172,18 @@ def update(task: PracticeTask, *, user: Any = None, **fields: Any) -> PracticeTa
     unknown = set(fields) - set(EDITABLE)
     if unknown:
         raise ValueError(f"Not editable: {', '.join(sorted(unknown))}")
+    changed: list[str] = []
     for name, value in fields.items():
         if name == "title":
             value = " ".join((value or "").split())[:200]
+        if getattr(task, name) != value:
+            changed.append(name)
         setattr(task, name, value)
     _full_clean(task)
+    if not changed:
+        return task
     task.save()
+    audit("updated", task, user=user, fields=changed)
     return task
 
 

@@ -7,9 +7,21 @@ import { useFormatMessage } from "@/i18n";
 import { m } from "./messages";
 import { QUICK_CREATE, shortcutOf, shortcutsOf } from "./quickCreate";
 
+/** The staff task board's keys (O-06-T12), listed in the sheet. */
+export const TASK_BOARD_KEYS = [
+  { keys: "n", label: m.taskNew },
+  { keys: "j / k", label: m.taskNext },
+  { keys: "\u2190 / \u2192", label: m.taskMove },
+  { keys: "x", label: m.taskDone },
+  { keys: "Enter", label: m.taskOpen },
+  { keys: "b / l", label: m.taskViews },
+  { keys: "g t", label: m.taskGo },
+] as const;
+
 /**
  * Keyboard shortcut sheet (A-09-T08), opened with `?`: every shortcut of the app, the quick-create
- * ones from the registry (T06) — those whose screen arrives later say so.
+ * ones from the registry (T06) — those whose screen arrives later say so — and the practice task
+ * board's keys (O-06-T12).
  */
 export function ShortcutSheet({
   open,
@@ -47,6 +59,12 @@ export function ShortcutSheet({
             label: fm(entry.label),
             note: entry.availableIn ? fm(m.sheetLater) : undefined,
           }))}
+        />
+        <ShortcutTable
+          caption={fm(m.sheetTasks)}
+          keysHeading={fm(m.sheetKeys)}
+          actionHeading={fm(m.sheetAction)}
+          rows={TASK_BOARD_KEYS.map((row) => ({ keys: row.keys, label: fm(row.label) }))}
         />
         <p className="text-xs text-fg-muted">{fm(m.sheetHelp)}</p>
       </div>
