@@ -13,9 +13,10 @@ advisory lock (two workers regenerating the same organisation run one after the 
    done**: a filed or paid deadline stays as history (G-03a never moves a filed period either).
    Custom entries are never touched.
 
-The status comes from ``status.resolve`` (the sources' filed / paid, else overdue / due soon /
-upcoming against ``now``); a deadline already marked done stays done (a G-09 "paid" mark, a
-filing recorded between two regenerations).
+The status comes from ``status.resolve_planned`` (O-04-T11: the sources' filed / paid, else
+overdue / due soon / upcoming against ``now``); a deadline already marked done stays done (a G-09
+"paid" mark, a filing recorded between two regenerations); ``filed_at`` / ``paid_at`` record when
+it was first seen done.
 
 Returns ``{"created", "updated", "deleted", "unchanged", "kept", "changes"}``.
 """
@@ -33,7 +34,7 @@ from django.utils import timezone
 from numo9.tenancy.context import org_context
 
 from .generators import GENERATORS, Context, Planned, plan_all
-from .models import DONE_STATUSES, Deadline
+from .models import DONE_STATUSES, Deadline, DeadlineStatus
 
 #: The fields a regeneration writes (and compares).
 FIELDS = (
@@ -108,6 +109,14 @@ def _same(row: Deadline, values: dict[str, Any]) -> bool:
     return True
 
 
+def _apply(row: Deadline, values: dict[str, Any], moment: dt.datetime) -> None:
+    for name, value in values.items():
+        setattr(row, name, value)
+    # when it became filed / paid (first seen); cleared if the source no longer says so
+    row.filed_at = (row.filed_at or moment) if row.status == DeadlineStatus.FILED else None
+    row.paid_at = (row.paid_at or moment) if row.status == DeadlineStatus.PAID else None
+
+
 def _owned(only: Iterable[str] | None) -> frozenset[str] | None:
     if only is None:
         return None
@@ -146,19 +155,16 @@ def regenerate(
             sticky = row.status if row is not None and row.status in DONE_STATUSES else ""
             values = _values(item, resolve_planned(ctx, item, moment, sticky))
             if row is None:
-                Deadline.objects.create(
-                    organisation=organisation,
-                    natural_key=key,
-                    derived=True,
-                    generated_at=moment,
-                    **values,
+                row = Deadline(
+                    organisation=organisation, natural_key=key, derived=True, generated_at=moment
                 )
+                _apply(row, values, moment)
+                row.save()
                 counts["created"] += 1
             elif _same(row, values):
                 counts["unchanged"] += 1
             else:
-                for name, value in values.items():
-                    setattr(row, name, value)
+                _apply(row, values, moment)
                 row.generated_at = moment
                 row.save()
                 counts["updated"] += 1

@@ -100,6 +100,8 @@ class Context:
     settings: Any = None
     roller: Roller = field(default_factory=Roller)
     zone: zoneinfo.ZoneInfo = field(default_factory=lambda: zoneinfo.ZoneInfo("America/Toronto"))
+    #: Per-run caches (the status resolver's source facts).
+    cache: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def of(cls, organisation: Any, today: dt.date | None = None) -> Context:
