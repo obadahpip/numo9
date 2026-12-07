@@ -45,3 +45,18 @@ practice's admin, `EMAIL` / `PASSWORD`):
 `numo9.replica.using_replica`, S-06-T10). Finding while writing them: the report engine
 (`numo9.reports`) doesn't yet wrap its runs in `using_replica()`, so reports still read the
 primary — first item of the S-05-T12 tuning loop.
+
+## Nightly scale job and trend (S-05-T13)
+
+`.github/workflows/scale-nightly.yml` (03:17 UTC nightly, or by hand): runs
+`tests/perf/run-scale.sh` against the staging-sized server (environment `scale`: variable
+`SCALE_BASE_URL`, secret `SCALE_PASSWORD`), then `tools/perf/scale_trend.py` adds tonight's p95s
+(reports, directory, practice dashboard, organisation home, reports with 50 users per
+organisation) to `scale-history.json` on the `perf-history` branch (last 120 nights), draws
+`scale-trend.svg` (one line per measure, its target dashed) and posts a summary table — tonight,
+target, met / missed, change since the previous night — on the run page. The results and chart
+are kept 90 days as an artifact. The job fails when a k6 threshold was missed, after the trend is
+recorded.
+
+Until the staging-sized server exists (ADR-0002: bought at deployment) the job stops at its first
+step with "SCALE_BASE_URL / SCALE_PASSWORD not configured".

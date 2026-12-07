@@ -2967,7 +2967,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-05-T10 — make_scale_practice --orgs 500 --lines 100000 fixture generator (realistic distribution of documents, journals, bank lines, tax codes) on a staging-sized database   [generator built and tested on a small N (3 orgs × 40 lines); missing for ✅: the full 500 × 100,000 run on a staging-sized database (50 M lines; staging server bought at deployment, ADR-0002 — not feasible on this 2-CPU container).]
 ✅ S-05-T11 — k6 scale scenarios: 12-month P&L/BS/TB per org (read replica), directory search over 2,000 orgs, dashboard, 50 concurrent users per org on sampled orgs
 ❌ S-05-T12 — Scale run + tuning loop (indexes, partition pruning, query plans, cache) until targets met: report p95 < 3 s, directory < 300 ms, dashboard < 1.5 s
-❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart
+❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart   [workflow, trend script and chart built and tested on sample summaries; missing for ✅: a nightly result actually posted from the 500-org fixture (needs the staging-sized server + its URL/password in the `scale` environment; ADR-0002, at deployment).]
 
 [T-03]
 ❌ T-03-T01 — Training plan: roles × modules matrix (platform owner, practice admin, accountant, payroll specialist, org owner, org user, employee), session list and durations
