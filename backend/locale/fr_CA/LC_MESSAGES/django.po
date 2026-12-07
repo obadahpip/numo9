@@ -35507,6 +35507,15 @@ msgstr "%(contact)s ne figure pas parmi les contacts importés."
 msgid "%(number)s changed in Xero after it was imported (total %(xero)s, Numo9 %(numo9)s): revise it in Numo9."
 msgstr "%(number)s a été modifié dans Xero après son importation (total %(xero)s, Numo9 %(numo9)s) : révisez-le dans Numo9."
 
+msgid "A refund to a customer (%(amount)s): record it on the credit note in Numo9."
+msgstr "Un remboursement à un client (%(amount)s) : inscrivez-le sur la note de crédit dans Numo9."
+
+msgid "A refund from a supplier (%(amount)s): record it on the supplier credit in Numo9."
+msgstr "Un remboursement d’un fournisseur (%(amount)s) : inscrivez-le sur le crédit fournisseur dans Numo9."
+
+msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
+msgstr "%(amount)s de ce paiement à %(supplier)s ne règle aucune facture fournisseur ouverte : Numo9 ne conserve pas de paiement anticipé fournisseur à partir d’un paiement — saisissez d’abord la facture ou un crédit fournisseur."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

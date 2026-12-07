@@ -33783,3 +33783,12 @@ msgstr ""
 
 msgid "%(number)s changed in Xero after it was imported (total %(xero)s, Numo9 %(numo9)s): revise it in Numo9."
 msgstr ""
+
+msgid "A refund to a customer (%(amount)s): record it on the credit note in Numo9."
+msgstr ""
+
+msgid "A refund from a supplier (%(amount)s): record it on the supplier credit in Numo9."
+msgstr ""
+
+msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
+msgstr ""
