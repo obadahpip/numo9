@@ -1,1 +1,1 @@
-{% autoescape off %}{% if overdue %}En retard : documents pour {{ practice }}{% else %}Rappel : documents pour {{ practice }} attendus le {{ due_date }}{% endif %} — {{ title }}{% endautoescape %}
+{% autoescape off %}{% if overdue %}En retard : documents pour {{ practice }}{% else %}Rappel : documents pour {{ practice }} attendus le {{ due_date }}{% endif %} — {{ title }}{% endautoescape %}

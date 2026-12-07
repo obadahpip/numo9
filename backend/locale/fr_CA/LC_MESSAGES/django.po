@@ -31216,7 +31216,7 @@ msgid "duplicate"
 msgstr "doublon"
 
 msgid "The organisation already had this file (same SHA-256): no second copy."
-msgstr "L’organisation avait déjà ce fichier (même SHA-256) : aucune deuxième copie."
+msgstr "L’organisation avait déjà ce fichier (même SHA-256) : aucune deuxième copie."
 
 msgid "document request upload"
 msgstr "fichier versé à une demande de documents"
@@ -31291,7 +31291,7 @@ msgid "New client"
 msgstr "Nouveau client"
 
 msgid "Getting to know your business: records we need when we start working together."
-msgstr "Faire connaissance avec votre entreprise : les documents qu’il nous faut pour commencer à travailler ensemble."
+msgstr "Faire connaissance avec votre entreprise : les documents qu’il nous faut pour commencer à travailler ensemble."
 
 msgid "Articles of incorporation and the latest annual return"
 msgstr "Statuts constitutifs et dernière déclaration annuelle"
@@ -31331,7 +31331,7 @@ msgstr "Ajoutez au moins un élément avant d’envoyer la demande."
 
 #, python-format
 msgid "%(organisation)s has no owner to answer the request yet: invite the owner first."
-msgstr "%(organisation)s n’a pas encore de propriétaire pour répondre à la demande : invitez d’abord le propriétaire."
+msgstr "%(organisation)s n’a pas encore de propriétaire pour répondre à la demande : invitez d’abord le propriétaire."
 
 msgid "A completed or cancelled request can't be cancelled."
 msgstr "Une demande terminée ou annulée ne peut pas être annulée."
@@ -31344,16 +31344,16 @@ msgstr "Seuls les éléments d’une demande envoyée peuvent changer."
 
 #, python-format
 msgid "“%(label)s” can't go from %(from)s to %(to)s."
-msgstr "« %(label)s » ne peut pas passer de %(from)s à %(to)s."
+msgstr "« %(label)s » ne peut pas passer de %(from)s à %(to)s."
 
 msgid "Only your accountant can do that."
 msgstr "Seul votre comptable peut faire cela."
 
 msgid "The file is still being checked for viruses (or was quarantined): it can't be accepted yet."
-msgstr "Le fichier est encore en cours de vérification antivirus (ou a été mis en quarantaine) : il ne peut pas encore être accepté."
+msgstr "Le fichier est encore en cours de vérification antivirus (ou a été mis en quarantaine) : il ne peut pas encore être accepté."
 
 msgid "You uploaded this file: someone else must accept it."
-msgstr "Vous avez versé ce fichier : une autre personne doit l’accepter."
+msgstr "Vous avez versé ce fichier : une autre personne doit l’accepter."
 
 msgid "Tell the client what to fix."
 msgstr "Indiquez au client ce qu’il doit corriger."
@@ -31366,7 +31366,7 @@ msgstr "Choisissez un fichier à verser."
 
 #, python-format
 msgid "You already sent this file (%(name)s): Numo9 kept one copy and linked it."
-msgstr "Vous avez déjà envoyé ce fichier (%(name)s) : Numo9 en a gardé une seule copie et l’a lié."
+msgstr "Vous avez déjà envoyé ce fichier (%(name)s) : Numo9 en a gardé une seule copie et l’a lié."
 
 msgid "See document requests, their checklists and the files clients sent"
 msgstr "Voir les demandes de documents, leurs listes de contrôle et les fichiers envoyés par les clients"
@@ -31535,7 +31535,7 @@ msgid "Keep the title to %(max)s characters."
 msgstr "Limitez le titre à %(max)s caractères."
 
 msgid "This deadline comes from its source: change it there."
-msgstr "Cette échéance vient de sa source : modifiez-la à cet endroit."
+msgstr "Cette échéance vient de sa source : modifiez-la à cet endroit."
 
 msgid "seconds"
 msgstr "secondes"
@@ -31607,10 +31607,10 @@ msgid "Bill recorded, marked paid"
 msgstr "Facture fournisseur enregistrée, marquée payée"
 
 msgid "Skipped: turned off in the organisation's settings"
-msgstr "Non créée : désactivée dans les paramètres de l'organisation"
+msgstr "Non créée : désactivée dans les paramètres de l’organisation"
 
 msgid "Skipped: the organisation doesn't have Accounting"
-msgstr "Non créée : l'organisation n'a pas le produit Comptabilité"
+msgstr "Non créée : l’organisation n’a pas le produit Comptabilité"
 
 msgid "practice's billing organisation"
 msgstr "organisation de facturation du cabinet"
@@ -31640,7 +31640,7 @@ msgid "practice invoice"
 msgstr "facture du cabinet"
 
 msgid "organisation's bill"
-msgstr "facture fournisseur de l'organisation"
+msgstr "facture fournisseur de l’organisation"
 
 msgid "bill number"
 msgstr "numéro de facture fournisseur"
@@ -31655,13 +31655,13 @@ msgid "This service can't be bought in the portal. Contact your accountant."
 msgstr "Ce service ne peut pas être acheté dans le portail. Communiquez avec votre comptable."
 
 msgid "%(practice)s hasn't set up online payments yet, so this service can't be bought here. Contact your accountant to buy it."
-msgstr "%(practice)s n'a pas encore configuré les paiements en ligne : ce service ne peut donc pas être acheté ici. Communiquez avec votre comptable pour l'acheter."
+msgstr "%(practice)s n’a pas encore configuré les paiements en ligne : ce service ne peut donc pas être acheté ici. Communiquez avec votre comptable pour l’acheter."
 
 msgid "%(practice)s hasn't finished setting up its billing, so this service can't be bought here yet. Contact your accountant."
-msgstr "%(practice)s n'a pas fini de configurer sa facturation : ce service ne peut pas encore être acheté ici. Communiquez avec votre comptable."
+msgstr "%(practice)s n’a pas fini de configurer sa facturation : ce service ne peut pas encore être acheté ici. Communiquez avec votre comptable."
 
 msgid "The price of %(service)s changed since you opened the page. The total is now %(total)s — check it and buy again."
-msgstr "Le prix de %(service)s a changé depuis l'ouverture de la page. Le total est maintenant de %(total)s — vérifiez-le et achetez de nouveau."
+msgstr "Le prix de %(service)s a changé depuis l’ouverture de la page. Le total est maintenant de %(total)s — vérifiez-le et achetez de nouveau."
 
 msgid "record a bill for services bought in the portal"
 msgstr "enregistrer une facture fournisseur pour les services achetés dans le portail"
@@ -31673,31 +31673,31 @@ msgid "services bought in the portal are paid from"
 msgstr "compte de paiement des services achetés dans le portail"
 
 msgid "The bank or credit card account those bills are paid from. Empty: Stripe Clearing."
-msgstr "Le compte bancaire ou de carte de crédit qui paie ces factures. Vide : compte d'attente Stripe."
+msgstr "Le compte bancaire ou de carte de crédit qui paie ces factures. Vide : compte d’attente Stripe."
 
 msgid "Bought in the portal from %(practice)s and paid by card or debit."
 msgstr "Acheté dans le portail auprès de %(practice)s et payé par carte ou par prélèvement."
 
 msgid "Price when bought in the portal"
-msgstr "Prix au moment de l'achat dans le portail"
+msgstr "Prix au moment de l’achat dans le portail"
 
 msgid "Bought in the portal and paid online (invoice %(invoice)s)."
 msgstr "Acheté dans le portail et payé en ligne (facture %(invoice)s)."
 
 msgid "Bought and paid in the portal: the purchase is the acceptance."
-msgstr "Acheté et payé dans le portail : l'achat vaut acceptation."
+msgstr "Acheté et payé dans le portail : l’achat vaut acceptation."
 
 msgid "Your payment for %(service)s didn't go through"
-msgstr "Votre paiement pour %(service)s n'a pas abouti"
+msgstr "Votre paiement pour %(service)s n’a pas abouti"
 
 msgid "%(practice)s didn't receive your payment of %(total)s for %(service)s: %(reason)s. Nothing was charged and nothing was recorded — you can buy it again from the portal."
-msgstr "%(practice)s n'a pas reçu votre paiement de %(total)s pour %(service)s : %(reason)s. Rien n'a été prélevé ni enregistré — vous pouvez l'acheter de nouveau dans le portail."
+msgstr "%(practice)s n’a pas reçu votre paiement de %(total)s pour %(service)s : %(reason)s. Rien n’a été prélevé ni enregistré — vous pouvez l’acheter de nouveau dans le portail."
 
 msgid "Your checkout for %(service)s expired"
 msgstr "Votre paiement pour %(service)s a expiré"
 
 msgid "The checkout page for %(service)s (%(total)s, %(practice)s) closed before payment. Nothing was charged and nothing was recorded — you can start again from the portal."
-msgstr "La page de paiement de %(service)s (%(total)s, %(practice)s) s'est fermée avant le paiement. Rien n'a été prélevé ni enregistré — vous pouvez recommencer dans le portail."
+msgstr "La page de paiement de %(service)s (%(total)s, %(practice)s) s’est fermée avant le paiement. Rien n’a été prélevé ni enregistré — vous pouvez recommencer dans le portail."
 
 msgid "the payment was refused"
 msgstr "le paiement a été refusé"
@@ -31763,7 +31763,7 @@ msgid "Stripe dispute"
 msgstr "contestation Stripe"
 
 msgid "needs response by"
-msgstr "réponse requise d'ici le"
+msgstr "réponse requise d’ici le"
 
 msgid "dispute fee"
 msgstr "frais de contestation"
@@ -31790,22 +31790,22 @@ msgid "payment disputes"
 msgstr "contestations de paiement"
 
 msgid "Refund online payments (card or pre-authorized debit) to customers, within the organisation's approval limit for online refunds"
-msgstr "Rembourser aux clients des paiements en ligne (carte ou prélèvement préautorisé), dans la limite d'approbation de l'organisation pour les remboursements en ligne"
+msgstr "Rembourser aux clients des paiements en ligne (carte ou prélèvement préautorisé), dans la limite d’approbation de l’organisation pour les remboursements en ligne"
 
 msgid "Respond to card disputes: build and submit the evidence to Stripe"
-msgstr "Répondre aux contestations de paiement par carte : préparer et soumettre les preuves à Stripe"
+msgstr "Répondre aux contestations de paiement par carte : préparer et soumettre les preuves à Stripe"
 
 msgid "This pre-authorized debit is still processing, so it can't be refunded yet. Wait until it clears (or fails — then nothing needs refunding)."
-msgstr "Ce prélèvement préautorisé est encore en traitement : il ne peut pas encore être remboursé. Attendez qu'il soit encaissé (ou refusé — il n'y aura alors rien à rembourser)."
+msgstr "Ce prélèvement préautorisé est encore en traitement : il ne peut pas encore être remboursé. Attendez qu’il soit encaissé (ou refusé — il n’y aura alors rien à rembourser)."
 
 msgid "Only a payment that went through can be refunded; this one is %(status)s."
 msgstr "Seul un paiement qui a abouti peut être remboursé; celui-ci est %(status)s."
 
 msgid "This payment is disputed: the card network holds the money until the dispute closes. Respond to the dispute instead of refunding."
-msgstr "Ce paiement est contesté : le réseau de cartes retient l'argent jusqu'à la fermeture de la contestation. Répondez à la contestation plutôt que de rembourser."
+msgstr "Ce paiement est contesté : le réseau de cartes retient l’argent jusqu’à la fermeture de la contestation. Répondez à la contestation plutôt que de rembourser."
 
 msgid "Refund between 0.01 and %(left)s — what this payment has left to refund."
-msgstr "Remboursez entre 0,01 et %(left)s — ce qu'il reste à rembourser sur ce paiement."
+msgstr "Remboursez entre 0,01 et %(left)s — ce qu’il reste à rembourser sur ce paiement."
 
 msgid "refund online payments"
 msgstr "rembourser des paiements en ligne"
@@ -31817,16 +31817,16 @@ msgid "Online refund"
 msgstr "Remboursement en ligne"
 
 msgid "Refund of an online payment from Stripe Clearing"
-msgstr "Remboursement d'un paiement en ligne depuis le compte d'attente Stripe"
+msgstr "Remboursement d’un paiement en ligne depuis le compte d’attente Stripe"
 
 msgid "Stripe could not refund %(refund)s: the money stayed in Stripe"
-msgstr "Stripe n'a pas pu effectuer le remboursement %(refund)s : l'argent est resté chez Stripe"
+msgstr "Stripe n’a pas pu effectuer le remboursement %(refund)s : l’argent est resté chez Stripe"
 
 msgid "Dispute %(outcome)s: %(customer)s, %(amount)s"
-msgstr "Contestation %(outcome)s : %(customer)s, %(amount)s"
+msgstr "Contestation %(outcome)s : %(customer)s, %(amount)s"
 
 msgid "The card dispute on %(invoice)s (%(amount)s) closed: %(outcome)s. %(books)s"
-msgstr "La contestation de paiement par carte sur %(invoice)s (%(amount)s) est fermée : %(outcome)s. %(books)s"
+msgstr "La contestation de paiement par carte sur %(invoice)s (%(amount)s) est fermée : %(outcome)s. %(books)s"
 
 msgid "Card dispute %(dispute)s lost"
 msgstr "Contestation de paiement %(dispute)s perdue"
@@ -31835,22 +31835,22 @@ msgid "Dispute fee"
 msgstr "Frais de contestation"
 
 msgid "Card dispute lost: Stripe took the money back from the balance"
-msgstr "Contestation perdue : Stripe a repris l'argent sur le solde"
+msgstr "Contestation perdue : Stripe a repris l’argent sur le solde"
 
 msgid "Card dispute %(dispute)s won: reinstated"
-msgstr "Contestation de paiement %(dispute)s gagnée : paiement rétabli"
+msgstr "Contestation de paiement %(dispute)s gagnée : paiement rétabli"
 
 msgid "Posted: the payment reversed and the %(fee)s fee recorded."
-msgstr "Comptabilisé : paiement contrepassé et frais de %(fee)s enregistrés."
+msgstr "Comptabilisé : paiement contrepassé et frais de %(fee)s enregistrés."
 
 msgid "The payment stands; nothing more to do."
-msgstr "Le paiement est maintenu; rien d'autre à faire."
+msgstr "Le paiement est maintenu; rien d’autre à faire."
 
 msgid "This dispute doesn't take evidence any more (it is %(status)s)."
-msgstr "Cette contestation n'accepte plus de preuves (elle est %(status)s)."
+msgstr "Cette contestation n’accepte plus de preuves (elle est %(status)s)."
 
 msgid "The evidence was already submitted on %(date)s. Stripe accepts it once."
-msgstr "Les preuves ont déjà été soumises le %(date)s. Stripe ne les accepte qu'une fois."
+msgstr "Les preuves ont déjà été soumises le %(date)s. Stripe ne les accepte qu’une fois."
 
 msgid "Add a PDF, PNG or JPG file of 5 MB or less."
 msgstr "Ajoutez un fichier PDF, PNG ou JPG de 5 Mo ou moins."
@@ -31862,7 +31862,7 @@ msgid "Revision history (%(count)d)"
 msgstr "Historique des révisions (%(count)d)"
 
 msgid "No receipt was issued"
-msgstr "Aucun reçu n'a été émis"
+msgstr "Aucun reçu n’a été émis"
 
 msgid "Receipt %(number)s"
 msgstr "Reçu %(number)s"
@@ -31889,10 +31889,10 @@ msgid "Choose a file to add."
 msgstr "Choisissez un fichier à ajouter."
 
 msgid "Dispute needs a response by %(date)s"
-msgstr "Contestation à traiter d'ici le %(date)s"
+msgstr "Contestation à traiter d’ici le %(date)s"
 
 msgid "%(customer)s disputed %(amount)s paid on %(invoice)s. Stripe holds the money; respond with evidence by %(date)s (%(days)s days left) or the dispute is lost."
-msgstr "%(customer)s a contesté %(amount)s payé sur %(invoice)s. Stripe retient l'argent; répondez avec des preuves d'ici le %(date)s (%(days)s jours restants), sinon la contestation est perdue."
+msgstr "%(customer)s a contesté %(amount)s payé sur %(invoice)s. Stripe retient l’argent; répondez avec des preuves d’ici le %(date)s (%(days)s jours restants), sinon la contestation est perdue."
 
 msgid "Disputes needing a response"
 msgstr "Contestations à traiter"
@@ -31949,7 +31949,7 @@ msgid "number of clients"
 msgstr "nombre de clients"
 
 msgid "Accountant partnership: the firm's approximate number of clients."
-msgstr "Partenariat comptable : nombre approximatif de clients du cabinet."
+msgstr "Partenariat comptable : nombre approximatif de clients du cabinet."
 
 msgid "preferred time"
 msgstr "moment préféré"
@@ -32057,26 +32057,26 @@ msgid "Search snippet"
 msgstr "Extrait de recherche"
 
 msgid "No search title: search engines show the page title."
-msgstr "Aucun titre de recherche : les moteurs de recherche affichent le titre de la page."
+msgstr "Aucun titre de recherche : les moteurs de recherche affichent le titre de la page."
 
 #, python-format
 msgid "Search title too long: %(length)s characters with “ · Numo9”; results show about %(max)s."
-msgstr "Titre de recherche trop long : %(length)s caractères avec « · Numo9 »; les résultats en affichent environ %(max)s."
+msgstr "Titre de recherche trop long : %(length)s caractères avec « · Numo9 »; les résultats en affichent environ %(max)s."
 
 #, python-format
 msgid "Search title very short (%(length)s characters): say what the page is."
-msgstr "Titre de recherche très court (%(length)s caractères) : dites ce qu’est la page."
+msgstr "Titre de recherche très court (%(length)s caractères) : dites ce qu’est la page."
 
 msgid "No search description: search engines pick some text from the page."
-msgstr "Aucune description de recherche : les moteurs de recherche choisissent un extrait de la page."
+msgstr "Aucune description de recherche : les moteurs de recherche choisissent un extrait de la page."
 
 #, python-format
 msgid "Search description too long: %(length)s characters; results show about %(max)s."
-msgstr "Description de recherche trop longue : %(length)s caractères; les résultats en affichent environ %(max)s."
+msgstr "Description de recherche trop longue : %(length)s caractères; les résultats en affichent environ %(max)s."
 
 #, python-format
 msgid "Search description short (%(length)s characters): aim for %(min)s–%(max)s."
-msgstr "Description de recherche courte (%(length)s caractères) : visez de %(min)s à %(max)s."
+msgstr "Description de recherche courte (%(length)s caractères) : visez de %(min)s à %(max)s."
 
 msgid "how this page appears in search results. You can still save and publish."
 msgstr "l’apparence de cette page dans les résultats de recherche. Vous pouvez quand même enregistrer et publier."
@@ -32192,18 +32192,18 @@ msgstr "décisions de correspondance"
 
 #, python-format
 msgid "This organisation already has an import in progress (started %(date)s): continue it or undo it first."
-msgstr "Cette organisation a déjà une importation en cours (commencée le %(date)s) : poursuivez-la ou annulez-la d’abord."
+msgstr "Cette organisation a déjà une importation en cours (commencée le %(date)s) : poursuivez-la ou annulez-la d’abord."
 
 msgid "Move an organisation's books in from Xero exports: upload the files, review the mappings, run the dry run and the import"
-msgstr "Transférer les livres d’une organisation à partir des exportations Xero : téléverser les fichiers, revoir les correspondances, lancer la simulation et l’importation"
+msgstr "Transférer les livres d’une organisation à partir des exportations Xero : téléverser les fichiers, revoir les correspondances, lancer la simulation et l’importation"
 
 #, python-format
 msgid "This import is %(status)s: files can't be added to it any more."
-msgstr "Cette importation est à l’état « %(status)s » : on ne peut plus y ajouter de fichiers."
+msgstr "Cette importation est à l’état « %(status)s » : on ne peut plus y ajouter de fichiers."
 
 #, python-format
 msgid "%(name)s isn't a CSV or Excel file: export it from Xero as CSV or XLSX."
-msgstr "%(name)s n’est pas un fichier CSV ou Excel : exportez-le de Xero en CSV ou en XLSX."
+msgstr "%(name)s n’est pas un fichier CSV ou Excel : exportez-le de Xero en CSV ou en XLSX."
 
 #, python-format
 msgid "%(name)s is %(size)s; import files are limited to %(limit)s. Export a shorter date range and upload the files one after the other."
@@ -32223,7 +32223,7 @@ msgstr "%(name)s est déjà téléversé dans cette importation (sous le nom %(f
 
 #, python-format
 msgid "Two columns are named “%(header)s”. Give each column its own name."
-msgstr "Deux colonnes s’appellent « %(header)s ». Donnez un nom distinct à chaque colonne."
+msgstr "Deux colonnes s’appellent « %(header)s ». Donnez un nom distinct à chaque colonne."
 
 #, python-format
 msgid "The workbook has no sheet named %(sheet)s."
@@ -32452,7 +32452,7 @@ msgid "Choose what this file is before mapping its columns."
 msgstr "Indiquez ce que contient ce fichier avant d’associer ses colonnes."
 
 msgid "File header → field, \"\" for a column that is not imported (T-01-T12)."
-msgstr "En-tête du fichier → champ, « » pour une colonne qui n’est pas importée (T-01-T12)."
+msgstr "En-tête du fichier → champ, « » pour une colonne qui n’est pas importée (T-01-T12)."
 
 msgid "import mapping profile"
 msgstr "profil de correspondance d’importation"
@@ -32481,22 +32481,22 @@ msgid "%(field)s can't be read."
 msgstr "%(field)s est illisible."
 
 msgid "A heading, total or balance line of the report: not imported."
-msgstr "Une ligne de titre, de total ou de solde du rapport : non importée."
+msgstr "Une ligne de titre, de total ou de solde du rapport : non importée."
 
 msgid "Voided or deleted in Xero: listed in the report, not imported."
-msgstr "Annulé ou supprimé dans Xero : listé dans le rapport, non importé."
+msgstr "Annulé ou supprimé dans Xero : listé dans le rapport, non importé."
 
 msgid "Voided in Xero: not imported."
-msgstr "Annulé dans Xero : non importé."
+msgstr "Annulé dans Xero : non importé."
 
 msgid "A zero-amount line: kept, but check it."
-msgstr "Une ligne à montant nul : conservée, mais vérifiez-la."
+msgstr "Une ligne à montant nul : conservée, mais vérifiez-la."
 
 msgid "The email doesn't look like an address: check it."
-msgstr "Le courriel ne ressemble pas à une adresse : vérifiez-le."
+msgstr "Le courriel ne ressemble pas à une adresse : vérifiez-le."
 
 msgid "A line with quantity 0: kept, but check it."
-msgstr "Une ligne de quantité 0 : conservée, mais vérifiez-la."
+msgstr "Une ligne de quantité 0 : conservée, mais vérifiez-la."
 
 msgid "Choose the file's type and confirm its columns first."
 msgstr "Choisissez d’abord le type du fichier et confirmez ses colonnes."
@@ -32521,7 +32521,7 @@ msgstr "lignes par statut"
 
 #, python-format
 msgid "%(file)s checked: %(rows)s rows"
-msgstr "%(file)s vérifié : %(rows)s lignes"
+msgstr "%(file)s vérifié : %(rows)s lignes"
 
 #, python-format
 msgid "%(ok)s rows are ready, %(warnings)s have warnings and %(rejected)s were refused. Open Move to Numo9 to review them."
@@ -32533,33 +32533,33 @@ msgstr "Le type Xero %(xero)s correspond à %(subtype)s dans Numo9."
 
 #, python-format
 msgid "Xero system account %(code)s: %(role)s."
-msgstr "Compte système Xero %(code)s : %(role)s."
+msgstr "Compte système Xero %(code)s : %(role)s."
 
 msgid "tracking transfers"
 msgstr "virements de suivi"
 
 #, python-format
 msgid "Archived in Xero with a balance of %(balance)s: imported active, archived after the import."
-msgstr "Archivé dans Xero avec un solde de %(balance)s : importé actif, puis archivé après l’importation."
+msgstr "Archivé dans Xero avec un solde de %(balance)s : importé actif, puis archivé après l’importation."
 
 #, python-format
 msgid "Named “%(name)s” but typed Current Asset: Numo9 tracks stock only on an Inventory account."
-msgstr "Nommé « %(name)s » mais classé comme actif à court terme : Numo9 ne suit les stocks que dans un compte de type Stocks."
+msgstr "Nommé « %(name)s » mais classé comme actif à court terme : Numo9 ne suit les stocks que dans un compte de type Stocks."
 
 #, python-format
 msgid "%(name)s is an intangible asset, not a fixed (tangible) asset: it belongs with the non-current intangibles (GIFI 1900–2178)."
-msgstr "%(name)s est une immobilisation incorporelle, et non corporelle : elle va avec les immobilisations incorporelles non courantes (IGRF 1900–2178)."
+msgstr "%(name)s est une immobilisation incorporelle, et non corporelle : elle va avec les immobilisations incorporelles non courantes (IGRF 1900–2178)."
 
 #, python-format
 msgid "Accumulated amortization of %(asset)s: kept next to %(code)s."
-msgstr "Amortissement cumulé de %(asset)s : gardé à côté de %(code)s."
+msgstr "Amortissement cumulé de %(asset)s : gardé à côté de %(code)s."
 
 #, python-format
 msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
-msgstr "Un code système Xero à 3 chiffres dans un plan à 4 chiffres : %(old)s devient %(new)s pour être classé avec sa section."
+msgstr "Un code système Xero à 3 chiffres dans un plan à 4 chiffres : %(old)s devient %(new)s pour être classé avec sa section."
 
 msgid "No tax activity found: the whole balance is proposed as GST/HST payable."
-msgstr "Aucune taxe trouvée dans les opérations : tout le solde est proposé comme TPS/TVH à payer."
+msgstr "Aucune taxe trouvée dans les opérations : tout le solde est proposé comme TPS/TVH à payer."
 
 #, python-format
 msgid "Xero keeps GST/HST, ITCs, PST and QST in one 820 Sales Tax account; Numo9 keeps each in its own account. The %(balance)s balance is split in proportion to the tax on your invoices and bills."
@@ -32567,42 +32567,42 @@ msgstr "Xero regroupe la TPS/TVH, les CTI, la TVP et la TVQ dans un seul compte 
 
 #, python-format
 msgid "System account: the GIFI of Numo9's %(name)s."
-msgstr "Compte système : le code IGRF du compte %(name)s de Numo9."
+msgstr "Compte système : le code IGRF du compte %(name)s de Numo9."
 
 #, python-format
 msgid "Closest Numo9 template account: %(name)s (%(score)d %% alike)."
-msgstr "Compte du modèle Numo9 le plus proche : %(name)s (ressemblance de %(score)d %%)."
+msgstr "Compte du modèle Numo9 le plus proche : %(name)s (ressemblance de %(score)d %%)."
 
 #, python-format
 msgid "The name contains “%(word)s”."
-msgstr "Le nom contient « %(word)s »."
+msgstr "Le nom contient « %(word)s »."
 
 msgid "The usual GIFI code for this kind of account."
 msgstr "Le code IGRF habituel pour ce type de compte."
 
 msgid "Xero doesn't tell zero-rated supplies (input tax credits allowed) from exempt ones: choose which this rate is."
-msgstr "Xero ne distingue pas les fournitures détaxées (CTI permis) des fournitures exonérées : indiquez ce qu’est ce taux."
+msgstr "Xero ne distingue pas les fournitures détaxées (CTI permis) des fournitures exonérées : indiquez ce qu’est ce taux."
 
 msgid "GST on imports is paid to the CBSA and claimed from the customs documents: the supplier's line is out of scope."
-msgstr "La TPS sur les importations est payée à l’ASFC et demandée à partir des documents douaniers : la ligne du fournisseur est hors champ."
+msgstr "La TPS sur les importations est payée à l’ASFC et demandée à partir des documents douaniers : la ligne du fournisseur est hors champ."
 
 #, python-format
 msgid "A 0 % rate without tax: out of scope."
-msgstr "Un taux de 0 % sans taxe : hors champ."
+msgstr "Un taux de 0 % sans taxe : hors champ."
 
 #, python-format
 msgid "Same taxes and total rate as %(codes)s."
 msgstr "Mêmes taxes et même taux total que %(codes)s."
 
 msgid "No Numo9 code has these taxes at this rate: choose one."
-msgstr "Aucun code Numo9 n’a ces taxes à ce taux : choisissez-en un."
+msgstr "Aucun code Numo9 n’a ces taxes à ce taux : choisissez-en un."
 
 #, python-format
 msgid "%(rate)s %% of this rate can't be recovered: it is part of the cost, not an ITC."
-msgstr "%(rate)s %% de ce taux n’est pas récupérable : il fait partie du coût, ce n’est pas un CTI."
+msgstr "%(rate)s %% de ce taux n’est pas récupérable : il fait partie du coût, ce n’est pas un CTI."
 
 msgid "No sales tax is charged on this kind of account: no default code."
-msgstr "Aucune taxe de vente ne s’applique à ce type de compte : pas de code par défaut."
+msgstr "Aucune taxe de vente ne s’applique à ce type de compte : pas de code par défaut."
 
 msgid "This kind of supply is exempt (e.g. bank charges, interest, insurance)."
 msgstr "Ce type de fourniture est exonéré (p. ex. frais bancaires, intérêts, assurances)."
@@ -32613,50 +32613,50 @@ msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’
 
 #, python-format
 msgid "On %(xero)s in Xero, so no input tax credit is claimed: %(code)s is proposed."
-msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé : %(code)s est proposé."
+msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé : %(code)s est proposé."
 
 msgid "No invoice or bill names this contact: confirm its role."
-msgstr "Aucune facture de vente ou d’achat ne nomme ce contact : confirmez son rôle."
+msgstr "Aucune facture de vente ou d’achat ne nomme ce contact : confirmez son rôle."
 
 msgid "Already imported from this Xero contact (matched on its ContactID, not its name)."
 msgstr "Déjà importé à partir de ce contact Xero (associé par son ContactID, et non par son nom)."
 
 #, python-format
 msgid "Looks like %(name)s, already in Numo9 (%(why)s): update it instead of a new contact?"
-msgstr "Ressemble à %(name)s, déjà dans Numo9 (%(why)s) : le mettre à jour au lieu de créer un nouveau contact?"
+msgstr "Ressemble à %(name)s, déjà dans Numo9 (%(why)s) : le mettre à jour au lieu de créer un nouveau contact?"
 
 #, python-format
 msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
-msgstr "Deux contacts Xero nommés %(name)s ont le même %(why)s : les fusionner ou garder les deux?"
+msgstr "Deux contacts Xero nommés %(name)s ont le même %(why)s : les fusionner ou garder les deux?"
 
 #, python-format
 msgid "Tracked in Xero: stock is kept on the Inventory account %(code)s."
-msgstr "Suivi dans Xero : le stock est tenu dans le compte de stocks %(code)s."
+msgstr "Suivi dans Xero : le stock est tenu dans le compte de stocks %(code)s."
 
 #, python-format
 msgid "Opening stock at %(date)s: %(qty)s on hand worth %(value)s, as in Xero."
-msgstr "Stock d’ouverture au %(date)s : %(qty)s en main d’une valeur de %(value)s, comme dans Xero."
+msgstr "Stock d’ouverture au %(date)s : %(qty)s en main d’une valeur de %(value)s, comme dans Xero."
 
 #, python-format
 msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
-msgstr "Non suivi dans Xero : un service ou un article non suivi n’a jamais de stock — la quantité %(qty)s n’est pas importée."
+msgstr "Non suivi dans Xero : un service ou un article non suivi n’a jamais de stock — la quantité %(qty)s n’est pas importée."
 
 #, python-format
 msgid "A passenger vehicle costing %(cost)s, above the %(limit)s prescribed limit of %(year)s: Class 10.1, capital cost capped at the limit."
-msgstr "Une voiture de tourisme de %(cost)s, au-dessus du plafond prescrit de %(limit)s pour %(year)s : catégorie 10.1, coût en capital plafonné."
+msgstr "Une voiture de tourisme de %(cost)s, au-dessus du plafond prescrit de %(limit)s pour %(year)s : catégorie 10.1, coût en capital plafonné."
 
 msgid "A passenger vehicle within the prescribed cost limit: Class 10."
-msgstr "Une voiture de tourisme sous le plafond prescrit : catégorie 10."
+msgstr "Une voiture de tourisme sous le plafond prescrit : catégorie 10."
 
 #, python-format
 msgid "“%(words)s” reads as Class %(class)s (%(rate)s %%)."
-msgstr "« %(words)s » correspond à la catégorie %(class)s (%(rate)s %%)."
+msgstr "« %(words)s » correspond à la catégorie %(class)s (%(rate)s %%)."
 
 msgid "Land isn't depreciable: no CCA class."
-msgstr "Un terrain n’est pas amortissable : aucune catégorie de DPA."
+msgstr "Un terrain n’est pas amortissable : aucune catégorie de DPA."
 
 msgid "UCC opening derived as capital cost less opening accumulated depreciation: enter the figure from the last T2 Schedule 8 if it differs."
-msgstr "FNACC d’ouverture calculée comme le coût en capital moins l’amortissement cumulé d’ouverture : entrez le montant de la dernière annexe 8 de la T2 s’il diffère."
+msgstr "FNACC d’ouverture calculée comme le coût en capital moins l’amortissement cumulé d’ouverture : entrez le montant de la dernière annexe 8 de la T2 s’il diffère."
 
 msgid "Choose the decisions, or a kind with all_pending."
 msgstr "Choisissez les décisions, ou un type avec all_pending."
@@ -32669,7 +32669,7 @@ msgstr "Refusée."
 
 #, python-format
 msgid "This part couldn't be loaded: %(error)s"
-msgstr "Cette partie n’a pas pu être chargée : %(error)s"
+msgstr "Cette partie n’a pas pu être chargée : %(error)s"
 
 msgid "Choose CSV, XLSX or PDF."
 msgstr "Choisissez CSV, XLSX ou PDF."
@@ -32777,7 +32777,7 @@ msgid "UAT runs"
 msgstr "Campagnes d’essais d’acceptation"
 
 msgid "Plan component: A, U, D, FN… or GAP."
-msgstr "Composante du plan : A, U, D, FN… ou GAP."
+msgstr "Composante du plan : A, U, D, FN… ou GAP."
 
 msgid "deliverable"
 msgstr "livrable"
@@ -32840,7 +32840,7 @@ msgid "UAT tester"
 msgstr "Testeur UAT"
 
 msgid "Runs the acceptance test: records row results, evidence and defect links."
-msgstr "Effectue l’essai d’acceptation : consigne les résultats des lignes, les preuves et les liens vers les défauts."
+msgstr "Effectue l’essai d’acceptation : consigne les résultats des lignes, les preuves et les liens vers les défauts."
 
 msgid "UAT decision-maker"
 msgstr "Décideur UAT"
@@ -32850,7 +32850,7 @@ msgstr "Examine l’essai d’acceptation et l’approuve au nom du client."
 
 #, python-format
 msgid "Add evidence to %(ref)s before marking it passed: a screenshot, a file, text or a link."
-msgstr "Ajoutez une preuve à %(ref)s avant de la marquer comme réussie : une capture d’écran, un fichier, du texte ou un lien."
+msgstr "Ajoutez une preuve à %(ref)s avant de la marquer comme réussie : une capture d’écran, un fichier, du texte ou un lien."
 
 #, python-format
 msgid "Link the defect before marking %(ref)s failed."
@@ -32889,7 +32889,7 @@ msgid "%(name)s isn't a PDF, image, spreadsheet, document or CSV file."
 msgstr "%(name)s n’est pas un fichier PDF, une image, un classeur, un document ou un fichier CSV."
 
 msgid "Run UAT: record row results, evidence and defect links on the sign-off sheet"
-msgstr "Effectuer l’UAT : consigner les résultats des lignes, les preuves et les liens vers les défauts dans la feuille d’approbation"
+msgstr "Effectuer l’UAT : consigner les résultats des lignes, les preuves et les liens vers les défauts dans la feuille d’approbation"
 
 msgid "Sign the UAT sheet off as the client's decision-maker"
 msgstr "Signer la feuille d’UAT à titre de décideur du client"
@@ -32950,7 +32950,7 @@ msgstr "Lignes"
 
 #, python-format
 msgid "%(total)s rows: %(passed)s passed, %(failed)s failed, %(blocked)s blocked, %(todo)s not started"
-msgstr "%(total)s lignes : %(passed)s réussies, %(failed)s en échec, %(blocked)s bloquées, %(todo)s non commencées"
+msgstr "%(total)s lignes : %(passed)s réussies, %(failed)s en échec, %(blocked)s bloquées, %(todo)s non commencées"
 
 msgid "Rows in this export"
 msgstr "Lignes de cette exportation"
@@ -33142,7 +33142,7 @@ msgid "chain link"
 msgstr "lien de paiement permanent"
 
 msgid "QR code: pay this invoice online"
-msgstr "Code QR : payer cette facture en ligne"
+msgstr "Code QR : payer cette facture en ligne"
 
 msgid "Pay online"
 msgstr "Payer en ligne"
@@ -33240,7 +33240,7 @@ msgid "This setup link isn't valid."
 msgstr "Ce lien de configuration n’est pas valide."
 
 msgid "Automatic payments can't be set up right now: online payments aren't active."
-msgstr "Les paiements automatiques ne peuvent pas être configurés pour le moment : les paiements en ligne ne sont pas activés."
+msgstr "Les paiements automatiques ne peuvent pas être configurés pour le moment : les paiements en ligne ne sont pas activés."
 
 #, python-format
 msgid "This setup link no longer works. Ask %(organisation)s for a new one."
@@ -33384,11 +33384,11 @@ msgid "There's no cut-over step %(key)s."
 msgstr "Il n’y a pas d’étape de bascule %(key)s."
 
 msgid "Write a note: what was done and why."
-msgstr "Écrivez une note : ce qui a été fait et pourquoi."
+msgstr "Écrivez une note : ce qui a été fait et pourquoi."
 
 #, python-format
 msgid "%(key)s is already %(status)s."
-msgstr "%(key)s est déjà à l’état « %(status)s »."
+msgstr "%(key)s est déjà à l’état « %(status)s »."
 
 #, python-format
 msgid "Record the go/no-go decision (%(gate)s) first."
@@ -33396,7 +33396,7 @@ msgstr "Consignez d’abord la décision de mise en production (%(gate)s)."
 
 #, python-format
 msgid "Finish or skip the earlier steps first: %(steps)s."
-msgstr "Terminez ou sautez d’abord les étapes précédentes : %(steps)s."
+msgstr "Terminez ou sautez d’abord les étapes précédentes : %(steps)s."
 
 msgid "Only a running step can be finished."
 msgstr "Seule une étape en cours peut être terminée."
@@ -33406,7 +33406,7 @@ msgstr "Seule une étape en cours ou terminée peut être annulée."
 
 #, python-format
 msgid "Roll back the later steps first: %(steps)s."
-msgstr "Annulez d’abord les étapes suivantes : %(steps)s."
+msgstr "Annulez d’abord les étapes suivantes : %(steps)s."
 
 msgid "The go/no-go decision can't be skipped."
 msgstr "La décision de mise en production ne peut pas être sautée."
@@ -33475,7 +33475,7 @@ msgid "tasks"
 msgstr "tâches"
 
 msgid "This person can't access the organisation, so the task can't be assigned to them."
-msgstr "Cette personne n’a pas accès à l’organisation : la tâche ne peut pas lui être confiée."
+msgstr "Cette personne n’a pas accès à l’organisation : la tâche ne peut pas lui être confiée."
 
 msgid "Choose a valid status."
 msgstr "Choisissez un statut valide."
@@ -33523,7 +33523,7 @@ msgid "This task doesn't exist or you can't see it."
 msgstr "Cette tâche n’existe pas ou vous ne pouvez pas la voir."
 
 msgid "The task is done: it isn't reassigned."
-msgstr "La tâche est terminée : elle n’est pas réattribuée."
+msgstr "La tâche est terminée : elle n’est pas réattribuée."
 
 msgid "The new assignee can't access this task's organisation."
 msgstr "La nouvelle personne responsable n’a pas accès à l’organisation de cette tâche."
@@ -33538,7 +33538,7 @@ msgid "Something went wrong with this task. Nothing was changed."
 msgstr "Un problème est survenu avec cette tâche. Rien n’a été modifié."
 
 msgid "Clients open their portal: what needs them, invoices, loans and their package"
-msgstr "Les clients ouvrent leur portail : ce qui les attend, factures, prêts et forfait"
+msgstr "Les clients ouvrent leur portail : ce qui les attend, factures, prêts et forfait"
 
 msgid "Clients read their messages with their accountant"
 msgstr "Les clients lisent leurs messages avec leur comptable"
@@ -33583,7 +33583,7 @@ msgstr "Choisissez un forfait pour continuer sans interruption."
 
 #, python-format
 msgid "Sign the engagement letter: %(title)s"
-msgstr "Signez la lettre de mission : %(title)s"
+msgstr "Signez la lettre de mission : %(title)s"
 
 #, python-format
 msgid "%(practice)s · version %(version)s"
@@ -33591,7 +33591,7 @@ msgstr "%(practice)s · version %(version)s"
 
 #, python-format
 msgid "Approve the tax payment: %(label)s"
-msgstr "Approuvez le paiement d’impôt : %(label)s"
+msgstr "Approuvez le paiement d’impôt : %(label)s"
 
 #, python-format
 msgid "Started by %(person)s"
@@ -33599,7 +33599,7 @@ msgstr "Lancé par %(person)s"
 
 #, python-format
 msgid "Send documents: %(title)s"
-msgstr "Envoyez des documents : %(title)s"
+msgstr "Envoyez des documents : %(title)s"
 
 #, python-format
 msgid "%(practice)s · %(done)s of %(total)s done"
@@ -33641,7 +33641,7 @@ msgstr "Ce cabinet ne sert pas cette organisation."
 
 #, python-format
 msgid "%(person)s: %(subject)s"
-msgstr "%(person)s : %(subject)s"
+msgstr "%(person)s : %(subject)s"
 
 #, python-format
 msgid "%(excerpt)s"
@@ -33678,7 +33678,7 @@ msgid "Only a document awaiting approval can be sent back."
 msgstr "Seul un document en attente d’approbation peut être renvoyé."
 
 msgid "You wrote or submitted it: someone else decides."
-msgstr "Vous l’avez rédigé ou soumis : une autre personne décide."
+msgstr "Vous l’avez rédigé ou soumis : une autre personne décide."
 
 msgid "Say why, so they can fix it."
 msgstr "Indiquez pourquoi, afin que la correction soit possible."
@@ -33694,10 +33694,10 @@ msgstr "Ouvrez-le dans l’application pour décider."
 
 #, python-format
 msgid "Type your full name as it appears on your account: %(name)s."
-msgstr "Tapez votre nom complet tel qu’il figure dans votre compte : %(name)s."
+msgstr "Tapez votre nom complet tel qu’il figure dans votre compte : %(name)s."
 
 msgid "You're viewing the portal as the client: it's read-only. Exit the view to make changes."
-msgstr "Vous consultez le portail comme le client : il est en lecture seule. Quittez cette vue pour faire des modifications."
+msgstr "Vous consultez le portail comme le client : il est en lecture seule. Quittez cette vue pour faire des modifications."
 
 msgid "Messages from your accountant"
 msgstr "Messages de votre comptable"
@@ -33730,34 +33730,34 @@ msgid "The version in the other language this translation was written from."
 msgstr "La version dans l’autre langue à partir de laquelle cette traduction a été rédigée."
 
 msgid "Add this language's own content before publishing it: the page has no blocks in this language, and content is never copied from the other language."
-msgstr "Ajoutez le contenu propre à cette langue avant de la publier : la page n’a aucun bloc dans cette langue, et le contenu n’est jamais copié de l’autre langue."
+msgstr "Ajoutez le contenu propre à cette langue avant de la publier : la page n’a aucun bloc dans cette langue, et le contenu n’est jamais copié de l’autre langue."
 
 msgid "A translation is written from a version of the same page in the other language."
 msgstr "Une traduction se rédige à partir d’une version de la même page dans l’autre langue."
 
 msgid "Code %(code)s is already Numo9's %(role)s account: give this Xero account another code on the Accounts tab."
-msgstr "Le code %(code)s est déjà le compte %(role)s de Numo9 : donnez un autre code à ce compte Xero dans l’onglet Comptes."
+msgstr "Le code %(code)s est déjà le compte %(role)s de Numo9 : donnez un autre code à ce compte Xero dans l’onglet Comptes."
 
 msgid "%(account)s already has transactions: its type can't change to %(subtype)s."
-msgstr "%(account)s a déjà des opérations : son type ne peut pas devenir %(subtype)s."
+msgstr "%(account)s a déjà des opérations : son type ne peut pas devenir %(subtype)s."
 
 msgid "The tax rate “%(name)s” has no Numo9 code: decide it on the Tax codes tab."
-msgstr "Le taux de taxe « %(name)s » n’a pas de code Numo9 : choisissez-le dans l’onglet Codes de taxe."
+msgstr "Le taux de taxe « %(name)s » n’a pas de code Numo9 : choisissez-le dans l’onglet Codes de taxe."
 
 msgid "The tax rate “%(name)s” has no mapping decision."
-msgstr "Le taux de taxe « %(name)s » n’a pas de décision de correspondance."
+msgstr "Le taux de taxe « %(name)s » n’a pas de décision de correspondance."
 
 msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
-msgstr "Le taux de taxe « %(name)s » n’était pas en vigueur le %(date)s : choisissez le code à utiliser."
+msgstr "Le taux de taxe « %(name)s » n’était pas en vigueur le %(date)s : choisissez le code à utiliser."
 
 msgid "The opening balances are already finalised: a conversion import can't change them."
-msgstr "Les soldes d’ouverture sont déjà finalisés : une importation de conversion ne peut plus les modifier."
+msgstr "Les soldes d’ouverture sont déjà finalisés : une importation de conversion ne peut plus les modifier."
 
 msgid "The organisation's opening balances are at %(date)s, not at the import's conversion date: change one of them so they agree."
-msgstr "Les soldes d’ouverture de l’organisation sont au %(date)s, et non à la date de conversion de l’importation : modifiez l’une des deux dates pour qu’elles concordent."
+msgstr "Les soldes d’ouverture de l’organisation sont au %(date)s, et non à la date de conversion de l’importation : modifiez l’une des deux dates pour qu’elles concordent."
 
 msgid "There's no trial balance as at %(date)s, the day before the conversion date: export it from Xero and add it to bring in the opening balances."
-msgstr "Il n’y a pas de balance de vérification au %(date)s, la veille de la date de conversion : exportez-la de Xero et ajoutez-la pour importer les soldes d’ouverture."
+msgstr "Il n’y a pas de balance de vérification au %(date)s, la veille de la date de conversion : exportez-la de Xero et ajoutez-la pour importer les soldes d’ouverture."
 
 msgid "Account %(code)s isn't in the imported chart of accounts."
 msgstr "Le compte %(code)s ne figure pas dans le plan comptable importé."
@@ -33769,37 +33769,37 @@ msgid "Xero trial balance at %(date)s"
 msgstr "Balance de vérification Xero au %(date)s"
 
 msgid "This report is as at %(as_at)s: the open documents must be as at %(day)s, the day before the conversion date."
-msgstr "Ce rapport est au %(as_at)s : les documents ouverts doivent être au %(day)s, la veille de la date de conversion."
+msgstr "Ce rapport est au %(as_at)s : les documents ouverts doivent être au %(day)s, la veille de la date de conversion."
 
 msgid "%(what)s is a credit, not a document owed: enter it as a correcting opening journal after the import."
-msgstr "%(what)s est un crédit, pas un document dû : saisissez-le dans une écriture d’ouverture corrective après l’importation."
+msgstr "%(what)s est un crédit, pas un document dû : saisissez-le dans une écriture d’ouverture corrective après l’importation."
 
 msgid "%(contact)s isn't among the imported contacts."
 msgstr "%(contact)s ne figure pas parmi les contacts importés."
 
 msgid "%(number)s changed in Xero after it was imported (total %(xero)s, Numo9 %(numo9)s): revise it in Numo9."
-msgstr "%(number)s a été modifié dans Xero après son importation (total %(xero)s, Numo9 %(numo9)s) : révisez-le dans Numo9."
+msgstr "%(number)s a été modifié dans Xero après son importation (total %(xero)s, Numo9 %(numo9)s) : révisez-le dans Numo9."
 
 msgid "A refund to a customer (%(amount)s): record it on the credit note in Numo9."
-msgstr "Un remboursement à un client (%(amount)s) : inscrivez-le sur la note de crédit dans Numo9."
+msgstr "Un remboursement à un client (%(amount)s) : inscrivez-le sur la note de crédit dans Numo9."
 
 msgid "A refund from a supplier (%(amount)s): record it on the supplier credit in Numo9."
-msgstr "Un remboursement d’un fournisseur (%(amount)s) : inscrivez-le sur le crédit fournisseur dans Numo9."
+msgstr "Un remboursement d’un fournisseur (%(amount)s) : inscrivez-le sur le crédit fournisseur dans Numo9."
 
 msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
-msgstr "%(amount)s de ce paiement à %(supplier)s ne règle aucune facture fournisseur ouverte : Numo9 ne conserve pas de paiement anticipé fournisseur à partir d’un paiement — saisissez d’abord la facture ou un crédit fournisseur."
+msgstr "%(amount)s de ce paiement à %(supplier)s ne règle aucune facture fournisseur ouverte : Numo9 ne conserve pas de paiement anticipé fournisseur à partir d’un paiement — saisissez d’abord la facture ou un crédit fournisseur."
 
 msgid "Imported from Xero: the source books show this balance on this day."
-msgstr "Importé de Xero : les livres d’origine présentent ce solde à cette date."
+msgstr "Importé de Xero : les livres d’origine présentent ce solde à cette date."
 
 msgid "This transfer isn't complete in the export: both bank accounts must be in it."
-msgstr "Ce virement est incomplet dans l’exportation : les deux comptes bancaires doivent y figurer."
+msgstr "Ce virement est incomplet dans l’exportation : les deux comptes bancaires doivent y figurer."
 
 msgid "This %(source)s isn't complete in the export (its bank line and the lines it was coded to): export the account transactions of every account."
-msgstr "Cette opération « %(source)s » est incomplète dans l’exportation (sa ligne bancaire et les lignes auxquelles elle a été imputée) : exportez les opérations de tous les comptes."
+msgstr "Cette opération « %(source)s » est incomplète dans l’exportation (sa ligne bancaire et les lignes auxquelles elle a été imputée) : exportez les opérations de tous les comptes."
 
 msgid "%(source)s lines can't be imported from the account transactions."
-msgstr "Les lignes « %(source)s » ne peuvent pas être importées à partir des opérations par compte."
+msgstr "Les lignes « %(source)s » ne peuvent pas être importées à partir des opérations par compte."
 
 msgid "%(account)s isn't a bank account."
 msgstr "%(account)s n’est pas un compte bancaire."
@@ -33814,7 +33814,7 @@ msgid "The asset's account %(code)s isn't in the imported chart of accounts."
 msgstr "Le compte %(code)s de l’immobilisation ne figure pas dans le plan comptable importé."
 
 msgid "%(employee)s isn't an employee in Numo9: add the worker, then import again."
-msgstr "%(employee)s n’est pas un employé dans Numo9 : ajoutez la personne salariée, puis importez de nouveau."
+msgstr "%(employee)s n’est pas un employé dans Numo9 : ajoutez la personne salariée, puis importez de nouveau."
 
 msgid "amounts"
 msgstr "montants"
@@ -33889,13 +33889,13 @@ msgid "Income tax (box 22)"
 msgstr "Impôt sur le revenu (case 22)"
 
 msgid "Run the dry run first: it shows exactly what the import will do."
-msgstr "Lancez d’abord la simulation : elle montre exactement ce que fera l’importation."
+msgstr "Lancez d’abord la simulation : elle montre exactement ce que fera l’importation."
 
 msgid "This import is %(status)s: it can't be run now."
-msgstr "Cette importation est à l’état « %(status)s » : elle ne peut pas être lancée maintenant."
+msgstr "Cette importation est à l’état « %(status)s » : elle ne peut pas être lancée maintenant."
 
 msgid "The dry run rejected %(count)s rows: fix or skip them, run the dry run again, then import."
-msgstr "La simulation a rejeté %(count)s lignes : corrigez-les ou ignorez-les, relancez la simulation, puis importez."
+msgstr "La simulation a rejeté %(count)s lignes : corrigez-les ou ignorez-les, relancez la simulation, puis importez."
 
 msgid "Xero import — %(step)s"
 msgstr "Importation Xero — %(step)s"
@@ -33910,22 +33910,22 @@ msgid "Give the account code and the date (YYYY-MM-DD)."
 msgstr "Indiquez le code du compte et la date (AAAA-MM-JJ)."
 
 msgid "This account ties out: Xero and Numo9 show the same balance."
-msgstr "Ce compte concorde : Xero et Numo9 présentent le même solde."
+msgstr "Ce compte concorde : Xero et Numo9 présentent le même solde."
 
 msgid "A Numo9 line of that amount: journal %(journal)s of %(date)s."
-msgstr "Une ligne Numo9 de ce montant : écriture %(journal)s du %(date)s."
+msgstr "Une ligne Numo9 de ce montant : écriture %(journal)s du %(date)s."
 
 msgid "This account isn't in Xero's trial balance: Numo9 posted to it (rounding, exchange, a suspense…)."
-msgstr "Ce compte ne figure pas dans la balance de vérification de Xero : Numo9 y a passé des écritures (arrondi, change, compte d’attente…)."
+msgstr "Ce compte ne figure pas dans la balance de vérification de Xero : Numo9 y a passé des écritures (arrondi, change, compte d’attente…)."
 
 msgid "No single Numo9 line has that amount: compare the month's lines below with Xero's."
-msgstr "Aucune ligne Numo9 n’a ce montant : comparez les lignes du mois ci-dessous avec celles de Xero."
+msgstr "Aucune ligne Numo9 n’a ce montant : comparez les lignes du mois ci-dessous avec celles de Xero."
 
 msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s more in Numo9. The difference first appears at %(first)s — look at that month."
-msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de plus dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
+msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de plus dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
 
 msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
-msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de moins dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
+msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de moins dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
 
 msgid "Imported cash account below zero"
 msgstr "Compte de caisse importé sous zéro"
@@ -33937,13 +33937,13 @@ msgid "There's no such exception."
 msgstr "Cette exception n’existe pas."
 
 msgid "%(account)s is %(balance)s after the import: cash on hand can't be negative — money was spent from it that was never put in (in Xero it was kept as a current asset, so nothing stopped it)."
-msgstr "%(account)s est à %(balance)s après l’importation : l’encaisse ne peut pas être négative — on y a dépensé de l’argent qui n’y a jamais été déposé (dans Xero, elle était un actif à court terme, donc rien ne l’empêchait)."
+msgstr "%(account)s est à %(balance)s après l’importation : l’encaisse ne peut pas être négative — on y a dépensé de l’argent qui n’y a jamais été déposé (dans Xero, elle était un actif à court terme, donc rien ne l’empêchait)."
 
 msgid "Correct %(account)s below zero: the money came from the shareholder (Xero import)"
-msgstr "Correction de %(account)s sous zéro : l’argent provenait de l’actionnaire (importation Xero)"
+msgstr "Correction de %(account)s sous zéro : l’argent provenait de l’actionnaire (importation Xero)"
 
 msgid "This import is finalised: correct the books with journals instead of undoing it."
-msgstr "Cette importation est finalisée : corrigez les livres par des écritures au lieu de l’annuler."
+msgstr "Cette importation est finalisée : corrigez les livres par des écritures au lieu de l’annuler."
 
 msgid "This import is already closed."
 msgstr "Cette importation est déjà fermée."
@@ -33955,10 +33955,10 @@ msgid "Xero import undone"
 msgstr "Importation Xero annulée"
 
 msgid "Undo of the Xero import: %(why)s"
-msgstr "Annulation de l’importation Xero : %(why)s"
+msgstr "Annulation de l’importation Xero : %(why)s"
 
 msgid "Books moved from Xero: finalised at %(date)s."
-msgstr "Livres transférés depuis Xero : finalisés au %(date)s."
+msgstr "Livres transférés depuis Xero : finalisés au %(date)s."
 
 msgid "This import is already finalised."
 msgstr "Cette importation est déjà finalisée."
@@ -33985,7 +33985,7 @@ msgid "Type the organisation's name, %(name)s, to confirm."
 msgstr "Tapez le nom de l’organisation, %(name)s, pour confirmer."
 
 msgid "The difference with Xero is %(difference)s: it must be 0.00."
-msgstr "L’écart avec Xero est de %(difference)s : il doit être de 0,00."
+msgstr "L’écart avec Xero est de %(difference)s : il doit être de 0,00."
 
 msgid "%(count)s rows were rejected."
 msgstr "%(count)s lignes ont été rejetées."
@@ -34000,7 +34000,7 @@ msgid "Your books are now in Numo9"
 msgstr "Vos livres sont maintenant dans Numo9"
 
 msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
-msgstr "Le transfert depuis Xero est finalisé : les livres concordent avec Xero et tout est verrouillé jusqu’au %(date)s."
+msgstr "Le transfert depuis Xero est finalisé : les livres concordent avec Xero et tout est verrouillé jusqu’au %(date)s."
 
 msgid "When"
 msgstr "Quand"
