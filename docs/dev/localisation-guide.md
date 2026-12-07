@@ -172,6 +172,10 @@ release/* branch: the fr-CA missing-key gate is blocking (0 missing on every sur
 - **Pseudo-locale `en-XA`** (`XA` in the switcher, dev and staging): every message accented,
   about 30 % longer and in brackets — text that stays plain English is hard-coded, and clipped
   layouts show up at once.
+- **French demo organisation** (X-02-T46, dev and staging):
+  `python manage.py seed_fr_demo --owner you@example.ca` creates Érablière Saint-Laurent inc.
+  (Montréal, GST/HST and QST registered), with French, English and bilingual customers and a
+  French revised invoice. Running it again changes nothing.
 - Use logical CSS (`ms-*`, `pe-*`, `text-start`, `border-s`) so a right-to-left language can be
   added later without layout changes.
 
