@@ -30173,6 +30173,258 @@ msgstr "Paie à faire / versements à faire"
 msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
 msgstr "Organisations dont une date de paie tombe dans les 14 prochains jours ou est passée, ou qui ont un versement de retenues à la source à faire."
 
+msgid "Public API"
+msgstr "API publique"
+
+msgid "This resource doesn't exist, or the credential you used can't see it."
+msgstr "Cette ressource n'existe pas, ou l'identifiant utilisé ne peut pas la voir."
+
+msgid "Send a valid API key or OAuth access token in the Authorization header (Authorization: Bearer …). Revoked and expired credentials no longer work."
+msgstr "Envoyez une clé d'API ou un jeton d'accès OAuth valide dans l'en-tête Authorization (Authorization: Bearer …). Les identifiants révoqués ou expirés ne fonctionnent plus."
+
+msgid "This credential doesn't have the %(scope)s scope. An administrator can add it in Settings › Developers."
+msgstr "Cet identifiant n'a pas la portée %(scope)s. Un administrateur peut l'ajouter dans Paramètres › Développeurs."
+
+msgid "This organisation's package does not include %(product)s."
+msgstr "Le forfait de cette organisation n'inclut pas %(product)s."
+
+msgid "Some fields need attention. Each error names the field and what to change."
+msgstr "Certains champs sont à corriger. Chaque erreur nomme le champ et ce qu'il faut changer."
+
+msgid "The request body isn't valid JSON. Verify the syntax and the Content-Type header."
+msgstr "Le corps de la requête n'est pas du JSON valide. Vérifiez la syntaxe et l'en-tête Content-Type."
+
+msgid "Too many requests. Wait %(seconds)s seconds, then try again."
+msgstr "Trop de requêtes. Attendez %(seconds)s secondes, puis réessayez."
+
+msgid "Something went wrong on our side and nothing was changed. Try again; if it keeps happening, contact support with the request ID."
+msgstr "Une erreur s'est produite de notre côté et rien n'a été modifié. Réessayez; si le problème persiste, communiquez avec le soutien en donnant l'identifiant de la requête."
+
+msgid "Live"
+msgstr "Production"
+
+msgid "Test (sandbox only)"
+msgstr "Test (bac à sable seulement)"
+
+msgid "key hash"
+msgstr "empreinte de la clé"
+
+msgid "scopes"
+msgstr "portées"
+
+msgid "revoked"
+msgstr "révoquée"
+
+msgid "revoked by"
+msgstr "révoquée par"
+
+msgid "API key"
+msgstr "clé d'API"
+
+msgid "API keys"
+msgstr "clés d'API"
+
+msgid "Give the key a name."
+msgstr "Donnez un nom à la clé."
+
+msgid "Unknown scope: %(scopes)s."
+msgstr "Portée inconnue : %(scopes)s."
+
+msgid "Choose at least one scope."
+msgstr "Choisissez au moins une portée."
+
+msgid "Accounting — read"
+msgstr "Comptabilité — lecture"
+
+msgid "Read the organisation, accounts, contacts, items, invoices, bills, payments, journals, bank transactions and reports"
+msgstr "Lire l'organisation, les comptes, les contacts, les articles, les factures, les factures fournisseurs, les paiements, les écritures, les opérations bancaires et les rapports"
+
+msgid "Accounting — write"
+msgstr "Comptabilité — écriture"
+
+msgid "Create and change contacts, items, invoices (as revisions once posted), bills and payments"
+msgstr "Créer et modifier les contacts, les articles, les factures (par révision une fois comptabilisées), les factures fournisseurs et les paiements"
+
+msgid "Tax — read"
+msgstr "Taxes — lecture"
+
+msgid "Read tax codes and tax payments"
+msgstr "Lire les codes de taxe et les paiements de taxes"
+
+msgid "Payroll — read"
+msgstr "Paie — lecture"
+
+msgid "Read pay-run summaries (no SIN or bank details)"
+msgstr "Lire les sommaires des cycles de paie (sans NAS ni coordonnées bancaires)"
+
+msgid "Inventory — read"
+msgstr "Stocks — lecture"
+
+msgid "Read stock levels and stock movements"
+msgstr "Lire les niveaux et les mouvements de stock"
+
+msgid "Inventory — write"
+msgstr "Stocks — écriture"
+
+msgid "Create and change inventory items"
+msgstr "Créer et modifier les articles en stock"
+
+msgid "Finance — read"
+msgstr "Finance — lecture"
+
+msgid "Read loans"
+msgstr "Lire les prêts"
+
+msgid "Files — upload"
+msgstr "Fichiers — téléversement"
+
+msgid "Upload attachments to records and the documents inbox"
+msgstr "Téléverser des pièces jointes aux dossiers et dans la boîte de réception des documents"
+
+msgid "Webhooks — manage"
+msgstr "Webhooks — gestion"
+
+msgid "Add, change and remove webhook endpoints"
+msgstr "Ajouter, modifier et supprimer des points de terminaison de webhook"
+
+msgid "Authorisation code + PKCE (acts for a person)"
+msgstr "Code d'autorisation + PKCE (agit pour une personne)"
+
+msgid "Client credentials (the organisation's server)"
+msgstr "Identifiants client (le serveur de l'organisation)"
+
+msgid "application"
+msgstr "application"
+
+msgid "grant"
+msgstr "type d'autorisation"
+
+msgid "redirect URIs"
+msgstr "URI de redirection"
+
+msgid "disabled"
+msgstr "désactivé"
+
+msgid "OAuth client"
+msgstr "client OAuth"
+
+msgid "OAuth clients"
+msgstr "clients OAuth"
+
+msgid "Give the app a name."
+msgstr "Donnez un nom à l'application."
+
+msgid "Add at least one redirect URI."
+msgstr "Ajoutez au moins une URI de redirection."
+
+msgid "Allow access"
+msgstr "Autoriser l'accès"
+
+msgid "%(app)s can't be connected"
+msgstr "%(app)s ne peut pas être connectée"
+
+msgid "You don't have access to %(org)s — ask one of its owners or administrators to invite you, then try again."
+msgstr "Vous n'avez pas accès à %(org)s — demandez à l'un de ses propriétaires ou administrateurs de vous inviter, puis réessayez."
+
+msgid "This app can't be connected"
+msgstr "Cette application ne peut pas être connectée"
+
+msgid "%(app)s wants to access"
+msgstr "%(app)s demande l'accès à"
+
+msgid "It will be able to:"
+msgstr "Elle pourra :"
+
+msgid "Only what you yourself are allowed to do in this organisation. You can disconnect it any time in Settings › Developers."
+msgstr "Seulement ce que vous-même avez le droit de faire dans cette organisation. Vous pouvez la déconnecter en tout temps dans Paramètres › Développeurs."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "This organisation is read-only: the API can read and export its data but not change it. The organisation owner can reactivate the subscription."
+msgstr "Cette organisation est en lecture seule : l'API peut lire et exporter ses données, mais pas les modifier. Le propriétaire de l'organisation peut réactiver l'abonnement."
+
+msgid "The Idempotency-Key header must be 1 to 255 printable characters without spaces."
+msgstr "L'en-tête Idempotency-Key doit compter de 1 à 255 caractères imprimables, sans espace."
+
+msgid "This Idempotency-Key was already used for a different request in the last 24 hours. Use a new key for a new request."
+msgstr "Cette clé Idempotency-Key a déjà servi pour une autre requête au cours des dernières 24 heures. Utilisez une nouvelle clé pour une nouvelle requête."
+
+msgid "A request with this Idempotency-Key is still being processed. Retry in a few seconds."
+msgstr "Une requête avec cette clé Idempotency-Key est encore en traitement. Réessayez dans quelques secondes."
+
+msgid "credential"
+msgstr "identifiant"
+
+msgid "request fingerprint"
+msgstr "empreinte de la requête"
+
+msgid "response"
+msgstr "réponse"
+
+msgid "response headers"
+msgstr "en-têtes de réponse"
+
+msgid "completed"
+msgstr "terminé"
+
+msgid "idempotency record"
+msgstr "enregistrement d'idempotence"
+
+msgid "idempotency records"
+msgstr "enregistrements d'idempotence"
+
+msgid "This cursor isn't valid for this list. Start again without a cursor, or use the next_cursor of the previous page with the same filters."
+msgstr "Ce curseur n'est pas valide pour cette liste. Recommencez sans curseur, ou utilisez le next_cursor de la page précédente avec les mêmes filtres."
+
+msgid "Use a whole number from 1 to 200."
+msgstr "Utilisez un nombre entier de 1 à 200."
+
+msgid "Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z."
+msgstr "Utilisez une date ou une date-heure ISO 8601, p. ex. 2026-12-01T00:00:00Z."
+
+msgid "Use the record's id (a UUID)."
+msgstr "Utilisez l'identifiant du dossier (un UUID)."
+
+msgid "Unknown status. Use one of: %(allowed)s."
+msgstr "Statut inconnu. Utilisez l'un des suivants : %(allowed)s."
+
+msgid "This list can't be filtered by contact."
+msgstr "Cette liste ne peut pas être filtrée par contact."
+
+msgid "This record changed since you read it: the If-Match header doesn't match its current ETag. Read it again, apply your change to the new version, and resend."
+msgstr "Ce dossier a changé depuis votre lecture : l'en-tête If-Match ne correspond pas à son ETag actuel. Relisez-le, appliquez votre modification à la nouvelle version et renvoyez-la."
+
+msgid "Send the record's ETag in an If-Match header, so a change never overwrites another."
+msgstr "Envoyez l'ETag du dossier dans un en-tête If-Match, afin qu'une modification n'en écrase jamais une autre."
+
+msgid "Unknown kind. Use one of: %(allowed)s."
+msgstr "Type inconnu. Utilisez l'un des suivants : %(allowed)s."
+
+msgid "Send record_type and record_id together, or neither."
+msgstr "Envoyez record_type et record_id ensemble, ou ni l'un ni l'autre."
+
+msgid "JSON Lines"
+msgstr "JSON Lines"
+
+msgid "CSV"
+msgstr "CSV"
+
+msgid "total debit"
+msgstr "total des débits"
+
+msgid "total credit"
+msgstr "total des crédits"
+
+msgid "ledger export"
+msgstr "exportation du grand livre"
+
+msgid "ledger exports"
+msgstr "exportations du grand livre"
+
+msgid "This download link has expired or isn't valid. Start a new export."
+msgstr "Ce lien de téléchargement est expiré ou n'est pas valide. Lancez une nouvelle exportation."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

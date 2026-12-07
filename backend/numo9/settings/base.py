@@ -99,6 +99,7 @@ INSTALLED_APPS = [
     "numo9.yearend",  # N-08 year-end slips T4 / T4A / T5 (Payroll — Canada)
     "numo9.remittances",  # N-07 source-deduction remittances (Payroll — Canada)
     "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
+    "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -112,6 +113,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "drf_spectacular",
+    # OAuth 2.0 provider of the public API (W-01-T06): authorisation code + PKCE, client
+    # credentials, rotating refresh tokens.
+    "oauth2_provider",
     # Transactional email through the provider's API, delivery webhooks (A-07-T03, T08).
     "anymail",
     # Schedules in the database, run by numo9.jobs.beat.LockedDatabaseScheduler (A-08-T05).
@@ -208,6 +212,8 @@ REST_FRAMEWORK = {
 # client is generated from `manage.py spectacular`.
 SPECTACULAR_SETTINGS = {
     "TITLE": "Numo9 API",
+    # The public API v1 has its own document (/api/public/v1/openapi.json, W-01).
+    "PREPROCESSING_HOOKS": ["numo9.public_api.openapi.exclude_public_paths"],
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAuthenticated"],
@@ -328,7 +334,62 @@ TENANT_SWEEP_EXEMPT = [
     # Open a demo (U-07-T11): creates a new demo organisation for the caller; no organisation in
     # the URL, nothing of another organisation read.
     r"^api/v1/demo$",
+    # Public API v1 (W-01, ADR-0019): no organisation in the URL — the credential (API key or
+    # OAuth token) names it; its own sweep calls every public route with Org 2's credential and
+    # Org 1's ids (numo9.public_api.sweep, tests/test_public_api_sweep.py).
+    r"^api/public/",
+    # OAuth 2.0 endpoints of the public API (W-01-T06): the client id names the organisation's
+    # client; the consent screen checks the person can open that organisation.
+    r"^oauth/",
 ]
+
+# ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
+# Business routes that must declare a feature key per method (U-01-T07 check_feature_keys): the
+# organisation and practice routes, and the public API (W-01-T07).
+FEATURE_BUSINESS_ROUTES = [r"^api/v1/o/", r"^api/v1/p/", r"^api/public/v1/"]
+# Rate limits (W-01-T09, numo9/public_api/ratelimit.py): per credential and per organisation
+# (a package can set limits.public_api_requests_per_minute / public_api_burst).
+NUMO9_PUBLIC_API_RATE_LIMIT_ENABLED = env_bool("NUMO9_PUBLIC_API_RATE_LIMIT_ENABLED", True)
+NUMO9_PUBLIC_API_KEY_RATE_PER_MINUTE = env_int("NUMO9_PUBLIC_API_KEY_RATE_PER_MINUTE", 3600)
+NUMO9_PUBLIC_API_KEY_BURST = env_int("NUMO9_PUBLIC_API_KEY_BURST", 200)
+NUMO9_PUBLIC_API_ORG_RATE_PER_MINUTE = env_int("NUMO9_PUBLIC_API_ORG_RATE_PER_MINUTE", 6000)
+NUMO9_PUBLIC_API_ORG_BURST = env_int("NUMO9_PUBLIC_API_ORG_BURST", 300)
+# Pepper of the API-key hashes (secrets file); empty = derived from SECRET_KEY.
+NUMO9_API_KEY_PEPPER = env_str("NUMO9_API_KEY_PEPPER", "")
+# OAuth 2.0 (django-oauth-toolkit, W-01-T06): scopes = the public scope catalogue; PKCE (S256)
+# required; 1 h access tokens; refresh tokens rotate and a reused one revokes the chain.
+# DOT's swappable models, named explicitly (migrations resolve swappable dependencies by them).
+OAUTH2_PROVIDER_APPLICATION_MODEL = "oauth2_provider.Application"
+OAUTH2_PROVIDER_ACCESS_TOKEN_MODEL = "oauth2_provider.AccessToken"  # noqa: S105 — a model name
+OAUTH2_PROVIDER_REFRESH_TOKEN_MODEL = "oauth2_provider.RefreshToken"  # noqa: S105 — a model name
+OAUTH2_PROVIDER_ID_TOKEN_MODEL = "oauth2_provider.IDToken"  # noqa: S105 — a model name
+OAUTH2_PROVIDER_GRANT_MODEL = "oauth2_provider.Grant"
+OAUTH2_PROVIDER = {
+    "SCOPES": {
+        "accounting:read": "Accounting — read",
+        "accounting:write": "Accounting — write",
+        "tax:read": "Tax — read",
+        "payroll:read": "Payroll — read",
+        "inventory:read": "Inventory — read",
+        "inventory:write": "Inventory — write",
+        "finance:read": "Finance — read",
+        "files:write": "Files — upload",
+        "webhooks:manage": "Webhooks — manage",
+    },
+    "DEFAULT_SCOPES": [],
+    "PKCE_REQUIRED": True,
+    "ACCESS_TOKEN_EXPIRE_SECONDS": 3600,
+    "REFRESH_TOKEN_EXPIRE_SECONDS": 30 * 24 * 3600,
+    "AUTHORIZATION_CODE_EXPIRE_SECONDS": 60,
+    "ROTATE_REFRESH_TOKEN": True,
+    "REFRESH_TOKEN_REUSE_PROTECTION": True,
+    "ALLOWED_REDIRECT_URI_SCHEMES": [
+        s.strip()
+        for s in env_str("NUMO9_OAUTH_REDIRECT_SCHEMES", "https,ca.numo9.app").split(",")
+        if s.strip()
+    ],
+    "OAUTH2_VALIDATOR_CLASS": "numo9.public_api.oauth.Numo9OAuth2Validator",
+}
 
 # Overridden per environment.
 DATABASES: dict[str, Any] = {}
@@ -580,6 +641,11 @@ JOBS_SSE_MAX_SECONDS = 25.0
 JOBS_SSE_RETRY_MS = 2000
 # Code-defined schedules, written to the database when beat starts.
 CELERY_BEAT_SCHEDULE = {
+    # Public API retention (W-01-T10, T27): idempotency records after 24 h, request log 30 days.
+    "numo9.public_api.purge": {
+        "task": "numo9.public_api.purge",
+        "schedule": crontab(minute=29, hour=8),  # 08:29 UTC = 03:29 / 04:29 Toronto
+    },
     # Job runs are kept 30 days after they finish (A-08 business rule).
     "numo9.jobs.purge_job_runs": {
         "task": "numo9.jobs.purge_job_runs",

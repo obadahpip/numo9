@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1899   Remaining: 888   Progress: 68.14%
+TOTAL ATOMIC TASKS: 2787   Completed: 1919   Remaining: 868   Progress: 68.86%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2534,26 +2534,26 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ Q-01-T28 — Docs: website content-editing guide
 
 [W-01]
-❌ W-01-T01 — ADR-006 Public API versioning, auth, pagination, errors (RFC 7807 problem+json), webhooks
-❌ W-01-T02 — Figma: Developers settings (keys, OAuth clients, webhooks, logs), developer portal
-❌ W-01-T03 — public_api app skeleton: URL namespace /api/public/v1, separate DRF settings (throttles, renderer, versioning), problem+json error handler
-❌ W-01-T04 — ApiKey model (org, name, prefix, key_hash argon2/sha256, scopes, mode test/live, created_by, last_used_at, revoked_at) + migration
-❌ W-01-T05 — API-key authentication class (prefix lookup, constant-time hash compare, revoked/expired checks, sets org context)
-❌ W-01-T06 — OAuth 2.0 via django-oauth-toolkit: Application per org (owner), auth code + PKCE, client credentials, refresh rotation, consent screen listing scopes as products
-❌ W-01-T07 — Scope catalogue ↔ U-01 feature key mapping; scope permission class returning 402 when product missing, 403 when scope missing
-❌ W-01-T08 — Tenant sweep extended to every /api/public/v1 route with API-key and OAuth clients
-❌ W-01-T09 — Rate limiting per key and per org (Redis token bucket, S-06) with RateLimit-Limit/Remaining/Reset headers
-❌ W-01-T10 — Idempotency-Key middleware for POST (store key+request hash+response 24 h)
-❌ W-01-T11 — Cursor pagination + filtering conventions (updated_since, status, contact_id) shared mixins
-❌ W-01-T12 — Resources read: organisation, accounts, tax codes, tracking
-❌ W-01-T13 — Resources read/write: contacts (stable external_id upsert, non-destructive PATCH)
-❌ W-01-T14 — Resources read/write: items (H-01)
-❌ W-01-T15 — Resources: invoices incl. /revisions/ (POST on posted invoice creates revision via D-03b; ETag/If-Match concurrency)
-❌ W-01-T16 — Resources: bills, payments (create/allocate), credit notes read
-❌ W-01-T17 — Resources read: journals, bank transactions, tax payments, payroll runs summary (no SIN/bank data), stock levels
-❌ W-01-T18 — Reports read: trial balance, P&L, BS by book and date
-❌ W-01-T19 — Attachments upload (files:write) through A-06 validation
-❌ W-01-T20 — Full-ledger export job (JSON Lines/CSV, by book/date range, async with signed download URL, expiry 24 h)
+✅ W-01-T01 — ADR-006 Public API versioning, auth, pagination, errors (RFC 7807 problem+json), webhooks
+✅ W-01-T02 — Figma: Developers settings (keys, OAuth clients, webhooks, logs), developer portal
+✅ W-01-T03 — public_api app skeleton: URL namespace /api/public/v1, separate DRF settings (throttles, renderer, versioning), problem+json error handler
+✅ W-01-T04 — ApiKey model (org, name, prefix, key_hash argon2/sha256, scopes, mode test/live, created_by, last_used_at, revoked_at) + migration
+✅ W-01-T05 — API-key authentication class (prefix lookup, constant-time hash compare, revoked/expired checks, sets org context)
+✅ W-01-T06 — OAuth 2.0 via django-oauth-toolkit: Application per org (owner), auth code + PKCE, client credentials, refresh rotation, consent screen listing scopes as products
+✅ W-01-T07 — Scope catalogue ↔ U-01 feature key mapping; scope permission class returning 402 when product missing, 403 when scope missing
+✅ W-01-T08 — Tenant sweep extended to every /api/public/v1 route with API-key and OAuth clients
+✅ W-01-T09 — Rate limiting per key and per org (Redis token bucket, S-06) with RateLimit-Limit/Remaining/Reset headers
+✅ W-01-T10 — Idempotency-Key middleware for POST (store key+request hash+response 24 h)
+✅ W-01-T11 — Cursor pagination + filtering conventions (updated_since, status, contact_id) shared mixins
+✅ W-01-T12 — Resources read: organisation, accounts, tax codes, tracking
+✅ W-01-T13 — Resources read/write: contacts (stable external_id upsert, non-destructive PATCH)
+✅ W-01-T14 — Resources read/write: items (H-01)
+✅ W-01-T15 — Resources: invoices incl. /revisions/ (POST on posted invoice creates revision via D-03b; ETag/If-Match concurrency)
+✅ W-01-T16 — Resources: bills, payments (create/allocate), credit notes read
+✅ W-01-T17 — Resources read: journals, bank transactions, tax payments, payroll runs summary (no SIN/bank data), stock levels
+✅ W-01-T18 — Reports read: trial balance, P&L, BS by book and date
+✅ W-01-T19 — Attachments upload (files:write) through A-06 validation
+✅ W-01-T20 — Full-ledger export job (JSON Lines/CSV, by book/date range, async with signed download URL, expiry 24 h)
 ❌ W-01-T21 — Domain event outbox (OutboxEvent table written in same transaction as business change) for listed event types
 ❌ W-01-T22 — WebhookEndpoint (org, url https only, events, secret encrypted, status, failure_count, disabled_at) and WebhookDelivery (event_id, attempt, status_code, latency, response excerpt) models + migration
 ❌ W-01-T23 — Delivery worker: HMAC-SHA256 signature header Numo9-Signature: t=<ts>,v1=<sig>, Numo9-Event-Id, timeout 10 s, exponential retry up to 72 h, ordering by created_at per endpoint

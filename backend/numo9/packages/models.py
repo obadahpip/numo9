@@ -60,6 +60,9 @@ LIMIT_KEYS: frozenset[str] = frozenset(
         # Per-organisation API rate limit (S-06-T05): requests a minute and burst.
         "api_requests_per_minute",
         "api_burst",
+        # Public API v1 (W-01-T09): per-organisation bucket of its integrations.
+        "public_api_requests_per_minute",
+        "public_api_burst",
     }
 )
 LIMIT_MAX = 100_000

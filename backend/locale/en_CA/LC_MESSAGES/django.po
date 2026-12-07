@@ -28443,3 +28443,255 @@ msgstr ""
 
 msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
 msgstr ""
+
+msgid "Public API"
+msgstr ""
+
+msgid "This resource doesn't exist, or the credential you used can't see it."
+msgstr ""
+
+msgid "Send a valid API key or OAuth access token in the Authorization header (Authorization: Bearer …). Revoked and expired credentials no longer work."
+msgstr ""
+
+msgid "This credential doesn't have the %(scope)s scope. An administrator can add it in Settings › Developers."
+msgstr ""
+
+msgid "This organisation's package does not include %(product)s."
+msgstr ""
+
+msgid "Some fields need attention. Each error names the field and what to change."
+msgstr ""
+
+msgid "The request body isn't valid JSON. Verify the syntax and the Content-Type header."
+msgstr ""
+
+msgid "Too many requests. Wait %(seconds)s seconds, then try again."
+msgstr ""
+
+msgid "Something went wrong on our side and nothing was changed. Try again; if it keeps happening, contact support with the request ID."
+msgstr ""
+
+msgid "Live"
+msgstr ""
+
+msgid "Test (sandbox only)"
+msgstr ""
+
+msgid "key hash"
+msgstr ""
+
+msgid "scopes"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "revoked by"
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "API keys"
+msgstr ""
+
+msgid "Give the key a name."
+msgstr ""
+
+msgid "Unknown scope: %(scopes)s."
+msgstr ""
+
+msgid "Choose at least one scope."
+msgstr ""
+
+msgid "Accounting — read"
+msgstr ""
+
+msgid "Read the organisation, accounts, contacts, items, invoices, bills, payments, journals, bank transactions and reports"
+msgstr ""
+
+msgid "Accounting — write"
+msgstr ""
+
+msgid "Create and change contacts, items, invoices (as revisions once posted), bills and payments"
+msgstr ""
+
+msgid "Tax — read"
+msgstr ""
+
+msgid "Read tax codes and tax payments"
+msgstr ""
+
+msgid "Payroll — read"
+msgstr ""
+
+msgid "Read pay-run summaries (no SIN or bank details)"
+msgstr ""
+
+msgid "Inventory — read"
+msgstr ""
+
+msgid "Read stock levels and stock movements"
+msgstr ""
+
+msgid "Inventory — write"
+msgstr ""
+
+msgid "Create and change inventory items"
+msgstr ""
+
+msgid "Finance — read"
+msgstr ""
+
+msgid "Read loans"
+msgstr ""
+
+msgid "Files — upload"
+msgstr ""
+
+msgid "Upload attachments to records and the documents inbox"
+msgstr ""
+
+msgid "Webhooks — manage"
+msgstr ""
+
+msgid "Add, change and remove webhook endpoints"
+msgstr ""
+
+msgid "Authorisation code + PKCE (acts for a person)"
+msgstr ""
+
+msgid "Client credentials (the organisation's server)"
+msgstr ""
+
+msgid "application"
+msgstr ""
+
+msgid "grant"
+msgstr ""
+
+msgid "redirect URIs"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "OAuth client"
+msgstr ""
+
+msgid "OAuth clients"
+msgstr ""
+
+msgid "Give the app a name."
+msgstr ""
+
+msgid "Add at least one redirect URI."
+msgstr ""
+
+msgid "Allow access"
+msgstr ""
+
+msgid "%(app)s can't be connected"
+msgstr ""
+
+msgid "You don't have access to %(org)s — ask one of its owners or administrators to invite you, then try again."
+msgstr ""
+
+msgid "This app can't be connected"
+msgstr ""
+
+msgid "%(app)s wants to access"
+msgstr ""
+
+msgid "It will be able to:"
+msgstr ""
+
+msgid "Only what you yourself are allowed to do in this organisation. You can disconnect it any time in Settings › Developers."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "This organisation is read-only: the API can read and export its data but not change it. The organisation owner can reactivate the subscription."
+msgstr ""
+
+msgid "The Idempotency-Key header must be 1 to 255 printable characters without spaces."
+msgstr ""
+
+msgid "This Idempotency-Key was already used for a different request in the last 24 hours. Use a new key for a new request."
+msgstr ""
+
+msgid "A request with this Idempotency-Key is still being processed. Retry in a few seconds."
+msgstr ""
+
+msgid "credential"
+msgstr ""
+
+msgid "request fingerprint"
+msgstr ""
+
+msgid "response"
+msgstr ""
+
+msgid "response headers"
+msgstr ""
+
+msgid "completed"
+msgstr ""
+
+msgid "idempotency record"
+msgstr ""
+
+msgid "idempotency records"
+msgstr ""
+
+msgid "This cursor isn't valid for this list. Start again without a cursor, or use the next_cursor of the previous page with the same filters."
+msgstr ""
+
+msgid "Use a whole number from 1 to 200."
+msgstr ""
+
+msgid "Use an ISO 8601 date or date-time, e.g. 2026-12-01T00:00:00Z."
+msgstr ""
+
+msgid "Use the record's id (a UUID)."
+msgstr ""
+
+msgid "Unknown status. Use one of: %(allowed)s."
+msgstr ""
+
+msgid "This list can't be filtered by contact."
+msgstr ""
+
+msgid "This record changed since you read it: the If-Match header doesn't match its current ETag. Read it again, apply your change to the new version, and resend."
+msgstr ""
+
+msgid "Send the record's ETag in an If-Match header, so a change never overwrites another."
+msgstr ""
+
+msgid "Unknown kind. Use one of: %(allowed)s."
+msgstr ""
+
+msgid "Send record_type and record_id together, or neither."
+msgstr ""
+
+msgid "JSON Lines"
+msgstr ""
+
+msgid "CSV"
+msgstr ""
+
+msgid "total debit"
+msgstr ""
+
+msgid "total credit"
+msgstr ""
+
+msgid "ledger export"
+msgstr ""
+
+msgid "ledger exports"
+msgstr ""
+
+msgid "This download link has expired or isn't valid. Start a new export."
+msgstr ""

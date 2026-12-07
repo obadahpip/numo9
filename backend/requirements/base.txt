@@ -74,3 +74,6 @@ django-pgtrigger==4.17.0
 xmlschema==4.3.2
 # CRA XML writer of the year-end returns: T619 + T4 / T4A / T5 slips and Summaries (N-08-T14)
 lxml==6.2.1
+# Public API v1 (W-01-T06): OAuth 2.0 provider — authorisation code + PKCE, client credentials
+django-oauth-toolkit==3.4.2
+oauthlib==4.0.1

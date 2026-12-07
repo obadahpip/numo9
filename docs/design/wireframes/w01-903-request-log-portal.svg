@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Settings › Developers — Request log, sandbox; developer portal /developers">
+<title>Numo9 wireframe — Settings › Developers — Request log, sandbox; developer portal /developers</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<text x="1090" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">⚙ Settings</text>
+<rect x="1090" y="52" width="78" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Developers › Request log</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Request log</text>
+<text x="32" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">API keys</text>
+<text x="128" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">OAuth apps</text>
+<text x="240" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Webhooks</text>
+<text x="336" y="168" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Request log</text>
+<rect x="328" y="178" width="102" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="456" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Sandbox</text>
+<line x1="24" y1="181" x2="1416" y2="181" stroke="#D0D5DD" stroke-width="1"/>
+<text x="24" y="214" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Every API call of the last 30 days — no request or response bodies are kept.</text>
+<rect x="24" y="226" width="1392" height="40" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="251" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Credential: all ▾    Status: 4xx/5xx ▾    Method: any ▾    Path contains: /invoices    Request ID: …</text>
+<circle cx="1404" cy="230" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="234" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="278" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Time</text>
+<text x="200" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Method</text>
+<text x="280" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Path</text>
+<text x="720" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Status</text>
+<text x="820" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Latency</text>
+<text x="880" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Credential</text>
+<text x="1180" y="298" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Request ID</text>
+<rect x="24" y="308" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="330.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:42:07.114</text>
+<text x="200" y="330.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">POST</text>
+<text x="280" y="330.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">/api/public/v1/invoices/9b2e…/revisions</text>
+<text x="720" y="330.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">201</text>
+<text x="820" y="330.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">182 ms</text>
+<text x="880" y="330.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Shopify order sync (key)</text>
+<text x="1180" y="330.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">5f0c2a91d7e4</text>
+<rect x="24" y="344" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="366.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:41:59.020</text>
+<text x="200" y="366.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">POST</text>
+<text x="280" y="366.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">/api/public/v1/invoices/9b2e…/revisions</text>
+<text x="720" y="366.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">412</text>
+<text x="820" y="366.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">21 ms</text>
+<text x="880" y="366.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Shopify order sync (key)</text>
+<text x="1180" y="366.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">a1c93e0b55d2</text>
+<rect x="24" y="380" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="402.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:40:12.873</text>
+<text x="200" y="402.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">GET</text>
+<text x="280" y="402.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">/api/public/v1/invoices?status=posted&amp;limit=50</text>
+<text x="720" y="402.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">200</text>
+<text x="820" y="402.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">64 ms</text>
+<text x="880" y="402.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Numo9 Field (OAuth)</text>
+<text x="1180" y="402.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">77de01aa9c3f</text>
+<rect x="24" y="416" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="438.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:39:44.502</text>
+<text x="200" y="438.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">GET</text>
+<text x="280" y="438.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">/api/public/v1/pay-runs</text>
+<text x="720" y="438.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">402</text>
+<text x="820" y="438.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">9 ms</text>
+<text x="880" y="438.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Month-end export script (key)</text>
+<text x="1180" y="438.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">c0ffee4411ab</text>
+<rect x="24" y="452" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="474.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:39:02.331</text>
+<text x="200" y="474.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">GET</text>
+<text x="280" y="474.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">/api/public/v1/contacts?updated_since=2026-12-01</text>
+<text x="720" y="474.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">429</text>
+<text x="820" y="474.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2 ms</text>
+<text x="880" y="474.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Shopify order sync (key)</text>
+<text x="1180" y="474.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">be11e7f00c2d</text>
+<circle cx="740" cy="420" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="740" y="424" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="506" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">402 = the product isn't in this organisation's package · 412 = the record changed since you read it (send the new ETag) · 429 = slow down (RateLimit-Reset)</text>
+<rect x="24" y="528" width="420" height="150" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="44" y="556" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Sandbox organisation</text>
+<text x="44" y="580" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">A private copy of the demo company for building and testing.</text>
+<text x="44" y="600" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Test keys (n9_test_…) work only there. Created in under 10 s.</text>
+<rect x="44" y="626" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="144.0" y="646" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Create my sandbox</text>
+<circle cx="430" cy="536" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="430" y="540" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="464" y="528" width="952" height="358" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="464" y="528" width="952" height="40" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="480" y="554" font-size="14" fill="#FFD100" font-weight="800" text-anchor="start">N9 Developers</text>
+<text x="644" y="554" font-size="12" fill="#D0D5DD" font-weight="500" text-anchor="start">Quick start    Authentication    Webhooks    API reference    Changelog    Deprecation policy</text>
+<text x="480" y="596" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Quick start</text>
+<text x="480" y="620" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">1. Create an API key in Settings › Developers.  2. Call the API.  3. Subscribe to webhooks.</text>
+<rect x="480" y="646" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="525" y="663" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">curl</text>
+<rect x="576" y="646" width="90" height="26" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="621" y="663" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Python</text>
+<rect x="672" y="646" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="717" y="663" font-size="12" fill="#111111" font-weight="500" text-anchor="middle">JavaScript</text>
+<rect x="480" y="680" width="560" height="132" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="492" y="702" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">import httpx</text>
+<text x="492" y="724" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">client = httpx.Client(base_url="https://api.numo9.ca/api/public/v1",</text>
+<text x="492" y="746" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">    headers={"Authorization": f"Bearer {key}"})</text>
+<text x="492" y="768" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">page = client.get("/invoices", params={"limit": 50}).json()</text>
+<text x="492" y="790" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">for inv in page["data"]: print(inv["number_display"], inv["total"])</text>
+<circle cx="1054" cy="690" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1054" y="694" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="1064" y="596" width="336" height="216" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1080" y="620" font-size="12" fill="#111111" font-weight="700" text-anchor="start">API reference (rendered from OpenAPI 3.1)</text>
+<text x="1080" y="646" font-size="11" fill="#111111" font-weight="500" text-anchor="start">GET  /organisation</text>
+<text x="1080" y="666" font-size="11" fill="#111111" font-weight="500" text-anchor="start">GET  /accounts</text>
+<text x="1080" y="686" font-size="11" fill="#111111" font-weight="500" text-anchor="start">GET  /contacts   POST /contacts</text>
+<text x="1080" y="706" font-size="11" fill="#111111" font-weight="500" text-anchor="start">GET  /invoices   POST /invoices/{id}/revisions</text>
+<text x="1080" y="726" font-size="11" fill="#111111" font-weight="500" text-anchor="start">POST /payments</text>
+<text x="1080" y="746" font-size="11" fill="#111111" font-weight="500" text-anchor="start">GET  /reports/trial-balance</text>
+<text x="1080" y="766" font-size="11" fill="#111111" font-weight="500" text-anchor="start">POST /exports/ledger</text>
+<text x="1080" y="786" font-size="11" fill="#111111" font-weight="500" text-anchor="start">Webhooks: invoice.revised …</text>
+<circle cx="1388" cy="604" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1388" y="608" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="480" y="840" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Versioning: additive changes only within v1; breaking changes ship as v2 with Deprecation + Sunset headers ≥ 12 months ahead.</text>
+<text x="480" y="860" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Every response carries Numo9-Api-Version: 1 and RateLimit-Limit / -Remaining / -Reset.</text>
+</svg>

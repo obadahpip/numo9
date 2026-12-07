@@ -49,6 +49,11 @@ module = ["allauth", "allauth.*", "qrcode", "qrcode.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
+# django-oauth-toolkit and schemathesis ship no usable type information (W-01-T06, T31).
+module = ["oauth2_provider", "oauth2_provider.*", "schemathesis", "schemathesis.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
 # pytesseract ships no type information (E-05-T05 on-server OCR).
 module = ["pytesseract", "pytesseract.*"]
 ignore_missing_imports = true

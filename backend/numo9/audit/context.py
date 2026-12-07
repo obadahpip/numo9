@@ -8,7 +8,9 @@ event it writes, so callers never pass them. In order of precedence:
    (gap-44) with the job's id and type and, when a person started it, who did, in ``meta``;
 3. **a request** (``AuditContextMiddleware``) — the signed-in user (read when the event is
    written, so a sign-in during the request counts), or the impersonated user with the platform
-   staff member as ``impersonator`` when ``request.audit_impersonator`` is set (U-06);
+   staff member as ``impersonator`` when ``request.audit_impersonator`` is set (U-06); a public
+   API call (W-01) adds ``meta.api_client`` = the credential (kind, id, name) from
+   ``request.api_client``;
    the client's IP (``REMOTE_ADDR``, or the address the trusted proxies forwarded —
    ``NUMO9_TRUSTED_PROXY_COUNT``), the User-Agent, and the request id;
 4. **a Celery task** that is not a job — ``System: <task name>``;
@@ -151,6 +153,14 @@ def _from_request(request: HttpRequest) -> Actor:
             },
             **facts,
         )
+    # Public API (W-01-T05): the API key / OAuth client the call was made with.
+    api_client = getattr(request, "api_client", None)
+    if api_client:
+        meta = {"api_client": dict(api_client)}
+        if user is not None:
+            return Actor(kind=ActorKind.USER, user=user, label=user_label(user), meta=meta, **facts)
+        label = f"API: {api_client.get('name', '')}"[:300]
+        return Actor(kind=ActorKind.SYSTEM, label=label, meta=meta, **facts)
     if user is not None:
         return Actor(kind=ActorKind.USER, user=user, label=user_label(user), **facts)
     return Actor(kind=ActorKind.SYSTEM, label="Anonymous", **facts)

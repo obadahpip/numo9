@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Settings › Developers — Webhooks: endpoints, events, secret rotation, test event, delivery log">
+<title>Numo9 wireframe — Settings › Developers — Webhooks: endpoints, events, secret rotation, test event, delivery log</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<text x="1090" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">⚙ Settings</text>
+<rect x="1090" y="52" width="78" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Developers › Webhooks</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Webhooks</text>
+<text x="32" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">API keys</text>
+<text x="128" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">OAuth apps</text>
+<text x="240" y="168" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Webhooks</text>
+<rect x="232" y="178" width="78" height="3" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="336" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Request log</text>
+<text x="456" y="168" font-size="13" fill="#5B6472" font-weight="500" text-anchor="start">Sandbox</text>
+<line x1="24" y1="181" x2="1416" y2="181" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="24" y="196" width="1392" height="56" rx="8" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="44" y="220" font-size="12" fill="#B42318" font-weight="700" text-anchor="start">We stopped sending events to https://hooks.old-erp.example/numo9 after 3 days of failed deliveries.</text>
+<text x="44" y="240" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Fix the endpoint, then re-enable it — we'll resend the last 72 h. The organisation's owners were notified.</text>
+<rect x="1276" y="208" width="124" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1338.0" y="228" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Re-enable…</text>
+<circle cx="1404" cy="200" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="204" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="266" width="1392" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Endpoint</text>
+<text x="480" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Events</text>
+<text x="720" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<text x="880" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Last delivery</text>
+<text x="1040" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Success (7 days)</text>
+<text x="1400" y="286" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<rect x="24" y="296" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="318.0" font-size="12" fill="#111111" font-weight="600" text-anchor="start">https://shop.maplepine.ca/hooks/numo9</text>
+<text x="480" y="318.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">invoice.* · payment.received</text>
+<text x="880" y="318.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">200 · 312 ms · 2 min ago</text>
+<text x="1040" y="318.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">99.6 %</text>
+<text x="1400" y="318.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Open</text>
+<rect x="720" y="303" width="70" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="755.0" y="318" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<rect x="24" y="332" width="1392" height="36" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="354.0" font-size="12" fill="#111111" font-weight="600" text-anchor="start">https://hooks.old-erp.example/numo9</text>
+<text x="480" y="354.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">All events</text>
+<text x="880" y="354.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">timeout · 3 days ago</text>
+<text x="1040" y="354.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">0 %</text>
+<text x="1400" y="354.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Open</text>
+<rect x="720" y="339" width="80" height="22" rx="11" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="760.0" y="354" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">Disabled</text>
+<rect x="1276" y="380" width="140" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1346.0" y="400" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">+ Add endpoint</text>
+<rect x="24" y="424" width="560" height="462" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="44" y="452" font-size="14" fill="#111111" font-weight="700" text-anchor="start">https://shop.maplepine.ca/hooks/numo9</text>
+<text x="44" y="476" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Events</text>
+<rect x="44" y="489" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="51" y="500" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="66" y="500" font-size="12" fill="#111111" font-weight="500" text-anchor="start">invoice.posted</text>
+<rect x="304" y="489" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="311" y="500" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="326" y="500" font-size="12" fill="#111111" font-weight="500" text-anchor="start">invoice.revised</text>
+<rect x="44" y="513" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="51" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="66" y="524" font-size="12" fill="#111111" font-weight="500" text-anchor="start">invoice.voided</text>
+<rect x="304" y="513" width="14" height="14" rx="3" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="311" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">✓</text>
+<text x="326" y="524" font-size="12" fill="#111111" font-weight="500" text-anchor="start">payment.received</text>
+<rect x="44" y="537" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="66" y="548" font-size="12" fill="#111111" font-weight="500" text-anchor="start">payment.refunded</text>
+<rect x="304" y="537" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="326" y="548" font-size="12" fill="#111111" font-weight="500" text-anchor="start">bill.approved</text>
+<rect x="44" y="561" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="66" y="572" font-size="12" fill="#111111" font-weight="500" text-anchor="start">stock.moved</text>
+<rect x="304" y="561" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="326" y="572" font-size="12" fill="#111111" font-weight="500" text-anchor="start">payrun.posted</text>
+<rect x="44" y="585" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="66" y="596" font-size="12" fill="#111111" font-weight="500" text-anchor="start">tax_payment.confirmed</text>
+<rect x="304" y="585" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="326" y="596" font-size="12" fill="#111111" font-weight="500" text-anchor="start">contact.updated</text>
+<circle cx="560" cy="480" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="484" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="44" y="638" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Signing secret</text>
+<rect x="44" y="646" width="300" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="54" y="666" font-size="12" fill="#111111" font-weight="400" text-anchor="start">whsec_••••••••••••••••Yk2</text>
+<rect x="354" y="645" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="404.0" y="665" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Reveal</text>
+<rect x="462" y="645" width="106" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="515.0" y="665" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Rotate…</text>
+<text x="44" y="698" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Rotating keeps the old secret valid for 24 h: both sign every event (two v1= values).</text>
+<circle cx="560" cy="628" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="632" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="44" y="720" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="119.0" y="740" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Send test event</text>
+<text x="204" y="741" font-size="12" fill="#067647" font-weight="600" text-anchor="start">webhook.test → 200 in 284 ms ✓</text>
+<circle cx="560" cy="730" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="560" y="734" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="44" y="790" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Every request carries Numo9-Signature: t=&lt;unix&gt;,v1=&lt;HMAC-SHA256 of “t.body”&gt;,</text>
+<text x="44" y="806" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Numo9-Event-Id and Numo9-Event-Type. Reject timestamps older than 5 minutes;</text>
+<text x="44" y="822" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">deduplicate on the event id — a redelivery keeps it.</text>
+<text x="44" y="856" font-size="12" fill="#B42318" font-weight="600" text-anchor="start">Delete endpoint…</text>
+<text x="600" y="446" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Delivery log</text>
+<text x="720" y="446" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Filter: all · failed · by event id</text>
+<rect x="600" y="458" width="816" height="30" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="612" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Event</text>
+<text x="800" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Type</text>
+<text x="960" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Attempt</text>
+<text x="1040" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Status</text>
+<text x="1130" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Latency</text>
+<text x="1240" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Sent</text>
+<text x="1404" y="478" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end"></text>
+<rect x="600" y="488" width="816" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="612" y="509.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">evt_3f9c…a21</text>
+<text x="800" y="509.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">invoice.revised</text>
+<text x="960" y="509.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="1040" y="509.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">200</text>
+<text x="1130" y="509.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">312 ms</text>
+<text x="1240" y="509.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:42:07</text>
+<text x="1404" y="509.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Redeliver</text>
+<rect x="600" y="522" width="816" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="612" y="543.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">evt_77b0…e04</text>
+<text x="800" y="543.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">payment.received</text>
+<text x="960" y="543.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">3</text>
+<text x="1040" y="543.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">200</text>
+<text x="1130" y="543.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">290 ms</text>
+<text x="1240" y="543.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:31:55</text>
+<text x="1404" y="543.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Redeliver</text>
+<rect x="600" y="556" width="816" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="612" y="577.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">evt_77b0…e04</text>
+<text x="800" y="577.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">payment.received</text>
+<text x="960" y="577.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2</text>
+<text x="1040" y="577.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">503</text>
+<text x="1130" y="577.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1.2 s</text>
+<text x="1240" y="577.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:26:51</text>
+<rect x="600" y="590" width="816" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="612" y="611.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">evt_77b0…e04</text>
+<text x="800" y="611.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">payment.received</text>
+<text x="960" y="611.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="1040" y="611.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">timeout</text>
+<text x="1130" y="611.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">10.0 s</text>
+<text x="1240" y="611.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">10:25:40</text>
+<rect x="600" y="624" width="816" height="34" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="612" y="645.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">evt_19ad…77c</text>
+<text x="800" y="645.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">invoice.posted</text>
+<text x="960" y="645.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="1040" y="645.0" font-size="12" fill="#111111" font-weight="700" text-anchor="end">200</text>
+<text x="1130" y="645.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">301 ms</text>
+<text x="1240" y="645.0" font-size="12" fill="#111111" font-weight="400" text-anchor="start">09:58:12</text>
+<text x="1404" y="645.0" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Redeliver</text>
+<circle cx="1404" cy="470" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="474" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="600" y="668" width="816" height="218" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="616" y="692" font-size="12" fill="#111111" font-weight="700" text-anchor="start">evt_77b0…e04 · attempt 2 · 503 · next retry was 10:31 (backoff 1 m, 5 m, 30 m, 2 h, 6 h, 12 h … up to 72 h)</text>
+<text x="616" y="718" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Request</text>
+<rect x="616" y="726" width="380" height="148" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="628" y="748" font-size="11" fill="#FFD100" font-weight="500" text-anchor="start">POST /hooks/numo9</text>
+<text x="628" y="772" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">Numo9-Event-Id: 77b0…e04</text>
+<text x="628" y="796" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">Numo9-Signature: t=1765020411,v1=9c1e…</text>
+<text x="628" y="820" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start">{"id":"77b0…","type":"payment.received",</text>
+<text x="628" y="844" font-size="11" fill="#FFFFFF" font-weight="500" text-anchor="start"> "data":{"payment":{"amount":"1017.00",…}}}</text>
+<text x="1016" y="718" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Response (first 2 kB)</text>
+<rect x="1016" y="726" width="384" height="148" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1028" y="748" font-size="11" fill="#B42318" font-weight="700" text-anchor="start">503 Service Unavailable · 1.2 s</text>
+<text x="1028" y="772" font-size="11" fill="#111111" font-weight="400" text-anchor="start">upstream is restarting</text>
+<circle cx="1400" cy="676" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="680" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>
