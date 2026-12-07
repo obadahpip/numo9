@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2345   Remaining: 442   Progress: 84.14%
+TOTAL ATOMIC TASKS: 2787   Completed: 2346   Remaining: 441   Progress: 84.18%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2869,7 +2869,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T35 — Loader — Open AP at conversion date by document (Aged Payables Detail) as opening bills
 ✅ T-01-T36 — Loader — Sales invoices and credit notes after conversion date (multi-row grouping by InvoiceNumber, tax inclusive/exclusive, line + tax rounding per Xero line method, Xero number kept as base number), posted via D-03a / D-06
 ✅ T-01-T37 — Loader — Payments and allocations on invoices/credit notes (partial, over-payment → credit, prepayments) via D-05
-❌ T-01-T38 — Loader — Bills and supplier credits after conversion date via E-02/E-03, incl. supplier invoice no. uniqueness (duplicates reported, not blocked, for historic data)
+✅ T-01-T38 — Loader — Bills and supplier credits after conversion date via E-02/E-03, incl. supplier invoice no. uniqueness (duplicates reported, not blocked, for historic data)
 ❌ T-01-T39 — Loader — Bill payments and allocations
 ❌ T-01-T40 — Loader — Manual journals (narration, date, lines, tax rate per line, posted-by/posted-on metadata) via C-02 with journal type general; contact empty (as in Xero) and flagged by K-09
 ❌ T-01-T41 — Loader — Bank accounts (F-01 types: chequing, savings, credit card…) and bank transactions from Account Transactions export (spend/receive/transfer), with de-duplication against journals and documents already imported (same account, date, amount, reference)

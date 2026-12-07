@@ -150,7 +150,30 @@ def import_org(name: str = "Lakeview Test Supply Ltd", province: str = "ON") -> 
         settings = get_settings(org)
         settings.physical_province = province
         settings.save()
+    OWNERS[org.pk] = owner_with_limits(org)
     return org
+
+
+#: The person running each test organisation's import (its owner, with approval limits).
+OWNERS: dict[int, Any] = {}
+
+
+def owner_with_limits(org: Any) -> Any:
+    """The organisation's owner, allowed to approve the documents the import posts (the E-02
+    approval limits apply to an import as to any approval)."""
+    from decimal import Decimal
+
+    from numo9.accounts.models import User
+    from numo9.rbac.models import ApprovalDocumentType, ApprovalLimit
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.models import OrganisationMember
+
+    user = User.objects.create_user(f"owner-{org.pk}@import.test", name="Import Owner")
+    OrganisationMember.objects.create(organisation=org, user=user, role="owner")
+    with org_context(org):
+        for doc_type in ApprovalDocumentType.values:
+            ApprovalLimit.objects.create(user=user, doc_type=doc_type, max_amount=Decimal("1e8"))
+    return user
 
 
 def decided_batch(org: Any, files: list[tuple[str, str, bytes]], **batch_values: Any) -> Any:
@@ -174,6 +197,7 @@ def run_loaders(batch: Any, *names: str, user: Any = None) -> dict[str, Any]:
     from numo9.xero_import.dryrun import LOADERS
 
     reports = {}
+    user = user or OWNERS.get(batch.organisation_id)
     with org_context(batch.organisation):
         for loader in sorted(LOADERS.values(), key=lambda item: item.order):
             if names and loader.name not in names:

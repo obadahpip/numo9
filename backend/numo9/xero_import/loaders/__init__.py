@@ -22,6 +22,7 @@ MODULES: tuple[str, ...] = (
     "open_payables",
     "sales",
     "receivable_payments",
+    "bills",
 )
 
 

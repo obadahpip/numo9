@@ -24,6 +24,7 @@ runs one row (or one document) in its own savepoint: a refusal rejects that row 
 from __future__ import annotations
 
 import datetime as dt
+import logging
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -49,6 +50,7 @@ from ..models import (
     RowStatus,
 )
 
+logger = logging.getLogger("numo9.xero_import")
 SOURCE = "xero_import"
 ZERO = Decimal("0")
 CENT = Decimal("0.01")
@@ -311,6 +313,14 @@ def each(
         with transaction.atomic(), attributed(batch, source):
             action = write()
     except (LoadError, ValidationError) as error:
+        report.reject(source.file, source.row, reason_of(error))
+        return None
+    except Exception as error:  # noqa: BLE001 - a service's own refusal (approval limit…)
+        logger.warning(
+            "xero_import.loader.row_failed",
+            extra={"file": source.file, "row": source.row},
+            exc_info=not isinstance(error, PermissionError | LookupError),
+        )
         report.reject(source.file, source.row, reason_of(error))
         return None
     report.add(action)
