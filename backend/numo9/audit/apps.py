@@ -21,6 +21,10 @@ class AuditConfig(AppConfig):
         from . import auth_events
 
         auth_events.connect()
+        # Practice staff's changes inside a client organisation: "on behalf of" (N-10-T04).
+        from .on_behalf import register as register_on_behalf
+
+        register_on_behalf()
         # Tenant sweep (A-01-T09): rows of AuditEvent for the audit log endpoints.
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

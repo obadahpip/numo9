@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Practice payroll access — organisation setting">
+<title>Numo9 wireframe — Practice payroll access — organisation setting</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="784" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="880" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Payroll › Practice payroll access</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Practice payroll access</text>
+<text x="300" y="126" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Signed in as Omar Haddad · Owner</text>
+<rect x="24" y="150" width="220" height="690" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="182" font-size="12" fill="#111111" font-weight="500" text-anchor="start">General</text>
+<text x="44" y="216" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Users &amp; roles</text>
+<text x="44" y="250" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Approval limits</text>
+<text x="44" y="284" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Lock dates</text>
+<text x="44" y="318" font-size="12" fill="#111111" font-weight="500" text-anchor="start">Payroll</text>
+<text x="44" y="352" font-size="12" fill="#5B6472" font-weight="500" text-anchor="start">  Schedules</text>
+<text x="44" y="386" font-size="12" fill="#5B6472" font-weight="500" text-anchor="start">  Pay items</text>
+<text x="44" y="420" font-size="12" fill="#5B6472" font-weight="500" text-anchor="start">  GL mapping</text>
+<rect x="32" y="434" width="204" height="30" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="44" y="454" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Practice payroll access</text>
+<rect x="268" y="150" width="1148" height="100" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="180" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Northfield CPA LLP</text>
+<rect x="448" y="164" width="120" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="508.0" y="179" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Assigned · Payroll</text>
+<text x="288" y="204" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Payroll specialists working on this organisation: Priya Nair, Tom Becker (through group “Retail clients”)</text>
+<text x="288" y="226" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">What you set here applies to the practice's Payroll specialist role in this organisation only.</text>
+<circle cx="1400" cy="158" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="162" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="268" y="270" width="1148" height="32" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="291" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">What payroll specialists may do</text>
+<text x="1028" y="291" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Default</text>
+<text x="1396" y="291" font-size="12" fill="#5B6472" font-weight="700" text-anchor="end">Allowed</text>
+<line x1="268" y1="348" x2="1416" y2="348" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="330" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Prepare pay runs (create, hours, calculate, submit)</text>
+<text x="1028" y="330" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On</text>
+<rect x="1360" y="315" width="36" height="20" rx="10" fill="#12B76A"/>
+<circle cx="1386" cy="325" r="8" fill="#FFFFFF"/>
+<line x1="268" y1="394" x2="1416" y2="394" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="376" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Post approved pay runs and mark them paid</text>
+<text x="1028" y="376" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On</text>
+<rect x="1360" y="361" width="36" height="20" rx="10" fill="#12B76A"/>
+<circle cx="1386" cy="371" r="8" fill="#FFFFFF"/>
+<line x1="268" y1="440" x2="1416" y2="440" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="422" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Pay schedules, pay items and benefits</text>
+<text x="1028" y="422" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On</text>
+<rect x="1360" y="407" width="36" height="20" rx="10" fill="#12B76A"/>
+<circle cx="1386" cy="417" r="8" fill="#FFFFFF"/>
+<line x1="268" y1="486" x2="1416" y2="486" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="468" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Employees and contractors (HR records, leave)</text>
+<text x="1028" y="468" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On</text>
+<rect x="1360" y="453" width="36" height="20" rx="10" fill="#12B76A"/>
+<circle cx="1386" cy="463" r="8" fill="#FFFFFF"/>
+<line x1="268" y1="532" x2="1416" y2="532" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="514" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Remittances, EFT files, year-end slips and ROEs</text>
+<text x="1028" y="514" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On</text>
+<rect x="1360" y="499" width="36" height="20" rx="10" fill="#12B76A"/>
+<circle cx="1386" cy="509" r="8" fill="#FFFFFF"/>
+<line x1="268" y1="578" x2="1416" y2="578" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="552" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Reveal a worker's full bank account number</text>
+<text x="288" y="569" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Password confirmed, logged</text>
+<text x="1028" y="560" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">On</text>
+<rect x="1360" y="545" width="36" height="20" rx="10" fill="#12B76A"/>
+<circle cx="1386" cy="555" r="8" fill="#FFFFFF"/>
+<rect x="268" y="578" width="1148" height="46" rx="0" fill="#FFFBE6" stroke="#FFD100" stroke-width="1"/>
+<line x1="268" y1="624" x2="1416" y2="624" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="598" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Approve pay runs</text>
+<text x="288" y="615" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The owner approves unless you delegate; approval limits still apply</text>
+<text x="1028" y="606" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Off</text>
+<rect x="1360" y="591" width="36" height="20" rx="10" fill="#D0D5DD"/>
+<circle cx="1370" cy="601" r="8" fill="#FFFFFF"/>
+<rect x="268" y="624" width="1148" height="46" rx="0" fill="#FFFBE6" stroke="#FFD100" stroke-width="1"/>
+<line x1="268" y1="670" x2="1416" y2="670" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="644" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Reveal a worker's full SIN</text>
+<text x="288" y="661" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Off unless you grant it (payroll.sin.view)</text>
+<text x="1028" y="652" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Off</text>
+<rect x="1360" y="637" width="36" height="20" rx="10" fill="#D0D5DD"/>
+<circle cx="1370" cy="647" r="8" fill="#FFFFFF"/>
+<circle cx="1328" cy="601" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1328" y="605" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="1268" cy="286" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1268" y="290" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="268" y="690" width="120" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="328.0" y="710.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Save</text>
+<rect x="400" y="690" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="480.0" y="710.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Reset to defaults</text>
+<text x="578" y="711" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Applies on the specialists' next request · recorded in the audit log</text>
+<circle cx="1028" cy="706" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1028" y="710" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="268" y="750" width="560" height="120" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="284" y="776" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Approval limits</text>
+<text x="284" y="798" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Delegated approval still needs a pay-run limit: set one for the</text>
+<text x="284" y="816" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Payroll specialist role (or a person) in Settings › Approval limits.</text>
+<text x="284" y="838" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">No limit → no approval; the preparer never approves their own run.</text>
+<circle cx="814" cy="762" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="814" y="766" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="848" y="750" width="568" height="120" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="864" y="776" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Who can change this</text>
+<text x="864" y="798" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Owners and admins of this organisation (roles.assignment.manage).</text>
+<text x="864" y="816" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Practice staff — even practice admins — see the page read-only:</text>
+<text x="864" y="834" font-size="12" fill="#111111" font-weight="400" text-anchor="start">only the organisation grants its own data to the practice.</text>
+<circle cx="1402" cy="762" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="766" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

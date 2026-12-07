@@ -64,7 +64,14 @@ class Subject:
             return base | {endpoint_key}
         if self.kind in {"member", "practice", "platform"}:
             scope = {"member": "organisation", "practice": "practice", "platform": "platform"}
-            return _system(scope[self.kind], self.key).permission_keys()
+            keys = _system(scope[self.kind], self.key).permission_keys()
+            if self.kind == "practice" and self.key == "payroll_specialist":
+                # N-10-T02: the organisation's practice payroll access (defaults: no approving
+                # pay runs, no SIN reveal until the organisation grants them).
+                from numo9.payroll.practice_access import DEFAULT, effective
+
+                keys = effective(keys, DEFAULT)
+            return keys
         return frozenset()
 
 

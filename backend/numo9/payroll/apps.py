@@ -138,6 +138,16 @@ class PayrollConfig(AppConfig):
         if apply_pay_items not in POPULATION_HOOKS:
             POPULATION_HOOKS.append(apply_pay_items)
 
+        # What a practice payroll specialist may do in each organisation: the organisation's
+        # practice payroll access, applied by the permission resolver (N-10-T02).
+        from .practice_access import register as _register_practice_access
+
+        _register_practice_access()
+        # The practice home tile "Payroll due / remittances due" (N-10-T07, V-04 registry).
+        from .practice_widget import register as _register_practice_widget
+
+        _register_practice_widget()
+
         # The T4 / T4A / RL-1 box and code reference table (N-03-T03), re-seeded after every
         # migrate and flush (migration 0010 seeds it first).
         post_migrate.connect(_seed_box_codes, sender=self, dispatch_uid="payroll_box_codes")

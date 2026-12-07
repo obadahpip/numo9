@@ -7,6 +7,9 @@
  * date (period end + offset, the schedule's holiday rule applied, why it moved, the 27th pay date
  * flagged); for an off-cycle run the pay date and what it's for (required for a correction).
  * "Create draft run" creates it (populated) and opens its step 1 with the pre-flight checklist.
+ * Opened from the practice payroll page (N-10-T06) the due schedule and period come pre-selected
+ * (`?schedule=<id>&period_start=<date>`; ignored when the organisation has no such schedule or
+ * period).
  */
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -33,7 +36,16 @@ export function NewPayRunScreen({
   org,
   today = new Date(),
   navigate = (href) => window.location.assign(href),
-}: Readonly<{ org: string; today?: Date; navigate?: (href: string) => void }>) {
+  initialSchedule = "",
+  initialPeriodStart = "",
+}: Readonly<{
+  org: string;
+  today?: Date;
+  navigate?: (href: string) => void;
+  /** Pre-selected schedule and period start (N-10-T06: the practice payroll page). */
+  initialSchedule?: string;
+  initialPeriodStart?: string;
+}>) {
   const fm = useFormatMessage();
   const locale = useLocale();
   const id = useId();
@@ -55,9 +67,10 @@ export function NewPayRunScreen({
           ? answer.body.results.filter((s) => s.active)
           : [];
       setSchedules(found);
-      setScheduleId((current) => current || (found[0]?.id ?? ""));
+      const asked = found.find((s) => s.id === initialSchedule);
+      setScheduleId((current) => current || (asked ?? found[0])?.id || "");
     });
-  }, [org]);
+  }, [org, initialSchedule]);
 
   useEffect(() => {
     if (!scheduleId) return;
@@ -66,10 +79,14 @@ export function NewPayRunScreen({
     void scheduleApi.periods(org, scheduleId, { from: isoDay(from), count: 8 }).then((answer) => {
       const found = answer.status === 200 ? (answer.body?.results ?? []) : [];
       setPeriods(found);
-      const next = found.find((p) => p.pay_date >= todayIso) ?? found[0];
+      const asked = scheduleId === initialSchedule ? initialPeriodStart : "";
+      const next =
+        found.find((p) => asked && p.start === asked) ??
+        found.find((p) => p.pay_date >= todayIso) ??
+        found[0];
       setPeriodStart(next?.start ?? "");
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `today` is fixed for the screen
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `today` and the pre-selection are fixed for the screen
   }, [org, scheduleId, todayIso]);
 
   const schedule = schedules?.find((s) => s.id === scheduleId) ?? null;

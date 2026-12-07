@@ -117,9 +117,15 @@ def _history(run: PayRun) -> list[dict[str, Any]]:
             "limit": None if step.limit is None else _money(step.limit),
             "approvers": step.approvers,
             "reason": step.reason,
+            # N-10-T04: the practice the person acted for, if any.
+            "on_behalf_of": (
+                {"id": str(step.practice.public_id), "name": step.practice.name}
+                if step.practice_id
+                else None
+            ),
         }
         for step in PayRunApproval.objects.filter(run=run)
-        .select_related("actor")
+        .select_related("actor", "practice")
         .order_by("created_at", "id")
     ]
 

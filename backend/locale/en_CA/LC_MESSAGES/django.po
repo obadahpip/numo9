@@ -28409,3 +28409,37 @@ msgstr ""
 
 msgid "issued slips"
 msgstr ""
+
+msgid "granted to payroll specialists"
+msgstr ""
+
+msgid "Permissions off by default that the organisation grants (e.g. reveal SIN)."
+msgstr ""
+
+msgid "withheld from payroll specialists"
+msgstr ""
+
+msgid "Permissions of the payroll specialist role the organisation takes away."
+msgstr ""
+
+msgid "practice payroll access"
+msgstr ""
+
+msgid "Practice payroll access"
+msgstr ""
+
+#, python-format
+msgid "%(keys)s can't be set here. Choose among the payroll specialist's payroll and HR permissions."
+msgstr ""
+
+msgid "Only the organisation's owners and admins can change what its practice may do. Ask the organisation's owner."
+msgstr ""
+
+msgid "on behalf of practice"
+msgstr ""
+
+msgid "Payroll due / remittances due"
+msgstr ""
+
+msgid "Organisations with a pay date in the next 14 days or overdue, or a source-deduction remittance due."
+msgstr ""

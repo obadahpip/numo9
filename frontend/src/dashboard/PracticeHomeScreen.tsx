@@ -7,6 +7,8 @@
  * provider failed shows its own error with **Try again**; the rest of the page still loads.
  * Practice-wide roles switch between their own organisations and the whole practice.
  * "Customise dashboard" (V-04-T09) reorders and hides cards, saved per person and practice.
+ * The "Payroll due / remittances due" card (N-10-T07) splits its number into payroll and
+ * remittances and opens the practice payroll page filtered on the organisations it counts.
  */
 import { Button, ErrorState, formatDate, SkeletonText, type AppLocale } from "@numo9/ui";
 import Link from "next/link";
@@ -18,10 +20,12 @@ import { orgModuleUrl, practiceDirectoryFilteredUrl } from "@/routing/routes";
 
 import {
   dashboardApi,
+  PAYROLL_TILE,
   type Dashboard,
   type DashboardScope,
   type DashboardWidget,
   type DeadlineItem,
+  type PayrollTileItem,
   type WorkloadItem,
 } from "./api";
 import { m } from "./messages";
@@ -349,10 +353,19 @@ function CountCard({
   const href = widget.filters
     ? practiceDirectoryFilteredUrl(practice, widget.filters)
     : widget.href || null;
-  const linkText = widget.filters ? fm(m.openDirectory) : fm(m.openStaff);
+  // N-10-T07: the payroll tile drills into the practice payroll page, not the directory.
+  const payroll = widget.key === PAYROLL_TILE;
+  const linkText = widget.filters
+    ? fm(m.openDirectory)
+    : payroll
+      ? fm(m.openPayroll)
+      : fm(m.openStaff);
   const linkLabel = widget.filters
     ? fm(m.openDirectoryLabel, { title: widget.title })
-    : fm(m.openStaffLabel, { title: widget.title });
+    : payroll
+      ? fm(m.openPayrollLabel, { title: widget.title })
+      : fm(m.openStaffLabel, { title: widget.title });
+  const payrollItems = payroll ? (widget.items as unknown as PayrollTileItem[]) : [];
   return (
     <section
       className={`flex h-full flex-col gap-2 rounded-lg border p-4 ${
@@ -373,7 +386,14 @@ function CountCard({
             {String(widget.count ?? 0)}
           </p>
           <h2 className="text-sm font-semibold text-fg">{widget.title}</h2>
-          {widget.description ? (
+          {payroll ? (
+            <p className="text-xs text-fg-muted" data-payroll-split="">
+              {fm(m.payrollSplit, {
+                payroll: payrollItems.filter((item) => item.payroll_due).length,
+                remittances: payrollItems.filter((item) => item.remittance_due).length,
+              })}
+            </p>
+          ) : widget.description ? (
             <p className="text-xs text-fg-muted">{widget.description}</p>
           ) : null}
           {href ? (

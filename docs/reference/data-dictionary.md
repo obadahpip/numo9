@@ -2452,7 +2452,8 @@ live runs that aren't voided.
 ### `payroll_payrunapproval` — Pay-run approval step {#payroll-payrunapproval}
 
 Append-only: `action` (`submitted`, `approved`, `routed`, `sent_back`), `actor_id`, `amount`,
-`limit`, `approvers` (jsonb `[{"id", "name", "limit"}]`), `reason`.
+`limit`, `approvers` (jsonb `[{"id", "name", "limit"}]`), `reason`, `practice_id` (→
+`tenancy_practice`, nullable, `PROTECT`: the practice the person acted for — N-10-T04).
 
 ### `payroll_payrollglmap` — Payroll GL mapping {#payroll-payrollglmap}
 
@@ -3191,3 +3192,25 @@ Audit: the run's events `payroll.payrun.stubs_generated` / `stubs_reissued` with
 
 Audit: a failed check writes `payroll.payrun.tieout_failed` with the differing accounts and alerts
 owners, admins and payroll (`payroll.tieout_failed`).
+
+## Practice payroll (`payroll`, N-10) {#practice-payroll}
+
+N-10 (Phase 3; [Running payroll for client organisations](../user-guide/practice-payroll.md)).
+
+### `payroll_practicepayrollaccess` — what the practice's payroll specialists may do {#payroll-practicepayrollaccess}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `organisation_id` | bigint → `tenancy_organisation` | no | One live row per organisation (`payroll_practice_access_one_per_org`); RLS |
+| `granted` | jsonb | no | Grant-only permissions the organisation grants: `payroll.runs.approve`, `payroll.sin.view` |
+| `withheld` | jsonb | no | Payroll / HR permissions of the Payroll specialist role taken away |
+
+No row = the defaults (the role's set without the grant-only permissions). `AuditedModel`: every
+change is `payroll.practicepayrollaccess.created` / `updated` in the organisation's audit log.
+
+### Audit events "on behalf of" (N-10-T04)
+
+`audit_event.practice_id` is also set on **organisation** events written by practice staff acting
+in the organisation, with `meta.on_behalf_of = {"id", "name"}` and the actor label
+"Name (email) — on behalf of <practice>" (sealed into the hash chain).
+

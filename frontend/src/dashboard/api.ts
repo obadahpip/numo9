@@ -47,6 +47,19 @@ export interface WorkloadItem {
   open_tasks: number;
 }
 
+/** The payroll tile (N-10-T07): one item per organisation counted. */
+export const PAYROLL_TILE = "payroll_due";
+
+export interface PayrollTileItem {
+  organisation_id: string;
+  organisation_name: string;
+  state: string;
+  payroll_due: boolean;
+  remittance_due: boolean;
+  pay_date: string | null;
+  remittance_due_date: string | null;
+}
+
 export const DASHBOARD_URL = "/api/v1/practice/dashboard";
 
 export const dashboardApi = {

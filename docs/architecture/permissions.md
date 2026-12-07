@@ -73,7 +73,7 @@ custom role for anything else).
 | practice | Practice admin (`practice_admin`) | every practice permission; every organisation permission except owner-only |
 | practice | Accountant (`accountant`) | practice: view, staff list, create clients; organisations: everything except critical, users read-only |
 | practice | Reviewer (`reviewer`) | practice: view, staff list; organisations: read-only plus approve / review actions |
-| practice | Payroll specialist (`payroll_specialist`) | practice: view; organisations: payroll and HR (not critical), read-only reports / documents / contacts |
+| practice | Payroll specialist (`payroll_specialist`) | practice: view; organisations: payroll and HR (not critical), read-only reports / documents / contacts — passed through each organisation's practice payroll access (N-10): no pay-run approval and no SIN reveal until the organisation grants them |
 | practice | Read-only staff (`read_only`) | read-only practice and organisation permissions |
 | organisation | Owner (`owner`) | every organisation permission |
 | organisation | Admin (`admin`) | every organisation permission except owner-only (`organisation.close`, `organisation.billing.view`, `organisation.billing.manage`) |
@@ -116,6 +116,20 @@ database.
 Tests: `backend/tests/test_permission_resolver.py` (truth table over member roles and practice
 access, union, custom organisation and practice roles, no-access, practice and platform
 permissions, cache scope).
+
+### Practice role policies (N-10-T02)
+
+An app may register a **policy** for a system practice role
+(`register_practice_role_policy(role_key, policy)`): when a user works in an organisation with that
+role through a practice (or a practice group's role, V-02), the role's organisation permissions go
+through `policy(organisation, keys) -> keys` before the union. The user's membership, organisation
+roles, practice custom roles and other practice roles are untouched; approval limits still see the
+role (`organisation_roles`). Payroll registers one for `payroll_specialist`
+(`numo9.payroll.practice_access`): the organisation's `PracticePayrollAccess` setting —
+`payroll.runs.approve` and `payroll.sin.view` only when granted, any other payroll / HR permission
+can be withheld. Read per request like everything else (risk "leak via cached permissions": there
+is no cross-request cache to key by assignment version). Guide:
+[Running payroll for client organisations](../user-guide/practice-payroll.md).
 
 ## Declaring permissions on API views (A-03-T05)
 
