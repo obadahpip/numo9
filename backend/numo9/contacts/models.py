@@ -43,7 +43,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models, transaction
-from django.db.models.functions import Lower
+from django.db.models.functions import Collate, Lower
 from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 
@@ -342,6 +342,12 @@ class Contact(AuditedModel, OrgOwnedModel):
                 name="contacts_contact_list_idx",
             ),
             models.Index(fields=("organisation", "bn"), name="contacts_contact_bn_idx"),
+            # The contact list sorted in French (Canada) collation (X-01-T20).
+            models.Index(
+                models.F("organisation"),
+                Collate(models.F("display_name"), "fr-CA-x-icu"),
+                name="contacts_contact_name_icu_idx",
+            ),
         ]
 
     def __str__(self) -> str:
