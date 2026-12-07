@@ -261,6 +261,17 @@ def path_for(declaration: Declaration, world: World) -> str:
         "evidence_id": "00000000-0000-4000-8000-000000000000",
         # Staff tasks (O-06-T07): a task that doesn't exist — allowed members get its 404.
         "task_id": "00000000-0000-4000-8000-000000000000",
+        # Xero import files (T-01-T08): a file that doesn't exist — allowed members get its 404.
+        "file_id": "00000000-0000-4000-8000-000000000000",
+        # Payment method on file (P-04-T10): a mandate that doesn't exist — its 404.
+        "mandate_id": "00000000-0000-4000-8000-000000000000",
+        # Training library (T-03-T15): a session that doesn't exist — its 404.
+        "session_id": "no-such-session",
+        # Cut-over checklist (T-05-T02) and translator workbench (X-01-T23): a step / key that
+        # doesn't exist — allowed staff get its 404.
+        "key": "CO-77",
+        "action": "start",
+        "surface": "frontend",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:

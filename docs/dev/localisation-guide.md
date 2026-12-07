@@ -143,6 +143,7 @@ release/* branch: the fr-CA missing-key gate is blocking (0 missing on every sur
 | `python backend/tools/check_icu.py` | ICU validity, argument / placeholder parity EN ↔ FR |
 | `python backend/tools/check_glossary.py` and `python scripts/i18n/glossary_lint.py` | terminology |
 | `python backend/tools/i18n_report.py` / `python manage.py i18n_report` | fr-CA counts per surface (backend, frontend, emails, PDFs, CMS, mobile) |
+| `python backend/tools/i18n_report.py --area portal --fail-on-missing` | the client portal alone (frontend `portal*` ids + `numo9/portal` msgids) — must be 0 missing (X-03-T12) |
 | `pnpm run lint:css` and `python tools/ci/check_logical_css.py` | logical (direction-agnostic) styles |
 | `pnpm --filter @numo9/frontend run test:visual:i18n` | layouts in en-XA and fr-CA (needs approved baselines) |
 
@@ -155,3 +156,12 @@ release/* branch: the fr-CA missing-key gate is blocking (0 missing on every sur
   layouts show up at once.
 - Use logical CSS (`ms-*`, `pe-*`, `text-start`, `border-s`) so a right-to-left language can be
   added later without layout changes.
+
+## Same text in French by design (X-03-T12)
+
+A French message identical to the English counts as **missing** — unless it has no words of its
+own (only placeholders and punctuation, e.g. `{label} ({count})`), or its key (frontend id or
+backend msgid) is listed in `i18n/same-in-french.json` with the reason it is correct French
+(« Documents », « Total », « Messages »…). Add a key there only for a real French word, never to
+pass the gate with English left in place.
+
