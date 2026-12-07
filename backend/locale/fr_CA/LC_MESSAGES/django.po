@@ -35213,6 +35213,21 @@ msgstr "Cette personne n’a pas accès à l’organisation : la tâche ne peut 
 msgid "Choose a valid status."
 msgstr "Choisissez un statut valide."
 
+msgid "make tasks from engagement deliverables"
+msgstr "créer des tâches à partir des livrables des mandats"
+
+msgid "make tasks from deadlines"
+msgstr "créer des tâches à partir des échéances"
+
+msgid "make tasks to review uploaded documents"
+msgstr "créer des tâches de révision des documents téléversés"
+
+msgid "days before a deadline its task appears"
+msgstr "jours avant une échéance où sa tâche apparaît"
+
+msgid "Review uploads — %(number)s"
+msgstr "Réviser les documents reçus — %(number)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

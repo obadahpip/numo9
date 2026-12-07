@@ -33483,3 +33483,18 @@ msgstr ""
 
 msgid "Choose a valid status."
 msgstr ""
+
+msgid "make tasks from engagement deliverables"
+msgstr ""
+
+msgid "make tasks from deadlines"
+msgstr ""
+
+msgid "make tasks to review uploaded documents"
+msgstr ""
+
+msgid "days before a deadline its task appears"
+msgstr ""
+
+msgid "Review uploads — %(number)s"
+msgstr ""

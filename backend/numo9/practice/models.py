@@ -91,6 +91,8 @@ from numo9.tenancy.models import Organisation, PracticeAssignment, PracticeOwned
 from .deliverables import validate_deliverables
 
 CAD = "CAD"
+#: At most this many days ahead a deadline makes its task (O-06-T04).
+TASK_LEAD_DAYS_MAX = 90
 
 
 class PracticeSettings(AuditedModel, PracticeOwnedModel):
@@ -107,11 +109,30 @@ class PracticeSettings(AuditedModel, PracticeOwnedModel):
         ),
     )
 
+    # Task generators (O-06-T04): which sources make staff tasks, and how many days before a
+    # deadline its task appears (the "task noise" risk of the O-06 card: toggles + lead time).
+    tasks_from_engagements = models.BooleanField(
+        _("make tasks from engagement deliverables"), default=True, db_default=True
+    )
+    tasks_from_deadlines = models.BooleanField(
+        _("make tasks from deadlines"), default=True, db_default=True
+    )
+    tasks_from_requests = models.BooleanField(
+        _("make tasks to review uploaded documents"), default=True, db_default=True
+    )
+    task_deadline_lead_days = models.PositiveSmallIntegerField(
+        _("days before a deadline its task appears"), default=14, db_default=14
+    )
+
     class Meta:
         verbose_name = _("practice settings")
         verbose_name_plural = _("practice settings")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.UniqueConstraint(fields=["practice"], name="practice_settings_one_per_practice"),
+            models.CheckConstraint(
+                condition=models.Q(task_deadline_lead_days__lte=TASK_LEAD_DAYS_MAX),
+                name="practice_settings_task_lead_days",
+            ),
         ]
 
     def __str__(self) -> str:

@@ -6,7 +6,8 @@ class PracticeConfig(AppConfig):
     """Practice management (Phase 4, component O — the free Practice set). O-01-T02 adds the
     practice's own settings (its billing organisation) on the ``PracticeOwnedModel`` base; O-01
     the service catalogue; O-02 engagements (registered as the services' usage counter); O-03
-    document requests (sent automatically when an engagement starts)."""
+    document requests (sent automatically when an engagement starts); O-06 staff tasks (generated
+    from deliverables, deadlines and uploads to review)."""
 
     name = "numo9.practice"
     label = "practice"
@@ -38,6 +39,11 @@ class PracticeConfig(AppConfig):
 
         # "Outstanding document requests" on the practice home (O-03-T13, V-04).
         register_requests_tile()
+
+        from . import task_generators
+
+        # Staff tasks from engagement deliverables and uploads to review (O-06-T04).
+        task_generators.connect()
 
         from .search import register as register_search
 
