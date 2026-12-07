@@ -1,7 +1,8 @@
 """Refunds of online payments (P-05-T03): limits, permission, Stripe refund, posting.
 
 ``refundable(payment)`` — what can still be refunded: the amount captured less every refund not
-failed or cancelled (refunds made in the Stripe dashboard included, P-05-T04).
+failed or cancelled (refunds made in the Stripe dashboard included, P-05-T04) and less what a lost
+dispute took back (P-05-T05).
 
 ``check(payment, amount, user)`` — the rules, each an explicit refusal (A-07 catalogue):
 
@@ -105,10 +106,23 @@ def refunded(payment: OnlinePayment) -> Decimal:
     return Decimal(total or 0).quantize(CENT)
 
 
+def taken_back(payment: OnlinePayment) -> Decimal:
+    """What lost disputes took back from the payment (not reinstated), P-05-T05."""
+    from numo9.sales.models import CustomerCreditRefund
+
+    entries = PaymentDispute.objects.filter(
+        payment=payment, loss_entry__isnull=False, reinstate_entry__isnull=True
+    ).values("loss_entry")
+    total = CustomerCreditRefund._base_manager.filter(journal_entry__in=entries).aggregate(
+        total=Sum("amount")
+    )["total"]
+    return Decimal(total or 0).quantize(CENT)
+
+
 def refundable(payment: OnlinePayment) -> Decimal:
     if payment.status not in CLEARED and payment.status != OnlinePaymentStatus.DISPUTED:
         return ZERO
-    return max(ZERO, Decimal(payment.amount) - refunded(payment))
+    return max(ZERO, Decimal(payment.amount) - refunded(payment) - taken_back(payment))
 
 
 def _open_dispute(payment: OnlinePayment) -> bool:

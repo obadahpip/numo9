@@ -16,6 +16,7 @@ class PaymentsConfig(AppConfig):
     def ready(self) -> None:
         from . import (
             config,  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
+            disputes,  # noqa: F401  (card disputes, P-05-T05)
             fulfilment,  # noqa: F401  (Checkout events of practice accounts, P-03-T04)
             fx,  # foreign-currency payments (P-02-T09)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)

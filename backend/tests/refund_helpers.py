@@ -59,3 +59,26 @@ def stripe_refund(books: dict[str, Any], amount_cents: int, **fields: Any) -> di
     }
     data.update(fields)
     return data
+
+
+def stripe_dispute(
+    books: dict[str, Any], status: str = "needs_response", **fields: Any
+) -> dict[str, Any]:
+    """A Stripe dispute object on the payment's charge (fee 15.00 in its balance transaction)."""
+    payment = books["payment"]
+    data = {
+        "id": "dp_birch000001",
+        "object": "dispute",
+        "amount": int(payment.amount * 100),
+        "currency": payment.currency.lower(),
+        "charge": books["charge"],
+        "payment_intent": payment.payment_intent_id,
+        "reason": "fraudulent",
+        "status": status,
+        "evidence_details": {"due_by": 1766102399, "has_evidence": False, "submission_count": 0},
+        "balance_transactions": [
+            {"id": "txn_dispute01", "amount": -int(payment.amount * 100), "fee": 1500}
+        ],
+    }
+    data.update(fields)
+    return data

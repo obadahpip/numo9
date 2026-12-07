@@ -31825,3 +31825,27 @@ msgstr ""
 
 msgid "Stripe could not refund %(refund)s: the money stayed in Stripe"
 msgstr ""
+
+msgid "Dispute %(outcome)s: %(customer)s, %(amount)s"
+msgstr ""
+
+msgid "The card dispute on %(invoice)s (%(amount)s) closed: %(outcome)s. %(books)s"
+msgstr ""
+
+msgid "Card dispute %(dispute)s lost"
+msgstr ""
+
+msgid "Dispute fee"
+msgstr ""
+
+msgid "Card dispute lost: Stripe took the money back from the balance"
+msgstr ""
+
+msgid "Card dispute %(dispute)s won: reinstated"
+msgstr ""
+
+msgid "Posted: the payment reversed and the %(fee)s fee recorded."
+msgstr ""
+
+msgid "The payment stands; nothing more to do."
+msgstr ""

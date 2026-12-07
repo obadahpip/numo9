@@ -33555,6 +33555,30 @@ msgstr "Remboursement d'un paiement en ligne depuis le compte d'attente Stripe"
 msgid "Stripe could not refund %(refund)s: the money stayed in Stripe"
 msgstr "Stripe n'a pas pu effectuer le remboursement %(refund)s : l'argent est resté chez Stripe"
 
+msgid "Dispute %(outcome)s: %(customer)s, %(amount)s"
+msgstr "Contestation %(outcome)s : %(customer)s, %(amount)s"
+
+msgid "The card dispute on %(invoice)s (%(amount)s) closed: %(outcome)s. %(books)s"
+msgstr "La contestation de paiement par carte sur %(invoice)s (%(amount)s) est fermée : %(outcome)s. %(books)s"
+
+msgid "Card dispute %(dispute)s lost"
+msgstr "Contestation de paiement %(dispute)s perdue"
+
+msgid "Dispute fee"
+msgstr "Frais de contestation"
+
+msgid "Card dispute lost: Stripe took the money back from the balance"
+msgstr "Contestation perdue : Stripe a repris l'argent sur le solde"
+
+msgid "Card dispute %(dispute)s won: reinstated"
+msgstr "Contestation de paiement %(dispute)s gagnée : paiement rétabli"
+
+msgid "Posted: the payment reversed and the %(fee)s fee recorded."
+msgstr "Comptabilisé : paiement contrepassé et frais de %(fee)s enregistrés."
+
+msgid "The payment stands; nothing more to do."
+msgstr "Le paiement est maintenu; rien d'autre à faire."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
