@@ -75,6 +75,7 @@ it("shows the console navigation by permission, current area marked", async () =
     "Jobs",
     "Translations", // X-01-T23: the translator workbench reads with platform.console.view
     "CRA payroll tables", // N-12-T14: platform.console.view reads the editions
+    "Cut-over", // T-05-T02: platform.console.view reads the checklist
   ]);
   expect(within(nav).getByRole("link", { name: "Organisations" })).toHaveAttribute(
     "aria-current",

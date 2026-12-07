@@ -65,6 +65,8 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Training library (T-03-T15): which training sessions a person has watched — the
         # person's own progress, no organisation's data.
         "training.TrainingWatch",
+        # Go-live (T-05-T02): the platform's cut-over checklist steps — no tenant data.
+        "golive.CutoverStep",
         # Impersonation (U-06-T08): a platform record about one organisation, never tenant data.
         "platform.ImpersonationSession",
         # Feature flags (U-06-T12): platform settings naming organisations/practices they apply to.

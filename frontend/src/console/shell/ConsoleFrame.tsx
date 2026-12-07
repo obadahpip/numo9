@@ -71,6 +71,11 @@ const messages = defineMessages({
     defaultMessage: "CRA payroll tables",
     description: "Console nav (N-12-T14)",
   },
+  cutover: {
+    id: "console.shell.cutover",
+    defaultMessage: "Cut-over",
+    description: "Console nav (T-05-T02)",
+  },
   loading: {
     id: "console.shell.loading",
     defaultMessage: "Opening the console…",
@@ -141,6 +146,7 @@ export const CONSOLE_AREAS: Area[] = [
     permission: "platform.console.view",
   },
   { href: "/console/uat", label: messages.uat, permission: "uat.test" },
+  { href: "/console/cutover", label: messages.cutover, permission: "platform.console.view" },
 ];
 
 const MeContext = createContext<PlatformMe | null>(null);

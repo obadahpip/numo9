@@ -33337,3 +33337,86 @@ msgstr ""
 
 msgid "watched training sessions"
 msgstr ""
+
+msgid "Run the go-live cut-over checklist"
+msgstr ""
+
+msgid "step id"
+msgstr ""
+
+msgid "e.g. CO-07"
+msgstr ""
+
+msgid "phase"
+msgstr ""
+
+msgid "owner role"
+msgstr ""
+
+msgid "The named person for the window."
+msgstr ""
+
+msgid "planned minutes"
+msgstr ""
+
+msgid "check"
+msgstr ""
+
+msgid "What proves the step worked."
+msgstr ""
+
+msgid "rollback"
+msgstr ""
+
+msgid "How to undo the step."
+msgstr ""
+
+msgid "Latest note (decision, issue)."
+msgstr ""
+
+msgid "finished by"
+msgstr ""
+
+msgid "cut-over step"
+msgstr ""
+
+msgid "cut-over steps"
+msgstr ""
+
+#, python-format
+msgid "There's no cut-over step %(key)s."
+msgstr ""
+
+msgid "Write a note: what was done and why."
+msgstr ""
+
+#, python-format
+msgid "%(key)s is already %(status)s."
+msgstr ""
+
+#, python-format
+msgid "Record the go/no-go decision (%(gate)s) first."
+msgstr ""
+
+#, python-format
+msgid "Finish or skip the earlier steps first: %(steps)s."
+msgstr ""
+
+msgid "Only a running step can be finished."
+msgstr ""
+
+msgid "Only a running or done step can be rolled back."
+msgstr ""
+
+#, python-format
+msgid "Roll back the later steps first: %(steps)s."
+msgstr ""
+
+msgid "The go/no-go decision can't be skipped."
+msgstr ""
+
+msgid "Only a pending step can be skipped."
+msgstr ""
+
+msgid "Only a rolled-back step can be reopened."
+msgstr ""

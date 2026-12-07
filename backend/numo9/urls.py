@@ -101,6 +101,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.staff.urls")),  # practice staff management (V-05)
     path("api/v1/", include("numo9.demo.urls")),  # demo organisations (U-07)
     path("api/v1/", include("numo9.training.urls")),  # training library (T-03-T15)
+    path("api/v1/", include("numo9.golive.urls")),  # go-live cut-over checklist (T-05)
     path("api/v1/", include("numo9.founding.urls")),  # founding offer (U-08)
     path("api/v1/", include("numo9.leads.urls")),  # website leads in the console (Q-02)
     path("api/v1/", include("numo9.search.urls")),  # global search (A-09)

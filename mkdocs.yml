@@ -322,6 +322,7 @@ nav:
           - "Background jobs (jobs)": reference/schema/jobs.md
           - "Management KPIs (kpis)": reference/schema/kpis.md
           - "Leave (leave)": reference/schema/leave.md
+          - "Go-live (golive)": reference/schema/golive.md
           - "General ledger (ledger)": reference/schema/ledger.md
           - "Usage metering (metering)": reference/schema/metering.md
           - "Notifications (notifications)": reference/schema/notifications.md

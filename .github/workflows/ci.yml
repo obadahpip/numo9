@@ -117,6 +117,9 @@ jobs:
       - name: Training library catalogue in step with docs/training (T-03-T15)
         run: python manage.py training_catalogue --check
 
+      - name: Cut-over checklist steps in step with the runbook (T-05-T02)
+        run: python manage.py seed_cutover_checklist --check
+
       - name: Permission declarations — canary, an undeclared fixture view must fail (A-03-T06)
         run: |
           if python manage.py permission_check --quiet --urlconf tests.testapp.rbac_urls_ci_canary; then

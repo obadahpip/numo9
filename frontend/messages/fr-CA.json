@@ -2348,7 +2348,8 @@
       "leads": "Prospects",
       "uat": "UAT",
       "operations": "Exploitation",
-      "translations": "Traductions"
+      "translations": "Traductions",
+      "cutover": "Bascule"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2749,6 +2750,48 @@
       "loadFailed": "Les messages n’ont pas pu être chargés.",
       "retry": "Réessayer",
       "saveFailed": "Le français n’a pas pu être enregistré. Réessayez."
+    },
+    "cutover": {
+      "crumb": "Console de la plateforme · Bascule",
+      "title": "Liste de contrôle de la bascule",
+      "intro": "Les étapes de mise en production du guide d’exploitation de la bascule, dans l’ordre. Chaque étape consigne qui l’a commencée et terminée et quand; annulez ou sautez une étape avec une note.",
+      "gateOpen": "Décision de mise en production non prise : aucune étape ne peut commencer avant que CO-00 soit terminée.",
+      "gateGo": "Mise en production décidée : exécutez les étapes dans l’ordre.",
+      "progress": "{done} étapes fermées sur {total} · prévu {planned} min · réel jusqu’ici {actual} min",
+      "col": {
+        "step": "Étape",
+        "owner": "Responsable",
+        "time": "Prévu / réel",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "check": "Vérification : {text}",
+      "rollback": "Retour arrière : {text}",
+      "minutes": "{planned} min / {actual}",
+      "actualNone": "—",
+      "actualMin": "{minutes} min",
+      "runningFor": "en cours depuis {minutes} min",
+      "status": "{status, select, pending {En attente} running {En cours} done {Terminée} rolled_back {Annulée} skipped {Sautée} other {{status}}}",
+      "by": "Commencée par {started}{finished, select, none {} other {, fermée par {finished}}}",
+      "ownerUnset": "{role} (pas encore nommé)",
+      "ownerNamed": "{name} ({role})",
+      "name": "Nommer le responsable",
+      "nameLabel": "Responsable de {key}",
+      "save": "Enregistrer",
+      "action": "{action, select, start {Commencer} finish {Terminée} roll_back {Retour arrière} skip {Sauter} reopen {Rouvrir} other {{action}}}",
+      "actionLabel": "{action, select, start {Commencer} finish {Marquer terminée} roll_back {Retour arrière} skip {Sauter} reopen {Rouvrir} other {{action}}} {key}",
+      "noteTitle": "{action, select, roll_back {Retour arrière de {key}} skip {Sauter {key}} other {{key}}}",
+      "noteLabel": "Ce qui a été fait et pourquoi (obligatoire)",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "loading": "Chargement…",
+      "error": "La liste de contrôle n’a pas pu être chargée. Réessayez.",
+      "retry": "Réessayer",
+      "empty": "Aucune étape pour l’instant. Créez-les à partir du guide d’exploitation : python manage.py seed_cutover_checklist",
+      "doneToast": "{key} : {status, select, running {commencée} done {terminée} rolled_back {annulée} skipped {sautée} pending {rouverte} other {{status}}}.",
+      "readOnly": "Vous pouvez consulter la liste; l’exécuter exige la permission de bascule.",
+      "stepHead": "{key} · {phase}"
     }
   },
   "contacts": {

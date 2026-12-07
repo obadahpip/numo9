@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2293   Remaining: 494   Progress: 82.27%
+TOTAL ATOMIC TASKS: 2787   Completed: 2294   Remaining: 493   Progress: 82.31%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2989,7 +2989,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 
 [T-05]
 ✅ T-05-T01 — Cut-over plan: timeline, owners, go/no-go criteria, rollback per step, communication plan (who is told what, when)
-❌ T-05-T02 — Cut-over checklist model + screen (steps, owner, planned/actual time, status, rollback note) seeded from plan
+✅ T-05-T02 — Cut-over checklist model + screen (steps, owner, planned/actual time, status, rollback note) seeded from plan
 ❌ T-05-T03 — Production infrastructure provisioning (Canadian region): app, workers, beat, Postgres primary + read replica, Redis, object storage, Caddy TLS, secrets manager
 ❌ T-05-T04 — Production configuration: env vars, feature flags, Sentry DSN, email provider, storage keys; check --deploy clean
 ❌ T-05-T05 — DNS on Numo9 domain: app, portal, api, website, status; HSTS; TLS A+ (SSL Labs)

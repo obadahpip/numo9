@@ -1,0 +1,128 @@
+[
+ {
+  "key": "CO-00",
+  "phase": "Gate",
+  "title": "Go/no-go: UAT signed, rehearsal clean, alerts tested, backup + restore drill done, scale target met",
+  "owner_role": "Project lead",
+  "planned_minutes": 30,
+  "check_text": "Decision recorded on the checklist",
+  "rollback_note": "Not started — nothing to undo"
+ },
+ {
+  "key": "CO-01",
+  "phase": "Freeze",
+  "title": "Announce the freeze; Xero becomes read-only for the cut-over window (no new entries)",
+  "owner_role": "Communicator",
+  "planned_minutes": 15,
+  "check_text": "Freeze message sent; Xero users confirmed",
+  "rollback_note": "Lift the freeze message"
+ },
+ {
+  "key": "CO-02",
+  "phase": "Baseline",
+  "title": "Snapshot of the production database (empty platform data) and object storage",
+  "owner_role": "DevOps",
+  "planned_minutes": 15,
+  "check_text": "Backup listed with checksum",
+  "rollback_note": "—"
+ },
+ {
+  "key": "CO-03",
+  "phase": "Deploy",
+  "title": "Deploy release tag v1.0.0 to production (approval gate)",
+  "owner_role": "DevOps",
+  "planned_minutes": 20,
+  "check_text": "`deploy.sh` exit 0; health green; smoke suite green",
+  "rollback_note": "Redeploy the previous tag or restore CO-02 snapshot (< 15 min)"
+ },
+ {
+  "key": "CO-04",
+  "phase": "Reference data",
+  "title": "Seed tax codes, CCA classes, CRA payroll tables, packages and prices from the client",
+  "owner_role": "DevOps",
+  "planned_minutes": 20,
+  "check_text": "Reference-data checksums equal staging's",
+  "rollback_note": "Delete the seeded rows (fresh database) or restore CO-02"
+ },
+ {
+  "key": "CO-05",
+  "phase": "Accounts",
+  "title": "Create the Profitex practice, organisations, users (2FA enforced for platform owner and practice admin) and subscriptions",
+  "owner_role": "Migration lead",
+  "planned_minutes": 30,
+  "check_text": "Users sign in with 2FA",
+  "rollback_note": "Deactivate the users and organisations created"
+ },
+ {
+  "key": "CO-06",
+  "phase": "Exports",
+  "title": "Take the final Xero exports at the cut-over date for both organisations; store with SHA-256 checksums",
+  "owner_role": "Migration lead",
+  "planned_minutes": 30,
+  "check_text": "Files and checksums stored",
+  "rollback_note": "Repeat the export"
+ },
+ {
+  "key": "CO-07",
+  "phase": "Import Profitex",
+  "title": "Dry run → import → tie-out → exceptions report",
+  "owner_role": "Migration lead",
+  "planned_minutes": 60,
+  "check_text": "Tie-out difference 0.00 at the conversion date and every month-end",
+  "rollback_note": "Undo the import batch (before finalise), fix, re-import"
+ },
+ {
+  "key": "CO-08",
+  "phase": "Import pilot",
+  "title": "Same steps for the pilot client",
+  "owner_role": "Migration lead",
+  "planned_minutes": 60,
+  "check_text": "Tie-out difference 0.00",
+  "rollback_note": "Undo the import batch"
+ },
+ {
+  "key": "CO-09",
+  "phase": "Sign-off",
+  "title": "Profitex reviewer checks both tie-outs and exceptions; finalise both organisations with lock dates at the conversion date",
+  "owner_role": "Profitex reviewer",
+  "planned_minutes": 30,
+  "check_text": "Both organisations finalised; lock dates set",
+  "rollback_note": "Before finalise: undo. After finalise: corrections by journal only"
+ },
+ {
+  "key": "CO-10",
+  "phase": "Baseline",
+  "title": "Go-live baseline: full-ledger export (CSV/JSON), database snapshot, SHA-256 checksums in the backup bucket",
+  "owner_role": "DevOps",
+  "planned_minutes": 20,
+  "check_text": "Checksums verified from the bucket",
+  "rollback_note": "Repeat"
+ },
+ {
+  "key": "CO-11",
+  "phase": "Integrations",
+  "title": "Stripe live keys and webhooks, tax-payment route per ADR-0017, mail DNS verified",
+  "owner_role": "DevOps",
+  "planned_minutes": 30,
+  "check_text": "Live webhook received and verified; test email passes DMARC",
+  "rollback_note": "Switch the organisations' online payments off; route stays assisted"
+ },
+ {
+  "key": "CO-12",
+  "phase": "Verify",
+  "title": "Production smoke suite on the smoke organisation; monitoring dashboards green for 30 min",
+  "owner_role": "DevOps",
+  "planned_minutes": 40,
+  "check_text": "All smoke tests pass; no alert",
+  "rollback_note": "Rollback decision by the project lead (below)"
+ },
+ {
+  "key": "CO-13",
+  "phase": "Go live",
+  "title": "\"You're live\" notifications; support contact; hypercare schedule published; Xero stays the system of record until the parallel period reconciles",
+  "owner_role": "Communicator",
+  "planned_minutes": 15,
+  "check_text": "Messages sent",
+  "rollback_note": "—"
+ }
+]

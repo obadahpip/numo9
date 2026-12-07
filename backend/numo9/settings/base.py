@@ -70,6 +70,7 @@ INSTALLED_APPS = [
     "numo9.ops",
     "numo9.demo",
     "numo9.training",  # T-03 training organisation and training library
+    "numo9.golive",  # T-05 cut-over checklist and parallel-run report
     "numo9.founding",
     "numo9.search",
     "numo9.banking",

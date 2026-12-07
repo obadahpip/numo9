@@ -2348,7 +2348,8 @@
       "leads": "Leads",
       "uat": "UAT",
       "operations": "Operations",
-      "translations": "Translations"
+      "translations": "Translations",
+      "cutover": "Cut-over"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2749,6 +2750,48 @@
       "loadFailed": "The messages couldn't be loaded.",
       "retry": "Try again",
       "saveFailed": "The French couldn't be saved. Try again."
+    },
+    "cutover": {
+      "crumb": "Platform console · Cut-over",
+      "title": "Cut-over checklist",
+      "intro": "The go-live steps from the cut-over runbook, in order. Each step records who started and finished it and when; roll back or skip with a note.",
+      "gateOpen": "Go/no-go not decided: no step can start before CO-00 is done.",
+      "gateGo": "Go decided: run the steps in order.",
+      "progress": "{done} of {total} steps closed · planned {planned} min · actual so far {actual} min",
+      "col": {
+        "step": "Step",
+        "owner": "Owner",
+        "time": "Planned / actual",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "check": "Verify: {text}",
+      "rollback": "Rollback: {text}",
+      "minutes": "{planned} min / {actual}",
+      "actualNone": "—",
+      "actualMin": "{minutes} min",
+      "runningFor": "running {minutes} min",
+      "status": "{status, select, pending {Pending} running {Running} done {Done} rolled_back {Rolled back} skipped {Skipped} other {{status}}}",
+      "by": "Started by {started}{finished, select, none {} other {, closed by {finished}}}",
+      "ownerUnset": "{role} (not named yet)",
+      "ownerNamed": "{name} ({role})",
+      "name": "Name owner",
+      "nameLabel": "Owner of {key}",
+      "save": "Save",
+      "action": "{action, select, start {Start} finish {Done} roll_back {Roll back} skip {Skip} reopen {Reopen} other {{action}}}",
+      "actionLabel": "{action, select, start {Start} finish {Mark done} roll_back {Roll back} skip {Skip} reopen {Reopen} other {{action}}} {key}",
+      "noteTitle": "{action, select, roll_back {Roll back {key}} skip {Skip {key}} other {{key}}}",
+      "noteLabel": "What was done and why (required)",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "close": "Close",
+      "loading": "Loading…",
+      "error": "The checklist didn't load. Try again.",
+      "retry": "Try again",
+      "empty": "No steps yet. Seed them from the runbook: python manage.py seed_cutover_checklist",
+      "doneToast": "{key}: {status, select, running {started} done {done} rolled_back {rolled back} skipped {skipped} pending {reopened} other {{status}}}.",
+      "readOnly": "You can read the checklist; running it needs the cut-over permission.",
+      "stepHead": "{key} · {phase}"
     }
   },
   "contacts": {

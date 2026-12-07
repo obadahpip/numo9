@@ -35067,6 +35067,89 @@ msgstr "séance de formation regardée"
 msgid "watched training sessions"
 msgstr "séances de formation regardées"
 
+msgid "Run the go-live cut-over checklist"
+msgstr "Exécuter la liste de contrôle de la bascule de mise en production"
+
+msgid "step id"
+msgstr "identifiant de l’étape"
+
+msgid "e.g. CO-07"
+msgstr "p. ex. CO-07"
+
+msgid "phase"
+msgstr "phase"
+
+msgid "owner role"
+msgstr "rôle du responsable"
+
+msgid "The named person for the window."
+msgstr "La personne nommée pour la fenêtre de bascule."
+
+msgid "planned minutes"
+msgstr "minutes prévues"
+
+msgid "check"
+msgstr "vérification"
+
+msgid "What proves the step worked."
+msgstr "Ce qui prouve que l’étape a réussi."
+
+msgid "rollback"
+msgstr "retour arrière"
+
+msgid "How to undo the step."
+msgstr "Comment annuler l’étape."
+
+msgid "Latest note (decision, issue)."
+msgstr "Dernière note (décision, problème)."
+
+msgid "finished by"
+msgstr "terminée par"
+
+msgid "cut-over step"
+msgstr "étape de bascule"
+
+msgid "cut-over steps"
+msgstr "étapes de bascule"
+
+#, python-format
+msgid "There's no cut-over step %(key)s."
+msgstr "Il n’y a pas d’étape de bascule %(key)s."
+
+msgid "Write a note: what was done and why."
+msgstr "Écrivez une note : ce qui a été fait et pourquoi."
+
+#, python-format
+msgid "%(key)s is already %(status)s."
+msgstr "%(key)s est déjà à l’état « %(status)s »."
+
+#, python-format
+msgid "Record the go/no-go decision (%(gate)s) first."
+msgstr "Consignez d’abord la décision de mise en production (%(gate)s)."
+
+#, python-format
+msgid "Finish or skip the earlier steps first: %(steps)s."
+msgstr "Terminez ou sautez d’abord les étapes précédentes : %(steps)s."
+
+msgid "Only a running step can be finished."
+msgstr "Seule une étape en cours peut être terminée."
+
+msgid "Only a running or done step can be rolled back."
+msgstr "Seule une étape en cours ou terminée peut être annulée."
+
+#, python-format
+msgid "Roll back the later steps first: %(steps)s."
+msgstr "Annulez d’abord les étapes suivantes : %(steps)s."
+
+msgid "The go/no-go decision can't be skipped."
+msgstr "La décision de mise en production ne peut pas être sautée."
+
+msgid "Only a pending step can be skipped."
+msgstr "Seule une étape en attente peut être sautée."
+
+msgid "Only a rolled-back step can be reopened."
+msgstr "Seule une étape annulée peut être rouverte."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
