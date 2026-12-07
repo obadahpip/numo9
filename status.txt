@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2283   Remaining: 504   Progress: 81.92%
+TOTAL ATOMIC TASKS: 2787   Completed: 2284   Remaining: 503   Progress: 81.95%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2938,7 +2938,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-04-T06 — Data dictionary: generated ER diagrams per app + table/field descriptions from model docstrings/help_text; manual notes for ledger, revisions, ExternalRef
 ✅ T-04-T07 — API docs: drf-spectacular OpenAPI 3 + Redoc page; auth (keys/OAuth), scopes = feature keys, webhooks catalogue, rate limits, idempotency, examples
 ✅ T-04-T08 — Platform-owner guide: packages/prices, founding offer, demo manager, trials/dunning, impersonation, feature flags, monitoring/backups screens, UAT sheet
-❌ T-04-T09 — Admin guide (organisation admin): settings, registrations, lock dates, users/roles/limits, custom sending domain, subscription
+✅ T-04-T09 — Admin guide (organisation admin): settings, registrations, lock dates, users/roles/limits, custom sending domain, subscription
 ❌ T-04-T10 — Accountant guide part 1: workspace, migration, CoA/journals, sales/purchases/banking
 ❌ T-04-T11 — Accountant guide part 2: tax engine/returns/cycles/payments, two books/CCA/corporate tax, inventory/finance, payroll/HR, Sheets, reports/exceptions, period close
 ❌ T-04-T14 — In-app Help integration: guides searchable from Help panel, deep links from settings pages

@@ -7,7 +7,7 @@ and is also published as a PDF (see [PDF set](#pdf-set)).
 | Guide | For | What it covers |
 |---|---|---|
 | [Platform-owner guide](platform-owner.md) | Numo9 staff who run the platform | Packages and prices, the founding offer, demos, trials and dunning, support sign-in, feature flags, operations screens, the UAT sheet |
-| Organisation admin guide | The person who administers one organisation | Settings, registrations, lock dates, users, roles and limits, the sending domain, the subscription |
+| [Organisation admin guide](organisation-admin.md) | The person who administers one organisation | Settings, registrations, lock dates, users, roles and limits, the sending domain, the subscription |
 | Accountant guide — part 1 | Accountants and bookkeepers | The practice workspace, moving from another system, chart of accounts and journals, sales, purchases, banking |
 | Accountant guide — part 2 | Accountants and payroll specialists | Tax engine, returns, filing cycles and payments; two books, CCA and corporate tax; inventory and finance; payroll and HR; Sheets; reports, exceptions and period close |
 

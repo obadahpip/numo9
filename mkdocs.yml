@@ -65,6 +65,7 @@ nav:
   - Guides:
       - guides/index.md
       - "Platform-owner guide": guides/platform-owner.md
+      - "Organisation admin guide": guides/organisation-admin.md
   - Runbook:
       - runbook/index.md
   - Architecture decisions:

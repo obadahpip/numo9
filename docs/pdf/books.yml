@@ -42,3 +42,7 @@ books:
     title: Platform-owner guide
     pages:
       - guides/platform-owner.md
+  - id: organisation-admin-guide
+    title: Organisation admin guide
+    pages:
+      - guides/organisation-admin.md
