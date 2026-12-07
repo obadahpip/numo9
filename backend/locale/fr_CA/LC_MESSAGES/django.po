@@ -33962,6 +33962,225 @@ msgstr "Deux colonnes s’appellent « %(header)s ». Donnez un nom distinct à 
 msgid "The workbook has no sheet named %(sheet)s."
 msgstr "Le classeur n’a pas de feuille nommée %(sheet)s."
 
+msgid "Address line 1"
+msgstr "Adresse, ligne 1"
+
+msgid "Province or state"
+msgstr "Province ou État"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Contact name"
+msgstr "Nom du contact"
+
+msgid "Tax rate"
+msgstr "Taux de taxe"
+
+msgid "Tracking category 1"
+msgstr "Catégorie de suivi 1"
+
+msgid "Tracking option 1"
+msgstr "Option de suivi 1"
+
+msgid "Tracking category 2"
+msgstr "Catégorie de suivi 2"
+
+msgid "Tracking option 2"
+msgstr "Option de suivi 2"
+
+msgid "Amounts are"
+msgstr "Les montants sont"
+
+msgid "Xero document ID"
+msgstr "Identifiant Xero du document"
+
+msgid "Xero contact ID"
+msgstr "Identifiant Xero du contact"
+
+msgid "Transaction"
+msgstr "Opération"
+
+msgid "Under 1 month"
+msgstr "Moins d’un mois"
+
+msgid "1 month"
+msgstr "1 mois"
+
+msgid "2 months"
+msgstr "2 mois"
+
+msgid "3 months"
+msgstr "3 mois"
+
+msgid "Older"
+msgstr "Plus ancien"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Enable payments"
+msgstr "Autoriser les paiements"
+
+msgid "Xero account ID"
+msgstr "Identifiant Xero du compte"
+
+msgid "Attention"
+msgstr "À l’attention de"
+
+msgid "Tax number"
+msgstr "Numéro de taxe"
+
+msgid "Person 1 first name"
+msgstr "Prénom de la personne 1"
+
+msgid "Person 1 last name"
+msgstr "Nom de la personne 1"
+
+msgid "Person 1 email"
+msgstr "Courriel de la personne 1"
+
+msgid "Item name"
+msgstr "Nom de l’article"
+
+msgid "Quantity on hand"
+msgstr "Quantité en stock"
+
+msgid "Purchase description"
+msgstr "Description d’achat"
+
+msgid "Purchase price"
+msgstr "Prix d’achat"
+
+msgid "Purchase account"
+msgstr "Compte d’achat"
+
+msgid "Purchase tax rate"
+msgstr "Taux de taxe à l’achat"
+
+msgid "Sales description"
+msgstr "Description de vente"
+
+msgid "Sale price"
+msgstr "Prix de vente"
+
+msgid "Sales account"
+msgstr "Compte de ventes"
+
+msgid "Sales tax rate"
+msgstr "Taux de taxe à la vente"
+
+msgid "Inventory asset account"
+msgstr "Compte d’actif de stocks"
+
+msgid "Cost of goods sold account"
+msgstr "Compte du coût des marchandises vendues"
+
+msgid "Total value"
+msgstr "Valeur totale"
+
+msgid "Branding theme"
+msgstr "Thème de présentation"
+
+msgid "Narration"
+msgstr "Libellé"
+
+msgid "Journal number"
+msgstr "Numéro d’écriture"
+
+msgid "Posted by"
+msgstr "Comptabilisé par"
+
+msgid "Posted on"
+msgstr "Comptabilisé le"
+
+msgid "Xero journal ID"
+msgstr "Identifiant Xero de l’écriture"
+
+msgid "Running balance"
+msgstr "Solde courant"
+
+msgid "Gross"
+msgstr "Brut"
+
+msgid "Net"
+msgstr "Net"
+
+msgid "Asset name"
+msgstr "Nom de l’immobilisation"
+
+msgid "Asset number"
+msgstr "Numéro de l’immobilisation"
+
+msgid "Purchase date"
+msgstr "Date d’achat"
+
+msgid "Asset type"
+msgstr "Type d’immobilisation"
+
+msgid "Depreciation start date"
+msgstr "Date de début de l’amortissement"
+
+msgid "Depreciation method"
+msgstr "Méthode d’amortissement"
+
+msgid "Averaging method"
+msgstr "Méthode de calcul de la moyenne"
+
+msgid "Effective life"
+msgstr "Durée de vie utile"
+
+msgid "Residual value"
+msgstr "Valeur résiduelle"
+
+msgid "Opening accumulated depreciation"
+msgstr "Amortissement cumulé d’ouverture"
+
+msgid "Asset account"
+msgstr "Compte d’immobilisation"
+
+msgid "Accumulated depreciation account"
+msgstr "Compte d’amortissement cumulé"
+
+msgid "Depreciation expense account"
+msgstr "Compte de charge d’amortissement"
+
+msgid "Account type"
+msgstr "Type de compte"
+
+msgid "Tax rate name"
+msgstr "Nom du taux de taxe"
+
+msgid "Total rate"
+msgstr "Taux total"
+
+msgid "Component 1"
+msgstr "Composante 1"
+
+msgid "Component 1 rate"
+msgstr "Taux de la composante 1"
+
+msgid "Component 1 non-recoverable"
+msgstr "Composante 1 non récupérable"
+
+msgid "Component 2"
+msgstr "Composante 2"
+
+msgid "Component 2 rate"
+msgstr "Taux de la composante 2"
+
+msgid "Component 2 non-recoverable"
+msgstr "Composante 2 non récupérable"
+
+msgid "Accounts using"
+msgstr "Comptes qui l’utilisent"
+
+msgid "On tax return"
+msgstr "Dans la déclaration de taxes"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
@@ -34072,20 +34291,5 @@ msgstr "Le classeur n’a pas de feuille nommée %(sheet)s."
 #~ msgid "retained earnings"
 #~ msgstr "bénéfices non répartis"
 
-#~ msgid "Name"
-#~ msgstr "Nom"
-
-#~ msgid "Asset type"
-#~ msgstr "Type d'immobilisation"
-
-#~ msgid "Purchase date"
-#~ msgstr "Date d'achat"
-
 #~ msgid "Book rate (%)"
 #~ msgstr "Taux comptable (%)"
-
-#~ msgid "Asset number"
-#~ msgstr "Numéro d'immobilisation"
-
-#~ msgid "Residual value"
-#~ msgstr "Valeur résiduelle"

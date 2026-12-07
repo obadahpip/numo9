@@ -32232,3 +32232,222 @@ msgstr ""
 #, python-format
 msgid "The workbook has no sheet named %(sheet)s."
 msgstr ""
+
+msgid "Address line 1"
+msgstr ""
+
+msgid "Province or state"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Contact name"
+msgstr ""
+
+msgid "Tax rate"
+msgstr ""
+
+msgid "Tracking category 1"
+msgstr ""
+
+msgid "Tracking option 1"
+msgstr ""
+
+msgid "Tracking category 2"
+msgstr ""
+
+msgid "Tracking option 2"
+msgstr ""
+
+msgid "Amounts are"
+msgstr ""
+
+msgid "Xero document ID"
+msgstr ""
+
+msgid "Xero contact ID"
+msgstr ""
+
+msgid "Transaction"
+msgstr ""
+
+msgid "Under 1 month"
+msgstr ""
+
+msgid "1 month"
+msgstr ""
+
+msgid "2 months"
+msgstr ""
+
+msgid "3 months"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Enable payments"
+msgstr ""
+
+msgid "Xero account ID"
+msgstr ""
+
+msgid "Attention"
+msgstr ""
+
+msgid "Tax number"
+msgstr ""
+
+msgid "Person 1 first name"
+msgstr ""
+
+msgid "Person 1 last name"
+msgstr ""
+
+msgid "Person 1 email"
+msgstr ""
+
+msgid "Item name"
+msgstr ""
+
+msgid "Quantity on hand"
+msgstr ""
+
+msgid "Purchase description"
+msgstr ""
+
+msgid "Purchase price"
+msgstr ""
+
+msgid "Purchase account"
+msgstr ""
+
+msgid "Purchase tax rate"
+msgstr ""
+
+msgid "Sales description"
+msgstr ""
+
+msgid "Sale price"
+msgstr ""
+
+msgid "Sales account"
+msgstr ""
+
+msgid "Sales tax rate"
+msgstr ""
+
+msgid "Inventory asset account"
+msgstr ""
+
+msgid "Cost of goods sold account"
+msgstr ""
+
+msgid "Total value"
+msgstr ""
+
+msgid "Branding theme"
+msgstr ""
+
+msgid "Narration"
+msgstr ""
+
+msgid "Journal number"
+msgstr ""
+
+msgid "Posted by"
+msgstr ""
+
+msgid "Posted on"
+msgstr ""
+
+msgid "Xero journal ID"
+msgstr ""
+
+msgid "Running balance"
+msgstr ""
+
+msgid "Gross"
+msgstr ""
+
+msgid "Net"
+msgstr ""
+
+msgid "Asset name"
+msgstr ""
+
+msgid "Asset number"
+msgstr ""
+
+msgid "Purchase date"
+msgstr ""
+
+msgid "Asset type"
+msgstr ""
+
+msgid "Depreciation start date"
+msgstr ""
+
+msgid "Depreciation method"
+msgstr ""
+
+msgid "Averaging method"
+msgstr ""
+
+msgid "Effective life"
+msgstr ""
+
+msgid "Residual value"
+msgstr ""
+
+msgid "Opening accumulated depreciation"
+msgstr ""
+
+msgid "Asset account"
+msgstr ""
+
+msgid "Accumulated depreciation account"
+msgstr ""
+
+msgid "Depreciation expense account"
+msgstr ""
+
+msgid "Account type"
+msgstr ""
+
+msgid "Tax rate name"
+msgstr ""
+
+msgid "Total rate"
+msgstr ""
+
+msgid "Component 1"
+msgstr ""
+
+msgid "Component 1 rate"
+msgstr ""
+
+msgid "Component 1 non-recoverable"
+msgstr ""
+
+msgid "Component 2"
+msgstr ""
+
+msgid "Component 2 rate"
+msgstr ""
+
+msgid "Component 2 non-recoverable"
+msgstr ""
+
+msgid "Accounts using"
+msgstr ""
+
+msgid "On tax return"
+msgstr ""

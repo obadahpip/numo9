@@ -1,10 +1,12 @@
 """Checking an uploaded file (T-01-T09 … T11): read it, record how, return its preview.
 
-``inspect_upload(file, data)`` runs the dialect detector (T-01-T09) on the stored bytes and saves
-on the ``ImportFile`` what it found — encoding, delimiter, sheet, header row, row count — then
-returns the card the wizard shows (``file_check``): those values, the title rows skipped, the
-headers and the first 20 rows. A file that can't be read keeps its record with the reason
-(``error`` in the card) so the person sees which file to export again.
+``inspect_upload(file, data)`` runs the dialect detector (T-01-T09, the XLSX sheet picked by the
+best signature score) and the export-type detector (T-01-T10) on the bytes and saves on the
+``ImportFile`` what they found — export type, encoding, delimiter, sheet, header row, row count —
+then returns the card the wizard shows (``file_check``): the detection (type, score, columns
+matched, required fields missing, suggestions for an unknown file), those values, the title rows
+skipped, the headers and the first 20 rows. A file that can't be read keeps its record with the
+reason (``error`` in the card) so the person sees which file to export again.
 """
 
 from __future__ import annotations
@@ -15,12 +17,21 @@ from numo9.imports.parser import ImportFileError
 
 from .dialect import Inspection, inspect
 from .models import ImportFile
+from .signatures import Detection, detect_type, sheet_score
 
 #: Fields of ImportFile that inspection writes.
-INSPECTED_FIELDS = ("encoding", "delimiter", "sheet", "header_row", "row_count")
+INSPECTED_FIELDS = ("encoding", "delimiter", "sheet", "header_row", "row_count", "export_type")
+#: Rows read to tell look-alike exports apart by their values (T-01-T10).
+SAMPLE_ROWS = 50
 
 
-def apply_inspection(file: ImportFile, found: Inspection) -> None:
+def detect(found: Inspection) -> Detection:
+    sample = [cells for _number, cells in found.records()[:SAMPLE_ROWS]]
+    return detect_type(found.headers, found.title_rows, sample)
+
+
+def apply_inspection(file: ImportFile, found: Inspection, detection: Detection) -> None:
+    file.export_type = detection.export_type
     file.encoding = found.encoding
     file.delimiter = found.delimiter
     file.sheet = found.sheet if found.format == "xlsx" else ""
@@ -29,8 +40,9 @@ def apply_inspection(file: ImportFile, found: Inspection) -> None:
     file.save(update_fields=[*INSPECTED_FIELDS, "updated_at"])
 
 
-def file_check(found: Inspection) -> dict[str, Any]:
+def file_check(found: Inspection, detection: Detection) -> dict[str, Any]:
     return {
+        "detection": detection.as_dict(),
         "format": found.format,
         "encoding": found.encoding,
         "bom": found.bom,
@@ -47,8 +59,9 @@ def file_check(found: Inspection) -> dict[str, Any]:
 
 def inspect_upload(file: ImportFile, data: bytes, *, sheet: str | None = None) -> dict[str, Any]:
     try:
-        found = inspect(data, file.name, sheet=sheet)
+        found = inspect(data, file.name, sheet=sheet, score_sheet=sheet_score)
     except ImportFileError as error:
         return {"error": {"code": error.code, "detail": " ".join(error.messages)}}
-    apply_inspection(file, found)
-    return file_check(found)
+    detection = detect(found)
+    apply_inspection(file, found, detection)
+    return file_check(found, detection)
