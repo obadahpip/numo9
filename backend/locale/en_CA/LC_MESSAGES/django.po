@@ -31711,3 +31711,84 @@ msgstr ""
 
 msgid "Buy services from your accountant in the portal and pay for them online"
 msgstr ""
+
+msgid "Requested by the customer"
+msgstr ""
+
+msgid "Duplicate payment"
+msgstr ""
+
+msgid "Fraudulent payment"
+msgstr ""
+
+msgid "Needs action"
+msgstr ""
+
+msgid "Stripe dashboard"
+msgstr ""
+
+msgid "Stripe refund"
+msgstr ""
+
+msgid "made in"
+msgstr ""
+
+msgid "posted on"
+msgstr ""
+
+msgid "online refund"
+msgstr ""
+
+msgid "online refunds"
+msgstr ""
+
+msgid "Inquiry — needs response"
+msgstr ""
+
+msgid "Inquiry — under review"
+msgstr ""
+
+msgid "Inquiry closed"
+msgstr ""
+
+msgid "Needs response"
+msgstr ""
+
+msgid "Under review"
+msgstr ""
+
+msgid "Won"
+msgstr ""
+
+msgid "Lost"
+msgstr ""
+
+msgid "Stripe dispute"
+msgstr ""
+
+msgid "needs response by"
+msgstr ""
+
+msgid "dispute fee"
+msgstr ""
+
+msgid "loss journal"
+msgstr ""
+
+msgid "reinstatement journal"
+msgstr ""
+
+msgid "evidence"
+msgstr ""
+
+msgid "evidence submitted at"
+msgstr ""
+
+msgid "people told at"
+msgstr ""
+
+msgid "payment dispute"
+msgstr ""
+
+msgid "payment disputes"
+msgstr ""

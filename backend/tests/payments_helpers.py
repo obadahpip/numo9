@@ -71,6 +71,9 @@ class FakeConnectGateway:
         cls.intents = {}
         cls.transactions = {}
         cls.sessions = {}
+        cls.refunds = {}
+        cls.disputes = {}
+        cls.files = []
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -177,6 +180,9 @@ class FakeConnectGateway:
         return copy.deepcopy(type(self).intents[intent])
 
     sessions: dict[str, dict[str, Any]] = {}
+    refunds: dict[str, dict[str, Any]] = {}
+    disputes: dict[str, dict[str, Any]] = {}
+    files: list[dict[str, Any]] = []
 
     def create_checkout_session(self, account: str, **params: Any) -> dict[str, Any]:
         self._call("create_checkout_session", account=account, **params)

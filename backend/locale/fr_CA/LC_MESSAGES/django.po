@@ -33441,6 +33441,87 @@ msgstr "Voir les services que votre comptable vend dans le portail, et vos achat
 msgid "Buy services from your accountant in the portal and pay for them online"
 msgstr "Acheter des services à votre comptable dans le portail et les payer en ligne"
 
+msgid "Requested by the customer"
+msgstr "Demandé par le client"
+
+msgid "Duplicate payment"
+msgstr "Paiement en double"
+
+msgid "Fraudulent payment"
+msgstr "Paiement frauduleux"
+
+msgid "Needs action"
+msgstr "Action requise"
+
+msgid "Stripe dashboard"
+msgstr "Tableau de bord Stripe"
+
+msgid "Stripe refund"
+msgstr "remboursement Stripe"
+
+msgid "made in"
+msgstr "effectué dans"
+
+msgid "posted on"
+msgstr "comptabilisé le"
+
+msgid "online refund"
+msgstr "remboursement en ligne"
+
+msgid "online refunds"
+msgstr "remboursements en ligne"
+
+msgid "Inquiry — needs response"
+msgstr "Demande de renseignements — réponse requise"
+
+msgid "Inquiry — under review"
+msgstr "Demande de renseignements — en examen"
+
+msgid "Inquiry closed"
+msgstr "Demande de renseignements fermée"
+
+msgid "Needs response"
+msgstr "Réponse requise"
+
+msgid "Under review"
+msgstr "En examen"
+
+msgid "Won"
+msgstr "Gagné"
+
+msgid "Lost"
+msgstr "Perdu"
+
+msgid "Stripe dispute"
+msgstr "contestation Stripe"
+
+msgid "needs response by"
+msgstr "réponse requise d'ici le"
+
+msgid "dispute fee"
+msgstr "frais de contestation"
+
+msgid "loss journal"
+msgstr "écriture de perte"
+
+msgid "reinstatement journal"
+msgstr "écriture de rétablissement"
+
+msgid "evidence"
+msgstr "preuves"
+
+msgid "evidence submitted at"
+msgstr "preuves soumises le"
+
+msgid "people told at"
+msgstr "personnes avisées le"
+
+msgid "payment dispute"
+msgstr "contestation de paiement"
+
+msgid "payment disputes"
+msgstr "contestations de paiement"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
