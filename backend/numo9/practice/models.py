@@ -61,6 +61,14 @@ organisation's books, even when it names an organisation the practice serves.
   ``before_5``, ``before_2``, ``after_2``, ``after_5``, ``after_10`` days around its due date): the
   idempotency record of the daily reminder job — one row per request, step and due date (a new due
   date starts a new cycle), so a step is never sent twice.
+- ``PracticeTask`` (O-06-T02) — a staff task of the practice, optionally for one organisation it
+  serves: title, description, status (to do → doing → waiting on client → done, ``completed_at``
+  set exactly when done — DB check), assignee (a practice member who may access the
+  organisation, ``task_service``), due date, priority, a checklist (``validate_checklist``: at
+  most 50 ``{"label", "done"}``) and its source — ``manual``, or the engagement deliverable,
+  deadline or document request it was generated from (``source_type`` + ``source_id``, unique per
+  practice: generators are idempotent, O-06-T04) with the source's label at the time
+  (``source_label``, kept when the source is deleted).
 """
 
 from __future__ import annotations
@@ -1036,3 +1044,173 @@ class DocumentRequestReminder(PracticeOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.request} {self.step}"
+
+
+# ---- staff tasks (O-06) -------------------------------------------------------------------------
+
+TASK_TITLE_MAX = 200
+TASK_CHECKLIST_MAX = 50
+TASK_CHECK_LABEL_MAX = 200
+
+
+class TaskStatus(models.TextChoices):
+    TODO = "todo", _("To do")
+    DOING = "doing", _("Doing")
+    WAITING = "waiting", _("Waiting on client")
+    DONE = "done", _("Done")
+
+
+class TaskPriority(models.TextChoices):
+    LOW = "low", _("Low")
+    NORMAL = "normal", _("Normal")
+    HIGH = "high", _("High")
+    URGENT = "urgent", _("Urgent")
+
+
+class TaskSource(models.TextChoices):
+    MANUAL = "manual", _("Manual")
+    ENGAGEMENT = "engagement", _("Engagement deliverable")
+    DEADLINE = "deadline", _("Deadline")
+    DOCUMENT_REQUEST = "document_request", _("Document request")
+
+
+def validate_checklist(value: Any) -> list[dict[str, Any]]:
+    """A task's checklist: a list of at most 50 ``{"label": 1–200 characters, "done": bool}``.
+
+    Returns the normalised list (labels with collapsed spaces) or raises ``ValidationError``
+    (code ``practice.task.checklist``) naming the item."""
+    if value in (None, ""):
+        return []
+    code = "practice.task.checklist"
+    if not isinstance(value, list):
+        raise ValidationError(_("The checklist must be a list of items."), code=code)
+    if len(value) > TASK_CHECKLIST_MAX:
+        raise ValidationError(
+            _("A checklist has at most %(max)d items.") % {"max": TASK_CHECKLIST_MAX}, code=code
+        )
+    cleaned: list[dict[str, Any]] = []
+    for position, item in enumerate(value, start=1):
+        label = " ".join(str(item.get("label") or "").split()) if isinstance(item, dict) else ""
+        done = item.get("done", False) if isinstance(item, dict) else None
+        if (
+            not isinstance(item, dict)
+            or set(item) - {"label", "done"}
+            or not isinstance(done, bool)
+            or not label
+            or len(label) > TASK_CHECK_LABEL_MAX
+        ):
+            raise ValidationError(
+                _("Checklist item %(n)d needs a label of 1 to %(max)d characters.")
+                % {"n": position, "max": TASK_CHECK_LABEL_MAX},
+                code=code,
+            )
+        cleaned.append({"label": label, "done": done})
+    return cleaned
+
+
+class PracticeTask(AuditedModel, PracticeOwnedModel):
+    organisation = models.ForeignKey(
+        Organisation,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="practice_tasks",
+        verbose_name=_("organisation"),
+        help_text=_("The client the task is for; empty for the practice's own work."),
+    )
+    title = models.CharField(_("title"), max_length=TASK_TITLE_MAX)
+    description = models.TextField(_("description"), max_length=5000, blank=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=TaskStatus.choices, default=TaskStatus.TODO
+    )
+    assignee = models.ForeignKey(
+        "tenancy.PracticeMember",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="practice_tasks",
+        verbose_name=_("assignee"),
+    )
+    due_date = models.DateField(_("due date"), null=True, blank=True)
+    priority = models.CharField(
+        _("priority"), max_length=10, choices=TaskPriority.choices, default=TaskPriority.NORMAL
+    )
+    #: Where a generated task comes from (O-06-T04): its kind and id — one task per source.
+    source_type = models.CharField(
+        _("source"), max_length=20, choices=TaskSource.choices, default=TaskSource.MANUAL
+    )
+    source_id = models.CharField(_("source id"), max_length=200, blank=True, default="")
+    #: The source's name when the task was made — still shown when the source is deleted.
+    source_label = models.CharField(_("source label"), max_length=300, blank=True, default="")
+    checklist = models.JSONField(
+        _("checklist"), default=list, blank=True, validators=[validate_checklist]
+    )
+    completed_at = models.DateTimeField(_("completed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("due_date", "created_at", "id")
+        verbose_name = _("task")
+        verbose_name_plural = _("tasks")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            # Generated tasks are idempotent per source (O-06-T04).
+            models.UniqueConstraint(
+                fields=["practice", "source_type", "source_id"],
+                condition=~models.Q(source_id=""),
+                name="practice_task_one_per_source",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=TaskStatus.values),
+                name="practice_task_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(priority__in=TaskPriority.values),
+                name="practice_task_priority_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(source_type__in=TaskSource.values),
+                name="practice_task_source_valid",
+            ),
+            # A manual task has no source id; a generated one always has one.
+            models.CheckConstraint(
+                condition=models.Q(source_type=TaskSource.MANUAL, source_id="")
+                | (~models.Q(source_type=TaskSource.MANUAL) & ~models.Q(source_id="")),
+                name="practice_task_source_id",
+            ),
+            # Done ⇔ completed_at.
+            models.CheckConstraint(
+                condition=models.Q(status=TaskStatus.DONE, completed_at__isnull=False)
+                | (~models.Q(status=TaskStatus.DONE) & models.Q(completed_at__isnull=True)),
+                name="practice_task_completed_at",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(title=""), name="practice_task_title_required"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["practice", "status"], name="practice_task_status_idx"),
+            models.Index(
+                fields=["practice", "assignee", "status"], name="practice_task_assignee_idx"
+            ),
+            models.Index(fields=["organisation", "status"], name="practice_task_org_idx"),
+            models.Index(fields=["practice", "due_date"], name="practice_task_due_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+    @property
+    def is_open(self) -> bool:
+        return self.status != TaskStatus.DONE
+
+    def clean(self) -> None:
+        errors: dict[str, list[ValidationError]] = {}
+        if not " ".join((self.title or "").split()):
+            errors["title"] = [
+                ValidationError(_("Give the task a title."), code="practice.task.title")
+            ]
+        try:
+            self.checklist = validate_checklist(self.checklist)
+        except ValidationError as error:
+            errors["checklist"] = [error]
+        if errors:
+            raise ValidationError(errors)

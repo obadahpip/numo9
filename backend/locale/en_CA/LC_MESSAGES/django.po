@@ -33429,3 +33429,51 @@ msgstr ""
 
 msgid "Send a JSON object of key → text."
 msgstr ""
+
+msgid "To do"
+msgstr ""
+
+msgid "Doing"
+msgstr ""
+
+msgid "Waiting on client"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Urgent"
+msgstr ""
+
+msgid "Engagement deliverable"
+msgstr ""
+
+msgid "Deadline"
+msgstr ""
+
+msgid "Document request"
+msgstr ""
+
+msgid "The checklist must be a list of items."
+msgstr ""
+
+msgid "The client the task is for; empty for the practice's own work."
+msgstr ""
+
+msgid "assignee"
+msgstr ""
+
+msgid "source id"
+msgstr ""
+
+msgid "source label"
+msgstr ""
+
+msgid "checklist"
+msgstr ""
+
+msgid "tasks"
+msgstr ""
