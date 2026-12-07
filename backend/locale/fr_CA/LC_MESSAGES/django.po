@@ -34838,6 +34838,15 @@ msgstr "signalée le"
 msgid "succeeded"
 msgstr "réussie"
 
+msgid "default interface language"
+msgstr "langue de l’interface par défaut"
+
+msgid "default document language"
+msgstr "langue des documents par défaut"
+
+msgid "Quebec contacts default to French"
+msgstr "Contacts du Québec en français par défaut"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

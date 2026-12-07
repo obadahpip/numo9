@@ -33108,3 +33108,12 @@ msgstr ""
 
 msgid "succeeded"
 msgstr ""
+
+msgid "default interface language"
+msgstr ""
+
+msgid "default document language"
+msgstr ""
+
+msgid "Quebec contacts default to French"
+msgstr ""
