@@ -31705,3 +31705,9 @@ msgstr ""
 
 msgid "the payment was refused"
 msgstr ""
+
+msgid "See the services your accountant sells in the portal, and your purchases"
+msgstr ""
+
+msgid "Buy services from your accountant in the portal and pay for them online"
+msgstr ""
