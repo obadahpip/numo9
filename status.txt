@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2214   Remaining: 573   Progress: 79.44%
+TOTAL ATOMIC TASKS: 2787   Completed: 2215   Remaining: 572   Progress: 79.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2911,7 +2911,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-02-T15 — UAT scripts — Component G (codes, place of supply, GST/HST return, cycle switch, out-of-cycle, stop/restart, QST, tax reports, settings page, GIFI/T2, corporate tax, tax payments)
 ✅ T-02-T16 — UAT scripts — Component H incl. H-09…H-13 analytics/EOQ/price optimisation
 ✅ T-02-T17 — UAT scripts — Finance FN-01…FN-05 (loans, schedules, posting, credit-terms interest, reports)
-❌ T-02-T18 — UAT scripts — Component I (register, SL/DB runs, CCA discretionary + full-CCA-as-loss, templates importer, disposals)
+✅ T-02-T18 — UAT scripts — Component I (register, SL/DB runs, CCA discretionary + full-CCA-as-loss, templates importer, disposals)
 ❌ T-02-T19 — UAT scripts — Components J (projects/time) and L (Sheets)
 ❌ T-02-T20 — UAT scripts — Component K (engine, statements, AR/AP, budgets, dashboard, pack, two-book, tax-purpose BS/IS, exceptions, adjusted TB)
 ❌ T-02-T21 — UAT scripts — Components M and N (HR; payroll multi-province vs CRA calculator, CPP/CPP2/EI, slips T4/T4A/T5 XML, ROE, worker classification, CRA tables upload)

@@ -281,6 +281,7 @@ nav:
       - "Component G — Tax engine and tax payments": uat/component-g.md
       - "Component H — Inventory (incl. analytics, EOQ, pricing)": uat/component-h.md
       - "Finance — FN-01 … FN-05 (loans, credit terms)": uat/component-fn.md
+      - "Component I — Fixed assets and CCA": uat/component-i.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md
