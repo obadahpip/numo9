@@ -31594,3 +31594,63 @@ msgstr ""
 
 msgid "This month's filing and payment deadlines on a calendar, with the next ones due."
 msgstr ""
+
+msgid "Waiting for payment"
+msgstr ""
+
+msgid "Payment failed"
+msgstr ""
+
+msgid "Checkout expired"
+msgstr ""
+
+msgid "Not yet"
+msgstr ""
+
+msgid "Bill recorded, marked paid"
+msgstr ""
+
+msgid "Skipped: turned off in the organisation's settings"
+msgstr ""
+
+msgid "Skipped: the organisation doesn't have Accounting"
+msgstr ""
+
+msgid "practice's billing organisation"
+msgstr ""
+
+msgid "price before tax"
+msgstr ""
+
+msgid "tax lines"
+msgstr ""
+
+msgid "province of supply"
+msgstr ""
+
+msgid "Stripe Checkout session"
+msgstr ""
+
+msgid "checkout page"
+msgstr ""
+
+msgid "checkout expires at"
+msgstr ""
+
+msgid "fulfilled at"
+msgstr ""
+
+msgid "practice invoice"
+msgstr ""
+
+msgid "organisation's bill"
+msgstr ""
+
+msgid "bill number"
+msgstr ""
+
+msgid "service purchase"
+msgstr ""
+
+msgid "service purchases"
+msgstr ""
