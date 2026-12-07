@@ -70,3 +70,21 @@ export function robotsHeader(pathname: string, env: SiteEnv = siteEnv()): string
   if (pathname === "/") return null; // redirects to /en
   return "noindex";
 }
+
+/**
+ * Search-engine ownership tags (Q-04-T10), **production only**: `NUMO9_GOOGLE_SITE_VERIFICATION`
+ * (`<meta name="google-site-verification">`) and `NUMO9_BING_SITE_VERIFICATION`
+ * (`<meta name="msvalidate.01">`) — an alternative to the DNS records of the plan (TXT / CNAME),
+ * which are preferred. Staging never carries them.
+ */
+export function verification(
+  env: SiteEnv = siteEnv(),
+  google = process.env.NUMO9_GOOGLE_SITE_VERIFICATION,
+  bing = process.env.NUMO9_BING_SITE_VERIFICATION,
+): { google?: string; other?: Record<string, string> } | undefined {
+  if (!indexable(env)) return undefined;
+  const g = google?.trim();
+  const b = bing?.trim();
+  if (!g && !b) return undefined;
+  return { ...(g ? { google: g } : {}), ...(b ? { other: { "msvalidate.01": b } } : {}) };
+}

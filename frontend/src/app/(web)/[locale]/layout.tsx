@@ -11,7 +11,7 @@ import { analyticsDomain, analyticsEndpoint } from "@/web/analyticsConfig";
 import { FirstTouch } from "@/web/layout/FirstTouch";
 import { WebAnalytics } from "@/web/layout/WebAnalytics";
 import { isWebSegment, WEB_SEGMENTS } from "@/web/locale";
-import { indexable, siteUrl } from "@/web/seo/site";
+import { indexable, siteUrl, verification } from "@/web/seo/site";
 
 const messages = defineMessages({
   titleTemplate: {
@@ -60,6 +60,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: fm(messages.description),
     // Only production may be indexed (Q-04-T04); staging and development say noindex too.
     robots: { index, follow: index },
+    // Search Console / Bing ownership meta tags, production only (Q-04-T10).
+    verification: verification(),
   };
 }
 

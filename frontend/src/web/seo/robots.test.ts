@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import robots from "@/app/robots";
 import { middleware } from "@/middleware";
 
-import { absoluteUrl, indexable, robotsHeader, siteEnv, siteUrl } from "./site";
+import { absoluteUrl, indexable, robotsHeader, siteEnv, siteUrl, verification } from "./site";
 
 /** Q-04-T04 — robots.txt per environment; staging not indexable (automated check). */
 describe("robots per environment (Q-04-T04)", () => {
@@ -68,5 +68,17 @@ describe("robots per environment (Q-04-T04)", () => {
     expect(absoluteUrl("en/pricing", "https://www.numo9.ca")).toBe(
       "https://www.numo9.ca/en/pricing",
     );
+  });
+});
+
+describe("search engine verification (Q-04-T10)", () => {
+  it("only production carries the ownership tags", () => {
+    expect(verification("staging", "g-token", "b-token")).toBeUndefined();
+    expect(verification("production", "g-token", "b-token")).toEqual({
+      google: "g-token",
+      other: { "msvalidate.01": "b-token" },
+    });
+    expect(verification("production", " ", undefined)).toBeUndefined();
+    expect(verification("production", undefined, "b")).toEqual({ other: { "msvalidate.01": "b" } });
   });
 });

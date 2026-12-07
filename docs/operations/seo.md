@@ -98,3 +98,19 @@ never a block to saving or publishing (hard limits stay: search title ≤ 70, de
 Where the CMS flags them: the **page list** ("Search snippet": `EN ✓ · FR ⚠ 2` per language),
 the **language editor** (a "Search snippet" box above the page fields listing each problem) and
 the **blog list** (description and title length). Tests: `backend/tests/test_cms_seo.py`.
+
+## Search Console and Bing (Q-04-T10) — production only
+
+- **Ownership**: preferably by DNS — Google Search Console *Domain* property `sc-domain:<domain>`
+  (TXT `google-site-verification=…` at the apex) and Bing Webmaster Tools (CNAME
+  `<token>.<domain>` → `verify.bing.com`), both in the [DNS plan](dns-plan.md); check them with
+  `python manage.py check_platform_dns --only search --values values.toml`. Alternatively meta
+  tags: `NUMO9_GOOGLE_SITE_VERIFICATION` / `NUMO9_BING_SITE_VERIFICATION` on the website — emitted
+  **only** when `NUMO9_SITE_ENV=production`.
+- **Sitemap submission**: after each production deploy, `deploy-prod.yml` checks that production
+  is indexable (`check_indexability.py --expect index`) and runs
+  `tools/ci/submit_sitemap.py <site> --env production` — Google (Search Console API, secret
+  `GOOGLE_SEARCH_CONSOLE_TOKEN`: an access token of a service account that is an owner of the
+  property) and Bing (Webmaster API, secret `BING_WEBMASTER_API_KEY`); repository variable
+  `PRODUCTION_WEBSITE_URL`. An engine without its secret is skipped; staging is never
+  submitted (the script refuses any other environment).
