@@ -33246,3 +33246,18 @@ msgstr "Accepter ou refuser les documents envoyés par les clients"
 
 msgid "A completed or cancelled request can't change."
 msgstr "Une demande terminée ou annulée ne peut pas être modifiée."
+
+msgid "due date reminded"
+msgstr "échéance rappelée"
+
+msgid "sent on"
+msgstr "envoyé le"
+
+msgid "people reminded"
+msgstr "personnes relancées"
+
+msgid "document request reminder"
+msgstr "rappel de demande de documents"
+
+msgid "document request reminders"
+msgstr "rappels de demande de documents"

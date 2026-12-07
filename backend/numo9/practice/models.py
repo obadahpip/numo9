@@ -57,6 +57,10 @@ organisation's books, even when it names an organisation the practice serves.
   keeps the earlier one, ``replaced_at``) and whether it was a duplicate of a file the
   organisation already had (SHA-256). The document lives in the requested organisation's inbox,
   tagged with the request's period and tax year (``docrequests.link_document``).
+- ``DocumentRequestReminder`` (O-03-T08) — one reminder step sent for a request (``before_10``,
+  ``before_5``, ``before_2``, ``after_2``, ``after_5``, ``after_10`` days around its due date): the
+  idempotency record of the daily reminder job — one row per request, step and due date (a new due
+  date starts a new cycle), so a step is never sent twice.
 """
 
 from __future__ import annotations
@@ -978,3 +982,29 @@ class DocumentRequestUpload(AuditedModel, PracticeOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.item} v{self.version}"
+
+
+class DocumentRequestReminder(PracticeOwnedModel):
+    request = models.ForeignKey(
+        DocumentRequest,
+        on_delete=models.CASCADE,
+        related_name="reminders",
+        verbose_name=_("request"),
+    )
+    step = models.CharField(_("step"), max_length=12)
+    due_date = models.DateField(_("due date reminded"))
+    sent_on = models.DateField(_("sent on"))
+    recipients = models.PositiveSmallIntegerField(_("people reminded"), default=0)
+
+    class Meta:
+        ordering = ("request", "sent_on")
+        verbose_name = _("document request reminder")
+        verbose_name_plural = _("document request reminders")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["request", "step", "due_date"], name="practice_request_reminder_once"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.request} {self.step}"

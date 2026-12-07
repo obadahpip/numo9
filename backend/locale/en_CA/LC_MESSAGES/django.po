@@ -31389,3 +31389,18 @@ msgstr ""
 
 msgid "A completed or cancelled request can't change."
 msgstr ""
+
+msgid "due date reminded"
+msgstr ""
+
+msgid "sent on"
+msgstr ""
+
+msgid "people reminded"
+msgstr ""
+
+msgid "document request reminder"
+msgstr ""
+
+msgid "document request reminders"
+msgstr ""

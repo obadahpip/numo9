@@ -1,0 +1,11 @@
+{% autoescape off %}Hello {{ first_name }},
+
+{% if overdue %}{{ practice }} is still waiting for these documents from {{ organisation }}; they were due {{ due_date }} ({{ days }} days ago):{% else %}{{ practice }} needs these documents from {{ organisation }} in {{ days }} days, by {{ due_date }}:{% endif %}
+{% for item in open_items %}
+- {{ item }}{% endfor %}
+
+Upload them, or tell us an item doesn't apply: {{ link }}
+
+--
+{{ practice }}
+{% endautoescape %}
