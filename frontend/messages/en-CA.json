@@ -14447,6 +14447,29 @@
       "saved": "Saved.",
       "title": "Pay link",
       "useDefault": "Use the organisation default ({state})"
+    },
+    "chain": {
+      "copied": "Link copied.",
+      "copy": "Copy link",
+      "copyFailed": "Couldn't copy: select the link and copy it.",
+      "create": "Issue a new link",
+      "explainNone": "The pay link is added when the invoice is approved.",
+      "explainNotIncluded": "Turned off for this invoice, its contact or the organisation.",
+      "explainPaid": "Nothing is owing, so emails and the PDF carry no pay link.",
+      "explainRevoked": "The link was revoked: links already sent no longer work.",
+      "explainUnavailable": "Connect Stripe in Settings ▸ Payments to add a pay link to invoices.",
+      "note": "Printed on every version of the invoice and in its emails; it always pays the current version.",
+      "qr": "QR code printed on the invoice PDF",
+      "st": {
+        "active": "Active",
+        "none": "Not approved",
+        "notIncluded": "Not included",
+        "paid": "Paid",
+        "revoked": "Revoked",
+        "unavailable": "Online payments off"
+      },
+      "title": "Pay link on emails and PDF",
+      "views": "{views, plural, =0 {Not opened yet} one {Opened # time} other {Opened # times}}{last, select, none {} other { · last opened {last}}}"
     }
   },
   "developers": {

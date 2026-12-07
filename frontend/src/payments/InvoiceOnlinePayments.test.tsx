@@ -106,3 +106,32 @@ it("lists payments, pending PAD and manages the link", async () => {
   expect(screen.getByText("Revoked")).toBeInTheDocument();
   expect(posts.some((u) => u.endsWith(`/online-payments/links/l1/revoke`))).toBe(true);
 });
+
+it("shows the chain pay link and issues a new one after it was revoked (D-08-T08)", async () => {
+  const posts: string[] = [];
+  const empty = { qr_svg: null, views: 0, last_viewed_at: null };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      serveJson((url, init) => {
+        if (url.endsWith("/pay-link-setting"))
+          return { body: { value: null, effective: true, source: "default", inherited: true } };
+        if (init?.method === "POST") {
+          posts.push(url);
+          return {
+            body: {
+              ...data(),
+              chain: { status: "active", url: "https://app.numo9.ca/pay/CHAIN2", ...empty },
+            },
+          };
+        }
+        return { body: { ...data(), chain: { status: "revoked", url: null, ...empty } } };
+      }),
+    ),
+  );
+  const { container } = renderWithIntl(<InvoiceOnlinePayments org={ORG} invoice={INVOICE} />);
+  await userEvent.click(await screen.findByRole("button", { name: "Issue a new link" }));
+  expect(await screen.findByDisplayValue("https://app.numo9.ca/pay/CHAIN2")).toBeInTheDocument();
+  expect(container.querySelector("[data-chain-link]")).toHaveAttribute("data-chain-link", "active");
+  expect(posts).toEqual([`/api/v1/o/${ORG}/invoices/${INVOICE}/online-payments/links/chain`]);
+});

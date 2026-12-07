@@ -43,6 +43,11 @@ urlpatterns = [
         name="invoice-pay-links",
     ),
     path(
+        f"{ORG}invoices/<uuid:public_id>/online-payments/links/chain",
+        invoice_api.ChainLinkView.as_view(),
+        name="invoice-chain-link",
+    ),
+    path(
         f"{ORG}invoices/<uuid:invoice_public_id>/online-payments/links/<uuid:public_id>/<str:action>",
         invoice_api.PayLinkActionView.as_view(),
         name="invoice-pay-link-action",

@@ -182,6 +182,15 @@ export const refreshPracticeGateway = (
 /** Online payments and pay links of an invoice (P-02-T15). */
 export interface InvoiceOnline {
   available: boolean;
+  /** The invoice's chain pay link (D-08-T08): what the emails and the PDF carry. */
+  chain?: {
+    status: "active" | "unavailable" | "none" | "not_included" | "paid" | "revoked";
+    id?: string;
+    url: string | null;
+    qr_svg: string | null;
+    views: number;
+    last_viewed_at: string | null;
+  };
   payments: {
     id: string;
     created_at: string;
@@ -221,6 +230,9 @@ export const createPayLink = (
   body: { expires_at?: string | null; allow_partial?: boolean },
 ): Promise<ApiResult<{ link: InvoiceOnline["links"][number]; url: string }>> =>
   apiRequest(invoiceOnlineUrl(org, invoice, "/links"), { method: "POST", body });
+
+export const createChainLink = (org: string, invoice: string): Promise<ApiResult<InvoiceOnline>> =>
+  apiRequest<InvoiceOnline>(invoiceOnlineUrl(org, invoice, "/links/chain"), { method: "POST" });
 
 export const payLinkAction = (
   org: string,
