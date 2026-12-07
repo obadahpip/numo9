@@ -32463,3 +32463,41 @@ msgstr ""
 
 msgid "import mapping profiles"
 msgstr ""
+
+#, python-format
+msgid "%(field)s isn't an amount (at most two decimals)."
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't a number."
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't a date in this file's date format."
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't one of the values Xero uses."
+msgstr ""
+
+#, python-format
+msgid "%(field)s can't be read."
+msgstr ""
+
+msgid "A heading, total or balance line of the report: not imported."
+msgstr ""
+
+msgid "Voided or deleted in Xero: listed in the report, not imported."
+msgstr ""
+
+msgid "Voided in Xero: not imported."
+msgstr ""
+
+msgid "A zero-amount line: kept, but check it."
+msgstr ""
+
+msgid "The email doesn't look like an address: check it."
+msgstr ""
+
+msgid "A line with quantity 0: kept, but check it."
+msgstr ""

@@ -34193,6 +34193,44 @@ msgstr "profil de correspondance d’importation"
 msgid "import mapping profiles"
 msgstr "profils de correspondance d’importation"
 
+#, python-format
+msgid "%(field)s isn't an amount (at most two decimals)."
+msgstr "%(field)s n’est pas un montant (deux décimales au plus)."
+
+#, python-format
+msgid "%(field)s isn't a number."
+msgstr "%(field)s n’est pas un nombre."
+
+#, python-format
+msgid "%(field)s isn't a date in this file's date format."
+msgstr "%(field)s n’est pas une date dans le format de date de ce fichier."
+
+#, python-format
+msgid "%(field)s isn't one of the values Xero uses."
+msgstr "%(field)s ne fait pas partie des valeurs utilisées par Xero."
+
+#, python-format
+msgid "%(field)s can't be read."
+msgstr "%(field)s est illisible."
+
+msgid "A heading, total or balance line of the report: not imported."
+msgstr "Une ligne de titre, de total ou de solde du rapport : non importée."
+
+msgid "Voided or deleted in Xero: listed in the report, not imported."
+msgstr "Annulé ou supprimé dans Xero : listé dans le rapport, non importé."
+
+msgid "Voided in Xero: not imported."
+msgstr "Annulé dans Xero : non importé."
+
+msgid "A zero-amount line: kept, but check it."
+msgstr "Une ligne à montant nul : conservée, mais vérifiez-la."
+
+msgid "The email doesn't look like an address: check it."
+msgstr "Le courriel ne ressemble pas à une adresse : vérifiez-le."
+
+msgid "A line with quantity 0: kept, but check it."
+msgstr "Une ligne de quantité 0 : conservée, mais vérifiez-la."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
