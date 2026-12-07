@@ -320,6 +320,20 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.portal.documents.write": _("Clients upload documents for their accountant"),
     "catalogue.feature.portal.requests.read": _("Clients see their accountant's requests"),
     "catalogue.feature.portal.requests.write": _("Clients answer their accountant's requests"),
+    "catalogue.feature.portal.home.read": _(
+        "Clients open their portal: what needs them, invoices, loans and their package"
+    ),
+    "catalogue.feature.portal.messages.read": _(
+        "Clients read their messages with their accountant"
+    ),
+    "catalogue.feature.portal.messages.write": _("Clients write to their accountant"),
+    "catalogue.feature.practice.messages.read": _(
+        "Read the client portal conversations of the clients you serve"
+    ),
+    "catalogue.feature.practice.messages.write": _("Reply to clients in their portal"),
+    "catalogue.feature.portal.approvals.write": _(
+        "Clients approve or reject bills, pay runs and tax payments from their portal"
+    ),
 }
 
 

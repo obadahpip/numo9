@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Client portal — shell and home (desktop)">
+<title>Numo9 wireframe — Client portal — shell and home (desktop)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co. ▾</text>
+<text x="330" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Home</text>
+<rect x="330" y="52" width="30.0" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="400.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">To approve</text>
+<text x="515.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Money</text>
+<text x="592.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Documents</text>
+<text x="700.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Messages</text>
+<text x="800.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Account</text>
+<text x="1416" y="33" font-size="12" fill="#D0D5DD" font-weight="500" text-anchor="end">Ana Ruiz · Owner</text>
+<rect x="0" y="56" width="1440" height="40" rx="0" fill="#FFF8DB" stroke="#F5D76E" stroke-width="1"/>
+<text x="24" y="81" font-size="13" fill="#5C4400" font-weight="600" text-anchor="start">Trial — 9 days left. Your data stays yours; choose a package to keep everything.   Choose a package →</text>
+<circle cx="312" cy="28" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="312" y="32" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<circle cx="1424" cy="76" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1424" y="80" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="136" font-size="24" fill="#111111" font-weight="700" text-anchor="start">Good morning, Ana</text>
+<text x="24" y="160" font-size="14" fill="#5B6472" font-weight="400" text-anchor="start">3 things need you</text>
+<circle cx="300" cy="128" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="300" y="132" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="180" width="222" height="88" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="206" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Cash</text>
+<text x="40" y="244" font-size="20" fill="#111111" font-weight="700" text-anchor="start">$48,210.33</text>
+<rect x="262" y="180" width="222" height="88" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="278" y="206" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Owed to you</text>
+<text x="278" y="244" font-size="20" fill="#111111" font-weight="700" text-anchor="start">$12,904.00</text>
+<rect x="500" y="180" width="222" height="88" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="516" y="206" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">To pay</text>
+<text x="516" y="244" font-size="20" fill="#111111" font-weight="700" text-anchor="start">$7,330.18</text>
+<rect x="738" y="180" width="222" height="88" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="754" y="206" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Next deadline</text>
+<text x="754" y="244" font-size="20" fill="#111111" font-weight="700" text-anchor="start">GST/HST · Jan 31</text>
+<circle cx="984" cy="176" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="984" y="180" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="292" width="930" height="84" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="40" y="306" width="37.6" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="58.8" y="320" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Sign</text>
+<text x="40" y="352" font-size="15" fill="#111111" font-weight="600" text-anchor="start">Engagement letter — Year-end 2026 (Lakeview CPA)</text>
+<rect x="780" y="316" width="156" height="36" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="858.0" y="338.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Sign now</text>
+<rect x="24" y="388" width="930" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="402" width="56.800000000000004" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="68.4" y="416" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Approve</text>
+<text x="40" y="448" font-size="15" fill="#111111" font-weight="600" text-anchor="start">Tax payment — GST/HST Q3 · $4,210.00</text>
+<rect x="780" y="412" width="156" height="36" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="858.0" y="434.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Approve &amp; pay</text>
+<rect x="24" y="484" width="930" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="498" width="50.400000000000006" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="65.2" y="512" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Upload</text>
+<text x="40" y="544" font-size="15" fill="#111111" font-weight="600" text-anchor="start">Year-end 2026 documents — 3 of 7 done</text>
+<rect x="780" y="508" width="156" height="36" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="858.0" y="530.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Continue</text>
+<rect x="24" y="580" width="930" height="84" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="594" width="31.200000000000003" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="55.6" y="608" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Pay</text>
+<text x="40" y="640" font-size="15" fill="#111111" font-weight="600" text-anchor="start">Numo9 invoice — payment failed Dec 1</text>
+<rect x="780" y="604" width="156" height="36" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="858.0" y="626.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Update payment</text>
+<circle cx="970" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="970" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="24" y="700" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Empty state: “You’re all caught up.” with a check icon and the next deadline.</text>
+<circle cx="12" cy="682" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="12" y="686" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="984" y="292" width="432" height="380" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1000" y="320" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Deadlines</text>
+<text x="1400" y="320" font-size="12" fill="#111111" font-weight="600" text-anchor="end">‹ Dec 2026 ›</text>
+<rect x="1000" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1056" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1112" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1168" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1224" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1280" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1336" y="336" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1000" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1056" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1112" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1168" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1224" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1280" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1336" y="380" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1000" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1056" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1112" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1168" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1224" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1280" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1336" y="424" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1000" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1056" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1112" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1168" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1224" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1280" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1336" y="468" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1000" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1056" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1112" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1168" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1224" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1280" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<rect x="1336" y="512" width="50" height="38" rx="4" fill="#FFFFFF" stroke="#EAECF0" stroke-width="1"/>
+<text x="1000" y="586" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Jan 31  GST/HST return and payment</text>
+<text x="1000" y="606" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Feb 28  T4 slips and summary</text>
+<text x="1000" y="646" font-size="12" fill="#1F6FEB" font-weight="600" text-anchor="start">All deadlines →</text>
+<circle cx="1424" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1424" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>

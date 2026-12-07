@@ -5760,7 +5760,7 @@ msgid "Payments to this contact are reported on T4A slips."
 msgstr ""
 
 msgid "client portal access"
-msgstr ""
+msgstr "accès au portail client"
 
 msgid "no invoice reminders"
 msgstr "aucun rappel de facture"
@@ -35269,6 +35269,192 @@ msgstr "Choisissez un membre actif du cabinet."
 
 msgid "Something went wrong with this task. Nothing was changed."
 msgstr "Un problème est survenu avec cette tâche. Rien n’a été modifié."
+
+msgid "Clients open their portal: what needs them, invoices, loans and their package"
+msgstr "Les clients ouvrent leur portail : ce qui les attend, factures, prêts et forfait"
+
+msgid "Clients read their messages with their accountant"
+msgstr "Les clients lisent leurs messages avec leur comptable"
+
+msgid "Clients write to their accountant"
+msgstr "Les clients écrivent à leur comptable"
+
+msgid "Clients approve or reject bills, pay runs and tax payments from their portal"
+msgstr "Les clients approuvent ou refusent factures fournisseurs, cycles de paie et paiements d’impôt depuis leur portail"
+
+msgid "The person may open the organisation's client portal."
+msgstr "La personne peut ouvrir le portail client de l’organisation."
+
+#, fuzzy, python-format
+msgid "Pay run paid on %(date)s"
+msgstr "Paie versée le %(date)s"
+
+#, fuzzy, python-format
+msgid "Period %(start)s to %(end)s"
+msgstr "Période du %(start)s au %(end)s"
+
+msgid "Your organisation is read-only"
+msgstr "Votre organisation est en lecture seule"
+
+msgid "You can still view and export everything. Pay to make changes again."
+msgstr "Vous pouvez encore tout consulter et exporter. Payez pour pouvoir modifier de nouveau."
+
+msgid "Your Numo9 payment failed"
+msgstr "Votre paiement Numo9 a échoué"
+
+msgid "Update the payment method before the grace period ends."
+msgstr "Mettez à jour le mode de paiement avant la fin du délai de grâce."
+
+#, fuzzy, python-format
+msgid "Your trial ends in %(days)s day"
+msgid_plural "Your trial ends in %(days)s days"
+msgstr[0] "Votre essai se termine dans %(days)s jour"
+msgstr[1] "Votre essai se termine dans %(days)s jours"
+
+msgid "Choose a package to keep working without a break."
+msgstr "Choisissez un forfait pour continuer sans interruption."
+
+#, fuzzy, python-format
+msgid "Sign the engagement letter: %(title)s"
+msgstr "Signez la lettre de mission : %(title)s"
+
+#, fuzzy, python-format
+msgid "%(practice)s · version %(version)s"
+msgstr "%(practice)s · version %(version)s"
+
+#, fuzzy, python-format
+msgid "Approve the tax payment: %(label)s"
+msgstr "Approuvez le paiement d’impôt : %(label)s"
+
+#, fuzzy, python-format
+msgid "Started by %(person)s"
+msgstr "Lancé par %(person)s"
+
+#, fuzzy, python-format
+msgid "Send documents: %(title)s"
+msgstr "Envoyez des documents : %(title)s"
+
+#, fuzzy, python-format
+msgid "%(practice)s · %(done)s of %(total)s done"
+msgstr "%(practice)s · %(done)s sur %(total)s terminés"
+
+#, fuzzy, python-format
+msgid "%(count)s bill to pay"
+msgid_plural "%(count)s bills to pay"
+msgstr[0] "%(count)s facture fournisseur à payer"
+msgstr[1] "%(count)s factures fournisseurs à payer"
+
+#, python-format
+msgid "%(overdue)s overdue · the rest due within 7 days"
+msgstr "%(overdue)s en retard · les autres dues d’ici 7 jours"
+
+msgid "This version was replaced. It is kept read-only for your records."
+msgstr "Cette version a été remplacée. Elle est conservée en lecture seule pour vos dossiers."
+
+msgid "Read the client portal conversations of the clients you serve"
+msgstr "Lire les conversations du portail client des clients que vous servez"
+
+msgid "Reply to clients in their portal"
+msgstr "Répondre aux clients dans leur portail"
+
+msgid "Attach files of this organisation that passed the virus check."
+msgstr "Joignez des fichiers de cette organisation qui ont passé l’analyse antivirus."
+
+msgid "You can't write in this thread."
+msgstr "Vous ne pouvez pas écrire dans cette conversation."
+
+msgid "Write a message."
+msgstr "Écrivez un message."
+
+msgid "Give the conversation a subject."
+msgstr "Donnez un objet à la conversation."
+
+msgid "That practice doesn't serve this organisation."
+msgstr "Ce cabinet ne sert pas cette organisation."
+
+#, fuzzy, python-format
+msgid "%(person)s: %(subject)s"
+msgstr "%(person)s : %(subject)s"
+
+#, python-format
+msgid "%(excerpt)s"
+msgstr "%(excerpt)s"
+
+msgid "participants"
+msgstr "participants"
+
+msgid "last message at"
+msgstr "dernier message le"
+
+msgid "portal thread"
+msgstr "conversation du portail"
+
+msgid "portal threads"
+msgstr "conversations du portail"
+
+msgid "thread"
+msgstr "conversation"
+
+msgid "portal message"
+msgstr "message du portail"
+
+msgid "portal messages"
+msgstr "messages du portail"
+
+msgid "portal thread read marker"
+msgstr "marqueur de lecture de conversation"
+
+msgid "portal thread read markers"
+msgstr "marqueurs de lecture de conversation"
+
+msgid "Only a document awaiting approval can be sent back."
+msgstr "Seul un document en attente d’approbation peut être renvoyé."
+
+msgid "You wrote or submitted it: someone else decides."
+msgstr "Vous l’avez rédigé ou soumis : une autre personne décide."
+
+msgid "Say why, so they can fix it."
+msgstr "Indiquez pourquoi, afin que la correction soit possible."
+
+msgid "Your role can't decide this here."
+msgstr "Votre rôle ne permet pas de décider ceci ici."
+
+msgid "Sign the engagement letter to approve it."
+msgstr "Signez la lettre de mission pour l’approuver."
+
+msgid "Open it in the app to decide."
+msgstr "Ouvrez-le dans l’application pour décider."
+
+#, python-format
+msgid "Type your full name as it appears on your account: %(name)s."
+msgstr "Tapez votre nom complet tel qu’il figure dans votre compte : %(name)s."
+
+msgid "You're viewing the portal as the client: it's read-only. Exit the view to make changes."
+msgstr "Vous consultez le portail comme le client : il est en lecture seule. Quittez cette vue pour faire des modifications."
+
+msgid "Messages from your accountant"
+msgstr "Messages de votre comptable"
+
+msgid "Engagement letters to sign"
+msgstr "Lettres de mission à signer"
+
+msgid "Document requests and reminders"
+msgstr "Demandes de documents et rappels"
+
+msgid "Things waiting for your approval"
+msgstr "Ce qui attend votre approbation"
+
+msgid "Tax deadlines and tax payments"
+msgstr "Échéances fiscales et paiements d’impôt"
+
+msgid "Your Numo9 subscription"
+msgstr "Votre abonnement Numo9"
+
+msgid "portal notification preference"
+msgstr "préférence de notification du portail"
+
+msgid "portal notification preferences"
+msgstr "préférences de notification du portail"
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

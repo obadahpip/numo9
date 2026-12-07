@@ -70,6 +70,7 @@ Model `tenancy.OrganisationMember` · organisation-owned (row-level security by 
 | `organisation_id` | ForeignKey | no | Organisation. | `tenancy_organisation` (PROTECT) |
 | `user_id` | ForeignKey | no | User. | `accounts_user` (PROTECT) |
 | `role` | Char(32) | no | Role. Choices: `owner`, `admin`, `accountant_delegate`, `sales`, `purchasing`, `payroll`, `hr`, `employee`. |  |
+| `portal_access` | Boolean | no | The person may open the organisation's client portal. |  |
 | `created_at` | DateTime | no | Created at. |  |
 
 ## `tenancy_practice` — Practice { #tenancy-practice }

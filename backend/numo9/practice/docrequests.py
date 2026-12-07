@@ -395,9 +395,15 @@ def portal_link(request: DocumentRequest) -> str:
 
 
 def email(template: str, user: Any, request: DocumentRequest, kind: str, **extra: Any) -> None:
-    """One email about ``request`` to ``user``, in their language (A-07, after commit)."""
+    """One email about ``request`` to ``user``, in their language (A-07, after commit) — unless
+    the person turned these emails off (A-07 preference hooks: the portal's per-event choices,
+    O-05-T17)."""
     from numo9.notifications.mail import queue_email
+    from numo9.notifications.services import event_allows
     from numo9.notifications.templating import render_email
+
+    if not event_allows(user, kind, "email", request.organisation):
+        return
 
     language = _language(user)
     rows = items_of(request)

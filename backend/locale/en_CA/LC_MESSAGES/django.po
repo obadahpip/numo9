@@ -33540,3 +33540,189 @@ msgstr ""
 
 msgid "Something went wrong with this task. Nothing was changed."
 msgstr ""
+
+msgid "Clients open their portal: what needs them, invoices, loans and their package"
+msgstr ""
+
+msgid "Clients read their messages with their accountant"
+msgstr ""
+
+msgid "Clients write to their accountant"
+msgstr ""
+
+msgid "Clients approve or reject bills, pay runs and tax payments from their portal"
+msgstr ""
+
+msgid "The person may open the organisation's client portal."
+msgstr ""
+
+#, python-format
+msgid "Pay run paid on %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Period %(start)s to %(end)s"
+msgstr ""
+
+msgid "Your organisation is read-only"
+msgstr ""
+
+msgid "You can still view and export everything. Pay to make changes again."
+msgstr ""
+
+msgid "Your Numo9 payment failed"
+msgstr ""
+
+msgid "Update the payment method before the grace period ends."
+msgstr ""
+
+#, python-format
+msgid "Your trial ends in %(days)s day"
+msgid_plural "Your trial ends in %(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a package to keep working without a break."
+msgstr ""
+
+#, python-format
+msgid "Sign the engagement letter: %(title)s"
+msgstr ""
+
+#, python-format
+msgid "%(practice)s · version %(version)s"
+msgstr ""
+
+#, python-format
+msgid "Approve the tax payment: %(label)s"
+msgstr ""
+
+#, python-format
+msgid "Started by %(person)s"
+msgstr ""
+
+#, python-format
+msgid "Send documents: %(title)s"
+msgstr ""
+
+#, python-format
+msgid "%(practice)s · %(done)s of %(total)s done"
+msgstr ""
+
+#, python-format
+msgid "%(count)s bill to pay"
+msgid_plural "%(count)s bills to pay"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(overdue)s overdue · the rest due within 7 days"
+msgstr ""
+
+msgid "This version was replaced. It is kept read-only for your records."
+msgstr ""
+
+msgid "Read the client portal conversations of the clients you serve"
+msgstr ""
+
+msgid "Reply to clients in their portal"
+msgstr ""
+
+msgid "Attach files of this organisation that passed the virus check."
+msgstr ""
+
+msgid "You can't write in this thread."
+msgstr ""
+
+msgid "Write a message."
+msgstr ""
+
+msgid "Give the conversation a subject."
+msgstr ""
+
+msgid "That practice doesn't serve this organisation."
+msgstr ""
+
+#, python-format
+msgid "%(person)s: %(subject)s"
+msgstr ""
+
+#, python-format
+msgid "%(excerpt)s"
+msgstr ""
+
+msgid "participants"
+msgstr ""
+
+msgid "last message at"
+msgstr ""
+
+msgid "portal thread"
+msgstr ""
+
+msgid "portal threads"
+msgstr ""
+
+msgid "thread"
+msgstr ""
+
+msgid "portal message"
+msgstr ""
+
+msgid "portal messages"
+msgstr ""
+
+msgid "portal thread read marker"
+msgstr ""
+
+msgid "portal thread read markers"
+msgstr ""
+
+msgid "Only a document awaiting approval can be sent back."
+msgstr ""
+
+msgid "You wrote or submitted it: someone else decides."
+msgstr ""
+
+msgid "Say why, so they can fix it."
+msgstr ""
+
+msgid "Your role can't decide this here."
+msgstr ""
+
+msgid "Sign the engagement letter to approve it."
+msgstr ""
+
+msgid "Open it in the app to decide."
+msgstr ""
+
+#, python-format
+msgid "Type your full name as it appears on your account: %(name)s."
+msgstr ""
+
+msgid "You're viewing the portal as the client: it's read-only. Exit the view to make changes."
+msgstr ""
+
+msgid "Messages from your accountant"
+msgstr ""
+
+msgid "Engagement letters to sign"
+msgstr ""
+
+msgid "Document requests and reminders"
+msgstr ""
+
+msgid "Things waiting for your approval"
+msgstr ""
+
+msgid "Tax deadlines and tax payments"
+msgstr ""
+
+msgid "Your Numo9 subscription"
+msgstr ""
+
+msgid "portal notification preference"
+msgstr ""
+
+msgid "portal notification preferences"
+msgstr ""

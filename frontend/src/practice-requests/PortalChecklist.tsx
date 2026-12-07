@@ -39,7 +39,22 @@ function actionable(item: RequestItem): boolean {
  * its progress, a duplicate is warned about, "Replace the file" sends a new version (the earlier
  * one stays in the history) and "Not applicable…" asks why. Every target is ≥ 44 px.
  */
-export function PortalChecklist({ org, requestId }: { org: string; requestId: string }) {
+/** Where the portal pages of the requests are: the organisation app's by default; the O-05 portal
+ * passes its own (`/portal/<org>/documents…`, O-05-T13). */
+export interface RequestPortalPages {
+  portalList: (org: string) => string;
+  portal: (org: string, id: string) => string;
+}
+
+export function PortalChecklist({
+  org,
+  requestId,
+  pages = requestPages,
+}: {
+  org: string;
+  requestId: string;
+  pages?: RequestPortalPages;
+}) {
   const t = useFormatMessage();
   const [request, setRequest] = useState<DocRequestDetail | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
@@ -98,10 +113,7 @@ export function PortalChecklist({ org, requestId }: { org: string; requestId: st
   const byId = new Map(request.items.map((item) => [item.id, item]));
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4" data-portal-checklist="">
-      <Link
-        className="text-sm font-semibold text-fg-link underline"
-        href={requestPages.portalList(org)}
-      >
+      <Link className="text-sm font-semibold text-fg-link underline" href={pages.portalList(org)}>
         {t(p.backToList)}
       </Link>
       <p role="status" className="text-sm font-medium text-fg" data-status="">
@@ -323,7 +335,16 @@ function ItemArea({
 }
 
 /** The organisation's requests (portal list, O-03-T11): newest first with their progress. */
-export function PortalRequestsList({ org }: { org: string }) {
+export function PortalRequestsList({
+  org,
+  pages = requestPages,
+  headingLevel = 1,
+}: {
+  org: string;
+  pages?: RequestPortalPages;
+  /** 2 when embedded under another page heading (the portal's Documents, O-05-T13). */
+  headingLevel?: 1 | 2;
+}) {
   const t = useFormatMessage();
   const [rows, setRows] = useState<DocRequest[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -340,7 +361,11 @@ export function PortalRequestsList({ org }: { org: string }) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4" data-portal-requests="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{t(p.title)}</h1>
+        {headingLevel === 1 ? (
+          <h1 className="text-2xl font-bold text-fg">{t(p.title)}</h1>
+        ) : (
+          <h2 className="text-xl font-bold text-fg">{t(p.title)}</h2>
+        )}
         <p className="text-sm text-fg-muted">{t(p.intro)}</p>
       </div>
       {failed ? (
@@ -360,7 +385,7 @@ export function PortalRequestsList({ org }: { org: string }) {
             <li key={row.id} className="rounded-lg border border-border p-4">
               <Link
                 className="text-base font-semibold text-fg-link underline"
-                href={requestPages.portal(org, row.id)}
+                href={pages.portal(org, row.id)}
               >
                 {row.title}
               </Link>

@@ -115,6 +115,7 @@ INSTALLED_APPS = [
     "numo9.payments",  # P-01…P-05 online payments — Stripe Connect (Phase 4)
     "numo9.xero_import",  # T-01 Xero importer — Move to Numo9 (Phase 5)
     "numo9.uat",  # T-02 UAT sign-off sheet (platform data, platform console)
+    "numo9.portal",  # O-05 client portal (the free Client portal set)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -180,6 +181,9 @@ MIDDLEWARE = [
     "numo9.tenancy.middleware.TenantContextMiddleware",
     # The organisation's default interface language when only the browser decided (X-01-T04).
     "numo9.i18n.middleware.OrganisationLocaleMiddleware",
+    # "View as client" (O-05-T16): writes to the organisation refused while practice staff view its
+    # portal as the client (read-only, audited); needs the tenant.
+    "numo9.portal.viewas.ViewAsReadOnlyMiddleware",
     # Per-organisation rate limit (S-06-T05): token bucket per organisation (needs the tenant).
     "numo9.scale.ratelimit.OrgRateLimitMiddleware",
     # Demo organisations (U-07-T09): a signed-in request keeps the demo alive (last_active_at).

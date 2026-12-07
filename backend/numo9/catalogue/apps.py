@@ -32,7 +32,7 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
     # M-05; 0022 leave, M-03; 0023 worker classification, N-11; 0024 year-end, N-08; 0025 tax
     # payments, P-06 / G-09; 0026 practice services, O-01; 0027 practice engagements, O-02; 0028
     # online payments, P-01; 0029 practice document requests, O-03; 0030 practice deadlines, O-04;
-    # 0031 practice tasks, O-06) are re-seeded the same way.
+    # 0031 practice tasks, O-06; 0032 client portal, O-05) are re-seeded the same way.
     for module in (
         "0003_seed_catalogue",
         "0004_items_feature_keys",
@@ -63,6 +63,7 @@ def _seed_after_migrate(sender: AppConfig, **kwargs: Any) -> None:
         "0029_practice_requests_feature_keys",
         "0030_practice_deadlines_feature_keys",
         "0031_practice_tasks_feature_keys",
+        "0032_portal_feature_keys",
     ):
         seed = importlib.import_module(f"numo9.catalogue.migrations.{module}").seed
         seed(kwargs.get("apps") or global_apps, missing_only=True)

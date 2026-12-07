@@ -6389,3 +6389,112 @@ Rules fixed here (binding for P-04-T02 … T13):
 | 1 | Recurring invoice | "Collect automatically" on the template; the method on file, or the setup shortcut |
 | 2 | Invoice | Toggle with where the value comes from; debit pending chip |
 | 3 | Settings | Retries (default 2) and days between them (default 3); what happens after |
+
+## O-05 · Client portal (O-05-T01)
+
+Phase 4, deliverable O-05 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+O-05 card; gaps 41, 6 / 14, D-03b revision visibility). Low-fidelity frames 640–643 for the portal
+shell and its home ("What needs you"), the 360 px phone layout with the navigation drawer and the
+organisation switcher, the Money section (invoices with revisions, tax payments, loans) with the
+Account panel and an explicit gate panel, and the action screens (approvals, signature, documents,
+messages) with the "view as client" banner. Same conventions as above. Sample data continues O-01 …
+O-04 (Lakeview CPA, Ontario; client Maple & Pine Supply Co., owner Ana Ruiz). Xero has no client
+portal tied to the practice (card "current behaviour"), so the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task.
+
+UNDERSTAND note (O-05) — owner jobs-to-be-done:
+
+- **Who:** the people of an organisation (owners first, then admins and the other organisation
+  roles) who are members with portal access; practice staff assigned to the organisation, who may
+  open the portal "as the client" read-only. Several organisations per person (switcher).
+- **Jobs to be done:** (1) *"Tell me what needs me and let me do it in one click"* — sign the
+  engagement letter, approve a bill / pay run / tax payment within my limit, answer my accountant's
+  document requests, fix a failed Numo9 payment; (2) *"How is my business doing right now?"* —
+  cash, what customers owe, what I owe, the next tax deadline; (3) *"Show me the invoice my customer
+  sees"* — the current revision, its pay link, earlier versions marked superseded; (4) *"Talk to my
+  accountant in one place"* — a thread per subject with files; (5) *"What am I paying Numo9 for?"*
+  — package, products, renewal, trial days, invoices; what a locked area needs.
+- **What exists:** O-02 engagement letters and click-to-sign (`signature_flow`, evidence and
+  certificate), O-03 document requests and the `PortalChecklist`, O-04 deadlines and the
+  `MiniCalendar`, G-09 tax payments (`portal_summary`, `PortalTaxPayments`), D-03b revisions and
+  `RevisedBadge`, P-02 pay links, U-03 entitlements (mode, reason, products, features), U-04
+  subscription overview and platform invoices, FN-05 loan schedule summary and interest report, the
+  A-03 approval limits and the C-04 approvals inbox, A-06 documents, A-07 notifications.
+- **Rules:** a portal user sees only their own organisation; every figure comes from the service the
+  full app uses (no separate math); approvals keep the A-03 limits and segregation of duties;
+  messages are per organisation thread with the assigned practice; trial / grace / read-only never
+  block reading; a gated area shows a panel, never a redirect; "view as client" is read-only and
+  audited.
+
+Rules fixed here (binding for O-05-T02 … T20):
+
+- **Shell:** `/portal/<org>/…`; at most **six** navigation items — Home, To approve, Money,
+  Documents, Messages, Account (loans, invoices and tax payments are tabs of Money; the package and
+  notification settings are tabs of Account). Counts are text badges. Person without portal access
+  to the organisation → the not-found page (no hint the organisation exists).
+- **Home:** greeting and "*n* things need you", four KPI tiles (cash, owed to you, to pay, next
+  deadline), large action cards in priority order (signatures, approvals, document requests, tax
+  payments, invoices to approve or pay, subscription issues), each with one primary button; empty
+  state "You're all caught up"; the deadlines mini-calendar on the side (below on phones).
+- **Money:** invoices show the current revision's number with the *Revised* badge and a link to
+  superseded versions, which open read-only with a "Superseded" watermark; "Copy pay link" for
+  invoices with an active P-02 link. Tax payments: "Approve & pay" only for people who may approve,
+  a view-only sentence otherwise. Loans: balance, next payment, interest year to date.
+- **Account:** package, products, interval and renewal, trial days, founding badge, feature
+  matrix, Numo9 invoices; gate panels name the product and the packages that include it, with
+  *Compare packages*.
+- **Banners:** trial (days left, choose a package), grace (payment failed, update payment),
+  read-only (what still works: view and export; what to do); "Viewing as client" with Exit.
+- **Mobile:** one column at 360 px, tiles 2 × 2, every target ≥ 44 px, no horizontal scroll.
+
+### O-05.1 Shell and home (desktop)
+
+![Client portal home, desktop](wireframes/o05-640-portal-home-desktop.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Shell | Organisation switcher, six navigation items, the person and role |
+| 2 | State banner | Trial / grace / read-only: explain and one action; never blocks reading |
+| 3 | Greeting | "*n* things need you" — the action feed's count |
+| 4 | KPI tiles | Cash, owed to you, to pay, next deadline (the dashboard's services) |
+| 5 | Action cards | Priority order; one primary button each, straight to the action |
+| 6 | Empty state | "You're all caught up" |
+| 7 | Mini-calendar | O-04-T16 `MiniCalendar` |
+
+### O-05.2 Phone (360 px), navigation and organisation switcher
+
+![Client portal on a phone](wireframes/o05-641-portal-mobile-nav.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Banner | Compact state banner |
+| 2 | Cards | Full-width buttons; tiles 2 × 2 |
+| 3 | Drawer | The same six items; badges as text |
+| 4 | Switcher | Only organisations with portal access |
+
+### O-05.3 Money and Account
+
+![Client portal money and account](wireframes/o05-642-portal-money-account.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tabs | Invoices, Tax payments, Loans |
+| 2 | Invoice row | Current number + *Revised*; "Revised → 101-1"; copy pay link |
+| 3 | Superseded | Read-only with watermark, link to the current version |
+| 4 | Tax payments | Approve & pay for authorised roles; view-only sentence otherwise |
+| 5 | Loans | Balance, next payment, interest year to date (FN-05) |
+| 6 | Package | Package, products, renewal, trial days, founding badge, invoices |
+| 7 | Gate panel | Product, packages that include it, Compare packages — no redirect |
+
+### O-05.4 Approvals, signature, documents, messages
+
+![Client portal approvals and signature](wireframes/o05-643-portal-approvals-sign-messages.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | View as client | Read-only banner for practice staff; writes blocked; Exit |
+| 2 | Approvals | Bills, pay runs, tax payments, engagements; over-limit message names the next approvers |
+| 3 | Signature | Letter facts, consent text, typed name, Sign; evidence summary afterwards |
+| 4 | Documents | The O-03 checklist embedded; signatures waiting and signed letters |
+| 5 | Messages | Threads with unread counts, messages with attachments |

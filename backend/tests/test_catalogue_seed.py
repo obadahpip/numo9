@@ -78,7 +78,8 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # Practice engagements (catalogue 0027, O-02-T11): practice.engagements.
     # Practice document requests (catalogue 0029, O-03-T07): practice.requests.
     # Practice deadlines (catalogue 0030, O-04-T12): practice.deadlines.
-    # Practice tasks (catalogue 0031, O-06-T07): practice.tasks.
+    # Client portal (catalogue 0032, O-05-T02 / T10): portal.home, portal.messages,
+    # portal.approvals and practice.messages.
     assert prefixes == {
         "accounting",
         "tax",
@@ -110,7 +111,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "payroll.core.read",
     } <= seeded
     # Tax payments (catalogue 0025, P-06-T15 / G-09): tax.payments.
-    assert len(seeded) == len(keys) == 116
+    assert len(seeded) == len(keys) == 122
 
 
 def test_seed_is_idempotent() -> None:

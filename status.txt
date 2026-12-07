@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2309   Remaining: 478   Progress: 82.85%
+TOTAL ATOMIC TASKS: 2787   Completed: 2329   Remaining: 458   Progress: 83.57%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2728,26 +2728,26 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-02-T10 — Tests + docs
 
 [O-05]
-❌ O-05-T01 — UX research note (owner jobs-to-be-done) + Figma portal shell, home, each section, mobile
-❌ O-05-T02 — Portal route group /portal with shell layout, org switcher, 6-item nav, auth guard (OrganisationMember with portal flag)
-❌ O-05-T03 — PortalActionFeed aggregation service (pending approvals, signatures, document request items, tax payments awaiting approval, invoices awaiting approval/payment, subscription issues) with priority ordering
-❌ O-05-T04 — API /api/v1/portal/home/ (feed + KPI tiles: cash, owed to you, to pay, next deadline)
-❌ O-05-T05 — Home screen (action cards, KPI tiles, mini-calendar O-04-T16, "all caught up" state)
-❌ O-05-T06 — Invoices section: list, current revision with RevisionBadge, superseded versions read-only with watermark, pay link copy
-❌ O-05-T07 — Tax payments section (read + approve/pay entry point into G-09 flow for authorised users)
-❌ O-05-T08 — Loans section [v2.1] (FN-05 summaries: balance, next payment, YTD interest)
-❌ O-05-T09 — Subscription & package panel (package, products, renewal, trial days, founding badge, feature matrix, platform invoices)
-❌ O-05-T10 — Messages: PortalThread, PortalMessage models (org, participants, body sanitised, attachments A-06) + API + UI with unread counts
-❌ O-05-T11 — Approvals inbox: approve/reject items (bills, pay runs, tax payments, engagements) via existing approval services with A-03 limits
-❌ O-05-T12 — Signature UI (SignatureBlock, consent text, typed name, evidence summary) using O-02-T05
-❌ O-05-T13 — Documents & requests section (O-03-T11 embedded)
-❌ O-05-T14 — Gated tiles: explicit gate panel with package names and compare link (never redirect)
-❌ O-05-T15 — State banners for trial / grace / read-only (explain + action)
-❌ O-05-T16 — "View as client" for practice staff (read-only session flag, audited, banner)
-❌ O-05-T17 — Notification preferences per portal user (email/in-app per event type)
-❌ O-05-T18 — i18n (language per user), mobile responsive pass, axe pass
-❌ O-05-T19 — Tests: portal tenant sweep (every portal endpoint), RBAC per portal role
-❌ O-05-T20 — Docs: "Your Numo9 portal" owner guide
+✅ O-05-T01 — UX research note (owner jobs-to-be-done) + Figma portal shell, home, each section, mobile
+✅ O-05-T02 — Portal route group /portal with shell layout, org switcher, 6-item nav, auth guard (OrganisationMember with portal flag)
+✅ O-05-T03 — PortalActionFeed aggregation service (pending approvals, signatures, document request items, tax payments awaiting approval, invoices awaiting approval/payment, subscription issues) with priority ordering
+✅ O-05-T04 — API /api/v1/portal/home/ (feed + KPI tiles: cash, owed to you, to pay, next deadline)
+✅ O-05-T05 — Home screen (action cards, KPI tiles, mini-calendar O-04-T16, "all caught up" state)
+✅ O-05-T06 — Invoices section: list, current revision with RevisionBadge, superseded versions read-only with watermark, pay link copy
+✅ O-05-T07 — Tax payments section (read + approve/pay entry point into G-09 flow for authorised users)
+✅ O-05-T08 — Loans section [v2.1] (FN-05 summaries: balance, next payment, YTD interest)
+✅ O-05-T09 — Subscription & package panel (package, products, renewal, trial days, founding badge, feature matrix, platform invoices)
+✅ O-05-T10 — Messages: PortalThread, PortalMessage models (org, participants, body sanitised, attachments A-06) + API + UI with unread counts
+✅ O-05-T11 — Approvals inbox: approve/reject items (bills, pay runs, tax payments, engagements) via existing approval services with A-03 limits
+✅ O-05-T12 — Signature UI (SignatureBlock, consent text, typed name, evidence summary) using O-02-T05
+✅ O-05-T13 — Documents & requests section (O-03-T11 embedded)
+✅ O-05-T14 — Gated tiles: explicit gate panel with package names and compare link (never redirect)
+✅ O-05-T15 — State banners for trial / grace / read-only (explain + action)
+✅ O-05-T16 — "View as client" for practice staff (read-only session flag, audited, banner)
+✅ O-05-T17 — Notification preferences per portal user (email/in-app per event type)
+✅ O-05-T18 — i18n (language per user), mobile responsive pass, axe pass
+✅ O-05-T19 — Tests: portal tenant sweep (every portal endpoint), RBAC per portal role
+✅ O-05-T20 — Docs: "Your Numo9 portal" owner guide
 
 [O-06]
 ✅ O-06-T01 — Figma board/list/quick-add

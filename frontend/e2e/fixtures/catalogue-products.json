@@ -840,7 +840,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 17,
+      "feature_count": 19,
       "features": [
         {
           "key": "practice.directory.read",
@@ -963,12 +963,28 @@
           "is_read_only": false
         },
         {
+          "key": "practice.messages.read",
+          "description": "Read the client portal conversations of the clients you serve",
+          "description_i18n_key": "catalogue.feature.practice.messages.read",
+          "area": "messages",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
           "key": "practice.tasks.read",
           "description": "See the staff task board, task list and workload of the clients you serve",
           "description_i18n_key": "catalogue.feature.practice.tasks.read",
           "area": "tasks",
           "action": "read",
           "is_read_only": true
+        },
+        {
+          "key": "practice.messages.write",
+          "description": "Reply to clients in their portal",
+          "description_i18n_key": "catalogue.feature.practice.messages.write",
+          "area": "messages",
+          "action": "write",
+          "is_read_only": false
         },
         {
           "key": "practice.tasks.write",
@@ -990,7 +1006,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 70,
-      "feature_count": 4,
+      "feature_count": 8,
       "features": [
         {
           "key": "portal.documents.read",
@@ -1021,6 +1037,38 @@
           "description": "Clients answer their accountant's requests",
           "description_i18n_key": "catalogue.feature.portal.requests.write",
           "area": "requests",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "portal.home.read",
+          "description": "Clients open their portal: what needs them, invoices, loans and their package",
+          "description_i18n_key": "catalogue.feature.portal.home.read",
+          "area": "home",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "portal.messages.read",
+          "description": "Clients read their messages with their accountant",
+          "description_i18n_key": "catalogue.feature.portal.messages.read",
+          "area": "messages",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "portal.messages.write",
+          "description": "Clients write to their accountant",
+          "description_i18n_key": "catalogue.feature.portal.messages.write",
+          "area": "messages",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "portal.approvals.write",
+          "description": "Clients approve or reject bills, pay runs and tax payments from their portal",
+          "description_i18n_key": "catalogue.feature.portal.approvals.write",
+          "area": "approvals",
           "action": "write",
           "is_read_only": false
         }
