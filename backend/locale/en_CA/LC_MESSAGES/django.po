@@ -32178,3 +32178,18 @@ msgstr ""
 #, python-format
 msgid "%(type)s %(id)s is already imported as another record."
 msgstr ""
+
+msgid "Choose accept, change or skip."
+msgstr ""
+
+msgid "Say what to use instead of the suggestion."
+msgstr ""
+
+msgid "final values"
+msgstr ""
+
+msgid "mapping decision"
+msgstr ""
+
+msgid "mapping decisions"
+msgstr ""

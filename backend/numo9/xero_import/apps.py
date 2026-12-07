@@ -20,6 +20,7 @@ class XeroImportConfig(AppConfig):
         SWEEP_FACTORIES["xero_import.ImportBatch"] = _sweep_batch
         SWEEP_FACTORIES["xero_import.ImportFile"] = _sweep_file
         SWEEP_FACTORIES["xero_import.ExternalRef"] = _sweep_ref
+        SWEEP_FACTORIES["xero_import.MappingDecision"] = _sweep_decision
 
 
 def _sweep_batch(organisation: Any) -> Any:
@@ -80,3 +81,13 @@ def _sweep_ref(organisation: Any) -> Any:
             },
         )
         return ref
+
+
+def _sweep_decision(organisation: Any) -> Any:
+    from numo9.tenancy.context import org_context
+
+    from .decisions import propose
+
+    batch = _sweep_batch(organisation)
+    with org_context(organisation):
+        return propose(batch, "account", "1500", {"subtype": "inventory"}, "sweep")

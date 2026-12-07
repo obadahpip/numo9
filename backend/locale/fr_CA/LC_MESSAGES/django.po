@@ -33908,6 +33908,21 @@ msgstr "références externes"
 msgid "%(type)s %(id)s is already imported as another record."
 msgstr "%(type)s %(id)s est déjà importé sous un autre enregistrement."
 
+msgid "Choose accept, change or skip."
+msgstr "Choisissez d’accepter, de modifier ou d’ignorer."
+
+msgid "Say what to use instead of the suggestion."
+msgstr "Indiquez quoi utiliser à la place de la suggestion."
+
+msgid "final values"
+msgstr "valeurs retenues"
+
+msgid "mapping decision"
+msgstr "décision de correspondance"
+
+msgid "mapping decisions"
+msgstr "décisions de correspondance"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

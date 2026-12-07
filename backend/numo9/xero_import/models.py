@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from typing import Any, ClassVar
 
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -303,3 +304,80 @@ class ExternalRef(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.source}:{self.external_type}:{self.external_id}"
+
+
+class DecisionKind(models.TextChoices):
+    ACCOUNT = "account", _("Account")
+    TAX = "tax", _("Tax code")
+    GIFI = "gifi", _("GIFI code")
+    CONTACT = "contact", _("Contact")
+    ITEM = "item", _("Item")
+    ASSET = "asset", _("Fixed asset")
+    COLUMN = "column", _("Column")
+
+
+class Decision(models.TextChoices):
+    PENDING = "pending", _("To review")
+    ACCEPTED = "accepted", _("Accepted")
+    CHANGED = "changed", _("Changed")
+    SKIPPED = "skipped", _("Skipped")
+
+
+class MappingDecision(AuditedModel, OrgOwnedModel):
+    """One automatic proposal of a batch and the person's answer (T-01-T07): ``kind`` (account,
+    tax, GIFI, contact, item, asset, column), ``source_key`` (what it is about: an account code,
+    a Xero tax rate name, a ContactID…), the ``suggestion`` (JSON) with its ``reason`` (the text
+    people read — "no silent decisions", phase plan §3.1-4), then ``decision`` pending → accepted
+    / changed / skipped with the ``final`` values used by the loaders, ``decided_by`` and
+    ``decided_at``. One decision per (batch, kind, source key). Every change is in the audit log
+    (A-04), so who accepted which retype is on record."""
+
+    batch = models.ForeignKey(
+        ImportBatch, on_delete=models.PROTECT, related_name="decisions", verbose_name=_("batch")
+    )
+    kind = models.CharField(_("kind"), max_length=10, choices=DecisionKind.choices)
+    source_key = models.CharField(_("source"), max_length=255)
+    suggestion = models.JSONField(_("suggestion"), default=dict, blank=True)
+    reason = models.TextField(_("reason"), blank=True)
+    decision = models.CharField(
+        _("decision"), max_length=10, choices=Decision.choices, default=Decision.PENDING
+    )
+    final = models.JSONField(_("final values"), default=dict, blank=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("decided by"),
+    )
+    decided_at = models.DateTimeField(_("decided at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("batch", "kind", "source_key")
+        verbose_name = _("mapping decision")
+        verbose_name_plural = _("mapping decisions")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("batch", "kind", "source_key"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="xero_decision_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=DecisionKind.values), name="xero_decision_kind_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(decision="pending") | models.Q(decided_at__isnull=False),
+                name="xero_decision_dated",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("batch", "kind", "decision"), name="xero_decision_status_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} {self.source_key}: {self.decision}"
+
+    @property
+    def is_decided(self) -> bool:
+        return self.decision != Decision.PENDING
