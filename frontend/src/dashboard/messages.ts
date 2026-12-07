@@ -111,6 +111,16 @@ export const m = defineMessages({
       "{organisations, plural, one {# organisation} other {# organisations}} · {tasks, plural, one {# open task} other {# open tasks}}",
     description: "One staff member's workload",
   },
+  workloadOverdue: {
+    id: "dashboard.workloadOverdue",
+    defaultMessage: "{count, plural, one {# overdue} other {# overdue}}",
+    description: "One staff member's overdue tasks (O-06-T11), after the open tasks",
+  },
+  workloadTasks: {
+    id: "dashboard.workloadTasks",
+    defaultMessage: "View {name}'s tasks",
+    description: "Link from the workload bar to the member's open tasks (O-06-T11)",
+  },
   workloadEmpty: {
     id: "dashboard.workloadEmpty",
     defaultMessage: "No active staff member.",

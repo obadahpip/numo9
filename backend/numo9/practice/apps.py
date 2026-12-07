@@ -55,6 +55,11 @@ class PracticeConfig(AppConfig):
         # An assignee who loses access flags the task "needs reassignment" (O-06-T06).
         task_access.connect()
 
+        from .tasks_widget import register as register_task_counter
+
+        # Open / overdue tasks per staff member on the practice home's workload (O-06-T11, V-04).
+        register_task_counter()
+
         from .search import register as register_search
 
         # Sent requests in the organisation's global search (O-03-T14, A-09).

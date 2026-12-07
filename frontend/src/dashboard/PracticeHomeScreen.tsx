@@ -496,8 +496,18 @@ function Workload({ items }: { items: WorkloadItem[] }) {
               className="h-3 rounded-sm bg-surface-accent"
               style={{ width: `${Math.max(2, (100 * item.organisations) / most)}%` }}
             />
-            <span className="text-xs text-fg-muted">
+            <span className="flex flex-wrap gap-x-2 text-xs text-fg-muted">
               {fm(m.workloadLine, { organisations: item.organisations, tasks: item.open_tasks })}
+              {item.overdue_tasks ? (
+                <span className="font-semibold text-fg-danger">
+                  {fm(m.workloadOverdue, { count: item.overdue_tasks })}
+                </span>
+              ) : null}
+              {item.tasks_href ? (
+                <Link href={item.tasks_href} className="text-fg-link underline">
+                  {fm(m.workloadTasks, { name: item.name })}
+                </Link>
+              ) : null}
             </span>
           </span>
         </li>

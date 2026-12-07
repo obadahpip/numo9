@@ -45,6 +45,9 @@ export interface WorkloadItem {
   role: string;
   organisations: number;
   open_tasks: number;
+  /** O-06-T11: open tasks past their due date, and the list of the member's open tasks. */
+  overdue_tasks?: number;
+  tasks_href?: string;
 }
 
 /** The document requests tile (O-03-T13): opens the practice's outstanding requests. */

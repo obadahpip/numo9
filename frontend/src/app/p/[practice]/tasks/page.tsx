@@ -16,8 +16,8 @@ export async function generateMetadata() {
   return { title: `${fm(m.title)} · Numo9` };
 }
 
-/** The practice's staff tasks (O-06-T08 …), `/p/:practice/tasks` (`?staff=<user id>|me|all` — the
- * V-04 workload widget's drill-down; `?view=list`). */
+/** The practice's staff tasks (O-06-T08 …), `/p/:practice/tasks` (`?staff=<user id>|me|all`,
+ * `?view=list`, `?open=yes` — open tasks only: the V-04 workload widget's drill-down, O-06-T11). */
 export default async function PracticeTasksPage({
   params,
   searchParams,
@@ -41,6 +41,7 @@ export default async function PracticeTasksPage({
             : "me"
         }
         view={view}
+        open={query.open === "yes"}
       />
     </AppShell>
   );

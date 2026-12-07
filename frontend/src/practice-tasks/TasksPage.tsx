@@ -13,15 +13,18 @@ import { TaskList } from "./TaskList";
 import { TasksScreen, type View } from "./TasksScreen";
 
 /** The practice page (O-06-T08 … T10): quick-add, the board and the list. `staff`: `me`
- * (default), `all`, `unassigned` or a member's user id. */
+ * (default), `all`, `unassigned` or a member's user id; `open`: open tasks only (to do, doing,
+ * waiting — the workload widget's drill-down, whose counts equal this list, O-06-T11). */
 export function TasksPage({
   practice,
   staff = "me",
   view = "board",
+  open = false,
 }: {
   practice: string;
   staff?: string;
   view?: View;
+  open?: boolean;
 }) {
   const t = useFormatMessage();
   const [clients, setClients] = useState<Client[]>([]);
@@ -38,7 +41,10 @@ export function TasksPage({
   return (
     <TasksScreen
       practice={practice}
-      initialFilters={{ staff: staff === "all" ? "" : staff }}
+      initialFilters={{
+        staff: staff === "all" ? "" : staff,
+        ...(open ? { status: ["todo", "doing", "waiting"] } : {}),
+      }}
       initialView={view}
       renderTop={({ reload, announce }) => (
         <QuickAdd

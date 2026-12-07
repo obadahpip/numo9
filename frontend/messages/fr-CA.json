@@ -3452,7 +3452,9 @@
     "openPayrollLabel": "Ouvrir la paie : {title}",
     "payrollSplit": "Paie à faire {payroll} · versements à faire {remittances}",
     "openRequests": "Ouvrir les demandes",
-    "openRequestsLabel": "Ouvrir les demandes : {title}"
+    "openRequestsLabel": "Ouvrir les demandes : {title}",
+    "workloadOverdue": "{count, plural, one {# en retard} other {# en retard}}",
+    "workloadTasks": "Voir les tâches de {name}"
   },
   "demo": {
     "bar": {

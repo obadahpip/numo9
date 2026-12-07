@@ -3452,7 +3452,9 @@
     "openPayrollLabel": "Open payroll: {title}",
     "payrollSplit": "Payroll due {payroll} · remittances due {remittances}",
     "openRequests": "Open the requests",
-    "openRequestsLabel": "Open the requests: {title}"
+    "openRequestsLabel": "Open the requests: {title}",
+    "workloadOverdue": "{count, plural, one {# overdue} other {# overdue}}",
+    "workloadTasks": "View {name}'s tasks"
   },
   "demo": {
     "bar": {
