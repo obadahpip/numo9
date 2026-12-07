@@ -16,6 +16,15 @@ default); ``due_at`` is 23:59:59 of the rolled date in the organisation's time z
   stopped (G-03b) gives nothing: no new deadlines after a stop. Amounts come from G-09's
   obligations when they exist (the prepared return's balance owing).
 
+- **Payroll remittances** (T05, ``payroll``) — from the N-07 remitter profiles: the remitting
+  periods of the remitter type in force (``remittances.schedule.periods``: quarterly, regular
+  monthly, accelerated threshold 1 twice a month, threshold 2 four times a month) from today to
+  ``PAYROLL_HORIZON_MONTHS`` ahead, due as N-07's rule data says (the 15th of the next month, the
+  25th / 10th, three working days after); a period already past is a deadline only when N-07
+  computed a remittance for it (a pay run in the period — nothing is owed otherwise), so the
+  remittances themselves give the past and the Revenu Québec rows (key suffix ``rq``, as N-07's
+  ``events.natural_key``). Amounts are the remittances' amounts.
+
 Deadlines of periods ended before the history window (``Context.window_start``) are left out
 unless still open (an unfiled old period stays overdue); the future is bounded by the sources'
 own horizons (G-03a keeps 24 months of periods).
@@ -41,6 +50,8 @@ ONE_DAY = dt.timedelta(days=1)
 END_OF_DAY = dt.time(23, 59, 59)
 #: History kept by the generators: periods that ended within this many years before today.
 HISTORY_YEARS = 2
+#: How far ahead payroll remitting periods are planned.
+PAYROLL_HORIZON_MONTHS = 12
 
 
 @dataclass
@@ -267,9 +278,77 @@ def sales_tax(ctx: Context) -> list[Planned]:
     return planned
 
 
+# ---- payroll remittances (T05) ------------------------------------------------------------------
+
+
+def payroll(ctx: Context) -> list[Planned]:
+    """Payroll remittance deadlines (module docstring)."""
+    from numo9.remittances.models import Remittance, RemitterProfile
+    from numo9.remittances.schedule import BusinessDays, periods
+
+    planned: dict[str, Planned] = {}
+    type_ = DeadlineType.PAYROLL_REMITTANCE
+    horizon = ctx.today + relativedelta(months=PAYROLL_HORIZON_MONTHS)
+    remittances = list(
+        Remittance.objects.filter(deleted_at__isnull=True)
+        .select_related("registration")
+        .order_by("period_start", "agency")
+    )
+    for row in remittances:
+        if row.status == "paid" and row.period_end < ctx.window_start:
+            continue
+        suffix = "rq" if row.agency == "rq" else ""
+        item = ctx.plan(
+            type_,
+            row.nominal_due_date,
+            registration=row.registration,
+            period=row.period_start,
+            suffix=suffix,
+            label=span_label(row.registration, row.period_start, row.period_end),
+            period_start=row.period_start,
+            period_end=row.period_end,
+            amount=Decimal(row.amount),
+            source_type="remittances.remittance",
+            source_ref=str(row.public_id),
+            details={
+                "remitter_type": row.remitter_type,
+                "agency": row.agency,
+                "remittance_status": row.status,
+            },
+        )
+        planned[item.natural_key] = item
+    days = BusinessDays()
+    profiles = RemitterProfile.objects.filter(deleted_at__isnull=True).select_related(
+        "registration"
+    )
+    for profile in profiles:
+        start = max(profile.effective_from, ctx.today)
+        end = min(profile.effective_to or horizon, horizon)
+        if end < start:
+            continue
+        for period in periods(profile.remitter_type, start, end, days):
+            if period.end < ctx.today or period.start < profile.effective_from:
+                continue  # the past comes from the remittances; a period cut by the profile start
+            key_item = ctx.plan(
+                type_,
+                period.nominal_due,
+                registration=profile.registration,
+                period=period.start,
+                label=span_label(profile.registration, period.start, period.end),
+                period_start=period.start,
+                period_end=period.end,
+                source_type="remittances.remitterprofile",
+                source_ref=str(profile.public_id),
+                details={"remitter_type": profile.remitter_type, "agency": "cra"},
+            )
+            planned.setdefault(key_item.natural_key, key_item)  # a computed remittance wins
+    return list(planned.values())
+
+
 #: Every generator, in order (T05 … T07 add theirs).
 GENERATORS: dict[str, Callable[[Context], list[Planned]]] = {
     "sales_tax": sales_tax,
+    "payroll": payroll,
 }
 
 
