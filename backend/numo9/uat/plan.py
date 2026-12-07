@@ -38,7 +38,7 @@ _MARKERS = (
 )
 _GAP_ROW = re.compile(r"^\|\s*(?P<n>\d{1,2})\s*\|")
 _DELIVERABLE = re.compile(r"^(?P<component>[A-Z]{1,2})-\d{2}[a-z]?$")
-_PHASE_CARD = re.compile(r"^### (?P<id>[A-Z]{1,2}-\d{2}[a-z]?) · ", re.MULTILINE)
+_PHASE_CARD = re.compile(r"^### (?P<id>[A-Z]{1,2}-\d{2}[a-z]?)(?: \(prov\.\))? · ", re.MULTILINE)
 _PHASE_FILE = re.compile(r"^Phase_(?P<phase>\d|H)_")
 
 

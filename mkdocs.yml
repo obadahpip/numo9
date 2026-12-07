@@ -284,6 +284,7 @@ nav:
       - "Component I — Fixed assets and CCA": uat/component-i.md
       - "Components J and L — Projects and time, Sheets": uat/component-j-l.md
       - "Component K — Reporting (two books)": uat/component-k.md
+      - "Components M and N — HR and payroll": uat/component-m-n.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md

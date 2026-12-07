@@ -80,3 +80,4 @@ to the figures the row needs.
 - [Component I — Fixed assets and CCA](component-i.md)
 - [Components J and L — Projects and time, Sheets](component-j-l.md)
 - [Component K — Reporting (two books)](component-k.md)
+- [Components M and N — HR and payroll](component-m-n.md)
