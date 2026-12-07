@@ -1,0 +1,12 @@
+{% autoescape off %}Bonjour,
+
+{{ organisation }} invite {{ contact }} à régler ses factures automatiquement par débit préautorisé ou par carte. Chaque facture vous est envoyée par courriel avant d’être prélevée, et vous pouvez annuler en tout temps.
+
+Configurez-le ici (le lien est valide jusqu’au {{ expires }}) :
+{{ link }}
+
+Vos coordonnées bancaires ou de carte sont transmises à Stripe, notre processeur de paiement; {{ organisation }} ne les voit jamais.
+
+--
+{{ organisation }}
+{% endautoescape %}

@@ -192,6 +192,24 @@ class OrgPaymentGateway(Protocol):
         """A Customer on the connected account (P-04-T03: one per contact)."""
         ...
 
+    def create_setup_intent(
+        self,
+        account: str,
+        *,
+        customer: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """A SetupIntent for off-session use (P-04-T04): PAD mandate or card saved for later."""
+        ...
+
+    def retrieve_setup_intent(self, account: str, setup_intent: str) -> dict[str, Any]: ...
+
+    def retrieve_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        """The payment method (what the screens show: bank name / brand and last 4)."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -528,6 +546,59 @@ class StripeConnectGateway:
                 lambda: self.client.v1.customers.create(
                     params=params,  # type: ignore[arg-type]
                     options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def create_setup_intent(
+        self,
+        account: str,
+        *,
+        customer: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "customer": customer,
+            "payment_method_types": methods,
+            "usage": "off_session",
+            "metadata": metadata,
+        }
+        if "acss_debit" in methods:
+            params["payment_method_options"] = {
+                "acss_debit": {
+                    "currency": "cad",
+                    "mandate_options": {
+                        "payment_schedule": "sporadic",
+                        "transaction_type": "business",
+                    },
+                    "verification_method": "automatic",
+                }
+            }
+        return _plain(
+            self._call(
+                lambda: self.client.v1.setup_intents.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def retrieve_setup_intent(self, account: str, setup_intent: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.setup_intents.retrieve(
+                    setup_intent, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def retrieve_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_methods.retrieve(
+                    payment_method, options={"stripe_account": account}
                 )
             )
         )

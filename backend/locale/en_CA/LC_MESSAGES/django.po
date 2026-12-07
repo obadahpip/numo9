@@ -33239,3 +33239,16 @@ msgstr ""
 
 msgid "Stripe customers"
 msgstr ""
+
+msgid "This setup link isn't valid."
+msgstr ""
+
+msgid "Automatic payments can't be set up right now: online payments aren't active."
+msgstr ""
+
+#, python-format
+msgid "This setup link no longer works. Ask %(organisation)s for a new one."
+msgstr ""
+
+msgid "Choose a bank account (PAD) or a card."
+msgstr ""

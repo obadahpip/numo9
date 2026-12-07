@@ -34969,6 +34969,19 @@ msgstr "mandats de paiement"
 msgid "Stripe customers"
 msgstr "Clients Stripe"
 
+msgid "This setup link isn't valid."
+msgstr "Ce lien de configuration n’est pas valide."
+
+msgid "Automatic payments can't be set up right now: online payments aren't active."
+msgstr "Les paiements automatiques ne peuvent pas être configurés pour le moment : les paiements en ligne ne sont pas activés."
+
+#, python-format
+msgid "This setup link no longer works. Ask %(organisation)s for a new one."
+msgstr "Ce lien de configuration ne fonctionne plus. Demandez-en un nouveau à %(organisation)s."
+
+msgid "Choose a bank account (PAD) or a card."
+msgstr "Choisissez un compte bancaire (DPA) ou une carte."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

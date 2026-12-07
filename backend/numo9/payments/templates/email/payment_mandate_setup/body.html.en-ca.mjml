@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Set up automatic payments</mj-text>
+        <mj-text padding="0 24px 12px">{{ organisation }} invites {{ contact }} to pay its invoices automatically by pre-authorized debit or card. Each invoice is emailed to you before it is collected, and you can cancel at any time.</mj-text>
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 8px">Set up automatic payments</mj-button>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 16px">The link works until {{ expires }}. Your bank or card details go to Stripe, our payment processor; {{ organisation }} never sees them.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

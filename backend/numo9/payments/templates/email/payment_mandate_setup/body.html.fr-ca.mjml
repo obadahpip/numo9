@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Configurez les paiements automatiques</mj-text>
+        <mj-text padding="0 24px 12px">{{ organisation }} invite {{ contact }} à régler ses factures automatiquement par débit préautorisé ou par carte. Chaque facture vous est envoyée par courriel avant d’être prélevée, et vous pouvez annuler en tout temps.</mj-text>
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 8px">Configurer les paiements automatiques</mj-button>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 16px">Le lien est valide jusqu’au {{ expires }}. Vos coordonnées bancaires ou de carte sont transmises à Stripe, notre processeur de paiement; {{ organisation }} ne les voit jamais.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}
