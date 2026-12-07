@@ -31,6 +31,7 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 
 from numo9.documents.formatting import format_date, format_money
+from numo9.notifications.text import one_line
 
 from .models import Invoice, InvoiceEmail, InvoiceStatus
 from .posting import InvoiceRefused
@@ -68,8 +69,20 @@ def _locale(invoice: Invoice, language: str | None = None) -> str:
     return (language or invoice.contact.language or "en-ca").lower()
 
 
+def _revision(invoice: Invoice) -> int:
+    """The current revision number (D-03b): 0 for the original, 1, 2… once revised."""
+    from numo9.tenancy.context import org_context
+
+    if not invoice.current_revision_id:
+        return 0
+    with org_context(invoice.organisation):
+        return int(getattr(invoice.current_revision, "revision", 0) or 0)
+
+
 def _figures(invoice: Invoice, locale: str) -> dict[str, str]:
+    revision = _revision(invoice)
     return {
+        "revision": str(revision) if revision else "",
         "number": invoice.number,
         "contact": invoice.contact.legal_name,
         "amount_due": f"{format_money(invoice.amount_due, locale)} {invoice.currency}",
@@ -83,14 +96,25 @@ def default_email(invoice: Invoice, language: str | None = None) -> DefaultEmail
     locale = _locale(invoice, language)
     figures = _figures(invoice, locale)
     with translation.override(locale):
-        subject = _("Invoice %(number)s from %(organisation)s") % figures
-        message = (
-            _(
-                "Hello,\n\nHere is invoice %(number)s for %(amount_due)s, due %(due_date)s. "
-                "The PDF is attached.\n\nThank you for your business."
+        if figures["revision"]:  # X-02-T40: a revised invoice says so
+            subject = _("Revised invoice %(number)s from %(organisation)s") % figures
+            message = (
+                _(
+                    "Hello,\n\nHere is revised invoice %(number)s (revision %(revision)s) for "
+                    "%(amount_due)s, due %(due_date)s. It replaces the version sent before. "
+                    "The PDF is attached.\n\nThank you for your business."
+                )
+                % figures
             )
-            % figures
-        )
+        else:
+            subject = _("Invoice %(number)s from %(organisation)s") % figures
+            message = (
+                _(
+                    "Hello,\n\nHere is invoice %(number)s for %(amount_due)s, due %(due_date)s. "
+                    "The PDF is attached.\n\nThank you for your business."
+                )
+                % figures
+            )
     return DefaultEmail(invoice_recipients(invoice), subject, message, locale)
 
 
@@ -138,7 +162,7 @@ def send_invoice(
             _("Add at least one email address to send the invoice to."),
             code="sales.invoice.no_recipient",
         )
-    subject = " ".join((subject or defaults.subject).split())
+    subject = one_line(subject or defaults.subject)
     message = defaults.message if message is None else message.strip()
     organisation = invoice.organisation
     file_name = pdf_file_name(invoice)

@@ -19396,23 +19396,15 @@ msgstr ""
 msgid "%(bill)s from %(supplier)s on %(date)s for %(total)s looks like this bill."
 msgstr ""
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
-msgid "Purchase order %(number)s from %(organisation)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
-
 #, python-format
-msgid ""
-"Hello,\n"
-"\n"
-"Please find purchase order %(number)s attached. Thank you."
-msgstr ""
+msgid "Purchase order %(number)s from %(organisation)s"
+msgstr "Bon de commande %(number)s de %(organisation)s"
 
 msgid "Only an approved purchase order can be sent."
-msgstr ""
+msgstr "Seul un bon de commande approuvé peut être envoyé."
 
 msgid "Add at least one email address to send the purchase order to."
-msgstr ""
+msgstr "Ajoutez au moins une adresse courriel à laquelle envoyer le bon de commande."
 
 msgid "There's no expense claim with this id in this organisation."
 msgstr ""
@@ -20972,7 +20964,7 @@ msgid "Not a draft or waiting for approval: nothing to approve."
 msgstr ""
 
 msgid "Only an approved invoice can be sent."
-msgstr ""
+msgstr "Seule une facture approuvée peut être envoyée."
 
 msgid "Nobody at this customer receives emails: add an address."
 msgstr ""
@@ -21136,22 +21128,12 @@ msgstr ""
 msgid "A draft invoice"
 msgstr "Facture"
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
-msgid "Invoice %(number)s from %(organisation)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
-
 #, python-format
-msgid ""
-"Hello,\n"
-"\n"
-"Here is invoice %(number)s for %(amount_due)s, due %(due_date)s. The PDF is attached.\n"
-"\n"
-"Thank you for your business."
-msgstr ""
+msgid "Invoice %(number)s from %(organisation)s"
+msgstr "Facture %(number)s de %(organisation)s"
 
 msgid "Add at least one email address to send the invoice to."
-msgstr ""
+msgstr "Ajoutez au moins une adresse courriel à laquelle envoyer la facture."
 
 msgid "Allocation removed: exchange gain or loss reversed"
 msgstr "Affectation retirée : gain ou perte de change contrepassé"
@@ -21556,7 +21538,7 @@ msgid "Escalation is a list of: %(actions)s."
 msgstr ""
 
 msgid "Each escalation action is listed once."
-msgstr ""
+msgstr "Chaque action d’escalade figure une seule fois."
 
 msgid "Recorded (no provider connected)"
 msgstr ""
@@ -22014,36 +21996,26 @@ msgstr "rappels d’essai"
 msgid "Only a posted invoice that isn't void has reminders to pause."
 msgstr "Seule une facture comptabilisée qui n’est pas annulée peut être contestée."
 
-#, fuzzy
-#| msgid "The end date must be after the start date."
 msgid "Send until must be after send from."
-msgstr "La date de fin doit être postérieure à la date de début."
+msgstr "« Envoyer jusqu’à » doit suivre « Envoyer à partir de »."
 
 msgid "Two steps can't be on the same day by the same channel."
-msgstr ""
+msgstr "Deux étapes ne peuvent pas avoir lieu le même jour par le même canal."
 
-#, fuzzy
-#| msgid "There's no invoice with this id in this organisation."
 msgid "There's no reminder schedule with this id in this organisation."
-msgstr "Il n’y a pas de facture avec cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de calendrier de rappels avec cet identifiant dans cette organisation."
 
 msgid "Make another schedule the default before removing this one."
-msgstr ""
+msgstr "Faites d’un autre calendrier le calendrier par défaut avant de retirer celui-ci."
 
-#, fuzzy
-#| msgid "There's no invoice with this id in this organisation."
 msgid "There's no open invoice with this id in this organisation."
-msgstr "Il n’y a pas de facture avec cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de facture ouverte avec cet identifiant dans cette organisation."
 
-#, fuzzy
-#| msgid "Use a whole number."
 msgid "Use a whole number of days."
-msgstr "Utilisez un nombre entier."
+msgstr "Utilisez un nombre entier de jours."
 
-#, fuzzy
-#| msgid "Choose one of the practice's groups."
 msgid "Choose one of the reminder templates."
-msgstr "Choisissez l’un des groupes du cabinet."
+msgstr "Choisissez l’un des modèles de rappel."
 
 #, fuzzy, python-format
 #| msgid "Someone else saved this invoice: reload it to see their changes."
@@ -35846,3 +35818,53 @@ msgstr "Ajustements"
 msgctxt "book"
 msgid "Tax"
 msgstr "Fiscal"
+
+#, python-format
+msgid "Hello,\n\nPlease find purchase order %(number)s attached. Thank you."
+msgstr "Bonjour,\n\nVous trouverez ci-joint le bon de commande %(number)s. Merci."
+
+#, python-format
+msgid "Hello,\n\nHere is invoice %(number)s for %(amount_due)s, due %(due_date)s. The PDF is attached.\n\nThank you for your business."
+msgstr "Bonjour,\n\nVoici la facture %(number)s de %(amount_due)s, payable le %(due_date)s. Le PDF est joint.\n\nMerci de votre confiance."
+
+msgid "Authenticator app turned on"
+msgstr "Application d’authentification activée"
+
+msgid "An authenticator app was turned on for your Numo9 account."
+msgstr "Une application d’authentification a été activée pour votre compte Numo9."
+
+msgid "Authenticator app turned off"
+msgstr "Application d’authentification désactivée"
+
+msgid "The authenticator app of your Numo9 account was turned off."
+msgstr "L’application d’authentification de votre compte Numo9 a été désactivée."
+
+msgid "New recovery codes"
+msgstr "Nouveaux codes de récupération"
+
+msgid "A new set of recovery codes for two-step verification was created for your Numo9 account. The previous codes no longer work."
+msgstr "Un nouveau jeu de codes de récupération pour la vérification en deux étapes a été créé pour votre compte Numo9. Les codes précédents ne fonctionnent plus."
+
+msgid "Your email address was changed"
+msgstr "Votre adresse courriel a été changée"
+
+msgid "The email address of your Numo9 account was changed from %(from_email)s to %(to_email)s."
+msgstr "L’adresse courriel de votre compte Numo9 est passée de %(from_email)s à %(to_email)s."
+
+msgid "An email address was removed"
+msgstr "Une adresse courriel a été retirée"
+
+msgid "%(deleted_email)s was removed from your Numo9 account."
+msgstr "L’adresse %(deleted_email)s a été retirée de votre compte Numo9."
+
+msgid "Your password was set"
+msgstr "Votre mot de passe a été défini"
+
+msgid "A password was set for your Numo9 account."
+msgstr "Un mot de passe a été défini pour votre compte Numo9."
+
+msgid "Revised invoice %(number)s from %(organisation)s"
+msgstr "Facture révisée %(number)s de %(organisation)s"
+
+msgid "Hello,\n\nHere is revised invoice %(number)s (revision %(revision)s) for %(amount_due)s, due %(due_date)s. It replaces the version sent before. The PDF is attached.\n\nThank you for your business."
+msgstr "Bonjour,\n\nVoici la facture révisée %(number)s (révision %(revision)s) de %(amount_due)s, payable le %(due_date)s. Elle remplace la version envoyée précédemment. Le PDF est joint.\n\nMerci de votre confiance."

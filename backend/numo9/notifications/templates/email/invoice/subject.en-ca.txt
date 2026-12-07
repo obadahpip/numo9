@@ -1,1 +1,1 @@
-{% autoescape off %}Invoice {{ number }} from {{ organisation }}{% endautoescape %}
+{% autoescape off %}{% if revision %}Revised invoice{% else %}Invoice{% endif %} {{ number }} from {{ organisation }}{% endautoescape %}

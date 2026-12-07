@@ -40,6 +40,7 @@ from numo9.tenancy.context import org_context
 from numo9.tenancy.models import AssignmentRole, Organisation, PracticeAssignment
 
 from .models import OrganisationBranding, PracticeBranding
+from .text import one_line
 
 logger = logging.getLogger("numo9.notifications.email")
 
@@ -169,7 +170,7 @@ def render_email(
     }
     with translation.override(wanted):
         subject_template, subject_lang = _variant(name, "subject", wanted)
-        subject = " ".join(subject_template.render({**values, "language": wanted}).split())
+        subject = one_line(subject_template.render({**values, "language": wanted}))
         values = {**values, "subject": subject, "language": wanted}
         values.setdefault("preheader", values.get("body", "") or subject)
         text_template, text_lang = _variant(name, "body", wanted)

@@ -1,0 +1,10 @@
+{% autoescape off %}Bonjour,
+
+{{ organisation }} vous a versé {{ amount }} le {{ paid_on }}{% if method %} ({{ method }}){% endif %}.{% if reference %}
+Référence : {{ reference }}{% endif %}
+
+Les factures visées par ce paiement figurent dans l’avis de paiement ci-joint (PDF).
+
+--
+{{ organisation }}
+{% endautoescape %}

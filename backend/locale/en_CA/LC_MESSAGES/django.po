@@ -34514,3 +34514,45 @@ msgstr ""
 msgctxt "book"
 msgid "Tax"
 msgstr ""
+
+msgid "Authenticator app turned on"
+msgstr ""
+
+msgid "An authenticator app was turned on for your Numo9 account."
+msgstr ""
+
+msgid "Authenticator app turned off"
+msgstr ""
+
+msgid "The authenticator app of your Numo9 account was turned off."
+msgstr ""
+
+msgid "New recovery codes"
+msgstr ""
+
+msgid "A new set of recovery codes for two-step verification was created for your Numo9 account. The previous codes no longer work."
+msgstr ""
+
+msgid "Your email address was changed"
+msgstr ""
+
+msgid "The email address of your Numo9 account was changed from %(from_email)s to %(to_email)s."
+msgstr ""
+
+msgid "An email address was removed"
+msgstr ""
+
+msgid "%(deleted_email)s was removed from your Numo9 account."
+msgstr ""
+
+msgid "Your password was set"
+msgstr ""
+
+msgid "A password was set for your Numo9 account."
+msgstr ""
+
+msgid "Revised invoice %(number)s from %(organisation)s"
+msgstr ""
+
+msgid "Hello,\n\nHere is revised invoice %(number)s (revision %(revision)s) for %(amount_due)s, due %(due_date)s. It replaces the version sent before. The PDF is attached.\n\nThank you for your business."
+msgstr ""

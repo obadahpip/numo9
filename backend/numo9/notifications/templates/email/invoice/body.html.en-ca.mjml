@@ -1,5 +1,6 @@
 {% extends "email/base.mjml" %}
-{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Invoice {{ number }}</mj-text>
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">{% if revision %}Revised invoice{% else %}Invoice{% endif %} {{ number }}</mj-text>{% if revision %}
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 8px">Revision {{ revision }} — replaces the version sent before.</mj-text>{% endif %}
         <mj-text padding="0 24px 12px">{{ message|linebreaksbr }}</mj-text>
         <mj-text font-size="16px" font-weight="700" padding="0 24px 4px">Amount due: {{ amount_due }}</mj-text>{% if due_date %}
         <mj-text padding="0 24px 12px">Due: {{ due_date }}</mj-text>{% endif %}{% if pay_url %}{% include "email/parts/pay_now.html.en-ca.mjml" %}{% endif %}

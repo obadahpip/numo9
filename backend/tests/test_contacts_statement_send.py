@@ -128,8 +128,8 @@ def test_email_in_the_contacts_language(org: Organisation, s3: str, captured: li
         row = send_statement(cedar, sample_statement(StatementKind.ACTIVITY), to=["ap@cedar.ca"])
     message = EmailMessage.platform_messages.get(public_id=row.email_messages[0])
     assert row.language == "fr-ca" and message.language == "fr-ca"
-    assert message.subject == "Relevé de Maple Leaf Supply Ltd. — 30 nov. 2026"
-    assert "relevé des opérations du 1 nov. 2026 au 30 nov. 2026" in message.text_body
+    assert message.subject == "État de compte de Maple Leaf Supply Ltd. — 30 nov. 2026"
+    assert "état de compte des opérations du 1 nov. 2026 au 30 nov. 2026" in message.text_body
 
 
 def test_nobody_to_email_is_refused(org: Organisation, s3: str) -> None:

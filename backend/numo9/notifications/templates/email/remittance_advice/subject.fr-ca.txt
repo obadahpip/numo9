@@ -1,0 +1,1 @@
+{% autoescape off %}Avis de paiement de {{ organisation }} — {{ amount }}{% endautoescape %}

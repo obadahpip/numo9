@@ -1,1 +1,1 @@
-{% autoescape off %}Facture {{ number }} de {{ organisation }}{% endautoescape %}
+{% autoescape off %}{% if revision %}Facture révisée{% else %}Facture{% endif %} {{ number }} de {{ organisation }}{% endautoescape %}

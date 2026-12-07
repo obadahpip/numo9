@@ -1,6 +1,6 @@
 {% autoescape off %}{{ message }}
 
-Invoice {{ number }}
+{% if revision %}Revised invoice {{ number }} (revision {{ revision }}) — replaces the version sent before{% else %}Invoice {{ number }}{% endif %}
 Amount due: {{ amount_due }}{% if due_date %}
 Due: {{ due_date }}{% endif %}
 

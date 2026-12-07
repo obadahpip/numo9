@@ -44,6 +44,7 @@ from numo9.security.scrubbing import scrub_text
 from numo9.tenancy.models import Organisation
 
 from .models import EMAIL_SENDABLE, EmailMessage, EmailStatus
+from .text import one_line
 
 logger = logging.getLogger("numo9.notifications.mail")
 
@@ -120,7 +121,7 @@ def queue_email(
         language=language,
         from_email=from_email or settings.DEFAULT_FROM_EMAIL,
         reply_to=reply_to,
-        subject=" ".join(subject.split())[:998],  # one header line, never a header injection
+        subject=one_line(subject)[:998],  # one header line, never a header injection
         text_body=text,
         html_body=html,
         headers=dict(headers or {}),

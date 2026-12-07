@@ -1,0 +1,9 @@
+{% autoescape off %}{{ message }}
+
+Credit note {{ number }}{% if invoice_number %} — credits invoice {{ invoice_number }}{% endif %}
+Total credit: {{ total }}{% if remaining %}
+Credit remaining: {{ remaining }}{% endif %}
+
+--
+{{ organisation }}
+{% endautoescape %}

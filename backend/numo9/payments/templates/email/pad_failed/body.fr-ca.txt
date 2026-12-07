@@ -2,7 +2,7 @@
 
 Votre débit préautorisé de {{ amount }} pour la facture {{ number }} de {{ organisation }} a été refusé par votre banque{% if reason %} ({{ reason }}){% endif %}. Aucun montant n’a été prélevé de votre compte.
 
-Il reste {{ amount_due }} à payer. Vous pouvez payer de nouveau ici :
+Il reste {{ amount_due }} à payer. Vous pouvez payer de nouveau ici :
 {{ link }}
 
 --
