@@ -32568,3 +32568,18 @@ msgstr ""
 #, python-format
 msgid "Xero keeps GST/HST, ITCs, PST and QST in one 820 Sales Tax account; Numo9 keeps each in its own account. The %(balance)s balance is split in proportion to the tax on your invoices and bills."
 msgstr ""
+
+#, python-format
+msgid "System account: the GIFI of Numo9's %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Closest Numo9 template account: %(name)s (%(score)d %% alike)."
+msgstr ""
+
+#, python-format
+msgid "The name contains “%(word)s”."
+msgstr ""
+
+msgid "The usual GIFI code for this kind of account."
+msgstr ""
