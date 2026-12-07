@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Deadline calendar — agenda (default) and week views">
+<title>Numo9 wireframe — Deadline calendar — agenda (default) and week views</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Lakeview CPA</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Dashboard</text>
+<text x="407.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Directory</text>
+<text x="515.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Staff</text>
+<text x="592.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Services</text>
+<text x="692.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Engagements</text>
+<text x="815.0" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Deadlines</text>
+<rect x="815.0" y="52" width="67.5" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Practice › Deadlines</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Deadline calendar</text>
+<rect x="1040" y="100" width="376" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1052" y="121" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Agenda (a)</text>
+<text x="1164" y="121" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Week (w)</text>
+<text x="1276" y="121" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Month (m)</text>
+<rect x="820" y="100" width="208" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="832" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="start">←   Today (t)   →     Dec 2026</text>
+<circle cx="1404" cy="90" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="94" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="146" width="1392" height="34" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="168" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Filters: Organisation ▾   Group ▾   Staff: Me ▾   Type ▾ (GST/HST, QST, payroll, corporate, slips, engagement, custom)   Status ▾ (upcoming, due soon, overdue, filed, paid)</text>
+<text x="24" y="206" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Agenda — next 60 days, grouped by day (default view: densest)</text>
+<rect x="24" y="226" width="880" height="26" rx="0" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="36" y="244" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Overdue</text>
+<rect x="24" y="256" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="281" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Mon 30 Nov</text>
+<rect x="150" y="266" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1"/>
+<rect x="150" y="266" width="4" height="20" rx="0" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1"/>
+<text x="160" y="280" font-size="10" fill="#111111" font-weight="500" text-anchor="start">● Payroll remittance</text>
+<text x="312" y="281" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Northwind Ltd · Payroll remittance (regular) Nov</text>
+<text x="760" y="281" font-size="12" fill="#111111" font-weight="600" text-anchor="end">$4,218.30</text>
+<rect x="776" y="267" width="76.2" height="18" rx="9" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="814.1" y="280" font-size="10" fill="#B42318" font-weight="700" text-anchor="middle">Overdue 7 d</text>
+<rect x="24" y="302" width="880" height="26" rx="0" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="36" y="320" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Today · Mon 7 Dec</text>
+<rect x="24" y="332" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="150" y="342" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1"/>
+<rect x="150" y="342" width="4" height="20" rx="0" fill="#1F6FEB" stroke="#1F6FEB" stroke-width="1"/>
+<text x="160" y="356" font-size="10" fill="#111111" font-weight="500" text-anchor="start">◆ GST/HST</text>
+<text x="312" y="357" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Maple &amp; Pine Supply · GST/HST return Jul–Sep 2026</text>
+<text x="760" y="357" font-size="12" fill="#111111" font-weight="600" text-anchor="end">$12,904.00</text>
+<rect x="776" y="343" width="51.4" height="18" rx="9" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="801.7" y="356" font-size="10" fill="#B42318" font-weight="700" text-anchor="middle">At risk</text>
+<rect x="24" y="378" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="150" y="388" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1"/>
+<rect x="150" y="388" width="4" height="20" rx="0" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1"/>
+<text x="160" y="402" font-size="10" fill="#111111" font-weight="500" text-anchor="start">● Payroll remittance</text>
+<text x="312" y="403" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Maple &amp; Pine Supply · Payroll remittance (accelerated 2) 1–7 Dec</text>
+<text x="760" y="403" font-size="12" fill="#111111" font-weight="600" text-anchor="end">—</text>
+<rect x="776" y="389" width="57.6" height="18" rx="9" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="804.8" y="402" font-size="10" fill="#B54708" font-weight="700" text-anchor="middle">Due soon</text>
+<rect x="24" y="424" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="449" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Tue 15 Dec</text>
+<rect x="150" y="434" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#B54708" stroke-width="1"/>
+<rect x="150" y="434" width="4" height="20" rx="0" fill="#B54708" stroke="#B54708" stroke-width="1"/>
+<text x="160" y="448" font-size="10" fill="#111111" font-weight="500" text-anchor="start">▲ Corporate tax</text>
+<text x="312" y="449" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Northwind Ltd · Corporate instalment (2027)</text>
+<text x="760" y="449" font-size="12" fill="#111111" font-weight="600" text-anchor="end">$2,500.00</text>
+<rect x="776" y="435" width="57.6" height="18" rx="9" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="804.8" y="448" font-size="10" fill="#344054" font-weight="700" text-anchor="middle">Upcoming</text>
+<rect x="24" y="470" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="495" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Thu 31 Dec</text>
+<rect x="150" y="480" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#7E57C2" stroke-width="1"/>
+<rect x="150" y="480" width="4" height="20" rx="0" fill="#7E57C2" stroke="#7E57C2" stroke-width="1"/>
+<text x="160" y="494" font-size="10" fill="#111111" font-weight="500" text-anchor="start">◇ QST</text>
+<text x="312" y="495" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Lac-Brome Inc · QST return Nov 2026</text>
+<text x="760" y="495" font-size="12" fill="#111111" font-weight="600" text-anchor="end">—</text>
+<rect x="776" y="481" width="94.8" height="18" rx="9" fill="#FEF0C7" stroke="#FEF0C7" stroke-width="1"/>
+<text x="823.4" y="494" font-size="10" fill="#B54708" font-weight="700" text-anchor="middle">Filed · unpaid</text>
+<rect x="24" y="516" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="541" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Mon 4 Jan</text>
+<rect x="150" y="526" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="150" y="526" width="4" height="20" rx="0" fill="#98A2B3" stroke="#98A2B3" stroke-width="1"/>
+<text x="160" y="540" font-size="10" fill="#111111" font-weight="500" text-anchor="start">✎ Custom</text>
+<text x="312" y="541" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Call Ana Ruiz about T2 records (custom, editable)</text>
+<text x="760" y="541" font-size="12" fill="#111111" font-weight="600" text-anchor="end"></text>
+<rect x="776" y="527" width="57.6" height="18" rx="9" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="804.8" y="540" font-size="10" fill="#344054" font-weight="700" text-anchor="middle">Upcoming</text>
+<rect x="24" y="562" width="880" height="40" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="587" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Mon 1 Mar</text>
+<rect x="150" y="572" width="150" height="20" rx="4" fill="#FFFFFF" stroke="#C11574" stroke-width="1"/>
+<rect x="150" y="572" width="4" height="20" rx="0" fill="#C11574" stroke="#C11574" stroke-width="1"/>
+<text x="160" y="586" font-size="10" fill="#111111" font-weight="500" text-anchor="start">■ Slips (T4/T4A/T5/RL-1)</text>
+<text x="312" y="587" font-size="12" fill="#111111" font-weight="400" text-anchor="start">All employers · T4 / T4A / RL-1 2026 (28 Feb rolled to 1 Mar)</text>
+<text x="760" y="587" font-size="12" fill="#111111" font-weight="600" text-anchor="end"></text>
+<rect x="776" y="573" width="57.6" height="18" rx="9" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="804.8" y="586" font-size="10" fill="#344054" font-weight="700" text-anchor="middle">Upcoming</text>
+<circle cx="916" cy="244" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="916" y="248" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="916" cy="330" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="916" y="334" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="630" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Org without assignment disappears on the next request; stopped filers show no deadlines after the stop date.</text>
+<circle cx="916" cy="626" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="916" y="630" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="940" y="206" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Week (w) — Mon 7 … Sun 13 Dec</text>
+<rect x="940" y="220" width="68" height="420" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="946" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Mon 7</text>
+<rect x="1008" y="220" width="68" height="420" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1014" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Tue 8</text>
+<rect x="1076" y="220" width="68" height="420" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1082" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Wed 9</text>
+<rect x="1144" y="220" width="68" height="420" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1150" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Thu 10</text>
+<rect x="1212" y="220" width="68" height="420" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1218" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Fri 11</text>
+<rect x="1280" y="220" width="68" height="420" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1286" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Sat 12</text>
+<rect x="1348" y="220" width="68" height="420" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1354" y="238" font-size="10" fill="#344054" font-weight="600" text-anchor="start">Sun 13</text>
+<rect x="942" y="250" width="64" height="20" rx="4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1"/>
+<rect x="942" y="250" width="4" height="20" rx="0" fill="#1F6FEB" stroke="#1F6FEB" stroke-width="1"/>
+<text x="952" y="264" font-size="10" fill="#111111" font-weight="500" text-anchor="start">◆ M&amp;P Q3</text>
+<rect x="942" y="274" width="64" height="20" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1"/>
+<rect x="942" y="274" width="4" height="20" rx="0" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1"/>
+<text x="952" y="288" font-size="10" fill="#111111" font-weight="500" text-anchor="start">● M&amp;P 1–7</text>
+<rect x="1078" y="250" width="64" height="20" rx="4" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<rect x="1078" y="250" width="4" height="20" rx="0" fill="#475467" stroke="#475467" stroke-width="1"/>
+<text x="1088" y="264" font-size="10" fill="#111111" font-weight="500" text-anchor="start">★ Birch</text>
+<rect x="1214" y="250" width="64" height="20" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1"/>
+<rect x="1214" y="250" width="4" height="20" rx="0" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1"/>
+<text x="1224" y="264" font-size="10" fill="#111111" font-weight="500" text-anchor="start">● M&amp;P 8–14</text>
+<circle cx="1404" cy="238" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="242" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="940" y="660" width="476" height="110" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="952" y="682" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Empty and loading states</text>
+<text x="952" y="704" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">No deadlines in this range — change the filters or the dates.</text>
+<text x="952" y="724" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Skeleton rows while loading; errors keep the filters and offer Retry.</text>
+<text x="952" y="744" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Times: due 23:59 in the organisation's time zone.</text>
+<circle cx="1404" cy="676" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="680" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="836" width="1392" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="856" font-size="11" fill="#5B6472" font-weight="600" text-anchor="start">Legend (colour + icon, never colour alone):</text>
+<rect x="286" y="845" width="4" height="14" rx="0" fill="#1F6FEB" stroke="#1F6FEB" stroke-width="1"/>
+<text x="294" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">◆ GST/HST</text>
+<rect x="366.8" y="845" width="4" height="14" rx="0" fill="#7E57C2" stroke="#7E57C2" stroke-width="1"/>
+<text x="374.8" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">◇ QST</text>
+<rect x="422.0" y="845" width="4" height="14" rx="0" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1"/>
+<text x="430.0" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">● Payroll remittance</text>
+<rect x="573.2" y="845" width="4" height="14" rx="0" fill="#B54708" stroke="#B54708" stroke-width="1"/>
+<text x="581.2" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">▲ Corporate tax</text>
+<rect x="692.4000000000001" y="845" width="4" height="14" rx="0" fill="#C11574" stroke="#C11574" stroke-width="1"/>
+<text x="700.4000000000001" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">■ Slips (T4/T4A/T5/RL-1)</text>
+<rect x="869.2" y="845" width="4" height="14" rx="0" fill="#475467" stroke="#475467" stroke-width="1"/>
+<text x="877.2" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">★ Engagement</text>
+<rect x="969.2" y="845" width="4" height="14" rx="0" fill="#98A2B3" stroke="#98A2B3" stroke-width="1"/>
+<text x="977.2" y="856" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✎ Custom</text>
+</svg>

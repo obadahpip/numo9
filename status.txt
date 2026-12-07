@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2111   Remaining: 676   Progress: 75.74%
+TOTAL ATOMIC TASKS: 2787   Completed: 2112   Remaining: 675   Progress: 75.78%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2683,7 +2683,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-03-T15 — Tests: isolation (upload to Org 2 impossible), state machine, reminders
 
 [O-04]
-❌ O-04-T01 — Figma: month/week/agenda, side panel, filter bar, risk badges
+✅ O-04-T01 — Figma: month/week/agenda, side panel, filter bar, risk badges
 ❌ O-04-T02 — Deadline model (org, type enum gst_hst_return, gst_hst_payment, qst_return, qst_payment, payroll_remittance, corp_instalment, corp_balance_due, t2, t4, t4a, t5, rl1, engagement, custom; registration ref, period_start/end, due_at, status, source_ref, natural_key unique) + migration
 ❌ O-04-T03 — BusinessDayCalendar service (CA federal + provincial holidays table, roll-forward rule configurable)
 ❌ O-04-T04 — Generator: GST/HST & QST deadlines from G-03a periods (return + payment, monthly/quarterly 1 month, annual 3 months + instalments)
