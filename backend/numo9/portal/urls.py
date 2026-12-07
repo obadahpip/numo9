@@ -19,6 +19,18 @@ urlpatterns = [
     path(f"{ORG}taxes", api.PortalTaxesView.as_view(), name="portal-taxes"),
     path(f"{ORG}loans", api.PortalLoansView.as_view(), name="portal-loans"),
     path(f"{ORG}account", api.PortalAccountView.as_view(), name="portal-account"),
+    # Signatures (O-05-T12).
+    path(f"{ORG}signatures", api.PortalSignatureListView.as_view(), name="portal-signatures"),
+    path(
+        f"{ORG}signatures/<uuid:public_id>",
+        api.PortalSignatureView.as_view(),
+        name="portal-signature",
+    ),
+    path(
+        f"{ORG}signatures/<uuid:public_id>/sign",
+        api.PortalSignView.as_view(),
+        name="portal-signature-sign",
+    ),
     # Approvals inbox (O-05-T11).
     path(
         f"{ORG}approvals", approvals_api.PortalApprovalListView.as_view(), name="portal-approvals"

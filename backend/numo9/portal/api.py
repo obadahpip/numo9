@@ -22,6 +22,9 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
   the U-03 entitlements, the U-04 billing overview, the founding slot and the product / feature
   matrix; ``organisation.billing.view`` (owners), ``portal.home.read`` (a read: open while the
   organisation is read-only).
+- ``GET o/<org>/portal/signatures``, ``GET signatures/<id>``, ``POST signatures/<id>/sign``
+  ``{consent, typed_name}`` — engagement letters to sign and signed, with consent text and
+  evidence (O-05-T12, ``signatures.py``); an Owner signs: the O-02 flow (engaged).
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -39,7 +42,7 @@ from typing import Any
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -264,6 +267,109 @@ class PortalAccountView(PortalView):
         from .account import account
 
         return Response(account(portal_of(request).organisation))
+
+
+def _language(request: Request) -> str:
+    from django.utils import translation
+
+    return translation.get_language() or "en-ca"
+
+
+class PortalSignatureListView(PortalView):
+    required_feature = "portal.requests.read"
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_signatures",
+        summary="Engagement letters to sign and signed, with consent text and evidence",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.practice.signature_flow import is_owner
+
+        from .signatures import letters
+
+        access = portal_of(request)
+        body = letters(access.organisation, _language(request))
+        body["may_sign"] = is_owner(request.user, access.organisation)
+        return Response(body)
+
+
+class PortalSignatureView(PortalView):
+    required_feature = "portal.requests.read"
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_signature",
+        summary="One engagement letter with its consent text or signature evidence",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from numo9.practice.signature_flow import is_owner
+
+        from .signatures import find, row
+
+        access = portal_of(request)
+        letter = find(access.organisation, public_id)
+        if letter is None:
+            raise NotFound
+        body = row(letter, _language(request))
+        body["may_sign"] = is_owner(request.user, access.organisation)
+        return Response(body)
+
+
+class SignSerializer(serializers.Serializer[Any]):
+    consent = serializers.BooleanField()
+    typed_name = serializers.CharField(max_length=300, allow_blank=True)
+
+
+class PortalSignView(PortalView):
+    required_feature = "portal.requests.write"
+
+    @requires_permission(VIEW)  # an Owner signs (checked by the flow)
+    @extend_schema(
+        operation_id="portal_signature_sign",
+        summary="Sign an engagement letter: consent and typed name (Owner)",
+        request=SignSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from django.core.exceptions import ValidationError
+
+        from numo9.audit.context import client_ip
+
+        from .signatures import find, row, sign
+
+        access = portal_of(request)
+        letter = find(access.organisation, public_id)
+        if letter is None:
+            raise NotFound
+        payload = SignSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            signed = sign(
+                letter,
+                request.user,
+                typed_name=payload.validated_data["typed_name"],
+                consent=payload.validated_data["consent"],
+                ip=client_ip(request),
+                user_agent=str(request.META.get("HTTP_USER_AGENT", "")),
+            )
+        except ValidationError as error:
+            code = error.code or "portal.signature.refused"
+            if code == "practice.signature.not_owner":
+                raise PermissionDenied(detail=error.messages[0], code=code) from None
+            if code in ("practice.signature.consent", "portal.signature.typed_name"):
+                field = "consent" if code == "practice.signature.consent" else "typed_name"
+                return Response(
+                    {field: [error.messages[0]], "code": code, "detail": error.messages[0]},
+                    status=400,
+                )
+            return Response({"detail": error.messages[0], "code": code}, status=409)
+        signed.refresh_from_db()
+        return Response(
+            row(find(access.organisation, signed.public_id) or signed, _language(request))
+        )
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

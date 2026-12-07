@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2320   Remaining: 467   Progress: 83.24%
+TOTAL ATOMIC TASKS: 2787   Completed: 2321   Remaining: 466   Progress: 83.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2739,7 +2739,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-05-T09 — Subscription & package panel (package, products, renewal, trial days, founding badge, feature matrix, platform invoices)
 ✅ O-05-T10 — Messages: PortalThread, PortalMessage models (org, participants, body sanitised, attachments A-06) + API + UI with unread counts
 ✅ O-05-T11 — Approvals inbox: approve/reject items (bills, pay runs, tax payments, engagements) via existing approval services with A-03 limits
-❌ O-05-T12 — Signature UI (SignatureBlock, consent text, typed name, evidence summary) using O-02-T05
+✅ O-05-T12 — Signature UI (SignatureBlock, consent text, typed name, evidence summary) using O-02-T05
 ❌ O-05-T13 — Documents & requests section (O-03-T11 embedded)
 ❌ O-05-T14 — Gated tiles: explicit gate panel with package names and compare link (never redirect)
 ❌ O-05-T15 — State banners for trial / grace / read-only (explain + action)

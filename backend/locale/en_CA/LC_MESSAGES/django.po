@@ -33695,3 +33695,7 @@ msgstr ""
 
 msgid "Open it in the app to decide."
 msgstr ""
+
+#, python-format
+msgid "Type your full name as it appears on your account: %(name)s."
+msgstr ""

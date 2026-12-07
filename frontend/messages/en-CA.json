@@ -15851,5 +15851,33 @@
     "loadFailed": "Your approvals couldn't be loaded.",
     "retry": "Try again",
     "loading": "Loading…"
+  },
+  "portalSign": {
+    "title": "Sign the engagement letter",
+    "signedTitle": "Engagement letter signed",
+    "facts": "{practice} · {number} · version {version}",
+    "fingerprint": "Fingerprint (SHA-256): {sha}",
+    "openPdf": "Open the letter (PDF)",
+    "showText": "Read the letter here",
+    "consent": "Consent",
+    "typedName": "Type your full name",
+    "typedNameHelp": "As on your account: {name}",
+    "sign": "Sign",
+    "signing": "Signing…",
+    "evidence": "Signature evidence",
+    "evSigner": "Signed by",
+    "evWhen": "Signed on",
+    "evIp": "IP address",
+    "evBrowser": "Browser",
+    "evFingerprint": "Letter fingerprint",
+    "evConsent": "Consent given",
+    "certificate": "Download the signature certificate",
+    "engaged": "Your accountant can start: the engagement is now in place.",
+    "ownerOnly": "Only an owner of the organisation signs engagement letters.",
+    "notPending": "This letter isn't waiting for a signature.",
+    "back": "Back to documents",
+    "loadFailed": "The letter couldn't be loaded.",
+    "retry": "Try again",
+    "loading": "Loading…"
   }
 }

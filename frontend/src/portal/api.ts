@@ -242,6 +242,28 @@ export interface ApprovalItem {
   sign?: boolean;
 }
 
+export interface PortalLetter {
+  id: string;
+  version: number;
+  status: string;
+  status_label: string;
+  language: string;
+  text: string;
+  sha256: string;
+  document: string | null;
+  sent_at: string | null;
+  signed_at: string | null;
+  signer: { name: string; email: string } | null;
+  signer_ip: string | null;
+  signer_user_agent: string;
+  consent_text: string;
+  certificate: string | null;
+  certificate_sha256: string;
+  consent: string;
+  engagement: { id: string; number: string; title: string; status: string; practice: string };
+  may_sign?: boolean;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -284,6 +306,17 @@ export const portalApi = {
     apiRequest<{ status?: string; detail?: string; code?: string }>(
       portalUrl(org, `approvals/${kind}/${id}/${action}`),
       { method: "POST", body: { reason } },
+    ),
+  signatures: (org: string) =>
+    apiRequest<{ pending: PortalLetter[]; signed: PortalLetter[]; may_sign: boolean }>(
+      portalUrl(org, "signatures"),
+    ),
+  signature: (org: string, id: string) =>
+    apiRequest<PortalLetter>(portalUrl(org, `signatures/${id}`)),
+  sign: (org: string, id: string, body: { consent: boolean; typed_name: string }) =>
+    apiRequest<PortalLetter & { detail?: string; code?: string }>(
+      portalUrl(org, `signatures/${id}/sign`),
+      { method: "POST", body },
     ),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>

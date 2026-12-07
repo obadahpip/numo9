@@ -15851,5 +15851,33 @@
     "loadFailed": "Vos approbations n’ont pas pu être chargées.",
     "retry": "Réessayer",
     "loading": "Chargement…"
+  },
+  "portalSign": {
+    "title": "Signer la lettre de mission",
+    "signedTitle": "Lettre de mission signée",
+    "facts": "{practice} · {number} · version {version}",
+    "fingerprint": "Empreinte (SHA-256) : {sha}",
+    "openPdf": "Ouvrir la lettre (PDF)",
+    "showText": "Lire la lettre ici",
+    "consent": "Consentement",
+    "typedName": "Tapez votre nom complet",
+    "typedNameHelp": "Comme sur votre compte : {name}",
+    "sign": "Signer",
+    "signing": "Signature en cours…",
+    "evidence": "Preuve de signature",
+    "evSigner": "Signé par",
+    "evWhen": "Signé le",
+    "evIp": "Adresse IP",
+    "evBrowser": "Navigateur",
+    "evFingerprint": "Empreinte de la lettre",
+    "evConsent": "Consentement donné",
+    "certificate": "Télécharger le certificat de signature",
+    "engaged": "Votre comptable peut commencer : le mandat est maintenant en place.",
+    "ownerOnly": "Seul un propriétaire de l’organisation signe les lettres de mission.",
+    "notPending": "Cette lettre n’attend pas de signature.",
+    "back": "Retour aux documents",
+    "loadFailed": "La lettre n’a pas pu être chargée.",
+    "retry": "Réessayer",
+    "loading": "Chargement…"
   }
 }
