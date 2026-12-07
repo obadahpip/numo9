@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pre-authorized debit mandate setup page (public, mobile) and outcomes (P-04)">
+<title>Numo9 wireframe — Pre-authorized debit mandate setup page (public, mobile) and outcomes (P-04)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Set up automatic payments — public mandate page (360 px phone) and its outcomes</text>
+<rect x="24" y="64" width="360" height="760" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="40" y="84" width="44" height="44" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="62" y="111" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="middle">MP</text>
+<text x="96" y="104" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="96" y="122" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">For Birch Lane Bakery Ltd.</text>
+<circle cx="370" cy="88" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="370" y="92" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="40" y="164" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Set up automatic payments</text>
+<text x="40" y="186" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Your recurring invoices will be collected on their</text>
+<text x="40" y="202" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">due date. You'll get each invoice by email first.</text>
+<rect x="40" y="222" width="160" height="40" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="120" y="247" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Bank account (PAD)</text>
+<rect x="208" y="222" width="160" height="40" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="288" y="247" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Card</text>
+<circle cx="370" cy="234" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="370" y="238" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="40" y="276" width="328" height="250" rx="8" fill="#F9FAFB" stroke="#5B6472" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="204" y="364" font-size="13" fill="#5B6472" font-weight="700" text-anchor="middle">Stripe Payment Element</text>
+<text x="204" y="386" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">(setup mode — bank login or</text>
+<text x="204" y="402" font-size="11" fill="#5B6472" font-weight="400" text-anchor="middle">transit / institution / account entered at Stripe)</text>
+<text x="204" y="434" font-size="11" fill="#5B6472" font-weight="600" text-anchor="middle">PAD agreement text shown by Stripe</text>
+<circle cx="370" cy="284" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="370" y="288" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="40" y="544" width="328" height="44" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="204.0" y="570.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Authorize debits</text>
+<circle cx="370" cy="556" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="370" y="560" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="40" y="612" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Your bank details go to Stripe, never to Maple &amp; Pine</text>
+<text x="40" y="628" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">or Numo9. You can cancel this authorization at any time.</text>
+<rect x="40" y="654" width="328" height="36" rx="6" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="52" y="677" font-size="11" fill="#175CD3" font-weight="600" text-anchor="start">Status: ready to authorize (announced)</text>
+<circle cx="370" cy="664" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="370" y="668" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="430" y="80" width="450" height="150" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="450" y="98" width="160" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="530.0" y="113" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Authorized</text>
+<text x="450" y="150" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Automatic payments are set up — TD Canada Trust •••• 6789.</text>
+<text x="450" y="172" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Invoices from Maple &amp; Pine will be debited on their due date.</text>
+<circle cx="866" cy="90" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="866" y="94" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="430" y="260" width="450" height="150" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="450" y="278" width="160" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="530.0" y="293" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Verification pending</text>
+<text x="450" y="330" font-size="12" fill="#111111" font-weight="600" text-anchor="start">We sent two small deposits to your account.</text>
+<text x="450" y="352" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Enter their amounts from the email Stripe sent you (1–2 business days).</text>
+<circle cx="866" cy="270" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="866" y="274" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="430" y="440" width="450" height="150" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="450" y="458" width="160" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="530.0" y="473" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Link expired or used</text>
+<text x="450" y="510" font-size="12" fill="#111111" font-weight="600" text-anchor="start">This setup link no longer works.</text>
+<text x="450" y="532" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Ask Maple &amp; Pine Supply Co. for a new one.</text>
+<circle cx="866" cy="450" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="866" y="454" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+<rect x="430" y="620" width="450" height="150" rx="12" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="450" y="638" width="160" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="530.0" y="653" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Already set up</text>
+<text x="450" y="690" font-size="12" fill="#111111" font-weight="600" text-anchor="start">A payment method is already on file (Visa •••• 4242).</text>
+<text x="450" y="712" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Setting up a new one replaces it.</text>
+<circle cx="866" cy="630" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="866" y="634" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">9</text>
+<text x="900" y="100" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Rules</text>
+<text x="900" y="128" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Public page, no sign-in: the random setup link is the credential (hashed).</text>
+<text x="900" y="150" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Bank (PAD, CAD) or card; Stripe shows the Canadian PAD agreement.</text>
+<text x="900" y="172" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Instant verification or micro-deposits (pending state).</text>
+<text x="900" y="194" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Numo9 stores the Stripe ids, status, last 4 and bank name only.</text>
+<text x="900" y="216" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Every state change is announced in a live region; 44 px targets.</text>
+</svg>

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2264   Remaining: 523   Progress: 81.23%
+TOTAL ATOMIC TASKS: 2787   Completed: 2265   Remaining: 522   Progress: 81.27%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2765,7 +2765,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ O-06-T13 — Tests: filters by staff and org (acceptance), generator idempotency
 
 [P-04]
-❌ P-04-T01 — Figma: mandate setup page, contact panel, auto-collect toggle
+✅ P-04-T01 — Figma: mandate setup page, contact panel, auto-collect toggle
 ❌ P-04-T02 — PaymentMandate model (org, contact, stripe_customer_id, payment_method_id, mandate_id, method acss_debit/card, status, display_last4, bank_name, revoked_at) + migration
 ❌ P-04-T03 — Stripe Customer per contact on connected account (idempotent create)
 ❌ P-04-T04 — SetupIntent flow (ACSS Debit with micro-deposit/instant verification; card) via public tokenised mandate link
