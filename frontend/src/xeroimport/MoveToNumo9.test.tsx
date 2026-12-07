@@ -190,3 +190,19 @@ it("error, loading-to-error and locked states", async () => {
   renderWithIntl(<MoveToNumo9 org="other" />);
   expect(await screen.findByText(/move from Xero was finalised on 2026-07-01/)).toBeInTheDocument();
 });
+
+it("verify step opens the column mapping of a file", async () => {
+  const user = userEvent.setup();
+  batches = [BATCH];
+  renderWithIntl(<MoveToNumo9 org="acme" />);
+  await user.upload(
+    await screen.findByLabelText("Xero export files"),
+    csv("refined_manual_journals.csv"),
+  );
+  await screen.findByText("Manual journals");
+  await user.click(screen.getByRole("button", { name: "Verify my files" }));
+  await user.click(
+    screen.getByRole("button", { name: "Map columns of refined_manual_journals.csv" }),
+  );
+  await waitFor(() => expect(calls.some((c) => c.url.includes("/files/f1/columns"))).toBe(true));
+});

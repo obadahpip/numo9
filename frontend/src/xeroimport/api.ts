@@ -78,6 +78,22 @@ export interface Batch {
   files?: ImportFile[];
 }
 
+export interface ColumnSuggestion {
+  header: string;
+  field: string;
+  confidence: "profile" | "saved" | "exact" | "similar" | "none";
+  samples: string[];
+}
+
+export interface ColumnsProposal {
+  file: ImportFile;
+  export_type: ExportType;
+  profile: string;
+  columns: ColumnSuggestion[];
+  fields: { key: string; label: string; required: boolean }[];
+  export_types: { key: ExportType; label: string }[];
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -110,4 +126,18 @@ export const xeroImportApi = {
     file: string,
     changes: { export_type?: ExportType; date_format?: DateFormat },
   ) => apiRequest<ImportFile>(fileUrl(org, batch, file), { method: "PATCH", body: changes }),
+  columns: (org: string, batch: string, file: string, exportType?: ExportType) =>
+    apiRequest<ColumnsProposal>(
+      `${fileUrl(org, batch, file)}/columns${exportType ? `?export_type=${exportType}` : ""}`,
+    ),
+  confirmColumns: (
+    org: string,
+    batch: string,
+    file: string,
+    body: { columns: Record<string, string>; export_type?: ExportType; save_as?: string },
+  ) =>
+    apiRequest<ImportFile | (Refusal & { errors?: { message: string }[] })>(
+      `${fileUrl(org, batch, file)}/columns`,
+      { method: "PUT", body },
+    ),
 };

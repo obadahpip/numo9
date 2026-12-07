@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2193   Remaining: 594   Progress: 78.69%
+TOTAL ATOMIC TASKS: 2787   Completed: 2194   Remaining: 593   Progress: 78.72%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2857,7 +2857,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T23 — Fixed-asset mapper: register → I-01 assets with cost, in-service date, accumulated depreciation; book method mapping; CCA class suggestion (keyword + account → class, e.g. furniture → Class 8 20 %, computers → Class 50 55 %, vehicles → Class 10 / 10.1 by cost) with UCC opening entered/derived
 ✅ T-01-T24 — Mapping review API: GET/PATCH /api/v1/imports/xero/batches/{id}/decisions?kind= with bulk accept, filter by status, keyboard-friendly pagination; permission data.import
 ✅ T-01-T25 — Wizard step 1–2 UI: start screen, conversion date, file checklist with help, drop zone, file cards with detected type/encoding/date format/preview
-❌ T-01-T26 — Column-mapping UI (MappingGrid) with saved profiles
+✅ T-01-T26 — Column-mapping UI (MappingGrid) with saved profiles
 ❌ T-01-T27 — Review UI — Accounts tab: retype/renumber/split/GIFI suggestion chips with reason tooltips, accept/change/skip, bulk accept per group, keyboard shortcuts
 ❌ T-01-T28 — Review UI — Tax codes, Contacts (duplicates merge cards, role picker), Items, Fixed assets (CCA class picker) tabs
 ❌ T-01-T29 — Dry-run engine: runs all loaders inside a transaction that is rolled back (SAVEPOINT per type) and records would-create/update/skip/reject counts, totals, projected TB

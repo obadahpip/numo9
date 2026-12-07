@@ -9,8 +9,9 @@
  *    of each type are detected; a drop zone for several files at once (Ctrl+U opens the picker);
  *    a card per file: loading while it is read, its detected type, encoding, rows and date format,
  *    or why it was refused / can't be read.
- * 2. **Check files** — each card with the type and date format the person may correct (and why
- *    the date format was chosen), the closest types of an unknown file, and a 20-row preview.
+ * 2. **Verify files** — each card with the type and date format the person may correct (and why
+ *    the date format was chosen), the closest types of an unknown file, a 20-row preview and the
+ *    column mapping (T-01-T26, ``MappingGrid``) for unknown or renamed headers.
  * 3 … 6 are the review, dry run, import and finalise steps (T-01-T26 …), shown through `renderStep`.
  *
  * States: loading, error (retry), empty (no files yet), partial (some files), locked (finalised
@@ -31,6 +32,7 @@ import {
   type Refusal,
 } from "./api";
 import { DATE_LABELS, STEP_LABELS, STEPS, TYPE_HELP, TYPE_LABELS, type StepKey } from "./labels";
+import { MappingGrid } from "./MappingGrid";
 import { xm } from "./messages";
 
 interface Card {
@@ -68,6 +70,7 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
   const [date, setDate] = useState("");
   const [cards, setCards] = useState<Card[]>([]);
   const [preview, setPreview] = useState<string | null>(null);
+  const [mapping, setMapping] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -363,6 +366,30 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
                   <DateWhy file={card.file} fm={fm} />
                   {card.file.export_type === "unknown" ? (
                     <Closest file={card.file} fm={fm} />
+                  ) : null}
+                  <Button
+                    variant="secondary"
+                    onClick={() => setMapping(mapping === card.key ? null : card.key)}
+                  >
+                    {fm(xm.mapColumns, { name: card.file.name })}
+                  </Button>
+                  {mapping === card.key ? (
+                    <MappingGrid
+                      org={org}
+                      batchId={batch.id}
+                      file={card.file}
+                      onCancel={() => setMapping(null)}
+                      onConfirmed={(made) => {
+                        setCards((current) =>
+                          current.map((c) =>
+                            c.key === card.key
+                              ? { ...c, file: { ...made, check: c.file?.check } }
+                              : c,
+                          ),
+                        );
+                        setMapping(null);
+                      }}
+                    />
                   ) : null}
                   <Button
                     variant="ghost"

@@ -14866,6 +14866,26 @@
       "unknown": "Unknown file"
     },
     "unreadable": "{name} can't be read",
-    "ymd": "Year first (2026-12-31)"
+    "ymd": "Year first (2026-12-31)",
+    "confirmMapping": "Confirm mapping",
+    "dontImport": "Don't import",
+    "fromExact": "Same name",
+    "fromNone": "Needs attention",
+    "fromProfile": "Saved profile",
+    "fromSaved": "Saved mapping",
+    "fromSimilar": "Similar name",
+    "mapCaption": "File columns and the Numo9 fields they go to (↑ / ↓ move between fields)",
+    "mapColumn": "File column",
+    "mapColumns": "Map columns of {name}",
+    "mapField": "Numo9 field",
+    "mapFieldFor": "Numo9 field for {column}",
+    "mapSamples": "Sample values",
+    "mapSource": "Suggested by",
+    "mapTitle": "Map the columns of {name}",
+    "profileApplied": "Saved profile applied: {name}",
+    "requiredDone": "Every required field has a column.",
+    "requiredField": "{label} (required)",
+    "requiredMissing": "Still to map: {fields}",
+    "saveAs": "Save as a profile for the practice (optional)"
   }
 }

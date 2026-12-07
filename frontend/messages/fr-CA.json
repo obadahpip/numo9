@@ -14866,6 +14866,26 @@
       "unknown": "Fichier inconnu"
     },
     "unreadable": "{name} est illisible",
-    "ymd": "Année en premier (2026-12-31)"
+    "ymd": "Année en premier (2026-12-31)",
+    "confirmMapping": "Confirmer la correspondance",
+    "dontImport": "Ne pas importer",
+    "fromExact": "Même nom",
+    "fromNone": "À vérifier",
+    "fromProfile": "Profil enregistré",
+    "fromSaved": "Correspondance enregistrée",
+    "fromSimilar": "Nom semblable",
+    "mapCaption": "Colonnes du fichier et champs Numo9 correspondants (↑ / ↓ pour passer d’un champ à l’autre)",
+    "mapColumn": "Colonne du fichier",
+    "mapColumns": "Associer les colonnes de {name}",
+    "mapField": "Champ Numo9",
+    "mapFieldFor": "Champ Numo9 pour {column}",
+    "mapSamples": "Exemples de valeurs",
+    "mapSource": "Suggéré par",
+    "mapTitle": "Associer les colonnes de {name}",
+    "profileApplied": "Profil enregistré appliqué : {name}",
+    "requiredDone": "Chaque champ obligatoire a une colonne.",
+    "requiredField": "{label} (obligatoire)",
+    "requiredMissing": "Reste à associer : {fields}",
+    "saveAs": "Enregistrer comme profil du cabinet (facultatif)"
   }
 }

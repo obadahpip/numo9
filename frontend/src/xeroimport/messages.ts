@@ -324,4 +324,104 @@ export const xm = defineMessages({
       "Copy the tax rates page into a spreadsheet with its name, rate and component columns.",
     description: "How to export: tax rates",
   },
+  mapTitle: {
+    id: "xeroImport.mapTitle",
+    defaultMessage: "Map the columns of {name}",
+    description: "Mapping heading",
+  },
+  mapCaption: {
+    id: "xeroImport.mapCaption",
+    defaultMessage: "File columns and the Numo9 fields they go to (↑ / ↓ move between fields)",
+    description: "Mapping table caption",
+  },
+  mapColumn: {
+    id: "xeroImport.mapColumn",
+    defaultMessage: "File column",
+    description: "Mapping column header",
+  },
+  mapSamples: {
+    id: "xeroImport.mapSamples",
+    defaultMessage: "Sample values",
+    description: "Mapping column header",
+  },
+  mapField: {
+    id: "xeroImport.mapField",
+    defaultMessage: "Numo9 field",
+    description: "Mapping column header",
+  },
+  mapSource: {
+    id: "xeroImport.mapSource",
+    defaultMessage: "Suggested by",
+    description: "Mapping column header",
+  },
+  mapFieldFor: {
+    id: "xeroImport.mapFieldFor",
+    defaultMessage: "Numo9 field for {column}",
+    description: "Field picker label",
+  },
+  dontImport: {
+    id: "xeroImport.dontImport",
+    defaultMessage: "Don't import",
+    description: "Field option",
+  },
+  requiredField: {
+    id: "xeroImport.requiredField",
+    defaultMessage: "{label} (required)",
+    description: "Field option",
+  },
+  fromProfile: {
+    id: "xeroImport.fromProfile",
+    defaultMessage: "Saved profile",
+    description: "Suggestion source",
+  },
+  fromSaved: {
+    id: "xeroImport.fromSaved",
+    defaultMessage: "Saved mapping",
+    description: "Suggestion source",
+  },
+  fromExact: {
+    id: "xeroImport.fromExact",
+    defaultMessage: "Same name",
+    description: "Suggestion source",
+  },
+  fromSimilar: {
+    id: "xeroImport.fromSimilar",
+    defaultMessage: "Similar name",
+    description: "Suggestion source",
+  },
+  fromNone: {
+    id: "xeroImport.fromNone",
+    defaultMessage: "Needs attention",
+    description: "Suggestion source",
+  },
+  profileApplied: {
+    id: "xeroImport.profileApplied",
+    defaultMessage: "Saved profile applied: {name}",
+    description: "Mapping status",
+  },
+  requiredMissing: {
+    id: "xeroImport.requiredMissing",
+    defaultMessage: "Still to map: {fields}",
+    description: "Mapping status",
+  },
+  requiredDone: {
+    id: "xeroImport.requiredDone",
+    defaultMessage: "Every required field has a column.",
+    description: "Mapping status",
+  },
+  saveAs: {
+    id: "xeroImport.saveAs",
+    defaultMessage: "Save as a profile for the practice (optional)",
+    description: "Field",
+  },
+  confirmMapping: {
+    id: "xeroImport.confirmMapping",
+    defaultMessage: "Confirm mapping",
+    description: "Button",
+  },
+  mapColumns: {
+    id: "xeroImport.mapColumns",
+    defaultMessage: "Map columns of {name}",
+    description: "Button on a file card",
+  },
 });
