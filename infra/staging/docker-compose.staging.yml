@@ -119,6 +119,9 @@ services:
       NUMO9_CSP_CONNECT_SRC: ${NUMO9_CSP_CONNECT_SRC:-}
       # A-06: the files bucket origin (uploads and previews), e.g. https://files.numo9.ca.
       NUMO9_CSP_STORAGE_SRC: ${NUMO9_CSP_STORAGE_SRC:-}
+      # X-01-T17: the pseudo-locale en-XA (XA in the language switcher) for layout QA on staging;
+      # production leaves it unset (off).
+      NUMO9_PSEUDO_LOCALE: ${NUMO9_PSEUDO_LOCALE:-1}
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:

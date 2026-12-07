@@ -4,6 +4,12 @@ import { screen } from "@testing-library/react";
 import HomePage from "./page";
 import { renderWithIntl } from "@/test/intl";
 
+// The app shell's language switcher refreshes the route (X-01-T11).
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+}));
+
 vi.mock("@/i18n/server", async () => {
   const intl = await import("@/test/intl");
   return { getFormatMessage: async () => intl.testFormatMessage() };

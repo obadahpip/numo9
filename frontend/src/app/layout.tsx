@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { RateLimitToast } from "@/components/RateLimitToast";
 import { defineMessages } from "@/i18n";
+import { pseudoLocaleEnabled } from "@/i18n/locales";
 import { getFormatMessage } from "@/i18n/server";
 import { clientMessagesFor } from "@/web/clientMessages";
 
@@ -36,7 +37,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const [locale, all, headerList] = await Promise.all([getLocale(), getMessages(), headers()]);
   const catalogue = clientMessagesFor(all, headerList);
   return (
-    <html lang={locale}>
+    // data-pseudo-locale: the language switcher offers en-XA here (dev, staging — X-01-T17).
+    <html lang={locale} data-pseudo-locale={pseudoLocaleEnabled() ? "1" : undefined}>
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider locale={locale} messages={catalogue} timeZone="America/Toronto">
           {children}

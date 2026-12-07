@@ -18,13 +18,7 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import { apiRequest } from "@/auth/client";
 import { defineMessages, useFormatMessage } from "@/i18n";
 
-import {
-  LOCALE_COOKIE,
-  LOCALES,
-  PSEUDO_LOCALE,
-  pseudoLocaleEnabled,
-  type AppLocale,
-} from "./locales";
+import { LOCALE_COOKIE, LOCALES, PSEUDO_LOCALE, type AppLocale } from "./locales";
 
 const messages = defineMessages({
   label: {
@@ -68,14 +62,20 @@ export function languageOptions(pseudo: boolean): LanguageOption[] {
   return codes.map((code) => OPTIONS[code]);
 }
 
-export function LanguageSwitch({
-  pseudo = pseudoLocaleEnabled({
-    NUMO9_PSEUDO_LOCALE: process.env.NEXT_PUBLIC_NUMO9_PSEUDO_LOCALE,
-    NODE_ENV: process.env.NODE_ENV,
-  }),
-}: {
-  pseudo?: boolean;
-}) {
+/**
+ * Whether this deployment offers the pseudo-locale: the root layout marks `<html
+ * data-pseudo-locale="1">` from the server's NUMO9_PSEUDO_LOCALE / NODE_ENV (X-01-T17), so one
+ * image serves staging (on) and production (off) without a build-time flag.
+ */
+export function pseudoOffered(doc: Document | undefined = globalThis.document): boolean {
+  return doc?.documentElement.dataset.pseudoLocale === "1";
+}
+
+export function LanguageSwitch({ pseudo }: { pseudo?: boolean }) {
+  const [offered, setOffered] = useState(pseudo ?? false);
+  useEffect(() => {
+    if (pseudo === undefined) setOffered(pseudoOffered());
+  }, [pseudo]);
   const locale = useLocale();
   const router = useRouter();
   const fm = useFormatMessage();
@@ -128,7 +128,7 @@ export function LanguageSwitch({
     <>
       <LanguageSwitcher
         label={fm(messages.label)}
-        options={languageOptions(pseudo)}
+        options={languageOptions(offered)}
         value={locale}
         onChange={(next) => void choose(next)}
         busy={saving || pending}

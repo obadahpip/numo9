@@ -114,3 +114,26 @@ describe("LanguageSwitch", () => {
     expect(document.cookie).toContain("numo9_locale=en-XA");
   });
 });
+
+describe("pseudo-locale offered by the deployment (X-01-T17)", () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.pseudoLocale;
+  });
+
+  it("XA appears when the server marks <html data-pseudo-locale>, never otherwise", async () => {
+    const { unmount } = render(
+      <IntlWrapper locale="en-CA">
+        <LanguageSwitch />
+      </IntlWrapper>,
+    );
+    expect(screen.queryByRole("button", { name: "[Ƥšéûðö ~~]" })).toBeNull();
+    unmount();
+    document.documentElement.dataset.pseudoLocale = "1";
+    render(
+      <IntlWrapper locale="en-CA">
+        <LanguageSwitch />
+      </IntlWrapper>,
+    );
+    expect(await screen.findByRole("button", { name: "[Ƥšéûðö ~~]" })).toBeInTheDocument();
+  });
+});
