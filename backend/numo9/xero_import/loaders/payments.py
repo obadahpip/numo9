@@ -7,15 +7,16 @@ such line on a bank account (from the conversion date on) becomes one payment:
 
 - **received** — ``sales.receipts.receive_payment``: allocated first to the invoices whose number
   the reference or description names, then to the customer's other open invoices oldest due
-  first (``sales.allocations`` rules: never more than an invoice's open balance); what is left
+  first (``sales.allocations`` rules: never more than an invoice's open balance), only invoices
+  dated on or before the payment (an allocation never predates its invoice); what is left
   is kept as the customer's credit — an **overpayment** when part of it paid invoices, a
   **prepayment** when none did (D-05-T04). A partial payment leaves the invoice Partially paid.
 - **paid** — ``purchases.bill_payments.pay_bill`` per bill, allocated the same way; money paid
   beyond the supplier's open bills is refused for that line with the amount (Numo9 keeps no
   supplier prepayment from a payment).
 - **credit notes / supplier credits** Xero shows as paid (allocated, no refund) are applied to
-  the contact's open invoices / bills, oldest due first (``apply_credit_note`` /
-  ``apply_to_bills``).
+  the contact's open invoices / bills dated on or before the credit, oldest due first
+  (``apply_credit_note`` / ``apply_to_bills``).
 
 The bank account is the line's account's F-01 profile (``banks.bank_for``). Lock dates (bank and
 AR / AP) and every posting rule apply. Payments are matched again on re-import by bank account,
@@ -82,6 +83,12 @@ def named(documents: list[Any], row: SourceRow, number: str) -> list[Any]:
     return [d for d in documents if str(getattr(d, number) or "").casefold() in words]
 
 
+def by(documents: list[Any], day: Any) -> list[Any]:
+    """The documents dated on or before ``day``: a payment or credit dated ``day`` can't be
+    allocated to a document that didn't exist yet (the allocation would predate it)."""
+    return [d for d in documents if d.date <= day]
+
+
 def plan_for(
     documents: list[Any], open_of: Any, wanted: list[Any], amount: Decimal
 ) -> list[tuple[Any, Decimal]]:
@@ -109,12 +116,13 @@ def _received(batch: ImportBatch, row: SourceRow, account: Any, person: Any) -> 
             % {"amount": format(-amount, "f")}
         )
     contact = _contact(batch, row)
-    invoices = open_invoices(contact)
+    day = row.day("date") or batch.conversion_date
+    invoices = by(open_invoices(contact), day)
     plan = plan_for(invoices, open_balance, named(invoices, row, "number"), amount)
     return receive_payment(
         contact,
         bank_for(account, user=person),
-        row.day("date") or batch.conversion_date,
+        day,
         amount,
         person,
         allocations=plan,
@@ -132,7 +140,8 @@ def _paid(batch: ImportBatch, row: SourceRow, account: Any, person: Any) -> Any:
             % {"amount": format(-amount, "f")}
         )
     contact = _contact(batch, row)
-    bills = open_bills(contact)
+    day = row.day("date") or batch.conversion_date
+    bills = by(open_bills(contact), day)
     owed = lambda bill: Decimal(bill.amount_due)  # noqa: E731
     wanted = named(bills, row, "supplier_invoice_no") or named(bills, row, "number")
     plan = plan_for(bills, owed, wanted, amount)
@@ -150,7 +159,7 @@ def _paid(batch: ImportBatch, row: SourceRow, account: Any, person: Any) -> Any:
         pay_bill(
             bill,
             bank,
-            row.day("date") or batch.conversion_date,
+            day,
             part,
             person,
             row.text("reference")[:255],
@@ -195,14 +204,15 @@ def _apply_credit(credit: Any, person: Any, *, sales: bool) -> str:
             from numo9.sales.allocations import open_balance, open_invoices
             from numo9.sales.credit_notes import apply_credit_note
 
-            plan = plan_for(open_invoices(credit.contact), open_balance, [], left)
+            plan = plan_for(by(open_invoices(credit.contact), credit.date), open_balance, [], left)
             if plan:
                 apply_credit_note(credit, plan, person, date=credit.date)
         else:
             from numo9.purchases.bill_payments import open_bills
             from numo9.purchases.supplier_credits import apply_to_bills
 
-            plan = plan_for(open_bills(credit.contact), lambda b: Decimal(b.amount_due), [], left)
+            bills = by(open_bills(credit.contact), credit.date)
+            plan = plan_for(bills, lambda b: Decimal(b.amount_due), [], left)
             if plan:
                 apply_to_bills(credit, plan, person, date=credit.date)
     return "update" if plan else "skip"
