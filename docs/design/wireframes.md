@@ -6197,3 +6197,77 @@ Rules fixed here (binding for D-08-T02 … T09):
 | 4 | Invoice toggle | Include on this invoice's emails and PDF; shows the inherited default |
 | 5 | Organisation default | Settings ▸ Payments: include pay links (on by default) |
 | 6 | Contact override | Use organisation default / Always include / Never include |
+
+## P-04 · PAD mandates & recurring billing (P-04-T01)
+
+Phase 4, deliverable P-04 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+P-04 card; gap 13; builds on P-01 / P-02 and D-08's settings). Low-fidelity frames 640–642: the
+public mandate setup page and its outcomes, the contact's "Payment method on file" panel, and the
+"Collect automatically" toggles with the retry settings. Same conventions as above; sample: Maple &
+Pine Supply Co. collects Birch Lane Bakery Ltd.'s monthly recurring invoice by pre-authorized
+debit.
+
+**UNDERSTAND.** Recurring invoices (D-04) are generated and approved on schedule but someone still
+has to chase each payment. P-04 lets the customer authorize a pre-authorized debit (ACSS Debit,
+Canadian PAD) or a card once, on a public page — Stripe collects the bank or card details and shows
+the PAD agreement, Numo9 keeps only Stripe's ids, the status, the last 4 digits and the bank name —
+and then charges each approved invoice with "Collect automatically" on, once per invoice revision
+per day, through the P-02 posting path, retrying per the organisation's policy and telling the
+organisation and the payer when it fails.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for P-04-T02 … T13):
+
+- **Mandate page** (public, mobile first): organisation header, bank (PAD) / card choice, Stripe's
+  element in setup mode with the PAD agreement, one primary "Authorize debits" button, trust note,
+  live status; outcomes: authorized, verification pending (micro-deposits), link expired / used,
+  already set up (a new one replaces it).
+- **Payment method on file** on the contact: method, bank or brand and last 4, status chip (active,
+  setup link sent, verification pending, revoked, none), Remove, Send / Copy setup link, the
+  contact's "Collect automatically" switch; failed collections with their retry state.
+- **Collect automatically**: invoice → recurring invoice → contact → organisation (off by
+  default); only approved invoices with a balance and an active method on file are charged, at most
+  once per invoice revision per day.
+- **Retries**: organisation setting (default 2 retries, 3 days apart); after the last one: stop,
+  notify owners and admins, email the customer a pay link. A mandate revoked by the customer turns
+  automatic collection off and notifies the organisation.
+- **Never stored or logged**: account, transit or institution numbers, card numbers — Stripe keeps
+  them.
+
+### P-04.1 Mandate setup page
+
+![Mandate setup page](wireframes/p04-640-mandate-setup.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Organisation and the contact the authorization is for |
+| 2 | Method | Bank account (PAD, CAD) or card |
+| 3 | Stripe element | Setup mode; bank login or numbers entered at Stripe; PAD agreement text |
+| 4 | Authorize | One primary button; disabled while working |
+| 5 | Status | Live region (ready, working, done, error) |
+| 6–9 | Outcomes | Authorized; verification pending; link expired / used; already set up |
+
+### P-04.2 Contact — payment method on file
+
+![Contact payment method on file](wireframes/p04-641-contact-payment-method.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Panel | Payment method on file |
+| 2 | Method | Bank / brand, last 4, status chip, Remove (detached at Stripe) |
+| 3 | Auto-collect | The contact's "Collect automatically" switch |
+| 4 | Setup link | Send (email in the contact's language) or copy; expiry |
+| 5 | States | Setup link sent, verification pending, revoked (auto-collect off + notice), none |
+| 6 | Failures | Failed collections with retry number and next date, or stopped |
+
+### P-04.3 Collect automatically and retries
+
+![Collect automatically toggles](wireframes/p04-642-auto-collect-toggles.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Recurring invoice | "Collect automatically" on the template; the method on file, or the setup shortcut |
+| 2 | Invoice | Toggle with where the value comes from; debit pending chip |
+| 3 | Settings | Retries (default 2) and days between them (default 3); what happens after |

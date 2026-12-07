@@ -1,0 +1,7 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Your automatic payment didn't go through</mj-text>
+        <mj-text padding="0 24px 12px">Your automatic payment of <strong>{{ amount }}</strong> for invoice {{ number }} from {{ organisation }} didn't go through ({{ reason }}). Nothing was taken from your account.</mj-text>{% if retry_on %}
+        <mj-text padding="0 24px 16px">We'll try again on <strong>{{ retry_on }}</strong>. Make sure the funds are available, or contact us to pay another way.</mj-text>{% else %}
+        <mj-text padding="0 24px 12px">We won't try again automatically.</mj-text>{% if link %}
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Pay the invoice</mj-button>{% endif %}{% endif %}{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

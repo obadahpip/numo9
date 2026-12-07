@@ -182,6 +182,14 @@ export const refreshPracticeGateway = (
 /** Online payments and pay links of an invoice (P-02-T15). */
 export interface InvoiceOnline {
   available: boolean;
+  /** P-04-T10: the invoice's automatic collection, if any. */
+  collection?: {
+    status: "scheduled" | "processing" | "succeeded" | "stopped";
+    attempts: number;
+    next_attempt_on: string | null;
+    last_error: string;
+    stop_reason: string;
+  } | null;
   /** The invoice's chain pay link (D-08-T08): what the emails and the PDF carry. */
   chain?: {
     status: "active" | "unavailable" | "none" | "not_included" | "paid" | "revoked";
@@ -276,4 +284,96 @@ export const setPayLinkSetting = (
   apiRequest<PayLinkSetting>(payLinkSettingUrl(org, scope), {
     method: "PUT",
     body: { include_pay_link: value },
+  });
+
+/** Automatic collection settings (P-04-T06 / T08) and the contact's payment methods (P-04-T10). */
+export type AutoCollectScope =
+  | { kind: "organisation" }
+  | { kind: "contact"; id: string }
+  | { kind: "recurring"; id: string }
+  | { kind: "invoice"; id: string };
+
+export interface AutoCollectSetting {
+  value: boolean | null;
+  effective: boolean;
+  source: "invoice" | "recurring_invoice" | "contact" | "organisation" | "default";
+  inherited: boolean;
+  retries?: number;
+  retry_days?: number;
+}
+
+const autoCollectUrl = (org: string, scope: AutoCollectScope) => {
+  const base = `/api/v1/o/${encodeURIComponent(org)}`;
+  if (scope.kind === "organisation") return `${base}/payments/auto-collect-setting`;
+  const folder = { contact: "contacts", recurring: "recurring-invoices", invoice: "invoices" }[
+    scope.kind
+  ];
+  return `${base}/${folder}/${encodeURIComponent(scope.id)}/auto-collect-setting`;
+};
+
+export const getAutoCollect = (
+  org: string,
+  scope: AutoCollectScope,
+): Promise<ApiResult<AutoCollectSetting>> =>
+  apiRequest<AutoCollectSetting>(autoCollectUrl(org, scope));
+
+export const setAutoCollect = (
+  org: string,
+  scope: AutoCollectScope,
+  body: { auto_collect: boolean | null; retries?: number; retry_days?: number },
+): Promise<ApiResult<AutoCollectSetting>> =>
+  apiRequest<AutoCollectSetting>(autoCollectUrl(org, scope), { method: "PUT", body });
+
+export interface PaymentMandateRow {
+  id: string;
+  method: "acss_debit" | "card";
+  status: "setup_pending" | "verification_pending" | "active" | "failed" | "revoked" | "removed";
+  display_last4: string;
+  bank_name: string;
+  authorized_at: string | null;
+  ended_at: string | null;
+  ended_reason: string;
+  setup_expires_at: string | null;
+}
+
+export interface ContactPaymentMethods {
+  available: boolean;
+  methods: string[];
+  mandates: PaymentMandateRow[];
+  auto_collect: AutoCollectSetting;
+  collections: {
+    invoice: string;
+    number: string;
+    amount: string;
+    status: "scheduled" | "processing" | "succeeded" | "stopped";
+    attempts: number;
+    next_attempt_on: string | null;
+    last_error: string;
+    stop_reason: string;
+  }[];
+}
+
+const methodsUrl = (org: string, contact: string, suffix = "") =>
+  `/api/v1/o/${encodeURIComponent(org)}/contacts/${encodeURIComponent(contact)}/payment-methods${suffix}`;
+
+export const getPaymentMethods = (
+  org: string,
+  contact: string,
+): Promise<ApiResult<ContactPaymentMethods>> =>
+  apiRequest<ContactPaymentMethods>(methodsUrl(org, contact));
+
+export const sendSetupLink = (
+  org: string,
+  contact: string,
+  email: boolean,
+): Promise<ApiResult<ContactPaymentMethods & { url: string }>> =>
+  apiRequest(methodsUrl(org, contact, "/setup-link"), { method: "POST", body: { email } });
+
+export const removePaymentMethod = (
+  org: string,
+  contact: string,
+  mandate: string,
+): Promise<ApiResult<ContactPaymentMethods>> =>
+  apiRequest(methodsUrl(org, contact, `/${encodeURIComponent(mandate)}/remove`), {
+    method: "POST",
   });

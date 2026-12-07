@@ -116,6 +116,8 @@ def on_failure(payment: OnlinePayment, before: str) -> None:
         delete_payment(posted, None, reason=str(_("Pre-authorized debit returned by the bank")))
         payment.status = OnlinePaymentStatus.FAILED
         payment.save(update_fields=["status", "updated_at"])
+    if payment.mandate_id is not None:
+        return  # an automatic collection: its retry and notices are failures.py (P-04-T08)
     invoice = payment.invoice
     invoice.refresh_from_db()
     notify(

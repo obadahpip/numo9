@@ -2,7 +2,15 @@
 
 from django.urls import path
 
-from . import api, invoice_api, portal_api, practice_api, preferences_api, refunds_api
+from . import (
+    api,
+    invoice_api,
+    mandate_api,
+    portal_api,
+    practice_api,
+    preferences_api,
+    refunds_api,
+)
 
 ORG = "o/<uuid:org>/"
 
@@ -112,6 +120,43 @@ urlpatterns = [
         f"{ORG}invoices/<uuid:public_id>/pay-link-setting",
         preferences_api.InvoicePayLinkSettingView.as_view(),
         name="invoice-pay-link-setting",
+    ),
+    # Automatic collection (P-04-T06): organisation, contact, recurring invoice, invoice.
+    path(
+        f"{ORG}payments/auto-collect-setting",
+        preferences_api.OrgAutoCollectView.as_view(),
+        name="payments-auto-collect-setting",
+    ),
+    path(
+        f"{ORG}contacts/<uuid:public_id>/auto-collect-setting",
+        preferences_api.ContactAutoCollectView.as_view(),
+        name="contact-auto-collect-setting",
+    ),
+    path(
+        f"{ORG}recurring-invoices/<uuid:public_id>/auto-collect-setting",
+        preferences_api.TemplateAutoCollectView.as_view(),
+        name="recurring-auto-collect-setting",
+    ),
+    path(
+        f"{ORG}invoices/<uuid:public_id>/auto-collect-setting",
+        preferences_api.InvoiceAutoCollectView.as_view(),
+        name="invoice-auto-collect-setting",
+    ),
+    # The contact's payment method on file (P-04-T10).
+    path(
+        f"{ORG}contacts/<uuid:public_id>/payment-methods",
+        mandate_api.PaymentMethodsView.as_view(),
+        name="contact-payment-methods",
+    ),
+    path(
+        f"{ORG}contacts/<uuid:public_id>/payment-methods/setup-link",
+        mandate_api.SetupLinkView.as_view(),
+        name="contact-payment-method-setup-link",
+    ),
+    path(
+        f"{ORG}contacts/<uuid:public_id>/payment-methods/<uuid:mandate_id>/remove",
+        mandate_api.RemoveMandateView.as_view(),
+        name="contact-payment-method-remove",
     ),
     # A practice's own Stripe account (P-01-T17), for P-03 service sales.
     path(

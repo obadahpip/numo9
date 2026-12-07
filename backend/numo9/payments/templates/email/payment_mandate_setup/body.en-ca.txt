@@ -1,0 +1,12 @@
+{% autoescape off %}Hello,
+
+{{ organisation }} invites {{ contact }} to pay its invoices automatically by pre-authorized debit or card. Each invoice is emailed to you before it is collected, and you can cancel at any time.
+
+Set it up here (the link works until {{ expires }}):
+{{ link }}
+
+Your bank or card details go to Stripe, our payment processor; {{ organisation }} never sees them.
+
+--
+{{ organisation }}
+{% endautoescape %}

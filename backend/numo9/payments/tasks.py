@@ -66,3 +66,26 @@ def dispute_alerts_task() -> int:
     from .dispute_alerts import alert_disputes
 
     return alert_disputes()
+
+
+@shared_task(  # type: ignore[untyped-decorator]
+    bind=True, name="numo9.payments.charge_collection", max_retries=MAX_RETRIES, acks_late=True
+)
+def charge_collection_task(self: Any, collection_pk: int, organisation_pk: int) -> str:
+    """One automatic-collection attempt (P-04-T07) — safe to run twice (idempotency key)."""
+    from numo9.tenancy.models import Organisation
+
+    from .autocollect import charge
+
+    organisation = Organisation.objects.filter(pk=organisation_pk).first()
+    if organisation is None:
+        return "missing"
+    return charge(collection_pk, organisation)
+
+
+@shared_task(name="numo9.payments.auto_collect")  # type: ignore[untyped-decorator]
+def auto_collect_task() -> dict[str, int]:
+    """Hourly tick (P-04-T07): due collections of every connected organisation."""
+    from .autocollect import run_due
+
+    return run_due()

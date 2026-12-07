@@ -173,3 +173,23 @@ flowchart LR
 |---|---|---|---|
 | 2026-11-10 | Engineering (GMA) | Initial model: tenancy, auth, billing, files, cross-cutting; mitigations cross-checked against the code in `main` and the Phase 0 cards | Complete; planned controls mapped to their atomic tasks |
 | — | Project lead | Sign-off | Pending — record the date here after the review meeting |
+
+## Pre-authorized debit mandates and saved cards (P-04-T11 review)
+
+Automatic collection (P-04) keeps a customer's bank account or card **at Stripe only**:
+
+| Data | Where it lives | What Numo9 keeps |
+|---|---|---|
+| Bank account, transit and institution numbers; card number, expiry, CVC | Stripe (entered in Stripe's element on the public mandate page) | nothing |
+| PAD agreement (mandate) | Stripe | the mandate id, its status |
+| Customer and payment method | Stripe, on the organisation's connected account | `cus_` / `pm_` / `seti_` ids |
+| What screens show | — | last 4 digits (DB check: ≤ 4 digits) and bank name or card brand |
+
+- `PaymentMandate` has no column for any number, expiry or fingerprint (schema test).
+- Connect webhook payloads are stored for replay protection; payment-method details Numo9 must not
+  keep (`institution_number`, `transit_number`, `account_number`, `routing_number`, `fingerprint`,
+  `exp_month`, `exp_year`, `iin`) are stripped before storage (`payments.events.SENSITIVE_KEYS`).
+- Log lines of the mandate, collection and failure flows carry Numo9 ids and statuses only.
+- The public setup link is a 256-bit random token stored as its SHA-256, expiring after 14 days;
+  the page shows the organisation and the contact's display name only.
+- `tests/test_payments_pad_security.py` checks all of this end to end with DEBUG logging captured.

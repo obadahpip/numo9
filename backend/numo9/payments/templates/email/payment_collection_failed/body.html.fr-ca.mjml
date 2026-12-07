@@ -1,0 +1,7 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Votre paiement automatique n’a pas abouti</mj-text>
+        <mj-text padding="0 24px 12px">Votre paiement automatique de <strong>{{ amount }}</strong> pour la facture {{ number }} de {{ organisation }} n’a pas abouti ({{ reason }}). Aucun montant n’a été prélevé de votre compte.</mj-text>{% if retry_on %}
+        <mj-text padding="0 24px 16px">Nous réessaierons le <strong>{{ retry_on }}</strong>. Assurez-vous que les fonds sont disponibles, ou communiquez avec nous pour payer autrement.</mj-text>{% else %}
+        <mj-text padding="0 24px 12px">Nous ne réessaierons pas automatiquement.</mj-text>{% if link %}
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Payer la facture</mj-button>{% endif %}{% endif %}{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

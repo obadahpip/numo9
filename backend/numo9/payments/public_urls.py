@@ -3,10 +3,11 @@ credential)."""
 
 from django.urls import path
 
-from . import public_api, statement_public_api
+from . import mandate_public_api, public_api, statement_public_api
 
 TOKEN = "pay/<str:token>"  # noqa: S105 - a URL pattern
 STATEMENT = "statement-pay/<str:token>"
+MANDATE = "mandate/<str:token>"
 
 urlpatterns = [
     path(TOKEN, public_api.PayPageView.as_view(), name="public-pay"),
@@ -39,5 +40,17 @@ urlpatterns = [
         f"{STATEMENT}/receipt",
         statement_public_api.StatementPayReceiptView.as_view(),
         name="public-statement-pay-receipt",
+    ),
+    # A customer's pre-authorized debit / card mandate setup (P-04-T04).
+    path(MANDATE, mandate_public_api.MandatePageView.as_view(), name="public-mandate"),
+    path(
+        f"{MANDATE}/setup",
+        mandate_public_api.MandateSetupView.as_view(),
+        name="public-mandate-setup",
+    ),
+    path(
+        f"{MANDATE}/status",
+        mandate_public_api.MandateStatusView.as_view(),
+        name="public-mandate-status",
     ),
 ]

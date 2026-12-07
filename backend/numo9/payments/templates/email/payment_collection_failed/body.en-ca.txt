@@ -1,0 +1,10 @@
+{% autoescape off %}Hello,
+
+Your automatic payment of {{ amount }} for invoice {{ number }} from {{ organisation }} didn't go through ({{ reason }}). Nothing was taken from your account.
+
+{% if retry_on %}We'll try again on {{ retry_on }}. Make sure the funds are available, or contact us to pay another way.{% else %}We won't try again automatically. You can pay the invoice here:
+{{ link }}{% endif %}
+
+--
+{{ organisation }}
+{% endautoescape %}

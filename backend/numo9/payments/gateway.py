@@ -118,8 +118,14 @@ class OrgPaymentGateway(Protocol):
         idempotency_key: str,
         description: str = "",
         application_fee: int = 0,
+        customer: str = "",
+        payment_method: str = "",
+        mandate: str = "",
+        off_session: bool = False,
     ) -> dict[str, Any]:
-        """A PaymentIntent on the connected account (direct charge); amount in cents."""
+        """A PaymentIntent on the connected account (direct charge); amount in cents. With
+        ``off_session`` (P-04-T07) it charges the customer's saved payment method (and PAD
+        mandate) at once: confirmed, no payer present."""
         ...
 
     def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
@@ -178,6 +184,40 @@ class OrgPaymentGateway(Protocol):
     ) -> dict[str, Any]:
         """A refund of the payment intent on the connected account (P-05-T03); amount in cents;
         ``reason``: Stripe's ``requested_by_customer`` / ``duplicate`` / ``fraudulent``, or ""."""
+        ...
+
+    def create_customer(
+        self,
+        account: str,
+        *,
+        name: str,
+        email: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """A Customer on the connected account (P-04-T03: one per contact)."""
+        ...
+
+    def create_setup_intent(
+        self,
+        account: str,
+        *,
+        customer: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """A SetupIntent for off-session use (P-04-T04): PAD mandate or card saved for later."""
+        ...
+
+    def retrieve_setup_intent(self, account: str, setup_intent: str) -> dict[str, Any]: ...
+
+    def retrieve_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        """The payment method (what the screens show: bank name / brand and last 4)."""
+        ...
+
+    def detach_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        """Remove a saved payment method from its customer (P-04-T10 "Remove")."""
         ...
 
 
@@ -322,6 +362,10 @@ class StripeConnectGateway:
         idempotency_key: str,
         description: str = "",
         application_fee: int = 0,
+        customer: str = "",
+        payment_method: str = "",
+        mandate: str = "",
+        off_session: bool = False,
     ) -> dict[str, Any]:
         params: dict[str, Any] = {
             "amount": amount,
@@ -333,7 +377,7 @@ class StripeConnectGateway:
             params["description"] = description
         if application_fee > 0:
             params["application_fee_amount"] = application_fee
-        if "acss_debit" in methods:
+        if "acss_debit" in methods and not off_session:
             params["payment_method_options"] = {
                 "acss_debit": {
                     "mandate_options": {
@@ -343,6 +387,12 @@ class StripeConnectGateway:
                     "verification_method": "automatic",
                 }
             }
+        if off_session:
+            # P-04-T07: charge the saved method now — its PAD mandate covers a debit
+            params.update({"customer": customer, "payment_method": payment_method})
+            params.update({"confirm": True, "off_session": True})
+            if mandate:
+                params["mandate"] = mandate
         return _plain(
             self._call(
                 lambda: self.client.v1.payment_intents.create(
@@ -495,6 +545,89 @@ class StripeConnectGateway:
                     dispute,
                     params=params,
                     options={"stripe_account": account},
+                )
+            )
+        )
+
+    def create_customer(
+        self,
+        account: str,
+        *,
+        name: str,
+        email: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {"name": name, "metadata": metadata}
+        if email:
+            params["email"] = email
+        return _plain(
+            self._call(
+                lambda: self.client.v1.customers.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def create_setup_intent(
+        self,
+        account: str,
+        *,
+        customer: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "customer": customer,
+            "payment_method_types": methods,
+            "usage": "off_session",
+            "metadata": metadata,
+        }
+        if "acss_debit" in methods:
+            params["payment_method_options"] = {
+                "acss_debit": {
+                    "currency": "cad",
+                    "mandate_options": {
+                        "payment_schedule": "sporadic",
+                        "transaction_type": "business",
+                    },
+                    "verification_method": "automatic",
+                }
+            }
+        return _plain(
+            self._call(
+                lambda: self.client.v1.setup_intents.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def retrieve_setup_intent(self, account: str, setup_intent: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.setup_intents.retrieve(
+                    setup_intent, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def retrieve_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_methods.retrieve(
+                    payment_method, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def detach_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_methods.detach(
+                    payment_method, options={"stripe_account": account}
                 )
             )
         )

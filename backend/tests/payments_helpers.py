@@ -59,6 +59,8 @@ class FakeConnectGateway:
     accounts: dict[str, dict[str, Any]] = {}
     by_key: dict[str, str] = {}
     unreachable: bool = False
+    #: P-04: an off-session charge is declined with this message (e.g. "Your card was declined.").
+    decline: str = ""
     balance_transactions: dict[str, list[dict[str, Any]]] = {}
     balances: dict[str, dict[str, Any]] = {}
     recent_transactions: list[dict[str, Any]] = []
@@ -67,6 +69,7 @@ class FakeConnectGateway:
     def reset(cls) -> None:
         cls.calls, cls.accounts, cls.by_key = [], {}, {}
         cls.unreachable = False
+        cls.decline = ""
         cls.balance_transactions, cls.balances, cls.recent_transactions = {}, {}, []
         cls.intents = {}
         cls.transactions = {}
@@ -75,6 +78,9 @@ class FakeConnectGateway:
         cls.refund_status = "succeeded"
         cls.disputes = {}
         cls.files = []
+        cls.customers = {}
+        cls.setup_intents = {}
+        cls.payment_methods = {}
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -162,6 +168,17 @@ class FakeConnectGateway:
                 "metadata": params["metadata"],
                 "payment_method_types": params["methods"],
             }
+            if params.get("off_session"):
+                # P-04-T07: confirmed at once — a debit is pending, a card succeeds or is declined
+                if cls.decline:
+                    from numo9.payments.errors import GatewayError
+
+                    del cls.intents[intent]
+                    raise GatewayError(cls.decline)
+                pad = params["methods"] == ["acss_debit"]
+                cls.intents[intent]["status"] = "processing" if pad else "succeeded"
+                cls.intents[intent]["customer"] = params.get("customer")
+                cls.intents[intent]["payment_method"] = params.get("payment_method")
             cls.by_key[key] = intent
         return copy.deepcopy(cls.intents[cls.by_key[key]])
 
@@ -262,6 +279,110 @@ class FakeConnectGateway:
             "status": "under_review" if params["submit"] else "needs_response",
         }
         return copy.deepcopy(cls.disputes[dispute])
+
+    customers: dict[str, dict[str, Any]] = {}
+
+    def create_customer(self, account: str, **params: Any) -> dict[str, Any]:
+        """P-04-T03: the same idempotency key answers the same customer (as Stripe does)."""
+        self._call("create_customer", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            customer = f"cus_fake{len(cls.customers) + 1:06d}"
+            cls.customers[customer] = {
+                "id": customer,
+                "object": "customer",
+                "name": params["name"],
+                "email": params.get("email") or None,
+                "metadata": params["metadata"],
+            }
+            cls.by_key[key] = customer
+        return copy.deepcopy(cls.customers[cls.by_key[key]])
+
+    setup_intents: dict[str, dict[str, Any]] = {}
+    payment_methods: dict[str, dict[str, Any]] = {}
+
+    def create_setup_intent(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call("create_setup_intent", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            seti = f"seti_fake{len(cls.setup_intents) + 1:06d}"
+            cls.setup_intents[seti] = {
+                "id": seti,
+                "object": "setup_intent",
+                "customer": params["customer"],
+                "status": "requires_payment_method",
+                "client_secret": f"{seti}_secret_s",
+                "payment_method_types": params["methods"],
+                "metadata": params["metadata"],
+                "payment_method": None,
+                "mandate": None,
+                "next_action": None,
+                "last_setup_error": None,
+            }
+            cls.by_key[key] = seti
+        return copy.deepcopy(cls.setup_intents[cls.by_key[key]])
+
+    def retrieve_setup_intent(self, account: str, setup_intent: str) -> dict[str, Any]:
+        self._call("retrieve_setup_intent", account=account, setup_intent=setup_intent)
+        return copy.deepcopy(type(self).setup_intents[setup_intent])
+
+    def retrieve_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        self._call("retrieve_payment_method", account=account, payment_method=payment_method)
+        return copy.deepcopy(type(self).payment_methods[payment_method])
+
+    def detach_payment_method(self, account: str, payment_method: str) -> dict[str, Any]:
+        self._call("detach_payment_method", account=account, payment_method=payment_method)
+        detached = copy.deepcopy(type(self).payment_methods[payment_method])
+        detached["customer"] = None
+        return detached
+
+    @classmethod
+    def complete_setup(
+        cls, setup_intent: str, *, microdeposits: bool = False, card: bool = False
+    ) -> dict[str, Any]:
+        """What Stripe does when the payer authorizes in test mode (Stripe.js confirm): the
+        payment method (with the details Stripe really returns — institution / transit numbers for
+        PAD, which Numo9 must never keep) and, for PAD, a mandate; micro-deposits → requires
+        action."""
+        intent = cls.setup_intents[setup_intent]
+        pm = f"pm_fake{len(cls.payment_methods) + 1:06d}"
+        if card:
+            cls.payment_methods[pm] = {
+                "id": pm,
+                "object": "payment_method",
+                "type": "card",
+                "card": {
+                    "brand": "visa",
+                    "last4": "4242",
+                    "exp_month": 12,
+                    "exp_year": 2030,
+                    "fingerprint": "Xt5EWLLDS7FJjR1c",
+                },
+            }
+        else:
+            cls.payment_methods[pm] = {
+                "id": pm,
+                "object": "payment_method",
+                "type": "acss_debit",
+                "acss_debit": {
+                    "bank_name": "TD CANADA TRUST",
+                    "institution_number": "004",
+                    "transit_number": "12345",
+                    "last4": "6789",
+                    "fingerprint": "Gf1Jx9pE0kQ2bz7A",
+                },
+            }
+        intent["payment_method"] = pm
+        if microdeposits:
+            intent["status"] = "requires_action"
+            intent["next_action"] = {"type": "verify_with_microdeposits"}
+        else:
+            intent["status"] = "succeeded"
+            intent["next_action"] = None
+            intent["mandate"] = None if card else f"mandate_fake{len(cls.payment_methods):06d}"
+        return copy.deepcopy(intent)
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

@@ -1004,6 +1004,12 @@ CELERY_BEAT_SCHEDULE = {
     },
     # Online payments (P-01-T12): every 5 minutes, ask Stripe about each connected account (status
     # and reachability) so the status card reads fresh local data and never calls Stripe itself.
+    # Automatic collection (P-04-T07): due collections hourly, each organisation on its own date
+    # (at most one charge per invoice revision per day — the idempotency key).
+    "numo9.payments.auto_collect": {
+        "task": "numo9.payments.auto_collect",
+        "schedule": crontab(minute=23),
+    },
     "numo9.payments.ping_gateways": {
         "task": "numo9.payments.ping_gateways",
         "schedule": crontab(minute="*/5"),

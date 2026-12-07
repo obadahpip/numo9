@@ -22,6 +22,7 @@ class PaymentsConfig(AppConfig):
             fx,  # foreign-currency payments (P-02-T09)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
             invoice_payments,  # payment intent events (P-02-T07)
+            mandate_events,  # noqa: F401  (setup intent / mandate / payment method events, P-04-T05)
             pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
             receipts,  # receipts (P-02-T10)
@@ -45,11 +46,19 @@ class PaymentsConfig(AppConfig):
         from .statement_links import register as register_statement
 
         register_statement()  # the statement email's pay link (D-08-T07)
+        from .autocollect import register as register_autocollect
+
+        register_autocollect()  # automatic collection on approval (P-04-T07)
+        from .failures import register as register_failures
+
+        register_failures()  # retries and failure notices of automatic collections (P-04-T08)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         # Tenant sweep of the invoice pay-link routes (P-02-T15).
         SWEEP_FACTORIES["payments.InvoicePayLink"] = _sweep_pay_link
+        # The organisation-level settings views (D-08-T06, P-04-T06) share the default row.
+        SWEEP_FACTORIES["payments.PaymentPreference"] = _sweep_preference
 
 
 def _sweep_pay_link(organisation: Any) -> Any:
@@ -59,3 +68,12 @@ def _sweep_pay_link(organisation: Any) -> Any:
 
     link, _token = issue_link(_sweep_invoice(organisation))
     return link
+
+
+def _sweep_preference(organisation: Any) -> Any:
+    from .models import PaymentPreference
+
+    row, _created = PaymentPreference._base_manager.get_or_create(
+        organisation=organisation, contact=None, invoice=None, recurring_template=None
+    )
+    return row

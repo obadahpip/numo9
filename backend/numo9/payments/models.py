@@ -631,6 +631,15 @@ class OnlinePayment(OrgOwnedModel):
         verbose_name=_("statement pay link"),
     )
     statement_items = models.JSONField(_("statement items"), default=list, blank=True)
+    #: P-04-T07: an automatic collection charges the mandate on file (off-session).
+    mandate = models.ForeignKey(
+        "payments.PaymentMandate",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("payment mandate"),
+    )
     payment_intent_id = models.CharField(_("Stripe payment intent"), max_length=64, unique=True)
     idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
     amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
@@ -1109,13 +1118,14 @@ class PaymentDispute(OrgOwnedModel):
 
 
 class PaymentPreference(OrgOwnedModel):
-    """How an organisation's invoices are paid online, set at three levels (D-08-T06).
+    """How an organisation's invoices are paid online, set by level (D-08-T06, P-04-T06).
 
-    One row per level: the **organisation default** (no contact, no invoice), a **contact**
-    override, or one **invoice**'s choice. ``include_pay_link`` — put the chain pay link (Pay now
-    block, PDF payment box with QR) on the invoice's emails and PDF: ``None`` means "as the level
-    above" (invoice → contact → organisation; the organisation's default is on when it has no
-    row). Read by ``numo9.payments.preferences``.
+    One row per level: the **organisation default** (no target), a **contact** override, one
+    **recurring invoice** (P-04: the invoices it generates) or one **invoice**'s choice.
+    ``include_pay_link`` — put the chain pay link (Pay now block, PDF payment box with QR) on the
+    invoice's emails and PDF; ``auto_collect`` — charge the payment method on file (P-04). ``None``
+    means "as the level above" (invoice → recurring invoice → contact → organisation). Read by
+    ``numo9.payments.preferences``.
     """
 
     contact = models.ForeignKey(
@@ -1134,20 +1144,51 @@ class PaymentPreference(OrgOwnedModel):
         related_name="+",
         verbose_name=_("invoice"),
     )
+    recurring_template = models.ForeignKey(
+        "sales.RecurringInvoiceTemplate",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("recurring invoice"),
+    )
     include_pay_link = models.BooleanField(_("include the pay link"), null=True, blank=True)
+    #: P-04: charge the payment method on file when the invoice is approved (``None`` = as the level
+    #: above; the organisation's default is off). Turned off on the contact when its mandate is
+    #: revoked (P-04-T05).
+    auto_collect = models.BooleanField(_("collect automatically"), null=True, blank=True)
+    #: P-04-T08, organisation default row only: retries after a failed automatic collection
+    #: (default 2) and the days between them (default 3).
+    collect_retries = models.PositiveSmallIntegerField(
+        _("retries after a failed collection"), null=True, blank=True
+    )
+    collect_retry_days = models.PositiveSmallIntegerField(
+        _("days between retries"), null=True, blank=True
+    )
 
     class Meta:
         verbose_name = _("payment preference")
         verbose_name_plural = _("payment preferences")
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.CheckConstraint(
-                condition=models.Q(contact__isnull=True) | models.Q(invoice__isnull=True),
+                condition=(
+                    models.Q(contact__isnull=True, recurring_template__isnull=True)
+                    | models.Q(invoice__isnull=True, recurring_template__isnull=True)
+                    | models.Q(contact__isnull=True, invoice__isnull=True)
+                ),
                 name="payments_preference_one_level",
             ),
             models.UniqueConstraint(
                 fields=("organisation",),
-                condition=models.Q(contact__isnull=True, invoice__isnull=True),
+                condition=models.Q(
+                    contact__isnull=True, invoice__isnull=True, recurring_template__isnull=True
+                ),
                 name="payments_preference_one_default",
+            ),
+            models.UniqueConstraint(
+                fields=("recurring_template",),
+                condition=models.Q(recurring_template__isnull=False),
+                name="payments_preference_one_per_template",
             ),
             models.UniqueConstraint(
                 fields=("contact",),
@@ -1164,3 +1205,246 @@ class PaymentPreference(OrgOwnedModel):
     def __str__(self) -> str:
         level = "invoice" if self.invoice_id else "contact" if self.contact_id else "organisation"
         return f"payment preference ({level})"
+
+
+class MandateMethod(models.TextChoices):
+    ACSS_DEBIT = "acss_debit", _("Pre-authorized debit (PAD)")
+    CARD = "card", _("Card")
+
+
+class MandateStatus(models.TextChoices):
+    """``setup_pending`` — a setup link was sent, the payer hasn't authorized yet;
+    ``verification_pending`` — PAD authorized, micro-deposits not confirmed yet; ``active`` — can be
+    charged; ``failed`` — the setup failed; ``revoked`` — the payer (or the bank) cancelled the
+    mandate; ``removed`` — the organisation removed it (detached at Stripe)."""
+
+    SETUP_PENDING = "setup_pending", _("Setup link sent")
+    VERIFICATION_PENDING = "verification_pending", _("Verification pending")
+    ACTIVE = "active", _("Active")
+    FAILED = "failed", _("Setup failed")
+    REVOKED = "revoked", _("Revoked")
+    REMOVED = "removed", _("Removed")
+
+
+class PaymentMandate(OrgOwnedModel):
+    """A payment method a customer authorized for automatic collection (P-04-T02): a Canadian
+    pre-authorized debit mandate (ACSS Debit) or a card saved for off-session charges, on the
+    organisation's connected account.
+
+    **Stored at Stripe only**: Numo9 keeps Stripe's ids (customer, setup intent, payment method,
+    mandate), the status and what the screens show — ``display_last4`` (4 digits at most) and
+    ``bank_name`` (the bank, or the card brand). There is deliberately **no column** for an
+    account, transit, institution or card number, an expiry or a security code (PCI and PAD data
+    stay with Stripe; P-04-T11 checks it).
+
+    One row per authorization: created ``setup_pending`` when a setup link is sent (the link's
+    token is stored hashed: ``setup_token_hash``, ``setup_expires_at``), ``active`` once Stripe
+    confirms (``authorized_at``), ``revoked`` / ``removed`` with ``revoked_at``. At most one
+    ``active`` mandate per contact and method (a new authorization replaces the old one).
+    """
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("contact"),
+    )
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="mandates",
+        verbose_name=_("gateway account"),
+    )
+    method = models.CharField(
+        _("method"), max_length=12, choices=MandateMethod.choices, default=MandateMethod.ACSS_DEBIT
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=24,
+        choices=MandateStatus.choices,
+        default=MandateStatus.SETUP_PENDING,
+    )
+    stripe_customer_id = models.CharField(_("Stripe customer"), max_length=64, blank=True)
+    setup_intent_id = models.CharField(_("Stripe setup intent"), max_length=64, blank=True)
+    payment_method_id = models.CharField(_("Stripe payment method"), max_length=64, blank=True)
+    mandate_id = models.CharField(_("Stripe mandate"), max_length=64, blank=True)
+    display_last4 = models.CharField(_("last 4 digits"), max_length=4, blank=True)
+    bank_name = models.CharField(_("bank or card brand"), max_length=80, blank=True)
+    setup_token_hash = models.CharField(_("setup link hash"), max_length=64, blank=True)
+    setup_token_hint = models.CharField(_("setup link ends with"), max_length=8, blank=True)
+    setup_expires_at = models.DateTimeField(_("setup link expires at"), null=True, blank=True)
+    authorized_at = models.DateTimeField(_("authorized at"), null=True, blank=True)
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    revoked_reason = models.CharField(_("why it ended"), max_length=40, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("payment mandate")
+        verbose_name_plural = _("payment mandates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(method__in=MandateMethod.values),
+                name="payments_mandate_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=MandateStatus.values),
+                name="payments_mandate_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(display_last4__regex=r"^[0-9]{0,4}$"),
+                name="payments_mandate_last4_digits",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(stripe_customer_id="")
+                | models.Q(stripe_customer_id__startswith="cus_"),
+                name="payments_mandate_customer_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(setup_intent_id="")
+                | models.Q(setup_intent_id__startswith="seti_"),
+                name="payments_mandate_setup_intent_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(payment_method_id="")
+                | models.Q(payment_method_id__startswith="pm_"),
+                name="payments_mandate_payment_method_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(setup_token_hash="")
+                | models.Q(setup_token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
+                name="payments_mandate_token_hash_format",
+            ),
+            models.UniqueConstraint(
+                fields=("setup_intent_id",),
+                condition=~models.Q(setup_intent_id=""),
+                name="payments_mandate_setup_intent_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("setup_token_hash",),
+                condition=~models.Q(setup_token_hash=""),
+                name="payments_mandate_token_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("contact", "method"),
+                condition=models.Q(status="active", deleted_at__isnull=True),
+                name="payments_mandate_one_active",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("contact", "status"), name="payments_mandate_contact"),
+            models.Index(fields=("payment_method_id",), name="payments_mandate_pm"),
+        ]
+
+    def __str__(self) -> str:
+        shown = f"{self.bank_name} •••• {self.display_last4}".strip() if self.display_last4 else ""
+        return shown or f"mandate {self.public_id}"
+
+    @property
+    def is_active(self) -> bool:
+        return self.status == MandateStatus.ACTIVE
+
+    @property
+    def is_live_link(self) -> bool:
+        """A setup link that still works (setup pending, not expired)."""
+        expires = self.setup_expires_at
+        return self.status == MandateStatus.SETUP_PENDING and (
+            expires is None or expires > timezone.now()
+        )
+
+
+class ConnectCustomer(OrgOwnedModel):
+    """The Stripe Customer of a contact on the organisation's connected account (P-04-T03) — the
+    owner of its saved payment methods and mandates. One per (gateway, contact); created with an
+    idempotency key derived from both, so a retried or concurrent request can't make a second one at
+    Stripe either (``numo9.payments.customers.ensure_customer``)."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact", on_delete=models.PROTECT, related_name="+", verbose_name=_("contact")
+    )
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="customers",
+        verbose_name=_("gateway account"),
+    )
+    customer_id = models.CharField(_("Stripe customer"), max_length=64, unique=True)
+
+    class Meta:
+        verbose_name = _("Stripe customer")
+        verbose_name_plural = _("Stripe customers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(customer_id__startswith="cus_"),
+                name="payments_customer_id_format",
+            ),
+            models.UniqueConstraint(
+                fields=("gateway", "contact"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="payments_customer_one_per_contact",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.customer_id
+
+
+class CollectionStatus(models.TextChoices):
+    SCHEDULED = "scheduled", _("Scheduled")
+    PROCESSING = "processing", _("Debit pending")
+    SUCCEEDED = "succeeded", _("Collected")
+    STOPPED = "stopped", _("Stopped")
+
+
+class AutoCollection(OrgOwnedModel):
+    """The automatic collection of one invoice (P-04-T07, T08): which mandate, how many attempts,
+    when the next one is due. One row per invoice. ``scheduled`` → the charge job tries on
+    ``next_attempt_on`` (at most once per invoice revision per day — the OnlinePayment idempotency
+    key ``mandate:<mandate>:<revision>:<date>``); ``processing`` while a debit is pending;
+    ``succeeded``; or ``stopped`` (paid another way, no method on file, retries used up —
+    ``stop_reason``)."""
+
+    invoice = models.OneToOneField(
+        "sales.Invoice",
+        on_delete=models.PROTECT,
+        related_name="auto_collection",
+        verbose_name=_("invoice"),
+    )
+    mandate = models.ForeignKey(
+        PaymentMandate,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="collections",
+        verbose_name=_("payment mandate"),
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=12,
+        choices=CollectionStatus.choices,
+        default=CollectionStatus.SCHEDULED,
+    )
+    attempts = models.PositiveSmallIntegerField(_("attempts"), default=0)
+    next_attempt_on = models.DateField(_("next attempt on"), null=True, blank=True)
+    last_attempt_on = models.DateField(_("last attempt on"), null=True, blank=True)
+    last_error = models.CharField(_("last failure"), max_length=255, blank=True)
+    stop_reason = models.CharField(_("why it stopped"), max_length=40, blank=True)
+
+    class Meta:
+        verbose_name = _("automatic collection")
+        verbose_name_plural = _("automatic collections")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=CollectionStatus.values),
+                name="payments_collection_status_valid",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("next_attempt_on",),
+                condition=models.Q(status="scheduled"),
+                name="payments_collection_due",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"auto-collection of {self.invoice_id}"
