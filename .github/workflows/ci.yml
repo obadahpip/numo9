@@ -438,6 +438,9 @@ jobs:
       - name: PDF books reference existing nav pages (T-04-T01)
         run: python tools/docs/build_pdf.py --check
 
+      - name: Every alert rule links to an existing runbook entry (T-04-T12)
+        run: python tools/docs/check_runbook_links.py infra
+
       - name: mkdocs build --strict
         run: mkdocs build --strict
 

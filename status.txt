@@ -3019,7 +3019,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
 
 [T-04]
-❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)
+❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)   [chapters and the CI check are built; missing for ✅: the per-rule RB-01… entries live in the S-04 alert catalogue (other branch) — the check was run against that branch's 26 rules and docs/operations/alerts.md (26 rules, 0 problems) but on main there are 0 rules to check until S-04 merges.]
 
 [S-04]
 ✅ S-04-T14 — CI check: every alert rule has a runbook entry in T-04

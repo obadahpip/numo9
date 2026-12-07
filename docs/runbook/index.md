@@ -6,9 +6,19 @@ feature can follow it at 3 a.m.
 
 | Chapter | When to open it |
 |---|---|
-| [Operations runbook (billing, payments, tax-payment incidents)](../operations/runbook.md) | Stripe billing, online payments and tax-payment provider incidents (Phases 0–4) |
+| [Incident response](incident-response.md) | Something is broken: severity, roles, steps, communication |
+| [Responding to alerts](alert-response.md) | An alert fired: common procedure and first steps per alert class |
+| [Deploy, rollback and migrations](deploy-and-rollback.md) | Releasing, undoing a release, writing safe migrations |
+| [Scaling and performance](scaling.md) | Slow pages, queue lag, capacity before a big client |
+| [Backups and restore (PITR)](backup-restore.md) | Backup failed, data damaged, database lost |
+| [Secret rotation](secret-rotation.md) | Planned rotation, someone leaves, a key leaked |
+| [Stripe webhook replay](stripe-webhook-replay.md) | Stripe events failed or not processed |
+| [Tax-payment provider outage](tax-provider-outage.md) | The tax-payment provider is down |
+| [CRA tables and rates update](cra-tables-update.md) | January/July payroll editions, rate changes (warranty quarterly updates) |
+| [Operations runbook (billing, payments, tax-payment incidents)](../operations/runbook.md) | Detailed Stripe billing, online payments and tax-payment provider incidents (Phases 0–4) |
 
-Chapters are added here as they are written (T-04-T12 runbook, T-04-T13 cut-over and rollback).
+Alert rules link to their entries; CI (`tools/docs/check_runbook_links.py`) fails when a rule has
+no runbook link or the page or anchor doesn't exist.
 
 ## Conventions
 

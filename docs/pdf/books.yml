@@ -54,3 +54,18 @@ books:
     title: Accountant guide — part 2
     pages:
       - guides/accountant-part-2.md
+  - id: runbook
+    title: Runbook
+    subtitle: Operating Numo9 in production
+    pages:
+      - runbook/index.md
+      - runbook/incident-response.md
+      - runbook/alert-response.md
+      - runbook/deploy-and-rollback.md
+      - runbook/scaling.md
+      - runbook/backup-restore.md
+      - runbook/secret-rotation.md
+      - runbook/stripe-webhook-replay.md
+      - runbook/tax-provider-outage.md
+      - runbook/cra-tables-update.md
+      - operations/runbook.md
