@@ -706,6 +706,9 @@ jobs:
       - name: Glossary lint (catalogues + design-system stories/fixtures, gap-26/gap-31/gap-38)
         run: python backend/tools/check_glossary.py
 
+      - name: Glossary lint per locale — fr-CA forbidden terms (X-01-T16)
+        run: python scripts/i18n/glossary_lint.py --locale fr-CA
+
       # X-01-T14: per-surface fr-CA report on every build (artefact); blocking on release/*.
       - name: fr-CA report per surface (backend, frontend, emails, PDFs, CMS, mobile)
         run: |

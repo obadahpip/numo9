@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2248   Remaining: 539   Progress: 80.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 2249   Remaining: 538   Progress: 80.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3077,7 +3077,7 @@ Phase 6 French Language  (90 atomic tasks)
 ❌ X-02-T02 — Draft glossary docs/i18n/glossary_fr-CA.csv (≥ 300 terms: accounting, tax, payroll, inventory, finance, SaaS) with EN term, FR term, definition, source, status
 
 [X-01]
-❌ X-01-T16 — Glossary lint scripts/i18n/glossary_lint.py: forbidden terms per locale (EN: "VAT", "annual leave", "Organization", "Check(s)"; FR: "taxe à valeur ajoutée", "chèque" misspellings, "courriel" rules)
+✅ X-01-T16 — Glossary lint scripts/i18n/glossary_lint.py: forbidden terms per locale (EN: "VAT", "annual leave", "Organization", "Check(s)"; FR: "taxe à valeur ajoutée", "chèque" misspellings, "courriel" rules)
 ❌ X-01-T26 — Documentation: "Localisation guide" (how to add a key, ICU rules, glossary, review flow)
 
 [X-02]
