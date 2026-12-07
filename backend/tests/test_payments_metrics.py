@@ -115,7 +115,7 @@ def test_processing_tags_the_sentry_scope(monkeypatch: pytest.MonkeyPatch) -> No
 
 
 def test_the_grafana_dashboard_charts_these_metrics() -> None:
-    path = Path(__file__).resolve().parents[2] / "infra/monitoring/grafana/payments-dashboard.json"
+    path = Path(__file__).resolve().parents[2] / "infra/monitoring/grafana/dashboards/payments.json"
     dashboard = json.loads(path.read_text())
     queries = " ".join(t["expr"] for panel in dashboard["panels"] for t in panel["targets"])
     for name in (

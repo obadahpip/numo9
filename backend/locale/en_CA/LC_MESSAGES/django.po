@@ -33039,3 +33039,72 @@ msgstr ""
 
 msgid "UAT automated test results"
 msgstr ""
+
+msgid "Firing"
+msgstr ""
+
+msgid "See production monitoring, alerts, incidents and backups"
+msgstr ""
+
+msgid "alert"
+msgstr ""
+
+msgid "ended at"
+msgstr ""
+
+msgid "incident"
+msgstr ""
+
+msgid "incidents"
+msgstr ""
+
+msgid "labels"
+msgstr ""
+
+msgid "last notified at"
+msgstr ""
+
+msgid "metric"
+msgstr ""
+
+msgid "runbook link"
+msgstr ""
+
+msgid "runbook"
+msgstr ""
+
+msgid "threshold"
+msgstr ""
+
+msgid "Raise a test alert for an alert drill"
+msgstr ""
+
+msgid "Archive copy"
+msgstr ""
+
+msgid "Backup verification"
+msgstr ""
+
+msgid "Differential database backup"
+msgstr ""
+
+msgid "Documents backup"
+msgstr ""
+
+msgid "Full database backup"
+msgstr ""
+
+msgid "Restore drill"
+msgstr ""
+
+msgid "backup run"
+msgstr ""
+
+msgid "backup runs"
+msgstr ""
+
+msgid "reported at"
+msgstr ""
+
+msgid "succeeded"
+msgstr ""

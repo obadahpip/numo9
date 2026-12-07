@@ -35,6 +35,11 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "founding.AcquisitionAttribution",
         "founding.FoundingCounter",
         "founding.FoundingSlot",
+        # Production monitoring (S-04-T12): Alertmanager incidents — platform records, no
+        # organisation's data.
+        "ops.Incident",
+        # Backups (S-05-T09): runs reported by the backup jobs — platform records, no tenant data.
+        "ops.BackupRun",
         "tenancy.PracticeMember",
         "tenancy.Organisation",
         "tenancy.OrganisationMember",

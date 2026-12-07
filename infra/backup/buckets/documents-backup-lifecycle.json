@@ -1,0 +1,11 @@
+{
+  "Rules": [
+    {
+      "ID": "numo9-restic-noncurrent-7d",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 7 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    }
+  ]
+}

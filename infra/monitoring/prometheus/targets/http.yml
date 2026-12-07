@@ -1,0 +1,7 @@
+# Availability probes (S-04-T04, SLO-1). The backend over the Compose network is always probed;
+# the public hosts are added at T-05-T05 (DNS) — e.g. https://app.<numo9 domain>/healthz.
+- targets:
+    - http://backend:8000/healthz
+  labels:
+    service: api
+    probe: internal

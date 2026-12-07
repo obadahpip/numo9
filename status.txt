@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2225   Remaining: 562   Progress: 79.83%
+TOTAL ATOMIC TASKS: 2787   Completed: 2235   Remaining: 552   Progress: 80.19%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2944,30 +2944,30 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-04-T14 — In-app Help integration: guides searchable from Help panel, deep links from settings pages
 
 [S-04]
-❌ S-04-T01 — Define SLOs and alert catalogue (availability 99.5 %, API p95 < 800 ms, report p95 < 3 s, dashboard < 1.5 s, queue lag < 60 s, error rate < 1 %)
-❌ S-04-T02 — Structured JSON logging (structlog) with request_id, org_id, user_id, job_id; PII masking filter (SIN, bank, card, tokens)
-❌ S-04-T03 — Sentry production projects (backend, frontend, Celery, later mobile) with release tagging and source maps; PII scrubbing
-❌ S-04-T04 — Prometheus exporters: django-prometheus, celery-exporter, postgres_exporter, redis_exporter, node_exporter, Caddy metrics
-❌ S-04-T05 — Business metrics: posting rate, import job duration/failures, webhook processing lag, tax-payment status counts, dunning queue
-❌ S-04-T06 — Log aggregation (Loki/Promtail or hosted) with retention policy
-❌ S-04-T07 — OpenTelemetry traces for report runs and import jobs
-❌ S-04-T08 — Grafana dashboards: Platform overview, API, Workers & queues, Database, Billing & payments, Imports
-❌ S-04-T09 — Alert rules as code (availability, error rate, latency, queue lag, DB connections/replica lag/disk, Redis memory, backup age, cert expiry, webhook failures, provider errors, import failures)
-❌ S-04-T10 — Alert routing (Alertmanager) to client-provided recipients; severity routing; grouping/inhibition; dead-man's switch heartbeat
-❌ S-04-T12 — Platform-owner console "Operations › Monitoring" page reading status/alerts/incidents via internal API
+✅ S-04-T01 — Define SLOs and alert catalogue (availability 99.5 %, API p95 < 800 ms, report p95 < 3 s, dashboard < 1.5 s, queue lag < 60 s, error rate < 1 %)
+✅ S-04-T02 — Structured JSON logging (structlog) with request_id, org_id, user_id, job_id; PII masking filter (SIN, bank, card, tokens)
+❌ S-04-T03 — Sentry production projects (backend, frontend, Celery, later mobile) with release tagging and source maps; PII scrubbing   [backend + Celery Sentry config, release tag and scrubbing built and tested with a capturing transport; missing for ✅: production Sentry projects/DSNs in the Client's org (bought at deployment, ADR-0002), the frontend SDK (@sentry/nextjs + source-map upload) and a live test exception seen in Sentry.]
+❌ S-04-T04 — Prometheus exporters: django-prometheus, celery-exporter, postgres_exporter, redis_exporter, node_exporter, Caddy metrics   [exporters, scrape config and /metrics/django built and validated statically; missing for ✅: "targets up in Prometheus" on the production server (bought at deployment, ADR-0002) and promtool run (binary unavailable offline here; CI job added).]
+✅ S-04-T05 — Business metrics: posting rate, import job duration/failures, webhook processing lag, tax-payment status counts, dunning queue
+❌ S-04-T06 — Log aggregation (Loki/Promtail or hosted) with retention policy   [Loki/Alloy config with 90-day retention and org_id as searchable metadata built and statically tested; missing for ✅: running the stack on the production server and the manual "logs searchable by org_id" check in Grafana (no server until deployment, ADR-0002; `alloy fmt`/`loki -verify-config` not available offline here).]
+❌ S-04-T07 — OpenTelemetry traces for report runs and import jobs   [report-run and import-job spans built and verified with an in-memory exporter; missing for ✅: the manual check "trace of a 12-month report visible" in Grafana/Tempo on the production server (bought at deployment, ADR-0002).]
+✅ S-04-T08 — Grafana dashboards: Platform overview, API, Workers & queues, Database, Billing & payments, Imports
+❌ S-04-T09 — Alert rules as code (availability, error rate, latency, queue lag, DB connections/replica lag/disk, Redis memory, backup age, cert expiry, webhook failures, provider errors, import failures)   [rules + lint built and verified here; missing for ✅: "rules loaded" in a running Prometheus and the promtool run (no server until deployment, ADR-0002; promtool binary not obtainable offline — CI step added, not executed).]
+❌ S-04-T10 — Alert routing (Alertmanager) to client-provided recipients; severity routing; grouping/inhibition; dead-man's switch heartbeat   [routing, inhibition, heartbeat and recipient rendering built and tested with a route simulator; missing for ✅: "heartbeat missing → alert received" — needs the server, the Client's recipients and the external heartbeat account (deployment, ADR-0002); amtool not run here (CI step added).]
+✅ S-04-T12 — Platform-owner console "Operations › Monitoring" page reading status/alerts/incidents via internal API
 
 [S-05]
-❌ S-05-T01 — Backup & retention policy doc: RPO ≤ 5 min, RTO < 1 h, schedules, retention tiers (daily 35 d, monthly 13 m, yearly 7 y ≥ CRA 6 y), encryption, key custody
-❌ S-05-T02 — pgBackRest configuration: repo in Canadian object storage, encryption, full weekly / diff daily / WAL archive continuous
-❌ S-05-T03 — Object-storage (documents) backup with restic to a separate bucket/account, versioning + lifecycle
-❌ S-05-T04 — Backup verification job: nightly pgbackrest check + restore of latest backup to a scratch instance + row-count/checksum queries
-❌ S-05-T05 — Retention lifecycle rules and yearly archive job (immutable / object-lock where available)
-❌ S-05-T06 — Key management: backup keys in secrets manager, escrow copy procedure with client, rotation procedure
-❌ S-05-T09 — Console page "Operations › Backups & restores"
-❌ S-05-T10 — make_scale_practice --orgs 500 --lines 100000 fixture generator (realistic distribution of documents, journals, bank lines, tax codes) on a staging-sized database
-❌ S-05-T11 — k6 scale scenarios: 12-month P&L/BS/TB per org (read replica), directory search over 2,000 orgs, dashboard, 50 concurrent users per org on sampled orgs
+✅ S-05-T01 — Backup & retention policy doc: RPO ≤ 5 min, RTO < 1 h, schedules, retention tiers (daily 35 d, monthly 13 m, yearly 7 y ≥ CRA 6 y), encryption, key custody
+❌ S-05-T02 — pgBackRest configuration: repo in Canadian object storage, encryption, full weekly / diff daily / WAL archive continuous   [configuration, image, schedule, runner and metrics built and tested with a stubbed pgbackrest; missing for ✅: first full backup completed and WAL archiving green on the production server and buckets (bought at deployment, ADR-0002).]
+❌ S-05-T03 — Object-storage (documents) backup with restic to a separate bucket/account, versioning + lifecycle   [backup, retention, restore and bucket-policy scripts built and tested with stubbed tools; missing for ✅: a real snapshot listed and a file restore done against the production buckets (bought at deployment, ADR-0002).]
+❌ S-05-T04 — Backup verification job: nightly pgbackrest check + restore of latest backup to a scratch instance + row-count/checksum queries   [verification job, SQL and metrics built; SQL verified on the real schema, job tested with stubbed steps; missing for ✅: the job running nightly against the production repository with its result metric and a failure alert observed (server bought at deployment, ADR-0002).]
+❌ S-05-T05 — Retention lifecycle rules and yearly archive job (immutable / object-lock where available)   [lifecycle rules and archive job built and tested with stubbed aws/pgbackrest; missing for ✅: policy visible on the real bucket and a test object shown locked (buckets bought at deployment, ADR-0002; the bucket must be created with object lock).]
+❌ S-05-T06 — Key management: backup keys in secrets manager, escrow copy procedure with client, rotation procedure   [procedure and escrow/test-decrypt tooling built and proven with generated age keys; missing for ✅: the real escrow handover to the Client and the drill with the Client's escrow key on production keys (deployment, ADR-0002).]
+✅ S-05-T09 — Console page "Operations › Backups & restores"
+❌ S-05-T10 — make_scale_practice --orgs 500 --lines 100000 fixture generator (realistic distribution of documents, journals, bank lines, tax codes) on a staging-sized database   [generator built and tested on a small N (3 orgs × 40 lines); missing for ✅: the full 500 × 100,000 run on a staging-sized database (50 M lines; staging server bought at deployment, ADR-0002 — not feasible on this 2-CPU container).]
+✅ S-05-T11 — k6 scale scenarios: 12-month P&L/BS/TB per org (read replica), directory search over 2,000 orgs, dashboard, 50 concurrent users per org on sampled orgs
 ❌ S-05-T12 — Scale run + tuning loop (indexes, partition pruning, query plans, cache) until targets met: report p95 < 3 s, directory < 300 ms, dashboard < 1.5 s
-❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart
+❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart   [workflow, trend script and chart built and tested on sample summaries; missing for ✅: a nightly result actually posted from the 500-org fixture (needs the staging-sized server + its URL/password in the `scale` environment; ADR-0002, at deployment).]
 
 [T-03]
 ❌ T-03-T01 — Training plan: roles × modules matrix (platform owner, practice admin, accountant, payroll specialist, org owner, org user, employee), session list and durations
@@ -3003,8 +3003,8 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-05-T13 — Production deploy of release tag v1.0.0; migrations; seed reference data (tax codes, CCA classes, CRA tables, packages/prices from client)
 
 [S-04]
-❌ S-04-T11 — Synthetic golden-path monitor (Playwright script: login smoke user → dashboard → run TB) every 5 min + status page
-❌ S-04-T13 — Test-incident drill: trigger each alert class (/ops/test-alert, kill worker, block DB, expire test cert) and record receipt time
+❌ S-04-T11 — Synthetic golden-path monitor (Playwright script: login smoke user → dashboard → run TB) every 5 min + status page   [journey, 5-minute runner, metrics and alert built and unit-tested; missing for ✅: running against production (needs T-05-T13 deploy + smoke user) so "failure triggers alert" is observed, and the public status page (not built).]
+❌ S-04-T13 — Test-incident drill: trigger each alert class (/ops/test-alert, kill worker, block DB, expire test cert) and record receipt time   [drill switch, command, script and report format built and tested with stubs; missing for ✅: executing the drill on the production stack with the Client's recipients and filing the report with receipt times (no server until deployment, ADR-0002).]
 
 [T-05]
 ❌ T-05-T14 — Create Profitex practice, organisations, users (2FA enforced for platform owner/practice admin), subscriptions in production
@@ -3014,15 +3014,15 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-05-T18 — Go-live baseline: full-ledger export (CSV/JSON) + DB snapshot + SHA-256 checksums stored
 
 [S-05]
-❌ S-05-T07 — restore_drill.sh: provision instance → restore to latest and to a chosen PITR timestamp → run TB tie-out against go-live baseline → timing report
+❌ S-05-T07 — restore_drill.sh: provision instance → restore to latest and to a chosen PITR timestamp → run TB tie-out against go-live baseline → timing report   [drill script and TB tie-out SQL built; SQL verified on the real schema, script tested with stubbed steps; missing for ✅: a real run (needs the production repository and the go-live baseline of T-05-T18; server bought at deployment, ADR-0002).]
 ❌ S-05-T08 — Restore drill execution on production-sized data; record duration (< 1 hour) and integrity (TB of both orgs = baseline)
-❌ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
+✅ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
 
 [T-04]
 ❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)
 
 [S-04]
-❌ S-04-T14 — CI check: every alert rule has a runbook entry in T-04
+✅ S-04-T14 — CI check: every alert rule has a runbook entry in T-04
 
 [T-05]
 ❌ T-05-T19 — Production smoke suite (Playwright, read-only + sandbox actions on a dedicated smoke org)

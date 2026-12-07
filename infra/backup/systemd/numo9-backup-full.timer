@@ -1,0 +1,11 @@
+# full backup schedule (S-05-T02): Sun *-*-* 02:15:00 (server time UTC).
+[Unit]
+Description=Numo9 pgBackRest full backup schedule
+
+[Timer]
+OnCalendar=Sun *-*-* 02:15:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

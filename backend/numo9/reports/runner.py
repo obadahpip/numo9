@@ -62,6 +62,42 @@ def report_body(
     layout: ReportLayout | None = None,
     language: str | None = None,
 ) -> dict[str, Any]:
+    """The report's body for the screen, an export or the API — traced as ``report.run``
+    (S-04-T07, numo9.ops.tracing)."""
+    from numo9.ops.tracing import span
+
+    with span(
+        "report.run",
+        **{
+            "numo9.report": report.id,
+            "numo9.org_id": getattr(organisation, "public_id", None),
+            "numo9.report.layout": layout is not None,
+        },
+    ) as current:
+        body = _report_body(
+            organisation, report, raw, today=today, layout=layout, language=language
+        )
+        found = body.get("params")
+        params: dict[str, Any] = found if isinstance(found, dict) else {}
+        for key in ("date_from", "date_to", "date", "as_at", "book"):
+            if params.get(key):
+                current.set_attribute(f"numo9.report.{key}", str(params[key]))
+        return body
+
+
+def _report_body(
+    organisation: Any,
+    report: ReportDefinition,
+    raw: Mapping[str, Any] | None = None,
+    *,
+    today: dt.date,
+    layout: ReportLayout | None = None,
+    language: str | None = None,
+) -> dict[str, Any]:
+    from opentelemetry.trace import get_current_span as trace_current
+
+    from numo9.ops.tracing import span
+
     from .header import header_for
     from .layouts import apply_layout
     from .notes import annotate, notes_for
@@ -74,7 +110,8 @@ def report_body(
     params.update({k: v for k, v in (raw or {}).items() if v not in (None, "")})
     params = _resolve_preset(organisation, report, params, today)
     if layout is not None:
-        result = report.run(organisation, params)
+        with span("report.compute", **{"numo9.report": report.id}):
+            result = report.run(organisation, params)
         cleaned = result.params
         body = result.as_dict()
         body["rows"] = [row.as_dict() for row in apply_layout(result, layout.config)]
@@ -86,9 +123,15 @@ def report_body(
         from .cache import cached_run
 
         cleaned = report.clean_params(params)
-        body = cached_run(
-            organisation, report, cleaned, lambda: report.run(organisation, params).as_dict()
-        )
+        computed: list[bool] = []
+
+        def compute() -> dict[str, Any]:
+            computed.append(True)
+            with span("report.compute", **{"numo9.report": report.id}):
+                return report.run(organisation, params).as_dict()
+
+        body = cached_run(organisation, report, cleaned, compute)
+        trace_current().set_attribute("numo9.report.cache_hit", not computed)
         body["notes"] = ""
     body["header"] = header_for(
         organisation, report, cleaned, today=today, language=language

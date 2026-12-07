@@ -1,0 +1,186 @@
+# Numo9 monitoring stack (S-04): Prometheus and its exporters (S-04-T04), joined to the
+# application stack's network so it can reach backend, Postgres, Redis and Caddy by name.
+#
+#   docker compose -f infra/monitoring/docker-compose.monitoring.yml --env-file .env up -d
+#
+# Runs on the production app server (ADR-0002, hel1) next to the app Compose project; nothing is
+# published on a public interface (Grafana and Prometheus bind to 127.0.0.1, reached over an SSH
+# tunnel or the Caddy-protected ops host). Secrets come from the SOPS-decrypted .env (S-03-T03):
+# NUMO9_METRICS_TOKEN, POSTGRES_EXPORTER_PASSWORD. Images are pinned.
+name: numo9-monitoring
+
+x-restart: &restart
+  restart: unless-stopped
+
+networks:
+  app:
+    external: true
+    name: ${NUMO9_APP_NETWORK:-numo9_default}
+
+volumes:
+  prometheus-data:
+  loki-data:
+  tempo-data:
+  grafana-data:
+  alertmanager-data:
+  node-textfile:
+    name: numo9-node-textfile # backup + synthetic jobs write *.prom files here (S-05, S-04-T11)
+
+secrets:
+  metrics_token:
+    environment: NUMO9_METRICS_TOKEN
+  # S-04-T10: alert delivery secrets (SOPS .env): SMTP password, the chat/SMS webhook URL of the
+  # critical channel and the dead-man's-switch heartbeat URL.
+  alert_smtp_password:
+    environment: ALERT_SMTP_PASSWORD
+  alert_webhook_url:
+    environment: ALERT_WEBHOOK_URL
+  heartbeat_url:
+    environment: ALERT_HEARTBEAT_URL
+  # S-04-T12: bearer token of /webhooks/alertmanager (= the backend's NUMO9_ALERT_WEBHOOK_TOKEN).
+  alert_console_token:
+    environment: NUMO9_ALERT_WEBHOOK_TOKEN
+
+services:
+  prometheus:
+    <<: *restart
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=20GB
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    secrets:
+      - source: metrics_token
+        target: /run/secrets/metrics_token
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [app]
+
+  node-exporter:
+    <<: *restart
+    image: prom/node-exporter:v1.9.1
+    command:
+      - --path.rootfs=/host
+      - --collector.textfile.directory=/textfile
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($|/)
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+      - node-textfile:/textfile:ro
+    networks: [app]
+
+  postgres-exporter:
+    <<: *restart
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    environment:
+      # A read-only monitoring role (pg_monitor), not the application's user.
+      DATA_SOURCE_URI: postgres:5432/numo9?sslmode=disable
+      DATA_SOURCE_USER: numo9_monitor
+      DATA_SOURCE_PASS: ${POSTGRES_EXPORTER_PASSWORD:?set in .env}
+      PG_EXPORTER_EXTEND_QUERY_PATH: /etc/postgres-exporter/queries.yml
+    volumes:
+      - ./exporters/postgres-queries.yml:/etc/postgres-exporter/queries.yml:ro
+    networks: [app]
+
+  redis-exporter:
+    <<: *restart
+    image: oliver006/redis_exporter:v1.74.0
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    networks: [app]
+
+  celery-exporter:
+    <<: *restart
+    image: danihodovic/celery-exporter:0.11.3
+    command:
+      - --broker-url=redis://redis:6379/0
+      - --accept-content=json
+    networks: [app]
+
+  blackbox-exporter:
+    <<: *restart
+    image: prom/blackbox-exporter:v0.27.0
+    command: [--config.file=/etc/blackbox/blackbox.yml]
+    volumes:
+      - ./exporters/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    networks: [app]
+
+  # Logs (S-04-T06): Loki with 90-day retention; Alloy ships the app containers' logs.
+  loki:
+    <<: *restart
+    image: grafana/loki:3.5.3
+    command: [-config.file=/etc/loki/loki.yml]
+    volumes:
+      - ./loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki-data:/loki
+    networks: [app]
+
+  alloy:
+    <<: *restart
+    image: grafana/alloy:v1.10.2
+    command: [run, /etc/alloy/config.alloy, --storage.path=/var/lib/alloy/data]
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [loki]
+    networks: [app]
+
+  # Traces (S-04-T07): OTLP/HTTP on tempo:4318 (Compose network only).
+  tempo:
+    <<: *restart
+    image: grafana/tempo:2.8.2
+    command: [-config.file=/etc/tempo/tempo.yml]
+    volumes:
+      - ./tempo/tempo.yml:/etc/tempo/tempo.yml:ro
+      - tempo-data:/var/tempo
+    networks: [app]
+
+  # Dashboards (S-04-T08): provisioned datasources and dashboards, no anonymous access.
+  grafana:
+    <<: *restart
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set in .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:3000}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [prometheus, loki, tempo]
+    networks: [app]
+
+  # Alert routing (S-04-T10): config rendered by alertmanager/render.sh before `up`.
+  alertmanager:
+    <<: *restart
+    image: prom/alertmanager:v0.28.1
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --data.retention=120h
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./alertmanager/templates:/etc/alertmanager/templates:ro
+      - alertmanager-data:/alertmanager
+    secrets:
+      - source: alert_smtp_password
+        target: /run/secrets/alert_smtp_password
+      - source: alert_webhook_url
+        target: /run/secrets/alert_webhook_url
+      - source: heartbeat_url
+        target: /run/secrets/heartbeat_url
+      - source: alert_console_token
+        target: /run/secrets/alert_console_token
+    ports:
+      - "127.0.0.1:9093:9093"
+    networks: [app]

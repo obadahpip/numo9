@@ -76,6 +76,7 @@ from django.utils import timezone, translation
 
 from numo9.i18n import errors
 from numo9.i18n.errors import ErrorMessage, api_error
+from numo9.ops.tracing import span
 from numo9.security.scrubbing import scrub_text
 from numo9.tenancy.models import Organisation
 from numo9.tenancy.tasks import ORG_ID, OrgTask
@@ -314,10 +315,25 @@ def execute(task: Task, run_id: Any, org_id: str | None, body: Callable[[], Any]
         started = time.monotonic()
         token = _current.set(run)
         context = structlog.contextvars.bound_contextvars(
-            job_id=str(run.public_id), job_task=run.task_name, org_id=org_id
+            job_id=str(run.public_id),
+            job_task=run.task_name,
+            org_id=org_id,
+            # S-04-T02: the person who started the job (None for scheduled platform jobs).
+            user_id=str(run.created_by.public_id) if run.created_by else None,
+        )
+        # S-04-T07: one trace span per delivery (imports, exports, …); no-op without a collector.
+        traced = span(
+            f"job {run.task_name}",
+            **{
+                "numo9.job_id": str(run.public_id),
+                "numo9.job_task": run.task_name,
+                "numo9.job_queue": run.queue,
+                "numo9.job_attempt": run.attempts,
+                "numo9.org_id": org_id,
+            },
         )
         try:
-            with context:
+            with context, traced:
                 if getattr(task, "atomic", True):
                     with transaction.atomic():
                         result = body()

@@ -2346,7 +2346,8 @@
       "twoFactorTitle": "Turn on two-factor authentication",
       "payrollEditions": "CRA payroll tables",
       "leads": "Leads",
-      "uat": "UAT"
+      "uat": "UAT",
+      "operations": "Operations"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2586,6 +2587,126 @@
       "ciRun": "Open the CI run",
       "ciSummary": "{passed} passed · {failed} failed · {skipped} skipped — commit {commit}, {date}",
       "ciTest": "{outcome}: {test}"
+    },
+    "ops": {
+      "crumb": "Platform console · Operations",
+      "sections": "Operations",
+      "monitoringTab": "Monitoring",
+      "monitoring": {
+        "title": "Monitoring",
+        "intro": "Production health against the service level objectives, open alerts and recent incidents. Updated {time}.",
+        "prometheusDown": "The metrics server can't be reached, so the status tiles are unknown. Alerts and incidents below are still current.",
+        "prometheusOff": "The metrics server isn't configured in this environment, so the status tiles are unknown.",
+        "statusHeading": "Service level objectives",
+        "tile": {
+          "availability": "Availability (30 days)",
+          "errorRate": "Error rate",
+          "apiP95": "API response time (p95)",
+          "reportP95": "Report runs (p95)",
+          "dashboardP95": "Dashboards (p95)",
+          "queueLag": "Oldest waiting job"
+        },
+        "targetHigher": "Target at least {target}",
+        "targetLower": "Target under {target}",
+        "state": {
+          "ok": "On target",
+          "breach": "Off target",
+          "unknown": "Unknown"
+        },
+        "seconds": "{value} s",
+        "alertsHeading": "Open alerts",
+        "noAlerts": "No alert is firing.",
+        "alertLine": "{metric} {threshold} for {duration}",
+        "since": "Since {time}",
+        "runbook": "Runbook {id}",
+        "severity": {
+          "critical": "Critical",
+          "warning": "Warning",
+          "info": "Information"
+        },
+        "errorsHeading": "Top errors (last hour)",
+        "noErrors": "No server errors in the last hour.",
+        "view": "Endpoint",
+        "errors": "Errors",
+        "latencyHeading": "API response time (p95), last 24 hours",
+        "latencyChart": "API response time p95 every 15 minutes, last 24 hours",
+        "noLatency": "No latency data.",
+        "incidentsHeading": "Incidents",
+        "noIncidents": "No incident recorded yet.",
+        "alert": "Alert",
+        "status": "Status",
+        "started": "Started",
+        "ended": "Ended",
+        "firing": "Firing",
+        "resolved": "Resolved",
+        "loading": "Reading production status…",
+        "loadFailed": "We couldn't load the production status",
+        "retry": "Try again",
+        "none": "—",
+        "alertTitle": "{severity} · {summary}"
+      },
+      "backups": {
+        "title": "Backups & restores",
+        "intro": "Encrypted database and document backups, point-in-time recovery and restore drills. Updated {time}.",
+        "status": {
+          "green": "Backups are healthy",
+          "amber": "Backups need attention",
+          "red": "Backups are failing"
+        },
+        "reason": {
+          "failed": "The last {what} failed.",
+          "never": "No {what} has been recorded yet.",
+          "late": "The last successful {what} is more than 26 hours old.",
+          "stale": "No successful {what} for more than 48 hours.",
+          "old": "The last {what} is more than 6 months old."
+        },
+        "what": {
+          "database": "database backup",
+          "documents": "documents backup",
+          "verify": "backup verification",
+          "drill": "restore drill"
+        },
+        "lastBackup": "Last backup",
+        "pitr": "Point-in-time recovery window",
+        "pitrRange": "From {start} to now (continuous)",
+        "nextRun": "Next scheduled",
+        "lastVerify": "Last verification",
+        "lastDrill": "Last restore drill",
+        "drillDuration": "Took {minutes, plural, one {# minute} other {# minutes}}",
+        "none": "None yet",
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "kindAt": "{kind} · {time}",
+        "kind": {
+          "full": "Full database backup",
+          "diff": "Differential database backup",
+          "documents": "Documents backup",
+          "verify": "Backup verification",
+          "archive": "Archive copy",
+          "drill": "Restore drill"
+        },
+        "retentionHeading": "Retention",
+        "tier": {
+          "daily": "Daily backups and point-in-time recovery: 35 days",
+          "weeklyFull": "Weekly full backups: 5 weeks",
+          "monthly": "Monthly copies: 13 months",
+          "yearly": "Yearly copies: 7 years, locked against deletion (CRA requires 6)"
+        },
+        "runsHeading": "Recent runs",
+        "noRuns": "No backup run has been reported yet.",
+        "col": {
+          "kind": "Run",
+          "outcome": "Outcome",
+          "finished": "Finished",
+          "duration": "Duration",
+          "detail": "Detail"
+        },
+        "minutes": "{minutes, plural, one {# min} other {# min}}",
+        "loading": "Reading backup status…",
+        "loadFailed": "We couldn't load the backup status",
+        "retry": "Try again"
+      },
+      "backupsTab": "Backups & restores"
     }
   },
   "contacts": {

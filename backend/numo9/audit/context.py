@@ -18,8 +18,9 @@ event it writes, so callers never pass them. In order of precedence:
 
 **Request id.** ``AuditContextMiddleware`` takes a well-formed ``X-Request-ID`` from the client or
 proxy (8–64 characters of ``A–Z a–z 0–9 . _ -``) or makes one, returns it in the ``X-Request-ID``
-response header and binds it to every log line of the request (structlog ``request_id``), so an
-audit event, a log line and a support ticket can be matched.
+response header and binds it to every log line of the request (structlog ``request_id``, with the
+signed-in user's public id as ``user_id`` — S-04-T02), so an audit event, a log line and a support
+ticket can be matched.
 """
 
 from __future__ import annotations
@@ -225,6 +226,14 @@ def _request_id(request: HttpRequest) -> str:
     return given if _REQUEST_ID.match(given) else uuid.uuid4().hex
 
 
+def _user_public_id(request: HttpRequest) -> str | None:
+    user = getattr(request, "user", None)
+    if user is None or not getattr(user, "is_authenticated", False):
+        return None
+    public_id = getattr(user, "public_id", None)
+    return str(public_id) if public_id else None
+
+
 class AuditContextMiddleware:
     """Request id + the request as audit context for the whole request (install after
     ``AuthenticationMiddleware``)."""
@@ -237,7 +246,11 @@ class AuditContextMiddleware:
         request.request_id = request_id  # type: ignore[attr-defined]
         token = _request.set(request)
         try:
-            with structlog.contextvars.bound_contextvars(request_id=request_id):
+            # S-04-T02: request_id and user_id on every log line of the request (org_id is
+            # bound by TenantContextMiddleware); user_id is the public id, never an email.
+            with structlog.contextvars.bound_contextvars(
+                request_id=request_id, user_id=_user_public_id(request)
+            ):
                 response = self.get_response(request)
         finally:
             _request.reset(token)

@@ -1,0 +1,92 @@
+# Nightly scale job (S-05-T13): the k6 scale scenarios (tests/perf, S-05-T11) against the
+# staging-sized server loaded with the 500-organisation fixture (make_scale_practice, S-05-T10),
+# then the trend: tonight's p95s are added to the history kept on the `perf-history` branch, a
+# trend chart (SVG) and a summary are posted to the run page and kept as an artifact.
+#
+# Needs (repository settings → environment `scale`): variable SCALE_BASE_URL (the staging-sized
+# server's URL) and secret SCALE_PASSWORD (the scale practice admin's password). Until that server
+# exists (bought at deployment, ADR-0002) the job stops at "Check the scale environment".
+name: scale-nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 03:17 UTC nightly
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the history to the perf-history branch
+
+concurrency:
+  group: scale-nightly
+  cancel-in-progress: false
+
+jobs:
+  scale:
+    name: k6 scale scenarios + trend
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: scale
+    env:
+      BASE_URL: ${{ vars.SCALE_BASE_URL }}
+      PASSWORD: ${{ secrets.SCALE_PASSWORD }}
+      EMAIL: scale-admin@example.com
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the scale environment
+        run: |
+          if [ -z "$BASE_URL" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::SCALE_BASE_URL / SCALE_PASSWORD not configured (staging-sized server not provisioned yet)"
+            exit 1
+          fi
+
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Run the scale scenarios
+        id: k6
+        continue-on-error: true
+        run: tests/perf/run-scale.sh "$RUNNER_TEMP/results"
+
+      - name: History from the perf-history branch
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin perf-history >/dev/null; then
+            git fetch --depth 1 origin perf-history
+            git worktree add "$RUNNER_TEMP/history" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/history"
+            git -C "$RUNNER_TEMP/history" checkout --orphan perf-history
+            git -C "$RUNNER_TEMP/history" rm -rf --quiet .
+          fi
+
+      - name: Trend chart and summary
+        run: |
+          python3 tools/perf/scale_trend.py "$RUNNER_TEMP/results" \
+            "$RUNNER_TEMP/history/scale-history.json" "$RUNNER_TEMP/trend" \
+            --commit "$GITHUB_SHA"
+          cp "$RUNNER_TEMP/trend/trend.svg" "$RUNNER_TEMP/history/scale-trend.svg"
+          cat "$RUNNER_TEMP/trend/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the history
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/history"
+          git config user.name "numo9-scale-bot"
+          git config user.email "scale-bot@users.noreply.github.com"
+          git add scale-history.json scale-trend.svg
+          git commit -m "scale-nightly: $(date -u +%Y-%m-%d) ${GITHUB_SHA::8}" || true
+          git push origin HEAD:perf-history
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scale-nightly-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/results
+            ${{ runner.temp }}/trend
+          retention-days: 90
+
+      - name: Fail when a threshold was missed
+        if: steps.k6.outcome == 'failure'
+        run: |
+          echo "::error::A scale target was missed — see the summary and docs/perf/scale-target.md"
+          exit 1

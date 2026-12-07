@@ -13,7 +13,7 @@ endpoint answers 404) returns the Prometheus text format (``text/plain; version=
 - ``payments_gateways{state=…}`` — connected accounts by status card state.
 
 Computed on scrape from local tables (no Stripe call); the S-04 Prometheus stack (Phase 5) scrapes
-it, ``infra/monitoring/grafana/payments-dashboard.json`` charts it. Sentry: event processing runs
+it, ``infra/monitoring/grafana/dashboards/payments.json`` charts it. Sentry: event processing runs
 with the tags ``payments.event_type`` / ``payments.account`` (masked) / ``payments.gateway``
 (``sentry_tags``), so an error is grouped by event type and account.
 """

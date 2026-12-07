@@ -83,6 +83,17 @@ services:
       NUMO9_FIELD_ENCRYPTION_ACTIVE_KEY: ${NUMO9_FIELD_ENCRYPTION_ACTIVE_KEY:-}
       # S-03-T06: scrubbed JSON logs; Sentry only when a DSN is set.
       SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_DSN_CELERY: ${SENTRY_DSN_CELERY:-}
+      # S-04-T03: the Sentry "service" tag and project; release tag = the deployed image tag.
+      NUMO9_SERVICE: backend
+      # S-04-T07: traces to Tempo when the monitoring stack runs next to it; empty = off.
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      # S-04-T12: console Monitoring page (Prometheus API, Alertmanager webhook token).
+      NUMO9_PROMETHEUS_URL: ${NUMO9_PROMETHEUS_URL:-}
+      NUMO9_ALERT_WEBHOOK_TOKEN: ${NUMO9_ALERT_WEBHOOK_TOKEN:-}
+      # S-05-T09: backup jobs report their runs to the console.
+      NUMO9_BACKUP_REPORT_TOKEN: ${NUMO9_BACKUP_REPORT_TOKEN:-}
+      NUMO9_METRICS_TOKEN: ${NUMO9_METRICS_TOKEN:-}
       NUMO9_RELEASE: ${NUMO9_TAG}
       # Through PgBouncer (transaction pooling, S-06-T01); migrations run through it too (each
       # migration is one transaction).

@@ -1,0 +1,11 @@
+# Documents backup with restic (S-05-T03).
+[Unit]
+Description=Numo9 documents backup (restic, separate bucket and account)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/numo9
+EnvironmentFile=/opt/numo9/.env.backup
+ExecStart=/opt/numo9/infra/backup/restic/run-restic.sh
+TimeoutStartSec=6h

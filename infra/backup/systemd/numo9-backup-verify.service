@@ -1,0 +1,12 @@
+# Nightly backup verification (S-05-T04): restore the latest backup to a scratch container and
+# check it. Needs the backup environment (pgBackRest repository keys) for the scratch restore.
+[Unit]
+Description=Numo9 backup verification (restore latest to scratch + checks)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/numo9
+ExecStart=/opt/numo9/infra/backup/verify/verify-backup.sh
+TimeoutStartSec=3h

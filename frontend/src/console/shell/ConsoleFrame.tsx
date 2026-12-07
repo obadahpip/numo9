@@ -56,6 +56,11 @@ const messages = defineMessages({
   },
   jobs: { id: "console.shell.jobs", defaultMessage: "Jobs", description: "Console nav" },
   uat: { id: "console.shell.uat", defaultMessage: "UAT", description: "Console nav (T-02-T04)" },
+  operations: {
+    id: "console.shell.operations",
+    defaultMessage: "Operations",
+    description: "Console nav (S-04-T12): monitoring, alerts, backups",
+  },
   payrollEditions: {
     id: "console.shell.payrollEditions",
     defaultMessage: "CRA payroll tables",
@@ -115,6 +120,11 @@ export const CONSOLE_AREAS: Area[] = [
   { href: "/console/flags", label: messages.flags, permission: "platform.flags.manage" },
   { href: "/console/tax-rates", label: messages.taxRates, permission: "platform.tax_rates.manage" },
   { href: "/console/jobs", label: messages.jobs, permission: "platform.jobs.view" },
+  {
+    href: "/console/operations",
+    label: messages.operations,
+    permission: "platform.ops.view",
+  },
   {
     href: "/console/payroll-editions",
     label: messages.payrollEditions,

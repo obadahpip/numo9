@@ -2346,7 +2346,8 @@
       "twoFactorTitle": "Turn on two-factor authentication",
       "payrollEditions": "Tables de paie de l’ARC",
       "leads": "Prospects",
-      "uat": "UAT"
+      "uat": "UAT",
+      "operations": "Exploitation"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2586,6 +2587,126 @@
       "ciRun": "Ouvrir l’exécution CI",
       "ciSummary": "{passed} réussis · {failed} en échec · {skipped} ignorés — commit {commit}, {date}",
       "ciTest": "{outcome} : {test}"
+    },
+    "ops": {
+      "crumb": "Console de la plateforme · Exploitation",
+      "sections": "Exploitation",
+      "monitoringTab": "Surveillance",
+      "monitoring": {
+        "title": "Surveillance",
+        "intro": "État de la production par rapport aux objectifs de niveau de service, alertes ouvertes et incidents récents. Mis à jour le {time}.",
+        "prometheusDown": "Le serveur de métriques est injoignable : l’état des tuiles est donc inconnu. Les alertes et les incidents ci-dessous restent à jour.",
+        "prometheusOff": "Le serveur de métriques n’est pas configuré dans cet environnement : l’état des tuiles est donc inconnu.",
+        "statusHeading": "Objectifs de niveau de service",
+        "tile": {
+          "availability": "Disponibilité (30 jours)",
+          "errorRate": "Taux d’erreur",
+          "apiP95": "Temps de réponse de l’API (p95)",
+          "reportP95": "Exécution des rapports (p95)",
+          "dashboardP95": "Tableaux de bord (p95)",
+          "queueLag": "Tâche en attente la plus ancienne"
+        },
+        "targetHigher": "Cible : au moins {target}",
+        "targetLower": "Cible : moins de {target}",
+        "state": {
+          "ok": "Cible atteinte",
+          "breach": "Cible manquée",
+          "unknown": "Inconnu"
+        },
+        "seconds": "{value} s",
+        "alertsHeading": "Alertes ouvertes",
+        "noAlerts": "Aucune alerte n’est déclenchée.",
+        "alertLine": "{metric} {threshold} pendant {duration}",
+        "since": "Depuis le {time}",
+        "runbook": "Procédure {id}",
+        "severity": {
+          "critical": "Critique",
+          "warning": "Avertissement",
+          "info": "Information"
+        },
+        "errorsHeading": "Principales erreurs (dernière heure)",
+        "noErrors": "Aucune erreur du serveur dans la dernière heure.",
+        "view": "Point de terminaison",
+        "errors": "Erreurs",
+        "latencyHeading": "Temps de réponse de l’API (p95), dernières 24 heures",
+        "latencyChart": "Temps de réponse p95 de l’API toutes les 15 minutes, dernières 24 heures",
+        "noLatency": "Aucune donnée de latence.",
+        "incidentsHeading": "Incidents",
+        "noIncidents": "Aucun incident enregistré pour l’instant.",
+        "alert": "Alerte",
+        "status": "État",
+        "started": "Début",
+        "ended": "Fin",
+        "firing": "En cours",
+        "resolved": "Résolue",
+        "loading": "Lecture de l’état de la production…",
+        "loadFailed": "Nous n’avons pas pu charger l’état de la production",
+        "retry": "Réessayer",
+        "none": "—",
+        "alertTitle": "{severity} · {summary}"
+      },
+      "backups": {
+        "title": "Sauvegardes et restaurations",
+        "intro": "Sauvegardes chiffrées de la base de données et des documents, restauration à un moment précis et exercices de restauration. Mis à jour le {time}.",
+        "status": {
+          "green": "Les sauvegardes sont en bon état",
+          "amber": "Les sauvegardes demandent votre attention",
+          "red": "Les sauvegardes échouent"
+        },
+        "reason": {
+          "failed": "Échec : {what} (dernière exécution).",
+          "never": "Aucune exécution enregistrée pour l’instant : {what}.",
+          "late": "Dernière réussite il y a plus de 26 heures : {what}.",
+          "stale": "Aucune réussite depuis plus de 48 heures : {what}.",
+          "old": "Dernière exécution il y a plus de 6 mois : {what}."
+        },
+        "what": {
+          "database": "sauvegarde de la base de données",
+          "documents": "sauvegarde des documents",
+          "verify": "vérification des sauvegardes",
+          "drill": "exercice de restauration"
+        },
+        "lastBackup": "Dernière sauvegarde",
+        "pitr": "Période de restauration à un moment précis",
+        "pitrRange": "Du {start} à maintenant (en continu)",
+        "nextRun": "Prochaine exécution prévue",
+        "lastVerify": "Dernière vérification",
+        "lastDrill": "Dernier exercice de restauration",
+        "drillDuration": "Durée : {minutes, plural, one {# minute} other {# minutes}}",
+        "none": "Aucune pour l’instant",
+        "succeeded": "Réussie",
+        "failed": "Échouée",
+        "kindAt": "{kind} · {time}",
+        "kind": {
+          "full": "Sauvegarde complète de la base de données",
+          "diff": "Sauvegarde différentielle de la base de données",
+          "documents": "Sauvegarde des documents",
+          "verify": "Vérification des sauvegardes",
+          "archive": "Copie d’archive",
+          "drill": "Exercice de restauration"
+        },
+        "retentionHeading": "Conservation",
+        "tier": {
+          "daily": "Sauvegardes quotidiennes et restauration à un moment précis : 35 jours",
+          "weeklyFull": "Sauvegardes complètes hebdomadaires : 5 semaines",
+          "monthly": "Copies mensuelles : 13 mois",
+          "yearly": "Copies annuelles : 7 ans, protégées contre la suppression (l’ARC exige 6 ans)"
+        },
+        "runsHeading": "Exécutions récentes",
+        "noRuns": "Aucune exécution de sauvegarde n’a encore été signalée.",
+        "col": {
+          "kind": "Exécution",
+          "outcome": "Résultat",
+          "finished": "Terminée le",
+          "duration": "Durée",
+          "detail": "Détail"
+        },
+        "minutes": "{minutes, plural, one {# min} other {# min}}",
+        "loading": "Lecture de l’état des sauvegardes…",
+        "loadFailed": "Nous n’avons pas pu charger l’état des sauvegardes",
+        "retry": "Réessayer"
+      },
+      "backupsTab": "Sauvegardes et restaurations"
     }
   },
   "contacts": {

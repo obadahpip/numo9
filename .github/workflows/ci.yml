@@ -486,6 +486,68 @@ jobs:
             echo "::endgroup::"
           done
 
+  monitoring:
+    # S-04: the monitoring stack as code — static checks of the Compose file, scrape config,
+    # dashboards, alert rules and routing (infra/monitoring/tests), then the official linters
+    # from the pinned images: promtool check config / rules (S-04-T09), amtool check-config
+    # (S-04-T10).
+    name: monitoring + backups (prometheus, alertmanager, grafana, pgbackrest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Static checks (infra/monitoring/tests)
+        run: |
+          pip install pytest==9.2.0 PyYAML==6.0.4 jsonschema==4.26.0 prometheus-client==0.26.0
+          python -m pytest -q -p no:cacheprovider infra/monitoring/tests
+          python -m pytest -q -p no:cacheprovider infra/backup/tests
+
+      - name: Shell scripts (shellcheck + synthetic runner tests)
+        run: |
+          shellcheck infra/monitoring/alertmanager/render.sh infra/monitoring/synthetic/*.sh infra/monitoring/synthetic/tests/*.sh
+          bash infra/monitoring/synthetic/tests/test_run_golden_path.sh
+          shellcheck infra/monitoring/drill/*.sh infra/monitoring/drill/tests/*.sh
+          bash infra/monitoring/drill/tests/test_alert_drill.sh
+          shellcheck infra/backup/*/*.sh infra/backup/tests/*.sh
+          sudo apt-get install -y -q --no-install-recommends age
+          for test in infra/backup/tests/test_*.sh; do bash "$test"; done
+
+      - name: promtool check config
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/secrets && echo ci-token > /tmp/secrets/metrics_token
+          docker run --rm --entrypoint promtool \
+            -v "$PWD/infra/monitoring/prometheus:/etc/prometheus:ro" \
+            -v /tmp/secrets/metrics_token:/run/secrets/metrics_token:ro \
+            prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
+
+      - name: Alert rules lint (S-04-T09) — catalogue, labels, runbook URLs
+        run: python tools/ci/check_alert_rules.py infra/monitoring/prometheus/rules --catalogue docs/operations/slo.md
+
+      - name: Every alert rule has a runbook entry (S-04-T14)
+        run: python tools/ci/check_alert_runbooks.py infra/monitoring/prometheus/rules docs/operations/alerts.md
+
+      - name: promtool check rules
+        run: |
+          docker run --rm --entrypoint promtool \
+            -v "$PWD/infra/monitoring/prometheus/rules:/rules:ro" \
+            prom/prometheus:v3.5.0 check rules /rules/numo9.yml
+
+      - name: amtool check-config (S-04-T10, placeholder recipients)
+        run: |
+          set -euo pipefail
+          ALERT_SMTP_HOST=smtp.example.invalid:587 ALERT_EMAIL_FROM=alerts@example.invalid \
+            ALERT_SMTP_USER=ci ALERT_EMAIL_CRITICAL=ci@example.invalid \
+            ALERT_EMAIL_ONCALL=ci@example.invalid infra/monitoring/alertmanager/render.sh
+          docker run --rm --entrypoint amtool \
+            -v "$PWD/infra/monitoring/alertmanager:/etc/alertmanager:ro" \
+            prom/alertmanager:v0.28.1 check-config /etc/alertmanager/alertmanager.yml
+
   tenant-sweep:
     # A-01-T09: router sweep over every URL of the real URLconf (`manage.py tenant_sweep`: each
     # organisation-scoped endpoint requested as another organisation's user, every verb -> 404)

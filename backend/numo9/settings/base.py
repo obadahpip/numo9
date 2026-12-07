@@ -64,6 +64,8 @@ INSTALLED_APPS = [
     # Usage metering: meter(org, key, qty) through a Redis stream → daily aggregates (S-06-T07).
     "numo9.metering",
     "numo9.scale",
+    # Production operations (S-04 monitoring, S-05 backups): metrics endpoints, Operations pages.
+    "numo9.ops",
     "numo9.demo",
     "numo9.founding",
     "numo9.search",
@@ -144,6 +146,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # Prometheus request metrics (S-04-T04, django-prometheus): first and last, so the latency
+    # covers every middleware; served at /metrics/django (numo9.ops.scrape).
+    "django_prometheus.middleware.PrometheusBeforeMiddleware",
     "django.middleware.security.SecurityMiddleware",
     # Permissions-Policy and a Content-Security-Policy on every response (S-03-T10).
     "numo9.security.headers.SecurityHeadersMiddleware",
@@ -176,7 +181,25 @@ MIDDLEWARE = [
     "numo9.rbac.resolver.PermissionCacheMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_prometheus.middleware.PrometheusAfterMiddleware",
 ]
+# django-prometheus latency buckets (seconds) around the SLOs: API p95 0.8 s, dashboard 1.5 s,
+# report 3 s (docs/operations/slo.md).
+PROMETHEUS_LATENCY_BUCKETS = (
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.8,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    10.0,
+    30.0,
+    float("inf"),
+)
 
 ROOT_URLCONF = "numo9.urls"
 WSGI_APPLICATION = "numo9.wsgi.application"
@@ -299,6 +322,14 @@ NUMO9_CONNECT_APPLICATION_FEE_BPS = env_int("NUMO9_CONNECT_APPLICATION_FEE_BPS",
 # Prometheus scrape of the online-payments metrics (P-01-T18): GET /metrics/payments with
 # "Authorization: Bearer <token>"; empty = the endpoint answers 404.
 NUMO9_METRICS_TOKEN = env_str("NUMO9_METRICS_TOKEN", "")
+# Console "Operations › Monitoring" (S-04-T12): Prometheus' HTTP API on the monitoring network
+# (empty = tiles "unknown") and the bearer token Alertmanager sends to /webhooks/alertmanager
+# (empty = the endpoint answers 404).
+NUMO9_PROMETHEUS_URL = env_str("NUMO9_PROMETHEUS_URL", "")
+NUMO9_ALERT_WEBHOOK_TOKEN = env_str("NUMO9_ALERT_WEBHOOK_TOKEN", "")
+# Backup jobs report their runs to /webhooks/backup-report with this bearer token (S-05-T09);
+# empty = the endpoint answers 404.
+NUMO9_BACKUP_REPORT_TOKEN = env_str("NUMO9_BACKUP_REPORT_TOKEN", "")
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of
@@ -349,6 +380,10 @@ TENANT_SWEEP_EXEMPT = [
     # Stripe webhooks (U-04-T06): signed by Stripe; events name their customer, whose
     # organisation the handlers then act on.
     r"^webhooks/stripe/",
+    # Alertmanager notifications (S-04-T12): bearer-token platform incidents, no tenant data.
+    r"^webhooks/alertmanager$",
+    # Backup job reports (S-05-T09): bearer-token platform records, no tenant data.
+    r"^webhooks/backup-report$",
     # Platform console (A-08-T08 job dashboard): no organisation; platform.* permissions only.
     r"^api/v1/platform/",
     # Organisation directory and saved views of a practice (V-01): no organisation in the URL; rows

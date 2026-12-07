@@ -1,0 +1,108 @@
+# Prometheus scrape configuration (S-04-T04). Rules: rules/*.yml (S-04-T09); alerts go to
+# Alertmanager (S-04-T10). Every /metrics/* endpoint of the backend needs the bearer token
+# (NUMO9_METRICS_TOKEN, a Compose secret); the exporters are reachable only on the Compose network.
+global:
+  scrape_interval: 30s
+  scrape_timeout: 10s
+  evaluation_interval: 30s
+  external_labels:
+    environment: production
+    system: numo9
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [alertmanager:9093]
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: [alertmanager:9093]
+        labels: { service: monitoring }
+
+  # Django request metrics (django-prometheus, aggregated over gunicorn workers).
+  - job_name: django
+    metrics_path: /metrics/django
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: [backend:8000]
+        labels: { service: api }
+
+  # Business metrics (S-04-T05): posting rate, imports, webhook lag, tax payments, dunning, queues.
+  - job_name: numo9-business
+    metrics_path: /metrics/business
+    scrape_interval: 60s
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: [backend:8000]
+        labels: { service: api }
+
+  # Online payments (P-01-T18).
+  - job_name: numo9-payments
+    metrics_path: /metrics/payments
+    scrape_interval: 60s
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: [backend:8000]
+        labels: { service: payments }
+
+  - job_name: celery
+    static_configs:
+      - targets: [celery-exporter:9808]
+        labels: { service: workers }
+
+  - job_name: postgres
+    static_configs:
+      - targets: [postgres-exporter:9187]
+        labels: { service: database }
+
+  - job_name: redis
+    static_configs:
+      - targets: [redis-exporter:9121]
+        labels: { service: redis }
+
+  - job_name: node
+    static_configs:
+      - targets: [node-exporter:9100]
+        labels: { service: host }
+
+  # Caddy's own metrics on its admin endpoint (infra/monitoring/caddy/metrics.caddy).
+  - job_name: caddy
+    static_configs:
+      - targets: [caddy:2019]
+        labels: { service: edge }
+
+  # Availability probe (SLO-1): GET /healthz through blackbox_exporter.
+  - job_name: blackbox-http
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    file_sd_configs:
+      - files: [/etc/prometheus/targets/http.yml]
+    relabel_configs: &blackbox_relabel
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # Certificate expiry of the public hosts (TLS handshake only).
+  - job_name: blackbox-tls
+    metrics_path: /probe
+    scrape_interval: 5m
+    params:
+      module: [tls_connect]
+    file_sd_configs:
+      - files: [/etc/prometheus/targets/tls.yml]
+    relabel_configs: *blackbox_relabel

@@ -1,0 +1,14 @@
+# Synthetic golden-path run (S-04-T11). Install: copy both units to /etc/systemd/system/,
+# `systemctl daemon-reload && systemctl enable --now numo9-synthetic.timer`.
+[Unit]
+Description=Numo9 synthetic golden path (sign in, dashboard, trial balance)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/numo9
+ExecStart=/opt/numo9/infra/monitoring/synthetic/run-golden-path.sh
+# A failed journey is a metric, not a unit failure to restart.
+SuccessExitStatus=0 1
+TimeoutStartSec=300

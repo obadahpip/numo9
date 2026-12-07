@@ -3,7 +3,9 @@
 Incidents the on-call engineer handles, by area: what you see, what to check, what to do. Keep
 each section short and executable. Secrets (keys, rotation) are in the
 [secrets runbook](../security/secrets-runbook.md). Outgoing webhooks of the public API waiting
-too long: [webhook backlog runbook](webhook-backlog.md).
+too long: [webhook backlog runbook](webhook-backlog.md). Every monitoring alert links to its
+entry in the [alert runbook](alerts.md) (RB-01 … RB-26, S-04); backups, restores, key rotation and
+scale degradation: [backup and restore runbook](backup-runbook.md) (S-05).
 
 ## Stripe billing incidents (U-04-T17)
 
@@ -146,7 +148,7 @@ accounts send their events to a **separate Connect endpoint** `https://<host>/we
 with its own signing secret `STRIPE_CONNECT_WEBHOOK_SECRET` (subscription billing keeps
 `/webhooks/stripe/`, above). Tools: Stripe dashboard (Developers → Webhooks → the *Connect*
 endpoint / Events), the Grafana dashboard *Numo9 — Online payments*
-(`infra/monitoring/grafana/payments-dashboard.json`, metrics at `/metrics/payments`), Sentry
+(`infra/monitoring/grafana/dashboards/payments.json`, metrics at `/metrics/payments`), Sentry
 (tags `payments.event_type`, `payments.account`, `payments.gateway`), and on the server
 `docker compose exec backend python manage.py …`:
 

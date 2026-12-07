@@ -1,0 +1,12 @@
+# monthly archive copy of a full backup (S-05-T05).
+[Unit]
+Description=Numo9 monthly backup archive
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/numo9
+EnvironmentFile=/opt/numo9/.env.backup
+ExecStart=/opt/numo9/infra/backup/archive/archive-backup.sh monthly
+TimeoutStartSec=6h

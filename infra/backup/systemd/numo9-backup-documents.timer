@@ -1,0 +1,11 @@
+# Documents backup schedule (S-05-T03): daily 03:15 UTC.
+[Unit]
+Description=Numo9 documents backup schedule
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

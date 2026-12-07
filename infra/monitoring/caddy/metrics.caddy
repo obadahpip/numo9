@@ -1,0 +1,11 @@
+# Caddy metrics (S-04-T04): import into the global options block of the production Caddyfile
+# (S-02-T06). The admin endpoint listens on the Compose network only (never published), and
+# Prometheus scrapes caddy:2019/metrics — request counts, durations and sizes per server.
+#
+#   {
+#       import /etc/caddy/metrics.caddy
+#   }
+admin 0.0.0.0:2019
+servers {
+	metrics
+}
