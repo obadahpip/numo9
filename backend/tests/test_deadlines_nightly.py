@@ -20,10 +20,11 @@ from numo9.jobs.runtime import start_job
 from numo9.tax.filing_service import switch_frequency
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.filing_helpers import registration
 from tests.job_helpers import deliver
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 ROOT = Path(__file__).resolve().parents[2]
 DASHBOARD = ROOT / "infra/monitoring/grafana/deadlines-dashboard.json"

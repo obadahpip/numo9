@@ -16,9 +16,10 @@ from numo9.audit.models import AuditEvent
 from numo9.deadlines.custom import add_custom
 from numo9.deadlines.ical import escape, fold
 from numo9.tenancy.models import PracticeAssignment, PracticeMember
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.practice_helpers import EngagementWorld
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 API = "/api/v1/practice/deadlines/ical"

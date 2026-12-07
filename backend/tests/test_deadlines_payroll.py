@@ -15,9 +15,10 @@ import pytest
 from numo9.deadlines.generators import Context, payroll
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.remittance_helpers import profile
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 TODAY = day(2026, 6, 15)

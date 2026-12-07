@@ -103,7 +103,7 @@ export function AgendaView(props: ViewProps) {
         return (
           <section key={day} aria-labelledby={id}>
             <h2 id={id} className="text-sm font-semibold text-fg">
-              {day === today ? t(m.todayGroup, { date }) : date}
+              {day === today ? t(m.todayGroup, { date }) : t(m.dayGroup, { date })}
             </h2>
             <ul className="mt-1 flex flex-col gap-1">
               {items.map((d) => (

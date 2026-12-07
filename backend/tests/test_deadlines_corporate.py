@@ -16,9 +16,10 @@ from numo9.taxpayments.models import TaxObligation
 from numo9.taxpayments.obligations import refresh
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.taxpayment_helpers import confirmed_computation
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 TODAY = day(2026, 6, 15)

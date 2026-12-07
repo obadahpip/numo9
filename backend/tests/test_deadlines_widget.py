@@ -17,9 +17,10 @@ from numo9.deadlines.engine import regenerate
 from numo9.deadlines.widget import KEY, month_grid
 from numo9.tax.registrations import create_registration
 from numo9.tenancy.sweep import run_sweep
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.taxpayment_flow_helpers import ready
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 

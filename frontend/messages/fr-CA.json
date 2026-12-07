@@ -6656,7 +6656,9 @@
       "engagements": "Mandats",
       "engagementsHint": "Page du cabinet — tableau et liste des mandats · g e",
       "requests": "Demandes de documents",
-      "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r"
+      "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r",
+      "deadlines": "Échéances",
+      "deadlinesHint": "Page du cabinet — dates de production et de paiement de chaque client"
     }
   },
   "periodClose": {
@@ -14353,7 +14355,8 @@
   "deadlines": {
     "agenda": {
       "overdue": "En retard",
-      "today": "Aujourd’hui · {date}"
+      "today": "Aujourd’hui · {date}",
+      "day": "{date}"
     },
     "amount": "Montant",
     "breadcrumb": "Échéances",

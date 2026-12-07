@@ -18,10 +18,11 @@ from numo9.deadlines.status import current, time_status
 from numo9.tax.filing_service import switch_frequency
 from numo9.tax.models import FilingPeriod
 from numo9.tenancy.context import org_context
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.filing_helpers import registration
 from tests.remittance_helpers import profile
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 TODAY = day(2026, 6, 15)

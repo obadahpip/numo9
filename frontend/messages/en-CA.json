@@ -6656,7 +6656,9 @@
       "engagements": "Engagements",
       "engagementsHint": "Practice page — engagements board and list · g e",
       "requests": "Document requests",
-      "requestsHint": "Practice page — checklists of documents sent to clients · g r"
+      "requestsHint": "Practice page — checklists of documents sent to clients · g r",
+      "deadlines": "Deadlines",
+      "deadlinesHint": "Practice page — every client's filing and payment due dates"
     }
   },
   "periodClose": {
@@ -14353,7 +14355,8 @@
   "deadlines": {
     "agenda": {
       "overdue": "Overdue",
-      "today": "Today · {date}"
+      "today": "Today · {date}",
+      "day": "{date}"
     },
     "amount": "Amount",
     "breadcrumb": "Deadlines",

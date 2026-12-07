@@ -10,8 +10,9 @@ import pytest
 
 from numo9.deadlines.calendar import BusinessDayCalendar, Roller, roll_due
 from numo9.deadlines.models import DeadlineRule, DeadlineType, RollMethod
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 
@@ -41,12 +42,12 @@ def test_federal_2026_rolls(nominal: dt.date, expected: dt.date, reasons: list[s
 
 
 def test_seeded_rules_per_type() -> None:
-    seeded = {r.deadline_type: (r.roll, r.jurisdictions) for r in DeadlineRule.objects.all()}
-    assert set(seeded) == set(DeadlineType.values)
-    assert seeded["gst_hst_return"] == ("next_business_day", ["FED"])
-    assert seeded["qst_payment"] == ("next_business_day", ["FED", "QC"])
-    assert seeded["rl1"] == ("next_business_day", ["FED", "QC"])
-    assert seeded["engagement"] == ("none", [])
+    rules = {r.deadline_type: (r.roll, r.jurisdictions) for r in DeadlineRule.objects.all()}
+    assert set(rules) == set(DeadlineType.values)
+    assert rules["gst_hst_return"] == ("next_business_day", ["FED"])
+    assert rules["qst_payment"] == ("next_business_day", ["FED", "QC"])
+    assert rules["rl1"] == ("next_business_day", ["FED", "QC"])
+    assert rules["engagement"] == ("none", [])
 
 
 def test_quebec_holiday_rolls_qst_not_gst() -> None:

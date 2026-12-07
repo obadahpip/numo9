@@ -213,6 +213,7 @@ nav:
       - "Website content-editing guide (which page shows what)": user-guide/website-content-guide.md
       - "Set up your services (practice)": user-guide/practice-services.md
       - "Engagements (practice)": user-guide/practice-engagements.md
+      - "Deadline calendar (practice)": user-guide/deadline-calendar.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
   - Reference:
@@ -220,6 +221,7 @@ nav:
       - "Data dictionary": reference/data-dictionary.md
       - "Assurance rules reference": reference/assurance-rules.md
       - "Engagement report wording": reference/engagement-report-wording.md
+      - "Deadline calendar rules": reference/deadline-calendar.md
       - "Capture field accuracy (generated)": reference/capture-accuracy.md
       - "Payroll edition template": payroll/edition-template.md
       - "Pay item treatment table": payroll/pay-item-treatment.md

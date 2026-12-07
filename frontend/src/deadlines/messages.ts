@@ -208,6 +208,11 @@ export const m = defineMessages({
     defaultMessage: "Overdue",
     description: "Agenda group of overdue deadlines",
   },
+  dayGroup: {
+    id: "deadlines.agenda.day",
+    defaultMessage: "{date}",
+    description: "Agenda day heading (the date)",
+  },
   todayGroup: {
     id: "deadlines.agenda.today",
     defaultMessage: "Today · {date}",

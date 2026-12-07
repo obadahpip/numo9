@@ -20,11 +20,12 @@ from numo9.deadlines.tasks import JOB, regenerate_job
 from numo9.tax.filing_service import switch_frequency
 from numo9.tax.stop_restart import stop
 from numo9.tenancy.context import org_context
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.filing_helpers import registration
 from tests.job_helpers import deliver
 from tests.remittance_helpers import profile
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 TODAY = day(2026, 6, 15)

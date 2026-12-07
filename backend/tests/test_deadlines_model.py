@@ -15,8 +15,9 @@ from numo9.deadlines.keys import natural_key
 from numo9.deadlines.models import Deadline, DeadlineStatus, DeadlineType
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 DUE = dt.date(2026, 7, 31)
 

@@ -16,10 +16,11 @@ from numo9.deadlines.custom import add_custom
 from numo9.deadlines.engine import regenerate
 from numo9.tax.registrations import create_registration
 from numo9.tenancy.models import PracticeAssignment
+from tests.deadline_helpers import seeded  # noqa: F401 - fixture
 from tests.practice_helpers import EngagementWorld
 from tests.practice_sweep import sweep
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("seeded")]
 
 day = dt.date
 URL = "/api/v1/practice/deadlines"
