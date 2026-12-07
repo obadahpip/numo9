@@ -46,3 +46,7 @@ books:
     title: Organisation admin guide
     pages:
       - guides/organisation-admin.md
+  - id: accountant-guide-1
+    title: Accountant guide — part 1
+    pages:
+      - guides/accountant-part-1.md
