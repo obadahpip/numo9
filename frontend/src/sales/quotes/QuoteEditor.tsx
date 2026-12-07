@@ -29,6 +29,7 @@ import { useLocale } from "next-intl";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 
+import { DocumentLanguageControl } from "@/documents/language/DocumentLanguageControl";
 import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
 import { pickerTaxCode } from "@/banking/MoneyForm";
@@ -425,6 +426,11 @@ export function QuoteEditor({ org, id, navigate, actions }: Readonly<QuoteEditor
             {fm(quoteStatusLabels[quote.status])}
           </Badge>
         ) : null}
+        <DocumentLanguageControl
+          org={org}
+          documentRef={quote?.id ? { org, side: "sales", kind: "quote", id: quote.id } : null}
+          contactId={customer || null}
+        />
         {quote?.pdf ? (
           <a href={quote.pdf} target="_blank" rel="noreferrer" className="text-sm underline">
             {fm(qm.pdf)}

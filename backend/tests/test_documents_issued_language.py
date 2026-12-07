@@ -186,7 +186,7 @@ def test_renditions_routes_pass_the_tenant_sweep() -> None:
     results = [
         r
         for r in run_sweep(urlconf="tests.documents_sweep_urls")
-        if "rendition" in r.route or "regenerate" in r.route
+        if "rendition" in r.route or "regenerate" in r.route or "/language" in r.route
     ]
-    assert len(results) == 6
+    assert len(results) == 8
     assert [r for r in results if r.problems] == []

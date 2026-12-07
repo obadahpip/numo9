@@ -38,6 +38,17 @@ urlpatterns = [
         api.SalesDiscountReportView.as_view(),
         name="documents-sales-discounts",
     ),
+    # X-02-T25: the LanguageChip — the document's language and "Change for this document".
+    path(
+        f"{ORG}documents/sales/<str:kind>/<uuid:public_id>/language",
+        issued_api.SalesLanguageView.as_view(),
+        name="documents-sales-language",
+    ),
+    path(
+        f"{ORG}documents/purchases/<str:kind>/<uuid:public_id>/language",
+        issued_api.PurchaseLanguageView.as_view(),
+        name="documents-purchases-language",
+    ),
     # X-02-T24: issue language and "Regenerate in other language" renditions.
     path(
         f"{ORG}documents/sales/<str:kind>/<uuid:public_id>/renditions",

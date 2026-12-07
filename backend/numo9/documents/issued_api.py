@@ -5,7 +5,11 @@
 - ``POST documents/<side>/<kind>/<id>/regenerate`` ``{language: en-ca|fr-ca|bilingual,
   revision?}`` — a new rendition (201); the original is kept; 400 when the document was never
   issued (a draft follows its contact) or the language is not supported;
-- ``GET documents/<side>/<kind>/<id>/renditions/<n>/pdf[?revision=n]`` — that rendition's PDF.
+- ``GET documents/<side>/<kind>/<id>/renditions/<n>/pdf[?revision=n]`` — that rendition's PDF;
+- ``GET documents/<side>/<kind>/<id>/language`` — the LanguageChip (X-02-T25): ``{effective:
+  {primary, secondary, source}, issued, chosen}``; ``POST`` ``{language: en-ca|fr-ca|bilingual|""}``
+  sets "Change for this document" on a draft (409 ``documents.language.issued`` once issued:
+  use regenerate).
 
 ``<side>`` is ``sales`` (``invoice``, ``quote``, ``credit_note``, ``statement`` — the id of a
 ``StatementSend``) or ``purchases`` (``purchase_order``). Permissions
@@ -40,6 +44,12 @@ from .permissions import (
 )
 
 
+class ChooseSerializer(serializers.Serializer[Any]):
+    language = serializers.ChoiceField(
+        choices=("", "en-ca", "fr-ca", "bilingual"), allow_blank=True
+    )
+
+
 class RegenerateSerializer(serializers.Serializer[Any]):
     language = serializers.ChoiceField(choices=("en-ca", "fr-ca", "bilingual"))
     revision = serializers.IntegerField(min_value=0, required=False, default=0)
@@ -71,10 +81,57 @@ class _Issued(APIView):
         rows = issued.renditions(kind, public_id, _revision(request) if wanted else None)
         return Response({"results": [issued.as_json(r) for r in rows]})
 
+    def _state(self, kind: str, public_id: Any) -> Response:
+        renderer, document = self._document(kind, public_id)
+        state = issued.language_state(kind, document, issued=renderer.is_issued(document))
+        return Response(state)
+
+    def _choose(self, request: Request, kind: str, public_id: Any) -> Response:
+        renderer, document = self._document(kind, public_id)
+        body = ChooseSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        if renderer.is_issued(document):
+            return Response(
+                {
+                    "code": "documents.language.issued",
+                    "detail": _(
+                        "This document has been issued: its language is kept. Regenerate it "
+                        "in the other language instead."
+                    ),
+                },
+                status=status.HTTP_409_CONFLICT,
+            )
+        try:
+            issued.choose_for_document(
+                kind, document, body.validated_data["language"], user=request.user
+            )
+        except issued.RegenerateError:
+            return Response(
+                {
+                    "code": "documents.language.issued",
+                    "detail": _(
+                        "This document has been issued: its language is kept. Regenerate it "
+                        "in the other language instead."
+                    ),
+                },
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(issued.language_state(kind, document, issued=False))
+
     def _regenerate(self, request: Request, kind: str, public_id: Any) -> Response:
-        _renderer, document = self._document(kind, public_id)
+        renderer, document = self._document(kind, public_id)
         body = RegenerateSerializer(data=request.data)
         body.is_valid(raise_exception=True)
+        if not renderer.is_issued(document):
+            return Response(
+                {
+                    "code": "documents.rendition.not_issued",
+                    "detail": _(
+                        "This document hasn't been issued yet: it prints in its contact's language."
+                    ),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         try:
             row = issued.regenerate(
                 kind,
@@ -118,6 +175,44 @@ _PDF = extend_schema(
     parameters=[OpenApiParameter("revision", int, required=False)],
     responses={(200, "application/pdf"): bytes},
 )
+
+
+_STATE = extend_schema(responses={200: OpenApiTypes.OBJECT})
+_CHOOSE = extend_schema(request=ChooseSerializer, responses={200: OpenApiTypes.OBJECT})
+
+
+class SalesLanguageView(_Issued):
+    @requires_permission(SALES_DOCUMENTS_VIEW.key)
+    @requires_feature(CORE)
+    @extend_schema(operation_id="documents_sales_language")
+    @_STATE
+    def get(self, request: Request, org: Any, kind: str, public_id: Any) -> Response:
+        return self._state(kind, public_id)
+
+    @requires_permission(SALES_DOCUMENTS_REGENERATE.key)
+    @requires_feature(CORE)
+    @extend_schema(operation_id="documents_sales_language_set")
+    @_CHOOSE
+    def post(self, request: Request, org: Any, kind: str, public_id: Any) -> Response:
+        return self._choose(request, kind, public_id)
+
+
+class PurchaseLanguageView(_Issued):
+    side = "purchases"
+
+    @requires_permission(PURCHASE_DOCUMENTS_VIEW.key)
+    @requires_feature(CORE)
+    @extend_schema(operation_id="documents_purchases_language")
+    @_STATE
+    def get(self, request: Request, org: Any, kind: str, public_id: Any) -> Response:
+        return self._state(kind, public_id)
+
+    @requires_permission(PURCHASE_DOCUMENTS_REGENERATE.key)
+    @requires_feature(CORE)
+    @extend_schema(operation_id="documents_purchases_language_set")
+    @_CHOOSE
+    def post(self, request: Request, org: Any, kind: str, public_id: Any) -> Response:
+        return self._choose(request, kind, public_id)
 
 
 class SalesRenditionsView(_Issued):

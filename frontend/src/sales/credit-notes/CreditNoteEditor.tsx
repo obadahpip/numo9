@@ -33,6 +33,7 @@ import { useLocale } from "next-intl";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
+import { DocumentLanguageControl } from "@/documents/language/DocumentLanguageControl";
 import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
 import { pickerTaxCode } from "@/banking/MoneyForm";
@@ -386,6 +387,11 @@ export function CreditNoteEditor({
             {heading}
           </h1>
           {note ? <Badge tone="neutral">{fm(cnm.status, { status: note.status })}</Badge> : null}
+          <DocumentLanguageControl
+            org={org}
+            documentRef={note?.id ? { org, side: "sales", kind: "credit_note", id: note.id } : null}
+            contactId={customer || null}
+          />
           {note && note.status !== "draft" ? (
             <span className="text-sm text-fg-muted" data-remaining-header="">
               {fm(cnm.remaining, { amount: formatMoney(note.remaining, { locale }) })}

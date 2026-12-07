@@ -3957,7 +3957,15 @@
       "openPdf": "Ouvrir le PDF",
       "regenerateDone": "Une copie en {language, select, fr {français} bilingual {anglais et français} other {anglais}} est prête. L’original reste tel qu’émis.",
       "regenerateFailed": "Nous n’avons pas pu produire la copie. Réessayez.",
-      "notIssued": "Pas encore émis : il s’imprime dans la langue du contact."
+      "notIssued": "Pas encore émis : il s’imprime dans la langue du contact.",
+      "chipLabel": "Langue du document : {language}",
+      "changeForDocument": "Changer pour ce document",
+      "changeHint": "Seul ce document change. La langue est conservée lorsque le document est émis.",
+      "bilingual": "Bilingue (anglais et français)",
+      "apply": "Appliquer",
+      "useContact": "Utiliser la langue du contact",
+      "changed": "Langue changée pour ce document.",
+      "changeFailed": "Nous n’avons pas pu changer la langue. Réessayez."
     }
   },
   "emailDomain": {

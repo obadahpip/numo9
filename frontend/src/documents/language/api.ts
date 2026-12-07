@@ -55,3 +55,21 @@ export function regenerateChoices(original: Rendition | undefined): RegenerateLa
   const other: RegenerateLanguage = original.language === "fr-ca" ? "en-ca" : "fr-ca";
   return original.bilingual ? [other] : [other, "bilingual"];
 }
+
+/** The language of a document (X-02-T25): what it prints in, whether it is issued (frozen), and
+ * the choice made for this document only ("" = the contact's language). */
+export interface DocumentLanguageState {
+  effective: { primary: string; secondary: string; source: string };
+  issued: boolean;
+  chosen: "" | RegenerateLanguage;
+}
+
+export const documentLanguageApi = {
+  get: (ref: DocumentRef): Promise<ApiResult<DocumentLanguageState>> =>
+    apiRequest(`${base(ref)}/language`),
+  set: (
+    ref: DocumentRef,
+    language: "" | RegenerateLanguage,
+  ): Promise<ApiResult<DocumentLanguageState | { code?: string; detail?: string }>> =>
+    apiRequest(`${base(ref)}/language`, { method: "POST", body: { language } }),
+};

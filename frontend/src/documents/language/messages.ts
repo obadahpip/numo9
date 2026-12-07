@@ -50,4 +50,40 @@ export const dlm = defineMessages({
     defaultMessage: "Not issued yet: it prints in the contact's language.",
     description: "Shown instead of the renditions for a draft",
   },
+  chipLabel: {
+    id: "documents.language.chipLabel",
+    defaultMessage: "Document language: {language}",
+    description: "Accessible name of the LanguageChip; language = the language name",
+  },
+  changeForDocument: {
+    id: "documents.language.changeForDocument",
+    defaultMessage: "Change for this document",
+    description: "Popover heading: choose the language of this document only",
+  },
+  changeHint: {
+    id: "documents.language.changeHint",
+    defaultMessage: "Only this document changes. The language is kept when the document is issued.",
+    description: "Popover hint",
+  },
+  bilingual: {
+    id: "documents.language.bilingual",
+    defaultMessage: "Bilingual (English and French)",
+    description: "Radio",
+  },
+  apply: { id: "documents.language.apply", defaultMessage: "Apply", description: "Button" },
+  useContact: {
+    id: "documents.language.useContact",
+    defaultMessage: "Use the contact's language",
+    description: "Button: drop the choice made for this document",
+  },
+  changed: {
+    id: "documents.language.changed",
+    defaultMessage: "Language changed for this document.",
+    description: "Status",
+  },
+  changeFailed: {
+    id: "documents.language.changeFailed",
+    defaultMessage: "We couldn't change the language. Try again.",
+    description: "Error",
+  },
 });

@@ -27,6 +27,7 @@ import {
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 
+import { DocumentLanguageControl } from "@/documents/language/DocumentLanguageControl";
 import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
 import { pickerTaxCode } from "@/banking/MoneyForm";
@@ -452,6 +453,11 @@ export function InvoiceEditor({
               : fm(im.newTitle)}
         </h1>
         {invoice ? <Badge tone="neutral">{fm(statusLabels[invoice.status])}</Badge> : null}
+        <DocumentLanguageControl
+          org={org}
+          documentRef={invoice?.id ? { org, side: "sales", kind: "invoice", id: invoice.id } : null}
+          contactId={customer || null}
+        />
         <RevisedBadge revision={invoice?.revision} />
         {invoice && invoice.status !== "draft" ? (
           <span className="text-sm text-fg-muted">

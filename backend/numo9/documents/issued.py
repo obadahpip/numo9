@@ -11,6 +11,10 @@
 - ``regenerate(kind, document, language, …)`` — "Regenerate in other language": a new rendition
   (2, 3…) with the chosen language (``en-ca``, ``fr-ca`` or ``bilingual``); the original is kept.
 - ``rendition(kind, document_id, n, revision)`` / ``renditions(…)`` — read them back.
+- ``choose_for_document(kind, document, language)`` (X-02-T25, the LanguageChip's "Change for
+  this document"): on a draft, records rendition 1 ahead of issue with source ``document`` —
+  freezing at issue keeps it; ``""`` goes back to the contact's language. An issued document
+  changes only through ``regenerate``. ``language_state`` is what the chip shows.
 
 The PDF renderers of each kind (``RENDERERS``) take the rendition's locale; nothing else of the
 document changes between renditions.
@@ -139,6 +143,64 @@ class RegenerateError(ValueError):
     pass
 
 
+def _choice(row: IssuedDocument | None) -> str:
+    if row is None or row.source != IssuedSource.DOCUMENT:
+        return ""
+    return BILINGUAL if row.secondary_language else row.language
+
+
+def language_state(kind: str, document: Any, *, issued: bool) -> dict[str, Any]:
+    """What the LanguageChip shows: the language the document prints in, whether it is issued
+    (frozen) and the choice made for this document only ("" = the contact's language)."""
+    locales = issue_locales(kind, document)
+    with _scope(document.organisation):
+        row = rendition(kind, document.public_id, ORIGINAL, 0)
+    return {
+        "effective": {
+            "primary": locales.primary,
+            "secondary": locales.secondary or "",
+            "source": locales.source,
+        },
+        "issued": issued,
+        "chosen": _choice(row),
+    }
+
+
+def choose_for_document(kind: str, document: Any, language: str, *, user: Any = None) -> None:
+    """Set (or clear with "") the language of a draft document before it is issued."""
+    language = (language or "").strip().lower().replace("_", "-")
+    if language and language not in (*ISSUED_LANGUAGES, BILINGUAL):
+        raise RegenerateError("unsupported language")
+    with _scope(document.organisation), transaction.atomic():
+        row = rendition(kind, document.public_id, ORIGINAL, 0)
+        if row is not None and row.source != IssuedSource.DOCUMENT:
+            raise RegenerateError("issued")
+        if not language:
+            if row is not None:
+                row.delete()
+            return
+        contact_locales = document_locales(
+            getattr(document, "contact", None), document.organisation
+        )
+        if language == BILINGUAL:
+            primary = contact_locales.primary
+            secondary = next(code for code in ISSUED_LANGUAGES if code != primary)
+        else:
+            primary, secondary = language, ""
+        if row is None:
+            row = IssuedDocument(
+                organisation=document.organisation,
+                kind=kind,
+                document_id=document.public_id,
+                revision=0,
+                rendition=ORIGINAL,
+                created_by=user if getattr(user, "is_authenticated", False) else None,
+            )
+        row.language, row.secondary_language = primary, secondary
+        row.source = IssuedSource.DOCUMENT
+        row.save()
+
+
 def regenerate(
     kind: str, document: Any, language: str, *, revision: int = 0, user: Any = None
 ) -> IssuedDocument:
@@ -205,6 +267,8 @@ class Renderer:
     load: Callable[[Any], Any]
     render: Callable[[Any, int, DocumentLocales], bytes]
     file_name: Callable[[Any, int], str]
+    #: Whether the document has been issued (its language frozen) — a draft is not.
+    is_issued: Callable[[Any], bool] = lambda document: True
 
 
 def _invoice(public_id: Any) -> Any:
@@ -284,14 +348,32 @@ def _name(prefix: str) -> Callable[[Any, int], str]:
     return name
 
 
+def _not_draft(*drafts: str) -> Callable[[Any], bool]:
+    return lambda document: str(getattr(document, "status", "")) not in drafts
+
+
 RENDERERS: dict[str, Renderer] = {
-    IssuedKind.INVOICE: Renderer("sales", _invoice, _render_invoice, _name("invoice")),
-    IssuedKind.CREDIT_NOTE: Renderer(
-        "sales", _credit_note, _render_credit_note, _name("credit-note")
+    IssuedKind.INVOICE: Renderer(
+        "sales",
+        _invoice,
+        _render_invoice,
+        _name("invoice"),
+        lambda invoice: invoice.current_revision_id is not None,
     ),
-    IssuedKind.QUOTE: Renderer("sales", _quote, _render_quote, _name("quote")),
+    IssuedKind.CREDIT_NOTE: Renderer(
+        "sales",
+        _credit_note,
+        _render_credit_note,
+        _name("credit-note"),
+        _not_draft("draft", "awaiting_approval"),
+    ),
+    IssuedKind.QUOTE: Renderer("sales", _quote, _render_quote, _name("quote"), _not_draft("draft")),
     IssuedKind.PURCHASE_ORDER: Renderer(
-        "purchases", _purchase_order, _render_purchase_order, _name("purchase-order")
+        "purchases",
+        _purchase_order,
+        _render_purchase_order,
+        _name("purchase-order"),
+        _not_draft("draft", "awaiting_approval"),
     ),
     IssuedKind.STATEMENT: Renderer("sales", _statement, _render_statement, _name("statement")),
 }

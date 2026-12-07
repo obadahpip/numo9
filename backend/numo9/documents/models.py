@@ -339,6 +339,7 @@ class IssuedSource(models.TextChoices):
     ORGANISATION = "organisation", _("Organisation's document language")
     DEFAULT = "default", _("Default (English)")
     ORIGINAL = "original", _("Same as the original issue")
+    DOCUMENT = "document", _("Chosen for this document")
     REGENERATED = "regenerated", _("Regenerated in another language")
 
 
