@@ -77,6 +77,7 @@ nav:
   - Training:
       - "Training plan": training/plan.md
       - "S01 — Platform owner: the console": training/scripts/s01-platform-owner.md
+      - "S02 — Accountant workspace": training/scripts/s02-accountant-workspace.md
   - Runbook:
       - runbook/index.md
       - "Incident response": runbook/incident-response.md
