@@ -15913,5 +15913,12 @@
     "actionPay": "Update payment",
     "actionAccount": "See your package",
     "export": "Export your data"
+  },
+  "portalViewAs": {
+    "offer": "You work on this organisation for your practice: you can view its portal as the client, read-only.",
+    "start": "View as the client",
+    "notice": "Viewing as the client — read-only ({practice}). Changes are blocked and this view is recorded in the audit log.",
+    "exit": "Exit the client view",
+    "failed": "The client view couldn't be opened."
   }
 }

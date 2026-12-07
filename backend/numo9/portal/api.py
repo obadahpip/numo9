@@ -26,6 +26,8 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
 - ``GET o/<org>/portal/signatures``, ``GET signatures/<id>``, ``POST signatures/<id>/sign``
   ``{consent, typed_name}`` — engagement letters to sign and signed, with consent text and
   evidence (O-05-T12, ``signatures.py``); an Owner signs: the O-02 flow (engaged).
+- ``POST / DELETE o/<org>/portal/view-as`` — practice staff start / end "view as client"
+  (O-05-T16, ``viewas.py``): read-only, audited; 404 for anyone who may not.
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -393,6 +395,52 @@ class PortalSignView(PortalView):
         return Response(
             row(find(access.organisation, signed.public_id) or signed, _language(request))
         )
+
+
+class PortalViewAsView(APIView):
+    """Not behind ``PortalMember``: practice staff aren't portal members — ``viewas`` checks they
+    serve the organisation (404 otherwise)."""
+
+    required_feature = HOME
+    allowed_when_read_only = True  # only the session changes: viewing stays open
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_view_as_start",
+        summary="View this organisation's portal as the client (practice staff; read-only)",
+        request=None,
+        responses={200: PortalSessionSerializer},
+    )
+    def post(self, request: Request, org: Any) -> Response:
+        from numo9.tenancy.context import current_org
+
+        from .access import resolve
+        from .viewas import start
+
+        organisation = current_org()
+        if organisation is None or start(request, organisation) is None:
+            raise NotFound
+        access = resolve(request, organisation)
+        if access is None:
+            raise NotFound
+        return Response(session_payload(access))
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_view_as_stop",
+        summary="Stop viewing the portal as the client",
+        request=None,
+        responses={204: None},
+    )
+    def delete(self, request: Request, org: Any) -> Response:
+        from numo9.tenancy.context import current_org
+
+        from .viewas import stop
+
+        organisation = current_org()
+        if organisation is None or not stop(request, organisation):
+            raise NotFound
+        return Response(status=204)
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

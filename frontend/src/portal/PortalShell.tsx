@@ -25,10 +25,12 @@ import {
 } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { loadMyOrganisations } from "@/org/myOrganisations";
 
 import { portalApi, type PortalOrganisation, type PortalSession } from "./api";
 import { PORTAL_NAV, PORTAL_ROOT, portalHref, sectionOf, type PortalSection } from "./nav";
 import { ps } from "./shellMessages";
+import { pw } from "./viewAsMessages";
 
 export type PortalCounts = Partial<Record<PortalSection, number>>;
 
@@ -60,7 +62,55 @@ type Load =
   | { kind: "notFound" }
   | { kind: "error" };
 
-export function PortalNotFound() {
+/** For practice staff who serve the organisation: "View as the client" (O-05-T16). */
+function ViewAsOffer({ org, onStarted }: { org: string; onStarted: () => void }) {
+  const fm = useFormatMessage();
+  const [staff, setStaff] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void loadMyOrganisations()
+      .then((orgs) => {
+        const found = orgs.find((o) => o.id === org);
+        if (live) setStaff(Boolean(found && found.via_practices.length));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [org]);
+  if (!staff) return null;
+  return (
+    <div className="flex flex-col gap-2" data-view-as-offer="">
+      <p className="text-sm">{fm(pw.offer)}</p>
+      <button
+        type="button"
+        className={`${BUTTON_BASE} min-h-touch-target self-start border border-border-strong px-4 text-sm`}
+        onClick={() =>
+          void portalApi.viewAsStart(org).then((answer) => {
+            if (answer.status === 200) onStarted();
+            else setFailed(true);
+          })
+        }
+      >
+        {fm(pw.start)}
+      </button>
+      {failed ? (
+        <p role="alert" className="text-sm text-fg-danger">
+          {fm(pw.failed)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export function PortalNotFound({
+  org,
+  onViewAs,
+}: {
+  org?: string;
+  onViewAs?: () => void;
+} = {}) {
   const fm = useFormatMessage();
   return (
     <main className="flex min-h-screen flex-col justify-center p-6" data-portal-not-found="">
@@ -78,7 +128,9 @@ export function PortalNotFound() {
             {fm(ps.notFoundBack)}
           </Link>,
         ]}
-      />
+      >
+        {org && onViewAs ? <ViewAsOffer org={org} onStarted={onViewAs} /> : null}
+      </ExplainPanel>
     </main>
   );
 }
@@ -204,7 +256,17 @@ export function PortalShell({
     [org, session, counts, reload],
   );
 
-  if (load.kind === "notFound") return <PortalNotFound />;
+  if (load.kind === "notFound") {
+    return (
+      <PortalNotFound
+        org={org}
+        onViewAs={() => {
+          setLoad({ kind: "loading" });
+          reload();
+        }}
+      />
+    );
+  }
   if (load.kind === "error") {
     return (
       <main className="mx-auto max-w-xl p-6">

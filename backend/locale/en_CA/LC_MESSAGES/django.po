@@ -33699,3 +33699,6 @@ msgstr ""
 #, python-format
 msgid "Type your full name as it appears on your account: %(name)s."
 msgstr ""
+
+msgid "You're viewing the portal as the client: it's read-only. Exit the view to make changes."
+msgstr ""

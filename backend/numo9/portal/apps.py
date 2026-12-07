@@ -18,6 +18,11 @@ class PortalConfig(AppConfig):
 
         register_sources()
 
+        # "View as client" (O-05-T16): the read-only way in for practice staff.
+        from .viewas import register as register_view_as
+
+        register_view_as()
+
         # Messages (O-05-T10): the A-07 event "portal.message" and its text.
         from .messages import register
 

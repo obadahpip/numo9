@@ -15913,5 +15913,12 @@
     "actionPay": "Mettre à jour le paiement",
     "actionAccount": "Voir votre forfait",
     "export": "Exporter vos données"
+  },
+  "portalViewAs": {
+    "offer": "Vous travaillez sur cette organisation pour votre cabinet : vous pouvez consulter son portail comme le client, en lecture seule.",
+    "start": "Voir comme le client",
+    "notice": "Vous consultez le portail comme le client — lecture seule ({practice}). Les modifications sont bloquées et cette consultation est consignée au journal d’audit.",
+    "exit": "Quitter la vue client",
+    "failed": "La vue client n’a pas pu être ouverte."
   }
 }

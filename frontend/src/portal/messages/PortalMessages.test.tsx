@@ -90,7 +90,7 @@ it("explains when no practice serves the organisation", async () => {
     false,
   );
   await screen.findByText(/No accounting practice serves this organisation yet/);
-  expect(screen.getByRole("heading", { name: "No conversations yet" })).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "No conversations yet" })).toBeVisible();
 });
 
 it("shows a thread, marks the accountant's replies and sends a reply", async () => {

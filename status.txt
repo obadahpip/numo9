@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2324   Remaining: 463   Progress: 83.39%
+TOTAL ATOMIC TASKS: 2787   Completed: 2325   Remaining: 462   Progress: 83.42%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2743,7 +2743,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-05-T13 — Documents & requests section (O-03-T11 embedded)
 ✅ O-05-T14 — Gated tiles: explicit gate panel with package names and compare link (never redirect)
 ✅ O-05-T15 — State banners for trial / grace / read-only (explain + action)
-❌ O-05-T16 — "View as client" for practice staff (read-only session flag, audited, banner)
+✅ O-05-T16 — "View as client" for practice staff (read-only session flag, audited, banner)
 ❌ O-05-T17 — Notification preferences per portal user (email/in-app per event type)
 ❌ O-05-T18 — i18n (language per user), mobile responsive pass, axe pass
 ❌ O-05-T19 — Tests: portal tenant sweep (every portal endpoint), RBAC per portal role

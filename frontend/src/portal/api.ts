@@ -349,6 +349,10 @@ export const portalApi = {
       portalUrl(org, `signatures/${id}/sign`),
       { method: "POST", body },
     ),
+  viewAsStart: (org: string) =>
+    apiRequest<PortalSession>(portalUrl(org, "view-as"), { method: "POST" }),
+  viewAsStop: (org: string) =>
+    apiRequest<Record<string, never>>(portalUrl(org, "view-as"), { method: "DELETE" }),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(

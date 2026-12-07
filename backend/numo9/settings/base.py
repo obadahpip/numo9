@@ -181,6 +181,9 @@ MIDDLEWARE = [
     "numo9.tenancy.middleware.TenantContextMiddleware",
     # The organisation's default interface language when only the browser decided (X-01-T04).
     "numo9.i18n.middleware.OrganisationLocaleMiddleware",
+    # "View as client" (O-05-T16): writes to the organisation refused while practice staff view its
+    # portal as the client (read-only, audited); needs the tenant.
+    "numo9.portal.viewas.ViewAsReadOnlyMiddleware",
     # Per-organisation rate limit (S-06-T05): token bucket per organisation (needs the tenant).
     "numo9.scale.ratelimit.OrgRateLimitMiddleware",
     # Demo organisations (U-07-T09): a signed-in request keeps the demo alive (last_active_at).
