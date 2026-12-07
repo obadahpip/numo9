@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2181   Remaining: 606   Progress: 78.26%
+TOTAL ATOMIC TASKS: 2787   Completed: 2182   Remaining: 605   Progress: 78.29%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2845,7 +2845,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T11 — Date-format detector (day-first vs month-first vs "26 Oct 2026") using unambiguous rows; decision stored on ImportFile and editable
 ✅ T-01-T12 — Column-mapping service and saved mapping profiles per practice (ImportMappingProfile) for non-standard headers
 ✅ T-01-T13 — Pydantic row schemas per export type with Decimal amounts, required fields, enum normalisation (e.g. "Tax Exclusive"/"Tax Inclusive"/"No Tax")
-❌ T-01-T14 — Parser job (Celery, chunked 2,000 rows, idempotency key = file sha + chunk) writing ImportRow with status/messages; progress events via notification channel
+✅ T-01-T14 — Parser job (Celery, chunked 2,000 rows, idempotency key = file sha + chunk) writing ImportRow with status/messages; progress events via notification channel
 ❌ T-01-T15 — CoA mapper: Xero type → Numo9 type/sub-type table; code normalisation; archived accounts with balance kept active-archived; system accounts 610/800/801/803/820/840/860/877/960 mapped to Numo9 system accounts
 ❌ T-01-T16 — Retyping rules engine producing suggestions with reasons: "Inventory" named Current Asset → Inventory; Goodwill/Incorporation Costs/R&D/Licenses/Software typed Fixed Asset → Non-current Asset (intangible); paired Accum. Amort. kept next to its asset; mixed 3-digit system codes → renumber proposal into 4-digit scheme
 ❌ T-01-T17 — Sales-tax control split proposal: analyse tax components on documents/journals to split Xero 820 Sales Tax into GST/HST payable, ITC receivable, PST payable, QST payable, QST ITR; opening balance split by component

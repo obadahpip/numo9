@@ -22,6 +22,8 @@ class XeroImportConfig(AppConfig):
         # Tenant sweep (A-01-T09): rows the generic factory can't fill.
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
+        from . import notices  # noqa: F401 - registers the notification events (T-01-T14)
+
         SWEEP_FACTORIES["xero_import.ImportBatch"] = _sweep_batch
         SWEEP_FACTORIES["xero_import.ImportFile"] = _sweep_file
         SWEEP_FACTORIES["xero_import.ExternalRef"] = _sweep_ref

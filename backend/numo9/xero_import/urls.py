@@ -17,4 +17,9 @@ urlpatterns = [
         api.FileColumnsView.as_view(),
         name="xero-import-columns",
     ),
+    path(
+        f"{BATCH}/files/<uuid:file_id>/parse",
+        api.FileParseView.as_view(),
+        name="xero-import-parse",
+    ),
 ]

@@ -32501,3 +32501,32 @@ msgstr ""
 
 msgid "A line with quantity 0: kept, but check it."
 msgstr ""
+
+msgid "Choose the file's type and confirm its columns first."
+msgstr ""
+
+msgid "Reading rows"
+msgstr ""
+
+msgid "Rows read"
+msgstr ""
+
+msgid "Couldn't be read"
+msgstr ""
+
+msgid "parse key"
+msgstr ""
+
+msgid "chunks read"
+msgstr ""
+
+msgid "rows by status"
+msgstr ""
+
+#, python-format
+msgid "%(file)s checked: %(rows)s rows"
+msgstr ""
+
+#, python-format
+msgid "%(ok)s rows are ready, %(warnings)s have warnings and %(rejected)s were refused. Open Move to Numo9 to review them."
+msgstr ""

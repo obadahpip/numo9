@@ -8,6 +8,7 @@ declared ``CORE``, U-01).
   ``{export_type?, date_format?}`` — correct the detected type or date format (T-01-T10 / T11);
 - ``GET`` / ``PUT batches/<id>/files/<file>/columns`` — suggested column mapping and its
   confirmation, saved as a practice profile on request (T-01-T12);
+- ``POST batches/<id>/files/<file>/parse`` — read the rows in the background (T-01-T14);
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
@@ -45,6 +46,7 @@ from .inspection import inspect_upload
 from .models import ExportType, ImportBatch, ImportFile
 from .permissions import DATA_IMPORT
 from .signatures import BY_TYPE, sheet_score
+from .tasks import start_parse
 from .uploads import add_file, check_batch_open, read_bytes
 
 #: The plan's feature key ``platform.migration`` is in every package and the trial (never
@@ -70,6 +72,8 @@ def file_body(file: ImportFile) -> dict[str, Any]:
         "date_format": file.date_format,
         "row_count": file.row_count,
         "columns": file.columns,
+        "status": file.status,
+        "row_stats": file.row_stats,
         "created_at": file.created_at,
     }
 
@@ -297,6 +301,37 @@ class FileColumnsView(APIView):
         except DjangoValidationError as error:
             return refused(error)
         return Response(file_body(file))
+
+
+# ---- reading rows (T-01-T14) --------------------------------------------------------------------
+
+
+class FileParseView(APIView):
+    """``POST batches/<id>/files/<file>/parse`` — read the file's rows in the background (A-08
+    job; the same file and mapping twice runs once). 202 with the job."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_parse", request=None, responses={202: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any, file_id: Any) -> Response:
+        batch = get_batch(public_id)
+        check_batch_open(batch)
+        file = get_file(batch, file_id)
+        if file.export_type not in BY_TYPE or not file.columns:
+            return Response(
+                {
+                    "code": "xero_import.file.not_mapped",
+                    "detail": _("Choose the file's type and confirm its columns first."),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        run = start_parse(file, user=request.user)
+        return Response(
+            {"file": file_body(file), "job": str(run.public_id)}, status=status.HTTP_202_ACCEPTED
+        )
 
 
 class BatchFilesView(APIView):

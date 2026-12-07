@@ -129,7 +129,16 @@ class ImportBatch(AuditedModel, OrgOwnedModel):
         return self.deleted_at is None and self.status not in CLOSED_STATUSES
 
 
+class FileStatus(models.TextChoices):
+    UPLOADED = "uploaded", _("Uploaded")
+    PARSING = "parsing", _("Reading rows")
+    PARSED = "parsed", _("Rows read")
+    FAILED = "failed", _("Couldn't be read")
+
+
 class ImportFile(AuditedModel, OrgOwnedModel):
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"parsed_chunks", "row_stats", "parse_key"})
+
     batch = models.ForeignKey(
         ImportBatch, on_delete=models.PROTECT, related_name="files", verbose_name=_("batch")
     )
@@ -147,6 +156,14 @@ class ImportFile(AuditedModel, OrgOwnedModel):
     header_row = models.PositiveIntegerField(_("header row"), null=True, blank=True)
     date_format = models.CharField(_("date format"), max_length=20, blank=True)
     row_count = models.PositiveIntegerField(_("rows"), default=0)
+    status = models.CharField(
+        _("status"), max_length=10, choices=FileStatus.choices, default=FileStatus.UPLOADED
+    )
+    #: The parse the stored rows belong to (file SHA-256 + mapping + date format, T-01-T14) and
+    #: the chunks of it already written — a restarted job skips them.
+    parse_key = models.CharField(_("parse key"), max_length=64, blank=True)
+    parsed_chunks = models.JSONField(_("chunks read"), default=list, blank=True)
+    row_stats = models.JSONField(_("rows by status"), default=dict, blank=True)
     columns = models.JSONField(
         _("column mapping"),
         default=dict,
