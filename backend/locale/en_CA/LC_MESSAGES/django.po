@@ -33290,3 +33290,20 @@ msgstr ""
 
 msgid "automatic collections"
 msgstr ""
+
+#, python-format
+msgid "Automatic payment of invoice %(number)s failed"
+msgstr ""
+
+#, python-format
+msgid "%(customer)s's automatic payment of %(amount)s for invoice %(number)s failed (%(reason)s). %(next)s"
+msgstr ""
+
+msgid "refused by the bank"
+msgstr ""
+
+msgid "retries after a failed collection"
+msgstr ""
+
+msgid "days between retries"
+msgstr ""

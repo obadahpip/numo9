@@ -214,3 +214,38 @@ def set_auto_collect(
         user=user,
     )
     return auto_collect_setting(organisation, contact, invoice, template)
+
+
+# ---- retry policy (P-04-T08) -------------------------------------------------------------------
+
+RETRIES_DEFAULT = 2
+RETRY_DAYS_DEFAULT = 3
+RETRIES_MAX = 5
+RETRY_DAYS_MAX = 30
+
+
+def retry_policy(organisation: Any) -> dict[str, int]:
+    row = _row(organisation)
+    retries = row.collect_retries if row is not None else None
+    days = row.collect_retry_days if row is not None else None
+    return {
+        "retries": RETRIES_DEFAULT if retries is None else int(retries),
+        "retry_days": RETRY_DAYS_DEFAULT if days is None else int(days),
+    }
+
+
+def set_retry_policy(organisation: Any, retries: int, retry_days: int, user: Any = None) -> None:
+    with org_context(organisation):
+        row = _row(organisation) or PaymentPreference(organisation=organisation)
+        before = retry_policy(organisation)
+        row.collect_retries, row.collect_retry_days = retries, retry_days
+        row.save()
+        record(
+            "payments.auto_collect_retries",
+            obj=row,
+            changes={
+                "retries": [before["retries"], retries],
+                "retry_days": [before["retry_days"], retry_days],
+            },
+            actor=user if getattr(user, "is_authenticated", False) else None,
+        )

@@ -34,7 +34,14 @@ from numo9.tenancy.context import current_org
 from .api import READ, WRITE
 from .models import PaymentPreference
 from .permissions import GATEWAY_MANAGE, GATEWAY_VIEW
-from .preferences import auto_collect_setting, pay_link_setting, set_auto_collect, set_pay_link
+from .preferences import (
+    auto_collect_setting,
+    pay_link_setting,
+    retry_policy,
+    set_auto_collect,
+    set_pay_link,
+    set_retry_policy,
+)
 
 
 class SettingSerializer(serializers.Serializer[Any]):
@@ -174,6 +181,13 @@ class AutoCollectSerializer(serializers.Serializer[Any]):
     auto_collect = serializers.BooleanField(allow_null=True)
 
 
+class OrgAutoCollectSerializer(AutoCollectSerializer):
+    """The organisation level also sets the retry policy (P-04-T08)."""
+
+    retries = serializers.IntegerField(min_value=0, max_value=5, required=False)
+    retry_days = serializers.IntegerField(min_value=1, max_value=30, required=False)
+
+
 def _auto_value(request: Request, *, nullable: bool) -> bool | None:
     payload = AutoCollectSerializer(data=request.data)
     payload.is_valid(raise_exception=True)
@@ -212,19 +226,34 @@ class OrgAutoCollectView(APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:
-        return Response(auto_collect_setting(current_org()))
+        organisation = current_org()
+        return Response({**auto_collect_setting(organisation), **retry_policy(organisation)})
 
     @requires_permission(GATEWAY_MANAGE.key)
     @requires_feature(WRITE)
     @extend_schema(
         operation_id="payments_auto_collect_setting_set",
-        summary="Automatic collection: set default",
-        request=AutoCollectSerializer,
+        summary="Automatic collection: set default and the retry policy",
+        request=OrgAutoCollectSerializer,
         responses={200: OpenApiTypes.OBJECT},
     )
     def put(self, request: Request, org: Any) -> Response:
-        value = _auto_value(request, nullable=False)
-        return Response(set_auto_collect(current_org(), value, user=acting_user()))
+        payload = OrgAutoCollectSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        data = payload.validated_data
+        if data["auto_collect"] is None:
+            raise serializers.ValidationError({"auto_collect": [_("Choose on or off.")]})
+        organisation = current_org()
+        setting = set_auto_collect(organisation, data["auto_collect"], user=acting_user())
+        if "retries" in data or "retry_days" in data:
+            policy = retry_policy(organisation)
+            set_retry_policy(
+                organisation,
+                data.get("retries", policy["retries"]),
+                data.get("retry_days", policy["retry_days"]),
+                user=acting_user(),
+            )
+        return Response({**setting, **retry_policy(organisation)})
 
 
 class ContactAutoCollectView(APIView):

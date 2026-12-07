@@ -3,9 +3,9 @@
 **When.** ``on_invoice_approved`` (a ``sales.posting.APPROVAL_LISTENERS`` entry — every approval
 path, recurring invoices (D-04) included): once the approval commits, an invoice whose "collect
 automatically" is on (``preferences.collects`` — invoice → recurring invoice → contact →
-organisation) gets an ``AutoCollection`` row due today and the charge task is queued. The hourly tick
-(``run_due``, Celery beat ``numo9.payments.auto_collect``) retries what is due — a worker that
-died, Stripe unreachable, a retry date (T08).
+organisation) gets an ``AutoCollection`` row due today and the charge task is queued. The hourly
+tick (``run_due``, Celery beat ``numo9.payments.auto_collect``) retries what is due — a worker
+that died, Stripe unreachable, a retry date (T08).
 
 **Charge** (``charge(row, today)``), under a lock of the row and the invoice: nothing when the row
 isn't scheduled or not due; stops when the invoice is paid / void (``paid``), auto-collect was
@@ -158,7 +158,7 @@ def charge(row_pk: int, organisation: Any, today: dt.date | None = None) -> str:
 
             row.mandate, row.attempts, row.last_attempt_on = mandate, row.attempts + 1, day
             row.save(update_fields=["mandate", "attempts", "last_attempt_on", "updated_at"])
-            on_failed_attempt(row, day, str(error))
+            on_failed_attempt(row, day, error.reason or str(error))
             return "declined"
         row.mandate, row.attempts, row.last_attempt_on = mandate, row.attempts + 1, day
         row.status, row.last_error = CollectionStatus.PROCESSING, ""

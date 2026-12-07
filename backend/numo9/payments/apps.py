@@ -49,6 +49,9 @@ class PaymentsConfig(AppConfig):
         from .autocollect import register as register_autocollect
 
         register_autocollect()  # automatic collection on approval (P-04-T07)
+        from .failures import register as register_failures
+
+        register_failures()  # retries and failure notices of automatic collections (P-04-T08)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

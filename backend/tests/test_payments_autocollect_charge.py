@@ -3,14 +3,15 @@ the mandate (the P-02-T05 path) with the idempotency key mandate:rev:date. Accep
 per revision per day.
 
 Covers: a recurring invoice (D-04, approve mode) whose recurring invoice has "collect
-automatically" on and a PAD mandate on file → on commit the charge task runs → ONE PaymentIntent on
-the connected account: 226.00 CAD, acss_debit, customer, payment method and mandate, confirmed
-off-session, key mandate:<mandate>:<revision>:<date>; the row is processing; the same day the task
-re-delivered and the tick run twice → no second intent; a row reset to scheduled (worker restart)
-the same day finds the existing payment; the succeeded webhook posts the payment (P-02 path: invoice paid, AR down) and the
-collection is succeeded; an invoice without auto-collect gets no row; no mandate → stopped
-"no_mandate"; Stripe unreachable → still scheduled, the next tick charges; the real SDK sends
-confirm / off_session / customer / payment_method / mandate (mocked Stripe HTTP).
+automatically" on and a PAD mandate on file → on commit the charge task runs → ONE PaymentIntent
+on the connected account: 226.00 CAD, acss_debit, customer, payment method and mandate,
+confirmed off-session, key mandate:<mandate>:<revision>:<date>; the row is processing; the same
+day the task re-delivered and the tick run twice → no second intent; a row reset to scheduled
+(worker restart) the same day finds the existing payment; the succeeded webhook posts the payment
+(P-02 path: invoice paid, AR down) and the collection is succeeded; an invoice without
+auto-collect gets no row; no mandate → stopped "no_mandate"; Stripe unreachable → still
+scheduled, the next tick charges; the real SDK sends confirm / off_session / customer /
+payment_method / mandate (mocked Stripe HTTP).
 """
 
 from __future__ import annotations

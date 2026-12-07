@@ -1157,6 +1157,14 @@ class PaymentPreference(OrgOwnedModel):
     #: above; the organisation's default is off). Turned off on the contact when its mandate is
     #: revoked (P-04-T05).
     auto_collect = models.BooleanField(_("collect automatically"), null=True, blank=True)
+    #: P-04-T08, organisation default row only: retries after a failed automatic collection
+    #: (default 2) and the days between them (default 3).
+    collect_retries = models.PositiveSmallIntegerField(
+        _("retries after a failed collection"), null=True, blank=True
+    )
+    collect_retry_days = models.PositiveSmallIntegerField(
+        _("days between retries"), null=True, blank=True
+    )
 
     class Meta:
         verbose_name = _("payment preference")
