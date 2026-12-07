@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — P-05 · Sales ▸ Refunds &amp; disputes — list with 'Needs response by' countdown">
+<title>Numo9 wireframe — P-05 · Sales ▸ Refunds &amp; disputes — list with 'Needs response by' countdown</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">P-05 · Sales ▸ Refunds &amp; disputes — list with 'Needs response by' countdown</text>
+<text x="24" y="62" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Organisation view · disputes needing a response first · refunds below · amounts in CAD</text>
+<rect x="40" y="100" width="1360" height="760" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="40" y="90" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Desktop 1280 px</text>
+<text x="64" y="140" font-size="20" fill="#111111" font-weight="800" text-anchor="start">Refunds &amp; disputes</text>
+<circle cx="300" cy="134" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="300" y="138" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="64" y="160" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="76" y="181" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Show: needs response ▾</text>
+<circle cx="380" cy="176" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="180" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="64" y="206" width="1312" height="84" rx="10" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="84" y="234" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Dispute · Birch Lane Bakery Ltd. · INV-101-1 · $1,017.00 · fraudulent</text>
+<text x="84" y="258" font-size="12" fill="#B42318" font-weight="700" text-anchor="start">Needs response by Dec 18, 2026 — 6 days left</text>
+<circle cx="1350" cy="226" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1350" y="230" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="1180" y="236" width="170" height="34" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1265.0" y="257.0" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Respond</text>
+<rect x="64" y="310" width="1312" height="36" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="178" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Type</text>
+<text x="288" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Customer</text>
+<text x="528" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Invoice</text>
+<text x="668" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Amount</text>
+<text x="798" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<text x="948" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Needs response by</text>
+<text x="1148" y="333" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Posted</text>
+<text x="72" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dec 4</text>
+<text x="178" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dispute</text>
+<text x="288" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Birch Lane Bakery Ltd.</text>
+<text x="528" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">101-1</text>
+<text x="668" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$1,017.00</text>
+<text x="798" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Needs response</text>
+<text x="948" y="370" font-size="11" fill="#B42318" font-weight="700" text-anchor="start">Dec 18 · 6 days</text>
+<text x="1148" y="370" font-size="11" fill="#111111" font-weight="400" text-anchor="start">—</text>
+<rect x="64" y="384" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dec 2</text>
+<text x="178" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Refund</text>
+<text x="288" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="528" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">102</text>
+<text x="668" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$200.00</text>
+<text x="798" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Succeeded</text>
+<text x="948" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1148" y="410" font-size="11" fill="#111111" font-weight="400" text-anchor="start">JE-0213</text>
+<rect x="64" y="424" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nov 30</text>
+<text x="178" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Refund</text>
+<text x="288" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Cedar Works Ltd.</text>
+<text x="528" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">098</text>
+<text x="668" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$50.00</text>
+<text x="798" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Pending</text>
+<text x="948" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1148" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">JE-0207</text>
+<rect x="64" y="464" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Nov 12</text>
+<text x="178" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dispute</text>
+<text x="288" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Érable Bakery Inc.</text>
+<text x="528" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">090</text>
+<text x="668" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">$395.50</text>
+<text x="798" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Lost · fee $15.00</text>
+<text x="948" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="1148" y="490" font-size="11" fill="#111111" font-weight="400" text-anchor="start">JE-0190</text>
+<rect x="64" y="504" width="1312" height="1" rx="0" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="1000" cy="362" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1000" y="366" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="1190" cy="362" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1190" y="366" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="64" y="560" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The countdown reads evidence_due_by from Stripe; red under 3 days, amber under 7. A dispute is first until answered.</text>
+</svg>
