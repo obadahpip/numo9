@@ -35615,6 +35615,24 @@ msgstr "RQAP — employeur"
 msgid "Income tax (box 22)"
 msgstr "Impôt sur le revenu (case 22)"
 
+msgid "Run the dry run first: it shows exactly what the import will do."
+msgstr "Lancez d’abord la simulation : elle montre exactement ce que fera l’importation."
+
+msgid "This import is %(status)s: it can't be run now."
+msgstr "Cette importation est à l’état « %(status)s » : elle ne peut pas être lancée maintenant."
+
+msgid "The dry run rejected %(count)s rows: fix or skip them, run the dry run again, then import."
+msgstr "La simulation a rejeté %(count)s lignes : corrigez-les ou ignorez-les, relancez la simulation, puis importez."
+
+msgid "Xero import — %(step)s"
+msgstr "Importation Xero — %(step)s"
+
+msgid "Your Xero import is done"
+msgstr "Votre importation Xero est terminée"
+
+msgid "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to Numo9 to check the tie-out."
+msgstr "%(created)s enregistrements créés, %(updated)s mis à jour, %(rejected)s rejetés. Ouvrez Passer à Numo9 pour vérifier le rapprochement."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

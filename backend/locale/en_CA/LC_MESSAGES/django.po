@@ -33891,3 +33891,21 @@ msgstr ""
 
 msgid "Income tax (box 22)"
 msgstr ""
+
+msgid "Run the dry run first: it shows exactly what the import will do."
+msgstr ""
+
+msgid "This import is %(status)s: it can't be run now."
+msgstr ""
+
+msgid "The dry run rejected %(count)s rows: fix or skip them, run the dry run again, then import."
+msgstr ""
+
+msgid "Xero import — %(step)s"
+msgstr ""
+
+msgid "Your Xero import is done"
+msgstr ""
+
+msgid "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to Numo9 to check the tie-out."
+msgstr ""

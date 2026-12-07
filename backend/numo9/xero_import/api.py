@@ -529,6 +529,39 @@ class BatchDryRunView(APIView):
         return Response(run_dry_run(batch, user=request.user))
 
 
+class BatchImportView(APIView):
+    """``POST import`` — start (or resume) the import job (T-01-T44): 202 with the job; refused
+    (409) without a clean dry run. ``GET import`` — where it is (``stats.import``; 404 before)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_import_state", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        state = batch.stats.get("import")
+        if not state:
+            raise NotFound
+        return Response({"status": batch.status, **state})
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_import", request=None, responses={202: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .importer import ImportRefused
+        from .tasks import start_import
+
+        batch = get_batch(public_id)
+        try:
+            run = start_import(batch, user=request.user)
+        except ImportRefused as refused:
+            return Response(
+                {"code": refused.code, "detail": refused.message}, status=status.HTTP_409_CONFLICT
+            )
+        return Response({"job": str(run.public_id)}, status=status.HTTP_202_ACCEPTED)
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 
