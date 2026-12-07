@@ -708,3 +708,46 @@ def sample() -> Dataset:
         [("6300", "12.50", "Monthly fee"), ("1010", "-12.50", "Monthly fee")],
     )
     return data
+
+
+def scaled(invoice_lines: int, bank_lines: int, *, lines_per_invoice: int = 10) -> Dataset:
+    """A large dataset for the T-01-T56 benchmark: ``invoice_lines`` sales invoice lines (invoices
+    of ``lines_per_invoice`` lines, 40 customers) and ``bank_lines`` bank statement lines (spend
+    and receive money, alternately, 20 suppliers), spread over July … September. Amounts are
+    small and the opening bank balance large, so the bank never goes overdrawn."""
+    data = Dataset()
+    customers = [data.contact(f"Customer {n:02d}") for n in range(40)]
+    suppliers = [data.contact(f"Supplier {n:02d}", "supplier") for n in range(20)]
+    data.balance("1010", "5000000.00")
+    data.balance("3000", "-100.00")
+    data.close_opening()
+    span = 92  # 1 July … 30 September
+    invoices = max(1, -(-invoice_lines // lines_per_invoice))
+    left = invoice_lines
+    for n in range(invoices):
+        count = min(lines_per_invoice, left)
+        left -= count
+        data.document(
+            "invoice",
+            customers[n % len(customers)],
+            f"INV-{n + 1:06d}",
+            data.conversion + dt.timedelta(days=n * span // invoices),
+            [
+                Line(
+                    f"Item {k}",
+                    Decimal(1 + k % 3),
+                    money(10 + (n * 7 + k * 13) % 490),
+                    "4000" if k % 2 else "4100",
+                )
+                for k in range(count)
+            ],
+        )
+    for n in range(bank_lines):
+        day = data.conversion + dt.timedelta(days=n * span // max(bank_lines, 1))
+        amount = money(5 + (n * 11) % 295)
+        if n % 2:
+            data.receive(day, customers[n % len(customers)], "4100", amount, f"RCV-{n:06d}")
+        else:
+            code = ("6200", "6100", "6300")[n % 3]
+            data.spend(day, suppliers[n % len(suppliers)], code, amount, f"SPD-{n:06d}")
+    return data
