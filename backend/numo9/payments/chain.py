@@ -146,5 +146,15 @@ def invoice_pay_url(invoice: Any) -> str:
     with org_context(invoice.organisation):
         if open_balance(invoice) <= 0:
             return ""
+        if chain_link(invoice) is None and was_revoked(invoice):
+            return ""  # revoked on purpose: only "Issue a new link" (T08) brings one back
         link = ensure_chain_link(invoice)
         return chain_url(link) if link is not None else ""
+
+
+def was_revoked(invoice: Any) -> bool:
+    """The invoice's chain link was revoked (and none issued since)."""
+    with org_context(invoice.organisation):
+        return InvoicePayLink.objects.filter(
+            invoice=invoice, is_chain=True, revoked_at__isnull=False, deleted_at__isnull=True
+        ).exists()

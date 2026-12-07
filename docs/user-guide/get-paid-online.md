@@ -7,6 +7,12 @@ you. You don't type anything in and you don't match anything by hand. This page 
 do, what your customer sees and what lands in your books. Online payments are part of the
 **Accounting** product.
 
+!!! note "Pay links are added for you"
+    Approved invoices already carry a pay link in their emails, reminders and PDF (with a QR
+    code), and statements carry one that pays the open invoices oldest due first: see
+    [Pay links on invoices, PDFs and statements](pay-links-on-invoices.md). Create a separate
+    link here when you need an expiry or partial payments.
+
 ## 1. Create a pay link
 
 1. Open the invoice (**Sales ▸ Invoices**, then pick the invoice). It must be approved. A draft is

@@ -83,7 +83,7 @@ it("contact override: default shows the organisation's state; never / back to de
   await userEvent.click(screen.getByRole("radio", { name: "Use the organisation default (off)" }));
   await waitFor(() => expect(puts).toHaveLength(2));
   expect(puts.map((p) => p.value)).toEqual([true, null]);
-  expect(puts[0].url).toBe(`/api/v1/o/${ORG}/contacts/${CONTACT}/pay-link-setting`);
+  expect(puts[0]?.url).toBe(`/api/v1/o/${ORG}/contacts/${CONTACT}/pay-link-setting`);
 });
 
 it("invoice toggle: inherited from the contact, switched off, then back to the contact's", async () => {
@@ -107,5 +107,5 @@ it("invoice toggle: inherited from the contact, switched off, then back to the c
   await userEvent.click(screen.getByRole("button", { name: "Use the contact's setting" }));
   expect(await screen.findByText(/From the contact: included\./)).toBeInTheDocument();
   expect(puts.map((p) => p.value)).toEqual([false, null]);
-  expect(puts[0].url).toBe(`/api/v1/o/${ORG}/invoices/${INVOICE}/pay-link-setting`);
+  expect(puts[0]?.url).toBe(`/api/v1/o/${ORG}/invoices/${INVOICE}/pay-link-setting`);
 });

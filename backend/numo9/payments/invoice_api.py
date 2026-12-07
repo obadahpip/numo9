@@ -91,7 +91,7 @@ def chain_summary(invoice: Any, available: bool) -> dict[str, Any]:
     revoked: "Create pay link" issues a new chain link)."""
     from numo9.sales.current import open_balance
 
-    from .chain import OPEN, chain_link, chain_url, ensure_chain_link
+    from .chain import OPEN, chain_link, chain_url, ensure_chain_link, was_revoked
     from .preferences import include_pay_link
     from .qr import qr_svg
 
@@ -106,10 +106,7 @@ def chain_summary(invoice: Any, available: bool) -> dict[str, Any]:
         return {"status": "paid", **empty}
     link = chain_link(invoice)
     if link is None:
-        revoked = InvoicePayLink.objects.filter(
-            invoice=invoice, is_chain=True, revoked_at__isnull=False
-        ).exists()
-        if revoked:
+        if was_revoked(invoice):
             return {"status": "revoked", **empty}
         link = ensure_chain_link(invoice)
     url = chain_url(link) if link is not None else ""
