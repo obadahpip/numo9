@@ -6126,3 +6126,74 @@ Rules fixed here (binding for T-01-T25 … T30 and the later screens):
 | 2 | Lock dates | Per module at the conversion date |
 | 3 | Typed confirmation | FINALISE; owner notified |
 | 4 | History | Audit report per batch; Undo until finalised |
+## D-08 · Online invoice pay link (D-08-T01)
+
+Phase 4, deliverable D-08 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+D-08 card; [EXTRA E7] QR on the PDF; builds on P-02's pay page and its frames 610–613). Low-fidelity
+frames 630–632: the "Pay now" block in the invoice, reminder and statement emails, the reserved
+payment box with QR on the invoice PDF (current and superseded revision), and the pay link on the
+invoice page with the pay-link settings. Same conventions as above; sample: Maple & Pine Supply Co.
+invoices Birch Lane Bakery Ltd. — invoice 101 ($1,130.00) revised to 101-1 ($1,017.00).
+
+**UNDERSTAND.** Today invoices are emailed with a "View invoice" link and a PDF with a cheque
+pay-advice slip only; P-02 built the pay page and pay links, but a link must be created by hand and
+copied into an email. D-08 puts one **chain pay link** per invoice on every channel the customer
+already receives — email, reminder, statement, PDF (with QR) — and keeps it the same across
+revisions: it always pays the current revision (P-02 resolves it and shows the "updated to 101-1"
+banner). It is included only when online payments are active and the invoice is approved, and the
+organisation, a contact or one invoice can turn it off.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for D-08-T02 … T09):
+
+- **One chain link per invoice**, created on approval when online payments are active; never
+  regenerated on revision — 101, 101-1 and 101-2 print and email the same URL.
+- **Pay now block** under the amount due in the invoice, reminder and statement emails: heading
+  "Pay online", the methods, one button stating the amount ("Pay $1,017.00 now"), "Always pays the
+  current version of the invoice"; the plain-text part carries the URL. EN / FR wording per the
+  email's language.
+- **PDF payment box** reserved under the totals and above the pay-advice slip, never split across
+  pages: QR (error correction M, quiet zone 4 modules) + short URL + amount due. A superseded
+  revision's PDF keeps the same link and says it pays the current version.
+- **Statement link** pays the open invoices **oldest first**; the statement email shows the total.
+- **Not shown** when online payments are off, the invoice is a draft / void / paid, or the pay link
+  is turned off: invoice toggle → contact override → organisation default (on).
+- **Invoice page**: link status chip (active, not included, online payments off, paid, revoked),
+  Copy link (announced to screen readers), QR preview, views, the per-invoice toggle.
+
+### D-08.1 Pay now block in emails
+
+![Pay now block in invoice, reminder and statement emails](wireframes/d08-630-email-pay-now.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Pay now block | Heading, methods, one button with the amount, "always the current version" |
+| 2 | Plain-text part | "Pay online: <URL>" for mail apps without HTML |
+| 3 | French | Same block in fr-CA wording and number format |
+| 4 | Not shown | Gateway off, not approved / void, nothing owing, link turned off |
+
+### D-08.2 PDF payment box with QR
+
+![Invoice PDF payment box with QR](wireframes/d08-631-pdf-payment-box.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Payment box | Reserved under the totals, Letter / 1 in margins, never split across pages |
+| 2 | QR code | Decodes to the chain link; error correction M |
+| 3 | Pay advice | Kept for cheque payers, below the box |
+| 4 | Superseded PDF | Same link; pays the current revision (P-02 banner) |
+
+### D-08.3 Invoice page pay link and settings
+
+![Invoice page pay link and pay-link settings](wireframes/d08-632-invoice-pay-link-panel.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Status | Active, not included, online payments off, paid, revoked |
+| 2 | Copy link | Copies the chain URL; "Copied" announced |
+| 3 | QR preview | The code printed on the PDF; views and last viewed |
+| 4 | Invoice toggle | Include on this invoice's emails and PDF; shows the inherited default |
+| 5 | Organisation default | Settings ▸ Payments: include pay links (on by default) |
+| 6 | Contact override | Use organisation default / Always include / Never include |

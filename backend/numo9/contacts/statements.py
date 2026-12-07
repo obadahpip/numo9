@@ -22,6 +22,7 @@ engine lands.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import StrEnum
@@ -206,6 +207,19 @@ class StatementError(ValueError):
 #: the contact activity timeline (B-02-T02) records it from this signal.
 statement_sent = Signal()
 
+#: ``(contact, document) → str``: the statement's pay link (D-08-T03 / T07 — the online payment of
+#: the open invoices, oldest first, ``numo9.payments.statement_links``); the first non-empty URL
+#: puts a "Pay now" block in the statement email.
+STATEMENT_PAY_URLS: list[Callable[[Any, Any], str]] = []
+
+
+def statement_pay_url(contact: Any, document: Any) -> str:
+    for provider in STATEMENT_PAY_URLS:
+        url = provider(contact, document)
+        if url:
+            return url
+    return ""
+
 
 def statement_recipients(contact: Any) -> list[str]:
     """The contact's people marked "include in emails" that have an address (primary first)."""
@@ -257,6 +271,10 @@ def send_statement(
             else "",
             "amount_due": f"{format_money(document.amount_due, locale)} {document.currency}",
         }
+    if document.amount_due > 0 and (pay_url := statement_pay_url(contact, document)):
+        context.update(
+            {"pay_url": pay_url, "pay_amount": context["amount_due"], "pay_scope": "statement"}
+        )
     email = render_email("statement", context, language=locale, organisation=organisation)
     attachment = {"key": key, "filename": file_name, "content_type": "application/pdf"}
     messages = [

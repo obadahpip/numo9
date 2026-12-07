@@ -16,6 +16,7 @@ The posted journal **is** the preview's lines — what the screen showed is what
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from decimal import Decimal
 from typing import Any
 
@@ -39,6 +40,9 @@ from .period_checks import assert_postable
 
 SOURCE_TYPE = "sales.invoice"
 ZERO = Decimal("0.00")
+#: ``(invoice, user) → None``, called at the end of ``approve`` inside its transaction — the
+#: invoice's chain pay link (D-08-T02, ``numo9.payments.chain``) registers here.
+APPROVAL_LISTENERS: list[Callable[[Invoice, Any], None]] = []
 
 
 class InvoiceRefused(LedgerError):
@@ -190,6 +194,8 @@ def approve(invoice: Invoice, user: Any) -> Invoice:
         from numo9.public_api.events import invoice_posted as publish_posted
 
         publish_posted(locked)  # W-01-T21: webhook event, in the approval's transaction
+        for listener in APPROVAL_LISTENERS:
+            listener(locked, person)  # D-08-T02: chain pay link
         locked.credit_warning = credit.message  # type: ignore[attr-defined]
         return locked
 

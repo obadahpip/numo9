@@ -33141,3 +33141,50 @@ msgstr ""
 #, python-format
 msgid "use exactly the placeholders of the English: %(names)s"
 msgstr ""
+
+msgid "chain link"
+msgstr ""
+
+msgid "QR code: pay this invoice online"
+msgstr ""
+
+msgid "Pay online"
+msgstr ""
+
+msgid "This version was replaced. The link and code always pay the current version of the invoice."
+msgstr ""
+
+msgid "Scan the code or open the link to pay the current balance by card or pre-authorized debit."
+msgstr ""
+
+msgid "include the pay link"
+msgstr ""
+
+msgid "payment preference"
+msgstr ""
+
+msgid "payment preferences"
+msgstr ""
+
+msgid "Choose on or off."
+msgstr ""
+
+msgid "statement pay link"
+msgstr ""
+
+msgid "statement pay links"
+msgstr ""
+
+msgid "statement items"
+msgstr ""
+
+#, python-format
+msgid "Statement — %(numbers)s"
+msgstr ""
+
+#, python-format
+msgid "Invoice %(number)s, due %(due)s"
+msgstr ""
+
+msgid "That payment isn't on this statement."
+msgstr ""

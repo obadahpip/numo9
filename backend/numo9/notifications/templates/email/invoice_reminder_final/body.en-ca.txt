@@ -4,7 +4,9 @@ Invoice {{ number }} was due on {{ due_date }} and {{ amount_due }} is still owi
 
 Amount owing: {{ amount_due }}
 
-View and pay the invoice: {{ link }}
+{% if pay_url %}Pay {{ pay_amount }} online: {{ pay_url }}
+
+{% endif %}View and pay the invoice: {{ link }}
 
 If you have already paid, thank you — please disregard this reminder.
 

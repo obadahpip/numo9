@@ -35,7 +35,17 @@ DUE = "invoice_reminder_due"
 OVERDUE = "invoice_reminder_overdue"
 FINAL = "invoice_reminder_final"
 TEMPLATES = (BEFORE_DUE, DUE, OVERDUE, FINAL)
-CONTEXT = ("contact", "number", "amount_due", "due_date", "days", "link", "organisation")
+CONTEXT = (
+    "contact",
+    "number",
+    "amount_due",
+    "due_date",
+    "days",
+    "link",
+    "organisation",
+    "pay_url",  # D-08-T03: the chain pay link ("" → no Pay now block)
+    "pay_amount",
+)
 
 #: (offset days, template, escalation) of the default schedule.
 DEFAULT_STEPS: tuple[tuple[int, str, tuple[str, ...]], ...] = (
@@ -87,16 +97,22 @@ def reminder_context(
     """The values the reminder templates read, formatted for ``language``. The number is the
     current revision's ("101-1") and ``amount_due`` should be its open balance
     (``current.open_balance``)."""
+    from numo9.payments.chain import invoice_pay_url
+
     from .current import current_number
 
     due: dt.date = invoice.due_date
+    amount = f"{format_money(amount_due, language)} {invoice.currency}"
     with translation.override(language):
         return {
             "contact": invoice.contact.display_name,
             "number": current_number(invoice),  # the current revision's (D-03b-T12)
-            "amount_due": f"{format_money(amount_due, language)} {invoice.currency}",
+            "amount_due": amount,
             "due_date": format_date(due, language),
             "days": abs(offset_days),
             "link": link,
+            # D-08-T03: the "Pay now" block (the invoice's chain pay link), when available
+            "pay_url": invoice_pay_url(invoice),
+            "pay_amount": amount,
             "organisation": invoice.organisation.name,
         }

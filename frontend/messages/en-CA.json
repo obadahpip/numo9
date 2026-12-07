@@ -14393,7 +14393,10 @@
       "summaryLine": "Invoice summary · {count, plural, one {# item} other {# items}}",
       "superseded": "This invoice was updated to {to} on {date}. You're paying the current version — the amount below is what's owed now.",
       "total": "Total",
-      "trust": "Payments are processed securely by Stripe. Numo9 never sees your card or bank details."
+      "trust": "Payments are processed securely by Stripe. Numo9 never sees your card or bank details.",
+      "statementHeader": "Statement for {customer} · {count, plural, one {# open invoice} other {# open invoices}}, oldest due first",
+      "statementPageTitle": "Pay your statement",
+      "statementSummary": "Open invoices · {count, plural, one {# invoice} other {# invoices}}"
     },
     "invoice": {
       "active": "Active",
@@ -14427,6 +14430,46 @@
       "status": "Status",
       "title": "Online payments",
       "unavailable": "Online payments aren't active for this organisation: customers will see that they can't pay online yet."
+    },
+    "payLink": {
+      "always": "Always include",
+      "backToDefault": "Use the contact's setting",
+      "contactLabel": "Pay link on this contact's invoices and statements",
+      "failed": "The setting couldn't be saved. Try again.",
+      "inherited": "{source, select, contact {From the contact} organisation {From the organisation default} other {Default}}: {state, select, on {included} other {not included}}.",
+      "invoiceLabel": "Include the pay link on this invoice's emails and PDF",
+      "never": "Never include",
+      "off": "off",
+      "on": "on",
+      "orgHelp": "A Pay now button in the emails and a QR code on the invoice PDF. Contacts and invoices can override this default.",
+      "orgLabel": "Include a pay link on invoices, reminders and statements",
+      "ownChoice": "Set on this invoice.",
+      "saved": "Saved.",
+      "title": "Pay link",
+      "useDefault": "Use the organisation default ({state})"
+    },
+    "chain": {
+      "copied": "Link copied.",
+      "copy": "Copy link",
+      "copyFailed": "Couldn't copy: select the link and copy it.",
+      "create": "Issue a new link",
+      "explainNone": "The pay link is added when the invoice is approved.",
+      "explainNotIncluded": "Turned off for this invoice, its contact or the organisation.",
+      "explainPaid": "Nothing is owing, so emails and the PDF carry no pay link.",
+      "explainRevoked": "The link was revoked: links already sent no longer work.",
+      "explainUnavailable": "Connect Stripe in Settings ▸ Payments to add a pay link to invoices.",
+      "note": "Printed on every version of the invoice and in its emails; it always pays the current version.",
+      "qr": "QR code printed on the invoice PDF",
+      "st": {
+        "active": "Active",
+        "none": "Not approved",
+        "notIncluded": "Not included",
+        "paid": "Paid",
+        "revoked": "Revoked",
+        "unavailable": "Online payments off"
+      },
+      "title": "Pay link on emails and PDF",
+      "views": "{views, plural, =0 {Not opened yet} one {Opened # time} other {Opened # times}}{last, select, none {} other { · last opened {last}}}"
     }
   },
   "developers": {

@@ -46,17 +46,31 @@ def receipt_context(payment: OnlinePayment) -> dict[str, Any]:
     paid_on = (
         timezone.localdate(payment.succeeded_at) if payment.succeeded_at else timezone.localdate()
     )
+    number, remaining = current_number(invoice), open_balance(invoice)
+    if payment.statement_link_id is not None and payment.d05_payment_id is not None:
+        # D-08-T07: a statement payment — the invoices it paid, what the contact still owes
+        from .statement_links import open_items
+
+        paid = payment.d05_payment.allocations.filter(  # type: ignore[union-attr]
+            deleted_at__isnull=True
+        ).select_related("invoice")
+        number = ", ".join(current_number(row.invoice) for row in paid) or number
+        link = payment.statement_link
+        remaining = sum(
+            (balance for _i, balance in open_items(link.contact, link.currency)),  # type: ignore[union-attr]
+            Decimal("0.00"),
+        )
     return {
         "issuer": _issuer(payment.organisation, paid_on),
         "accent": _accent(payment.organisation),
         "customer": _customer(invoice),
         "receipt_number": payment.receipt_number,
         "paid_on": paid_on,
-        "invoice_number": current_number(invoice),
+        "invoice_number": number,
         "method": payment.method_detail or payment.method or "Stripe",
         "amount": Decimal(payment.amount),
         "currency": payment.currency,
-        "remaining": open_balance(invoice),
+        "remaining": remaining,
     }
 
 

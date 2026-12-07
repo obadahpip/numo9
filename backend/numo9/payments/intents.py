@@ -173,6 +173,10 @@ def prepare_intent(state: Any, amount: Decimal | None = None) -> tuple[OnlinePay
 
 def check_before_confirm(payment: OnlinePayment) -> OnlinePayment:
     """Revision and balance unchanged since the intent was made, else cancel (no charge)."""
+    if payment.statement_link_id is not None:  # D-08-T07: the statement's open invoices
+        from .statement_links import check_statement
+
+        return check_statement(payment)
     with org_context(payment.organisation), transaction.atomic():
         row: OnlinePayment = OnlinePayment.objects.select_for_update().get(pk=payment.pk)
         invoice, balance, revision = _locked_balance(row.invoice)

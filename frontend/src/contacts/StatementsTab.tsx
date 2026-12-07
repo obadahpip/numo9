@@ -17,6 +17,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { ContactPayLinkSetting } from "@/payments/PayLinkSettings";
 
 import { firstError } from "./api";
 import {
@@ -71,6 +72,7 @@ export function StatementsTab({ org, id }: { org: string; id: string }) {
 
   return (
     <div className="flex flex-col gap-4" data-statements-tab="">
+      <ContactPayLinkSetting org={org} contact={id} />
       <div className="flex flex-wrap items-end gap-4">
         <div className="flex flex-col gap-1 text-sm">
           <span id="statement-kind">{fm(tm.kind)}</span>

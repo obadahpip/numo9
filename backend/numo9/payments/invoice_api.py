@@ -1,10 +1,12 @@
 """Online payments on an invoice, organisation side (P-02-T15), under
 ``/api/v1/o/<org>/invoices/<invoice>/online-payments`` — feature ``accounting.online_payments``.
 
-- ``GET online-payments`` — the invoice's online payments (date, masked method, amount, status,
-  the revision they paid, failure message, receipt number), what is pending (PAD, not deducted
-  from the amount due), its pay links (hint, created, expiry, partial, revoked, views, last viewed)
-  and whether online payment is available. ``sales.invoices.view``.
+- ``GET online-payments`` — the invoice's chain pay link (D-08-T08: status, URL, QR preview,
+  views), its online payments (date, masked method, amount, status, the revision they paid,
+  failure message, receipt number), what is pending (PAD, not deducted from the amount due), its
+  pay links (hint, created, expiry, partial, revoked, views, last viewed) and whether online
+  payment is available. ``sales.invoices.view``. ``POST online-payments/links/chain`` — a new
+  chain link after the last one was revoked (``sales.invoices.send``).
 - ``POST online-payments/links`` ``{"expires_at"?, "allow_partial"?}`` — a new pay link; the URL
   is answered **once** (only the token's hash is kept). ``POST …/links/<id>/revoke`` — the link
   then shows "expired"; ``POST …/links/<id>/regenerate`` — revoke and issue a new one with the same
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
@@ -57,6 +60,7 @@ def link_row(link: InvoicePayLink) -> dict[str, Any]:
         "created_at": _iso(link.created_at),
         "expires_at": _iso(link.expires_at),
         "allow_partial": link.allow_partial,
+        "chain": link.is_chain,
         "revoked_at": _iso(link.revoked_at),
         "active": not link.is_revoked and not link.is_expired(),
         "views": link.views,
@@ -80,11 +84,51 @@ def payment_row(payment: OnlinePayment) -> dict[str, Any]:
     }
 
 
+def chain_summary(invoice: Any, available: bool) -> dict[str, Any]:
+    """The invoice's chain pay link for the invoice page (D-08-T08): ``status`` — ``active`` (URL,
+    QR preview, views), ``unavailable`` (online payments not active), ``none`` (not posted, or
+    void), ``not_included`` (turned off, T06), ``paid`` (nothing owing), ``revoked`` (its link was
+    revoked: "Create pay link" issues a new chain link)."""
+    from numo9.sales.current import open_balance
+
+    from .chain import OPEN, chain_link, chain_url, ensure_chain_link, was_revoked
+    from .preferences import include_pay_link
+    from .qr import qr_svg
+
+    empty: dict[str, Any] = {"url": None, "qr_svg": None, "views": 0, "last_viewed_at": None}
+    if not available:
+        return {"status": "unavailable", **empty}
+    if invoice.status not in (*OPEN, "paid") or not invoice.current_revision_id:
+        return {"status": "none", **empty}
+    if not include_pay_link(invoice):
+        return {"status": "not_included", **empty}
+    if open_balance(invoice) <= 0:
+        return {"status": "paid", **empty}
+    link = chain_link(invoice)
+    if link is None:
+        if was_revoked(invoice):
+            return {"status": "revoked", **empty}
+        link = ensure_chain_link(invoice)
+    url = chain_url(link) if link is not None else ""
+    if not url or link is None:
+        return {"status": "unavailable", **empty}
+    return {
+        "status": "active",
+        "id": str(link.public_id),
+        "url": url,
+        "qr_svg": str(qr_svg(url, "160px", _("QR code: pay this invoice online"))),
+        "views": link.views,
+        "last_viewed_at": _iso(link.last_viewed_at),
+    }
+
+
 def summary(invoice: Any) -> dict[str, Any]:
     payments = OnlinePayment.objects.filter(invoice=invoice).select_related("revision")
     links = InvoicePayLink.objects.filter(invoice=invoice, deleted_at__isnull=True)
+    available = payable_gateway(current_org()) is not None
     return {
-        "available": payable_gateway(current_org()) is not None,
+        "available": available,
+        "chain": chain_summary(invoice, available),
         "payments": [payment_row(p) for p in payments.order_by("-created_at")],
         "pending": pending_online(invoice),
         "links": [link_row(link) for link in links.order_by("-created_at")],
@@ -144,6 +188,30 @@ class PayLinksView(APIView):
         link, token = issue_link(found, acting_user(), **payload.validated_data)
         _audit("created", link, allow_partial=link.allow_partial)
         return Response({"link": link_row(link), "url": pay_url(token)}, status=201)
+
+
+class ChainLinkView(APIView):
+    """``POST …/online-payments/links/chain`` — (re)create the invoice's chain pay link after it was
+    revoked (D-08-T08); answers the page summary. ``sales.invoices.send``."""
+
+    queryset = _invoices()
+
+    @requires_permission(INVOICES_SEND.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="invoice_chain_link_create",
+        summary="Create the invoice's chain pay link (emails, PDF and QR)",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .chain import ensure_chain_link
+
+        found = _invoice(public_id)
+        link = ensure_chain_link(found, acting_user())
+        if link is not None:
+            _audit("created", link, chain=True)
+        return Response(summary(found))
 
 
 class PayLinkActionView(APIView):

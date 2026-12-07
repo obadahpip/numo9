@@ -458,6 +458,12 @@ class InvoicePayLink(OrgOwnedModel):
     screen. Revocable (``revoked_at``), optional expiry (``expires_at``), partial payments allowed
     or not (``allow_partial``), views counted.
 
+    ``is_chain`` (D-08-T02) marks the invoice's **chain link** — the one link created on approval
+    and printed / emailed on every channel (``numo9.payments.chain``): at most one active per
+    invoice (partial unique constraint), never replaced on revision. Its token is derived from the
+    row's public id with a keyed HMAC of the server secret, so the URL can be rebuilt for the next
+    email or PDF while the database still holds only its hash.
+
     Looked up without an active organisation (the payer isn't signed in), like the quote links
     (D-02): no row-level-security policy on this table; it holds no amounts or personal data.
     """
@@ -481,6 +487,7 @@ class InvoicePayLink(OrgOwnedModel):
     expires_at = models.DateTimeField(_("expires at"), null=True, blank=True)
     revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
     allow_partial = models.BooleanField(_("partial payments allowed"), default=False)
+    is_chain = models.BooleanField(_("chain link"), default=False)
     views = models.PositiveIntegerField(_("views"), default=0)
     last_viewed_at = models.DateTimeField(_("last viewed at"), null=True, blank=True)
 
@@ -492,6 +499,11 @@ class InvoicePayLink(OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
                 name="payments_paylink_hash_format",
+            ),
+            models.UniqueConstraint(
+                fields=("invoice",),
+                condition=models.Q(is_chain=True, revoked_at__isnull=True, deleted_at__isnull=True),
+                name="payments_paylink_one_chain",
             ),
         ]
 
@@ -508,6 +520,52 @@ class InvoicePayLink(OrgOwnedModel):
 
     def is_expired(self, now: Any = None) -> bool:
         return self.expires_at is not None and self.expires_at <= (now or timezone.now())
+
+
+class StatementPayLink(OrgOwnedModel):
+    """A contact's statement pay link (D-08-T07): ``/pay/statement/<token>`` pays the contact's
+    open invoices in ``currency``, **oldest due first** (``numo9.payments.statement_links``).
+
+    Like an invoice's chain link (``InvoicePayLink.is_chain``): only the token's SHA-256 is stored
+    and the token is derived from the row's public id with a keyed HMAC of the server secret, so
+    every statement email prints the same URL. At most one active link per (contact, currency).
+    """
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("contact"),
+    )
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    token_hash = models.CharField(_("token hash"), max_length=64, unique=True, editable=False)
+    token_hint = models.CharField(_("token ends with"), max_length=8, blank=True)
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    views = models.PositiveIntegerField(_("views"), default=0)
+    last_viewed_at = models.DateTimeField(_("last viewed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("statement pay link")
+        verbose_name_plural = _("statement pay links")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
+                name="payments_statementlink_hash_format",
+            ),
+            models.UniqueConstraint(
+                fields=("contact", "currency"),
+                condition=models.Q(revoked_at__isnull=True, deleted_at__isnull=True),
+                name="payments_statementlink_one_active",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"statement pay link …{self.token_hint}"
+
+    @property
+    def is_revoked(self) -> bool:
+        return self.revoked_at is not None
 
 
 class OnlinePaymentStatus(models.TextChoices):
@@ -561,6 +619,18 @@ class OnlinePayment(OrgOwnedModel):
         related_name="payments",
         verbose_name=_("pay link"),
     )
+    #: D-08-T07: a payment of a statement link pays the contact's open invoices oldest due first;
+    #: ``invoice`` / ``revision`` are then the oldest open invoice when the intent was made, and
+    #: ``statement_items`` the (invoice, revision, balance) snapshot the confirm check compares.
+    statement_link = models.ForeignKey(
+        StatementPayLink,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="payments",
+        verbose_name=_("statement pay link"),
+    )
+    statement_items = models.JSONField(_("statement items"), default=list, blank=True)
     payment_intent_id = models.CharField(_("Stripe payment intent"), max_length=64, unique=True)
     idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
     amount = models.DecimalField(_("amount"), max_digits=18, decimal_places=2)
@@ -1036,3 +1106,61 @@ class PaymentDispute(OrgOwnedModel):
     @property
     def needs_response(self) -> bool:
         return self.status in NEEDS_RESPONSE
+
+
+class PaymentPreference(OrgOwnedModel):
+    """How an organisation's invoices are paid online, set at three levels (D-08-T06).
+
+    One row per level: the **organisation default** (no contact, no invoice), a **contact**
+    override, or one **invoice**'s choice. ``include_pay_link`` — put the chain pay link (Pay now
+    block, PDF payment box with QR) on the invoice's emails and PDF: ``None`` means "as the level
+    above" (invoice → contact → organisation; the organisation's default is on when it has no
+    row). Read by ``numo9.payments.preferences``.
+    """
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("contact"),
+    )
+    invoice = models.ForeignKey(
+        "sales.Invoice",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("invoice"),
+    )
+    include_pay_link = models.BooleanField(_("include the pay link"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("payment preference")
+        verbose_name_plural = _("payment preferences")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(contact__isnull=True) | models.Q(invoice__isnull=True),
+                name="payments_preference_one_level",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(contact__isnull=True, invoice__isnull=True),
+                name="payments_preference_one_default",
+            ),
+            models.UniqueConstraint(
+                fields=("contact",),
+                condition=models.Q(contact__isnull=False),
+                name="payments_preference_one_per_contact",
+            ),
+            models.UniqueConstraint(
+                fields=("invoice",),
+                condition=models.Q(invoice__isnull=False),
+                name="payments_preference_one_per_invoice",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        level = "invoice" if self.invoice_id else "contact" if self.contact_id else "organisation"
+        return f"payment preference ({level})"

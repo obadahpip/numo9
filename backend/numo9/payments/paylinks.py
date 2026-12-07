@@ -77,8 +77,15 @@ def revoke_link(link: InvoicePayLink) -> InvoicePayLink:
 
 
 def regenerate(link: InvoicePayLink, user: Any = None) -> tuple[InvoicePayLink, str]:
+    """Revoke and issue a new link with the same settings; a chain link (D-08-T02) is replaced by a
+    new chain link (its token derived again, so later emails and PDFs print the new URL)."""
     with transaction.atomic():
         revoke_link(link)
+        if link.is_chain:
+            from .chain import chain_token, issue_chain_link
+
+            fresh = issue_chain_link(link.invoice, user)
+            return fresh, chain_token(fresh) or ""
         return issue_link(
             link.invoice, user, expires_at=link.expires_at, allow_partial=link.allow_partial
         )

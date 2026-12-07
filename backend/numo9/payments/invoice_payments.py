@@ -92,9 +92,15 @@ def record_success(payment: OnlinePayment, intent: dict[str, Any]) -> OnlinePaym
         return payment
     clearing = clearing_of(payment)
     invoice = payment.invoice
-    owed = open_balance(invoice)
-    allocate = min(payment.amount, owed) if owed > 0 else Decimal("0.00")
-    plan = [(invoice, allocate)] if allocate > 0 else []
+    if payment.statement_link_id is not None:
+        # D-08-T07: a statement payment pays the open invoices oldest due first
+        from .statement_links import statement_plan
+
+        plan = statement_plan(payment)
+    else:
+        owed = open_balance(invoice)
+        allocate = min(payment.amount, owed) if owed > 0 else Decimal("0.00")
+        plan = [(invoice, allocate)] if allocate > 0 else []
     charge = intent.get("latest_charge")
     if isinstance(charge, dict):
         payment.charge_id = str(charge.get("id") or "")[:64]

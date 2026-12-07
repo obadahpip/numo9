@@ -14,6 +14,7 @@ import {
   getPayPage,
   receiptUrl,
   type PayPageData,
+  type PayScope,
   type PaymentStatus,
 } from "./api";
 import { mountPaymentElement, type MountedPayment } from "./stripeClient";
@@ -38,6 +39,17 @@ const m = defineMessages({
     id: "payments.pay.invoiceOnly",
     defaultMessage: "Invoice {number}",
     description: "Header line without due date",
+  },
+  statementHeader: {
+    id: "payments.pay.statementHeader",
+    defaultMessage:
+      "Statement for {customer} · {count, plural, one {# open invoice} other {# open invoices}}, oldest due first",
+    description: "Header line of a statement pay page (D-08-T07)",
+  },
+  statementSummary: {
+    id: "payments.pay.statementSummary",
+    defaultMessage: "Open invoices · {count, plural, one {# invoice} other {# invoices}}",
+    description: "Collapsible heading of a statement pay page",
   },
   superseded: {
     id: "payments.pay.superseded",
@@ -198,7 +210,8 @@ export function PayPage({
   token,
   revision,
   updated,
-}: Readonly<{ token: string; revision?: string; updated?: boolean }>) {
+  scope = "invoice",
+}: Readonly<{ token: string; revision?: string; updated?: boolean; scope?: PayScope }>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const money = (value: string, currency = "CAD") =>
@@ -216,11 +229,11 @@ export function PayPage({
   const mounted = useRef<MountedPayment | null>(null);
 
   const load = useCallback(async () => {
-    const result = await getPayPage(token, revision);
+    const result = await getPayPage(token, revision, scope);
     if (result.status === 404) setMissing(true);
     else if (result.status === 200) setPage(result.body);
     else setMissing(true);
-  }, [revision, token]);
+  }, [revision, scope, token]);
 
   useEffect(() => {
     void load();
@@ -234,7 +247,7 @@ export function PayPage({
     if (!payable || !page?.payment || !holder.current || payment) return;
     let cancelled = false;
     void (async () => {
-      const intent = await createIntent(token);
+      const intent = await createIntent(token, undefined, scope);
       if (cancelled || intent.status !== 200) {
         if (intent.status !== 200) setError(intent.body.detail ?? "");
         return;
@@ -255,25 +268,25 @@ export function PayPage({
     return () => {
       cancelled = true;
     };
-  }, [fm, locale, page, payable, payment, token]);
+  }, [fm, locale, page, payable, payment, scope, token]);
 
   // Poll the payment's status after confirming until it settles (receipt, pending, failed).
   useEffect(() => {
     if (!payment || !status || (status.status === "succeeded" && status.receipt_available)) return;
     if (status.status === "failed" || status.status === "canceled") return;
     const timer = window.setTimeout(async () => {
-      const next = await getPaymentStatus(token, payment);
+      const next = await getPaymentStatus(token, payment, scope);
       if (next.status === 200) setStatus(next.body);
     }, POLL_MS);
     return () => window.clearTimeout(timer);
-  }, [payment, status, token]);
+  }, [payment, scope, status, token]);
 
   const pay = async () => {
     if (!mounted.current || busy) return;
     setBusy(true);
     setError("");
     setLive(fm(m.stateWorking));
-    const check = await confirmCheck(token, payment);
+    const check = await confirmCheck(token, payment, scope);
     if (check.status === 409) {
       mounted.current.destroy();
       mounted.current = null;
@@ -291,7 +304,7 @@ export function PayPage({
       setLive(fm(m.stateFailed, { reason: result.error }));
       return;
     }
-    const next = await getPaymentStatus(token, payment);
+    const next = await getPaymentStatus(token, payment, scope);
     if (next.status === 200)
       setStatus({
         ...next.body,
@@ -359,9 +372,14 @@ export function PayPage({
           </h1>
           {invoice && (
             <p className="text-sm text-fg-muted">
-              {invoice.due_date
-                ? fm(m.invoiceDue, { number: invoice.number, date: invoice.due_date })
-                : fm(m.invoiceOnly, { number: invoice.number })}
+              {page.kind === "statement"
+                ? fm(m.statementHeader, {
+                    customer: invoice.customer,
+                    count: invoice.lines.length,
+                  })
+                : invoice.due_date
+                  ? fm(m.invoiceDue, { number: invoice.number, date: invoice.due_date })
+                  : fm(m.invoiceOnly, { number: invoice.number })}
             </p>
           )}
         </div>
@@ -423,7 +441,7 @@ export function PayPage({
           </dl>
           {status.receipt_available ? (
             <a
-              href={receiptUrl(token, payment)}
+              href={receiptUrl(token, payment, scope)}
               className="inline-flex min-h-touch-target items-center justify-center rounded-md bg-surface-accent px-4 font-semibold text-fg-on-accent"
               download
             >
@@ -453,7 +471,9 @@ export function PayPage({
             </div>
             <details className="rounded-md border border-border p-3" data-pay-summary="">
               <summary className="cursor-pointer font-semibold">
-                {fm(m.summaryLine, { count: invoice.lines.length })}
+                {page.kind === "statement"
+                  ? fm(m.statementSummary, { count: invoice.lines.length })
+                  : fm(m.summaryLine, { count: invoice.lines.length })}
               </summary>
               <table className="mt-2 w-full text-sm">
                 <thead>

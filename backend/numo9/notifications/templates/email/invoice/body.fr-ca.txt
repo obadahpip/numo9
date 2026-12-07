@@ -4,7 +4,9 @@ Facture {{ number }}
 Montant dû : {{ amount_due }}{% if due_date %}
 Échéance : {{ due_date }}{% endif %}
 
-Voir la facture : {{ link }}
+{% if pay_url %}Payer {{ pay_amount }} en ligne : {{ pay_url }}
+
+{% endif %}Voir la facture : {{ link }}
 
 --
 {{ organisation }}

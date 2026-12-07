@@ -14393,7 +14393,10 @@
       "summaryLine": "Résumé de la facture · {count, plural, one {# article} other {# articles}}",
       "superseded": "Cette facture a été mise à jour ({to}) le {date}. Vous payez la version actuelle — le montant ci-dessous est celui qui est dû maintenant.",
       "total": "Total",
-      "trust": "Les paiements sont traités de façon sécurisée par Stripe. Numo9 ne voit jamais vos renseignements de carte ou bancaires."
+      "trust": "Les paiements sont traités de façon sécurisée par Stripe. Numo9 ne voit jamais vos renseignements de carte ou bancaires.",
+      "statementHeader": "Relevé de {customer} · {count, plural, one {# facture impayée} other {# factures impayées}}, de la plus ancienne échéance à la plus récente",
+      "statementPageTitle": "Payer votre relevé",
+      "statementSummary": "Factures impayées · {count, plural, one {# facture} other {# factures}}"
     },
     "invoice": {
       "active": "Actif",
@@ -14427,6 +14430,46 @@
       "status": "Statut",
       "title": "Paiements en ligne",
       "unavailable": "Les paiements en ligne ne sont pas actifs pour cette organisation : les clients verront qu’ils ne peuvent pas encore payer en ligne."
+    },
+    "payLink": {
+      "always": "Toujours inclure",
+      "backToDefault": "Utiliser le réglage du contact",
+      "contactLabel": "Lien de paiement sur les factures et les relevés de ce contact",
+      "failed": "Le réglage n’a pas pu être enregistré. Réessayez.",
+      "inherited": "{source, select, contact {Selon le contact} organisation {Selon le réglage par défaut de l’organisation} other {Par défaut}} : {state, select, on {inclus} other {non inclus}}.",
+      "invoiceLabel": "Inclure le lien de paiement dans les courriels et le PDF de cette facture",
+      "never": "Ne jamais inclure",
+      "off": "désactivé",
+      "on": "activé",
+      "orgHelp": "Un bouton Payer maintenant dans les courriels et un code QR sur le PDF de la facture. Les contacts et les factures peuvent remplacer ce réglage par défaut.",
+      "orgLabel": "Inclure un lien de paiement dans les factures, les rappels et les relevés",
+      "ownChoice": "Réglé sur cette facture.",
+      "saved": "Enregistré.",
+      "title": "Lien de paiement",
+      "useDefault": "Utiliser le réglage par défaut de l’organisation ({state})"
+    },
+    "chain": {
+      "copied": "Lien copié.",
+      "copy": "Copier le lien",
+      "copyFailed": "Copie impossible : sélectionnez le lien et copiez-le.",
+      "create": "Émettre un nouveau lien",
+      "explainNone": "Le lien de paiement est ajouté à l’approbation de la facture.",
+      "explainNotIncluded": "Désactivé pour cette facture, son contact ou l’organisation.",
+      "explainPaid": "Rien n’est dû : les courriels et le PDF ne comportent pas de lien de paiement.",
+      "explainRevoked": "Le lien a été révoqué : les liens déjà envoyés ne fonctionnent plus.",
+      "explainUnavailable": "Connectez Stripe dans Paramètres ▸ Paiements pour ajouter un lien de paiement aux factures.",
+      "note": "Imprimé sur chaque version de la facture et dans ses courriels; il règle toujours la version à jour.",
+      "qr": "Code QR imprimé sur le PDF de la facture",
+      "st": {
+        "active": "Actif",
+        "none": "Non approuvée",
+        "notIncluded": "Non inclus",
+        "paid": "Payée",
+        "revoked": "Révoqué",
+        "unavailable": "Paiements en ligne désactivés"
+      },
+      "title": "Lien de paiement dans les courriels et le PDF",
+      "views": "{views, plural, =0 {Pas encore ouvert} one {Ouvert # fois} other {Ouvert # fois}}{last, select, none {} other { · dernière ouverture le {last}}}"
     }
   },
   "developers": {

@@ -2,14 +2,23 @@
 
 import { Badge, Button, formatMoney, Input, Switch, type BadgeTone } from "@numo9/ui";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import type { AppLocale } from "@/i18n/locales";
 import { defineMessages, useFormatMessage } from "@/i18n";
 import { m as refundMessages } from "@/refunds-disputes/messages";
 import { RefundDialog } from "@/refunds-disputes/RefundDialog";
 
-import { createPayLink, getInvoiceOnline, payLinkAction, type InvoiceOnline } from "./api";
+import { ChainPayLink } from "./ChainPayLink";
+import { InvoicePayLinkSetting } from "./PayLinkSettings";
+import {
+  createChainLink,
+  createPayLink,
+  getInvoiceOnline,
+  payLinkAction,
+  type InvoiceOnline,
+  type PayLinkSetting,
+} from "./api";
 
 const m = defineMessages({
   title: {
@@ -154,6 +163,17 @@ export function InvoiceOnlinePayments({
     void load();
   }, [load]);
 
+  // The per-invoice setting changes what the chain link shows: reload after a change.
+  const seen = useRef<string>("");
+  const reloadOnSettingChange = useCallback(
+    (setting: PayLinkSetting) => {
+      const key = `${setting.value}:${setting.effective}`;
+      if (seen.current && seen.current !== key) void load();
+      seen.current = key;
+    },
+    [load],
+  );
+
   if (!data) return null;
   const money = (value: string) => formatMoney(value, { locale });
 
@@ -239,6 +259,20 @@ export function InvoiceOnlinePayments({
         </p>
       )}
       <div className="flex flex-col gap-3 border-t border-border pt-3">
+        {data.chain && (
+          <ChainPayLink
+            chain={data.chain}
+            busy={busy === "chain"}
+            onCreate={() => {
+              setBusy("chain");
+              void createChainLink(org, invoice).then((result) => {
+                setBusy("");
+                if (result.status === 200) setData(result.body);
+              });
+            }}
+          />
+        )}
+        <InvoicePayLinkSetting org={org} invoice={invoice} onChange={reloadOnSettingChange} />
         <h3 className="font-semibold">{fm(m.linkTitle)}</h3>
         {url && (
           <div className="flex flex-col gap-1" data-new-link="">
