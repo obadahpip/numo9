@@ -181,3 +181,50 @@ class Deadline(OrgOwnedModel):
             raise ValidationError(
                 {"due_date": ValidationError(_("Give the due date."), code="deadlines.due_date")}
             )
+
+
+# ---- business-day roll rules (O-04-T03) --------------------------------------------------------
+
+
+class RollMethod(models.TextChoices):
+    NEXT_BUSINESS_DAY = "next_business_day", _("Next business day")
+    PREVIOUS_BUSINESS_DAY = "previous_business_day", _("Previous business day")
+    NONE = "none", _("No roll")
+
+
+class DeadlineRule(models.Model):
+    """How a deadline type's date moves off a weekend or holiday (O-04-T03): platform data, the
+    same for every organisation, one row per type (seeded by ``deadlines 0002``; the Platform
+    Owner edits the rows, and the accountant confirms them — ``client_confirmed``).
+
+    - ``roll`` — next business day (the CRA / Revenu Québec rule: a return or payment received
+      then is on time; the default), previous business day, or none (practice dates);
+    - ``jurisdictions`` — whose statutory holidays count (N-13 calendars, ``numo9.holidays``):
+      ``FED`` for the CRA, ``FED`` + ``QC`` for Revenu Québec (QST, RL-1); ``ORG`` stands for the
+      organisation's own province.
+    """
+
+    deadline_type = models.CharField(
+        _("deadline type"), max_length=20, choices=DeadlineType.choices, unique=True
+    )
+    roll = models.CharField(
+        _("roll"), max_length=24, choices=RollMethod.choices, default=RollMethod.NEXT_BUSINESS_DAY
+    )
+    jurisdictions = models.JSONField(_("holiday calendars"), default=list, blank=True)
+    source = models.CharField(_("source"), max_length=300, blank=True)
+    note = models.CharField(_("note"), max_length=500, blank=True)
+    client_confirmed = models.BooleanField(_("confirmed by the client"), default=False)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+
+    class Meta:
+        ordering = ("deadline_type",)
+        verbose_name = _("deadline rule")
+        verbose_name_plural = _("deadline rules")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(roll__in=RollMethod.values), name="deadline_rule_roll_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.deadline_type}: {self.roll}"

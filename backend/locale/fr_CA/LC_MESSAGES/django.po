@@ -33243,6 +33243,24 @@ msgstr "échéances"
 msgid "Give the due date."
 msgstr "Indiquez la date d’échéance."
 
+msgid "No roll"
+msgstr "Aucun report"
+
+msgid "deadline type"
+msgstr "type d’échéance"
+
+msgid "roll"
+msgstr "report"
+
+msgid "holiday calendars"
+msgstr "calendriers des jours fériés"
+
+msgid "deadline rule"
+msgstr "règle d’échéance"
+
+msgid "deadline rules"
+msgstr "règles d’échéance"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

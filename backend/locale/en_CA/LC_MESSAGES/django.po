@@ -31513,3 +31513,21 @@ msgstr ""
 
 msgid "Give the due date."
 msgstr ""
+
+msgid "No roll"
+msgstr ""
+
+msgid "deadline type"
+msgstr ""
+
+msgid "roll"
+msgstr ""
+
+msgid "holiday calendars"
+msgstr ""
+
+msgid "deadline rule"
+msgstr ""
+
+msgid "deadline rules"
+msgstr ""
