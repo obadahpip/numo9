@@ -52,8 +52,8 @@ the console's **Operations › Monitoring** page, `docker compose` on the app se
 - **Means:** report runs p95 above 3 s for 15 minutes (SLO-3).
 - **Check:** Tempo: `{ name = "report.run" }` slowest traces (`numo9.report`,
   `numo9.report.cache_hit`); replica lag (RB-11); one organisation with a very large ledger?
-- **Act:** see the scale-degradation entry of the backup and scale runbook (S-05-T14); warm or
-  fix the report cache; tune the query.
+- **Act:** [scale degradation](backup-runbook.md#scale-degradation); warm or fix the report
+  cache; tune the query.
 
 ## RB-06 · NUMO9DashboardLatencyHigh { #rb-06 }
 
@@ -80,8 +80,8 @@ the console's **Operations › Monitoring** page, `docker compose` on the app se
 - **Means:** postgres_exporter can't connect to the primary.
 - **Check:** `docker compose ps postgres`; Postgres logs; disk full (RB-13)? Volume attached
   (Hetzner console)?
-- **Act:** start Postgres; never delete WAL by hand. Data loss suspected → full restore procedure
-  (backup runbook, S-05-T14) to a **new** instance, never over production.
+- **Act:** start Postgres; never delete WAL by hand. Data loss suspected →
+  [full restore](backup-runbook.md#full-restore) to a **new** instance, never over production.
 - **Escalate:** immediately to the platform owner.
 
 ## RB-10 · NUMO9PostgresConnectionsHigh { #rb-10 }
@@ -124,21 +124,23 @@ the console's **Operations › Monitoring** page, `docker compose` on the app se
 - **Means:** no successful pgBackRest full/differential backup for 26 hours (or none recorded).
 - **Check:** backup job logs; `pgbackrest info`; Object Storage reachable and credentials valid;
   the textfile metric written?
-- **Act:** run the backup by hand; fix the cause. Details: backup-failure entry (S-05-T14).
+- **Act:** run the backup by hand; fix the cause. Details:
+  [backup failure](backup-runbook.md#backup-failure).
 
 ## RB-16 · NUMO9WalArchiveStale { #rb-16 }
 
 - **Means:** no WAL segment archived for 5 minutes, or archive attempts failing — the RPO of
   5 minutes is at risk.
 - **Check:** Postgres log `archive command failed`; `pgbackrest check`; bucket reachable.
-- **Act:** fix the archive target; WAL accumulates locally until then (watch RB-12).
+- **Act:** fix the archive target; WAL accumulates locally until then (watch RB-12). Details:
+  [backup failure](backup-runbook.md#backup-failure) step 3.
 
 ## RB-17 · NUMO9BackupVerificationFailed { #rb-17 }
 
 - **Means:** the nightly restore-and-check of the latest backup failed or didn't run.
 - **Check:** verification job log (which step: check, restore, row counts, checksums).
 - **Act:** rerun; a backup that can't be restored is not a backup — take a new full backup once
-  the cause is fixed. Details: backup-failure entry (S-05-T14).
+  the cause is fixed. Details: [backup failure](backup-runbook.md#backup-failure).
 
 ## RB-18 · NUMO9CertificateExpiringSoon { #rb-18 }
 

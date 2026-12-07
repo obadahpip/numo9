@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2234   Remaining: 553   Progress: 80.16%
+TOTAL ATOMIC TASKS: 2787   Completed: 2235   Remaining: 552   Progress: 80.19%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3016,7 +3016,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 [S-05]
 ❌ S-05-T07 — restore_drill.sh: provision instance → restore to latest and to a chosen PITR timestamp → run TB tie-out against go-live baseline → timing report   [drill script and TB tie-out SQL built; SQL verified on the real schema, script tested with stubbed steps; missing for ✅: a real run (needs the production repository and the go-live baseline of T-05-T18; server bought at deployment, ADR-0002).]
 ❌ S-05-T08 — Restore drill execution on production-sized data; record duration (< 1 hour) and integrity (TB of both orgs = baseline)
-❌ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
+✅ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
 
 [T-04]
 ❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)

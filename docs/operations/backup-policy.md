@@ -2,7 +2,7 @@
 
 What Numo9 backs up, how often, where, for how long, how it is encrypted and who holds the keys.
 The configuration that implements it is in `infra/backup/` (S-05-T02 … T07); the procedures are
-in the backup and restore runbook (`docs/operations/backup-runbook.md`, S-05-T14).
+in the [backup and restore runbook](backup-runbook.md) (S-05-T14).
 
 > **Status:** proposed by GMA, to be approved by the project lead and the Client (S-05-T01
 > acceptance "Approved"). The production server and buckets are bought at deployment
