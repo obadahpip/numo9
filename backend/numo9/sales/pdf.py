@@ -436,9 +436,24 @@ def quote_context(quote: Any) -> dict[str, Any]:
                 "summary": quote.summary,
                 "expiry_date": quote.expiry_date,
                 "deposit": deposit_amount(quote) if quote.deposit_type != "none" else None,
+                "acceptance": _acceptance(quote),
             }
         )
         return base
+
+
+def _acceptance(quote: Any) -> dict[str, Any] | None:
+    """The e-signature block (X-02-T31): who accepted online, when, and the evidence hash."""
+    from .models import QuoteAcceptance
+
+    found = QuoteAcceptance.objects.filter(quote=quote).first()
+    if found is None:
+        return None
+    return {
+        "name": found.typed_name,
+        "date": found.accepted_at.date(),
+        "sha": found.pdf_sha256,
+    }
 
 
 def render_quote_pdf(quote: Any, *, locales: Any = None) -> bytes:

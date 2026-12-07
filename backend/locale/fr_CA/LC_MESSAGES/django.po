@@ -7644,7 +7644,7 @@ msgid "Provincial tax — %(province)s"
 msgstr "Impôt provincial — %(province)s"
 
 msgid "Total tax"
-msgstr "Impôt total"
+msgstr "Total des taxes"
 
 msgid "Instalments paid"
 msgstr "Acomptes versés"
@@ -35913,3 +35913,18 @@ msgstr "À"
 
 msgid "%(stamp)s — supersedes the version issued on %(date)s"
 msgstr "%(stamp)s — remplace la version émise le %(date)s"
+
+msgid "Acceptance"
+msgstr "Acceptation"
+
+msgid "Accepted electronically by %(name)s on %(date)s."
+msgstr "Acceptée électroniquement par %(name)s le %(date)s."
+
+msgid "Evidence of acceptance (SHA-256 of the PDF accepted): %(hash)s"
+msgstr "Preuve d’acceptation (SHA-256 du PDF accepté) : %(hash)s"
+
+msgid "To accept this quote, accept it online from the link in our email, or sign below and send it back to us."
+msgstr "Pour accepter cette soumission, acceptez-la en ligne à partir du lien de notre courriel, ou signez ci-dessous et retournez-la-nous."
+
+msgid "Signature"
+msgstr "Signature"

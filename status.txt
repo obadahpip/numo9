@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2373   Remaining: 414   Progress: 85.15%
+TOTAL ATOMIC TASKS: 2787   Completed: 2374   Remaining: 413   Progress: 85.18%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3109,7 +3109,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-02-T28 — French revision stamp ("Révision n de la facture N — remplace la version émise le …") and superseded watermark
 ✅ X-02-T29 — French credit note PDF ("Note de crédit")
 ✅ X-02-T30 — French customer & supplier statements ("État de compte", activity/outstanding)
-❌ X-02-T31 — French quote PDF ("Soumission"/"Devis" per glossary) incl. optional lines, deposit, e-signature block
+✅ X-02-T31 — French quote PDF ("Soumission"/"Devis" per glossary) incl. optional lines, deposit, e-signature block
 ❌ X-02-T32 — French purchase order and remittance advice PDFs ("Bon de commande", "Avis de paiement")
 ❌ X-02-T33 — French pay stub ("Talon de paie": RPC/RPC2 or RRQ/RRQ2, AE, RQAP, impôt fédéral/provincial, avantages imposables, cumul annuel)
 ❌ X-02-T34 — French T4 / T4A / T5 cover letters and summaries (human-readable PDFs; XML untouched) + RL-1 summary labels

@@ -34114,3 +34114,18 @@ msgstr ""
 
 msgid "%(stamp)s — supersedes the version issued on %(date)s"
 msgstr ""
+
+msgid "Acceptance"
+msgstr ""
+
+msgid "Accepted electronically by %(name)s on %(date)s."
+msgstr ""
+
+msgid "Evidence of acceptance (SHA-256 of the PDF accepted): %(hash)s"
+msgstr ""
+
+msgid "To accept this quote, accept it online from the link in our email, or sign below and send it back to us."
+msgstr ""
+
+msgid "Signature"
+msgstr ""
