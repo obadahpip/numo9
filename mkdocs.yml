@@ -79,6 +79,7 @@ nav:
       - "S01 — Platform owner: the console": training/scripts/s01-platform-owner.md
       - "S02 — Accountant workspace": training/scripts/s02-accountant-workspace.md
       - "S03 — Move from Xero": training/scripts/s03-move-from-xero.md
+      - "S04 — Core books": training/scripts/s04-core-books.md
   - Runbook:
       - runbook/index.md
       - "Incident response": runbook/incident-response.md
