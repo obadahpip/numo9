@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2163   Remaining: 624   Progress: 77.61%
+TOTAL ATOMIC TASKS: 2787   Completed: 2164   Remaining: 623   Progress: 77.65%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2793,7 +2793,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-05-T11 — Docs + runbook "Responding to a dispute"
 
 [Q-04]
-❌ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)
+✅ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)
 ❌ Q-04-T02 — Caddy config for subdomains, TLS, HSTS preload-ready, redirects apex → www
 ❌ Q-04-T03 — Mail DNS: SPF, DKIM (transactional provider), DMARC p=quarantine with rua reporting; verify with checkdmarc
 ❌ Q-04-T04 — robots.txt per environment (staging noindex + basic auth)

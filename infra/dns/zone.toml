@@ -1,0 +1,162 @@
+# Numo9 DNS plan as code (Q-04-T01). The records the Numo9 domain needs — website, app, API,
+# pay pages, status page, developer portal, staging, mail authentication and search-engine
+# verification. Validated by tools/ci/check_dns_plan.py (CI: infra job); rendered as a BIND zone
+# for the DNS provider with `python tools/ci/check_dns_plan.py infra/dns/zone.toml --bind`.
+# Runbook: docs/operations/dns-seo-runbook.md. Plan table: docs/operations/dns-plan.md.
+#
+# Values in {braces} come from elsewhere and are filled in at go-live (the checker lists them;
+# `--strict`, the production gate, refuses any left):
+#   {PROD_IPV4} / {PROD_IPV6}        production load balancer / server (S-02-T02 Terraform output)
+#   {STAGING_IPV4} / {STAGING_IPV6}  staging server
+#   {DKIM_*}                         the transactional email provider's DKIM / return-path hosts
+#                                    (SP-03, not chosen yet — data-residency register)
+#   {GOOGLE_SITE_VERIFICATION}       Search Console "Domain" property token (prod only)
+#   {BING_VERIFICATION_CNAME}        Bing Webmaster Tools CNAME target (prod only)
+
+[zone]
+# The client's domain — working assumption until the client confirms (Q-04-T01 sign-off).
+origin = "numo9.ca"
+default_ttl = 3600
+# DMARC aggregate reports (rua) and the security contact go to these mailboxes.
+dmarc_rua = "dmarc-reports@numo9.ca"
+# The transactional provider's SPF include (SP-03); replaced when the provider is chosen.
+spf_include = "{SPF_INCLUDE}"
+
+# ---- web -----------------------------------------------------------------------------------
+[[record]]
+name = "@"
+type = "A"
+value = "{PROD_IPV4}"
+purpose = "Apex — Caddy redirects to https://www.<domain> (308)"
+
+[[record]]
+name = "@"
+type = "AAAA"
+value = "{PROD_IPV6}"
+purpose = "Apex over IPv6"
+
+[[record]]
+name = "www"
+type = "CNAME"
+value = "@"
+purpose = "Public website (Next.js, /en and /fr)"
+
+[[record]]
+name = "app"
+type = "CNAME"
+value = "@"
+purpose = "The Numo9 web app"
+
+[[record]]
+name = "api"
+type = "CNAME"
+value = "@"
+purpose = "REST API, public API v1, webhooks, OAuth (Django)"
+
+[[record]]
+name = "pay"
+type = "CNAME"
+value = "@"
+purpose = "Invoice pay pages and receipts (P-02)"
+
+[[record]]
+name = "developers"
+type = "CNAME"
+value = "@"
+purpose = "Developer portal and OpenAPI docs (W-01)"
+
+[[record]]
+name = "status"
+type = "CNAME"
+value = "@"
+purpose = "Status page (Uptime Kuma, Q-04-T12)"
+
+[[record]]
+name = "staging"
+type = "A"
+value = "{STAGING_IPV4}"
+purpose = "Staging (basic auth, noindex — Q-04-T04)"
+
+[[record]]
+name = "staging"
+type = "AAAA"
+value = "{STAGING_IPV6}"
+purpose = "Staging over IPv6"
+
+[[record]]
+name = "*.staging"
+type = "CNAME"
+value = "staging"
+purpose = "Staging subdomains (www.staging, app.staging, api.staging …)"
+
+# ---- certificates ----------------------------------------------------------------------------
+[[record]]
+name = "@"
+type = "CAA"
+value = '0 issue "letsencrypt.org"'
+purpose = "Only Let's Encrypt may issue (Caddy's automatic TLS)"
+
+[[record]]
+name = "@"
+type = "CAA"
+value = '0 issuewild ";"'
+purpose = "No wildcard certificates"
+
+[[record]]
+name = "@"
+type = "CAA"
+value = '0 iodef "mailto:security@numo9.ca"'
+purpose = "Where CAs report refused requests"
+
+# ---- mail authentication (Q-04-T03) -------------------------------------------------------------
+[[record]]
+name = "@"
+type = "MX"
+value = "0 ."
+purpose = "Null MX (RFC 7505) until inbound mail (in.<domain>) arrives — the apex receives no mail"
+
+[[record]]
+name = "@"
+type = "TXT"
+value = "v=spf1 include:{SPF_INCLUDE} -all"
+purpose = "SPF: only the transactional provider sends as the domain; everything else fails"
+
+[[record]]
+name = "numo9a._domainkey"
+type = "CNAME"
+value = "{DKIM_SELECTOR_A_TARGET}"
+purpose = "DKIM key 1 (provider-hosted, rotatable)"
+
+[[record]]
+name = "numo9b._domainkey"
+type = "CNAME"
+value = "{DKIM_SELECTOR_B_TARGET}"
+purpose = "DKIM key 2 (rotation spare)"
+
+[[record]]
+name = "bounce"
+type = "CNAME"
+value = "{DKIM_RETURN_PATH_TARGET}"
+purpose = "Return path (bounces) — aligned SPF for the provider's envelope sender"
+
+[[record]]
+name = "_dmarc"
+type = "TXT"
+value = "v=DMARC1; p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc-reports@numo9.ca"
+purpose = "DMARC: quarantine what fails, aggregate reports daily"
+
+# MTA-STS and TLS-RPT protect *inbound* mail: added with the inbound mail host (in.<domain>, E-05),
+# not before — with a null MX there is nothing to protect.
+
+# ---- search engines (Q-04-T10, production only) -------------------------------------------------
+[[record]]
+name = "@"
+type = "TXT"
+value = "google-site-verification={GOOGLE_SITE_VERIFICATION}"
+purpose = "Google Search Console — Domain property"
+
+[[record]]
+name = "{BING_VERIFICATION_NAME}"
+type = "CNAME"
+value = "verify.bing.com"
+purpose = "Bing Webmaster Tools — CNAME verification"
