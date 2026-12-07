@@ -9,10 +9,14 @@
  *   `@/i18n/server`.
  *
  * Rules: every user-visible string is a message; ids are dotted lower-camel keys
- * (`area.screen.item`); `defaultMessage` is the en-CA source text.
+ * (`area.screen.item`); `defaultMessage` is the en-CA source text — and the runtime fallback: a
+ * message missing in the active catalogue shows it (never the raw key) and is reported
+ * (X-01-T19, ./fallback.ts).
  */
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
+
+import { formatWithFallback } from "./fallback";
 
 export interface MessageDescriptor {
   id: string;
@@ -31,11 +35,12 @@ export function defineMessages<K extends string>(
   return messages;
 }
 
-/** Formatter for the active locale (next-intl `useTranslations`). */
+/** Formatter for the active locale (next-intl `useTranslations`), English fallback. */
 export function useFormatMessage(): FormatMessage {
   const t = useTranslations();
+  const locale = useLocale();
   return useCallback<FormatMessage>(
-    (descriptor, values) => t(descriptor.id as never, values as never),
-    [t],
+    (descriptor, values) => formatWithFallback(t as never, locale, descriptor, values),
+    [t, locale],
   );
 }

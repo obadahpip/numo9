@@ -1,4 +1,5 @@
-"""The signed-in user's language and region (X-01-T11, X-01-T12, ADR-0021).
+"""The signed-in user's language and region (X-01-T11, X-01-T12) and the runtime fallback report
+(X-01-T19), ADR-0021.
 
 - ``GET   /api/v1/me`` → ``{email, name, locale, time_format}``;
 - ``PATCH /api/v1/me`` with ``{locale?, time_format?}`` — the top-bar language switcher and
@@ -6,23 +7,32 @@
   ``12h`` / ``24h`` are accepted. The response sets the ``numo9_locale`` cookie (the web app's
   language) and is already in the new language; each change is audited
   (``accounts.user.language_changed``).
+- ``POST /api/v1/i18n/missing-key`` with ``{key, route, locale}`` — the web app showed the English
+  text of a message missing in French (never the raw key): one Sentry event
+  ``missing_i18n_key`` per key and route per hour (rate-limited in the cache), 204 either way.
+  Public (signed-out pages too), no session or CSRF; only well-formed keys, routes and locales are
+  accepted.
 """
 
 from __future__ import annotations
 
+import logging
+import re
 from typing import Any
 
+from django.core.cache import cache
 from django.db import transaction
 from django.utils import translation
 from drf_spectacular.utils import extend_schema
-from rest_framework import serializers
+from rest_framework import serializers, status
+from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.accounts.models import Locale, TimeFormat
 from numo9.audit.service import record
-from numo9.rbac.drf import AUTHENTICATED, requires_permission
+from numo9.rbac.drf import AUTHENTICATED, PUBLIC, RequiresPermission, requires_permission
 
 from .middleware import sync_cookie
 
@@ -89,3 +99,71 @@ class MeView(APIView):
         response["Content-Language"] = user.locale
         sync_cookie(request._request, response, user.locale)
         return response
+
+
+logger = logging.getLogger("numo9.i18n")
+
+MESSAGE_ID = re.compile(r"^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9]+){1,8}$")
+ROUTE = re.compile(r"^/[\w\-./\[\]]{0,199}$")
+#: One event per key and route in this window (seconds).
+REPORT_WINDOW = 3600
+#: At most this many distinct events per window across all keys (a broken release can't flood).
+REPORT_BUDGET = 200
+
+
+class MissingKeySerializer(serializers.Serializer[Any]):
+    key = serializers.RegexField(MESSAGE_ID, max_length=200)
+    route = serializers.RegexField(ROUTE, max_length=200)
+    locale = serializers.ChoiceField(choices=["fr-CA", "en-CA"])
+
+
+def _route_pattern(route: str) -> str:
+    """``/o/3f2a…/sales/invoices/42`` → ``/o/:id/sales/invoices/:id`` (one event per screen)."""
+    parts = [
+        ":id" if re.fullmatch(r"[0-9a-f-]{8,}|\d+", part) else part for part in route.split("/")
+    ]
+    return "/".join(parts)
+
+
+def report_missing_key(key: str, route: str, locale: str) -> bool:
+    """Send ``missing_i18n_key`` to Sentry unless this key and route was reported in the last
+    hour or the hourly budget is spent. Returns whether an event was sent."""
+    route = _route_pattern(route)
+    marker = f"i18n:missing:{locale}:{key}:{route}"
+    if not cache.add(marker, 1, REPORT_WINDOW):
+        return False
+    cache.add("i18n:missing:budget", 0, REPORT_WINDOW)
+    try:
+        spent = cache.incr("i18n:missing:budget")
+    except ValueError:
+        spent = 1
+    if spent > REPORT_BUDGET:
+        return False
+    import sentry_sdk
+
+    with sentry_sdk.new_scope() as scope:
+        scope.set_tag("i18n.key", key)
+        scope.set_tag("i18n.route", route)
+        scope.set_tag("i18n.locale", locale)
+        scope.fingerprint = ["missing_i18n_key", key]
+        sentry_sdk.capture_message("missing_i18n_key", level="warning")
+    logger.warning("missing_i18n_key", extra={"key": key, "route": route, "locale": locale})
+    return True
+
+
+class MissingKeyView(APIView):
+    permission_classes = [RequiresPermission, AllowAny]
+    authentication_classes: list[Any] = []  # no session, no CSRF: a beacon from any page
+
+    @requires_permission(PUBLIC)  # a report about the app's own catalogue, no data
+    @extend_schema(
+        operation_id="i18n_missing_key",
+        summary="Report a message shown in English because the French is missing",
+        request=MissingKeySerializer,
+        responses={204: None},
+    )
+    def post(self, request: Request) -> Response:
+        serializer = MissingKeySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        report_missing_key(**serializer.validated_data)
+        return Response(status=status.HTTP_204_NO_CONTENT)
