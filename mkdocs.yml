@@ -329,6 +329,7 @@ nav:
           - "Tax-payment providers (taxproviders)": reference/schema/taxproviders.md
           - "Tenancy (tenancy)": reference/schema/tenancy.md
           - "Timesheets (timesheets)": reference/schema/timesheets.md
+          - "Training (training)": reference/schema/training.md
           - "Website CMS (website_cms)": reference/schema/website_cms.md
           - "Accountant workspace (workspace)": reference/schema/workspace.md
           - "Year-end slips (yearend)": reference/schema/yearend.md

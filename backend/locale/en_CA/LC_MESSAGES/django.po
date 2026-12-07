@@ -33307,3 +33307,18 @@ msgstr ""
 
 msgid "days between retries"
 msgstr ""
+
+msgid "training scenario version"
+msgstr ""
+
+msgid "Version of the training scenarios built."
+msgstr ""
+
+msgid "Set when a reset replaced it."
+msgstr ""
+
+msgid "training organisation"
+msgstr ""
+
+msgid "training organisations"
+msgstr ""

@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     # Production operations (S-04 monitoring, S-05 backups): metrics endpoints, Operations pages.
     "numo9.ops",
     "numo9.demo",
+    "numo9.training",  # T-03 training organisation and training library
     "numo9.founding",
     "numo9.search",
     "numo9.banking",
