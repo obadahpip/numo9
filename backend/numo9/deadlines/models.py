@@ -228,3 +228,33 @@ class DeadlineRule(models.Model):
 
     def __str__(self) -> str:
         return f"{self.deadline_type}: {self.roll}"
+
+
+# ---- nightly regeneration runs (O-04-T10) ------------------------------------------------------
+
+
+class RegenerationRun(models.Model):
+    """One nightly full regeneration of every organisation's calendar (O-04-T10): when, how long
+    (``seconds`` → the ``calendar_regen_seconds`` metric) and how many deadlines it changed. A
+    platform record (counts only, no organisation's data)."""
+
+    started_at = models.DateTimeField(_("started at"))
+    finished_at = models.DateTimeField(_("finished at"), null=True, blank=True)
+    seconds = models.FloatField(_("seconds"), default=0)
+    organisations = models.PositiveIntegerField(_("organisations"), default=0)
+    created = models.PositiveIntegerField(_("created"), default=0)
+    updated = models.PositiveIntegerField(_("updated"), default=0)
+    deleted = models.PositiveIntegerField(_("deleted"), default=0)
+    errors = models.PositiveIntegerField(_("errors"), default=0)
+
+    class Meta:
+        ordering = ("-started_at",)
+        verbose_name = _("calendar regeneration run")
+        verbose_name_plural = _("calendar regeneration runs")
+
+    def __str__(self) -> str:
+        return f"{self.started_at:%Y-%m-%d %H:%M} ({self.changes} changes)"
+
+    @property
+    def changes(self) -> int:
+        return self.created + self.updated + self.deleted

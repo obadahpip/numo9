@@ -179,6 +179,8 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Deadline roll rules (O-04-T03): reviewed — the weekend / holiday roll of each
                 # deadline type, the same for every organisation.
                 "deadlines.DeadlineRule",
+                # Calendar regeneration runs (O-04-T10): reviewed — durations and counts only.
+                "deadlines.RegenerationRun",
                 # Website CMS (Q-03-T02): reviewed — Numo9's marketing pages, revisions, blog,
                 # FAQ and media library, no organisation data.
                 "website_cms.Page",

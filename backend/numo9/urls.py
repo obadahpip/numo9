@@ -5,6 +5,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
 from numo9.billing.webhooks import stripe_webhook
+from numo9.deadlines.nightly import metrics_view as deadlines_metrics
 from numo9.payments.metrics import metrics_view as payments_metrics
 from numo9.payments.webhooks import connect_webhook
 
@@ -14,6 +15,8 @@ urlpatterns = [
     path("healthz", healthz, name="healthz"),
     # Online-payments metrics for Prometheus (P-01-T18), bearer token NUMO9_METRICS_TOKEN.
     path("metrics/payments", payments_metrics, name="payments-metrics"),
+    # Deadline calendar regeneration metrics (O-04-T10), same bearer token.
+    path("metrics/deadlines", deadlines_metrics, name="deadlines-metrics"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),

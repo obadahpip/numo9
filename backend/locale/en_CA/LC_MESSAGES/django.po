@@ -31540,3 +31540,21 @@ msgstr ""
 
 msgid "This deadline comes from its source: change it there."
 msgstr ""
+
+msgid "seconds"
+msgstr ""
+
+msgid "created"
+msgstr ""
+
+msgid "updated"
+msgstr ""
+
+msgid "deleted"
+msgstr ""
+
+msgid "calendar regeneration run"
+msgstr ""
+
+msgid "calendar regeneration runs"
+msgstr ""

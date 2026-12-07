@@ -892,6 +892,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.taxpayments.refresh_obligations",
         "schedule": crontab(minute=7, hour=8),  # 08:07 UTC = 03:07 / 04:07 Toronto
     },
+    # Deadline calendar (O-04-T10): every organisation regenerated nightly (events keep it current
+    # during the day); duration and changes go to /metrics/deadlines.
+    "numo9.deadlines.regenerate_all": {
+        "task": "numo9.deadlines.regenerate_all",
+        "schedule": crontab(minute=37, hour=8),  # 08:37 UTC = 03:37 / 04:37 Toronto
+    },
     # Scheduled tax payments and due reminders (G-09-T20): hourly — organisations' days start at
     # different UTC hours; each payment sent once, each reminder once.
     "numo9.taxpayments.scheduled": {
