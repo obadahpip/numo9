@@ -558,6 +558,10 @@ NUMO9_LEADS_RATE_PER_MINUTE = 10
 NUMO9_LEADS_NOTIFY_EMAILS = env_str("NUMO9_LEADS_NOTIFY_EMAILS", "")
 # Reply-To of the auto-reply sent to the visitor (Q-02-T05); empty = the default sender.
 NUMO9_LEADS_REPLY_TO = env_str("NUMO9_LEADS_REPLY_TO", "")
+# Lead retention (Q-02-T09): personal data of leads older than this many months is removed
+# (0 = never); leads marked spam are deleted after NUMO9_LEADS_SPAM_RETENTION_DAYS.
+NUMO9_LEADS_RETENTION_MONTHS = env_int("NUMO9_LEADS_RETENTION_MONTHS", 24)
+NUMO9_LEADS_SPAM_RETENTION_DAYS = env_int("NUMO9_LEADS_SPAM_RETENTION_DAYS", 30)
 ACCOUNT_EMAIL_NOTIFICATIONS = True
 
 # ---- Social sign-in (A-02-T16, numo9/accounts/social.py) ----------------------------------------
@@ -928,6 +932,11 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.yearend.daily": {
         "task": "numo9.yearend.daily",
         "schedule": crontab(minute=17),
+    },
+    # Lead retention (Q-02-T09): anonymise old leads, delete old spam — daily at 03:41.
+    "numo9.leads.retention": {
+        "task": "numo9.leads.retention",
+        "schedule": crontab(hour=3, minute=41),
     },
     # Website CMS (Q-03-T06): scheduled pages and blog posts go live at their minute.
     "numo9.website_cms.publish_scheduled": {

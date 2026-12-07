@@ -170,3 +170,19 @@ A bad filter answers 400 `platform.bad_filter` naming it. The screen keeps the f
 export link, saves a row's status or assignee at once (announced politely), pages through the
 list, and highlights `?lead=<id>` (the link in the team notification). Anonymised leads show
 "Personal data removed".
+
+## Retention (Q-02-T09)
+
+Daily platform job `numo9.leads.retention` (A-08, beat 03:41; `numo9/leads/retention.py`):
+
+- leads received more than `NUMO9_LEADS_RETENTION_MONTHS` (default **24**; `0` = off) months ago
+  are **anonymised**: name, email, phone, company, message, number of clients, preferred date and
+  referring page cleared, `anonymised_at` stamped. Kept (not personal): type, province, status,
+  UTM / referral source, landing path, consent box states with time and wording version, dates —
+  source and funnel counts survive. Their A-07 email-log rows (team notification, auto-reply)
+  are redacted (address, subject, bodies);
+- leads marked **spam** more than `NUMO9_LEADS_SPAM_RETENTION_DAYS` (default 30) days ago are
+  **deleted**.
+
+Idempotent; audit `leads.retention.applied` with the counts and cut-off. The console shows an
+anonymised lead as "Personal data removed".
