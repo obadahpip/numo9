@@ -1,0 +1,17 @@
+Loan tie-out fixture 1
+NUMO9
+Les chiffres bâtissent un avenir meilleur
+Intérêts par prêt et par période
+Loan tie-out fixture 1
+du 1 nov. 2026 au 31 mars 2027
+Méthode : Accumulation (par défaut de l’organisation) · Livre comptable
+COURU (RÉSULTATS) PAYÉE COURU − VERSÉ
+Charge d’intérêts
+Prêt automobile — RBC Royal Bank 984,24 $ 798,35 $ 185,89 $
+2026-11 0,00 $ 0,00 $ 0,00 $
+2026-12 203,88 $ 203,88 $ 0,00 $
+2027-01 201,03 $ 201,03 $ 0,00 $
+2027-02 198,16 $ 198,16 $ 0,00 $
+2027-03 381,17 $ 195,28 $ 185,89 $
+Total — charge d’intérêts 984,24 $ 798,35 $ 185,89 $
+Préparé avec Numo9 Page 1 de 1

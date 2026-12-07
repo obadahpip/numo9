@@ -1,0 +1,18 @@
+Loan tie-out fixture 1
+NUMO9
+Les chiffres bâtissent un avenir meilleur
+Continuité des prêts
+Loan tie-out fixture 1
+du 1 nov. 2026 au 31 mars 2027
+Méthode : Accumulation (par défaut de l’organisation) · Livre comptable
+CAPITAL INTÉRÊTS INTÉRÊTS PARTIE PARTIE À
+OUVERTUREACQUISITIONS CLÔTURE
+REMBOURSÉ IMPUTÉS VERSÉS COURANTE LONG TERME
+Emprunté
+Prêt 0,00 $35 000,00 $2 023,17 $984,24 $798,35 $32 976,83 $6 205,80 $26 771,03 $
+automobile
+— RBC
+Royal Bank
+Total — 0,00 $35 000,00 $2 023,17 $984,24 $798,35 $32 976,83 $6 205,80 $26 771,03 $
+emprunté
+Préparé avec Numo9 Page 1 de 1
