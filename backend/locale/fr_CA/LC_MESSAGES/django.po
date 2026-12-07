@@ -5356,7 +5356,7 @@ msgid "Activity statement"
 msgstr ""
 
 msgid "Statement"
-msgstr "Relevé"
+msgstr "État de compte"
 
 #, python-format
 msgid "%(kind)s as at %(date)s sent to %(to)s"
@@ -6402,13 +6402,13 @@ msgid "%(name)s isn't a supplier."
 msgstr "%(name)s n’est pas un fournisseur."
 
 msgid "Statement of activity"
-msgstr "Relevé des opérations"
+msgstr "État de compte des opérations"
 
 msgid "Statement of outstanding items"
-msgstr "Relevé des montants impayés"
+msgstr "État de compte des soldes impayés"
 
 msgid "Statement for"
-msgstr "Relevé de"
+msgstr "État de compte de"
 
 msgid "Period"
 msgstr "Période"

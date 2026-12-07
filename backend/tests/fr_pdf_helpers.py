@@ -31,8 +31,8 @@ def squeezed(text: str) -> str:
 
 
 def assert_french(text: str, labels: Iterable[str], english: Iterable[str] = ()) -> None:
-    flat = squeezed(text)
-    missing = [label for label in labels if squeezed(label) not in flat]
+    flat = squeezed(text).casefold()  # table headers print in capitals (text-transform)
+    missing = [label for label in labels if squeezed(label).casefold() not in flat]
     assert not missing, f"French labels missing: {missing}\n{text}"
     left = [word for word in english if word in text]
     assert not left, f"English left in the French document: {left}\n{text}"
