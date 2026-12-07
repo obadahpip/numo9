@@ -140,7 +140,11 @@ def bytes_batch(org: Any, files: list[tuple[str, str, bytes]], **batch_values: A
 
 
 def import_org(name: str = "Lakeview Test Supply Ltd", province: str = "ON") -> Any:
-    """An organisation in ``province`` (its tax codes and home-province defaults), no chart yet."""
+    """An organisation in ``province`` (its tax codes and home-province defaults), registered
+    for GST/HST, no chart yet."""
+    import datetime as dt
+
+    from numo9.orgsettings.models import TaxRegistration
     from numo9.orgsettings.service import get_settings
     from numo9.tenancy.context import org_context
     from numo9.tenancy.models import Organisation
@@ -150,6 +154,13 @@ def import_org(name: str = "Lakeview Test Supply Ltd", province: str = "ON") -> 
         settings = get_settings(org)
         settings.physical_province = province
         settings.save()
+        # A Xero organisation charging GST/HST is registered: ITCs are claimed on its bills.
+        TaxRegistration(
+            organisation=org,
+            type="rt",
+            number="123456782RT0001",
+            effective_from=dt.date(2020, 1, 1),
+        ).save()
     OWNERS[org.pk] = owner_with_limits(org)
     return org
 

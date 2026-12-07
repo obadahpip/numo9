@@ -562,6 +562,30 @@ class BatchImportView(APIView):
         return Response({"job": str(run.public_id)}, status=status.HTTP_202_ACCEPTED)
 
 
+class BatchTieoutView(APIView):
+    """``POST tieout`` — compare Xero's trial balances with Numo9's (T-01-T45) and keep the
+    result; ``GET tieout`` — the last one (404 before the first)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_tieout_report", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        result = get_batch(public_id).stats.get("tieout")
+        if not result:
+            raise NotFound
+        return Response(result)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_tieout", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .tieout import tieout
+
+        return Response(tieout(get_batch(public_id)))
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 
