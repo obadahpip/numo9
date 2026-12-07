@@ -317,7 +317,7 @@ export function MandatePage({ token }: Readonly<{ token: string }>) {
           </fieldset>
           <div ref={holder} className="min-h-40" data-setup-element="" />
           <Button
-            size="lg"
+            size="md"
             disabled={!mountedFor || busy || confirmed}
             loading={busy}
             onClick={() => void authorize()}
