@@ -64,6 +64,8 @@ INSTALLED_APPS = [
     # Usage metering: meter(org, key, qty) through a Redis stream → daily aggregates (S-06-T07).
     "numo9.metering",
     "numo9.scale",
+    # Production operations (S-04 monitoring, S-05 backups): metrics endpoints, Operations pages.
+    "numo9.ops",
     "numo9.demo",
     "numo9.founding",
     "numo9.search",
@@ -144,6 +146,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # Prometheus request metrics (S-04-T04, django-prometheus): first and last, so the latency
+    # covers every middleware; served at /metrics/django (numo9.ops.scrape).
+    "django_prometheus.middleware.PrometheusBeforeMiddleware",
     "django.middleware.security.SecurityMiddleware",
     # Permissions-Policy and a Content-Security-Policy on every response (S-03-T10).
     "numo9.security.headers.SecurityHeadersMiddleware",
@@ -176,7 +181,25 @@ MIDDLEWARE = [
     "numo9.rbac.resolver.PermissionCacheMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_prometheus.middleware.PrometheusAfterMiddleware",
 ]
+# django-prometheus latency buckets (seconds) around the SLOs: API p95 0.8 s, dashboard 1.5 s,
+# report 3 s (docs/operations/slo.md).
+PROMETHEUS_LATENCY_BUCKETS = (
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.8,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    10.0,
+    30.0,
+    float("inf"),
+)
 
 ROOT_URLCONF = "numo9.urls"
 WSGI_APPLICATION = "numo9.wsgi.application"

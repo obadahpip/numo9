@@ -1,0 +1,19 @@
+# Extra postgres_exporter queries (S-04-T04). WAL archiving freshness feeds the RPO alert
+# NUMO9WalArchiveStale (RPO 5 min, S-05-T01): seconds since the last WAL segment was archived
+# and the failed-archive counter.
+numo9_pg_archiver:
+  query: >-
+    SELECT archived_count, failed_count,
+           COALESCE(EXTRACT(EPOCH FROM (now() - last_archived_time)), 0) AS last_archive_age_seconds
+    FROM pg_stat_archiver
+  master: true
+  metrics:
+    - archived_count:
+        usage: COUNTER
+        description: WAL segments archived since the statistics reset
+    - failed_count:
+        usage: COUNTER
+        description: Failed WAL archive attempts since the statistics reset
+    - last_archive_age_seconds:
+        usage: GAUGE
+        description: Seconds since the last WAL segment was archived

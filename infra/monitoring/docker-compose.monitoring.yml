@@ -1,0 +1,96 @@
+# Numo9 monitoring stack (S-04): Prometheus and its exporters (S-04-T04), joined to the
+# application stack's network so it can reach backend, Postgres, Redis and Caddy by name.
+#
+#   docker compose -f infra/monitoring/docker-compose.monitoring.yml --env-file .env up -d
+#
+# Runs on the production app server (ADR-0002, hel1) next to the app Compose project; nothing is
+# published on a public interface (Grafana and Prometheus bind to 127.0.0.1, reached over an SSH
+# tunnel or the Caddy-protected ops host). Secrets come from the SOPS-decrypted .env (S-03-T03):
+# NUMO9_METRICS_TOKEN, POSTGRES_EXPORTER_PASSWORD. Images are pinned.
+name: numo9-monitoring
+
+x-restart: &restart
+  restart: unless-stopped
+
+networks:
+  app:
+    external: true
+    name: ${NUMO9_APP_NETWORK:-numo9_default}
+
+volumes:
+  prometheus-data:
+  node-textfile:
+    name: numo9-node-textfile # backup + synthetic jobs write *.prom files here (S-05, S-04-T11)
+
+secrets:
+  metrics_token:
+    environment: NUMO9_METRICS_TOKEN
+
+services:
+  prometheus:
+    <<: *restart
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=20GB
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    secrets:
+      - source: metrics_token
+        target: /run/secrets/metrics_token
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [app]
+
+  node-exporter:
+    <<: *restart
+    image: prom/node-exporter:v1.9.1
+    command:
+      - --path.rootfs=/host
+      - --collector.textfile.directory=/textfile
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($|/)
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+      - node-textfile:/textfile:ro
+    networks: [app]
+
+  postgres-exporter:
+    <<: *restart
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    environment:
+      # A read-only monitoring role (pg_monitor), not the application's user.
+      DATA_SOURCE_URI: postgres:5432/numo9?sslmode=disable
+      DATA_SOURCE_USER: numo9_monitor
+      DATA_SOURCE_PASS: ${POSTGRES_EXPORTER_PASSWORD:?set in .env}
+      PG_EXPORTER_EXTEND_QUERY_PATH: /etc/postgres-exporter/queries.yml
+    volumes:
+      - ./exporters/postgres-queries.yml:/etc/postgres-exporter/queries.yml:ro
+    networks: [app]
+
+  redis-exporter:
+    <<: *restart
+    image: oliver006/redis_exporter:v1.74.0
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    networks: [app]
+
+  celery-exporter:
+    <<: *restart
+    image: danihodovic/celery-exporter:0.11.3
+    command:
+      - --broker-url=redis://redis:6379/0
+      - --accept-content=json
+    networks: [app]
+
+  blackbox-exporter:
+    <<: *restart
+    image: prom/blackbox-exporter:v0.27.0
+    command: [--config.file=/etc/blackbox/blackbox.yml]
+    volumes:
+      - ./exporters/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    networks: [app]

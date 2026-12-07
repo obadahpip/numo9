@@ -31,3 +31,32 @@ switched on by the deploy of the monitoring Compose file.
 to do at deployment: create the four projects in the Client's Sentry organisation, put the DSNs
 in the SOPS files, run `sentry_test` in each container. The frontend SDK
 (`@sentry/nextjs`, release + source-map upload in the image build) is not added yet.
+
+## Metrics — Prometheus and exporters (S-04-T04)
+
+`infra/monitoring/docker-compose.monitoring.yml` runs Prometheus (30-day retention, 20 GB cap)
+and the exporters on the app server, joined to the application's Compose network
+(`NUMO9_APP_NETWORK`, default `numo9_default`). Scrape configuration:
+`infra/monitoring/prometheus/prometheus.yml`.
+
+| Job | Target | What it measures |
+|---|---|---|
+| `django` | `backend:8000/metrics/django` (bearer token) | django-prometheus: requests, status codes, latency per view (buckets at the SLO bounds 0.8 / 1.5 / 3 s), exceptions — aggregated over gunicorn workers (multiprocess mode, `backend/gunicorn.conf.py`) |
+| `numo9-payments` | `backend:8000/metrics/payments` (bearer token) | Stripe Connect webhook lag, failures, backlog (P-01-T18) |
+| `celery` | `celery-exporter:9808` | workers up, queue lengths, task outcomes and runtimes |
+| `postgres` | `postgres-exporter:9187` | `pg_up`, connections, replication lag, WAL archiving age (`exporters/postgres-queries.yml`) |
+| `redis` | `redis-exporter:9121` | memory used / max, clients, evictions |
+| `node` | `node-exporter:9100` | CPU, memory, disk space; textfile collector for backup and synthetic-check results |
+| `caddy` | `caddy:2019/metrics` | edge requests and durations (`infra/monitoring/caddy/metrics.caddy` in the Caddyfile) |
+| `blackbox-http` | `/healthz` probes (`targets/http.yml`) | availability SLI (`probe_success`) |
+| `blackbox-tls` | public hosts `:443` (`targets/tls.yml`) | certificate expiry |
+
+Every `/metrics/*` endpoint answers **404** without `Authorization: Bearer <NUMO9_METRICS_TOKEN>`
+(Compose secret `metrics_token`). The exporters are not published; Prometheus listens on
+`127.0.0.1:9090` only.
+
+At deployment (T-05-T03): create the read-only monitoring role
+`CREATE ROLE numo9_monitor LOGIN PASSWORD '…' IN ROLE pg_monitor;` (password
+`POSTGRES_EXPORTER_PASSWORD` in the SOPS file), add the public hosts to `targets/*.yml` once DNS
+exists (T-05-T05), set Redis `maxmemory` (the memory alert compares against it), import
+`metrics.caddy` in the Caddyfile, then check **Status › Targets** shows every job `UP`.

@@ -85,3 +85,6 @@ nh3==0.3.8
 # backoff on idempotent operations only
 httpx==0.28.1
 tenacity==9.1.2
+# Prometheus metrics of the Django process (S-04-T04): request rate, status, latency per view
+django-prometheus==2.4.1
+prometheus-client==0.26.0

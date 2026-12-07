@@ -67,7 +67,7 @@ rule). Grouping by `alertname` + `service`, and inhibition (a `critical` silence
 | RB-13 | NUMO9DiskSpaceCritical | critical | free space on any data filesystem | < 5 % | 5m |
 | RB-14 | NUMO9RedisMemoryHigh | warning | `redis_memory_used_bytes` ÷ max | > 85 % | 10m |
 | RB-15 | NUMO9BackupTooOld | critical | age of the last successful pgBackRest full/diff backup | > 26 h | 10m |
-| RB-16 | NUMO9WalArchiveStale | critical | `pg_stat_archiver_last_archive_age` | > 300 s (RPO 5 min) | 5m |
+| RB-16 | NUMO9WalArchiveStale | critical | `numo9_pg_archiver_last_archive_age_seconds` (postgres_exporter query) | > 300 s (RPO 5 min) | 5m |
 | RB-17 | NUMO9BackupVerificationFailed | critical | nightly verification result / age | result = 0, or last run > 26 h | 10m |
 | RB-18 | NUMO9CertificateExpiringSoon | warning | `probe_ssl_earliest_cert_expiry` | < 14 days | 1h |
 | RB-19 | NUMO9StripeWebhookFailures | warning | Stripe event failures; oldest unprocessed billing/Connect event | > 3 failures in 15 min, or > 900 s | 5m |

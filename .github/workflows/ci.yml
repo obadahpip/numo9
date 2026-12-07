@@ -486,6 +486,35 @@ jobs:
             echo "::endgroup::"
           done
 
+  monitoring:
+    # S-04: the monitoring stack as code — static checks of the Compose file, scrape config,
+    # dashboards, alert rules and routing (infra/monitoring/tests), then the official linters
+    # from the pinned images: promtool check config / rules (S-04-T09), amtool check-config
+    # (S-04-T10).
+    name: monitoring (prometheus, alertmanager, grafana)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Static checks (infra/monitoring/tests)
+        run: |
+          pip install pytest==9.2.0 PyYAML==6.0.4
+          python -m pytest -q -p no:cacheprovider infra/monitoring/tests
+
+      - name: promtool check config
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/secrets && echo ci-token > /tmp/secrets/metrics_token
+          docker run --rm --entrypoint promtool \
+            -v "$PWD/infra/monitoring/prometheus:/etc/prometheus:ro" \
+            -v /tmp/secrets/metrics_token:/run/secrets/metrics_token:ro \
+            prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
+
   tenant-sweep:
     # A-01-T09: router sweep over every URL of the real URLconf (`manage.py tenant_sweep`: each
     # organisation-scoped endpoint requested as another organisation's user, every verb -> 404)
