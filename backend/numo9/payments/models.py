@@ -1164,3 +1164,140 @@ class PaymentPreference(OrgOwnedModel):
     def __str__(self) -> str:
         level = "invoice" if self.invoice_id else "contact" if self.contact_id else "organisation"
         return f"payment preference ({level})"
+
+
+class MandateMethod(models.TextChoices):
+    ACSS_DEBIT = "acss_debit", _("Pre-authorized debit (PAD)")
+    CARD = "card", _("Card")
+
+
+class MandateStatus(models.TextChoices):
+    """``setup_pending`` — a setup link was sent, the payer hasn't authorized yet;
+    ``verification_pending`` — PAD authorized, micro-deposits not confirmed yet; ``active`` — can be
+    charged; ``failed`` — the setup failed; ``revoked`` — the payer (or the bank) cancelled the
+    mandate; ``removed`` — the organisation removed it (detached at Stripe)."""
+
+    SETUP_PENDING = "setup_pending", _("Setup link sent")
+    VERIFICATION_PENDING = "verification_pending", _("Verification pending")
+    ACTIVE = "active", _("Active")
+    FAILED = "failed", _("Setup failed")
+    REVOKED = "revoked", _("Revoked")
+    REMOVED = "removed", _("Removed")
+
+
+class PaymentMandate(OrgOwnedModel):
+    """A payment method a customer authorized for automatic collection (P-04-T02): a Canadian
+    pre-authorized debit mandate (ACSS Debit) or a card saved for off-session charges, on the
+    organisation's connected account.
+
+    **Stored at Stripe only**: Numo9 keeps Stripe's ids (customer, setup intent, payment method,
+    mandate), the status and what the screens show — ``display_last4`` (4 digits at most) and
+    ``bank_name`` (the bank, or the card brand). There is deliberately **no column** for an
+    account, transit, institution or card number, an expiry or a security code (PCI and PAD data
+    stay with Stripe; P-04-T11 checks it).
+
+    One row per authorization: created ``setup_pending`` when a setup link is sent (the link's
+    token is stored hashed: ``setup_token_hash``, ``setup_expires_at``), ``active`` once Stripe
+    confirms (``authorized_at``), ``revoked`` / ``removed`` with ``revoked_at``. At most one
+    ``active`` mandate per contact and method (a new authorization replaces the old one).
+    """
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("contact"),
+    )
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="mandates",
+        verbose_name=_("gateway account"),
+    )
+    method = models.CharField(
+        _("method"), max_length=12, choices=MandateMethod.choices, default=MandateMethod.ACSS_DEBIT
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=24,
+        choices=MandateStatus.choices,
+        default=MandateStatus.SETUP_PENDING,
+    )
+    stripe_customer_id = models.CharField(_("Stripe customer"), max_length=64, blank=True)
+    setup_intent_id = models.CharField(_("Stripe setup intent"), max_length=64, blank=True)
+    payment_method_id = models.CharField(_("Stripe payment method"), max_length=64, blank=True)
+    mandate_id = models.CharField(_("Stripe mandate"), max_length=64, blank=True)
+    display_last4 = models.CharField(_("last 4 digits"), max_length=4, blank=True)
+    bank_name = models.CharField(_("bank or card brand"), max_length=80, blank=True)
+    setup_token_hash = models.CharField(_("setup link hash"), max_length=64, blank=True)
+    setup_token_hint = models.CharField(_("setup link ends with"), max_length=8, blank=True)
+    setup_expires_at = models.DateTimeField(_("setup link expires at"), null=True, blank=True)
+    authorized_at = models.DateTimeField(_("authorized at"), null=True, blank=True)
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    revoked_reason = models.CharField(_("why it ended"), max_length=40, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("payment mandate")
+        verbose_name_plural = _("payment mandates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(method__in=MandateMethod.values),
+                name="payments_mandate_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=MandateStatus.values),
+                name="payments_mandate_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(display_last4__regex=r"^[0-9]{0,4}$"),
+                name="payments_mandate_last4_digits",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(stripe_customer_id="")
+                | models.Q(stripe_customer_id__startswith="cus_"),
+                name="payments_mandate_customer_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(setup_intent_id="")
+                | models.Q(setup_intent_id__startswith="seti_"),
+                name="payments_mandate_setup_intent_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(payment_method_id="")
+                | models.Q(payment_method_id__startswith="pm_"),
+                name="payments_mandate_payment_method_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(setup_token_hash="")
+                | models.Q(setup_token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
+                name="payments_mandate_token_hash_format",
+            ),
+            models.UniqueConstraint(
+                fields=("setup_intent_id",),
+                condition=~models.Q(setup_intent_id=""),
+                name="payments_mandate_setup_intent_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("setup_token_hash",),
+                condition=~models.Q(setup_token_hash=""),
+                name="payments_mandate_token_unique",
+            ),
+            models.UniqueConstraint(
+                fields=("contact", "method"),
+                condition=models.Q(status="active", deleted_at__isnull=True),
+                name="payments_mandate_one_active",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("contact", "status"), name="payments_mandate_contact"),
+            models.Index(fields=("payment_method_id",), name="payments_mandate_pm"),
+        ]
+
+    def __str__(self) -> str:
+        shown = f"{self.bank_name} •••• {self.display_last4}".strip() if self.display_last4 else ""
+        return shown or f"mandate {self.public_id}"
+
+    @property
+    def is_active(self) -> bool:
+        return self.status == MandateStatus.ACTIVE

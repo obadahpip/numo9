@@ -34918,6 +34918,54 @@ msgstr "Facture %(number)s, échéance %(due)s"
 msgid "That payment isn't on this statement."
 msgstr "Ce paiement ne figure pas sur ce relevé."
 
+msgid "Setup link sent"
+msgstr "Lien de configuration envoyé"
+
+msgid "Verification pending"
+msgstr "Vérification en attente"
+
+msgid "Setup failed"
+msgstr "Échec de la configuration"
+
+msgid "Removed"
+msgstr "Retiré"
+
+msgid "Stripe setup intent"
+msgstr "Intention de configuration Stripe"
+
+msgid "Stripe payment method"
+msgstr "Mode de paiement Stripe"
+
+msgid "Stripe mandate"
+msgstr "Mandat Stripe"
+
+msgid "last 4 digits"
+msgstr "4 derniers chiffres"
+
+msgid "bank or card brand"
+msgstr "banque ou marque de carte"
+
+msgid "setup link hash"
+msgstr "empreinte du lien de configuration"
+
+msgid "setup link ends with"
+msgstr "fin du lien de configuration"
+
+msgid "setup link expires at"
+msgstr "expiration du lien de configuration"
+
+msgid "authorized at"
+msgstr "autorisé le"
+
+msgid "why it ended"
+msgstr "motif de fin"
+
+msgid "payment mandate"
+msgstr "mandat de paiement"
+
+msgid "payment mandates"
+msgstr "mandats de paiement"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

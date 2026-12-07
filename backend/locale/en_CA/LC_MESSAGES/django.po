@@ -33188,3 +33188,51 @@ msgstr ""
 
 msgid "That payment isn't on this statement."
 msgstr ""
+
+msgid "Setup link sent"
+msgstr ""
+
+msgid "Verification pending"
+msgstr ""
+
+msgid "Setup failed"
+msgstr ""
+
+msgid "Removed"
+msgstr ""
+
+msgid "Stripe setup intent"
+msgstr ""
+
+msgid "Stripe payment method"
+msgstr ""
+
+msgid "Stripe mandate"
+msgstr ""
+
+msgid "last 4 digits"
+msgstr ""
+
+msgid "bank or card brand"
+msgstr ""
+
+msgid "setup link hash"
+msgstr ""
+
+msgid "setup link ends with"
+msgstr ""
+
+msgid "setup link expires at"
+msgstr ""
+
+msgid "authorized at"
+msgstr ""
+
+msgid "why it ended"
+msgstr ""
+
+msgid "payment mandate"
+msgstr ""
+
+msgid "payment mandates"
+msgstr ""
