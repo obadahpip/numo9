@@ -65,11 +65,16 @@ def writing_loader() -> Any:
         contact(batch.organisation, "Half-written")
         raise RuntimeError("tax table missing")
 
+    from numo9.xero_import import dryrun
+
+    saved = dict(dryrun.LOADERS)  # the real loaders come back afterwards
+    dryrun.LOADERS.clear()
     register_loader("contacts", ["contacts"], 20, run)
     register_loader("items", ["items"], 30, broken)
     yield
     unregister_loader("contacts")
     unregister_loader("items")
+    dryrun.LOADERS.update(saved)
 
 
 def test_dry_run_writes_no_business_rows(batch: ImportBatch, writing_loader: Any) -> None:
@@ -86,7 +91,19 @@ def test_dry_run_writes_no_business_rows(batch: ImportBatch, writing_loader: Any
         assert batch.status == "dry_run" and batch.stats["dry_run"]["counts"] == report["counts"]
 
 
-def test_planned_counts_totals_and_projected_tb(batch: ImportBatch) -> None:
+@pytest.fixture
+def planner_only() -> Any:
+    """Types with no loader are planned from their rows: the real loaders (T-01-T31 …) are
+    set aside for this test so the planner itself is what runs."""
+    from numo9.xero_import import dryrun
+
+    saved = dict(dryrun.LOADERS)
+    dryrun.LOADERS.clear()
+    yield
+    dryrun.LOADERS.update(saved)
+
+
+def test_planned_counts_totals_and_projected_tb(batch: ImportBatch, planner_only: Any) -> None:
     with org_context(batch.organisation):
         build_decisions(batch)
         report = run_dry_run(batch)

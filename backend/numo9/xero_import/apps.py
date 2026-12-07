@@ -19,6 +19,11 @@ class XeroImportConfig(AppConfig):
 
         register_entities()
 
+        # The loaders (T-01-T31 … T43) plug into the dry run and the import orchestrator.
+        from .loaders import register_all
+
+        register_all()
+
         # Tenant sweep (A-01-T09): rows the generic factory can't fill.
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

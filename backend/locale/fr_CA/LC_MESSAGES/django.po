@@ -3158,7 +3158,7 @@ msgid "Committed"
 msgstr "Importé"
 
 msgid "Undone"
-msgstr ""
+msgstr "Annulée"
 
 msgid "file name"
 msgstr "nom du fichier"
@@ -3269,10 +3269,10 @@ msgid "decimal separator"
 msgstr "séparateur décimal"
 
 msgid "times used"
-msgstr ""
+msgstr "nombre d’utilisations"
 
 msgid "last used"
-msgstr ""
+msgstr "dernière utilisation"
 
 msgid "statement mappings"
 msgstr "correspondances de relevé"
@@ -5411,7 +5411,7 @@ msgstr ""
 
 #, python-format
 msgid "%(field)s is required."
-msgstr ""
+msgstr "%(field)s est obligatoire."
 
 msgid "text"
 msgstr "texte"
@@ -5629,10 +5629,10 @@ msgid "Contact (External ID or number)"
 msgstr ""
 
 msgid "First name"
-msgstr ""
+msgstr "Prénom"
 
 msgid "Last name"
-msgstr ""
+msgstr "Nom de famille"
 
 #, fuzzy
 #| msgid "job type"
@@ -6696,15 +6696,13 @@ msgstr "Autres soldes"
 msgid "Review"
 msgstr "Vérification"
 
-#, fuzzy
-#| msgid "conversion rate (30 days)"
+#
 msgid "conversion date"
-msgstr "taux de conversion (30 jours)"
+msgstr "date de conversion"
 
-#, fuzzy
-#| msgid "This organisation is not a demo."
+#
 msgid "The first day the organisation's books are kept in Numo9."
-msgstr "Cette organisation n'est pas une démo."
+msgstr "Le premier jour où les livres de l’organisation sont tenus dans Numo9."
 
 msgid "finalised by"
 msgstr "finalisée par"
@@ -8432,7 +8430,7 @@ msgid "Quarantined (virus found)"
 msgstr ""
 
 msgid "Uploaded"
-msgstr ""
+msgstr "Téléversé"
 
 msgid "Emailed to the inbox"
 msgstr ""
@@ -8456,7 +8454,7 @@ msgid "Preview failed"
 msgstr ""
 
 msgid "storage key"
-msgstr ""
+msgstr "clé de stockage"
 
 #, fuzzy
 #| msgid "Record type"
@@ -9057,10 +9055,9 @@ msgstr ""
 msgid "%(name)s isn't a CSV or Excel file. For a PDF statement, type its rows in instead."
 msgstr ""
 
-#, fuzzy
-#| msgid "%(name)s is empty."
+#
 msgid "The file is empty."
-msgstr "%(name)s est vide."
+msgstr "Le fichier est vide."
 
 #, fuzzy
 #| msgid "The file has no lines."
@@ -11336,7 +11333,7 @@ msgid "Column header → field, \"\" for a column that is not imported."
 msgstr ""
 
 msgid "headers fingerprint"
-msgstr ""
+msgstr "empreinte des en-têtes"
 
 msgid "saved import mapping"
 msgstr ""
@@ -11361,10 +11358,10 @@ msgid "Checked (dry run)"
 msgstr ""
 
 msgid "Importing"
-msgstr ""
+msgstr "Importation en cours"
 
 msgid "sheet"
-msgstr ""
+msgstr "feuille"
 
 msgid "column headers"
 msgstr ""
@@ -11391,10 +11388,10 @@ msgid "errors"
 msgstr "erreurs"
 
 msgid "import row"
-msgstr ""
+msgstr "ligne d’importation"
 
 msgid "import rows"
-msgstr ""
+msgstr "lignes d’importation"
 
 #, python-format
 msgid "The file is larger than %(max)d MB. Split it into smaller files."
@@ -11433,7 +11430,7 @@ msgstr ""
 
 #, python-format
 msgid "Column %(letter)s"
-msgstr ""
+msgstr "Colonne %(letter)s"
 
 #, python-format
 msgid "Columns %(first)s and %(second)s in %(sheet)s are both named “%(header)s”. Give each column its own name."
@@ -12553,7 +12550,7 @@ msgid "reverses"
 msgstr "Pour toujours"
 
 msgid "batch"
-msgstr ""
+msgstr "lot"
 
 msgid "cost basis"
 msgstr "origine du coût"
@@ -15574,10 +15571,9 @@ msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisa
 msgid "Manual journal"
 msgstr "Écriture de journal manuelle"
 
-#, fuzzy
-#| msgid "Manual journal"
+#
 msgid "Manual journals"
-msgstr "Écriture de journal manuelle"
+msgstr "Écritures de journal manuelles"
 
 #, python-format
 msgid "%(journal)s isn't waiting for approval."
@@ -15648,10 +15644,9 @@ msgstr ""
 msgid "%(account)s has transactions: archive it instead of deleting it."
 msgstr ""
 
-#, fuzzy
-#| msgid "Accounting"
+#
 msgid "Chart of accounts"
-msgstr "Comptabilité"
+msgstr "Plan comptable"
 
 #, python-format
 msgid "The parent codes in the file form a loop (rows %(rows)s)."
@@ -15932,7 +15927,7 @@ msgid "retired in list version"
 msgstr ""
 
 msgid "GIFI code"
-msgstr ""
+msgstr "Code IGRF"
 
 msgid "GIFI codes"
 msgstr ""
@@ -16553,10 +16548,9 @@ msgstr ""
 msgid "Line"
 msgstr "Ligne"
 
-#, fuzzy
-#| msgid "Changes"
+#
 msgid "Changed"
-msgstr "Modifications"
+msgstr "Modifiée"
 
 #, fuzzy
 #| msgid "Accounting"
@@ -16604,10 +16598,9 @@ msgstr ""
 msgid "Undone by"
 msgstr ""
 
-#, fuzzy
-#| msgid "error code"
+#
 msgid "Tax code"
-msgstr "code d’erreur"
+msgstr "Code de taxe"
 
 #, fuzzy
 #| msgid "Banking"
@@ -19217,7 +19210,7 @@ msgid "Bills"
 msgstr "Facture fournisseur"
 
 msgid "Expense claims"
-msgstr ""
+msgstr "Demandes de remboursement de dépenses"
 
 #, fuzzy, python-format
 #| msgid "%(journal)s isn't waiting for approval."
@@ -21086,10 +21079,9 @@ msgstr ""
 msgid "Edit, publish and save report layouts and notes"
 msgstr ""
 
-#, fuzzy
-#| msgid "their balance"
+#
 msgid "Trial balance"
-msgstr "leur solde"
+msgstr "Balance de vérification"
 
 msgid "Every account's debit or credit balance on a date, in one book."
 msgstr ""
@@ -21851,10 +21843,9 @@ msgstr "étape"
 msgid "amount owing"
 msgstr "montant dû"
 
-#, fuzzy
-#| msgid "message"
+#
 msgid "messages"
-msgstr "message"
+msgstr "messages"
 
 #, fuzzy
 #| msgid "Action"
@@ -35461,6 +35452,291 @@ msgstr "Ajoutez le contenu propre à cette langue avant de la publier : la page 
 
 msgid "A translation is written from a version of the same page in the other language."
 msgstr "Une traduction se rédige à partir d’une version de la même page dans l’autre langue."
+
+msgid "Code %(code)s is already Numo9's %(role)s account: give this Xero account another code on the Accounts tab."
+msgstr "Le code %(code)s est déjà le compte %(role)s de Numo9 : donnez un autre code à ce compte Xero dans l’onglet Comptes."
+
+msgid "%(account)s already has transactions: its type can't change to %(subtype)s."
+msgstr "%(account)s a déjà des opérations : son type ne peut pas devenir %(subtype)s."
+
+msgid "The tax rate “%(name)s” has no Numo9 code: decide it on the Tax codes tab."
+msgstr "Le taux de taxe « %(name)s » n’a pas de code Numo9 : choisissez-le dans l’onglet Codes de taxe."
+
+msgid "The tax rate “%(name)s” has no mapping decision."
+msgstr "Le taux de taxe « %(name)s » n’a pas de décision de correspondance."
+
+msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
+msgstr "Le taux de taxe « %(name)s » n’était pas en vigueur le %(date)s : choisissez le code à utiliser."
+
+msgid "The opening balances are already finalised: a conversion import can't change them."
+msgstr "Les soldes d’ouverture sont déjà finalisés : une importation de conversion ne peut plus les modifier."
+
+msgid "The organisation's opening balances are at %(date)s, not at the import's conversion date: change one of them so they agree."
+msgstr "Les soldes d’ouverture de l’organisation sont au %(date)s, et non à la date de conversion de l’importation : modifiez l’une des deux dates pour qu’elles concordent."
+
+msgid "There's no trial balance as at %(date)s, the day before the conversion date: export it from Xero and add it to bring in the opening balances."
+msgstr "Il n’y a pas de balance de vérification au %(date)s, la veille de la date de conversion : exportez-la de Xero et ajoutez-la pour importer les soldes d’ouverture."
+
+msgid "Account %(code)s isn't in the imported chart of accounts."
+msgstr "Le compte %(code)s ne figure pas dans le plan comptable importé."
+
+msgid "No %(role)s account for the 820 split."
+msgstr "Aucun compte %(role)s pour la répartition du compte 820."
+
+msgid "Xero trial balance at %(date)s"
+msgstr "Balance de vérification Xero au %(date)s"
+
+msgid "This report is as at %(as_at)s: the open documents must be as at %(day)s, the day before the conversion date."
+msgstr "Ce rapport est au %(as_at)s : les documents ouverts doivent être au %(day)s, la veille de la date de conversion."
+
+msgid "%(what)s is a credit, not a document owed: enter it as a correcting opening journal after the import."
+msgstr "%(what)s est un crédit, pas un document dû : saisissez-le dans une écriture d’ouverture corrective après l’importation."
+
+msgid "%(contact)s isn't among the imported contacts."
+msgstr "%(contact)s ne figure pas parmi les contacts importés."
+
+msgid "%(number)s changed in Xero after it was imported (total %(xero)s, Numo9 %(numo9)s): revise it in Numo9."
+msgstr "%(number)s a été modifié dans Xero après son importation (total %(xero)s, Numo9 %(numo9)s) : révisez-le dans Numo9."
+
+msgid "A refund to a customer (%(amount)s): record it on the credit note in Numo9."
+msgstr "Un remboursement à un client (%(amount)s) : inscrivez-le sur la note de crédit dans Numo9."
+
+msgid "A refund from a supplier (%(amount)s): record it on the supplier credit in Numo9."
+msgstr "Un remboursement d’un fournisseur (%(amount)s) : inscrivez-le sur le crédit fournisseur dans Numo9."
+
+msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
+msgstr "%(amount)s de ce paiement à %(supplier)s ne règle aucune facture fournisseur ouverte : Numo9 ne conserve pas de paiement anticipé fournisseur à partir d’un paiement — saisissez d’abord la facture ou un crédit fournisseur."
+
+msgid "Imported from Xero: the source books show this balance on this day."
+msgstr "Importé de Xero : les livres d’origine présentent ce solde à cette date."
+
+msgid "This transfer isn't complete in the export: both bank accounts must be in it."
+msgstr "Ce virement est incomplet dans l’exportation : les deux comptes bancaires doivent y figurer."
+
+msgid "This %(source)s isn't complete in the export (its bank line and the lines it was coded to): export the account transactions of every account."
+msgstr "Cette opération « %(source)s » est incomplète dans l’exportation (sa ligne bancaire et les lignes auxquelles elle a été imputée) : exportez les opérations de tous les comptes."
+
+msgid "%(source)s lines can't be imported from the account transactions."
+msgstr "Les lignes « %(source)s » ne peuvent pas être importées à partir des opérations par compte."
+
+msgid "%(account)s isn't a bank account."
+msgstr "%(account)s n’est pas un compte bancaire."
+
+msgid "Opening stock from Xero"
+msgstr "Stock d’ouverture provenant de Xero"
+
+msgid "The item wasn't saved."
+msgstr "L’article n’a pas été enregistré."
+
+msgid "The asset's account %(code)s isn't in the imported chart of accounts."
+msgstr "Le compte %(code)s de l’immobilisation ne figure pas dans le plan comptable importé."
+
+msgid "%(employee)s isn't an employee in Numo9: add the worker, then import again."
+msgstr "%(employee)s n’est pas un employé dans Numo9 : ajoutez la personne salariée, puis importez de nouveau."
+
+msgid "amounts"
+msgstr "montants"
+
+msgid "year-to-date opening"
+msgstr "cumul annuel d’ouverture"
+
+msgid "year-to-date openings"
+msgstr "cumuls annuels d’ouverture"
+
+msgid "The last day paid by the other payroll system."
+msgstr "Le dernier jour payé par l’autre système de paie."
+
+msgid "Payroll year-to-date by employee"
+msgstr "Cumuls annuels de paie par employé"
+
+msgid "Gross pay (box 14)"
+msgstr "Rémunération brute (case 14)"
+
+msgid "Pensionable earnings (box 26)"
+msgstr "Gains ouvrant droit à pension (case 26)"
+
+msgid "Insurable earnings (box 24)"
+msgstr "Gains assurables (case 24)"
+
+msgid "QPIP insurable earnings (box 56)"
+msgstr "Gains assurables du RQAP (case 56)"
+
+msgid "Taxable income (federal)"
+msgstr "Revenu imposable (fédéral)"
+
+msgid "Taxable income (provincial)"
+msgstr "Revenu imposable (provincial)"
+
+msgid "CPP (box 16)"
+msgstr "RPC (case 16)"
+
+msgid "CPP2 (box 16A)"
+msgstr "RPC2 (case 16A)"
+
+msgid "QPP (box 17)"
+msgstr "RRQ (case 17)"
+
+msgid "QPP2 (box 17A)"
+msgstr "RRQ2 (case 17A)"
+
+msgid "EI (box 18)"
+msgstr "AE (case 18)"
+
+msgid "QPIP (box 55)"
+msgstr "RQAP (case 55)"
+
+msgid "CPP employer"
+msgstr "RPC — employeur"
+
+msgid "CPP2 employer"
+msgstr "RPC2 — employeur"
+
+msgid "QPP employer"
+msgstr "RRQ — employeur"
+
+msgid "QPP2 employer"
+msgstr "RRQ2 — employeur"
+
+msgid "EI employer"
+msgstr "AE — employeur"
+
+msgid "QPIP employer"
+msgstr "RQAP — employeur"
+
+msgid "Income tax (box 22)"
+msgstr "Impôt sur le revenu (case 22)"
+
+msgid "Run the dry run first: it shows exactly what the import will do."
+msgstr "Lancez d’abord la simulation : elle montre exactement ce que fera l’importation."
+
+msgid "This import is %(status)s: it can't be run now."
+msgstr "Cette importation est à l’état « %(status)s » : elle ne peut pas être lancée maintenant."
+
+msgid "The dry run rejected %(count)s rows: fix or skip them, run the dry run again, then import."
+msgstr "La simulation a rejeté %(count)s lignes : corrigez-les ou ignorez-les, relancez la simulation, puis importez."
+
+msgid "Xero import — %(step)s"
+msgstr "Importation Xero — %(step)s"
+
+msgid "Your Xero import is done"
+msgstr "Votre importation Xero est terminée"
+
+msgid "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to Numo9 to check the tie-out."
+msgstr "%(created)s enregistrements créés, %(updated)s mis à jour, %(rejected)s rejetés. Ouvrez Passer à Numo9 pour vérifier le rapprochement."
+
+msgid "Give the account code and the date (YYYY-MM-DD)."
+msgstr "Indiquez le code du compte et la date (AAAA-MM-JJ)."
+
+msgid "This account ties out: Xero and Numo9 show the same balance."
+msgstr "Ce compte concorde : Xero et Numo9 présentent le même solde."
+
+msgid "A Numo9 line of that amount: journal %(journal)s of %(date)s."
+msgstr "Une ligne Numo9 de ce montant : écriture %(journal)s du %(date)s."
+
+msgid "This account isn't in Xero's trial balance: Numo9 posted to it (rounding, exchange, a suspense…)."
+msgstr "Ce compte ne figure pas dans la balance de vérification de Xero : Numo9 y a passé des écritures (arrondi, change, compte d’attente…)."
+
+msgid "No single Numo9 line has that amount: compare the month's lines below with Xero's."
+msgstr "Aucune ligne Numo9 n’a ce montant : comparez les lignes du mois ci-dessous avec celles de Xero."
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s more in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de plus dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de moins dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
+
+msgid "Imported cash account below zero"
+msgstr "Compte de caisse importé sous zéro"
+
+msgid "There is no correcting journal to propose for this exception."
+msgstr "Il n’y a pas d’écriture de correction à proposer pour cette exception."
+
+msgid "There's no such exception."
+msgstr "Cette exception n’existe pas."
+
+msgid "%(account)s is %(balance)s after the import: cash on hand can't be negative — money was spent from it that was never put in (in Xero it was kept as a current asset, so nothing stopped it)."
+msgstr "%(account)s est à %(balance)s après l’importation : l’encaisse ne peut pas être négative — on y a dépensé de l’argent qui n’y a jamais été déposé (dans Xero, elle était un actif à court terme, donc rien ne l’empêchait)."
+
+msgid "Correct %(account)s below zero: the money came from the shareholder (Xero import)"
+msgstr "Correction de %(account)s sous zéro : l’argent provenait de l’actionnaire (importation Xero)"
+
+msgid "This import is finalised: correct the books with journals instead of undoing it."
+msgstr "Cette importation est finalisée : corrigez les livres par des écritures au lieu de l’annuler."
+
+msgid "This import is already closed."
+msgstr "Cette importation est déjà fermée."
+
+msgid "Undo of the Xero import"
+msgstr "Annulation de l’importation Xero"
+
+msgid "Xero import undone"
+msgstr "Importation Xero annulée"
+
+msgid "Undo of the Xero import: %(why)s"
+msgstr "Annulation de l’importation Xero : %(why)s"
+
+msgid "Books moved from Xero: finalised at %(date)s."
+msgstr "Livres transférés depuis Xero : finalisés au %(date)s."
+
+msgid "This import is already finalised."
+msgstr "Cette importation est déjà finalisée."
+
+msgid "The import has run."
+msgstr "L’importation a été effectuée."
+
+msgid "Import the files first."
+msgstr "Importez d’abord les fichiers."
+
+msgid "The difference with Xero is 0.00."
+msgstr "L’écart avec Xero est de 0,00."
+
+msgid "No row was rejected."
+msgstr "Aucune ligne n’a été rejetée."
+
+msgid "Every mapping decision is made."
+msgstr "Toutes les décisions de correspondance sont prises."
+
+msgid "Every account has its GIFI code (or a decision)."
+msgstr "Chaque compte a son code IGRF (ou une décision)."
+
+msgid "Type the organisation's name, %(name)s, to confirm."
+msgstr "Tapez le nom de l’organisation, %(name)s, pour confirmer."
+
+msgid "The difference with Xero is %(difference)s: it must be 0.00."
+msgstr "L’écart avec Xero est de %(difference)s : il doit être de 0,00."
+
+msgid "%(count)s rows were rejected."
+msgstr "%(count)s lignes ont été rejetées."
+
+msgid "%(count)s mapping decisions are still to review."
+msgstr "%(count)s décisions de correspondance restent à examiner."
+
+msgid "%(count)s accounts have no GIFI code and no decision."
+msgstr "%(count)s comptes n’ont ni code IGRF ni décision."
+
+msgid "Your books are now in Numo9"
+msgstr "Vos livres sont maintenant dans Numo9"
+
+msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
+msgstr "Le transfert depuis Xero est finalisé : les livres concordent avec Xero et tout est verrouillé jusqu’au %(date)s."
+
+msgid "When"
+msgstr "Quand"
+
+msgid "Source file"
+msgstr "Fichier source"
+
+msgid "Source row"
+msgstr "Ligne source"
+
+msgid "Before → after"
+msgstr "Avant → après"
+
+msgid "Import audit"
+msgstr "Audit de l’importation"
+
+msgid "Import audit report"
+msgstr "Rapport d’audit de l’importation"
 
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"

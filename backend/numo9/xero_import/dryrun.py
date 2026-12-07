@@ -239,13 +239,15 @@ def projected_tb(batch: ImportBatch) -> dict[str, Any]:
 # ---- the run ------------------------------------------
 
 
-def _steps(batch: ImportBatch) -> list[tuple[str, Callable[[], LoaderReport]]]:
+def _steps(batch: ImportBatch, user: Any = None) -> list[tuple[str, Callable[[], LoaderReport]]]:
     present = set(
         ImportFile.objects.filter(batch=batch, deleted_at__isnull=True).values_list(
             "export_type", flat=True
         )
     )
-    context: Context = {"dry_run": True}
+    # The person who runs it: the loaders write as them (approval limits, lock dates for
+    # advisers…), exactly as the import will (T-01-T44).
+    context: Context = {"dry_run": True, "user": user}
     covered: set[str] = set()
     steps: list[tuple[int, str, Callable[[], LoaderReport]]] = []
     for loader in sorted(LOADERS.values(), key=lambda item: item.order):
@@ -265,7 +267,7 @@ def run_dry_run(batch: ImportBatch, *, user: Any = None) -> dict[str, Any]:
     reports: list[LoaderReport] = []
     try:
         with transaction.atomic():
-            for name, run in _steps(batch):
+            for name, run in _steps(batch, user):
                 try:
                     with transaction.atomic():  # one savepoint per type
                         reports.append(run())

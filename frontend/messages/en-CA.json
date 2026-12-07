@@ -15263,7 +15263,8 @@
     "help": {
       "list": "In Xero, open the list, choose Export and save the CSV file as it is.",
       "rates": "Copy the tax rates page into a spreadsheet with its name, rate and component columns.",
-      "report": "In Xero, open the report, set the date to the day before your conversion date, then Export as Excel."
+      "report": "In Xero, open the report, set the date to the day before your conversion date, then Export as Excel.",
+      "payroll": "From the payroll system you used until now, export each employee's year-to-date totals (gross pay, CPP, EI, income tax…) as at the day before your conversion date."
     },
     "howTo": "How to export",
     "intro": "Export your files from Xero, drop them here and check what Numo9 found. Nothing is written to your books until you import.",
@@ -15310,7 +15311,8 @@
       "salesInvoices": "Sales invoices and credit notes",
       "taxRates": "Tax rates list",
       "trialBalance": "Trial balance at the conversion date",
-      "unknown": "Unknown file"
+      "unknown": "Unknown file",
+      "payrollYtd": "Payroll year-to-date by employee"
     },
     "unreadable": "{name} can't be read",
     "ymd": "Year first (2026-12-31)",
@@ -15407,7 +15409,94 @@
     "tbDifference": "Trial balance difference",
     "tile": "{label}: {value}",
     "wouldCreate": "Would create",
-    "wouldUpdate": "Would update"
+    "wouldUpdate": "Would update",
+    "tieout": {
+      "close": "Close",
+      "colAccount": "Account",
+      "colClosing": "Xero closing",
+      "colCode": "Code",
+      "colDifference": "Difference",
+      "colMovement": "Xero movement",
+      "colNumo9": "Numo9",
+      "colOpening": "Xero opening",
+      "compare": "Compare with Xero",
+      "compareAgain": "Compare again",
+      "contactRow": "{contact} ({date}): aging {aging} · control {control} · difference {difference}",
+      "contacts": "Receivables and payables by contact",
+      "conversionDate": "Opening ({date})",
+      "conversionDifference": "Opening ({date}) · {difference}",
+      "details": "Details of {account}",
+      "drawerTitle": "{account} at {date}",
+      "explain": "Explain this difference",
+      "exportCsv": "Export the comparison (CSV)",
+      "hero": "Difference with Xero",
+      "importRefused": "The import can't start: {reason}",
+      "imported": "Imported: {created, number} records created, {updated, number} updated, {rejected, number} rejected.",
+      "importing": "Importing… you can leave this page: we'll tell you when it's done.",
+      "monthDifference": "{date} · {difference}",
+      "monthEnd": "{date}",
+      "months": "Dates compared",
+      "noLines": "Nothing in this period.",
+      "notYet": "{count, plural, one {# difference to explain} other {# differences to explain}} before you can finalise.",
+      "numo9Line": "{date} · journal {journal} · {narration}: Dr {debit} · Cr {credit}",
+      "numo9Lines": "In Numo9 this period",
+      "numo9Only": "Numo9 only",
+      "rankedItem": "{name}: {difference}, first at {date}",
+      "ranking": "Largest differences first",
+      "sourceRow": "{file}, row {row}: Dr {debit} · Cr {credit}",
+      "startImport": "Import now",
+      "tiesOut": "Every account ties out to Xero.",
+      "xeroRows": "In Xero's trial balance"
+    },
+    "exceptions": {
+      "check": "Verify again",
+      "critical": "Critical",
+      "draftFix": "Create draft correcting journal",
+      "drafted": "Draft journal created: review and post it in Journals.",
+      "info": "Info",
+      "item": "{rule} — {subject}",
+      "none": "No exceptions: nothing looks wrong in the imported books.",
+      "refused": "No draft made: {reason}",
+      "title": "Exceptions found after the import",
+      "warning": "Warning"
+    },
+    "undo": {
+      "confirm": "Undo the import",
+      "done": "The import is undone. You can start a new one.",
+      "explain": "Everything the import wrote is reversed or removed: documents voided, journals reversed, opening balances taken out. Not possible once the import is finalised.",
+      "finalised": "This import is finalised: it can't be undone.",
+      "reason": "Why are you undoing it?",
+      "refused": "Not undone: {reason}",
+      "title": "Undo this import"
+    },
+    "finalise": {
+      "button": "Finalise",
+      "checklist": "Before you finalise",
+      "confirmLabel": "Type {name} to confirm",
+      "done": "Finalised. Locked up to {date}: {modules}.",
+      "explain": "Finalising locks every module up to the day before your conversion date. The import can't be undone after this.",
+      "notOk": "To do: {message}",
+      "ok": "Done: {message}",
+      "refused": "Not finalised: {reason}"
+    },
+    "audit": {
+      "all": "Everything",
+      "colAction": "Action",
+      "colChanges": "Before → after",
+      "colRecord": "Record",
+      "colSource": "Source",
+      "colWhen": "When",
+      "count": "{count, plural, one {# change} other {# changes}}",
+      "created": "Created",
+      "exportAs": "Export {format}",
+      "filter": "Show",
+      "other": "Posted and other",
+      "show": "Show the import audit report",
+      "source": "{file}, row {row}",
+      "title": "What the import wrote",
+      "updated": "Updated"
+    },
+    "guide": "Read the guide: how to export each file from Xero and what each step does"
   },
   "profile": {
     "language": {
@@ -15942,5 +16031,32 @@
     "notice": "Viewing as the client — read-only ({practice}). Changes are blocked and this view is recorded in the audit log.",
     "exit": "Exit the client view",
     "failed": "The client view couldn't be opened."
+  },
+  "migrations": {
+    "all": "All ({count, number})",
+    "colConversion": "Conversion date",
+    "colDifference": "Difference with Xero",
+    "colOrganisation": "Organisation",
+    "colReadiness": "Ready",
+    "colStage": "Stage",
+    "crumb": "Migrations",
+    "empty": "No client organisation is moving from Xero.",
+    "intro": "Client organisations moving their books from Xero: where each one is, its difference with Xero and how ready it is to finalise.",
+    "noDifference": "Not compared yet",
+    "open": "Open {name}'s import",
+    "readiness": "{percent, number}%",
+    "stage": {
+      "checked": "Files checked",
+      "draft": "Files",
+      "dryRun": "Dry run",
+      "finalised": "Finalised",
+      "imported": "Imported",
+      "importing": "Importing",
+      "mapped": "Reviewed",
+      "undone": "Undone"
+    },
+    "stageChip": "{stage} ({count, number})",
+    "stages": "Stages",
+    "title": "Migrations from Xero"
   }
 }

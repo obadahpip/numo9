@@ -163,3 +163,21 @@ def detect_format(values: Iterable[tuple[int, str]]) -> DateDecision:
         fmt, row, value = fallback
         return DateDecision(fmt, row, value, False, checked, unreadable)
     return DateDecision(DMY, None, "", checked > 0, checked, unreadable)
+
+
+_AS_AT = re.compile(r"\bas (?:at|of)\s+(.+)$", re.IGNORECASE)
+_PERIOD = re.compile(r"\bto\s+(\d{1,2}\s+[A-Za-zéû.]+\s+\d{4})\s*$", re.IGNORECASE)
+
+
+def report_date(titles: Iterable[str]) -> dt.date | None:
+    """The date a report export is "as at" (T-01-T33): "As at 30 June 2026" (trial balance, aged
+    receivables / payables) or the end of "For the period 1 January 2026 to 26 October 2026"
+    (account transactions); ``None`` for a plain export."""
+    for title in titles:
+        text = title.strip()
+        found = _AS_AT.search(text) or _PERIOD.search(text)
+        if found:
+            day = parse_date(found.group(1).strip(), TEXT)
+            if day is not None:
+                return day
+    return None

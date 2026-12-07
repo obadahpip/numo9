@@ -69,6 +69,9 @@ class ExportType(models.TextChoices):
     AGED_RECEIVABLES = "aged_receivables", _("Aged receivables detail")
     AGED_PAYABLES = "aged_payables", _("Aged payables detail")
     TAX_RATES = "tax_rates", _("Tax rates list")
+    #: Not a Xero export (Xero Canada has no payroll): the client's payroll system's
+    #: year-to-date per employee (T-01-T43).
+    PAYROLL_YTD = "payroll_ytd", _("Payroll year-to-date by employee")
     UNKNOWN = "unknown", _("Unknown file")
 
 
@@ -162,6 +165,9 @@ class ImportFile(AuditedModel, OrgOwnedModel):
     header_row = models.PositiveIntegerField(_("header row"), null=True, blank=True)
     date_format = models.CharField(_("date format"), max_length=20, blank=True)
     row_count = models.PositiveIntegerField(_("rows"), default=0)
+    #: A report's date (T-01-T33): the trial balance / aged receivables / aged payables "as at",
+    #: the end of an account-transactions period. Read from the title rows; editable.
+    as_at = models.DateField(_("as at"), null=True, blank=True)
     status = models.CharField(
         _("status"), max_length=10, choices=FileStatus.choices, default=FileStatus.UPLOADED
     )

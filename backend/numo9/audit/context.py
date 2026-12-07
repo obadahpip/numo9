@@ -74,6 +74,13 @@ def audit_context(**fields: Any) -> Iterator[Actor]:
         _explicit.reset(token)
 
 
+def explicit_meta() -> dict[str, Any]:
+    """The ``meta`` of the enclosing ``audit_context`` block ({} outside one): a nested block
+    that names another actor keeps it (e.g. an import's source, T-01-T44)."""
+    actor = _explicit.get()
+    return dict(actor.meta) if actor is not None else {}
+
+
 def current_request() -> HttpRequest | None:
     return _request.get()
 

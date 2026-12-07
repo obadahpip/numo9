@@ -2,13 +2,39 @@
 
 from django.urls import path
 
-from . import api
+from . import api, board_api
 
 BASE = "o/<uuid:org>/imports/xero/"
 BATCH = f"{BASE}batches/<uuid:public_id>"
 
 urlpatterns = [
+    # The practice's migrations board (T-01-T52): not organisation-scoped, like every
+    # /api/v1/practice/ route.
+    path(
+        "practice/imports/xero/board",
+        board_api.MigrationsBoardView.as_view(),
+        name="practice-migrations-board",
+    ),
     path(f"{BATCH}/dry-run", api.BatchDryRunView.as_view(), name="xero-import-dry-run"),
+    path(f"{BATCH}/import", api.BatchImportView.as_view(), name="xero-import-import"),
+    path(f"{BATCH}/tieout", api.BatchTieoutView.as_view(), name="xero-import-tieout"),
+    path(f"{BATCH}/exceptions", api.BatchExceptionsView.as_view(), name="xero-import-exceptions"),
+    path(f"{BATCH}/undo", api.BatchUndoView.as_view(), name="xero-import-undo"),
+    path(f"{BATCH}/audit", api.BatchAuditView.as_view(), name="xero-import-audit"),
+    path(
+        f"{BATCH}/audit/export", api.BatchAuditExportView.as_view(), name="xero-import-audit-export"
+    ),
+    path(f"{BATCH}/finalise", api.BatchFinaliseView.as_view(), name="xero-import-finalise"),
+    path(
+        f"{BATCH}/exceptions/fix",
+        api.BatchExceptionFixView.as_view(),
+        name="xero-import-exception-fix",
+    ),
+    path(
+        f"{BATCH}/tieout/drill",
+        api.BatchTieoutDrillView.as_view(),
+        name="xero-import-tieout-drill",
+    ),
     path(
         f"{BATCH}/dry-run/rows", api.BatchDryRunRowsView.as_view(), name="xero-import-dry-run-rows"
     ),

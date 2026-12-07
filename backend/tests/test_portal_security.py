@@ -9,7 +9,8 @@ real objects of the other organisation) and RBAC per portal role. Acceptance: "S
 3. RBAC per portal role: every organisation role opens the always-open sections; each guarded
    section answers 200 exactly when the role holds its permission (owner-only package panel),
    403 otherwise; a member without portal access and practice staff not viewing as the client
-   get 404 everywhere.
+   get 404 wherever they hold the section's permission, 403 ``permission.denied`` where they don't
+   (the permission is checked first, as on every organisation route).
 """
 
 from __future__ import annotations
@@ -154,10 +155,20 @@ def test_rbac_per_portal_role(w: EngagementWorld) -> None:
 
 
 def test_no_portal_for_members_without_access_or_practice_staff(w: EngagementWorld) -> None:
+    from django.urls import resolve
+
+    from numo9.rbac.drf import declared_permission
+    from numo9.tenancy.access import can_access
     from tests.portal_gates_routes import portal_get_paths
 
     OrganisationMember.objects.filter(user=w.clerk).update(portal_access=False)
     for someone in (w.clerk, w.sam, w.admin_user, w.kim):
         client = browser(someone)
         for path in portal_get_paths(w.maple):
-            assert client.get(path).status_code == 404, (someone.email, path)
+            # As on every organisation route (the RBAC matrix): the section's permission first —
+            # 403 when someone who may open the organisation lacks it; otherwise (no access to the
+            # organisation at all, or no portal access) 404.
+            key = declared_permission(resolve(path).func.view_class, "GET")
+            denied = can_access(someone, w.maple) and not has_perm(someone, w.maple, key)
+            expected = 403 if denied else 404
+            assert client.get(path).status_code == expected, (someone.email, path)

@@ -75,7 +75,7 @@ Model `xero_import.ImportFile` · organisation-owned (row-level security by orga
 | `deleted_at` | DateTime | yes | Deleted at. |  |
 | `batch_id` | ForeignKey | no | Batch. | `xero_import_importbatch` (PROTECT) |
 | `name` | Char(255) | no | File name. |  |
-| `export_type` | Char(24) | no | Export type. Choices: `chart_of_accounts`, `contacts`, `items`, `sales_invoices`, `bills`, `manual_journals`, `account_transactions`, `fixed_assets`, `trial_balance`, `aged_receivables`, `aged_payables`, `tax_rates`, … (13 in all). |  |
+| `export_type` | Char(24) | no | Export type. Choices: `chart_of_accounts`, `contacts`, `items`, `sales_invoices`, `bills`, `manual_journals`, `account_transactions`, `fixed_assets`, `trial_balance`, `aged_receivables`, `aged_payables`, `tax_rates`, … (14 in all). |  |
 | `file_key` | Char(500) | no | Storage key. |  |
 | `size` | PositiveBigInteger | no | Size. |  |
 | `mime` | Char(120) | no | Type. |  |
@@ -86,6 +86,7 @@ Model `xero_import.ImportFile` · organisation-owned (row-level security by orga
 | `header_row` | PositiveInteger | yes | Header row. |  |
 | `date_format` | Char(20) | no | Date format. |  |
 | `row_count` | PositiveInteger | no | Rows. |  |
+| `as_at` | Date | yes | As at. |  |
 | `status` | Char(10) | no | Status. Choices: `uploaded`, `parsing`, `parsed`, `failed`. |  |
 | `parse_key` | Char(64) | no | Parse key. |  |
 | `parsed_chunks` | JSON | no | Chunks read. |  |
@@ -107,7 +108,7 @@ Model `xero_import.ImportMappingProfile` · practice-owned.
 | `created_at` | DateTime | no | Created at. |  |
 | `updated_at` | DateTime | no | Updated at. |  |
 | `deleted_at` | DateTime | yes | Deleted at. |  |
-| `export_type` | Char(24) | no | Export type. Choices: `chart_of_accounts`, `contacts`, `items`, `sales_invoices`, `bills`, `manual_journals`, `account_transactions`, `fixed_assets`, `trial_balance`, `aged_receivables`, `aged_payables`, `tax_rates`, … (13 in all). |  |
+| `export_type` | Char(24) | no | Export type. Choices: `chart_of_accounts`, `contacts`, `items`, `sales_invoices`, `bills`, `manual_journals`, `account_transactions`, `fixed_assets`, `trial_balance`, `aged_receivables`, `aged_payables`, `tax_rates`, … (14 in all). |  |
 | `name` | Char(80) | no | Name. |  |
 | `columns` | JSON | no | Columns. |  |
 | `header_key` | Char(64) | no | Headers fingerprint. |  |

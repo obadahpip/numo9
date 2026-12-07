@@ -137,4 +137,4 @@ def test_summary_and_voided_rows_skipped_zero_warned() -> None:
 
 
 def test_one_schema_per_type() -> None:
-    assert set(SCHEMAS) == set(EXPORT_FOLDERS)
+    assert set(SCHEMAS) == {*EXPORT_FOLDERS, "payroll_ytd"}  # + payroll YTD (T-01-T43)

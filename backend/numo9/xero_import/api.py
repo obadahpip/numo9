@@ -19,9 +19,23 @@ declared ``CORE``, U-01).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
   422, 503). Each file is read straight away (T-01-T09): its ``check`` holds the encoding, BOM,
   delimiter, sheet, header row, title rows skipped, headers, row count and the first 20 rows, or
-  the ``error`` that made it unreadable.
+  the ``error`` that made it unreadable;
+- ``POST`` / ``GET batches/<id>/import`` — start (resume) the import job / where it is (T-01-T44);
+- ``POST`` / ``GET batches/<id>/tieout`` and ``GET …/tieout/drill?code=&date=`` — the tie-out
+  with Xero and one row's drill-down with its explanation (T-01-T45 / T46);
+- ``POST`` / ``GET batches/<id>/exceptions`` and ``POST …/exceptions/fix`` — exceptions after the
+  import and a draft correcting journal (T-01-T47);
+- ``POST batches/<id>/undo`` (T-01-T48); ``GET`` / ``POST batches/<id>/finalise`` (T-01-T49);
+- ``GET batches/<id>/audit`` and ``…/audit/export`` — the import audit report (T-01-T50).
 
-Another organisation's batch is 404.
+Another organisation's batch is 404 (``tests/test_xero_import_isolation.py``: every batch route,
+under either organisation's URL). The practice's migrations board (T-01-T52) is
+``board_api`` (``/api/v1/practice/imports/xero/board``).
+
+Feature key (T-01-T53): every endpoint is ``CORE`` — part of every organisation, never gated.
+That is the plan's ``platform.migration`` rule ("in every package and the trial — never
+gated"); a separate catalogue key would add nothing a package could switch off, and one left
+out of a package would gate the acquisition funnel, so none is added.
 """
 
 from __future__ import annotations
@@ -82,6 +96,7 @@ def file_body(file: ImportFile) -> dict[str, Any]:
         "header_row": file.header_row,
         "date_format": file.date_format,
         "row_count": file.row_count,
+        "as_at": file.as_at,
         "columns": file.columns,
         "status": file.status,
         "row_stats": file.row_stats,
@@ -192,6 +207,7 @@ class UploadSerializer(serializers.Serializer[Any]):
 class FileChangeSerializer(serializers.Serializer[Any]):
     export_type = serializers.ChoiceField(choices=ExportType.choices, required=False)
     date_format = serializers.ChoiceField(choices=DATE_FORMATS, required=False)
+    as_at = serializers.DateField(required=False, allow_null=True)
 
 
 def get_file(batch: ImportBatch, public_id: Any) -> ImportFile:
@@ -227,7 +243,9 @@ class BatchFileView(APIView):
         file = get_file(batch, file_id)
         payload = FileChangeSerializer(data=request.data)
         payload.is_valid(raise_exception=True)
-        changed = [k for k in ("export_type", "date_format") if k in payload.validated_data]
+        changed = [
+            k for k in ("export_type", "date_format", "as_at") if k in payload.validated_data
+        ]
         for key in changed:
             setattr(file, key, payload.validated_data[key])
         if changed:
@@ -523,6 +541,321 @@ class BatchDryRunView(APIView):
         batch = get_batch(public_id)
         check_batch_open(batch)
         return Response(run_dry_run(batch, user=request.user))
+
+
+class BatchImportView(APIView):
+    """``POST import`` — start (or resume) the import job (T-01-T44): 202 with the job; refused
+    (409) without a clean dry run. ``GET import`` — where it is (``stats.import``; 404 before)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_import_state", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        state = batch.stats.get("import")
+        if not state:
+            raise NotFound
+        return Response({"status": batch.status, **state})
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_import", request=None, responses={202: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .importer import ImportRefused
+        from .tasks import start_import
+
+        batch = get_batch(public_id)
+        try:
+            run = start_import(batch, user=request.user)
+        except ImportRefused as refused:
+            return Response(
+                {"code": refused.code, "detail": refused.message}, status=status.HTTP_409_CONFLICT
+            )
+        return Response({"job": str(run.public_id)}, status=status.HTTP_202_ACCEPTED)
+
+
+class BatchTieoutView(APIView):
+    """``POST tieout`` — compare Xero's trial balances with Numo9's (T-01-T45) and keep the
+    result; ``GET tieout`` — the last one (404 before the first)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_tieout_report", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        result = get_batch(public_id).stats.get("tieout")
+        if not result:
+            raise NotFound
+        return Response(result)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_tieout", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .tieout import tieout
+
+        return Response(tieout(get_batch(public_id)))
+
+
+class BatchTieoutDrillView(APIView):
+    """``GET tieout/drill?code=&date=`` — one row of one date (T-01-T46): Xero's trial balance
+    rows, Numo9's lines of the period and the explanation of the difference."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_tieout_drill",
+        parameters=[
+            OpenApiParameter("code", str, required=True),
+            OpenApiParameter("date", str, required=True),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        import datetime as dt
+
+        from .tieout import drill
+
+        batch = get_batch(public_id)
+        code = (request.query_params.get("code") or "").strip()
+        try:
+            day = dt.date.fromisoformat(request.query_params.get("date") or "")
+        except ValueError:
+            day = None
+        if not code or day is None:
+            return Response(
+                {
+                    "code": "xero_import.tieout.drill_params",
+                    "detail": _("Give the account code and the date (YYYY-MM-DD)."),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response(drill(batch, code, day))
+
+
+class BatchExceptionsView(APIView):
+    """``POST exceptions`` — run the exceptions engine for the organisation and the importer's
+    own checks (T-01-T47); ``GET exceptions`` — the last list (404 before the first)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_exceptions_list", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        found = get_batch(public_id).stats.get("exceptions")
+        if not found:
+            raise NotFound
+        return Response(found)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_exceptions", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .exceptions import check_import
+
+        batch = get_batch(public_id)
+        check_import(batch, user=request.user)
+        return Response(batch.stats["exceptions"])
+
+
+class FixSerializer(serializers.Serializer[Any]):
+    key = serializers.CharField(max_length=200)
+
+
+class BatchExceptionFixView(APIView):
+    """``POST exceptions/fix`` ``{key}`` — the exception's correcting journal as a **draft**
+    (never posted here); 201 with the draft journal."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_exception_fix",
+        request=FixSerializer,
+        responses={201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .exceptions import draft_fix
+
+        batch = get_batch(public_id)
+        payload = FixSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            entry = draft_fix(batch, payload.validated_data["key"], user=request.user)
+        except DjangoValidationError as refused:
+            return Response(
+                {
+                    "code": getattr(refused, "code", None) or "xero_import.fix.refused",
+                    "detail": " ".join(refused.messages),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response(
+            {"journal": str(entry.public_id), "status": entry.status},
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class UndoSerializer(serializers.Serializer[Any]):
+    reason = serializers.CharField(max_length=500, required=False, allow_blank=True)
+
+
+class BatchUndoView(APIView):
+    """``POST undo`` ``{reason}`` — undo the import before it is finalised (T-01-T48): 200 with
+    what was done; 409 once finalised."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_undo",
+        request=UndoSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .undo import UndoRefused, undo_batch
+
+        batch = get_batch(public_id)
+        payload = UndoSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            summary = undo_batch(
+                batch, user=request.user, reason=payload.validated_data.get("reason", "")
+            )
+        except UndoRefused as refused:
+            return Response(
+                {"code": refused.code, "detail": " ".join(refused.messages)},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(summary)
+
+
+class FinaliseSerializer(serializers.Serializer[Any]):
+    confirm = serializers.CharField(max_length=300, required=False, allow_blank=True)
+
+
+class BatchFinaliseView(APIView):
+    """``GET finalise`` — the checklist (T-01-T49); ``POST finalise`` ``{confirm}`` (the
+    organisation's name typed) — finalise: 200 with the locks set / 409 with the first failed
+    check's code and every reason."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_finalise_checklist", responses={200: OpenApiTypes.OBJECT}
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .finalise import readiness
+
+        batch = get_batch(public_id)
+        items = readiness(batch)
+        return Response(
+            {
+                "status": batch.status,
+                "organisation": batch.organisation.name,
+                "items": items,
+                "ready": all(i["ok"] for i in items),
+                "finalise": batch.stats.get("finalise"),
+            }
+        )
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_finalise",
+        request=FinaliseSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .finalise import FinaliseRefused, finalise
+
+        batch = get_batch(public_id)
+        payload = FinaliseSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        try:
+            result = finalise(
+                batch, user=request.user, confirm=payload.validated_data.get("confirm", "")
+            )
+        except FinaliseRefused as refused:
+            return Response(
+                {"code": refused.code, "detail": " ".join(refused.messages)},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(result)
+
+
+class BatchAuditView(APIView):
+    """``GET audit?action=&record_type=&offset=&limit=`` — the import audit report (T-01-T50):
+    every record the batch created or changed with its source file / row and before → after."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_audit_report",
+        parameters=[
+            OpenApiParameter("action", str, enum=["created", "updated", "other"]),
+            OpenApiParameter("record_type", str),
+            OpenApiParameter("offset", int),
+            OpenApiParameter("limit", int),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .audit_report import audit_rows
+
+        batch = get_batch(public_id)
+        rows = audit_rows(
+            batch,
+            action=request.query_params.get("action", ""),
+            record_type=request.query_params.get("record_type", ""),
+        )
+        offset = max(0, int(request.query_params.get("offset") or 0))
+        limit = min(PAGE_MAX * 10, max(1, int(request.query_params.get("limit") or PAGE)))
+        return Response(
+            {"count": len(rows), "results": [r.as_dict() for r in rows[offset : offset + limit]]}
+        )
+
+
+class BatchAuditExportView(APIView):
+    """``GET audit/export?file_type=csv|xlsx|pdf&action=&record_type=`` — the screen's rows."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_audit_export",
+        parameters=[
+            OpenApiParameter("file_type", str, enum=["csv", "xlsx", "pdf"]),
+            OpenApiParameter("action", str),
+            OpenApiParameter("record_type", str),
+        ],
+        responses={200: OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        from .audit_report import export
+
+        batch = get_batch(public_id)
+        file_type = request.query_params.get("file_type", "csv")
+        if file_type not in ("csv", "xlsx", "pdf"):
+            raise serializers.ValidationError({"file_type": [_("Choose CSV, XLSX or PDF.")]})
+        content, mime, name = export(
+            batch,
+            file_type,
+            action=request.query_params.get("action", ""),
+            record_type=request.query_params.get("record_type", ""),
+        )
+        response = HttpResponse(content, content_type=mime)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response
 
 
 class BatchDryRunRowsView(APIView):

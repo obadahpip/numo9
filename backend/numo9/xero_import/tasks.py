@@ -19,6 +19,7 @@ from .models import ImportFile
 from .parsing import parse_file, parse_key
 
 JOB = "numo9.xero_import.parse"
+IMPORT_JOB = "numo9.xero_import.import"
 
 
 @org_job(name=JOB, queue=REPORTS, atomic=False, max_retries=3)
@@ -62,6 +63,60 @@ def start_parse(file: ImportFile, *, user: Any = None) -> JobRun:
         key=f"{file.public_id}:{parse_key(file)}",
         created_by=user if getattr(user, "pk", None) else None,
         file_id=str(file.public_id),
+        user_id=user.pk if getattr(user, "pk", None) else None,
+    )
+    return run
+
+
+# ---- the import (T-01-T44) ----------------------------------------------------------------------
+
+
+@org_job(name=IMPORT_JOB, queue=REPORTS, atomic=False, max_retries=3)
+def import_job(*, org_id: str, batch_id: str, user_id: int | None = None) -> dict[str, Any]:
+    """Run (or resume) the batch's import: each loader commits on its own, so a retried job —
+    a lost worker — carries on after the loaders already done (``importer``)."""
+    from numo9.accounts.models import User
+
+    from .importer import run_import
+    from .models import ImportBatch
+
+    batch = ImportBatch.objects.get(public_id=batch_id)
+    person = User.objects.filter(pk=user_id).first() if user_id else None
+    state = run_import(batch, user=person)
+    if person is not None:
+        notify_imported(batch, person)
+    return {"batch": batch_id, "counts": state.get("counts", {})}
+
+
+def notify_imported(batch: Any, person: Any) -> None:
+    from numo9.notifications.services import notify
+
+    from .notices import IMPORTED_EVENT
+
+    counts = (batch.stats.get("import") or {}).get("counts") or {}
+    notify(
+        IMPORTED_EVENT,
+        [person],
+        params={
+            "created": counts.get("create", 0),
+            "updated": counts.get("update", 0),
+            "rejected": counts.get("reject", 0),
+        },
+        link=f"/o/{batch.organisation.public_id}/settings/data/move-to-numo9",
+        organisation=batch.organisation,
+    )
+
+
+def start_import(batch: Any, *, user: Any = None) -> JobRun:
+    from .importer import check_can_import
+
+    check_can_import(batch)
+    run: JobRun = start_job(
+        import_job,
+        organisation=batch.organisation,
+        key=f"{batch.public_id}:import:{(batch.stats.get('dry_run') or {}).get('ran_at', '')}",
+        created_by=user if getattr(user, "pk", None) else None,
+        batch_id=str(batch.public_id),
         user_id=user.pk if getattr(user, "pk", None) else None,
     )
     return run

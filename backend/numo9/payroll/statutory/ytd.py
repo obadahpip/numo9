@@ -23,6 +23,9 @@ and the statutory items by code (``cpp``, ``cpp2``, ``qpp``, ``qpp2``, ``ei``, `
 ``federal_tax`` / ``income_tax``, ``provincial_tax`` / ``quebec_tax`` and the ``…_employer``
 contributions).
 
+Opening YTD (T-01-T43): amounts paid by another payroll system earlier in the tax year
+(``numo9.payroll.ytd_opening.YtdOpening``) are added for pay dates after their ``as_at``.
+
 Bonus method (N-04-T17): ``non_periodic`` (*B1*) and ``f5b`` sum the non-periodic payment and its
 enhancement deduction stored in each line's trace.
 
@@ -202,6 +205,12 @@ def ytd_for(
     totals = sums(rows, with_counts=True)
     count = int(totals.pop("_lines"))
     pending = int(totals.pop("_pending"))
+    # T-01-T43: what another payroll system paid earlier in the year (``YtdOpening``).
+    from numo9.payroll.ytd_opening import opening_amounts
+
+    for name, amount in opening_amounts(worker, organisation, pay_date).items():
+        if name in totals:
+            totals[name] += amount
     return YTD(
         tax_year=pay_date.year,
         employer=int(getattr(organisation, "pk", organisation)),

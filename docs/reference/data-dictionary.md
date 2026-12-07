@@ -588,6 +588,7 @@ replaced when a draft is saved.
 | `debit`, `credit` | numeric(18, 2) | no | ≥ 0 (`adjustments_line_amounts_not_negative`); balance is checked when posting, not when saving |
 | `description` | varchar(500) | no | Line note |
 | `tax_category_id` | bigint → `ledger_taxadjustmentcategory` | yes | Schedule 1 category of a tax adjustment's P&L line |
+
 ## Management packs (`packs`) {#packs}
 
 User guide: [Management packs and engagement reports](../user-guide/management-packs.md) (K-06).
@@ -631,6 +632,7 @@ platform rows (Numo9's wording and practice versions — no organisation data).
 | `status` | varchar(10) | no | `draft`, `published`, `superseded`; one published per owner, type, language (`packs_template_one_published`); published versions immutable |
 | `review_status` | varchar(24) | no | `pending_client_review`, `approved` or empty |
 | `based_on_id` | bigint → self | yes | |
+
 ## Corporate tax (`corptax`) {#corptax}
 
 G-08 ([architecture](../architecture/corporate-tax.md), [accountant guide](../user-guide/corporate-tax.md)).
@@ -787,6 +789,7 @@ organisation and the practices serving it.
 | `content` | jsonb | no | `{"tabs": [{"name", "cells", "frozen_rows", "frozen_cols", "col_widths"}]}` with `{{parameter}}` placeholders (1–20 tabs, cells in the stored form) |
 | `notes` | varchar(500) | no | What changed |
 | `published_at`, `published_by_id` | timestamptz, bigint → user | yes | Set when published (`sheets_templateversion_published_dated`) |
+
 ## People — HR (`people`) {#people}
 
 M-01 (Phase 3). Organisation-owned tables with **forced row-level security**; workers are
@@ -2325,6 +2328,7 @@ One version of a formula (H-11-T02) for one owner. Approved and retired versions
 | `approved_by_id`, `approved_at` | bigint → `accounts_user`, timestamptz | yes | Approver (never the author) and when; `approved_at` set unless draft (`formulas_formula_approved_dated`) |
 | `retired_at` | timestamptz | yes | Set when retired (`formulas_formula_retired_dated`) |
 | `created_at`, `updated_at` | timestamptz | no | |
+
 ## Payroll — CRA tables (`payroll`) {#payroll}
 
 Statutory payroll figures as versioned platform data (N-12, N-01; [ADR-0015](../adr/0015-payroll-constants-as-versioned-data.md),
@@ -2778,6 +2782,7 @@ Append-only: a `django-pgtrigger` trigger refuses UPDATE and DELETE. Balance = �
 |---|---|---|---|
 | `year` | smallint | no | Unique per organisation (`leave_year_end_once`): the year-end job ran |
 | `result` | jsonb | no | Counts (capped, carried, granted) |
+
 ## Statutory holidays (`holidays`) — pay-run attendance {#holidays}
 
 Design: [Vacation and statutory holiday pay rules](../payroll/stat-holiday-and-vacation-rules.md).
@@ -2992,6 +2997,7 @@ Figures and status are left out of the generic diff: events `remittances.remitta
 | `journal_id` | FK `ledger_journalentry` (one-to-one) | no | Dr liabilities / Cr bank, type payment, category Payroll |
 | `allocation` | jsonb | no | Split over the liabilities (`cpp_payable`, `ei_payable`, `income_tax_payable`) |
 | `idempotency_key` | varchar(120) | no | Unique per organisation when set |
+
 ## Year-end slips (`yearend`) {#yearend}
 
 User guide: [Year-end slips](../user-guide/year-end-slips.md) (N-08). Every table is
@@ -3354,3 +3360,104 @@ Platform owner roles read them (`platform.leads.manage`). Design: [Lead capture]
 | Column | Type | Null | Notes |
 |---|---|---|---|
 | `landing_path` | varchar(300) | no | First page of the website visit (first touch, path only); blank when unknown |
+
+## Xero import (`xero_import`, T-01) {#xero-import}
+
+Design: [Xero importer](../architecture/xero-import.md). Batches, files, rows and mapping
+decisions are described there; this section records the table that makes a re-import idempotent
+and the rules every loader follows when it turns a Xero record into a Numo9 one.
+
+### `xero_import_externalref` — a Numo9 record's identity in the source system {#xero-import-externalref}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `organisation_id` | bigint → `tenancy_organisation` | no | RLS (A-01) |
+| `source` | varchar(10) | no | `xero` (only source today) |
+| `external_type` | varchar(40) | no | What the source ID names — see the table below |
+| `external_id` | varchar(255) | no | Trimmed and lower-cased (`refs.normalise_id`); never empty (`xero_ref_id_required`) |
+| `target_ct_id` | integer → `django_content_type` | no | PROTECT; the Numo9 model |
+| `target_id` | varchar(64) | no | The record's `public_id` |
+| `batch_id` | bigint → `xero_import_importbatch` | yes | PROTECT; the import that made the link — undo (T-01-T48) removes the links of its batch |
+
+Unique (`organisation`, `source`, `external_type`, `external_id`) (`xero_ref_unique`); index
+(`organisation`, `target_ct`, `target_id`) (`xero_ref_target_idx`) for "where did this record
+come from".
+
+| `external_type` | Numo9 record | `external_id` (in order of preference) | Loader |
+|---|---|---|---|
+| `account` | `ledger_account` | Xero account code (the chart export carries no AccountID) | accounts (10) |
+| `bank_account` | `banking_bankaccount` | Xero account code of a bank account | bank_accounts (15) |
+| `contact` | `contacts_contact` | `ContactID`; else `name:` + B-01 `name_key` | contacts (20) |
+| `item` | `items_item` | Item code | items (30) |
+| `opening_balance` | `conversion_conversionline` | Numo9 account code the line opens | opening_balances (40) |
+| `opening_invoice` | `sales_invoice` (opening) | Invoice number | open_receivables (50) |
+| `opening_bill` | `purchases_bill` (opening) | B-01 `name_key` of the supplier + `:` + bill number | open_payables (55) |
+| `opening_journal` | `ledger_journalentry` | Conversion session `public_id` | opening_post (58) |
+| `sales_invoice`, `sales_credit_note` | `sales_invoice` / `sales_creditnote` | `InvoiceID`; else the invoice number | sales_invoices (60) |
+| `receivable_payment` | `sales_customerpayment` | account code · date · amount · reference · contact `name_key`, then `#n` for the n-th identical row | receivable_payments (65) |
+| `bill`, `supplier_credit` | `purchases_bill` / `purchases_suppliercredit` | `InvoiceID`; else supplier `name_key` + `:` + number | bills (70) |
+| `payable_payment` | `purchases_billpayment` | as `receivable_payment` | payable_payments (75) |
+| `manual_journal` | `ledger_journalentry` | `JournalID`; else journal number; else date + narration | manual_journals (80) |
+| `bank_line` | `banking_banktransaction` / `banking_banktransfer` | bank account code · date · source · reference · description · contact · amount, then `#n` | bank_lines (90) |
+| `asset` | `assets_fixedasset` | Asset number | fixed_assets (95) |
+| `payroll_ytd` | `payroll_ytdopening` | worker `public_id` + `:` + year | payroll_ytd (98) |
+
+### ADR note — ExternalRef matching and conversion rules (T-01-T60) {#xero-import-rules}
+
+| | |
+|---|---|
+| **Status** | accepted |
+| **Date** | 2026-12-07 |
+| **Deliverable / task** | T-01-T60 (rules implemented by T-01-T31 … T44) |
+
+**Context.** Xero's own conversion matches contacts by name and posts whatever does not balance
+to *Historical Adjustment* (teardown §3.3, §6.11; gap #21). A migration that is run more than
+once — a dry run, a resumed job, a second export after the cut-over date — must find the record
+it made before, never a look-alike, and must never invent an amount to make the books balance.
+
+**Decision — matching.**
+
+1. A source record is found by its `ExternalRef` only (`refs.target_of`). A name, number or
+   amount is **never** used to find an existing record, except as the documented fallback key
+   above when Xero's export has no stable ID — and then only to find a record *this importer
+   linked* under the same key.
+2. One source ID is one record, always: linking the same `(type, id)` to a second record is
+   refused (`xero_import.ref.conflict`); linking it again to the same record is a no-op.
+3. A merge decision (T-01-T21) links the merged `ContactID` to the survivor; the merged contact
+   is not created.
+4. Keys built from row content (payments, bank lines) end with `#n`, the occurrence of that
+   content in the file, so two genuinely identical rows stay two records and a re-import of the
+   same file finds both.
+5. Re-import of the same exports creates 0 records and changes 0 fields: the loader compares
+   through the owning service's diff (B-03 `diff`, `normalise_row`) and writes only differences;
+   a blank cell never clears a field.
+6. A bank line already in the ledger that the importer did not make (e.g. entered by hand
+   before the import, same account, date, amount and reference) is skipped and listed in the
+   loader's `duplicates` total — never linked and never overwritten.
+
+**Decision — conversion.**
+
+1. Everything reaches the ledger through the owning service: C-05 for openings, C-02
+   `post_journal` for journals, D-03a/D-05/D-06/E-02/E-03/E-06/F-01 for documents, payments and
+   bank lines, H-01/H-04, I-01/I-03 and the N payroll YTD opening. No loader writes a
+   `JournalLine` itself.
+2. An opening that does not balance **blocks** the import; no balancing or suspense line is ever
+   added. The tie-out (T-01-T45) must show 0.00 at the conversion date and every month-end
+   before finalising (T-01-T49).
+3. Tax rates map to Numo9 codes valid **on the document date** (G-01/G-02 resolver); a rate that
+   has expired is never mapped to a current code. The 820 *Sales Tax* account is split into
+   collected and ITC accounts by a person's decision.
+4. Every automatic choice is a `MappingDecision` with its reason; a skipped decision means the
+   record is not imported; a pending one uses the suggestion.
+5. Every audit event written by a loader carries `import_source`, `import_batch`,
+   `import_file` and `import_row` in its meta, so a posted amount can be traced to the cell it
+   came from (T-01-T50).
+6. Undo (T-01-T48) reverses or removes what the batch made and deletes the batch's links;
+   records that existed before the import and were only linked are left as they are.
+
+**Consequences.** Re-imports and resumed jobs are safe; the cost is that a record Xero exports
+without a stable ID is matched on a content key, so an edited row in a later export is a new
+record (never silently merged). Confirmed by the per-loader re-import tests
+(`test_xero_import_load_*.py`: 0 created, 0 changed), `test_xero_import_refs.py` (conflict),
+`test_xero_import_tieout.py`, `test_xero_import_undo.py` and `test_xero_import_property.py`
+(T-01-T55).

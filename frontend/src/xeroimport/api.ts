@@ -19,7 +19,9 @@ export const EXPORT_TYPES = [
   "aged_payables",
   "tax_rates",
 ] as const;
-export type ExportType = (typeof EXPORT_TYPES)[number] | "unknown";
+/** Files that don't come from Xero (T-01-T43: the payroll system's year-to-date): optional. */
+export const OTHER_TYPES = ["payroll_ytd"] as const;
+export type ExportType = (typeof EXPORT_TYPES)[number] | (typeof OTHER_TYPES)[number] | "unknown";
 export type DateFormat = "dmy" | "mdy" | "ymd" | "text";
 export type BatchStatus =
   "draft" | "checked" | "mapped" | "dry_run" | "importing" | "imported" | "finalised" | "undone";
@@ -149,6 +151,102 @@ export interface ReportRow {
   reason: string;
 }
 
+export interface TieoutRow {
+  xero_code: string;
+  name: string;
+  numo9_codes: string[];
+  xero: string;
+  numo9: string;
+  difference: string;
+}
+
+export interface TieoutDate {
+  date: string;
+  kind: "conversion" | "month_end";
+  rows: TieoutRow[];
+  difference: string;
+}
+
+export interface TieoutRanked {
+  kind: "account" | "receivables" | "payables";
+  key: string;
+  name: string;
+  first_date: string;
+  difference: string;
+}
+
+export interface Tieout {
+  ran_at: string;
+  conversion_date: string;
+  dates: TieoutDate[];
+  subledgers: {
+    date: string;
+    side: "receivables" | "payables";
+    contact: string;
+    aging: string;
+    control: string;
+    difference: string;
+  }[];
+  ranking: TieoutRanked[];
+  difference: string;
+}
+
+export interface TieoutDrill {
+  code: string;
+  date: string;
+  since: string | null;
+  xero_rows: { file: string; row: number; account: string; debit: string; credit: string }[];
+  numo9_lines: {
+    date: string;
+    journal: number | null;
+    entry: string;
+    account: string;
+    narration: string;
+    source_type: string;
+    description: string;
+    debit: string;
+    credit: string;
+  }[];
+  explanation: string;
+}
+
+export interface ImportState {
+  status: BatchStatus;
+  done: string[];
+  counts?: Record<RowAction, number>;
+  error?: { loader: string; detail: string };
+}
+
+export interface ImportException {
+  key: string;
+  rule: string;
+  rule_name: string;
+  severity: "critical" | "warning" | "info";
+  subject: string;
+  amount: string | null;
+  explanation: string;
+  can_fix: boolean;
+  fix_entry?: string | null;
+}
+
+export interface FinaliseChecklist {
+  status: BatchStatus;
+  organisation: string;
+  items: { code: string; ok: boolean; message: string }[];
+  ready: boolean;
+  finalise: { locks: string[]; lock_date: string; archived: string[] } | null;
+}
+
+export interface AuditReportRow {
+  when: string;
+  action: string;
+  record_type: string;
+  record: string;
+  file: string;
+  row: string;
+  changes: string;
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -225,6 +323,51 @@ export const xeroImportApi = {
     apiRequest<DryRunReport>(`${batchUrl(org, batch)}/dry-run`, { method: "POST" }),
   dryRunReport: (org: string, batch: string) =>
     apiRequest<DryRunReport>(`${batchUrl(org, batch)}/dry-run`),
+  startImport: (org: string, batch: string) =>
+    apiRequest<{ job: string } | Refusal>(`${batchUrl(org, batch)}/import`, { method: "POST" }),
+  importState: (org: string, batch: string) =>
+    apiRequest<ImportState>(`${batchUrl(org, batch)}/import`),
+  exceptions: (org: string, batch: string) =>
+    apiRequest<{ checked_at: string; items: ImportException[] }>(
+      `${batchUrl(org, batch)}/exceptions`,
+    ),
+  checkExceptions: (org: string, batch: string) =>
+    apiRequest<{ checked_at: string; items: ImportException[] }>(
+      `${batchUrl(org, batch)}/exceptions`,
+      { method: "POST" },
+    ),
+  draftFix: (org: string, batch: string, key: string) =>
+    apiRequest<{ journal: string; status: string } | Refusal>(
+      `${batchUrl(org, batch)}/exceptions/fix`,
+      { method: "POST", body: { key } },
+    ),
+  undo: (org: string, batch: string, reason: string) =>
+    apiRequest<{ counts: Record<string, number> } | Refusal>(`${batchUrl(org, batch)}/undo`, {
+      method: "POST",
+      body: { reason },
+    }),
+  finaliseChecklist: (org: string, batch: string) =>
+    apiRequest<FinaliseChecklist>(`${batchUrl(org, batch)}/finalise`),
+  finalise: (org: string, batch: string, confirm: string) =>
+    apiRequest<{ locks: string[]; lock_date: string } | Refusal>(
+      `${batchUrl(org, batch)}/finalise`,
+      { method: "POST", body: { confirm } },
+    ),
+  auditReport: (org: string, batch: string, filters: { action?: string; record_type?: string }) => {
+    const params = new URLSearchParams({ limit: "2000" });
+    for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+    return apiRequest<{ count: number; results: AuditReportRow[] }>(
+      `${batchUrl(org, batch)}/audit?${params.toString()}`,
+    );
+  },
+  tieout: (org: string, batch: string) =>
+    apiRequest<Tieout>(`${batchUrl(org, batch)}/tieout`, { method: "POST" }),
+  tieoutReport: (org: string, batch: string) =>
+    apiRequest<Tieout>(`${batchUrl(org, batch)}/tieout`),
+  tieoutDrill: (org: string, batch: string, code: string, date: string) =>
+    apiRequest<TieoutDrill>(
+      `${batchUrl(org, batch)}/tieout/drill?${new URLSearchParams({ code, date }).toString()}`,
+    ),
   dryRunRows: (org: string, batch: string, filters: { export_type?: string; action?: string }) => {
     const params = new URLSearchParams({ limit: "1000" });
     for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
@@ -243,4 +386,15 @@ export function dryRunExportUrl(
   const params = new URLSearchParams({ file_type: fileType });
   for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
   return `${batchUrl(org, batch)}/dry-run/export?${params.toString()}`;
+}
+
+export function auditExportUrl(
+  org: string,
+  batch: string,
+  fileType: "csv" | "xlsx" | "pdf",
+  filters: { action?: string; record_type?: string },
+): string {
+  const params = new URLSearchParams({ file_type: fileType });
+  for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+  return `${batchUrl(org, batch)}/audit/export?${params.toString()}`;
 }

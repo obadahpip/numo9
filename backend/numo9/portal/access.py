@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from django.db.models import QuerySet
-from rest_framework.exceptions import NotFound
+from rest_framework.exceptions import NotAuthenticated, NotFound
 from rest_framework.permissions import BasePermission
 from rest_framework.request import Request
 
@@ -84,6 +84,11 @@ class PortalMember(BasePermission):
     """404 unless the request may open the active organisation's portal (module docstring)."""
 
     def has_permission(self, request: Request, view: Any) -> bool:
+        # Anonymous first, as on every other organisation route (RequiresPermission, A-03): the
+        # request is refused as unauthenticated (401 / 403), not answered with the portal's 404.
+        user = getattr(request, "user", None)
+        if not (user and user.is_authenticated):
+            raise NotAuthenticated
         organisation = current_org()
         if organisation is None:
             raise NotFound

@@ -15263,7 +15263,8 @@
     "help": {
       "list": "Dans Xero, ouvrez la liste, choisissez Exporter et enregistrez le fichier CSV tel quel.",
       "rates": "Copiez la page des taux de taxe dans un tableur avec les colonnes du nom, du taux et des composantes.",
-      "report": "Dans Xero, ouvrez le rapport, réglez la date à la veille de votre date de conversion, puis exportez-le en Excel."
+      "report": "Dans Xero, ouvrez le rapport, réglez la date à la veille de votre date de conversion, puis exportez-le en Excel.",
+      "payroll": "À partir du système de paie utilisé jusqu’ici, exportez les cumuls annuels de chaque employé (rémunération brute, RPC, AE, impôt…) à la veille de votre date de conversion."
     },
     "howTo": "Comment l’exporter",
     "intro": "Exportez vos fichiers de Xero, déposez-les ici et vérifiez ce que Numo9 a trouvé. Rien n’est inscrit dans vos livres avant l’importation.",
@@ -15310,7 +15311,8 @@
       "salesInvoices": "Factures de vente et notes de crédit",
       "taxRates": "Liste des taux de taxe",
       "trialBalance": "Balance de vérification à la date de conversion",
-      "unknown": "Fichier inconnu"
+      "unknown": "Fichier inconnu",
+      "payrollYtd": "Cumuls annuels de paie par employé"
     },
     "unreadable": "{name} est illisible",
     "ymd": "Année en premier (2026-12-31)",
@@ -15407,7 +15409,94 @@
     "tbDifference": "Écart de la balance de vérification",
     "tile": "{label} : {value}",
     "wouldCreate": "Seraient créés",
-    "wouldUpdate": "Seraient mis à jour"
+    "wouldUpdate": "Seraient mis à jour",
+    "tieout": {
+      "close": "Fermer",
+      "colAccount": "Compte",
+      "colClosing": "Clôture Xero",
+      "colCode": "Code",
+      "colDifference": "Écart",
+      "colMovement": "Mouvement Xero",
+      "colNumo9": "Numo9",
+      "colOpening": "Ouverture Xero",
+      "compare": "Comparer avec Xero",
+      "compareAgain": "Comparer de nouveau",
+      "contactRow": "{contact} ({date}) : classement chronologique {aging} · contrôle {control} · écart {difference}",
+      "contacts": "Comptes clients et fournisseurs par contact",
+      "conversionDate": "Ouverture ({date})",
+      "conversionDifference": "Ouverture ({date}) · {difference}",
+      "details": "Détails de {account}",
+      "drawerTitle": "{account} au {date}",
+      "explain": "Expliquer cet écart",
+      "exportCsv": "Exporter la comparaison (CSV)",
+      "hero": "Écart avec Xero",
+      "importRefused": "L’importation ne peut pas commencer : {reason}",
+      "imported": "Importé : {created, number} enregistrements créés, {updated, number} mis à jour, {rejected, number} rejetés.",
+      "importing": "Importation en cours… vous pouvez quitter cette page : nous vous avertirons à la fin.",
+      "monthDifference": "{date} · {difference}",
+      "monthEnd": "{date}",
+      "months": "Dates comparées",
+      "noLines": "Rien pour cette période.",
+      "notYet": "{count, plural, one {# écart à expliquer} other {# écarts à expliquer}} avant de pouvoir finaliser.",
+      "numo9Line": "{date} · écriture {journal} · {narration} : Dt {debit} · Ct {credit}",
+      "numo9Lines": "Dans Numo9 pour cette période",
+      "numo9Only": "Numo9 seulement",
+      "rankedItem": "{name} : {difference}, d’abord au {date}",
+      "ranking": "Les écarts les plus importants d’abord",
+      "sourceRow": "{file}, ligne {row} : Dt {debit} · Ct {credit}",
+      "startImport": "Importer maintenant",
+      "tiesOut": "Tous les comptes concordent avec Xero.",
+      "xeroRows": "Dans la balance de vérification de Xero"
+    },
+    "exceptions": {
+      "check": "Vérifier de nouveau",
+      "critical": "Critique",
+      "draftFix": "Créer une écriture de correction provisoire",
+      "drafted": "Écriture provisoire créée : vérifiez-la et comptabilisez-la dans Écritures de journal.",
+      "info": "Information",
+      "item": "{rule} — {subject}",
+      "none": "Aucune exception : rien ne semble anormal dans les livres importés.",
+      "refused": "Aucune écriture provisoire : {reason}",
+      "title": "Exceptions relevées après l’importation",
+      "warning": "Avertissement"
+    },
+    "undo": {
+      "confirm": "Annuler l’importation",
+      "done": "L’importation est annulée. Vous pouvez en commencer une nouvelle.",
+      "explain": "Tout ce que l’importation a écrit est contrepassé ou retiré : documents annulés, écritures contrepassées, soldes d’ouverture retirés. Impossible une fois l’importation finalisée.",
+      "finalised": "Cette importation est finalisée : elle ne peut pas être annulée.",
+      "reason": "Pourquoi l’annulez-vous?",
+      "refused": "Non annulée : {reason}",
+      "title": "Annuler cette importation"
+    },
+    "finalise": {
+      "button": "Finaliser",
+      "checklist": "Avant de finaliser",
+      "confirmLabel": "Tapez {name} pour confirmer",
+      "done": "Finalisé. Verrouillé jusqu’au {date} : {modules}.",
+      "explain": "La finalisation verrouille tous les modules jusqu’à la veille de votre date de conversion. L’importation ne pourra plus être annulée.",
+      "notOk": "À faire : {message}",
+      "ok": "Fait : {message}",
+      "refused": "Non finalisé : {reason}"
+    },
+    "audit": {
+      "all": "Tout",
+      "colAction": "Action",
+      "colChanges": "Avant → après",
+      "colRecord": "Enregistrement",
+      "colSource": "Source",
+      "colWhen": "Quand",
+      "count": "{count, plural, one {# modification} other {# modifications}}",
+      "created": "Créés",
+      "exportAs": "Exporter en {format}",
+      "filter": "Afficher",
+      "other": "Comptabilisés et autres",
+      "show": "Afficher le rapport d’audit de l’importation",
+      "source": "{file}, ligne {row}",
+      "title": "Ce que l’importation a écrit",
+      "updated": "Modifiés"
+    },
+    "guide": "Lire le guide : comment exporter chaque fichier de Xero et à quoi sert chaque étape"
   },
   "profile": {
     "language": {
@@ -15942,5 +16031,32 @@
     "notice": "Vous consultez le portail comme le client — lecture seule ({practice}). Les modifications sont bloquées et cette consultation est consignée au journal d’audit.",
     "exit": "Quitter la vue client",
     "failed": "La vue client n’a pas pu être ouverte."
+  },
+  "migrations": {
+    "all": "Toutes ({count, number})",
+    "colConversion": "Date de conversion",
+    "colDifference": "Écart avec Xero",
+    "colOrganisation": "Organisation",
+    "colReadiness": "Prête",
+    "colStage": "Étape",
+    "crumb": "Migrations",
+    "empty": "Aucune organisation cliente ne transfère ses livres depuis Xero.",
+    "intro": "Les organisations clientes qui transfèrent leurs livres depuis Xero : où en est chacune, son écart avec Xero et son degré de préparation à la finalisation.",
+    "noDifference": "Pas encore comparée",
+    "open": "Ouvrir l’importation de {name}",
+    "readiness": "{percent, number} %",
+    "stage": {
+      "checked": "Fichiers vérifiés",
+      "draft": "Fichiers",
+      "dryRun": "Simulation",
+      "finalised": "Finalisée",
+      "imported": "Importée",
+      "importing": "Importation en cours",
+      "mapped": "Examinée",
+      "undone": "Annulée"
+    },
+    "stageChip": "{stage} ({count, number})",
+    "stages": "Étapes",
+    "title": "Migrations depuis Xero"
   }
 }

@@ -17,6 +17,7 @@ export const TYPE_LABELS: Record<ExportType, MessageDescriptor> = {
   aged_receivables: xm.typeAr,
   aged_payables: xm.typeAp,
   tax_rates: xm.typeRates,
+  payroll_ytd: xm.typePayroll,
   unknown: xm.typeUnknown,
 };
 
@@ -34,8 +35,12 @@ export const TYPE_HELP: Record<ExportType, MessageDescriptor> = {
   aged_receivables: xm.helpReport,
   aged_payables: xm.helpReport,
   tax_rates: xm.helpRates,
+  payroll_ytd: xm.helpPayroll,
   unknown: xm.helpList,
 };
+
+/** The user guide (T-01-T59, docs/user-guide/move-from-xero.md) on the documentation site. */
+export const MOVE_GUIDE_URL = "/docs/user-guide/move-from-xero/";
 
 export const DATE_LABELS: Record<DateFormat, MessageDescriptor> = {
   dmy: xm.dmy,

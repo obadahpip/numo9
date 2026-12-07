@@ -1346,6 +1346,11 @@ export function practiceServiceSalesUrl(practice: string): string {
   return `/p/${practice}/service-sales`;
 }
 
+/** The practice's migrations board (T-01-T52): client organisations moving from Xero. */
+export function practiceMigrationsUrl(practice: string): string {
+  return `/p/${practice}/migrations`;
+}
+
 /** The practice's engagements (O-02-T12): board, list, detail. */
 export function practiceEngagementsUrl(practice: string): string {
   return `/p/${practice}/engagements`;

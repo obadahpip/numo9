@@ -33738,3 +33738,288 @@ msgstr ""
 
 msgid "A translation is written from a version of the same page in the other language."
 msgstr ""
+
+msgid "Code %(code)s is already Numo9's %(role)s account: give this Xero account another code on the Accounts tab."
+msgstr ""
+
+msgid "%(account)s already has transactions: its type can't change to %(subtype)s."
+msgstr ""
+
+msgid "The tax rate “%(name)s” has no Numo9 code: decide it on the Tax codes tab."
+msgstr ""
+
+msgid "The tax rate “%(name)s” has no mapping decision."
+msgstr ""
+
+msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
+msgstr ""
+
+msgid "The opening balances are already finalised: a conversion import can't change them."
+msgstr ""
+
+msgid "The organisation's opening balances are at %(date)s, not at the import's conversion date: change one of them so they agree."
+msgstr ""
+
+msgid "There's no trial balance as at %(date)s, the day before the conversion date: export it from Xero and add it to bring in the opening balances."
+msgstr ""
+
+msgid "Account %(code)s isn't in the imported chart of accounts."
+msgstr ""
+
+msgid "No %(role)s account for the 820 split."
+msgstr ""
+
+msgid "Xero trial balance at %(date)s"
+msgstr ""
+
+msgid "This report is as at %(as_at)s: the open documents must be as at %(day)s, the day before the conversion date."
+msgstr ""
+
+msgid "%(what)s is a credit, not a document owed: enter it as a correcting opening journal after the import."
+msgstr ""
+
+msgid "%(contact)s isn't among the imported contacts."
+msgstr ""
+
+msgid "%(number)s changed in Xero after it was imported (total %(xero)s, Numo9 %(numo9)s): revise it in Numo9."
+msgstr ""
+
+msgid "A refund to a customer (%(amount)s): record it on the credit note in Numo9."
+msgstr ""
+
+msgid "A refund from a supplier (%(amount)s): record it on the supplier credit in Numo9."
+msgstr ""
+
+msgid "%(amount)s of this payment to %(supplier)s pays no open bill: Numo9 doesn't keep a supplier prepayment from a payment — enter the bill or a supplier credit first."
+msgstr ""
+
+msgid "Imported from Xero: the source books show this balance on this day."
+msgstr ""
+
+msgid "This transfer isn't complete in the export: both bank accounts must be in it."
+msgstr ""
+
+msgid "This %(source)s isn't complete in the export (its bank line and the lines it was coded to): export the account transactions of every account."
+msgstr ""
+
+msgid "%(source)s lines can't be imported from the account transactions."
+msgstr ""
+
+msgid "%(account)s isn't a bank account."
+msgstr ""
+
+msgid "Opening stock from Xero"
+msgstr ""
+
+msgid "The item wasn't saved."
+msgstr ""
+
+msgid "The asset's account %(code)s isn't in the imported chart of accounts."
+msgstr ""
+
+msgid "%(employee)s isn't an employee in Numo9: add the worker, then import again."
+msgstr ""
+
+msgid "amounts"
+msgstr ""
+
+msgid "year-to-date opening"
+msgstr ""
+
+msgid "year-to-date openings"
+msgstr ""
+
+msgid "The last day paid by the other payroll system."
+msgstr ""
+
+msgid "Payroll year-to-date by employee"
+msgstr ""
+
+msgid "Gross pay (box 14)"
+msgstr ""
+
+msgid "Pensionable earnings (box 26)"
+msgstr ""
+
+msgid "Insurable earnings (box 24)"
+msgstr ""
+
+msgid "QPIP insurable earnings (box 56)"
+msgstr ""
+
+msgid "Taxable income (federal)"
+msgstr ""
+
+msgid "Taxable income (provincial)"
+msgstr ""
+
+msgid "CPP (box 16)"
+msgstr ""
+
+msgid "CPP2 (box 16A)"
+msgstr ""
+
+msgid "QPP (box 17)"
+msgstr ""
+
+msgid "QPP2 (box 17A)"
+msgstr ""
+
+msgid "EI (box 18)"
+msgstr ""
+
+msgid "QPIP (box 55)"
+msgstr ""
+
+msgid "CPP employer"
+msgstr ""
+
+msgid "CPP2 employer"
+msgstr ""
+
+msgid "QPP employer"
+msgstr ""
+
+msgid "QPP2 employer"
+msgstr ""
+
+msgid "EI employer"
+msgstr ""
+
+msgid "QPIP employer"
+msgstr ""
+
+msgid "Income tax (box 22)"
+msgstr ""
+
+msgid "Run the dry run first: it shows exactly what the import will do."
+msgstr ""
+
+msgid "This import is %(status)s: it can't be run now."
+msgstr ""
+
+msgid "The dry run rejected %(count)s rows: fix or skip them, run the dry run again, then import."
+msgstr ""
+
+msgid "Xero import — %(step)s"
+msgstr ""
+
+msgid "Your Xero import is done"
+msgstr ""
+
+msgid "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to Numo9 to check the tie-out."
+msgstr ""
+
+msgid "Give the account code and the date (YYYY-MM-DD)."
+msgstr ""
+
+msgid "This account ties out: Xero and Numo9 show the same balance."
+msgstr ""
+
+msgid "A Numo9 line of that amount: journal %(journal)s of %(date)s."
+msgstr ""
+
+msgid "This account isn't in Xero's trial balance: Numo9 posted to it (rounding, exchange, a suspense…)."
+msgstr ""
+
+msgid "No single Numo9 line has that amount: compare the month's lines below with Xero's."
+msgstr ""
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s more in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr ""
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr ""
+
+msgid "Imported cash account below zero"
+msgstr ""
+
+msgid "There is no correcting journal to propose for this exception."
+msgstr ""
+
+msgid "There's no such exception."
+msgstr ""
+
+msgid "%(account)s is %(balance)s after the import: cash on hand can't be negative — money was spent from it that was never put in (in Xero it was kept as a current asset, so nothing stopped it)."
+msgstr ""
+
+msgid "Correct %(account)s below zero: the money came from the shareholder (Xero import)"
+msgstr ""
+
+msgid "This import is finalised: correct the books with journals instead of undoing it."
+msgstr ""
+
+msgid "This import is already closed."
+msgstr ""
+
+msgid "Undo of the Xero import"
+msgstr ""
+
+msgid "Xero import undone"
+msgstr ""
+
+msgid "Undo of the Xero import: %(why)s"
+msgstr ""
+
+msgid "Books moved from Xero: finalised at %(date)s."
+msgstr ""
+
+msgid "This import is already finalised."
+msgstr ""
+
+msgid "The import has run."
+msgstr ""
+
+msgid "Import the files first."
+msgstr ""
+
+msgid "The difference with Xero is 0.00."
+msgstr ""
+
+msgid "No row was rejected."
+msgstr ""
+
+msgid "Every mapping decision is made."
+msgstr ""
+
+msgid "Every account has its GIFI code (or a decision)."
+msgstr ""
+
+msgid "Type the organisation's name, %(name)s, to confirm."
+msgstr ""
+
+msgid "The difference with Xero is %(difference)s: it must be 0.00."
+msgstr ""
+
+msgid "%(count)s rows were rejected."
+msgstr ""
+
+msgid "%(count)s mapping decisions are still to review."
+msgstr ""
+
+msgid "%(count)s accounts have no GIFI code and no decision."
+msgstr ""
+
+msgid "Your books are now in Numo9"
+msgstr ""
+
+msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Source file"
+msgstr ""
+
+msgid "Source row"
+msgstr ""
+
+msgid "Before → after"
+msgstr ""
+
+msgid "Import audit"
+msgstr ""
+
+msgid "Import audit report"
+msgstr ""

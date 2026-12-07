@@ -68,11 +68,14 @@ HOME = "portal.home.read"
 
 
 class PortalView(APIView):
-    """Base of the portal's organisation views: ``PortalMember`` first, so anyone without portal
-    access to the organisation — a stranger, a member whose portal access is off, practice staff
-    not viewing as the client — gets the same 404 before any 403 / 402 (O-05-T19)."""
+    """Base of the portal's organisation views. ``RequiresPermission`` first, as on every other
+    organisation route (A-03, the RBAC matrix): anonymous → unauthenticated, a stranger → the 404
+    of an unknown organisation, a member or practice role without the section's permission → 403
+    ``permission.denied``. Then ``PortalMember``: anyone else without portal access — a member
+    whose portal access is off, practice staff not viewing as the client — gets 404 before any
+    402 (O-05-T19)."""
 
-    permission_classes = [PortalMember, RequiresPermission, ReadOnlyGuard, RequiresFeature]
+    permission_classes = [RequiresPermission, PortalMember, ReadOnlyGuard, RequiresFeature]
 
 
 def role_label(role: str | None) -> str | None:

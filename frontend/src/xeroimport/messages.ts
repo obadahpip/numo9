@@ -13,6 +13,11 @@ export const xm = defineMessages({
       "Export your files from Xero, drop them here and check what Numo9 found. Nothing is written to your books until you import.",
     description: "Text under the heading",
   },
+  guide: {
+    id: "xeroImport.guide",
+    defaultMessage: "Read the guide: how to export each file from Xero and what each step does",
+    description: "Link to the Move from Xero to Numo9 guide",
+  },
   steps: {
     id: "xeroImport.steps",
     defaultMessage: "Move to Numo9 steps",
@@ -302,6 +307,11 @@ export const xm = defineMessages({
     defaultMessage: "Tax rates list",
     description: "Export type",
   },
+  typePayroll: {
+    id: "xeroImport.type.payrollYtd",
+    defaultMessage: "Payroll year-to-date by employee",
+    description: "Export type (the client's payroll system, not Xero)",
+  },
   typeUnknown: {
     id: "xeroImport.type.unknown",
     defaultMessage: "Unknown file",
@@ -323,6 +333,12 @@ export const xm = defineMessages({
     defaultMessage:
       "Copy the tax rates page into a spreadsheet with its name, rate and component columns.",
     description: "How to export: tax rates",
+  },
+  helpPayroll: {
+    id: "xeroImport.help.payroll",
+    defaultMessage:
+      "From the payroll system you used until now, export each employee's year-to-date totals (gross pay, CPP, EI, income tax…) as at the day before your conversion date.",
+    description: "How to export: payroll year-to-date",
   },
   mapTitle: {
     id: "xeroImport.mapTitle",
