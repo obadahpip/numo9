@@ -18561,12 +18561,10 @@ msgstr "Le projet d’une ligne n’appartient pas à cette organisation."
 
 #, python-format
 msgid "Already used on %(bill)s (%(date)s)"
-msgstr ""
+msgstr "Déjà utilisé sur %(bill)s (%(date)s)"
 
-#, fuzzy
-#| msgid "There's no journal with this id in this organisation."
 msgid "There's no bill with this id in this organisation."
-msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de facture fournisseur avec cet identifiant dans cette organisation."
 
 msgid "Those payment terms don't exist."
 msgstr "Ces conditions de paiement n’existent pas."
@@ -18575,85 +18573,59 @@ msgstr "Ces conditions de paiement n’existent pas."
 msgid "That %(field)s doesn't exist."
 msgstr "Ce champ (%(field)s) n’existe pas."
 
-#, fuzzy
-#| msgid "The end date is before the start date."
 msgid "The due date is before the bill date."
-msgstr "La date de fin est antérieure à la date de début."
+msgstr "La date d’échéance précède la date de la facture fournisseur."
 
 #, python-format
 msgid "There's no %(tab)s tab on the bills list."
 msgstr "La liste des factures fournisseurs n’a pas d’onglet %(tab)s."
 
-#, fuzzy
-#| msgid "Only a draft can be posted."
 msgid "Only a draft bill can be edited: void it to correct it."
-msgstr "Seul un brouillon peut être passé."
+msgstr "Seule une facture fournisseur en brouillon peut être modifiée : annulez-la pour la corriger."
 
 msgid "Someone else saved this bill: reload it to see their changes."
-msgstr ""
+msgstr "Quelqu’un d’autre a enregistré cette facture fournisseur : rechargez-la pour voir ses modifications."
 
-#, fuzzy
-#| msgid "Only a draft can be posted."
 msgid "Only a draft bill can be deleted: void a posted bill."
-msgstr "Seul un brouillon peut être passé."
+msgstr "Seule une facture fournisseur en brouillon peut être supprimée : annulez une facture fournisseur comptabilisée."
 
-#, fuzzy
-#| msgid "Create, edit and give the practice's roles"
 msgid "There's no such purchase order."
-msgstr "Créer, modifier et attribuer les rôles du cabinet"
+msgstr "Ce bon de commande n’existe pas."
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "There's no such goods receipt."
-msgstr "bons de commande"
+msgstr "Ce bon de réception n’existe pas."
 
-#, fuzzy
-#| msgid "Ask for the tiles, aging or suppliers section."
 msgid "Ask for the tiles, aging, suppliers or discounts section."
-msgstr "Demandez la section des tuiles, de l’échéancier ou des fournisseurs."
+msgstr "Demandez la section des tuiles, du classement chronologique, des fournisseurs ou des escomptes."
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "Draft purchase order"
-msgstr "bons de commande"
+msgstr "Bon de commande en brouillon"
 
-#, fuzzy
-#| msgid "Purchase order"
 msgid "Purchase orders"
-msgstr "Bon de commande"
+msgstr "Bons de commande"
 
-#, fuzzy
-#| msgid "invoice number"
 msgid "Bill without a supplier number"
-msgstr "numéro de facture"
+msgstr "Facture fournisseur sans numéro du fournisseur"
 
-#, fuzzy
-#| msgid "Bill"
 msgid "Bills"
-msgstr "Facture fournisseur"
+msgstr "Factures fournisseurs"
 
 msgid "Expense claims"
 msgstr "Demandes de remboursement de dépenses"
 
-#, fuzzy, python-format
-#| msgid "%(journal)s isn't waiting for approval."
+#, python-format
 msgid "%(order)s isn't waiting for approval."
-msgstr "%(journal)s n'attend pas d'approbation."
+msgstr "%(order)s n’est pas en attente d’approbation."
 
-#, fuzzy
-#| msgid "Add at least one product before activating this package."
 msgid "Add at least one line with an amount before approving."
-msgstr "Ajoutez au moins un produit avant d’activer ce forfait."
+msgstr "Ajoutez au moins une ligne comportant un montant avant d’approuver."
 
-#, fuzzy
-#| msgid "You wrote or submitted %(journal)s: someone else must approve or reject it."
 msgid "You wrote or submitted this purchase order: someone else must approve it."
-msgstr "Vous avez rédigé ou soumis %(journal)s : une autre personne doit l'approuver ou le refuser."
+msgstr "Vous avez rédigé ou soumis ce bon de commande : quelqu’un d’autre doit l’approuver."
 
-#, fuzzy, python-format
-#| msgid "This override request is already %(status)s."
+#, python-format
 msgid "%(order)s isn't a draft."
-msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+msgstr "%(order)s n’est pas un brouillon."
 
 #, python-format
 msgid "%(order)s is %(status)s: it can't be cancelled or closed."
@@ -18665,94 +18637,72 @@ msgstr "paiements de factures fournisseurs"
 msgid "cheques"
 msgstr "chèques"
 
-#, fuzzy
-#| msgid "supplier statements"
 msgid "supplier bank details"
-msgstr "relevés des fournisseurs"
+msgstr "coordonnées bancaires du fournisseur"
 
-#, fuzzy
-#| msgid "Choose the cheques to print."
 msgid "Choose EFT, cheque or bank payment."
-msgstr "Choisissez les chèques à imprimer."
+msgstr "Choisissez TEF, chèque ou paiement bancaire."
 
-#, fuzzy
-#| msgid "Add at least one allocation line."
 msgid "Add at least one bill to the batch."
-msgstr "Ajoutez au moins une ligne de ventilation."
+msgstr "Ajoutez au moins une facture fournisseur au lot."
 
-#, fuzzy
-#| msgid "Each bill appears once in the plan."
 msgid "Each bill appears once in a batch."
-msgstr "Chaque facture fournisseur figure une seule fois dans le plan."
+msgstr "Chaque facture fournisseur figure une seule fois dans un lot."
 
-#, fuzzy
-#| msgid "Only a draft can be posted."
 msgid "Only a draft batch can be changed."
-msgstr "Seul un brouillon peut être passé."
+msgstr "Seul un lot en brouillon peut être modifié."
 
-#, fuzzy
-#| msgid "Only a draft purchase order can be deleted: cancel it instead."
 msgid "This batch's payments are posted: cancel it instead."
-msgstr "Seul un bon de commande en brouillon peut être supprimé : annulez-le plutôt."
+msgstr "Les paiements de ce lot sont comptabilisés : annulez-le plutôt."
 
 #, python-format
 msgid "%(bill)s isn't an approved bill awaiting payment."
 msgstr "%(bill)s n’est pas une facture fournisseur approuvée en attente de paiement."
 
-#, fuzzy, python-format
-#| msgid "%(bill)s has %(owed)s open: %(amount)s is more than it is owed."
+#, python-format
 msgid "%(bill)s has %(owed)s open: the payment settles %(amount)s."
-msgstr "%(bill)s a %(owed)s d’ouvert : %(amount)s dépasse le montant dû."
+msgstr "%(bill)s a un solde ouvert de %(owed)s : le paiement règle %(amount)s."
 
 #, python-format
 msgid "%(supplier)s can't be paid by EFT: %(why)s"
-msgstr ""
+msgstr "%(supplier)s ne peut pas être payé par TEF : %(why)s"
 
-#, fuzzy
-#| msgid "Only a draft quote can be deleted."
 msgid "Only a draft cheque batch issues cheques."
-msgstr "Seule une soumission en brouillon peut être supprimée."
+msgstr "Seul un lot de chèques en brouillon émet des chèques."
 
 msgid "EFT batches make a file and cheque batches issue cheques."
-msgstr ""
+msgstr "Les lots de TEF produisent un fichier et les lots de chèques émettent des chèques."
 
 msgid "Only an EFT batch with its file ready can be marked as sent."
-msgstr ""
+msgstr "Seul un lot de TEF dont le fichier est prêt peut être marqué comme envoyé."
 
-#, fuzzy
-#| msgid "Say why the payment is deleted."
 msgid "Say why the batch is cancelled."
-msgstr "Indiquez pourquoi le paiement est supprimé."
+msgstr "Indiquez pourquoi le lot est annulé."
 
 msgid "A confirmed or cancelled batch can't be cancelled."
-msgstr ""
+msgstr "Un lot confirmé ou annulé ne peut pas être annulé."
 
-#, fuzzy, python-format
-#| msgid "Cheque %(number)s is %(status)s: it can't be printed."
+#, python-format
 msgid "Cheque %(number)s has cleared: the batch can't be cancelled."
-msgstr "Le chèque %(number)s est %(status)s : il ne peut pas être imprimé."
+msgstr "Le chèque %(number)s a été compensé : le lot ne peut pas être annulé."
 
 msgid "Only an approved purchase order can be billed."
-msgstr ""
+msgstr "Seul un bon de commande approuvé peut être facturé."
 
-#, fuzzy
-#| msgid "Create, edit and give the practice's roles"
 msgid "That receipt isn't one of this purchase order's."
-msgstr "Créer, modifier et attribuer les rôles du cabinet"
+msgstr "Cette réception n’appartient pas à ce bon de commande."
 
 msgid "Everything received on this purchase order is billed already."
-msgstr ""
+msgstr "Tout ce qui a été reçu sur ce bon de commande est déjà facturé."
 
 msgid "EFT payment in transit until the bank confirms the file"
-msgstr ""
+msgstr "Paiement TEF en transit jusqu’à ce que la banque confirme le fichier"
 
 msgid "The organisation has no accounts payable account: add it to the chart."
 msgstr "L’organisation n’a aucun compte de comptes fournisseurs : ajoutez-le au plan comptable."
 
-#, fuzzy
-#| msgid "The total must be more than 0.00."
 msgid "A bill payment is more than zero."
-msgstr "Le total doit être supérieur à 0,00."
+msgstr "Un paiement de facture fournisseur est supérieur à zéro."
 
 #, python-format
 msgid "%(bill)s is in %(currency)s: pay it from a %(currency)s account."
@@ -18762,149 +18712,127 @@ msgstr "%(bill)s est en %(currency)s : payez-la à partir d’un compte en %(cur
 msgid "%(bill)s is another supplier's bill."
 msgstr "%(bill)s est la facture d’un autre fournisseur."
 
-#, fuzzy, python-format
-#| msgid "A credit can't be applied before its own date (%(date)s)."
+#, python-format
 msgid "A bill can't be paid before its own date (%(date)s)."
-msgstr "Un crédit ne peut pas être appliqué avant sa propre date (%(date)s)."
+msgstr "Une facture fournisseur ne peut pas être payée avant sa propre date (%(date)s)."
 
-#, fuzzy, python-format
-#| msgid "This override request is already %(status)s."
+#, python-format
 msgid "This payment is already %(status)s."
-msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+msgstr "Ce paiement est déjà %(status)s."
 
-#, fuzzy, python-format
-#| msgid "Amount due (%(currency)s)"
+#, python-format
 msgid "Payment to %(contact)s"
-msgstr "Montant dû (%(currency)s)"
+msgstr "Paiement à %(contact)s"
 
-#, fuzzy, python-format
-#| msgid "staff status"
+#, python-format
 msgid "This batch is %(status)s."
-msgstr "statut d’employé"
+msgstr "Ce lot est %(status)s."
 
 msgid "Post the batch's payments before confirming it."
-msgstr ""
+msgstr "Comptabilisez les paiements du lot avant de le confirmer."
 
 #, python-format
 msgid "Payment batch %(batch)s confirmed by the bank"
-msgstr ""
+msgstr "Lot de paiements %(batch)s confirmé par la banque"
 
-#, fuzzy
-#| msgid "Say why the payment is deleted."
 msgid "Say why the payment is voided."
-msgstr "Indiquez pourquoi le paiement est supprimé."
+msgstr "Indiquez pourquoi le paiement est annulé."
 
 msgid "This payment is already void."
 msgstr "Ce paiement est déjà annulé."
 
-#, fuzzy, python-format
-#| msgid "Correction of the opening balances at %(date)s — %(reason)s"
+#, python-format
 msgid "Void of payment to %(contact)s — %(reason)s"
-msgstr "Correction des soldes d’ouverture au %(date)s — %(reason)s"
+msgstr "Annulation du paiement à %(contact)s — %(reason)s"
 
-#, fuzzy
-#| msgid "Choose the day of the fiscal year end."
 msgid "Choose to apply or skip the discount."
-msgstr "Choisissez le jour de fin d’exercice."
+msgstr "Choisissez d’appliquer ou de laisser tomber l’escompte."
 
-#, fuzzy
-#| msgid "Say why the return is amended."
 msgid "Say why the discount is applied or skipped."
-msgstr "Indiquez pourquoi la déclaration est modifiée."
+msgstr "Indiquez pourquoi l’escompte est appliqué ou laissé tomber."
 
 msgid "The discount of a posted payment can't be changed: void the payment instead."
-msgstr ""
+msgstr "L’escompte d’un paiement comptabilisé ne peut pas être modifié : annulez plutôt le paiement."
 
 msgid "Give the discount to apply: the bill's terms offer none."
-msgstr ""
+msgstr "Indiquez l’escompte à appliquer : les conditions de la facture fournisseur n’en prévoient aucun."
 
 msgid "With that discount the payment settles more than the bill owes."
-msgstr ""
+msgstr "Avec cet escompte, le paiement règle plus que ce que doit la facture fournisseur."
 
 msgid "Add a Holdbacks payable account to the chart of accounts to post holdbacks."
-msgstr ""
+msgstr "Ajoutez un compte Retenues de garantie à payer au plan comptable pour comptabiliser les retenues de garantie."
 
-#, fuzzy
-#| msgid "bank account"
 msgid "Holdback"
-msgstr "compte bancaire"
+msgstr "Retenue de garantie"
 
 msgid "The holdback is more than the amount owed on the bill."
-msgstr ""
+msgstr "La retenue de garantie dépasse le montant dû sur la facture fournisseur."
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
+#, python-format
 msgid "Bill %(number)s — %(contact)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Facture fournisseur %(number)s — %(contact)s"
 
 msgid "Enter the supplier's invoice number before approving the bill."
-msgstr ""
+msgstr "Entrez le numéro de facture du fournisseur avant d’approuver la facture fournisseur."
 
-#, fuzzy, python-format
-#| msgid "This override request is already %(status)s."
+#, python-format
 msgid "%(supplier)s's invoice %(number)s is already on %(bill)s."
-msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+msgstr "La facture %(number)s de %(supplier)s figure déjà sur %(bill)s."
 
-#, fuzzy, python-format
-#| msgid "This override request is already %(status)s."
+#, python-format
 msgid "%(bill)s is already %(status)s."
-msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+msgstr "%(bill)s est déjà %(status)s."
 
 msgid "Every line with an amount needs an account before the bill is approved."
-msgstr ""
+msgstr "Chaque ligne comportant un montant doit avoir un compte avant l’approbation de la facture fournisseur."
 
 msgid "A bill's total must be more than zero: for money the supplier owes you, enter a supplier credit."
-msgstr ""
+msgstr "Le total d’une facture fournisseur doit être supérieur à zéro : pour un montant que le fournisseur vous doit, saisissez un crédit fournisseur."
 
-#, fuzzy
-#| msgid "You wrote or submitted %(journal)s: someone else must approve or reject it."
 msgid "You wrote or submitted this bill: someone else must approve it."
-msgstr "Vous avez rédigé ou soumis %(journal)s : une autre personne doit l'approuver ou le refuser."
+msgstr "Vous avez rédigé ou soumis cette facture fournisseur : quelqu’un d’autre doit l’approuver."
 
 #, python-format
 msgid "%(why)s: you aren't one of them."
-msgstr ""
+msgstr "%(why)s : vous n’en faites pas partie."
 
 msgid "The bill doesn't match its purchase order and receipts: review the match panel and approve with variance."
-msgstr ""
+msgstr "La facture fournisseur ne correspond pas à son bon de commande et à ses réceptions : examinez le panneau de rapprochement et approuvez avec l’écart."
 
 #, python-format
 msgid "%(bill)s has no holdback to release."
-msgstr ""
+msgstr "%(bill)s n’a pas de retenue de garantie à libérer."
 
 #, python-format
 msgid "Release between 0.01 and %(held)s: that is what is still held."
-msgstr ""
+msgstr "Libérez entre 0,01 et %(held)s : c’est ce qui est encore retenu."
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
+#, python-format
 msgid "Holdback released — bill %(number)s, %(contact)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Retenue de garantie libérée — facture fournisseur %(number)s, %(contact)s"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Holdback released"
-msgstr "Comptable"
+msgstr "Retenue de garantie libérée"
 
 msgid "it's an opening balance of the conversion — correct it with a correcting opening journal."
 msgstr "c’est un solde d’ouverture de la conversion — corrigez-le au moyen d’une écriture d’ouverture de correction."
 
 msgid "remove its payments first."
-msgstr ""
+msgstr "retirez d’abord ses paiements."
 
 msgid "supplier credits are applied to it."
 msgstr "des crédits fournisseurs y sont appliqués."
 
 msgid "reverse the holdback release first."
-msgstr ""
+msgstr "contrepassez d’abord la libération de la retenue de garantie."
 
 msgid "only bills awaiting payment can be voided; delete a draft instead."
-msgstr ""
+msgstr "seules les factures fournisseurs en attente de paiement peuvent être annulées; supprimez plutôt un brouillon."
 
-#, fuzzy, python-format
-#| msgid "invoice number"
+#, python-format
 msgid "Void of bill %(number)s"
-msgstr "numéro de facture"
+msgstr "Annulation de la facture fournisseur %(number)s"
 
 msgid "A billable expense needs the project it is for."
 msgstr "Une dépense refacturable a besoin du projet auquel elle se rapporte."
@@ -18947,20 +18875,16 @@ msgstr "Indiquez pourquoi le chèque est annulé."
 msgid "Cheque %(number)s pays posted bill payments: void it with its payments so they are reversed."
 msgstr "Le chèque %(number)s paie des paiements comptabilisés : annulez-le avec ses paiements pour qu’ils soient contrepassés."
 
-#, fuzzy, python-format
-#| msgid "Cheque %(number)s was already used on %(account)s."
+#, python-format
 msgid "Cheque %(number)s voided: %(reason)s"
-msgstr "Le chèque %(number)s a déjà été utilisé sur %(account)s."
+msgstr "Chèque %(number)s annulé : %(reason)s"
 
-#, fuzzy
-#| msgid "Only a draft supplier credit can be edited."
 msgid "Only an issued or printed cheque can be reprinted."
-msgstr "Seul un crédit fournisseur en brouillon peut être modifié."
+msgstr "Seul un chèque émis ou imprimé peut être réimprimé."
 
-#, fuzzy, python-format
-#| msgid "Credit note %(number)s"
+#, python-format
 msgid "Reprinted as %(number)s"
-msgstr "Note de crédit %(number)s"
+msgstr "Réimprimé sous le numéro %(number)s"
 
 msgid "Open POs"
 msgstr "Bons ouverts"
@@ -18982,22 +18906,22 @@ msgstr "engagements"
 
 #, python-format
 msgid "%(supplier)s is paid more than an EFT file can carry (99,999,999.99)."
-msgstr ""
+msgstr "%(supplier)s reçoit plus qu’un fichier TEF ne peut contenir (99 999 999,99)."
 
 #, python-format
 msgid "Add EFT bank details for %(suppliers)s, or take them out of the batch."
-msgstr ""
+msgstr "Ajoutez les coordonnées bancaires TEF de %(suppliers)s, ou retirez-les du lot."
 
 msgid "Only a draft EFT batch makes a CPA 005 file."
-msgstr ""
+msgstr "Seul un lot de TEF en brouillon produit un fichier CPA 005."
 
 #, python-format
 msgid "Complete the EFT settings of %(account)s first: %(fields)s."
-msgstr ""
+msgstr "Complétez d’abord les paramètres TEF de %(account)s : %(fields)s."
 
 #, python-format
 msgid "%(bill)s from %(supplier)s on %(date)s for %(total)s looks like this bill."
-msgstr ""
+msgstr "%(bill)s de %(supplier)s du %(date)s pour %(total)s ressemble à cette facture fournisseur."
 
 #, python-format
 msgid "Purchase order %(number)s from %(organisation)s"
@@ -19010,7 +18934,7 @@ msgid "Add at least one email address to send the purchase order to."
 msgstr "Ajoutez au moins une adresse courriel à laquelle envoyer le bon de commande."
 
 msgid "There's no expense claim with this id in this organisation."
-msgstr ""
+msgstr "Il n’y a pas de demande de remboursement de dépenses avec cet identifiant dans cette organisation."
 
 msgid "Enter the kilometres driven."
 msgstr "Entrez les kilomètres parcourus."
@@ -19040,28 +18964,28 @@ msgid "You can submit your own expense claims only."
 msgstr "Vous ne pouvez soumettre que vos propres notes de frais."
 
 msgid "Add at least one receipt or trip with an amount before submitting."
-msgstr ""
+msgstr "Ajoutez au moins un reçu ou un déplacement comportant un montant avant de soumettre."
 
 msgid "Choose a category for every receipt."
-msgstr ""
+msgstr "Choisissez une catégorie pour chaque reçu."
 
 #, python-format
 msgid "Attach the receipt for %(line)s: receipts are required above %(limit)s."
-msgstr ""
+msgstr "Joignez le reçu pour %(line)s : les reçus sont exigés au-delà de %(limit)s."
 
 #, python-format
 msgid "%(claim)s has already been submitted."
-msgstr ""
+msgstr "%(claim)s a déjà été soumise."
 
 #, python-format
 msgid "%(claim)s isn't waiting for approval."
-msgstr ""
+msgstr "%(claim)s n’est pas en attente d’approbation."
 
 msgid "This is your own expense claim: someone else must approve or reject it."
-msgstr ""
+msgstr "C’est votre propre demande de remboursement : quelqu’un d’autre doit l’approuver ou la refuser."
 
 msgid "Say why the claim is rejected."
-msgstr ""
+msgstr "Indiquez pourquoi la demande est refusée."
 
 msgid "Add an Unpaid expense claims account to the chart of accounts to reimburse claims."
 msgstr "Ajoutez un compte Notes de frais à payer au plan comptable pour rembourser les notes de frais."
@@ -19083,137 +19007,99 @@ msgstr "Note de frais %(number)s — %(contact)s"
 
 #, python-format
 msgid "No mileage rate is set for %(day)s."
-msgstr ""
+msgstr "Aucun taux de kilométrage n’est fixé pour le %(day)s."
 
-#, fuzzy
-#| msgid "Email received"
 msgid "Partially received"
-msgstr "Courriel reçu"
+msgstr "Partiellement reçu"
 
 #, fuzzy
 #| msgid "Bill"
 msgid "Billed"
 msgstr "Facture fournisseur"
 
-#, fuzzy
-#| msgid "delivery event at"
 msgid "delivery attention"
-msgstr "événement de livraison le"
+msgstr "à l’attention de (livraison)"
 
-#, fuzzy
-#| msgid "email address"
 msgid "delivery address"
-msgstr "adresse courriel"
+msgstr "adresse de livraison"
 
-#, fuzzy
-#| msgid "delivery event at"
 msgid "delivery date"
-msgstr "événement de livraison le"
+msgstr "date de livraison"
 
-#, fuzzy
-#| msgid "delivery event at"
 msgid "delivery instructions"
-msgstr "événement de livraison le"
+msgstr "instructions de livraison"
 
 msgid "total when approved"
-msgstr ""
+msgstr "total à l’approbation"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "purchase order"
-msgstr "bons de commande"
+msgstr "bon de commande"
 
 msgid "purchase orders"
 msgstr "bons de commande"
 
 msgid "PO"
-msgstr ""
+msgstr "BC"
 
-#, fuzzy
-#| msgid "Received"
 msgid "received"
-msgstr "Reçu"
+msgstr "reçu"
 
-#, fuzzy
-#| msgid "bills"
 msgid "billed"
-msgstr "factures fournisseurs"
+msgstr "facturé"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "purchase order line"
-msgstr "bons de commande"
+msgstr "ligne de bon de commande"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "purchase order lines"
-msgstr "bons de commande"
+msgstr "lignes de bon de commande"
 
-#, fuzzy
-#| msgid "Received"
 msgid "date received"
-msgstr "Reçu"
+msgstr "date de réception"
 
-#, fuzzy
-#| msgid "Received"
 msgid "received by"
-msgstr "Reçu"
+msgstr "reçu par"
 
-#, fuzzy
-#| msgid "receipt sent at"
 msgid "goods receipt"
-msgstr "reçu envoyé le"
+msgstr "bon de réception"
 
-#, fuzzy
-#| msgid "receipt sent at"
 msgid "goods receipts"
-msgstr "reçu envoyé le"
+msgstr "bons de réception"
 
 msgid "goods receipt line"
-msgstr ""
+msgstr "ligne de bon de réception"
 
 msgid "goods receipt lines"
-msgstr ""
+msgstr "lignes de bon de réception"
 
-#, fuzzy
-#| msgid "first payment"
 msgid "Awaiting payment"
-msgstr "premier paiement"
+msgstr "En attente de paiement"
 
 msgid "Partially paid"
-msgstr ""
+msgstr "Partiellement payée"
 
 msgid "No holdback"
-msgstr ""
+msgstr "Aucune retenue de garantie"
 
-#, fuzzy
-#| msgid "Percent off"
 msgid "Percent of the total"
-msgstr "Pourcentage de rabais"
+msgstr "Pourcentage du total"
 
-#, fuzzy
-#| msgid "invoice number"
 msgid "supplier invoice number"
-msgstr "numéro de facture"
+msgstr "numéro de facture du fournisseur"
 
 msgid "holdback"
-msgstr ""
+msgstr "retenue de garantie"
 
 msgid "holdback value"
-msgstr ""
+msgstr "valeur de la retenue de garantie"
 
-#, fuzzy
-#| msgid "bank account"
 msgid "holdback amount"
-msgstr "compte bancaire"
+msgstr "montant de la retenue de garantie"
 
 msgid "holdback released"
-msgstr ""
+msgstr "retenue de garantie libérée"
 
-#, fuzzy
-#| msgid "amount due"
 msgid "amount paid"
-msgstr "montant dû"
+msgstr "montant payé"
 
 msgid "supplier credits applied"
 msgstr "crédits fournisseurs appliqués"
@@ -19224,18 +19110,14 @@ msgstr "Crédits fournisseurs appliqués à la facture fournisseur (E-03-T06) : 
 msgid "A bill still unpaid at the conversion date, entered with the conversion balances: it posts nothing itself (the opening journal carries Accounts payable)."
 msgstr "Une facture fournisseur encore impayée à la date de conversion, saisie avec les soldes de conversion : elle ne comptabilise rien elle-même (l’écriture d’ouverture porte les comptes fournisseurs)."
 
-#, fuzzy
-#| msgid "journal"
 msgid "void journal"
-msgstr "écriture"
+msgstr "écriture d’annulation"
 
 msgid "bills"
 msgstr "factures fournisseurs"
 
-#, fuzzy
-#| msgid "Created"
 msgid "Draft bill"
-msgstr "Créé"
+msgstr "Facture fournisseur en brouillon"
 
 msgid "billable to a customer"
 msgstr "refacturable à un client"
@@ -19246,86 +19128,56 @@ msgstr "refacturable à"
 msgid "interest included"
 msgstr "intérêts inclus"
 
-#, fuzzy
-#| msgid "Declined"
 msgid "bill lines"
-msgstr "Refusée"
+msgstr "lignes de facture fournisseur"
 
-#, fuzzy
-#| msgid "Before tax"
 msgid "more than"
-msgstr "Avant taxes"
+msgstr "plus de"
 
-#, fuzzy
-#| msgid "Approved"
 msgid "approvers"
-msgstr "Approuvée"
+msgstr "approbateurs"
 
 msgid "approval routing rule"
-msgstr ""
+msgstr "règle d’acheminement des approbations"
 
 msgid "approval routing rules"
-msgstr ""
+msgstr "règles d’acheminement des approbations"
 
-#, fuzzy
-#| msgid "Email received"
 msgid "Partially applied"
-msgstr "Courriel reçu"
+msgstr "Partiellement appliqué"
 
-#, fuzzy
-#| msgid "invoice number"
 msgid "supplier's credit note number"
-msgstr "numéro de facture"
+msgstr "numéro de la note de crédit du fournisseur"
 
-#, fuzzy
-#| msgid "Created"
 msgid "credited bill"
-msgstr "Créé"
+msgstr "facture fournisseur créditée"
 
-#, fuzzy
-#| msgid "amount due"
 msgid "amount applied"
-msgstr "montant dû"
+msgstr "montant appliqué"
 
-#, fuzzy
-#| msgid "amount due"
 msgid "amount refunded"
-msgstr "montant dû"
+msgstr "montant remboursé"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "supplier credit"
-msgstr "fournisseur"
+msgstr "crédit fournisseur"
 
-#, fuzzy
-#| msgid "supplier"
 msgid "supplier credits"
-msgstr "fournisseur"
+msgstr "crédits fournisseurs"
 
-#, fuzzy
-#| msgid "Line of credit"
 msgid "Supplier credit"
-msgstr "Marge de crédit"
+msgstr "Crédit fournisseur"
 
-#, fuzzy
-#| msgid "supplier statement line"
 msgid "supplier credit line"
-msgstr "ligne de relevé du fournisseur"
+msgstr "ligne de crédit fournisseur"
 
-#, fuzzy
-#| msgid "supplier statement lines"
 msgid "supplier credit lines"
-msgstr "lignes de relevé du fournisseur"
+msgstr "lignes de crédit fournisseur"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "supplier credit application"
-msgstr "Créer des organisations clientes"
+msgstr "application de crédit fournisseur"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "supplier credit applications"
-msgstr "Créer des organisations clientes"
+msgstr "applications de crédit fournisseur"
 
 msgid "supplier credit refund"
 msgstr "remboursement de crédit fournisseur"
@@ -19334,7 +19186,7 @@ msgid "supplier credit refunds"
 msgstr "remboursements de crédits fournisseurs"
 
 msgid "Approve"
-msgstr ""
+msgstr "Approuver"
 
 msgid "supplier invoice number pattern"
 msgstr "modèle de numéro de facture du fournisseur"
@@ -19367,25 +19219,25 @@ msgid "Mileage"
 msgstr "Kilométrage"
 
 msgid "Provinces"
-msgstr ""
+msgstr "Provinces"
 
 msgid "Territories (YT, NT, NU)"
-msgstr ""
+msgstr "Territoires (YT, NT, NU)"
 
 msgid "rate per km, first tier"
-msgstr ""
+msgstr "taux par km, premier palier"
 
 msgid "rate per km, after the threshold"
-msgstr ""
+msgstr "taux par km, après le seuil"
 
 msgid "tier threshold (km per year)"
-msgstr ""
+msgstr "seuil du palier (km par année)"
 
 msgid "mileage rate"
-msgstr ""
+msgstr "taux de kilométrage"
 
 msgid "mileage rates"
-msgstr ""
+msgstr "taux de kilométrage"
 
 msgid "claimant"
 msgstr "demandeur"
@@ -19456,18 +19308,14 @@ msgstr "fichier créé le"
 msgid "reason for cancelling"
 msgstr "motif de l’annulation"
 
-#, fuzzy
-#| msgid "ledger account"
 msgid "clearing account"
-msgstr "compte du grand livre"
+msgstr "compte de passage"
 
 msgid "EFT payments credit this clearing account until the bank confirms the file (E-06-T02); confirming moves the total to the bank account."
-msgstr ""
+msgstr "Les paiements TEF créditent ce compte de passage jusqu’à ce que la banque confirme le fichier (E-06-T02); la confirmation transfère le total au compte bancaire."
 
-#, fuzzy
-#| msgid "Manual journal"
 msgid "clearing journal"
-msgstr "Écriture de journal manuelle"
+msgstr "écriture de passage"
 
 msgid "payment batch"
 msgstr "lot de paiements"
@@ -19476,20 +19324,16 @@ msgid "payment batches"
 msgstr "lots de paiements"
 
 msgid "Automatic (the payment term's window)"
-msgstr ""
+msgstr "Automatique (le délai de la condition de paiement)"
 
 msgid "Entered"
-msgstr ""
+msgstr "Saisi"
 
-#, fuzzy
-#| msgid "Applied for"
 msgid "Applied by override"
-msgstr "Demande présentée"
+msgstr "Appliqué par dérogation"
 
-#, fuzzy
-#| msgid "credit limit override"
 msgid "Skipped by override"
-msgstr "dérogation à la limite de crédit"
+msgstr "Laissé tombé par dérogation"
 
 msgid "In a batch, not posted"
 msgstr "Dans un lot, non comptabilisé"
@@ -19497,15 +19341,11 @@ msgstr "Dans un lot, non comptabilisé"
 msgid "early-payment discount"
 msgstr "escompte pour paiement anticipé"
 
-#, fuzzy
-#| msgid "discount"
 msgid "discount set by"
-msgstr "rabais"
+msgstr "escompte fixé par"
 
-#, fuzzy
-#| msgid "reason for the amendment"
 msgid "reason for the discount override"
-msgstr "motif de la modification"
+msgstr "motif de la dérogation à l’escompte"
 
 msgid "amount in base currency"
 msgstr "montant en devise de base"
@@ -19571,10 +19411,10 @@ msgid "destination data centre"
 msgstr ""
 
 msgid "originator short name"
-msgstr ""
+msgstr "nom abrégé de l’émetteur"
 
 msgid "originator long name"
-msgstr ""
+msgstr "nom complet de l’émetteur"
 
 #, fuzzy
 #| msgid "institution number"
@@ -19596,33 +19436,23 @@ msgstr "numéro de transit"
 msgid "transaction code"
 msgstr "code de motif"
 
-#, fuzzy
-#| msgid "ledger account"
 msgid "EFT clearing account"
-msgstr "compte du grand livre"
+msgstr "compte de passage TEF"
 
-#, fuzzy
-#| msgid "organisation settings"
 msgid "EFT originator settings"
-msgstr "paramètres de l’organisation"
+msgstr "paramètres d’émetteur TEF"
 
-#, fuzzy
-#| msgid "Number"
 msgid "account number"
-msgstr "Numéro"
+msgstr "numéro de compte"
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose a clearing account of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez un compte de passage de cette organisation."
 
-#, fuzzy
-#| msgid "Line %(line)d: choose an account of this organisation."
 msgid "The EFT clearing account is a Clearing account of this organisation."
-msgstr "Ligne %(line)d : choisissez un compte de cette organisation."
+msgstr "Le compte de passage TEF est un compte de passage de cette organisation."
 
 msgid "No bank details for EFT on the supplier."
-msgstr ""
+msgstr "Aucune coordonnée bancaire TEF pour le fournisseur."
 
 msgid "All"
 msgstr "Tout"
@@ -19630,63 +19460,52 @@ msgstr "Tout"
 msgid "1–30 days"
 msgstr "1 à 30 jours"
 
-#, fuzzy
-#| msgid "There's no payment with this id in this organisation."
 msgid "There's no payment batch with this id in this organisation."
-msgstr "Il n’y a aucun paiement avec cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de lot de paiements avec cet identifiant dans cette organisation."
 
-#, fuzzy
-#| msgid "There's no quote with this id in this organisation."
 msgid "There's no cheque with this id in this organisation."
-msgstr "Il n’y a pas de soumission avec cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de chèque avec cet identifiant dans cette organisation."
 
 #, python-format
 msgid "There's no bill with the id %(id)s."
 msgstr "Il n’y a aucune facture fournisseur avec l’identifiant %(id)s."
 
 msgid "This batch has no EFT file yet."
-msgstr ""
+msgstr "Ce lot n’a pas encore de fichier TEF."
 
-#, fuzzy, python-format
-#| msgid "There's no invoice with the id %(id)s."
+#, python-format
 msgid "There's no cheque with the id %(id)s."
-msgstr "Il n’y a aucune facture avec l’identifiant %(id)s."
+msgstr "Il n’y a pas de chèque avec l’identifiant %(id)s."
 
-#, fuzzy
-#| msgid "There's no account with this id in this organisation."
 msgid "There's no bank account with this id in this organisation."
-msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de compte bancaire avec cet identifiant dans cette organisation."
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "See purchase orders and goods receipts"
-msgstr "bons de commande"
+msgstr "Voir les bons de commande et les bons de réception"
 
-#, fuzzy
-#| msgid "Create, edit and give the practice's roles"
 msgid "Create, edit, send and cancel purchase orders"
-msgstr "Créer, modifier et attribuer les rôles du cabinet"
+msgstr "Créer, modifier, envoyer et annuler des bons de commande"
 
 msgid "Approve purchase orders, within an approval limit"
-msgstr ""
+msgstr "Approuver des bons de commande, selon une limite d’approbation"
 
 msgid "Record and reverse goods receipts"
-msgstr ""
+msgstr "Enregistrer et contrepasser des bons de réception"
 
 msgid "Enter, edit and void supplier bills and release holdbacks"
-msgstr ""
+msgstr "Saisir, modifier et annuler des factures fournisseurs et libérer des retenues de garantie"
 
 msgid "Approve supplier bills for payment, within an approval limit"
-msgstr ""
+msgstr "Approuver le paiement des factures fournisseurs, selon une limite d’approbation"
 
 msgid "See expense claims and their receipts"
-msgstr ""
+msgstr "Voir les demandes de remboursement de dépenses et leurs reçus"
 
 msgid "Enter and submit expense claims for others"
-msgstr ""
+msgstr "Saisir et soumettre des demandes de remboursement de dépenses pour d’autres"
 
 msgid "Approve or reject expense claims, within an approval limit"
-msgstr ""
+msgstr "Approuver ou refuser des demandes de remboursement de dépenses, selon une limite d’approbation"
 
 msgid "Enter, submit and see your own expense claims"
 msgstr "Saisir, soumettre et consulter vos propres notes de frais"
@@ -19758,7 +19577,7 @@ msgstr "Entrez d’abord le numéro de compte imprimé sur les chèques de %(acc
 
 #, python-format
 msgid "This receipt was already claimed on %(claims)s."
-msgstr ""
+msgstr "Ce reçu a déjà été réclamé dans %(claims)s."
 
 #, python-format
 msgid "Only an approved purchase order can be received: %(order)s is %(status)s."
@@ -19768,7 +19587,7 @@ msgid "Enter the quantity received on at least one line."
 msgstr "Entrez la quantité reçue sur au moins une ligne."
 
 msgid "Quantities received can't be negative: reverse the receipt instead."
-msgstr ""
+msgstr "Les quantités reçues ne peuvent pas être négatives : contrepassez plutôt la réception."
 
 msgid "More than ordered (beyond the tolerance) can't be received."
 msgstr "Une quantité supérieure à la commande (au-delà de la tolérance) ne peut pas être reçue."
@@ -19776,15 +19595,12 @@ msgstr "Une quantité supérieure à la commande (au-delà de la tolérance) ne 
 msgid "This receives more than ordered: confirm to receive it anyway."
 msgstr "Cette réception dépasse la quantité commandée : confirmez pour la recevoir quand même."
 
-#, fuzzy
-#| msgid "%(name)s is already uploaded."
 msgid "This receipt was already reversed."
-msgstr "%(name)s est déjà téléversé."
+msgstr "Cette réception a déjà été contrepassée."
 
-#, fuzzy, python-format
-#| msgid "%(journal)s is %(status)s: only drafts can be edited."
+#, python-format
 msgid "%(order)s is %(status)s: its receipts can't be reversed."
-msgstr "%(journal)s a le statut « %(status)s » : seuls les brouillons peuvent être modifiés."
+msgstr "%(order)s est %(status)s : ses réceptions ne peuvent pas être contrepassées."
 
 msgid "Say why the receipt is reversed."
 msgstr "Indiquez pourquoi la réception est contrepassée."
@@ -19808,54 +19624,46 @@ msgstr "La facture fournisseur doit être approuvée avant d’être comptabilis
 
 #, python-format
 msgid "amount over %(low)s up to %(high)s"
-msgstr ""
+msgstr "montant supérieur à %(low)s et jusqu’à %(high)s"
 
 #, python-format
 msgid "amount over %(low)s"
-msgstr ""
+msgstr "montant supérieur à %(low)s"
 
 #, python-format
 msgid "amount up to %(high)s"
-msgstr ""
+msgstr "montant jusqu’à %(high)s"
 
-#, fuzzy
-#| msgid "amount"
 msgid "any amount"
-msgstr "montant"
+msgstr "tout montant"
 
 #, python-format
 msgid "%(band)s, department %(department)s"
-msgstr ""
+msgstr "%(band)s, service %(department)s"
 
 #, python-format
 msgid "Routed to %(role)s approvers (%(band)s)"
-msgstr ""
+msgstr "Acheminé aux approbateurs %(role)s (%(band)s)"
 
-#, fuzzy
-#| msgid "Only a draft can be posted."
 msgid "Only a draft bill can be submitted for approval."
-msgstr "Seul un brouillon peut être passé."
+msgstr "Seule une facture fournisseur en brouillon peut être soumise pour approbation."
 
-#, fuzzy, python-format
-#| msgid "This override request is already %(status)s."
+#, python-format
 msgid "This supplier credit is already %(status)s."
-msgstr "Cette demande de dérogation est déjà au statut « %(status)s »."
+msgstr "Ce crédit fournisseur est déjà %(status)s."
 
 msgid "A supplier credit can credit only an approved bill of the same supplier."
-msgstr ""
+msgstr "Un crédit fournisseur ne peut créditer qu’une facture fournisseur approuvée du même fournisseur."
 
 msgid "Every line with an amount needs an account before the credit is approved."
-msgstr ""
+msgstr "Chaque ligne comportant un montant doit avoir un compte avant l’approbation du crédit."
 
-#, fuzzy
-#| msgid "The total must be more than 0.00."
 msgid "A supplier credit's total must be more than zero."
-msgstr "Le total doit être supérieur à 0,00."
+msgstr "Le total d’un crédit fournisseur doit être supérieur à zéro."
 
-#, fuzzy, python-format
-#| msgid "Invite users to the organisation"
+#, python-format
 msgid "Supplier credit %(reference)s — %(contact)s"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Crédit fournisseur %(reference)s — %(contact)s"
 
 msgid "Only an approved supplier credit with an amount left can be used."
 msgstr "Seul un crédit fournisseur approuvé ayant un montant restant peut être utilisé."
@@ -19883,7 +19691,7 @@ msgstr "Un crédit ne peut pas être appliqué avant sa propre date (%(date)s)."
 
 #, python-format
 msgid "Refund between 0.01 and %(left)s: what the credit has left."
-msgstr ""
+msgstr "Remboursez entre 0,01 et %(left)s : ce qu’il reste au crédit."
 
 #, python-format
 msgid "A credit can't be refunded before its own date (%(date)s)."
@@ -19963,7 +19771,7 @@ msgstr "Instructions"
 
 #, python-format
 msgid "Includes %(name)s"
-msgstr "Comprend la %(name)s"
+msgstr "Comprend %(name)s"
 
 #, python-format
 msgid "Total (%(currency)s)"
