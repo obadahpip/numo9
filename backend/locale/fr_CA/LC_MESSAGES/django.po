@@ -33552,6 +33552,9 @@ msgstr "Remboursement en ligne"
 msgid "Refund of an online payment from Stripe Clearing"
 msgstr "Remboursement d'un paiement en ligne depuis le compte d'attente Stripe"
 
+msgid "Stripe could not refund %(refund)s: the money stayed in Stripe"
+msgstr "Stripe n'a pas pu effectuer le remboursement %(refund)s : l'argent est resté chez Stripe"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

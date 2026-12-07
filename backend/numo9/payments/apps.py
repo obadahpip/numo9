@@ -23,6 +23,7 @@ class PaymentsConfig(AppConfig):
             pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
             receipts,  # receipts (P-02-T10)
+            refund_events,  # noqa: F401  (refunds made in Numo9 or in Stripe, P-05-T04)
             service_bills,  # the organisation's bill of a service purchase (P-03-T05)
             service_engagements,  # the engagement a service purchase starts (P-03-T06)
         )
