@@ -89,6 +89,9 @@ export interface ServiceCardProps {
   data: ServiceCardData;
   /** Buy action (portal shop, P-03); the editor's preview passes none: the button is inert. */
   onBuy?: () => void;
+  /** P-03-T11: the practice can't take payments yet — "Contact your accountant to buy" replaces
+   * Buy (an explicit state, never a silent disabled button). */
+  blocked?: "contact";
   headingLevel?: 2 | 3 | 4;
 }
 
@@ -99,7 +102,7 @@ export interface ServiceCardProps {
  * "/ employee") and "+ tax" when the tax code charges GST/HST, then Buy — or "Archived — can't
  * be bought".
  */
-export function ServiceCard({ data, onBuy, headingLevel = 3 }: ServiceCardProps) {
+export function ServiceCard({ data, onBuy, blocked, headingLevel = 3 }: ServiceCardProps) {
   const t = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const Heading = `h${headingLevel}` as const;
@@ -136,6 +139,13 @@ export function ServiceCard({ data, onBuy, headingLevel = 3 }: ServiceCardProps)
         {data.archived ? (
           <p className="rounded-md border border-border bg-surface-muted px-3 py-2 text-center text-sm font-semibold text-fg-muted">
             {t(m.cardArchived)}
+          </p>
+        ) : blocked === "contact" ? (
+          <p
+            className="rounded-md border border-border bg-surface-muted px-3 py-2 text-center text-sm font-semibold"
+            data-buy-blocked=""
+          >
+            {t(m.cardContact)}
           </p>
         ) : (
           <Button

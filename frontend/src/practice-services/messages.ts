@@ -451,6 +451,11 @@ export const m = defineMessages({
     description: "After a price when GST/HST (or HST, QST) is added at checkout",
   },
   cardBuy: { id: "practiceServices.card.buy", defaultMessage: "Buy", description: "Button" },
+  cardContact: {
+    id: "practiceServices.card.contact",
+    defaultMessage: "Contact your accountant to buy",
+    description: "Instead of Buy when the practice can't take online payments yet (P-03-T11)",
+  },
   cardArchived: {
     id: "practiceServices.card.archived",
     defaultMessage: "Archived — can't be bought",

@@ -4,7 +4,7 @@
  * The portal's services shop (P-03-T09, wireframe p03-620): per practice serving the organisation,
  * its portal-visible services on the O-01 client card (the same component the practice previews),
  * the tax note, then "Your purchases" with their status. Buy opens the service's detail (quote and
- * checkout).
+ * checkout). Gated states (P-03-T11) are explicit: see `ShopGates`.
  */
 import { formatMoney, type AppLocale } from "@numo9/ui";
 import Link from "next/link";
@@ -25,6 +25,7 @@ import {
   type ShopService,
 } from "./api";
 import { m } from "./messages";
+import { BillsNoticePanel, CannotBuy, NotOnboarded, ShopRefused } from "./ShopGates";
 
 export function cardFromShop(service: ShopService, practiceName: string): ServiceCardData {
   return {
@@ -106,6 +107,7 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
   }, [org]);
 
   if (status === 0) return <p role="status">{t(m.loading)}</p>;
+  if (status === 403 || status === 402) return <ShopRefused status={status} />;
   if (!shop) return <p role="alert">{t(m.loadError)}</p>;
   return (
     <div className="flex flex-col gap-6" data-portal-shop="">
@@ -121,6 +123,7 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
             {t(m.fromPractice, { practice: practice.name })}
           </h2>
           <p className="text-sm text-fg-muted">{t(m.intro, { practice: practice.name })}</p>
+          {practice.onboarded ? null : <NotOnboarded practice={practice.name} />}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {practice.services.map((service) => (
               <li key={service.id}>
@@ -131,6 +134,7 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
                       ? () => router.push(serviceHref(org, service.id))
                       : undefined
                   }
+                  blocked={practice.onboarded ? undefined : "contact"}
                 />
               </li>
             ))}
@@ -138,9 +142,13 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
         </section>
       ))}
       {shop.practices.length ? (
-        <p className="rounded-md border border-border bg-surface-muted p-3 text-sm">
-          {t(m.taxNote)}
-        </p>
+        <>
+          <p className="rounded-md border border-border bg-surface-muted p-3 text-sm">
+            {t(m.taxNote)}
+          </p>
+          {shop.can_buy ? null : <CannotBuy />}
+          <BillsNoticePanel org={org} notice={shop.bills} />
+        </>
       ) : null}
       <section aria-labelledby="your-purchases" className="flex flex-col gap-2">
         <h2 id="your-purchases" className="text-lg font-bold">

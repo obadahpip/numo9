@@ -13302,7 +13302,8 @@
       "perYear": "/ an",
       "plusTax": "+ taxes",
       "sameAsPortal": "La même carte que vos clients voient dans le portail.",
-      "untitled": "Nouveau service"
+      "untitled": "Nouveau service",
+      "contact": "Communiquez avec votre comptable pour acheter"
     },
     "archive": "Archiver",
     "archived": "{name} archivé.",
@@ -14557,7 +14558,26 @@
       "body": "Cette page se met à jour d'elle-même lorsque Stripe confirme le paiement.",
       "title": "Confirmation de votre paiement…"
     },
-    "statusWithEngagement": "{status} · {engagement}"
+    "statusWithEngagement": "{status} · {engagement}",
+    "gate": {
+      "billsDisabled": "Aucune facture fournisseur n'est enregistrée dans vos livres lors d'un achat : c'est désactivé dans les paramètres. Votre reçu est envoyé par courriel.",
+      "billsRecorded": "Lors d'un achat, une facture de votre comptable est enregistrée dans vos livres et marquée payée.",
+      "cannotBuy": "Vous pouvez voir ces services, mais les acheter exige la permission « Acheter des services à votre comptable ». Demandez à un propriétaire de l'organisation.",
+      "forbidden": {
+        "body": "Voir et acheter les services de votre comptable exige une permission que vous n'avez pas ici. Demandez à un propriétaire de l'organisation.",
+        "title": "Vous ne pouvez pas voir la boutique de services"
+      },
+      "noAccounting": "Votre forfait ne comprend pas Comptabilité : aucune facture fournisseur n'est donc enregistrée dans vos livres lors d'un achat. Votre reçu est envoyé par courriel.",
+      "notInPackage": {
+        "body": "Tout ce que vous avez déjà reste ici et continue de fonctionner. Consultez les forfaits pour comparer.",
+        "title": "La boutique de services ne fait pas partie du forfait de cette organisation"
+      },
+      "notOnboarded": {
+        "body": "{practice} n'a pas encore configuré les paiements en ligne : ces services ne peuvent donc pas être achetés ici. Communiquez directement avec ce cabinet — rien ne change dans vos livres d'ici là.",
+        "title": "Communiquez avec votre comptable pour acheter"
+      },
+      "seePackages": "Voir les forfaits"
+    }
   },
   "practiceServiceSales": {
     "allStatuses": "Tous",

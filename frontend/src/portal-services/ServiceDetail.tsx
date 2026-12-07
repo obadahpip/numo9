@@ -17,6 +17,7 @@ import { useFormatMessage } from "@/i18n";
 
 import { buy, getService, shopHref, type Quote, type ShopServiceDetail } from "./api";
 import { m } from "./messages";
+import { BillsNoticePanel, CannotBuy, NotOnboarded, ShopRefused } from "./ShopGates";
 
 export function QuoteTable({ quote }: Readonly<{ quote: Quote }>) {
   const t = useFormatMessage();
@@ -91,6 +92,7 @@ export function ServiceDetail({
   }
 
   if (status === 0) return <p role="status">{t(m.loading)}</p>;
+  if (status === 403 || status === 402) return <ShopRefused status={status} />;
   if (!detail) return <p role="alert">{t(m.loadError)}</p>;
   const quote = changed ?? detail.quote;
   const total = formatMoney(quote.total, { locale, currency: quote.currency });
@@ -151,6 +153,9 @@ export function ServiceDetail({
             {busy ? t(m.buying) : changed ? t(m.continueAt, { total }) : t(m.buyFor, { total })}
           </Button>
         ) : null}
+        {detail.practice.onboarded ? null : <NotOnboarded practice={detail.practice.name} />}
+        {detail.practice.onboarded && !detail.can_buy ? <CannotBuy /> : null}
+        <BillsNoticePanel org={org} notice={detail.bills} />
         <p className="text-xs text-fg-muted">{t(m.stripeNote)}</p>
         <p className="text-xs text-fg-muted">
           {t(m.engagementNote, { practice: detail.practice.name })}

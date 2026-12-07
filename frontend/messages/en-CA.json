@@ -13302,7 +13302,8 @@
       "perYear": "/ year",
       "plusTax": "+ tax",
       "sameAsPortal": "The same card your clients see in the portal.",
-      "untitled": "New service"
+      "untitled": "New service",
+      "contact": "Contact your accountant to buy"
     },
     "archive": "Archive",
     "archived": "{name} archived.",
@@ -14557,7 +14558,26 @@
       "body": "This page updates by itself when Stripe confirms the payment.",
       "title": "Confirming your payment…"
     },
-    "statusWithEngagement": "{status} · {engagement}"
+    "statusWithEngagement": "{status} · {engagement}",
+    "gate": {
+      "billsDisabled": "No bill is recorded in your books when you buy: that's turned off in Settings. Your receipt is emailed.",
+      "billsRecorded": "When you buy, a bill from your accountant is recorded in your books and marked paid.",
+      "cannotBuy": "You can see these services, but buying them needs the permission \"Buy services from your accountant\". Ask an owner of the organisation.",
+      "forbidden": {
+        "body": "Seeing and buying your accountant's services needs a permission you don't have here. Ask an owner of the organisation.",
+        "title": "You can't see the services shop"
+      },
+      "noAccounting": "Your package doesn't include Accounting, so no bill is recorded in your books when you buy. Your receipt is emailed.",
+      "notInPackage": {
+        "body": "Everything you already have stays here and keeps working. See packages to compare.",
+        "title": "The services shop isn't in this organisation's package"
+      },
+      "notOnboarded": {
+        "body": "{practice} hasn't set up online payments yet, so these services can't be bought here. Ask them directly — nothing changes in your books until you do.",
+        "title": "Contact your accountant to buy"
+      },
+      "seePackages": "See packages"
+    }
   },
   "practiceServiceSales": {
     "allStatuses": "All",
