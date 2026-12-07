@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | proposed — becomes accepted when the K-07 pull request is merged |
+| **Status** | accepted (2026-11-30, on merge of the K-07 pull request #209) |
 | **Date** | 2026-11-30 |
 | **Deciders** | Obadah Abu Odeh — project lead and decision-maker (approval = merging the PR) |
 | **Deliverable / task** | K-07-T01 (the phase plan calls it "ADR-004"; repository numbering is sequential, so it is ADR-0008) |
@@ -160,3 +160,22 @@ label (K-07-T17).
 ADR-0003 (book dimension), phase plan §6.8 K-07 card, C-03 (tax-adjustment journals), C-05
 (conversion), C-06 (year end), C-07 (recode), K-09 (exceptions). Revisit when G-08 (corporate tax
 computation) posts system tax lines.
+
+## Go-live review (T-04-T05, 2026-12-07)
+
+Phase 5 plan "ADR-004 Two-book model". Status moved from *proposed* to *accepted*: the rule of
+this repository is that an ADR is accepted when its pull request is merged, and K-07 was merged
+on 2026-11-30 (#209). Re-confirmed for release `v1.0.0`:
+
+| Part | Implemented by |
+|---|---|
+| Book dimension on every line (`both` / `accounting` / `tax`), one filter for every query | ADR-0003, `numo9.ledger.balances.line_books` |
+| Tax-adjustment journals: `tax` lines with a Schedule 1 category; who may post the tax book | C-03-T03, K-07-T03/T04 |
+| Reconciliation identities and the Book Reconciliation / Schedule 1 reports | K-07-T11/T12; the books assurance rule (`numo9/assurance/rules/books.py`) |
+| Retained earnings and opening balances per book | C-06 year end, C-05 conversion |
+| System tax lines of the corporate tax computation (the "revisit" in More information) | G-08 (#266) posts through the same rules — no change to this decision |
+
+Confirmation re-run for this review: `tests/test_two_book_properties.py` and
+`tests/test_reports_book_reconciliation.py` pass. Accountant-facing explanation:
+[How the two books work](../user-guide/how-the-two-books-work.md).
+
