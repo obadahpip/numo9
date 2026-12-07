@@ -3077,13 +3077,13 @@ msgid "Receive money"
 msgstr "Recevoir de l'argent"
 
 msgid "Tax exclusive"
-msgstr ""
+msgstr "Taxes en sus"
 
 msgid "Tax inclusive"
-msgstr ""
+msgstr "Taxes incluses"
 
 msgid "No tax"
-msgstr ""
+msgstr "Aucune taxe"
 
 msgid "Voided"
 msgstr "Annulée"
@@ -3128,7 +3128,7 @@ msgid "bank transaction lines"
 msgstr "lignes d'opération bancaire"
 
 msgid "Pending"
-msgstr ""
+msgstr "En attente"
 
 msgid "Processing"
 msgstr "En traitement"
@@ -3167,7 +3167,7 @@ msgid "committed at"
 msgstr "importé le"
 
 msgid "undone at"
-msgstr ""
+msgstr "annulée le"
 
 msgid "opening balance"
 msgstr "solde d’ouverture"
@@ -3373,10 +3373,8 @@ msgstr "Suggérée (brouillon à réviser)"
 msgid "Auto-applied"
 msgstr "Appliquée automatiquement"
 
-#, fuzzy
-#| msgid "live mode"
 msgid "mode"
-msgstr "mode réel"
+msgstr "mode"
 
 msgid "reverted at"
 msgstr "annulée le"
@@ -3558,10 +3556,8 @@ msgstr "Solde du relevé"
 msgid "Reconciled ledger balance"
 msgstr "Solde rapproché du grand livre"
 
-#, fuzzy
-#| msgid "reference"
 msgid "Difference"
-msgstr "référence"
+msgstr "Écart"
 
 msgid "Explained by"
 msgstr "Expliqué par"
@@ -7496,7 +7492,7 @@ msgstr "%(source)s, %(date)s"
 
 #, python-format
 msgid "1 %(from)s = %(rate)s %(to)s (%(detail)s)"
-msgstr "1 %(from)s = %(rate)s %(to)s (%(detail)s)"
+msgstr "1 %(from)s = %(rate)s %(to)s (%(detail)s)"
 
 msgid "That currency isn't turned on for this organisation."
 msgstr "Cette devise n’est pas activée pour cette organisation."
@@ -9185,10 +9181,8 @@ msgstr "récurrent"
 msgid "until"
 msgstr "jusqu’au"
 
-#, fuzzy
-#| msgid "arguments"
 msgid "payments"
-msgstr "arguments"
+msgstr "paiements"
 
 msgid "rate change"
 msgstr "changement de taux"
@@ -19405,10 +19399,10 @@ msgid "reprint of"
 msgstr "réimpression de"
 
 msgid "originator ID"
-msgstr ""
+msgstr "ID de l’émetteur"
 
 msgid "destination data centre"
-msgstr ""
+msgstr "centre de données de destination"
 
 msgid "originator short name"
 msgstr "nom abrégé de l’émetteur"
@@ -19416,25 +19410,17 @@ msgstr "nom abrégé de l’émetteur"
 msgid "originator long name"
 msgstr "nom complet de l’émetteur"
 
-#, fuzzy
-#| msgid "institution number"
 msgid "return institution number"
-msgstr "numéro d'institution"
+msgstr "numéro d’institution de retour"
 
-#, fuzzy
-#| msgid "transit number"
 msgid "return transit number"
-msgstr "numéro de transit"
+msgstr "numéro de domiciliation de retour"
 
-#, fuzzy
-#| msgid "transit number"
 msgid "return account number"
-msgstr "numéro de transit"
+msgstr "numéro de compte de retour"
 
-#, fuzzy
-#| msgid "reason code"
 msgid "transaction code"
-msgstr "code de motif"
+msgstr "code d’opération"
 
 msgid "EFT clearing account"
 msgstr "compte de passage TEF"
@@ -20800,10 +20786,8 @@ msgstr "Aviser le représentant de la facture"
 msgid "Put the customer on credit hold"
 msgstr "Mettre le client en blocage de crédit"
 
-#, fuzzy
-#| msgid "error code"
 msgid "default"
-msgstr "code d’erreur"
+msgstr "par défaut"
 
 msgid "send from"
 msgstr "envoyer à partir de"
