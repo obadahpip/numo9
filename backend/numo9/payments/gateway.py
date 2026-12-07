@@ -154,6 +154,18 @@ class OrgPaymentGateway(Protocol):
         """The session with its payment intent and latest charge expanded."""
         ...
 
+    def upload_file(
+        self, account: str, *, filename: str, content: bytes, purpose: str = "dispute_evidence"
+    ) -> dict[str, Any]:
+        """A file uploaded to the connected account (dispute evidence, P-05-T06); ``file_…``."""
+        ...
+
+    def update_dispute(
+        self, account: str, dispute: str, *, evidence: dict[str, Any], submit: bool
+    ) -> dict[str, Any]:
+        """Set a dispute's evidence on the connected account and, with ``submit``, send it."""
+        ...
+
     def create_refund(
         self,
         account: str,
@@ -455,6 +467,34 @@ class StripeConnectGateway:
                 lambda: self.client.v1.refunds.create(
                     params=params,  # type: ignore[arg-type]
                     options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def upload_file(
+        self, account: str, *, filename: str, content: bytes, purpose: str = "dispute_evidence"
+    ) -> dict[str, Any]:
+        mime = "application/pdf" if filename.lower().endswith(".pdf") else "image/png"
+        params: Any = {"file": (filename, content, mime), "purpose": purpose}
+        return _plain(
+            self._call(
+                lambda: self.client.v1.files.create(
+                    params=params,
+                    options={"stripe_account": account},
+                )
+            )
+        )
+
+    def update_dispute(
+        self, account: str, dispute: str, *, evidence: dict[str, Any], submit: bool
+    ) -> dict[str, Any]:
+        params: Any = {"evidence": evidence, "submit": submit}
+        return _plain(
+            self._call(
+                lambda: self.client.v1.disputes.update(
+                    dispute,
+                    params=params,
+                    options={"stripe_account": account},
                 )
             )
         )

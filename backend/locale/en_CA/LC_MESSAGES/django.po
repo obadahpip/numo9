@@ -31849,3 +31849,39 @@ msgstr ""
 
 msgid "The payment stands; nothing more to do."
 msgstr ""
+
+msgid "This dispute doesn't take evidence any more (it is %(status)s)."
+msgstr ""
+
+msgid "The evidence was already submitted on %(date)s. Stripe accepts it once."
+msgstr ""
+
+msgid "Add a PDF, PNG or JPG file of 5 MB or less."
+msgstr ""
+
+msgid "Invoice PDF — current revision %(number)s"
+msgstr ""
+
+msgid "Revision history (%(count)d)"
+msgstr ""
+
+msgid "No receipt was issued"
+msgstr ""
+
+msgid "Receipt %(number)s"
+msgstr ""
+
+msgid "Emails sent to the customer (%(count)d)"
+msgstr ""
+
+msgid "Signed engagement letter"
+msgstr ""
+
+msgid "Not a service bought in the portal"
+msgstr ""
+
+msgid "No signed letter"
+msgstr ""
+
+msgid "Files you added (%(count)d)"
+msgstr ""

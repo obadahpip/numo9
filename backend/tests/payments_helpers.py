@@ -239,6 +239,30 @@ class FakeConnectGateway:
 
     refund_status: str = "succeeded"
 
+    def upload_file(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call(
+            "upload_file", account=account, filename=params["filename"], size=len(params["content"])
+        )
+        cls = type(self)
+        made = {
+            "id": f"file_fake{len(cls.files) + 1:06d}",
+            "object": "file",
+            "filename": params["filename"],
+        }
+        cls.files.append({**made, "content": params["content"], "account": account})
+        return made
+
+    def update_dispute(self, account: str, dispute: str, **params: Any) -> dict[str, Any]:
+        self._call("update_dispute", account=account, dispute=dispute, **params)
+        cls = type(self)
+        cls.disputes[dispute] = {
+            "id": dispute,
+            "object": "dispute",
+            "evidence": params["evidence"],
+            "status": "under_review" if params["submit"] else "needs_response",
+        }
+        return copy.deepcopy(cls.disputes[dispute])
+
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:
     """An Ontario organisation with the template chart and an owner: (organisation, owner)."""
