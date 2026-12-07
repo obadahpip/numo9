@@ -6,6 +6,10 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
 - ``GET o/<org>/portal/session`` — who is in the portal (O-05-T02): the organisation, the person
   and their role, whether a practice serves the organisation (practice sections are hidden with an
   explanation otherwise) and the "view as client" state.
+- ``GET o/<org>/portal/invoices`` and ``GET o/<org>/portal/invoices/<id>?revision=n`` — the
+  invoices at their current revision with the superseded ones, and one revision as issued
+  (O-05-T06, ``invoices.py``; ``sales.invoices.view``, ``accounting.sales_invoices.read``). The
+  pay link is created with the P-02 endpoint (``invoices/<id>/online-payments/links``).
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -20,8 +24,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
+from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -29,6 +35,7 @@ from rest_framework.views import APIView
 from numo9.catalogue.drf import RequiresFeature
 from numo9.entitlements.drf import ReadOnlyGuard
 from numo9.rbac.drf import AUTHENTICATED, RequiresPermission, requires_permission
+from numo9.sales.models import Invoice
 from numo9.tenancy.models import OrganisationRole, PracticeAssignment
 
 from .access import PortalAccess, PortalMember, portal_memberships, portal_of
@@ -139,6 +146,58 @@ class PortalHomeView(PortalView):
         access = portal_of(request)
         organisation = access.organisation
         return Response(home(organisation, request.user, organisation_today(organisation)))
+
+
+INVOICES_VIEW = "sales.invoices.view"
+INVOICES_READ = "accounting.sales_invoices.read"
+
+
+class PortalInvoiceListSerializer(serializers.Serializer[Any]):
+    invoices = serializers.ListField(child=serializers.DictField())
+
+
+class PortalInvoiceListView(PortalView):
+    required_feature = INVOICES_READ
+
+    @requires_permission(INVOICES_VIEW)
+    @extend_schema(
+        operation_id="portal_invoices",
+        summary="Invoices at their current revision, with the versions they replaced",
+        responses=PortalInvoiceListSerializer,
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from .invoices import invoice_rows
+
+        access = portal_of(request)
+        return Response({"invoices": invoice_rows(access.organisation, request.user)})
+
+
+class PortalInvoiceDetailView(PortalView):
+    required_feature = INVOICES_READ
+    queryset = Invoice._base_manager.none()  # the tenant sweep's model
+
+    @requires_permission(INVOICES_VIEW)
+    @extend_schema(
+        operation_id="portal_invoice",
+        summary="One invoice revision as issued (superseded ones are read-only)",
+        parameters=[OpenApiParameter("revision", int)],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .invoices import revision_view
+
+        invoice = Invoice.objects.filter(public_id=public_id, deleted_at__isnull=True).first()
+        if invoice is None:
+            raise NotFound
+        raw = request.query_params.get("revision")
+        try:
+            wanted = int(raw) if raw not in (None, "") else None
+        except ValueError:
+            raise NotFound from None
+        body = revision_view(invoice, wanted)
+        if body is None:
+            raise NotFound
+        return Response(body)
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2314   Remaining: 473   Progress: 83.03%
+TOTAL ATOMIC TASKS: 2787   Completed: 2315   Remaining: 472   Progress: 83.06%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2733,7 +2733,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-05-T03 — PortalActionFeed aggregation service (pending approvals, signatures, document request items, tax payments awaiting approval, invoices awaiting approval/payment, subscription issues) with priority ordering
 ✅ O-05-T04 — API /api/v1/portal/home/ (feed + KPI tiles: cash, owed to you, to pay, next deadline)
 ✅ O-05-T05 — Home screen (action cards, KPI tiles, mini-calendar O-04-T16, "all caught up" state)
-❌ O-05-T06 — Invoices section: list, current revision with RevisionBadge, superseded versions read-only with watermark, pay link copy
+✅ O-05-T06 — Invoices section: list, current revision with RevisionBadge, superseded versions read-only with watermark, pay link copy
 ❌ O-05-T07 — Tax payments section (read + approve/pay entry point into G-09 flow for authorised users)
 ❌ O-05-T08 — Loans section [v2.1] (FN-05 summaries: balance, next payment, YTD interest)
 ❌ O-05-T09 — Subscription & package panel (package, products, renewal, trial days, founding badge, feature matrix, platform invoices)

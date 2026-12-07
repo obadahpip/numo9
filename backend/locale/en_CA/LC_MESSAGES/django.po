@@ -33618,3 +33618,6 @@ msgstr[1] ""
 #, python-format
 msgid "%(overdue)s overdue · the rest due within 7 days"
 msgstr ""
+
+msgid "This version was replaced. It is kept read-only for your records."
+msgstr ""

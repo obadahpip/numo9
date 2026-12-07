@@ -70,6 +70,53 @@ export interface PortalHome {
   counts: { approvals: number; messages?: number };
 }
 
+export interface PortalInvoiceRow {
+  id: string;
+  number: string;
+  original_number: string;
+  revision: number;
+  revised: boolean;
+  superseded: { revision: number; number: string; superseded_at: string | null }[];
+  customer: string;
+  date: string | null;
+  due_date: string | null;
+  total: string | null;
+  amount_due: string | null;
+  currency: string;
+  status: string;
+  status_label: string;
+  can_share_link: boolean;
+}
+
+export interface PortalInvoiceVersion {
+  id: string;
+  revision: number;
+  number: string;
+  current: boolean;
+  superseded: boolean;
+  current_number: string;
+  replaced_by: string | null;
+  superseded_at: string | null;
+  reason: string;
+  issued_on: string | null;
+  customer: string;
+  due_date: string | null;
+  currency: string;
+  lines: {
+    description: string;
+    quantity: string;
+    unit: string | null;
+    tax_code: string;
+    amount: string | null;
+  }[];
+  subtotal: string | null;
+  taxes: { name: string; amount: string | null }[];
+  total: string | null;
+  tax_total: string | null;
+  revisions: { revision: number; number: string; current: boolean }[];
+  note: string;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -80,6 +127,18 @@ export const portalApi = {
   organisations: () => apiRequest<PortalOrganisation[]>(PORTAL_ORGS_URL),
   session: (org: string) => apiRequest<PortalSession>(portalUrl(org, "session")),
   home: (org: string) => apiRequest<PortalHome>(portalUrl(org, "home")),
+  invoices: (org: string) =>
+    apiRequest<{ invoices: PortalInvoiceRow[] }>(portalUrl(org, "invoices")),
+  invoice: (org: string, id: string, revision?: number) =>
+    apiRequest<PortalInvoiceVersion>(
+      portalUrl(org, `invoices/${id}`) + (revision === undefined ? "" : `?revision=${revision}`),
+    ),
+  /** A new P-02 pay link of the invoice (its URL is answered once). */
+  payLink: (org: string, id: string) =>
+    apiRequest<{ url?: string; detail?: string }>(
+      `/api/v1/o/${org}/invoices/${id}/online-payments/links`,
+      { method: "POST", body: {} },
+    ),
 };
 
 /** The first readable message of a refusal body, if any. */

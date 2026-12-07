@@ -35348,6 +35348,9 @@ msgstr[1] "%(count)s factures fournisseurs à payer"
 msgid "%(overdue)s overdue · the rest due within 7 days"
 msgstr "%(overdue)s en retard · les autres dues d’ici 7 jours"
 
+msgid "This version was replaced. It is kept read-only for your records."
+msgstr "Cette version a été remplacée. Elle est conservée en lecture seule pour vos dossiers."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
