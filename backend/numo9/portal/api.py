@@ -15,6 +15,9 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
   may approve each) plus ``may_approve`` / ``may_pay``; ``tax.payments.view``,
   ``tax.payments.read``. Approving and paying go through the G-09 API (the same checks: limits,
   never the initiator, step-up).
+- ``GET o/<org>/portal/loans`` — loans [v2.1] (O-05-T08, ``loans.py``): balance, next payment,
+  interest year to date — the FN-05 reports' figures; ``finance.loans.view``,
+  ``finance.reports.read``.
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -224,6 +227,24 @@ class PortalTaxesView(PortalView):
         body["may_approve"] = has_perm(request.user, organisation, "tax.payments.approve")
         body["may_pay"] = has_perm(request.user, organisation, "tax.payments.initiate")
         return Response(body)
+
+
+class PortalLoansView(PortalView):
+    required_feature = "finance.reports.read"
+
+    @requires_permission("finance.loans.view")
+    @extend_schema(
+        operation_id="portal_loans",
+        summary="Loans: balance, next payment and interest this financial year (FN-05 figures)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.contacts.models import organisation_today
+
+        from .loans import loan_rows
+
+        organisation = portal_of(request).organisation
+        return Response(loan_rows(organisation, organisation_today(organisation)))
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

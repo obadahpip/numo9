@@ -15728,6 +15728,21 @@
     "taxesForbiddenTitle": "Tax payments aren't part of your role",
     "taxesForbiddenBody": "Ask an owner or admin if you need to see or approve tax payments.",
     "taxesViewOnly": "You can follow these payments. Approving them needs the tax payment approval permission.",
-    "taxesLoadFailed": "Your tax payments couldn't be loaded."
+    "taxesLoadFailed": "Your tax payments couldn't be loaded.",
+    "loansIntro": "Balances and payments from your loan schedules; interest since {date}, the start of your financial year.",
+    "loanBorrowed": "Borrowed",
+    "loanLent": "Lent",
+    "loanBalance": "Balance",
+    "loanNext": "Next payment",
+    "loanNextValue": "{amount} on {date}",
+    "loanNoNext": "None scheduled",
+    "loanInterest": "Interest this year",
+    "loanRate": "{rate} % a year",
+    "loanOpen": "Open {label}",
+    "noLoans": "No loans",
+    "noLoansBody": "Loans you record in Finance appear here with their balance and next payment.",
+    "loansForbiddenTitle": "Loans aren't part of your role",
+    "loansForbiddenBody": "Ask an owner or admin if you need to see the loans.",
+    "loansLoadFailed": "Your loans couldn't be loaded."
   }
 }

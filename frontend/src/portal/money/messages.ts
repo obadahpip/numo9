@@ -220,4 +220,80 @@ export const pm = defineMessages({
     defaultMessage: "Your tax payments couldn't be loaded.",
     description: "Error state",
   },
+  loansIntro: {
+    id: "portalMoney.loansIntro",
+    defaultMessage:
+      "Balances and payments from your loan schedules; interest since {date}, the start of your financial year.",
+    description: "Under the loans heading",
+  },
+  loanBorrowed: {
+    id: "portalMoney.loanBorrowed",
+    defaultMessage: "Borrowed",
+    description: "Loan direction: money the organisation owes",
+  },
+  loanLent: {
+    id: "portalMoney.loanLent",
+    defaultMessage: "Lent",
+    description: "Loan direction: money owed to the organisation",
+  },
+  loanBalance: {
+    id: "portalMoney.loanBalance",
+    defaultMessage: "Balance",
+    description: "Loan figure",
+  },
+  loanNext: {
+    id: "portalMoney.loanNext",
+    defaultMessage: "Next payment",
+    description: "Loan figure",
+  },
+  loanNextValue: {
+    id: "portalMoney.loanNextValue",
+    defaultMessage: "{amount} on {date}",
+    description: "Next payment amount and date",
+  },
+  loanNoNext: {
+    id: "portalMoney.loanNoNext",
+    defaultMessage: "None scheduled",
+    description: "No next payment",
+  },
+  loanInterest: {
+    id: "portalMoney.loanInterest",
+    defaultMessage: "Interest this year",
+    description: "Loan figure: interest accrued since the start of the financial year",
+  },
+  loanRate: {
+    id: "portalMoney.loanRate",
+    defaultMessage: "{rate} % a year",
+    description: "Loan rate",
+  },
+  loanOpen: {
+    id: "portalMoney.loanOpen",
+    defaultMessage: "Open {label}",
+    description: "Link to the loan in the full app",
+  },
+  noLoans: {
+    id: "portalMoney.noLoans",
+    defaultMessage: "No loans",
+    description: "Empty state title",
+  },
+  noLoansBody: {
+    id: "portalMoney.noLoansBody",
+    defaultMessage: "Loans you record in Finance appear here with their balance and next payment.",
+    description: "Empty state body",
+  },
+  loansForbiddenTitle: {
+    id: "portalMoney.loansForbiddenTitle",
+    defaultMessage: "Loans aren't part of your role",
+    description: "Panel when the person's role doesn't include loans",
+  },
+  loansForbiddenBody: {
+    id: "portalMoney.loansForbiddenBody",
+    defaultMessage: "Ask an owner or admin if you need to see the loans.",
+    description: "Panel body",
+  },
+  loansLoadFailed: {
+    id: "portalMoney.loansLoadFailed",
+    defaultMessage: "Your loans couldn't be loaded.",
+    description: "Error state",
+  },
 });

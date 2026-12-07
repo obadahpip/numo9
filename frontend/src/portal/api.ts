@@ -123,6 +123,28 @@ export interface PortalTaxes extends PortalTaxData {
   may_pay: boolean;
 }
 
+export interface PortalLoan {
+  id: string;
+  label: string;
+  direction: string;
+  currency: string;
+  balance: string;
+  rate: string;
+  next_date: string | null;
+  next_payment: string | null;
+  maturity: string | null;
+  interest_ytd: string;
+  interest_paid_ytd: string;
+  href: string;
+}
+
+export interface PortalLoans {
+  as_of: string;
+  year_start: string;
+  loans: PortalLoan[];
+  report_href: string;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -140,6 +162,7 @@ export const portalApi = {
       portalUrl(org, `invoices/${id}`) + (revision === undefined ? "" : `?revision=${revision}`),
     ),
   taxes: (org: string) => apiRequest<PortalTaxes>(portalUrl(org, "taxes")),
+  loans: (org: string) => apiRequest<PortalLoans>(portalUrl(org, "loans")),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(
