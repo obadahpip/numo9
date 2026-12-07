@@ -262,12 +262,10 @@ msgid "description"
 msgstr "description"
 
 msgid "book"
-msgstr ""
+msgstr "livre"
 
-#, fuzzy
-#| msgid "job type"
 msgid "journal type"
-msgstr "type de tâche"
+msgstr "type de journal"
 
 msgid "status"
 msgstr "statut"
@@ -291,7 +289,7 @@ msgid "adjustment"
 msgstr "ajustement"
 
 msgid "line"
-msgstr ""
+msgstr "ligne"
 
 msgid "account"
 msgstr "compte"
@@ -305,10 +303,8 @@ msgstr "crédit"
 msgid "line note"
 msgstr "note de ligne"
 
-#, fuzzy
-#| msgid "Tax adjustment"
 msgid "tax adjustment category"
-msgstr "Ajustement fiscal"
+msgstr "catégorie d’ajustement fiscal"
 
 msgid "proposed adjustment line"
 msgstr "ligne d'ajustement proposé"
@@ -324,35 +320,23 @@ msgstr "%(adjustment)s est à l'état « %(status)s » : seuls les ajustements e
 msgid "%(adjustment)s is already waiting for approval."
 msgstr "%(adjustment)s est déjà en attente d'approbation."
 
-#, fuzzy
-#| msgid "Opening balance"
 msgid "Opening debit"
-msgstr "Solde d’ouverture"
+msgstr "Débit d’ouverture"
 
-#, fuzzy
-#| msgid "Opening balance"
 msgid "Opening credit"
-msgstr "Solde d’ouverture"
+msgstr "Crédit d’ouverture"
 
-#, fuzzy
-#| msgid "Debit"
 msgid "Debits"
-msgstr "Débit"
+msgstr "Débits"
 
-#, fuzzy
-#| msgid "Credit"
 msgid "Credits"
-msgstr "Crédit"
+msgstr "Crédits"
 
-#, fuzzy
-#| msgid "Closing"
 msgid "Closing debit"
-msgstr "Clôture"
+msgstr "Débit de clôture"
 
-#, fuzzy
-#| msgid "Closing"
 msgid "Closing credit"
-msgstr "Clôture"
+msgstr "Crédit de clôture"
 
 msgid "Adjustments debit"
 msgstr "Débit des ajustements"
@@ -373,7 +357,7 @@ msgid "The trial balance with proposed adjustments (AJE-1, AJE-2 …) and the ad
 msgstr "La balance de vérification avec les ajustements proposés (AJE-1, AJE-2 …) et les soldes ajustés."
 
 msgid "AJE"
-msgstr "AJE"
+msgstr "ÉR"
 
 msgid "adjusting entries"
 msgstr "écritures d'ajustement"
@@ -2768,7 +2752,7 @@ msgid "Access request closed"
 msgstr "Demande d’accès fermée"
 
 msgid "Account renumbered"
-msgstr ""
+msgstr "Compte renuméroté"
 
 msgid "Journal posted"
 msgstr "Écriture passée"
@@ -2830,13 +2814,11 @@ msgstr "Inclus dans une exportation groupée"
 msgid "Numo9 support session ended"
 msgstr "Session du soutien Numo9 terminée"
 
-#, fuzzy
-#| msgid "Role given"
 msgid "Founding place given"
-msgstr "Rôle attribué"
+msgstr "Place fondatrice accordée"
 
 msgid "Founding place released"
-msgstr ""
+msgstr "Place fondatrice libérée"
 
 msgid "Item archived"
 msgstr "Article archivé"
@@ -6454,14 +6436,13 @@ msgstr "Débits %(debits)s · Crédits %(credits)s · Écart %(difference)s — 
 msgid "%(account)s is %(control)s but its open documents add up to %(documents)s (difference %(gap)s)."
 msgstr "%(account)s est de %(control)s, mais ses documents ouverts totalisent %(documents)s (écart %(gap)s)."
 
-#, fuzzy, python-format
-#| msgid "Debits %(debits)s · Credits %(credits)s · Difference %(difference)s — the opening balances must balance before they're finalised."
+#, python-format
 msgid "Tax book: debits %(debits)s · credits %(credits)s · difference %(difference)s — the tax column must balance too (an empty tax column uses the accounting balance)."
-msgstr "Débits %(debits)s · Crédits %(credits)s · Écart %(difference)s — les soldes d’ouverture doivent être équilibrés avant d’être finalisés."
+msgstr "Livre fiscal : débits %(debits)s · crédits %(credits)s · écart %(difference)s — la colonne fiscale doit aussi être équilibrée (une colonne fiscale vide reprend le solde comptable)."
 
 #, python-format
 msgid "%(account)s opens the same in both books (its open documents): leave its tax column empty."
-msgstr ""
+msgstr "%(account)s s’ouvre de la même façon dans les deux livres (ses documents ouverts) : laissez sa colonne fiscale vide."
 
 #, python-format
 msgid "%(account)s requires a contact: choose one for its line."
@@ -6560,21 +6541,17 @@ msgstr "Autres soldes"
 msgid "Review"
 msgstr "Vérification"
 
-#
 msgid "conversion date"
 msgstr "date de conversion"
 
-#
 msgid "The first day the organisation's books are kept in Numo9."
 msgstr "Le premier jour où les livres de l’organisation sont tenus dans Numo9."
 
 msgid "finalised by"
 msgstr "finalisée par"
 
-#, fuzzy
-#| msgid "finished at"
 msgid "finalised at"
-msgstr "terminée le"
+msgstr "finalisée le"
 
 msgid "lock balances"
 msgstr "verrouiller les soldes"
@@ -6591,43 +6568,29 @@ msgstr "étapes terminées"
 msgid "opening journal"
 msgstr "écriture d’ouverture"
 
-#, fuzzy
-#| msgid "version"
 msgid "conversion"
-msgstr "version"
+msgstr "conversion"
 
-#, fuzzy
-#| msgid "version"
 msgid "conversions"
-msgstr "version"
+msgstr "conversions"
 
-#, fuzzy
-#| msgid "This organisation already has an owner. Ask the owner to invite you, or to add users."
 msgid "This organisation already has a conversion: continue that one."
-msgstr "Cette organisation a déjà un propriétaire. Demandez au propriétaire de vous inviter ou d’ajouter des utilisateurs."
+msgstr "Cette organisation a déjà une conversion : poursuivez celle-ci."
 
 msgid "For an account that requires a contact (a shareholder loan…)."
 msgstr "Pour un compte qui exige un contact (un prêt d’actionnaire…)."
 
-#, fuzzy
-#| msgid "error code"
 msgid "tax book debit"
-msgstr "code d’erreur"
+msgstr "débit du livre fiscal"
 
-#, fuzzy
-#| msgid "error code"
 msgid "tax book credit"
-msgstr "code d’erreur"
+msgstr "crédit du livre fiscal"
 
-#, fuzzy
-#| msgid "conversion rate (30 days)"
 msgid "conversion line"
-msgstr "taux de conversion (30 jours)"
+msgstr "ligne de conversion"
 
-#, fuzzy
-#| msgid "version"
 msgid "conversion lines"
-msgstr "version"
+msgstr "lignes de conversion"
 
 msgid "Enter a positive amount: a credit balance goes in the Credit column."
 msgstr "Saisissez un montant positif : un solde créditeur va dans la colonne Crédit."
@@ -6639,7 +6602,7 @@ msgid "Enter the account's balance as a debit or a credit."
 msgstr "Saisissez le solde du compte au débit ou au crédit."
 
 msgid "The tax book balance is a positive debit or a positive credit (leave both empty when it is the same as the accounting balance)."
-msgstr ""
+msgstr "Le solde du livre fiscal est un débit positif ou un crédit positif (laissez les deux vides lorsqu’il est identique au solde comptable)."
 
 msgid "bill"
 msgstr "facture fournisseur"
@@ -6674,46 +6637,38 @@ msgstr "La conversion est finalisée : sa date ne change plus."
 msgid "Unknown step."
 msgstr "Étape inconnue."
 
-#, fuzzy
-#| msgid "Choose the month of the fiscal year end."
 msgid "Choose the column with the account code or name."
-msgstr "Choisissez le mois de fin d’exercice."
+msgstr "Choisissez la colonne qui contient le code ou le nom du compte."
 
 msgid "Choose Debit and Credit columns, or one Balance column — not both."
 msgstr "Choisissez les colonnes Débit et Crédit, ou une seule colonne Solde — pas les deux."
 
-#, fuzzy, python-format
-#| msgid "The file has no column called %(header)s."
+#, python-format
 msgid "The file has no column “%(column)s”."
-msgstr "Le fichier n’a pas de colonne %(header)s."
+msgstr "Le fichier n’a pas de colonne « %(column)s »."
 
-#, fuzzy, python-format
-#| msgid "“%(type)s” isn't a bank account type."
+#, python-format
 msgid "“%(value)s” isn't an amount."
-msgstr "« %(type)s » n'est pas un type de compte bancaire."
+msgstr "« %(value)s » n’est pas un montant."
 
 msgid "The row has a debit and a credit: keep one."
 msgstr "La ligne a un débit et un crédit : gardez-en un seul."
 
-#, fuzzy, python-format
-#| msgid "There's already an account called “%(name)s”. Choose another name."
+#, python-format
 msgid "More than one account is called “%(name)s”: use its code."
-msgstr "Un compte s'appelle déjà « %(name)s ». Choisissez un autre nom."
+msgstr "Plusieurs comptes s’appellent « %(name)s » : utilisez son code."
 
-#, fuzzy, python-format
-#| msgid "The organisation has no %(role)s account: add it to the chart of accounts."
+#, python-format
 msgid "There's no account “%(account)s” in the chart of accounts."
-msgstr "L'organisation n'a pas de compte %(role)s : ajoutez-le au plan comptable."
+msgstr "Il n’y a pas de compte « %(account)s » dans le plan comptable."
 
-#, fuzzy, python-format
-#| msgid "%(account)s has sub-accounts: choose one of them."
+#, python-format
 msgid "%(code)s has sub-accounts: give the balances of its sub-accounts."
-msgstr "%(account)s a des sous-comptes : choisissez-en un."
+msgstr "%(code)s a des sous-comptes : donnez les soldes de ses sous-comptes."
 
-#, fuzzy, python-format
-#| msgid "%(name)s is already uploaded."
+#, python-format
 msgid "%(code)s is already on row %(row)d."
-msgstr "%(name)s est déjà téléversé."
+msgstr "%(code)s figure déjà à la ligne %(row)d."
 
 #, python-format
 msgid "There is nothing to compute for the tax year %(year)s."
@@ -15158,21 +15113,21 @@ msgid "This request waits for %(who)s: only they or HR can decide it."
 msgstr "Cette demande attend %(who)s : seule cette personne ou les RH peuvent en décider."
 
 msgid "The parent account doesn't exist."
-msgstr ""
+msgstr "Le compte parent n’existe pas."
 
 #, python-format
 msgid "GIFI %(code)s isn't in the CRA list."
-msgstr ""
+msgstr "Le code IGRF %(code)s ne figure pas dans la liste de l’ARC."
 
 #, python-format
 msgid "%(account)s already has the code %(code)s."
-msgstr ""
+msgstr "%(account)s a déjà le code %(code)s."
 
 msgid "An account needs a code and a name."
-msgstr ""
+msgstr "Un compte doit avoir un code et un nom."
 
 msgid "Choose the account's type."
-msgstr ""
+msgstr "Choisissez le type du compte."
 
 msgid "Not found."
 msgstr "Introuvable."
@@ -15186,9 +15141,8 @@ msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisa
 msgid "Manual journal"
 msgstr "Écriture de journal manuelle"
 
-#
 msgid "Manual journals"
-msgstr "Écritures de journal manuelles"
+msgstr "Écritures manuelles"
 
 #, python-format
 msgid "%(journal)s isn't waiting for approval."
@@ -15206,120 +15160,113 @@ msgstr "Indiquez pourquoi l'écriture est renvoyée (au moins %(min)d caractère
 msgid "Approval required: journals of %(threshold)s or more must be approved by someone else before they post. Submit it for approval."
 msgstr "Approbation requise : les écritures de %(threshold)s ou plus doivent être approuvées par une autre personne avant d'être comptabilisées. Soumettez-la pour approbation."
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "accounting book"
-msgstr "Comptabilité"
+msgstr "livre comptable"
 
-#, fuzzy
-#| msgid "error code"
 msgid "tax book"
-msgstr "code d’erreur"
+msgstr "livre fiscal"
 
 #, python-format
 msgid "%(account)s is the %(role)s account: system accounts can't be archived."
-msgstr ""
+msgstr "%(account)s est le compte %(role)s : les comptes système ne peuvent pas être archivés."
 
 #, python-format
 msgid "%(account)s has a balance of %(balance)s in the %(book)s. Move the balance to another account first, then archive it."
-msgstr ""
+msgstr "%(account)s a un solde de %(balance)s dans le %(book)s. Transférez d’abord le solde dans un autre compte, puis archivez-le."
 
 #, python-format
 msgid "%(account)s has active sub-accounts, such as %(child)s: archive them first."
-msgstr ""
+msgstr "%(account)s a des sous-comptes actifs, comme %(child)s : archivez-les d’abord."
 
 #, python-format
 msgid "%(account)s would be %(amount)s on %(date)s"
 msgstr "%(account)s serait à %(amount)s le %(date)s"
 
 msgid "Unknown system role."
-msgstr ""
+msgstr "Rôle système inconnu."
 
 #, python-format
 msgid "The %(role)s account must have the sub-type %(subtypes)s."
-msgstr ""
+msgstr "Le compte %(role)s doit avoir le sous-type %(subtypes)s."
 
 #, python-format
 msgid "%(account)s is already the %(role)s account: there is one per organisation."
-msgstr ""
+msgstr "%(account)s est déjà le compte %(role)s : il y en a un par organisation."
 
 #, python-format
 msgid "This is the %(role)s account: its system role can't be changed or removed."
-msgstr ""
+msgstr "C’est le compte %(role)s : son rôle système ne peut être ni changé ni retiré."
 
 #, python-format
 msgid "This is the %(role)s account: its type and sub-type can't change."
-msgstr ""
+msgstr "C’est le compte %(role)s : son type et son sous-type ne peuvent pas changer."
 
 #, python-format
 msgid "%(account)s is the %(role)s account: system accounts can't be deleted."
-msgstr ""
+msgstr "%(account)s est le compte %(role)s : les comptes système ne peuvent pas être supprimés."
 
 #, python-format
 msgid "%(account)s has transactions: archive it instead of deleting it."
-msgstr ""
+msgstr "%(account)s a des opérations : archivez-le au lieu de le supprimer."
 
-#
 msgid "Chart of accounts"
 msgstr "Plan comptable"
 
 #, python-format
 msgid "The parent codes in the file form a loop (rows %(rows)s)."
-msgstr ""
+msgstr "Les codes parents du fichier forment une boucle (lignes %(rows)s)."
 
 #, python-format
 msgid "Chart of accounts import: %(file)s"
-msgstr ""
+msgstr "Importation du plan comptable : %(file)s"
 
 #, python-format
 msgid "Code %(code)s appears more than once in the file (rows %(rows)s)."
-msgstr ""
+msgstr "Le code %(code)s figure plus d’une fois dans le fichier (lignes %(rows)s)."
 
 msgid "Every row needs an account code."
-msgstr ""
+msgstr "Chaque ligne doit avoir un code de compte."
 
 #, python-format
 msgid "%(field)s can't be cleared."
-msgstr ""
+msgstr "%(field)s ne peut pas être effacé."
 
 #, python-format
 msgid "A new account needs a %(field)s."
-msgstr ""
+msgstr "Un nouveau compte doit avoir un %(field)s."
 
 #, python-format
 msgid "“%(value)s” isn't an account sub-type."
-msgstr ""
+msgstr "« %(value)s » n’est pas un sous-type de compte."
 
 #, python-format
 msgid "%(field)s is Yes or No: it can't be cleared."
-msgstr ""
+msgstr "%(field)s vaut Oui ou Non : il ne peut pas être effacé."
 
 #, python-format
 msgid "%(field)s is Yes or No, not “%(value)s”."
-msgstr ""
+msgstr "%(field)s vaut Oui ou Non, et non « %(value)s »."
 
-#, fuzzy, python-format
-#| msgid "%(value)s is not a valid time zone."
+#, python-format
 msgid "“%(value)s” isn't a valid %(field)s."
-msgstr "%(value)s n’est pas un fuseau horaire valide."
+msgstr "« %(value)s » n’est pas un %(field)s valide."
 
 #, python-format
 msgid "The type follows the sub-type (%(type)s): change the sub-type instead."
-msgstr ""
+msgstr "Le type suit le sous-type (%(type)s) : changez plutôt le sous-type."
 
 msgid "System roles are set by Numo9 and can't be changed by an import."
-msgstr ""
+msgstr "Les rôles système sont fixés par Numo9 et ne peuvent pas être modifiés par une importation."
 
 msgid "Archive or restore accounts in the chart of accounts, not by an import."
-msgstr ""
+msgstr "Archivez ou restaurez les comptes dans le plan comptable, pas par une importation."
 
 msgid "An account can't be placed under itself or one of its own sub-accounts."
-msgstr ""
+msgstr "Un compte ne peut pas être placé sous lui-même ni sous l’un de ses propres sous-comptes."
 
-#, fuzzy, python-format
-#| msgid "A package with the code %(code)s already exists. Choose another code."
+#, python-format
 msgid "No account has the code %(code)s (parent code)."
-msgstr "Un forfait portant le code %(code)s existe déjà. Choisissez un autre code."
+msgstr "Aucun compte n’a le code %(code)s (code parent)."
 
 msgid "There's no project with this id in this organisation."
 msgstr "Aucun projet ne porte cet identifiant dans cette organisation."
@@ -15335,48 +15282,46 @@ msgid "Only a draft can be posted."
 msgstr "Seul un brouillon peut être passé."
 
 msgid "Asset"
-msgstr ""
+msgstr "Actif"
 
 msgid "Liability"
-msgstr ""
+msgstr "Passif"
 
 msgid "Expense"
-msgstr ""
+msgstr "Charge"
 
 msgid "Current asset"
-msgstr ""
+msgstr "Actif à court terme"
 
 msgid "Bank"
 msgstr "Banque"
 
 msgid "Prepayment"
-msgstr ""
+msgstr "Charge payée d’avance"
 
 msgid "Accumulated amortization"
-msgstr ""
+msgstr "Amortissement cumulé"
 
 msgid "Non-current asset"
-msgstr ""
+msgstr "Actif à long terme"
 
 msgid "Intangible asset"
-msgstr ""
+msgstr "Actif incorporel"
 
 msgid "Current liability"
-msgstr ""
+msgstr "Passif à court terme"
 
 msgid "Sales tax control"
-msgstr ""
+msgstr "Contrôle des taxes de vente"
 
-#, fuzzy
-#| msgid "Payroll specialist"
 msgid "Payroll liability"
-msgstr "Spécialiste de la paie"
+msgstr "Passif lié à la paie"
 
 msgid "Non-current liability"
-msgstr ""
+msgstr "Passif à long terme"
 
 msgid "Share capital"
-msgstr ""
+msgstr "Capital-actions"
 
 msgid "Current year earnings"
 msgstr "Bénéfice de l’exercice"
@@ -15385,95 +15330,85 @@ msgid "Dividends"
 msgstr "Dividendes"
 
 msgid "Other equity"
-msgstr ""
+msgstr "Autres capitaux propres"
 
 msgid "Operating expense"
-msgstr ""
+msgstr "Charge d’exploitation"
 
 msgid "Income tax"
 msgstr "Impôt sur le revenu"
 
 msgid "Other expense"
-msgstr ""
+msgstr "Autre charge"
 
-#, fuzzy
-#| msgid "Accountant delegate"
 msgid "Accounts receivable"
-msgstr "Délégué comptable"
+msgstr "Comptes clients"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Accounts payable"
-msgstr "Comptable"
+msgstr "Comptes fournisseurs"
 
 msgid "GST/HST payable"
-msgstr ""
+msgstr "TPS/TVH à payer"
 
 msgid "GST/HST receivable (ITCs)"
-msgstr ""
+msgstr "TPS/TVH à recevoir (CTI)"
 
 msgid "PST payable"
-msgstr ""
+msgstr "TVP à payer"
 
 msgid "QST payable"
-msgstr ""
+msgstr "TVQ à payer"
 
 msgid "QST receivable (ITRs)"
-msgstr ""
+msgstr "TVQ à recevoir (RTI)"
 
 msgid "Rounding"
-msgstr ""
+msgstr "Arrondi"
 
 msgid "Conversion balances suspense"
-msgstr ""
+msgstr "Compte d’attente des soldes de conversion"
 
 msgid "Unpaid expense claims"
-msgstr ""
+msgstr "Demandes de remboursement de dépenses impayées"
 
 msgid "Wages payable"
-msgstr ""
+msgstr "Salaires à payer"
 
 msgid "CPP payable"
-msgstr ""
+msgstr "RPC à payer"
 
 msgid "QPP payable"
-msgstr ""
+msgstr "RRQ à payer"
 
 msgid "EI payable"
-msgstr ""
+msgstr "AE à payer"
 
 msgid "QPIP payable"
-msgstr ""
+msgstr "RQAP à payer"
 
 msgid "Income tax withheld"
-msgstr ""
+msgstr "Impôt sur le revenu retenu"
 
 msgid "Vacation pay payable"
-msgstr ""
+msgstr "Indemnité de vacances à payer"
 
 msgid "Workers' compensation payable"
-msgstr ""
+msgstr "Cotisations d’indemnisation des accidentés du travail à payer"
 
 msgid "Employer health tax payable"
-msgstr ""
+msgstr "Impôt-santé des employeurs à payer"
 
 msgid "Foreign exchange gain or loss"
-msgstr ""
+msgstr "Gain ou perte de change"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Holdbacks payable"
-msgstr "Comptable"
+msgstr "Retenues de garantie à payer"
 
-#, fuzzy
-#| msgid "line discount value"
 msgid "Sales discounts given"
-msgstr "valeur de l’escompte de ligne"
+msgstr "Escomptes sur ventes accordés"
 
-#, fuzzy
-#| msgid "Accountant delegate"
 msgid "Purchase discounts received"
-msgstr "Délégué comptable"
+msgstr "Escomptes sur achats obtenus"
 
 msgid "Capital cost allowance (tax book)"
 msgstr "Déduction pour amortissement (livre fiscal)"
@@ -15488,31 +15423,31 @@ msgid "Gain or loss on disposal of assets"
 msgstr "Gain ou perte sur disposition d’immobilisations"
 
 msgid "Tangible capital assets"
-msgstr ""
+msgstr "Immobilisations corporelles"
 
 msgid "Intangible capital assets"
-msgstr ""
+msgstr "Immobilisations incorporelles"
 
 msgid "Long-term assets"
-msgstr ""
+msgstr "Actifs à long terme"
 
 msgid "Shareholder equity"
-msgstr ""
+msgstr "Avoir des actionnaires"
 
 msgid "Partners' capital"
-msgstr ""
+msgstr "Capital des associés"
 
 msgid "Other comprehensive income"
-msgstr ""
+msgstr "Autres éléments du résultat étendu"
 
 msgid "Farming revenue"
-msgstr ""
+msgstr "Revenus agricoles"
 
 msgid "Farming expenses"
-msgstr ""
+msgstr "Charges agricoles"
 
 msgid "Extraordinary items and income taxes"
-msgstr ""
+msgstr "Éléments extraordinaires et impôts sur le revenu"
 
 msgid "Schedule 100 — Balance sheet"
 msgstr "Annexe 100 — Bilan"
@@ -15521,10 +15456,10 @@ msgid "Schedule 125 — Income statement"
 msgstr "Annexe 125 — État des résultats"
 
 msgid "total line"
-msgstr ""
+msgstr "ligne de total"
 
 msgid "Totals and computed lines (e.g. 1599 Total current assets): never mapped."
-msgstr ""
+msgstr "Totaux et lignes calculées (p. ex. 1599 Total de l’actif à court terme) : jamais associés."
 
 msgid "schedule"
 msgstr "annexe"
@@ -15533,100 +15468,96 @@ msgid "sign"
 msgstr "signe"
 
 msgid "list version"
-msgstr ""
+msgstr "version de la liste"
 
 msgid "published on"
-msgstr ""
+msgstr "publié le"
 
 msgid "retired in list version"
-msgstr ""
+msgstr "retiré dans la version de la liste"
 
 msgid "GIFI code"
-msgstr "Code IGRF"
+msgstr "code IGRF"
 
 msgid "GIFI codes"
-msgstr ""
+msgstr "codes IGRF"
 
 msgid "The name per language, e.g. {\"en-ca\": \"Chequing account\"}."
-msgstr ""
+msgstr "Le nom par langue, p. ex. {\"en-ca\": \"Chequing account\"}."
 
-#, fuzzy
-#| msgid "job type"
 msgid "sub-type"
-msgstr "type de tâche"
+msgstr "sous-type"
 
 msgid "parent account"
-msgstr ""
+msgstr "compte parent"
 
 msgid "system role"
-msgstr ""
+msgstr "rôle système"
 
 msgid "require a contact"
-msgstr ""
+msgstr "exiger un contact"
 
 msgid "require a tracking category"
-msgstr ""
+msgstr "exiger une catégorie de suivi"
 
 msgid "require an attachment"
-msgstr ""
+msgstr "exiger une pièce jointe"
 
 msgid "require a project"
 msgstr "exiger un projet"
 
 msgid "default tax code"
-msgstr ""
+msgstr "code de taxe par défaut"
 
 msgid "claimable ITC %"
 msgstr "% de CTI demandable"
 
 msgid "template row"
-msgstr ""
+msgstr "ligne du modèle"
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "accounts"
-msgstr "Comptabilité"
+msgstr "comptes"
 
 msgid "An account code is 1 to 10 letters, digits, dots or dashes, starting with a letter or a digit (e.g. 6100)."
-msgstr ""
+msgstr "Un code de compte compte de 1 à 10 lettres, chiffres, points ou tirets et commence par une lettre ou un chiffre (p. ex. 6100)."
 
 #, python-format
 msgid "An account name is at most %(max)d characters."
-msgstr ""
+msgstr "Un nom de compte compte au plus %(max)d caractères."
 
 msgid "Choose a sub-type."
-msgstr ""
+msgstr "Choisissez un sous-type."
 
 #, python-format
 msgid "The sub-type %(subtype)s belongs to %(type)s accounts."
-msgstr ""
+msgstr "Le sous-type %(subtype)s appartient aux comptes de type %(type)s."
 
 msgid "Only Bank accounts and liabilities (credit card, line of credit, loan) can be bank accounts."
-msgstr ""
+msgstr "Seuls les comptes bancaires et les passifs (carte de crédit, marge de crédit, prêt) peuvent être des comptes bancaires."
 
 #, python-format
 msgid "%(code)s is not a GIFI code on the CRA list."
-msgstr ""
+msgstr "%(code)s n’est pas un code IGRF de la liste de l’ARC."
 
 #, python-format
 msgid "%(code)s %(description)s is a total line: choose the GIFI code of the item."
-msgstr ""
+msgstr "%(code)s %(description)s est une ligne de total : choisissez le code IGRF du poste."
 
 #, python-format
 msgid "GIFI %(code)s is in %(section)s: it doesn't fit a %(type)s account."
-msgstr ""
+msgstr "Le code IGRF %(code)s se trouve dans %(section)s : il ne convient pas à un compte de type %(type)s."
 
 msgid "Awaiting approval"
-msgstr ""
+msgstr "En attente d’approbation"
 
 msgid "Both books"
-msgstr ""
+msgstr "Les deux livres"
 
 msgid "Purchases"
 msgstr "Achats"
 
 msgid "Reversal"
-msgstr ""
+msgstr "Contrepassation"
 
 msgid "Bank transaction"
 msgstr "Opération bancaire"
@@ -15651,20 +15582,16 @@ msgstr "Amortissement"
 
 #, python-format
 msgid "Journal %(number)s is posted: it can't be changed or deleted. Reverse it instead."
-msgstr ""
+msgstr "L’écriture %(number)s est comptabilisée : elle ne peut être ni modifiée ni supprimée. Contrepassez-la plutôt."
 
-#, fuzzy
-#| msgid "Number"
 msgid "journal number"
-msgstr "Numéro"
+msgstr "numéro d’écriture"
 
-#, fuzzy
-#| msgid "duration"
 msgid "narration"
-msgstr "durée"
+msgstr "libellé"
 
 msgid "books"
-msgstr ""
+msgstr "livres"
 
 msgid "reverse automatically on"
 msgstr "contrepasser automatiquement le"
@@ -15673,49 +15600,38 @@ msgid "An accrual's reversal is posted by itself on this date."
 msgstr "La contrepassation d'une régularisation est passée d'elle-même à cette date."
 
 msgid "journal entries"
-msgstr ""
+msgstr "écritures de journal"
 
-#, fuzzy, python-format
-#| msgid "Number"
+#, python-format
 msgid "Journal %(number)s"
-msgstr "Numéro"
+msgstr "Écriture %(number)s"
 
-#, fuzzy
-#| msgid "Manual journal"
 msgid "Draft journal"
-msgstr "Écriture de journal manuelle"
+msgstr "Écriture en brouillon"
 
-#, fuzzy
-#| msgid "net income"
 msgid "Addition to net income"
-msgstr "résultat net"
+msgstr "Ajout au bénéfice net"
 
 msgid "Deduction from net income"
-msgstr ""
+msgstr "Déduction du bénéfice net"
 
-#, fuzzy
-#| msgid "duplicate lines"
 msgid "Schedule 1 line"
-msgstr "lignes en double"
+msgstr "ligne de l’annexe 1"
 
 msgid "The T2 Schedule 1 line the difference is reported on (blank: other)."
-msgstr ""
+msgstr "La ligne de l’annexe 1 de la T2 sur laquelle l’écart est déclaré (vide : autre)."
 
-#, fuzzy
-#| msgid "selection"
 msgid "usual direction"
-msgstr "sélection"
+msgstr "sens habituel"
 
-#, fuzzy
-#| msgid "Tax adjustment"
 msgid "tax adjustment categories"
-msgstr "Ajustement fiscal"
+msgstr "catégories d’ajustement fiscal"
 
 msgid "foreign amount"
 msgstr "montant en devise"
 
 msgid "journal line"
-msgstr ""
+msgstr "ligne d’écriture"
 
 msgid "next number"
 msgstr "prochain numéro"
@@ -15726,15 +15642,11 @@ msgstr "préfixe"
 msgid "digits"
 msgstr "chiffres"
 
-#, fuzzy
-#| msgid "Number"
 msgid "journal number sequence"
-msgstr "Numéro"
+msgstr "séquence de numéros d’écriture"
 
-#, fuzzy
-#| msgid "Number"
 msgid "journal number sequences"
-msgstr "Numéro"
+msgstr "séquences de numéros d’écriture"
 
 msgid "shortfalls"
 msgstr "découverts"
@@ -15752,7 +15664,7 @@ msgid "decision"
 msgstr "décision"
 
 msgid "approval limit"
-msgstr ""
+msgstr "limite d’approbation"
 
 msgid "journal approval"
 msgstr "approbation d'écriture"
@@ -15761,128 +15673,112 @@ msgid "journal approvals"
 msgstr "approbations d'écritures"
 
 msgid "Save as a draft"
-msgstr ""
+msgstr "Enregistrer comme brouillon"
 
 msgid "Post"
-msgstr ""
+msgstr "Comptabiliser"
 
 msgid "An RFC 5545 recurrence rule, e.g. FREQ=MONTHLY;INTERVAL=1."
-msgstr ""
+msgstr "Une règle de récurrence RFC 5545, p. ex. FREQ=MONTHLY;INTERVAL=1."
 
-#, fuzzy
-#| msgid "next try at"
 msgid "next run"
-msgstr "prochain essai le"
+msgstr "prochaine exécution"
 
-#, fuzzy
-#| msgid "used at"
 msgid "paused"
-msgstr "utilisée le"
+msgstr "en pause"
 
-#, fuzzy
-#| msgid "Manual journal"
 msgid "recurring journal"
-msgstr "Écriture de journal manuelle"
+msgstr "écriture récurrente"
 
-#, fuzzy
-#| msgid "manual journals"
 msgid "recurring journals"
-msgstr "écritures de journal manuelles"
+msgstr "écritures récurrentes"
 
 msgid "recurring journal run"
-msgstr ""
+msgstr "exécution d’écriture récurrente"
 
 msgid "recurring journal runs"
-msgstr ""
+msgstr "exécutions d’écritures récurrentes"
 
 msgid "Period close"
-msgstr ""
+msgstr "Clôture de période"
 
 msgid "Year-end close"
-msgstr ""
+msgstr "Clôture d’exercice"
 
 msgid "module"
 msgstr "module"
 
 msgid "closed by"
-msgstr ""
+msgstr "clôturée par"
 
-#, fuzzy
-#| msgid "started at"
 msgid "closed at"
-msgstr "commencée le"
+msgstr "clôturée le"
 
 msgid "lock dates before the close"
-msgstr ""
+msgstr "dates de verrouillage avant la clôture"
 
 msgid "closing journal, accounting book"
-msgstr ""
+msgstr "écriture de clôture, livre comptable"
 
 msgid "closing journal, tax book"
-msgstr ""
+msgstr "écriture de clôture, livre fiscal"
 
 msgid "period close"
-msgstr ""
+msgstr "clôture de période"
 
 msgid "period closes"
-msgstr ""
+msgstr "clôtures de période"
 
 msgid "search"
-msgstr ""
+msgstr "recherche"
 
 msgid "new coding"
-msgstr ""
+msgstr "nouvelle imputation"
 
 msgid "lines recoded"
-msgstr ""
+msgstr "lignes reclassées"
 
 msgid "lines excluded"
-msgstr ""
+msgstr "lignes exclues"
 
 msgid "lines done"
-msgstr ""
+msgstr "lignes traitées"
 
 msgid "undone by"
-msgstr ""
+msgstr "annulé par"
 
 msgid "reason for undoing"
-msgstr ""
+msgstr "motif de l’annulation"
 
-#, fuzzy
-#| msgid "version"
 msgid "chosen lines"
-msgstr "version"
+msgstr "lignes choisies"
 
 msgid "problems"
-msgstr ""
+msgstr "problèmes"
 
 msgid "recode batch"
-msgstr ""
+msgstr "lot de reclassement"
 
 msgid "recode batches"
-msgstr ""
+msgstr "lots de reclassement"
 
 msgid "reversal"
-msgstr ""
+msgstr "contrepassation"
 
 msgid "re-post"
-msgstr ""
+msgstr "recomptabilisation"
 
-#, fuzzy
-#| msgid "Journal reversed"
 msgid "undo reversal"
-msgstr "Écriture contrepassée"
+msgstr "annuler la contrepassation"
 
-#, fuzzy
-#| msgid "started at"
 msgid "restored entry"
-msgstr "commencée le"
+msgstr "écriture rétablie"
 
 msgid "recoded line"
-msgstr ""
+msgstr "ligne reclassée"
 
 msgid "recoded lines"
-msgstr ""
+msgstr "lignes reclassées"
 
 #, python-format
 msgid "%(journal)s is waiting for your approval"
@@ -15909,80 +15805,80 @@ msgid "%(person)s sent your journal back: %(reason)s"
 msgstr "%(person)s a renvoyé votre écriture : %(reason)s"
 
 msgid "A person must close or reopen a period: it is recorded with their name."
-msgstr ""
+msgstr "Une personne doit clôturer ou rouvrir une période : l’action est consignée sous son nom."
 
 msgid "Unknown module."
-msgstr ""
+msgstr "Module inconnu."
 
 #, python-format
 msgid "Close a period at the end of a month (%(date)s isn't one)."
-msgstr ""
+msgstr "Clôturez une période à la fin d’un mois (le %(date)s n’en est pas une)."
 
 #, python-format
 msgid "%(date)s is already closed: periods close in order."
-msgstr ""
+msgstr "Le %(date)s est déjà clôturé : les périodes se clôturent dans l’ordre."
 
 #, python-format
 msgid "The period up to %(date)s is already locked."
-msgstr ""
+msgstr "La période jusqu’au %(date)s est déjà verrouillée."
 
 #, python-format
 msgid "Period closed to %(date)s."
-msgstr ""
+msgstr "Période clôturée au %(date)s."
 
 msgid "The chart has no Retained earnings account to close the year to."
-msgstr ""
+msgstr "Le plan comptable n’a pas de compte Bénéfices non répartis pour y clôturer l’exercice."
 
 msgid "Net income to retained earnings"
-msgstr ""
+msgstr "Bénéfice net aux bénéfices non répartis"
 
 #, python-format
 msgid "Year-end close %(year)s — %(book)s"
-msgstr ""
+msgstr "Clôture de l’exercice %(year)s — %(book)s"
 
 #, python-format
 msgid "%(date)s isn't a fiscal year end (the year ends on %(end)s)."
-msgstr ""
+msgstr "Le %(date)s n’est pas une fin d’exercice (l’exercice se termine le %(end)s)."
 
 #, python-format
 msgid "The year ending %(date)s is already closed."
-msgstr ""
+msgstr "L’exercice se terminant le %(date)s est déjà clôturé."
 
 msgid "Year-end close."
-msgstr ""
+msgstr "Clôture d’exercice."
 
 msgid "Replaced by the year-end close."
-msgstr ""
+msgstr "Remplacée par la clôture d’exercice."
 
 #, python-format
 msgid "Fiscal year ending %(date)s"
-msgstr ""
+msgstr "Exercice se terminant le %(date)s"
 
 msgid "Only an adviser (the organisation's accountant) can reopen a closed period."
-msgstr ""
+msgstr "Seul un conseiller (le comptable de l’organisation) peut rouvrir une période clôturée."
 
 msgid "Say why the period is reopened."
-msgstr ""
+msgstr "Indiquez pourquoi la période est rouverte."
 
 msgid "This period is already open."
-msgstr ""
+msgstr "Cette période est déjà ouverte."
 
 #, python-format
 msgid "Reopen %(date)s first: the latest close is reopened first."
-msgstr ""
+msgstr "Rouvrez d’abord le %(date)s : la dernière clôture est rouverte en premier."
 
 #, python-format
 msgid "Year-end close reopened: %(reason)s"
-msgstr ""
+msgstr "Clôture d’exercice rouverte : %(reason)s"
 
 msgid "Drafts dated in the period"
-msgstr ""
+msgstr "Brouillons datés dans la période"
 
 msgid "Tax periods ended and not filed"
-msgstr ""
+msgstr "Périodes de taxes terminées et non produites"
 
 msgid "Recurring journals skipped and automatic reversals not posted"
-msgstr ""
+msgstr "Écritures récurrentes sautées et contrepassations automatiques non comptabilisées"
 
 #, python-format
 msgid "%(period)s (%(start)s to %(end)s) is closed: nothing can be posted in it. Date the entry after %(end)s, or ask an adviser to reopen the period."
@@ -15995,22 +15891,22 @@ msgid "Write and post manual journals"
 msgstr "Rédiger et passer des écritures manuelles"
 
 msgid "Approve or send back manual journals waiting for approval (within an approval limit)"
-msgstr ""
+msgstr "Approuver ou renvoyer les écritures manuelles en attente d’approbation (selon une limite d’approbation)"
 
 msgid "See the chart of accounts and account balances"
-msgstr ""
+msgstr "Voir le plan comptable et les soldes des comptes"
 
 msgid "Add, edit, renumber, archive and restore accounts"
-msgstr ""
+msgstr "Ajouter, modifier, renuméroter, archiver et restaurer des comptes"
 
 msgid "See closed periods and the close checklist"
-msgstr ""
+msgstr "Voir les périodes clôturées et la liste de contrôle de clôture"
 
 msgid "Close periods and the fiscal year (advisers reopen them)"
-msgstr ""
+msgstr "Clôturer les périodes et l’exercice (les conseillers les rouvrent)"
 
 msgid "Find and recode posted transactions in bulk, and undo a recode"
-msgstr ""
+msgstr "Rechercher et reclasser en bloc des opérations comptabilisées, et annuler un reclassement"
 
 #, python-format
 msgid "Line %(line)d (%(account)s): a tax adjustment posts to the tax book only — set the line's book to Tax."
@@ -16022,12 +15918,11 @@ msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal ne peut pas toucher 
 
 #, python-format
 msgid "Line %(line)d (%(account)s): choose the tax adjustment category — the Schedule 1 line this difference goes on (for example Capital cost allowance)."
-msgstr ""
+msgstr "Ligne %(line)d (%(account)s) : choisissez la catégorie d’ajustement fiscal — la ligne de l’annexe 1 où va cet écart (par exemple Déduction pour amortissement)."
 
-#, fuzzy, python-format
-#| msgid "Line %(line)d (%(account)s): a tax adjustment posts to the tax book only — set the line's book to Tax."
+#, python-format
 msgid "Line %(line)d (%(account)s): only a tax adjustment journal can post to the tax book alone. Set the line's book to Both, or post the difference as a Tax adjustment journal."
-msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal se comptabilise dans le livre fiscal seulement — choisissez le livre Fiscal pour cette ligne."
+msgstr "Ligne %(line)d (%(account)s) : seule une écriture d’ajustement fiscal peut être comptabilisée uniquement dans le livre fiscal. Réglez le livre de la ligne sur Les deux, ou comptabilisez l’écart dans une écriture d’ajustement fiscal."
 
 #, python-format
 msgid "%(type)s journals are posted by Numo9 itself (the %(process)s process), not by hand. Choose General, Adjusting, Reclass or Tax adjustment."
@@ -16087,245 +15982,207 @@ msgid "The automatic reversal date %(reverse)s is in a locked period (%(lock)s).
 msgstr "La date de contrepassation automatique %(reverse)s tombe dans une période verrouillée (%(lock)s). Choisissez une date après le verrouillage."
 
 msgid "The document was revised since: only its current revision can be recoded."
-msgstr ""
+msgstr "Le document a été révisé depuis : seule sa révision courante peut être reclassée."
 
 #, python-format
 msgid "This entry reverses journal %(number)s: recode the original instead."
-msgstr ""
+msgstr "Cette écriture contrepasse l’écriture %(number)s : reclassez plutôt l’original."
 
 msgid "This entry was reversed: there is nothing to recode."
-msgstr ""
+msgstr "Cette écriture a été contrepassée : il n’y a rien à reclasser."
 
 #, python-format
 msgid "A %(type)s journal is coded by its own module: it can't be recoded here."
-msgstr ""
+msgstr "Une écriture de type %(type)s est imputée par son propre module : elle ne peut pas être reclassée ici."
 
 #, python-format
 msgid "%(document)s %(number)s is void: its entries can't be recoded."
-msgstr ""
+msgstr "%(document)s %(number)s est annulé : ses écritures ne peuvent pas être reclassées."
 
 msgid "Choose the lines as the preview lists them (entry and line)."
-msgstr ""
+msgstr "Choisissez les lignes telles que l’aperçu les liste (écriture et ligne)."
 
 msgid "Nothing to recode: no chosen line would change."
-msgstr ""
+msgstr "Rien à reclasser : aucune ligne choisie ne changerait."
 
 #, python-format
 msgid "Changing the tax code changes the tax these lines carry by %(delta)s: confirm the tax change to go on."
-msgstr ""
+msgstr "Changer le code de taxe modifie la taxe de ces lignes de %(delta)s : confirmez la modification de taxe pour continuer."
 
-#, fuzzy, python-format
-#| msgid "Automatic reversal of %(number)s"
+#, python-format
 msgid "Recode %(batch)s: reversal of %(number)s"
-msgstr "Contrepassation automatique de %(number)s"
+msgstr "Reclassement %(batch)s : contrepassation de %(number)s"
 
 msgid "This entry changed after the preview: its lines were not recoded. Preview again to include them."
-msgstr ""
+msgstr "Cette écriture a changé après l’aperçu : ses lignes n’ont pas été reclassées. Refaites l’aperçu pour les inclure."
 
 msgid "This line can't be recoded any more (it changed, or is excluded now) — preview again."
-msgstr ""
+msgstr "Cette ligne ne peut plus être reclassée (elle a changé ou est maintenant exclue) — refaites l’aperçu."
 
-#, fuzzy
-#| msgid "%(name)s is already uploaded."
 msgid "This recode has run already."
-msgstr "%(name)s est déjà téléversé."
+msgstr "Ce reclassement a déjà été exécuté."
 
-#, fuzzy
-#| msgid "Line %(line)d (%(account)s): a tax adjustment posts to the tax book only — set the line's book to Tax."
 msgid "A recode can't move lines to another book: a line's book is fixed once it is posted. Reverse the journal and post it again with the right book, or post the difference as a Tax adjustment journal."
-msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal se comptabilise dans le livre fiscal seulement — choisissez le livre Fiscal pour cette ligne."
+msgstr "Un reclassement ne peut pas déplacer des lignes vers un autre livre : le livre d’une ligne est fixé une fois comptabilisée. Contrepassez l’écriture et comptabilisez-la de nouveau dans le bon livre, ou comptabilisez l’écart dans une écriture d’ajustement fiscal."
 
 msgid "Choose the new account, tax code, tracking or contact."
-msgstr ""
+msgstr "Choisissez le nouveau compte, le code de taxe, le suivi ou le contact."
 
 msgid "The new account isn't an active account of this organisation."
-msgstr ""
+msgstr "Le nouveau compte n’est pas un compte actif de cette organisation."
 
 msgid "The new tax code isn't a tax code."
-msgstr ""
+msgstr "Le nouveau code de taxe n’est pas un code de taxe."
 
 msgid "Tracking is a category and its option."
-msgstr ""
+msgstr "Le suivi est une catégorie et son option."
 
 msgid "The new contact isn't a contact of this organisation."
-msgstr ""
+msgstr "Le nouveau contact n’est pas un contact de cette organisation."
 
 msgid "The search isn't a list of conditions."
-msgstr ""
+msgstr "La recherche n’est pas une liste de conditions."
 
 msgid "Add at least one condition, matching all or any of them."
-msgstr ""
+msgstr "Ajoutez au moins une condition, à satisfaire toutes ou l’une d’elles."
 
 #, python-format
 msgid "Condition %(condition)s isn't a search we can run."
-msgstr ""
+msgstr "La condition %(condition)s n’est pas une recherche que nous pouvons exécuter."
 
 msgid "Line"
 msgstr "Ligne"
 
-#
 msgid "Changed"
-msgstr "Modifiée"
+msgstr "Modifié"
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "Account before"
-msgstr "Comptabilité"
+msgstr "Compte avant"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Account after"
-msgstr "Comptable"
+msgstr "Compte après"
 
-#, fuzzy
-#| msgid "error code"
 msgid "Tax code before"
-msgstr "code d’erreur"
+msgstr "Code de taxe avant"
 
-#, fuzzy
-#| msgid "error code"
 msgid "Tax code after"
-msgstr "code d’erreur"
+msgstr "Code de taxe après"
 
-#, fuzzy
-#| msgid "Banking"
 msgid "Tracking before"
-msgstr "Banque"
+msgstr "Suivi avant"
 
-#, fuzzy
-#| msgid "Banking"
 msgid "Tracking after"
-msgstr "Banque"
+msgstr "Suivi après"
 
-#, fuzzy
-#| msgid "Number"
 msgid "Contact before"
-msgstr "Numéro"
+msgstr "Contact avant"
 
-#, fuzzy
-#| msgid "Number"
 msgid "Contact after"
-msgstr "Numéro"
+msgstr "Contact après"
 
 msgid "Re-post"
-msgstr ""
+msgstr "Recomptabilisation"
 
 msgid "Undone by"
-msgstr ""
+msgstr "Annulé par"
 
-#
 msgid "Tax code"
 msgstr "Code de taxe"
 
-#, fuzzy
-#| msgid "Banking"
 msgid "Tracking"
-msgstr "Banque"
+msgstr "Suivi"
 
-#, fuzzy, python-format
-#| msgid "Void: %(label)s"
+#, python-format
 msgid "Recode: %(name)s"
-msgstr "Annulation : %(label)s"
+msgstr "Reclassement : %(name)s"
 
-#, fuzzy, python-format
-#| msgid "staff status"
+#, python-format
 msgid "Status: %(status)s"
-msgstr "statut d’employé"
+msgstr "Statut : %(status)s"
 
 #, python-format
 msgid "Run by %(who)s on %(when)s"
-msgstr ""
+msgstr "Exécuté par %(who)s le %(when)s"
 
 #, python-format
 msgid "%(lines)d lines recoded · %(excluded)d excluded · %(problems)d not recoded"
-msgstr ""
+msgstr "%(lines)d lignes reclassées · %(excluded)d exclues · %(problems)d non reclassées"
 
 #, python-format
 msgid "Undone by %(who)s on %(when)s: %(reason)s"
-msgstr ""
+msgstr "Annulé par %(who)s le %(when)s : %(reason)s"
 
-#, fuzzy
-#| msgid "Record"
 msgid "Recode"
-msgstr "Fiche"
+msgstr "Reclassement"
 
 #, python-format
 msgid "Lines of this recode were recoded again by “%(batch)s”: undo it first."
-msgstr ""
+msgstr "Des lignes de ce reclassement ont été reclassées de nouveau par « %(batch)s » : annulez-le d’abord."
 
-#, fuzzy, python-format
-#| msgid "Automatic reversal of %(number)s"
+#, python-format
 msgid "Undo of recode %(batch)s: reversal of %(number)s"
-msgstr "Contrepassation automatique de %(number)s"
+msgstr "Annulation du reclassement %(batch)s : contrepassation de %(number)s"
 
-#, fuzzy
-#| msgid "Only a filed return can be amended."
 msgid "Only a recode that ran can be undone, once."
-msgstr "Seule une déclaration produite peut être modifiée."
+msgstr "Seul un reclassement exécuté peut être annulé, une seule fois."
 
 #, python-format
 msgid "This recode can't be undone: %(count)d entries are in locked, closed or filed periods, or changed since — %(entries)s."
-msgstr ""
+msgstr "Ce reclassement ne peut pas être annulé : %(count)d écritures se trouvent dans des périodes verrouillées, clôturées ou produites, ou ont changé depuis — %(entries)s."
 
 msgid "Give the schedule as a recurrence rule, e.g. FREQ=MONTHLY;INTERVAL=1."
-msgstr ""
+msgstr "Donnez le calendrier sous forme de règle de récurrence, p. ex. FREQ=MONTHLY;INTERVAL=1."
 
 #, python-format
 msgid "The schedule isn't a valid recurrence rule: %(reason)s"
-msgstr ""
+msgstr "Le calendrier n’est pas une règle de récurrence valide : %(reason)s"
 
 msgid "A journal can repeat daily, weekly, monthly or yearly."
-msgstr ""
+msgstr "Une écriture peut se répéter chaque jour, chaque semaine, chaque mois ou chaque année."
 
 msgid "A recurring journal needs at least two lines."
-msgstr ""
+msgstr "Une écriture récurrente doit avoir au moins deux lignes."
 
 #, python-format
 msgid "Line %(line)s isn't a journal line (account, debit, credit, book…)."
-msgstr ""
+msgstr "La ligne %(line)s n’est pas une ligne d’écriture (compte, débit, crédit, livre…)."
 
 #, python-format
 msgid "Line %(line)s needs a debit or a credit: a positive amount, two decimals."
-msgstr ""
+msgstr "La ligne %(line)s doit avoir un débit ou un crédit : un montant positif, à deux décimales."
 
 #, python-format
 msgid "Line %(line)s: “%(book)s” isn't a book."
-msgstr ""
+msgstr "Ligne %(line)s : « %(book)s » n’est pas un livre."
 
 #, python-format
 msgid "Debits (%(debits)s) and credits (%(credits)s) differ by %(difference)s."
-msgstr ""
+msgstr "Les débits (%(debits)s) et les crédits (%(credits)s) diffèrent de %(difference)s."
 
-#, fuzzy
-#| msgid "That account doesn't exist."
 msgid "An account id isn't valid."
-msgstr "Ce compte n'existe pas."
+msgstr "Un identifiant de compte n’est pas valide."
 
-#, fuzzy, python-format
-#| msgid "There's no account with this id in this organisation."
+#, python-format
 msgid "There's no account with id %(id)s in this organisation."
-msgstr "Aucun compte ne porte cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de compte avec l’identifiant %(id)s dans cette organisation."
 
-#, fuzzy
-#| msgid "That contact doesn't exist."
 msgid "A contact id isn't valid."
-msgstr "Ce contact n'existe pas."
+msgstr "Un identifiant de contact n’est pas valide."
 
-#, fuzzy, python-format
-#| msgid "There's no contact with this id in this organisation."
+#, python-format
 msgid "There's no contact with id %(id)s in this organisation."
-msgstr "Aucun contact ne porte cet identifiant dans cette organisation."
+msgstr "Il n’y a pas de contact avec l’identifiant %(id)s dans cette organisation."
 
 msgid "A recurring journal can't be of a system type."
-msgstr ""
+msgstr "Une écriture récurrente ne peut pas être d’un type système."
 
 #, python-format
 msgid "The recurring journal refers to a record that no longer exists (%(id)s)."
-msgstr ""
+msgstr "L’écriture récurrente fait référence à un enregistrement qui n’existe plus (%(id)s)."
 
 #, python-format
 msgid "Code %(code)s is already used by %(account)s. Choose another code."
-msgstr ""
+msgstr "Le code %(code)s est déjà utilisé par %(account)s. Choisissez un autre code."
 
 #, python-format
 msgid "Automatic reversal of %(number)s"
@@ -16347,184 +16204,165 @@ msgstr "%(journal)s contrepasse une autre écriture : elle ne peut pas être con
 msgid "Reversal of %(number)s"
 msgstr "Contrepassation de %(number)s"
 
-#, fuzzy
-#| msgid "organisation"
 msgid "Amortization add-back"
-msgstr "organisation"
+msgstr "Réintégration de l’amortissement"
 
 msgid "Book amortization of tangible and intangible assets, added back for tax."
-msgstr ""
+msgstr "Amortissement comptable des immobilisations corporelles et incorporelles, réintégré aux fins fiscales."
 
 msgid "Capital cost allowance"
-msgstr ""
+msgstr "Déduction pour amortissement"
 
 msgid "Capital cost allowance claimed instead of book amortization."
-msgstr ""
+msgstr "Déduction pour amortissement demandée au lieu de l’amortissement comptable."
 
 msgid "Meals and entertainment (50 %)"
-msgstr ""
+msgstr "Repas et divertissements (50 %)"
 
 msgid "The non-deductible half of meals and entertainment."
-msgstr ""
+msgstr "La moitié non déductible des frais de repas et de divertissement."
 
-#, fuzzy
-#| msgid "receipts and payments"
 msgid "Fines and penalties"
-msgstr "encaissements et décaissements"
+msgstr "Amendes et pénalités"
 
 msgid "Non-deductible fines and penalties."
-msgstr ""
+msgstr "Amendes et pénalités non déductibles."
 
 msgid "Provision for income taxes"
-msgstr ""
+msgstr "Provision pour impôts sur le revenu"
 
 msgid "Income tax expense in the books, added back."
-msgstr ""
+msgstr "Charge d’impôts sur le revenu inscrite dans les livres, réintégrée."
 
-#, fuzzy
-#| msgid "active organisations"
 msgid "Charitable donations"
-msgstr "organisations actives"
+msgstr "Dons de bienfaisance"
 
 msgid "Donations deducted in the books; claimed on Schedule 2 instead."
-msgstr ""
+msgstr "Dons déduits dans les livres; demandés plutôt à l’annexe 2."
 
 msgid "Reserves — end of year"
-msgstr ""
+msgstr "Provisions — fin d’exercice"
 
 msgid "Non-deductible reserves from the financial statements at the end of the year."
-msgstr ""
+msgstr "Provisions non déductibles des états financiers à la fin de l’exercice."
 
 msgid "Reserves — start of year"
-msgstr ""
+msgstr "Provisions — début d’exercice"
 
 msgid "Reserves from the financial statements at the start of the year, deducted."
-msgstr ""
+msgstr "Provisions des états financiers au début de l’exercice, déduites."
 
-#, fuzzy
-#| msgid "Other debits"
 msgid "Other additions"
-msgstr "Autres débits"
+msgstr "Autres ajouts"
 
 msgid "Any other amount added to net income for tax."
-msgstr ""
+msgstr "Tout autre montant ajouté au bénéfice net aux fins fiscales."
 
-#, fuzzy
-#| msgid "Other debits"
 msgid "Other deductions"
-msgstr "Autres débits"
+msgstr "Autres déductions"
 
 msgid "Any other amount deducted from net income for tax."
-msgstr ""
+msgstr "Tout autre montant déduit du bénéfice net aux fins fiscales."
 
 msgid "Choose the home province or territory (e.g. ON)."
-msgstr ""
+msgstr "Choisissez la province ou le territoire d’attache (p. ex. ON)."
 
-#, fuzzy
-#| msgid "This organisation already has an owner. Ask the owner to invite you, or to add users."
 msgid "This organisation already has accounts: a template loads into an empty chart."
-msgstr "Cette organisation a déjà un propriétaire. Demandez au propriétaire de vous inviter ou d’ajouter des utilisateurs."
+msgstr "Cette organisation a déjà des comptes : un modèle se charge dans un plan comptable vide."
 
 msgid "The template has no account for this system role."
-msgstr ""
+msgstr "Le modèle n’a pas de compte pour ce rôle système."
 
 msgid "No free code for the account: renumber an account and try again."
-msgstr ""
+msgstr "Aucun code libre pour le compte : renumérotez un compte et réessayez."
 
-#, fuzzy
-#| msgid "Reports"
 msgid "Recode audit report"
-msgstr "Rapports"
+msgstr "Rapport d’audit du reclassement"
 
-#, fuzzy
-#| msgid "The file has no lines."
 msgid "This recode changed no lines."
-msgstr "Le fichier ne contient aucune ligne."
+msgstr "Ce reclassement n’a modifié aucune ligne."
 
 #, python-format
 msgid "%(account)s has sub-accounts: its type can't change."
-msgstr ""
+msgstr "%(account)s a des sous-comptes : son type ne peut pas changer."
 
 msgid "A system account takes postings, so it can't have sub-accounts."
-msgstr ""
+msgstr "Un compte système reçoit des écritures : il ne peut donc pas avoir de sous-comptes."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "The parent account doesn't exist in this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Le compte parent n’existe pas dans cette organisation."
 
 #, python-format
 msgid "A sub-account has the same type as its parent (%(type)s)."
-msgstr ""
+msgstr "Un sous-compte a le même type que son parent (%(type)s)."
 
 #, python-format
 msgid "%(account)s is a system account: it takes postings and can't have sub-accounts."
-msgstr ""
+msgstr "%(account)s est un compte système : il reçoit des écritures et ne peut pas avoir de sous-comptes."
 
 #, python-format
 msgid "%(account)s is archived: it can't get new sub-accounts."
-msgstr ""
+msgstr "%(account)s est archivé : il ne peut pas recevoir de nouveaux sous-comptes."
 
 #, python-format
 msgid "%(account)s has transactions, so it can't become a parent account: postings go only to accounts without sub-accounts."
-msgstr ""
+msgstr "%(account)s a des opérations, il ne peut donc pas devenir un compte parent : les écritures vont seulement aux comptes sans sous-comptes."
 
 #, python-format
 msgid "Sub-accounts go at most %(max)d levels deep."
-msgstr ""
+msgstr "Les sous-comptes vont au plus à %(max)d niveaux de profondeur."
 
 #, python-format
 msgid "%(account)s has sub-accounts: post to one of its sub-accounts instead."
-msgstr ""
+msgstr "%(account)s a des sous-comptes : comptabilisez plutôt dans l’un de ses sous-comptes."
 
 #, python-format
 msgid "Line %(line)d: the %(side)s must be an exact amount (Decimal), not %(value)r."
-msgstr ""
+msgstr "Ligne %(line)d : le %(side)s doit être un montant exact (Decimal), et non %(value)r."
 
 #, python-format
 msgid "Line %(line)d: “%(value)s” isn't an amount."
-msgstr ""
+msgstr "Ligne %(line)d : « %(value)s » n’est pas un montant."
 
 #, python-format
 msgid "Line %(line)d: %(value)s has more than two decimals. Amounts are in cents: allocate the pennies across lines."
-msgstr ""
+msgstr "Ligne %(line)d : %(value)s a plus de deux décimales. Les montants sont en cents : répartissez les cents entre les lignes."
 
 #, python-format
 msgid "Line %(line)d: the %(side)s can't be negative (%(value)s)."
-msgstr ""
+msgstr "Ligne %(line)d : le %(side)s ne peut pas être négatif (%(value)s)."
 
 #, python-format
 msgid "Line %(line)d: %(value)s is larger than the largest amount the ledger holds."
-msgstr ""
+msgstr "Ligne %(line)d : %(value)s dépasse le plus grand montant que le grand livre peut contenir."
 
 #, python-format
 msgid "A journal needs at least two lines (a debit and a credit); it has %(count)d."
-msgstr ""
+msgstr "Une écriture doit avoir au moins deux lignes (un débit et un crédit); elle en a %(count)d."
 
 #, python-format
 msgid "Line %(line)d needs a debit or a credit, not both and not neither."
-msgstr ""
+msgstr "La ligne %(line)d doit avoir un débit ou un crédit, mais pas les deux ni aucun."
 
 #, python-format
 msgid "Line %(line)d: “%(book)s” isn't a book (both, accounting or tax)."
-msgstr ""
+msgstr "Ligne %(line)d : « %(book)s » n’est pas un livre (les deux, comptable ou fiscal)."
 
 #, python-format
 msgid "Line %(line)d: the contact isn't one of this organisation's contacts."
 msgstr "Ligne %(line)d : ce contact n'est pas un contact de cette organisation."
 
-#, fuzzy, python-format
-#| msgid "Choose a role used in this organisation."
+#, python-format
 msgid "Line %(line)d: the account isn't one of this organisation's accounts."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Ligne %(line)d : le compte n’est pas l’un des comptes de cette organisation."
 
 #, python-format
 msgid "Line %(line)d: %(reason)s"
-msgstr ""
+msgstr "Ligne %(line)d : %(reason)s"
 
 #, python-format
 msgid "Debits %(debits)s ≠ credits %(credits)s in the %(book)s (difference %(difference)s)."
-msgstr ""
+msgstr "Débits %(debits)s ≠ crédits %(credits)s dans le %(book)s (écart de %(difference)s)."
 
 #, python-format
 msgid "Line %(line)d: a foreign amount needs its currency."
@@ -16550,19 +16388,16 @@ msgstr "Ligne %(line)d : le montant en devise est du côté opposé à la ligne 
 msgid "Line %(line)d: the exchange rate must be above zero."
 msgstr "Ligne %(line)d : le taux de change doit être supérieur à zéro."
 
-#, fuzzy, python-format
-#| msgid "Line %(line)d (%(account)s): a tax adjustment can't touch a bank account."
+#, python-format
 msgid "Line %(line)d: “%(category)s” isn't a tax adjustment category."
-msgstr "Ligne %(line)d (%(account)s) : un ajustement fiscal ne peut pas toucher un compte bancaire."
+msgstr "Ligne %(line)d : « %(category)s » n’est pas une catégorie d’ajustement fiscal."
 
 #, python-format
 msgid "Line %(line)d: a tax adjustment category explains a difference between the books — it goes on a line of one book only, not both."
-msgstr ""
+msgstr "Ligne %(line)d : une catégorie d’ajustement fiscal explique un écart entre les livres — elle va sur une ligne d’un seul livre, pas des deux."
 
-#, fuzzy
-#| msgid "There's no journal with this id in this organisation."
 msgid "There's no recurring journal with this id in this organisation."
-msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisation."
+msgstr "Il n’y a pas d’écriture récurrente avec cet identifiant dans cette organisation."
 
 msgid "meter"
 msgstr "compteur"
