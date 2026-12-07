@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2102   Remaining: 685   Progress: 75.42%
+TOTAL ATOMIC TASKS: 2787   Completed: 2103   Remaining: 684   Progress: 75.46%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2672,7 +2672,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-03-T04 — Seed four original templates (Year-end, GST/HST quarter, Payroll onboarding, New client) EN/FR keys
 ✅ O-03-T05 — Request service: create from template, send (notify), item state machine, completion % computed, close rule
 ✅ O-03-T06 — Upload endpoint (portal) with size/MIME validation, virus-scan hook, SHA-256 duplicate warning
-❌ O-03-T07 — Review endpoints accept/reject(comment)/N/A; permission practice staff only
+✅ O-03-T07 — Review endpoints accept/reject(comment)/N/A; permission practice staff only
 ❌ O-03-T08 — Reminder beat job (2/5/10 days before/after due; stop rules) with idempotency
 ❌ O-03-T09 — Practice builder screen (template picker, add/reorder items, due dates, preview as client)
 ❌ O-03-T10 — Request status view for accountant (per-item status chips, review actions, completion bar)

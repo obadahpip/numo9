@@ -92,6 +92,9 @@ def test_accountants_keep_books_but_do_not_manage_users() -> None:
         "practice.services.view",  # the service catalogue, read-only (O-01-T06)
         "practice.engagements.view",  # engagements of assigned clients (O-02-T11)
         "practice.engagements.manage",
+        "practice.requests.view",  # document requests of assigned clients (O-03-T07)
+        "practice.requests.manage",
+        "practice.requests.review",
     }
 
 

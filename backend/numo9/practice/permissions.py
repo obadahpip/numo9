@@ -7,6 +7,10 @@ Service catalogue (O-01-T06):
   specialist by name);
 - ``practice.services.manage`` — add, change, price, archive and delete services: practice
   admins (all practice permissions).
+
+Document requests (O-03-T07): ``practice.requests.view`` (every practice role),
+``practice.requests.manage`` (accountants, admins) and ``practice.requests.review`` (accountants,
+reviewers, admins).
 """
 
 from __future__ import annotations
@@ -63,6 +67,39 @@ ENGAGEMENTS_BILL = register(
         _("Bill completed engagements in the practice's books"),
         "practice",
         Risk.HIGH,
+        Scope.PRACTICE,
+    )
+)
+
+# Document requests (O-03-T07): every practice member sees the requests of the organisations they
+# may access; the assigned staff (accountants) build, send and cancel them; reviewing what the
+# client sends (accept, reject with a comment, not applicable) is the accountants' and reviewers'.
+REQUESTS_VIEW = register(
+    Permission(
+        "practice.requests.view",
+        _("See the document requests of the clients you work on"),
+        "practice",
+        Risk.LOW,
+        Scope.PRACTICE,
+    )
+)
+
+REQUESTS_MANAGE = register(
+    Permission(
+        "practice.requests.manage",
+        _("Build, send and cancel document requests"),
+        "practice",
+        Risk.MEDIUM,
+        Scope.PRACTICE,
+    )
+)
+
+REQUESTS_REVIEW = register(
+    Permission(
+        "practice.requests.review",
+        _("Accept or reject the documents clients send"),
+        "practice",
+        Risk.MEDIUM,
         Scope.PRACTICE,
     )
 )

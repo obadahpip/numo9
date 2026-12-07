@@ -215,7 +215,8 @@ def test_practice_and_tenant_sweeps(w: EngagementWorld) -> None:
             "view_id": (my_view.public_id, their_view.public_id),
         },
     )
-    assert [p for p in problems if "/o/" not in p] == []
+    # Document request routes (O-03) are swept by test_practice_requests_api.py with their ids.
+    assert [p for p in problems if "/o/" not in p and "document-request" not in p] == []
     results = run_sweep(urlconf="tests.practice_sweep_urls")
     assert [r.problems for r in results if not r.ok] == []
     assert any(r.kind == "scoped" for r in results)

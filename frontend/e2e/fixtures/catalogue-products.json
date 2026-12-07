@@ -824,7 +824,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 11,
+      "feature_count": 13,
       "features": [
         {
           "key": "practice.directory.read",
@@ -911,6 +911,22 @@
           "description": "Create engagements, move them along, send letters for signature and bill them",
           "description_i18n_key": "catalogue.feature.practice.engagements.write",
           "area": "engagements",
+          "action": "write",
+          "is_read_only": false
+        },
+        {
+          "key": "practice.requests.read",
+          "description": "See document requests, their checklists and the files clients sent",
+          "description_i18n_key": "catalogue.feature.practice.requests.read",
+          "area": "requests",
+          "action": "read",
+          "is_read_only": true
+        },
+        {
+          "key": "practice.requests.write",
+          "description": "Build, send and cancel document requests and review what clients send",
+          "description_i18n_key": "catalogue.feature.practice.requests.write",
+          "area": "requests",
           "action": "write",
           "is_read_only": false
         }

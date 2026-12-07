@@ -298,6 +298,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.practice.engagements.write": _(
         "Create engagements, move them along, send letters for signature and bill them"
     ),
+    "catalogue.feature.practice.requests.read": _(
+        "See document requests, their checklists and the files clients sent"
+    ),
+    "catalogue.feature.practice.requests.write": _(
+        "Build, send and cancel document requests and review what clients send"
+    ),
     "catalogue.feature.portal.documents.read": _(
         "Clients see the documents their accountant shares"
     ),

@@ -83,6 +83,37 @@ urlpatterns = [
         engagements_api.EngagementBillView.as_view(),
         name="practice-engagement-bill",
     ),
+    # Document requests (O-03-T07).
+    path(
+        "practice/document-request-templates",
+        requests_api.TemplateListView.as_view(),
+        name="practice-request-templates",
+    ),
+    path(
+        "practice/document-requests",
+        requests_api.RequestListView.as_view(),
+        name="practice-requests",
+    ),
+    path(
+        "practice/document-requests/<uuid:request_id>",
+        requests_api.RequestDetailView.as_view(),
+        name="practice-request",
+    ),
+    path(
+        "practice/document-requests/<uuid:request_id>/send",
+        requests_api.RequestSendView.as_view(),
+        name="practice-request-send",
+    ),
+    path(
+        "practice/document-requests/<uuid:request_id>/cancel",
+        requests_api.RequestCancelView.as_view(),
+        name="practice-request-cancel",
+    ),
+    path(
+        "practice/document-requests/<uuid:request_id>/items/<uuid:item_id>/review",
+        requests_api.ItemReviewView.as_view(),
+        name="practice-request-review",
+    ),
     # The organisation's signature task (portal, O-02-T07 / T11).
     path(
         "o/<uuid:org>/engagement-letters",
