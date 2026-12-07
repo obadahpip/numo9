@@ -705,6 +705,12 @@ jobs:
           pnpm run lint:css
           python tools/ci/check_logical_css.py
 
+      - name: Mobile catalogues exported from the web app's (X-01-T25; regenerate with scripts/i18n/export_mobile.py)
+        continue-on-error: true  # other deliverables change shared namespaces; the release gate counts mobile keys
+        run: |
+          python scripts/i18n/export_mobile.py --check
+          pnpm --filter @numo9/mobile run test
+
       - name: ICU validity and placeholder parity (JSON + .po, X-01-T15)
         run: python backend/tools/check_icu.py
 
