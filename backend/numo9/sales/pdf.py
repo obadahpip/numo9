@@ -289,6 +289,10 @@ def revision_context(revision: Any) -> dict[str, Any]:
         kept = (revision.snapshot or {}).get("pdf")
         context = restore(kept) if kept else invoice_context(invoice)
         context.update(stamp_context(invoice, revision))
+        # D-08-T05: every revision's PDF carries the invoice's one chain link (pays the current)
+        context.update(
+            pay_box_context(invoice, superseded=revision.pk != invoice.current_revision_id)
+        )
     return dict(context)
 
 
