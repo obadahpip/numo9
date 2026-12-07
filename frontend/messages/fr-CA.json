@@ -14610,5 +14610,80 @@
     },
     "statusFilter": "Statut",
     "title": "Ventes de services"
+  },
+  "refundsDisputes": {
+    "back": "Remboursements et contestations",
+    "col": {
+      "amount": "Montant",
+      "customer": "Client",
+      "date": "Date",
+      "due": "Réponse requise d'ici le",
+      "invoice": "Facture",
+      "madeIn": "Effectué dans",
+      "posted": "Comptabilisé",
+      "status": "Statut"
+    },
+    "daysShort": "{date} · {days, plural, =0 {aujourd'hui} one {# jour} other {# jours}}",
+    "dialog": {
+      "account": "Compte",
+      "amount": "Montant",
+      "balanceAfter": "La facture doit {amount} après le remboursement, à moins que vous n'émettiez une note de crédit.",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "credit": "Crédit",
+      "debit": "Débit",
+      "done": "Remboursement de {amount} effectué. Écriture {journal}.",
+      "note": "Note (affichée dans l'écriture)",
+      "paid": "{method} · payé {amount} · remboursé jusqu'ici {refunded}",
+      "preview": "Aperçu de l'écriture — {date}",
+      "reason": "Motif",
+      "refundAmount": "Rembourser {amount}",
+      "refunding": "Remboursement en cours…",
+      "title": "Rembourser le paiement — {invoice}",
+      "upTo": "Jusqu'à {amount}",
+      "lineWithContact": "{account} — {contact}"
+    },
+    "dispute": {
+      "addFile": "Ajouter un fichier (PDF, PNG, JPG ≤ 5 Mo)",
+      "available": "Inclus",
+      "books": "Ce qui se passe dans les livres",
+      "booksLost": "Si elle est perdue : le paiement est contrepassé (Dt Comptes clients / Ct compte d'attente Stripe) et les frais de contestation de Stripe vont aux frais de traitement.",
+      "booksOpen": "Tant qu'elle est ouverte, rien n'est comptabilisé : Stripe retient l'argent.",
+      "booksWon": "Si elle est gagnée : le paiement est maintenu (rétabli si une perte avait été comptabilisée).",
+      "checklist": "Liste des preuves",
+      "missing": "Non disponible",
+      "note": "Note pour Stripe (ce qui s'est passé, de votre point de vue)",
+      "outcomeLost": "Perdue — frais de {fee}; comptabilisé dans l'écriture {journal}.",
+      "outcomeWon": "Gagnée — le paiement est maintenu.",
+      "reason": "Motif : {reason} · statut : {status}",
+      "submit": "Soumettre les preuves à Stripe",
+      "submitted": "Preuves soumises le {date}.",
+      "title": "Contestation — {invoice} · {amount}"
+    },
+    "disputeCard": "Contestation · {customer} · {invoice} · {amount} · {reason}",
+    "disputes": "Contestations",
+    "dueBy": "Réponse requise d'ici le {date} — {days, plural, =0 {aujourd'hui} one {# jour restant} other {# jours restants}}",
+    "loadError": "Le chargement a échoué. Réessayez dans un instant.",
+    "loading": "Chargement…",
+    "made": {
+      "dashboard": "Tableau de bord Stripe",
+      "numo9": "Numo9"
+    },
+    "needsResponse": {
+      "title": "Contestations à traiter"
+    },
+    "noDisputes": "Aucune contestation.",
+    "noRefunds": "Aucun remboursement pour le moment.",
+    "none": "—",
+    "reason": {
+      "duplicate": "Paiement en double",
+      "fraudulent": "Paiement frauduleux",
+      "other": "Autre",
+      "requested": "Demandé par le client"
+    },
+    "refund": "Rembourser",
+    "refunds": "Remboursements",
+    "respond": "Répondre",
+    "title": "Remboursements et contestations"
   }
 }
