@@ -4918,110 +4918,106 @@ msgid "Choose what to create: a bill, an expense claim or a fixed asset."
 msgstr "Choisissez ce qu'il faut créer : une facture fournisseur, une note de frais ou une immobilisation."
 
 msgid "Product"
-msgstr ""
+msgstr "Produit"
 
-#, fuzzy
-#| msgid "error code"
 msgid "Product code"
-msgstr "code d’erreur"
+msgstr "Code du produit"
 
 msgid "Feature key"
-msgstr ""
+msgstr "Clé de fonctionnalité"
 
 msgid "Area"
-msgstr ""
+msgstr "Domaine"
 
 msgid "Read-only"
 msgstr "Lecture seule"
 
 msgid "Feature matrix"
-msgstr ""
+msgstr "Matrice des fonctionnalités"
 
 msgid "Main product"
-msgstr ""
+msgstr "Produit principal"
 
 msgid "Free product set"
-msgstr ""
+msgstr "Ensemble de produits gratuits"
 
 msgid "Companion app"
-msgstr ""
+msgstr "Application compagnon"
 
 msgid "Active"
 msgstr "Actif"
 
 msgid "Planned"
-msgstr ""
+msgstr "Prévu"
 
 msgid "Retired"
-msgstr ""
+msgstr "Retiré"
 
 msgid "A retired product can't be deleted: it stays for the history of the organisations that had it."
-msgstr ""
+msgstr "Un produit retiré ne peut pas être supprimé : il reste dans l’historique des organisations qui l’ont eu."
 
 msgid "code"
 msgstr "code"
 
 msgid "Stable identifier, e.g. 'accounting'. Never changes once created."
-msgstr ""
+msgstr "Identifiant stable, p. ex. « accounting ». Ne change jamais une fois créé."
 
 msgid "name (translation key)"
-msgstr ""
+msgstr "nom (clé de traduction)"
 
 msgid "Translation key of the product's name, e.g. 'catalogue.product.accounting'."
-msgstr ""
+msgstr "Clé de traduction du nom du produit, p. ex. « catalogue.product.accounting »."
 
 msgid "sort order"
-msgstr ""
+msgstr "ordre de tri"
 
 msgid "product"
-msgstr ""
+msgstr "produit"
 
 msgid "products"
-msgstr ""
+msgstr "produits"
 
 msgid "A product's code never changes: feature keys and packages use it."
-msgstr ""
+msgstr "Le code d’un produit ne change jamais : les clés de fonctionnalité et les forfaits l’utilisent."
 
 msgid "Use lower-case letters, digits and _ (companion apps: app.<name>)."
-msgstr ""
+msgstr "Utilisez des lettres minuscules, des chiffres et _ (applications compagnons : app.<name>)."
 
 msgid "key"
 msgstr "clé"
 
 msgid "<product>.<area>.<action>, e.g. 'accounting.sales_invoices.write'."
-msgstr ""
+msgstr "<product>.<area>.<action>, p. ex. « accounting.sales_invoices.write »."
 
 msgid "description (translation key)"
-msgstr ""
+msgstr "description (clé de traduction)"
 
 msgid "Translation key of the plain-language description: 'catalogue.feature.<key>'."
-msgstr ""
+msgstr "Clé de traduction de la description en langage clair : « catalogue.feature.<key> »."
 
-#, fuzzy
-#| msgid "Read-only staff"
 msgid "read-only"
-msgstr "Personnel en lecture seule"
+msgstr "lecture seule"
 
 msgid "Read keys (*.read) stay granted for history after a downgrade (U-03)."
-msgstr ""
+msgstr "Les clés de lecture (*.read) restent accordées pour l’historique après un passage à un forfait inférieur (U-03)."
 
 msgid "feature key"
-msgstr ""
+msgstr "clé de fonctionnalité"
 
 msgid "feature keys"
-msgstr ""
+msgstr "clés de fonctionnalité"
 
 msgid "A feature key never changes: endpoints and screens declare it."
-msgstr ""
+msgstr "Une clé de fonctionnalité ne change jamais : les points de terminaison et les écrans la déclarent."
 
 msgid "Use <product>.<area>.<action> with action read, write or approve."
-msgstr ""
+msgstr "Utilisez <product>.<area>.<action> avec l’action read, write ou approve."
 
 msgid "A feature key starts with the code of the product that owns it."
-msgstr ""
+msgstr "Une clé de fonctionnalité commence par le code du produit qui la possède."
 
 msgid "See products, feature keys and the feature matrix, and export it"
-msgstr ""
+msgstr "Voir les produits, les clés de fonctionnalité et la matrice des fonctionnalités, et l’exporter"
 
 msgid "Accounting"
 msgstr "Comptabilité"
@@ -5036,132 +5032,124 @@ msgid "Inventory"
 msgstr "Stocks"
 
 msgid "Finance"
-msgstr ""
+msgstr "Finances"
 
 msgid "Client portal"
 msgstr "Portail client"
 
 msgid "Numo9 Commerce"
-msgstr ""
+msgstr "Numo9 Commerce"
 
 msgid "Numo9 Bank"
-msgstr ""
+msgstr "Numo9 Banque"
 
 msgid "Numo9 Receipts"
-msgstr ""
+msgstr "Numo9 Reçus"
 
 msgid "See customers and suppliers, their activity and statements"
-msgstr ""
+msgstr "Voir les clients et les fournisseurs, leurs opérations et leurs états de compte"
 
 msgid "Add, edit, import and archive customers and suppliers"
-msgstr ""
+msgstr "Ajouter, modifier, importer et archiver des clients et des fournisseurs"
 
 msgid "See the items picked on invoices and bills: services and untracked goods"
-msgstr ""
+msgstr "Voir les articles choisis sur les factures et les factures fournisseurs : services et biens non suivis"
 
 msgid "Add, edit, import and archive services and untracked goods"
-msgstr ""
+msgstr "Ajouter, modifier, importer et archiver des services et des biens non suivis"
 
 msgid "See the chart of accounts and its GIFI codes"
-msgstr ""
+msgstr "Voir le plan comptable et ses codes IGRF"
 
 msgid "Add, edit and archive accounts in the chart of accounts"
-msgstr ""
+msgstr "Ajouter, modifier et archiver des comptes du plan comptable"
 
 msgid "See manual journals and every posted entry"
-msgstr ""
+msgstr "Voir les écritures manuelles et chaque écriture comptabilisée"
 
-#, fuzzy
-#| msgid "manual journals"
 msgid "Create and post manual journals"
-msgstr "écritures de journal manuelles"
+msgstr "Créer et comptabiliser des écritures manuelles"
 
 msgid "Approve manual journals before they're posted"
-msgstr ""
+msgstr "Approuver les écritures manuelles avant leur comptabilisation"
 
 msgid "See the documents inbox and attached files"
-msgstr ""
+msgstr "Voir la boîte de réception des documents et les fichiers joints"
 
 msgid "Upload documents, email them to the inbox and turn them into bills or receipts"
-msgstr ""
+msgstr "Téléverser des documents, les envoyer par courriel à la boîte de réception et en faire des factures fournisseurs ou des reçus"
 
 msgid "See quotes"
 msgstr "Voir les soumissions"
 
 msgid "Create and send quotes and turn them into invoices"
-msgstr ""
+msgstr "Créer et envoyer des soumissions et les convertir en factures"
 
-#, fuzzy
-#| msgid "Quotes, invoices and customers."
 msgid "See invoices and their revisions"
-msgstr "Soumissions, factures et clients."
+msgstr "Voir les factures et leurs révisions"
 
-#, fuzzy
-#| msgid "Create, edit and give the practice's roles"
 msgid "Create, edit and send invoices"
-msgstr "Créer, modifier et attribuer les rôles du cabinet"
+msgstr "Créer, modifier et envoyer des factures"
 
 msgid "Approve invoices before they're sent"
-msgstr ""
+msgstr "Approuver les factures avant leur envoi"
 
 msgid "See credit notes"
-msgstr ""
+msgstr "Voir les notes de crédit"
 
 msgid "Create credit notes and apply them to invoices"
-msgstr ""
+msgstr "Créer des notes de crédit et les appliquer aux factures"
 
-#, fuzzy
-#| msgid "See the organisation's users"
 msgid "See the reminders sent to customers"
-msgstr "Voir les utilisateurs de l’organisation"
+msgstr "Voir les rappels envoyés aux clients"
 
 msgid "Send invoice reminders before and after the due date"
-msgstr ""
+msgstr "Envoyer des rappels de facture avant et après la date d’échéance"
 
 msgid "See payments received from customers"
-msgstr ""
+msgstr "Voir les paiements reçus des clients"
 
 msgid "Record customer payments and allocate them to invoices"
-msgstr ""
+msgstr "Enregistrer les paiements des clients et les répartir entre les factures"
 
 msgid "See purchase orders and what was received"
-msgstr ""
+msgstr "Voir les bons de commande et ce qui a été reçu"
 
 msgid "Create and send purchase orders and record what was received"
-msgstr ""
+msgstr "Créer et envoyer des bons de commande et enregistrer ce qui a été reçu"
 
 msgid "Approve purchase orders before they're sent"
-msgstr ""
+msgstr "Approuver les bons de commande avant leur envoi"
 
 msgid "See supplier bills"
-msgstr ""
+msgstr "Voir les factures fournisseurs"
 
 msgid "Enter and edit supplier bills and pay them"
-msgstr ""
+msgstr "Saisir et modifier les factures fournisseurs et les payer"
 
 msgid "Approve supplier bills for payment"
-msgstr ""
+msgstr "Approuver le paiement des factures fournisseurs"
 
 msgid "See expense claims and receipts"
-msgstr ""
+msgstr "Voir les demandes de remboursement de dépenses et les reçus"
 
 msgid "Submit expense claims with receipts"
-msgstr ""
+msgstr "Soumettre des demandes de remboursement de dépenses avec reçus"
 
 msgid "Approve expense claims for reimbursement"
-msgstr ""
+msgstr "Approuver le remboursement des demandes de dépenses"
 
 msgid "See bank, credit card and cash accounts and their transactions"
-msgstr ""
+msgstr "Voir les comptes bancaires, de carte de crédit et de caisse et leurs opérations"
 
 msgid "Import bank statements, reconcile and record bank transactions"
-msgstr ""
+msgstr "Importer des relevés bancaires, faire les rapprochements et enregistrer des opérations bancaires"
 
 msgid "See projects and their profitability"
-msgstr ""
+msgstr "Voir les projets et leur rentabilité"
 
 msgid "Create projects and track time and costs against them"
-msgstr ""
+msgstr "Créer des projets et y imputer le temps et les coûts"
 
 msgid "See timesheets and time reports"
 msgstr "Voir les feuilles de temps et les rapports de temps"
@@ -5185,37 +5173,37 @@ msgid "Add, import and register fixed assets and set up asset types"
 msgstr "Ajouter, importer et enregistrer des immobilisations et configurer leurs types"
 
 msgid "See amounts in foreign currencies and exchange gains and losses"
-msgstr ""
+msgstr "Voir les montants en devises étrangères et les gains et pertes de change"
 
 msgid "Invoice, bill and bank in foreign currencies"
-msgstr ""
+msgstr "Facturer, enregistrer des factures fournisseurs et faire des opérations bancaires en devises étrangères"
 
 msgid "See the opening balances brought over from another system"
-msgstr ""
+msgstr "Voir les soldes d’ouverture repris d’un autre système"
 
 msgid "Enter opening balances when moving from another system"
-msgstr ""
+msgstr "Saisir les soldes d’ouverture lors du passage d’un autre système"
 
 msgid "See period-close checklists and year-end status"
-msgstr ""
+msgstr "Voir les listes de contrôle de clôture de période et l’état de fin d’exercice"
 
 msgid "Close periods and the fiscal year"
-msgstr ""
+msgstr "Clôturer les périodes et l’exercice"
 
 msgid "Find and recode transactions in bulk, with undo"
-msgstr ""
+msgstr "Rechercher et reclasser des opérations en bloc, avec annulation"
 
 msgid "Run financial reports: balance sheet, income statement, trial balance"
-msgstr ""
+msgstr "Produire les rapports financiers : bilan, état des résultats, balance de vérification"
 
 msgid "See data-quality findings and fix suggestions"
-msgstr ""
+msgstr "Voir les constats sur la qualité des données et les suggestions de correction"
 
 msgid "See tracked stock items, item categories, suppliers and price lists"
-msgstr ""
+msgstr "Voir les articles en stock suivis, les catégories d’articles, les fournisseurs et les listes de prix"
 
 msgid "Add and edit tracked stock items, categories, supplier links, price lists and customer prices"
-msgstr ""
+msgstr "Ajouter et modifier les articles en stock suivis, les catégories, les liens fournisseurs, les listes de prix et les prix clients"
 
 msgid "See best sellers by quantity, revenue and margin, ABC classes and the lines behind them"
 msgstr "Voir les meilleurs vendeurs par quantité, produits et marge, les classes ABC et les lignes qui les composent"
@@ -5269,24 +5257,22 @@ msgid "Add, change, import and archive employees and contractors and change thei
 msgstr "Ajouter, modifier, importer et archiver des employés et des entrepreneurs, et changer leur statut"
 
 msgid "See GST/HST, QST and PST tax codes and rates"
-msgstr ""
+msgstr "Voir les codes et les taux de TPS/TVH, de TVQ et de TVP"
 
 msgid "Add and edit tax codes and rates"
-msgstr ""
+msgstr "Ajouter et modifier des codes et des taux de taxe"
 
 msgid "See GST/HST and QST returns and filing periods"
-msgstr ""
+msgstr "Voir les déclarations de TPS/TVH et de TVQ et les périodes de déclaration"
 
 msgid "Prepare GST/HST and QST returns"
-msgstr ""
+msgstr "Préparer les déclarations de TPS/TVH et de TVQ"
 
 msgid "Review and mark returns as filed"
-msgstr ""
+msgstr "Réviser les déclarations et les marquer comme produites"
 
-#, fuzzy
-#| msgid "Reports"
 msgid "Run tax reports"
-msgstr "Rapports"
+msgstr "Produire les rapports de taxes"
 
 msgid "See the CCA schedule (Schedule 8) and its effect on net income for tax"
 msgstr "Voir l'annexe de DPA (annexe 8) et son effet sur le revenu net aux fins fiscales"
@@ -5306,48 +5292,38 @@ msgstr "Voir le calcul de l’impôt des sociétés, ses versions et l’aperçu
 msgid "Compute the corporate tax, change its inputs and confirm it with the provision journal"
 msgstr "Calculer l’impôt des sociétés, modifier ses données et le confirmer avec l’écriture de provision"
 
-#, fuzzy
-#| msgid "See the organisation's users"
 msgid "See the practice's organisation directory"
-msgstr "Voir les utilisateurs de l’organisation"
+msgstr "Voir le répertoire des organisations du cabinet"
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "See groups and tags of organisations"
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Voir les groupes et les étiquettes des organisations"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "Create groups and tags and organise client organisations"
-msgstr "Créer des organisations clientes"
+msgstr "Créer des groupes et des étiquettes et organiser les organisations clientes"
 
 msgid "Change many organisations at once, with a preview"
-msgstr ""
+msgstr "Modifier plusieurs organisations à la fois, avec un aperçu"
 
-#, fuzzy
-#| msgid "%(name)s asks for access in %(organisation)s"
 msgid "See deadlines and workload across client organisations"
-msgstr "%(name)s demande un accès dans %(organisation)s"
+msgstr "Voir les échéances et la charge de travail de toutes les organisations clientes"
 
 msgid "See practice staff and who is assigned where"
-msgstr ""
+msgstr "Voir le personnel du cabinet et qui est assigné où"
 
-#, fuzzy
-#| msgid "Invite users to the organisation"
 msgid "Invite staff and assign them to organisations"
-msgstr "Inviter des utilisateurs dans l’organisation"
+msgstr "Inviter du personnel et l’assigner à des organisations"
 
 msgid "Clients see the documents their accountant shares"
-msgstr ""
+msgstr "Les clients voient les documents que leur comptable partage"
 
 msgid "Clients upload documents for their accountant"
-msgstr ""
+msgstr "Les clients téléversent des documents pour leur comptable"
 
 msgid "Clients see their accountant's requests"
-msgstr ""
+msgstr "Les clients voient les demandes de leur comptable"
 
 msgid "Clients answer their accountant's requests"
-msgstr ""
+msgstr "Les clients répondent aux demandes de leur comptable"
 
 msgid "Activity statement"
 msgstr ""
@@ -7940,28 +7916,26 @@ msgstr "En attente de mon approbation"
 msgid "Documents waiting for your approval."
 msgstr "Les documents qui attendent votre approbation."
 
-#, fuzzy
-#| msgid "Your role in this organisation can't make this change."
 msgid "No open demo organisation with this id."
-msgstr "Votre rôle dans cette organisation ne permet pas ce changement."
+msgstr "Aucune organisation de démo ouverte avec cet identifiant."
 
 msgid "seed version"
-msgstr ""
+msgstr "version des données"
 
 msgid "template organisation"
-msgstr ""
+msgstr "organisation modèle"
 
 msgid "pristine hash"
-msgstr ""
+msgstr "empreinte d’origine"
 
 msgid "built at"
-msgstr ""
+msgstr "construite le"
 
 msgid "demo template"
-msgstr ""
+msgstr "modèle de démo"
 
 msgid "demo templates"
-msgstr ""
+msgstr "modèles de démo"
 
 msgid "HTML"
 msgstr "HTML"
@@ -7970,10 +7944,10 @@ msgid "attachments"
 msgstr "pièces jointes"
 
 msgid "demo outbox email"
-msgstr ""
+msgstr "courriel de la boîte d’envoi de démo"
 
 msgid "demo outbox emails"
-msgstr ""
+msgstr "courriels de la boîte d’envoi de démo"
 
 msgid "DEMO — NOT A REAL DOCUMENT"
 msgstr "DÉMO — DOCUMENT FICTIF"
@@ -8169,24 +8143,22 @@ msgid "Trial"
 msgstr "Essai"
 
 msgid "Payment overdue (grace period)"
-msgstr ""
+msgstr "Paiement en souffrance (délai de grâce)"
 
 msgid "Demo"
 msgstr "Démo"
 
 msgid "The trial ended"
-msgstr ""
+msgstr "L’essai est terminé"
 
 msgid "The payment failed"
-msgstr ""
+msgstr "Le paiement a échoué"
 
-#, fuzzy
-#| msgid "Invitation cancelled"
 msgid "The subscription was cancelled"
-msgstr "Invitation annulée"
+msgstr "L’abonnement a été annulé"
 
 msgid "Set by Numo9"
-msgstr ""
+msgstr "Fixé par Numo9"
 
 msgid "Card"
 msgstr "Carte"
@@ -8195,29 +8167,25 @@ msgid "Pre-authorised debit (PAD)"
 msgstr "Débit préautorisé (DPA)"
 
 msgid "current period ends"
-msgstr ""
+msgstr "fin de la période en cours"
 
 msgid "A past-due subscription keeps full access until then."
-msgstr ""
+msgstr "Un abonnement en souffrance garde un accès complet jusqu’à cette date."
 
-#, fuzzy
-#| msgid "organisation"
 msgid "founding organisation"
-msgstr "organisation"
+msgstr "organisation fondatrice"
 
 msgid "Founding-1,000 offer (U-08): every product, whatever the package."
-msgstr ""
+msgstr "Offre fondatrice 1 000 (U-08) : tous les produits, quel que soit le forfait."
 
 msgid "platform adjustments"
-msgstr ""
+msgstr "ajustements de la plateforme"
 
 msgid "{\"products\": [\"payroll\"], \"limits\": {\"max_org_users\": 20}}"
-msgstr ""
+msgstr "{\"products\": [\"payroll\"], \"limits\": {\"max_org_users\": 20}}"
 
-#, fuzzy
-#| msgid "started at"
 msgid "status changed at"
-msgstr "commencée le"
+msgstr "statut modifié le"
 
 msgid "Stripe customer"
 msgstr "Client Stripe"
@@ -8237,59 +8205,52 @@ msgstr "mode de paiement"
 msgid "last billing event at"
 msgstr "dernier événement de facturation le"
 
-#, fuzzy
-#| msgid "Description"
 msgid "subscriptions"
-msgstr "Description"
+msgstr "abonnements"
 
 msgid "A past-due subscription needs the date its grace period ends."
-msgstr ""
+msgstr "Un abonnement en souffrance a besoin de la date de fin de son délai de grâce."
 
 #, python-format
 msgid "%(package)s is a draft: activate it before subscribing to it."
-msgstr ""
+msgstr "%(package)s est un brouillon : activez-le avant de vous y abonner."
 
 msgid "Use the keys products and limits only."
-msgstr ""
+msgstr "Utilisez uniquement les clés products et limits."
 
 msgid "products is a list of product codes."
-msgstr ""
+msgstr "products est une liste de codes de produits."
 
-#, fuzzy, python-format
-#| msgid "Unknown limit: %(names)s."
+#, python-format
 msgid "Unknown product: %(codes)s."
-msgstr "Limite inconnue : %(names)s."
+msgstr "Produit inconnu : %(codes)s."
 
-#, fuzzy
-#| msgid "This organisation already has an owner. Ask the owner to invite you, or to add users."
 msgid "This organisation already has a subscription: change it instead."
-msgstr "Cette organisation a déjà un propriétaire. Demandez au propriétaire de vous inviter ou d’ajouter des utilisateurs."
+msgstr "Cette organisation a déjà un abonnement : modifiez-le plutôt."
 
 msgid "granted by"
-msgstr ""
+msgstr "accordé par"
 
 msgid "entitlement override"
-msgstr ""
+msgstr "dérogation aux droits d’accès"
 
 msgid "entitlement overrides"
-msgstr ""
+msgstr "dérogations aux droits d’accès"
 
 msgid "Say why the product is granted: the reason is in the audit log."
-msgstr ""
+msgstr "Indiquez pourquoi le produit est accordé : la raison figure dans le journal d’audit."
 
-#, fuzzy
-#| msgid "The start date must be on or before the end date."
 msgid "Choose an end date in the future."
-msgstr "La date de début doit être égale ou antérieure à la date de fin."
+msgstr "Choisissez une date de fin dans l’avenir."
 
 msgid "first entitled"
-msgstr ""
+msgstr "premier droit d’accès"
 
 msgid "last entitled"
-msgstr ""
+msgstr "dernier droit d’accès"
 
 msgid "product history"
-msgstr ""
+msgstr "historique des produits"
 
 msgid "trial package"
 msgstr "forfait d’essai"
@@ -8340,52 +8301,38 @@ msgstr "rappel d’essai"
 msgid "trial reminders"
 msgstr "rappels d’essai"
 
-#, fuzzy
-#| msgid "trial started"
 msgid "Trial started"
-msgstr "essai commencé"
+msgstr "Essai commencé"
 
-#, fuzzy
-#| msgid "trial reminders"
 msgid "Trial reminder sent"
-msgstr "rappels d’essai"
+msgstr "Rappel d’essai envoyé"
 
-#, fuzzy
-#| msgid "converted at"
 msgid "Trial converted"
-msgstr "converti le"
+msgstr "Essai converti"
 
-#, fuzzy
-#| msgid "trial started"
 msgid "Trial expired"
-msgstr "essai commencé"
+msgstr "Essai expiré"
 
 msgid "step"
 msgstr "étape"
 
 msgid "reminder milestone"
-msgstr ""
+msgstr "jalon de rappel"
 
 msgid "Days left for a reminder (7, 3, 1; 0 = expiry notice); -1 for other steps."
-msgstr ""
+msgstr "Jours restants pour un rappel (7, 3, 1; 0 = avis d’expiration); -1 pour les autres étapes."
 
-#, fuzzy
-#| msgid "Date"
 msgid "at"
-msgstr "Date"
+msgstr "le"
 
-#, fuzzy
-#| msgid "Stripe event"
 msgid "trial funnel event"
-msgstr "Événement Stripe"
+msgstr "événement de l’entonnoir d’essai"
 
-#, fuzzy
-#| msgid "Stripe events"
 msgid "trial funnel events"
-msgstr "Événements Stripe"
+msgstr "événements de l’entonnoir d’essai"
 
 msgid "Choose an active product (free products are always included)."
-msgstr ""
+msgstr "Choisissez un produit actif (les produits gratuits sont toujours inclus)."
 
 msgid "A free trial was already used with this Business Number. Choose a package to start using Numo9 with this organisation."
 msgstr "Un essai gratuit a déjà été utilisé avec ce numéro d’entreprise. Choisissez un forfait pour commencer à utiliser Numo9 avec cette organisation."
@@ -10424,21 +10371,19 @@ msgid "The test run on the sample inputs failed: %(reason)s"
 msgstr "L’essai avec les valeurs d’exemple a échoué : %(reason)s"
 
 msgid "No founding slot with this number."
-msgstr ""
+msgstr "Aucune place fondatrice avec ce numéro."
 
-#, fuzzy
-#| msgid "%(name)s is already uploaded."
 msgid "This slot is already released."
-msgstr "%(name)s est déjà téléversé."
+msgstr "Cette place est déjà libérée."
 
 msgid "Keep founding status whenever the organisation returns"
-msgstr ""
+msgstr "Garder le statut fondateur chaque fois que l’organisation revient"
 
 msgid "Lose founding status on cancellation"
-msgstr ""
+msgstr "Perdre le statut fondateur à l’annulation"
 
 msgid "Keep founding status if the organisation returns within N days"
-msgstr ""
+msgstr "Garder le statut fondateur si l’organisation revient dans les N jours"
 
 msgid "founding slots"
 msgstr "places de membre fondateur"
@@ -10447,19 +10392,19 @@ msgid "allocated"
 msgstr "attribuées"
 
 msgid "churn rule"
-msgstr ""
+msgstr "règle d’attrition"
 
 msgid "return window (days)"
-msgstr ""
+msgstr "délai de retour (jours)"
 
 msgid "For the keep-if-returns-within-days rule."
-msgstr ""
+msgstr "Pour la règle « garder si elle revient dans un délai de N jours »."
 
 msgid "refund release window (hours)"
-msgstr ""
+msgstr "délai de libération après remboursement (heures)"
 
 msgid "A first payment refunded within this window releases the slot; 0 = never."
-msgstr ""
+msgstr "Un premier paiement remboursé dans ce délai libère la place; 0 = jamais."
 
 msgid "founding counter"
 msgstr "compteur des membres fondateurs"
@@ -10477,7 +10422,7 @@ msgid "Stripe invoice or payment id."
 msgstr "Identifiant de la facture ou du paiement Stripe."
 
 msgid "When the organisation cancelled; cleared when it returns (churn rules)."
-msgstr ""
+msgstr "Date d’annulation de l’organisation; effacée à son retour (règles d’attrition)."
 
 msgid "released at"
 msgstr "libérée le"
@@ -10489,64 +10434,52 @@ msgid "founding slot"
 msgstr "place de membre fondateur"
 
 msgid "Self sign-up"
-msgstr ""
+msgstr "Inscription autonome"
 
-#, fuzzy
-#| msgid "Accountant"
 msgid "Accountant sign-up"
-msgstr "Comptable"
+msgstr "Inscription de comptable"
 
-#, fuzzy
-#| msgid "in the app"
 msgid "Created in the app"
-msgstr "dans l’application"
+msgstr "Créée dans l’application"
 
-#, fuzzy
-#| msgid "View the practice"
 msgid "Created by a practice"
-msgstr "Voir le cabinet"
+msgstr "Créée par un cabinet"
 
-#, fuzzy
-#| msgid "converted at"
 msgid "Converted from a demo"
-msgstr "converti le"
+msgstr "Convertie à partir d’une démo"
 
 msgid "referral source"
-msgstr ""
+msgstr "source de recommandation"
 
 msgid "UTM source"
-msgstr ""
+msgstr "source UTM"
 
 msgid "UTM medium"
-msgstr ""
+msgstr "support UTM"
 
 msgid "UTM campaign"
-msgstr ""
+msgstr "campagne UTM"
 
 msgid "UTM term"
-msgstr ""
+msgstr "terme UTM"
 
 msgid "UTM content"
-msgstr ""
+msgstr "contenu UTM"
 
 msgid "promo code"
 msgstr "code promotionnel"
 
-#, fuzzy
-#| msgid "reference"
 msgid "referring page"
-msgstr "référence"
+msgstr "page de provenance"
 
-#, fuzzy
-#| msgid "computed at"
 msgid "captured at"
-msgstr "calculé le"
+msgstr "saisie le"
 
 msgid "acquisition attribution"
-msgstr ""
+msgstr "attribution d’acquisition"
 
 msgid "acquisition attributions"
-msgstr ""
+msgstr "attributions d’acquisition"
 
 msgid "This practice doesn't exist or you're not a member. Choose one of your practices."
 msgstr "Ce cabinet n’existe pas ou vous n’en êtes pas membre. Choisissez l’un de vos cabinets."
@@ -16741,25 +16674,25 @@ msgid "There's no recurring journal with this id in this organisation."
 msgstr "Aucune écriture de journal ne porte cet identifiant dans cette organisation."
 
 msgid "meter"
-msgstr ""
+msgstr "compteur"
 
 msgid "day (UTC)"
-msgstr ""
+msgstr "jour (UTC)"
 
 msgid "daily usage"
-msgstr ""
+msgstr "utilisation quotidienne"
 
 msgid "stream"
-msgstr ""
+msgstr "flux"
 
 msgid "last entry"
-msgstr ""
+msgstr "dernière entrée"
 
 msgid "metering stream offset"
-msgstr ""
+msgstr "position du flux de mesure"
 
 msgid "metering stream offsets"
-msgstr ""
+msgstr "positions du flux de mesure"
 
 msgid "Account and system"
 msgstr "Compte et système"
