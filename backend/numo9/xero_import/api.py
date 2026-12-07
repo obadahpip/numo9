@@ -82,6 +82,7 @@ def file_body(file: ImportFile) -> dict[str, Any]:
         "header_row": file.header_row,
         "date_format": file.date_format,
         "row_count": file.row_count,
+        "as_at": file.as_at,
         "columns": file.columns,
         "status": file.status,
         "row_stats": file.row_stats,
@@ -192,6 +193,7 @@ class UploadSerializer(serializers.Serializer[Any]):
 class FileChangeSerializer(serializers.Serializer[Any]):
     export_type = serializers.ChoiceField(choices=ExportType.choices, required=False)
     date_format = serializers.ChoiceField(choices=DATE_FORMATS, required=False)
+    as_at = serializers.DateField(required=False, allow_null=True)
 
 
 def get_file(batch: ImportBatch, public_id: Any) -> ImportFile:
@@ -227,7 +229,9 @@ class BatchFileView(APIView):
         file = get_file(batch, file_id)
         payload = FileChangeSerializer(data=request.data)
         payload.is_valid(raise_exception=True)
-        changed = [k for k in ("export_type", "date_format") if k in payload.validated_data]
+        changed = [
+            k for k in ("export_type", "date_format", "as_at") if k in payload.validated_data
+        ]
         for key in changed:
             setattr(file, key, payload.validated_data[key])
         if changed:

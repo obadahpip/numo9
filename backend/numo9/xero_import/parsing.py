@@ -27,7 +27,7 @@ from django.db import transaction
 
 from numo9.imports.parser import ImportFileError
 
-from .dates import DMY
+from .dates import DMY, report_date
 from .dialect import inspect
 from .models import ExportType, FileStatus, ImportFile, ImportRow, RowStatus
 from .rowstore import CHUNK, NewRow, insert_chunk
@@ -90,6 +90,10 @@ def parse_file(file: ImportFile, progress: Progress | None = None) -> dict[str, 
         return dict(file.row_stats)
     records = found.records()
     total = len(records)
+    if file.as_at is None:
+        file.as_at = report_date(found.title_rows)  # T-01-T33: the report's "as at"
+        if file.as_at is not None:
+            file.save(update_fields=["as_at", "updated_at"])
     done = set(file.parsed_chunks)
     for index, start in enumerate(range(0, total, CHUNK)):
         this = chunk_key(file, key, index)

@@ -33753,3 +33753,21 @@ msgstr ""
 
 msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
 msgstr ""
+
+msgid "The opening balances are already finalised: a conversion import can't change them."
+msgstr ""
+
+msgid "The organisation's opening balances are at %(date)s, not at the import's conversion date: change one of them so they agree."
+msgstr ""
+
+msgid "There's no trial balance as at %(date)s, the day before the conversion date: export it from Xero and add it to bring in the opening balances."
+msgstr ""
+
+msgid "Account %(code)s isn't in the imported chart of accounts."
+msgstr ""
+
+msgid "No %(role)s account for the 820 split."
+msgstr ""
+
+msgid "Xero trial balance at %(date)s"
+msgstr ""

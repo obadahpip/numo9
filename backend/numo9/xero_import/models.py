@@ -162,6 +162,9 @@ class ImportFile(AuditedModel, OrgOwnedModel):
     header_row = models.PositiveIntegerField(_("header row"), null=True, blank=True)
     date_format = models.CharField(_("date format"), max_length=20, blank=True)
     row_count = models.PositiveIntegerField(_("rows"), default=0)
+    #: A report's date (T-01-T33): the trial balance / aged receivables / aged payables "as at",
+    #: the end of an account-transactions period. Read from the title rows; editable.
+    as_at = models.DateField(_("as at"), null=True, blank=True)
     status = models.CharField(
         _("status"), max_length=10, choices=FileStatus.choices, default=FileStatus.UPLOADED
     )

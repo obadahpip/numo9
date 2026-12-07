@@ -35477,6 +35477,24 @@ msgstr "Le taux de taxe « %(name)s » n’a pas de décision de correspondance.
 msgid "The tax rate “%(name)s” wasn't valid on %(date)s: choose the code to use."
 msgstr "Le taux de taxe « %(name)s » n’était pas en vigueur le %(date)s : choisissez le code à utiliser."
 
+msgid "The opening balances are already finalised: a conversion import can't change them."
+msgstr "Les soldes d’ouverture sont déjà finalisés : une importation de conversion ne peut plus les modifier."
+
+msgid "The organisation's opening balances are at %(date)s, not at the import's conversion date: change one of them so they agree."
+msgstr "Les soldes d’ouverture de l’organisation sont au %(date)s, et non à la date de conversion de l’importation : modifiez l’une des deux dates pour qu’elles concordent."
+
+msgid "There's no trial balance as at %(date)s, the day before the conversion date: export it from Xero and add it to bring in the opening balances."
+msgstr "Il n’y a pas de balance de vérification au %(date)s, la veille de la date de conversion : exportez-la de Xero et ajoutez-la pour importer les soldes d’ouverture."
+
+msgid "Account %(code)s isn't in the imported chart of accounts."
+msgstr "Le compte %(code)s ne figure pas dans le plan comptable importé."
+
+msgid "No %(role)s account for the 820 split."
+msgstr "Aucun compte %(role)s pour la répartition du compte 820."
+
+msgid "Xero trial balance at %(date)s"
+msgstr "Balance de vérification Xero au %(date)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
