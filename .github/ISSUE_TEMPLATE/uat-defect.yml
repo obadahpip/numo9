@@ -1,0 +1,61 @@
+name: UAT defect
+description: A UAT sheet row that failed (T-02). Opened from the row's "Create defect" button, which fills in the row reference.
+title: "[UAT <ROW-REF>] <what went wrong>"
+labels: ["uat", "defect"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per failed UAT row. Paste the issue's address back into the row's **Defect link** and mark the row **Failed**.
+        Fix branch: `fix/<ROW-REF>-<short-name>`; retest the row after the fix is on staging (Rule 5.3).
+  - type: input
+    id: row_ref
+    attributes:
+      label: UAT row reference
+      description: Exactly as on the sheet, e.g. D-03b-AC1 or gap-27.
+      placeholder: D-03b-AC1
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: UAT run
+      placeholder: Phase 5 UAT
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "Critical — blocks the business process, no workaround"
+        - "Major — wrong result or blocked step, workaround exists"
+        - "Minor — cosmetic, wording or layout"
+    validations:
+      required: true
+  - type: textarea
+    id: criterion
+    attributes:
+      label: Acceptance criterion
+      description: Quoted from the Project Plan.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps followed
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happened instead. Attach the screenshot or export (no real client personal data).
+    validations:
+      required: true
