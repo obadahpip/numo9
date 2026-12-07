@@ -2882,7 +2882,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T48 — Undo batch (before finalise): reverse/delete every record created by the batch through services, ExternalRefs removed, audit entry; disabled after finalise
 ✅ T-01-T49 — Finalise: preconditions (difference 0.00, 0 rejects, all decisions made, GIFI unmapped = 0 or accepted), typed confirmation, set per-module lock dates at conversion date (A-05), status finalised, notification to org owner
 ✅ T-01-T50 — Import audit report (per batch): every created/updated record with source file/row and before/after, export CSV/XLSX/PDF (gap #37)
-❌ T-01-T51 — Management commands import_xero --org --dir --dry-run, tieout <org> <date>, undo_import_batch <id> for operator-run migrations
+❌ T-01-T51 — Management commands import_xero --org --dir --dry-run, tieout <org> <date>, undo_import_batch <id> for operator-run migrations   [commands built and passing the CI smoke test on the synthetic dataset; running them on staging for Profitex and the pilot client (the acceptance) needs staging access and the real exports (T-01-T57 / T58).]
 ❌ T-01-T52 — Migrations board (practice workspace): orgs in migration with stage, difference, readiness %
 ❌ T-01-T53 — Feature key platform.migration + permission data.import declared; endpoints registered in tenant-isolation sweep; org B cannot read org A batch
 ❌ T-01-T54 — i18n keys en-CA/fr-CA for all wizard strings, messages and report headers (FR filled in Phase 6)
