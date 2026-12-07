@@ -7,7 +7,12 @@ organisation, so the handlers enter each organisation's context themselves):
 - ``checkout.session.completed`` — paid now (``payment_status`` ``paid``: card) → ``fulfil``;
   not yet (``unpaid``: PAD, the debit takes days) → status ``processing``, nothing posted;
 - ``checkout.session.async_payment_succeeded`` — the PAD debit cleared → ``fulfil``;
-- ``checkout.session.async_payment_failed`` / ``checkout.session.expired`` → P-03-T07.
+- ``checkout.session.async_payment_failed`` — the PAD debit was refused → ``failed`` with the
+  reason; ``checkout.session.expired`` — the buyer never paid → ``expired`` (P-03-T07). Neither
+  creates anything (records are only made once paid): no invoice, payment, bill or engagement.
+  The buyer is told in the app and by email (``payments.service_purchase.failed`` /
+  ``.expired``) that nothing was charged, with a link back to the service; a purchase already
+  fulfilled is never downgraded by a late event.
 
 A session without ``numo9_purchase`` metadata, or one Numo9 doesn't know on that account, is
 ignored (other Checkout uses of the endpoint stay untouched).
@@ -40,7 +45,11 @@ from typing import Any
 
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
+from numo9.notifications.events import register_event
+from numo9.notifications.models import NotificationCategory
+from numo9.notifications.texts import register_text
 from numo9.tenancy.context import org_context, practice_context
 
 from .models import (
@@ -58,6 +67,28 @@ CENT = Decimal("0.01")
 #: ``purchase -> None`` — run after the practice side is posted, inside the same transaction:
 #: the organisation's bill (P-03-T05) and the engagement (P-03-T06). Each is idempotent.
 FULFILMENT_STEPS: list[Callable[[ServicePurchase], None]] = []
+
+
+FAILED_EVENT = "payments.service_purchase.failed"
+EXPIRED_EVENT = "payments.service_purchase.expired"
+register_event(FAILED_EVENT, NotificationCategory.BILLING, title_key="notifications.shop.failed")
+register_event(EXPIRED_EVENT, NotificationCategory.BILLING, title_key="notifications.shop.expired")
+register_text(
+    "notifications.shop.failed",
+    _("Your payment for %(service)s didn't go through"),
+    _(
+        "%(practice)s didn't receive your payment of %(total)s for %(service)s: %(reason)s. "
+        "Nothing was charged and nothing was recorded — you can buy it again from the portal."
+    ),
+)
+register_text(
+    "notifications.shop.expired",
+    _("Your checkout for %(service)s expired"),
+    _(
+        "The checkout page for %(service)s (%(total)s, %(practice)s) closed before payment. "
+        "Nothing was charged and nothing was recorded — you can start again from the portal."
+    ),
+)
 
 
 class FulfilmentMismatch(ValueError):
@@ -220,3 +251,52 @@ def session_async_succeeded(event: ConnectEvent) -> None:
         complete_steps(purchase)
         return
     fulfil(purchase, event.data_object)
+
+
+def _tell_buyer(purchase: ServicePurchase, event: str) -> None:
+    """The buyer (the person who started checkout) is told, in their organisation."""
+    from numo9.notifications.services import notify
+
+    if purchase.created_by is None:
+        return
+    notify(
+        event,
+        [purchase.created_by],
+        params={
+            "service": purchase.description,
+            "practice": purchase.practice.name,
+            "total": f"{purchase.total:,.2f} {purchase.currency}",
+            "reason": purchase.failure_message or str(_("the payment was refused")),
+        },
+        link=f"/o/{purchase.organisation.public_id}/portal/services/{purchase.service.public_id}",
+        organisation=purchase.organisation,
+    )
+
+
+def _failure_reason(purchase: ServicePurchase, session: dict[str, Any]) -> str:
+    intent = _intent_of(purchase, session)
+    error = intent.get("last_payment_error") if isinstance(intent, dict) else None
+    return str((error or {}).get("message") or "")[:255]
+
+
+@register_handler("checkout.session.async_payment_failed")
+def session_async_failed(event: ConnectEvent) -> None:
+    purchase = purchase_of(event)
+    if purchase is None or purchase.status in (PurchaseStatus.FULFILLED, PurchaseStatus.FAILED):
+        return
+    with practice_context(purchase.practice):
+        purchase.status = PurchaseStatus.FAILED
+        purchase.failure_message = _failure_reason(purchase, event.data_object)
+        purchase.save(update_fields=["status", "failure_message", "updated_at"])
+    _tell_buyer(purchase, FAILED_EVENT)
+
+
+@register_handler("checkout.session.expired")
+def session_expired(event: ConnectEvent) -> None:
+    purchase = purchase_of(event)
+    if purchase is None or purchase.status not in (PurchaseStatus.OPEN, PurchaseStatus.PROCESSING):
+        return
+    with practice_context(purchase.practice):
+        purchase.status = PurchaseStatus.EXPIRED
+        purchase.save(update_fields=["status", "updated_at"])
+    _tell_buyer(purchase, EXPIRED_EVENT)

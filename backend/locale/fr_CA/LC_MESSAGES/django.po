@@ -33420,6 +33420,21 @@ msgstr "Acheté dans le portail et payé en ligne (facture %(invoice)s)."
 msgid "Bought and paid in the portal: the purchase is the acceptance."
 msgstr "Acheté et payé dans le portail : l'achat vaut acceptation."
 
+msgid "Your payment for %(service)s didn't go through"
+msgstr "Votre paiement pour %(service)s n'a pas abouti"
+
+msgid "%(practice)s didn't receive your payment of %(total)s for %(service)s: %(reason)s. Nothing was charged and nothing was recorded — you can buy it again from the portal."
+msgstr "%(practice)s n'a pas reçu votre paiement de %(total)s pour %(service)s : %(reason)s. Rien n'a été prélevé ni enregistré — vous pouvez l'acheter de nouveau dans le portail."
+
+msgid "Your checkout for %(service)s expired"
+msgstr "Votre paiement pour %(service)s a expiré"
+
+msgid "The checkout page for %(service)s (%(total)s, %(practice)s) closed before payment. Nothing was charged and nothing was recorded — you can start again from the portal."
+msgstr "La page de paiement de %(service)s (%(total)s, %(practice)s) s'est fermée avant le paiement. Rien n'a été prélevé ni enregistré — vous pouvez recommencer dans le portail."
+
+msgid "the payment was refused"
+msgstr "le paiement a été refusé"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

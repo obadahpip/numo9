@@ -31690,3 +31690,18 @@ msgstr ""
 
 msgid "Bought and paid in the portal: the purchase is the acceptance."
 msgstr ""
+
+msgid "Your payment for %(service)s didn't go through"
+msgstr ""
+
+msgid "%(practice)s didn't receive your payment of %(total)s for %(service)s: %(reason)s. Nothing was charged and nothing was recorded — you can buy it again from the portal."
+msgstr ""
+
+msgid "Your checkout for %(service)s expired"
+msgstr ""
+
+msgid "The checkout page for %(service)s (%(total)s, %(practice)s) closed before payment. Nothing was charged and nothing was recorded — you can start again from the portal."
+msgstr ""
+
+msgid "the payment was refused"
+msgstr ""
