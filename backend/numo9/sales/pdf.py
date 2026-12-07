@@ -244,6 +244,28 @@ def sample_invoice_context() -> dict[str, Any]:
     }
 
 
+def pay_box_context(invoice: Invoice, *, superseded: bool = False) -> dict[str, Any]:
+    """The PDF's payment box (D-08-T04, T05): the invoice's chain pay link and its QR code, when
+    the link is available (online payments active, invoice open with something owing — see
+    ``numo9.payments.chain.invoice_pay_url``). Built at render time, never stored in a revision's
+    snapshot (the URL is a credential: the database keeps only its hash). A superseded revision's
+    PDF prints the **same** link — it pays the current revision (P-02 shows the banner) — so its
+    box shows no amount."""
+    from numo9.payments.chain import invoice_pay_url
+    from numo9.payments.qr import qr_svg
+
+    url = invoice_pay_url(invoice)
+    if not url:
+        return {"pay_box": None}
+    return {
+        "pay_box": {
+            "url": url,
+            "qr": qr_svg(url, "1.1in", _("QR code: pay this invoice online")),
+            "superseded": superseded,
+        }
+    }
+
+
 def render_invoice_pdf(invoice: Invoice) -> bytes:
     """The invoice as it stands: its current revision, stamped when it is a revision (≥ 1)."""
     from .revisions import stamp_context
@@ -253,6 +275,7 @@ def render_invoice_pdf(invoice: Invoice) -> bytes:
         current = invoice.current_revision if invoice.current_revision_id else None
         if current is not None:
             context.update(stamp_context(invoice, current))
+        context.update(pay_box_context(invoice))
     return render_pdf(TEMPLATE, context, locale=invoice.contact.language)
 
 

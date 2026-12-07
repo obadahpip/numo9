@@ -33144,3 +33144,15 @@ msgstr ""
 
 msgid "chain link"
 msgstr ""
+
+msgid "QR code: pay this invoice online"
+msgstr ""
+
+msgid "Pay online"
+msgstr ""
+
+msgid "This version was replaced. The link and code always pay the current version of the invoice."
+msgstr ""
+
+msgid "Scan the code or open the link to pay the current balance by card or pre-authorized debit."
+msgstr ""

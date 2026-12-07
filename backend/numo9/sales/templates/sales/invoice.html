@@ -17,6 +17,11 @@
   .pay-advice { break-inside: avoid; margin-block-start: 24pt; border-block-start: 1pt dashed #5B6472; padding-block-start: 10pt; }
   .pay-advice h2 { font-size: 11pt; margin: 0 0 6pt; }
   .pay-advice td { border: 0; padding: 2pt 12pt 2pt 0; }
+  .pay-box { break-inside: avoid; display: flex; gap: 12pt; align-items: center; margin-block-start: 18pt; border: 1.5pt solid #111111; border-radius: 4pt; padding: 8pt 10pt; }
+  .pay-box .pay-qr { flex: none; }
+  .pay-box h2 { font-size: 11pt; margin: 0 0 3pt; }
+  .pay-box p { margin: 0 0 3pt; font-size: 9pt; }
+  .pay-box .pay-url { color: {{ accent }}; font-weight: 600; word-break: break-all; }
   .revision-stamp { font-size: 9pt; font-weight: 700; margin: 2pt 0 10pt; }
   .superseded { position: fixed; inset-block-start: 38%; inset-inline: 0; text-align: center; font-size: 64pt; font-weight: 700; color: #B42318; opacity: 0.18; transform: rotate(-24deg); }
 {% endblock %}
@@ -76,6 +81,15 @@
   {% if early_discount %}<p class="early-discount">{% blocktranslate with pay=early_discount.pay|money:document_locale until=early_discount.until|docdate:document_locale saving=early_discount.amount|money:document_locale %}Pay {{ pay }} by {{ until }} to save {{ saving }}.{% endblocktranslate %}</p>{% endif %}
   {% if issuer.qst_number %}<div class="registrations">{% blocktranslate with qst=issuer.qst_number %}QST registration: {{ qst }}{% endblocktranslate %}</div>{% endif %}
   {% if notes %}<div class="notes">{{ notes }}</div>{% endif %}
+  {% if pay_box %}<section class="pay-box" aria-label="{% translate 'Pay online' %}">
+    {{ pay_box.qr }}
+    <div>
+      <h2>{% translate "Pay online" %}</h2>
+      <p>{% if pay_box.superseded %}{% translate "This version was replaced. The link and code always pay the current version of the invoice." %}{% else %}{% translate "Scan the code or open the link to pay the current balance by card or pre-authorized debit." %}{% endif %}</p>
+      <p class="pay-url">{{ pay_box.url }}</p>
+      {% if not pay_box.superseded %}<p><strong>{% translate "Amount due" %}: {{ amount_due|money:document_locale }}</strong></p>{% endif %}
+    </div>
+  </section>{% endif %}
   <section class="pay-advice" aria-label="{% translate 'Payment advice' %}">
     <h2>{% translate "Payment advice — detach and return with your payment" %}</h2>
     <table style="width:auto">
