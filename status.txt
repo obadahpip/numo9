@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2280   Remaining: 507   Progress: 81.81%
+TOTAL ATOMIC TASKS: 2787   Completed: 2281   Remaining: 506   Progress: 81.84%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2935,7 +2935,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-04-T03 — ADR-002 Invoice revisions (reversal + re-post, numbering, filed-period rules)
 ❌ T-04-T04 — ADR-003 Tax-payment route/provider (chosen provider, assisted fallback, idempotency)   [ADR reviewed and go-live configuration recorded; missing for ✅: the Client's choice of provider (account owner, fees, residency) so the ADR can be marked accepted — client input, not buildable here.]
 ✅ T-04-T05 — ADR-004 Two-book model (book dimension, tax-adjustment journals, reconciliation)
-❌ T-04-T06 — Data dictionary: generated ER diagrams per app + table/field descriptions from model docstrings/help_text; manual notes for ledger, revisions, ExternalRef
+✅ T-04-T06 — Data dictionary: generated ER diagrams per app + table/field descriptions from model docstrings/help_text; manual notes for ledger, revisions, ExternalRef
 ❌ T-04-T07 — API docs: drf-spectacular OpenAPI 3 + Redoc page; auth (keys/OAuth), scopes = feature keys, webhooks catalogue, rate limits, idempotency, examples
 ❌ T-04-T08 — Platform-owner guide: packages/prices, founding offer, demo manager, trials/dunning, impersonation, feature flags, monitoring/backups screens, UAT sheet
 ❌ T-04-T09 — Admin guide (organisation admin): settings, registrations, lock dates, users/roles/limits, custom sending domain, subscription

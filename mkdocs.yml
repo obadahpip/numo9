@@ -245,6 +245,69 @@ nav:
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
+      - "Data dictionary — tables by module (generated)":
+          - reference/schema/index.md
+          - "Accounts (accounts)": reference/schema/accounts.md
+          - "Proposed adjustments (adjustments)": reference/schema/adjustments.md
+          - "Fixed assets (assets)": reference/schema/assets.md
+          - "Assurance (assurance)": reference/schema/assurance.md
+          - "Audit log (audit)": reference/schema/audit.md
+          - "Banking (banking)": reference/schema/banking.md
+          - "Billing (billing)": reference/schema/billing.md
+          - "Budgets (budgets)": reference/schema/budgets.md
+          - "Bulk actions (bulk)": reference/schema/bulk.md
+          - "Receipt and bill capture (capture)": reference/schema/capture.md
+          - "Product catalogue (catalogue)": reference/schema/catalogue.md
+          - "Contacts (contacts)": reference/schema/contacts.md
+          - "Conversion balances (conversion)": reference/schema/conversion.md
+          - "Corporate tax (corptax)": reference/schema/corptax.md
+          - "Currencies (currencies)": reference/schema/currencies.md
+          - "Dashboard (dashboard)": reference/schema/dashboard.md
+          - "Demo organisations (demo)": reference/schema/demo.md
+          - "EFT files (eft)": reference/schema/eft.md
+          - "Entitlements (entitlements)": reference/schema/entitlements.md
+          - "Files and documents (files)": reference/schema/files.md
+          - "Finance (finance)": reference/schema/finance.md
+          - "Formula Registry (formulas)": reference/schema/formulas.md
+          - "Founding offer (founding)": reference/schema/founding.md
+          - "Statutory holidays (holidays)": reference/schema/holidays.md
+          - "HR documents (hrdocs)": reference/schema/hrdocs.md
+          - "Imports (imports)": reference/schema/imports.md
+          - "Inventory (inventory)": reference/schema/inventory.md
+          - "Items (items)": reference/schema/items.md
+          - "Background jobs (jobs)": reference/schema/jobs.md
+          - "Management KPIs (kpis)": reference/schema/kpis.md
+          - "Leave (leave)": reference/schema/leave.md
+          - "General ledger (ledger)": reference/schema/ledger.md
+          - "Usage metering (metering)": reference/schema/metering.md
+          - "Notifications (notifications)": reference/schema/notifications.md
+          - "Organisation settings (orgsettings)": reference/schema/orgsettings.md
+          - "Packages and pricing (packages)": reference/schema/packages.md
+          - "Management packs (packs)": reference/schema/packs.md
+          - "Online payments (payments)": reference/schema/payments.md
+          - "Payroll (payroll)": reference/schema/payroll.md
+          - "People (people)": reference/schema/people.md
+          - "Platform console (platform)": reference/schema/platform.md
+          - "Practice management (practice)": reference/schema/practice.md
+          - "Projects (projects)": reference/schema/projects.md
+          - "Public API (public_api)": reference/schema/public_api.md
+          - "Purchases (purchases)": reference/schema/purchases.md
+          - "Roles and permissions (rbac)": reference/schema/rbac.md
+          - "Remittances (remittances)": reference/schema/remittances.md
+          - "Reports (reports)": reference/schema/reports.md
+          - "Records of Employment (roe)": reference/schema/roe.md
+          - "Sales (sales)": reference/schema/sales.md
+          - "Global search (search)": reference/schema/search.md
+          - "Sheets (sheets)": reference/schema/sheets.md
+          - "Practice staff (staff)": reference/schema/staff.md
+          - "Sales tax (tax)": reference/schema/tax.md
+          - "Tax payments (taxpayments)": reference/schema/taxpayments.md
+          - "Tax-payment providers (taxproviders)": reference/schema/taxproviders.md
+          - "Tenancy (tenancy)": reference/schema/tenancy.md
+          - "Timesheets (timesheets)": reference/schema/timesheets.md
+          - "Website CMS (website_cms)": reference/schema/website_cms.md
+          - "Accountant workspace (workspace)": reference/schema/workspace.md
+          - "Year-end slips (yearend)": reference/schema/yearend.md
       - "Assurance rules reference": reference/assurance-rules.md
       - "Engagement report wording": reference/engagement-report-wording.md
       - "Deadline calendar rules": reference/deadline-calendar.md
