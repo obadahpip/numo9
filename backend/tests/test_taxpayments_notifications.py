@@ -110,8 +110,8 @@ def test_due_soon_reminder_and_texts_in_french(
         "confirmation": "CRA-1",
     }
     title, body = render("notifications.tax.needs_approval", values, language="fr-ca")
-    assert title == "Approuvez le paiement de TPS/TVH : 1 234,56 $"
+    assert title == "Approuvez le paiement de TPS/TVH : 1 234,56 $"
     assert "Sara Lavoie a préparé" in body
     title, _ = render("notifications.tax.confirmed", values, language="fr-ca")
-    assert title == "Paiement confirmé : TPS/TVH"
+    assert title == "Paiement confirmé : TPS/TVH"
     assert notices.APPROVAL_EVENT == "tax.payment_needs_approval"

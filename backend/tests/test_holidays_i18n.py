@@ -83,7 +83,7 @@ def test_vacation_pay_modes_and_payout_lines_read_in_french() -> None:
         )
         assert _("Vacation pay on termination") == "Paie de vacances à la cessation d’emploi"
         assert _("Vacation pay %(rate)s %% of %(base)s") % {"rate": "4", "base": "2 615,38"} == (
-            "Paie de vacances 4 % de 2 615,38"
+            "Paie de vacances 4 % de 2 615,38"
         )
         assert _("Holiday premium") == "Prime de jour férié"
 

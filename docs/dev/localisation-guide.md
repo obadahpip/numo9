@@ -160,6 +160,7 @@ release/* branch: the fr-CA missing-key gate is blocking (0 missing on every sur
 | `python backend/tools/check_i18n.py frontend --extracted frontend/.i18n/extracted.json` | every key in en-CA and fr-CA |
 | `python backend/tools/check_icu.py` | ICU validity, argument / placeholder parity EN ↔ FR |
 | `python backend/tools/check_glossary.py` and `python scripts/i18n/glossary_lint.py` | terminology |
+| `python backend/tools/fr_qa.py` (`--fix` repairs) | French typography: no-break space before `:` and inside « », `13 %`, `’`, no space before `;?!`; term consistency (X-02-T47) |
 | `python backend/tools/i18n_report.py` / `python manage.py i18n_report` | fr-CA counts per surface (backend, frontend, emails, PDFs, CMS, mobile) |
 | `python backend/tools/i18n_report.py --area portal --fail-on-missing` | the client portal alone (frontend `portal*` ids + `numo9/portal` msgids) — must be 0 missing (X-03-T12) |
 | `pnpm run lint:css` and `python tools/ci/check_logical_css.py` | logical (direction-agnostic) styles |

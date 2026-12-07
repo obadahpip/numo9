@@ -135,7 +135,7 @@ def test_manager_approves_and_the_employee_hears_back_in_french(
     assert note.title_key == "notifications.leave.approved"
     assert team["maya"].locale == "fr-ca"  # read in her language
     title, body = render(note.title_key, note.body_params, team["maya"].locale)
-    assert title == "Votre congé a été approuvé : Vacation (Ontario), 2026-07-13 – 2026-07-15"
+    assert title == "Votre congé a été approuvé : Vacation (Ontario), 2026-07-13 – 2026-07-15"
     assert body == "Omar Haddad a approuvé 3 jours ouvrables."
 
 

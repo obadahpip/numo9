@@ -105,7 +105,7 @@ def test_the_example_message_names_the_row_and_the_fix() -> None:
     )
     with translation.override("fr-ca"):
         assert problem.message() == (
-            "Ligne 14 : la date « 13/25/2026 » ne correspond pas au format DD/MM/YYYY. Choisissez "
+            "Ligne 14 : la date « 13/25/2026 » ne correspond pas au format DD/MM/YYYY. Choisissez "
             "le format de date de votre banque à l’étape Correspondance, ou corrigez la ligne."
         )
 

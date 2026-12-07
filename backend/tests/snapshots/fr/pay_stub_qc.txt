@@ -4,7 +4,7 @@ Paie 2026-01 · version 1
 EMPLOYÉ PÉRIODE DE PAIE
 Élise Gagnon Période 11 déc. 2026 – 11 déc. 2026
 Employé n° E-0001 Date de paie 11 déc. 2026
-Montréal QC Province d'emploi Québec
+Montréal QC Province d’emploi Québec
 Gains
 DESCRIPTION HEURES TAUX COURANT CUMUL ANNUEL
 Salaire régulier 2 500,00 2 500,00

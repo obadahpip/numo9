@@ -53,8 +53,8 @@ def test_the_plans_example() -> None:
 
 def test_the_plans_example_in_french() -> None:
     assert summary(TWO_TEN, "fr-ca") == (
-        "Escompte de 2 % si payé dans les 10 jours, sinon payable dans les 30 jours; "
-        "intérêts de 1,5 % par mois après un délai de grâce de 15 jours"
+        "Escompte de 2 % si payé dans les 10 jours, sinon payable dans les 30 jours; "
+        "intérêts de 1,5 % par mois après un délai de grâce de 15 jours"
     )
 
 
@@ -104,7 +104,7 @@ def test_sentences_per_fixture(fixture: Any, expected: str) -> None:
                 late_interest_method="compound",
                 late_interest_minimum=D("10"),
             ),
-            "Payable dans les 30 jours; intérêts de 18 % par année, composés, minimum de 10,00",
+            "Payable dans les 30 jours; intérêts de 18 % par année, composés, minimum de 10,00",
         ),
     ],
 )

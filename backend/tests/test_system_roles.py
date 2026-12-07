@@ -136,6 +136,7 @@ def test_functional_roles_start_small() -> None:
             "sales",
             {
                 "sales.document.view",
+                "sales.document.regenerate",  # X-02-T24: renditions in the other language
                 "sales.invoices.view",
                 "sales.invoices.write",
                 "sales.invoices.approve",
@@ -161,6 +162,7 @@ def test_functional_roles_start_small() -> None:
             "purchasing",
             {
                 "purchases.document.view",
+                "purchases.document.regenerate",  # X-02-T24
                 "purchases.orders.view",
                 "purchases.orders.write",
                 "purchases.orders.approve",

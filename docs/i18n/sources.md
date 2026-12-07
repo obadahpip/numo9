@@ -54,9 +54,11 @@ confirms them with the revision codes at X-02-T03.
   and before `$` and `%`; negative amounts in parentheses in statements: `(1 234,56 $)`.
 - **Dates and times** (S16): `2026-11-07` (numeric, ISO) or `7 novembre 2026` (long, no capital
   on the month); times `16 h 33`, `9 h`.
-- **Punctuation** (S15): no-break space before `:`, and before `;` `?` `!` (thin no-break
-  space accepted, Numo9 uses U+00A0 everywhere — ADR-0021); French quotation marks `« »` with
-  no-break spaces inside.
+- **Punctuation** (S15): a no-break space (U+00A0) before `:` and inside French quotation
+  marks `« »`. **No space before `;` `?` `!`**: the BDL accepts both forms, and Quebec usage
+  (and Numo9's house style) is no space, as in « Des questions? ». The typographic apostrophe
+  `’` is used in text. In ICU messages an ASCII `'` quotes `{` and `}`, so it is never used
+  there as an apostrophe. `backend/tools/fr_qa.py` checks and fixes these rules (X-02-T47).
 - **Capitals** (S15): only the first word of a title, heading or button label (*État des
   résultats*, *Nouvelle facture*), not every word as in English.
 - **Statutory abbreviations** (S1–S9): TPS, TVH, TVQ, CTI, RTI, RPC, RPC2, RRQ, RRQ2, AE, RQAP,
