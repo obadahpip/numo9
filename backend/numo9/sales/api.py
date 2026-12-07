@@ -32,6 +32,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import requires_feature
+from numo9.i18n.locale import SUPPORTED
 from numo9.ledger.models import LedgerError
 from numo9.rbac.drf import PUBLIC, RequiresPermission, requires_permission
 
@@ -88,6 +89,7 @@ class InvoiceSendSerializer(serializers.Serializer[Any]):
     )
     subject = serializers.CharField(max_length=300)
     message = serializers.CharField(max_length=5000, allow_blank=True, required=False)
+    language = serializers.ChoiceField(choices=SUPPORTED, required=False, allow_blank=True)
 
 
 class InvoiceEmailView(APIView):
@@ -98,7 +100,9 @@ class InvoiceEmailView(APIView):
     @extend_schema(operation_id="invoice_email_defaults", responses={200: dict})
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
         invoice = _invoice(public_id)
-        defaults = service.default_email(invoice)
+        # X-02-T41: ?language=fr-ca re-drafts the subject and message in the picked language.
+        picked = request.query_params.get("language") or None
+        defaults = service.default_email(invoice, picked)
         sends = InvoiceEmail.objects.select_related("sent_by").filter(invoice=invoice)
         return Response(
             {
@@ -106,6 +110,8 @@ class InvoiceEmailView(APIView):
                 "subject": defaults.subject,
                 "message": defaults.message,
                 "language": defaults.language,
+                "language_default": service.default_email_language(invoice),
+                "languages": list(SUPPORTED),
                 "file_name": service.pdf_file_name(invoice),
                 "sendable": invoice.status in service.SENDABLE,
                 "sent_at": invoice.sent_at.isoformat() if invoice.sent_at else None,
@@ -132,6 +138,7 @@ class InvoiceEmailView(APIView):
                     to=values["to"],
                     subject=values["subject"],
                     message=values.get("message", ""),
+                    language=values.get("language") or None,
                 )
         except InvoiceRefused as error:
             return _refused(error)

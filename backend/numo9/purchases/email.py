@@ -55,7 +55,9 @@ def _figures(order: PurchaseOrder, locale: str) -> dict[str, str]:
 
 
 def default_email(order: PurchaseOrder) -> DefaultEmail:
-    locale = (order.contact.language or "en-ca").lower()
+    from numo9.i18n.documents import email_locale
+
+    locale = email_locale(order.contact, order.organisation)
     figures = _figures(order, locale)
     with translation.override(locale):
         subject = _("Purchase order %(number)s from %(organisation)s") % figures

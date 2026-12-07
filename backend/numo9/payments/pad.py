@@ -78,7 +78,9 @@ def _email_payer(payment: OnlinePayment, reason: str) -> int:
         return 0
     allow = bool(payment.pay_link and payment.pay_link.allow_partial)
     _link, token = issue_link(invoice, allow_partial=allow)
-    locale = (invoice.contact.language or "en-ca").lower()
+    from numo9.i18n.documents import email_locale
+
+    locale = email_locale(invoice.contact, invoice.organisation)
     context = {
         "number": current_number(invoice),
         "amount": _money(payment.amount, locale),

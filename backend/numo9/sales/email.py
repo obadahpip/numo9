@@ -66,7 +66,11 @@ def invoice_recipients(invoice: Any) -> list[str]:
 
 
 def _locale(invoice: Invoice, language: str | None = None) -> str:
-    return (language or invoice.contact.language or "en-ca").lower()
+    """The email's language (X-02-T41): the composer's pick, else the contact's email language,
+    else its documents' (DocumentLocaleResolver)."""
+    from numo9.i18n.documents import email_locale
+
+    return email_locale(invoice.contact, invoice.organisation, override=language)
 
 
 def _revision(invoice: Invoice) -> int:
@@ -77,6 +81,11 @@ def _revision(invoice: Invoice) -> int:
         return 0
     with org_context(invoice.organisation):
         return int(getattr(invoice.current_revision, "revision", 0) or 0)
+
+
+def default_email_language(invoice: Invoice) -> str:
+    """The language the composer starts with: the contact's (no pick)."""
+    return _locale(invoice)
 
 
 def _figures(invoice: Invoice, locale: str) -> dict[str, str]:

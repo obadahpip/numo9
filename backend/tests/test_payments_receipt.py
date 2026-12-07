@@ -50,7 +50,7 @@ def books_for(language: str) -> dict[str, Any]:
     org = made["org"]
     with org_context(org):
         customer = made["customer"]
-        customer.language = language
+        customer.document_language = language
         customer.save()
         ContactPerson.objects.create(
             organisation=org,

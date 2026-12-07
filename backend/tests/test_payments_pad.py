@@ -60,7 +60,7 @@ def books() -> dict[str, Any]:
     org = made["org"]
     with org_context(org):
         customer = made["customer"]
-        customer.language = "fr-ca"
+        customer.document_language = "fr-ca"
         customer.save()
         ContactPerson.objects.create(
             organisation=org,

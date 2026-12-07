@@ -589,7 +589,13 @@ class QuoteSendView(_ActionView):
             return sent
         to = data.get("to")
         recipients = [str(x) for x in to] if isinstance(to, list) else None
-        send_quote(quote, request.user, to=recipients, message=str(data.get("message") or ""))
+        send_quote(
+            quote,
+            request.user,
+            to=recipients,
+            message=str(data.get("message") or ""),
+            language=str(data.get("language") or "") or None,  # X-02-T41: the dialog's pick
+        )
         return quote
 
 

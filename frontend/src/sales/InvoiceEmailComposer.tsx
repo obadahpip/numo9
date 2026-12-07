@@ -5,8 +5,22 @@
  * customer's people marked "include in emails" to start with), subject and message in the
  * customer's language, the attached PDF with an inline preview (the same PDF the customer gets),
  * Send, and the earlier sends with whether the customer has viewed the invoice (D-03a-T12).
+ *
+ * X-02-T41: the email's language is shown and can be changed for this email (English / French).
+ * It starts as the contact's email language (DocumentLocaleResolver on the server, never the
+ * sender's interface language). Changing it re-drafts the subject and message in that language.
+ * The PDF keeps the invoice's own language. Each earlier send shows the language it went in.
  */
-import { Badge, Button, ErrorState, formatDate, Input, type AppLocale } from "@numo9/ui";
+import {
+  Badge,
+  Button,
+  ErrorState,
+  formatDate,
+  Input,
+  LanguageChip,
+  RadioGroup,
+  type AppLocale,
+} from "@numo9/ui";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
 
@@ -14,6 +28,9 @@ import { useFormatMessage } from "@/i18n";
 
 import { invoiceEmailApi, parseRecipients, type InvoiceEmailDefaults } from "./api";
 import { em } from "./messages";
+
+/** "fr" or "en": the `select` argument of the language messages. */
+const short = (language: string) => (language.startsWith("fr") ? "fr" : "en");
 
 export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: string }>) {
   const fm = useFormatMessage();
@@ -24,6 +41,7 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
   const [to, setTo] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [language, setLanguage] = useState("");
   const [preview, setPreview] = useState(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [pdfFailed, setPdfFailed] = useState(false);
@@ -32,24 +50,26 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
   const [error, setError] = useState("");
   const [fieldError, setFieldError] = useState<{ to?: string; subject?: string }>({});
 
+  /** `fill`: "all" (first load), "text" (another language: subject and message only), "none". */
   const load = useCallback(
-    (fill: boolean) =>
+    (fill: "all" | "text" | "none", picked?: string) =>
       invoiceEmailApi
-        .defaults(org, id)
+        .defaults(org, id, picked)
         .then((result) => {
           if (result.status !== 200) return setFailed(true);
           setData(result.body);
-          if (fill) {
-            setTo(result.body.to.join(", "));
+          if (fill === "all") setTo(result.body.to.join(", "));
+          if (fill !== "none") {
             setSubject(result.body.subject);
             setMessage(result.body.message);
+            setLanguage(result.body.language);
           }
         })
         .catch(() => setFailed(true)),
     [org, id],
   );
   useEffect(() => {
-    void load(true);
+    void load("all");
   }, [load]);
 
   useEffect(() => {
@@ -75,6 +95,7 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
   );
 
   const date = (value: string) => formatDate(value.slice(0, 10), { locale });
+  const customerLanguage = data?.language_default ?? data?.language ?? "en-ca";
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -88,12 +109,12 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
     setBusy(true);
     setError("");
     const result = await invoiceEmailApi
-      .send(org, id, { to: valid, subject: subject.trim(), message })
+      .send(org, id, { to: valid, subject: subject.trim(), message, language })
       .catch(() => null);
     setBusy(false);
     if (result?.status === 201) {
       setNotice(fm(em.sent, { to: valid.join(", ") }));
-      void load(false);
+      void load("none", language);
       return;
     }
     const refusal = result?.body as { detail?: string } | undefined;
@@ -107,7 +128,7 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
         retryLabel={fm(em.retry)}
         onRetry={() => {
           setFailed(false);
-          void load(true);
+          void load("all");
         }}
       />
     );
@@ -141,6 +162,33 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
               {fieldError.to}
             </span>
           ) : null}
+        </div>
+        <div className="flex flex-col gap-1 text-sm" data-email-language={language}>
+          <span id={`${ids}-language`} className="font-medium">
+            {fm(em.language)}
+          </span>
+          <RadioGroup
+            aria-labelledby={`${ids}-language`}
+            aria-describedby={`${ids}-language-hint`}
+            value={language}
+            onValueChange={(value) => {
+              setLanguage(value);
+              void load("text", value);
+            }}
+            options={[
+              { value: "en-ca", label: fm(em.languageEnglish) },
+              { value: "fr-ca", label: fm(em.languageFrench) },
+            ]}
+            className="flex gap-4"
+          />
+          <span id={`${ids}-language-hint`} className="text-fg-muted">
+            {[
+              fm(em.languageCustomer, { language: short(customerLanguage) }),
+              language && language !== customerLanguage ? fm(em.languageChanged) : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          </span>
         </div>
         <div className="flex flex-col gap-1 text-sm">
           <label htmlFor={`${ids}-subject`} className="font-medium">
@@ -203,6 +251,12 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
             <ul className="flex flex-col gap-1 text-sm" data-sends="">
               {data.sends.map((row) => (
                 <li key={row.id} className="flex flex-wrap items-center gap-2">
+                  {row.language ? (
+                    <LanguageChip
+                      language={{ primary: row.language }}
+                      label={fm(em.sentIn, { language: short(row.language) })}
+                    />
+                  ) : null}
                   <span>
                     {fm(em.historyLine, {
                       date: date(row.sent_at),

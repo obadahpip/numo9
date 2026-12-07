@@ -17,6 +17,10 @@ export interface InvoiceEmailDefaults {
   subject: string;
   message: string;
   language: string;
+  /** X-02-T41: the contact's email language (what the composer starts with). */
+  language_default?: string;
+  /** The languages the composer offers (en-ca, fr-ca). */
+  languages?: string[];
   file_name: string;
   sendable: boolean;
   sent_at: string | null;
@@ -28,14 +32,23 @@ export interface SendInvoiceInput {
   to: string[];
   subject: string;
   message: string;
+  /** X-02-T41: the language picked in the composer (else the contact's). */
+  language?: string;
 }
 
 const base = (org: string, id: string) =>
   `/api/v1/o/${encodeURIComponent(org)}/invoices/${encodeURIComponent(id)}`;
 
 export const invoiceEmailApi = {
-  defaults: (org: string, id: string): Promise<ApiResult<InvoiceEmailDefaults>> =>
-    apiRequest(`${base(org, id)}/email`),
+  /** The composer's defaults; with `language`, the subject and message drafted in it. */
+  defaults: (
+    org: string,
+    id: string,
+    language?: string,
+  ): Promise<ApiResult<InvoiceEmailDefaults>> =>
+    apiRequest(
+      `${base(org, id)}/email${language ? `?language=${encodeURIComponent(language)}` : ""}`,
+    ),
   send: (
     org: string,
     id: string,

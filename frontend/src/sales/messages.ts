@@ -51,6 +51,36 @@ export const em = defineMessages({
     defaultMessage: "The PDF couldn't load.",
     description: "Error: the PDF preview failed",
   },
+  language: {
+    id: "sales.email.language",
+    defaultMessage: "Email language",
+    description: "Radio group: the language of this email (X-02-T41)",
+  },
+  languageEnglish: {
+    id: "sales.email.languageEnglish",
+    defaultMessage: "English",
+    description: "Radio",
+  },
+  languageFrench: {
+    id: "sales.email.languageFrench",
+    defaultMessage: "French",
+    description: "Radio",
+  },
+  languageCustomer: {
+    id: "sales.email.languageCustomer",
+    defaultMessage: "The customer's language is {language, select, fr {French} other {English}}.",
+    description: "Hint under the email language; language = fr / en",
+  },
+  languageChanged: {
+    id: "sales.email.languageChanged",
+    defaultMessage: "Changed for this email only. The PDF keeps the invoice's language.",
+    description: "Note when the sender picks another language than the customer's",
+  },
+  sentIn: {
+    id: "sales.email.sentIn",
+    defaultMessage: "Sent in {language, select, fr {French} other {English}}",
+    description: "Accessible name of the language chip of an earlier send; language = fr / en",
+  },
   send: { id: "sales.email.send", defaultMessage: "Send", description: "Button" },
   sending: { id: "sales.email.sending", defaultMessage: "Sending…", description: "Busy button" },
   sent: {

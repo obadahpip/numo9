@@ -33,8 +33,11 @@ def send_quote(
     *,
     to: list[str] | None = None,
     message: str = "",
+    language: str | None = None,
 ) -> list[Any]:
+    from numo9.documents.formatting import format_date, format_money
     from numo9.files.storage import new_key, put_bytes
+    from numo9.i18n.documents import email_locale
     from numo9.notifications.mail import queue_email
     from numo9.notifications.templating import render_email
     from numo9.tenancy.context import org_context
@@ -61,12 +64,14 @@ def send_quote(
         file_name = f"{sent.number}.pdf"
         key = new_key(organisation, file_name)
         put_bytes(key, render_quote_pdf(sent), "application/pdf")
-        language = contact.language or "en-ca"
+        # X-02-T41: the dialog's pick, else the contact's email/document language; amounts and
+        # dates in that language.
+        language = email_locale(contact, organisation, override=language)
         context = {
             "number": sent.number,
             "title": sent.title,
-            "total": f"${sent.total:,.2f}",
-            "expiry_date": sent.expiry_date.isoformat(),
+            "total": f"{format_money(sent.total, language)} {sent.currency}",
+            "expiry_date": format_date(sent.expiry_date, language) if sent.expiry_date else "",
             "message": message,
             "link": quote_link_url(token),
         }

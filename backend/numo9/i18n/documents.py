@@ -100,3 +100,24 @@ resolver = DocumentLocaleResolver()
 
 def document_locales(contact: Any = None, organisation: Any = None) -> DocumentLocales:
     return resolver.resolve(contact, organisation)
+
+
+def email_locale(contact: Any = None, organisation: Any = None, override: str | None = None) -> str:
+    """The language of an email to ``contact`` (X-02-T41), first match wins:
+
+    1. ``override``: the language picked in the compose dialog (en-ca / fr-ca);
+    2. the contact's email language (``Contact.email_language``, X-02-T23);
+    3. its documents' language from the resolver above (contact choice → Quebec rule →
+       organisation → en-ca). A bilingual contact gets its primary language.
+
+    The sender's interface language never takes part.
+    """
+    chosen = normalise_locale(override) if override else None
+    if chosen in SUPPORTED:
+        return chosen
+    own = normalise_locale(getattr(contact, "email_language", None) or None)
+    if own in SUPPORTED:
+        return own
+    if organisation is None and contact is not None:
+        organisation = getattr(contact, "organisation", None)
+    return resolver.resolve(contact, organisation).primary

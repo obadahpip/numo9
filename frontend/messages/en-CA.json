@@ -8672,7 +8672,13 @@
       "title": "Email invoice",
       "to": "To",
       "toHint": "Separate addresses with commas.",
-      "viewed": "Viewed {date}"
+      "viewed": "Viewed {date}",
+      "language": "Email language",
+      "languageChanged": "Changed for this email only. The PDF keeps the invoice's language.",
+      "languageCustomer": "The customer's language is {language, select, fr {French} other {English}}.",
+      "languageEnglish": "English",
+      "languageFrench": "French",
+      "sentIn": "Sent in {language, select, fr {French} other {English}}"
     },
     "invoice": {
       "account": "Account",

@@ -260,7 +260,9 @@ def send_statement(
     recipients = [e for e in recipients if e]
     if not recipients:
         raise StatementError("The contact has no one to email statements to.")
-    locale = (language or contact.language or "en-ca").lower()
+    from numo9.i18n.documents import email_locale
+
+    locale = email_locale(contact, contact.organisation, override=language)
     organisation = contact.organisation
     pdf = render_statement_pdf(document, locale=locale)
     file_name = (

@@ -76,11 +76,12 @@ def receipt_context(payment: OnlinePayment) -> dict[str, Any]:
 
 def render_receipt(payment: OnlinePayment) -> bytes:
     from numo9.documents.pdf import render_pdf
+    from numo9.i18n.documents import document_locales
 
     return render_pdf(
         "payments/receipt.html",
         receipt_context(payment),
-        locale=payment.invoice.contact.language or "en-ca",
+        locale=document_locales(payment.invoice.contact, payment.organisation).primary,
     )
 
 
@@ -89,6 +90,7 @@ def issue_receipt(payment: OnlinePayment) -> OnlinePayment:
     from numo9.files.attachments import attach
     from numo9.files.models import DocumentSource
     from numo9.files.services import store_received
+    from numo9.i18n.documents import email_locale
     from numo9.notifications.mail import queue_email
     from numo9.notifications.templating import render_email
     from numo9.sales.email import invoice_recipients
@@ -107,7 +109,7 @@ def issue_receipt(payment: OnlinePayment) -> OnlinePayment:
         recipients = invoice_recipients(payment.invoice)
         if recipients:
             context = receipt_context(payment)
-            locale = (payment.invoice.contact.language or "en-ca").lower()
+            locale = email_locale(payment.invoice.contact, payment.organisation)
             values = {
                 "number": context["invoice_number"],
                 "amount": f"{format_money(context['amount'], locale)} {payment.currency}",
