@@ -48,7 +48,7 @@ def books_for(language: str = "en-ca") -> dict[str, Any]:
     made = invoice_books()
     with org_context(made["org"]):
         customer = made["customer"]
-        customer.language = language
+        customer.document_language = language  # X-02-T23 (was Contact.language)
         customer.save()
         ContactPerson.objects.create(
             organisation=made["org"],
@@ -99,7 +99,7 @@ def test_french_customer_gets_the_french_block() -> None:
     html = email.html_body.replace("&nbsp;", nbsp).replace("&#160;", nbsp)
     assert f"Payer 1{nbsp}130,00{nbsp}$ CAD maintenant" in html
     assert "Règle toujours la version à jour de la facture." in email.html_body
-    assert f"en ligne : {url_of(books)}" in email.text_body
+    assert f"en ligne{nbsp}: {url_of(books)}" in email.text_body  # X-02 typography (no-break space)
 
 
 def test_reminder_of_the_revised_invoice_carries_the_same_link() -> None:

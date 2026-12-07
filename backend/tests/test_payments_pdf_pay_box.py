@@ -20,6 +20,7 @@ import pdfplumber
 import pytest
 from django.test import override_settings
 
+from numo9.i18n.documents import document_locales
 from numo9.payments.chain import chain_link, chain_url
 from numo9.payments.disconnect import disconnect
 from numo9.sales.pdf import pay_box_context, render_invoice_pdf
@@ -102,10 +103,12 @@ def test_pdf_layout_letter_one_page_box_inside_margins(books: dict[str, Any]) ->
 def test_french_box(books: dict[str, Any]) -> None:
     with org_context(books["org"]):
         customer = books["customer"]
-        customer.language = "fr-ca"
+        customer.document_language = "fr-ca"  # X-02-T23 (was Contact.language)
         customer.save()
         books["invoice"].refresh_from_db()
-        pdf = render_invoice_pdf(books["invoice"])
+        # The invoice was issued (language frozen, X-02-T24) before the customer chose French:
+        # render it in the customer's language now, as "Regenerate in other language" does.
+        pdf = render_invoice_pdf(books["invoice"], locales=document_locales(customer, books["org"]))
     with pdfplumber.open(io.BytesIO(pdf)) as document:
         assert "Payer en ligne" in document.pages[0].extract_text()
 
