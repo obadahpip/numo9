@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2244   Remaining: 543   Progress: 80.52%
+TOTAL ATOMIC TASKS: 2787   Completed: 2245   Remaining: 542   Progress: 80.55%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3057,7 +3057,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-01-T08 — Locale-aware amount input parser (1 234,56, 1234,56, 1,234.56, 1234.56) with ambiguity rule and inline hint; integrated in design-system AmountInput
 ✅ X-01-T09 — Localised DatePicker/DateInput (month names, first day Sunday per CA convention, ISO entry accepted)
 ✅ X-01-T10 — next-intl provider wiring: locale from profile/cookie, server components load catalogue per route segment (code-split)
-❌ X-01-T11 — Top-bar language switcher component + PATCH /api/v1/me {locale}; keeps unsaved form state; Alt+L shortcut
+✅ X-01-T11 — Top-bar language switcher component + PATCH /api/v1/me {locale}; keeps unsaved form state; Alt+L shortcut
 ❌ X-01-T12 — Profile › Language and region page with live format preview
 ❌ X-01-T13 — Catalogue sync script scripts/i18n/sync_catalogues.py: extract (formatjs + makemessages), merge, mark stale FR when EN source changed (hash), emit XLIFF
 ❌ X-01-T14 — CI missing-key gate switched from report-only to blocking for fr-CA on release branches; report artefact per surface (backend, frontend, emails, PDFs, CMS, mobile)

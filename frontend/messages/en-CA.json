@@ -10023,6 +10023,10 @@
       "label": "Account menu",
       "orgSettings": "Organisation settings",
       "systemStatus": "System status"
+    },
+    "language": {
+      "label": "Language",
+      "failed": "Your language couldn't be saved. Check your connection and try again."
     }
   },
   "staff": {

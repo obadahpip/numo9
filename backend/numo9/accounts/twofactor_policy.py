@@ -32,7 +32,7 @@ PRACTICE_ADMIN = "practice_admin"
 ALLOWED = re.compile(
     r"^/(_allauth/browser/v1/(auth/session|auth/reauthenticate|auth/sessions|config|"
     r"account/authenticators(/.*)?|auth/2fa/.*)"
-    r"|api/v1/auth/csrf|api/v1/me/.*|healthz)$"
+    r"|api/v1/auth/csrf|api/v1/me(/.*)?|healthz)$"
 )
 
 

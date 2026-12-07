@@ -359,6 +359,7 @@ RBAC_EXEMPT_VIEWS = {
 TENANT_SWEEP_EXEMPT = [
     r"^api/schema/",  # OpenAPI schema (no tenant data)
     r"^api/v1/me/",  # the signed-in user's own memberships (A-01-T13)
+    r"^api/v1/me$",  # the signed-in user's own language and time format (X-01-T11)
     r"^api/v1/practices$",  # create a practice (A-01-T13)
     r"^api/v1/organisations$",  # create an organisation (A-01-T13)
     r"^api/v1/auth/csrf$",  # CSRF token for the web app (S-03-T01)

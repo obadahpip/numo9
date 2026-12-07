@@ -23,7 +23,7 @@ from django.http import HttpRequest, HttpResponse
 from django.utils import translation
 from django.utils.cache import patch_vary_headers
 
-from .locale import resolver
+from .locale import normalise_locale, resolver
 
 
 def _apply(request: HttpRequest, locale: str, source: str) -> None:
@@ -45,7 +45,9 @@ class LocaleMiddleware:
         patch_vary_headers(response, ("Accept-Language", "Cookie"))
         response.headers.setdefault("Content-Language", getattr(request, "locale", resolved.locale))
         if resolved.source == "user":
-            sync_cookie(request, response, resolved.locale)
+            # The profile as it is now (a PATCH /api/v1/me may just have changed it).
+            current = normalise_locale(getattr(request.user, "locale", None))
+            sync_cookie(request, response, current or resolved.locale)
         return response
 
 

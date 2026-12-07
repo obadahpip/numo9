@@ -22,6 +22,11 @@ export {
   recentOrganisations,
   searchOrganisations,
 } from "./org-switcher/search";
+export {
+  LanguageSwitcher,
+  type LanguageOption,
+  type LanguageSwitcherProps,
+} from "./shell/LanguageSwitcher";
 /** Small line icons (V-01: chip remove, menu buttons). */
 export { ChevronDownIcon, CloseIcon, LockIcon, PlusIcon, SearchIcon } from "./shell/icons";
 export * from "./primitives";

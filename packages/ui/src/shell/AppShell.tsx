@@ -106,6 +106,8 @@ export interface AppShellProps {
   search?: ReactNode;
   /** Slot: background job tray (A-08). Hidden below 768 px. */
   jobTray?: ReactNode;
+  /** Slot: language switcher (X-01-T11, `LanguageSwitcher`), next to the notifications. */
+  language?: ReactNode;
   /** Notification bell (A-07 opens the notification centre). `label` should include the count. */
   notifications: { label: string; count?: number; onOpen?: () => void };
   /** User menu: `label` is the button's accessible name, e.g. "Account menu: Dana Lee". */
@@ -134,6 +136,7 @@ export function AppShell({
   orgSwitcher,
   search,
   jobTray,
+  language,
   notifications,
   user,
   status,
@@ -255,6 +258,7 @@ export function AppShell({
                 {jobTray}
               </div>
             ) : null}
+            {language}
             <NotificationBell {...notifications} />
             <UserMenu {...user} />
           </div>

@@ -10023,6 +10023,10 @@
       "label": "Account menu",
       "orgSettings": "Organisation settings",
       "systemStatus": "État des services"
+    },
+    "language": {
+      "label": "Langue",
+      "failed": "Votre langue n’a pas pu être enregistrée. Vérifiez votre connexion et réessayez."
     }
   },
   "staff": {

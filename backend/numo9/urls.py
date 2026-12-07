@@ -37,6 +37,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),
+    path("api/v1/", include("numo9.i18n.urls")),  # my language and region (X-01-T11)
     path("api/v1/", include("numo9.security.urls")),
     path("api/v1/", include("numo9.rbac.urls")),  # roles, assignments, limits (A-03-T09)
     path("api/v1/", include("numo9.ops.urls")),  # console Operations pages (S-04-T12, S-05-T09)

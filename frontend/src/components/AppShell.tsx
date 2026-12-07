@@ -18,6 +18,7 @@ import { ReadOnlyNotice } from "@/entitlements/ReadOnlyNotice";
 import { GoToOrganisationSlot } from "@/directory/GoToOrganisationSlot";
 import { decide, EntitlementsProvider, useEntitlements } from "@/entitlements/store";
 import { defineMessages, useFormatMessage } from "@/i18n";
+import { LanguageSwitch } from "@/i18n/LanguageSwitch";
 import { JobTray } from "@/jobs/JobTray";
 import {
   centreMessages,
@@ -232,6 +233,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           </>
         ) : undefined
       }
+      language={<LanguageSwitch />}
       notifications={
         org
           ? {
