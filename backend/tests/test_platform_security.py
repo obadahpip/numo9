@@ -62,6 +62,11 @@ def _path(declaration: Declaration) -> str:
         "slot_no": "1",
         "demo_id": UNKNOWN,
         "key": "CO-77",  # cut-over step (T-05-T02); unknown → 404 once allowed
+        "surface": "frontend",  # translator workbench (X-01-T23): surface + key
+        "lead_id": UNKNOWN,  # console leads (Q-02-T08)
+        "run_id": UNKNOWN,  # UAT sheet (T-02-T03): run, row, evidence
+        "row_id": UNKNOWN,
+        "evidence_id": UNKNOWN,
         "action": "start",
         "pk": "999999",  # corporate tax rate (G-08): unknown → 404
     }
