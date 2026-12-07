@@ -1,10 +1,17 @@
-"""``manage.py dmarc_probe`` — DMARC pass test harness (A-07-T07); see numo9.notifications.dmarc."""
+"""``manage.py dmarc_probe`` — DMARC pass test harness (A-07-T07); see numo9.notifications.dmarc.
+
+``--org <id>`` probes an organisation's verified sending domain; ``--platform`` (Q-04-T03) probes
+Numo9's own sending domain — the address of ``DEFAULT_FROM_EMAIL``, authenticated by the SPF,
+DKIM and DMARC records of the DNS plan (infra/dns/zone.toml).
+"""
 
 from __future__ import annotations
 
 import os
+from email.utils import parseaddr
 from typing import Any
 
+from django.conf import settings
 from django.core.mail import EmailMessage
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 
@@ -19,7 +26,13 @@ class Command(BaseCommand):
     help = "Send a probe from the organisation's verified domain and check DMARC passes."
 
     def add_arguments(self, parser: CommandParser) -> None:
-        parser.add_argument("--org", required=True, help="Organisation public id")
+        target = parser.add_mutually_exclusive_group(required=True)
+        target.add_argument("--org", help="Organisation public id")
+        target.add_argument(
+            "--platform",
+            action="store_true",
+            help="Numo9's own sending domain (DEFAULT_FROM_EMAIL)",
+        )
         parser.add_argument("--to", required=True, help="Test mailbox address")
         parser.add_argument("--imap-host", default=os.environ.get("NUMO9_DMARC_IMAP_HOST", ""))
         parser.add_argument("--imap-user", default=os.environ.get("NUMO9_DMARC_IMAP_USER", ""))
@@ -29,8 +42,8 @@ class Command(BaseCommand):
         parser.add_argument("--timeout", type=float, default=180.0)
         parser.add_argument("--interval", type=float, default=10.0)
 
-    def handle(self, *args: Any, **options: Any) -> None:
-        organisation = Organisation.objects.filter(public_id=options["org"]).first()
+    def _organisation_sender(self, public_id: str) -> tuple[str, str, str]:
+        organisation = Organisation.objects.filter(public_id=public_id).first()
         if organisation is None:
             raise CommandError("No such organisation.")
         with org_context(organisation):
@@ -39,13 +52,27 @@ class Command(BaseCommand):
             ).first()
         if domain is None:
             raise CommandError("The organisation has no verified sending domain.")
+        from_email, reply_to = sender_for(organisation)
+        return domain.domain, from_email, reply_to
+
+    @staticmethod
+    def _platform_sender() -> tuple[str, str, str]:
+        address = parseaddr(str(settings.DEFAULT_FROM_EMAIL))[1]
+        if "@" not in address:
+            raise CommandError("DEFAULT_FROM_EMAIL has no address.")
+        return address.rpartition("@")[2].lower(), str(settings.DEFAULT_FROM_EMAIL), ""
+
+    def handle(self, *args: Any, **options: Any) -> None:
+        if options["platform"]:
+            domain_name, from_email, reply_to = self._platform_sender()
+        else:
+            domain_name, from_email, reply_to = self._organisation_sender(options["org"])
         if not (options["imap_host"] and options["imap_user"] and options["imap_password"]):
             raise CommandError("Give the test mailbox's IMAP host, user and password.")
         token = dmarc.probe_token()
-        from_email, reply_to = sender_for(organisation)
         EmailMessage(
             subject=f"Numo9 DMARC probe {token}",
-            body=f"DMARC probe for {domain.domain}. Token: {token}",
+            body=f"DMARC probe for {domain_name}. Token: {token}",
             from_email=from_email,
             to=[options["to"]],
             reply_to=[reply_to] if reply_to else None,
@@ -69,6 +96,6 @@ class Command(BaseCommand):
             f"{verdict.authserv_id}: dmarc={verdict.result('dmarc')} "
             f"spf={verdict.result('spf')} dkim={verdict.result('dkim')}"
         )
-        if not verdict.dmarc_passes(domain.domain):
-            raise CommandError(f"DMARC did not pass for {domain.domain}.")
-        self.stdout.write(self.style.SUCCESS(f"DMARC passes for {domain.domain}."))
+        if not verdict.dmarc_passes(domain_name):
+            raise CommandError(f"DMARC did not pass for {domain_name}.")
+        self.stdout.write(self.style.SUCCESS(f"DMARC passes for {domain_name}."))

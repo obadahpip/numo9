@@ -103,3 +103,28 @@ Staging: the same hosts under `staging.<domain>`, basic auth (`NUMO9_STAGING_USE
 Checked in CI: `tools/ci/check_caddyfile.py` (the rules above, the hosts against this plan, the
 backend paths against the frontend's) and `caddy validate`. The external grades (SSL Labs A+,
 securityheaders.com A) are run against the live hosts — runbook.
+
+## Mail authentication (Q-04-T03)
+
+Numo9's own mail (`DEFAULT_FROM_EMAIL`, e.g. `no-reply@<domain>`: verification, invitations,
+lead auto-replies, platform notices) is authenticated by the records above:
+
+| Mechanism | Record | Rule |
+|---|---|---|
+| SPF | apex TXT `v=spf1 include:<provider> -all` | Only the transactional provider sends; ≤ 10 lookups |
+| DKIM | `numo9a._domainkey`, `numo9b._domainkey` CNAME → provider | Provider-hosted keys; the spare allows rotation without downtime |
+| Return path | `bounce` CNAME → provider | Aligned SPF for the envelope sender |
+| DMARC | `_dmarc` TXT `p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc-reports@<domain>` | Quarantine what fails; daily aggregate reports to our own mailbox (no external authorization record needed) |
+
+Checks:
+
+- `python tools/ci/check_dns_plan.py infra/dns/zone.toml` — syntax and rules (CI);
+- `python manage.py check_platform_dns --only mail --values values.toml` — what is published
+  against the plan, record by record (dnspython; `ok` / `missing` / `wrong` / `skipped`);
+- `python manage.py dmarc_probe --platform --to <test mailbox> --imap-host … --imap-user …
+  --imap-password …` — a real message from `DEFAULT_FROM_EMAIL`; passes only when the receiver
+  reports `dmarc=pass` aligned with the domain (A-07-T07 harness);
+- `checkdmarc <domain>` (`pipx run checkdmarc <domain>`) — an independent second opinion on SPF
+  lookups, DMARC syntax and report authorization, run from an operator's machine.
+
+Move to `p=reject` after four weeks of aggregate reports without legitimate failures (runbook).
