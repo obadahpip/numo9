@@ -1,0 +1,81 @@
+# G-09-T35 — tax-payment obligations: compliance fixtures with hand-computed answers.
+# Organisation: Maple & Pine Supply Co. (Ontario; BN 123456782), Québec cases on a QST registration.
+# Each case says where the answer comes from; tests/test_taxpayments_compliance.py builds the
+# source (return, remittance, computation) and checks the obligations equal these values.
+
+gst_quarterly:
+  # GST/HST quarterly filer, Q3 2026 return filed with line 113 C = 1,234.56 (net tax owing).
+  # Payment due one month after the quarter end: 31 Oct 2026, a Saturday → Monday 2 Nov 2026.
+  registration: {type: rt, number: 123456782RT0001, frequency: quarterly}
+  period_containing: 2026-08-15
+  lines: {"113C": "1234.56"}
+  expected:
+    - {kind: gst_hst, program_account: 123456782RT0001, period_start: 2026-07-01, period_end: 2026-09-30,
+       due_date: 2026-11-02, amount_due: "1234.56", status: owing}
+
+gst_quarterly_refund:
+  # A negative 113 C (ITCs above tax collected) is a refund expected — never payable.
+  registration: {type: rt, number: 123456782RT0001, frequency: quarterly}
+  period_containing: 2026-05-15
+  lines: {"113C": "-310.00"}
+  expected:
+    - {kind: gst_hst, period_start: 2026-04-01, period_end: 2026-06-30, due_date: 2026-07-31,
+       amount_due: "-310.00", status: refund_expected}
+
+qst_monthly:
+  # QST monthly filer (Revenu Québec), October 2026, FPZ-500 line 213 = 820.45.
+  # Due the last day of the following month: 30 Nov 2026.
+  registration: {type: qst, number: 1234567890TQ0001, frequency: monthly}
+  period_containing: 2026-10-15
+  lines: {"213": "820.45"}
+  expected:
+    - {kind: qst, agency: rq, program_account: 1234567890TQ0001, period_start: 2026-10-01,
+       period_end: 2026-10-31, due_date: 2026-11-30, amount_due: "820.45", status: owing}
+
+gst_annual_instalments:
+  # Annual filer (calendar year). 2025 return filed with net tax (line 109) = 12,000.01 ≥ 3,000:
+  # 2026 instalments by the prior-year method = 12,000.01 / 4 = 3,000.00 ×3 and 3,000.01 (the
+  # cent left over on the last), due one month after each quarter: 30 Apr, 31 Jul, 31 Oct
+  # (a Saturday → Monday 2 Nov 2026), 31 Jan 2027 (a Sunday → Monday 1 Feb 2027).
+  registration: {type: rt, number: 123456782RT0001, frequency: annual, from: 2025-01-01}
+  prior_period_containing: 2025-06-30
+  prior_lines: {"109": "12000.01", "113C": "12000.01"}
+  annual_period_containing: 2026-06-30
+  expected:
+    - {period_start: 2026-01-01, period_end: 2026-03-31, due_date: 2026-04-30, amount_due: "3000.00"}
+    - {period_start: 2026-04-01, period_end: 2026-06-30, due_date: 2026-07-31, amount_due: "3000.00"}
+    - {period_start: 2026-07-01, period_end: 2026-09-30, due_date: 2026-11-02, amount_due: "3000.00"}
+    - {period_start: 2026-10-01, period_end: 2026-12-31, due_date: 2027-02-01, amount_due: "3000.01"}
+
+gst_annual_below_threshold:
+  # Prior-year net tax 2,999.99 < 3,000.00: no instalments.
+  prior_lines: {"109": "2999.99", "113C": "2999.99"}
+  expected: []
+
+payroll_regular:
+  # Regular (monthly) remitter: the December 2026 pay run (CPP 573.08 incl. CPP2, EI 204.62,
+  # income tax 764.20 = 1,541.90), due the 15th of the next month: 15 Jan 2027.
+  remitter_type: regular
+  expected:
+    - {kind: payroll_remittance, program_account: 123456782RP0001, period_start: 2026-12-01,
+       period_end: 2026-12-31, due_date: 2027-01-15, amount_due: "1541.90"}
+
+payroll_accelerated_1:
+  # Accelerated threshold 1: amounts withheld 1st–15th are due the 25th of the same month.
+  # 25 Dec (Christmas), 26 Dec Saturday, 28 Dec (Boxing Day observed) → Tuesday 29 Dec 2026.
+  remitter_type: accelerated_1
+  expected:
+    - {kind: payroll_remittance, period_start: 2026-12-01, period_end: 2026-12-15,
+       due_date: 2026-12-29, amount_due: "1541.90"}
+
+corporate_instalments:
+  # FYE 31 Dec 2026 confirmed: total tax 12,000.00 (balance due 31 Mar 2027 for a CCPC with the
+  # small business deduction: 3 months), 2027 quarterly instalments 3,000.00 each on the last day
+  # of each quarter.
+  total_tax: "12000.00"
+  expected_instalments:
+    - {due_date: 2027-03-31, amount_due: "3000.00"}
+    - {due_date: 2027-06-30, amount_due: "3000.00"}
+    - {due_date: 2027-09-30, amount_due: "3000.00"}
+    - {due_date: 2027-12-31, amount_due: "3000.00"}
+  expected_balance: {due_date: 2027-03-31, period_end: 2026-12-31, amount_due: "12000.00"}

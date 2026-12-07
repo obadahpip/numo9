@@ -460,7 +460,7 @@ def on_run_saved(sender: Any, instance: PayRun, **kwargs: Any) -> None:
                 return
             if PayStubBatch.objects.filter(run=run, kind=PayStubBatchKind.INITIAL).exists():
                 return
-        start_generation(run, run.posted_by)
+            start_generation(run, run.posted_by)  # its batch queries are organisation-scoped
 
     transaction.on_commit(later)
 

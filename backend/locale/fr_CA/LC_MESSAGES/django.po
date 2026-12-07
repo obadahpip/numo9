@@ -32788,6 +32788,106 @@ msgstr "organisation bac à sable"
 msgid "Version %(version)s of the API was retired on %(sunset)s. Move to the current version: see the changelog at /developers/changelog."
 msgstr "La version %(version)s de l'API a été retirée le %(sunset)s. Passez à la version actuelle : consultez le journal des changements à /developers/changelog."
 
+msgid "Obligation"
+msgstr "Obligation"
+
+msgid "Paid to"
+msgstr "Payé à"
+
+msgid "Program account"
+msgstr "Compte de programme"
+
+msgid "Route"
+msgstr "Mode d’envoi"
+
+msgid "Journal entry"
+msgstr "Écriture de journal"
+
+msgid "Paid from"
+msgstr "Payé depuis"
+
+msgid "Tax payment receipt"
+msgstr "Reçu de paiement fiscal"
+
+msgid "Numo9 recorded this payment and its confirmation. The agency's own statement of account is the official record of what it received."
+msgstr "Numo9 a inscrit ce paiement et sa confirmation. L’état de compte de l’organisme est le relevé officiel de ce qu’il a reçu."
+
+msgid "A receipt is made once the payment is confirmed."
+msgstr "Le reçu est produit une fois le paiement confirmé."
+
+#, python-format
+msgid "Numo9 reference: %(reference)s"
+msgstr "Référence Numo9 : %(reference)s"
+
+msgid "Tax payment started"
+msgstr "Paiement fiscal amorcé"
+
+msgid "Tax payment scheduled"
+msgstr "Paiement fiscal planifié"
+
+msgid "Tax payment recorded (paid on the agency's site)"
+msgstr "Paiement fiscal inscrit (payé sur le site de l’organisme)"
+
+msgid "Tax payment approved"
+msgstr "Paiement fiscal approuvé"
+
+msgid "Scheduled tax payment sent"
+msgstr "Paiement fiscal planifié envoyé"
+
+msgid "Tax payment submitted"
+msgstr "Paiement fiscal soumis"
+
+msgid "Tax payment failed"
+msgstr "Paiement fiscal refusé"
+
+msgid "Tax payment cancelled"
+msgstr "Paiement fiscal annulé"
+
+msgid "Tax payment needs review"
+msgstr "Paiement fiscal à revoir"
+
+msgid "Tax payment started again"
+msgstr "Paiement fiscal amorcé de nouveau"
+
+msgid "Enter an amount like 1234.56."
+msgstr "Entrez un montant comme 1234,56."
+
+#, python-format
+msgid "This payment is already in progress (started %(time)s by %(person)s). We'll update this page when it's confirmed."
+msgstr "Ce paiement est déjà en cours (amorcé à %(time)s par %(person)s). Cette page sera mise à jour dès qu’il sera confirmé."
+
+msgid "Fix the items below before paying."
+msgstr "Corrigez les éléments ci-dessous avant de payer."
+
+msgid "Only a failed or cancelled payment can be tried again."
+msgstr "Seul un paiement refusé ou annulé peut être tenté de nouveau."
+
+msgid "Taxes due"
+msgstr "Taxes et impôts à payer"
+
+msgid "Tax amounts owing to the CRA and Revenu Québec, and refunds expected."
+msgstr "Les montants de taxes et d’impôts dus à l’ARC et à Revenu Québec, et les remboursements prévus."
+
+#, python-format
+msgid "Approve the payment of %(obligation)s: %(amount)s"
+msgstr "Approuvez le paiement de %(obligation)s : %(amount)s"
+
+#, python-format
+msgid "%(person)s prepared a payment of %(amount)s for %(obligation)s (%(account)s), due %(due_date)s. It is over their approval limit: nothing is sent until you approve it."
+msgstr "%(person)s a préparé un paiement de %(amount)s pour %(obligation)s (%(account)s), échéance le %(due_date)s. Il dépasse sa limite d’approbation : rien n’est envoyé avant votre approbation."
+
+#, python-format
+msgid "Payment confirmed: %(obligation)s"
+msgstr "Paiement confirmé : %(obligation)s"
+
+#, python-format
+msgid "%(amount)s for %(obligation)s (%(account)s) is confirmed, confirmation %(confirmation)s. It is posted to your books and the receipt is in Documents."
+msgstr "%(amount)s pour %(obligation)s (%(account)s) est confirmé, confirmation %(confirmation)s. Il est comptabilisé dans vos livres et le reçu est dans Documents."
+
+#, python-format
+msgid "GST/HST instalment %(n)s of 4 — %(start)s to %(end)s"
+msgstr "Acompte provisionnel de TPS/TVH %(n)s sur 4 — du %(start)s au %(end)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

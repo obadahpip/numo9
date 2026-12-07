@@ -256,6 +256,12 @@ const labels = defineMessages({
     defaultMessage: "Corporate tax",
     description: "Module name (Tax, G-08): the corporate income tax computation from the tax book",
   },
+  taxPayments: {
+    id: "routes.taxPayments",
+    defaultMessage: "Tax payments",
+    description:
+      "Module name (Tax, G-09): pay or record GST/HST, QST, payroll remittances and corporate tax",
+  },
   assetContinuity: {
     id: "routes.assetContinuity",
     defaultMessage: "Fixed asset continuity",
@@ -1072,6 +1078,13 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "tax.corporate.read",
     label: labels.corporateTax,
     aliases: ["corporate-tax", "income-tax", "t2", "tax-provision", "tax/income-tax"],
+  },
+  {
+    // G-09-T28: tax payments — obligations owing by due date, pay / schedule / record (Tax).
+    path: "tax/payments",
+    feature: "tax.payments.read",
+    label: labels.taxPayments,
+    aliases: ["tax-payments", "pay-taxes", "pay-cra", "cra-payments", "taxes-due"],
   },
   {
     // K-01: the report home lists every report, gated ones too (named, never hidden), so the

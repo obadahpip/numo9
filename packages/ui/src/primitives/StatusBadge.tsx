@@ -47,6 +47,17 @@ export const STATUS_TONES = {
   // Workers (M-01); `draft` and `active` are the ones above
   on_leave: "warning",
   terminated: "neutral",
+  // Tax payments (G-09): payment and obligation statuses; `awaiting_approval`, `paid`,
+  // `cancelled` and `failed` are the ones above
+  scheduled: "info",
+  initiated: "info",
+  submitted: "info",
+  confirmed: "success",
+  needs_review: "warning",
+  owing: "warning",
+  partly_paid: "accent",
+  refund_expected: "info",
+  nothing_owing: "neutral",
   // Generic
   archived: "neutral",
   failed: "danger",

@@ -21,6 +21,7 @@ import type { ReactNode } from "react";
 import { LoanPaymentsBody, type LoanPaymentsData } from "@/finance/postings/LoanPaymentsWidget";
 import { TopItemsByMarginBody, type TopItemsData } from "@/inventory/TopItemsByMarginWidget";
 import { ManagementKpisBody, type ManagementKpisData } from "@/kpis/ManagementKpisWidget";
+import { TaxesDueBody, type TaxesDueData } from "@/tax/payments/TaxesDueWidget";
 import type { useFormatMessage } from "@/i18n";
 
 import type { WidgetData } from "./api";
@@ -274,6 +275,8 @@ export function WidgetBody(props: BodyProps): ReactNode {
           fm={props.fm}
         />
       );
+    case "taxes_due": // G-09-T32
+      return <TaxesDueBody data={props.data as TaxesDueData} locale={props.locale} fm={props.fm} />;
     case "top_items_by_margin": // H-09-T11
       return (
         <TopItemsByMarginBody

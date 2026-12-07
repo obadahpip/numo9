@@ -238,6 +238,18 @@ EVENT_TYPES: dict[str, EventType] = {
                 "route": "string",
                 "confirmed_at": "string (date-time)",
                 "confirmation": "string",
+                # G-09's detail (taxpayments.downstream.payload)
+                "payment": _ID,
+                "kind": "string",
+                "agency": "string",
+                "program_account": "string",
+                "due_date": _DATE,
+                "confirmation_no": "string",
+                "payment_date": f"{_DATE} | null",
+                "journal_number": "string | null",
+                "obligation_status": "string",
+                "obligation_balance": _MONEY,
+                "deadline": "object",
             },
         ),
         EventType(
@@ -495,15 +507,18 @@ def tax_payment_confirmed(
     period_end: dt.date | None = None,
     currency: str = "CAD",
     confirmation: str = "",
+    detail: dict[str, Any] | None = None,
 ) -> Any:
-    """G-09's call when a tax payment reaches ``confirmed`` (the integration seam: G-09 is built
-    in parallel and calls this from its confirm service, in its transaction)."""
+    """G-09's call when a tax payment reaches ``confirmed``
+    (``taxpayments.downstream.on_confirmed``, in its transaction); ``detail`` is G-09's payload,
+    merged under the catalogue's own keys."""
     return publish(
         organisation,
         "tax_payment.confirmed",
         key=f"tax_payment.confirmed:{tax_payment_id}",
         aggregate=("taxpayments.tax_payment", str(tax_payment_id)),
         payload={
+            **(detail or {}),
             "tax_payment": str(tax_payment_id),
             "obligation": obligation,
             "period_start": _day(period_start),

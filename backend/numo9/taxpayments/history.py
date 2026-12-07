@@ -1,7 +1,10 @@
 """The payment's status history (G-09-T09): ``log_event`` writes one append-only
 ``TaxPaymentEvent`` per status change; ``timeline(payment)`` reads them oldest first (what the
 payment detail's status timeline shows, G-09-T31). The state machine (``states``) calls
-``log_event`` for every transition, so the history equals the transitions."""
+``log_event`` for every transition, so the history equals the transitions.
+
+Every event is also written to the A-04 audit log on the payment, in the same transaction
+(``numo9.taxpayments.audit.record_event``, G-09-T26): actor, IP address, the action."""
 
 from __future__ import annotations
 
@@ -9,6 +12,7 @@ from typing import Any
 
 from numo9.tenancy.context import org_context
 
+from .audit import record_event
 from .models import EventSource, TaxPayment, TaxPaymentEvent
 
 
@@ -38,6 +42,7 @@ def log_event(
             data=data or {},
         )
         event.save()
+        record_event(payment, event)
         return event
 
 

@@ -220,6 +220,8 @@ def field_schema(kind: str) -> dict[str, Any]:
         schema = {"type": "array", "items": {"type": "object", "additionalProperties": True}}
     elif base == "integer":
         schema = {"type": "integer"}
+    elif base == "object":
+        schema = {"type": "object", "additionalProperties": True}
     elif base == "string (uuid)":
         schema = {"type": "string", "format": "uuid"}
     elif base == "string (date)":
@@ -239,6 +241,8 @@ def _example_value(name: str, schema: dict[str, Any]) -> Any:
     kind = schema["type"][0] if isinstance(schema["type"], list) else schema["type"]
     if kind == "array":
         return []
+    if kind == "object":
+        return {}
     if kind == "integer":
         return 1
     fmt = schema.get("format")

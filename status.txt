@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2081   Remaining: 706   Progress: 74.67%
+TOTAL ATOMIC TASKS: 2787   Completed: 2096   Remaining: 691   Progress: 75.21%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2638,21 +2638,21 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ G-09-T21 — Change-after-schedule handling: obligation amount changed → scheduled payment needs_review + notify
 ✅ G-09-T22 — Cancel: allowed in scheduled/initiated (and submitted if provider allows); reverses nothing (not posted)
 ✅ G-09-T23 — Failure handling: failed → obligation owing again, notify, suggest assisted route
-❌ G-09-T24 — Receipt PDF (Letter/inch, EN/FR keys: obligation, period, program account, amount, route, confirmation no., JE ref) stored in Documents tagged with tax period
-❌ G-09-T25 — Downstream sync: N-07 remittance marked paid; O-04 deadline status paid; G-03/G-04 period shows paid; events tax_payment.confirmed for W-01
-❌ G-09-T26 — Audit entries for every action (initiate, approve, cancel, record, confirm) with actor/IP
-❌ G-09-T27 — API /api/v1/tax-payments/obligations/, /payments/ (create, approve, cancel, record, status), permissions tax.payments.view/initiate/approve, feature key tax.payments (payroll obligations also require payroll)
-❌ G-09-T28 — Tax Payments screen: tabs, obligation cards grouped by due date, filters (type, registration, status), bulk select for schedule
-❌ G-09-T29 — Pre-flight checklist component + review screen with amount-labelled pay button, disabled-on-click, live status region
-❌ G-09-T30 — Assisted route panel (copy buttons, deep link opens new tab, "I've paid — record it" form)
-❌ G-09-T31 — Payment detail: status timeline (events), confirmation, receipt, JE link, cancel/retry
-❌ G-09-T32 — Portal variant (O-05-T07) and dashboard widget "Taxes due" (K-05)
-❌ G-09-T33 — Notifications (due soon, needs approval, confirmed, failed) EN/FR keys, org domain
-❌ G-09-T34 — i18n keys incl. CRA/RQ terms (fr-CA keys: "versement", "acomptes provisionnels" placeholders for Phase 6), a11y pass
-❌ G-09-T35 — Compliance fixtures: GST quarterly, QST monthly, regular/accelerated payroll remitter, annual GST filer instalments, corporate instalments
-❌ G-09-T36 — Acceptance tests: 1,234.56 via stub posts exactly and marks period paid; second pay refused; assisted route same posting; remittance calendar paid
-❌ G-09-T37 — Concurrency test: 20 parallel pay requests for one obligation → 1 payment
-❌ G-09-T38 — Docs: accountant/owner guide "Pay your taxes from Numo9" with disclaimer (software, not tax advice); runbook "Provider outage on due date"
+✅ G-09-T24 — Receipt PDF (Letter/inch, EN/FR keys: obligation, period, program account, amount, route, confirmation no., JE ref) stored in Documents tagged with tax period
+✅ G-09-T25 — Downstream sync: N-07 remittance marked paid; O-04 deadline status paid; G-03/G-04 period shows paid; events tax_payment.confirmed for W-01
+✅ G-09-T26 — Audit entries for every action (initiate, approve, cancel, record, confirm) with actor/IP
+✅ G-09-T27 — API /api/v1/tax-payments/obligations/, /payments/ (create, approve, cancel, record, status), permissions tax.payments.view/initiate/approve, feature key tax.payments (payroll obligations also require payroll)
+✅ G-09-T28 — Tax Payments screen: tabs, obligation cards grouped by due date, filters (type, registration, status), bulk select for schedule
+✅ G-09-T29 — Pre-flight checklist component + review screen with amount-labelled pay button, disabled-on-click, live status region
+✅ G-09-T30 — Assisted route panel (copy buttons, deep link opens new tab, "I've paid — record it" form)
+✅ G-09-T31 — Payment detail: status timeline (events), confirmation, receipt, JE link, cancel/retry
+✅ G-09-T32 — Portal variant (O-05-T07) and dashboard widget "Taxes due" (K-05)
+✅ G-09-T33 — Notifications (due soon, needs approval, confirmed, failed) EN/FR keys, org domain
+✅ G-09-T34 — i18n keys incl. CRA/RQ terms (fr-CA keys: "versement", "acomptes provisionnels" placeholders for Phase 6), a11y pass
+✅ G-09-T35 — Compliance fixtures: GST quarterly, QST monthly, regular/accelerated payroll remitter, annual GST filer instalments, corporate instalments
+✅ G-09-T36 — Acceptance tests: 1,234.56 via stub posts exactly and marks period paid; second pay refused; assisted route same posting; remittance calendar paid
+✅ G-09-T37 — Concurrency test: 20 parallel pay requests for one obligation → 1 payment
+✅ G-09-T38 — Docs: accountant/owner guide "Pay your taxes from Numo9" with disclaimer (software, not tax advice); runbook "Provider outage on due date"
 
 [D-08]
 ❌ D-08-T01 — Figma: email button block, PDF payment box with QR

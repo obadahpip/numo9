@@ -2552,6 +2552,23 @@ export interface components {
       /** Format: date-time */
       confirmed_at: string;
       confirmation: string;
+      /** Format: uuid */
+      payment: string;
+      kind: string;
+      agency: string;
+      program_account: string;
+      /** Format: date */
+      due_date: string;
+      confirmation_no: string;
+      /** Format: date */
+      payment_date: string | null;
+      journal_number: string | null;
+      obligation_status: string;
+      /** @example 1017.00 */
+      obligation_balance: string;
+      deadline: {
+        [key: string]: unknown;
+      };
     };
     /** @description A contact was created or changed (the fields that changed are named). */
     WebhookDataContactUpdated: {
@@ -11710,7 +11727,18 @@ export interface operations {
          *         "currency": "CAD",
          *         "route": "route",
          *         "confirmed_at": "2026-11-02T15:00:00Z",
-         *         "confirmation": "confirmation"
+         *         "confirmation": "confirmation",
+         *         "payment": "3f1c9a52-7d0e-4c43-9b8e-2f6a1e0d5b71",
+         *         "kind": "kind",
+         *         "agency": "agency",
+         *         "program_account": "program_account",
+         *         "due_date": "2026-11-02",
+         *         "confirmation_no": "confirmation_no",
+         *         "payment_date": "2026-11-02",
+         *         "journal_number": "journal_number",
+         *         "obligation_status": "obligation_status",
+         *         "obligation_balance": "1017.00",
+         *         "deadline": {}
          *       }
          *     }
          */

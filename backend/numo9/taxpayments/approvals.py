@@ -65,7 +65,12 @@ def request_payment(
     require_step_up(user, value, totp_code)
     within = can_approve(user, DOC_TYPE, value, organisation=obligation.organisation)
     status = PaymentStatus.INITIATED if within else PaymentStatus.AWAITING_APPROVAL
-    return start_payment(obligation, user=user, status=status, **options)
+    started = start_payment(obligation, user=user, status=status, **options)
+    if started.created and started.payment.status == PaymentStatus.AWAITING_APPROVAL:
+        from .notices import needs_approval
+
+        needs_approval(started.payment)  # G-09-T33: the approvers are told
+    return started
 
 
 def approve(payment: TaxPayment, approver: Any) -> TaxPayment:
