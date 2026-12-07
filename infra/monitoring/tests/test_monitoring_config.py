@@ -69,7 +69,7 @@ def test_the_exporters_s04_t04_asks_for_are_scraped(prometheus: dict[str, Any]) 
     jobs = _jobs(prometheus)
     # django-prometheus, celery-exporter, postgres_exporter, redis_exporter, node_exporter, Caddy
     assert {"django", "celery", "postgres", "redis", "node", "caddy"} <= jobs.keys()
-    assert {"numo9-payments", "blackbox-http", "blackbox-tls"} <= jobs.keys()
+    assert {"numo9-business", "numo9-payments", "blackbox-http", "blackbox-tls"} <= jobs.keys()
 
 
 def test_every_static_target_is_a_known_service(

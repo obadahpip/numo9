@@ -26,6 +26,16 @@ scrape_configs:
       - targets: [backend:8000]
         labels: { service: api }
 
+  # Business metrics (S-04-T05): posting rate, imports, webhook lag, tax payments, dunning, queues.
+  - job_name: numo9-business
+    metrics_path: /metrics/business
+    scrape_interval: 60s
+    authorization:
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: [backend:8000]
+        labels: { service: api }
+
   # Online payments (P-01-T18).
   - job_name: numo9-payments
     metrics_path: /metrics/payments

@@ -60,3 +60,23 @@ At deployment (T-05-T03): create the read-only monitoring role
 `POSTGRES_EXPORTER_PASSWORD` in the SOPS file), add the public hosts to `targets/*.yml` once DNS
 exists (T-05-T05), set Redis `maxmemory` (the memory alert compares against it), import
 `metrics.caddy` in the Caddyfile, then check **Status › Targets** shows every job `UP`.
+
+## Business metrics (S-04-T05)
+
+`GET /metrics/business` (bearer token, scraped every 60 s by the `numo9-business` job) —
+computed on scrape from indexed aggregates, platform-wide, no tenant names
+(`backend/numo9/ops/business.py`):
+
+| Metric | Type | Meaning |
+|---|---|---|
+| `numo9_journal_entries_posted_total` | counter | entries posted (sum of gap-free journal numbering); `rate()` = posting rate |
+| `numo9_import_jobs_total{task,outcome}` | counter | finished import jobs: `succeeded` / `failed` / `dead` (spreadsheet, bank statement, Xero migration) |
+| `numo9_import_job_duration_seconds{task}` (`_sum`, `_count`) and `numo9_import_job_duration_quantile_seconds{task,quantile}` | summary / gauge | import job duration over the last 24 h (p50, p95, max) |
+| `numo9_import_runs{status}` | gauge | spreadsheet import runs by status |
+| `numo9_webhook_processing_lag_seconds{source}` | gauge | age of the oldest waiting work: `billing`, `connect` (Stripe events not processed), `public_api` (overdue deliveries) |
+| `numo9_tax_payments{route,status}` | gauge | tax payments by route and status |
+| `numo9_dunning_queue` / `numo9_dunning_reminders_sent_total` | gauge / counter | subscriptions past due; dunning steps taken |
+| `numo9_jobs{status}` / `numo9_job_queue_lag_seconds{queue}` | gauge | jobs still going; oldest job waiting per queue (SLO-5) |
+
+Job counters cover job runs still kept (A-08 retention, 30 days): use `increase()` over hours,
+not months.
