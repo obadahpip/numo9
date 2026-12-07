@@ -1,0 +1,16 @@
+Refined Interiors Inc.
+NUMO9
+ON
+Les chiffres bâtissent un avenir meilleur
+Bon de commande
+Fournisseur Numéro de BC PO-0001
+Cedar Supply Co. Date 15 juin 2026
+Toronto ON
+Date de livraison 2 juill. 2026
+Instructions Livrer au quai 3, entre 8 h et 16 h.
+DESCRIPTION QUANTITÉ PRIX UNITAIRE REMISETAXES MONTANT
+Line 1 2 150,00 $ 300,00 $
+Line 2 1 75,50 $ 75,50 $
+Sous-total 375,50 $
+Total (CAD) 375,50 $
+Préparé avec Numo9 Page 1 de 1

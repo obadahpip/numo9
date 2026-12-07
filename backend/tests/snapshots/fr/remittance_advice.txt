@@ -1,0 +1,16 @@
+Refined Interiors Inc.
+NUMO9
+ON
+Les chiffres bâtissent un avenir meilleur
+Numéro d’inscription à la TPS/TVH : 123456782 RT 0001
+Avis de paiement
+Payé à Date du versement 25 juin 2026
+Cedar Supply Co. Mode de paiement TEF (fichier CPA 005)
+Toronto ON
+NOTRE FACTURE FOURNISSEUR VOTRE FACTURE DATE DE FACTURATION ESCOMPTE OBTENU MONTANT PAYÉ
+BILL-0001 F-2201 15 juin 2026 22,60 $ 1 107,40 $
+BILL-0002 F-2207 15 juin 2026 565,00 $
+Escomptes obtenus 22,60 $
+Total payé (CAD) 1 672,40 $
+Ce paiement règle les factures énumérées ci-dessus. Merci.
+Préparé avec Numo9 Page 1 de 1

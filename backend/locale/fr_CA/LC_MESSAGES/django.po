@@ -10120,10 +10120,8 @@ msgstr "Utilisez csv ou xlsx."
 msgid "No."
 msgstr "Non"
 
-#, fuzzy
-#| msgid "payment date"
 msgid "Payment date"
-msgstr "date de paiement"
+msgstr "Date du versement"
 
 msgid "Extra"
 msgstr ""
@@ -20530,29 +20528,21 @@ msgstr "Votre facture"
 msgid "Discount"
 msgstr "Remise"
 
-#, fuzzy
-#| msgid "Number"
 msgid "PO number"
-msgstr "Numéro"
+msgstr "Numéro de BC"
 
-#, fuzzy
-#| msgid "delivery event at"
 msgid "Delivery date"
-msgstr "événement de livraison le"
+msgstr "Date de livraison"
 
-#, fuzzy
-#| msgid "delivery event at"
 msgid "Deliver to"
-msgstr "événement de livraison le"
+msgstr "Livrer à"
 
 #, python-format
 msgid "Attention: %(name)s"
-msgstr ""
+msgstr "À l’attention de : %(name)s"
 
-#, fuzzy
-#| msgid "institution"
 msgid "Instructions"
-msgstr "institution"
+msgstr "Instructions"
 
 #, python-format
 msgid "Includes %(name)s"
@@ -35928,3 +35918,24 @@ msgstr "Pour accepter cette soumission, acceptez-la en ligne à partir du lien d
 
 msgid "Signature"
 msgstr "Signature"
+
+msgid "Remittance advice"
+msgstr "Avis de paiement"
+
+msgid "Our bill"
+msgstr "Notre facture fournisseur"
+
+msgid "Discount taken"
+msgstr "Escompte obtenu"
+
+msgid "Discounts taken"
+msgstr "Escomptes obtenus"
+
+msgid "Total paid (%(currency)s)"
+msgstr "Total payé (%(currency)s)"
+
+msgid "This payment settles the invoices listed above. Thank you."
+msgstr "Ce paiement règle les factures énumérées ci-dessus. Merci."
+
+msgid "EFT file %(number)s"
+msgstr "Fichier TEF %(number)s"

@@ -34129,3 +34129,24 @@ msgstr ""
 
 msgid "Signature"
 msgstr ""
+
+msgid "Remittance advice"
+msgstr ""
+
+msgid "Our bill"
+msgstr ""
+
+msgid "Discount taken"
+msgstr ""
+
+msgid "Discounts taken"
+msgstr ""
+
+msgid "Total paid (%(currency)s)"
+msgstr ""
+
+msgid "This payment settles the invoices listed above. Thank you."
+msgstr ""
+
+msgid "EFT file %(number)s"
+msgstr ""

@@ -1,0 +1,57 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}X-02-T32 — remittance advice on the document baseline (Letter, 1 in margins).{% endcomment %}
+{% block title %}{% translate "Remittance advice" %}{% endblock %}
+{% block style %}
+  h1 { border-block-end: 3pt solid {{ accent }}; padding-block-end: 4pt; display: inline-block; }
+  th { color: {{ accent }}; }
+  .parties { display: flex; justify-content: space-between; margin-block-end: 18pt; }
+  .meta td { border: 0; padding: 1pt 0 1pt 12pt; }
+  .totals { width: 50%; margin-inline-start: auto; margin-block-start: 12pt; }
+  .totals td { border: 0; }
+  .totals .grand td { border-block-start: 1.5pt solid #111111; font-weight: 700; padding-block-start: 6pt; }
+  .thanks { margin-block-start: 18pt; font-size: 9pt; }
+{% endblock %}
+{% block content %}
+  <h1>{% translate "Remittance advice" %}</h1>
+  <div class="parties">
+    <div>
+      <div class="muted">{% translate "Paid to" %}</div>
+      <strong>{{ customer.legal_name }}</strong><br>
+      {% if customer.address_line %}{{ customer.address_line }}<br>{% endif %}
+      {{ customer.city }} {{ customer.province }}&nbsp;&nbsp;{{ customer.postal_code }}
+    </div>
+    <table class="meta" style="width:auto">
+      <tr><td class="muted">{% translate "Payment date" %}</td><td>{{ payment_date|docdate:document_locale }}</td></tr>
+      <tr><td class="muted">{% translate "Payment method" %}</td><td>{{ method }}</td></tr>
+      {% if reference %}<tr><td class="muted">{% translate "Reference" %}</td><td>{{ reference }}</td></tr>{% endif %}
+    </table>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>{% translate "Our bill" %}</th>
+        <th>{% translate "Your invoice" %}</th>
+        <th>{% translate "Invoice date" %}</th>
+        <th class="num">{% translate "Discount taken" %}</th>
+        <th class="num">{% translate "Amount paid" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in lines %}
+      <tr>
+        <td>{{ line.bill }}</td>
+        <td>{{ line.supplier_invoice }}</td>
+        <td>{{ line.bill_date|docdate:document_locale }}</td>
+        <td class="num">{% if line.discount %}{{ line.discount|money:document_locale }}{% endif %}</td>
+        <td class="num">{{ line.amount|money:document_locale }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <table class="totals">
+    {% if total_discount %}<tr><td>{% translate "Discounts taken" %}</td><td class="num">{{ total_discount|money:document_locale }}</td></tr>{% endif %}
+    <tr class="grand"><td>{% blocktranslate %}Total paid ({{ currency }}){% endblocktranslate %}</td><td class="num">{{ total_paid|money:document_locale }}</td></tr>
+  </table>
+  <p class="thanks">{% translate "This payment settles the invoices listed above. Thank you." %}</p>
+{% endblock %}
