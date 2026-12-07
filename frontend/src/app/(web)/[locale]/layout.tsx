@@ -11,6 +11,7 @@ import { analyticsDomain, analyticsEndpoint } from "@/web/analyticsConfig";
 import { FirstTouch } from "@/web/layout/FirstTouch";
 import { WebAnalytics } from "@/web/layout/WebAnalytics";
 import { isWebSegment, WEB_SEGMENTS } from "@/web/locale";
+import { indexable, siteUrl } from "@/web/seo/site";
 
 const messages = defineMessages({
   titleTemplate: {
@@ -48,12 +49,17 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const fm = await getFormatMessage();
+  const index = indexable();
   return {
+    // Absolute URLs of canonical / hreflang / Open Graph tags (Q-04-T05).
+    metadataBase: new URL(siteUrl()),
     title: {
       default: fm(messages.title),
       template: fm(messages.titleTemplate, { page: "%s" }),
     },
     description: fm(messages.description),
+    // Only production may be indexed (Q-04-T04); staging and development say noindex too.
+    robots: { index, follow: index },
   };
 }
 
