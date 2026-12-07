@@ -8,10 +8,23 @@ import { LeadForm } from "@/web/leads/LeadForm";
 import { isWebSegment, webPath } from "@/web/locale";
 import { Faq } from "@/web/pricing/Faq";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { faqPage } from "@/web/seo/jsonld";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const segment = isWebSegment(locale) ? locale : "en";
   const fm = await getFormatMessage();
-  return { title: fm(m.title), description: fm(m.heroLead) };
+  return {
+    title: fm(m.title),
+    description: fm(m.heroLead),
+    alternates: webAlternates(segment, "/accountants"),
+  };
 }
 
 /**
@@ -31,8 +44,14 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
     { icon: "tax", title: fm(m.practiceTitle), body: fm(m.practiceBody) },
     { icon: "books", title: fm(m.booksTitle), body: fm(m.booksBody) },
   ];
+  const faq = [
+    { question: fm(m.faqFreeQ), answer: fm(m.faqFreeA) },
+    { question: fm(m.faqWhoQ), answer: fm(m.faqWhoA) },
+    { question: fm(m.faqMoveQ), answer: fm(m.faqMoveA) },
+  ];
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <JsonLd data={faqPage(faq)} />
       <Section surface="ink" labelledBy="accountants-hero" testId="accountants-hero">
         <Eyebrow onInk>{fm(m.eyebrow)}</Eyebrow>
         <h1
@@ -96,15 +115,7 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
         </ol>
       </Section>
       <Section labelledBy="accountants-faq">
-        <Faq
-          id="accountants-faq"
-          title={fm(m.faqTitle)}
-          items={[
-            { question: fm(m.faqFreeQ), answer: fm(m.faqFreeA) },
-            { question: fm(m.faqWhoQ), answer: fm(m.faqWhoA) },
-            { question: fm(m.faqMoveQ), answer: fm(m.faqMoveA) },
-          ]}
-        />
+        <Faq id="accountants-faq" title={fm(m.faqTitle)} items={faq} />
       </Section>
       <Section surface="mist" labelledBy="accountants-partner" testId="accountants-partner">
         <div className="max-w-2xl rounded-web-card bg-web-paper p-6 md:p-8">

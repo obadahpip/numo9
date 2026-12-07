@@ -11,6 +11,7 @@
   .cms-block .cms-fields > div { margin: 0 0 .75rem; }
   .cms-block .cms-fields label { display: block; font-weight: 600; margin: 0 0 .25rem; }
   .cms-problems { color: var(--error-fg); margin: .5rem .75rem; }
+  .cms-seo { border-left: 4px solid var(--message-warning-bg, #ffc); background: var(--darkened-bg); margin: .5rem .75rem; padding: .25rem .75rem; }
   .cms-status dt { font-weight: 600; float: left; clear: left; width: 12rem; }
   .cms-status dd { margin: 0 0 .25rem 12.5rem; }
 </style>
@@ -63,6 +64,12 @@
     <input type="hidden" name="block_prefixes" value="{% for row in rows %}{{ row.form.prefix }}{% if not forloop.last %},{% endif %}{% endfor %}">
     <fieldset class="module aligned">
       <h2>{% translate "Page" %}</h2>
+      {% if seo_findings %}
+      <div class="cms-seo" role="status" data-testid="seo-findings">
+        <p><strong>{% translate "Search snippet" %}</strong> — {% translate "how this page appears in search results. You can still save and publish." %}</p>
+        <ul>{% for finding in seo_findings %}<li data-code="{{ finding.code }}">{{ finding.message }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
       {% for field in header %}
       <div class="form-row{% if field.errors %} errors{% endif %}">
         {{ field.errors }}

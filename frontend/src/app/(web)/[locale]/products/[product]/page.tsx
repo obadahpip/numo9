@@ -8,10 +8,13 @@ import { contentSource } from "@/web/content";
 import { CmsSections } from "@/web/content/CmsSections";
 import { isProductCode, PRODUCT_CODES, productSlug, type ProductCode } from "@/web/content/pages";
 import { isWebSegment, webPath, type WebSegment } from "@/web/locale";
-import { WEB_PRODUCTS } from "@/web/nav";
+import { navMessages, WEB_PRODUCTS } from "@/web/nav";
 import { productMessages as m } from "@/web/products/messages";
 import { ProductTiles } from "@/web/products/ProductTiles";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { breadcrumbList } from "@/web/seo/jsonld";
 
 interface Params {
   params: Promise<{ locale: string; product: string }>;
@@ -34,10 +37,14 @@ async function resolve(params: Params["params"]) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const [{ page, info }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
+  const [{ segment, code, page, info }, fm] = await Promise.all([
+    resolve(params),
+    getFormatMessage(),
+  ]);
   return {
     title: page?.meta_title || fm(info.name),
     description: page?.meta_description || fm(info.line),
+    alternates: webAlternates(segment, `/products/${code}`),
     robots: page?.preview ? { index: false, follow: false } : undefined,
   };
 }
@@ -55,6 +62,11 @@ export default async function ProductPage({ params }: Params) {
     getFormatMessage(),
   ]);
   const path = webPath(segment, info.path);
+  const crumbs = breadcrumbList([
+    { name: "Numo9", path: webPath(segment, "/") },
+    { name: fm(navMessages.products), path: webPath(segment, "/products") },
+    { name: fm(info.name), path },
+  ]);
   return (
     <main
       id="main"
@@ -63,6 +75,7 @@ export default async function ProductPage({ params }: Params) {
       data-product={code}
       data-source={page ? "cms" : "fallback"}
     >
+      <JsonLd data={crumbs} />
       {page ? (
         <>
           {page.blocks[0]?.type === "hero" ? null : <h1 className="sr-only">{page.title}</h1>}

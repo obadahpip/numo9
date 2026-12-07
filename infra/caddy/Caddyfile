@@ -1,0 +1,118 @@
+# Numo9 production edge (Q-04-T02; S-02-T08 base): one Caddy in front of the frontend (Next.js),
+# the backend (Django) and the status page, for every host of the DNS plan (infra/dns/zone.toml).
+#
+#   NUMO9_DOMAIN      the domain, e.g. numo9.ca            (required)
+#   NUMO9_ACME_EMAIL  Let's Encrypt account / expiry notices (required)
+#
+# Automatic HTTPS: Caddy gets and renews a Let's Encrypt certificate per host (CAA allows only
+# Let's Encrypt) and redirects HTTP → HTTPS. HSTS is preload-ready (2 years, subdomains, preload):
+# submit to hstspreload.org only once every subdomain serves HTTPS (runbook, Q-04-T13).
+# Checked by tools/ci/check_caddyfile.py and `caddy validate` (CI infra job).
+
+{
+	email {$NUMO9_ACME_EMAIL}
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+# ---- snippets -----------------------------------------------------------------------------------
+
+(tls_modern) {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+		-X-Powered-By
+	}
+}
+
+(common) {
+	import tls_modern
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format json
+	}
+}
+
+# The paths the browser calls on its own origin that the backend answers (frontend
+# src/routing/backend.ts BACKEND_PATHS); everything else is the frontend.
+(app_routes) {
+	@backend path /api/v1/* /_allauth/* /api/public/* /oauth/*
+	handle @backend {
+		reverse_proxy backend:8000
+	}
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
+
+# ---- sites --------------------------------------------------------------------------------------
+
+# Apex → www (permanent, method-preserving).
+{$NUMO9_DOMAIN} {
+	import common
+	redir https://www.{$NUMO9_DOMAIN}{uri} 308
+}
+
+# Public website (/en, /fr) — canonical host of the sitemap, canonical tags and hreflang.
+www.{$NUMO9_DOMAIN} {
+	import common
+	import app_routes
+}
+
+# The web app; Django admin (website CMS, Q-03) and its static files live here too.
+app.{$NUMO9_DOMAIN} {
+	import common
+	@django path /admin/* /static/* /healthz
+	handle @django {
+		reverse_proxy backend:8000
+	}
+	import app_routes
+}
+
+# REST API, public API v1, provider webhooks (/webhooks/*), OAuth — the backend only.
+api.{$NUMO9_DOMAIN} {
+	import common
+	header X-Robots-Tag "noindex"
+	reverse_proxy backend:8000
+}
+
+# Invoice pay pages and receipts (P-02) — kept out of search engines.
+pay.{$NUMO9_DOMAIN} {
+	import common
+	header X-Robots-Tag "noindex, nofollow"
+	import app_routes
+}
+
+# Developer portal (W-01): the portal lives at /developers in the frontend.
+developers.{$NUMO9_DOMAIN} {
+	import common
+	redir / /developers 302
+	import app_routes
+}
+
+# Status page (Uptime Kuma, Q-04-T12).
+status.{$NUMO9_DOMAIN} {
+	import common
+	reverse_proxy uptime-kuma:3001
+}
+
+# Cookie-less analytics (self-hosted Plausible, Q-04-T09): the website's events endpoint
+# (/api/event) and the dashboard; infra/analytics/docker-compose.plausible.yml.
+stats.{$NUMO9_DOMAIN} {
+	import common
+	header X-Robots-Tag "noindex"
+	reverse_proxy plausible:8000
+}

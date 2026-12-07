@@ -223,6 +223,8 @@ export function SignupFunnel({
       (result.status === 200 && isAuthenticated(result.body))
     ) {
       trackEvent("signup_completed", { path: config.path });
+      // Analytics goals (Q-04-T09): trial started / accountant sign-up.
+      trackEvent(config.path === "organisation" ? "trial_started" : "accountant_signup");
       onSent?.(values);
       setSent(values.email.trim());
       return;

@@ -33786,6 +33786,34 @@ msgstr "Ce prospect n’existe pas."
 msgid "Choose a person who manages leads (a Platform owner)."
 msgstr "Choisissez une personne qui gère les prospects (un propriétaire de la plateforme)."
 
+msgid "Search snippet"
+msgstr "Extrait de recherche"
+
+msgid "No search title: search engines show the page title."
+msgstr "Aucun titre de recherche : les moteurs de recherche affichent le titre de la page."
+
+#, python-format
+msgid "Search title too long: %(length)s characters with “ · Numo9”; results show about %(max)s."
+msgstr "Titre de recherche trop long : %(length)s caractères avec « · Numo9 »; les résultats en affichent environ %(max)s."
+
+#, python-format
+msgid "Search title very short (%(length)s characters): say what the page is."
+msgstr "Titre de recherche très court (%(length)s caractères) : dites ce qu’est la page."
+
+msgid "No search description: search engines pick some text from the page."
+msgstr "Aucune description de recherche : les moteurs de recherche choisissent un extrait de la page."
+
+#, python-format
+msgid "Search description too long: %(length)s characters; results show about %(max)s."
+msgstr "Description de recherche trop longue : %(length)s caractères; les résultats en affichent environ %(max)s."
+
+#, python-format
+msgid "Search description short (%(length)s characters): aim for %(min)s–%(max)s."
+msgstr "Description de recherche courte (%(length)s caractères) : visez de %(min)s à %(max)s."
+
+msgid "how this page appears in search results. You can still save and publish."
+msgstr "l’apparence de cette page dans les résultats de recherche. Vous pouvez quand même enregistrer et publier."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

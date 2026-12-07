@@ -32,3 +32,31 @@ The catalogue is `frontend/src/web/funnelEvents.ts` (`FUNNEL_EVENTS`); tests in
 Naming a new CTA: give the link `data-cta="<page>_<place>_<action>"` (e.g. `home_hero_trial`) —
 `ButtonLink` takes it as `cta`. CMS editors need nothing: CTA links of CMS blocks to a funnel entry
 are counted automatically.
+
+## Analytics service and goals (Q-04-T09)
+
+**Self-hosted Plausible Community Edition** (`infra/analytics/docker-compose.plausible.yml`) on the
+production host in `hel1` — visitor data never leaves Numo9's region and no third party sees it;
+Plausible counts without cookies or persistent identifiers. Caddy serves it at
+`https://stats.<domain>` (DNS plan `stats`, `noindex`). The website sends to
+`NUMO9_ANALYTICS_URL=https://stats.<domain>/api/event` with `NUMO9_ANALYTICS_DOMAIN=www.<domain>`;
+the middleware adds that origin to the CSP `connect-src`. The client may choose another
+Plausible-compatible service by changing the two variables.
+
+| Goal (custom event) | Sent by | When |
+|---|---|---|
+| `trial_started` | browser (`SignupFunnel`) | An organisation sign-up is accepted (verification email sent) |
+| `accountant_signup` | browser (`SignupFunnel`) | An accountant sign-up is accepted |
+| `demo_created` | browser (`DemoLauncher`) | The demo organisation opened |
+| `subscription_started` | **server** (`numo9.platform.analytics.send_goal` from `billing.subscriptions.apply_status`) | Stripe confirms a subscription became active — a new one, a converted trial or a return; not a payment recovery (past due → active). Props: package, interval — no organisation, person or amount |
+
+The server goal goes to `NUMO9_ANALYTICS_EVENTS_URL` (same endpoint, set on the backend) after the
+billing transaction commits; a failure is logged and never affects billing.
+
+Set-up: create the site `www.<domain>` in Plausible, then
+`PLAUSIBLE_API_KEY=… python tools/ci/plausible_goals.py https://stats.<domain> infra/analytics/goals.json`
+creates the four goals (idempotent); build the funnel *Website → trial* (page → CTA → sign-up
+step → trial started) in Plausible's Funnels screen from these goals plus a `cta_click` and a
+`signup_step` goal. Check on staging (manual acceptance): open `/en`, click "Start free trial",
+complete a sign-up and a demo, run a test-mode subscription, then see the four goals in the
+staging site's dashboard.

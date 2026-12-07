@@ -231,6 +231,16 @@ jobs:
           # shellcheck disable=SC2029
           ssh production "cd '$APP_DIR' && HEALTH_URL='$HEALTH_URL' COMPOSE_FILE='$COMPOSE_FILE' bash deploy.sh '$TAG'"
 
+      - name: Production is indexable; submit the sitemap (Q-04-T04 / T10)
+        # Only when the website URL is configured; each engine only when its credential is set.
+        if: env.DRY_RUN != 'true' && vars.PRODUCTION_WEBSITE_URL != ''
+        env:
+          GOOGLE_SEARCH_CONSOLE_TOKEN: ${{ secrets.GOOGLE_SEARCH_CONSOLE_TOKEN }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: |
+          python3 tools/ci/check_indexability.py "${{ vars.PRODUCTION_WEBSITE_URL }}" --expect index
+          python3 tools/ci/submit_sitemap.py "${{ vars.PRODUCTION_WEBSITE_URL }}" --env production
+
       - name: Log out of GHCR on host
         if: always() && env.DRY_RUN != 'true'
         run: ssh production "docker logout ghcr.io" || true

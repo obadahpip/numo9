@@ -13,6 +13,9 @@ import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/local
 import { LEGAL_LINKS } from "@/web/nav";
 import { longDate } from "@/web/resources/date";
 import { Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { breadcrumbList } from "@/web/seo/jsonld";
 
 interface Params {
   params: Promise<{ locale: string; doc: string }>;
@@ -35,10 +38,14 @@ async function resolve(params: Params["params"]) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const [{ page, link }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
+  const [{ segment, doc, page, link }, fm] = await Promise.all([
+    resolve(params),
+    getFormatMessage(),
+  ]);
   return {
     title: page?.meta_title || fm(link.label),
     description: page?.meta_description || undefined,
+    alternates: webAlternates(segment, `/legal/${doc}`),
     // a page without its final text is never indexed
     robots: !page || page.preview ? { index: false, follow: true } : undefined,
   };
@@ -57,6 +64,10 @@ export default async function LegalPage({ params }: Params) {
     getFormatMessage(),
   ]);
   const path = webPath(segment, `/legal/${doc}`);
+  const crumbs = breadcrumbList([
+    { name: "Numo9", path: webPath(segment, "/") },
+    { name: fm(link.label), path },
+  ]);
   return (
     <main
       id="main"
@@ -65,6 +76,7 @@ export default async function LegalPage({ params }: Params) {
       data-source={page ? "cms" : "pending"}
       data-legal={doc}
     >
+      {page ? <JsonLd data={crumbs} /> : null}
       <Section surface="mist" labelledBy="legal-heading" testId="legal-hero">
         <Eyebrow>{fm(m.eyebrow)}</Eyebrow>
         <h1

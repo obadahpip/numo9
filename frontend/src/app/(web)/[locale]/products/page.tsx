@@ -5,10 +5,21 @@ import { isWebSegment, webPath } from "@/web/locale";
 import { productMessages as m } from "@/web/products/messages";
 import { ProductTiles } from "@/web/products/ProductTiles";
 import { ButtonLink, CtaBand, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const segment = isWebSegment(locale) ? locale : "en";
   const fm = await getFormatMessage();
-  return { title: fm(m.overviewTitle), description: fm(m.overviewLead) };
+  return {
+    title: fm(m.overviewTitle),
+    description: fm(m.overviewLead),
+    alternates: webAlternates(segment, "/products"),
+  };
 }
 
 /** Products overview (the mega-nav's "All products", Q-01-T10): the five product tiles. */

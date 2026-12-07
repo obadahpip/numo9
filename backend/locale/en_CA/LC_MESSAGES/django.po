@@ -32056,3 +32056,31 @@ msgstr ""
 
 msgid "Choose a person who manages leads (a Platform owner)."
 msgstr ""
+
+msgid "Search snippet"
+msgstr ""
+
+msgid "No search title: search engines show the page title."
+msgstr ""
+
+#, python-format
+msgid "Search title too long: %(length)s characters with “ · Numo9”; results show about %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Search title very short (%(length)s characters): say what the page is."
+msgstr ""
+
+msgid "No search description: search engines pick some text from the page."
+msgstr ""
+
+#, python-format
+msgid "Search description too long: %(length)s characters; results show about %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Search description short (%(length)s characters): aim for %(min)s–%(max)s."
+msgstr ""
+
+msgid "how this page appears in search results. You can still save and publish."
+msgstr ""

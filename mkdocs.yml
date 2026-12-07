@@ -132,6 +132,9 @@ nav:
       - "Connection pooling (PgBouncer)": operations/pgbouncer.md
       - "PII key rotation (SIN and bank details)": operations/pii-key-rotation.md
       - "Webhook backlog (public API)": operations/webhook-backlog.md
+      - "DNS plan": operations/dns-plan.md
+      - "Search engines and indexing": operations/seo.md
+      - "DNS & SEO runbook": operations/dns-seo-runbook.md
   - User guide:
       - "Manual journals: types and controls": user-guide/journal-types-and-controls.md
       - "Manual journals: editor, approval and recurring": user-guide/journal-approval-and-recurring.md

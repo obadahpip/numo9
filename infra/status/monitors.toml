@@ -1,0 +1,46 @@
+# The status page's monitors (Q-04-T12), one per public host of the DNS plan (infra/dns/zone.toml)
+# — kept in step by tools/ci/check_status_monitors.py (CI infra job). Entered in Uptime Kuma as
+# HTTP(s) monitors, interval 60 s, 3 retries, certificate-expiry notification on.
+
+[[monitor]]
+name = "Website"
+host = "www"
+path = "/en"
+expect = 200
+
+[[monitor]]
+name = "Web app"
+host = "app"
+path = "/login"
+expect = 200
+
+[[monitor]]
+name = "API"
+host = "api"
+path = "/healthz"
+expect = 200
+keyword = "ok"
+
+[[monitor]]
+name = "Invoice payments"
+host = "pay"
+path = "/robots.txt"
+expect = 200
+
+[[monitor]]
+name = "Developer portal"
+host = "developers"
+path = "/developers"
+expect = 200
+
+[[monitor]]
+name = "Apex redirect"
+host = "@"
+path = "/"
+expect = 308
+
+[[monitor]]
+name = "Analytics"
+host = "stats"
+path = "/api/health"
+expect = 200

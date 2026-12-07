@@ -12,6 +12,9 @@ import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/local
 import { longDate } from "@/web/resources/date";
 import { resourcesMessages as m } from "@/web/resources/messages";
 import { ButtonLink, CtaBand, Section } from "@/web/ui";
+import { alternatesFor, articlePaths } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { article, breadcrumbList } from "@/web/seo/jsonld";
 
 interface Params {
   params: Promise<{ locale: string; slug: string }>;
@@ -35,9 +38,13 @@ async function resolve(params: Params["params"]) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { post } = await resolve(params);
+  const { segment, post } = await resolve(params);
   if (post === null) return {};
-  return { title: post.title, description: post.meta_description || undefined };
+  return {
+    title: post.title,
+    description: post.meta_description || undefined,
+    alternates: alternatesFor(segment, articlePaths(segment, post)),
+  };
 }
 
 /**
@@ -49,8 +56,26 @@ export default async function ArticlePage({ params }: Params) {
   const [{ segment, post }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
   if (post === null) notFound();
   const list = webPath(segment, "/resources");
+  const path = webPath(segment, `/resources/${post.slug}`);
+  const structured = [
+    article({
+      title: post.title,
+      description: post.meta_description || post.excerpt || undefined,
+      path,
+      language: WEB_LOCALES[segment],
+      publishedAt: post.published_at,
+      author: post.author_name,
+      image: post.cover?.url ?? null,
+    }),
+    breadcrumbList([
+      { name: "Numo9", path: webPath(segment, "/") },
+      { name: fm(m.title), path: list },
+      { name: post.title, path },
+    ]),
+  ];
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <JsonLd data={structured} />
       <article aria-labelledby="article-title" data-testid="article">
         <Section>
           <nav aria-label={fm(m.breadcrumb)}>

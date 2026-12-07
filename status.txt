@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2163   Remaining: 624   Progress: 77.61%
+TOTAL ATOMIC TASKS: 2787   Completed: 2169   Remaining: 618   Progress: 77.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2793,18 +2793,18 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-05-T11 — Docs + runbook "Responding to a dispute"
 
 [Q-04]
-❌ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)
-❌ Q-04-T02 — Caddy config for subdomains, TLS, HSTS preload-ready, redirects apex → www
-❌ Q-04-T03 — Mail DNS: SPF, DKIM (transactional provider), DMARC p=quarantine with rua reporting; verify with checkdmarc
-❌ Q-04-T04 — robots.txt per environment (staging noindex + basic auth)
-❌ Q-04-T05 — next-sitemap with locale alternates; canonical tags
-❌ Q-04-T06 — hreflang en-CA/fr-CA/x-default on every page
-❌ Q-04-T07 — JSON-LD generators (schema-dts typed) — Organization, SoftwareApplication+Offers from live prices, FAQPage, BreadcrumbList, Article
-❌ Q-04-T08 — Meta titles/descriptions from CMS with length validation
-❌ Q-04-T10 — Search Console + Bing verification records, sitemap submission (prod only)
-❌ Q-04-T11 — Lighthouse SEO ≥ 90 gate in CI; broken-link checker (lychee)
-❌ Q-04-T12 — Status page status.<domain> (Uptime Kuma or hosted) linked in footer/app [EXTRA E12]
-❌ Q-04-T13 — Docs: DNS & SEO runbook
+✅ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)
+❌ Q-04-T02 — Caddy config for subdomains, TLS, HSTS preload-ready, redirects apex → www   [Caddy configuration, offline rule checks and the CI validate step are delivered; the acceptance scans (SSL Labs A+, securityheaders.com A) need the live server and domain (S-02-T02 / S-02-T06), not available here.]
+❌ Q-04-T03 — Mail DNS: SPF, DKIM (transactional provider), DMARC p=quarantine with rua reporting; verify with checkdmarc   [records, offline checks, the platform DMARC harness and the live record check are delivered and tested with a faked receiver / resolver; the records are not published (provider SP-03 not chosen, no live domain), so the harness pass and checkdmarc against the real domain remain for go-live.]
+✅ Q-04-T04 — robots.txt per environment (staging noindex + basic auth)
+✅ Q-04-T05 — next-sitemap with locale alternates; canonical tags
+✅ Q-04-T06 — hreflang en-CA/fr-CA/x-default on every page
+❌ Q-04-T07 — JSON-LD generators (schema-dts typed) — Organization, SoftwareApplication+Offers from live prices, FAQPage, BreadcrumbList, Article   [generators, page wiring and property checks per Google's requirements are delivered and unit-tested; the acceptance tool (Google Rich Results Test) is online and runs on the live pages after go-live; the SoftwareApplication rich result also needs genuine ratings, which do not exist yet.]
+✅ Q-04-T08 — Meta titles/descriptions from CMS with length validation
+❌ Q-04-T10 — Search Console + Bing verification records, sitemap submission (prod only)   [records, meta tags, the submission script and the deploy step are delivered and tested; "Verified" needs the production domain, its DNS and the client's Search Console / Bing accounts (credentials), not available here.]
+❌ Q-04-T11 — Lighthouse SEO ≥ 90 gate in CI; broken-link checker (lychee)   [the CI job, Lighthouse config and link check are delivered (workflow and JSON validated, sitemap change unit-tested); "CI gate passes" can only be shown by a CI run with a browser and network — not executed here (no next build / Chrome on this host).]
+❌ Q-04-T12 — Status page status.<domain> (Uptime Kuma or hosted) linked in footer/app [EXTRA E12]   [compose file, monitor list with its CI coverage check, Caddy site and both links are delivered and tested; "status page live" needs the production server (S-02) — not available here.]
+✅ Q-04-T13 — Docs: DNS & SEO runbook
 
 [Q-01]
 ✅ Q-01-T26 — Funnel analytics events (page → CTA → sign-up step → completed) without cookies
@@ -2813,7 +2813,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-02-T06 — UTM/referral capture on site (first-touch cookie-less via sessionStorage → form hidden fields) and on sign-up (U-08 hooks)
 
 [Q-04]
-❌ Q-04-T09 — Analytics (Plausible self-hosted or client choice) with goals: trial started, accountant sign-up, demo created, subscription started
+❌ Q-04-T09 — Analytics (Plausible self-hosted or client choice) with goals: trial started, accountant sign-up, demo created, subscription started   [service stack, goals file and script, browser and server goal events are delivered and tested; "goals recorded on staging" is a manual check on the deployed staging Plausible (no server here).]
 
 ================================================================================
 Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 server tasks

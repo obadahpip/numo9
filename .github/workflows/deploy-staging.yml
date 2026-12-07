@@ -161,6 +161,11 @@ jobs:
           # shellcheck disable=SC2029
           ssh staging "cd '$APP_DIR' && HEALTH_URL='$HEALTH_URL' bash deploy.sh '$TAG'"
 
+      - name: Staging is not indexable (Q-04-T04)
+        # Basic auth (401) or robots.txt Disallow: / plus X-Robots-Tag noindex on every page.
+        if: ${{ vars.STAGING_WEBSITE_URL != '' }}
+        run: python3 tools/ci/check_indexability.py "${{ vars.STAGING_WEBSITE_URL }}" --expect noindex
+
       - name: Log out of GHCR on host
         if: always()
         run: ssh staging "docker logout ghcr.io" || true

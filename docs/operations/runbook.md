@@ -246,3 +246,10 @@ Use with "Tax-payment provider incidents" above.
    a provider outage is not a defence. Late-remittance penalties and interest are the
    organisation's decision to dispute with the agency — Numo9 gives no tax advice; give them the
    provider call log times if they ask the provider for a letter.
+
+## DNS, certificates, mail authentication and SEO (Q-04)
+
+See the [DNS & SEO runbook](dns-seo-runbook.md): go-live checklist, DMARC to `p=reject`, HSTS
+preload, routine checks, changes (new subdomain, email provider, DKIM rotation, new page),
+troubleshooting (staging in search results, noindex in production, certificates, mail in spam,
+analytics goals) and rollback.

@@ -8,6 +8,7 @@ import { contentSource } from "@/web/content";
 import { CmsSections } from "@/web/content/CmsSections";
 import { isWebSegment, webPath, type WebSegment } from "@/web/locale";
 import { Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
 
 async function load(params: Promise<{ locale: string }>) {
   const { locale } = await params;
@@ -20,10 +21,11 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const [{ page }, fm] = await Promise.all([load(params), getFormatMessage()]);
+  const [{ segment, page }, fm] = await Promise.all([load(params), getFormatMessage()]);
   return {
     title: page?.meta_title || fm(m.aboutTitle),
     description: page?.meta_description || fm(m.aboutLead),
+    alternates: webAlternates(segment, "/about"),
   };
 }
 

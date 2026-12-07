@@ -95,6 +95,11 @@ const messages = defineMessages({
     defaultMessage: "Organisation settings",
     description: "User menu item: opens Settings → General of the current organisation",
   },
+  systemStatus: {
+    id: "shell.userMenu.systemStatus",
+    defaultMessage: "System status",
+    description: "User menu item: opens the Numo9 status page (Q-04-T12)",
+  },
   home: {
     id: "routes.home",
     defaultMessage: "Home",
@@ -238,15 +243,19 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
       }
       user={{
         label: fm(messages.userMenu),
-        items: org
-          ? [
-              {
-                id: "org-settings",
-                label: fm(messages.orgSettings),
-                href: orgModuleUrl(org, "settings/general"),
-              },
-            ]
-          : [],
+        items: [
+          ...(org
+            ? [
+                {
+                  id: "org-settings",
+                  label: fm(messages.orgSettings),
+                  href: orgModuleUrl(org, "settings/general"),
+                },
+              ]
+            : []),
+          // The status page (Q-04-T12): /status redirects to NUMO9_STATUS_URL.
+          { id: "system-status", label: fm(messages.systemStatus), href: "/status" },
+        ],
       }}
       linkComponent={NextLink}
     >

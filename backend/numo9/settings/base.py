@@ -508,6 +508,10 @@ NUMO9_WEBSITE_URL = env_str("NUMO9_WEBSITE_URL", FRONTEND_URL).rstrip("/")
 # sent, development) and its address (empty = <NUMO9_WEBSITE_URL>/api/cms/revalidate).
 NUMO9_CMS_REVALIDATE_SECRET = env_str("NUMO9_CMS_REVALIDATE_SECRET", "")
 NUMO9_CMS_REVALIDATE_URL = env_str("NUMO9_CMS_REVALIDATE_URL", "")
+# Server-side analytics goals (Q-04-T09): the Plausible-compatible events endpoint
+# (https://stats.<domain>/api/event; empty = off) and the site name events are filed under.
+NUMO9_ANALYTICS_EVENTS_URL = env_str("NUMO9_ANALYTICS_EVENTS_URL", "")
+NUMO9_ANALYTICS_DOMAIN = env_str("NUMO9_ANALYTICS_DOMAIN", "")
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{FRONTEND_URL}/verify/{{key}}",
     "account_reset_password": f"{FRONTEND_URL}/reset",

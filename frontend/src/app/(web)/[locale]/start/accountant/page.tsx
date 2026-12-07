@@ -5,6 +5,7 @@ import { getFormatMessage } from "@/i18n/server";
 import { AccountantFunnel } from "@/web/funnel/accountantSteps";
 import { FunnelShell } from "@/web/funnel/FunnelShell";
 import { isWebSegment, WEB_LOCALES } from "@/web/locale";
+import { webAlternates } from "@/web/seo/alternates";
 
 const messages = defineMessages({
   title: {
@@ -14,9 +15,19 @@ const messages = defineMessages({
   },
 });
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const segment = isWebSegment(locale) ? locale : "en";
   const fm = await getFormatMessage();
-  return { title: fm(messages.title), robots: { index: false } };
+  return {
+    title: fm(messages.title),
+    robots: { index: false },
+    alternates: webAlternates(segment, "/start/accountant"),
+  };
 }
 
 /** Accountant sign-up funnel (Q-01-T15): account → practice + province → verify email. */

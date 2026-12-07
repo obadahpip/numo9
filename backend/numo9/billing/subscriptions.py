@@ -168,7 +168,21 @@ def apply_status(subscription: Subscription, stripe_status: str, at: dt.datetime
         subscription.status == SubscriptionStatus.CANCELLED
         or subscription.status_reason == StatusReason.CANCELLED
     )
+    started = target == SubscriptionStatus.ACTIVE and (
+        converting
+        or returning
+        or subscription.status not in (SubscriptionStatus.PAST_DUE, SubscriptionStatus.READ_ONLY)
+    )
     subscription.status = target
+    if started:  # funnel goal "subscription started" (Q-04-T09); not a payment recovery
+        from numo9.platform.analytics import send_goal
+
+        package = subscription.package.code if subscription.package is not None else ""
+        send_goal(
+            "subscription_started",
+            path="/subscribe",
+            props={"package": package, "interval": str(subscription.interval or "")},
+        )
     if target == SubscriptionStatus.ACTIVE:
         subscription.grace_until, subscription.status_reason = None, ""
     elif target == SubscriptionStatus.PAST_DUE:

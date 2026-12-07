@@ -173,6 +173,11 @@ describe("Numo9 AppShell (A-10-T05)", () => {
       "href",
       "/o/acme/settings/general",
     );
+    // Q-04-T12: the status page, through /status (redirects to NUMO9_STATUS_URL)
+    expect(screen.getByRole("menuitem", { name: "System status" })).toHaveAttribute(
+      "href",
+      "/status",
+    );
   });
 
   it("outside an organisation renders the shell without module links", () => {

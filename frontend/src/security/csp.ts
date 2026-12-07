@@ -154,3 +154,13 @@ export function connectSources(value: string | undefined): string[] {
     .map((origin) => origin.trim())
     .filter((origin) => /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin));
 }
+
+/** The origin of the analytics endpoint (`NUMO9_ANALYTICS_URL`, https only) for connect-src. */
+export function analyticsOrigin(value: string | undefined): string[] {
+  try {
+    const url = new URL(value?.trim() ?? "");
+    return url.protocol === "https:" ? [url.origin] : [];
+  } catch {
+    return [];
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "site_domain": "www.numo9.ca",
+  "goals": [
+    {
+      "event_name": "trial_started",
+      "display_name": "Trial started",
+      "source": "browser: organisation sign-up accepted"
+    },
+    {
+      "event_name": "accountant_signup",
+      "display_name": "Accountant sign-up",
+      "source": "browser: accountant sign-up accepted"
+    },
+    {
+      "event_name": "demo_created",
+      "display_name": "Demo created",
+      "source": "browser: demo organisation opened"
+    },
+    {
+      "event_name": "subscription_started",
+      "display_name": "Subscription started",
+      "source": "server: billing webhook, subscription active"
+    }
+  ]
+}

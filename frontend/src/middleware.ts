@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { resolveRedirect } from "@/routing/redirects";
 import { CURRENT_ORG_COOKIE } from "@/routing/routes";
 import {
+  analyticsOrigin,
   buildCsp,
   captchaProvider,
   connectSources,
@@ -12,6 +13,7 @@ import {
 } from "@/security/csp";
 import { LOCALE_COOKIE, pseudoLocaleEnabled } from "@/i18n/locales";
 import { WEB_LOCALE_HEADER, webLocaleForPath } from "@/web/locale";
+import { robotsHeader } from "@/web/seo/site";
 import { resolveWebRedirect, webHosts } from "@/web/redirects";
 
 /**
@@ -22,7 +24,9 @@ import { resolveWebRedirect, webHosts } from "@/web/redirects";
  * 2. Content Security Policy with a fresh nonce (S-03-T02). The nonce goes to Next.js in the
  *    request's CSP header (it adds it to its inline scripts) and to the browser in the response;
  * 3. public website pages (`/en/…`, `/fr/…`, Q-01-T05): the locale of the URL prefix in the
- *    `x-numo9-locale` request header, read by the next-intl request config.
+ *    `x-numo9-locale` request header, read by the next-intl request config;
+ * 4. `X-Robots-Tag` (Q-04-T04): `noindex, nofollow` everywhere outside production; in production
+ *    only the website and the developer portal are indexable.
  */
 export function middleware(request: NextRequest): NextResponse {
   const redirect =
@@ -45,7 +49,11 @@ export function middleware(request: NextRequest): NextResponse {
   const policy = buildCsp({
     nonce,
     dev: process.env.NODE_ENV === "development",
-    connectSrc: connectSources(process.env.NUMO9_CSP_CONNECT_SRC),
+    // The cookie-less analytics endpoint (Q-04-T09) is called from every website page.
+    connectSrc: [
+      ...connectSources(process.env.NUMO9_CSP_CONNECT_SRC),
+      ...analyticsOrigin(process.env.NUMO9_ANALYTICS_URL),
+    ],
     storageSrc: connectSources(process.env.NUMO9_CSP_STORAGE_SRC),
     captcha: process.env.NUMO9_CAPTCHA_SITE_KEY
       ? captchaProvider(process.env.NUMO9_CAPTCHA_PROVIDER)
@@ -63,6 +71,8 @@ export function middleware(request: NextRequest): NextResponse {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set(cspHeaderName(cspMode(process.env.NUMO9_CSP_MODE)), policy);
+  const robots = robotsHeader(request.nextUrl.pathname);
+  if (robots) response.headers.set("X-Robots-Tag", robots);
   return response;
 }
 

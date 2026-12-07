@@ -1,0 +1,32 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://127.0.0.1:3101/en",
+        "http://127.0.0.1:3101/fr",
+        "http://127.0.0.1:3101/en/products",
+        "http://127.0.0.1:3101/en/products/payroll",
+        "http://127.0.0.1:3101/fr/products/tax",
+        "http://127.0.0.1:3101/en/pricing",
+        "http://127.0.0.1:3101/fr/pricing",
+        "http://127.0.0.1:3101/en/accountants",
+        "http://127.0.0.1:3101/en/demo",
+        "http://127.0.0.1:3101/en/resources",
+        "http://127.0.0.1:3101/en/about",
+        "http://127.0.0.1:3101/fr/contact",
+        "http://127.0.0.1:3101/en/legal/cookies"
+      ],
+      "numberOfRuns": 1,
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox",
+        "onlyCategories": ["seo"]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:seo": ["error", { "minScore": 0.9 }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci-seo" }
+  }
+}

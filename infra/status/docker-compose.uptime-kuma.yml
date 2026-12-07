@@ -1,0 +1,35 @@
+# Uptime Kuma — the public status page https://status.<domain> (Q-04-T12, [EXTRA] E12), self-hosted
+# in hel1 next to the app; Caddy proxies status.<domain> → uptime-kuma:3001 (infra/caddy/Caddyfile).
+#
+#   docker compose -f infra/status/docker-compose.uptime-kuma.yml up -d
+#
+# First start: create the owner account at https://status.<domain>/setup, add the monitors of
+# monitors.toml (tools/ci/check_status_monitors.py keeps that list in step with the DNS plan), then
+# a status page with slug "numo9" grouping them, and set it as the entry page
+# (Settings → General → Entry page). The website footer and the app's account menu link here
+# (NUMO9_STATUS_URL=https://status.<domain>).
+#
+# The status page should not depend on what it watches: for full independence run this on a
+# second small host (or a hosted service) — the monitors and the link stay the same.
+name: numo9-status
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16
+    restart: unless-stopped
+    volumes:
+      - uptime-kuma-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "node extra/healthcheck.js"]
+      interval: 60s
+      retries: 3
+    networks:
+      - edge
+
+volumes:
+  uptime-kuma-data:
+
+networks:
+  edge:
+    external: true
+    name: numo9_edge
