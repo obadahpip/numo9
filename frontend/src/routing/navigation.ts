@@ -23,6 +23,7 @@ import {
   practiceEngagementsUrl,
   practiceHomeUrl,
   practiceRequestsUrl,
+  practiceServiceSalesUrl,
   practiceServicesUrl,
   practiceStaffUrl,
 } from "@/routing/routes";
@@ -74,6 +75,11 @@ const labels = defineMessages({
     id: "shell.practiceNav.services",
     defaultMessage: "Services",
     description: "Practice navigation: the practice's service catalogue (O-01)",
+  },
+  practiceServiceSales: {
+    id: "shell.practiceNav.serviceSales",
+    defaultMessage: "Service sales",
+    description: "Practice navigation: services clients bought in the portal (P-03)",
   },
   contacts: {
     id: "shell.nav.contacts",
@@ -256,6 +262,11 @@ export function practiceNav(fm: FormatMessage, practice: string, currentPath = "
       id: "practice-deadlines",
       label: labels.practiceDeadlines,
       href: practiceDeadlinesUrl(practice),
+    },
+    {
+      id: "practice-service-sales",
+      label: labels.practiceServiceSales,
+      href: practiceServiceSalesUrl(practice),
     },
   ];
   const path = currentPath.replace(/\/+$/, "");

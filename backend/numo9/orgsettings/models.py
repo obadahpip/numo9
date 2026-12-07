@@ -249,6 +249,27 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
             "on another bill from the same supplier."
         ),
     )
+    # ---- services bought from the practice in the portal (P-03-T05) --------------------------
+    service_purchase_bills = models.BooleanField(
+        _("record a bill for services bought in the portal"),
+        default=True,
+        db_default=True,
+        help_text=_(
+            "When you buy a service from your accountant in the portal, a bill from them is "
+            "recorded in your books and marked paid."
+        ),
+    )
+    service_purchase_paid_from = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("services bought in the portal are paid from"),
+        help_text=_(
+            "The bank or credit card account those bills are paid from. Empty: Stripe Clearing."
+        ),
+    )
     # ---- documents in foreign currency (R-02-T09) -----------------------------------------------
     documents_show_currency_code = models.BooleanField(
         _("always show the currency code on documents"),

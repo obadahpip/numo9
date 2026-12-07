@@ -45,3 +45,21 @@ PRACTICE_PAYMENTS_MANAGE = register(
         Scope.PRACTICE,
     )
 )
+
+# ---- pay-per-service (P-03-T08): an organisation buys its practice's services in the portal ----
+SHOP_VIEW = register(
+    Permission(
+        "purchases.practice_services.view",
+        _("See the services your accountant sells in the portal, and your purchases"),
+        "purchases",
+        Risk.LOW,
+    )
+)
+SHOP_BUY = register(
+    Permission(
+        "purchases.practice_services.buy",
+        _("Buy services from your accountant in the portal and pay for them online"),
+        "purchases",
+        Risk.HIGH,
+    )
+)

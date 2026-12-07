@@ -31594,3 +31594,120 @@ msgstr ""
 
 msgid "This month's filing and payment deadlines on a calendar, with the next ones due."
 msgstr ""
+
+msgid "Waiting for payment"
+msgstr ""
+
+msgid "Payment failed"
+msgstr ""
+
+msgid "Checkout expired"
+msgstr ""
+
+msgid "Not yet"
+msgstr ""
+
+msgid "Bill recorded, marked paid"
+msgstr ""
+
+msgid "Skipped: turned off in the organisation's settings"
+msgstr ""
+
+msgid "Skipped: the organisation doesn't have Accounting"
+msgstr ""
+
+msgid "practice's billing organisation"
+msgstr ""
+
+msgid "price before tax"
+msgstr ""
+
+msgid "tax lines"
+msgstr ""
+
+msgid "province of supply"
+msgstr ""
+
+msgid "Stripe Checkout session"
+msgstr ""
+
+msgid "checkout page"
+msgstr ""
+
+msgid "checkout expires at"
+msgstr ""
+
+msgid "fulfilled at"
+msgstr ""
+
+msgid "practice invoice"
+msgstr ""
+
+msgid "organisation's bill"
+msgstr ""
+
+msgid "bill number"
+msgstr ""
+
+msgid "service purchase"
+msgstr ""
+
+msgid "service purchases"
+msgstr ""
+
+msgid "This service can't be bought in the portal. Contact your accountant."
+msgstr ""
+
+msgid "%(practice)s hasn't set up online payments yet, so this service can't be bought here. Contact your accountant to buy it."
+msgstr ""
+
+msgid "%(practice)s hasn't finished setting up its billing, so this service can't be bought here yet. Contact your accountant."
+msgstr ""
+
+msgid "The price of %(service)s changed since you opened the page. The total is now %(total)s — check it and buy again."
+msgstr ""
+
+msgid "record a bill for services bought in the portal"
+msgstr ""
+
+msgid "When you buy a service from your accountant in the portal, a bill from them is recorded in your books and marked paid."
+msgstr ""
+
+msgid "services bought in the portal are paid from"
+msgstr ""
+
+msgid "The bank or credit card account those bills are paid from. Empty: Stripe Clearing."
+msgstr ""
+
+msgid "Bought in the portal from %(practice)s and paid by card or debit."
+msgstr ""
+
+msgid "Price when bought in the portal"
+msgstr ""
+
+msgid "Bought in the portal and paid online (invoice %(invoice)s)."
+msgstr ""
+
+msgid "Bought and paid in the portal: the purchase is the acceptance."
+msgstr ""
+
+msgid "Your payment for %(service)s didn't go through"
+msgstr ""
+
+msgid "%(practice)s didn't receive your payment of %(total)s for %(service)s: %(reason)s. Nothing was charged and nothing was recorded — you can buy it again from the portal."
+msgstr ""
+
+msgid "Your checkout for %(service)s expired"
+msgstr ""
+
+msgid "The checkout page for %(service)s (%(total)s, %(practice)s) closed before payment. Nothing was charged and nothing was recorded — you can start again from the portal."
+msgstr ""
+
+msgid "the payment was refused"
+msgstr ""
+
+msgid "See the services your accountant sells in the portal, and your purchases"
+msgstr ""
+
+msgid "Buy services from your accountant in the portal and pay for them online"
+msgstr ""

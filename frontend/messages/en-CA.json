@@ -9741,7 +9741,8 @@
       "services": "Services",
       "engagements": "Engagements",
       "requests": "Requests",
-      "deadlines": "Deadlines"
+      "deadlines": "Deadlines",
+      "serviceSales": "Service sales"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -13301,7 +13302,8 @@
       "perYear": "/ year",
       "plusTax": "+ tax",
       "sameAsPortal": "The same card your clients see in the portal.",
-      "untitled": "New service"
+      "untitled": "New service",
+      "contact": "Contact your accountant to buy"
     },
     "archive": "Archive",
     "archived": "{name} archived.",
@@ -14497,5 +14499,116 @@
       "previous": "Previous month",
       "title": "Deadlines this month"
     }
+  },
+  "portalServices": {
+    "back": "Services",
+    "buyFor": "Buy — {total}",
+    "buying": "Opening the secure checkout…",
+    "cancelled": "Checkout cancelled. Nothing was charged.",
+    "col": {
+      "date": "Date",
+      "service": "Service",
+      "status": "Status",
+      "total": "Total"
+    },
+    "empty": "Your accountant doesn't sell services in the portal yet.",
+    "engagementNote": "An engagement with {practice} starts when the payment clears.",
+    "expired": {
+      "body": "The checkout page closed before payment. Nothing was charged and nothing was created.",
+      "title": "Checkout expired"
+    },
+    "failed": {
+      "body": "Nothing was charged. {reason}",
+      "title": "Payment didn't go through"
+    },
+    "fromPractice": "Services from {practice}",
+    "included": "What's included",
+    "intro": "Bought here, billed by {practice}. Paid by card or pre-authorized debit through Stripe.",
+    "letterBody": "{practice} asks for a signed engagement letter: you'll sign it in the portal after paying.",
+    "letterTitle": "Engagement letter",
+    "loadError": "The services couldn't be loaded. Try again in a moment.",
+    "loading": "Loading services…",
+    "noPurchases": "Nothing bought yet.",
+    "notFound": "This purchase doesn't exist or isn't yours to see.",
+    "pending": {
+      "body": "Pre-authorized debit takes 3–5 business days. Your engagement starts when it clears; nothing to do now.",
+      "title": "Payment pending"
+    },
+    "price": "Price",
+    "priceChanged": {
+      "body": "{practice} changed this price since you opened the page. The new total is {total}.",
+      "continue": "Continue at {total}",
+      "title": "Price changed"
+    },
+    "purchases": "Your purchases",
+    "resumeCheckout": "Return to checkout",
+    "stripeNote": "You'll pay on Stripe's secure page.",
+    "success": {
+      "billRecorded": "Bill {number} is recorded in your books and marked paid.",
+      "body": "You paid {total} to {practice} for {service}. Your receipt is on its way by email.",
+      "engagement": "Open engagement {number}",
+      "title": "Payment received"
+    },
+    "taxLine": "{name} {rate} %",
+    "taxNote": "Prices are before tax. Tax is worked out for your province and shown before you pay.",
+    "title": "Services",
+    "total": "Total",
+    "tryAgain": "Try again",
+    "waiting": {
+      "body": "This page updates by itself when Stripe confirms the payment.",
+      "title": "Confirming your payment…"
+    },
+    "statusWithEngagement": "{status} · {engagement}",
+    "gate": {
+      "billsDisabled": "No bill is recorded in your books when you buy: that's turned off in Settings. Your receipt is emailed.",
+      "billsRecorded": "When you buy, a bill from your accountant is recorded in your books and marked paid.",
+      "cannotBuy": "You can see these services, but buying them needs the permission \"Buy services from your accountant\". Ask an owner of the organisation.",
+      "forbidden": {
+        "body": "Seeing and buying your accountant's services needs a permission you don't have here. Ask an owner of the organisation.",
+        "title": "You can't see the services shop"
+      },
+      "noAccounting": "Your package doesn't include Accounting, so no bill is recorded in your books when you buy. Your receipt is emailed.",
+      "notInPackage": {
+        "body": "Everything you already have stays here and keeps working. See packages to compare.",
+        "title": "The services shop isn't in this organisation's package"
+      },
+      "notOnboarded": {
+        "body": "{practice} hasn't set up online payments yet, so these services can't be bought here. Ask them directly — nothing changes in your books until you do.",
+        "title": "Contact your accountant to buy"
+      },
+      "seePackages": "See packages"
+    }
+  },
+  "practiceServiceSales": {
+    "allStatuses": "All",
+    "bill": {
+      "disabled": "Skipped (client's setting)",
+      "noAccounting": "Skipped (no Accounting)",
+      "recorded": "Recorded"
+    },
+    "col": {
+      "bill": "Client's bill",
+      "client": "Client",
+      "date": "Date",
+      "engagement": "Engagement",
+      "invoice": "Invoice",
+      "service": "Service",
+      "status": "Status",
+      "total": "Total"
+    },
+    "empty": "No sales yet. Clients buy services you mark \"Clients can buy it in the portal\".",
+    "intro": "What your clients bought in the portal, with the invoice, engagement and their bill.",
+    "loadError": "The sales couldn't be loaded. Try again in a moment.",
+    "loading": "Loading sales…",
+    "none": "—",
+    "status": {
+      "expired": "Checkout expired",
+      "failed": "Payment failed",
+      "fulfilled": "Paid",
+      "open": "Waiting for payment",
+      "processing": "Payment pending"
+    },
+    "statusFilter": "Status",
+    "title": "Service sales"
   }
 }

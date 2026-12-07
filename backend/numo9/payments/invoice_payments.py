@@ -69,6 +69,20 @@ def _today(organisation: Any) -> dt.date:
     return organisation_today(organisation)
 
 
+def clearing_of(payment: OnlinePayment) -> Any:
+    """The Stripe Clearing bank account the payment lands in: the organisation's gateway mapping
+    (P-01-T08); a practice's account (P-03) has no mapping — its sales are recorded in its billing
+    organisation's own "Stripe Clearing" account (``accounts.clearing_account_of``)."""
+    gateway = payment.gateway
+    if gateway.clearing_account_id is not None:
+        return gateway.clearing_account
+    if gateway.practice_id is not None:
+        from .accounts import clearing_account_of
+
+        return clearing_account_of(payment.organisation, None, payment.currency)
+    raise ValueError("the gateway has no Stripe Clearing account")
+
+
 def record_success(payment: OnlinePayment, intent: dict[str, Any]) -> OnlinePayment:
     """Post the D-05 payment of a succeeded intent, once (module docstring)."""
     from numo9.sales.current import open_balance
@@ -76,10 +90,7 @@ def record_success(payment: OnlinePayment, intent: dict[str, Any]) -> OnlinePaym
 
     if payment.d05_payment_id is not None:
         return payment
-    gateway = payment.gateway
-    clearing = gateway.clearing_account
-    if clearing is None:
-        raise ValueError("the gateway has no Stripe Clearing account")
+    clearing = clearing_of(payment)
     invoice = payment.invoice
     owed = open_balance(invoice)
     allocate = min(payment.amount, owed) if owed > 0 else Decimal("0.00")

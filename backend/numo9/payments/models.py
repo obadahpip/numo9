@@ -36,7 +36,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from numo9.security.fields import EncryptedField
-from numo9.tenancy.models import OrgOwnedModel
+from numo9.tenancy.models import OrgOwnedModel, PracticeOwnedModel
 
 
 class GatewayProvider(models.TextChoices):
@@ -641,3 +641,173 @@ class OnlinePayment(OrgOwnedModel):
 
     def __str__(self) -> str:
         return self.payment_intent_id
+
+
+class PurchaseStatus(models.TextChoices):
+    """``open`` — the Checkout session is waiting for the buyer; ``processing`` — paid by PAD,
+    waiting for the debit to clear; ``fulfilled`` — paid, the records are made (practice invoice
+    and payment, the organisation's bill, the engagement); ``failed`` — the payment failed (PAD
+    debit refused); ``expired`` — the session closed unpaid (nothing was created)."""
+
+    OPEN = "open", _("Waiting for payment")
+    PROCESSING = "processing", _("Payment pending")
+    FULFILLED = "fulfilled", _("Paid")
+    FAILED = "failed", _("Payment failed")
+    EXPIRED = "expired", _("Checkout expired")
+
+
+class BillOutcome(models.TextChoices):
+    """What happened on the organisation's side (P-03-T05)."""
+
+    PENDING = "", _("Not yet")
+    RECORDED = "recorded", _("Bill recorded, marked paid")
+    DISABLED = "disabled", _("Skipped: turned off in the organisation's settings")
+    NO_ACCOUNTING = "no_accounting", _("Skipped: the organisation doesn't have Accounting")
+
+
+class ServicePurchase(PracticeOwnedModel):
+    """One purchase of a practice service by an organisation it serves, in the portal (P-03-T02).
+
+    A **practice record** (like an engagement, ``PracticeOwnedModel``): it belongs to the
+    practice selling the service and *names* the buying ``organisation``; the portal reads the
+    organisation's own purchases, the practice lists all of its own.
+
+    The price is **snapshotted when checkout starts** (``description``, ``billing_type``,
+    ``quantity``, ``unit_price``, ``subtotal``) together with the **tax** worked out by place of
+    supply (G-02): ``tax_code`` (the sales code key in the practice's billing organisation),
+    ``tax_lines`` (``[{"key", "name", "rate", "amount"}]``), ``tax_total`` and ``total`` (a database
+    check: ``total = subtotal + tax_total``). A later price change never touches it.
+
+    ``checkout_session_id`` (``cs_…``) is the Stripe Checkout session on the practice's connected
+    account (``gateway``) — **unique**: one fulfilment per session even when Stripe re-sends the
+    event (P-03-T04). ``idempotency_key`` (unique) keeps a double click from opening a second
+    session. After payment: ``invoice`` / ``online_payment`` in the practice's billing organisation
+    (``billing_organisation``, D-03a / D-05), ``bill`` in the buyer's books (E-02, or
+    ``bill_outcome`` saying why not) and the ``engagement`` (O-02). The numbers are kept beside
+    the links so the practice's list can show them without reading another organisation's rows.
+    """
+
+    organisation = models.ForeignKey(
+        "tenancy.Organisation",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("organisation"),
+    )
+    service = models.ForeignKey(
+        "practice.Service",
+        on_delete=models.PROTECT,
+        related_name="purchases",
+        verbose_name=_("service"),
+    )
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="service_purchases",
+        verbose_name=_("gateway account"),
+    )
+    billing_organisation = models.ForeignKey(
+        "tenancy.Organisation",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("practice's billing organisation"),
+    )
+    description = models.CharField(_("description"), max_length=200)
+    billing_type = models.CharField(_("billing"), max_length=12)
+    quantity = models.DecimalField(_("quantity"), max_digits=12, decimal_places=2, default=1)
+    unit_price = models.DecimalField(_("unit price"), max_digits=18, decimal_places=2)
+    subtotal = models.DecimalField(_("price before tax"), max_digits=18, decimal_places=2)
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    tax_code = models.CharField(_("tax code"), max_length=60)
+    tax_lines = models.JSONField(_("tax lines"), default=list, blank=True)
+    tax_total = models.DecimalField(_("tax"), max_digits=18, decimal_places=2, default=0)
+    total = models.DecimalField(_("total"), max_digits=18, decimal_places=2)
+    province = models.CharField(_("province of supply"), max_length=2, blank=True)
+    checkout_session_id = models.CharField(
+        _("Stripe Checkout session"), max_length=255, unique=True, null=True, blank=True
+    )
+    checkout_url = models.URLField(_("checkout page"), max_length=2000, blank=True)
+    idempotency_key = models.CharField(_("idempotency key"), max_length=128, unique=True)
+    payment_intent_id = models.CharField(_("Stripe payment intent"), max_length=64, blank=True)
+    status = models.CharField(
+        _("status"), max_length=12, choices=PurchaseStatus.choices, default=PurchaseStatus.OPEN
+    )
+    failure_message = models.CharField(_("why it failed"), max_length=255, blank=True)
+    expires_at = models.DateTimeField(_("checkout expires at"), null=True, blank=True)
+    fulfilled_at = models.DateTimeField(_("fulfilled at"), null=True, blank=True)
+    invoice = models.ForeignKey(
+        "sales.Invoice",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("practice invoice"),
+    )
+    invoice_number = models.CharField(_("invoice number"), max_length=40, blank=True)
+    online_payment = models.OneToOneField(
+        OnlinePayment,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="service_purchase",
+        verbose_name=_("online payment"),
+    )
+    bill = models.ForeignKey(
+        "purchases.Bill",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("organisation's bill"),
+    )
+    bill_number = models.CharField(_("bill number"), max_length=40, blank=True)
+    bill_outcome = models.CharField(
+        _("bill"), max_length=16, choices=BillOutcome.choices, default="", blank=True
+    )
+    engagement = models.ForeignKey(
+        "practice.Engagement",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("engagement"),
+    )
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("service purchase")
+        verbose_name_plural = _("service purchases")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(checkout_session_id__isnull=True)
+                | models.Q(checkout_session_id__startswith="cs_"),
+                name="payments_purchase_session_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=PurchaseStatus.values),
+                name="payments_purchase_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(bill_outcome__in=BillOutcome.values),
+                name="payments_purchase_bill_outcome_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(total=models.F("subtotal") + models.F("tax_total"))
+                & models.Q(subtotal__gte=0)
+                & models.Q(tax_total__gte=0)
+                & models.Q(quantity__gt=0),
+                name="payments_purchase_total",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="fulfilled") | models.Q(fulfilled_at__isnull=False),
+                name="payments_purchase_fulfilled_at",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("organisation", "created_at"), name="payments_purchase_org"),
+            models.Index(fields=("practice", "status"), name="payments_purchase_practice"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.description} — {self.organisation_id}"

@@ -9741,7 +9741,8 @@
       "services": "Services",
       "engagements": "Mandats",
       "requests": "Demandes",
-      "deadlines": "Échéances"
+      "deadlines": "Échéances",
+      "serviceSales": "Ventes de services"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -13301,7 +13302,8 @@
       "perYear": "/ an",
       "plusTax": "+ taxes",
       "sameAsPortal": "La même carte que vos clients voient dans le portail.",
-      "untitled": "Nouveau service"
+      "untitled": "Nouveau service",
+      "contact": "Communiquez avec votre comptable pour acheter"
     },
     "archive": "Archiver",
     "archived": "{name} archivé.",
@@ -14497,5 +14499,116 @@
       "previous": "Mois précédent",
       "title": "Échéances du mois"
     }
+  },
+  "portalServices": {
+    "back": "Services",
+    "buyFor": "Acheter — {total}",
+    "buying": "Ouverture du paiement sécurisé…",
+    "cancelled": "Paiement annulé. Rien n'a été prélevé.",
+    "col": {
+      "date": "Date",
+      "service": "Service",
+      "status": "Statut",
+      "total": "Total"
+    },
+    "empty": "Votre comptable ne vend pas encore de services dans le portail.",
+    "engagementNote": "Un mandat avec {practice} commence lorsque le paiement est encaissé.",
+    "expired": {
+      "body": "La page de paiement s'est fermée avant le paiement. Rien n'a été prélevé ni créé.",
+      "title": "Paiement expiré"
+    },
+    "failed": {
+      "body": "Rien n'a été prélevé. {reason}",
+      "title": "Le paiement n'a pas abouti"
+    },
+    "fromPractice": "Services de {practice}",
+    "included": "Ce qui est inclus",
+    "intro": "Acheté ici, facturé par {practice}. Payé par carte ou par prélèvement préautorisé avec Stripe.",
+    "letterBody": "{practice} demande une lettre de mission signée : vous la signerez dans le portail après le paiement.",
+    "letterTitle": "Lettre de mission",
+    "loadError": "Les services n'ont pas pu être chargés. Réessayez dans un instant.",
+    "loading": "Chargement des services…",
+    "noPurchases": "Aucun achat pour le moment.",
+    "notFound": "Cet achat n'existe pas ou vous n'avez pas accès à celui-ci.",
+    "pending": {
+      "body": "Le prélèvement préautorisé prend de 3 à 5 jours ouvrables. Votre mandat commence lorsqu'il est encaissé; rien à faire pour l'instant.",
+      "title": "Paiement en attente"
+    },
+    "price": "Prix",
+    "priceChanged": {
+      "body": "{practice} a modifié ce prix depuis l'ouverture de la page. Le nouveau total est de {total}.",
+      "continue": "Continuer à {total}",
+      "title": "Prix modifié"
+    },
+    "purchases": "Vos achats",
+    "resumeCheckout": "Revenir au paiement",
+    "stripeNote": "Vous paierez sur la page sécurisée de Stripe.",
+    "success": {
+      "billRecorded": "La facture fournisseur {number} est enregistrée dans vos livres et marquée payée.",
+      "body": "Vous avez payé {total} à {practice} pour {service}. Votre reçu vous sera envoyé par courriel.",
+      "engagement": "Ouvrir le mandat {number}",
+      "title": "Paiement reçu"
+    },
+    "taxLine": "{name} {rate} %",
+    "taxNote": "Les prix sont avant taxes. Les taxes sont calculées pour votre province et affichées avant le paiement.",
+    "title": "Services",
+    "total": "Total",
+    "tryAgain": "Réessayer",
+    "waiting": {
+      "body": "Cette page se met à jour d'elle-même lorsque Stripe confirme le paiement.",
+      "title": "Confirmation de votre paiement…"
+    },
+    "statusWithEngagement": "{status} · {engagement}",
+    "gate": {
+      "billsDisabled": "Aucune facture fournisseur n'est enregistrée dans vos livres lors d'un achat : c'est désactivé dans les paramètres. Votre reçu est envoyé par courriel.",
+      "billsRecorded": "Lors d'un achat, une facture de votre comptable est enregistrée dans vos livres et marquée payée.",
+      "cannotBuy": "Vous pouvez voir ces services, mais les acheter exige la permission « Acheter des services à votre comptable ». Demandez à un propriétaire de l'organisation.",
+      "forbidden": {
+        "body": "Voir et acheter les services de votre comptable exige une permission que vous n'avez pas ici. Demandez à un propriétaire de l'organisation.",
+        "title": "Vous ne pouvez pas voir la boutique de services"
+      },
+      "noAccounting": "Votre forfait ne comprend pas Comptabilité : aucune facture fournisseur n'est donc enregistrée dans vos livres lors d'un achat. Votre reçu est envoyé par courriel.",
+      "notInPackage": {
+        "body": "Tout ce que vous avez déjà reste ici et continue de fonctionner. Consultez les forfaits pour comparer.",
+        "title": "La boutique de services ne fait pas partie du forfait de cette organisation"
+      },
+      "notOnboarded": {
+        "body": "{practice} n'a pas encore configuré les paiements en ligne : ces services ne peuvent donc pas être achetés ici. Communiquez directement avec ce cabinet — rien ne change dans vos livres d'ici là.",
+        "title": "Communiquez avec votre comptable pour acheter"
+      },
+      "seePackages": "Voir les forfaits"
+    }
+  },
+  "practiceServiceSales": {
+    "allStatuses": "Tous",
+    "bill": {
+      "disabled": "Non créée (paramètre du client)",
+      "noAccounting": "Non créée (sans Comptabilité)",
+      "recorded": "Enregistrée"
+    },
+    "col": {
+      "bill": "Facture du client",
+      "client": "Client",
+      "date": "Date",
+      "engagement": "Mandat",
+      "invoice": "Facture",
+      "service": "Service",
+      "status": "Statut",
+      "total": "Total"
+    },
+    "empty": "Aucune vente pour le moment. Vos clients achètent les services marqués « Les clients peuvent l'acheter dans le portail ».",
+    "intro": "Ce que vos clients ont acheté dans le portail, avec la facture, le mandat et leur facture fournisseur.",
+    "loadError": "Les ventes n'ont pas pu être chargées. Réessayez dans un instant.",
+    "loading": "Chargement des ventes…",
+    "none": "—",
+    "status": {
+      "expired": "Paiement expiré",
+      "failed": "Paiement refusé",
+      "fulfilled": "Payé",
+      "open": "En attente du paiement",
+      "processing": "Paiement en attente"
+    },
+    "statusFilter": "Statut",
+    "title": "Ventes de services"
   }
 }

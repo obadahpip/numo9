@@ -70,6 +70,7 @@ class FakeConnectGateway:
         cls.balance_transactions, cls.balances, cls.recent_transactions = {}, {}, []
         cls.intents = {}
         cls.transactions = {}
+        cls.sessions = {}
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -174,6 +175,42 @@ class FakeConnectGateway:
         self._call("cancel_payment_intent", account=account, intent=intent)
         type(self).intents[intent]["status"] = "canceled"
         return copy.deepcopy(type(self).intents[intent])
+
+    sessions: dict[str, dict[str, Any]] = {}
+
+    def create_checkout_session(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call("create_checkout_session", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            session = f"cs_test_fake{len(cls.sessions) + 1:06d}"
+            intent = f"pi_fakecs{len(cls.sessions) + 1:06d}"
+            amount = sum(
+                int(item["price_data"]["unit_amount"]) * int(item["quantity"])
+                for item in params["line_items"]
+            )
+            cls.sessions[session] = {
+                "id": session,
+                "object": "checkout.session",
+                "mode": "payment",
+                "status": "open",
+                "payment_status": "unpaid",
+                "amount_total": amount,
+                "currency": params["currency"].lower(),
+                "url": f"https://checkout.stripe.com/c/pay/{session}",
+                "expires_at": params.get("expires_at") or int(time.time()) + 86400,
+                "metadata": params["metadata"],
+                "client_reference_id": params.get("client_reference_id", ""),
+                "payment_intent": intent,
+                "payment_method_types": params["methods"],
+                "line_items": params["line_items"],
+            }
+            cls.by_key[key] = session
+        return copy.deepcopy(cls.sessions[cls.by_key[key]])
+
+    def retrieve_checkout_session(self, account: str, session: str) -> dict[str, Any]:
+        self._call("retrieve_checkout_session", account=account, session=session)
+        return copy.deepcopy(type(self).sessions[session])
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

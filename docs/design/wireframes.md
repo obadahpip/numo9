@@ -5762,3 +5762,91 @@ Rules fixed here (binding for O-03-T02 … T15):
 | 1 | Progress | Same bar, compact |
 | 2 | Item card | Tap to choose a file, "Take a photo" (`capture="environment"`), Not applicable… |
 | 3 | Targets | One column, every target ≥ 44 px |
+## P-03 · Pay-per-service checkout (P-03-T01)
+
+Phase 4, deliverable P-03 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+P-03 card, §3.1 principles, §3.4 flow F6, §3.5 microcopy rules). Low-fidelity frames 620–623: the
+portal shop, a service's detail with the tax preview, the outcomes after Stripe Checkout (success,
+pending PAD, failed, expired) with the gated and not-onboarded states, and the practice's list of
+service sales. Same conventions as above; sample: Maple & Pine Supply Co. (Ontario) buys the
+"T2 year-end package" ($1,850.00 + HST 13 % = $2,090.50) from Lakeview CPA. The service card is
+the O-01 "Client sees" card (O-01-T12): what the practice previews is what the client gets.
+
+**UNDERSTAND.** Who: an owner (or a user allowed to buy) of an organisation served by a practice;
+the practice's admins on the other side. Outcome: buy a practice service in the portal and have
+both sides' books right without re-keying — the practice's invoice and payment, the
+organisation's paid bill and the engagement. Inputs: the portal-visible, live, priced services of
+the practices serving the organisation; the organisation's province (tax). Outputs: a Stripe
+Checkout session on the practice's connected account; after payment, the records above and a
+receipt. Rules: price snapshot when checkout starts, tax by place of supply (G-02) from the
+practice's registrations and the organisation's province, one fulfilment per checkout session,
+the bill optional per organisation setting. What can go wrong: practice not onboarded, price
+changed mid-session, checkout expired or payment failed, organisation without Accounting.
+Smallest useful version: list, buy, fulfil on the webhook, show outcomes.
+
+**Sign-off: pending — review with the project lead.** No Figma access here; the SVG frames import
+into Figma as editable layers.
+
+Rules fixed here (binding for P-03-T02 … T13):
+
+- **Explicit states, never a silent redirect**: a practice not onboarded shows its services with
+  "Contact your accountant to buy" instead of Buy; checkout cancelled, expired or failed says
+  that nothing was charged; an organisation without Accounting is told the bill was skipped.
+- **Tax shown before paying**, for the organisation's province (HST 13 % in Ontario, GST 5 % +
+  QST 9.975 % in Quebec); Stripe's page shows the same lines.
+- **Price snapshot**: the price is taken when checkout starts; if the practice changed it since
+  the page loaded, the new total is shown and must be confirmed.
+- **Success page links to the engagement**; a pending PAD says the engagement starts when it
+  clears.
+- **Practice side**: one row per purchase with status and links (invoice, engagement, the
+  client's bill when visible); the list reads Numo9 records only.
+
+### P-03.1 Portal shop
+
+![Portal shop](wireframes/p03-620-portal-shop.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Heading | Services from each practice serving the organisation |
+| 2 | Service card | The O-01 card: name, practice, description |
+| 3 | Price | Price with billing period, "+ tax" when the code charges tax |
+| 4 | Buy | Opens the detail; replaced by "Contact your accountant to buy" when not onboarded |
+| 5 | Tax note | Tax worked out for the organisation's province at checkout |
+| 6 | Your purchases | The organisation's purchases with status and the engagement link |
+
+### P-03.2 Service detail
+
+![Service detail](wireframes/p03-621-service-detail.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Title | Service name, practice, billing type |
+| 2 | What's included | The service's deliverables checklist |
+| 3 | Tax preview | Price, tax lines for the province, total |
+| 4 | Buy | "Buy — $total": creates the checkout session and opens Stripe |
+| 5 | Letter | When the practice uses an engagement letter, it is signed after paying |
+| 6 | Price changed | Shown when the price changed since the page loaded; confirm the new total |
+
+### P-03.3 Outcomes and gated states
+
+![Checkout outcomes](wireframes/p03-622-checkout-outcomes.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Success | Amount, method, receipt, engagement link, bill recorded |
+| 2 | Pending | PAD clearing: engagement starts when it clears |
+| 3 | Failed | Nothing charged, reason, try again |
+| 4 | Expired | Nothing charged, nothing created, start again |
+| 5 | Not onboarded | "Contact your accountant to buy" |
+| 6 | No Accounting | Bill skipped, receipt kept, compare packages |
+
+### P-03.4 Practice — service sales
+
+![Practice purchases](wireframes/p03-623-practice-purchases.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Heading | Service sales of the practice |
+| 2 | Filters | Status, client |
+| 3 | Status | Pending, paid (fulfilled), failed, expired |
+| 4 | Links | Practice invoice, engagement, client's bill |

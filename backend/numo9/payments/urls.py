@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, invoice_api, practice_api
+from . import api, invoice_api, portal_api, practice_api
 
 ORG = "o/<uuid:org>/"
 
@@ -47,6 +47,28 @@ urlpatterns = [
         invoice_api.PayLinkActionView.as_view(),
         name="invoice-pay-link-action",
     ),
+    # The portal's services shop (P-03-T08).
+    path(f"{ORG}portal/services", portal_api.ShopView.as_view(), name="portal-services"),
+    path(
+        f"{ORG}portal/services/purchases",
+        portal_api.PurchasesView.as_view(),
+        name="portal-service-purchases",
+    ),
+    path(
+        f"{ORG}portal/services/purchases/<uuid:public_id>",
+        portal_api.PurchaseView.as_view(),
+        name="portal-service-purchase",
+    ),
+    path(
+        f"{ORG}portal/services/<uuid:public_id>",
+        portal_api.ShopServiceView.as_view(),
+        name="portal-service",
+    ),
+    path(
+        f"{ORG}portal/services/<uuid:public_id>/buy",
+        portal_api.ShopBuyView.as_view(),
+        name="portal-service-buy",
+    ),
     # A practice's own Stripe account (P-01-T17), for P-03 service sales.
     path(
         "practice/payments/gateway",
@@ -62,6 +84,11 @@ urlpatterns = [
         "practice/payments/gateway/onboarding-link",
         practice_api.PracticeOnboardingLinkView.as_view(),
         name="practice-payments-onboarding-link",
+    ),
+    path(
+        "practice/service-sales",
+        practice_api.PracticeServiceSalesView.as_view(),
+        name="practice-service-sales",
     ),
     path(
         "practice/payments/gateway/refresh",

@@ -130,6 +130,30 @@ class OrgPaymentGateway(Protocol):
 
     def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
 
+    def create_checkout_session(
+        self,
+        account: str,
+        *,
+        line_items: list[dict[str, Any]],
+        currency: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        success_url: str,
+        cancel_url: str,
+        idempotency_key: str,
+        customer_email: str = "",
+        client_reference_id: str = "",
+        expires_at: int | None = None,
+        application_fee: int = 0,
+    ) -> dict[str, Any]:
+        """A Stripe Checkout session (mode ``payment``) on the connected account (P-03-T03);
+        amounts in cents; returns the session (``id`` ``cs_…``, ``url``, ``expires_at``)."""
+        ...
+
+    def retrieve_checkout_session(self, account: str, session: str) -> dict[str, Any]:
+        """The session with its payment intent and latest charge expanded."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -325,6 +349,72 @@ class StripeConnectGateway:
             self._call(
                 lambda: self.client.v1.payment_intents.cancel(
                     intent, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def create_checkout_session(
+        self,
+        account: str,
+        *,
+        line_items: list[dict[str, Any]],
+        currency: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        success_url: str,
+        cancel_url: str,
+        idempotency_key: str,
+        customer_email: str = "",
+        client_reference_id: str = "",
+        expires_at: int | None = None,
+        application_fee: int = 0,
+    ) -> dict[str, Any]:
+        intent_data: dict[str, Any] = {"metadata": metadata}
+        if application_fee > 0:
+            intent_data["application_fee_amount"] = application_fee
+        params: dict[str, Any] = {
+            "mode": "payment",
+            "currency": currency.lower(),
+            "line_items": line_items,
+            "payment_method_types": methods,
+            "metadata": metadata,
+            "payment_intent_data": intent_data,
+            "success_url": success_url,
+            "cancel_url": cancel_url,
+        }
+        if customer_email:
+            params["customer_email"] = customer_email
+        if client_reference_id:
+            params["client_reference_id"] = client_reference_id
+        if expires_at:
+            params["expires_at"] = expires_at
+        if "acss_debit" in methods:
+            params["payment_method_options"] = {
+                "acss_debit": {
+                    "currency": currency.lower(),
+                    "mandate_options": {
+                        "payment_schedule": "sporadic",
+                        "transaction_type": "business",
+                    },
+                    "verification_method": "automatic",
+                }
+            }
+        return _plain(
+            self._call(
+                lambda: self.client.v1.checkout.sessions.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def retrieve_checkout_session(self, account: str, session: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.checkout.sessions.retrieve(
+                    session,
+                    params={"expand": ["payment_intent.latest_charge"]},
+                    options={"stripe_account": account},
                 )
             )
         )
