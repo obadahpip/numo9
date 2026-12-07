@@ -3069,7 +3069,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-01-T21 — <html lang> and fragment lang attributes; direction-agnostic CSS audit (logical properties margin-inline-start)
 ✅ X-01-T22 — manage.py i18n_report command: per-surface counts (total, missing, needs_review, approved) in JSON/Markdown
 ❌ X-01-T23 — Translator workbench in platform console (U-06): list keys by status, EN source, FR edit, screenshot context, glossary hints; writes via TMS API   [workbench API + console screen built and tested against a recorded Weblate API; missing for ✅: the Platform Owner edit observed in a running Weblate and in its next sync PR (needs X-01-T02 deployed).]
-❌ X-01-T24 — Screenshot-context capture script (Playwright walks routes in en-XA, maps keys → screenshots, uploads to TMS)
+❌ X-01-T24 — Screenshot-context capture script (Playwright walks routes in en-XA, maps keys → screenshots, uploads to TMS)   [capture, key mapping and upload built and tested; missing for ✅: run against a built app with seeded data and a live TMS, reach ≥ 90 % coverage (add states/routes to the walk).]
 ❌ X-01-T25 — Mobile catalogue export (same JSON → mobile/locales/) and expo-localization contract for Phase 7
 
 [X-02]
