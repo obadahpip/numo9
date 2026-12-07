@@ -34362,6 +34362,18 @@ msgstr "Ressemble à %(name)s, déjà dans Numo9 (%(why)s) : le mettre à jour a
 msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
 msgstr "Deux contacts Xero nommés %(name)s ont le même %(why)s : les fusionner ou garder les deux?"
 
+#, python-format
+msgid "Tracked in Xero: stock is kept on the Inventory account %(code)s."
+msgstr "Suivi dans Xero : le stock est tenu dans le compte de stocks %(code)s."
+
+#, python-format
+msgid "Opening stock at %(date)s: %(qty)s on hand worth %(value)s, as in Xero."
+msgstr "Stock d’ouverture au %(date)s : %(qty)s en main d’une valeur de %(value)s, comme dans Xero."
+
+#, python-format
+msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
+msgstr "Non suivi dans Xero : un service ou un article non suivi n’a jamais de stock — la quantité %(qty)s n’est pas importée."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

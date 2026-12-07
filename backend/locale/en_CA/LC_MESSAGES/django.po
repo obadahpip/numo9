@@ -32632,3 +32632,15 @@ msgstr ""
 #, python-format
 msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
 msgstr ""
+
+#, python-format
+msgid "Tracked in Xero: stock is kept on the Inventory account %(code)s."
+msgstr ""
+
+#, python-format
+msgid "Opening stock at %(date)s: %(qty)s on hand worth %(value)s, as in Xero."
+msgstr ""
+
+#, python-format
+msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
+msgstr ""
