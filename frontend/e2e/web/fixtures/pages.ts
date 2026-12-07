@@ -23,7 +23,7 @@ export const WEBSITE_PAGES = [
   "/en/legal/security",
   "/en/no-such-page",
   "/fr",
-  "/fr/products/payroll",
-  "/fr/pricing",
+  "/fr/produits/paie",
+  "/fr/tarifs",
   "/fr/contact",
 ] as const;

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { fetchBlogList, fetchBlogPost, fetchPublishedPage } from "@/website/cms/api";
 
 import { LEGAL_DOCS, legalSlug, PRODUCT_CODES } from "../content/pages";
-import { WEB_SEGMENTS, type WebSegment } from "../locale";
+import { WEB_SEGMENTS, webPath, type WebSegment } from "../locale";
 import { articlePaths, hreflangs, samePaths, type LocalePaths } from "./alternates";
 import { absoluteUrl } from "./site";
 
@@ -124,7 +124,7 @@ export async function collectLegal(read = fetchPublishedPage): Promise<LocalePat
     for (const segment of WEB_SEGMENTS) {
       const locale = segment === "fr" ? "fr-ca" : "en-ca";
       const page = await read(locale, legalSlug(doc)).catch(() => null);
-      if (page) paths[segment] = `/${segment}/legal/${doc}`;
+      if (page) paths[segment] = webPath(segment, `/legal/${doc}`);
     }
     if (paths.en || paths.fr) out.push(paths);
   }

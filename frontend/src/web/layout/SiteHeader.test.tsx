@@ -24,7 +24,7 @@ describe("SiteHeader (Q-01-T08)", () => {
   it("links the same page in the other language and marks the current page", () => {
     renderHeader();
     const switches = screen.getAllByRole("link", { name: "Français" });
-    expect(switches[0]).toHaveAttribute("href", "/fr/pricing");
+    expect(switches[0]).toHaveAttribute("href", "/fr/tarifs");
     expect(switches[0]).toHaveAttribute("hreflang", "fr-CA");
     expect(screen.getAllByRole("link", { name: "Pricing" })[0]).toHaveAttribute(
       "aria-current",

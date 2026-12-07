@@ -7,7 +7,13 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import { defineMessages, useFormatMessage } from "@/i18n";
 
 import { WebIcon } from "../icons";
-import { switchLocalePath, webPath, type WebSegment } from "../locale";
+import {
+  pathWithoutLocale,
+  segmentOfPath,
+  switchLocalePath,
+  webPath,
+  type WebSegment,
+} from "../locale";
 import { MAIN_LINKS, navMessages, WEB_PRODUCTS } from "../nav";
 import { Logo } from "./Logo";
 
@@ -31,7 +37,12 @@ const focusRing =
  */
 export function SiteHeader({ segment }: { segment: WebSegment }) {
   const fm = useFormatMessage();
-  const pathname = usePathname() ?? webPath(segment);
+  const rawPathname = usePathname() ?? webPath(segment);
+  // Either spelling of the address (localised or the internal route, X-03-T02) → the public one.
+  const pathname =
+    segmentOfPath(rawPathname) === null
+      ? rawPathname
+      : webPath(segment, pathWithoutLocale(rawPathname));
   const other: WebSegment = segment === "en" ? "fr" : "en";
   const [productsOpen, setProductsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

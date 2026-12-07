@@ -68,7 +68,7 @@ test("draft or unknown article → the website 404", async ({ page }) => {
 });
 
 test("no article in French yet → the empty state with the demo", async ({ page }) => {
-  await page.goto("/fr/resources");
+  await page.goto("/fr/ressources");
   await expect(page.getByTestId("resources-empty")).toBeVisible();
   await expect(page.getByTestId("resources-empty").getByRole("link")).toHaveAttribute(
     "href",

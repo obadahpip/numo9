@@ -6,7 +6,7 @@
  */
 import type { CmsLocale } from "@/website/cms/types";
 
-import type { WebSegment } from "../locale";
+import { webPath, type WebSegment } from "../locale";
 import type { WebProduct } from "../nav";
 
 export type ProductCode = WebProduct["code"];
@@ -49,9 +49,9 @@ const WEB_PATHS: ReadonlyMap<string, string> = new Map<string, string>([
   ...LEGAL_DOCS.map((doc): [string, string] => [legalSlug(doc), `/legal/${doc}`]),
 ]);
 
-/** The website path of a CMS page (`products-tax` in fr-ca → `/fr/products/tax`), or null. */
+/** The website path of a CMS page (`products-tax` in fr-ca → `/fr/produits/taxes`), or null. */
 export function webPathOfCmsPage(locale: string, slug: string): string | null {
   const path = WEB_PATHS.get(slug);
   if (path === undefined) return null;
-  return `/${segmentOfCmsLocale(locale)}${path}`;
+  return webPath(segmentOfCmsLocale(locale), path);
 }

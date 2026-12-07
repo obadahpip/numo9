@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2330   Remaining: 457   Progress: 83.60%
+TOTAL ATOMIC TASKS: 2787   Completed: 2331   Remaining: 456   Progress: 83.64%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3131,7 +3131,7 @@ Phase 6 French Language  (90 atomic tasks)
 
 [X-03]
 ✅ X-03-T01 — CMS translation model: Page.locale, translation_group, localised slug, status per locale (django-modeltranslation or explicit model) + migration
-❌ X-03-T02 — Next.js [locale] routing for site (/ EN, /fr/…), localised slug map, 301 rules for legacy paths
+✅ X-03-T02 — Next.js [locale] routing for site (/ EN, /fr/…), localised slug map, 301 rules for legacy paths
 ❌ X-03-T03 — hreflang alternates (en-CA, fr-CA, x-default) and canonical tags on every page
 ❌ X-03-T04 — Locale-aware sitemaps (next-sitemap) and robots; EN-only pages excluded from FR sitemap
 ❌ X-03-T05 — FR structured data JSON-LD (Organization, SoftwareApplication, Offer with priceCurrency CAD, inLanguage fr-CA)

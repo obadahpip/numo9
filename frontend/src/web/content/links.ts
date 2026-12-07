@@ -7,10 +7,11 @@
  */
 import type { Block, CmsLink, CmsPage } from "@/website/cms/types";
 
-import { segmentOfPath, webPath, type WebSegment } from "../locale";
+import { FR_SECTION_SLUGS, segmentOfPath, webPath, type WebSegment } from "../locale";
 
 /** First path segments that belong to the website's locale tree (sitemap Q-01-T01). */
 const WEB_SECTIONS = new Set([
+  ...Object.values(FR_SECTION_SLUGS), // French spellings in French content (X-03-T02)
   "products",
   "pricing",
   "accountants",

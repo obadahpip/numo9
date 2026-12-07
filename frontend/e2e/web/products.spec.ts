@@ -63,13 +63,13 @@ test("mega-nav → product page; products overview lists the five", async ({ pag
 test("no published French page yet → the French catalogue copy, never English blocks", async ({
   page,
 }) => {
-  await page.goto("/fr/products/tax");
+  await page.goto("/fr/produits/taxes");
   const main = page.locator("main#main");
   await expect(main).toHaveAttribute("data-source", "fallback");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
   await expect(page.getByTestId("product-hero").getByRole("link").first()).toHaveAttribute(
     "href",
-    "/fr/start/trial",
+    "/fr/commencer/essai",
   );
 });
 

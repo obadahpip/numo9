@@ -3,6 +3,8 @@
  * site). Pure function used by the middleware before the app's redirect map.
  *
  * - Locale aliases on any host: `/en-ca/…`, `/EN/…`, `/fr-CA/…` → 301 `/en/…`, `/fr/…`.
+ * - Localised slugs on any host (X-03-T02): a page spelt in the other language's slugs →
+ *   301 to its canonical address (`/fr/pricing` → `/fr/tarifs`, `/en/tarifs` → `/en/pricing`).
  * - On the website hosts (`NUMO9_WEB_HOSTS`, e.g. `numo9.ca,www.numo9.ca`): the root `/` → 307
  *   `/en` or `/fr` from the locale cookie / Accept-Language (it depends on the browser, so it is
  *   never cached), and legacy-style marketing paths (`/pricing`, `/plans`, `/accountants`,
@@ -15,7 +17,7 @@
  */
 import { resolveLocale } from "@/i18n/locales";
 
-import { segmentForLocale, type WebSegment } from "./locale";
+import { canonicalWebPath, segmentForLocale, webPath, type WebSegment } from "./locale";
 
 export interface WebRedirect {
   location: string;
@@ -83,9 +85,13 @@ export function resolveWebRedirect(
     const rest = pathname.slice(alias[0].length);
     if (SAFE_REST.test(rest.toLowerCase())) {
       const location = `/${alias[1]!.toLowerCase()}${rest.toLowerCase()}`.replace(/\/$/, "") || "/";
-      return { location, status: 301 };
+      return { location: canonicalWebPath(location) ?? location, status: 301 };
     }
   }
+
+  // 1b. Localised slugs (any host): /fr/pricing → /fr/tarifs, /en/produits → /en/products
+  const canonical = canonicalWebPath(pathname);
+  if (canonical !== null && SAFE_REST.test(pathname)) return { location: canonical, status: 301 };
 
   // 2. Website hosts only: the root and legacy marketing paths.
   if (!(context.webHosts ?? []).includes(hostname(context.host))) return null;
@@ -104,7 +110,7 @@ export function resolveWebRedirect(
   const suffix = first === "products" || first === "resources" || first === "blog" ? tail : "";
   const segment = target.segment ?? browserSegment();
   return {
-    location: `/${segment}${target.path}${suffix}`,
+    location: webPath(segment, `${target.path}${suffix}`),
     status: target.segment ? 301 : 307,
   };
 }

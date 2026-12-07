@@ -39,6 +39,6 @@ test("home in French", async ({ page }) => {
   await expect(page.getByTestId("home-founding")).toContainText("412");
   await expect(page.getByTestId("home-hero").getByRole("link").first()).toHaveAttribute(
     "href",
-    "/fr/start/trial",
+    "/fr/commencer/essai",
   );
 });

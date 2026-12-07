@@ -12,10 +12,17 @@ describe("SiteFooter (Q-01-T08)", () => {
     render(<SiteFooter segment="fr" fm={fm} year={2026} status="https://status.numo9.example" />);
     expect(screen.getByRole("link", { name: "Payroll" })).toHaveAttribute(
       "href",
-      "/fr/products/payroll",
+      "/fr/produits/paie",
     );
-    for (const path of ["terms", "privacy", "acceptable-use", "cookies", "security"]) {
-      expect(document.querySelector(`a[href="/fr/legal/${path}"]`)).not.toBeNull();
+    // French addresses use the localised slugs (X-03-T02)
+    for (const path of [
+      "conditions-utilisation",
+      "confidentialite",
+      "utilisation-acceptable",
+      "temoins",
+      "securite",
+    ]) {
+      expect(document.querySelector(`a[href="/fr/juridique/${path}"]`)).not.toBeNull();
     }
     expect(screen.getByRole("link", { name: "System status" })).toHaveAttribute(
       "href",

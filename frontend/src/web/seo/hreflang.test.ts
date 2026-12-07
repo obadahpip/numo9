@@ -21,11 +21,11 @@ describe("hreflang (Q-04-T06)", () => {
     const fr = webAlternates("fr", "/pricing");
     expect(en?.languages).toEqual({
       "en-CA": "/en/pricing",
-      "fr-CA": "/fr/pricing",
+      "fr-CA": "/fr/tarifs",
       "x-default": "/en/pricing",
     });
     expect(fr?.languages).toEqual(en?.languages); // reciprocal return links
-    expect(fr?.canonical).toBe("/fr/pricing"); // self-reference = canonical
+    expect(fr?.canonical).toBe("/fr/tarifs"); // self-reference = canonical
   });
 
   it("articles with different slugs per language link to each other", () => {
@@ -38,15 +38,15 @@ describe("hreflang (Q-04-T06)", () => {
     );
     expect(fr?.languages).toEqual({
       "en-CA": "/en/resources/gst-basics",
-      "fr-CA": "/fr/resources/tps-notions",
+      "fr-CA": "/fr/ressources/tps-notions",
       "x-default": "/en/resources/gst-basics",
     });
   });
 
   it("an article only in French has fr-CA and x-default → itself", () => {
-    expect(hreflangs({ fr: "/fr/resources/seulement" })).toEqual({
-      "fr-CA": "/fr/resources/seulement",
-      "x-default": "/fr/resources/seulement",
+    expect(hreflangs({ fr: "/fr/ressources/seulement" })).toEqual({
+      "fr-CA": "/fr/ressources/seulement",
+      "x-default": "/fr/ressources/seulement",
     });
     expect(hreflangs(samePaths("/"))["x-default"]).toBe("/en");
   });
