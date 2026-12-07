@@ -32008,3 +32008,24 @@ msgstr ""
 
 msgid "leads"
 msgstr ""
+
+msgid "Too many messages from this connection. Wait a minute and send it again."
+msgstr ""
+
+msgid "We couldn't confirm you're not a robot. Complete the check and send it again."
+msgstr ""
+
+msgid "Tick the box to confirm you want the newsletter."
+msgstr ""
+
+msgid "The consent wording on this page is out of date. Reload the page and send it again."
+msgstr ""
+
+msgid "Choose today or a later date."
+msgstr ""
+
+msgid "Enter a phone number with digits only, e.g. 416 555 0123."
+msgstr ""
+
+msgid "The page address must start with /."
+msgstr ""

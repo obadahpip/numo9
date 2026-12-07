@@ -546,6 +546,13 @@ NUMO9_LOGIN_LOCKOUT_THRESHOLD = 10
 NUMO9_LOGIN_LOCKOUT_SECONDS = 15 * 60
 NUMO9_LOGIN_CAPTCHA_AFTER = 5
 NUMO9_CAPTCHA_VERIFIER = env_str("NUMO9_CAPTCHA_VERIFIER", "")
+# CAPTCHA provider (Q-02-T03, data-residency register SP-06): the verifier above is
+# "numo9.security.captcha.turnstile" (Cloudflare Turnstile) or "numo9.security.captcha.hcaptcha";
+# its secret key here. The website gets the matching public site key (NUMO9_CAPTCHA_SITE_KEY).
+NUMO9_CAPTCHA_SECRET = env_str("NUMO9_CAPTCHA_SECRET", "")
+NUMO9_CAPTCHA_TIMEOUT_SECONDS = 5
+# Lead capture (Q-02): website enquiries accepted per client address per minute (Q-02-T03).
+NUMO9_LEADS_RATE_PER_MINUTE = 10
 ACCOUNT_EMAIL_NOTIFICATIONS = True
 
 # ---- Social sign-in (A-02-T16, numo9/accounts/social.py) ----------------------------------------

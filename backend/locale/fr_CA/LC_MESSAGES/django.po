@@ -33738,6 +33738,27 @@ msgstr "prospect"
 msgid "leads"
 msgstr "prospects"
 
+msgid "Too many messages from this connection. Wait a minute and send it again."
+msgstr "Trop de messages proviennent de cette connexion. Attendez une minute et envoyez-le de nouveau."
+
+msgid "We couldn't confirm you're not a robot. Complete the check and send it again."
+msgstr "Nous n’avons pas pu confirmer que vous n’êtes pas un robot. Faites la vérification et envoyez-le de nouveau."
+
+msgid "Tick the box to confirm you want the newsletter."
+msgstr "Cochez la case pour confirmer que vous voulez recevoir l’infolettre."
+
+msgid "The consent wording on this page is out of date. Reload the page and send it again."
+msgstr "Le texte de consentement de cette page n’est plus à jour. Rechargez la page et envoyez-le de nouveau."
+
+msgid "Choose today or a later date."
+msgstr "Choisissez aujourd’hui ou une date ultérieure."
+
+msgid "Enter a phone number with digits only, e.g. 416 555 0123."
+msgstr "Entrez un numéro de téléphone composé uniquement de chiffres, p. ex. 416 555 0123."
+
+msgid "The page address must start with /."
+msgstr "L’adresse de la page doit commencer par /."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
