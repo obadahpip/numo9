@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2380   Remaining: 407   Progress: 85.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 2381   Remaining: 406   Progress: 85.43%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3116,7 +3116,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-02-T35 — French remittance summary (PD7A-style "Sommaire des retenues à la source")
 ✅ X-02-T36 — French tax reports: GST/HST worksheet (official line names), QST worksheet (FPZ-500 wording), tax by code/document, ITC/ITR detail, tax-to-GL tie-out
 ✅ X-02-T37 — French loan reports [v2.1]: amortisation schedule ("Tableau d'amortissement"), loan continuity, interest summary (YTD/total)
-❌ X-02-T38 — French financial statements & two-book side-by-side (K-02, K-08), management pack and adviser templates (Avis au lecteur / Mission de compilation NCSC 4200 / Mission d'examen)
+✅ X-02-T38 — French financial statements & two-book side-by-side (K-02, K-08), management pack and adviser templates (Avis au lecteur / Mission de compilation NCSC 4200 / Mission d'examen)
 ❌ X-02-T39 — Bilingual PDF layout option (two-column EN/FR labels) for invoice, quote, credit note, statement [EXTRA]
 ❌ X-02-T40 — Email templates FR (MJML): invoice, revision, quote, credit note, statement, reminders before/after due, receipt, PO, remittance, payment failed, trial 7/3/1, dunning 3/5/7, invitations, 2FA, password reset, tax-payment confirmation, payroll ready
 ❌ X-02-T41 — Email language selection wiring: send path uses DocumentLocaleResolver; compose dialog shows/overrides language; sent-email log stores language

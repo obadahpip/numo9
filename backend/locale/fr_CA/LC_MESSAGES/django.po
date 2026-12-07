@@ -15584,10 +15584,10 @@ msgid "Share capital"
 msgstr ""
 
 msgid "Current year earnings"
-msgstr ""
+msgstr "Bénéfice de l’exercice"
 
 msgid "Dividends"
-msgstr ""
+msgstr "Dividendes"
 
 msgid "Other equity"
 msgstr ""
@@ -33434,10 +33434,10 @@ msgid "Fixed asset register"
 msgstr "Registre des immobilisations"
 
 msgid "Aged receivables detail"
-msgstr "Détail chronologique des comptes clients"
+msgstr "Comptes clients par ancienneté — détail"
 
 msgid "Aged payables detail"
-msgstr "Détail chronologique des comptes fournisseurs"
+msgstr "Comptes fournisseurs par ancienneté — détail"
 
 msgid "Tax rates list"
 msgstr "Liste des taux de taxe"
@@ -33642,7 +33642,7 @@ msgid "Purchase price"
 msgstr "Prix d’achat"
 
 msgid "Purchase account"
-msgstr "Compte d’achat"
+msgstr "Compte d’achats"
 
 msgid "Purchase tax rate"
 msgstr "Taux de taxe à l’achat"
@@ -33699,13 +33699,13 @@ msgid "Asset name"
 msgstr "Nom de l’immobilisation"
 
 msgid "Asset number"
-msgstr "Numéro de l’immobilisation"
+msgstr "Numéro d'immobilisation"
 
 msgid "Purchase date"
-msgstr "Date d’achat"
+msgstr "Date d'achat"
 
 msgid "Asset type"
-msgstr "Type d’immobilisation"
+msgstr "Type d'immobilisation"
 
 msgid "Depreciation start date"
 msgstr "Date de début de l’amortissement"
@@ -35356,102 +35356,6 @@ msgstr "Rapport d’audit de l’importation"
 #~ msgid "Letters, digits, dots, hyphens and underscores, e.g. billing."
 #~ msgstr "Lettres, chiffres, points, traits d’union et traits de soulignement, p. ex. facturation."
 
-#~ msgid "Cash flow statement"
-#~ msgstr "État des flux de trésorerie"
-
-#~ msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
-#~ msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
-
-#~ msgid "Cash flow statement (direct method)"
-#~ msgstr "État des flux de trésorerie (méthode directe)"
-
-#~ msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
-#~ msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
-
-#~ msgid "statement of cash flows"
-#~ msgstr "tableau des flux de trésorerie"
-
-#~ msgid "indirect method"
-#~ msgstr "méthode indirecte"
-
-#~ msgid "Receipts from customers"
-#~ msgstr "Encaissements des clients"
-
-#~ msgid "Payments to suppliers"
-#~ msgstr "Paiements aux fournisseurs"
-
-#~ msgid "Sales taxes"
-#~ msgstr "Taxes de vente"
-
-#~ msgid "Income taxes"
-#~ msgstr "Impôts sur le résultat"
-
-#~ msgid "Other operating cash flows"
-#~ msgstr "Autres flux de trésorerie d'exploitation"
-
-#~ msgid "direct method"
-#~ msgstr "méthode directe"
-
-#~ msgid "General ledger detail"
-#~ msgstr "Grand livre détaillé"
-
-#~ msgid "Every posted line of each account for a period, with opening, running and closing balances."
-#~ msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
-
-#~ msgid "Account transactions"
-#~ msgstr "Opérations du compte"
-
-#~ msgid "One account's posted lines for a period, with a running balance."
-#~ msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
-
-#~ msgid "Journal report"
-#~ msgstr "Rapport des écritures"
-
-#~ msgid "The posted journals of a period with their lines."
-#~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
-
-#~ msgid "ledger detail"
-#~ msgstr "détail du grand livre"
-
-#~ msgid "running balance"
-#~ msgstr "solde cumulatif"
-
-#~ msgid "journals"
-#~ msgstr "écritures"
-
-#~ msgid "day book"
-#~ msgstr "journal"
-
-#~ msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
-#~ msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
-
-#~ msgid "Assets, liabilities and equity on a date, with comparisons."
-#~ msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
-
-#~ msgid "Statement of retained earnings"
-#~ msgstr "État des bénéfices non répartis"
-
-#~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
-#~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
-
-#~ msgid "income statement"
-#~ msgstr "état des résultats"
-
-#~ msgid "P&L"
-#~ msgstr "État des résultats"
-
-#~ msgid "BS"
-#~ msgstr "Bilan"
-
-#~ msgid "movements in equity"
-#~ msgstr "variation des capitaux propres"
-
-#~ msgid "retained earnings"
-#~ msgstr "bénéfices non répartis"
-
-#~ msgid "Book rate (%)"
-#~ msgstr "Taux comptable (%)"
-
 msgid "Not chosen"
 msgstr "Non choisie"
 
@@ -35687,3 +35591,258 @@ msgstr "hors cycle"
 msgctxt "amount paid so far"
 msgid "Paid"
 msgstr "Payé"
+
+msgid "Cash flow statement"
+msgstr "État des flux de trésorerie"
+
+msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
+msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
+
+msgid "Cash flow statement (direct method)"
+msgstr "État des flux de trésorerie (méthode directe)"
+
+msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
+msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
+
+msgid "statement of cash flows"
+msgstr "tableau des flux de trésorerie"
+
+msgid "indirect method"
+msgstr "méthode indirecte"
+
+msgid "Receipts from customers"
+msgstr "Encaissements des clients"
+
+msgid "Payments to suppliers"
+msgstr "Paiements aux fournisseurs"
+
+msgid "Sales taxes"
+msgstr "Taxes de vente"
+
+msgid "Income taxes"
+msgstr "Impôts sur le revenu"
+
+msgid "Other operating cash flows"
+msgstr "Autres flux de trésorerie d'exploitation"
+
+msgid "direct method"
+msgstr "méthode directe"
+
+msgid "General ledger detail"
+msgstr "Grand livre détaillé"
+
+msgid "Every posted line of each account for a period, with opening, running and closing balances."
+msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
+
+msgid "Account transactions"
+msgstr "Opérations du compte"
+
+msgid "One account's posted lines for a period, with a running balance."
+msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
+
+msgid "Journal report"
+msgstr "Rapport des écritures"
+
+msgid "The posted journals of a period with their lines."
+msgstr "Les écritures inscrites d'une période avec leurs lignes."
+
+msgid "ledger detail"
+msgstr "détail du grand livre"
+
+msgid "running balance"
+msgstr "solde cumulatif"
+
+msgid "journals"
+msgstr "écritures"
+
+msgid "day book"
+msgstr "journal"
+
+msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
+msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
+
+msgid "Assets, liabilities and equity on a date, with comparisons."
+msgstr "Actif, passif et capitaux propres à une date, avec comparaisons."
+
+msgid "Statement of retained earnings"
+msgstr "État des bénéfices non répartis"
+
+msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
+msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
+
+msgid "income statement"
+msgstr "état des résultats"
+
+msgid "P&L"
+msgstr "État des résultats"
+
+msgid "BS"
+msgstr "Bilan"
+
+msgid "movements in equity"
+msgstr "variation des capitaux propres"
+
+msgid "retained earnings"
+msgstr "bénéfices non répartis"
+
+msgid "Book rate (%)"
+msgstr "Taux comptable (%)"
+
+msgid "AP aging"
+msgstr "Classement chronologique des comptes fournisseurs"
+
+msgid "AP aging detail"
+msgstr "Classement chronologique détaillé des comptes fournisseurs"
+
+msgid "AP control"
+msgstr "Contrôle des comptes fournisseurs"
+
+msgid "AR aging"
+msgstr "Classement chronologique des comptes clients"
+
+msgid "AR aging detail"
+msgstr "Classement chronologique détaillé des comptes clients"
+
+msgid "AR control"
+msgstr "Contrôle des comptes clients"
+
+msgid "Accounting book to tax book by account: the accounting balance, accounting-only and tax-only entries, the tax balance and the journals behind each difference."
+msgstr "Du livre comptable au livre fiscal, compte par compte : le solde comptable, les écritures propres à chaque livre, le solde fiscal et les écritures à l’origine de chaque écart."
+
+msgid "Accounts payable reconciliation"
+msgstr "Rapprochement des comptes fournisseurs"
+
+msgid "Accounts receivable reconciliation"
+msgstr "Rapprochement des comptes clients"
+
+msgid "Aged payables summary"
+msgstr "Comptes fournisseurs par ancienneté — sommaire"
+
+msgid "Aged receivables summary"
+msgstr "Comptes clients par ancienneté — sommaire"
+
+msgid "Bank account"
+msgstr "Compte bancaire"
+
+msgid "Barcode"
+msgstr "Code-barres"
+
+msgid "COGS account"
+msgstr "Compte du coût des ventes"
+
+msgid "Default tax code"
+msgstr "Code de taxe par défaut"
+
+msgid "Each customer's open invoices, credit notes and prepayments on a date, in their aging bucket."
+msgstr "Les factures, notes de crédit et paiements anticipés ouverts de chaque client à une date, par tranche d’ancienneté."
+
+msgid "Each supplier's open bills and unused supplier credits on a date, in their aging bucket."
+msgstr "Les factures fournisseurs ouvertes et les crédits fournisseurs inutilisés de chaque fournisseur à une date, par tranche d’ancienneté."
+
+msgid "FX"
+msgstr "Change"
+
+msgid "Inventory account"
+msgstr "Compte de stocks"
+
+msgid "Name (French)"
+msgstr "Nom (français)"
+
+msgid "Parent code"
+msgstr "Code parent"
+
+msgid "Purchased"
+msgstr "Acheté"
+
+msgid "Realised gains and losses on settled foreign-currency documents and unrealised ones from period-end revaluations, journal by journal."
+msgstr "Gains et pertes de change réalisés sur les documents en devises réglés et gains et pertes non réalisés des réévaluations de fin de période, écriture par écriture."
+
+msgid "Require a contact"
+msgstr "Exiger un contact"
+
+msgid "Require a tracking category"
+msgstr "Exiger une catégorie de suivi"
+
+msgid "Require an attachment"
+msgstr "Exiger une pièce jointe"
+
+msgid "Sold"
+msgstr "Vendu"
+
+msgid "Sub-type"
+msgstr "Sous-type"
+
+msgid "System role"
+msgstr "Rôle système"
+
+msgid "The accounts payable control account against the open bills and supplier credits on a date; any difference names the journals posted without a supplier."
+msgstr "Le compte de contrôle des comptes fournisseurs comparé aux factures et crédits fournisseurs ouverts à une date; tout écart indique les écritures inscrites sans fournisseur."
+
+msgid "The accounts receivable control account against the open invoices, credits and prepayments on a date; any difference names the journals posted without a customer."
+msgstr "Le compte de contrôle des comptes clients comparé aux factures, crédits et paiements anticipés ouverts à une date; tout écart indique les écritures inscrites sans client."
+
+msgid "What each customer owes on a date, split by how long it has been due: current, 1–30, 31–60, 61–90 and over 90 days."
+msgstr "Ce que chaque client doit à une date, réparti selon l’ancienneté de l’échéance : courant, 1 à 30, 31 à 60, 61 à 90 et plus de 90 jours."
+
+msgid "What the organisation owes each supplier on a date, split by how long it has been due: current, 1–30, 31–60, 61–90 and over 90 days."
+msgstr "Ce que l’organisation doit à chaque fournisseur à une date, réparti selon l’ancienneté de l’échéance : courant, 1 à 30, 31 à 60, 61 à 90 et plus de 90 jours."
+
+msgid "accepted"
+msgstr "acceptée"
+
+msgid "account history"
+msgstr "historique du compte"
+
+msgid "aged creditors"
+msgstr "fournisseurs par ancienneté"
+
+msgid "aged debtors"
+msgstr "clients par ancienneté"
+
+msgid "currency gain"
+msgstr "gain de change"
+
+msgid "declined"
+msgstr "refusée"
+
+msgid "exchange"
+msgstr "change"
+
+msgid "expired"
+msgstr "expirée"
+
+msgid "invoiced"
+msgstr "facturée"
+
+msgid "net income"
+msgstr "résultat net"
+
+msgid "open bills"
+msgstr "factures fournisseurs ouvertes"
+
+msgid "open invoices"
+msgstr "factures ouvertes"
+
+msgid "receipts and payments"
+msgstr "encaissements et décaissements"
+
+msgid "sub-ledger"
+msgstr "grand livre auxiliaire"
+
+msgid "two books"
+msgstr "deux livres"
+
+msgid "viewed"
+msgstr "consultée"
+
+msgctxt "book"
+msgid "Accounting"
+msgstr "Comptable"
+
+msgctxt "book"
+msgid "Adjustments"
+msgstr "Ajustements"
+
+msgctxt "book"
+msgid "Tax"
+msgstr "Fiscal"

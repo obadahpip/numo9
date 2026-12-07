@@ -27,7 +27,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy
+from django.utils.translation import gettext_lazy, pgettext
 
 from numo9.reports.engine import (
     Column,
@@ -303,9 +303,9 @@ def this_year(organisation: Any) -> int:
 def columns_for(view: str, label: str) -> list[Column]:
     if view == SIDE_BY_SIDE:
         return [
-            Column("accounting", _("Accounting")),
-            Column("adjustments", _("Adjustments")),
-            Column("tax", _("Tax")),
+            Column("accounting", pgettext("book", "Accounting")),
+            Column("adjustments", pgettext("book", "Adjustments")),
+            Column("tax", pgettext("book", "Tax")),
         ]
     return [Column("tax", label)]
 
@@ -334,7 +334,7 @@ class _TaxStatement(ReportDefinition):
         return params
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
-        return columns_for(params["view"], str(_("Tax")))
+        return columns_for(params["view"], pgettext("book", "Tax"))
 
     def query(self, organisation: Any, params: dict[str, Any]) -> Any:
         from .statement_builder import build

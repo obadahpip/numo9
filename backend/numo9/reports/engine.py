@@ -41,7 +41,7 @@ from typing import Any, ClassVar
 
 import structlog
 from django.utils.functional import Promise
-from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 
 PARAM_KINDS = ("date", "choice", "bool", "int", "text")
 #: The book value that runs a report in both books, side by side (K-07-T14).
@@ -241,9 +241,9 @@ class ReportDefinition:
             Column(f"{column.key}:{book}", label)
             for column in accounting.columns
             for book, label in (
-                ("accounting", f"{column.label} · {_('Accounting')}"),
-                ("adjustments", f"{column.label} · {_('Adjustments')}"),
-                ("tax", f"{column.label} · {_('Tax')}"),
+                ("accounting", f"{column.label} · {pgettext('book', 'Accounting')}"),
+                ("adjustments", f"{column.label} · {pgettext('book', 'Adjustments')}"),
+                ("tax", f"{column.label} · {pgettext('book', 'Tax')}"),
             )
         ]
         alerts = [*accounting.alerts, *(a for a in tax.alerts if a not in accounting.alerts)]

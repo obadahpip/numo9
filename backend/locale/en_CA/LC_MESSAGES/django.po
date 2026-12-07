@@ -34259,3 +34259,258 @@ msgstr ""
 msgctxt "amount paid so far"
 msgid "Paid"
 msgstr ""
+
+msgid "AP aging"
+msgstr ""
+
+msgid "AP aging detail"
+msgstr ""
+
+msgid "AP control"
+msgstr ""
+
+msgid "AR aging"
+msgstr ""
+
+msgid "AR aging detail"
+msgstr ""
+
+msgid "AR control"
+msgstr ""
+
+msgid "Account transactions"
+msgstr ""
+
+msgid "Accounting book to tax book by account: the accounting balance, accounting-only and tax-only entries, the tax balance and the journals behind each difference."
+msgstr ""
+
+msgid "Accounts payable reconciliation"
+msgstr ""
+
+msgid "Accounts receivable reconciliation"
+msgstr ""
+
+msgid "Aged payables summary"
+msgstr ""
+
+msgid "Aged receivables summary"
+msgstr ""
+
+msgid "Assets, liabilities and equity on a date, with comparisons."
+msgstr ""
+
+msgid "BS"
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Barcode"
+msgstr ""
+
+msgid "Book rate (%)"
+msgstr ""
+
+msgid "COGS account"
+msgstr ""
+
+msgid "Cash flow statement"
+msgstr ""
+
+msgid "Cash flow statement (direct method)"
+msgstr ""
+
+msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
+msgstr ""
+
+msgid "Default tax code"
+msgstr ""
+
+msgid "Each customer's open invoices, credit notes and prepayments on a date, in their aging bucket."
+msgstr ""
+
+msgid "Each supplier's open bills and unused supplier credits on a date, in their aging bucket."
+msgstr ""
+
+msgid "Every posted line of each account for a period, with opening, running and closing balances."
+msgstr ""
+
+msgid "FX"
+msgstr ""
+
+msgid "General ledger detail"
+msgstr ""
+
+msgid "Income taxes"
+msgstr ""
+
+msgid "Inventory account"
+msgstr ""
+
+msgid "Journal report"
+msgstr ""
+
+msgid "Name (French)"
+msgstr ""
+
+msgid "One account's posted lines for a period, with a running balance."
+msgstr ""
+
+msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
+msgstr ""
+
+msgid "Other operating cash flows"
+msgstr ""
+
+msgid "P&L"
+msgstr ""
+
+msgid "Parent code"
+msgstr ""
+
+msgid "Payments to suppliers"
+msgstr ""
+
+msgid "Purchased"
+msgstr ""
+
+msgid "Realised gains and losses on settled foreign-currency documents and unrealised ones from period-end revaluations, journal by journal."
+msgstr ""
+
+msgid "Receipts from customers"
+msgstr ""
+
+msgid "Require a contact"
+msgstr ""
+
+msgid "Require a tracking category"
+msgstr ""
+
+msgid "Require an attachment"
+msgstr ""
+
+msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
+msgstr ""
+
+msgid "Sales taxes"
+msgstr ""
+
+msgid "Sold"
+msgstr ""
+
+msgid "Statement of retained earnings"
+msgstr ""
+
+msgid "Sub-type"
+msgstr ""
+
+msgid "System role"
+msgstr ""
+
+msgid "The accounts payable control account against the open bills and supplier credits on a date; any difference names the journals posted without a supplier."
+msgstr ""
+
+msgid "The accounts receivable control account against the open invoices, credits and prepayments on a date; any difference names the journals posted without a customer."
+msgstr ""
+
+msgid "The posted journals of a period with their lines."
+msgstr ""
+
+msgid "What each customer owes on a date, split by how long it has been due: current, 1–30, 31–60, 61–90 and over 90 days."
+msgstr ""
+
+msgid "What the organisation owes each supplier on a date, split by how long it has been due: current, 1–30, 31–60, 61–90 and over 90 days."
+msgstr ""
+
+msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
+msgstr ""
+
+msgid "accepted"
+msgstr ""
+
+msgid "account history"
+msgstr ""
+
+msgid "aged creditors"
+msgstr ""
+
+msgid "aged debtors"
+msgstr ""
+
+msgid "currency gain"
+msgstr ""
+
+msgid "day book"
+msgstr ""
+
+msgid "declined"
+msgstr ""
+
+msgid "direct method"
+msgstr ""
+
+msgid "exchange"
+msgstr ""
+
+msgid "expired"
+msgstr ""
+
+msgid "income statement"
+msgstr ""
+
+msgid "indirect method"
+msgstr ""
+
+msgid "invoiced"
+msgstr ""
+
+msgid "journals"
+msgstr ""
+
+msgid "ledger detail"
+msgstr ""
+
+msgid "movements in equity"
+msgstr ""
+
+msgid "net income"
+msgstr ""
+
+msgid "open bills"
+msgstr ""
+
+msgid "open invoices"
+msgstr ""
+
+msgid "receipts and payments"
+msgstr ""
+
+msgid "retained earnings"
+msgstr ""
+
+msgid "running balance"
+msgstr ""
+
+msgid "statement of cash flows"
+msgstr ""
+
+msgid "sub-ledger"
+msgstr ""
+
+msgid "two books"
+msgstr ""
+
+msgid "viewed"
+msgstr ""
+
+msgctxt "book"
+msgid "Accounting"
+msgstr ""
+
+msgctxt "book"
+msgid "Adjustments"
+msgstr ""
+
+msgctxt "book"
+msgid "Tax"
+msgstr ""

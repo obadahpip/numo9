@@ -1,9 +1,10 @@
-"""K-06-T12 — i18n of management packs: French wording placeholders for Phase 6.
+"""K-06-T12 / X-02-T38 — i18n of management packs.
 
-Checked: the fr-ca Numo9 versions exist as drafts named "[FR — Phase 6] …", pending client review,
-holding the English wording; a French pack prints the published English wording meanwhile (a draft
-is never used); the pack's own labels are translated (the PDF's "Contents" and watermark, long
-dates "1er janvier 2026"); every K-06 backend message has a French translation in fr_CA.
+Checked: the fr-ca Numo9 versions were seeded as placeholder drafts (K-06-T12). X-02-T38 replaced
+them with the French wording (numo9.packs.wording_fr), published and pending client review, so a
+French pack prints French wording. The pack's own labels are translated (the PDF's "Contents" and
+watermark, long dates "1er janvier 2026"). Every K-06 backend message has a French translation in
+fr_CA.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from numo9.packs.rendering import draft_watermark
 from numo9.packs.sections import SectionContext, registry
 from numo9.packs.template_models import EngagementTemplate
 from numo9.packs.wording import NUMO9_V1
+from numo9.packs.wording_fr import NUMO9_V1_FR
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 from tests.pack_helpers import YEAR, set_legal_name
@@ -28,16 +30,16 @@ pytestmark = pytest.mark.django_db
 PO = Path(__file__).resolve().parents[1] / "locale" / "fr_CA" / "LC_MESSAGES" / "django.po"
 
 
-def test_french_placeholders_are_drafts_pending() -> None:
+def test_french_wording_is_published_pending_review() -> None:
     rows = {t.type: t for t in EngagementTemplate.objects.filter(scope="numo9", language="fr-ca")}
     assert set(rows) == {kind for kind, _n, _b in NUMO9_V1}
-    for kind, name, body in NUMO9_V1:
+    for kind, name, body in NUMO9_V1_FR:
         row = rows[kind]
-        assert (row.status, row.review_status) == ("draft", "pending_client_review")
-        assert row.name == f"[FR — Phase 6] {name}" and row.body == body
+        assert (row.status, row.review_status) == ("published", "pending_client_review")
+        assert (row.name, row.body, row.version) == (name, body, 1)
 
 
-def test_french_pack_prints_the_published_english_wording_meanwhile() -> None:
+def test_french_pack_prints_the_french_wording() -> None:
     org = Organisation.objects.create(name="Refined")
     set_legal_name(org)
     section = registry.get("engagement_report")
@@ -47,8 +49,11 @@ def test_french_pack_prints_the_published_english_wording_meanwhile() -> None:
         ).as_dict()
     template = content["body"]["template"]
     assert template["version"] == 1 and template["scope"] == "numo9"
-    assert EngagementTemplate.objects.get(public_id=template["id"]).language == "en-ca"
-    assert any("1er janvier 2026" in b["text"] for b in content["body"]["blocks"])
+    assert EngagementTemplate.objects.get(public_id=template["id"]).language == "fr-ca"
+    text = " ".join(b["text"] for b in content["body"]["blocks"])
+    assert "1er janvier 2026" in text
+    assert "NCME 2400" in text
+    assert "conformément aux Normes comptables canadiennes pour les entreprises" in text
 
 
 def test_pack_labels_in_french() -> None:

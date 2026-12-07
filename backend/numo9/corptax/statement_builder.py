@@ -68,6 +68,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 
 from numo9.reports.engine import ReportRow
 
@@ -800,13 +801,17 @@ def build_balance(
     tax.accounts["section:capital_assets"] = []  # at UCC instead (K-08-T06)
     tax.slots["slot:ucc"] = ucc_rows(reconciliation, end)
     rows = balance_totals(render(BS_LAYOUT, tax))
-    labels = [str(_("Tax"))]
+    labels = [pgettext("book", "Tax")]
     problems: list[dict[str, Any]] = []
     explanations: dict[str, list[dict[str, Any]]] = {}
     if view == SIDE_BY_SIDE:
         accounting = balance_figures_for(organisation, Book.ACCOUNTING, end, income_tax)
         rows = side_by_side(balance_totals(render(BS_LAYOUT, accounting)), rows)
-        labels = [str(_("Accounting")), str(_("Adjustments")), str(_("Tax"))]
+        labels = [
+            pgettext("book", "Accounting"),
+            pgettext("book", "Adjustments"),
+            pgettext("book", "Tax"),
+        ]
         expected = balance_expected(rows, end)
         problems = assert_reconciled(rows, expected, organisation)
         explanations = balance_explanations(rows, income_tax)

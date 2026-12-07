@@ -33,6 +33,7 @@ from decimal import Decimal
 from typing import Any
 
 from django.utils import timezone
+from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _lazy
 
@@ -107,8 +108,8 @@ def _range_label(span: DateRange) -> str:
     from numo9.documents.formatting import format_date
 
     return _("%(start)s to %(end)s") % {
-        "start": format_date(span.start),
-        "end": format_date(span.end),
+        "start": format_date(span.start, get_language()),
+        "end": format_date(span.end, get_language()),
     }
 
 
@@ -372,7 +373,10 @@ class BalanceSheetReport(ReportDefinition):
     def columns(self, params: dict[str, Any]) -> list[Column]:
         from numo9.documents.formatting import format_date
 
-        return [Column(f"b{i}", format_date(day)) for i, day in enumerate(_date_columns(params))]
+        return [
+            Column(f"b{i}", format_date(day, get_language()))
+            for i, day in enumerate(_date_columns(params))
+        ]
 
     def query(self, organisation: Any, params: dict[str, Any]) -> BalanceData:
         return balance_figures(organisation, _date_columns(params), params["book"])
