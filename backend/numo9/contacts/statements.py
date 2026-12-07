@@ -123,12 +123,19 @@ def statement_context(document: StatementDocument) -> dict[str, Any]:
     }
 
 
-def render_statement_html(document: StatementDocument, *, locale: str | None = None) -> str:
-    return render_html(TEMPLATE, statement_context(document), locale=locale)
+def render_statement_html(
+    document: StatementDocument, *, locale: str | None = None, secondary: str | None = None
+) -> str:
+    context = {**statement_context(document), "secondary_locale": secondary or ""}
+    return render_html(TEMPLATE, context, locale=locale)
 
 
-def render_statement_pdf(document: StatementDocument, *, locale: str | None = None) -> bytes:
-    return render_pdf(TEMPLATE, statement_context(document), locale=locale)
+def render_statement_pdf(
+    document: StatementDocument, *, locale: str | None = None, secondary: str | None = None
+) -> bytes:
+    """``secondary`` — the second language of a bilingual statement (X-02-T39)."""
+    context = {**statement_context(document), "secondary_locale": secondary or ""}
+    return render_pdf(TEMPLATE, context, locale=locale)
 
 
 def sample_statement(kind: StatementKind = StatementKind.OUTSTANDING) -> StatementDocument:
@@ -253,7 +260,9 @@ def send_statement(
     recipients = [e for e in recipients if e]
     if not recipients:
         raise StatementError("The contact has no one to email statements to.")
-    locale = (language or contact.language or "en-ca").lower()
+    from numo9.i18n.documents import email_locale
+
+    locale = email_locale(contact, contact.organisation, override=language)
     organisation = contact.organisation
     pdf = render_statement_pdf(document, locale=locale)
     file_name = (
@@ -306,6 +315,12 @@ def send_statement(
         email_messages=[str(message.public_id) for message in messages],
         sent_by=user if getattr(user, "is_authenticated", False) else None,
     )
+    from numo9.documents.issued import freeze
+    from numo9.i18n.documents import DocumentLocales
+
+    # X-02-T24: the statement's language as sent (re-print and "regenerate" read it).
+    sent_in = DocumentLocales(locale, None, "contact")
+    freeze("statement", row, contact=contact, user=user, locales=sent_in)
     record(
         "contacts.statement.sent",
         obj=contact,

@@ -199,5 +199,12 @@ def values_for(
         "practice_name": practices[0].name if practices else "",
         "signing_accountant": str(options.get("signing_accountant") or ""),
         "report_date": long_date(day, language),
-        "framework": str(options.get("framework") or DEFAULT_FRAMEWORK),
+        "framework": str(options.get("framework") or default_framework(language)),
     }
+
+
+def default_framework(language: str = "en-ca") -> str:
+    """ASPE, named in the report's language (X-02-T38)."""
+    from .wording_fr import DEFAULT_FRAMEWORK_FR
+
+    return DEFAULT_FRAMEWORK_FR if str(language).lower().startswith("fr") else DEFAULT_FRAMEWORK

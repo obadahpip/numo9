@@ -415,7 +415,9 @@ class PreviewView(ReminderView):
         invoice = _preview_invoice(_uuid(query.get("invoice")) if query.get("invoice") else None)
         language = query.get("language") or ""
         if invoice is not None:
-            language = language or str(invoice.contact.language or organisation.locale)
+            from numo9.i18n.documents import email_locale
+
+            language = email_locale(invoice.contact, organisation, override=language or None)
             found = eligibility(invoice)
             context = reminder_context(
                 invoice,

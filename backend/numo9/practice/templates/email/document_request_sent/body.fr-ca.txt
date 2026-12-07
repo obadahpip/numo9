@@ -1,12 +1,12 @@
 {% autoescape off %}Bonjour {{ first_name }},
 
-{{ practice }} demande à {{ organisation }} les documents suivants{% if due_date %} d’ici le {{ due_date }}{% endif %} ({{ number }}) :
+{{ practice }} demande à {{ organisation }} les documents suivants{% if due_date %} d’ici le {{ due_date }}{% endif %} ({{ number }}) :
 {% for item in items %}
 - {{ item }}{% endfor %}
 {% if message %}
 {{ message }}
 {% endif %}
-Versez-les, ou indiquez qu’un élément ne s’applique pas : {{ link }}
+Versez-les, ou indiquez qu’un élément ne s’applique pas : {{ link }}
 
 Les fichiers vont directement dans les documents de votre organisation dans Numo9.
 

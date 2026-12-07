@@ -1,8 +1,8 @@
 {% autoescape off %}Bonjour {{ first_name }},
 
-Le mandat {{ number }} « {{ title }} » de {{ organisation }} est accepté{% if signed_by %} — {{ signed_by }} a signé la lettre de mission{% endif %}. Sa liste est en attente pour votre tableau des tâches.
+Le mandat {{ number }} « {{ title }} » de {{ organisation }} est accepté{% if signed_by %} — {{ signed_by }} a signé la lettre de mission{% endif %}. Sa liste est en attente pour votre tableau des tâches.
 
-Ouvrez-le : {{ link }}
+Ouvrez-le : {{ link }}
 
 --
 Numo9

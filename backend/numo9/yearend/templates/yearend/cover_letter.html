@@ -1,0 +1,25 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}X-02-T34 — cover letter that goes with a T4 / T4A / T5 copy, in the holder's language.{% endcomment %}
+{% block title %}{{ slip_title }} {{ tax_year }}{% endblock %}
+{% block style %}
+  .letter p { margin: 0 0 9pt; }
+  .boxes { width: 70%; margin-block: 6pt 12pt; }
+{% endblock %}
+{% block content %}
+  <div class="letter">
+    <p><strong>{{ holder.name }}</strong>{% for line in holder.address %}<br>{{ line }}{% endfor %}</p>
+    <h1>{% blocktranslate with slip=slip_type|upper year=tax_year %}Your {{ slip }} slip for {{ year }}{% endblocktranslate %}</h1>
+    <p>{% blocktranslate with name=holder.name %}Hello {{ name }},{% endblocktranslate %}</p>
+    <p>{% blocktranslate with title=slip_title year=tax_year %}Enclosed is your {{ title }} for the {{ year }} tax year. Use it to complete your income tax and benefit return.{% endblocktranslate %}</p>
+    {% if boxes %}
+    <table class="boxes">
+      <thead><tr><th>{% translate "Box" %}</th><th>{% translate "Description" %}</th><th class="num">{% translate "Amount" %}</th></tr></thead>
+      <tbody>{% for box in boxes %}<tr><td>{{ box.box }}</td><td class="text">{{ box.label }}</td><td class="num">{{ box.amount|money:document_locale }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+    <p>{% translate "We filed the same information with the Canada Revenue Agency. If something looks wrong, contact us before you file your return." %}</p>
+    <p>{% translate "Keep this letter and the slip with your tax records." %}</p>
+    <p>{{ issuer.legal_name }}</p>
+  </div>
+{% endblock %}

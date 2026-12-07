@@ -33,10 +33,12 @@ beforeEach(() => {
 
 let state: InvoiceEmailDefaults;
 let posted: unknown[] = [];
+let requested: string[] = [];
 
 function serve(initial: InvoiceEmailDefaults) {
   state = initial;
   posted = [];
+  requested = [];
   vi.stubGlobal(
     "fetch",
     vi.fn(
@@ -57,7 +59,20 @@ function serve(initial: InvoiceEmailDefaults) {
           state = { ...state, sends: [row] };
           return { status: 201, body: row };
         }
-        if (url.endsWith("/email")) return { body: state };
+        const path = url.split("?")[0] ?? url;
+        if (path.endsWith("/email")) {
+          requested.push(url);
+          if (url.includes("language=fr-ca"))
+            return {
+              body: {
+                ...state,
+                language: "fr-ca",
+                subject: "Facture INV-0001 de Maple Leaf Supply Ltd.",
+                message: "Bonjour,\n\nVoici la facture INV-0001.",
+              },
+            };
+          return { body: state };
+        }
         if (url.endsWith("/pdf")) return { body: "%PDF" };
         return { status: 404, body: {} };
       }),
@@ -112,9 +127,53 @@ describe("InvoiceEmailComposer", () => {
         to: ["ap@cedar.ca", "boss@cedar.ca"],
         subject: "Invoice INV-0001 from Maple Leaf Supply Ltd.",
         message: "Hello,\n\nHere is invoice INV-0001.",
+        language: "en-ca",
       },
     ]);
     expect(await screen.findByText("Not viewed yet")).toBeInTheDocument();
+    expect(screen.getByLabelText("Sent in English")).toHaveTextContent("EN");
+  });
+
+  it("starts in the customer's language and re-drafts in the one picked (X-02-T41)", async () => {
+    serve(defaults({ language_default: "en-ca", languages: ["en-ca", "fr-ca"] }));
+    render();
+    const group = await screen.findByRole("radiogroup", { name: "Email language" });
+    expect(screen.getByRole("radio", { name: "English" })).toBeChecked();
+    expect(group).toHaveAccessibleDescription("The customer's language is English.");
+    await userEvent.click(screen.getByRole("radio", { name: "French" }));
+    await waitFor(() =>
+      expect(screen.getByLabelText("Subject")).toHaveValue(
+        "Facture INV-0001 de Maple Leaf Supply Ltd.",
+      ),
+    );
+    expect(requested.at(-1)).toContain("/email?language=fr-ca");
+    expect(group).toHaveAccessibleDescription(
+      "The customer's language is English. Changed for this email only. The PDF keeps the invoice's language.",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(posted).toHaveLength(1));
+    expect(posted[0]).toMatchObject({
+      subject: "Facture INV-0001 de Maple Leaf Supply Ltd.",
+      language: "fr-ca",
+    });
+  });
+
+  it("warns when custom fields have no French label (X-02-T44)", async () => {
+    serve(
+      defaults({
+        warnings: [
+          {
+            code: "custom_field_label_missing",
+            message: "…",
+            fields: [{ key: "industry", label: "Industry", missing: ["label"] }],
+          },
+        ],
+      }),
+    );
+    render();
+    const note = await screen.findByText(/These custom fields have no French label/);
+    expect(note).toHaveTextContent("French readers see the English one: Industry.");
+    expect(screen.getByRole("button", { name: "Send" })).toBeEnabled(); // a warning, not a block
   });
 
   it("explains that a draft can't be sent", async () => {

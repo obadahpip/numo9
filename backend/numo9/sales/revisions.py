@@ -315,6 +315,9 @@ def start_revisions(invoice: Any, entry: Any, user: Any = None) -> InvoiceRevisi
     revision.save()
     type(invoice)._base_manager.filter(pk=invoice.pk).update(current_revision=revision)
     invoice.current_revision = revision
+    from numo9.documents.issued import freeze
+
+    freeze("invoice", invoice, revision=0, user=user)  # X-02-T24: issue language frozen
     return revision
 
 

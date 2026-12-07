@@ -2,7 +2,7 @@
 
 Votre paiement automatique de {{ amount }} pour la facture {{ number }} de {{ organisation }} n’a pas abouti ({{ reason }}). Aucun montant n’a été prélevé de votre compte.
 
-{% if retry_on %}Nous réessaierons le {{ retry_on }}. Assurez-vous que les fonds sont disponibles, ou communiquez avec nous pour payer autrement.{% else %}Nous ne réessaierons pas automatiquement. Vous pouvez payer la facture ici :
+{% if retry_on %}Nous réessaierons le {{ retry_on }}. Assurez-vous que les fonds sont disponibles, ou communiquez avec nous pour payer autrement.{% else %}Nous ne réessaierons pas automatiquement. Vous pouvez payer la facture ici :
 {{ link }}{% endif %}
 
 --

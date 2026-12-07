@@ -130,6 +130,9 @@ def approve(order: PurchaseOrder, user: Any) -> PurchaseOrder:
         locked.approved_total = locked.total
         locked.version += 1
         locked.save()
+        from numo9.documents.issued import freeze
+
+        freeze("purchase_order", locked, user=person)  # X-02-T24: issue language frozen
         from .receipts import refresh_status
 
         refresh_status(locked)  # re-approved after receipts: partially received again

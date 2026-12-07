@@ -1,1 +1,1 @@
-{% autoescape off %}{{ organisation }} : configurez les paiements automatiques{% endautoescape %}
+{% autoescape off %}{{ organisation }} : configurez les paiements automatiques{% endautoescape %}

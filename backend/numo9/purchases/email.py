@@ -22,6 +22,7 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 
 from numo9.documents.formatting import format_date, format_money
+from numo9.notifications.text import one_line
 
 from .approvals import PurchaseOrderRefused
 from .models import NUMBERED_STATUSES, PurchaseOrder
@@ -54,7 +55,9 @@ def _figures(order: PurchaseOrder, locale: str) -> dict[str, str]:
 
 
 def default_email(order: PurchaseOrder) -> DefaultEmail:
-    locale = (order.contact.language or "en-ca").lower()
+    from numo9.i18n.documents import email_locale
+
+    locale = email_locale(order.contact, order.organisation)
     figures = _figures(order, locale)
     with translation.override(locale):
         subject = _("Purchase order %(number)s from %(organisation)s") % figures
@@ -98,7 +101,7 @@ def send_purchase_order(
             _("Add at least one email address to send the purchase order to."),
             code="purchases.po.no_recipient",
         )
-    subject = " ".join((subject or defaults.subject).split())
+    subject = one_line(subject or defaults.subject)
     message = defaults.message if message is None else message.strip()
     organisation = order.organisation
     file_name = pdf_file_name(order)

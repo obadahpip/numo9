@@ -1,10 +1,10 @@
 {% autoescape off %}Bonjour {{ first_name }},
 
-{% if overdue %}{{ practice }} attend toujours ces documents de {{ organisation }}; ils étaient attendus le {{ due_date }} (il y a {{ days }} jours) :{% else %}{{ practice }} a besoin de ces documents de {{ organisation }} dans {{ days }} jours, d’ici le {{ due_date }} :{% endif %}
+{% if overdue %}{{ practice }} attend toujours ces documents de {{ organisation }}; ils étaient attendus le {{ due_date }} (il y a {{ days }} jours) :{% else %}{{ practice }} a besoin de ces documents de {{ organisation }} dans {{ days }} jours, d’ici le {{ due_date }} :{% endif %}
 {% for item in open_items %}
 - {{ item }}{% endfor %}
 
-Versez-les, ou indiquez qu’un élément ne s’applique pas : {{ link }}
+Versez-les, ou indiquez qu’un élément ne s’applique pas : {{ link }}
 
 --
 {{ practice }}

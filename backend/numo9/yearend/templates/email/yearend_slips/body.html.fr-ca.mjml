@@ -1,7 +1,7 @@
 {% extends "email/base.mjml" %}
 {% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Bonjour {{ first_name }},</mj-text>
-{% if amended %}        <mj-text padding="0 24px 12px">{{ organisation }} a corrigé vos feuillets fiscaux pour {{ tax_year }} : <strong>{{ slips|join:", " }}</strong>. Utilisez-les pour produire votre déclaration de revenus; ils remplacent les précédents.</mj-text>
-{% else %}        <mj-text padding="0 24px 12px">Vos feuillets fiscaux pour {{ tax_year }} sont prêts : <strong>{{ slips|join:", " }}</strong>. Vous en avez besoin pour produire votre déclaration de revenus.</mj-text>
+{% if amended %}        <mj-text padding="0 24px 12px">{{ organisation }} a corrigé vos feuillets fiscaux pour {{ tax_year }} : <strong>{{ slips|join:", " }}</strong>. Utilisez-les pour produire votre déclaration de revenus; ils remplacent les précédents.</mj-text>
+{% else %}        <mj-text padding="0 24px 12px">Vos feuillets fiscaux pour {{ tax_year }} sont prêts : <strong>{{ slips|join:", " }}</strong>. Vous en avez besoin pour produire votre déclaration de revenus.</mj-text>
 {% endif %}{% if has_pdf %}        <mj-text padding="0 24px 12px">Vos copies sont jointes en PDF.</mj-text>
 {% endif %}{% if has_rl1 %}        <mj-text padding="0 24px 12px">Les montants de votre relevé 1 sont dans le libre-service.</mj-text>
 {% endif %}{% if link %}        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Voir vos feuillets</mj-button>

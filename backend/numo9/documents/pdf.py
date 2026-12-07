@@ -56,8 +56,20 @@ def render_html(template_name: str, context: dict[str, Any], *, locale: str | No
     with translation.override(language), money_style(code):  # R-02-T09
         return render_to_string(
             template_name,
-            {**context, "document_locale": language, "document_watermark": watermark_for(context)},
+            {
+                **context,
+                "document_locale": language,
+                # BCP 47 for <html lang> (hyphenation and screen readers): fr-CA, en-CA (X-02-T26).
+                "document_lang_tag": language_tag(language),
+                "document_watermark": watermark_for(context),
+            },
         )
+
+
+def language_tag(locale: str) -> str:
+    """``fr-ca`` → ``fr-CA`` (BCP 47, as ``<html lang>`` wants it)."""
+    language, _, region = locale.partition("-")
+    return f"{language.lower()}-{region.upper()}" if region else language.lower()
 
 
 def render_pdf(template_name: str, context: dict[str, Any], *, locale: str | None = None) -> bytes:

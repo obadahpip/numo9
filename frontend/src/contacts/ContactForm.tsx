@@ -39,6 +39,8 @@ import {
 import { contactUrl } from "./ContactsScreen";
 import { DuplicatePanel } from "./DuplicatePanel";
 import { fmsg } from "./formMessages";
+import { LanguageFields, type DocumentLanguage, type EmailLanguage } from "./LanguageFields";
+import { lmsg } from "./languageMessages";
 import { MergeDialog } from "./MergeDialog";
 import { ROLE_LABEL, ROLES } from "./roles";
 import { useDuplicateCheck } from "./useDuplicateCheck";
@@ -80,6 +82,8 @@ interface FormState {
   purchase_account: string | null;
   people: ContactPersonRow[];
   addresses: AddressRow[];
+  document_language: DocumentLanguage;
+  email_language: EmailLanguage;
 }
 
 function fromDetail(contact: ContactDetail | null): FormState {
@@ -102,6 +106,8 @@ function fromDetail(contact: ContactDetail | null): FormState {
     addresses: (["billing", "shipping"] as const).map(
       (kind) => addresses.find((a) => a.kind === kind) ?? emptyAddress(kind),
     ),
+    document_language: (contact?.document_language ?? "") as DocumentLanguage,
+    email_language: (contact?.email_language ?? "") as EmailLanguage,
   };
 }
 
@@ -236,6 +242,8 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
       purchase_account: form.purchase_account,
       people: form.people.filter((p) => p.first_name || p.last_name || p.email),
       addresses: form.addresses.filter((a) => a.line1 || a.city || a.province || a.postal_code),
+      document_language: form.document_language,
+      email_language: form.email_language,
     };
     setBusy(true);
     const result = id
@@ -289,6 +297,7 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
     ["people", fmsg.people],
     ["addresses", fmsg.addresses],
     ["financial", fmsg.financial],
+    ["language", lmsg.section],
     ["defaults", fmsg.defaults],
   ] as const;
   const summary = Object.values(errors)[0];
@@ -565,6 +574,16 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
               ) : null}
             </div>
           </div>
+        </Section>
+
+        <Section id="language" title={fm(lmsg.section)}>
+          <LanguageFields
+            documentLanguage={form.document_language}
+            emailLanguage={form.email_language}
+            province={form.addresses.find((a) => a.kind === "billing")?.province ?? ""}
+            effective={contact?.document_language_effective?.primary ?? ""}
+            onChange={(change) => setForm((current) => ({ ...current, ...change }))}
+          />
         </Section>
 
         <Section id="defaults" title={fm(fmsg.defaults)}>

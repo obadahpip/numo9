@@ -1,0 +1,26 @@
+Refined Interiors Inc.
+NUMO9
+Les chiffres bâtissent un avenir meilleur
+Déclaration de TPS/TVH
+Numéro d’entreprise : 123456782RT0001
+Période de déclaration : du 1 juin 2026 au 30 juin 2026
+Date limite : 31 juill. 2026
+Méthode normale · Brouillon · version 1
+LIGNE DESCRIPTION MONTANT
+101 Ventes et autres recettes 1 200,00 $
+103 TPS/TVH perçue ou à percevoir 130,00 $
+104 Redressements à ajouter à la taxe nette 0,00 $
+105 Total de la TPS/TVH et des redressements pour la période 130,00 $
+106 Crédits de taxe sur les intrants (CTI) pour la période en cours 63,50 $
+107 Redressements à déduire 0,00 $
+108 Total des CTI et des redressements 63,50 $
+109 Taxe nette 66,50 $
+110 Acomptes provisionnels et autres paiements des déclarants annuels 0,00 $
+111 Remboursements 0,00 $
+112 Total des autres crédits 0,00 $
+113A Solde (ligne 109 moins ligne 112) 66,50 $
+113B Autres débits 0,00 $
+113C Solde (ligne 113 A plus ligne 113 B) 66,50 $
+114 Remboursement demandé 0,00 $
+115 Paiement joint 66,50 $
+Préparé avec Numo9 Page 1 de 1

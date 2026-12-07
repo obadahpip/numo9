@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2363   Remaining: 424   Progress: 84.79%
+TOTAL ATOMIC TASKS: 2787   Completed: 2408   Remaining: 379   Progress: 86.40%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3073,8 +3073,8 @@ Phase 6 French Language  (90 atomic tasks)
 ❌ X-01-T25 — Mobile catalogue export (same JSON → mobile/locales/) and expo-localization contract for Phase 7   [export, contract and gate coverage built; missing for ✅: the Phase 7 Expo build loading mobile/locales/fr-CA.json (Y-01-T10).]
 
 [X-02]
-❌ X-02-T01 — Collect terminology sources (CRA FR guides RC4022/RC4110, T4127 FR, RQ FPZ-500, RL-1 guide, TERMIUM, OQLF) into docs/i18n/sources.md
-❌ X-02-T02 — Draft glossary docs/i18n/glossary_fr-CA.csv (≥ 300 terms: accounting, tax, payroll, inventory, finance, SaaS) with EN term, FR term, definition, source, status
+✅ X-02-T01 — Collect terminology sources (CRA FR guides RC4022/RC4110, T4127 FR, RQ FPZ-500, RL-1 guide, TERMIUM, OQLF) into docs/i18n/sources.md
+✅ X-02-T02 — Draft glossary docs/i18n/glossary_fr-CA.csv (≥ 300 terms: accounting, tax, payroll, inventory, finance, SaaS) with EN term, FR term, definition, source, status
 
 [X-01]
 ✅ X-01-T16 — Glossary lint scripts/i18n/glossary_lint.py: forbidden terms per locale (EN: "VAT", "annual leave", "Organization", "Check(s)"; FR: "taxe à valeur ajoutée", "chèque" misspellings, "courriel" rules)
@@ -3082,52 +3082,52 @@ Phase 6 French Language  (90 atomic tasks)
 
 [X-02]
 ❌ X-02-T03 — Glossary review session #1 with client reviewer; record decisions
-❌ X-02-T04 — Load approved glossary into TMS and glossary lint (X-01-T16)
-❌ X-02-T05 — Translate shell & navigation (top bar, menus, quick-create, global search labels, notifications centre, shortcuts help)
-❌ X-02-T06 — Translate auth & onboarding (sign-up, verification, 2FA, invitations, password reset) incl. backend validation messages
-❌ X-02-T07 — Translate SaaS screens (packages, plan/feature matrix, trial banners, founding badge, billing, dunning notices, demo watermark)
-❌ X-02-T08 — Translate accountant workspace (directory, filters, groups, tags, bulk actions, cross-org dashboards, staff management)
-❌ X-02-T09 — Translate contacts (editor, roles, terms master, statements, import wizard incl. column-mapping labels and dry-run report)
-❌ X-02-T10 — Translate ledger (CoA, account types, GIFI editor, journals, journal types, approvals, period close, conversion balances, find & recode)
-❌ X-02-T11 — Translate sales (overview, quotes, invoices, revisions panel, recurring, payments, credit notes, reminders settings)
-❌ X-02-T12 — Translate purchases (POs, GRN, 3-way match, bills, duplicate review, expense claims, batch payments, cheque register)
-❌ X-02-T13 — Translate banking (accounts, types, import mapping, rules builder conditions, reconciliation, transfers, negative-balance warnings)
-❌ X-02-T14 — Translate tax (codes, place-of-supply hints, GST/HST and QST worksheets UI with official line names, filing-cycle engine, stop/restart, tax settings, tax payments)
-❌ X-02-T15 — Translate reporting (report engine controls, statement names, two-book selector, book reconciliation, exceptions-engine rule names and explanations, dashboard widgets, adviser templates NTR/Review/Compilation FR wording)
-❌ X-02-T16 — Translate inventory & analytics (items, UoM, locations, movements, costing, reorder, BOM, SKU rankings, EOQ, margin/price optimisation, KPIs)
-❌ X-02-T17 — Translate fixed assets & CCA (register, SL/DB, CCA classes (catégories de DPA), UCC (FNACC), half-year rule, full-CCA-as-loss option, disposals, templates importer)
-❌ X-02-T18 — Translate finance module (loan register, amortisation schedule, early repayment, credit-terms interest, finance KPIs)
-❌ X-02-T19 — Translate projects & time, Sheets (menus, function names kept in EN syntax =GL() with FR help text), budgets, multi-currency
-❌ X-02-T20 — Translate HR & payroll screens (employee master, TD1 labels, leave, onboarding, pay runs, benefits with T4 box labels, worker-classification factors, remittances, year-end slips, ROE)
-❌ X-02-T21 — Translate practice management & settings (service catalogue, engagements, document requests, deadline calendar, task board, all settings pages incl. lock dates)
-❌ X-02-T22 — Translate backend API error catalogue and enum labels (numo9/errors.py, choices) + DRF validation messages
-❌ X-02-T23 — Contact.document_language (en-CA/fr-CA/bilingual) + email_language, QC-address default rule, migration, API, contact editor field with auto-suggest hint
-❌ X-02-T24 — IssuedDocument.language frozen on issue for invoices, revisions, quotes, credit notes, POs, statements; "Regenerate in other language" action storing a new rendition
-❌ X-02-T25 — LanguageChip + "Change for this document" popover in all document editors (shared design-system component)
-❌ X-02-T26 — PDF template i18n framework: Jinja2 i18n extension, lang attribute, babel filters (money, date_long), embedded fonts with French glyphs, hyphenation
-❌ X-02-T27 — French invoice PDF (headings, terms, tax breakdown TPS/TVH/TVQ with registration numbers, payment instructions, pay-link label)
-❌ X-02-T28 — French revision stamp ("Révision n de la facture N — remplace la version émise le …") and superseded watermark
-❌ X-02-T29 — French credit note PDF ("Note de crédit")
-❌ X-02-T30 — French customer & supplier statements ("État de compte", activity/outstanding)
-❌ X-02-T31 — French quote PDF ("Soumission"/"Devis" per glossary) incl. optional lines, deposit, e-signature block
-❌ X-02-T32 — French purchase order and remittance advice PDFs ("Bon de commande", "Avis de paiement")
-❌ X-02-T33 — French pay stub ("Talon de paie": RPC/RPC2 or RRQ/RRQ2, AE, RQAP, impôt fédéral/provincial, avantages imposables, cumul annuel)
-❌ X-02-T34 — French T4 / T4A / T5 cover letters and summaries (human-readable PDFs; XML untouched) + RL-1 summary labels
-❌ X-02-T35 — French remittance summary (PD7A-style "Sommaire des retenues à la source")
-❌ X-02-T36 — French tax reports: GST/HST worksheet (official line names), QST worksheet (FPZ-500 wording), tax by code/document, ITC/ITR detail, tax-to-GL tie-out
-❌ X-02-T37 — French loan reports [v2.1]: amortisation schedule ("Tableau d'amortissement"), loan continuity, interest summary (YTD/total)
-❌ X-02-T38 — French financial statements & two-book side-by-side (K-02, K-08), management pack and adviser templates (Avis au lecteur / Mission de compilation NCSC 4200 / Mission d'examen)
-❌ X-02-T39 — Bilingual PDF layout option (two-column EN/FR labels) for invoice, quote, credit note, statement [EXTRA]
-❌ X-02-T40 — Email templates FR (MJML): invoice, revision, quote, credit note, statement, reminders before/after due, receipt, PO, remittance, payment failed, trial 7/3/1, dunning 3/5/7, invitations, 2FA, password reset, tax-payment confirmation, payroll ready
-❌ X-02-T41 — Email language selection wiring: send path uses DocumentLocaleResolver; compose dialog shows/overrides language; sent-email log stores language
-❌ X-02-T42 — SMS/WhatsApp reminder templates FR within 70-char UCS-2 budget or multipart rule
-❌ X-02-T43 — In-app notifications and push payload FR (notification registry)
-❌ X-02-T44 — Custom fields EN/FR labels (B-01) + send-time warning when FR label missing
-❌ X-02-T45 — Template editor: side-by-side EN/FR preview with Canadian sample data (Montréal FR contact, Toronto EN contact)
-❌ X-02-T46 — FR demo organisation seed (seed_fr_demo: Montréal, QST registered, FR contacts, FR revised invoice) for demo/UAT
-❌ X-02-T47 — Full catalogue QA pass: LanguageTool on FR catalogue, typography (NBSP rules), consistency vs glossary; fix list
+❌ X-02-T04 — Load approved glossary into TMS and glossary lint (X-01-T16)   [lint loads the glossary and enforces approved rows on CI; no row is approved yet (review session T03 skipped) and the upload was not run against a live Weblate (fake transport only).]
+✅ X-02-T05 — Translate shell & navigation (top bar, menus, quick-create, global search labels, notifications centre, shortcuts help)
+✅ X-02-T06 — Translate auth & onboarding (sign-up, verification, 2FA, invitations, password reset) incl. backend validation messages
+✅ X-02-T07 — Translate SaaS screens (packages, plan/feature matrix, trial banners, founding badge, billing, dunning notices, demo watermark)
+✅ X-02-T08 — Translate accountant workspace (directory, filters, groups, tags, bulk actions, cross-org dashboards, staff management)
+✅ X-02-T09 — Translate contacts (editor, roles, terms master, statements, import wizard incl. column-mapping labels and dry-run report)
+✅ X-02-T10 — Translate ledger (CoA, account types, GIFI editor, journals, journal types, approvals, period close, conversion balances, find & recode)
+✅ X-02-T11 — Translate sales (overview, quotes, invoices, revisions panel, recurring, payments, credit notes, reminders settings)
+✅ X-02-T12 — Translate purchases (POs, GRN, 3-way match, bills, duplicate review, expense claims, batch payments, cheque register)
+✅ X-02-T13 — Translate banking (accounts, types, import mapping, rules builder conditions, reconciliation, transfers, negative-balance warnings)
+✅ X-02-T14 — Translate tax (codes, place-of-supply hints, GST/HST and QST worksheets UI with official line names, filing-cycle engine, stop/restart, tax settings, tax payments)
+✅ X-02-T15 — Translate reporting (report engine controls, statement names, two-book selector, book reconciliation, exceptions-engine rule names and explanations, dashboard widgets, adviser templates NTR/Review/Compilation FR wording)
+✅ X-02-T16 — Translate inventory & analytics (items, UoM, locations, movements, costing, reorder, BOM, SKU rankings, EOQ, margin/price optimisation, KPIs)
+✅ X-02-T17 — Translate fixed assets & CCA (register, SL/DB, CCA classes (catégories de DPA), UCC (FNACC), half-year rule, full-CCA-as-loss option, disposals, templates importer)
+✅ X-02-T18 — Translate finance module (loan register, amortisation schedule, early repayment, credit-terms interest, finance KPIs)
+✅ X-02-T19 — Translate projects & time, Sheets (menus, function names kept in EN syntax =GL() with FR help text), budgets, multi-currency
+✅ X-02-T20 — Translate HR & payroll screens (employee master, TD1 labels, leave, onboarding, pay runs, benefits with T4 box labels, worker-classification factors, remittances, year-end slips, ROE)
+✅ X-02-T21 — Translate practice management & settings (service catalogue, engagements, document requests, deadline calendar, task board, all settings pages incl. lock dates)
+✅ X-02-T22 — Translate backend API error catalogue and enum labels (numo9/errors.py, choices) + DRF validation messages
+✅ X-02-T23 — Contact.document_language (en-CA/fr-CA/bilingual) + email_language, QC-address default rule, migration, API, contact editor field with auto-suggest hint
+✅ X-02-T24 — IssuedDocument.language frozen on issue for invoices, revisions, quotes, credit notes, POs, statements; "Regenerate in other language" action storing a new rendition
+✅ X-02-T25 — LanguageChip + "Change for this document" popover in all document editors (shared design-system component)
+✅ X-02-T26 — PDF template i18n framework: Jinja2 i18n extension, lang attribute, babel filters (money, date_long), embedded fonts with French glyphs, hyphenation
+✅ X-02-T27 — French invoice PDF (headings, terms, tax breakdown TPS/TVH/TVQ with registration numbers, payment instructions, pay-link label)
+✅ X-02-T28 — French revision stamp ("Révision n de la facture N — remplace la version émise le …") and superseded watermark
+✅ X-02-T29 — French credit note PDF ("Note de crédit")
+✅ X-02-T30 — French customer & supplier statements ("État de compte", activity/outstanding)
+✅ X-02-T31 — French quote PDF ("Soumission"/"Devis" per glossary) incl. optional lines, deposit, e-signature block
+✅ X-02-T32 — French purchase order and remittance advice PDFs ("Bon de commande", "Avis de paiement")
+✅ X-02-T33 — French pay stub ("Talon de paie": RPC/RPC2 or RRQ/RRQ2, AE, RQAP, impôt fédéral/provincial, avantages imposables, cumul annuel)
+✅ X-02-T34 — French T4 / T4A / T5 cover letters and summaries (human-readable PDFs; XML untouched) + RL-1 summary labels
+✅ X-02-T35 — French remittance summary (PD7A-style "Sommaire des retenues à la source")
+✅ X-02-T36 — French tax reports: GST/HST worksheet (official line names), QST worksheet (FPZ-500 wording), tax by code/document, ITC/ITR detail, tax-to-GL tie-out
+✅ X-02-T37 — French loan reports [v2.1]: amortisation schedule ("Tableau d'amortissement"), loan continuity, interest summary (YTD/total)
+✅ X-02-T38 — French financial statements & two-book side-by-side (K-02, K-08), management pack and adviser templates (Avis au lecteur / Mission de compilation NCSC 4200 / Mission d'examen)
+✅ X-02-T39 — Bilingual PDF layout option (two-column EN/FR labels) for invoice, quote, credit note, statement [EXTRA]
+✅ X-02-T40 — Email templates FR (MJML): invoice, revision, quote, credit note, statement, reminders before/after due, receipt, PO, remittance, payment failed, trial 7/3/1, dunning 3/5/7, invitations, 2FA, password reset, tax-payment confirmation, payroll ready
+✅ X-02-T41 — Email language selection wiring: send path uses DocumentLocaleResolver; compose dialog shows/overrides language; sent-email log stores language
+✅ X-02-T42 — SMS/WhatsApp reminder templates FR within 70-char UCS-2 budget or multipart rule
+✅ X-02-T43 — In-app notifications and push payload FR (notification registry)
+✅ X-02-T44 — Custom fields EN/FR labels (B-01) + send-time warning when FR label missing
+✅ X-02-T45 — Template editor: side-by-side EN/FR preview with Canadian sample data (Montréal FR contact, Toronto EN contact)
+✅ X-02-T46 — FR demo organisation seed (seed_fr_demo: Montréal, QST registered, FR contacts, FR revised invoice) for demo/UAT
+❌ X-02-T47 — Full catalogue QA pass: LanguageTool on FR catalogue, typography (NBSP rules), consistency vs glossary; fix list   [LanguageTool (grammar and spelling) was not run. It needs its server or the]
 ❌ X-02-T48 — Glossary & documents review session #2 with client reviewer (all PDFs + top 40 screens); apply corrections
-❌ X-02-T49 — Gap-closure tests gap-42, gap-43, gap-31, gap-38, gap-17-date
+✅ X-02-T49 — Gap-closure tests gap-42, gap-43, gap-31, gap-38, gap-17-date
 
 [X-03]
 ✅ X-03-T01 — CMS translation model: Page.locale, translation_group, localised slug, status per locale (django-modeltranslation or explicit model) + migration

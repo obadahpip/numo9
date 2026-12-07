@@ -34,6 +34,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { DocumentLanguageControl } from "@/documents/language/DocumentLanguageControl";
 import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
 import { apiRequest } from "@/auth/client";
@@ -531,6 +532,14 @@ export function BillEditor({
                 : fm(m.newTitle)}
           </h1>
           {bill ? <Badge tone="neutral">{fm(statusLabels[bill.status])}</Badge> : null}
+          {/* A bill is the supplier's document: the chip shows the supplier's language (remittance
+              advice and emails follow it), read-only. */}
+          <DocumentLanguageControl
+            org={org}
+            documentRef={null}
+            contactId={supplier || null}
+            readOnly
+          />
           {bill && bill.status !== "draft" ? (
             <span className="text-sm text-fg-muted">
               {fm(m.heldAmountDue, { amount: formatMoney(bill.amount_due, { locale }) })}

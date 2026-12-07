@@ -1,0 +1,22 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}X-02-T34 — T4 / T4A / T5 Summary, human-readable (the filed XML is separate and language-neutral).{% endcomment %}
+{% block title %}{{ title }} {{ tax_year }}{% endblock %}
+{% block style %}
+  .lines td.line { width: 0.7in; font-variant-numeric: tabular-nums; color: #5B6472; }
+  .note { font-size: 9pt; margin-block-start: 12pt; }
+{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <p>{% blocktranslate with year=tax_year %}Tax year {{ year }}{% endblocktranslate %}</p>
+  <table class="lines">
+    <thead><tr><th>{% translate "Line" %}</th><th>{% translate "Description" %}</th><th class="num">{% translate "Amount" %}</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr><td class="line">{{ row.line }}</td><td class="text">{{ row.label }}</td><td class="num">{% if row.is_count %}{{ row.value }}{% else %}{{ row.value|money:document_locale }}{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if remittances_missing %}<p class="note">{% translate "Remittances for the year are not available yet: the balance due or overpayment is shown once they are." %}</p>{% endif %}
+  <p class="note">{% translate "This is a readable copy of the Summary. The Summary filed with the Canada Revenue Agency is the XML return." %}</p>
+{% endblock %}

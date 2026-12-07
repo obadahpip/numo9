@@ -26,6 +26,7 @@ import {
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useState, type FormEvent } from "react";
 
+import { DocumentLanguageControl } from "@/documents/language/DocumentLanguageControl";
 import { accountsApi, type Account } from "@/accounts/api";
 import { pickerAccount } from "@/accounts/picker";
 import { pickerTaxCode } from "@/banking/MoneyForm";
@@ -396,6 +397,13 @@ export function PurchaseOrderEditor({ org, id, navigate }: Readonly<PurchaseOrde
               : fm(m.newTitle)}
         </h1>
         {order ? <Badge tone="neutral">{fm(statusLabels[order.status])}</Badge> : null}
+        <DocumentLanguageControl
+          org={org}
+          documentRef={
+            order?.id ? { org, side: "purchases", kind: "purchase_order", id: order.id } : null
+          }
+          contactId={supplier || null}
+        />
         {order && order.number ? (
           <a
             href={purchaseOrdersApi.pdfUrl(org, order.id)}

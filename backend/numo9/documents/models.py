@@ -320,3 +320,85 @@ class RecurringRunBase(OrgOwnedModel):
                 name=f"{prefix}_document_iff_created",
             ),
         ]
+
+
+# ---- issued document language (X-02-T24) ----------------------------------------------------
+
+
+class IssuedKind(models.TextChoices):
+    INVOICE = "invoice", _("Invoice")
+    QUOTE = "quote", _("Quote")
+    CREDIT_NOTE = "credit_note", _("Credit note")
+    PURCHASE_ORDER = "purchase_order", _("Purchase order")
+    STATEMENT = "statement", _("Statement")
+
+
+class IssuedSource(models.TextChoices):
+    CONTACT = "contact", _("Contact's choice")
+    QUEBEC = "quebec", _("Quebec contact")
+    ORGANISATION = "organisation", _("Organisation's document language")
+    DEFAULT = "default", _("Default (English)")
+    ORIGINAL = "original", _("Same as the original issue")
+    DOCUMENT = "document", _("Chosen for this document")
+    REGENERATED = "regenerated", _("Regenerated in another language")
+
+
+ISSUED_LANGUAGES = ("en-ca", "fr-ca")
+
+
+class IssuedDocument(AuditedModel, OrgOwnedModel):
+    """The language a document was issued in (X-02-T24, ADR-0021 "frozen at issue").
+
+    One row per **rendition** of an issued document: ``kind`` and ``document_id`` (the
+    document's public id; for statements the ``StatementSend``), ``revision`` (an invoice's
+    revision number, 0 otherwise), ``rendition`` — 1 is the issue itself (its language is what
+    every re-print uses), 2, 3… are "Regenerate in other language" copies, kept beside the
+    original; ``language`` (+ ``secondary_language`` for a bilingual document) and ``source`` —
+    why that language (the contact's choice, the Quebec rule, the organisation, regenerated).
+    Amounts, numbers and dates never change between renditions; only the labels do.
+    """
+
+    kind = models.CharField(_("document kind"), max_length=20, choices=IssuedKind.choices)
+    document_id = models.UUIDField(_("document"))
+    revision = models.PositiveIntegerField(_("revision"), default=0)
+    rendition = models.PositiveIntegerField(_("rendition"), default=1)
+    language = models.CharField(_("language"), max_length=5)
+    secondary_language = models.CharField(
+        _("second language"), max_length=5, blank=True, default=""
+    )
+    source = models.CharField(_("why this language"), max_length=20, choices=IssuedSource.choices)
+
+    class Meta:
+        ordering = ("kind", "document_id", "revision", "rendition")
+        verbose_name = _("issued document language")
+        verbose_name_plural = _("issued document languages")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "kind", "document_id", "revision", "rendition"),
+                name="documents_issued_rendition_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(language__in=ISSUED_LANGUAGES),
+                name="documents_issued_language_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(secondary_language__in=("", *ISSUED_LANGUAGES))
+                & ~models.Q(secondary_language=models.F("language")),
+                name="documents_issued_secondary_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rendition__gte=1), name="documents_issued_rendition_positive"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("kind", "document_id"), name="documents_issued_doc_idx")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} {self.document_id} r{self.revision} #{self.rendition} {self.language}"
+
+    @property
+    def locales(self) -> Any:
+        from numo9.i18n.documents import DocumentLocales
+
+        return DocumentLocales(self.language, self.secondary_language or None, self.source)

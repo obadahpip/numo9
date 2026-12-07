@@ -91,7 +91,7 @@ it("renders the org chart in French", async () => {
   );
   expect(await screen.findByRole("heading", { name: "Organigramme" })).toBeInTheDocument();
   expect(
-    screen.getByRole("region", { name: "Organigramme au 2026-12-05 : 2 personnes" }),
+    screen.getByRole("region", { name: "Organigramme au 2026-12-05 : 2 personnes" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Liste" })).toBeInTheDocument();
 });

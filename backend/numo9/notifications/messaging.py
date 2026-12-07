@@ -72,13 +72,16 @@ def e164(number: str, region: str = "CA") -> str | None:
 
 
 def compose(title: str, body: str, link: str) -> str:
-    """Title, body and link in at most MAX_LENGTH characters; the link is never cut."""
+    """Title, body and link in at most MAX_LENGTH characters and at most three SMS segments
+    (X-02-T42: a French text is UCS-2, 67 characters per part); the link is never cut."""
+    from .sms import MAX_SEGMENTS, fit
+
     tail = f" {link}" if link else ""
     room = MAX_LENGTH - len(tail)
     text = f"{title}. {body}".strip() if body else title
     if len(text) > room:
         text = text[: max(0, room - 1)].rstrip() + "…"
-    return f"{text}{tail}"
+    return fit(text, link, MAX_SEGMENTS)
 
 
 class TextChannel:

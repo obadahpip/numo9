@@ -79,7 +79,7 @@ def test_every_seeded_text_is_a_message_with_a_french_translation() -> None:
 def test_guidance_block_and_questionnaire_in_french() -> None:
     with translation.override("fr-ca"):
         block = copy.guidance(quebec=True, factor_set=cra())
-        assert block["quebec"].startswith("Québec : Revenu Québec tranche selon le Code civil")
+        assert block["quebec"].startswith("Québec : Revenu Québec tranche selon le Code civil")
         assert copy.guidance()["quebec"] == ""
         assert block["treatments"]["contractor"].startswith("Traitement d’entrepreneur choisi")
         questionnaire = copy.factor_set_copy(cra(), quebec=False)
@@ -107,4 +107,4 @@ def test_why_list_in_both_languages() -> None:
         lines = copy.rationale_lines(items)
         assert lines[0] == "Une entente écrite indique que le travailleur est autonome. (Intention)"
         assert lines[-1] == "Aucune réponse pour l’instant pour Intégration."
-        assert any(line.startswith("Pas certain : Les deux parties agissent") for line in lines)
+        assert any(line.startswith("Pas certain : Les deux parties agissent") for line in lines)

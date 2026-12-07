@@ -47,8 +47,9 @@ def test_every_text_is_in_both_backend_catalogues(locale: str) -> None:
     assert missing == set(), f"run make i18n: {sorted(missing)[:5]}"
 
 
-def test_french_falls_back_to_english_until_phase_6() -> None:
+def test_french_catalogue_texts() -> None:
+    # Phase 6 (X-02-T07) translated the catalogue: no English placeholder left.
     with translation.override("fr-ca"):
-        assert text_for("catalogue.product.tax", "tax") == "Taxes"  # translated already
+        assert text_for("catalogue.product.tax", "tax") == "Taxes"
         reminder = text_for("catalogue.feature.accounting.invoice_reminders.write", "x")
-    assert reminder == "Send invoice reminders before and after the due date"  # placeholder
+    assert reminder == "Envoyer des rappels de facture avant et après la date d’échéance"

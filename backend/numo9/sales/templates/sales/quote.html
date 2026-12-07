@@ -1,8 +1,13 @@
 {% extends "documents/base.html" %}
-{% load i18n documents %}
+{% load i18n documents bilingual %}
 {% comment %}D-02-T10 — quote on the document baseline (Letter, 1 in margins, gap-43): a tax column, optional lines and alternatives marked, totals of the selected lines.{% endcomment %}
-{% block title %}{% translate "Quote" %} {{ document_number }}{% endblock %}
+{% block title %}{% translate "Quote" as title_label %}{{ title_label }} {{ document_number }}{% endblock %}
 {% block style %}
+  .acceptance { break-inside: avoid; margin-block-start: 18pt; border-block-start: 1pt solid #D9DCE1; padding-block-start: 8pt; font-size: 9pt; }
+  .acceptance h2 { font-size: 11pt; margin: 0 0 4pt; }
+  .acceptance .evidence { font-size: 7.5pt; color: #5B6472; overflow-wrap: anywhere; }
+  .acceptance .sign td { border: 0; padding: 10pt 6pt 2pt 0; }
+  .acceptance .sign td.line { border-block-end: 0.75pt solid #111111; width: 40%; }
   h1 { color: {{ accent }}; border-block-end: 3pt solid {{ accent }}; padding-block-end: 4pt; display: inline-block; }
   th { color: #111111; }
   .parties { display: flex; justify-content: space-between; margin-block-end: 18pt; }
@@ -70,4 +75,18 @@
     {% if deposit %}<tr><td>{% translate "Deposit on acceptance" %}</td><td class="num">{{ deposit|money:document_locale }}</td></tr>{% endif %}
   </table>
   {% if notes %}<div class="notes">{{ notes }}</div>{% endif %}
+  {# X-02-T31: e-signature block — the online acceptance, or lines to sign by hand. #}
+  <section class="acceptance">
+    <h2>{% translate "Acceptance" %}</h2>
+    {% if acceptance %}
+    <p>{% blocktranslate with name=acceptance.name date=acceptance.date|date_long:document_locale %}Accepted electronically by {{ name }} on {{ date }}.{% endblocktranslate %}</p>
+    <p class="evidence">{% blocktranslate with hash=acceptance.sha %}Evidence of acceptance (SHA-256 of the PDF accepted): {{ hash }}{% endblocktranslate %}</p>
+    {% else %}
+    <p>{% translate "To accept this quote, accept it online from the link in our email, or sign below and send it back to us." %}</p>
+    <table class="sign">
+      <tr><td>{% translate "Name" %}</td><td class="line"></td><td>{% translate "Date" %}</td><td class="line"></td></tr>
+      <tr><td>{% translate "Signature" %}</td><td class="line" colspan="3"></td></tr>
+    </table>
+    {% endif %}
+  </section>
 {% endblock %}

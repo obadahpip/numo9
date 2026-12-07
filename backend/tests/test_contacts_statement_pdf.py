@@ -99,4 +99,4 @@ def test_activity_starts_from_opening_balance() -> None:
     assert statement.opening_balance + statement.total() == statement.amount_due
     html = render_statement_html(statement, locale="fr-ca")
     assert "Solde d’ouverture" in html or "Solde d'ouverture" in html
-    assert "Relevé des opérations" in html
+    assert "État de compte des opérations" in html

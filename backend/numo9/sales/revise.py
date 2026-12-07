@@ -218,6 +218,9 @@ def revise(invoice: Invoice, draft: Any, user: Any = None, *, late_adjustment: b
             created_by=person,
         )
         revision.save()
+        from numo9.documents.issued import freeze
+
+        freeze("invoice", locked, revision=number, user=person)  # X-02-T24: same language
         previous.superseded_at = timezone.now()
         previous.save(update_fields=["superseded_at"])
         locked.current_revision = revision

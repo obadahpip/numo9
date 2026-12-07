@@ -105,7 +105,11 @@ def test_only_events_listing_the_channel_and_valid_numbers(org: Organisation) ->
 def test_compose_keeps_the_link() -> None:
     link = "https://app.numo9.ca/o/7f3c2a10/invoices/42"
     text = messaging.compose("T" * 200, "B" * 400, link)
-    assert len(text) == messaging.MAX_LENGTH and text.endswith(" " + link)
+    # X-02-T42: "…" makes the text UCS-2, so three SMS parts hold 3 × 67 characters.
+    from numo9.notifications.sms import MAX_SEGMENTS, measure
+
+    assert len(text) <= messaging.MAX_LENGTH and text.endswith(" " + link)
+    assert measure(text).segments == MAX_SEGMENTS and len(text) == 3 * 67
     assert "…" in text
     assert messaging.compose("Short", "", "") == "Short"
     assert messaging.e164("+33 1 23 45 67 89") == "+33123456789"

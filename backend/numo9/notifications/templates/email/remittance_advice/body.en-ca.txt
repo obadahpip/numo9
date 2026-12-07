@@ -1,0 +1,10 @@
+{% autoescape off %}Hello,
+
+{{ organisation }} paid you {{ amount }} on {{ paid_on }}{% if method %} ({{ method }}){% endif %}.{% if reference %}
+Reference: {{ reference }}{% endif %}
+
+The bills this payment covers are listed in the attached remittance advice (PDF).
+
+--
+{{ organisation }}
+{% endautoescape %}

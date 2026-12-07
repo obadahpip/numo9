@@ -1,1 +1,1 @@
-{% autoescape off %}Relevé de {{ organisation }} — {{ as_at }}{% endautoescape %}
+{% autoescape off %}État de compte de {{ organisation }} — {{ as_at }}{% endautoescape %}

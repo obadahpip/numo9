@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from django.conf import settings
 from django.core import mail
 from rest_framework.test import APIClient
 
@@ -214,7 +215,13 @@ def test_managers_list_and_close_requests(org: Organisation, team: dict[str, Use
 
 
 def test_french_refusal(org: Organisation, team: dict[str, User]) -> None:
-    body = client_for(team["sales"]).get(url(org, "roles"), HTTP_ACCEPT_LANGUAGE="fr-ca").json()
+    # ADR-0021 precedence: the organisation's default interface language (step 3, en-CA here)
+    # comes before the browser's Accept-Language (step 4) — this client is authenticated by DRF
+    # alone, so the middleware has no user locale (step 1). The numo9_locale cookie (step 2, the
+    # choice made on this browser) asks for French.
+    client = client_for(team["sales"])
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = "fr-CA"
+    body = client.get(url(org, "roles"), HTTP_ACCEPT_LANGUAGE="fr-ca").json()
     assert body["explain"]["permission"]["module_label"] == "Utilisateurs et rôles"
     assert body["explain"]["permission"]["risk_label"] == "Risque faible"
 

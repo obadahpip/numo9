@@ -602,16 +602,34 @@ def test_my_permissions(org: Organisation, owner: User) -> None:
     assert "organisation.close" in mine and mine == sorted(mine)
     sales = client_for(member(org, "sales", "sam@refined.ca", "Sam Patel"))
     assert sales.get(url(org, "my-permissions")).json() == {
+        # The Sales system role as the catalogue grants it today (tests/test_system_roles.py).
         "permissions": [
+            "accounting.time.own",  # J-02
             "contacts.contacts.manage",
             "contacts.contacts.view",
+            "documents.capture.view",  # E-05-T14
             "documents.file.view",
+            "inventory.analytics.view",  # H-09
+            "inventory.items.view",  # H-01-T10
+            "inventory.pricing.view",  # H-12
+            "inventory.stock.view",  # H-03-T08
             "organisation.profile.view",
+            "payments.disputes.manage",  # P-05-T07
+            "payments.refund",  # P-05-T07
+            "purchases.expenses.own",  # E-04-T08
+            "reports.kpis.view",  # H-13
             "reports.reports.view",  # K-01-T02
+            "sales.document.regenerate",  # X-02-T24
             "sales.document.view",  # D-01-T09
+            "sales.invoices.approve",  # D-03a
             "sales.invoices.send",  # D-03a-T12
             "sales.invoices.view",
             "sales.invoices.write",
+            "sales.payments.delete",  # D-05
+            "sales.payments.view",
+            "sales.payments.write",
+            "sales.quotes.manage",  # D-02
+            "sales.quotes.view",
         ]
     }
     other = Organisation.objects.create(name="Elsewhere Ltd.")

@@ -59,7 +59,7 @@ def test_checklist_items_and_accessible_texts_in_both_languages() -> None:
             rows = copy.localised_items(checklist)
             assert rows[2]["title"] == "TD1 fédéral et provincial saisis"
             assert rows[2]["owner"] == "Paie" and rows[2]["status"] == "Ouvert"
-            assert copy.progress_text(7, 10) == "Tâches terminées : 7 sur 10."
+            assert copy.progress_text(7, 10) == "Tâches terminées : 7 sur 10."
             assert rows[2]["label"].startswith(
                 "TD1 fédéral et provincial saisis — Paie, échéance le"
             )

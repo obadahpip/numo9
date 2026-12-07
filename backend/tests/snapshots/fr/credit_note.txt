@@ -1,0 +1,21 @@
+Refined Interiors Inc.
+NUMO9
+200 King Street West, Suite 1200
+Toronto ON M5V 2T6
+Les chiffres bâtissent un avenir meilleur
+Numéro d’inscription à la TPS/TVH : 123456782 RT 0001
+Note de crédit
+Crédit à Numéro de la note de crédit CN-0001
+QC Customer Ltd Date de la note de crédit 15 juin 2026
+Somewhere QC
+Facture créditée INV-0001
+DESCRIPTIONQUANTITÉPRIX UNITAIREREMISETAXES MONTANT
+Line 1 1 250,00 $ TPS 5 % + TVQ 9,975 % (Québec) sur les ventes 250,00 $
+Sous-total 250,00 $
+TPS 12,50 $
+TVQ 24,94 $
+Crédit total (CAD) 287,44 $
+Crédit restant 287,44 $
+Numéro d’inscription à la TVQ : 1234567890 TQ 0001
+Une chaise retournée endommagée.
+Préparé avec Numo9 Page 1 de 1

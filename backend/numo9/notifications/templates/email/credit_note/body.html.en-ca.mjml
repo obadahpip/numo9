@@ -1,0 +1,8 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Credit note {{ number }}</mj-text>{% if invoice_number %}
+        <mj-text padding="0 24px 8px">Credits invoice {{ invoice_number }}</mj-text>{% endif %}
+        <mj-text padding="0 24px 12px">{{ message|linebreaksbr }}</mj-text>
+        <mj-text font-size="16px" font-weight="700" padding="0 24px 4px">Total credit: {{ total }}</mj-text>{% if remaining %}
+        <mj-text padding="0 24px 12px">Credit remaining: {{ remaining }}</mj-text>{% endif %}
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">The credit note is attached as a PDF.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

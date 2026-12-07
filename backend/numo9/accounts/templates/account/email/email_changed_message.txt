@@ -1,0 +1,2 @@
+{% extends "account/email/base_notification.txt" %}{% load i18n %}
+{% block notification_message %}{% blocktranslate %}The email address of your Numo9 account was changed from {{ from_email }} to {{ to_email }}.{% endblocktranslate %}{% endblock notification_message %}

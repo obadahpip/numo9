@@ -1,1 +1,1 @@
-{% autoescape off %}Nouveau prospect ({{ type|lower }}) : {% firstof name email %}{% if company %} ({{ company }}){% endif %}{% endautoescape %}
+{% autoescape off %}Nouveau prospect ({{ type|lower }}) : {% firstof name email %}{% if company %} ({{ company }}){% endif %}{% endautoescape %}

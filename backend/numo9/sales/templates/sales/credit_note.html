@@ -1,7 +1,7 @@
 {% extends "documents/base.html" %}
-{% load i18n documents %}
+{% load i18n documents bilingual %}
 {% comment %}D-06-T07 — credit note on the document baseline (Letter, 1 in margins, gap-43).{% endcomment %}
-{% block title %}{% translate "Credit note" %} {{ document_number }}{% endblock %}
+{% block title %}{% translate "Credit note" as title_label %}{{ title_label }} {{ document_number }}{% endblock %}
 {% block style %}
   h1 { color: {{ accent }}; border-block-end: 3pt solid {{ accent }}; padding-block-end: 4pt; display: inline-block; }
   th { color: #111111; }

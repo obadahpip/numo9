@@ -1,4 +1,12 @@
-"""Template filters for printed documents: ``{{ amount|money:document_locale }}``."""
+"""Template filters for printed documents: ``{{ amount|money:document_locale }}``.
+
+X-02-T26 (PDF i18n framework): ``docdate`` (``26 oct. 2026``), ``date_long`` (``7 novembre 2026`` /
+``November 7, 2026``, Babel/CLDR via ``numo9.i18n.fmt``), ``money`` (``1 234,56 $``, no-break
+spaces), ``quoted`` (« text » with no-break spaces in French, “text” in English) and
+``percent``. Labels use ``{% translate %}`` / ``{% blocktranslate %}`` with the document's
+language active (``documents.pdf.render_html``) — the same gettext catalogue as the rest of the
+backend.
+"""
 
 from __future__ import annotations
 
@@ -22,6 +30,30 @@ def money(amount: Decimal | int | str, locale: str | None = None) -> str:
 @register.filter
 def docdate(value: dt.date, locale: str | None = None) -> str:
     return format_date(value, locale)
+
+
+@register.filter
+def date_long(value: dt.date | None, locale: str | None = None) -> str:
+    """``7 novembre 2026`` (fr-CA) / ``November 7, 2026`` (en-CA); "" for no date."""
+    from numo9.i18n import fmt
+
+    return fmt.date(value, locale, style="long") if value else ""
+
+
+@register.filter
+def percent(value: Decimal | int | str, locale: str | None = None) -> str:
+    """``13 %`` (fr-CA, no-break space) / ``13%`` (en-CA); the value is a percentage."""
+    from numo9.i18n import fmt
+
+    return fmt.percent(Decimal(str(value)) / 100, locale)
+
+
+@register.filter
+def quoted(text: str, locale: str | None = None) -> str:
+    """« text » in French (no-break spaces inside the guillemets), “text” in English."""
+    if str(locale or "").lower().startswith("fr"):
+        return f"«\u00a0{text}\u00a0»"
+    return f"\u201c{text}\u201d"
 
 
 def _css_string(text: str) -> str:

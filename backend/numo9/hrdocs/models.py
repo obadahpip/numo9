@@ -27,6 +27,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.accounts.models import Locale
 from numo9.audit.mixins import AuditedModel
+from numo9.notifications.text import one_line
 from numo9.tenancy.models import OrgOwnedModel
 
 MAX_BODY = 20_000
@@ -107,7 +108,7 @@ class LetterTemplate(AuditedModel, OrgOwnedModel):
     def clean(self) -> None:
         super().clean()
         self.name = (self.name or "").strip()
-        self.subject = " ".join((self.subject or "").split())
+        self.subject = one_line(self.subject or "")
         self.body = (self.body or "").replace("\r\n", "\n").strip()
         if not self.name:
             raise HrDocsError.on("name", _("Give the template a name."), "hrdocs.template.name")

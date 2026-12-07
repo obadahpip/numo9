@@ -127,6 +127,12 @@ export interface ContactDetail extends ContactSummary {
   portal_enabled: boolean;
   statement_pref: string;
   language: string;
+  /** X-02-T23: "" (automatic), "en-ca", "fr-ca" or "bilingual"; email "" = same as documents. */
+  document_language?: "" | "en-ca" | "fr-ca" | "bilingual";
+  email_language?: "" | "en-ca" | "fr-ca";
+  document_language_effective?: { primary: string; secondary?: string; source: string };
+  email_language_effective?: string;
+  document_language_suggestion?: string;
   sales_account: { id: string; code: string; name: string } | null;
   purchase_account: { id: string; code: string; name: string } | null;
   sales_amounts_are: string;
@@ -152,6 +158,8 @@ export interface ContactWrite {
   purchase_account?: string | null;
   people?: ContactPersonRow[];
   addresses?: AddressRow[];
+  document_language?: "" | "en-ca" | "fr-ca" | "bilingual";
+  email_language?: "" | "en-ca" | "fr-ca";
 }
 
 export interface ContactPage {

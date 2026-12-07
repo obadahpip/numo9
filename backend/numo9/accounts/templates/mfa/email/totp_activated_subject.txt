@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% translate "Authenticator app turned on" %}{% endautoescape %}

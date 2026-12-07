@@ -229,11 +229,8 @@ def test_new_accounts_with_parents_in_the_same_file_in_any_order(org: Organisati
         {"Code": "6100", "Name": "Office", "Sub-type": "Charge d’exploitation", "Parent code": ""},
     ]
     report = run_import(csv_bytes(rows), "new.csv", apply=True)
-    # Reported in file order; the French label isn't translated yet, so row 4 is refused.
+    # Reported in file order. The French label is accepted since the X-02 translation pass.
     assert [r.row for r in report.rows] == [2, 3, 4]
-    assert actions(report)["6100"] == "error"
-    rows[2]["Sub-type"] = "Operating expense"
-    report = run_import(csv_bytes(rows), "new.csv", apply=True)
     assert actions(report) == {"6111": "create", "6110": "create", "6100": "create"}
     courier = Account.objects.select_related("parent__parent").get(code="6111")
     assert courier.parent is not None and courier.parent.code == "6110"

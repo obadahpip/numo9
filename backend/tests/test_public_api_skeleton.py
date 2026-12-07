@@ -73,7 +73,7 @@ def test_unexpected_error_is_problem_500_and_logged(caplog: pytest.LogCaptureFix
 def test_french_detail() -> None:
     response = Client().get("/api/public/v1/nope", headers={"Accept-Language": "fr-CA"})
     body = _problem(response, 404, "not_found")
-    assert body["detail"].startswith("Cette ressource n'existe pas")
+    assert body["detail"].startswith("Cette ressource n’existe pas")
 
 
 @pytest.mark.urls("numo9.urls")

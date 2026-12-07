@@ -60,6 +60,14 @@ def _as_date(value: Any) -> dt.date | None:
     return dt.date.fromisoformat(str(value))
 
 
+def _rate(value: Any, locale: str) -> str:
+    """``6.99 %`` (en-CA, as before) / ``6,99 %`` (fr-CA, decimal comma, no-break space)."""
+    from numo9.i18n import fmt
+
+    number = fmt.decimal(Decimal(value).normalize(), locale)
+    return f"{number}\u00a0%" if locale.lower().startswith("fr") else f"{number} %"
+
+
 def summary_lines(loan: Loan, payload: dict[str, Any], locale: str) -> list[tuple[str, str]]:
     """The summary tiles as (label, value) pairs, formatted for ``locale``."""
     summary = payload["summary"]
@@ -74,7 +82,7 @@ def summary_lines(loan: Loan, payload: dict[str, Any], locale: str) -> list[tupl
     version = payload.get("version")
     return [
         (_("Loan"), loan.label),
-        (_("Annual rate"), f"{Decimal(payload['nominal_annual_rate']).normalize():f} %"),
+        (_("Annual rate"), _rate(payload["nominal_annual_rate"], locale)),
         (_("Currency"), payload["currency"]),
         (
             _("Schedule version"),

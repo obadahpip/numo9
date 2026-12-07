@@ -106,7 +106,10 @@ def step_day(invoice: Invoice, step: ReminderStep) -> dt.date:
 
 
 def _language(invoice: Invoice) -> str:
-    return str(getattr(invoice.contact, "language", "") or invoice.organisation.locale or "en-ca")
+    """The reminder's language: the contact's email language, else its documents' (X-02-T41)."""
+    from numo9.i18n.documents import email_locale
+
+    return email_locale(invoice.contact, invoice.organisation)
 
 
 def view_link(invoice: Invoice) -> str:

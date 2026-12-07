@@ -181,6 +181,9 @@ def approve(note: CreditNote, user: Any, *, late_adjustment: bool = False) -> Cr
         locked.approved_at = timezone.now()
         locked.version += 1
         locked.save()
+        from numo9.documents.issued import freeze
+
+        freeze("credit_note", locked, user=person)  # X-02-T24: issue language frozen
         from numo9.inventory.sales_hooks import sales_facts
 
         sales_facts(locked)  # H-09: the credit note's rows of the analytics facts

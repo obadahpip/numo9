@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Avis de paiement</mj-text>
+        <mj-text padding="0 24px 12px">{{ organisation }} vous a versé {{ amount }} le {{ paid_on }}{% if method %} ({{ method }}){% endif %}.</mj-text>{% if reference %}
+        <mj-text padding="0 24px 12px">Référence : {{ reference }}</mj-text>{% endif %}
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Les factures visées par ce paiement figurent dans l’avis de paiement ci-joint (PDF).</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

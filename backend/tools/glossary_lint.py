@@ -11,8 +11,11 @@
   backend/locale/fr_CA/…/django.po and the French email templates (*.fr-ca.*).
 Text inside placeholders ({amount}, %(name)s), template tags and HTML tags is not scanned, nor
 French entries that are still the English placeholder (they are "missing" in i18n_report).
-Exit code 1 if a forbidden term is found. X-02-T04 loads the approved glossary into the fr-CA
-list.
+Exit code 1 if a forbidden term is found.
+
+X-02-T04: the fr-CA rules also include the ``avoid`` variants of every **approved** row of the
+glossary docs/i18n/glossary_fr-CA.csv (tools/glossary_csv.py); ``--with-draft`` also checks the
+rows still in review (draft, open_question) and prints those hits as warnings only.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ from pathlib import Path
 if __package__ in (None, ""):  # executed as a script
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from tools import glossary_csv
 from tools.check_glossary import GLOSSARY_FILE, BannedTerm, load_glossary, scan
 from tools.i18n_catalogs import (
     BACKEND_LOCALE_DIR,
@@ -48,7 +52,17 @@ def visible_text(text: str) -> str:
 
 
 def rules(locale: str, path: Path | None = None) -> list[BannedTerm]:
-    return load_glossary(path or (GLOSSARY_FILE if locale == "en-CA" else FR_GLOSSARY))
+    terms = load_glossary(path or (GLOSSARY_FILE if locale == "en-CA" else FR_GLOSSARY))
+    if locale == "fr-CA" and path is None:
+        terms += glossary_csv.banned_terms()
+    return terms
+
+
+def draft_rules(locale: str) -> list[BannedTerm]:
+    """Glossary rows still in review (warnings only)."""
+    if locale != "fr-CA":
+        return []
+    return glossary_csv.banned_terms(statuses=("draft", "open_question"))
 
 
 def texts_for(
@@ -120,8 +134,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--po", type=Path, action="append")
     parser.add_argument("--template", type=Path, action="append")
     parser.add_argument("--glossary", type=Path, help="forbidden-terms TOML (one locale)")
+    parser.add_argument(
+        "--with-draft",
+        action="store_true",
+        help="also check glossary rows not yet approved (printed as warnings, exit code unchanged)",
+    )
     args = parser.parse_args(argv)
     problems: list[str] = []
+    warnings: list[str] = []
     explicit = args.json or args.po or args.template
     for locale in args.locale or LOCALES:
         terms = rules(locale, args.glossary)
@@ -131,9 +151,19 @@ def main(argv: list[str] | None = None) -> int:
             )
         else:
             problems += lint(locale, terms)
+        if args.with_draft and not args.glossary:
+            drafts = draft_rules(locale)
+            if drafts:
+                sources = {"json_files": args.json, "po_files": args.po, "templates": args.template}
+                warnings += lint(locale, drafts, **(sources if explicit else {}))
     for problem in problems:
         print(f"error: {problem}", file=sys.stderr)
-    print(f"glossary_lint: {len(problems)} forbidden term(s)")
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    print(
+        f"glossary_lint: {len(problems)} forbidden term(s)"
+        + (f", {len(warnings)} draft-glossary warning(s)" if args.with_draft else "")
+    )
     return 1 if problems else 0
 
 

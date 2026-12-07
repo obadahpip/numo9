@@ -7,7 +7,8 @@ fetches nothing), the customer and billing address, number (``Draft`` before app
 terms, the lines (quantity, unit price, discount, tax code, amount), **tax per component** (GST,
 HST, PST, QST — never one lumped "Tax"), the totals and amount due, the **QST number** when the
 organisation is registered in Quebec, notes and terms, and a **pay-advice** slip to tear off and
-send back with a cheque. The language is the customer's (``Contact.language``).
+send back with a cheque. The language is the one frozen when the invoice was issued
+(``numo9.documents.issued``, X-02-T24) — for a draft, the customer's document language now.
 
 ``invoice_context(invoice)`` builds the data; ``sample_invoice_context()`` is the Canadian sample
 the theme preview uses (Refined Interiors Inc., Toronto, billing Maple Leaf Supply Ltd., HST 13 %);
@@ -27,6 +28,7 @@ import re
 from decimal import Decimal
 from typing import Any
 
+from django.utils import translation
 from django.utils.translation import gettext as _
 
 from numo9.documents.pdf import render_pdf
@@ -139,6 +141,7 @@ def _body(document: Any, result: Any) -> dict[str, Any]:
                     else None
                 ),
                 "tax_code": line.tax_code.name if line.tax_code else "",
+                "tax_code_id": line.tax_code_id,  # X-02-T28: relabelled in another language
                 "amount": figures.net,
             }
             for line, figures in zip(lines, result.lines, strict=True)
@@ -178,10 +181,20 @@ def invoice_context(invoice: Invoice) -> dict[str, Any]:
             **_body(invoice, result),
             "due_date": invoice.due_date,
             "terms": invoice.terms.name if invoice.terms_id and invoice.terms else "",
+            "terms_id": invoice.terms_id,
             "amount_paid": invoice.amount_paid,
             "amount_due": result.total - Decimal(invoice.amount_paid),
             "early_discount": early_discount_line(invoice, result.total),
+            # X-02-T27: the organisation's payment instructions, when it keeps any.
+            "payment_instructions": _payment_instructions(invoice.organisation),
         }
+
+
+def _payment_instructions(organisation: Any) -> str:
+    from numo9.orgsettings.service import get_settings
+
+    settings = get_settings(organisation)
+    return str(getattr(settings, "payment_instructions", "") or "")
 
 
 def early_discount_line(invoice: Invoice, total: Decimal) -> dict[str, Any] | None:
@@ -266,17 +279,42 @@ def pay_box_context(invoice: Invoice, *, superseded: bool = False) -> dict[str, 
     }
 
 
-def render_invoice_pdf(invoice: Invoice) -> bytes:
-    """The invoice as it stands: its current revision, stamped when it is a revision (≥ 1)."""
+def _locales(kind: str, document: Any, revision: int = 0) -> Any:
+    """The language frozen when the document was issued (X-02-T24); a draft: the contact's."""
+    from numo9.documents.issued import issue_locales
+
+    with org_context(document.organisation):
+        return issue_locales(kind, document, revision=revision)
+
+
+def _render(template: str, context: dict[str, Any], locales: Any) -> bytes:
+    context = {**context, "secondary_locale": locales.secondary or ""}
+    return render_pdf(template, context, locale=locales.primary)
+
+
+def _in_language(locales: Any, build: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
+    """Build a PDF context with the document's language active (X-02-T27): names stored per
+    language (tax components, payment terms, accounts) and gettext labels come out in it."""
+    with translation.override(locales.primary):
+        return dict(build(*args, **kwargs))
+
+
+def render_invoice_pdf(invoice: Invoice, *, locales: Any = None, pay_link: str = "") -> bytes:
+    """The invoice as it stands: its current revision, stamped when it is a revision (≥ 1).
+    ``pay_link`` — the online payment address to print (the send path knows it, P-02)."""
     from .revisions import stamp_context
 
-    context = invoice_context(invoice)
     with org_context(invoice.organisation):
         current = invoice.current_revision if invoice.current_revision_id else None
+    revision = current.revision if current is not None else 0
+    locales = locales or _locales("invoice", invoice, revision)
+    context = _in_language(locales, invoice_context, invoice)
+    with org_context(invoice.organisation), translation.override(locales.primary):
         if current is not None:
             context.update(stamp_context(invoice, current))
-        context.update(pay_box_context(invoice))
-    return render_pdf(TEMPLATE, context, locale=invoice.contact.language)
+        context.update(pay_box_context(invoice))  # D-08-T04: the chain pay link and its QR code
+    context["pay_link"] = pay_link
+    return _render(TEMPLATE, context, locales)
 
 
 def revision_context(revision: Any) -> dict[str, Any]:
@@ -287,7 +325,7 @@ def revision_context(revision: Any) -> dict[str, Any]:
     with org_context(revision.organisation):
         invoice = Invoice.objects.get(pk=revision.invoice_id)  # its current revision, as now
         kept = (revision.snapshot or {}).get("pdf")
-        context = restore(kept) if kept else invoice_context(invoice)
+        context = relabel(restore(kept)) if kept else invoice_context(invoice)
         context.update(stamp_context(invoice, revision))
         # D-08-T05: every revision's PDF carries the invoice's one chain link (pays the current)
         context.update(
@@ -296,14 +334,39 @@ def revision_context(revision: Any) -> dict[str, Any]:
     return dict(context)
 
 
-def render_revision_pdf(revision: Any) -> bytes:
-    return render_pdf(
-        TEMPLATE, revision_context(revision), locale=revision.invoice.contact.language
-    )
+def relabel(context: dict[str, Any]) -> dict[str, Any]:
+    """A kept revision's names in the active language (X-02-T28): its amounts and numbers are
+    what was issued; tax component, tax code and payment-term names are stored per language, so
+    a French rendition of a revision issued from an English screen reads TPS / TVQ, not GST /
+    QST. Snapshots older than X-02 (no ids kept) print as stored."""
+    from numo9.contacts.models import PaymentTerm
+    from numo9.tax.models import TaxCode, TaxComponent
+
+    for tax in context.get("taxes") or []:
+        component = (
+            TaxComponent.objects.filter(key=tax.get("key")).order_by("-effective_from").first()
+        )
+        if component is not None:
+            tax["name"] = component.name
+    for line in context.get("lines") or []:
+        code = TaxCode.objects.filter(pk=line.get("tax_code_id")).first()
+        if line.get("tax_code_id") and code is not None:
+            line["tax_code"] = code.name
+    if context.get("terms_id"):
+        term = PaymentTerm.objects.filter(pk=context["terms_id"]).first()
+        if term is not None:
+            context["terms"] = term.name
+    return context
 
 
-def render_credit_note_pdf(note: CreditNote) -> bytes:
-    return render_pdf(CREDIT_NOTE_TEMPLATE, credit_note_context(note), locale=note.contact.language)
+def render_revision_pdf(revision: Any, *, locales: Any = None) -> bytes:
+    locales = locales or _locales("invoice", revision.invoice, revision.revision)
+    return _render(TEMPLATE, _in_language(locales, revision_context, revision), locales)
+
+
+def render_credit_note_pdf(note: CreditNote, *, locales: Any = None) -> bytes:
+    locales = locales or _locales("credit_note", note)
+    return _render(CREDIT_NOTE_TEMPLATE, _in_language(locales, credit_note_context, note), locales)
 
 
 # ---- quotes (D-02-T10) -------------------------------------------------------------------------
@@ -373,10 +436,26 @@ def quote_context(quote: Any) -> dict[str, Any]:
                 "summary": quote.summary,
                 "expiry_date": quote.expiry_date,
                 "deposit": deposit_amount(quote) if quote.deposit_type != "none" else None,
+                "acceptance": _acceptance(quote),
             }
         )
         return base
 
 
-def render_quote_pdf(quote: Any) -> bytes:
-    return render_pdf(QUOTE_TEMPLATE, quote_context(quote), locale=quote.contact.language)
+def _acceptance(quote: Any) -> dict[str, Any] | None:
+    """The e-signature block (X-02-T31): who accepted online, when, and the evidence hash."""
+    from .models import QuoteAcceptance
+
+    found = QuoteAcceptance.objects.filter(quote=quote).first()
+    if found is None:
+        return None
+    return {
+        "name": found.typed_name,
+        "date": found.accepted_at.date(),
+        "sha": found.pdf_sha256,
+    }
+
+
+def render_quote_pdf(quote: Any, *, locales: Any = None) -> bytes:
+    locales = locales or _locales("quote", quote)
+    return _render(QUOTE_TEMPLATE, _in_language(locales, quote_context, quote), locales)

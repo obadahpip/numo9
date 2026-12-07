@@ -1,0 +1,18 @@
+Refined Interiors Inc.
+NUMO9
+Les chiffres bâtissent un avenir meilleur
+Sommaire des taxes
+Refined Interiors Inc.
+du 1 avr. 2026 au 30 juin 2026
+Méthode : Accumulation (par défaut de l’organisation) · Livre comptable
+ASSIETTE TAXES RÉCUPÉRABLE NON RÉCUPÉRABLE
+Ventes — taxe perçue
+TVH (hst_on)
+sales.ON.standard 1 500,00 $ 195,00 $ 0,00 $ 0,00 $
+Achats — CTI et RTI
+TVH (hst_on)
+purchase.ON.standard 1 200,00 $ 156,00 $ 143,00 $ 13,00 $
+Total de la taxe perçue 1 500,00 $ 195,00 $ 0,00 $ 0,00 $
+Total des CTI et des RTI 1 200,00 $ 156,00 $ 143,00 $ 13,00 $
+Taxe nette (perçue − récupérable) 52,00 $
+Préparé avec Numo9 Page 1 de 1

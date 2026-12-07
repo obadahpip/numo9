@@ -34023,3 +34023,542 @@ msgstr ""
 
 msgid "Import audit report"
 msgstr ""
+
+msgid "Not chosen"
+msgstr ""
+
+msgid "Bilingual (English and French)"
+msgstr ""
+
+msgid "Same as documents"
+msgstr ""
+
+msgid "document language"
+msgstr ""
+
+msgid "English, French or bilingual; empty: Quebec rule, then the organisation's."
+msgstr ""
+
+msgid "email language"
+msgstr ""
+
+msgid "Empty: the language of its documents."
+msgstr ""
+
+msgid "Contact's choice"
+msgstr ""
+
+msgid "Quebec contact"
+msgstr ""
+
+msgid "Organisation's document language"
+msgstr ""
+
+msgid "Default (English)"
+msgstr ""
+
+msgid "Same as the original issue"
+msgstr ""
+
+msgid "Regenerated in another language"
+msgstr ""
+
+msgid "document kind"
+msgstr ""
+
+msgid "rendition"
+msgstr ""
+
+msgid "second language"
+msgstr ""
+
+msgid "why this language"
+msgstr ""
+
+msgid "issued document language"
+msgstr ""
+
+msgid "issued document languages"
+msgstr ""
+
+msgid "Regenerate an issued quote, invoice, credit note or statement in another language"
+msgstr ""
+
+msgid "Regenerate an issued purchase order in another language"
+msgstr ""
+
+msgid "There's no such document."
+msgstr ""
+
+msgid "This document hasn't been issued yet: it prints in its contact's language."
+msgstr ""
+
+msgid "There's no such rendition of this document."
+msgstr ""
+
+msgid "Chosen for this document"
+msgstr ""
+
+msgid "This document has been issued: its language is kept. Regenerate it in the other language instead."
+msgstr ""
+
+msgid "How to pay"
+msgstr ""
+
+msgid "Pay online: %(link)s"
+msgstr ""
+
+msgctxt "payee"
+msgid "To"
+msgstr ""
+
+msgid "%(stamp)s — supersedes the version issued on %(date)s"
+msgstr ""
+
+msgid "Acceptance"
+msgstr ""
+
+msgid "Accepted electronically by %(name)s on %(date)s."
+msgstr ""
+
+msgid "Evidence of acceptance (SHA-256 of the PDF accepted): %(hash)s"
+msgstr ""
+
+msgid "To accept this quote, accept it online from the link in our email, or sign below and send it back to us."
+msgstr ""
+
+msgid "Signature"
+msgstr ""
+
+msgid "Remittance advice"
+msgstr ""
+
+msgid "Our bill"
+msgstr ""
+
+msgid "Discount taken"
+msgstr ""
+
+msgid "Discounts taken"
+msgstr ""
+
+msgid "Total paid (%(currency)s)"
+msgstr ""
+
+msgid "This payment settles the invoices listed above. Thank you."
+msgstr ""
+
+msgid "EFT file %(number)s"
+msgstr ""
+
+msgid "Total number of T4 slips filed"
+msgstr ""
+
+msgid "Employer's CPP contributions"
+msgstr ""
+
+msgid "Employer's second CPP contributions"
+msgstr ""
+
+msgid "Employer's EI premiums"
+msgstr ""
+
+msgid "Total deductions reported"
+msgstr ""
+
+msgid "Minus: remittances"
+msgstr ""
+
+msgid "Balance due"
+msgstr ""
+
+msgid "Total number of T4A slips filed"
+msgstr ""
+
+msgid "Other information amounts not reported in another box"
+msgstr ""
+
+msgid "Total number of T5 slips filed"
+msgstr ""
+
+msgid "T4 Summary"
+msgstr ""
+
+msgid "T4A Summary"
+msgstr ""
+
+msgid "T5 Summary"
+msgstr ""
+
+msgid "Tax year %(year)s"
+msgstr ""
+
+msgid "Remittances for the year are not available yet: the balance due or overpayment is shown once they are."
+msgstr ""
+
+msgid "This is a readable copy of the Summary. The Summary filed with the Canada Revenue Agency is the XML return."
+msgstr ""
+
+msgid "Your %(slip)s slip for %(year)s"
+msgstr ""
+
+msgid "Hello %(name)s,"
+msgstr ""
+
+msgid "Enclosed is your %(title)s for the %(year)s tax year. Use it to complete your income tax and benefit return."
+msgstr ""
+
+msgid "We filed the same information with the Canada Revenue Agency. If something looks wrong, contact us before you file your return."
+msgstr ""
+
+msgid "Keep this letter and the slip with your tax records."
+msgstr ""
+
+msgid "RL-1 Summary"
+msgstr ""
+
+msgid "Source deductions remittance summary"
+msgstr ""
+
+msgid "Source deductions and employer contributions summary"
+msgstr ""
+
+msgid "Agency"
+msgstr ""
+
+msgid "Remitter type"
+msgstr ""
+
+msgid "(moved from %(day)s: weekend or holiday)"
+msgstr ""
+
+msgid "Gross payroll"
+msgstr ""
+
+msgid "Employees in the last pay period"
+msgstr ""
+
+msgid "Amount by component"
+msgstr ""
+
+msgid "Employer"
+msgstr ""
+
+msgid "Remittance amount"
+msgstr ""
+
+msgid "Pay runs of the period"
+msgstr ""
+
+msgid "Share of the remittance"
+msgstr ""
+
+msgid "off-cycle"
+msgstr ""
+
+msgctxt "amount paid so far"
+msgid "Paid"
+msgstr ""
+
+msgid "AP aging"
+msgstr ""
+
+msgid "AP aging detail"
+msgstr ""
+
+msgid "AP control"
+msgstr ""
+
+msgid "AR aging"
+msgstr ""
+
+msgid "AR aging detail"
+msgstr ""
+
+msgid "AR control"
+msgstr ""
+
+msgid "Account transactions"
+msgstr ""
+
+msgid "Accounting book to tax book by account: the accounting balance, accounting-only and tax-only entries, the tax balance and the journals behind each difference."
+msgstr ""
+
+msgid "Accounts payable reconciliation"
+msgstr ""
+
+msgid "Accounts receivable reconciliation"
+msgstr ""
+
+msgid "Aged payables summary"
+msgstr ""
+
+msgid "Aged receivables summary"
+msgstr ""
+
+msgid "Assets, liabilities and equity on a date, with comparisons."
+msgstr ""
+
+msgid "BS"
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Barcode"
+msgstr ""
+
+msgid "Book rate (%)"
+msgstr ""
+
+msgid "COGS account"
+msgstr ""
+
+msgid "Cash flow statement"
+msgstr ""
+
+msgid "Cash flow statement (direct method)"
+msgstr ""
+
+msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
+msgstr ""
+
+msgid "Default tax code"
+msgstr ""
+
+msgid "Each customer's open invoices, credit notes and prepayments on a date, in their aging bucket."
+msgstr ""
+
+msgid "Each supplier's open bills and unused supplier credits on a date, in their aging bucket."
+msgstr ""
+
+msgid "Every posted line of each account for a period, with opening, running and closing balances."
+msgstr ""
+
+msgid "FX"
+msgstr ""
+
+msgid "General ledger detail"
+msgstr ""
+
+msgid "Income taxes"
+msgstr ""
+
+msgid "Inventory account"
+msgstr ""
+
+msgid "Journal report"
+msgstr ""
+
+msgid "Name (French)"
+msgstr ""
+
+msgid "One account's posted lines for a period, with a running balance."
+msgstr ""
+
+msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
+msgstr ""
+
+msgid "Other operating cash flows"
+msgstr ""
+
+msgid "P&L"
+msgstr ""
+
+msgid "Parent code"
+msgstr ""
+
+msgid "Payments to suppliers"
+msgstr ""
+
+msgid "Purchased"
+msgstr ""
+
+msgid "Realised gains and losses on settled foreign-currency documents and unrealised ones from period-end revaluations, journal by journal."
+msgstr ""
+
+msgid "Receipts from customers"
+msgstr ""
+
+msgid "Require a contact"
+msgstr ""
+
+msgid "Require a tracking category"
+msgstr ""
+
+msgid "Require an attachment"
+msgstr ""
+
+msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
+msgstr ""
+
+msgid "Sales taxes"
+msgstr ""
+
+msgid "Sold"
+msgstr ""
+
+msgid "Statement of retained earnings"
+msgstr ""
+
+msgid "Sub-type"
+msgstr ""
+
+msgid "System role"
+msgstr ""
+
+msgid "The accounts payable control account against the open bills and supplier credits on a date; any difference names the journals posted without a supplier."
+msgstr ""
+
+msgid "The accounts receivable control account against the open invoices, credits and prepayments on a date; any difference names the journals posted without a customer."
+msgstr ""
+
+msgid "The posted journals of a period with their lines."
+msgstr ""
+
+msgid "What each customer owes on a date, split by how long it has been due: current, 1–30, 31–60, 61–90 and over 90 days."
+msgstr ""
+
+msgid "What the organisation owes each supplier on a date, split by how long it has been due: current, 1–30, 31–60, 61–90 and over 90 days."
+msgstr ""
+
+msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
+msgstr ""
+
+msgid "accepted"
+msgstr ""
+
+msgid "account history"
+msgstr ""
+
+msgid "aged creditors"
+msgstr ""
+
+msgid "aged debtors"
+msgstr ""
+
+msgid "currency gain"
+msgstr ""
+
+msgid "day book"
+msgstr ""
+
+msgid "declined"
+msgstr ""
+
+msgid "direct method"
+msgstr ""
+
+msgid "exchange"
+msgstr ""
+
+msgid "expired"
+msgstr ""
+
+msgid "income statement"
+msgstr ""
+
+msgid "indirect method"
+msgstr ""
+
+msgid "invoiced"
+msgstr ""
+
+msgid "journals"
+msgstr ""
+
+msgid "ledger detail"
+msgstr ""
+
+msgid "movements in equity"
+msgstr ""
+
+msgid "net income"
+msgstr ""
+
+msgid "open bills"
+msgstr ""
+
+msgid "open invoices"
+msgstr ""
+
+msgid "receipts and payments"
+msgstr ""
+
+msgid "retained earnings"
+msgstr ""
+
+msgid "running balance"
+msgstr ""
+
+msgid "statement of cash flows"
+msgstr ""
+
+msgid "sub-ledger"
+msgstr ""
+
+msgid "two books"
+msgstr ""
+
+msgid "viewed"
+msgstr ""
+
+msgctxt "book"
+msgid "Accounting"
+msgstr ""
+
+msgctxt "book"
+msgid "Adjustments"
+msgstr ""
+
+msgctxt "book"
+msgid "Tax"
+msgstr ""
+
+msgid "Authenticator app turned on"
+msgstr ""
+
+msgid "An authenticator app was turned on for your Numo9 account."
+msgstr ""
+
+msgid "Authenticator app turned off"
+msgstr ""
+
+msgid "The authenticator app of your Numo9 account was turned off."
+msgstr ""
+
+msgid "New recovery codes"
+msgstr ""
+
+msgid "A new set of recovery codes for two-step verification was created for your Numo9 account. The previous codes no longer work."
+msgstr ""
+
+msgid "Your email address was changed"
+msgstr ""
+
+msgid "The email address of your Numo9 account was changed from %(from_email)s to %(to_email)s."
+msgstr ""
+
+msgid "An email address was removed"
+msgstr ""
+
+msgid "%(deleted_email)s was removed from your Numo9 account."
+msgstr ""
+
+msgid "Your password was set"
+msgstr ""
+
+msgid "A password was set for your Numo9 account."
+msgstr ""
+
+msgid "Revised invoice %(number)s from %(organisation)s"
+msgstr ""
+
+msgid "Hello,\n\nHere is revised invoice %(number)s (revision %(revision)s) for %(amount_due)s, due %(due_date)s. It replaces the version sent before. The PDF is attached.\n\nThank you for your business."
+msgstr ""
+
+msgid "These custom fields have no French label, so French readers see the English one: %(fields)s. Add the French label in Settings › Custom fields."
+msgstr ""
+
+msgid "There's no such sample document."
+msgstr ""

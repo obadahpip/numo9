@@ -68,7 +68,7 @@ def test_switch_to_french_then_next_portal_email_is_french(
         to_ana = EmailMessage.objects.filter(to_email=w.ana.email).order_by("-pk").first()
         to_sam = EmailMessage.objects.filter(to_email=w.sam.email).order_by("-pk").first()
     assert to_ana is not None and to_ana.language == "fr-ca"
-    assert to_ana.subject.startswith("Sam Patel : ")  # French typography of the title
+    assert to_ana.subject.startswith("Sam Patel\N{NO-BREAK SPACE}: ")  # French typography
     assert to_sam is not None and to_sam.language == "en-ca"  # each person their own language
 
     # back to English: the next email is English again

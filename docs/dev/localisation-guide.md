@@ -80,7 +80,20 @@ your new entries to the `.po` files rather than committing a full re-ordering.)
   `body.en-ca.txt`, `body.html.en-ca.mjml`… — add the French file next to each English one.
 - PDF templates use `{% translate "Invoice" %}` / `{% blocktranslate with number=… %}`; the
   document's language comes from `DocumentLocaleResolver` (contact → Quebec rule → organisation →
-  en-CA), never from the sender's interface language.
+  en-CA), never from the sender's interface language, and is frozen when the document is issued
+  (`numo9.documents.issued`, X-02-T24).
+- Formats in PDFs (X-02-T26): `{% load documents %}` then `|money:document_locale`
+  (`1 234,56 $`), `|docdate:document_locale` (`7 nov. 2026`), `|date_long:document_locale`
+  (`7 novembre 2026`), `|percent:document_locale` (`13 %`) and `|quoted:document_locale`
+  (`« … »`). `<html lang>` is the BCP 47 tag (`fr-CA`), so prose (`p`, `.notes`, `td.text`) is
+  hyphenated in the document's language; amounts (`.num`) never are. The Inter / DejaVu Sans
+  fonts are embedded and carry every French glyph.
+- Bilingual layout (X-02-T39): the invoice, quote, credit note and statement load
+  `{% load i18n documents bilingual %}`. When the document has a second language
+  (`secondary_locale`: the contact chose « bilingual », or a bilingual rendition), each
+  `{% translate %}` label prints in both languages: « Facture / Invoice », stacked in table
+  headers. Sentences (`{% blocktranslate %}`) stay in the document's language. In `<title>`,
+  attributes and CSS, use `{% translate "…" as var %}`, which keeps one language.
 
 ## 3. ICU rules
 
@@ -107,7 +120,12 @@ your new entries to the `.po` files rather than committing a full re-ordering.)
   *e-mail* → *courriel*; *chéque* → *chèque*; *congé annuel* → *vacances*…
 - Statutory labels follow CRA / Revenu Québec French exactly (*TPS/TVH*, *TVQ*, *CTI/RTI*,
   *numéro d’entreprise (NE)*, *RPC/RRQ*, *AE*, *RQAP*, *Relevé 1*, *DPA*, *FNACC*).
-- The approved glossary (`docs/i18n/glossary_fr-CA.csv`, X-02) is loaded into the TMS and the lint.
+- The glossary `docs/i18n/glossary_fr-CA.csv` (X-02-T02; sources in
+  [French terminology sources](../i18n/sources.md)) is validated by
+  `python backend/tools/glossary_csv.py`. The `avoid` variants of every **approved** row are
+  fr-CA lint errors; rows still in review (`draft`, `open_question`) are warnings with
+  `--with-draft`. `python scripts/i18n/tms_bootstrap.py --glossary-only` replaces the Weblate
+  glossary component `glossary-fr-ca` with the CSV, so translators see the terms as hints.
 
 Checks: `python backend/tools/check_glossary.py` (en-CA) and
 `python scripts/i18n/glossary_lint.py` (en-CA + fr-CA).
@@ -142,6 +160,7 @@ release/* branch: the fr-CA missing-key gate is blocking (0 missing on every sur
 | `python backend/tools/check_i18n.py frontend --extracted frontend/.i18n/extracted.json` | every key in en-CA and fr-CA |
 | `python backend/tools/check_icu.py` | ICU validity, argument / placeholder parity EN ↔ FR |
 | `python backend/tools/check_glossary.py` and `python scripts/i18n/glossary_lint.py` | terminology |
+| `python backend/tools/fr_qa.py` (`--fix` repairs) | French typography: no-break space before `:` and inside « », `13 %`, `’`, no space before `;?!`; term consistency (X-02-T47) |
 | `python backend/tools/i18n_report.py` / `python manage.py i18n_report` | fr-CA counts per surface (backend, frontend, emails, PDFs, CMS, mobile) |
 | `python backend/tools/i18n_report.py --area portal --fail-on-missing` | the client portal alone (frontend `portal*` ids + `numo9/portal` msgids) — must be 0 missing (X-03-T12) |
 | `pnpm run lint:css` and `python tools/ci/check_logical_css.py` | logical (direction-agnostic) styles |
@@ -154,6 +173,10 @@ release/* branch: the fr-CA missing-key gate is blocking (0 missing on every sur
 - **Pseudo-locale `en-XA`** (`XA` in the switcher, dev and staging): every message accented,
   about 30 % longer and in brackets — text that stays plain English is hard-coded, and clipped
   layouts show up at once.
+- **French demo organisation** (X-02-T46, dev and staging):
+  `python manage.py seed_fr_demo --owner you@example.ca` creates Érablière Saint-Laurent inc.
+  (Montréal, GST/HST and QST registered), with French, English and bilingual customers and a
+  French revised invoice. Running it again changes nothing.
 - Use logical CSS (`ms-*`, `pe-*`, `text-start`, `border-s`) so a right-to-left language can be
   added later without layout changes.
 

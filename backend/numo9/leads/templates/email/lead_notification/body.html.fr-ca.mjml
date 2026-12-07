@@ -1,9 +1,9 @@
 {% extends "email/base.mjml" %}
-{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Nouveau prospect : {{ type }}</mj-text>
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Nouveau prospect : {{ type }}</mj-text>
         <mj-text padding="0 24px 12px"><strong>{{ name|default:"—" }}</strong> · {{ email }}{% if phone %} · {{ phone }}{% endif %}<br />{% if company %}{{ company }}{% endif %}{% if province %}{% if company %} · {% endif %}{{ province }}{% endif %}{% if client_count %} · {{ client_count }} clients{% endif %}</mj-text>{% if preferred_time or preferred_date %}
-        <mj-text padding="0 24px 12px">Moment préféré : {{ preferred_time|default:"—" }}{% if preferred_date %} · {{ preferred_date }}{% endif %}</mj-text>{% endif %}{% if message %}
+        <mj-text padding="0 24px 12px">Moment préféré : {{ preferred_time|default:"—" }}{% if preferred_date %} · {{ preferred_date }}{% endif %}</mj-text>{% endif %}{% if message %}
         <mj-text padding="0 24px 12px">{{ message|linebreaksbr }}</mj-text>{% endif %}
-        <mj-text font-size="13px" color="#5C6370" padding="0 24px 12px">Langue : {{ language }} · Source : {{ source }}{% if landing_path %} · arrivé sur {{ landing_path }}{% endif %} · Infolettre : {{ newsletter|yesno:"oui,non" }} · Nouveautés : {{ marketing|yesno:"oui,non" }}</mj-text>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 12px">Langue : {{ language }} · Source : {{ source }}{% if landing_path %} · arrivé sur {{ landing_path }}{% endif %} · Infolettre : {{ newsletter|yesno:"oui,non" }} · Nouveautés : {{ marketing|yesno:"oui,non" }}</mj-text>
         <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Ouvrir dans la console</mj-button>
         <mj-text font-size="13px" color="#5C6370" padding="0 24px">Répondez à ce courriel pour écrire directement à {% firstof name email %}.</mj-text>{% endblock %}
 {% block footer %}Vous recevez ce courriel parce qu’une règle d’acheminement vous envoie ces prospects.{% endblock %}

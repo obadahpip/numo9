@@ -14,6 +14,12 @@ export {
 export { Dialog, DialogClose, Drawer, type DialogProps, type DrawerProps } from "./Dialog";
 export { IconButton, type IconButtonProps } from "./IconButton";
 export { Input, INPUT_BASE, type InputProps } from "./Input";
+export {
+  LanguageChip,
+  languageChipText,
+  type ChipLanguage,
+  type LanguageChipProps,
+} from "./LanguageChip";
 export { RadioGroup, type RadioGroupProps, type RadioOption } from "./Radio";
 export { CheckIcon, Select, type SelectGroup, type SelectOption, type SelectProps } from "./Select";
 export { Spinner } from "./Spinner";
