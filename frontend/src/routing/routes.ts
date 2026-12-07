@@ -1328,6 +1328,11 @@ export function practiceServicesUrl(practice: string): string {
   return `/p/${practice}/services`;
 }
 
+/** What clients bought in the portal (P-03-T10): status and links. */
+export function practiceServiceSalesUrl(practice: string): string {
+  return `/p/${practice}/service-sales`;
+}
+
 /** The practice's engagements (O-02-T12): board, list, detail. */
 export function practiceEngagementsUrl(practice: string): string {
   return `/p/${practice}/engagements`;

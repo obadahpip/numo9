@@ -86,6 +86,11 @@ urlpatterns = [
         name="practice-payments-onboarding-link",
     ),
     path(
+        "practice/service-sales",
+        practice_api.PracticeServiceSalesView.as_view(),
+        name="practice-service-sales",
+    ),
+    path(
         "practice/payments/gateway/refresh",
         practice_api.PracticeRefreshView.as_view(),
         name="practice-payments-refresh",

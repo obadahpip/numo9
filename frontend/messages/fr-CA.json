@@ -9741,7 +9741,8 @@
       "services": "Services",
       "engagements": "Mandats",
       "requests": "Demandes",
-      "deadlines": "Échéances"
+      "deadlines": "Échéances",
+      "serviceSales": "Ventes de services"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -14557,5 +14558,37 @@
       "title": "Confirmation de votre paiement…"
     },
     "statusWithEngagement": "{status} · {engagement}"
+  },
+  "practiceServiceSales": {
+    "allStatuses": "Tous",
+    "bill": {
+      "disabled": "Non créée (paramètre du client)",
+      "noAccounting": "Non créée (sans Comptabilité)",
+      "recorded": "Enregistrée"
+    },
+    "col": {
+      "bill": "Facture du client",
+      "client": "Client",
+      "date": "Date",
+      "engagement": "Mandat",
+      "invoice": "Facture",
+      "service": "Service",
+      "status": "Statut",
+      "total": "Total"
+    },
+    "empty": "Aucune vente pour le moment. Vos clients achètent les services marqués « Les clients peuvent l'acheter dans le portail ».",
+    "intro": "Ce que vos clients ont acheté dans le portail, avec la facture, le mandat et leur facture fournisseur.",
+    "loadError": "Les ventes n'ont pas pu être chargées. Réessayez dans un instant.",
+    "loading": "Chargement des ventes…",
+    "none": "—",
+    "status": {
+      "expired": "Paiement expiré",
+      "failed": "Paiement refusé",
+      "fulfilled": "Payé",
+      "open": "En attente du paiement",
+      "processing": "Paiement en attente"
+    },
+    "statusFilter": "Statut",
+    "title": "Ventes de services"
   }
 }

@@ -10,6 +10,10 @@ practice admins) is checked in the view.
 - ``POST practice/payments/gateway/connect`` — the practice's Express account (once) and an
   Account Session secret; ``POST …/onboarding-link`` (hosted fallback returning to
   ``/p/<practice>/settings/payments``); ``POST …/refresh``.
+- ``GET practice/service-sales`` (P-03-T10) — what clients bought in the portal (``?status=``,
+  ``?organisation=``): date, client, service, total, status, the practice's invoice (linked when the
+  person may open the billing organisation), the engagement and the client's bill (number and link
+  only for people who may open that client) — ``practice.services.view``.
 """
 
 from __future__ import annotations
@@ -24,10 +28,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.audit.service import record
-from numo9.catalogue.drf import CORE
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.i18n import errors
 from numo9.i18n.errors import CatalogueError, api_error
-from numo9.rbac.drf import AUTHENTICATED, requires_permission
+from numo9.rbac.drf import AUTHENTICATED, checks_practice_permission, requires_permission
 from numo9.rbac.resolver import has_practice_perm
 from numo9.tenancy.models import Practice
 
@@ -161,3 +165,104 @@ class PracticeRefreshView(APIView):
     def post(self, request: Request) -> Response:
         practice = _practice(request)
         return Response(payload(practice, onboarding.refresh(_required(practice))))
+
+
+# ---- service sales (P-03-T10): what clients bought in the portal ---------------------------------
+
+
+def _sales_practice(request: Request) -> Practice:
+    from numo9.workspace.api import resolve_practice
+
+    practice = resolve_practice(request)
+    if not has_practice_perm(request.user, practice, "practice.services.view"):
+        raise api_error(errors.PERMISSION_DENIED, action="practice.services.view")
+    return practice
+
+
+def sale_row(purchase: Any, practice: Practice, visible: set[int]) -> dict[str, Any]:
+    """One purchase as the practice sees it; the client's bill only when the person may open the
+    client organisation (A-01 access), the practice's invoice in its billing organisation."""
+    from .models import PurchaseStatus
+
+    engagement = purchase.engagement
+    books = purchase.billing_organisation
+    invoice = purchase.invoice
+    bill = purchase.bill if purchase.organisation_id in visible else None
+    return {
+        "id": str(purchase.public_id),
+        "created_at": purchase.created_at.isoformat(),
+        "organisation": {
+            "id": str(purchase.organisation.public_id),
+            "name": purchase.organisation.name,
+        },
+        "service": {"id": str(purchase.service.public_id), "name": purchase.description},
+        "total": f"{purchase.total:.2f}",
+        "currency": purchase.currency,
+        "status": purchase.status,
+        "status_label": str(PurchaseStatus(purchase.status).label),
+        "failure_message": purchase.failure_message,
+        "invoice": (
+            None
+            if invoice is None or books is None
+            else {
+                "number": purchase.invoice_number,
+                "href": f"/o/{books.public_id}/sales/invoices/{invoice.public_id}"
+                if books.pk in visible
+                else None,
+            }
+        ),
+        "engagement": (
+            None
+            if engagement is None
+            else {
+                "number": engagement.number,
+                "href": f"/p/{practice.public_id}/engagements/{engagement.public_id}",
+            }
+        ),
+        "bill": {
+            "outcome": purchase.bill_outcome,
+            "number": purchase.bill_number if bill is not None else "",
+            "href": f"/o/{purchase.organisation.public_id}/purchases/bills/{bill.public_id}"
+            if bill is not None
+            else None,
+        },
+    }
+
+
+class PracticeServiceSalesView(APIView):
+    @requires_permission(AUTHENTICATED)
+    @checks_practice_permission("practice.services.view")
+    @requires_feature("practice.services.read")
+    @extend_schema(
+        operation_id="practice_service_sales",
+        summary="Services clients bought in the portal: status and links (filters status, client)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request) -> Response:
+        from numo9.tenancy.access import accessible_organisations
+        from numo9.tenancy.context import practice_context
+
+        from .models import ServicePurchase
+
+        practice = _sales_practice(request)
+        visible = set(accessible_organisations(request.user).values_list("pk", flat=True))
+        with practice_context(practice):
+            rows = ServicePurchase.objects.filter(deleted_at__isnull=True).select_related(
+                "organisation", "service", "engagement", "bill", "invoice", "billing_organisation"
+            )
+            status = request.query_params.get("status") or ""
+            if status:
+                rows = rows.filter(status=status)
+            client = request.query_params.get("organisation") or ""
+            if client:
+                rows = rows.filter(organisation__public_id=client)
+            sales = [
+                sale_row(p, practice, visible) for p in rows.order_by("-created_at", "-id")[:500]
+            ]
+        return Response(
+            {
+                "practice": {"id": str(practice.public_id), "name": practice.name},
+                "count": len(sales),
+                "sales": sales,
+            }
+        )

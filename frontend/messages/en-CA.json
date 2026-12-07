@@ -9741,7 +9741,8 @@
       "services": "Services",
       "engagements": "Engagements",
       "requests": "Requests",
-      "deadlines": "Deadlines"
+      "deadlines": "Deadlines",
+      "serviceSales": "Service sales"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -14557,5 +14558,37 @@
       "title": "Confirming your payment…"
     },
     "statusWithEngagement": "{status} · {engagement}"
+  },
+  "practiceServiceSales": {
+    "allStatuses": "All",
+    "bill": {
+      "disabled": "Skipped (client's setting)",
+      "noAccounting": "Skipped (no Accounting)",
+      "recorded": "Recorded"
+    },
+    "col": {
+      "bill": "Client's bill",
+      "client": "Client",
+      "date": "Date",
+      "engagement": "Engagement",
+      "invoice": "Invoice",
+      "service": "Service",
+      "status": "Status",
+      "total": "Total"
+    },
+    "empty": "No sales yet. Clients buy services you mark \"Clients can buy it in the portal\".",
+    "intro": "What your clients bought in the portal, with the invoice, engagement and their bill.",
+    "loadError": "The sales couldn't be loaded. Try again in a moment.",
+    "loading": "Loading sales…",
+    "none": "—",
+    "status": {
+      "expired": "Checkout expired",
+      "failed": "Payment failed",
+      "fulfilled": "Paid",
+      "open": "Waiting for payment",
+      "processing": "Payment pending"
+    },
+    "statusFilter": "Status",
+    "title": "Service sales"
   }
 }
