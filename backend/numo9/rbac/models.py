@@ -300,6 +300,7 @@ class ApprovalDocumentType(models.TextChoices):
     PAY_RUN = "pay_run", _("Pay run")
     EXPENSE_CLAIM = "expense_claim", _("Expense claim")
     TAX_PAYMENT = "tax_payment", _("Tax payment")
+    REFUND = "refund", _("Online refund")
 
 
 class ApprovalLimit(OrgOwnedModel):

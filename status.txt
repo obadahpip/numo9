@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2143   Remaining: 644   Progress: 76.89%
+TOTAL ATOMIC TASKS: 2787   Completed: 2144   Remaining: 643   Progress: 76.93%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2782,7 +2782,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 [P-05]
 ✅ P-05-T01 — Figma: list, refund dialog with posting preview, dispute detail with evidence checklist
 ✅ P-05-T02 — OnlineRefund (payment, amount, reason, stripe_refund_id unique, status, je FK) and PaymentDispute (payment, stripe_dispute_id unique, reason, amount, status, evidence_due_by, outcome, fee) models + migration
-❌ P-05-T03 — Refund service: validate limits/permissions, create Stripe refund (idempotency), posting reversal via D-05/D-06, locked-period rule
+✅ P-05-T03 — Refund service: validate limits/permissions, create Stripe refund (idempotency), posting reversal via D-05/D-06, locked-period rule
 ❌ P-05-T04 — Handlers charge.refunded, refund.updated (incl. refunds created in Stripe dashboard) → reconcile local records
 ❌ P-05-T05 — Dispute handlers charge.dispute.created/updated/closed → status, notifications, posting on lost (reverse + fee), reinstate on won
 ❌ P-05-T06 — Evidence pack builder (invoice PDF current revision + revision history, receipt, emails log, signed engagement if service) and submit to Stripe

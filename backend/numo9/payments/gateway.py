@@ -154,6 +154,20 @@ class OrgPaymentGateway(Protocol):
         """The session with its payment intent and latest charge expanded."""
         ...
 
+    def create_refund(
+        self,
+        account: str,
+        *,
+        payment_intent: str,
+        amount: int,
+        reason: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """A refund of the payment intent on the connected account (P-05-T03); amount in cents;
+        ``reason``: Stripe's ``requested_by_customer`` / ``duplicate`` / ``fraudulent``, or ""."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -415,6 +429,32 @@ class StripeConnectGateway:
                     session,
                     params={"expand": ["payment_intent.latest_charge"]},
                     options={"stripe_account": account},
+                )
+            )
+        )
+
+    def create_refund(
+        self,
+        account: str,
+        *,
+        payment_intent: str,
+        amount: int,
+        reason: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "payment_intent": payment_intent,
+            "amount": amount,
+            "metadata": metadata,
+        }
+        if reason:
+            params["reason"] = reason
+        return _plain(
+            self._call(
+                lambda: self.client.v1.refunds.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
                 )
             )
         )

@@ -274,4 +274,7 @@ def test_document_types() -> None:
         "bill",
         "purchase_order",
         "pay_run",
+        "expense_claim",  # E-04
+        "tax_payment",  # G-09
+        "refund",  # P-05-T03: online refunds
     }

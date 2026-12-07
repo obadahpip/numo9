@@ -33522,6 +33522,36 @@ msgstr "contestation de paiement"
 msgid "payment disputes"
 msgstr "contestations de paiement"
 
+msgid "Refund online payments (card or pre-authorized debit) to customers, within the organisation's approval limit for online refunds"
+msgstr "Rembourser aux clients des paiements en ligne (carte ou prélèvement préautorisé), dans la limite d'approbation de l'organisation pour les remboursements en ligne"
+
+msgid "Respond to card disputes: build and submit the evidence to Stripe"
+msgstr "Répondre aux contestations de paiement par carte : préparer et soumettre les preuves à Stripe"
+
+msgid "This pre-authorized debit is still processing, so it can't be refunded yet. Wait until it clears (or fails — then nothing needs refunding)."
+msgstr "Ce prélèvement préautorisé est encore en traitement : il ne peut pas encore être remboursé. Attendez qu'il soit encaissé (ou refusé — il n'y aura alors rien à rembourser)."
+
+msgid "Only a payment that went through can be refunded; this one is %(status)s."
+msgstr "Seul un paiement qui a abouti peut être remboursé; celui-ci est %(status)s."
+
+msgid "This payment is disputed: the card network holds the money until the dispute closes. Respond to the dispute instead of refunding."
+msgstr "Ce paiement est contesté : le réseau de cartes retient l'argent jusqu'à la fermeture de la contestation. Répondez à la contestation plutôt que de rembourser."
+
+msgid "Refund between 0.01 and %(left)s — what this payment has left to refund."
+msgstr "Remboursez entre 0,01 et %(left)s — ce qu'il reste à rembourser sur ce paiement."
+
+msgid "refund online payments"
+msgstr "rembourser des paiements en ligne"
+
+msgid "Refund of Stripe %(intent)s paid %(date)s — that period is locked"
+msgstr "Remboursement de Stripe %(intent)s payé le %(date)s — cette période est verrouillée"
+
+msgid "Online refund"
+msgstr "Remboursement en ligne"
+
+msgid "Refund of an online payment from Stripe Clearing"
+msgstr "Remboursement d'un paiement en ligne depuis le compte d'attente Stripe"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -9255,7 +9255,7 @@
         "checkHelp": "See whether someone can approve a document of this amount with today's limits.",
         "colAmount": "Up to (CAD)",
         "colWho": "Person or role",
-        "docType": "{type, select, journal {Écritures manuelles} invoice {Factures} bill {Factures fournisseurs} purchase_order {Bons de commande} pay_run {Paies} expense_claim {Demandes de remboursement de dépenses} tax_payment {Paiements des taxes et impôts} other {{type}}}",
+        "docType": "{type, select, journal {Écritures manuelles} invoice {Factures} bill {Factures fournisseurs} purchase_order {Bons de commande} pay_run {Paies} expense_claim {Demandes de remboursement de dépenses} tax_payment {Paiements des taxes et impôts} refund {Remboursements en ligne} other {{type}}}",
         "edit": "Change the limit of {who}",
         "editShort": "Change",
         "heading": "Approval limits",

@@ -72,6 +72,7 @@ class FakeConnectGateway:
         cls.transactions = {}
         cls.sessions = {}
         cls.refunds = {}
+        cls.refund_status = "succeeded"
         cls.disputes = {}
         cls.files = []
 
@@ -217,6 +218,26 @@ class FakeConnectGateway:
     def retrieve_checkout_session(self, account: str, session: str) -> dict[str, Any]:
         self._call("retrieve_checkout_session", account=account, session=session)
         return copy.deepcopy(type(self).sessions[session])
+
+    def create_refund(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call("create_refund", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            refund = f"re_fake{len(cls.refunds) + 1:06d}"
+            cls.refunds[refund] = {
+                "id": refund,
+                "object": "refund",
+                "amount": params["amount"],
+                "payment_intent": params["payment_intent"],
+                "status": cls.refund_status,
+                "reason": params.get("reason") or None,
+                "metadata": params["metadata"],
+            }
+            cls.by_key[key] = refund
+        return copy.deepcopy(cls.refunds[cls.by_key[key]])
+
+    refund_status: str = "succeeded"
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

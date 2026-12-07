@@ -9255,7 +9255,7 @@
         "checkHelp": "See whether someone can approve a document of this amount with today's limits.",
         "colAmount": "Up to (CAD)",
         "colWho": "Person or role",
-        "docType": "{type, select, journal {Manual journals} invoice {Invoices} bill {Bills} purchase_order {Purchase orders} pay_run {Pay runs} expense_claim {Expense claims} tax_payment {Tax payments} other {{type}}}",
+        "docType": "{type, select, journal {Manual journals} invoice {Invoices} bill {Bills} purchase_order {Purchase orders} pay_run {Pay runs} expense_claim {Expense claims} tax_payment {Tax payments} refund {Online refunds} other {{type}}}",
         "edit": "Change the limit of {who}",
         "editShort": "Change",
         "heading": "Approval limits",

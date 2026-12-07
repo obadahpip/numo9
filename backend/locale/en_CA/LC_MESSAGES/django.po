@@ -31792,3 +31792,33 @@ msgstr ""
 
 msgid "payment disputes"
 msgstr ""
+
+msgid "Refund online payments (card or pre-authorized debit) to customers, within the organisation's approval limit for online refunds"
+msgstr ""
+
+msgid "Respond to card disputes: build and submit the evidence to Stripe"
+msgstr ""
+
+msgid "This pre-authorized debit is still processing, so it can't be refunded yet. Wait until it clears (or fails — then nothing needs refunding)."
+msgstr ""
+
+msgid "Only a payment that went through can be refunded; this one is %(status)s."
+msgstr ""
+
+msgid "This payment is disputed: the card network holds the money until the dispute closes. Respond to the dispute instead of refunding."
+msgstr ""
+
+msgid "Refund between 0.01 and %(left)s — what this payment has left to refund."
+msgstr ""
+
+msgid "refund online payments"
+msgstr ""
+
+msgid "Refund of Stripe %(intent)s paid %(date)s — that period is locked"
+msgstr ""
+
+msgid "Online refund"
+msgstr ""
+
+msgid "Refund of an online payment from Stripe Clearing"
+msgstr ""
