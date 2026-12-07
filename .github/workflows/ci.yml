@@ -108,6 +108,18 @@ jobs:
           python tools/compile_messages.py --quiet
           python manage.py permcat_docs --check
 
+      - name: Data dictionary complete and up to date — every model described (T-04-T06)
+        run: python manage.py datadict_docs --check
+
+      - name: Public API reference page up to date (T-04-T07)
+        run: python manage.py public_api_docs --check
+
+      - name: Training library catalogue in step with docs/training (T-03-T15)
+        run: python manage.py training_catalogue --check
+
+      - name: Cut-over checklist steps in step with the runbook (T-05-T02)
+        run: python manage.py seed_cutover_checklist --check
+
       - name: Permission declarations — canary, an undeclared fixture view must fail (A-03-T06)
         run: |
           if python manage.py permission_check --quiet --urlconf tests.testapp.rbac_urls_ci_canary; then
@@ -424,10 +436,31 @@ jobs:
           cache-dependency-path: docs/requirements.txt
 
       - name: Install MkDocs
-        run: pip install -r docs/requirements.txt
+        run: pip install -r docs/requirements.txt pytest==9.2.0
+
+      - name: Docs tooling tests (T-04)
+        run: python -m pytest -q -p no:cacheprovider tools/docs/tests
+
+      - name: PDF books reference existing nav pages (T-04-T01)
+        run: python tools/docs/build_pdf.py --check
+
+      - name: Docs QA — en-CA spelling, typos, no Xero wording (T-04-T15)
+        run: python tools/docs/docs_qa.py
+
+      - name: In-app Help index up to date with the guides (T-04-T14)
+        run: python tools/docs/build_help_index.py --check
+
+      - name: Every alert rule links to an existing runbook entry (T-04-T12)
+        run: python tools/docs/check_runbook_links.py infra
 
       - name: mkdocs build --strict
         run: mkdocs build --strict
+
+      - name: System libraries for WeasyPrint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+
+      - name: Quick-reference cards build within 2 pages each (T-03-T14)
+        run: python tools/docs/build_pdf.py --kind quickref --out /tmp/quickref
 
   infra:
     # S-02-T02: OpenTofu fmt/validate/test (mocked hcloud provider, no credentials) and the

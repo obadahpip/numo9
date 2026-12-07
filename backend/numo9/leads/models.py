@@ -55,6 +55,10 @@ class PreferredTime(models.TextChoices):
 
 
 class Lead(models.Model):
+    """A website enquiry (Q-02): contact, demo, partner or newsletter form — the visitor's
+    details, first-touch source (UTM / referral), CASL consent record, status and assignee.
+    Platform data."""
+
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     type = models.CharField(_("type"), max_length=16, choices=LeadType.choices)
     # ---- the visitor (personal data: minimal, removed by the retention job) ----
@@ -179,6 +183,9 @@ class Lead(models.Model):
 
 
 class LeadRoutingRule(models.Model):
+    """A routing rule for new leads (Q-02-T04): a lead type and / or province and the email
+    addresses told about each matching lead. Platform data."""
+
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     name = models.CharField(_("name"), max_length=100)
     type = models.CharField(

@@ -3281,6 +3281,34 @@ position).
 | `renditions` | jsonb | no | Resized copies by width |
 | `created_at`, `created_by_id`, `archived_at` | | | |
 
+## External references (importer) {#external-references}
+
+Records imported from another system keep a link to the record they came from, so a second
+import of the same file **matches** instead of duplicating (phase plan T-01-T06). The link is a
+row of the importer's external-reference table: one row per imported record, keyed by
+*(organisation, source, external type, external id)* and pointing at the Numo9 record it created
+(generic relation: content type + id).
+
+Rules:
+
+- **Unique per organisation, source, type and id** — the database refuses a second row for the
+  same external record (an import retried after a crash finds the first row and updates in
+  place).
+- **Matching before creating** — every loader looks the external id up first: found → update
+  the linked record (blank source cells never clear a field); not found → create the record and
+  the reference in the same transaction.
+- **Undo** — undoing an import batch (possible only before finalisation, T-01-T48) removes the
+  batch's references with the records it created; once finalised, the references stay and the
+  next (delta) import matches against them.
+- **Not a business record** — references are never shown on documents or in reports; they appear
+  in the import history and the audit report only.
+- **Conversion** — amounts are never converted through a reference: the imported record is
+  posted by the normal services (ADR-0003), so the ledger rules and numbering apply.
+
+The column-level description of the table appears in the generated
+[data dictionary by module](schema/index.md) once the importer (T-01) is merged; its design note
+is T-01-T60.
+
 ## Lead capture (`leads`, Q-02) {#leads}
 
 Platform data (no organisation, no RLS): enquiries sent to Numo9 from the public website. Only

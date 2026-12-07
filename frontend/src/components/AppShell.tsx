@@ -16,6 +16,7 @@ import { TrialChip } from "@/entitlements/TrialChip";
 import { PaymentDueNotice } from "@/entitlements/PaymentDueNotice";
 import { ReadOnlyNotice } from "@/entitlements/ReadOnlyNotice";
 import { GoToOrganisationSlot } from "@/directory/GoToOrganisationSlot";
+import { HelpButton } from "@/help/HelpPanel";
 import { decide, EntitlementsProvider, useEntitlements } from "@/entitlements/store";
 import { defineMessages, useFormatMessage } from "@/i18n";
 import { LanguageSwitch } from "@/i18n/LanguageSwitch";
@@ -227,6 +228,8 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
       status={
         org ? (
           <>
+            {/* T-04-T14: Help (guides search) on every page. */}
+            <HelpButton />
             {/* J-02-T09: the timer chip on every page (time on projects, Accounting). */}
             {decide(entitlements, "accounting.project_time.write").state === "allowed" ? (
               <TimerChip org={org} />
@@ -236,7 +239,9 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
               <ModuleSettingsLink org={org} module={entry} linkComponent={NextLink} />
             ) : null}
           </>
-        ) : undefined
+        ) : (
+          <HelpButton />
+        )
       }
       language={<LanguageSwitch />}
       notifications={

@@ -1,7 +1,6 @@
 # Margins and price scenarios
 
-*For owners and managers (H-12, Inventory pricing). Beyond Xero, which has no contribution-margin
-view and no price modelling: Numo9 takes profit from revenue down to the **contribution margin**
+*For owners and managers (H-12, Inventory pricing). Numo9 takes profit from revenue down to the **contribution margin**
 of each item, category, location or customer, and lets you model price changes — with guard rails
 — before anything changes on a price list (EXTRA X5).*
 

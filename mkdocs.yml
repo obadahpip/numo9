@@ -6,11 +6,18 @@ edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: site
 strict: true
+# Docs QA (T-04-T15): a broken page link or a missing anchor fails the strict build.
+validation:
+  omitted_files: info
+  absolute_links: info
+  unrecognized_links: warn
+  anchors: warn
 
 # Client contracts (.docx) and tooling files are never published to the site.
 exclude_docs: |
   *.docx
   requirements.txt
+  pdf/books.yml
 
 theme:
   name: material
@@ -61,6 +68,47 @@ nav:
   - Home: index.md
   - Contributing: contributing.md
   - Branch policy: branching.md
+  - Guides:
+      - guides/index.md
+      - "Platform-owner guide": guides/platform-owner.md
+      - "Organisation admin guide": guides/organisation-admin.md
+      - "Accountant guide — part 1": guides/accountant-part-1.md
+      - "Accountant guide — part 2": guides/accountant-part-2.md
+  - Go-live:
+      - "Cut-over plan": golive/cutover-plan.md
+      - "Parallel-run reconciliation": golive/parallel-run.md
+  - Training:
+      - "Training plan": training/plan.md
+      - "S01 — Platform owner: the console": training/scripts/s01-platform-owner.md
+      - "S02 — Accountant workspace": training/scripts/s02-accountant-workspace.md
+      - "S03 — Move from Xero": training/scripts/s03-move-from-xero.md
+      - "S04 — Core books": training/scripts/s04-core-books.md
+      - "S05 — Sales tax": training/scripts/s05-tax.md
+      - "S06 — Two books, CCA, corporate tax, Sheets": training/scripts/s06-two-books.md
+      - "S07 — Inventory and finance": training/scripts/s07-inventory-finance.md
+      - "S08 — Payroll and HR": training/scripts/s08-payroll.md
+      - "S09 — Owner and employee self-service": training/scripts/s09-owner-and-employee.md
+      - "S10 — SaaS administration": training/scripts/s10-saas-admin.md
+      - "Quick-reference cards":
+          - "Platform owner": training/quickref/platform-owner.md
+          - "Practice admin": training/quickref/practice-admin.md
+          - "Accountant": training/quickref/accountant.md
+          - "Payroll specialist": training/quickref/payroll-specialist.md
+          - "Organisation owner": training/quickref/org-owner.md
+          - "Organisation user": training/quickref/org-user.md
+          - "Employee": training/quickref/employee.md
+  - Runbook:
+      - runbook/index.md
+      - "Incident response": runbook/incident-response.md
+      - "Responding to alerts": runbook/alert-response.md
+      - "Deploy, rollback and migrations": runbook/deploy-and-rollback.md
+      - "Scaling and performance": runbook/scaling.md
+      - "Backups and restore (PITR)": runbook/backup-restore.md
+      - "Secret rotation": runbook/secret-rotation.md
+      - "Stripe webhook replay": runbook/stripe-webhook-replay.md
+      - "Tax-payment provider outage": runbook/tax-provider-outage.md
+      - "CRA tables and rates update": runbook/cra-tables-update.md
+      - "Cut-over and rollback (go-live)": runbook/cutover.md
   - Architecture decisions:
       - adr/index.md
       - "ADR-0001 — Hosting and data residency": adr/0001-hosting-and-data-residency.md
@@ -127,6 +175,8 @@ nav:
       - "Website analytics and funnel": architecture/website-analytics.md
       - "Xero importer (Move to Numo9)": architecture/xero-import.md
   - Public API:
+      - "Public API v1 — reference (scopes, limits, events)": api/reference.md
+      - "Public API v1 — interactive reference (Redoc)": api/redoc.md
       - "Public API v1 — engineering guide": api/index.md
       - "Webhooks — receiving Numo9 events": api/webhooks.md
   - Operations:
@@ -240,6 +290,76 @@ nav:
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
+      - "Data dictionary — tables by module (generated)":
+          - reference/schema/index.md
+          - "Accounts (accounts)": reference/schema/accounts.md
+          - "Proposed adjustments (adjustments)": reference/schema/adjustments.md
+          - "Fixed assets (assets)": reference/schema/assets.md
+          - "Assurance (assurance)": reference/schema/assurance.md
+          - "Audit log (audit)": reference/schema/audit.md
+          - "Banking (banking)": reference/schema/banking.md
+          - "Billing (billing)": reference/schema/billing.md
+          - "Budgets (budgets)": reference/schema/budgets.md
+          - "Bulk actions (bulk)": reference/schema/bulk.md
+          - "Receipt and bill capture (capture)": reference/schema/capture.md
+          - "Product catalogue (catalogue)": reference/schema/catalogue.md
+          - "Contacts (contacts)": reference/schema/contacts.md
+          - "Conversion balances (conversion)": reference/schema/conversion.md
+          - "Corporate tax (corptax)": reference/schema/corptax.md
+          - "Currencies (currencies)": reference/schema/currencies.md
+          - "Dashboard (dashboard)": reference/schema/dashboard.md
+          - "Deadline calendar (deadlines)": reference/schema/deadlines.md
+          - "Demo organisations (demo)": reference/schema/demo.md
+          - "EFT files (eft)": reference/schema/eft.md
+          - "Entitlements (entitlements)": reference/schema/entitlements.md
+          - "Files and documents (files)": reference/schema/files.md
+          - "Finance (finance)": reference/schema/finance.md
+          - "Formula Registry (formulas)": reference/schema/formulas.md
+          - "Founding offer (founding)": reference/schema/founding.md
+          - "Statutory holidays (holidays)": reference/schema/holidays.md
+          - "HR documents (hrdocs)": reference/schema/hrdocs.md
+          - "Imports (imports)": reference/schema/imports.md
+          - "Inventory (inventory)": reference/schema/inventory.md
+          - "Items (items)": reference/schema/items.md
+          - "Background jobs (jobs)": reference/schema/jobs.md
+          - "Management KPIs (kpis)": reference/schema/kpis.md
+          - "Leave (leave)": reference/schema/leave.md
+          - "Leads (leads)": reference/schema/leads.md
+          - "Go-live (golive)": reference/schema/golive.md
+          - "General ledger (ledger)": reference/schema/ledger.md
+          - "Usage metering (metering)": reference/schema/metering.md
+          - "Notifications (notifications)": reference/schema/notifications.md
+          - "Operations (ops)": reference/schema/ops.md
+          - "Organisation settings (orgsettings)": reference/schema/orgsettings.md
+          - "Packages and pricing (packages)": reference/schema/packages.md
+          - "Management packs (packs)": reference/schema/packs.md
+          - "Online payments (payments)": reference/schema/payments.md
+          - "Payroll (payroll)": reference/schema/payroll.md
+          - "People (people)": reference/schema/people.md
+          - "Platform console (platform)": reference/schema/platform.md
+          - "Practice management (practice)": reference/schema/practice.md
+          - "Projects (projects)": reference/schema/projects.md
+          - "Public API (public_api)": reference/schema/public_api.md
+          - "Purchases (purchases)": reference/schema/purchases.md
+          - "Roles and permissions (rbac)": reference/schema/rbac.md
+          - "Remittances (remittances)": reference/schema/remittances.md
+          - "Reports (reports)": reference/schema/reports.md
+          - "Records of Employment (roe)": reference/schema/roe.md
+          - "Sales (sales)": reference/schema/sales.md
+          - "Global search (search)": reference/schema/search.md
+          - "Sheets (sheets)": reference/schema/sheets.md
+          - "Practice staff (staff)": reference/schema/staff.md
+          - "Sales tax (tax)": reference/schema/tax.md
+          - "Tax payments (taxpayments)": reference/schema/taxpayments.md
+          - "Tax-payment providers (taxproviders)": reference/schema/taxproviders.md
+          - "Tenancy (tenancy)": reference/schema/tenancy.md
+          - "Timesheets (timesheets)": reference/schema/timesheets.md
+          - "Training (training)": reference/schema/training.md
+          - "UAT sign-off (uat)": reference/schema/uat.md
+          - "Website CMS (website_cms)": reference/schema/website_cms.md
+          - "Accountant workspace (workspace)": reference/schema/workspace.md
+          - "Xero importer (xero_import)": reference/schema/xero_import.md
+          - "Year-end slips (yearend)": reference/schema/yearend.md
       - "Assurance rules reference": reference/assurance-rules.md
       - "Engagement report wording": reference/engagement-report-wording.md
       - "Deadline calendar rules": reference/deadline-calendar.md

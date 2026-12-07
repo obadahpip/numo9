@@ -25,6 +25,10 @@ class IncidentStatus(models.TextChoices):
 
 
 class Incident(models.Model):
+    """An alert incident from Alertmanager (S-04): one row per alert fingerprint — alert name,
+    severity, service, status (firing / resolved), the runbook entry and when it started, ended
+    and was last notified."""
+
     fingerprint = models.CharField(_("fingerprint"), max_length=64, unique=True)
     alertname = models.CharField(_("alert"), max_length=200)
     severity = models.CharField(_("severity"), max_length=20, blank=True)
@@ -66,6 +70,9 @@ class BackupKind(models.TextChoices):
 
 
 class BackupRun(models.Model):
+    """One backup or restore-verification run reported by the backup job (S-05): kind, success,
+    start / finish, size and detail."""
+
     kind = models.CharField(_("kind"), max_length=12, choices=BackupKind.choices)
     succeeded = models.BooleanField(_("succeeded"))
     started_at = models.DateTimeField(_("started at"))

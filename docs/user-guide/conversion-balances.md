@@ -1,7 +1,6 @@
 # Entering conversion balances
 
-Go to **Accounting › Conversion balances** (`/o/<organisation>/accounting/conversion`). Xero's
-old address (`Setup/Welcome/EditConversionBalances.aspx`) lands here too.
+Go to **Accounting › Conversion balances** (`/o/<organisation>/accounting/conversion`).
 
 Conversion balances are where your books start in Numo9: the balances of your old books at the
 **conversion date** and the customer invoices and supplier bills still open that day. You enter
@@ -71,7 +70,7 @@ while:
   are named);
 - an account that requires a contact has none, or nothing was entered.
 
-Nothing is plugged: unlike Xero, Numo9 never pushes a difference to a "historical adjustment".
+Nothing is plugged: Numo9 never pushes a difference to a "historical adjustment".
 If you must finalise with an amount you can't explain yet, add it yourself on the **Conversion
 balances suspense** account — it stays visible and is flagged for review until it is cleared.
 

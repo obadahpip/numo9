@@ -1,7 +1,6 @@
 # Which products make money?
 
-*For owners and managers (H-09, Inventory analytics). Beyond Xero, which only has a "Sales by
-item" report: Numo9 ranks your items by quantity, revenue **and margin**, compares them with the
+*For owners and managers (H-09, Inventory analytics). Numo9 ranks your items by quantity, revenue **and margin**, compares them with the
 period before, sorts them into ABC classes and lets you export the exact lines behind every
 figure (EXTRA X11).*
 

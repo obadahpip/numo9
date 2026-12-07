@@ -1,0 +1,22 @@
+/* Numo9 quick-reference card (T-03-T14): 1–2 Letter pages, two columns, compact type. */
+@page { size: Letter; margin: 12mm 12mm 14mm 12mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7pt sans-serif; color: #555; } }
+html { font: 8.4pt/1.35 "DejaVu Sans", "Helvetica", sans-serif; color: #111; }
+.qr-header { display: flex; align-items: baseline; gap: 8pt; border-bottom: 2pt solid #111; padding-bottom: 3pt; margin-bottom: 6pt; }
+.qr-brand { background: #111; color: #f2b705; font-weight: 700; padding: 1pt 5pt; }
+.qr-title { font-size: 13pt; margin: 0; flex: 1; }
+.qr-meta { font-size: 7pt; color: #555; }
+.page { column-count: 2; column-gap: 8mm; }
+.page > h1:first-child { display: none; }
+h2 { font-size: 9.6pt; margin: 6pt 0 2pt; break-after: avoid; column-span: none; }
+h3 { font-size: 8.8pt; margin: 4pt 0 2pt; break-after: avoid; }
+p, ul, ol { margin: 0 0 3pt; }
+ul, ol { padding-left: 11pt; }
+table { border-collapse: collapse; width: 100%; font-size: 7.6pt; margin: 2pt 0 4pt; break-inside: avoid; }
+th, td { border: 0.5pt solid #999; padding: 1.5pt 3pt; text-align: left; vertical-align: top; }
+th { background: #eee; }
+code, kbd { font-family: "DejaVu Sans Mono", monospace; font-size: 7.4pt; }
+a { color: #111; text-decoration: none; }
+.admonition { border-left: 3pt solid #f2b705; background: #fffbea; padding: 2pt 5pt; margin: 3pt 0; break-inside: avoid; }
+.admonition.warning, .admonition.danger { border-left-color: #b3261e; background: #fdeeee; }
+.admonition-title { font-weight: 700; margin: 0; }

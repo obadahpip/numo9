@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2276   Remaining: 511   Progress: 81.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 2296   Remaining: 491   Progress: 82.38%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2930,18 +2930,18 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-02-T34 — Sign-off meeting with decision-maker; sheet signed or minor-defect list agreed (7.5)
 
 [T-04]
-❌ T-04-T01 — MkDocs Material site skeleton in docs/ with nav (guides, runbook, API, ADR, data dictionary), PDF build via WeasyPrint plugin, CI job publishing artefacts on tag
-❌ T-04-T02 — ADR-001 Hosting & data residency (final: region, provider, rationale, consequences)
-❌ T-04-T03 — ADR-002 Invoice revisions (reversal + re-post, numbering, filed-period rules)
-❌ T-04-T04 — ADR-003 Tax-payment route/provider (chosen provider, assisted fallback, idempotency)
-❌ T-04-T05 — ADR-004 Two-book model (book dimension, tax-adjustment journals, reconciliation)
-❌ T-04-T06 — Data dictionary: generated ER diagrams per app + table/field descriptions from model docstrings/help_text; manual notes for ledger, revisions, ExternalRef
-❌ T-04-T07 — API docs: drf-spectacular OpenAPI 3 + Redoc page; auth (keys/OAuth), scopes = feature keys, webhooks catalogue, rate limits, idempotency, examples
-❌ T-04-T08 — Platform-owner guide: packages/prices, founding offer, demo manager, trials/dunning, impersonation, feature flags, monitoring/backups screens, UAT sheet
-❌ T-04-T09 — Admin guide (organisation admin): settings, registrations, lock dates, users/roles/limits, custom sending domain, subscription
-❌ T-04-T10 — Accountant guide part 1: workspace, migration, CoA/journals, sales/purchases/banking
-❌ T-04-T11 — Accountant guide part 2: tax engine/returns/cycles/payments, two books/CCA/corporate tax, inventory/finance, payroll/HR, Sheets, reports/exceptions, period close
-❌ T-04-T14 — In-app Help integration: guides searchable from Help panel, deep links from settings pages
+✅ T-04-T01 — MkDocs Material site skeleton in docs/ with nav (guides, runbook, API, ADR, data dictionary), PDF build via WeasyPrint plugin, CI job publishing artefacts on tag
+✅ T-04-T02 — ADR-001 Hosting & data residency (final: region, provider, rationale, consequences)
+✅ T-04-T03 — ADR-002 Invoice revisions (reversal + re-post, numbering, filed-period rules)
+❌ T-04-T04 — ADR-003 Tax-payment route/provider (chosen provider, assisted fallback, idempotency)   [ADR reviewed and go-live configuration recorded; missing for ✅: the Client's choice of provider (account owner, fees, residency) so the ADR can be marked accepted — client input, not buildable here.]
+✅ T-04-T05 — ADR-004 Two-book model (book dimension, tax-adjustment journals, reconciliation)
+✅ T-04-T06 — Data dictionary: generated ER diagrams per app + table/field descriptions from model docstrings/help_text; manual notes for ledger, revisions, ExternalRef
+✅ T-04-T07 — API docs: drf-spectacular OpenAPI 3 + Redoc page; auth (keys/OAuth), scopes = feature keys, webhooks catalogue, rate limits, idempotency, examples
+✅ T-04-T08 — Platform-owner guide: packages/prices, founding offer, demo manager, trials/dunning, impersonation, feature flags, monitoring/backups screens, UAT sheet
+✅ T-04-T09 — Admin guide (organisation admin): settings, registrations, lock dates, users/roles/limits, custom sending domain, subscription
+✅ T-04-T10 — Accountant guide part 1: workspace, migration, CoA/journals, sales/purchases/banking
+✅ T-04-T11 — Accountant guide part 2: tax engine/returns/cycles/payments, two books/CCA/corporate tax, inventory/finance, payroll/HR, Sheets, reports/exceptions, period close
+✅ T-04-T14 — In-app Help integration: guides searchable from Help panel, deep links from settings pages
 
 [S-04]
 ✅ S-04-T01 — Define SLOs and alert catalogue (availability 99.5 %, API p95 < 800 ms, report p95 < 3 s, dashboard < 1.5 s, queue lag < 60 s, error rate < 1 %)
@@ -2970,26 +2970,26 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-05-T13 — Nightly scale job in CI on the 500-org fixture with trend chart   [workflow, trend script and chart built and tested on sample summaries; missing for ✅: a nightly result actually posted from the 500-org fixture (needs the staging-sized server + its URL/password in the `scale` environment; ADR-0002, at deployment).]
 
 [T-03]
-❌ T-03-T01 — Training plan: roles × modules matrix (platform owner, practice admin, accountant, payroll specialist, org owner, org user, employee), session list and durations
-❌ T-03-T02 — Prepare training org from U-07 demo seed with revision, filed GST periods, payroll, assets, loans
-❌ T-03-T03 — Script + record: Platform-owner — packages/prices, founding counter, demo manager, impersonation audit, feature flags, monitoring/backups screens
-❌ T-03-T04 — Script + record: Accountant workspace — directory, groups/tags, saved views, bulk edit, cross-org dashboards, staff assignment
-❌ T-03-T05 — Script + record: Move from Xero — wizard, mapping review, reconciliation, finalise
-❌ T-03-T06 — Script + record: Core books — CoA, journals with types/approval, sales incl. invoice revision 101-1, purchases with 3-way match, banking without feeds, rules, reconciliation
-❌ T-03-T07 — Script + record: Tax — codes/place of supply, GST/HST + QST returns, cycle switch, out-of-cycle, stop/restart, tax payments
-❌ T-03-T08 — Script + record: Two books, CCA (incl. full-CCA-as-loss), corporate tax computation, adjusted TB, Sheets
-❌ T-03-T09 — Script + record: Inventory + analytics/EOQ/pricing; Finance module loans
-❌ T-03-T10 — Script + record: Payroll & HR — CRA tables upload, worker classification, pay run, remittance, slips
-❌ T-03-T11 — Script + record: Org owner & portal — dashboard, approvals, subscription view, paying invoices/taxes; Employee self-service
-❌ T-03-T12 — Script + record: SaaS admin — subscriptions, trials, dunning, cancellations/export
+✅ T-03-T01 — Training plan: roles × modules matrix (platform owner, practice admin, accountant, payroll specialist, org owner, org user, employee), session list and durations
+✅ T-03-T02 — Prepare training org from U-07 demo seed with revision, filed GST periods, payroll, assets, loans
+❌ T-03-T03 — Script + record: Platform-owner — packages/prices, founding counter, demo manager, impersonation audit, feature flags, monitoring/backups screens   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T04 — Script + record: Accountant workspace — directory, groups/tags, saved views, bulk edit, cross-org dashboards, staff assignment   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T05 — Script + record: Move from Xero — wizard, mapping review, reconciliation, finalise   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T06 — Script + record: Core books — CoA, journals with types/approval, sales incl. invoice revision 101-1, purchases with 3-way match, banking without feeds, rules, reconciliation   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T07 — Script + record: Tax — codes/place of supply, GST/HST + QST returns, cycle switch, out-of-cycle, stop/restart, tax payments   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T08 — Script + record: Two books, CCA (incl. full-CCA-as-loss), corporate tax computation, adjusted TB, Sheets   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T09 — Script + record: Inventory + analytics/EOQ/pricing; Finance module loans   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T10 — Script + record: Payroll & HR — CRA tables upload, worker classification, pay run, remittance, slips   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T11 — Script + record: Org owner & portal — dashboard, approvals, subscription view, paying invoices/taxes; Employee self-service   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
+❌ T-03-T12 — Script + record: SaaS admin — subscriptions, trials, dunning, cancellations/export   [script written; missing for ✅: the screen recording and its reviewed captions (needs a person, a browser and recording tools — not possible here; no recording was made).]
 ❌ T-03-T13 — Edit videos (chapters), generate captions (Whisper → reviewed SRT), export MP4 + transcript
-❌ T-03-T15 — In-app Training library (Help › Training): list, search, player with chapters/transcript, watched tick; contextual "Watch how" links
+✅ T-03-T15 — In-app Training library (Help › Training): list, search, player with chapters/transcript, watched tick; contextual "Watch how" links
 ❌ T-03-T16 — Deliver live sessions (recorded) and Q&A; attendance log
 ❌ T-03-T17 — Handover pack: recordings, transcripts, PDFs, attendance into acceptance package
 
 [T-05]
-❌ T-05-T01 — Cut-over plan: timeline, owners, go/no-go criteria, rollback per step, communication plan (who is told what, when)
-❌ T-05-T02 — Cut-over checklist model + screen (steps, owner, planned/actual time, status, rollback note) seeded from plan
+✅ T-05-T01 — Cut-over plan: timeline, owners, go/no-go criteria, rollback per step, communication plan (who is told what, when)
+✅ T-05-T02 — Cut-over checklist model + screen (steps, owner, planned/actual time, status, rollback note) seeded from plan
 ❌ T-05-T03 — Production infrastructure provisioning (Canadian region): app, workers, beat, Postgres primary + read replica, Redis, object storage, Caddy TLS, secrets manager
 ❌ T-05-T04 — Production configuration: env vars, feature flags, Sentry DSN, email provider, storage keys; check --deploy clean
 ❌ T-05-T05 — DNS on Numo9 domain: app, portal, api, website, status; HSTS; TLS A+ (SSL Labs)
@@ -3019,28 +3019,28 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
 
 [T-04]
-❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)
+❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)   [chapters and the CI check are built; missing for ✅: the per-rule RB-01… entries live in the S-04 alert catalogue (other branch) — the check was run against that branch's 26 rules and docs/operations/alerts.md (26 rules, 0 problems) but on main there are 0 rules to check until S-04 merges.]
 
 [S-04]
 ✅ S-04-T14 — CI check: every alert rule has a runbook entry in T-04
 
 [T-05]
-❌ T-05-T19 — Production smoke suite (Playwright, read-only + sandbox actions on a dedicated smoke org)
+✅ T-05-T19 — Production smoke suite (Playwright, read-only + sandbox actions on a dedicated smoke org)
 ❌ T-05-T20 — Parallel GST period setup: same period processed in Xero and Numo9 for both orgs (where registered)
 ❌ T-05-T21 — Parallel payroll period setup: one pay period run in legacy payroll tool and Numo9 (with imported YTD)
-❌ T-05-T22 — Parallel-run reconciliation report: GST return lines 101–115 and payroll register (gross, CPP, CPP2, EI, tax, net per employee) compared, differences explained
+✅ T-05-T22 — Parallel-run reconciliation report: GST return lines 101–115 and payroll register (gross, CPP, CPP2, EI, tax, net per employee) compared, differences explained
 ❌ T-05-T23 — Go-live communication: "You're live" notifications, support contact, hypercare schedule
 ❌ T-05-T24 — Acceptance package: release notes, test results, UAT signed sheet, tie-out reports, parallel-run report, exceptions reports, restore-drill and scale reports, training + docs
 ❌ T-05-T25 — Milestone 2 invoice prepared upon written (or deemed, 7.4) acceptance
 ❌ T-05-T26 — Hypercare handoff: open defects list, monitoring watch rota for week 9
 
 [T-04]
-❌ T-04-T13 — Cut-over runbook (T-05) and rollback plan as a dedicated runbook chapter
-❌ T-04-T15 — Docs QA: link checker, spell check en-CA (Canadian spelling list), "no Xero wording" check
-❌ T-04-T16 — PDF set exported and added to acceptance package
+❌ T-04-T13 — Cut-over runbook (T-05) and rollback plan as a dedicated runbook chapter   [chapter written; missing for ✅: rehearsal on staging (T-05-T10/T11) — needs the staging/production environment and the team; not possible here.]
+✅ T-04-T15 — Docs QA: link checker, spell check en-CA (Canadian spelling list), "no Xero wording" check
+❌ T-04-T16 — PDF set exported and added to acceptance package   [PDF set builds and is published per release tag; missing for ✅: adding it to the acceptance package (T-05-T24, assembled at go-live with the client) and a release tag run of docs-release.yml on GitHub.]
 
 [T-03]
-❌ T-03-T14 — Quick-reference PDFs (1–2 pages) per role, generated from MkDocs
+✅ T-03-T14 — Quick-reference PDFs (1–2 pages) per role, generated from MkDocs
 
 ================================================================================
 Phase 6 French Language  (90 atomic tasks)

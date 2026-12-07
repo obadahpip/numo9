@@ -1,6 +1,6 @@
 # Items and price lists
 
-The items catalog holds what you sell and buy. Pick an item on an invoice, quote, bill or
+The items catalogue holds what you sell and buy. Pick an item on an invoice, quote, bill or
 purchase order line and Numo9 fills the description, the account, the tax code and the price.
 
 ## Three kinds of item
@@ -55,7 +55,7 @@ is one entry in the audit log.
 
 ## Importing, exporting and bulk changes
 
-- **Import or export** (from the items list): export the catalog as CSV or Excel, edit it, and
+- **Import or export** (from the items list): export the catalogue as CSV or Excel, edit it, and
   import it back. Rows match items by **code**, then **SKU** — never by name. A blank cell leaves
   a field as it is; `__CLEAR__` empties it. **Review the file** shows what will be created,
   changed or refused before anything is saved.

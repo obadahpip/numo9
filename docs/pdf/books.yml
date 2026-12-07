@@ -1,0 +1,208 @@
+# PDF set of the documentation (T-04-T01, T-04-T16, T-03-T14).
+# Built from the MkDocs site by tools/docs/build_pdf.py into site/pdf/numo9-<id>.pdf.
+# kind: guide (cover + contents) | quickref (1–2 pages, max_pages enforced).
+books:
+  - id: architecture-decisions
+    title: Architecture decision records
+    subtitle: ADR-0001 … ADR-0020
+    pages:
+      - adr/index.md
+      - adr/0001-hosting-and-data-residency.md
+      - adr/0002-hetzner-helsinki-hosting.md
+      - adr/0003-posting-engine-and-book-dimension.md
+      - adr/0004-entitlement-resolution-and-caching.md
+      - adr/0005-partitioning-strategy.md
+      - adr/0006-invoice-revisions.md
+      - adr/0007-bank-accounts-never-depend-on-a-feed.md
+      - adr/0008-two-book-model.md
+      - adr/0009-unit-conversion-precision-and-rounding.md
+      - adr/0010-loan-engine.md
+      - adr/0011-inventory-costing-model.md
+      - adr/0012-document-extraction-provider.md
+      - adr/0013-sheets-grid-and-formula-engine.md
+      - adr/0014-formula-registry.md
+      - adr/0015-payroll-constants-as-versioned-data.md
+      - adr/0016-statutory-calculation-architecture.md
+      - adr/0017-tax-payment-route.md
+      - adr/0018-engagement-esignature-evidence.md
+      - adr/0019-public-api-versioning-and-webhooks.md
+      - adr/0020-stripe-connect-topology.md
+  - id: api
+    title: Public API
+    subtitle: Reference, engineering guide and webhooks
+    pages:
+      - api/reference.md
+      - api/index.md
+      - api/webhooks.md
+  - id: data-dictionary
+    title: Data dictionary
+    pages:
+      - reference/data-dictionary.md
+  - id: platform-owner-guide
+    title: Platform-owner guide
+    pages:
+      - guides/platform-owner.md
+  - id: organisation-admin-guide
+    title: Organisation admin guide
+    pages:
+      - guides/organisation-admin.md
+  - id: accountant-guide-1
+    title: Accountant guide — part 1
+    pages:
+      - guides/accountant-part-1.md
+  - id: accountant-guide-2
+    title: Accountant guide — part 2
+    pages:
+      - guides/accountant-part-2.md
+  - id: runbook
+    title: Runbook
+    subtitle: Operating Numo9 in production
+    pages:
+      - runbook/index.md
+      - runbook/incident-response.md
+      - runbook/alert-response.md
+      - runbook/deploy-and-rollback.md
+      - runbook/scaling.md
+      - runbook/backup-restore.md
+      - runbook/secret-rotation.md
+      - runbook/stripe-webhook-replay.md
+      - runbook/tax-provider-outage.md
+      - runbook/cra-tables-update.md
+      - golive/cutover-plan.md
+      - runbook/cutover.md
+      - operations/runbook.md
+  - id: user-guide
+    title: User guide
+    subtitle: Every task, screen by screen
+    pages:
+      - user-guide/journal-types-and-controls.md
+      - user-guide/journal-approval-and-recurring.md
+      - user-guide/quotes.md
+      - user-guide/invoices.md
+      - user-guide/revising-invoices.md
+      - user-guide/emailing-invoices.md
+      - user-guide/recurring-invoices.md
+      - user-guide/receiving-payments.md
+      - user-guide/accept-online-payments.md
+      - user-guide/get-paid-online.md
+      - user-guide/credit-notes.md
+      - user-guide/invoice-reminders-and-statements.md
+      - user-guide/sales-overview-and-invoice-list.md
+      - user-guide/purchase-orders.md
+      - user-guide/bills.md
+      - user-guide/recurring-bills-and-supplier-credits.md
+      - user-guide/batch-payments-and-cheques.md
+      - user-guide/early-payment-discounts.md
+      - user-guide/items-and-price-lists.md
+      - user-guide/units-of-measure.md
+      - user-guide/locations-and-stock-on-hand.md
+      - user-guide/inventory-costing.md
+      - user-guide/batches-and-serial-numbers.md
+      - user-guide/reorder-and-stock-takes.md
+      - user-guide/eoq.md
+      - user-guide/assemblies-and-bills-of-materials.md
+      - user-guide/which-products-make-money.md
+      - user-guide/pricing.md
+      - user-guide/currencies-and-exchange-rates.md
+      - user-guide/projects.md
+      - user-guide/timesheets.md
+      - user-guide/budgets.md
+      - user-guide/sheets.md
+      - user-guide/employees.md
+      - user-guide/worker-classification.md
+      - user-guide/onboarding-and-offboarding.md
+      - user-guide/hr-letters.md
+      - user-guide/employee-self-service.md
+      - user-guide/fixed-assets.md
+      - user-guide/time-and-expense-invoicing.md
+      - user-guide/loans.md
+      - user-guide/loan-schedules.md
+      - user-guide/loan-postings.md
+      - user-guide/credit-terms.md
+      - user-guide/finance-reports.md
+      - user-guide/depreciation-runs.md
+      - user-guide/depreciation-templates.md
+      - user-guide/cca-claim.md
+      - user-guide/gifi-and-t2-export.md
+      - user-guide/corporate-tax.md
+      - user-guide/pay-your-taxes.md
+      - user-guide/tax-statements.md
+      - user-guide/expense-claims.md
+      - user-guide/receipt-and-bill-capture.md
+      - user-guide/changing-filing-frequency.md
+      - user-guide/stopping-and-restarting-filing.md
+      - user-guide/gst-hst-return.md
+      - user-guide/qst-return.md
+      - user-guide/conversion-balances.md
+      - user-guide/period-close-and-year-end.md
+      - user-guide/how-the-two-books-work.md
+      - user-guide/adjusted-trial-balance.md
+      - user-guide/management-packs.md
+      - user-guide/find-and-recode.md
+      - user-guide/bank-accounts-without-feeds.md
+      - user-guide/reconciliation-is-optional.md
+      - user-guide/negative-cash.md
+      - user-guide/payroll-constants.md
+      - user-guide/leave-policies.md
+      - user-guide/pay-runs.md
+      - user-guide/pay-items.md
+      - user-guide/direct-deposit-file.md
+      - user-guide/remittances.md
+      - user-guide/pay-stubs-and-register.md
+      - user-guide/roe.md
+      - user-guide/statutory-holidays-and-vacation-pay.md
+      - user-guide/year-end-slips.md
+      - user-guide/practice-payroll.md
+      - user-guide/website-editor-guide.md
+      - user-guide/website-content-guide.md
+      - user-guide/practice-services.md
+      - user-guide/practice-engagements.md
+  - id: quickref-platform-owner
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — platform owner
+    audience: platform-owner
+    pages:
+      - training/quickref/platform-owner.md
+  - id: quickref-practice-admin
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — practice admin
+    audience: practice-admin
+    pages:
+      - training/quickref/practice-admin.md
+  - id: quickref-accountant
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — accountant
+    audience: accountant
+    pages:
+      - training/quickref/accountant.md
+  - id: quickref-payroll-specialist
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — payroll specialist
+    audience: payroll-specialist
+    pages:
+      - training/quickref/payroll-specialist.md
+  - id: quickref-org-owner
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — organisation owner
+    audience: org-owner
+    pages:
+      - training/quickref/org-owner.md
+  - id: quickref-org-user
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — organisation user
+    audience: org-user
+    pages:
+      - training/quickref/org-user.md
+  - id: quickref-employee
+    kind: quickref
+    max_pages: 2
+    title: Quick reference — employee
+    audience: employee
+    pages:
+      - training/quickref/employee.md

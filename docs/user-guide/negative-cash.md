@@ -6,9 +6,9 @@ the real story — the owner paid personally, or the float was topped up from th
 from the books. Numo9 checks every posting that takes money out of a bank or cash account before
 it is saved, and asks you to fix the cause instead of letting the balance go negative silently.
 
-## What happened in the teardown
+## What happened in a migrated organisation
 
-In the Xero file we migrated (docs/xero_teardown.md §5.8–5.9), two manual journals were entered
+In the books of an organisation migrated to Numo9, two manual journals had been entered
 on 15 Jun 2026, both crediting Petty Cash, with no money ever put into the float:
 
 | Journal | Date | Debits | Credit Petty Cash | Petty Cash after |
@@ -16,7 +16,7 @@ on 15 Jun 2026, both crediting Petty Cash, with no money ever put into the float
 | 1 — Ontario Corporation | 3 Jun 2026 | Business Fees & Licenses 300.00, Advertising & Promotions 26.99 + 89.10 + 1.13 | 417.22 | −417.22 |
 | 2 — Las Vegas Trade Show | 15 Jun 2026 | Travel 576.95 | 576.95 | −994.17 |
 
-Xero posted both without a word. In Numo9 the same journals are caught as you type them:
+The previous system posted both without a word. In Numo9 the same journals are caught as you type them:
 someone who isn't an adviser can't post them; an adviser can, but only with a reason that is
 kept with the journal. This exact scenario is a test (`backend/tests/test_banking_cash_teardown.py`).
 

@@ -1,5 +1,6 @@
 """Settings shared by every environment. Environment modules import * from here."""
 
+import json
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -68,6 +69,8 @@ INSTALLED_APPS = [
     # Production operations (S-04 monitoring, S-05 backups): metrics endpoints, Operations pages.
     "numo9.ops",
     "numo9.demo",
+    "numo9.training",  # T-03 training organisation and training library
+    "numo9.golive",  # T-05 cut-over checklist and parallel-run report
     "numo9.founding",
     "numo9.search",
     "numo9.banking",
@@ -340,6 +343,10 @@ NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # their own (empty or unknown = every active product).
 NUMO9_TRIAL_PACKAGE = env_str("NUMO9_TRIAL_PACKAGE", "")
 NUMO9_DEMO_PACKAGE = env_str("NUMO9_DEMO_PACKAGE", "")
+# Training library (T-03-T15): published recordings per session id, as JSON —
+# {"S01": {"video": "https://…/s01.mp4", "captions": "…/s01.vtt", "transcript": "…/s01.txt"}}.
+# A session without an entry shows "recording coming" in Help › Training.
+NUMO9_TRAINING_VIDEOS = json.loads(env_str("NUMO9_TRAINING_VIDEOS_JSON", "") or "{}")
 # Exemption certificate expiry reminders (B-01-T08): called once per reminder; a log line until
 # notifications (A-07) take over.
 # Demos one address may open anonymously per hour (U-07-T11); raise it for the k6 creation run.

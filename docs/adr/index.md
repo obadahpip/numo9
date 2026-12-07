@@ -17,6 +17,19 @@ consequences. ADRs follow [MADR](https://adr.github.io/madr/) and live in `docs/
 4. Open a PR (`docs/<ID>-adr-short-title`). When it is merged, status becomes `accepted`.
 5. Never edit an accepted ADR's decision; supersede it with a new ADR and link both ways.
 
+## Plan numbering and the go-live ADR set { #plan-numbering }
+
+The phase plans number ADRs per phase ("ADR-002", "ADR-004"…); the repository numbers them once,
+sequentially, so each plan ADR has a repository number. The go-live documentation set (Phase 5,
+T-04, "ADR-001…004") is:
+
+| Plan ADR | Topic | Repository ADR | Status at go-live |
+|---|---|---|---|
+| ADR-001 | Hosting and data residency (final) | [ADR-0002](0002-hetzner-helsinki-hosting.md) (supersedes [ADR-0001](0001-hosting-and-data-residency.md)) | accepted |
+| ADR-002 | Invoice revisions: reversal + re-post, numbering, filed-period rules | [ADR-0006](0006-invoice-revisions.md) | accepted |
+| ADR-003 | Tax-payment route/provider: chosen provider, assisted fallback, idempotency | [ADR-0017](0017-tax-payment-route.md) | interface, fallbacks and idempotency settled; **production provider pending the Client's choice** |
+| ADR-004 | Two-book model: book dimension, tax-adjustment journals, reconciliation | [ADR-0008](0008-two-book-model.md) | accepted |
+
 ## Decisions
 
 | ADR | Title | Status |
@@ -28,7 +41,7 @@ consequences. ADRs follow [MADR](https://adr.github.io/madr/) and live in `docs/
 | [ADR-0005](0005-partitioning-strategy.md) | Partitioning strategy: audit events by month (pg_partman when installed, native otherwise), journal lines by organisation hash; partitions 3 months ahead with an alarm (S-06-T02) | accepted (2026-11-18, on merge) |
 | [ADR-0006](0006-invoice-revisions.md) | Posted invoices are edited as revisions (101 → 101-1) by reversal and re-post; filed periods take the difference as a late adjustment (D-03b-T01, plan "ADR-002") | accepted (2026-11-25, on merge) |
 | [ADR-0007](0007-bank-accounts-never-depend-on-a-feed.md) | A bank account never depends on a feed, an import or a reconciliation: feed-optional accounts, the ledger balance everywhere (F-01-T17, gap-27) | accepted (2026-11-28, on merge) |
-| [ADR-0008](0008-two-book-model.md) | Two books from one ledger: who posts the tax book, a Schedule 1 category per difference, retained earnings and opening balances per book, immutable books, the reconciliation gate (K-07-T01, plan "ADR-004") | proposed (accepted on merge) |
+| [ADR-0008](0008-two-book-model.md) | Two books from one ledger: who posts the tax book, a Schedule 1 category per difference, retained earnings and opening balances per book, immutable books, the reconciliation gate (K-07-T01, plan "ADR-004") | accepted (2026-11-30, on merge) |
 | [ADR-0009](0009-unit-conversion-precision-and-rounding.md) | Unit conversions are exact ratios; base quantities round half up to the item's precision with the residual kept (H-02-T16) | proposed (accepted on merge) |
 | [ADR-0010](0010-loan-engine.md) | Loan engine: nominal rate with separate compounding and payment frequencies, effective periodic rate, Decimal half-up per line with a final residual, rate changes per loan setting, versioned schedules with immutable posted lines, the loan posting model (FN-01-T01, plan "ADR-007") | proposed (accepted on merge) |
 | [ADR-0011](0011-inventory-costing-model.md) | Inventory costing: moving average (default) and FIFO per organisation or per location, effective only from a fiscal-year start; append-only revaluation movements for corrections and landed cost; deterministic replay of back-dated changes; corrections in locked periods post on the first open date (H-05-T01, plan "ADR-005") | proposed (accepted on merge) |

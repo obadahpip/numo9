@@ -15,6 +15,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { StatHolidayPanel } from "@/holidays/StatHolidayPanel";
 import { useFormatMessage } from "@/i18n";
+import { WatchHow } from "@/training/WatchHow";
 
 import { ApproveStep } from "./ApproveStep";
 import { formatPeriod } from "./format";
@@ -94,6 +95,7 @@ export function PayRunWizardScreen({
           period: formatPeriod(locale, run.period_start, run.period_end),
         })}
       </h1>
+      <WatchHow topic="payRun" />
       <RunStepper current={step} />
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div>

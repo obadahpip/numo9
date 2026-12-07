@@ -5,6 +5,8 @@ SaaS built by Gray Matter AI for Profitex.
 
 | Start here | What it covers |
 |---|---|
+| [Guides](guides/index.md) | Platform-owner, organisation admin and accountant guides (also as PDF) |
+| [Runbook](runbook/index.md) | Operating production: deploy, rollback, incidents, backups, cut-over |
 | [Contributing](contributing.md) | Local setup, the engineering workflow, branches, commits, pull requests |
 | [Branch policy](branching.md) | Protected `main`, branch naming, release tags, Dependabot exception |
 | [Architecture decisions](adr/index.md) | Why the system is built the way it is (ADRs) |

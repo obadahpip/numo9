@@ -68,6 +68,10 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "entitlements.TrialFunnelEvent",
                 # Platform console (U-06-T05): reviewed — daily platform-wide metrics.
                 "platform.PlatformMetricDaily",
+                # Training library (T-03-T15): reviewed — a person's own watched ticks.
+                "training.TrainingWatch",
+                # Go-live (T-05-T02): reviewed — the cut-over checklist steps.
+                "golive.CutoverStep",
                 # Impersonation (U-06-T08): reviewed — staff sessions, read by the platform only.
                 "platform.ImpersonationSession",
                 # Feature flags (U-06-T12): reviewed — platform switches, no tenant data.
