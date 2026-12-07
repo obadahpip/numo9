@@ -81,6 +81,7 @@ nav:
       - "S03 — Move from Xero": training/scripts/s03-move-from-xero.md
       - "S04 — Core books": training/scripts/s04-core-books.md
       - "S05 — Sales tax": training/scripts/s05-tax.md
+      - "S06 — Two books, CCA, corporate tax, Sheets": training/scripts/s06-two-books.md
   - Runbook:
       - runbook/index.md
       - "Incident response": runbook/incident-response.md
