@@ -83,3 +83,4 @@ to the figures the row needs.
 - [Components M and N — HR and payroll](component-m-n.md)
 - [Components O and P — Practice and portal, online payments](component-o-p.md)
 - [Components Q, R and W — Website, multi-currency, public API](component-q-r-w.md)
+- [Components T and S — Importer, infrastructure and security](component-t-s.md)
