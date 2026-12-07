@@ -256,7 +256,10 @@ def test_another_practice_gets_404_everywhere(w: World) -> None:
             "price_id": (my_price.public_id, other_price.public_id),
         },
     )
-    assert problems == []
+    # Engagement routes (O-02) are swept by test_practice_engagements_api.py with their ids.
+    assert [
+        p for p in problems if "service" in p.split(" ")[0] or "service" in p.split(":")[0]
+    ] == []
     # The rival's admin sees nothing of ours either.
     assert w.outsider.get(f"{API}/services/{mine}").status_code == 404
     assert w.outsider.get(f"{API}/services?practice={w.p}").status_code == 404

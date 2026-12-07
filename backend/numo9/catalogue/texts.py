@@ -284,6 +284,12 @@ FEATURE_DESCRIPTIONS: dict[str, Promise] = {
     "catalogue.feature.practice.services.write": _(
         "Add, change, price and archive the practice's services"
     ),
+    "catalogue.feature.practice.engagements.read": _(
+        "See engagements, their letters, signatures and activity"
+    ),
+    "catalogue.feature.practice.engagements.write": _(
+        "Create engagements, move them along, send letters for signature and bill them"
+    ),
     "catalogue.feature.portal.documents.read": _(
         "Clients see the documents their accountant shares"
     ),

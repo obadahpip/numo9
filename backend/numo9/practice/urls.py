@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import services_api
+from . import engagements_api, services_api
 
 urlpatterns = [
     # Service catalogue (O-01-T07).
@@ -46,5 +46,52 @@ urlpatterns = [
         "practice/service-categories",
         services_api.CategoryListView.as_view(),
         name="practice-service-categories",
+    ),
+    # Engagements (O-02-T11).
+    path(
+        "practice/engagements",
+        engagements_api.EngagementListView.as_view(),
+        name="practice-engagements",
+    ),
+    path(
+        "practice/engagements/views",
+        engagements_api.EngagementViewListView.as_view(),
+        name="practice-engagement-views",
+    ),
+    path(
+        "practice/engagements/views/<uuid:view_id>",
+        engagements_api.EngagementViewDetailView.as_view(),
+        name="practice-engagement-view",
+    ),
+    path(
+        "practice/engagements/<uuid:engagement_id>",
+        engagements_api.EngagementDetailView.as_view(),
+        name="practice-engagement",
+    ),
+    path(
+        "practice/engagements/<uuid:engagement_id>/transition",
+        engagements_api.EngagementTransitionView.as_view(),
+        name="practice-engagement-transition",
+    ),
+    path(
+        "practice/engagements/<uuid:engagement_id>/send-for-signature",
+        engagements_api.EngagementSendView.as_view(),
+        name="practice-engagement-send",
+    ),
+    path(
+        "practice/engagements/<uuid:engagement_id>/bill",
+        engagements_api.EngagementBillView.as_view(),
+        name="practice-engagement-bill",
+    ),
+    # The organisation's signature task (portal, O-02-T07 / T11).
+    path(
+        "o/<uuid:org>/engagement-letters",
+        engagements_api.OrganisationLetterListView.as_view(),
+        name="engagement-letters",
+    ),
+    path(
+        "o/<uuid:org>/engagement-letters/<uuid:letter_id>/sign",
+        engagements_api.OrganisationLetterSignView.as_view(),
+        name="engagement-letter-sign",
     ),
 ]

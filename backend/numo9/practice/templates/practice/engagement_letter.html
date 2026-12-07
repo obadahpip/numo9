@@ -1,0 +1,20 @@
+{% load i18n documents %}<!doctype html>
+{% comment %}O-02-T06 — engagement letter on the A-10 pipeline: Letter 8.5 × 11 in, 1 in margins, the practice's letterhead, the rendered template text (escaped; paragraphs kept).{% endcomment %}
+<html lang="{{ document_locale }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page { size: letter; margin: 1in;
+    @bottom-left { content: "{{ number }} · v{{ version }}"; font: 8pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; }
+    @bottom-right { content: {% page_counter_css %}; font: 8pt "Inter", "DejaVu Sans", sans-serif; color: #5B6472; } }
+  html { font: 10.5pt/1.5 "Inter", "DejaVu Sans", sans-serif; color: #111111; }
+  .letterhead { font-size: 16pt; font-weight: 800; border-block-end: 3pt solid #FFD100; padding-block-end: 6pt; margin-block-end: 18pt; }
+  .letter { white-space: pre-line; }
+</style>
+</head>
+<body>
+  <div class="letterhead">{{ practice }}</div>
+  <div class="letter">{{ text }}</div>
+</body>
+</html>

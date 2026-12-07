@@ -6649,7 +6649,9 @@
     "title": "Search",
     "practicePages": {
       "services": "Services",
-      "servicesHint": "Practice page — service catalogue and prices"
+      "servicesHint": "Practice page — service catalogue and prices",
+      "engagements": "Engagements",
+      "engagementsHint": "Practice page — engagements board and list · g e"
     }
   },
   "periodClose": {
@@ -9724,7 +9726,8 @@
       "home": "Dashboard",
       "staff": "Staff",
       "payroll": "Payroll",
-      "services": "Services"
+      "services": "Services",
+      "engagements": "Engagements"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -13101,5 +13104,133 @@
     "undoAlt": "Show archived services and restore it from its editor.",
     "deleteButton": "Delete…",
     "shortcuts": "Shortcuts: N new service · / search · Esc close the editor"
+  },
+  "practiceEngagements": {
+    "board": {
+      "card": "{number} · {organisation} · {status}",
+      "column": "{status}, {count, plural, one {# engagement} other {# engagements}}",
+      "notAllowed": "Not allowed from {status}"
+    },
+    "breadcrumb": "Engagements",
+    "cancel": "Cancel",
+    "close": "Close",
+    "due": "Due {date}",
+    "empty": "No engagements yet. Create one from a client and a service.",
+    "failed": "That didn't work. Try again.",
+    "intro": "Your work for each client, from proposal to invoice. Only the moves the engagement allows are offered.",
+    "keyboard": "Keyboard: j / k move between cards · → advance to the next allowed status · Enter open · g e engagements",
+    "loadFailed": "We couldn't load the engagements.",
+    "loading": "Loading engagements…",
+    "moved": "{number} moved to {status}.",
+    "reason": {
+      "confirm": "Move",
+      "label": "Reason (kept in the activity)",
+      "title": "Move {number} to {status}"
+    },
+    "retry": "Try again",
+    "status": {
+      "awaitingSignature": "Awaiting signature",
+      "billed": "Billed",
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "engaged": "Engaged",
+      "inProgress": "In progress",
+      "inReview": "In review",
+      "proposed": "Proposed"
+    },
+    "title": "Engagements",
+    "view": {
+      "board": "Board",
+      "label": "View",
+      "list": "List"
+    },
+    "col": {
+      "amount": "Amount",
+      "billed": "Invoice",
+      "client": "Client",
+      "due": "Due",
+      "number": "Engagement",
+      "owner": "Owner",
+      "services": "Services",
+      "status": "Status"
+    },
+    "filter": {
+      "allClients": "All clients",
+      "due": "Due on or before",
+      "mine": "Only mine",
+      "organisation": "Client",
+      "search": "Search number, title, client",
+      "status": "Status"
+    },
+    "filters": "Filters",
+    "noMatch": "No engagement matches these filters.",
+    "savedView": {
+      "name": "Name of the view",
+      "none": "No saved view",
+      "save": "Save view",
+      "saved": "View {name} saved.",
+      "label": "Saved view"
+    },
+    "activity": {
+      "created": "Created",
+      "row": "{from} → {to}",
+      "meta": "{at} · {by}"
+    },
+    "bill": "Bill",
+    "billing": {
+      "draft": "draft",
+      "invoice": "Invoice {number} in the practice's books",
+      "notBilled": "Billed once the engagement is completed."
+    },
+    "detail": {
+      "client": "Client",
+      "due": "Due",
+      "line": "{quantity} × {price}",
+      "override": "Catalogue price {price} — {reason}",
+      "owner": "Owner",
+      "period": "Period",
+      "total": "Total {amount}",
+      "heading": "{number} · {title}",
+      "periodRange": "{start} – {end}"
+    },
+    "items": {
+      "due": "due {date}",
+      "none": "Nothing here."
+    },
+    "letter": {
+      "fingerprint": "SHA-256 {hash}",
+      "none": "No letter sent yet.",
+      "signedBy": "Signed by {name} <{email}> on {date} · IP {ip} · {browser}",
+      "version": "Version {version} · {status}"
+    },
+    "next": "Move to {status}",
+    "reissue": "Re-issue a new version",
+    "requests": {
+      "intro": "Documents the client provides; sent as a document request."
+    },
+    "send": "Send for signature",
+    "tab": {
+      "activity": "Activity",
+      "billing": "Billing",
+      "letter": "Letter & signature",
+      "overview": "Overview",
+      "requests": "Requests",
+      "tasks": "Tasks"
+    },
+    "tabs": "Engagement",
+    "tasks": {
+      "intro": "Queued for the task board when the engagement is engaged."
+    },
+    "cancelFlow": {
+      "billed": "This engagement was billed on invoice {number}. Decide what happens to that invoice:",
+      "button": "Cancel engagement…",
+      "confirm": "Cancel engagement",
+      "issue": "I'll issue a credit note for it",
+      "keep": "Keep the invoice (the work done is still owed)",
+      "keepEngagement": "Keep it",
+      "openInvoice": "Open the invoice to issue the credit note",
+      "reason": "Why is it cancelled?",
+      "title": "Cancel {number}?"
+    }
   }
 }

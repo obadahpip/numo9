@@ -74,6 +74,8 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
     # Worker classification (catalogue 0023, N-11-T08): payroll.classification.
     # Year-end slips (catalogue 0024, N-08-T20): payroll.yearend.
     # Practice service catalogue (catalogue 0026, O-01-T06): practice.services.
+    # Practice service catalogue (catalogue 0025, O-01-T06): practice.services.
+    # Practice engagements (catalogue 0027, O-02-T11): practice.engagements.
     assert prefixes == {
         "accounting",
         "tax",
@@ -105,7 +107,7 @@ def test_phase_0_1_keys_are_seeded_and_well_formed() -> None:
         "payroll.core.read",
     } <= seeded
     # Tax payments (catalogue 0025, P-06-T15 / G-09): tax.payments.
-    assert len(seeded) == len(keys) == 106
+    assert len(seeded) == len(keys) == 108
 
 
 def test_seed_is_idempotent() -> None:

@@ -30063,3 +30063,306 @@ msgstr ""
 
 msgid "Out of scope (not GST/HST-registered)"
 msgstr ""
+
+msgid "Enter an amount, e.g. 350.00."
+msgstr ""
+
+msgid "Choose one of the practice's services."
+msgstr ""
+
+msgid "The quantity must be more than 0."
+msgstr ""
+
+#, python-format
+msgid "Say why %(service)s is billed at another price than the catalogue's %(price)s."
+msgstr ""
+
+msgid "Choose an organisation this practice serves and you're assigned to."
+msgstr ""
+
+msgid "Add at least one service."
+msgstr ""
+
+msgid "Choose a member of the practice."
+msgstr ""
+
+msgid "Proposed"
+msgstr ""
+
+msgid "Awaiting signature"
+msgstr ""
+
+msgid "Engaged"
+msgstr ""
+
+msgid "In progress"
+msgstr ""
+
+msgid "In review"
+msgstr ""
+
+msgid "engagement date"
+msgstr ""
+
+msgid "The day the lines' prices are taken from."
+msgstr ""
+
+msgid "cancellation reason"
+msgstr ""
+
+msgid "recurs every period"
+msgstr ""
+
+msgid "generated from"
+msgstr ""
+
+msgid "recurrence key"
+msgstr ""
+
+msgid "engagement"
+msgstr ""
+
+msgid "engagements"
+msgstr ""
+
+msgid "catalogue price"
+msgstr ""
+
+msgid "The service's price on the engagement date."
+msgstr ""
+
+msgid "price override reason"
+msgstr ""
+
+msgid "engagement line"
+msgstr ""
+
+msgid "engagement lines"
+msgstr ""
+
+msgid "via"
+msgstr ""
+
+msgid "engagement transition"
+msgstr ""
+
+msgid "engagement transitions"
+msgstr ""
+
+msgid "Use the letter's Send for signature / signing: that status follows the signature."
+msgstr ""
+
+msgid "Say why the engagement starts without a signed letter."
+msgstr ""
+
+msgid "Say why the engagement goes back."
+msgstr ""
+
+msgid "Bill the engagement: it is marked billed when its invoice is created."
+msgstr ""
+
+msgid "Say why the engagement is cancelled."
+msgstr ""
+
+msgid "This engagement was billed: decide first whether to issue a credit note for its invoice."
+msgstr ""
+
+#, python-format
+msgid "An engagement can't go from %(from)s to %(to)s."
+msgstr ""
+
+msgid "Engagement letter {number}"
+msgstr ""
+
+msgid "This letter confirms the services {practice} will provide to {organisation} and the terms we agreed on."
+msgstr ""
+
+msgid "Services:"
+msgstr ""
+
+msgid "Period covered: {period}"
+msgstr ""
+
+msgid "Fees: {fees}, invoiced as the services are completed."
+msgstr ""
+
+msgid "Your responsibilities: you keep complete and accurate records and give us the documents and information we request by their due dates. Our work relies on what you provide; we don't audit it unless an audit is one of the services above."
+msgstr ""
+
+msgid "Our responsibilities: we do the work with professional care, keep your information confidential and tell you promptly about anything that needs your decision."
+msgstr ""
+
+msgid "This letter stays in force for the period above and for later periods of recurring services until either of us ends it in writing."
+msgstr ""
+
+#, python-format
+msgid "Unknown fields: %(fields)s. Use %(known)s."
+msgstr ""
+
+msgid "Engagement letter"
+msgstr ""
+
+#, python-format
+msgid "from %(date)s"
+msgstr ""
+
+msgid "as agreed"
+msgstr ""
+
+#, python-format
+msgid "%(amount)s plus applicable taxes"
+msgstr ""
+
+msgid "English text"
+msgstr ""
+
+msgid "French text"
+msgstr ""
+
+msgid "engagement letter template"
+msgstr ""
+
+msgid "engagement letter templates"
+msgstr ""
+
+#, python-format
+msgid "I have read the engagement letter %(number)s (version %(version)d) and agree to its terms on behalf of %(organisation)s."
+msgstr ""
+
+msgid "Signed"
+msgstr ""
+
+msgid "letter text"
+msgstr ""
+
+msgid "letter PDF"
+msgstr ""
+
+msgid "SHA-256 of the PDF"
+msgstr ""
+
+msgid "withdrawn at"
+msgstr ""
+
+msgid "signature provider"
+msgstr ""
+
+msgid "signed by"
+msgstr ""
+
+msgid "signer's name"
+msgstr ""
+
+msgid "signer's email"
+msgstr ""
+
+msgid "signed at"
+msgstr ""
+
+msgid "consent"
+msgstr ""
+
+msgid "signature certificate"
+msgstr ""
+
+msgid "SHA-256 of the certificate"
+msgstr ""
+
+msgid "engagement letter"
+msgstr ""
+
+msgid "engagement letters"
+msgstr ""
+
+msgid "A signed letter can't change: issue a new version instead."
+msgstr ""
+
+msgid "Signature certificate"
+msgstr ""
+
+msgid "letter version"
+msgstr ""
+
+msgid "Signer"
+msgstr ""
+
+msgid "Signed at"
+msgstr ""
+
+msgid "Browser"
+msgstr ""
+
+msgid "Letter fingerprint (SHA-256)"
+msgstr ""
+
+msgid "Consent"
+msgstr ""
+
+msgid "Any change to the letter's PDF changes its fingerprint: compare it with the one above to verify the signed letter."
+msgstr ""
+
+msgid "Only a proposed engagement, or one waiting for its signature, can be sent."
+msgstr ""
+
+msgid "This letter isn't waiting for a signature any more: open the latest version."
+msgstr ""
+
+#, python-format
+msgid "Only an owner of %(organisation)s can sign its engagement letter."
+msgstr ""
+
+msgid "Tick the box to confirm you have read and agree to the letter."
+msgstr ""
+
+#, python-format
+msgid "Engagement letter version %(version)d signed."
+msgstr ""
+
+msgid "There's no letter waiting for a signature."
+msgstr ""
+
+msgid "The billing organisation has no revenue account: set up its chart of accounts."
+msgstr ""
+
+#, python-format
+msgid "%(number)s was already billed on invoice %(invoice)s."
+msgstr ""
+
+msgid "Choose the practice's billing organisation before billing engagements."
+msgstr ""
+
+msgid "billed at"
+msgstr ""
+
+msgid "See engagements, their letters, signatures and activity"
+msgstr ""
+
+msgid "Create engagements, move them along, send letters for signature and bill them"
+msgstr ""
+
+msgid "Use a date like 2027-03-31."
+msgstr ""
+
+msgid "A billed or cancelled engagement can't change."
+msgstr ""
+
+msgid "See the engagements of the clients you work on"
+msgstr ""
+
+msgid "Create engagements, move them along and send their letters for signature"
+msgstr ""
+
+msgid "Bill completed engagements in the practice's books"
+msgstr ""
+
+msgid "Give the view a name."
+msgstr ""
+
+msgid "filters"
+msgstr ""
+
+msgid "saved engagements view"
+msgstr ""
+
+msgid "saved engagements views"
+msgstr ""

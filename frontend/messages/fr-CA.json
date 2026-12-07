@@ -6649,7 +6649,9 @@
     "title": "Search",
     "practicePages": {
       "services": "Services",
-      "servicesHint": "Page du cabinet — catalogue des services et prix"
+      "servicesHint": "Page du cabinet — catalogue des services et prix",
+      "engagements": "Mandats",
+      "engagementsHint": "Page du cabinet — tableau et liste des mandats · g e"
     }
   },
   "periodClose": {
@@ -9724,7 +9726,8 @@
       "home": "Dashboard",
       "staff": "Staff",
       "payroll": "Paie",
-      "services": "Services"
+      "services": "Services",
+      "engagements": "Mandats"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -13101,5 +13104,133 @@
     "undoAlt": "Affichez les services archivés et restaurez-le depuis son éditeur.",
     "deleteButton": "Supprimer…",
     "shortcuts": "Raccourcis : N nouveau service · / rechercher · Échap fermer l’éditeur"
+  },
+  "practiceEngagements": {
+    "board": {
+      "card": "{number} · {organisation} · {status}",
+      "column": "{status}, {count, plural, one {# mandat} other {# mandats}}",
+      "notAllowed": "Non permis depuis {status}"
+    },
+    "breadcrumb": "Mandats",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "due": "Échéance {date}",
+    "empty": "Aucun mandat pour l’instant. Créez-en un à partir d’un client et d’un service.",
+    "failed": "Cela n’a pas fonctionné. Réessayez.",
+    "intro": "Votre travail pour chaque client, de la proposition à la facture. Seuls les déplacements permis par le mandat sont offerts.",
+    "keyboard": "Clavier : j / k passer d’une carte à l’autre · → avancer au statut suivant permis · Entrée ouvrir · g e mandats",
+    "loadFailed": "Nous n’avons pas pu charger les mandats.",
+    "loading": "Chargement des mandats…",
+    "moved": "{number} déplacé vers {status}.",
+    "reason": {
+      "confirm": "Déplacer",
+      "label": "Motif (conservé dans l’activité)",
+      "title": "Déplacer {number} vers {status}"
+    },
+    "retry": "Réessayer",
+    "status": {
+      "awaitingSignature": "En attente de signature",
+      "billed": "Facturé",
+      "cancelled": "Annulé",
+      "completed": "Terminé",
+      "engaged": "Mandat accepté",
+      "inProgress": "En cours",
+      "inReview": "En revue",
+      "proposed": "Proposé"
+    },
+    "title": "Mandats",
+    "view": {
+      "board": "Tableau",
+      "label": "Affichage",
+      "list": "Liste"
+    },
+    "col": {
+      "amount": "Montant",
+      "billed": "Facture",
+      "client": "Client",
+      "due": "Échéance",
+      "number": "Mandat",
+      "owner": "Responsable",
+      "services": "Services",
+      "status": "Statut"
+    },
+    "filter": {
+      "allClients": "Tous les clients",
+      "due": "Échéance au plus tard le",
+      "mine": "Seulement les miens",
+      "organisation": "Client",
+      "search": "Rechercher numéro, titre, client",
+      "status": "Statut"
+    },
+    "filters": "Filtres",
+    "noMatch": "Aucun mandat ne correspond à ces filtres.",
+    "savedView": {
+      "name": "Nom de l’affichage",
+      "none": "Aucun affichage enregistré",
+      "save": "Enregistrer l’affichage",
+      "saved": "Affichage {name} enregistré.",
+      "label": "Affichage enregistré"
+    },
+    "activity": {
+      "created": "Créé",
+      "row": "{from} → {to}",
+      "meta": "{at} · {by}"
+    },
+    "bill": "Facturer",
+    "billing": {
+      "draft": "brouillon",
+      "invoice": "Facture {number} dans les livres du cabinet",
+      "notBilled": "Facturé une fois le mandat terminé."
+    },
+    "detail": {
+      "client": "Client",
+      "due": "Échéance",
+      "line": "{quantity} × {price}",
+      "override": "Prix du catalogue {price} — {reason}",
+      "owner": "Responsable",
+      "period": "Période",
+      "total": "Total {amount}",
+      "heading": "{number} · {title}",
+      "periodRange": "{start} – {end}"
+    },
+    "items": {
+      "due": "échéance {date}",
+      "none": "Rien ici."
+    },
+    "letter": {
+      "fingerprint": "SHA-256 {hash}",
+      "none": "Aucune lettre envoyée pour l’instant.",
+      "signedBy": "Signée par {name} <{email}> le {date} · IP {ip} · {browser}",
+      "version": "Version {version} · {status}"
+    },
+    "next": "Passer à {status}",
+    "reissue": "Émettre une nouvelle version",
+    "requests": {
+      "intro": "Documents fournis par le client; envoyés sous forme de demande de documents."
+    },
+    "send": "Envoyer pour signature",
+    "tab": {
+      "activity": "Activité",
+      "billing": "Facturation",
+      "letter": "Lettre et signature",
+      "overview": "Aperçu",
+      "requests": "Demandes",
+      "tasks": "Tâches"
+    },
+    "tabs": "Mandat",
+    "tasks": {
+      "intro": "En attente pour le tableau des tâches lorsque le mandat est accepté."
+    },
+    "cancelFlow": {
+      "billed": "Ce mandat a été facturé sur la facture {number}. Décidez ce qu’il advient de cette facture :",
+      "button": "Annuler le mandat…",
+      "confirm": "Annuler le mandat",
+      "issue": "J’émettrai une note de crédit pour cette facture",
+      "keep": "Garder la facture (le travail fait reste dû)",
+      "keepEngagement": "Le garder",
+      "openInvoice": "Ouvrir la facture pour émettre la note de crédit",
+      "reason": "Pourquoi est-il annulé?",
+      "title": "Annuler {number}?"
+    }
   }
 }

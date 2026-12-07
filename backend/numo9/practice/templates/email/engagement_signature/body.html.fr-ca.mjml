@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Bonjour {{ first_name }},</mj-text>
+        <mj-text padding="0 24px 12px">{{ practice }} a envoyé à {{ organisation }} une lettre de mission pour <strong>{{ title }}</strong> ({{ number }}, version {{ version }}).</mj-text>
+        <mj-button href="{{ link }}" padding="0 24px 12px">Lire et signer</mj-button>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Seul un propriétaire de {{ organisation }} peut la signer.</mj-text>{% endblock %}
+{% block footer %}{{ practice }}{% endblock %}

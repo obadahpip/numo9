@@ -31793,6 +31793,309 @@ msgstr "Préparer et produire les feuillets"
 msgid "Out of scope (not GST/HST-registered)"
 msgstr "Hors champ (non inscrit à la TPS/TVH)"
 
+msgid "Enter an amount, e.g. 350.00."
+msgstr "Entrez un montant, p. ex. 350,00."
+
+msgid "Choose one of the practice's services."
+msgstr "Choisissez un des services du cabinet."
+
+msgid "The quantity must be more than 0."
+msgstr "La quantité doit être supérieure à 0."
+
+#, python-format
+msgid "Say why %(service)s is billed at another price than the catalogue's %(price)s."
+msgstr "Précisez pourquoi %(service)s est facturé à un autre prix que celui du catalogue (%(price)s)."
+
+msgid "Choose an organisation this practice serves and you're assigned to."
+msgstr "Choisissez une organisation que ce cabinet sert et à laquelle vous êtes affecté."
+
+msgid "Add at least one service."
+msgstr "Ajoutez au moins un service."
+
+msgid "Choose a member of the practice."
+msgstr "Choisissez un membre du cabinet."
+
+msgid "Proposed"
+msgstr "Proposé"
+
+msgid "Awaiting signature"
+msgstr "En attente de signature"
+
+msgid "Engaged"
+msgstr "Mandat accepté"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "In review"
+msgstr "En revue"
+
+msgid "engagement date"
+msgstr "date du mandat"
+
+msgid "The day the lines' prices are taken from."
+msgstr "Le jour dont les prix des lignes sont tirés."
+
+msgid "cancellation reason"
+msgstr "motif d’annulation"
+
+msgid "recurs every period"
+msgstr "se répète chaque période"
+
+msgid "generated from"
+msgstr "généré à partir de"
+
+msgid "recurrence key"
+msgstr "clé de récurrence"
+
+msgid "engagement"
+msgstr "mandat"
+
+msgid "engagements"
+msgstr "mandats"
+
+msgid "catalogue price"
+msgstr "prix du catalogue"
+
+msgid "The service's price on the engagement date."
+msgstr "Le prix du service à la date du mandat."
+
+msgid "price override reason"
+msgstr "motif du prix modifié"
+
+msgid "engagement line"
+msgstr "ligne de mandat"
+
+msgid "engagement lines"
+msgstr "lignes de mandat"
+
+msgid "via"
+msgstr "par"
+
+msgid "engagement transition"
+msgstr "transition de mandat"
+
+msgid "engagement transitions"
+msgstr "transitions de mandat"
+
+msgid "Use the letter's Send for signature / signing: that status follows the signature."
+msgstr "Utilisez l’envoi pour signature / la signature de la lettre : ce statut suit la signature."
+
+msgid "Say why the engagement starts without a signed letter."
+msgstr "Précisez pourquoi le mandat commence sans lettre signée."
+
+msgid "Say why the engagement goes back."
+msgstr "Précisez pourquoi le mandat revient en arrière."
+
+msgid "Bill the engagement: it is marked billed when its invoice is created."
+msgstr "Facturez le mandat : il est marqué facturé lorsque sa facture est créée."
+
+msgid "Say why the engagement is cancelled."
+msgstr "Précisez pourquoi le mandat est annulé."
+
+msgid "This engagement was billed: decide first whether to issue a credit note for its invoice."
+msgstr "Ce mandat a été facturé : décidez d’abord s’il faut émettre une note de crédit pour sa facture."
+
+#, python-format
+msgid "An engagement can't go from %(from)s to %(to)s."
+msgstr "Un mandat ne peut pas passer de %(from)s à %(to)s."
+
+msgid "Engagement letter {number}"
+msgstr "Lettre de mission {number}"
+
+msgid "This letter confirms the services {practice} will provide to {organisation} and the terms we agreed on."
+msgstr "La présente lettre confirme les services que {practice} fournira à {organisation} et les conditions convenues."
+
+msgid "Services:"
+msgstr "Services :"
+
+msgid "Period covered: {period}"
+msgstr "Période visée : {period}"
+
+msgid "Fees: {fees}, invoiced as the services are completed."
+msgstr "Honoraires : {fees}, facturés à mesure que les services sont rendus."
+
+msgid "Your responsibilities: you keep complete and accurate records and give us the documents and information we request by their due dates. Our work relies on what you provide; we don't audit it unless an audit is one of the services above."
+msgstr "Vos responsabilités : vous tenez des registres complets et exacts et nous remettez les documents et renseignements demandés dans les délais. Notre travail repose sur ce que vous fournissez; nous ne l’auditons pas, sauf si un audit fait partie des services ci-dessus."
+
+msgid "Our responsibilities: we do the work with professional care, keep your information confidential and tell you promptly about anything that needs your decision."
+msgstr "Nos responsabilités : nous exécutons le travail avec diligence professionnelle, gardons vos renseignements confidentiels et vous informons rapidement de tout ce qui exige votre décision."
+
+msgid "This letter stays in force for the period above and for later periods of recurring services until either of us ends it in writing."
+msgstr "La présente lettre demeure en vigueur pour la période ci-dessus et pour les périodes suivantes des services récurrents jusqu’à ce que l’une des parties y mette fin par écrit."
+
+#, python-format
+msgid "Unknown fields: %(fields)s. Use %(known)s."
+msgstr "Champs inconnus : %(fields)s. Utilisez %(known)s."
+
+msgid "Engagement letter"
+msgstr "Lettre de mission"
+
+#, python-format
+msgid "from %(date)s"
+msgstr "à partir du %(date)s"
+
+msgid "as agreed"
+msgstr "selon l’entente"
+
+#, python-format
+msgid "%(amount)s plus applicable taxes"
+msgstr "%(amount)s plus les taxes applicables"
+
+msgid "English text"
+msgstr "texte anglais"
+
+msgid "French text"
+msgstr "texte français"
+
+msgid "engagement letter template"
+msgstr "modèle de lettre de mission"
+
+msgid "engagement letter templates"
+msgstr "modèles de lettre de mission"
+
+#, python-format
+msgid "I have read the engagement letter %(number)s (version %(version)d) and agree to its terms on behalf of %(organisation)s."
+msgstr "J’ai lu la lettre de mission %(number)s (version %(version)d) et j’en accepte les conditions au nom de %(organisation)s."
+
+msgid "Signed"
+msgstr "Signée"
+
+msgid "letter text"
+msgstr "texte de la lettre"
+
+msgid "letter PDF"
+msgstr "PDF de la lettre"
+
+msgid "SHA-256 of the PDF"
+msgstr "SHA-256 du PDF"
+
+msgid "withdrawn at"
+msgstr "retirée le"
+
+msgid "signature provider"
+msgstr "fournisseur de signature"
+
+msgid "signed by"
+msgstr "signée par"
+
+msgid "signer's name"
+msgstr "nom du signataire"
+
+msgid "signer's email"
+msgstr "courriel du signataire"
+
+msgid "signed at"
+msgstr "signée le"
+
+msgid "consent"
+msgstr "consentement"
+
+msgid "signature certificate"
+msgstr "certificat de signature"
+
+msgid "SHA-256 of the certificate"
+msgstr "SHA-256 du certificat"
+
+msgid "engagement letter"
+msgstr "lettre de mission"
+
+msgid "engagement letters"
+msgstr "lettres de mission"
+
+msgid "A signed letter can't change: issue a new version instead."
+msgstr "Une lettre signée ne peut pas changer : émettez plutôt une nouvelle version."
+
+msgid "Signature certificate"
+msgstr "Certificat de signature"
+
+msgid "letter version"
+msgstr "version de la lettre"
+
+msgid "Signer"
+msgstr "Signataire"
+
+msgid "Signed at"
+msgstr "Signée le"
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "Letter fingerprint (SHA-256)"
+msgstr "Empreinte de la lettre (SHA-256)"
+
+msgid "Consent"
+msgstr "Consentement"
+
+msgid "Any change to the letter's PDF changes its fingerprint: compare it with the one above to verify the signed letter."
+msgstr "Toute modification du PDF de la lettre change son empreinte : comparez-la avec celle ci-dessus pour vérifier la lettre signée."
+
+msgid "Only a proposed engagement, or one waiting for its signature, can be sent."
+msgstr "Seul un mandat proposé, ou en attente de sa signature, peut être envoyé."
+
+msgid "This letter isn't waiting for a signature any more: open the latest version."
+msgstr "Cette lettre n’attend plus de signature : ouvrez la dernière version."
+
+#, python-format
+msgid "Only an owner of %(organisation)s can sign its engagement letter."
+msgstr "Seul un propriétaire de %(organisation)s peut signer sa lettre de mission."
+
+msgid "Tick the box to confirm you have read and agree to the letter."
+msgstr "Cochez la case pour confirmer que vous avez lu la lettre et que vous l’acceptez."
+
+#, python-format
+msgid "Engagement letter version %(version)d signed."
+msgstr "Lettre de mission version %(version)d signée."
+
+msgid "There's no letter waiting for a signature."
+msgstr "Aucune lettre n’attend de signature."
+
+msgid "The billing organisation has no revenue account: set up its chart of accounts."
+msgstr "L’organisation de facturation n’a pas de compte de produits : configurez son plan comptable."
+
+#, python-format
+msgid "%(number)s was already billed on invoice %(invoice)s."
+msgstr "%(number)s a déjà été facturé sur la facture %(invoice)s."
+
+msgid "Choose the practice's billing organisation before billing engagements."
+msgstr "Choisissez l’organisation de facturation du cabinet avant de facturer des mandats."
+
+msgid "billed at"
+msgstr "facturé le"
+
+msgid "See engagements, their letters, signatures and activity"
+msgstr "Voir les mandats, leurs lettres, signatures et activité"
+
+msgid "Create engagements, move them along, send letters for signature and bill them"
+msgstr "Créer des mandats, les faire avancer, envoyer les lettres pour signature et les facturer"
+
+msgid "Use a date like 2027-03-31."
+msgstr "Utilisez une date comme 2027-03-31."
+
+msgid "A billed or cancelled engagement can't change."
+msgstr "Un mandat facturé ou annulé ne peut pas changer."
+
+msgid "See the engagements of the clients you work on"
+msgstr "Voir les mandats des clients dont vous vous occupez"
+
+msgid "Create engagements, move them along and send their letters for signature"
+msgstr "Créer des mandats, les faire avancer et envoyer leurs lettres pour signature"
+
+msgid "Bill completed engagements in the practice's books"
+msgstr "Facturer les mandats terminés dans les livres du cabinet"
+
+msgid "Give the view a name."
+msgstr "Donnez un nom à l’affichage."
+
+msgid "filters"
+msgstr "filtres"
+
+msgid "saved engagements view"
+msgstr "affichage enregistré des mandats"
+
+msgid "saved engagements views"
+msgstr "affichages enregistrés des mandats"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

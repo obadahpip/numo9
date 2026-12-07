@@ -20,12 +20,34 @@ organisation's books, even when it names an organisation the practice serves.
   prices of a service never overlap: a btree_gist exclusion constraint refuses it in the database
   (``practice_price_no_overlap``). A price change is a new row from a date — past rows are never
   rewritten, so engagements keep the price they were made at.
+- ``Engagement`` / ``EngagementLine`` (O-02-T02) — the practice's engagement with one organisation
+  it serves for one or more services: number (``ENG-0001``, per practice), status (the O-02 state
+  machine, ``engagements.py``), period, owner (a practice member), due date, cancellation reason,
+  recurrence (``recurs`` + the idempotency key ``org:service:period`` of the engagement generated
+  for one period, O-02-T09). A line snapshots the service as it was sold: name, billing type, unit,
+  tax code key, quantity and the unit price **on the engagement date** (``price_on``), or an
+  override with its reason — later price changes never touch it.
+- ``EngagementTransition`` (O-02-T03) — append-only (a database trigger refuses UPDATE and
+  DELETE): one row per status change with from / to, the actor, the reason and how it happened
+  (``via``: by hand, the signature flow, billing, the generator); the engagement's activity.
+- ``EngagementLetterTemplate`` (O-02-T04) — the practice's engagement letter, English and French
+  bodies with ``{placeholder}`` fields (``letters.py``), versioned: a change is a new version, a
+  letter keeps the version it was made from.
+- ``EngagementLetter`` (O-02-T05 … T07) — one issued version of an engagement's letter: its text,
+  PDF (an A-06 document of the client organisation) and SHA-256, its status (sent → signed, or
+  withdrawn when re-issued) and, once signed, the evidence of the in-house click-to-sign
+  (``esign.py``): signer, time, IP, browser, consent text and the certificate PDF. A signed letter
+  never changes (``save`` refuses it); a new version needs a new signature.
+- ``EngagementView`` (O-02-T13) — one person's saved filters of the engagements list (personal:
+  nobody else lists or opens it), stored on the server so it follows them to any browser.
 """
 
 from __future__ import annotations
 
-from typing import ClassVar
+from decimal import Decimal
+from typing import Any, ClassVar
 
+import pgtrigger
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import RangeOperators
 from django.core.exceptions import ValidationError
@@ -286,3 +308,342 @@ class ServicePrice(AuditedModel, PracticeOwnedModel):
         return self.effective_from <= day and (  # type: ignore[operator]
             self.effective_to is None or day <= self.effective_to  # type: ignore[operator]
         )
+
+
+# ---- engagements (O-02-T02) --------------------------------------------------------------------
+
+
+class EngagementStatus(models.TextChoices):
+    PROPOSED = "proposed", _("Proposed")
+    AWAITING_SIGNATURE = "awaiting_signature", _("Awaiting signature")
+    ENGAGED = "engaged", _("Engaged")
+    IN_PROGRESS = "in_progress", _("In progress")
+    IN_REVIEW = "in_review", _("In review")
+    COMPLETED = "completed", _("Completed")
+    BILLED = "billed", _("Billed")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
+class Engagement(AuditedModel, PracticeOwnedModel):
+    number = models.CharField(_("number"), max_length=20)
+    title = models.CharField(_("title"), max_length=200)
+    organisation = models.ForeignKey(
+        Organisation,
+        on_delete=models.PROTECT,
+        related_name="practice_engagements",
+        verbose_name=_("organisation"),
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=20,
+        choices=EngagementStatus.choices,
+        default=EngagementStatus.PROPOSED,
+    )
+    engagement_date = models.DateField(
+        _("engagement date"), help_text=_("The day the lines' prices are taken from.")
+    )
+    period_start = models.DateField(_("period start"), null=True, blank=True)
+    period_end = models.DateField(_("period end"), null=True, blank=True)
+    owner_staff = models.ForeignKey(
+        "tenancy.PracticeMember",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("owner"),
+    )
+    due_date = models.DateField(_("due date"), null=True, blank=True)
+    notes = models.TextField(_("notes"), max_length=2000, blank=True)
+    cancelled_reason = models.TextField(_("cancellation reason"), max_length=1000, blank=True)
+    #: A standing engagement of a recurring service: the generator (O-02-T09) makes one engagement
+    #: per period from it.
+    recurs = models.BooleanField(_("recurs every period"), default=False, db_default=False)
+    recurring_parent = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="occurrences",
+        verbose_name=_("generated from"),
+    )
+    #: ``<org>:<service>:<period start>`` of a generated engagement — one per period (O-02-T09).
+    recurrence_key = models.CharField(
+        _("recurrence key"), max_length=120, blank=True, editable=False
+    )
+    # Billing (O-02-T10): the invoice made in the practice's billing organisation — once.
+    invoice_id = models.UUIDField(_("invoice"), null=True, blank=True, editable=False)
+    invoice_number = models.CharField(
+        _("invoice number"), max_length=40, blank=True, default="", db_default=""
+    )
+    billed_at = models.DateTimeField(_("billed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-engagement_date", "-number")
+        verbose_name = _("engagement")
+        verbose_name_plural = _("engagements")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["practice", "number"], name="practice_engagement_number_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["practice", "recurrence_key"],
+                condition=~models.Q(recurrence_key=""),
+                name="practice_engagement_one_per_period",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=EngagementStatus.values),
+                name="practice_engagement_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(period_end__isnull=True)
+                | models.Q(period_start__isnull=True)
+                | models.Q(period_end__gte=models.F("period_start")),
+                name="practice_engagement_period_valid",
+            ),
+            # A cancelled engagement says why.
+            models.CheckConstraint(
+                condition=~models.Q(status=EngagementStatus.CANCELLED)
+                | ~models.Q(cancelled_reason=""),
+                name="practice_engagement_cancel_reason",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["practice", "status"], name="practice_engagement_status_idx"),
+            models.Index(fields=["organisation"], name="practice_engagement_org_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.number} {self.title}"
+
+
+class EngagementLine(AuditedModel, PracticeOwnedModel):
+    engagement = models.ForeignKey(
+        Engagement, on_delete=models.CASCADE, related_name="lines", verbose_name=_("engagement")
+    )
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+    service = models.ForeignKey(
+        Service,
+        on_delete=models.PROTECT,
+        related_name="engagement_lines",
+        verbose_name=_("service"),
+    )
+    # Snapshot of the service as sold (O-02-T02): later catalogue changes never touch the line.
+    description = models.CharField(_("description"), max_length=200)
+    billing_type = models.CharField(_("billing"), max_length=12, choices=BillingType.choices)
+    unit_label = models.CharField(_("unit"), max_length=40, blank=True)
+    tax_code = models.CharField(_("tax code"), max_length=60)
+    quantity = models.DecimalField(_("quantity"), max_digits=12, decimal_places=2, default=1)
+    unit_price = models.DecimalField(_("unit price"), max_digits=18, decimal_places=2)
+    catalogue_price = models.DecimalField(
+        _("catalogue price"),
+        max_digits=18,
+        decimal_places=2,
+        help_text=_("The service's price on the engagement date."),
+    )
+    override_reason = models.CharField(_("price override reason"), max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("engagement", "position", "pk")
+        verbose_name = _("engagement line")
+        verbose_name_plural = _("engagement lines")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(quantity__gt=0), name="practice_line_quantity_positive"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(unit_price__gte=0) & models.Q(catalogue_price__gte=0),
+                name="practice_line_price_not_negative",
+            ),
+            # A price different from the catalogue's says why (card business rule).
+            models.CheckConstraint(
+                condition=models.Q(unit_price=models.F("catalogue_price"))
+                | ~models.Q(override_reason=""),
+                name="practice_line_override_reason",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.engagement.number} · {self.description}"
+
+    @property
+    def amount(self) -> Decimal:
+        return (self.quantity * self.unit_price).quantize(Decimal("0.01"))
+
+
+class EngagementTransition(PracticeOwnedModel):
+    engagement = models.ForeignKey(
+        Engagement,
+        on_delete=models.PROTECT,
+        related_name="transitions",
+        verbose_name=_("engagement"),
+    )
+    from_status = models.CharField(_("from"), max_length=20, blank=True)
+    to_status = models.CharField(_("to"), max_length=20, choices=EngagementStatus.choices)
+    actor_label = models.CharField(_("by"), max_length=300, blank=True)
+    reason = models.TextField(_("reason"), max_length=1000, blank=True)
+    #: How it happened: "" (by hand), "created", "signature", "billing", "generator".
+    via = models.CharField(_("via"), max_length=20, blank=True)
+    meta = models.JSONField(_("details"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("engagement", "created_at", "pk")
+        verbose_name = _("engagement transition")
+        verbose_name_plural = _("engagement transitions")
+        triggers: ClassVar[list[Any]] = [
+            pgtrigger.Protect(name="append_only", operation=pgtrigger.Update | pgtrigger.Delete),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.engagement_id}: {self.from_status or '∅'} → {self.to_status}"
+
+
+class EngagementLetterTemplate(AuditedModel, PracticeOwnedModel):
+    name = models.CharField(_("name"), max_length=120)
+    version = models.PositiveSmallIntegerField(_("version"), default=1)
+    body_en = models.TextField(_("English text"), max_length=20000)
+    body_fr = models.TextField(_("French text"), max_length=20000)
+
+    class Meta:
+        ordering = ("practice", "-version")
+        verbose_name = _("engagement letter template")
+        verbose_name_plural = _("engagement letter templates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["practice", "version"], name="practice_letter_template_version_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.name} v{self.version}"
+
+
+class LetterStatus(models.TextChoices):
+    SENT = "sent", _("Awaiting signature")
+    SIGNED = "signed", _("Signed")
+    WITHDRAWN = "withdrawn", _("Withdrawn")
+
+
+class SignedLetterImmutable(ValidationError):
+    pass
+
+
+class EngagementLetter(AuditedModel, PracticeOwnedModel):
+    engagement = models.ForeignKey(
+        Engagement, on_delete=models.PROTECT, related_name="letters", verbose_name=_("engagement")
+    )
+    version = models.PositiveSmallIntegerField(_("version"))
+    template = models.ForeignKey(
+        EngagementLetterTemplate,
+        on_delete=models.PROTECT,
+        related_name="letters",
+        verbose_name=_("template"),
+    )
+    language = models.CharField(_("language"), max_length=5, default="en-ca")
+    text = models.TextField(_("letter text"))
+    document = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("letter PDF"),
+    )
+    sha256 = models.CharField(_("SHA-256 of the PDF"), max_length=64, blank=True)
+    status = models.CharField(
+        _("status"), max_length=12, choices=LetterStatus.choices, default=LetterStatus.SENT
+    )
+    sent_at = models.DateTimeField(_("sent at"), null=True, blank=True)
+    withdrawn_at = models.DateTimeField(_("withdrawn at"), null=True, blank=True)
+    provider = models.CharField(_("signature provider"), max_length=40, default="in_house")
+    # Evidence of the signature (O-02-T05).
+    signer = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("signed by"),
+    )
+    signer_name = models.CharField(_("signer's name"), max_length=300, blank=True)
+    signer_email = models.CharField(_("signer's email"), max_length=254, blank=True)
+    signed_at = models.DateTimeField(_("signed at"), null=True, blank=True)
+    signer_ip = models.GenericIPAddressField(_("IP address"), null=True, blank=True)
+    signer_user_agent = models.CharField(_("browser"), max_length=500, blank=True)
+    consent_text = models.TextField(_("consent"), blank=True)
+    certificate = models.ForeignKey(
+        "files.Document",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("signature certificate"),
+    )
+    certificate_sha256 = models.CharField(
+        _("SHA-256 of the certificate"), max_length=64, blank=True
+    )
+
+    class Meta:
+        ordering = ("engagement", "-version")
+        verbose_name = _("engagement letter")
+        verbose_name_plural = _("engagement letters")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["engagement", "version"], name="practice_letter_version_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["engagement"],
+                condition=models.Q(status=LetterStatus.SENT),
+                name="practice_letter_one_pending",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=LetterStatus.values),
+                name="practice_letter_status_valid",
+            ),
+            # A signed letter carries its evidence.
+            models.CheckConstraint(
+                condition=~models.Q(status=LetterStatus.SIGNED)
+                | (
+                    models.Q(signer__isnull=False, signed_at__isnull=False)
+                    & ~models.Q(sha256="")
+                    & ~models.Q(consent_text="")
+                ),
+                name="practice_letter_signed_evidence",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.engagement.number} letter v{self.version}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            stored = EngagementLetter._base_manager.filter(pk=self.pk).values("status").first()
+            if stored and stored["status"] == LetterStatus.SIGNED:
+                raise SignedLetterImmutable(
+                    _("A signed letter can't change: issue a new version instead."),
+                    code="practice.letter.signed_immutable",
+                )
+        super().save(*args, **kwargs)
+
+
+class EngagementView(PracticeOwnedModel):
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,  # personal preferences go with the person
+        related_name="+",
+        verbose_name=_("user"),
+    )
+    name = models.CharField(_("name"), max_length=80)
+    filters = models.JSONField(_("filters"), default=dict, blank=True)
+
+    class Meta:
+        ordering = ("name",)
+        verbose_name = _("saved engagements view")
+        verbose_name_plural = _("saved engagements views")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "practice", "user", Lower("name"), name="practice_engagement_view_name_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
