@@ -1,0 +1,5 @@
+*ItemCode,ItemName,Quantity,PurchasesDescription,PurchasesUnitPrice,PurchasesAccount,PurchasesTaxRate,SalesDescription,SalesUnitPrice,SalesAccount,SalesTaxRate,InventoryAssetAccount,CostOfGoodsSoldAccount,TotalValue,Status
+TENT-2P,Two-person trail tent,11,Two-person trail tent,160.00,,ON HST 13% on Purchases (13%),Two-person trail tent,289.00,4020,ON HST 13% on Sales (13%),1500,5000,1760.00,ACTIVE
+PACK-45L,45 L backpack,5,45 L backpack,84.00,,Sales Tax on Imports (0%),45 L backpack,139.50,4020,ON HST 13% on Sales (13%),1500,5000,420.00,ACTIVE
+FIT-SVC,Fitting service,,,,,,Fitting service (per hour),45.00,4010,ON HST 13% on Sales (13%),,,,ACTIVE
+STOVE-1,Compact camp stove,,Compact camp stove,31.00,5010,ON HST 13% on Purchases (13%),Compact camp stove,59.00,4020,ON HST 13% on Sales (13%),,,,ARCHIVED

@@ -1,0 +1,9 @@
+*ContactName,ContactID,AccountNumber,EmailAddress,FirstName,LastName,POAttentionTo,POAddressLine1,POAddressLine2,POCity,PORegion,POPostalCode,POCountry,PhoneNumber,TaxNumber,DefaultCurrency,ContactStatus,Person1FirstName,Person1LastName,Person1Email
+Lakeshore Paddle Club,c1a7e0f2-0001-4b9a-9d1e-1a2b3c4d5e01,CUS-001,accounts@lakeshorepaddle.example,Mira,Okafor,,41 Harbour Road,,Kingston,ON,K7L 2Z4,Canada,613-555-0141,,CAD,ACTIVE,Dev,Raman,dev@lakeshorepaddle.example
+Granite Ridge Lodge,c1a7e0f2-0002-4b9a-9d1e-1a2b3c4d5e02,CUS-002,billing@graniteridge.example,Paul,Tremblay,,9 Côte des Pins,,Gatineau,QC,J8T 4R2,Canada,819-555-0102,,CAD,ACTIVE,,,
+Cedar Coast Rentals,c1a7e0f2-0003-4b9a-9d1e-1a2b3c4d5e03,CUS-003,ops@cedarcoast.example,Hana,Sato,,220 Marine Drive,Unit 4,Victoria,BC,V8V 1A1,Canada,250-555-0193,,CAD,ACTIVE,,,
+Cedar Coast Rentals,c1a7e0f2-0004-4b9a-9d1e-1a2b3c4d5e04,,ops@cedarcoast.example,,,,220 Marine Drive,Unit 4,Victoria,BC,V8V 1A1,Canada,,,CAD,ACTIVE,,,
+Trailhead Supply Wholesale,c1a7e0f2-0005-4b9a-9d1e-1a2b3c4d5e05,SUP-001,orders@trailheadsupply.example,Grace,Lindqvist,,1800 Industrial Pkwy,,Mississauga,ON,L5T 1C4,Canada,905-555-0177,812345673RT0001,CAD,ACTIVE,,,
+Prairie Canvas Works,c1a7e0f2-0006-4b9a-9d1e-1a2b3c4d5e06,SUP-002,sales@prairiecanvas.example,Owen,Bauer,,55 Railway Ave,,Saskatoon,SK,S7K 0A1,Canada,306-555-0120,,CAD,ACTIVE,,,
+Summit Outdoor Imports LLC,c1a7e0f2-0007-4b9a-9d1e-1a2b3c4d5e07,SUP-003,ap@summitimports.example,,,Accounts Payable,77 Commerce St,,Buffalo,NY,14203,United States,,,USD,ACTIVE,,,
+Old Harbour Marina,c1a7e0f2-0008-4b9a-9d1e-1a2b3c4d5e08,CUS-004,,,,,3 Wharf Lane,,Halifax,NS,B3H 1A1,Canada,,,CAD,ARCHIVED,,,

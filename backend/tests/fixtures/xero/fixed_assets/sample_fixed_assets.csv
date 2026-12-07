@@ -1,0 +1,7 @@
+*AssetName,*AssetNumber,PurchaseDate,PurchasePrice,AssetType,Description,SerialNumber,Book_DepreciationStartDate,Book_DepreciationMethod,Book_AveragingMethod,Book_Rate,Book_EffectiveLife,Book_ResidualValue,Book_OpeningBookAccumulatedDepreciation,AccountCode,AccumulatedDepreciationAccountCode,DepreciationExpenseAccountCode,Status
+Showroom display shelving,FA-0001,14/03/2024,4200.00,Furniture & Fixtures,"Oak shelving, 6 bays",,14/03/2024,DiminishingValue100,FullMonth,20,,0.00,1386.00,1710,1711,5800,Registered
+Office desk set,FA-0002,02/09/2025,1350.00,Furniture & Fixtures,Two desks and chairs,,02/09/2025,DiminishingValue100,FullMonth,20,,0.00,90.00,1710,1711,5800,Registered
+Point-of-sale laptop,FA-0003,10/01/2026,1899.00,Computer Equipment,14-inch laptop for the till,SN-PX14-2291,10/01/2026,DiminishingValue100,FullMonth,55,,0.00,0.00,1720,1721,5800,Registered
+Delivery van,FA-0004,21/05/2025,38500.00,Vehicles,Cargo van for rentals,VIN-1FT-NB-0042,21/05/2025,DiminishingValue100,FullMonth,30,,0.00,5775.00,1730,1731,5800,Registered
+Executive car,FA-0005,03/02/2026,62000.00,Vehicles,Passenger vehicle over the prescribed cost,,03/02/2026,DiminishingValue100,FullMonth,30,,0.00,0.00,1730,1731,5800,Registered
+Inventory software licence,FA-0006,01/04/2025,2400.00,Software,Perpetual licence,,01/04/2025,StraightLine,FullMonth,,3,0.00,1000.00,1840,1841,5810,Registered

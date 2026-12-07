@@ -1,0 +1,143 @@
+Status,Balance,Enable Payments,Expense Claims,Dashboard,Description,Default Tax,Category,Account Title,Account No.
+ACTIVE,-994.17,No,No,No,,Tax Exempt (0%),Current Asset,Petty Cash,1000
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Short-term Investments,1100
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Allowance for Doubtful Accounts,1200
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Employee Advances,1210
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Other Receivables,1220
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Prepaid Expenses,1300
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Prepaid Insurance,1310
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Income Taxes Recoverable,1400
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Due from Shareholder - Current,1420
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Accrued Revenue,1450
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Inventory,1500
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Asset,Accounts Receivable,610
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Land,1700
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Furniture & Fixtures,1710
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Furniture & Fixtures,1711
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Computer Equipment,1720
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Computer Equipment,1721
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Vehicles,1730
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Vehicles,1731
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Equipment,1740
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Equipment,1741
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Leasehold Improvements,1750
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Leasehold Improvements,1751
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Building,1760
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Building,1761
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Goodwill,1800
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Incorporation Costs,1810
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Incorporation Costs,1811
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Research & Development,1820
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Research & Development,1821
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Licenses,1830
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Software,1840
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Fixed Asset,Accum. Amort. - Software,1841
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Long-term Investments,1900
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Due from Shareholder,1910
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Due from Related Company,1920
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Security Deposits,1930
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Deferred Income Tax Asset,1940
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Term Deposits,1950
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Loan to Employee,1960
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Asset,Other Long-term Assets,1970
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Accrued Liabilities,2200
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Customer Deposits,2210
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Deferred Revenue,2220
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Source Deductions Payable,2300
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,WCB Payable,2340
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Vacation Payable,2350
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Corporate Income Taxes Payable,2400
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Credit Card Payable,2500
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Current Portion of Long-term Debt,2600
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Dividends Payable,2610
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Accounts Payable,800
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Unpaid Expense Claims,801
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Wages Payable,803
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Sales Tax,820
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Historical Adjustment,840
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Rounding,860
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Current Liability,Tracking Transfers,877
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Liability,Bank Loan,2700
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Liability,Mortgage Payable,2800
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Liability,Deferred Income Tax Liability,2850
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Non-current Liability,Shareholder Loan,2900
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,Common Shares,3400
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,Preferred Shares,3410
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,Contributed Surplus,3500
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,Dividends Paid,3550
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,RDTOH,3560
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,Capital Dividend Account,3580
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Equity,Retained Earnings,960
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Sales,4000
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Sales - Services,4010
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Sales - Products,4020
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Consulting Revenue,4030
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Subscription Revenue,4040
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Commission Revenue,4050
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Rental Revenue,4060
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Sales Returns & Allowances,4100
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Sales Discounts,4110
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Shipping & Delivery Revenue,4200
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Interest Income,4300
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Dividend Income,4310
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Gain on Sale of Assets,4400
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Foreign Exchange Gain,4410
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Government Grants,4450
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Other Revenue,4500
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Revenue,Miscellaneous Income,4510
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Cost of Goods Sold,5000
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Purchases,5010
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Freight In,5020
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Subcontractors,5030
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Direct Labour,5040
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Wages & Salaries,5100
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,EI Expense,5110
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,CPP Expense,5120
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,WCB Expense,5130
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Vacation Pay Expense,5140
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Employee Benefits,5150
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Accounting & Legal,5200
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Consulting Fees,5210
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Rent,5300
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Utilities,5310
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Telephone & Internet,5320
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Repairs & Maintenance,5330
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Cleaning,5340
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Insurance,5400
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Property Taxes,5410
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Office Supplies,5500
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Postage & Courier,5510
+ACTIVE,117.22,No,No,No,,Tax Exempt (0%),Expense,Advertising & Promotions,5515
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Website & Hosting,5520
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Software Subscriptions,5530
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Dues & Memberships,5540
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Training & Education,5550
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Bank Charges,5560
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Interest Expense,5570
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Credit Card Fees,5580
+ACTIVE,300.00,No,No,No,,Tax Exempt (0%),Expense,Business Fees & Licenses,5590
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Bad Debts,5600
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Donations,5610
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Vehicle - Fuel,5700
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Vehicle - Repairs,5710
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Vehicle - Insurance,5720
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Parking,5730
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Amortization Expense,5800
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Amortization of Intangibles,5810
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Loss on Sale of Assets,5820
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Foreign Exchange Loss,5830
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Meals & Entertainment,5900
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Meals & Entertainment (non-deductible),5905
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Gifts,5910
+ACTIVE,576.95,No,No,No,,Tax Exempt (0%),Expense,Travel,5920
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Conferences & Trade Shows,5930
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Small Tools & Equipment,5940
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Miscellaneous Expense,5950
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Current Income Taxes,7050
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Deferred Income Taxes,7060
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Penalties & Interest (non-deductible),7080
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Income Tax Provision - Prior Years,7100
+ACTIVE,0.00,No,No,No,,Tax Exempt (0%),Expense,Income Tax Recovery,7110
+ARCHIVED,120.00,No,No,No,,Tax Exempt (0%),Current Asset,Old Customer Receivable,1230
+ARCHIVED,0.00,No,No,No,,Tax Exempt (0%),Revenue,Discontinued Product Sales,4520
+ARCHIVED,0.00,No,No,No,,Tax Exempt (0%),Expense,Discontinued Office Lease,5960

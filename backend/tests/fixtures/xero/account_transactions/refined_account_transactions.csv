@@ -1,0 +1,11 @@
+Account Transactions
+REFINED
+For the period 1 January 2026 to 26 October 2026
+
+Date,Source,Description,Reference,Debit,Credit,Running Balance,Gross,Tax,Net,Account Code,Account,Contact
+1000 - Petty Cash
+,,Opening Balance,,,,0.00
+03 Jun 2026,Manual Journal,Ontario Corporation,#1,,417.22,-417.22,-417.22,0.00,-417.22,1000,Petty Cash,
+15 Jun 2026,Manual Journal,Las Vegas Trade Show,#2,,576.95,-994.17,-576.95,0.00,-576.95,1000,Petty Cash,
+,,Total Petty Cash,,0.00,994.17,-994.17
+,,Closing Balance,,,,-994.17
