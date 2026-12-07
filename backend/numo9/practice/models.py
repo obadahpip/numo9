@@ -40,6 +40,18 @@ organisation's books, even when it names an organisation the practice serves.
   never changes (``save`` refuses it); a new version needs a new signature.
 - ``EngagementView`` (O-02-T13) — one person's saved filters of the engagements list (personal:
   nobody else lists or opens it), stored on the server so it follows them to any browser.
+- ``DocumentRequestTemplate`` / ``DocumentRequestTemplateItem`` (O-03-T02) — the practice's
+  checklists of documents to ask a client for: a name, and items with an English and a French
+  label, required / optional and a due offset (days after the request is made). Four originals are
+  seeded per practice (``requests.seed_templates``, O-03-T04).
+- ``DocumentRequest`` (O-03-T02) — one checklist sent to one organisation the practice serves:
+  number (``REQ-0001``, per practice), title, message, optional engagement (O-02) and template, the
+  tax year and period (``YYYY-MM``) its uploads are tagged with, status (draft → sent → completed,
+  or cancelled with a reason), due date, and the ``source_key`` of a request made automatically
+  (one per engagement, O-03-T12).
+- ``DocumentRequestItem`` (O-03-T02) — one line of a request: label (EN / FR), required, own due
+  date, status pending → uploaded → accepted / rejected, or ``na`` (not applicable) with its
+  reason; the reviewer's comment, who reviewed and when.
 """
 
 from __future__ import annotations
@@ -647,3 +659,261 @@ class EngagementView(PracticeOwnedModel):
 
     def __str__(self) -> str:
         return self.name
+
+
+# ---- Document requests (O-03) -------------------------------------------------------------------
+
+#: ``YYYY-MM`` — the same period format as A-06 documents (``files.models.PERIOD``).
+REQUEST_PERIOD = r"^(19|20)\d{2}-(0[1-9]|1[0-2])$"
+TAX_YEAR_MIN, TAX_YEAR_MAX = 1990, 2100
+ITEM_LABEL_MAX = 200
+
+
+class DocumentRequestTemplate(AuditedModel, PracticeOwnedModel):
+    name = models.CharField(_("name"), max_length=120)
+    description = models.CharField(_("description"), max_length=500, blank=True)
+    #: The original template it was seeded from (``year_end``, ``gst_hst_quarter``…), else empty.
+    seed_key = models.CharField(_("starter template"), max_length=40, blank=True, editable=False)
+    archived_at = models.DateTimeField(_("archived at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("name",)
+        verbose_name = _("document request template")
+        verbose_name_plural = _("document request templates")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["practice", "seed_key"],
+                condition=~models.Q(seed_key=""),
+                name="practice_request_template_seed_once",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class DocumentRequestTemplateItem(AuditedModel, PracticeOwnedModel):
+    template = models.ForeignKey(
+        DocumentRequestTemplate,
+        on_delete=models.CASCADE,
+        related_name="items",
+        verbose_name=_("template"),
+    )
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+    label = models.CharField(_("label"), max_length=ITEM_LABEL_MAX)
+    label_fr = models.CharField(_("French label"), max_length=ITEM_LABEL_MAX, blank=True)
+    description = models.CharField(_("description"), max_length=500, blank=True)
+    required = models.BooleanField(_("required"), default=True)
+    due_offset_days = models.PositiveSmallIntegerField(
+        _("due after (days)"),
+        null=True,
+        blank=True,
+        help_text=_("Due this many days after the request is made; empty = the request's date."),
+    )
+
+    class Meta:
+        ordering = ("template", "position", "id")
+        verbose_name = _("document request template item")
+        verbose_name_plural = _("document request template items")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(due_offset_days__isnull=True)
+                | models.Q(due_offset_days__lte=365),
+                name="practice_request_template_item_offset",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+
+class DocumentRequestStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    SENT = "sent", _("Sent")
+    COMPLETED = "completed", _("Completed")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
+class DocumentRequestItemStatus(models.TextChoices):
+    PENDING = "pending", _("Pending")
+    UPLOADED = "uploaded", _("Uploaded")
+    ACCEPTED = "accepted", _("Accepted")
+    REJECTED = "rejected", _("Rejected")
+    NA = "na", _("Not applicable")
+
+
+class DocumentRequest(AuditedModel, PracticeOwnedModel):
+    number = models.CharField(_("number"), max_length=20)
+    title = models.CharField(_("title"), max_length=200)
+    organisation = models.ForeignKey(
+        Organisation,
+        on_delete=models.PROTECT,
+        related_name="practice_document_requests",
+        verbose_name=_("organisation"),
+    )
+    engagement = models.ForeignKey(
+        Engagement,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="document_requests",
+        verbose_name=_("engagement"),
+    )
+    template = models.ForeignKey(
+        DocumentRequestTemplate,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="requests",
+        verbose_name=_("template"),
+    )
+    message = models.TextField(_("message to the client"), max_length=2000, blank=True)
+    tax_year = models.PositiveSmallIntegerField(_("tax year"), null=True, blank=True)
+    period = models.CharField(
+        _("period"),
+        max_length=7,
+        blank=True,
+        help_text=_("Month the documents belong to, YYYY-MM."),
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=12,
+        choices=DocumentRequestStatus.choices,
+        default=DocumentRequestStatus.DRAFT,
+    )
+    due_date = models.DateField(_("due date"), null=True, blank=True)
+    sent_at = models.DateTimeField(_("sent at"), null=True, blank=True)
+    sent_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("sent by"),
+    )
+    completed_at = models.DateTimeField(_("completed at"), null=True, blank=True)
+    cancelled_at = models.DateTimeField(_("cancelled at"), null=True, blank=True)
+    cancelled_reason = models.TextField(_("cancellation reason"), max_length=1000, blank=True)
+    #: ``engagement:<id>`` of a request made automatically — one per source (O-03-T12).
+    source_key = models.CharField(_("source"), max_length=120, blank=True, editable=False)
+
+    class Meta:
+        ordering = ("-created_at", "-number")
+        verbose_name = _("document request")
+        verbose_name_plural = _("document requests")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["practice", "number"], name="practice_request_number_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["practice", "source_key"],
+                condition=~models.Q(source_key=""),
+                name="practice_request_one_per_source",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=DocumentRequestStatus.values),
+                name="practice_request_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(period="") | models.Q(period__regex=REQUEST_PERIOD),
+                name="practice_request_period_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(tax_year__isnull=True)
+                | models.Q(tax_year__gte=TAX_YEAR_MIN, tax_year__lte=TAX_YEAR_MAX),
+                name="practice_request_tax_year_range",
+            ),
+            # A cancelled request says why.
+            models.CheckConstraint(
+                condition=~models.Q(status=DocumentRequestStatus.CANCELLED)
+                | ~models.Q(cancelled_reason=""),
+                name="practice_request_cancel_reason",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["practice", "status"], name="practice_request_status_idx"),
+            models.Index(fields=["organisation", "status"], name="practice_request_org_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.number} {self.title}"
+
+    def clean(self) -> None:
+        import re
+
+        errors: dict[str, list[ValidationError]] = {}
+        if self.period and not re.match(REQUEST_PERIOD, self.period):
+            errors["period"] = [
+                ValidationError(
+                    _("Enter the period as YYYY-MM, e.g. 2026-12."), code="practice.request.period"
+                )
+            ]
+        if self.tax_year is not None and not TAX_YEAR_MIN <= self.tax_year <= TAX_YEAR_MAX:
+            errors["tax_year"] = [
+                ValidationError(
+                    _("Enter a tax year from %(min)d to %(max)d.")
+                    % {"min": TAX_YEAR_MIN, "max": TAX_YEAR_MAX},
+                    code="practice.request.tax_year",
+                )
+            ]
+        if errors:
+            raise ValidationError(errors)
+
+
+class DocumentRequestItem(AuditedModel, PracticeOwnedModel):
+    request = models.ForeignKey(
+        DocumentRequest, on_delete=models.CASCADE, related_name="items", verbose_name=_("request")
+    )
+    position = models.PositiveSmallIntegerField(_("position"), default=0)
+    label = models.CharField(_("label"), max_length=ITEM_LABEL_MAX)
+    label_fr = models.CharField(_("French label"), max_length=ITEM_LABEL_MAX, blank=True)
+    description = models.CharField(_("description"), max_length=500, blank=True)
+    required = models.BooleanField(_("required"), default=True)
+    due_date = models.DateField(_("due date"), null=True, blank=True)
+    status = models.CharField(
+        _("status"),
+        max_length=10,
+        choices=DocumentRequestItemStatus.choices,
+        default=DocumentRequestItemStatus.PENDING,
+    )
+    na_reason = models.CharField(_("why not applicable"), max_length=500, blank=True)
+    review_comment = models.CharField(_("reviewer's comment"), max_length=1000, blank=True)
+    reviewed_by = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reviewed by"),
+    )
+    reviewed_at = models.DateTimeField(_("reviewed at"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("request", "position", "id")
+        verbose_name = _("document request item")
+        verbose_name_plural = _("document request items")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=DocumentRequestItemStatus.values),
+                name="practice_request_item_status_valid",
+            ),
+            # Not applicable says why; a rejection tells the client what to fix.
+            models.CheckConstraint(
+                condition=~models.Q(status=DocumentRequestItemStatus.NA) | ~models.Q(na_reason=""),
+                name="practice_request_item_na_reason",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status=DocumentRequestItemStatus.REJECTED)
+                | ~models.Q(review_comment=""),
+                name="practice_request_item_reject_comment",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+    def label_in(self, language: str) -> str:
+        """The label in ``language`` (``fr…`` → the French label when there is one)."""
+        if str(language).lower().startswith("fr") and self.label_fr:
+            return self.label_fr
+        return self.label

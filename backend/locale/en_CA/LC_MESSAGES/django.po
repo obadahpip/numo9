@@ -31158,3 +31158,57 @@ msgstr ""
 #, python-format
 msgid "GST/HST instalment %(n)s of 4 — %(start)s to %(end)s"
 msgstr ""
+
+msgid "starter template"
+msgstr ""
+
+msgid "document request template"
+msgstr ""
+
+msgid "document request templates"
+msgstr ""
+
+msgid "French label"
+msgstr ""
+
+msgid "due after (days)"
+msgstr ""
+
+msgid "Due this many days after the request is made; empty = the request's date."
+msgstr ""
+
+msgid "document request template item"
+msgstr ""
+
+msgid "document request template items"
+msgstr ""
+
+msgid "message to the client"
+msgstr ""
+
+msgid "Month the documents belong to, YYYY-MM."
+msgstr ""
+
+msgid "document request"
+msgstr ""
+
+msgid "document requests"
+msgstr ""
+
+msgid "Enter the period as YYYY-MM, e.g. 2026-12."
+msgstr ""
+
+msgid "request"
+msgstr ""
+
+msgid "why not applicable"
+msgstr ""
+
+msgid "reviewer's comment"
+msgstr ""
+
+msgid "document request item"
+msgstr ""
+
+msgid "document request items"
+msgstr ""

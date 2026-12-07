@@ -33015,3 +33015,57 @@ msgstr "Acompte provisionnel de TPS/TVH %(n)s sur 4 — du %(start)s au %(end)s"
 
 #~ msgid "Residual value"
 #~ msgstr "Valeur résiduelle"
+
+msgid "starter template"
+msgstr "modèle de départ"
+
+msgid "document request template"
+msgstr "modèle de demande de documents"
+
+msgid "document request templates"
+msgstr "modèles de demande de documents"
+
+msgid "French label"
+msgstr "libellé en français"
+
+msgid "due after (days)"
+msgstr "échéance après (jours)"
+
+msgid "Due this many days after the request is made; empty = the request's date."
+msgstr "Échéance ce nombre de jours après la création de la demande; vide = la date de la demande."
+
+msgid "document request template item"
+msgstr "élément de modèle de demande de documents"
+
+msgid "document request template items"
+msgstr "éléments de modèle de demande de documents"
+
+msgid "message to the client"
+msgstr "message au client"
+
+msgid "Month the documents belong to, YYYY-MM."
+msgstr "Mois auquel les documents se rapportent, AAAA-MM."
+
+msgid "document request"
+msgstr "demande de documents"
+
+msgid "document requests"
+msgstr "demandes de documents"
+
+msgid "Enter the period as YYYY-MM, e.g. 2026-12."
+msgstr "Entrez la période au format AAAA-MM, p. ex. 2026-12."
+
+msgid "request"
+msgstr "demande"
+
+msgid "why not applicable"
+msgstr "raison de la non-applicabilité"
+
+msgid "reviewer's comment"
+msgstr "commentaire du réviseur"
+
+msgid "document request item"
+msgstr "élément de demande de documents"
+
+msgid "document request items"
+msgstr "éléments de demande de documents"
