@@ -288,6 +288,7 @@ nav:
       - "Components O and P — Practice and portal, online payments": uat/component-o-p.md
       - "Components Q, R and W — Website, multi-currency, public API": uat/component-q-r-w.md
       - "Components T and S — Importer, infrastructure and security": uat/component-t-s.md
+      - "Gap-closure checks gap-01 … gap-20": uat/gaps-01-20.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md

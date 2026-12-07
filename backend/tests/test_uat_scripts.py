@@ -38,24 +38,29 @@ PAGES: dict[str, set[str]] = {
     "component-q-r-w.md": {"Q", "R", "W"},
     "component-t-s.md": {"T", "S"},
 }
+#: Gap-closure pages (T-02-T25…T27) → the gap rows they script.
+GAP_PAGES: dict[str, range] = {
+    "gaps-01-20.md": range(1, 21),
+}
 PLAN = plan_rows((DOCS / "Numo9_Project_Plan.md").read_text(encoding="utf-8"))
 PHASES = phase_of(DOCS / "phase_plans")
 
 
-def _page_components(script_ref: str) -> set[str]:
-    return PAGES[script_ref.split("#", 1)[0].removeprefix("uat/")]
+def _page(script_ref: str) -> str:
+    return script_ref.split("#", 1)[0].removeprefix("uat/")
 
 
 def test_every_page_parses_and_is_listed() -> None:
     rows = read_scripts(UAT, DOCS)
     assert rows
     pages = {path.name for path in UAT.glob("*.md")} - {"index.md"}
-    assert pages == set(PAGES)
+    assert pages == set(PAGES) | set(GAP_PAGES)
     for row in rows:
-        component = (
-            "GAP" if row.ref.startswith("gap-") else component_of(row.ref.rsplit("-AC", 1)[0])
-        )
-        assert component in _page_components(row.script_ref), row.ref
+        page = _page(row.script_ref)
+        if row.ref.startswith("gap-"):
+            assert int(row.ref[4:]) in GAP_PAGES[page], row.ref
+        else:
+            assert component_of(row.ref.rsplit("-AC", 1)[0]) in PAGES[page], row.ref
 
 
 def test_plan_criteria_of_covered_components_are_scripted() -> None:
@@ -65,6 +70,8 @@ def test_plan_criteria_of_covered_components_are_scripted() -> None:
         row.ref for row in PLAN if row.component in covered and PHASES.get(row.deliverable, 0) <= 5
     }
     assert wanted - scripted == set()
+    for numbers in GAP_PAGES.values():
+        assert {f"gap-{n:02d}" for n in numbers} - scripted == set()
 
 
 def test_script_rows_name_real_deliverables_and_tests() -> None:
