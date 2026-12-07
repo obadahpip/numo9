@@ -15879,5 +15879,18 @@
     "loadFailed": "La lettre n’a pas pu être chargée.",
     "retry": "Réessayer",
     "loading": "Chargement…"
+  },
+  "portalDocs": {
+    "title": "Documents",
+    "signatures": "Lettres de mission",
+    "toSign": "À signer : {title}",
+    "signedLetter": "Signée : {title}",
+    "letterMeta": "{practice} · version {version}",
+    "openSign": "Lire et signer",
+    "openSigned": "Voir la preuve de signature",
+    "noLetters": "Aucune lettre de mission pour le moment.",
+    "allDocuments": "Tous vos documents",
+    "lettersFailed": "Les lettres de mission n’ont pas pu être chargées.",
+    "retry": "Réessayer"
   }
 }

@@ -15879,5 +15879,18 @@
     "loadFailed": "The letter couldn't be loaded.",
     "retry": "Try again",
     "loading": "Loading…"
+  },
+  "portalDocs": {
+    "title": "Documents",
+    "signatures": "Engagement letters",
+    "toSign": "To sign: {title}",
+    "signedLetter": "Signed: {title}",
+    "letterMeta": "{practice} · version {version}",
+    "openSign": "Read and sign",
+    "openSigned": "See the signature evidence",
+    "noLetters": "No engagement letters yet.",
+    "allDocuments": "All your documents",
+    "lettersFailed": "Engagement letters couldn't be loaded.",
+    "retry": "Try again"
   }
 }
