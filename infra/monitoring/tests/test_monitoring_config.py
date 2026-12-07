@@ -113,3 +113,42 @@ def test_blackbox_modules_used_are_defined(prometheus: dict[str, Any]) -> None:
 def test_retention_is_set(compose: dict[str, Any]) -> None:
     command = compose["services"]["prometheus"]["command"]
     assert "--storage.tsdb.retention.time=30d" in command
+
+
+# ---- logs (S-04-T06) ---------------------------------------------------------------------------
+
+
+def test_loki_keeps_logs_90_days_and_deletes_older() -> None:
+    loki = load(MON / "loki" / "loki.yml")
+    assert loki["limits_config"]["retention_period"] == "2160h"
+    assert loki["compactor"]["retention_enabled"] is True
+    assert loki["compactor"]["delete_request_store"] == "filesystem"
+    assert loki["limits_config"]["allow_structured_metadata"] is True
+    assert loki["schema_config"]["configs"][0]["schema"] == "v13"
+
+
+def test_alloy_ships_app_logs_with_ids_searchable_and_pii_masked(compose: dict[str, Any]) -> None:
+    alloy = (MON / "alloy" / "config.alloy").read_text(encoding="utf-8")
+    # The ids are structured metadata (searchable by org_id), not labels (cardinality).
+    metadata = re.search(r"stage\.structured_metadata \{\s*values = \{([^}]*)\}", alloy)
+    assert metadata
+    for key in ("org_id", "request_id", "user_id", "job_id"):
+        assert f"{key} =" in metadata.group(1)
+    labels = re.search(r"stage\.labels \{\s*values = \{([^}]*)\}", alloy)
+    assert labels and "org_id" not in labels.group(1)
+    assert 'url = "http://loki:3100/loki/api/v1/push"' in alloy
+    assert alloy.count("stage.replace") >= 2  # SIN and card shapes masked again
+    assert {"loki", "alloy"} <= compose["services"].keys()
+    assert alloy.count("{") == alloy.count("}")
+
+
+def test_alloy_sin_mask_catches_the_test_value() -> None:
+    alloy = (MON / "alloy" / "config.alloy").read_text(encoding="utf-8")
+    patterns = [
+        p.encode().decode("unicode_escape")
+        for p in re.findall(r'expression = "((?:[^"\\]|\\.)*)"', alloy)
+    ]
+    line = '{"event": "x", "note": "SIN 046 454 286 card 4242 4242 4242 4242"}'
+    for pattern in patterns:
+        line = re.sub(pattern, "[REDACTED]", line)
+    assert "046 454 286" not in line and "4242" not in line

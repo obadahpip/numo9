@@ -19,6 +19,7 @@ networks:
 
 volumes:
   prometheus-data:
+  loki-data:
   node-textfile:
     name: numo9-node-textfile # backup + synthetic jobs write *.prom files here (S-05, S-04-T11)
 
@@ -93,4 +94,24 @@ services:
     command: [--config.file=/etc/blackbox/blackbox.yml]
     volumes:
       - ./exporters/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    networks: [app]
+
+  # Logs (S-04-T06): Loki with 90-day retention; Alloy ships the app containers' logs.
+  loki:
+    <<: *restart
+    image: grafana/loki:3.5.3
+    command: [-config.file=/etc/loki/loki.yml]
+    volumes:
+      - ./loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki-data:/loki
+    networks: [app]
+
+  alloy:
+    <<: *restart
+    image: grafana/alloy:v1.10.2
+    command: [run, /etc/alloy/config.alloy, --storage.path=/var/lib/alloy/data]
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [loki]
     networks: [app]

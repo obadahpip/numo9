@@ -80,3 +80,21 @@ computed on scrape from indexed aggregates, platform-wide, no tenant names
 
 Job counters cover job runs still kept (A-08 retention, 30 days): use `increase()` over hours,
 not months.
+
+## Logs — Loki and Alloy (S-04-T06)
+
+- **Collection:** Grafana Alloy (`infra/monitoring/alloy/config.alloy`; Promtail reached end of
+  life in 2026) reads the Docker logs of the application project (`numo9` / `numo9-staging`) and
+  pushes them to Loki. Labels: `service`, `level`, `environment`. The ids `org_id`,
+  `request_id`, `user_id`, `job_id` from the JSON lines (S-04-T02) are **structured metadata**:
+  searchable, but not labels (thousands of organisations must not become thousands of streams).
+- **Search by organisation:** Grafana › Explore › Loki:
+  `{service="backend"} | org_id="<organisation public id>"`; one request:
+  `{service=~"backend|worker"} | request_id="<X-Request-ID>"`.
+- **PII:** the application scrubs every line (S-03-T06); Alloy masks SIN and card-number shapes
+  again before storage (defence in depth; it can also mask other 13–19 digit numbers).
+- **Retention:** 90 days hot (`retention_period: 2160h`, compactor deletes older chunks). Logs are
+  not an archive of records: the CRA six-year archive is the database backups (S-05).
+
+At deployment: start the monitoring Compose file, open Explore, and run the org_id query above
+for the smoke organisation (S-04-T06 acceptance "logs searchable by org_id").

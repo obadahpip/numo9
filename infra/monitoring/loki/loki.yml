@@ -1,0 +1,51 @@
+# Loki (S-04-T06): single-binary, filesystem storage on the app server's volume.
+# Retention: 90 days hot (S-04 business rule), enforced by the compactor; older logs are not
+# kept in Loki — the archive of records lives in the database backups (S-05), not in logs.
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+  log_level: warn
+
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: /loki
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+
+schema_config:
+  configs:
+    - from: "2026-01-01"
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+limits_config:
+  retention_period: 2160h # 90 days
+  # org_id, request_id, user_id, job_id travel as structured metadata (searchable, not labels:
+  # thousands of organisations must not become thousands of streams).
+  allow_structured_metadata: true
+  max_query_lookback: 2160h
+  reject_old_samples: true
+  reject_old_samples_max_age: 168h
+  ingestion_rate_mb: 8
+  ingestion_burst_size_mb: 16
+
+compactor:
+  working_directory: /loki/compactor
+  compaction_interval: 10m
+  retention_enabled: true
+  retention_delete_delay: 2h
+  delete_request_store: filesystem
+
+analytics:
+  reporting_enabled: false

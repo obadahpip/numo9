@@ -1,0 +1,73 @@
+// Grafana Alloy log pipeline (S-04-T06): Docker container logs of the app Compose project →
+// Loki. (Promtail reached end of life in 2026; Alloy is its replacement.)
+//
+// Labels (low cardinality): service (Compose service), level, environment.
+// Structured metadata (searchable, not labels): org_id, request_id, user_id, job_id — parsed from
+// the JSON log lines the backend writes (S-04-T02). Search by organisation in Grafana:
+//   {service="backend"} | org_id="<organisation public id>"
+// Defence in depth: SIN and card-number shapes are masked again here, after the application's
+// own scrubbing (S-03-T06), so a line from a third-party container can't carry one into Loki.
+
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "containers" {
+  targets = discovery.docker.containers.targets
+  // Only the application project (production "numo9", staging "numo9-staging"); never the
+  // monitoring project itself.
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    regex         = "numo9|numo9-staging"
+    action        = "keep"
+  }
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+}
+
+loki.source.docker "containers" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.relabel.containers.output
+  relabel_rules = discovery.relabel.containers.rules
+  forward_to    = [loki.process.numo9.receiver]
+}
+
+loki.process "numo9" {
+  // JSON lines (backend, worker, beat): level as a label, the ids as structured metadata.
+  stage.json {
+    expressions = {
+      level      = "level",
+      org_id     = "org_id",
+      request_id = "request_id",
+      user_id    = "user_id",
+      job_id     = "job_id",
+    }
+  }
+  stage.labels {
+    values = { level = "" }
+  }
+  stage.structured_metadata {
+    values = { org_id = "", request_id = "", user_id = "", job_id = "" }
+  }
+  // Mask SIN shapes (ddd ddd ddd / ddd-ddd-ddd) and 13–19 digit card shapes.
+  stage.replace {
+    expression = "\\b(\\d{3}[ -]\\d{3}[ -]\\d{3})\\b"
+    replace    = "[REDACTED]"
+  }
+  stage.replace {
+    expression = "\\b((?:\\d[ -]?){12,18}\\d)\\b"
+    replace    = "[REDACTED]"
+  }
+  stage.static_labels {
+    values = { environment = "production" }
+  }
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
