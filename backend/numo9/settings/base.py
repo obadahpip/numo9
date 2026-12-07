@@ -23,6 +23,7 @@ ALLOWED_HOSTS: list[str] = []
 INSTALLED_APPS = [
     # Project apps first so their templates/static override contrib defaults.
     "numo9.accounts",
+    "numo9.i18n",  # localisation commands (X-01-T22: manage.py i18n_report); no models
     "numo9.tenancy",
     # Roles, permission catalogue, approval limits (A-03).
     "numo9.rbac",

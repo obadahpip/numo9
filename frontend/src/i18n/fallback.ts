@@ -75,7 +75,10 @@ export function formatWithFallback(
   descriptor: Descriptor,
   values?: Values,
 ): string {
-  if (hasMessage(t, descriptor.id)) return t(descriptor.id as never, values as never);
+  if (t.has(descriptor.id as never)) {
+    const text = t(descriptor.id as never, values as never);
+    if (text !== "") return text;
+  }
   reportMissingKey(descriptor.id, locale);
   return formatEnglish(descriptor, values);
 }
