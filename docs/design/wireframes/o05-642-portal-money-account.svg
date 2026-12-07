@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Client portal — Money: invoices, tax payments, loans; Account: package and gates">
+<title>Numo9 wireframe — Client portal — Money: invoices, tax payments, loans; Account: package and gates</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co. ▾</text>
+<text x="330" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="400.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">To approve</text>
+<text x="515.0" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Money</text>
+<rect x="515.0" y="52" width="37.5" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="592.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Documents</text>
+<text x="700.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Messages</text>
+<text x="800.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Account</text>
+<text x="1416" y="33" font-size="12" fill="#D0D5DD" font-weight="500" text-anchor="end">Ana Ruiz · Owner</text>
+<text x="24" y="96" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Money</text>
+<rect x="24" y="110" width="120" height="32" rx="16" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="84" y="131" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Invoices</text>
+<rect x="156" y="110" width="120" height="32" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="216" y="131" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Tax payments</text>
+<rect x="288" y="110" width="120" height="32" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="348" y="131" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Loans</text>
+<circle cx="430" cy="126" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="430" y="130" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="156" width="900" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="40" y="190" font-size="14" fill="#111111" font-weight="700" text-anchor="start">101-1</text>
+<rect x="100" y="176" width="56.800000000000004" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="128.4" y="190" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Revised</text>
+<text x="40" y="212" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Revised → 101-1 · superseded 101 (view)</text>
+<text x="260" y="190" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Cedar Homes</text>
+<text x="560" y="190" font-size="13" fill="#111111" font-weight="600" text-anchor="start">$1,017.00</text>
+<text x="680" y="190" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Awaiting payment</text>
+<rect x="810" y="172" width="100" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="860.0" y="190.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy pay link</text>
+<text x="40" y="250" font-size="14" fill="#111111" font-weight="700" text-anchor="start">102</text>
+<text x="260" y="250" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Birch Dental</text>
+<text x="560" y="250" font-size="13" fill="#111111" font-weight="600" text-anchor="start">$540.00</text>
+<text x="680" y="250" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Paid</text>
+<rect x="810" y="232" width="100" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="860.0" y="250.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy pay link</text>
+<text x="40" y="310" font-size="14" fill="#111111" font-weight="700" text-anchor="start">103</text>
+<text x="260" y="310" font-size="13" fill="#344054" font-weight="400" text-anchor="start">Northwind</text>
+<text x="560" y="310" font-size="13" fill="#111111" font-weight="600" text-anchor="start">$2,260.00</text>
+<text x="680" y="310" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Overdue</text>
+<rect x="810" y="292" width="100" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="860.0" y="310.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy pay link</text>
+<circle cx="940" cy="190" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="940" y="194" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="470" width="900" height="160" rx="8" fill="#FAFAFA" stroke="#D0D5DD" stroke-width="1"/>
+<text x="474" y="560" font-size="48" fill="#E4E7EC" font-weight="800" text-anchor="middle">SUPERSEDED</text>
+<text x="40" y="500" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Invoice 101 (superseded, read-only) — current version is 101-1</text>
+<circle cx="940" cy="480" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="940" y="484" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="952" y="110" width="464" height="230" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="968" y="138" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Tax payments</text>
+<text x="968" y="166" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Waiting for your approval: GST/HST Q3 · $4,210.00</text>
+<rect x="968" y="180" width="160" height="36" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1048.0" y="202.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Approve &amp; pay</text>
+<text x="968" y="240" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">View-only for roles without tax.payments.approve:</text>
+<text x="968" y="256" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">“Ask an owner or admin to approve.”</text>
+<circle cx="1424" cy="120" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1424" y="124" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="952" y="356" width="464" height="160" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="968" y="384" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Loans</text>
+<text x="968" y="410" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Equipment loan — balance $82,400.00</text>
+<text x="968" y="430" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Next payment Jan 15 · $1,950.00 · interest YTD $3,120.44</text>
+<circle cx="1424" cy="366" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1424" y="370" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="952" y="532" width="464" height="200" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="968" y="560" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Account · Your package</text>
+<rect x="968" y="572" width="108.0" height="20" rx="10" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="1022.0" y="586" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Founding member</text>
+<text x="968" y="616" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Essentials · monthly · renews Jan 3 · 9 trial days</text>
+<text x="968" y="640" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Products: Accounting ✓  Tax ✓  Payroll —  Finance —</text>
+<text x="968" y="664" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Numo9 invoices: Dec 3 $49.00 (PDF)</text>
+<circle cx="1424" cy="540" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1424" y="544" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="650" width="900" height="120" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="40" y="680" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Loans are part of Finance</text>
+<text x="40" y="704" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Included in: Growth, Complete. Your package: Essentials.</text>
+<rect x="40" y="720" width="180" height="36" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="130.0" y="742.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Compare packages</text>
+<text x="240" y="744" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Gate panel in place — never a redirect.</text>
+<circle cx="940" cy="660" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="940" y="664" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+</svg>
