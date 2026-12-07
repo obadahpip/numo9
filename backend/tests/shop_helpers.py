@@ -66,6 +66,16 @@ class ShopWorld(EngagementWorld):
         if client_books:  # a chart of accounts for the clients' bills (P-03-T05): ~6 s each
             load_template(self.maple, "ON")
             load_template(self.bleuet, "QC")
+            # Both clients are registered: the tax on their bills is recoverable (ITC / ITR).
+            for org, kinds in ((self.maple, ("rt",)), (self.bleuet, ("rt", "qst"))):
+                with org_context(org):
+                    for kind in kinds:
+                        TaxRegistration(
+                            organisation=org,
+                            type=kind,
+                            number="123456782RT0001" if kind == "rt" else "1234567890TQ0001",
+                            effective_from=dt.date(2020, 1, 1),
+                        ).save()
         with practice_context(self.firm):
             Service.objects.filter(pk__in=[self.bookkeeping.pk, self.year_end.pk]).update(
                 portal_visible=True
