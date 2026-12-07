@@ -289,6 +289,73 @@ def remittance_reference(account: Any, period_end: dt.date | None) -> str:
     return program_accounts.remittance_reference(account, period_end)
 
 
+def initiate_tracked(
+    organisation: Any, provider: TaxPaymentProvider, request: PaymentRequest, key: str
+) -> ProviderPayment:
+    """Initiate through the gateway (logged, idempotent per key, tracked for the poller and
+    webhooks — ``service.initiate``); the provider's answer."""
+    from .service import initiate
+
+    payment, _tracked = initiate(organisation, provider, request, key)
+    return payment
+
+
+def refresh_status(organisation: Any, provider_key: str, ref: str) -> None:
+    """Ask the provider now (logged; a change reaches the status listeners)."""
+    from .service import status
+
+    status(organisation, provider_key, ref, source="action")
+
+
+def cancel_payment(organisation: Any, provider_key: str, ref: str) -> CancelResult:
+    from .service import cancel
+
+    return cancel(organisation, provider_key, ref)
+
+
+def _apply_bank_file(organisation: Any, ref: str, result: ProviderStatus) -> None:
+    from .service import apply_status, tracked_payment
+
+    tracked = tracked_payment(organisation, "bank_file", ref)
+    if tracked is not None:
+        apply_status(tracked, result, "action")
+
+
+def bank_file_download(organisation: Any, ref: str, user: Any = None) -> tuple[str, bytes]:
+    """The bank file (name, bytes): downloading it makes the payment *submitted* (P-06-T11);
+    the change reaches the status listeners."""
+    from numo9.tenancy.context import org_context
+
+    provider = get_provider("bank_file")
+    with org_context(organisation):
+        name, content = provider.download(ref, user)  # type: ignore[attr-defined]
+        result = provider.status(ref)
+    _apply_bank_file(organisation, ref, result)
+    return name, content
+
+
+def bank_file_confirm(organisation: Any, ref: str, confirmation: str) -> ProviderStatus:
+    """The person confirms the bank processed the file: *confirmed* with their bank reference;
+    the change reaches the status listeners (posting)."""
+    from numo9.tenancy.context import org_context
+
+    provider = get_provider("bank_file")
+    with org_context(organisation):
+        result: ProviderStatus = provider.confirm(ref, confirmation)  # type: ignore[attr-defined]
+    _apply_bank_file(organisation, ref, result)
+    return result
+
+
+def add_status_listener(listener: Any) -> None:
+    """Register a callable receiving every provider status change (``service.StatusChange``:
+    organisation_id, provider_key, ref, idempotency_key, previous, status, raw_status,
+    confirmation_no, failure_reason, source). G-09 registers here."""
+    from .service import STATUS_LISTENERS
+
+    if listener not in STATUS_LISTENERS:
+        STATUS_LISTENERS.append(listener)
+
+
 def get_provider(key: str) -> TaxPaymentProvider:
     """An adapter instance by key (``ProviderUnavailable`` when unknown)."""
     from .registry import registry
@@ -317,7 +384,13 @@ __all__ = [
     "TaxPaymentProvider",
     "UnknownReference",
     "from_cents",
+    "add_status_listener",
+    "bank_file_confirm",
+    "bank_file_download",
+    "cancel_payment",
     "get_provider",
+    "initiate_tracked",
+    "refresh_status",
     "is_final",
     "normalise",
     "parse_program_account",

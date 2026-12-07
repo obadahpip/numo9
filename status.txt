@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1950   Remaining: 837   Progress: 69.97%
+TOTAL ATOMIC TASKS: 2787   Completed: 1972   Remaining: 815   Progress: 70.76%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2616,28 +2616,28 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 
 [G-09]
 ❌ G-09-T01 — UNDERSTAND note: obligation sources, posting rules per type, confirmed with project lead (accounting rules table)
-❌ G-09-T02 — Figma: Tax Payments tabs, obligation card, pre-flight checklist, review screen, assisted route panel, status timeline, receipt, portal variant
-❌ G-09-T03 — TaxObligation read model (org, type gst_hst/qst/payroll_remittance/corp_instalment/corp_balance/prov_payroll, registration, program_account, period_start/end, due_at, amount_due, amount_paid, balance, source_ref, natural_key unique, status) + migration
-❌ G-09-T04 — Obligation builder: GST/HST from G-03 worksheets (net tax, refund case), QST from G-04
-❌ G-09-T05 — Obligation builder: payroll remittances from N-07 (per remitter type due dates, components CPP/CPP2/EI/tax employee+employer)
-❌ G-09-T06 — Obligation builder: corporate instalments and balance due from G-08; provincial payroll taxes (configurable, e.g. ON EHT if enabled)
-❌ G-09-T07 — Obligation refresh on events (return marked filed, late adjustment, pay run posted, G-08 confirmed) + nightly; refresh never alters paid amounts
-❌ G-09-T08 — TaxPayment model (org, obligation, amount, currency CAD, route provider/bank_file/assisted, provider_key, provider_ref, status scheduled/initiated/submitted/confirmed/failed/cancelled/needs_review, scheduled_for, idempotency_key unique, confirmation_no, source_account, je FK, receipt doc FK, initiated_by, approved_by) + partial unique index (one active per obligation) + migration
-❌ G-09-T09 — TaxPaymentEvent append-only status history
-❌ G-09-T10 — State machine service (allowed transitions, guards)
-❌ G-09-T11 — Pre-flight service: return filed?, period locked?, ledger balance of source account ≥ amount?, approval required?, provider healthy?, program account valid? → list of checks with severity
-❌ G-09-T12 — Idempotency: key = org:obligation:amount_cents:attempt_no; double submit returns existing payment
-❌ G-09-T13 — Approval integration: amount over user's A-03 limit → awaiting_approval; approver ≠ initiator
-❌ G-09-T14 — Step-up 2FA for payments ≥ configurable threshold (default $10,000)
-❌ G-09-T15 — Provider route: initiate via registry (P-06) with obligation data, persist provider_ref, status submitted; error mapping to user messages
-❌ G-09-T16 — Status updates from P-06 poller/webhook → confirmed with confirmation_no or failed with reason
-❌ G-09-T17 — Posting on confirmation: JE Dr liability (per type) / Cr source bank or clearing, dated payment date, book both, linked to payment; obligation paid amount updated
-❌ G-09-T18 — Bank-file route: generate file (P-06-T11), status submitted, "confirm when bank processed" action → confirmed + posting
-❌ G-09-T19 — Assisted route: build deep link + copy payload (BN, program account, period end, amount), record payment endpoint (date, confirmation no., source account) → confirmed + same posting; duplicate-record detection (same obligation/amount within 7 days)
-❌ G-09-T20 — Scheduling: scheduled_for date, beat job initiates on date (provider route) or reminds (assisted), reminders 3 business days before and on due date [EXTRA E1]
-❌ G-09-T21 — Change-after-schedule handling: obligation amount changed → scheduled payment needs_review + notify
-❌ G-09-T22 — Cancel: allowed in scheduled/initiated (and submitted if provider allows); reverses nothing (not posted)
-❌ G-09-T23 — Failure handling: failed → obligation owing again, notify, suggest assisted route
+✅ G-09-T02 — Figma: Tax Payments tabs, obligation card, pre-flight checklist, review screen, assisted route panel, status timeline, receipt, portal variant
+✅ G-09-T03 — TaxObligation read model (org, type gst_hst/qst/payroll_remittance/corp_instalment/corp_balance/prov_payroll, registration, program_account, period_start/end, due_at, amount_due, amount_paid, balance, source_ref, natural_key unique, status) + migration
+✅ G-09-T04 — Obligation builder: GST/HST from G-03 worksheets (net tax, refund case), QST from G-04
+✅ G-09-T05 — Obligation builder: payroll remittances from N-07 (per remitter type due dates, components CPP/CPP2/EI/tax employee+employer)
+✅ G-09-T06 — Obligation builder: corporate instalments and balance due from G-08; provincial payroll taxes (configurable, e.g. ON EHT if enabled)
+✅ G-09-T07 — Obligation refresh on events (return marked filed, late adjustment, pay run posted, G-08 confirmed) + nightly; refresh never alters paid amounts
+✅ G-09-T08 — TaxPayment model (org, obligation, amount, currency CAD, route provider/bank_file/assisted, provider_key, provider_ref, status scheduled/initiated/submitted/confirmed/failed/cancelled/needs_review, scheduled_for, idempotency_key unique, confirmation_no, source_account, je FK, receipt doc FK, initiated_by, approved_by) + partial unique index (one active per obligation) + migration
+✅ G-09-T09 — TaxPaymentEvent append-only status history
+✅ G-09-T10 — State machine service (allowed transitions, guards)
+✅ G-09-T11 — Pre-flight service: return filed?, period locked?, ledger balance of source account ≥ amount?, approval required?, provider healthy?, program account valid? → list of checks with severity
+✅ G-09-T12 — Idempotency: key = org:obligation:amount_cents:attempt_no; double submit returns existing payment
+✅ G-09-T13 — Approval integration: amount over user's A-03 limit → awaiting_approval; approver ≠ initiator
+✅ G-09-T14 — Step-up 2FA for payments ≥ configurable threshold (default $10,000)
+✅ G-09-T15 — Provider route: initiate via registry (P-06) with obligation data, persist provider_ref, status submitted; error mapping to user messages
+✅ G-09-T16 — Status updates from P-06 poller/webhook → confirmed with confirmation_no or failed with reason
+✅ G-09-T17 — Posting on confirmation: JE Dr liability (per type) / Cr source bank or clearing, dated payment date, book both, linked to payment; obligation paid amount updated
+✅ G-09-T18 — Bank-file route: generate file (P-06-T11), status submitted, "confirm when bank processed" action → confirmed + posting
+✅ G-09-T19 — Assisted route: build deep link + copy payload (BN, program account, period end, amount), record payment endpoint (date, confirmation no., source account) → confirmed + same posting; duplicate-record detection (same obligation/amount within 7 days)
+✅ G-09-T20 — Scheduling: scheduled_for date, beat job initiates on date (provider route) or reminds (assisted), reminders 3 business days before and on due date [EXTRA E1]
+✅ G-09-T21 — Change-after-schedule handling: obligation amount changed → scheduled payment needs_review + notify
+✅ G-09-T22 — Cancel: allowed in scheduled/initiated (and submitted if provider allows); reverses nothing (not posted)
+✅ G-09-T23 — Failure handling: failed → obligation owing again, notify, suggest assisted route
 ❌ G-09-T24 — Receipt PDF (Letter/inch, EN/FR keys: obligation, period, program account, amount, route, confirmation no., JE ref) stored in Documents tagged with tax period
 ❌ G-09-T25 — Downstream sync: N-07 remittance marked paid; O-04 deadline status paid; G-03/G-04 period shows paid; events tax_payment.confirmed for W-01
 ❌ G-09-T26 — Audit entries for every action (initiate, approve, cancel, record, confirm) with actor/IP

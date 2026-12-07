@@ -102,6 +102,7 @@ INSTALLED_APPS = [
     "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     "numo9.website_cms",  # Q-03 website CMS (platform data, Django admin + public API)
     "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
+    "numo9.taxpayments",  # G-09 tax payments (Tax)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -852,6 +853,18 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.taxproviders.poll",
         "schedule": crontab(minute="*/5"),
     },
+    # Tax obligations (G-09-T07): rebuilt from their sources every night (events keep them
+    # current during the day); amounts paid never change.
+    "numo9.taxpayments.refresh_obligations": {
+        "task": "numo9.taxpayments.refresh_obligations",
+        "schedule": crontab(minute=7, hour=8),  # 08:07 UTC = 03:07 / 04:07 Toronto
+    },
+    # Scheduled tax payments and due reminders (G-09-T20): hourly — organisations' days start at
+    # different UTC hours; each payment sent once, each reminder once.
+    "numo9.taxpayments.scheduled": {
+        "task": "numo9.taxpayments.scheduled",
+        "schedule": crontab(minute=19),
+    },
     # Records of Employment (N-09-T07): due / overdue ROE reminders on each organisation's local
     # date, once each — hourly.
     "numo9.roe.daily": {
@@ -908,6 +921,8 @@ NUMO9_TAXPAY_PROVIDER_CLIENT_KEY = env_str("NUMO9_TAXPAY_PROVIDER_CLIENT_KEY", "
 # NUMO9_TAXPAY_WEBHOOK_SECRET_<KEY>. Empty = that provider's webhooks are refused (403).
 NUMO9_TAXPAY_WEBHOOK_SECRET_STUB = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_STUB", "")
 NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION = env_str("NUMO9_TAXPAY_WEBHOOK_SECRET_PRODUCTION", "")
+# Tax payments (G-09-T14): a payment of this amount (CAD) or more needs a fresh TOTP code.
+NUMO9_TAXPAY_STEP_UP_THRESHOLD = env_str("NUMO9_TAXPAY_STEP_UP_THRESHOLD", "10000.00")
 # Receipt and bill capture (E-05, ADR-0012): the extraction provider that reads documents —
 # "onserver" (pdfplumber + Tesseract on Numo9's own servers) unless configured otherwise.
 NUMO9_CAPTURE_PROVIDER = env_str("NUMO9_CAPTURE_PROVIDER", "onserver")

@@ -4833,6 +4833,17 @@ Dec 6, 2026 (Harbour Café's weekly pay date Fri Dec 4 is 2 days late; Maple & P
 Dental's monthly pay date is Thu Dec 31; Cedar Ridge has no pay schedule). November remittances are
 due Tue Dec 15, 2026 (CRA regular remitters: the 15th of the following month). Xero has no practice
 payroll for Canadian clients, so the design is original.
+## G-09 · Tax Payments (G-09-T02)
+
+Phase 4, deliverable G-09 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+G-09 card; flows F1 / F2 of §3.4, microcopy §3.5; rules in
+[the accounting rules note](../specs/tax-payments-accounting-rules.md)). Low-fidelity frames
+520–523: the Tax Payments list with its tabs and obligation cards grouped by due date, the
+pre-flight checklist with the review screen and the assisted route panel, the payment detail with
+its status timeline and the receipt, and the portal variant with the "Taxes due" widget. Same
+conventions as above (yellow numbered markers, legend under each frame; sample data continuing
+N-07: Maple & Pine Supply Co., Ontario, RT / RP / RC 123456782, QST 1234567890 TQ 0001). Xero
+has no tax payment at all (decision 10, beyond-Xero), so the design is original.
 
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
@@ -4982,3 +4993,65 @@ Rules fixed here (binding for W-01-T28 and T32):
 | 3 | Sandbox | Create my sandbox (demo seed, < 10 s); test keys only there |
 | 4 | Quick start | curl / Python / JavaScript tabs with a working first call |
 | 5 | Reference | Rendered from the generated OpenAPI 3.1 document incl. webhook payloads |
+### G-09.1 Tax payments — obligations by due date
+
+![Tax payments list](wireframes/g09-520-tax-payments-list.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Route chip | The organisation's route (provider / bank file / assisted only) from Settings ▸ Tax payment route; the assisted route is always available |
+| 2 | Tabs | Owing / Scheduled / In progress / Paid with counts; status chips use the one vocabulary (§3.1-3) |
+| 3 | Filters and total | Type, registration, status; total owing = Σ balances of the filtered obligations |
+| 4 | Obligation card | Type and period, program account, components (payroll: CPP, EI, income tax), amount and due date; the button names the amount; checkbox for bulk schedule; `p` pays the selected one |
+| 5 | Return not filed | A grey chip and a pre-flight warning — never a block |
+| 6 | Refund expected | A negative net tax is shown as "refund expected", never payable |
+| 7 | Empty state | Positive message naming the next deadline |
+
+### G-09.2 Pre-flight, review and the assisted route
+
+![Pre-flight checklist, review and assisted route](wireframes/g09-521-preflight-review-assisted.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Pre-flight | Program account valid, return filed, period open, source ledger balance, approval limit, provider health — warnings in plain words (§3.5), the pay button stays available |
+| 2 | Review | Payee, program account, period, amount (≤ balance; part payments allowed), source account, payment date (today or the due date), route and fee behind "How this payment is sent" |
+| 3 | Posting preview | The journal that will post on confirmation (Dr liability / Cr bank) |
+| 4 | Pay button | "Pay $1,234.56 to CRA"; disables on click; a second click shows the payment already started (idempotency key) |
+| 5 | Assisted route | Copy buttons for BN, program account, period end and amount; deep link opens CRA My Payment / Revenu Québec in a new tab; "I've paid — record it" posts the same journal; duplicate detection within 7 days |
+| 6 | Live status | aria-live region: Initiated → Submitted → Confirmed with the confirmation number; provider-down message offers the assisted route |
+
+### G-09.3 Payment detail, status timeline and receipt
+
+![Payment detail with timeline and receipt](wireframes/g09-522-payment-detail-receipt.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Status chip, confirmation number, payment date and account; receipt download; journal link |
+| 2 | Timeline | Every `TaxPaymentEvent` with who and when: initiated, submitted (provider reference), confirmed, posted, period marked paid |
+| 3 | Receipt | Letter, 0.75 in margins; obligation, period, program account, amount, route, confirmation, journal; stored in Documents with the tax period |
+| 4 | Actions by status | Cancel while scheduled / initiated (submitted if the provider allows); retry or the assisted route after a failure; no cancel once confirmed |
+
+### G-09.4 Portal — what needs you and taxes due (360–390 px)
+
+![Portal taxes due](wireframes/g09-523-portal-taxes-due.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Portal home | "What needs you" first (task-first portal, §3.1-5) |
+| 2 | Approval card | A payment over the preparer's A-03 limit waits for the owner: "Approve & pay" — the approver is never the initiator |
+| 3 | Taxes due | Obligations with amount and due date; refunds expected shown, never payable |
+| 4 | Dashboard widget | "Taxes due" total equals the Owing tab total |
+
+### G-09 usability script (§3.6 — run with 5 participants before the screens ship)
+
+1. *"Pay this quarter's GST/HST from Numo9."* Success: the right period paid, ≤ 4 clicks, median
+   < 60 s, 0 wrong-period payments (target ≥ 4 / 5 unaided). Observe: do they read the pre-flight
+   warnings; do they find the amount on the button.
+2. *"You already paid November's source deductions in your bank — record it."* Success: the
+   assisted / record path found, the duplicate warning understood.
+3. *"The provider is down today and the payment is due."* Success: they reach the assisted route
+   from the error message.
+4. *"Your accountant prepared a payment you need to approve."* (portal, phone) Success: approval in
+   ≤ 2 taps; they can say what will be paid and from which account.
+5. Debrief: one thing that worried you before pressing Pay; words that were unclear (French
+   session: "versement", "acomptes provisionnels").

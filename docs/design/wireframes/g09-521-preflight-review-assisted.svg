@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Tax payments — pre-flight checklist, review and assisted route">
+<title>Numo9 wireframe — Tax payments — pre-flight checklist, review and assisted route</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tax</text>
+<rect x="972" y="52" width="40" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tax › Tax payments › GST/HST Q4 2026</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Pay GST/HST — Q4 2026</text>
+<rect x="24" y="150" width="660" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="180" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Before you pay</text>
+<circle cx="670" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="670" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="48" y="210" font-size="14" fill="#067647" font-weight="800" text-anchor="start">✓</text>
+<text x="72" y="210" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Program account 123456782 RT 0001 is valid</text>
+<text x="48" y="244" font-size="14" fill="#B54708" font-weight="800" text-anchor="start">!</text>
+<text x="72" y="244" font-size="12" fill="#111111" font-weight="600" text-anchor="start">The return for Oct–Dec 2026 isn't marked as filed yet</text>
+<text x="72" y="262" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">You can still pay, but CRA matches payments to returns — mark it filed first if you've submitted it.</text>
+<text x="48" y="296" font-size="14" fill="#067647" font-weight="800" text-anchor="start">✓</text>
+<text x="72" y="296" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Tax period is open for posting (lock date 30 Sep 2026)</text>
+<text x="48" y="330" font-size="14" fill="#B54708" font-weight="800" text-anchor="start">!</text>
+<text x="72" y="330" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Chequing shows $820.00 in your books — less than this payment</text>
+<text x="72" y="348" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Pay anyway if the bank balance is higher, or choose another account.</text>
+<text x="48" y="382" font-size="14" fill="#067647" font-weight="800" text-anchor="start">✓</text>
+<text x="72" y="382" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Within your approval limit ($25,000.00)</text>
+<text x="48" y="416" font-size="14" fill="#067647" font-weight="800" text-anchor="start">✓</text>
+<text x="72" y="416" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Provider connected (sandbox, 18 ms)</text>
+<rect x="708" y="150" width="708" height="470" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="728" y="180" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Review</text>
+<circle cx="1402" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="728" y="214" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Pay to</text>
+<text x="920" y="214" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Canada Revenue Agency</text>
+<line x1="728" y1="226" x2="1396" y2="226" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="252" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Program account</text>
+<text x="920" y="252" font-size="12" fill="#111111" font-weight="600" text-anchor="start">123456782 RT 0001</text>
+<line x1="728" y1="264" x2="1396" y2="264" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="290" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Period</text>
+<text x="920" y="290" font-size="12" fill="#111111" font-weight="600" text-anchor="start">2026-10-01 – 2026-12-31</text>
+<line x1="728" y1="302" x2="1396" y2="302" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="328" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Amount</text>
+<text x="920" y="328" font-size="12" fill="#111111" font-weight="600" text-anchor="start">$1,234.56   (balance owing $1,234.56)</text>
+<line x1="728" y1="340" x2="1396" y2="340" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="366" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">From</text>
+<text x="920" y="366" font-size="12" fill="#111111" font-weight="600" text-anchor="start">RBC Chequing ••1234   ▾</text>
+<line x1="728" y1="378" x2="1396" y2="378" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="404" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Payment date</text>
+<text x="920" y="404" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Today, 6 Dec 2026   ▾  (or schedule for the due date)</text>
+<line x1="728" y1="416" x2="1396" y2="416" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="442" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">How this payment is sent</text>
+<text x="920" y="442" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Payment provider (sandbox) · fee $0.00   ›</text>
+<line x1="728" y1="454" x2="1396" y2="454" stroke="#EAECF0" stroke-width="1"/>
+<text x="728" y="480" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Posting</text>
+<text x="920" y="480" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Dr 2310 GST/HST payable 1,234.56 / Cr 1010 Chequing 1,234.56</text>
+<line x1="728" y1="492" x2="1396" y2="492" stroke="#EAECF0" stroke-width="1"/>
+<circle cx="1402" cy="482" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="486" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="728" y="540" width="300" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="878.0" y="560" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Pay $1,234.56 to CRA</text>
+<rect x="1040" y="540" width="120" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1100.0" y="560" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<text x="728" y="596" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The button disables on click; a second click shows the payment already started.</text>
+<circle cx="714" cy="556" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="714" y="560" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="504" width="660" height="370" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="44" y="534" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Or pay on CRA My Payment and record it here</text>
+<circle cx="670" cy="514" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="670" y="518" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="44" y="572" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Business Number</text>
+<text x="220" y="572" font-size="13" fill="#111111" font-weight="700" text-anchor="start">123456782</text>
+<rect x="560" y="552" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="610.0" y="572" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy</text>
+<text x="44" y="612" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Program account</text>
+<text x="220" y="612" font-size="13" fill="#111111" font-weight="700" text-anchor="start">RT 0001</text>
+<rect x="560" y="592" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="610.0" y="612" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy</text>
+<text x="44" y="652" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Period end</text>
+<text x="220" y="652" font-size="13" fill="#111111" font-weight="700" text-anchor="start">2026-12-31</text>
+<rect x="560" y="632" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="610.0" y="652" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy</text>
+<text x="44" y="692" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Amount</text>
+<text x="220" y="692" font-size="13" fill="#111111" font-weight="700" text-anchor="start">1,234.56</text>
+<rect x="560" y="672" width="100" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="610.0" y="692" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy</text>
+<rect x="44" y="740" width="260" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="174.0" y="760" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Open CRA My Payment  ↗</text>
+<rect x="320" y="740" width="220" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="430.0" y="760" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">I've paid — record it…</text>
+<text x="44" y="802" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Recording posts the same journal as a provider payment; a payment with the same</text>
+<text x="44" y="818" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">obligation and amount in the last 7 days asks before recording twice.</text>
+<rect x="708" y="650" width="708" height="60" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="728" y="676" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Live status (aria-live): Initiated → Submitted → Confirmed · confirmation 4418015300</text>
+<text x="728" y="696" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Provider down: “The payment provider isn't responding. Nothing was charged. Try again or pay on CRA My Payment.”</text>
+<circle cx="1402" cy="660" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="664" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>

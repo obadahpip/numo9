@@ -31311,3 +31311,370 @@ msgstr "compte fournisseur"
 
 msgid "provider accounts"
 msgstr "comptes fournisseurs"
+
+msgid "Tax payments"
+msgstr "Paiements des taxes et impôts"
+
+msgid "Payroll source deductions"
+msgstr "Retenues à la source sur la paie"
+
+msgid "Corporate tax instalment"
+msgstr "Acompte provisionnel d’impôt des sociétés"
+
+msgid "Corporate tax balance due"
+msgstr "Solde d’impôt des sociétés à payer"
+
+msgid "Provincial payroll tax"
+msgstr "Impôt provincial sur la masse salariale"
+
+msgid "Owing"
+msgstr "À payer"
+
+msgid "Partly paid"
+msgstr "Payé en partie"
+
+msgid "Refund expected"
+msgstr "Remboursement attendu"
+
+msgid "Nothing owing"
+msgstr "Rien à payer"
+
+msgid "paid outside tax payments"
+msgstr "payé hors des paiements des taxes et impôts"
+
+msgid "paid through tax payments"
+msgstr "payé par les paiements des taxes et impôts"
+
+msgid "return filed"
+msgstr "déclaration produite"
+
+msgid "source reference"
+msgstr "référence de la source"
+
+msgid "natural key"
+msgstr "clé naturelle"
+
+msgid "tax obligation"
+msgstr "obligation fiscale"
+
+msgid "tax obligations"
+msgstr "obligations fiscales"
+
+#, python-format
+msgid "%(tax)s — %(start)s to %(end)s"
+msgstr "%(tax)s — du %(start)s au %(end)s"
+
+#, python-format
+msgid "Québec source deductions — %(start)s to %(end)s"
+msgstr "Retenues à la source du Québec — du %(start)s au %(end)s"
+
+#, python-format
+msgid "Payroll source deductions — %(start)s to %(end)s"
+msgstr "Retenues à la source sur la paie — du %(start)s au %(end)s"
+
+msgid "pay item codes"
+msgstr "codes des éléments de paie"
+
+msgid "due month (next year)"
+msgstr "mois d’échéance (année suivante)"
+
+msgid "due day"
+msgstr "jour d’échéance"
+
+msgid "provincial payroll tax"
+msgstr "impôt provincial sur la masse salariale"
+
+msgid "provincial payroll taxes"
+msgstr "impôts provinciaux sur la masse salariale"
+
+#, python-format
+msgid "Corporate tax balance — tax year %(year)s"
+msgstr "Solde d’impôt des sociétés — année d’imposition %(year)s"
+
+#, python-format
+msgid "Corporate tax instalment — %(date)s (tax year %(year)s)"
+msgstr "Acompte provisionnel d’impôt des sociétés — %(date)s (année d’imposition %(year)s)"
+
+#, python-format
+msgid "%(name)s — %(year)s"
+msgstr "%(name)s — %(year)s"
+
+msgid "Paid on the CRA or Revenu Québec site"
+msgstr "Payé sur le site de l’ARC ou de Revenu Québec"
+
+msgid "Initiated"
+msgstr "Lancé"
+
+msgid "Needs review"
+msgstr "À vérifier"
+
+msgid "scheduled for"
+msgstr "prévu le"
+
+msgid "initiated by"
+msgstr "lancé par"
+
+msgid "tax payment"
+msgstr "paiement des taxes et impôts"
+
+msgid "tax payments"
+msgstr "paiements des taxes et impôts"
+
+msgid "Status check"
+msgstr "Vérification du statut"
+
+msgid "Provider notification"
+msgstr "Avis du fournisseur"
+
+msgid "actor"
+msgstr "auteur"
+
+msgid "data"
+msgstr "données"
+
+msgid "tax payment event"
+msgstr "événement de paiement des taxes et impôts"
+
+msgid "tax payment events"
+msgstr "événements de paiement des taxes et impôts"
+
+#, python-format
+msgid "This payment is %(from)s: it can't become %(to)s."
+msgstr "Ce paiement est à l’état « %(from)s » : il ne peut pas passer à « %(to)s »."
+
+msgid "A confirmed payment needs its confirmation number."
+msgstr "Un paiement confirmé exige son numéro de confirmation."
+
+msgid "The payment didn't go through."
+msgstr "Le paiement n’a pas abouti."
+
+msgid "Tax payment"
+msgstr "Paiement des taxes et impôts"
+
+msgid "Fix the number on the Tax registrations page before paying."
+msgstr "Corrigez le numéro dans la page des inscriptions aux taxes avant de payer."
+
+#, python-format
+msgid "Program account %(account)s is valid."
+msgstr "Le compte de programme %(account)s est valide."
+
+#, python-format
+msgid "Nothing is owing on %(obligation)s."
+msgstr "Rien n’est dû pour %(obligation)s."
+
+msgid "To pay more, record an overpayment or credit instead."
+msgstr "Pour payer davantage, inscrivez plutôt un paiement en trop ou un crédit."
+
+#, python-format
+msgid "Paying %(amount)s of %(balance)s owing."
+msgstr "Paiement de %(amount)s sur %(balance)s dû."
+
+#, python-format
+msgid "The payment date %(date)s is in an open period."
+msgstr "La date de paiement %(date)s se trouve dans une période ouverte."
+
+#, python-format
+msgid "The books are locked to %(lock)s: a payment dated %(date)s can't be posted."
+msgstr "Les livres sont verrouillés jusqu’au %(lock)s : un paiement daté du %(date)s ne peut pas être comptabilisé."
+
+msgid "Choose a later payment date, or ask someone who manages lock dates."
+msgstr "Choisissez une date de paiement ultérieure ou demandez à une personne qui gère les dates de verrouillage."
+
+#, python-format
+msgid "The %(tax)s return for %(period)s is filed."
+msgstr "La déclaration de %(tax)s pour %(period)s est produite."
+
+#, python-format
+msgid "The %(tax)s return for %(period)s isn't marked as filed yet."
+msgstr "La déclaration de %(tax)s pour %(period)s n’est pas encore indiquée comme produite."
+
+msgid "You can still pay, but the agency matches payments to returns — mark it filed first if you've submitted it."
+msgstr "Vous pouvez quand même payer, mais l’agence rapproche les paiements des déclarations — indiquez-la comme produite d’abord si vous l’avez transmise."
+
+#, python-format
+msgid "%(account)s shows %(balance)s in your books."
+msgstr "%(account)s affiche %(balance)s dans vos livres."
+
+#, python-format
+msgid "%(account)s shows %(balance)s in your books — less than this payment."
+msgstr "%(account)s affiche %(balance)s dans vos livres — moins que ce paiement."
+
+msgid "Pay anyway if the bank balance is higher, or choose another account."
+msgstr "Payez quand même si le solde bancaire est plus élevé, ou choisissez un autre compte."
+
+#, python-format
+msgid "Within your approval limit (%(limit)s)."
+msgstr "Dans les limites de votre plafond d’approbation (%(limit)s)."
+
+msgid "This payment is over your approval limit: it will wait for an approver."
+msgstr "Ce paiement dépasse votre plafond d’approbation : il attendra une personne qui l’approuve."
+
+msgid "You have no approval limit for tax payments: it will wait for an approver."
+msgstr "Vous n’avez aucun plafond d’approbation pour les paiements des taxes et impôts : il attendra une personne qui l’approuve."
+
+msgid "Someone else with a higher limit approves it before the money moves."
+msgstr "Une autre personne ayant un plafond plus élevé l’approuve avant que l’argent ne circule."
+
+#, python-format
+msgid "The payment provider isn't available (%(reason)s)."
+msgstr "Le fournisseur de paiement n’est pas disponible (%(reason)s)."
+
+msgid "Pay on the CRA or Revenu Québec site and record the payment here."
+msgstr "Payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "Assisted route: you pay on the CRA or Revenu Québec site and record it here."
+msgstr "Mode assisté : vous payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+#, python-format
+msgid "Payment route ready: %(message)s"
+msgstr "Mode de paiement prêt : %(message)s"
+
+msgid "The payment provider isn't responding. Nothing was charged."
+msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé."
+
+msgid "Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr "Réessayez dans quelques minutes ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "You can't pay taxes in this organisation."
+msgstr "Vous ne pouvez pas payer de taxes ni d’impôts dans cette organisation."
+
+msgid "You can't approve tax payments in this organisation."
+msgstr "Vous ne pouvez pas approuver de paiements des taxes et impôts dans cette organisation."
+
+msgid "See tax amounts owing, tax payments, their statuses and receipts"
+msgstr "Voir les montants de taxes et d’impôts dus, les paiements, leurs statuts et leurs reçus"
+
+msgid "Pay or record tax payments (CRA, Revenu Québec) within the approval limit"
+msgstr "Payer ou inscrire des paiements des taxes et impôts (ARC, Revenu Québec) dans les limites du plafond d’approbation"
+
+msgid "Approve tax payments over the initiator's approval limit"
+msgstr "Approuver les paiements des taxes et impôts qui dépassent le plafond d’approbation de la personne qui les lance"
+
+msgid "Enter the 6-digit code from your authenticator app to send a payment of this size."
+msgstr "Saisissez le code à 6 chiffres de votre application d’authentification pour envoyer un paiement de ce montant."
+
+msgid "Payments of this size need two-step verification: set up an authenticator app in your account first."
+msgstr "Les paiements de ce montant exigent la vérification en deux étapes : configurez d’abord une application d’authentification dans votre compte."
+
+msgid "The provider refused the payment."
+msgstr "Le fournisseur a refusé le paiement."
+
+msgid "Only an initiated payment can be sent."
+msgstr "Seul un paiement lancé peut être envoyé."
+
+msgid "The payment provider isn't available. Nothing was charged. Pay on the CRA or Revenu Québec site and record it here."
+msgstr "Le fournisseur de paiement n’est pas disponible. Rien n’a été prélevé. Payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "This organisation pays on the CRA or Revenu Québec site: record the payment here."
+msgstr "Cette organisation paie sur le site de l’ARC ou de Revenu Québec : inscrivez le paiement ici."
+
+msgid "We didn't hear back from the payment provider. Nothing is lost: we'll check the payment's status — don't pay it again elsewhere yet."
+msgstr "Le fournisseur de paiement n’a pas répondu. Rien n’est perdu : nous vérifierons le statut du paiement — ne le payez pas ailleurs pour l’instant."
+
+msgid "The payment provider isn't responding. Nothing was charged. Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr "Le fournisseur de paiement ne répond pas. Rien n’a été prélevé. Réessayez dans quelques minutes ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement ici."
+
+msgid "The provider reported the payment as failed."
+msgstr "Le fournisseur a signalé l’échec du paiement."
+
+msgid "Choose the bank account the payment left from: nothing was posted yet."
+msgstr "Choisissez le compte bancaire d’où le paiement est parti : rien n’a encore été comptabilisé."
+
+#, python-format
+msgid "No liability account for %(kind)s in the chart: nothing was posted yet."
+msgstr "Aucun compte de passif pour %(kind)s dans le plan comptable : rien n’a encore été comptabilisé."
+
+#, python-format
+msgid "Tax payment · %(obligation)s · %(account)s · confirmation %(confirmation)s"
+msgstr "Paiement des taxes et impôts · %(obligation)s · %(account)s · confirmation %(confirmation)s"
+
+#, python-format
+msgid "Paid to %(agency)s"
+msgstr "Payé à %(agency)s"
+
+msgid "The payment has no payment date: nothing was posted yet."
+msgstr "Le paiement n’a pas de date de paiement : rien n’a encore été comptabilisé."
+
+msgid "This payment isn't on the bank-file route."
+msgstr "Ce paiement ne passe pas par le fichier bancaire."
+
+msgid "Enter the bank's reference for the payment."
+msgstr "Saisissez la référence de la banque pour le paiement."
+
+msgid "Enter the confirmation number the agency gave you."
+msgstr "Saisissez le numéro de confirmation que l’agence vous a donné."
+
+msgid "Choose the bank account the payment left from."
+msgstr "Choisissez le compte bancaire d’où le paiement est parti."
+
+msgid "A payment of this obligation is already in progress: cancel it before recording one made elsewhere."
+msgstr "Un paiement de cette obligation est déjà en cours : annulez-le avant d’en inscrire un fait ailleurs."
+
+#, python-format
+msgid "Did you already record this payment? %(amount)s was paid on %(date)s (confirmation %(confirmation)s). Confirm if this is another payment."
+msgstr "Avez-vous déjà inscrit ce paiement? %(amount)s a été payé le %(date)s (confirmation %(confirmation)s). Confirmez s’il s’agit d’un autre paiement."
+
+msgid "tax payment reminder"
+msgstr "rappel de paiement des taxes et impôts"
+
+msgid "tax payment reminders"
+msgstr "rappels de paiement des taxes et impôts"
+
+#, python-format
+msgid "%(obligation)s — %(amount)s due %(due_date)s"
+msgstr "%(obligation)s — %(amount)s à payer le %(due_date)s"
+
+#, python-format
+msgid "%(obligation)s (%(account)s) has %(amount)s owing, due on %(due_date)s. Pay it from Tax payments, or on the CRA or Revenu Québec site and record it."
+msgstr "%(obligation)s (%(account)s) : %(amount)s à payer au plus tard le %(due_date)s. Payez à partir des paiements des taxes et impôts, ou sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement."
+
+#, python-format
+msgid "Pay %(obligation)s today: %(amount)s"
+msgstr "Payez %(obligation)s aujourd’hui : %(amount)s"
+
+#, python-format
+msgid "You scheduled %(amount)s for %(obligation)s today. Pay it on the agency's site and record the payment in Tax payments."
+msgstr "Vous avez prévu %(amount)s pour %(obligation)s aujourd’hui. Payez sur le site de l’agence et inscrivez le paiement dans les paiements des taxes et impôts."
+
+#, python-format
+msgid "Review the scheduled payment of %(obligation)s"
+msgstr "Vérifiez le paiement prévu de %(obligation)s"
+
+#, python-format
+msgid "The amount owing changed from %(old)s to %(new)s after the payment was scheduled. It won't be sent until someone checks it."
+msgstr "Le montant dû est passé de %(old)s à %(new)s après la planification du paiement. Il ne sera pas envoyé tant qu’une personne ne l’aura pas vérifié."
+
+#, python-format
+msgid "The payment of %(obligation)s didn't go through"
+msgstr "Le paiement de %(obligation)s n’a pas abouti"
+
+#, python-format
+msgid "%(reason)s %(amount)s is still owing, due %(due_date)s. Try again, or pay on the CRA or Revenu Québec site and record the payment in Tax payments."
+msgstr "%(reason)s %(amount)s reste à payer au plus tard le %(due_date)s. Réessayez, ou payez sur le site de l’ARC ou de Revenu Québec et inscrivez le paiement dans les paiements des taxes et impôts."
+
+#, python-format
+msgid "Schedule the payment between today and the due date (%(due)s)."
+msgstr "Prévoyez le paiement entre aujourd’hui et la date d’échéance (%(due)s)."
+
+msgid "This amount is over your approval limit: pay it now so an approver can approve it."
+msgstr "Ce montant dépasse votre plafond d’approbation : payez-le maintenant pour qu’une personne puisse l’approuver."
+
+msgid "Scheduled date reached"
+msgstr "Date prévue atteinte"
+
+msgid "The amount owing changed after the payment was scheduled"
+msgstr "Le montant dû a changé après la planification du paiement"
+
+#, python-format
+msgid "This payment is %(status)s: it can't be cancelled."
+msgstr "Ce paiement est à l’état « %(status)s » : il ne peut pas être annulé."
+
+msgid "The payment provider couldn't be reached to cancel it. Try again later."
+msgstr "Le fournisseur de paiement n’a pas pu être joint pour l’annuler. Réessayez plus tard."
+
+#, python-format
+msgid "The provider can't cancel this payment: %(reason)s"
+msgstr "Le fournisseur ne peut pas annuler ce paiement : %(reason)s"
+
+msgid "it was already sent"
+msgstr "il a déjà été envoyé"

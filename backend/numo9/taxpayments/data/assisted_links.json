@@ -1,0 +1,14 @@
+{
+  "_comment": "G-09-T19: where the assisted route sends the person to pay online. The agencies' payment pages, as data — the Client confirms them before go-live (the agencies move pages); English / French.",
+  "client_confirmed": false,
+  "links": {
+    "cra": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/payments-cra.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/paiements-arc.html"
+    },
+    "rq": {
+      "en": "https://www.revenuquebec.ca/en/online-services/",
+      "fr": "https://www.revenuquebec.ca/fr/services-en-ligne/"
+    }
+  }
+}

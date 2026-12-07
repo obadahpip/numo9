@@ -29454,3 +29454,370 @@ msgstr ""
 
 msgid "provider accounts"
 msgstr ""
+
+msgid "Tax payments"
+msgstr ""
+
+msgid "Payroll source deductions"
+msgstr ""
+
+msgid "Corporate tax instalment"
+msgstr ""
+
+msgid "Corporate tax balance due"
+msgstr ""
+
+msgid "Provincial payroll tax"
+msgstr ""
+
+msgid "Owing"
+msgstr ""
+
+msgid "Partly paid"
+msgstr ""
+
+msgid "Refund expected"
+msgstr ""
+
+msgid "Nothing owing"
+msgstr ""
+
+msgid "paid outside tax payments"
+msgstr ""
+
+msgid "paid through tax payments"
+msgstr ""
+
+msgid "return filed"
+msgstr ""
+
+msgid "source reference"
+msgstr ""
+
+msgid "natural key"
+msgstr ""
+
+msgid "tax obligation"
+msgstr ""
+
+msgid "tax obligations"
+msgstr ""
+
+#, python-format
+msgid "%(tax)s — %(start)s to %(end)s"
+msgstr ""
+
+#, python-format
+msgid "Québec source deductions — %(start)s to %(end)s"
+msgstr ""
+
+#, python-format
+msgid "Payroll source deductions — %(start)s to %(end)s"
+msgstr ""
+
+msgid "pay item codes"
+msgstr ""
+
+msgid "due month (next year)"
+msgstr ""
+
+msgid "due day"
+msgstr ""
+
+msgid "provincial payroll tax"
+msgstr ""
+
+msgid "provincial payroll taxes"
+msgstr ""
+
+#, python-format
+msgid "Corporate tax balance — tax year %(year)s"
+msgstr ""
+
+#, python-format
+msgid "Corporate tax instalment — %(date)s (tax year %(year)s)"
+msgstr ""
+
+#, python-format
+msgid "%(name)s — %(year)s"
+msgstr ""
+
+msgid "Paid on the CRA or Revenu Québec site"
+msgstr ""
+
+msgid "Initiated"
+msgstr ""
+
+msgid "Needs review"
+msgstr ""
+
+msgid "scheduled for"
+msgstr ""
+
+msgid "initiated by"
+msgstr ""
+
+msgid "tax payment"
+msgstr ""
+
+msgid "tax payments"
+msgstr ""
+
+msgid "Status check"
+msgstr ""
+
+msgid "Provider notification"
+msgstr ""
+
+msgid "actor"
+msgstr ""
+
+msgid "data"
+msgstr ""
+
+msgid "tax payment event"
+msgstr ""
+
+msgid "tax payment events"
+msgstr ""
+
+#, python-format
+msgid "This payment is %(from)s: it can't become %(to)s."
+msgstr ""
+
+msgid "A confirmed payment needs its confirmation number."
+msgstr ""
+
+msgid "The payment didn't go through."
+msgstr ""
+
+msgid "Tax payment"
+msgstr ""
+
+msgid "Fix the number on the Tax registrations page before paying."
+msgstr ""
+
+#, python-format
+msgid "Program account %(account)s is valid."
+msgstr ""
+
+#, python-format
+msgid "Nothing is owing on %(obligation)s."
+msgstr ""
+
+msgid "To pay more, record an overpayment or credit instead."
+msgstr ""
+
+#, python-format
+msgid "Paying %(amount)s of %(balance)s owing."
+msgstr ""
+
+#, python-format
+msgid "The payment date %(date)s is in an open period."
+msgstr ""
+
+#, python-format
+msgid "The books are locked to %(lock)s: a payment dated %(date)s can't be posted."
+msgstr ""
+
+msgid "Choose a later payment date, or ask someone who manages lock dates."
+msgstr ""
+
+#, python-format
+msgid "The %(tax)s return for %(period)s is filed."
+msgstr ""
+
+#, python-format
+msgid "The %(tax)s return for %(period)s isn't marked as filed yet."
+msgstr ""
+
+msgid "You can still pay, but the agency matches payments to returns — mark it filed first if you've submitted it."
+msgstr ""
+
+#, python-format
+msgid "%(account)s shows %(balance)s in your books."
+msgstr ""
+
+#, python-format
+msgid "%(account)s shows %(balance)s in your books — less than this payment."
+msgstr ""
+
+msgid "Pay anyway if the bank balance is higher, or choose another account."
+msgstr ""
+
+#, python-format
+msgid "Within your approval limit (%(limit)s)."
+msgstr ""
+
+msgid "This payment is over your approval limit: it will wait for an approver."
+msgstr ""
+
+msgid "You have no approval limit for tax payments: it will wait for an approver."
+msgstr ""
+
+msgid "Someone else with a higher limit approves it before the money moves."
+msgstr ""
+
+#, python-format
+msgid "The payment provider isn't available (%(reason)s)."
+msgstr ""
+
+msgid "Pay on the CRA or Revenu Québec site and record the payment here."
+msgstr ""
+
+msgid "Assisted route: you pay on the CRA or Revenu Québec site and record it here."
+msgstr ""
+
+#, python-format
+msgid "Payment route ready: %(message)s"
+msgstr ""
+
+msgid "The payment provider isn't responding. Nothing was charged."
+msgstr ""
+
+msgid "Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr ""
+
+msgid "You can't pay taxes in this organisation."
+msgstr ""
+
+msgid "You can't approve tax payments in this organisation."
+msgstr ""
+
+msgid "See tax amounts owing, tax payments, their statuses and receipts"
+msgstr ""
+
+msgid "Pay or record tax payments (CRA, Revenu Québec) within the approval limit"
+msgstr ""
+
+msgid "Approve tax payments over the initiator's approval limit"
+msgstr ""
+
+msgid "Enter the 6-digit code from your authenticator app to send a payment of this size."
+msgstr ""
+
+msgid "Payments of this size need two-step verification: set up an authenticator app in your account first."
+msgstr ""
+
+msgid "The provider refused the payment."
+msgstr ""
+
+msgid "Only an initiated payment can be sent."
+msgstr ""
+
+msgid "The payment provider isn't available. Nothing was charged. Pay on the CRA or Revenu Québec site and record it here."
+msgstr ""
+
+msgid "This organisation pays on the CRA or Revenu Québec site: record the payment here."
+msgstr ""
+
+msgid "We didn't hear back from the payment provider. Nothing is lost: we'll check the payment's status — don't pay it again elsewhere yet."
+msgstr ""
+
+msgid "The payment provider isn't responding. Nothing was charged. Try again in a few minutes or pay on the CRA or Revenu Québec site and record it here."
+msgstr ""
+
+msgid "The provider reported the payment as failed."
+msgstr ""
+
+msgid "Choose the bank account the payment left from: nothing was posted yet."
+msgstr ""
+
+#, python-format
+msgid "No liability account for %(kind)s in the chart: nothing was posted yet."
+msgstr ""
+
+#, python-format
+msgid "Tax payment · %(obligation)s · %(account)s · confirmation %(confirmation)s"
+msgstr ""
+
+#, python-format
+msgid "Paid to %(agency)s"
+msgstr ""
+
+msgid "The payment has no payment date: nothing was posted yet."
+msgstr ""
+
+msgid "This payment isn't on the bank-file route."
+msgstr ""
+
+msgid "Enter the bank's reference for the payment."
+msgstr ""
+
+msgid "Enter the confirmation number the agency gave you."
+msgstr ""
+
+msgid "Choose the bank account the payment left from."
+msgstr ""
+
+msgid "A payment of this obligation is already in progress: cancel it before recording one made elsewhere."
+msgstr ""
+
+#, python-format
+msgid "Did you already record this payment? %(amount)s was paid on %(date)s (confirmation %(confirmation)s). Confirm if this is another payment."
+msgstr ""
+
+msgid "tax payment reminder"
+msgstr ""
+
+msgid "tax payment reminders"
+msgstr ""
+
+#, python-format
+msgid "%(obligation)s — %(amount)s due %(due_date)s"
+msgstr ""
+
+#, python-format
+msgid "%(obligation)s (%(account)s) has %(amount)s owing, due on %(due_date)s. Pay it from Tax payments, or on the CRA or Revenu Québec site and record it."
+msgstr ""
+
+#, python-format
+msgid "Pay %(obligation)s today: %(amount)s"
+msgstr ""
+
+#, python-format
+msgid "You scheduled %(amount)s for %(obligation)s today. Pay it on the agency's site and record the payment in Tax payments."
+msgstr ""
+
+#, python-format
+msgid "Review the scheduled payment of %(obligation)s"
+msgstr ""
+
+#, python-format
+msgid "The amount owing changed from %(old)s to %(new)s after the payment was scheduled. It won't be sent until someone checks it."
+msgstr ""
+
+#, python-format
+msgid "The payment of %(obligation)s didn't go through"
+msgstr ""
+
+#, python-format
+msgid "%(reason)s %(amount)s is still owing, due %(due_date)s. Try again, or pay on the CRA or Revenu Québec site and record the payment in Tax payments."
+msgstr ""
+
+#, python-format
+msgid "Schedule the payment between today and the due date (%(due)s)."
+msgstr ""
+
+msgid "This amount is over your approval limit: pay it now so an approver can approve it."
+msgstr ""
+
+msgid "Scheduled date reached"
+msgstr ""
+
+msgid "The amount owing changed after the payment was scheduled"
+msgstr ""
+
+#, python-format
+msgid "This payment is %(status)s: it can't be cancelled."
+msgstr ""
+
+msgid "The payment provider couldn't be reached to cancel it. Try again later."
+msgstr ""
+
+#, python-format
+msgid "The provider can't cancel this payment: %(reason)s"
+msgstr ""
+
+msgid "it was already sent"
+msgstr ""

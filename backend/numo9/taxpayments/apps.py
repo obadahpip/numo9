@@ -1,0 +1,44 @@
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+
+class TaxPaymentsConfig(AppConfig):
+    """Tax payments (G-09, Tax): every tax amount owing by registration and period
+    (``TaxObligation``, built from the G-03 / G-04 returns, the N-07 remittances and the G-08
+    corporate tax computation) and its payments (``TaxPayment``) through the P-06 provider
+    interface (``numo9.taxproviders.interface`` only — import-linter contract), with status
+    tracking, posting and the downstream "paid" marks. Rules: docs/specs/
+    tax-payments-accounting-rules.md."""
+
+    name = "numo9.taxpayments"
+    label = "taxpayments"
+    verbose_name = _("Tax payments")
+
+    def ready(self) -> None:
+        # Obligations follow their sources (G-09-T07): returns, late adjustments, remittances,
+        # corporate computations, instalments, provincial payroll taxes.
+        from . import notices  # noqa: F401 - registers the notification events
+        from .refresh import connect
+
+        connect()
+
+        # Provider status changes (poller, webhook) move the payments (G-09-T16).
+        from numo9.taxproviders.interface import add_status_listener
+
+        from .status_updates import on_provider_status
+
+        add_status_listener(on_provider_status)
+
+        # Posting on confirmation (G-09-T17).
+        from .posting import post_payment
+        from .status_updates import AFTER_CONFIRMED
+
+        if post_payment not in AFTER_CONFIRMED:
+            AFTER_CONFIRMED.append(post_payment)
+
+        # Failure handling (G-09-T23): still owing, notified, the assisted route suggested.
+        from .failures import on_failed
+        from .states import AFTER_FAILED
+
+        if on_failed not in AFTER_FAILED:
+            AFTER_FAILED.append(on_failed)
