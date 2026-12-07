@@ -9793,7 +9793,8 @@
     "skipToContent": "Skip to content",
     "userMenu": {
       "label": "Account menu",
-      "orgSettings": "Organisation settings"
+      "orgSettings": "Organisation settings",
+      "systemStatus": "État des services"
     }
   },
   "staff": {

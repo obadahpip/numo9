@@ -2803,7 +2803,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-04-T08 — Meta titles/descriptions from CMS with length validation
 ❌ Q-04-T10 — Search Console + Bing verification records, sitemap submission (prod only)   [records, meta tags, the submission script and the deploy step are delivered and tested; "Verified" needs the production domain, its DNS and the client's Search Console / Bing accounts (credentials), not available here.]
 ❌ Q-04-T11 — Lighthouse SEO ≥ 90 gate in CI; broken-link checker (lychee)   [the CI job, Lighthouse config and link check are delivered (workflow and JSON validated, sitemap change unit-tested); "CI gate passes" can only be shown by a CI run with a browser and network — not executed here (no next build / Chrome on this host).]
-❌ Q-04-T12 — Status page status.<domain> (Uptime Kuma or hosted) linked in footer/app [EXTRA E12]
+❌ Q-04-T12 — Status page status.<domain> (Uptime Kuma or hosted) linked in footer/app [EXTRA E12]   [compose file, monitor list with its CI coverage check, Caddy site and both links are delivered and tested; "status page live" needs the production server (S-02) — not available here.]
 ❌ Q-04-T13 — Docs: DNS & SEO runbook
 
 [Q-01]

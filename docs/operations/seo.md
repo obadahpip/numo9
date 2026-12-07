@@ -133,3 +133,17 @@ CI job **website SEO** (`.github/workflows/ci.yml`, `website-seo`) on every push
 The full Lighthouse run (all four categories, two pages) stays in `frontend/lighthouserc.json`.
 Legal pages enter the sitemap only once their text is published in the CMS (a page "being
 finalised" is `noindex`).
+
+## Status page (Q-04-T12, [EXTRA] E12)
+
+`https://status.<domain>` — **Uptime Kuma** (`infra/status/docker-compose.uptime-kuma.yml`),
+self-hosted in `hel1`, behind Caddy (`status` host). Monitors: `infra/status/monitors.toml`, one
+per public host of the DNS plan (website, app, API `/healthz` with keyword `ok`, pay, developer
+portal, the apex redirect, analytics) — `tools/ci/check_status_monitors.py` (CI infra job) fails
+when a host of the plan has no monitor. A status page with slug `numo9` groups them and is the
+entry page.
+
+Linked from the **website footer** (direct link, `NUMO9_STATUS_URL`) and the **app's account
+menu** ("System status" → `/status`, which redirects to `NUMO9_STATUS_URL` on the server — the
+contact page when none is configured, never a dead end). For independence from what it watches,
+run it on a second small host or a hosted service later; the link and monitors stay the same.

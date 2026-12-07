@@ -435,6 +435,9 @@ jobs:
       - name: DNS plan check (Q-04-T01)
         run: python tools/ci/check_dns_plan.py infra/dns/zone.toml
 
+      - name: Status page monitors cover the DNS plan (Q-04-T12)
+        run: python tools/ci/check_status_monitors.py infra/status/monitors.toml infra/dns/zone.toml
+
       - name: Caddyfile rules (Q-04-T02 / T04)
         run: >-
           python tools/ci/check_caddyfile.py infra/caddy/Caddyfile infra/caddy/Caddyfile.staging
