@@ -27,6 +27,7 @@
     "@dnd-kit/utilities": "3.2.2",
     "@numo9/ui": "workspace:*",
     "@stripe/connect-js": "3.5.1",
+    "@stripe/stripe-js": "8.0.0",
     "@tanstack/react-query": "5.107.1",
     "@zxing/browser": "0.1.5",
     "@zxing/library": "0.21.3",

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Invoice page — online payments and pay link management (organisation side)">
+<title>Numo9 wireframe — Invoice page — online payments and pay link management (organisation side)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Sales</text>
+<rect x="396" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sales › Invoices › 101-1</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Invoice 101-1 · Birch Lane Bakery Ltd.</text>
+<rect x="24" y="150" width="880" height="250" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="182" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="44" y="196" width="840" height="26" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="54" y="214" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Date</text>
+<text x="200" y="214" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Method</text>
+<text x="420" y="214" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Amount</text>
+<text x="560" y="214" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<text x="760" y="214" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Revision</text>
+<text x="54" y="246" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 6, 2026</text>
+<text x="200" y="246" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Visa •••• 4242</text>
+<text x="420" y="246" font-size="12" fill="#111111" font-weight="600" text-anchor="start">$500.00</text>
+<rect x="560" y="231" width="130" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="625.0" y="246" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Succeeded</text>
+<text x="760" y="246" font-size="12" fill="#111111" font-weight="400" text-anchor="start">101-1</text>
+<text x="54" y="280" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 7, 2026</text>
+<text x="200" y="280" font-size="12" fill="#111111" font-weight="400" text-anchor="start">PAD •••• 6789</text>
+<text x="420" y="280" font-size="12" fill="#111111" font-weight="600" text-anchor="start">$517.00</text>
+<rect x="560" y="265" width="130" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="625.0" y="280" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Payment pending</text>
+<text x="760" y="280" font-size="12" fill="#111111" font-weight="400" text-anchor="start">101-1</text>
+<text x="54" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dec 3, 2026</text>
+<text x="200" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Mastercard •••• 4444</text>
+<text x="420" y="314" font-size="12" fill="#111111" font-weight="600" text-anchor="start">$1,130.00</text>
+<rect x="560" y="299" width="130" height="22" rx="11" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="625.0" y="314" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">Failed</text>
+<text x="760" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="start">101</text>
+<circle cx="890" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="44" y="370" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">Amount due $517.00 — $517.00 payment pending (not deducted until it clears)</text>
+<circle cx="890" cy="366" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="370" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="416" width="880" height="300" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="448" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Pay link</text>
+<rect x="44" y="466" width="600" height="34" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="56" y="488" font-size="12" fill="#111111" font-weight="400" text-anchor="start">https://app.numo9.ca/pay/k3Vf…Qw  (always the current version)</text>
+<rect x="656" y="467" width="80" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="696.0" y="487" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy</text>
+<rect x="744" y="467" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="814.0" y="487" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Regenerate</text>
+<circle cx="890" cy="470" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="474" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="44" y="536" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Expires</text>
+<rect x="44" y="546" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="56" y="567" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Never ▾</text>
+<text x="264" y="536" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Partial payments</text>
+<rect x="264" y="546" width="40" height="22" rx="11" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="275" cy="557" r="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="316" y="562" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Off</text>
+<rect x="44" y="600" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="114.0" y="620" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Revoke link</text>
+<text x="196" y="620" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">The old link then shows “This payment link has expired.”</text>
+<text x="44" y="666" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Links created: Dec 1 (revoked), Dec 2 (active) · views 3 · last viewed Dec 6 10:41</text>
+<circle cx="890" cy="540" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="544" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+</svg>

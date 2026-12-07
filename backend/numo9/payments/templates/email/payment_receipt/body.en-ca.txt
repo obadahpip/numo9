@@ -1,0 +1,10 @@
+{% autoescape off %}Hello,
+
+Thank you — {{ organisation }} received your payment of {{ amount }} for invoice {{ number }} on {{ paid_on }} ({{ method }}).
+{% if remaining_due %}{{ remaining }} is still due on this invoice.{% else %}Nothing is owing on this invoice.{% endif %}
+
+Your receipt {{ receipt_number }} is attached as a PDF.
+
+--
+{{ organisation }}
+{% endautoescape %}

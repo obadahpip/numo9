@@ -68,6 +68,8 @@ class FakeConnectGateway:
         cls.calls, cls.accounts, cls.by_key = [], {}, {}
         cls.unreachable = False
         cls.balance_transactions, cls.balances, cls.recent_transactions = {}, {}, []
+        cls.intents = {}
+        cls.transactions = {}
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -136,6 +138,42 @@ class FakeConnectGateway:
             for t in type(self).recent_transactions
             if int(t.get("created") or 0) > created_after
         ]
+
+    intents: dict[str, dict[str, Any]] = {}
+
+    def create_payment_intent(self, account: str, **params: Any) -> dict[str, Any]:
+        self._call("create_payment_intent", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            intent = f"pi_fake{len(cls.intents) + 1:06d}"
+            cls.intents[intent] = {
+                "id": intent,
+                "object": "payment_intent",
+                "amount": params["amount"],
+                "currency": params["currency"].lower(),
+                "status": "requires_payment_method",
+                "client_secret": f"{intent}_secret_x",
+                "metadata": params["metadata"],
+                "payment_method_types": params["methods"],
+            }
+            cls.by_key[key] = intent
+        return copy.deepcopy(cls.intents[cls.by_key[key]])
+
+    def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
+        self._call("retrieve_payment_intent", account=account, intent=intent)
+        return copy.deepcopy(type(self).intents[intent])
+
+    transactions: dict[str, dict[str, Any]] = {}
+
+    def retrieve_balance_transaction(self, account: str, transaction: str) -> dict[str, Any]:
+        self._call("retrieve_balance_transaction", account=account, transaction=transaction)
+        return copy.deepcopy(type(self).transactions[transaction])
+
+    def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
+        self._call("cancel_payment_intent", account=account, intent=intent)
+        type(self).intents[intent]["status"] = "canceled"
+        return copy.deepcopy(type(self).intents[intent])
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

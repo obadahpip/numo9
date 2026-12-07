@@ -1,0 +1,24 @@
+{% extends "documents/base.html" %}
+{% load i18n documents %}
+{% comment %}P-02-T10 — payment receipt on the document baseline (Letter, inch margins, gap-43).{% endcomment %}
+{% block title %}{% translate "Payment receipt" %} {{ receipt_number }}{% endblock %}
+{% block style %}
+  h1 { border-block-end: 3pt solid {{ accent }}; padding-block-end: 4pt; display: inline-block; }
+  .facts td { border-block-end: 0.5pt solid #EEF0F3; }
+  .facts td:first-child { color: #5B6472; width: 45%; }
+  .amount td { font-weight: 700; font-size: 12pt; }
+  .thanks { margin-block-start: 24pt; }
+{% endblock %}
+{% block content %}
+  <h1>{% translate "Payment receipt" %}</h1>
+  <table class="facts">
+    <tr><td>{% translate "Receipt no." %}</td><td class="num">{{ receipt_number }}</td></tr>
+    <tr><td>{% translate "Date" %}</td><td class="num">{{ paid_on|docdate:document_locale }}</td></tr>
+    <tr><td>{% translate "Received from" %}</td><td class="num">{{ customer.legal_name }}</td></tr>
+    <tr><td>{% translate "For invoice" %}</td><td class="num">{{ invoice_number }}</td></tr>
+    <tr><td>{% translate "Payment method" %}</td><td class="num">{{ method }}</td></tr>
+    <tr class="amount"><td>{% translate "Amount paid" %}</td><td class="num">{{ amount|money:document_locale }} {{ currency }}</td></tr>
+    <tr><td>{% translate "Balance remaining" %}</td><td class="num">{{ remaining|money:document_locale }} {{ currency }}</td></tr>
+  </table>
+  <p class="thanks">{% blocktranslate with org=issuer.legal_name %}Thank you for your payment to {{ org }} — processed securely by Stripe.{% endblocktranslate %}</p>
+{% endblock %}

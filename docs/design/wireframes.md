@@ -4856,7 +4856,7 @@ Xero's ledger app has no practice service catalogue (teardown §7), so the desig
 
 Phase 4, deliverable P-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
 P-01 card, §3.1 principles 2–4, 11 and 13, §3.3 "Online payments settings", §3.5 microcopy; gaps 5
-and 6; [ADR-0017](../adr/0017-stripe-connect-topology.md)). Low-fidelity frames 600–603 for
+and 6; [ADR-0020](../adr/0020-stripe-connect-topology.md)). Low-fidelity frames 600–603 for
 Settings ▸ Payments (connect, verify, active with methods, mapping and disconnect) and the
 online-payments status card in its five states. Same conventions as above (yellow numbered markers,
 legend under each frame, sample organisation Maple & Pine Supply Co., Ontario). Xero's
@@ -5479,3 +5479,96 @@ Rules fixed here (binding for P-01-T03 … T20):
 Walkthrough: an owner connects (600), completes the embedded form (601), turns on PAD and keeps the
 default accounts (602); the Sales overview card turns Active (603-3). Weeks later Stripe asks for a
 bank account: the card and the settings banner turn Restricted and the admins get an email (603-4).
+
+## P-02 · Invoice payment (P-02-T01)
+
+Phase 4, deliverable P-02 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+P-02 card, §3.1 principles 2, 3, 10, 11 and 13, §3.4 flow F3, §3.5 "Superseded pay link"; gaps 5,
+11 and 42; [ADR-0020](../adr/0020-stripe-connect-topology.md)). Low-fidelity frames 610–613: the
+public pay page on a phone and a desktop, its states, the invoice revised during checkout, the
+receipt (screen and PDF), and the organisation's side (online payments on the invoice, pay-link
+management). Same conventions as above; sample: Maple & Pine Supply Co. invoices Birch Lane Bakery
+Ltd. — invoice 101 ($1,130.00) revised to 101-1 ($1,017.00 = 900.00 + HST 13 % 117.00) on Dec 2,
+2026. Xero's online invoice is a single fixed layout with a pay button (teardown §2.1); this page
+is original and revision-aware.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task; the
+SVG frames import into Figma as editable layers.
+
+Rules fixed here (binding for P-02-T02 … T19):
+
+- **Always the current revision.** A link sent for 101 opens 101-1 with the banner "This invoice
+  was updated to 101-1 on 2 Dec 2026. You're paying the current version." — the amount is the
+  current balance due; an old revision's link redirects (302) to the current page with the banner.
+- **One primary button stating the amount** ("Pay $1,017.00"); partial payments ("Pay another
+  amount") only when the organisation allows them on the link, never more than the balance.
+- **Card data never touches Numo9**: Stripe's Payment Element (card, Apple Pay / Google Pay, PAD)
+  in a dashed frame; the trust note says so.
+- **Invoice summary** collapsible on phones (items, tax), a full table on desktop; organisation
+  logo and legal name on top.
+- **States**: paid (receipt download), partially paid (pay the rest), voided (nothing owing),
+  link expired / revoked ("ask for a new link"), online payment unavailable (Stripe down or the
+  account restricted — "nothing was charged", the invoice's other ways to pay), payment pending
+  (PAD: 3–5 business days, receipt emailed when it clears). Every state change is announced in an
+  aria-live region.
+- **Revised during checkout**: the server re-checks the revision and the balance just before the
+  payment is confirmed; if either changed the payment intent is cancelled (no charge) and the page
+  reloads with an amber banner and the new amount.
+- **Receipt**: screen with method (masked), date, invoice number, remaining balance and "Download
+  receipt (PDF)"; the PDF is Letter with inch margins, in the customer's language (EN / FR keys),
+  stored in the organisation's Documents and emailed from the organisation's domain.
+- **Organisation side**: online payments listed on the invoice with the shared status chips
+  (succeeded, payment pending, failed, refunded, disputed) and the revision they paid; a pending
+  PAD is shown next to the amount due ("not deducted until it clears"); the pay link can be
+  copied, regenerated, given an expiry, allowed partial payments and revoked.
+- **Mobile first**: 360 px, touch targets ≥ 44 px, Enter submits.
+
+### P-02.1 Pay page — mobile and desktop
+
+![Pay page — mobile and desktop](wireframes/p02-610-pay-page.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Organisation logo and legal name, invoice number (current revision) and due date |
+| 2 | Revision banner | Shown when the link was for an earlier revision: what changed and when |
+| 3 | Invoice summary | Collapsed on phones: items count and tax; expands to the lines |
+| 4 | Payment Element | Stripe's component: card, wallets, PAD — Numo9 never sees the details |
+| 5 | Pay button | "Pay $amount" — the current balance; disabled while working, a second click does nothing |
+| 6 | Status | Live region: ready, processing, succeeded, failed with the reason |
+| 7 | Invoice (desktop) | Lines, subtotal, tax, total, paid, amount due; "Revised" chip |
+| 8 | Partial payment | Only when allowed on the link: another amount ≤ the balance |
+
+### P-02.2 States
+
+![Pay page — states](wireframes/p02-611-pay-page-states.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Paid | Paid in full on <date>; Download receipt |
+| 2 | Partially paid | Paid so far and still due; Pay the rest |
+| 3 | Voided | Nothing owing; contact the organisation |
+| 4 | Link expired | Expired or revoked link; ask for a new one |
+| 5 | Unavailable | Stripe unreachable or the account can't take payments: nothing charged, other ways to pay, Try again |
+| 6 | Payment pending (PAD) | Processing 3–5 business days; receipt by email when it clears |
+
+### P-02.3 Revised during checkout; receipt
+
+![Revised during checkout and receipt](wireframes/p02-612-revised-and-receipt.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Changed banner | No charge; the new amount; the pay button shows it |
+| 2 | Receipt screen | Amount, masked method, date, invoice, receipt number, remaining |
+| 3 | Download | The stored PDF (the same file the organisation keeps) |
+| 4 | Receipt PDF | Letter / inch margins, customer's language, organisation's Documents |
+
+### P-02.4 Invoice — online payments and pay link
+
+![Invoice — online payments and pay link](wireframes/p02-613-invoice-online-payments.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Online payments | Date, masked method, amount, status chip, the revision paid |
+| 2 | Pending PAD | Shown beside the amount due, not deducted until it clears |
+| 3 | Link | Copy, Regenerate (the old token stops working) |
+| 4 | Link settings | Expiry, partial payments, Revoke (the old link shows "expired"), history |

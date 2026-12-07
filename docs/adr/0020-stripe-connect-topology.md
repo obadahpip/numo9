@@ -1,4 +1,4 @@
-# ADR-0017: Organisations and practices accept their own customers' payments through Stripe Connect Express accounts with direct charges; Standard accounts by OAuth as the alternative; no application fee by default
+# ADR-0020: Organisations and practices accept their own customers' payments through Stripe Connect Express accounts with direct charges; Standard accounts by OAuth as the alternative; no application fee by default
 
 | | |
 |---|---|

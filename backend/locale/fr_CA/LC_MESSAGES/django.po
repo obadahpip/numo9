@@ -32456,6 +32456,138 @@ msgstr "versements à comptabiliser"
 msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
 msgstr "Connecter le compte Stripe du cabinet pour vendre des services aux organisations clientes (P-03), terminer l’inscription et voir son statut"
 
+msgid "revision when issued"
+msgstr "révision au moment de l’émission"
+
+msgid "token ends with"
+msgstr "jeton se terminant par"
+
+msgid "partial payments allowed"
+msgstr "paiements partiels permis"
+
+msgid "invoice pay link"
+msgstr "lien de paiement de facture"
+
+msgid "invoice pay links"
+msgstr "liens de paiement de facture"
+
+msgid "Waiting for the payer"
+msgstr "En attente du payeur"
+
+msgid "Payment pending"
+msgstr "Paiement en attente"
+
+msgid "Disputed"
+msgstr "Contesté"
+
+msgid "pay link"
+msgstr "lien de paiement"
+
+msgid "Stripe payment intent"
+msgstr "intention de paiement Stripe"
+
+msgid "balance when created"
+msgstr "solde à la création"
+
+msgid "method shown"
+msgstr "mode affiché"
+
+msgid "why it failed"
+msgstr "raison de l’échec"
+
+msgid "customer payment"
+msgstr "paiement client"
+
+msgid "amount in Stripe Clearing (CAD)"
+msgstr "montant dans le compte d’attente Stripe (CAD)"
+
+msgid "succeeded at"
+msgstr "réussi le"
+
+msgid "online payment"
+msgstr "paiement en ligne"
+
+msgid "online payments"
+msgstr "paiements en ligne"
+
+msgid "Online payment isn't available for this invoice right now. Nothing was charged."
+msgstr "Le paiement en ligne n’est pas disponible pour cette facture pour le moment. Rien n’a été débité."
+
+msgid "This invoice can't be paid online: %(reason)s."
+msgstr "Cette facture ne peut pas être payée en ligne : %(reason)s."
+
+msgid "Enter an amount more than 0.00 and no more than %(balance)s."
+msgstr "Entrez un montant supérieur à 0,00 et d’au plus %(balance)s."
+
+msgid "This invoice changed while you were paying. Nothing was charged — the amount below is what's owed now."
+msgstr "Cette facture a été modifiée pendant votre paiement. Rien n’a été débité — le montant ci-dessous est celui qui est dû maintenant."
+
+msgid "payments processing"
+msgstr "paiements en cours de traitement"
+
+msgid "A pre-authorized debit for invoice %(number)s failed"
+msgstr "Un débit préautorisé pour la facture %(number)s a échoué"
+
+msgid "The bank returned %(customer)s's payment of %(amount)s for invoice %(number)s. %(amount_due)s is owed again; the customer was emailed a new pay link."
+msgstr "La banque a refusé le paiement de %(amount)s de %(customer)s pour la facture %(number)s. %(amount_due)s est de nouveau dû; un nouveau lien de paiement a été envoyé par courriel au client."
+
+msgid "Pre-authorized debit returned by the bank"
+msgstr "Débit préautorisé refusé par la banque"
+
+msgid "Stripe charge"
+msgstr "paiement Stripe"
+
+msgid "Stripe balance transaction"
+msgstr "opération de solde Stripe"
+
+msgid "receipt number"
+msgstr "numéro de reçu"
+
+msgid "receipt emailed at"
+msgstr "reçu envoyé par courriel le"
+
+msgid "Payment receipt"
+msgstr "Reçu de paiement"
+
+msgid "Receipt no."
+msgstr "N° de reçu"
+
+msgid "Received from"
+msgstr "Reçu de"
+
+msgid "For invoice"
+msgstr "Pour la facture"
+
+msgid "Payment method"
+msgstr "Mode de paiement"
+
+msgid "Amount paid"
+msgstr "Montant payé"
+
+msgid "Balance remaining"
+msgstr "Solde restant"
+
+msgid "Thank you for your payment to %(org)s — processed securely by Stripe."
+msgstr "Merci de votre paiement à %(org)s — traité de façon sécurisée par Stripe."
+
+msgid "Too many requests. Try again in a minute."
+msgstr "Trop de demandes. Réessayez dans une minute."
+
+msgid "This payment link isn't valid."
+msgstr "Ce lien de paiement n’est pas valide."
+
+msgid "Online payment isn't available for this invoice right now."
+msgstr "Le paiement en ligne n’est pas disponible pour cette facture pour le moment."
+
+msgid "That payment isn't on this invoice."
+msgstr "Ce paiement ne concerne pas cette facture."
+
+msgid "Enter an amount like 250.00."
+msgstr "Entrez un montant comme 250,00."
+
+msgid "The receipt isn't ready yet."
+msgstr "Le reçu n’est pas encore prêt."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

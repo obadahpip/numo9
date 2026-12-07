@@ -1,0 +1,1 @@
+{% autoescape off %}Votre paiement bancaire de la facture {{ number }} n’a pas abouti{% endautoescape %}

@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Votre paiement bancaire n’a pas abouti</mj-text>
+        <mj-text padding="0 24px 12px">Votre débit préautorisé de <strong>{{ amount }}</strong> pour la facture {{ number }} de {{ organisation }} a été refusé par votre banque{% if reason %} ({{ reason }}){% endif %}. Aucun montant n’a été prélevé de votre compte.</mj-text>
+        <mj-text padding="0 24px 12px">Il reste {{ amount_due }} à payer.</mj-text>
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Payer de nouveau</mj-button>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

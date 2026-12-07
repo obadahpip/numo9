@@ -1,0 +1,16 @@
+{
+  "id": "pi_REPLACED",
+  "object": "payment_intent",
+  "amount": 113000,
+  "amount_received": 113000,
+  "currency": "cad",
+  "status": "succeeded",
+  "payment_method_types": ["card", "acss_debit"],
+  "latest_charge": {
+    "id": "ch_1QmapleCHARGE001",
+    "object": "charge",
+    "balance_transaction": "txn_1QmapleCHARGE001",
+    "payment_method_details": {"type": "card", "card": {"brand": "visa", "last4": "4242"}}
+  },
+  "metadata": {}
+}

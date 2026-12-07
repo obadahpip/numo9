@@ -366,6 +366,8 @@ TENANT_SWEEP_EXEMPT = [
     r"^api/v1/taxpayments/providers/[^/]+/webhook$",
     # Public website catalogue (Q-01-T06): packages, prices, matrix, counter; same for everyone.
     r"^api/public/v1/catalogue/$",
+    # Prometheus metrics (P-01-T18): bearer-token scrape of platform-wide counters, no tenant data.
+    r"^metrics/",
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------

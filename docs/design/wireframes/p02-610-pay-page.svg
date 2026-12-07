@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay page /pay/&lt;token&gt; — mobile (360 px) and desktop">
+<title>Numo9 wireframe — Pay page /pay/&lt;token&gt; — mobile (360 px) and desktop</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="16" fill="#111111" font-weight="700" text-anchor="start">P-02 · Public pay page — mobile first (360 px) and desktop (1280 px)</text>
+<text x="24" y="62" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">No sign-in · the organisation's logo and legal name · one primary button with the amount · trust note</text>
+<rect x="40" y="100" width="360" height="780" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="180" y="110" width="80" height="6" rx="3" fill="#D0D5DD" stroke="#D0D5DD" stroke-width="1"/>
+<text x="220" y="90" font-size="12" fill="#5B6472" font-weight="700" text-anchor="middle">Mobile 360 px</text>
+<rect x="60" y="134" width="36" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="78" y="157" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">MP</text>
+<text x="106" y="150" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="106" y="166" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Invoice 101-1 · due Dec 18, 2026</text>
+<circle cx="380" cy="140" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="144" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="60" y="186" width="320" height="40" rx="8" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="72" y="204" font-size="10" fill="#175CD3" font-weight="700" text-anchor="start">This invoice was updated to 101-1 on Dec 2, 2026.</text>
+<text x="72" y="218" font-size="10" fill="#175CD3" font-weight="400" text-anchor="start">You're paying the current version.</text>
+<circle cx="380" cy="200" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="204" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="60" y="254" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Amount due</text>
+<text x="60" y="286" font-size="28" fill="#111111" font-weight="800" text-anchor="start">$1,017.00</text>
+<text x="60" y="306" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">CAD · paid so far $0.00</text>
+<rect x="60" y="320" width="320" height="40" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="72" y="345" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Invoice summary ▾   3 items · tax $117.00</text>
+<circle cx="380" cy="336" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="340" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="60" y="376" width="320" height="210" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="220" y="396" font-size="11" fill="#5B6472" font-weight="700" text-anchor="middle">Stripe Payment Element</text>
+<text x="74" y="422" font-size="10" fill="#5B6472" font-weight="600" text-anchor="start">Card</text>
+<rect x="74" y="428" width="292" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84" y="448" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Card · Apple Pay · Bank (PAD)</text>
+<text x="74" y="474" font-size="10" fill="#5B6472" font-weight="600" text-anchor="start">Card number</text>
+<rect x="74" y="480" width="292" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84" y="500" font-size="11" fill="#111111" font-weight="400" text-anchor="start">4242 4242 4242 4242</text>
+<text x="74" y="526" font-size="10" fill="#5B6472" font-weight="600" text-anchor="start">Expiry / CVC</text>
+<rect x="74" y="532" width="292" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="84" y="552" font-size="11" fill="#111111" font-weight="400" text-anchor="start">12 / 34      123</text>
+<circle cx="380" cy="390" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="394" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="60" y="604" width="320" height="48" rx="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="220.0" y="634" font-size="14" fill="#111111" font-weight="800" text-anchor="middle">Pay $1,017.00</text>
+<circle cx="380" cy="628" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="632" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="220" y="676" font-size="10" fill="#5B6472" font-weight="400" text-anchor="middle">Payments are processed securely by Stripe.</text>
+<text x="220" y="692" font-size="10" fill="#5B6472" font-weight="400" text-anchor="middle">Numo9 never sees your card or bank details.</text>
+<rect x="60" y="712" width="320" height="30" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="220" y="732" font-size="10" fill="#111111" font-weight="400" text-anchor="middle">Status: ready to pay (announced to screen readers)</text>
+<circle cx="380" cy="726" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="380" y="730" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="460" y="100" width="940" height="620" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<rect x="460" y="100" width="940" height="64" rx="10" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="484" y="114" width="36" height="36" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="502" y="137" font-size="12" fill="#111111" font-weight="800" text-anchor="middle">MP</text>
+<text x="530" y="130" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="530" y="146" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Invoice 101-1 · due Dec 18, 2026</text>
+<rect x="484" y="184" width="520" height="500" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="504" y="216" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Invoice 101-1</text>
+<rect x="644" y="200" width="90" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="689.0" y="215" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Revised</text>
+<rect x="504" y="236" width="480" height="26" rx="0" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="514" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Item</text>
+<text x="760" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Qty</text>
+<text x="840" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Rate</text>
+<text x="974" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="end">Amount</text>
+<text x="514" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Cedar shelving unit</text>
+<text x="760" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">2</text>
+<text x="840" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$300.00</text>
+<text x="974" y="286" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$600.00</text>
+<text x="514" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Installation (hours)</text>
+<text x="760" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="end">4</text>
+<text x="840" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$75.00</text>
+<text x="974" y="314" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$300.00</text>
+<text x="514" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Delivery</text>
+<text x="760" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">1</text>
+<text x="840" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$0.00</text>
+<text x="974" y="342" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$0.00</text>
+<text x="840" y="392" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Subtotal</text>
+<text x="974" y="392" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$900.00</text>
+<text x="840" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">HST 13 %</text>
+<text x="974" y="416" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$117.00</text>
+<text x="840" y="440" font-size="12" fill="#111111" font-weight="800" text-anchor="end">Total</text>
+<text x="974" y="440" font-size="12" fill="#111111" font-weight="800" text-anchor="end">$1,017.00</text>
+<text x="840" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="end">Paid</text>
+<text x="974" y="464" font-size="12" fill="#111111" font-weight="400" text-anchor="end">$0.00</text>
+<text x="840" y="488" font-size="12" fill="#111111" font-weight="800" text-anchor="end">Amount due</text>
+<text x="974" y="488" font-size="12" fill="#111111" font-weight="800" text-anchor="end">$1,017.00</text>
+<circle cx="990" cy="198" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="990" y="202" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<rect x="1028" y="184" width="348" height="500" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1048" y="216" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Pay Maple &amp; Pine Supply Co.</text>
+<text x="1048" y="252" font-size="28" fill="#111111" font-weight="800" text-anchor="start">$1,017.00</text>
+<rect x="1048" y="272" width="308" height="180" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1202" y="366" font-size="11" fill="#5B6472" font-weight="700" text-anchor="middle">Stripe Payment Element</text>
+<rect x="1048" y="472" width="308" height="48" rx="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1202.0" y="502" font-size="14" fill="#111111" font-weight="800" text-anchor="middle">Pay $1,017.00</text>
+<text x="1048" y="544" font-size="11" fill="#111111" font-weight="600" text-anchor="start">Partial payments allowed: Pay another amount</text>
+<text x="1048" y="568" font-size="10" fill="#5B6472" font-weight="400" text-anchor="start">Processed securely by Stripe</text>
+<circle cx="1364" cy="540" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1364" y="544" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">8</text>
+</svg>

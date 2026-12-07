@@ -30726,3 +30726,135 @@ msgstr ""
 
 msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
 msgstr ""
+
+msgid "revision when issued"
+msgstr ""
+
+msgid "token ends with"
+msgstr ""
+
+msgid "partial payments allowed"
+msgstr ""
+
+msgid "invoice pay link"
+msgstr ""
+
+msgid "invoice pay links"
+msgstr ""
+
+msgid "Waiting for the payer"
+msgstr ""
+
+msgid "Payment pending"
+msgstr ""
+
+msgid "Disputed"
+msgstr ""
+
+msgid "pay link"
+msgstr ""
+
+msgid "Stripe payment intent"
+msgstr ""
+
+msgid "balance when created"
+msgstr ""
+
+msgid "method shown"
+msgstr ""
+
+msgid "why it failed"
+msgstr ""
+
+msgid "customer payment"
+msgstr ""
+
+msgid "amount in Stripe Clearing (CAD)"
+msgstr ""
+
+msgid "succeeded at"
+msgstr ""
+
+msgid "online payment"
+msgstr ""
+
+msgid "online payments"
+msgstr ""
+
+msgid "Online payment isn't available for this invoice right now. Nothing was charged."
+msgstr ""
+
+msgid "This invoice can't be paid online: %(reason)s."
+msgstr ""
+
+msgid "Enter an amount more than 0.00 and no more than %(balance)s."
+msgstr ""
+
+msgid "This invoice changed while you were paying. Nothing was charged — the amount below is what's owed now."
+msgstr ""
+
+msgid "payments processing"
+msgstr ""
+
+msgid "A pre-authorized debit for invoice %(number)s failed"
+msgstr ""
+
+msgid "The bank returned %(customer)s's payment of %(amount)s for invoice %(number)s. %(amount_due)s is owed again; the customer was emailed a new pay link."
+msgstr ""
+
+msgid "Pre-authorized debit returned by the bank"
+msgstr ""
+
+msgid "Stripe charge"
+msgstr ""
+
+msgid "Stripe balance transaction"
+msgstr ""
+
+msgid "receipt number"
+msgstr ""
+
+msgid "receipt emailed at"
+msgstr ""
+
+msgid "Payment receipt"
+msgstr ""
+
+msgid "Receipt no."
+msgstr ""
+
+msgid "Received from"
+msgstr ""
+
+msgid "For invoice"
+msgstr ""
+
+msgid "Payment method"
+msgstr ""
+
+msgid "Amount paid"
+msgstr ""
+
+msgid "Balance remaining"
+msgstr ""
+
+msgid "Thank you for your payment to %(org)s — processed securely by Stripe."
+msgstr ""
+
+msgid "Too many requests. Try again in a minute."
+msgstr ""
+
+msgid "This payment link isn't valid."
+msgstr ""
+
+msgid "Online payment isn't available for this invoice right now."
+msgstr ""
+
+msgid "That payment isn't on this invoice."
+msgstr ""
+
+msgid "Enter an amount like 250.00."
+msgstr ""
+
+msgid "The receipt isn't ready yet."
+msgstr ""

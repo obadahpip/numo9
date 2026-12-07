@@ -1,10 +1,12 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
 
 class PaymentsConfig(AppConfig):
     """Online payments (P-01…P-05, Phase 4): organisations and practices accept their own
-    customers' payments through Stripe Connect (ADR-0017). P-01-T03 adds the gateway account
+    customers' payments through Stripe Connect (ADR-0020). P-01-T03 adds the gateway account
     (``PaymentGatewayAccount``, one active per owner)."""
 
     name = "numo9.payments"
@@ -14,9 +16,31 @@ class PaymentsConfig(AppConfig):
     def ready(self) -> None:
         from . import (
             config,  # noqa: F401  (system checks payments.E001 / E002, P-01-T05)
+            fx,  # foreign-currency payments (P-02-T09)
             handlers,  # noqa: F401  (account / capability events, P-01-T07)
+            invoice_payments,  # payment intent events (P-02-T07)
+            pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
+            receipts,  # receipts (P-02-T10)
         )
         from .matching import register
 
         register()  # Stripe payouts in bank-reconciliation suggestions (P-01-T10)
+        invoice_payments.register()  # failed counter + pending payments seams (P-02-T07)
+        fx.register()  # USD invoices: cross-currency payment, payout clearing amounts (P-02-T09)
+        receipts.register()  # receipt PDF + email on success (P-02-T10)
+        pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
+
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        # Tenant sweep of the invoice pay-link routes (P-02-T15).
+        SWEEP_FACTORIES["payments.InvoicePayLink"] = _sweep_pay_link
+
+
+def _sweep_pay_link(organisation: Any) -> Any:
+    from numo9.sales.apps import _sweep_invoice
+
+    from .paylinks import issue_link
+
+    link, _token = issue_link(_sweep_invoice(organisation))
+    return link

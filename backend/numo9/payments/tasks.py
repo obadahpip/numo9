@@ -30,3 +30,31 @@ def ping_gateways_task() -> dict[str, int]:
     from .health import ping_gateways
 
     return ping_gateways()
+
+
+@shared_task(  # type: ignore[untyped-decorator]
+    bind=True, name="numo9.payments.issue_receipt", max_retries=MAX_RETRIES, acks_late=True
+)
+def issue_receipt_task(self: Any, payment_pk: int, organisation_pk: int) -> str:
+    """Issue (once) the receipt of a succeeded online payment (P-02-T10). The organisation is
+    passed in: the payment table is behind row-level security."""
+    from numo9.tenancy.context import org_context
+    from numo9.tenancy.models import Organisation
+
+    from .models import OnlinePayment
+    from .receipts import issue_receipt
+
+    organisation = Organisation.objects.filter(pk=organisation_pk).first()
+    if organisation is None:
+        return "missing"
+    with org_context(organisation):
+        payment = OnlinePayment.objects.filter(pk=payment_pk).first()
+        if payment is None:
+            return "missing"
+        try:
+            issue_receipt(payment)
+        except Exception as error:
+            raise self.retry(
+                countdown=backoff_delay(self.request.retries + 1), exc=error
+            ) from error
+    return "issued"

@@ -1,4 +1,4 @@
-"""The Stripe Connect calls online payments make, behind one interface (P-01-T04, ADR-0017).
+"""The Stripe Connect calls online payments make, behind one interface (P-01-T04, ADR-0020).
 
 ``OrgPaymentGateway`` is what the rest of Numo9 uses — never the ``stripe`` package directly.
 ``get_gateway()`` returns ``settings.NUMO9_CONNECT_GATEWAY`` (a dotted class path — the tests'
@@ -106,6 +106,29 @@ class OrgPaymentGateway(Protocol):
     def balance_transactions_since(self, account: str, created_after: int) -> list[dict[str, Any]]:
         """The connected account's balance transactions created after a Unix time."""
         ...
+
+    def create_payment_intent(
+        self,
+        account: str,
+        *,
+        amount: int,
+        currency: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+        description: str = "",
+        application_fee: int = 0,
+    ) -> dict[str, Any]:
+        """A PaymentIntent on the connected account (direct charge); amount in cents."""
+        ...
+
+    def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
+
+    def retrieve_balance_transaction(self, account: str, transaction: str) -> dict[str, Any]:
+        """One balance transaction (amount and fee in the settlement currency, exchange rate)."""
+        ...
+
+    def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]: ...
 
 
 def _plain(obj: Any) -> dict[str, Any]:
@@ -237,6 +260,74 @@ class StripeConnectGateway:
             )
         )
         return [_plain(item) for item in self._call(lambda: list(page.auto_paging_iter()))]
+
+    def create_payment_intent(
+        self,
+        account: str,
+        *,
+        amount: int,
+        currency: str,
+        methods: list[str],
+        metadata: dict[str, str],
+        idempotency_key: str,
+        description: str = "",
+        application_fee: int = 0,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {
+            "amount": amount,
+            "currency": currency.lower(),
+            "payment_method_types": methods,
+            "metadata": metadata,
+        }
+        if description:
+            params["description"] = description
+        if application_fee > 0:
+            params["application_fee_amount"] = application_fee
+        if "acss_debit" in methods:
+            params["payment_method_options"] = {
+                "acss_debit": {
+                    "mandate_options": {
+                        "payment_schedule": "sporadic",
+                        "transaction_type": "business",
+                    },
+                    "verification_method": "automatic",
+                }
+            }
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_intents.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
+                )
+            )
+        )
+
+    def retrieve_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_intents.retrieve(
+                    intent, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def retrieve_balance_transaction(self, account: str, transaction: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.balance_transactions.retrieve(
+                    transaction, options={"stripe_account": account}
+                )
+            )
+        )
+
+    def cancel_payment_intent(self, account: str, intent: str) -> dict[str, Any]:
+        return _plain(
+            self._call(
+                lambda: self.client.v1.payment_intents.cancel(
+                    intent, options={"stripe_account": account}
+                )
+            )
+        )
 
 
 def connect_enabled() -> bool:

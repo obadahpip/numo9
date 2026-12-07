@@ -3,7 +3,7 @@
 Let your customers pay your invoices by card, Apple Pay / Google Pay or pre-authorized debit
 (PAD) — straight into **your own Stripe account**. You are the merchant: the money, Stripe's fees,
 refunds and disputes are yours, and Numo9 takes no fee
-([ADR-0017](../adr/0017-stripe-connect-topology.md)). This page is for the organisation's owner or
+([ADR-0020](../adr/0020-stripe-connect-topology.md)). This page is for the organisation's owner or
 admin (permission *payments.gateway.manage*); online payments are part of the **Accounting**
 product.
 

@@ -140,7 +140,7 @@ Edit the `ProviderAccount` in the Django admin (values are encrypted; the audit 
 changed, never the value), then **Test connection** from an organisation using the provider.
 ## Stripe webhook failures — online payments (P-01-T20)
 
-Design: [ADR-0017](../adr/0017-stripe-connect-topology.md). Organisations' and practices' Stripe
+Design: [ADR-0020](../adr/0020-stripe-connect-topology.md). Organisations' and practices' Stripe
 accounts send their events to a **separate Connect endpoint** `https://<host>/webhooks/stripe/connect/`
 with its own signing secret `STRIPE_CONNECT_WEBHOOK_SECRET` (subscription billing keeps
 `/webhooks/stripe/`, above). Tools: Stripe dashboard (Developers → Webhooks → the *Connect*

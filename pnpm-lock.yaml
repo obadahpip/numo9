@@ -32,6 +32,9 @@ importers:
       '@stripe/connect-js':
         specifier: 3.5.1
         version: 3.5.1
+      '@stripe/stripe-js':
+        specifier: 8.0.0
+        version: 8.0.0
       '@tanstack/react-query':
         specifier: 5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.1.10)
@@ -2001,6 +2004,10 @@ packages:
 
   '@stripe/connect-js@3.5.1':
     resolution: {integrity: sha512-dO1jekavdc8nklD2vemd5Ysu8sAmnjHKNyGQE3nApDs1UsYLplsQSjHgCq8c/3lCVPBvgbR3Me9NOz/Nb78VHw==}
+
+  '@stripe/stripe-js@8.0.0':
+    resolution: {integrity: sha512-dLvD55KT1cBmrqzgYRgY42qNcw6zW4HS5oRZs0xRvHw9gBWig5yDnWNop/E+/t2JK+OZO30zsnupVBN2MqW2mg==}
+    engines: {node: '>=12.16'}
 
   '@swc/core-darwin-arm64@1.16.22':
     resolution: {integrity: sha512-PddkOjOK3MK01AVOvqG309iAJ0hn5vK37ug9g5Zt5e2aWF3IhVLdDLjMePXts1zi8yc4ild2h9FYCkVYb5+Qcw==}
@@ -6129,6 +6136,8 @@ snapshots:
       storybook: 8.6.19(prettier@3.9.10)
 
   '@stripe/connect-js@3.5.1': {}
+
+  '@stripe/stripe-js@8.0.0': {}
 
   '@swc/core-darwin-arm64@1.16.22':
     optional: true

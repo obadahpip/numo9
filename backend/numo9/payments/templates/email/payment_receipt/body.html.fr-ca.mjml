@@ -1,0 +1,6 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">Paiement reçu — merci</mj-text>
+        <mj-text padding="0 24px 12px">{{ organisation }} a reçu votre paiement de <strong>{{ amount }}</strong> pour la facture {{ number }} le {{ paid_on }} ({{ method }}).</mj-text>
+        <mj-text padding="0 24px 12px">{% if remaining_due %}Il reste {{ remaining }} à payer sur cette facture.{% else %}Plus rien n’est dû sur cette facture.{% endif %}</mj-text>
+        <mj-text padding="0 24px 12px">Votre reçu {{ receipt_number }} est joint en PDF.</mj-text>{% endblock %}
+{% block footer %}{{ organisation }}{% endblock %}

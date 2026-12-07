@@ -1,0 +1,1 @@
+{% autoescape off %}Receipt for your payment of invoice {{ number }}{% endautoescape %}

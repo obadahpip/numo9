@@ -1,5 +1,5 @@
 /**
- * Embedded Stripe onboarding (P-01-T14, ADR-0017): Stripe's Connect embedded "account onboarding"
+ * Embedded Stripe onboarding (P-01-T14, ADR-0020): Stripe's Connect embedded "account onboarding"
  * component, loaded with `@stripe/connect-js` from the publishable key and the Account Session
  * client secret the API returned. When it can't load (blocked script, no network to Stripe), the
  * screen offers the hosted Account Link instead.
