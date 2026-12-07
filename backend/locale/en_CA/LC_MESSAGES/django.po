@@ -32451,3 +32451,15 @@ msgstr ""
 
 msgid "On tax return"
 msgstr ""
+
+msgid "Choose what this file is before mapping its columns."
+msgstr ""
+
+msgid "File header → field, \"\" for a column that is not imported (T-01-T12)."
+msgstr ""
+
+msgid "import mapping profile"
+msgstr ""
+
+msgid "import mapping profiles"
+msgstr ""

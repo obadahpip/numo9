@@ -14,6 +14,11 @@ class XeroImportConfig(AppConfig):
     verbose_name = _("Xero importer")
 
     def ready(self) -> None:
+        # Every Xero export type is a B-03 import entity "xero.<type>" (T-01-T12).
+        from .columns import register_entities
+
+        register_entities()
+
         # Tenant sweep (A-01-T09): rows the generic factory can't fill.
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

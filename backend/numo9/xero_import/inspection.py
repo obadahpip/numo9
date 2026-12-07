@@ -30,6 +30,7 @@ INSPECTED_FIELDS = (
     "row_count",
     "export_type",
     "date_format",
+    "columns",
 )
 #: Rows read to tell look-alike exports apart by their values (T-01-T10).
 SAMPLE_ROWS = 50
@@ -57,6 +58,12 @@ def apply_inspection(
     file: ImportFile, found: Inspection, detection: Detection, dates: DateDecision | None
 ) -> None:
     file.export_type = detection.export_type
+    # The exact matches are the starting mapping (T-01-T12); unknown files are mapped by hand.
+    file.columns = (
+        {header: detection.columns.get(header, "") for header in found.headers}
+        if detection.export_type != "unknown"
+        else {}
+    )
     file.date_format = dates.format if dates is not None else ""
     file.encoding = found.encoding
     file.delimiter = found.delimiter

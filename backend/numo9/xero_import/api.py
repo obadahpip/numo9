@@ -6,6 +6,8 @@ declared ``CORE``, U-01).
   ``{conversion_date}`` — start one (201; a second active batch → 400 ``xero_import.batch.exists``);
 - ``GET batches/<id>`` — the batch with its files; ``GET`` / ``PATCH batches/<id>/files/<file>``
   ``{export_type?, date_format?}`` — correct the detected type or date format (T-01-T10 / T11);
+- ``GET`` / ``PUT batches/<id>/files/<file>/columns`` — suggested column mapping and its
+  confirmation, saved as a practice profile on request (T-01-T12);
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
@@ -36,11 +38,14 @@ from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
 from .batches import start_batch
+from .columns import confirm_columns, practice_for, suggest_columns
 from .dates import FORMATS as DATE_FORMATS
+from .dialect import inspect
 from .inspection import inspect_upload
 from .models import ExportType, ImportBatch, ImportFile
 from .permissions import DATA_IMPORT
-from .uploads import add_file, check_batch_open
+from .signatures import BY_TYPE, sheet_score
+from .uploads import add_file, check_batch_open, read_bytes
 
 #: The plan's feature key ``platform.migration`` is in every package and the trial (never
 #: gated — migration is the acquisition funnel): the endpoints are part of every organisation.
@@ -64,6 +69,7 @@ def file_body(file: ImportFile) -> dict[str, Any]:
         "header_row": file.header_row,
         "date_format": file.date_format,
         "row_count": file.row_count,
+        "columns": file.columns,
         "created_at": file.created_at,
     }
 
@@ -96,10 +102,22 @@ def get_batch(public_id: Any) -> ImportBatch:
 
 
 def refused(error: DjangoValidationError) -> Response:
+    """``{code, detail, errors: [{field, code, message}]}`` — the first problem's code first."""
+    problems: list[dict[str, str]] = []
+    if hasattr(error, "error_dict"):
+        for name, items in error.error_dict.items():
+            problems += [
+                {"field": name, "code": e.code or "invalid", "message": " ".join(e.messages)}
+                for e in items
+            ]
     body: dict[str, Any] = {
-        "code": getattr(error, "code", None) or "invalid",
+        "code": (problems[0]["code"] if problems else None)
+        or getattr(error, "code", None)
+        or "invalid",
         "detail": " ".join(str(m) for m in error.messages),
     }
+    if problems:
+        body["errors"] = problems
     if getattr(error, "params", None):
         body["params"] = error.params
     return Response(body, status=status.HTTP_400_BAD_REQUEST)
@@ -199,6 +217,85 @@ class BatchFileView(APIView):
             setattr(file, key, payload.validated_data[key])
         if changed:
             file.save(update_fields=[*changed, "updated_at"])
+        return Response(file_body(file))
+
+
+# ---- column mapping (T-01-T12) ------------------------------------------------------------------
+
+
+class ColumnsSerializer(serializers.Serializer[Any]):
+    columns = serializers.DictField(child=serializers.CharField(allow_blank=True))
+    export_type = serializers.ChoiceField(choices=ExportType.choices, required=False)
+    save_as = serializers.CharField(required=False, allow_blank=True, max_length=80)
+
+
+def _file_records(file: ImportFile) -> tuple[list[str], list[dict[str, str]]]:
+    found = inspect(read_bytes(file), file.name, sheet=file.sheet or None, score_sheet=sheet_score)
+    return list(found.headers), [cells for _n, cells in found.records()[:20]]
+
+
+class FileColumnsView(APIView):
+    """``GET files/<file>/columns`` — one suggestion per header (profile, saved, exact, similar,
+    none) with sample values, the fields of the export type and the profile applied;
+    ``PUT files/<file>/columns`` ``{columns, export_type?, save_as?}`` — confirm (and save as the
+    practice's profile, or the organisation's saved mapping)."""
+
+    required_feature = FEATURE
+    parser_classes = (JSONParser,)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_columns", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any, file_id: Any) -> Response:
+        file = get_file(get_batch(public_id), file_id)
+        headers, rows = _file_records(file)
+        wanted = request.query_params.get("export_type") or file.export_type
+        practice = practice_for(current_org(), request.user)
+        kind, suggestions, profile = suggest_columns(wanted, headers, rows, practice=practice)
+        fields = (
+            [
+                {"key": f.key, "label": str(f.label), "required": f.required}
+                for f in BY_TYPE[kind].fields
+            ]
+            if kind in BY_TYPE
+            else []
+        )
+        return Response(
+            {
+                "file": file_body(file),
+                "export_type": kind,
+                "profile": profile,
+                "columns": [s.as_dict() for s in suggestions],
+                "fields": fields,
+                "export_types": [
+                    {"key": k, "label": str(v)} for k, v in ExportType.choices if k in BY_TYPE
+                ],
+            }
+        )
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_columns_confirm",
+        request=ColumnsSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def put(self, request: Request, org: Any, public_id: Any, file_id: Any) -> Response:
+        batch = get_batch(public_id)
+        check_batch_open(batch)
+        file = get_file(batch, file_id)
+        payload = ColumnsSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        data = payload.validated_data
+        try:
+            confirm_columns(
+                file,
+                data["columns"],
+                export_type=data.get("export_type"),
+                save_as=data.get("save_as", ""),
+                practice=practice_for(current_org(), request.user),
+                user=request.user,
+            )
+        except DjangoValidationError as error:
+            return refused(error)
         return Response(file_body(file))
 
 

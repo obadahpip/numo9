@@ -22,11 +22,12 @@ from typing import Any, ClassVar
 
 from django.conf import settings
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
 from numo9.audit.mixins import AuditedModel
 from numo9.tenancy.managers import OrgScopedManager
-from numo9.tenancy.models import OrgOwnedModel
+from numo9.tenancy.models import OrgOwnedModel, PracticeOwnedModel
 
 
 class ImportSource(models.TextChoices):
@@ -146,6 +147,12 @@ class ImportFile(AuditedModel, OrgOwnedModel):
     header_row = models.PositiveIntegerField(_("header row"), null=True, blank=True)
     date_format = models.CharField(_("date format"), max_length=20, blank=True)
     row_count = models.PositiveIntegerField(_("rows"), default=0)
+    columns = models.JSONField(
+        _("column mapping"),
+        default=dict,
+        blank=True,
+        help_text=_('File header → field, "" for a column that is not imported (T-01-T12).'),
+    )
 
     class Meta:
         ordering = ("batch", "created_at")
@@ -381,3 +388,43 @@ class MappingDecision(AuditedModel, OrgOwnedModel):
     @property
     def is_decided(self) -> bool:
         return self.decision != Decision.PENDING
+
+
+class ImportMappingProfile(AuditedModel, PracticeOwnedModel):
+    """A practice's saved column mapping for one Xero export type with non-standard headers
+    (T-01-T12): ``columns`` = file header → field key (``""`` = not imported), ``header_key`` =
+    the headers' fingerprint (B-03 ``header_key``: order, case and accents aside), so the next
+    file with the same headers — in **any** organisation the practice serves — maps itself.
+    Names are unique per practice and export type. A practice record (it holds header names,
+    no client data); organisations without a practice keep theirs as B-03 ``ImportMapping``."""
+
+    export_type = models.CharField(_("export type"), max_length=24, choices=ExportType.choices)
+    name = models.CharField(_("name"), max_length=80)
+    columns = models.JSONField(_("columns"), default=dict)
+    header_key = models.CharField(_("headers fingerprint"), max_length=64, editable=False)
+    use_count = models.PositiveIntegerField(_("times used"), default=0)
+    last_used_at = models.DateTimeField(_("last used"), null=True, blank=True)
+
+    audit_exclude: ClassVar[frozenset[str]] = frozenset({"header_key", "use_count", "last_used_at"})
+
+    class Meta:
+        ordering = ("-last_used_at", "name")
+        verbose_name = _("import mapping profile")
+        verbose_name_plural = _("import mapping profiles")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                "practice",
+                "export_type",
+                Lower("name"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="xero_profile_name_unique",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("practice", "export_type", "header_key"), name="xero_profile_headers_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.export_type} · {self.name}"
