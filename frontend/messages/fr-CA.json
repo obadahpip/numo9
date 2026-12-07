@@ -14278,6 +14278,10 @@
       "sentTitle": "Merci — nous l’avons bien reçu",
       "tooMany": "Trop de messages proviennent de cette connexion. Attendez une minute et envoyez-le de nouveau — ce que vous avez tapé est conservé.",
       "workEmail": "Courriel professionnel"
+    },
+    "content": {
+      "englishOnly": "Cette page n’est pas encore offerte en français. Voici la version anglaise en attendant.",
+      "englishOnlyLink": "Ouvrir la page en anglais"
     }
   },
   "subscribe": {

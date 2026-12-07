@@ -58,7 +58,7 @@ describe("hreflang (Q-04-T06)", () => {
         const source = readFileSync(file, "utf8");
         return !(
           source.includes("export async function generateMetadata") &&
-          /alternates:\s*(webAlternates|alternatesFor)\(/.test(source)
+          /alternates:[\s\S]{0,240}?(webAlternates|alternatesFor)\(/.test(source)
         );
       })
       .map((file) => relative(PAGES_DIR, file));

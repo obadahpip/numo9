@@ -12,7 +12,8 @@ import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/local
 import { longDate } from "@/web/resources/date";
 import { resourcesMessages as m } from "@/web/resources/messages";
 import { ButtonLink, CtaBand, Section } from "@/web/ui";
-import { alternatesFor, articlePaths } from "@/web/seo/alternates";
+import { EnglishOnly } from "@/web/content/EnglishOnly";
+import { alternatesFor, articlePaths, englishOnlyAlternates } from "@/web/seo/alternates";
 import { JsonLd } from "@/web/seo/JsonLd";
 import { article, breadcrumbList } from "@/web/seo/jsonld";
 
@@ -33,12 +34,24 @@ function byline(post: CmsPost, fm: FormatMessage, locale: string): string | null
 async function resolve(params: Params["params"]) {
   const { locale, slug } = await params;
   const segment: WebSegment = isWebSegment(locale) ? locale : "en";
-  const post = /^[a-z0-9-]{1,120}$/.test(slug) ? await contentSource().post(segment, slug) : null;
-  return { segment, post };
+  const valid = /^[a-z0-9-]{1,120}$/.test(slug);
+  const post = valid ? await contentSource().post(segment, slug) : null;
+  // An English-only article at its French address: English with a notice (X-03).
+  const english =
+    valid && post === null && segment === "fr" ? await contentSource().post("en", slug) : null;
+  return { segment, post, english };
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { segment, post } = await resolve(params);
+  const { segment, post, english } = await resolve(params);
+  if (english !== null) {
+    return {
+      title: english.title,
+      description: english.meta_description || undefined,
+      alternates: englishOnlyAlternates(webPath("en", `/resources/${english.slug}`)),
+      robots: { index: false, follow: true },
+    };
+  }
   if (post === null) return {};
   return {
     title: post.title,
@@ -53,7 +66,27 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * trial band. Unknown or unpublished → the website 404.
  */
 export default async function ArticlePage({ params }: Params) {
-  const [{ segment, post }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
+  const [{ segment, post, english }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
+  if (english !== null) {
+    const englishHref = webPath("en", `/resources/${english.slug}`);
+    return (
+      <main id="main" tabIndex={-1} className="outline-none" data-source="english-only">
+        <EnglishOnly fm={fm} englishHref={englishHref}>
+          <article aria-labelledby="article-title" data-testid="article">
+            <Section>
+              <h1
+                id="article-title"
+                className="max-w-4xl text-web-display-sm font-extrabold md:text-web-display-md"
+              >
+                {english.title}
+              </h1>
+            </Section>
+            <RichTextBlock id="article-body" html={english.body} />
+          </article>
+        </EnglishOnly>
+      </main>
+    );
+  }
   if (post === null) notFound();
   const list = webPath(segment, "/resources");
   const path = webPath(segment, `/resources/${post.slug}`);

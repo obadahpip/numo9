@@ -14278,6 +14278,10 @@
       "sentTitle": "Thanks — we received it",
       "tooMany": "Too many messages from this connection. Wait a minute and send it again — what you typed is kept.",
       "workEmail": "Work email"
+    },
+    "content": {
+      "englishOnly": "This page isn't available in French yet. Here is the English version in the meantime.",
+      "englishOnlyLink": "Open the English page"
     }
   },
   "subscribe": {

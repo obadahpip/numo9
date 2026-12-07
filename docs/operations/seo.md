@@ -45,14 +45,21 @@ as XML with the sitemap and xhtml namespaces, canonical helpers).
 Every website page carries, in its `<head>`, `<link rel="alternate" hreflang>` for `en-CA`,
 `fr-CA` and `x-default` (→ the English page) as absolute URLs on the canonical origin, plus its
 canonical (T05) — the same set on both language versions, so every page links to itself and its
-translation links back. Pages share their path across languages (`/en/pricing` ↔ `/fr/pricing`);
-blog articles use the CMS translation pair (different slugs); an article in one language only
-lists itself (and `x-default` → itself). The sitemap carries the same alternates.
+translation links back. French pages use localised slugs (X-03-T02: `/en/pricing` ↔
+`/fr/tarifs`, `/en/products/payroll` ↔ `/fr/produits/paie`; the English spelling under `/fr`
+answers a 301); blog articles use the CMS translation pair (different slugs); a legal page or
+article in one language only lists itself (and `x-default` → itself) — hreflang never points at
+a language whose text is not published (X-03-T03). A page published in English only, opened at
+its French address, shows a French notice and the English text (`lang="en-CA"`), is `noindex`
+and its canonical is the English page. The sitemap carries the same alternates.
 
 Automated checks:
 
 - `frontend/src/web/seo/hreflang.test.ts` — the helpers, and that **every** `page.tsx` of the
   website sets its alternates (a new page without them fails CI);
+- `frontend/src/web/seo/hreflangCheck.ts` (X-03-T03) — the validator's rules as a function, run
+  by `hreflangCheck.test.ts` over every page in both languages (0 errors) and by
+  `e2e/web/hreflang.spec.ts` over rendered pages;
 - `tools/ci/check_hreflang.py <base> [--origin https://www.<domain>] [--sitemap]` — the
   validator run against a running site (CI website job, T11; production after deploy): canonical
   = self, the three codes, absolute URLs, self-reference, return links answering 200 with the same
