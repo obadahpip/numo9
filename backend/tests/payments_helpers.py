@@ -75,6 +75,7 @@ class FakeConnectGateway:
         cls.refund_status = "succeeded"
         cls.disputes = {}
         cls.files = []
+        cls.customers = {}
 
     @classmethod
     def set_account(cls, name: str, account: str = "acct_1QmapleTEST0001") -> dict[str, Any]:
@@ -262,6 +263,25 @@ class FakeConnectGateway:
             "status": "under_review" if params["submit"] else "needs_response",
         }
         return copy.deepcopy(cls.disputes[dispute])
+
+    customers: dict[str, dict[str, Any]] = {}
+
+    def create_customer(self, account: str, **params: Any) -> dict[str, Any]:
+        """P-04-T03: the same idempotency key answers the same customer (as Stripe does)."""
+        self._call("create_customer", account=account, **params)
+        cls = type(self)
+        key = params["idempotency_key"]
+        if key not in cls.by_key:
+            customer = f"cus_fake{len(cls.customers) + 1:06d}"
+            cls.customers[customer] = {
+                "id": customer,
+                "object": "customer",
+                "name": params["name"],
+                "email": params.get("email") or None,
+                "metadata": params["metadata"],
+            }
+            cls.by_key[key] = customer
+        return copy.deepcopy(cls.customers[cls.by_key[key]])
 
 
 def owned_org(name: str = "Maple & Pine Supply Co.") -> tuple[Any, Any]:

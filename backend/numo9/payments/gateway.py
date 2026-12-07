@@ -180,6 +180,18 @@ class OrgPaymentGateway(Protocol):
         ``reason``: Stripe's ``requested_by_customer`` / ``duplicate`` / ``fraudulent``, or ""."""
         ...
 
+    def create_customer(
+        self,
+        account: str,
+        *,
+        name: str,
+        email: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        """A Customer on the connected account (P-04-T03: one per contact)."""
+        ...
+
 
 def _plain(obj: Any) -> dict[str, Any]:
     to_dict = getattr(obj, "to_dict_recursive", None) or getattr(obj, "to_dict", None)
@@ -495,6 +507,27 @@ class StripeConnectGateway:
                     dispute,
                     params=params,
                     options={"stripe_account": account},
+                )
+            )
+        )
+
+    def create_customer(
+        self,
+        account: str,
+        *,
+        name: str,
+        email: str,
+        metadata: dict[str, str],
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {"name": name, "metadata": metadata}
+        if email:
+            params["email"] = email
+        return _plain(
+            self._call(
+                lambda: self.client.v1.customers.create(
+                    params=params,  # type: ignore[arg-type]
+                    options={"stripe_account": account, "idempotency_key": idempotency_key},
                 )
             )
         )

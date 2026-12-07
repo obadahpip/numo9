@@ -33236,3 +33236,6 @@ msgstr ""
 
 msgid "payment mandates"
 msgstr ""
+
+msgid "Stripe customers"
+msgstr ""

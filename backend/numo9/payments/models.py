@@ -1301,3 +1301,39 @@ class PaymentMandate(OrgOwnedModel):
     @property
     def is_active(self) -> bool:
         return self.status == MandateStatus.ACTIVE
+
+
+class ConnectCustomer(OrgOwnedModel):
+    """The Stripe Customer of a contact on the organisation's connected account (P-04-T03) — the
+    owner of its saved payment methods and mandates. One per (gateway, contact); created with an
+    idempotency key derived from both, so a retried or concurrent request can't make a second one at
+    Stripe either (``numo9.payments.customers.ensure_customer``)."""
+
+    contact = models.ForeignKey(
+        "contacts.Contact", on_delete=models.PROTECT, related_name="+", verbose_name=_("contact")
+    )
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="customers",
+        verbose_name=_("gateway account"),
+    )
+    customer_id = models.CharField(_("Stripe customer"), max_length=64, unique=True)
+
+    class Meta:
+        verbose_name = _("Stripe customer")
+        verbose_name_plural = _("Stripe customers")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(customer_id__startswith="cus_"),
+                name="payments_customer_id_format",
+            ),
+            models.UniqueConstraint(
+                fields=("gateway", "contact"),
+                condition=models.Q(deleted_at__isnull=True),
+                name="payments_customer_one_per_contact",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.customer_id
