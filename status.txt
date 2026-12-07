@@ -2958,7 +2958,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 
 [S-05]
 ✅ S-05-T01 — Backup & retention policy doc: RPO ≤ 5 min, RTO < 1 h, schedules, retention tiers (daily 35 d, monthly 13 m, yearly 7 y ≥ CRA 6 y), encryption, key custody
-❌ S-05-T02 — pgBackRest configuration: repo in Canadian object storage, encryption, full weekly / diff daily / WAL archive continuous
+❌ S-05-T02 — pgBackRest configuration: repo in Canadian object storage, encryption, full weekly / diff daily / WAL archive continuous   [configuration, image, schedule, runner and metrics built and tested with a stubbed pgbackrest; missing for ✅: first full backup completed and WAL archiving green on the production server and buckets (bought at deployment, ADR-0002).]
 ❌ S-05-T03 — Object-storage (documents) backup with restic to a separate bucket/account, versioning + lifecycle
 ❌ S-05-T04 — Backup verification job: nightly pgbackrest check + restore of latest backup to a scratch instance + row-count/checksum queries
 ❌ S-05-T05 — Retention lifecycle rules and yearly archive job (immutable / object-lock where available)
