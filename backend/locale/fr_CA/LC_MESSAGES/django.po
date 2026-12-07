@@ -35633,6 +35633,27 @@ msgstr "Votre importation Xero est terminée"
 msgid "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to Numo9 to check the tie-out."
 msgstr "%(created)s enregistrements créés, %(updated)s mis à jour, %(rejected)s rejetés. Ouvrez Passer à Numo9 pour vérifier le rapprochement."
 
+msgid "Give the account code and the date (YYYY-MM-DD)."
+msgstr "Indiquez le code du compte et la date (AAAA-MM-JJ)."
+
+msgid "This account ties out: Xero and Numo9 show the same balance."
+msgstr "Ce compte concorde : Xero et Numo9 présentent le même solde."
+
+msgid "A Numo9 line of that amount: journal %(journal)s of %(date)s."
+msgstr "Une ligne Numo9 de ce montant : écriture %(journal)s du %(date)s."
+
+msgid "This account isn't in Xero's trial balance: Numo9 posted to it (rounding, exchange, a suspense…)."
+msgstr "Ce compte ne figure pas dans la balance de vérification de Xero : Numo9 y a passé des écritures (arrondi, change, compte d’attente…)."
+
+msgid "No single Numo9 line has that amount: compare the month's lines below with Xero's."
+msgstr "Aucune ligne Numo9 n’a ce montant : comparez les lignes du mois ci-dessous avec celles de Xero."
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s more in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de plus dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr "Numo9 indique %(numo9)s et Xero %(xero)s : %(gap)s de moins dans Numo9. L’écart apparaît pour la première fois au %(first)s — examinez ce mois."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -3,6 +3,7 @@
 /** The Move to Numo9 screen (T-01-T25 …): the wizard with the later steps plugged in. */
 import { MoveToNumo9 } from "./MoveToNumo9";
 import { DryRunReport } from "./DryRunReport";
+import { ImportStep } from "./ImportStep";
 import { ReviewStep } from "./ReviewStep";
 
 export function MoveToNumo9Screen({ org }: { org: string }) {
@@ -13,7 +14,9 @@ export function MoveToNumo9Screen({ org }: { org: string }) {
         step === "review" ? (
           <ReviewStep org={org} batch={slot.batch} reload={slot.reload} />
         ) : step === "dry_run" ? (
-          <DryRunReport org={org} batch={slot.batch} />
+          <DryRunReport org={org} batch={slot.batch} onImport={() => slot.goTo("import")} />
+        ) : step === "import" ? (
+          <ImportStep org={org} batch={slot.batch} reload={slot.reload} />
         ) : null
       }
     />

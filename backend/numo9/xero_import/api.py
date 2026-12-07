@@ -586,6 +586,43 @@ class BatchTieoutView(APIView):
         return Response(tieout(get_batch(public_id)))
 
 
+class BatchTieoutDrillView(APIView):
+    """``GET tieout/drill?code=&date=`` — one row of one date (T-01-T46): Xero's trial balance
+    rows, Numo9's lines of the period and the explanation of the difference."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_tieout_drill",
+        parameters=[
+            OpenApiParameter("code", str, required=True),
+            OpenApiParameter("date", str, required=True),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        import datetime as dt
+
+        from .tieout import drill
+
+        batch = get_batch(public_id)
+        code = (request.query_params.get("code") or "").strip()
+        try:
+            day = dt.date.fromisoformat(request.query_params.get("date") or "")
+        except ValueError:
+            day = None
+        if not code or day is None:
+            return Response(
+                {
+                    "code": "xero_import.tieout.drill_params",
+                    "detail": _("Give the account code and the date (YYYY-MM-DD)."),
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response(drill(batch, code, day))
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 

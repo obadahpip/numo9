@@ -75,3 +75,26 @@ def test_api() -> None:
     ran = client.post(url)
     assert ran.status_code == 200 and ran.json()["difference"] == "0.00"
     assert client.get(url).json()["dates"] == ran.json()["dates"]
+
+
+def test_drill_down_and_explain_this_difference() -> None:
+    from django.test import Client
+
+    batch = imported("Drill Down Ltd")
+    with org_context(batch.organisation):
+        for row in ImportRow.objects.filter(batch=batch, file__name="tb_2026-07-31.csv"):
+            if row.parsed.get("account_code") == "6200":
+                row.parsed = {**row.parsed, "debit": "84.01"}
+                row.save(update_fields=["parsed"])
+        tieout(batch)
+    client = Client()
+    client.force_login(OWNERS[batch.organisation_id])
+    url = f"/api/v1/o/{batch.organisation.public_id}/imports/xero/batches/{batch.public_id}/tieout"
+    shown = client.get(f"{url}/drill", {"code": "6200", "date": "2026-07-31"}).json()
+    assert shown["xero_rows"][0]["debit"] == "84.01" and shown["xero_rows"][0]["file"]
+    assert [ln["debit"] for ln in shown["numo9_lines"]] == ["84.00"]  # the July spend
+    assert "0.01" in shown["explanation"] and "2026-07-31" in shown["explanation"]
+    assert client.get(f"{url}/drill", {"code": "6200"}).status_code == 400
+    opening = client.get(f"{url}/drill", {"code": "1010", "date": "2026-06-30"}).json()
+    assert opening["numo9_lines"][0]["debit"] == "25000.00"  # the C-05 opening journal
+    assert "ties out" in opening["explanation"]

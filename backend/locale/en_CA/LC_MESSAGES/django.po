@@ -33909,3 +33909,24 @@ msgstr ""
 
 msgid "%(created)s records created, %(updated)s updated, %(rejected)s rejected. Open Move to Numo9 to check the tie-out."
 msgstr ""
+
+msgid "Give the account code and the date (YYYY-MM-DD)."
+msgstr ""
+
+msgid "This account ties out: Xero and Numo9 show the same balance."
+msgstr ""
+
+msgid "A Numo9 line of that amount: journal %(journal)s of %(date)s."
+msgstr ""
+
+msgid "This account isn't in Xero's trial balance: Numo9 posted to it (rounding, exchange, a suspense…)."
+msgstr ""
+
+msgid "No single Numo9 line has that amount: compare the month's lines below with Xero's."
+msgstr ""
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s more in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr ""
+
+msgid "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. The difference first appears at %(first)s — look at that month."
+msgstr ""

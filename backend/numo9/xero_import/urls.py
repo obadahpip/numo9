@@ -12,6 +12,11 @@ urlpatterns = [
     path(f"{BATCH}/import", api.BatchImportView.as_view(), name="xero-import-import"),
     path(f"{BATCH}/tieout", api.BatchTieoutView.as_view(), name="xero-import-tieout"),
     path(
+        f"{BATCH}/tieout/drill",
+        api.BatchTieoutDrillView.as_view(),
+        name="xero-import-tieout-drill",
+    ),
+    path(
         f"{BATCH}/dry-run/rows", api.BatchDryRunRowsView.as_view(), name="xero-import-dry-run-rows"
     ),
     path(

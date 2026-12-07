@@ -254,3 +254,138 @@ def tieout(batch: ImportBatch, *, save: bool = True) -> dict[str, Any]:
         batch.stats = {**batch.stats, "tieout": result}
         batch.save(update_fields=["stats", "updated_at"])
     return result
+
+
+# ---- drill-down and "Explain this difference" (T-01-T46) ----------------------------------------
+
+
+def _previous(batch: ImportBatch, day: dt.date) -> dt.date | None:
+    dates = sorted(d for d in xero_balances(batch) if d < day)
+    return dates[-1] if dates else None
+
+
+def drill(batch: ImportBatch, code: str, day: dt.date) -> dict[str, Any]:
+    """What makes up one row of one date: the Xero trial balance rows of the code (file and row,
+    the source of the figure) and the Numo9 journal lines of its accounts in the period since the
+    previous date (each with its entry, source and the import row it came from, if any), and the
+    explanation of the difference."""
+    from .loaders.opening import xero_code
+
+    groups = code_groups(batch)
+    accounts = [pk for pk, group in groups.items() if group == code.upper()] or list(
+        Account.objects.filter(code__iexact=code).values_list("pk", flat=True)
+    )
+    files = {f.pk: f for f in common.files(batch, ExportType.TRIAL_BALANCE) if f.as_at == day}
+    xero_rows = [
+        {
+            **row.where,
+            "account": row.text("account"),
+            "debit": _money(row.amount("debit")),
+            "credit": _money(row.amount("credit")),
+        }
+        for row in common.rows(batch, ExportType.TRIAL_BALANCE)
+        if row.file_id in files and xero_code(row) == code
+    ]
+    since = _previous(batch, day)
+    lines = JournalLine.objects.filter(
+        account_id__in=accounts, book__in=line_books(Book.ACCOUNTING), entry__status__in=LIVE
+    ).select_related("entry", "account")
+    if day < batch.conversion_date:
+        lines = lines.filter(Q(date__lt=batch.conversion_date) | Q(entry__type="opening"))
+        lines = lines.filter(date__lte=batch.conversion_date)
+    else:
+        lines = lines.filter(date__lte=day)
+        if since is not None and since >= batch.conversion_date:
+            lines = lines.filter(date__gt=since)
+        elif since is not None:
+            lines = lines.filter(Q(date__gt=since) & ~Q(entry__type="opening"))
+    found = [
+        {
+            "date": line.date.isoformat(),
+            "journal": line.entry.number,
+            "entry": str(line.entry.public_id),
+            "account": line.account.code,
+            "narration": line.entry.narration,
+            "source_type": line.entry.source_type,
+            "description": line.description,
+            "debit": _money(line.debit),
+            "credit": _money(line.credit),
+        }
+        for line in lines.order_by("date", "entry__number", "pk")[:500]
+    ]
+    return {
+        "code": code,
+        "date": day.isoformat(),
+        "since": since.isoformat() if since else None,
+        "xero_rows": xero_rows,
+        "numo9_lines": found,
+        "explanation": explain(batch, code, day, found),
+    }
+
+
+def explain(
+    batch: ImportBatch, code: str, day: dt.date, lines: list[dict[str, Any]] | None = None
+) -> str:
+    """Plain words for a difference: where it first appears and the Numo9 lines that match it."""
+    from django.utils.translation import gettext as _
+
+    result = batch.stats.get("tieout") or tieout(batch, save=False)
+    row = next(
+        (
+            r
+            for d in result["dates"]
+            if d["date"] == day.isoformat()
+            for r in d["rows"]
+            if r["xero_code"] == code or code in r["numo9_codes"]
+        ),
+        None,
+    )
+    if row is None or Decimal(row["difference"]) == ZERO:
+        return str(_("This account ties out: Xero and Numo9 show the same balance."))
+    gap = Decimal(row["difference"])
+    first = next(
+        (
+            d["date"]
+            for d in result["dates"]
+            for r in d["rows"]
+            if (r["xero_code"] == code or code in r["numo9_codes"]) and Decimal(r["difference"])
+        ),
+        day.isoformat(),
+    )
+    values = {"numo9": row["numo9"], "xero": row["xero"], "gap": _money(abs(gap)), "first": first}
+    if gap > 0:
+        text = (
+            _(
+                "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s more in Numo9. "
+                "The difference first appears at %(first)s — look at that month."
+            )
+            % values
+        )
+    else:
+        text = (
+            _(
+                "Numo9 shows %(numo9)s and Xero %(xero)s: %(gap)s less in Numo9. "
+                "The difference first appears at %(first)s — look at that month."
+            )
+            % values
+        )
+    matching = [
+        line
+        for line in lines or []
+        if Decimal(line["debit"]) - Decimal(line["credit"]) in (gap, -gap)
+    ]
+    if matching:
+        text += " " + _("A Numo9 line of that amount: journal %(journal)s of %(date)s.") % {
+            "journal": matching[0]["journal"],
+            "date": matching[0]["date"],
+        }
+    elif not row["xero_code"]:
+        text += " " + _(
+            "This account isn't in Xero's trial balance: Numo9 posted to it (rounding, exchange, "
+            "a suspense…)."
+        )
+    else:
+        text += " " + _(
+            "No single Numo9 line has that amount: compare the month's lines below with Xero's."
+        )
+    return str(text)
