@@ -16,28 +16,29 @@ import {
   type AppLocale,
 } from "@numo9/ui";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
-import { portalApi, type PortalLoans as LoanData } from "../api";
+import { isGate, portalApi, type GateBody, type PortalLoans as LoanData } from "../api";
+import { PortalGate } from "../PortalGate";
 import { usePortal } from "../PortalShell";
 import { pm } from "./messages";
 
 type State = "loading" | "ready" | "forbidden" | "failed" | "gated";
 
-export function PortalLoans({ gated }: { gated?: (body: unknown) => ReactNode }) {
+export function PortalLoans() {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const { org } = usePortal();
   const [data, setData] = useState<LoanData | null>(null);
-  const [refusal, setRefusal] = useState<unknown>(null);
+  const [refusal, setRefusal] = useState<GateBody | null>(null);
   const [state, setState] = useState<State>("loading");
 
   const load = useCallback(() => {
     setState("loading");
     void portalApi.loans(org).then((answer) => {
-      if (answer.status === 402) {
+      if (isGate(answer.status, answer.body)) {
         setRefusal(answer.body);
         return setState("gated");
       }
@@ -49,7 +50,7 @@ export function PortalLoans({ gated }: { gated?: (body: unknown) => ReactNode })
   }, [org]);
   useEffect(load, [load]);
 
-  if (state === "gated" && gated) return <>{gated(refusal)}</>;
+  if (state === "gated" && refusal) return <PortalGate gate={refusal} />;
   if (state === "forbidden" || state === "gated") {
     return (
       <ExplainPanel

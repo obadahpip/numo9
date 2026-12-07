@@ -5,7 +5,8 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
 
 - ``GET o/<org>/portal/session`` — who is in the portal (O-05-T02): the organisation, the person
   and their role, whether a practice serves the organisation (practice sections are hidden with an
-  explanation otherwise) and the "view as client" state.
+  explanation otherwise), its commercial ``state`` (U-03: mode, reason, package, trial days, grace
+  end — the gate panels and banners, O-05-T14 / T15) and the "view as client" state.
 - ``GET o/<org>/portal/invoices`` and ``GET o/<org>/portal/invoices/<id>?revision=n`` — the
   invoices at their current revision with the superseded ones, and one revision as issued
   (O-05-T06, ``invoices.py``; ``sales.invoices.view``, ``accounting.sales_invoices.read``). The
@@ -94,6 +95,26 @@ def practices_of(access: PortalAccess) -> list[dict[str, str]]:
     return [{"id": str(a.practice.public_id), "name": a.practice.name} for a in rows]
 
 
+def state_payload(access: PortalAccess) -> dict[str, Any]:
+    """The organisation's commercial state (U-03 entitlements_data) for the gate panels and the
+    trial / grace / read-only banners (O-05-T14, T15)."""
+    from numo9.entitlements.presenter import entitlements_data
+
+    state = entitlements_data(access.organisation)
+    keep = (
+        "mode",
+        "reason",
+        "since",
+        "package",
+        "package_name",
+        "status",
+        "trial_ends_at",
+        "trial_days_left",
+        "grace_until",
+    )
+    return {name: state.get(name) for name in keep}
+
+
 def session_payload(access: PortalAccess) -> dict[str, Any]:
     user = access.user
     return {
@@ -105,6 +126,7 @@ def session_payload(access: PortalAccess) -> dict[str, Any]:
             "role_label": role_label(access.role),
         },
         "practices": practices_of(access),
+        "state": state_payload(access),
         "view_as": (
             {
                 "practice": access.practice.name if access.practice else None,
@@ -120,6 +142,7 @@ class PortalSessionSerializer(serializers.Serializer[Any]):
     organisation = serializers.DictField()
     person = serializers.DictField()
     practices = serializers.ListField(child=serializers.DictField())
+    state = serializers.DictField()
     view_as = serializers.DictField(allow_null=True)
 
 

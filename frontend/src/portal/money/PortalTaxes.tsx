@@ -13,7 +13,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 import { PortalTaxPayments } from "@/tax/payments/PortalTaxPayments";
 
-import { portalApi, type PortalTaxes as TaxData } from "../api";
+import { isGate, portalApi, type GateBody, type PortalTaxes as TaxData } from "../api";
+import { PortalGate } from "../PortalGate";
 import { usePortal } from "../PortalShell";
 import { pm } from "./messages";
 
@@ -22,10 +23,12 @@ export function PortalTaxes() {
   const { org } = usePortal();
   const [data, setData] = useState<TaxData | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "forbidden" | "failed">("loading");
+  const [gate, setGate] = useState<GateBody | null>(null);
 
   const load = useCallback(() => {
     setState("loading");
     void portalApi.taxes(org).then((answer) => {
+      if (isGate(answer.status, answer.body)) return setGate(answer.body);
       if (answer.status === 403) return setState("forbidden");
       if (answer.status !== 200) return setState("failed");
       setData(answer.body);
@@ -34,6 +37,7 @@ export function PortalTaxes() {
   }, [org]);
   useEffect(load, [load]);
 
+  if (gate) return <PortalGate gate={gate} />;
   if (state === "forbidden") {
     return (
       <ExplainPanel

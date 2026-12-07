@@ -23,8 +23,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 import { RevisedBadge } from "@/sales/invoices/revisions/RevisedBadge";
 
-import { failureText, portalApi, type PortalInvoiceRow } from "../api";
+import { failureText, isGate, portalApi, type GateBody, type PortalInvoiceRow } from "../api";
 import { portalHref } from "../nav";
+import { PortalGate } from "../PortalGate";
 import { usePortal } from "../PortalShell";
 import { pm } from "./messages";
 
@@ -78,10 +79,12 @@ export function PortalInvoices() {
   const [failed, setFailed] = useState(false);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState("");
+  const [gate, setGate] = useState<GateBody | null>(null);
 
   const load = useCallback(() => {
     setFailed(false);
     void portalApi.invoices(org).then((answer) => {
+      if (isGate(answer.status, answer.body)) return setGate(answer.body);
       if (answer.status !== 200) return setFailed(true);
       setRows(answer.body.invoices);
     });
@@ -108,6 +111,7 @@ export function PortalInvoices() {
     value === null ? "" : formatMoney(value, { locale, currency });
   const date = (value: string | null) => (value ? formatDate(value, { locale }) : "");
 
+  if (gate) return <PortalGate gate={gate} />;
   if (failed) {
     return <ErrorState title={fm(pm.loadFailed)} retryLabel={fm(pm.retry)} onRetry={load} />;
   }

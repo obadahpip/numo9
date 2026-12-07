@@ -15892,5 +15892,26 @@
     "allDocuments": "Tous vos documents",
     "lettersFailed": "Les lettres de mission n’ont pas pu être chargées.",
     "retry": "Réessayer"
+  },
+  "portalGate": {
+    "title": "{product} ne fait pas partie de votre forfait",
+    "titleUnknown": "Ceci ne fait pas partie de votre forfait",
+    "bodyPackages": "Fait partie de {product}, inclus dans {packages}. Votre forfait : {current}.",
+    "bodyNoCurrent": "Fait partie de {product}, inclus dans {packages}.",
+    "bodyProduct": "Fait partie de {product}.",
+    "compare": "Comparer les forfaits",
+    "yourPackage": "Voir votre forfait",
+    "tileGated": "Dans {packages}",
+    "bannerTrial": "Essai gratuit — {days, plural, =0 {se termine aujourd’hui} one {# jour restant} other {# jours restants}}. Vos données restent les vôtres; choisissez un forfait pour tout garder.",
+    "bannerGrace": "Votre paiement Numo9 a échoué. Mettez-le à jour d’ici le {date} pour continuer à faire des modifications.",
+    "bannerReadOnly": "Votre organisation est en lecture seule : vous pouvez encore tout consulter et exporter. {reason}",
+    "reasonTrialEnded": "L’essai gratuit est terminé — choisissez un forfait pour faire de nouveau des modifications.",
+    "reasonPaymentFailed": "Le paiement a échoué — payez pour faire de nouveau des modifications.",
+    "reasonCancelled": "L’abonnement a été annulé — réactivez-le pour faire de nouveau des modifications.",
+    "reasonOther": "Demandez au propriétaire de réactiver l’abonnement.",
+    "actionChoose": "Choisir un forfait",
+    "actionPay": "Mettre à jour le paiement",
+    "actionAccount": "Voir votre forfait",
+    "export": "Exporter vos données"
   }
 }

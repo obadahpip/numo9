@@ -26,6 +26,8 @@ import { MiniCalendar } from "@/deadlines/MiniCalendar";
 import { useFormatMessage, type FormatMessage, type MessageDescriptor } from "@/i18n";
 
 import { portalApi, type FeedItem, type Kpi, type PortalHome as HomeData } from "../api";
+import { pq } from "../gateMessages";
+import { COMPARE_HREF } from "../PortalGate";
 import { usePortal } from "../PortalShell";
 import { ph } from "./messages";
 
@@ -127,10 +129,19 @@ function Tile({ tile }: { tile: Kpi }) {
   const locale = useLocale() as AppLocale;
   let body: ReactNode;
   if (tile.state === "gated") {
+    const packages = (tile.packages ?? []).map((p) => p.name).join(", ");
     body = (
-      <p className="text-sm text-fg-muted">
-        {fm(ph.kpiGated, { product: tile.product_name ?? tile.product ?? "" })}
-      </p>
+      <>
+        <p className="text-sm text-fg-muted">
+          {fm(ph.kpiGated, { product: tile.product_name ?? tile.product ?? "" })}
+        </p>
+        {packages ? (
+          <p className="text-xs text-fg-muted">{fm(pq.tileGated, { packages })}</p>
+        ) : null}
+        <a href={COMPARE_HREF} className="text-sm underline">
+          {fm(pq.compare)}
+        </a>
+      </>
     );
   } else if (tile.state === "forbidden") {
     body = <p className="text-sm text-fg-muted">{fm(ph.kpiForbidden)}</p>;

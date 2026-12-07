@@ -23,7 +23,38 @@ export interface PortalSession {
   organisation: { id: string; name: string; status: string; time_zone: string; locale: string };
   person: { id: string; name: string; role: string | null; role_label: string | null };
   practices: { id: string; name: string }[];
+  state: PortalState;
   view_as: { practice: string | null; read_only: boolean } | null;
+}
+
+export interface PortalState {
+  mode: "full" | "read_only" | "none" | string;
+  reason: string;
+  since: string | null;
+  package: string | null;
+  package_name: string | null;
+  status: string | null;
+  trial_ends_at: string | null;
+  trial_days_left: number | null;
+  grace_until: string | null;
+}
+
+/** The 402 body of a feature outside the package (U-01-T05). */
+export interface GateBody {
+  code?: string;
+  feature?: string;
+  product?: string;
+  product_name?: string;
+  packages?: { code: string; name: string }[];
+}
+
+export function isGate(status: number, body: unknown): body is GateBody {
+  return (
+    status === 402 &&
+    typeof body === "object" &&
+    body !== null &&
+    (body as GateBody).code === "entitlement.feature_not_in_package"
+  );
 }
 
 export interface FeedItem {

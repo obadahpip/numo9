@@ -15892,5 +15892,26 @@
     "allDocuments": "All your documents",
     "lettersFailed": "Engagement letters couldn't be loaded.",
     "retry": "Try again"
+  },
+  "portalGate": {
+    "title": "{product} isn't in your package",
+    "titleUnknown": "This isn't in your package",
+    "bodyPackages": "It's part of {product}, included in {packages}. Your package: {current}.",
+    "bodyNoCurrent": "It's part of {product}, included in {packages}.",
+    "bodyProduct": "It's part of {product}.",
+    "compare": "Compare packages",
+    "yourPackage": "See your package",
+    "tileGated": "In {packages}",
+    "bannerTrial": "Free trial — {days, plural, =0 {ends today} one {# day left} other {# days left}}. Your data stays yours; choose a package to keep everything.",
+    "bannerGrace": "Your Numo9 payment failed. Update it by {date} to keep making changes.",
+    "bannerReadOnly": "Your organisation is read-only: you can still view and export everything. {reason}",
+    "reasonTrialEnded": "The free trial ended — choose a package to make changes again.",
+    "reasonPaymentFailed": "The payment failed — pay to make changes again.",
+    "reasonCancelled": "The subscription was cancelled — reactivate it to make changes again.",
+    "reasonOther": "Ask the owner to reactivate the subscription.",
+    "actionChoose": "Choose a package",
+    "actionPay": "Update payment",
+    "actionAccount": "See your package",
+    "export": "Export your data"
   }
 }

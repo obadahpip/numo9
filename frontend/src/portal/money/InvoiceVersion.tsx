@@ -13,7 +13,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 import { RevisedBadge } from "@/sales/invoices/revisions/RevisedBadge";
 
-import { portalApi, type PortalInvoiceVersion } from "../api";
+import { isGate, portalApi, type GateBody, type PortalInvoiceVersion } from "../api";
+import { PortalGate } from "../PortalGate";
 import { portalHref } from "../nav";
 import { usePortal } from "../PortalShell";
 import { pm } from "./messages";
@@ -24,10 +25,12 @@ export function InvoiceVersion({ id, revision }: { id: string; revision?: number
   const { org } = usePortal();
   const [data, setData] = useState<PortalInvoiceVersion | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "missing" | "failed">("loading");
+  const [gate, setGate] = useState<GateBody | null>(null);
 
   const load = useCallback(() => {
     setState("loading");
     void portalApi.invoice(org, id, revision).then((answer) => {
+      if (isGate(answer.status, answer.body)) return setGate(answer.body);
       if (answer.status === 404) return setState("missing");
       if (answer.status !== 200) return setState("failed");
       setData(answer.body);
@@ -42,6 +45,7 @@ export function InvoiceVersion({ id, revision }: { id: string; revision?: number
       {fm(pm.back)}
     </Link>
   );
+  if (gate) return <PortalGate gate={gate} />;
   if (state === "missing") {
     return (
       <div className="flex flex-col gap-3">

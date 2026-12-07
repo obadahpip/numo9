@@ -28,6 +28,7 @@ def test_member_with_portal_access_opens_the_session() -> None:
     }
     assert body["practices"] == [{"id": str(w["practice"].public_id), "name": "Lakeview CPA"}]
     assert body["view_as"] is None
+    assert body["state"]["mode"] == "full"
     sales = browser(w["sales"]).get(f"/api/v1/o/{w['org'].public_id}/portal/session")
     assert sales.status_code == 200 and sales.json()["person"]["role"] == "sales"
 

@@ -23,6 +23,17 @@ export function session(overrides: Partial<PortalSession> = {}): PortalSession {
     },
     person: { id: "p1", name: "Ana Ruiz", role: "owner", role_label: "Owner" },
     practices: [{ id: "lk", name: "Lakeview CPA" }],
+    state: {
+      mode: "full",
+      reason: "active",
+      since: null,
+      package: "essentials",
+      package_name: "Essentials",
+      status: "active",
+      trial_ends_at: null,
+      trial_days_left: null,
+      grace_until: null,
+    },
     view_as: null,
     ...overrides,
   };
