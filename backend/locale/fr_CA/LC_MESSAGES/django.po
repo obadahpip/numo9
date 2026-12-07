@@ -34334,6 +34334,20 @@ msgstr "Aucun code Numo9 n’a ces taxes à ce taux : choisissez-en un."
 msgid "%(rate)s %% of this rate can't be recovered: it is part of the cost, not an ITC."
 msgstr "%(rate)s %% de ce taux n’est pas récupérable : il fait partie du coût, ce n’est pas un CTI."
 
+msgid "No sales tax is charged on this kind of account: no default code."
+msgstr "Aucune taxe de vente ne s’applique à ce type de compte : pas de code par défaut."
+
+msgid "This kind of supply is exempt (e.g. bank charges, interest, insurance)."
+msgstr "Ce type de fourniture est exonéré (p. ex. frais bancaires, intérêts, assurances)."
+
+#, python-format
+msgid "On %(xero)s in Xero, so no input tax credit is claimed. Numo9's %(name)s account uses %(code)s."
+msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé. Le compte %(name)s de Numo9 utilise %(code)s."
+
+#, python-format
+msgid "On %(xero)s in Xero, so no input tax credit is claimed: %(code)s is proposed."
+msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé : %(code)s est proposé."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
