@@ -189,6 +189,231 @@ export const m = defineMessages({
     defaultMessage: "Desktop",
     description: "Option",
   },
+  // ---- list and status view (O-03-T10) ----
+  intro: {
+    id: "practiceRequests.intro",
+    defaultMessage:
+      "Checklists of documents your clients owe you. Uploads land in the client's Documents, tagged with the tax year and period.",
+    description: "Explanation under the list heading",
+  },
+  newRequest: {
+    id: "practiceRequests.newRequest",
+    defaultMessage: "New request",
+    description: "Button opening the builder",
+  },
+  filterStatus: {
+    id: "practiceRequests.filter.status",
+    defaultMessage: "Status",
+    description: "Label of the status filter",
+  },
+  filterAll: {
+    id: "practiceRequests.filter.all",
+    defaultMessage: "Every status",
+    description: "Status filter option",
+  },
+  filterOutstanding: {
+    id: "practiceRequests.filter.outstanding",
+    defaultMessage: "Outstanding (sent, not complete)",
+    description: "Status filter option: the dashboard tile's list",
+  },
+  filterMine: {
+    id: "practiceRequests.filter.mine",
+    defaultMessage: "My clients only",
+    description: "Checkbox: only the organisations the user is assigned to",
+  },
+  listCount: {
+    id: "practiceRequests.listCount",
+    defaultMessage: "{count, plural, =0 {No requests} one {# request} other {# requests}}",
+    description: "Number of requests listed",
+  },
+  empty: {
+    id: "practiceRequests.empty",
+    defaultMessage: "No document requests here yet.",
+    description: "Empty list",
+  },
+  colNumber: { id: "practiceRequests.col.number", defaultMessage: "Number", description: "Column" },
+  colTitle: { id: "practiceRequests.col.title", defaultMessage: "Request", description: "Column" },
+  colClient: { id: "practiceRequests.col.client", defaultMessage: "Client", description: "Column" },
+  colStatus: { id: "practiceRequests.col.status", defaultMessage: "Status", description: "Column" },
+  colProgress: {
+    id: "practiceRequests.col.progress",
+    defaultMessage: "Completion",
+    description: "Column",
+  },
+  colDue: { id: "practiceRequests.col.due", defaultMessage: "Due", description: "Column" },
+  percent: {
+    id: "practiceRequests.percent",
+    defaultMessage: "{percent} %",
+    description: "A completion percentage",
+  },
+  completion: {
+    id: "practiceRequests.completion",
+    defaultMessage: "{percent} % · {done} of {total} required items accepted or not applicable",
+    description: "Text of the request's completion bar",
+  },
+  headerMeta: {
+    id: "practiceRequests.headerMeta",
+    defaultMessage: "{number} · {organisation}",
+    description: "Under the request title",
+  },
+  taxYearValue: {
+    id: "practiceRequests.taxYearValue",
+    defaultMessage: "Tax year {year}",
+    description: "Request detail",
+  },
+  periodValue: {
+    id: "practiceRequests.periodValue",
+    defaultMessage: "Period {period}",
+    description: "Request detail",
+  },
+  dueValue: {
+    id: "practiceRequests.dueValue",
+    defaultMessage: "Due {date}",
+    description: "Request detail",
+  },
+  sentBy: {
+    id: "practiceRequests.sentBy",
+    defaultMessage: "Sent {date} by {name}",
+    description: "Request detail",
+  },
+  cancelledBecause: {
+    id: "practiceRequests.cancelledBecause",
+    defaultMessage: "Cancelled: {reason}",
+    description: "Request detail",
+  },
+  send: { id: "practiceRequests.send", defaultMessage: "Send to client", description: "Button" },
+  cancel: {
+    id: "practiceRequests.cancel",
+    defaultMessage: "Cancel request…",
+    description: "Button",
+  },
+  cancelTitle: {
+    id: "practiceRequests.cancelTitle",
+    defaultMessage: "Cancel {number}",
+    description: "Dialog title",
+  },
+  cancelReason: {
+    id: "practiceRequests.cancelReason",
+    defaultMessage: "Why is it cancelled? (required)",
+    description: "Label",
+  },
+  cancelConfirm: {
+    id: "practiceRequests.cancelConfirm",
+    defaultMessage: "Cancel the request",
+    description: "Button",
+  },
+  keep: { id: "practiceRequests.keep", defaultMessage: "Keep it", description: "Button" },
+  close: { id: "practiceRequests.close", defaultMessage: "Close", description: "Dialog close" },
+  colItem: { id: "practiceRequests.col.item", defaultMessage: "Item", description: "Column" },
+  colFile: {
+    id: "practiceRequests.col.file",
+    defaultMessage: "Latest file or note",
+    description: "Column",
+  },
+  colReview: { id: "practiceRequests.col.review", defaultMessage: "Review", description: "Column" },
+  fileLine: {
+    id: "practiceRequests.fileLine",
+    defaultMessage: "{name} · version {version} · {who}",
+    description: "The item's latest file",
+  },
+  scanning: {
+    id: "practiceRequests.scanning",
+    defaultMessage: "Checking for viruses…",
+    description: "The latest file is still being scanned",
+  },
+  quarantined: {
+    id: "practiceRequests.quarantined",
+    defaultMessage: "Quarantined: a virus was found",
+    description: "The latest file is infected",
+  },
+  olderVersions: {
+    id: "practiceRequests.olderVersions",
+    defaultMessage: "{count, plural, one {# earlier version kept} other {# earlier versions kept}}",
+    description: "History of replaced files",
+  },
+  openDocuments: {
+    id: "practiceRequests.openDocuments",
+    defaultMessage: "Open in the client's Documents",
+    description: "Link to the organisation's documents",
+  },
+  naNote: {
+    id: "practiceRequests.naNote",
+    defaultMessage: "Not applicable: {reason}",
+    description: "The item's N/A reason",
+  },
+  rejectNote: {
+    id: "practiceRequests.rejectNote",
+    defaultMessage: "Asked to fix: {comment}",
+    description: "The reviewer's comment on a rejected item",
+  },
+  nothingYet: {
+    id: "practiceRequests.nothingYet",
+    defaultMessage: "Nothing uploaded yet",
+    description: "Item without a file",
+  },
+  accept: { id: "practiceRequests.accept", defaultMessage: "Accept", description: "Review button" },
+  acceptLabel: {
+    id: "practiceRequests.acceptLabel",
+    defaultMessage: "Accept “{label}”",
+    description: "Accessible name of Accept",
+  },
+  reject: {
+    id: "practiceRequests.reject",
+    defaultMessage: "Reject…",
+    description: "Review button",
+  },
+  rejectLabel: {
+    id: "practiceRequests.rejectLabel",
+    defaultMessage: "Reject “{label}”",
+    description: "Accessible name of Reject and the dialog title",
+  },
+  markNa: { id: "practiceRequests.markNa", defaultMessage: "N/A…", description: "Review button" },
+  markNaLabel: {
+    id: "practiceRequests.markNaLabel",
+    defaultMessage: "Mark “{label}” not applicable",
+    description: "Accessible name of N/A and the dialog title",
+  },
+  reopen: {
+    id: "practiceRequests.reopen",
+    defaultMessage: "Ask again",
+    description: "Review button",
+  },
+  reopenLabel: {
+    id: "practiceRequests.reopenLabel",
+    defaultMessage: "Ask for “{label}” again",
+    description: "Accessible name of Ask again",
+  },
+  rejectComment: {
+    id: "practiceRequests.rejectComment",
+    defaultMessage: "Comment for the client (required)",
+    description: "Label in the reject dialog",
+  },
+  naReason: {
+    id: "practiceRequests.naReason",
+    defaultMessage: "Why doesn't it apply? (required)",
+    description: "Label in the N/A dialog",
+  },
+  confirmReject: {
+    id: "practiceRequests.confirmReject",
+    defaultMessage: "Reject",
+    description: "Button",
+  },
+  confirmNa: {
+    id: "practiceRequests.confirmNa",
+    defaultMessage: "Mark not applicable",
+    description: "Button",
+  },
+  reviewed: {
+    id: "practiceRequests.reviewed",
+    defaultMessage: "“{label}”: {status}. Completion {percent} %.",
+    description: "Screen-reader announcement after a review",
+  },
+  reviewRule: {
+    id: "practiceRequests.reviewRule",
+    defaultMessage:
+      "Only practice staff accept files, never the person who uploaded them, and only after the virus check. The request closes when every required item is accepted or not applicable.",
+    description: "Rule under the items",
+  },
   // ---- shared: statuses and the checklist ----
   status_draft: {
     id: "practiceRequests.status.draft",
@@ -244,11 +469,6 @@ export const m = defineMessages({
     id: "practiceRequests.optional",
     defaultMessage: "Optional",
     description: "Item tag",
-  },
-  dueOn: {
-    id: "practiceRequests.dueOn",
-    defaultMessage: "due {date}",
-    description: "Item due date",
   },
   itemMetaDue: {
     id: "practiceRequests.itemMetaDue",
