@@ -200,6 +200,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Developer sandboxes (W-01-T29): reviewed — which demo organisation is whose
                 # API sandbox (two ids and a date).
                 "public_api.ApiSandbox",
+                # Lead capture (Q-02-T02): reviewed — website enquiries sent to Numo9 itself, no
+                # organisation data.
+                "leads.Lead",
             }
         )
         == PLATFORM_MODELS

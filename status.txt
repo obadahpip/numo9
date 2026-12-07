@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2153   Remaining: 634   Progress: 77.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 2154   Remaining: 633   Progress: 77.29%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2718,7 +2718,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 
 [Q-02]
 ✅ Q-02-T01 — Figma form designs (inline validation, success states)
-❌ Q-02-T02 — Lead model (type, name, email, phone, company, province, message, utm_*, referral_code, consent flags + timestamp + text version, status, assigned_to) + migration (platform-level, not org-owned)
+✅ Q-02-T02 — Lead model (type, name, email, phone, company, province, message, utm_*, referral_code, consent flags + timestamp + text version, status, assigned_to) + migration (platform-level, not org-owned)
 ❌ Q-02-T03 — Public endpoint /api/public/v1/leads/ with validation, honeypot, Turnstile/hCaptcha verify, rate limit per IP
 ❌ Q-02-T04 — Routing rules (type/province → recipients) + notification email + console entry
 ❌ Q-02-T05 — Auto-reply templates EN/FR keys

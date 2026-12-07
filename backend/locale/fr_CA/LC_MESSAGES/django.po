@@ -33633,6 +33633,111 @@ msgstr "Contestations à traiter"
 msgid "Card disputes waiting for your evidence, with their deadlines."
 msgstr "Contestations de paiement par carte en attente de vos preuves, avec leurs échéances."
 
+msgid "Leads"
+msgstr "Prospects"
+
+msgid "Yes, send me the Numo9 newsletter (about one email a month). I can unsubscribe at any time."
+msgstr "Oui, envoyez-moi l’infolettre de Numo9 (environ un courriel par mois). Je peux me désabonner en tout temps."
+
+msgid "Send me Numo9 product news and offers by email. I can unsubscribe at any time."
+msgstr "Envoyez-moi par courriel les nouveautés et les offres de Numo9. Je peux me désabonner en tout temps."
+
+msgid "Guided demo"
+msgstr "Démonstration guidée"
+
+msgid "Accountant partnership"
+msgstr "Partenariat comptable"
+
+msgid "Newsletter"
+msgstr "Infolettre"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "Contacted"
+msgstr "Contacté"
+
+msgid "Qualified"
+msgstr "Qualifié"
+
+msgid "Spam"
+msgstr "Pourriel"
+
+msgid "Morning"
+msgstr "Matin"
+
+msgid "Afternoon"
+msgstr "Après-midi"
+
+msgid "Any time"
+msgstr "N’importe quand"
+
+msgid "phone"
+msgstr "téléphone"
+
+msgid "company"
+msgstr "entreprise"
+
+msgid "number of clients"
+msgstr "nombre de clients"
+
+msgid "Accountant partnership: the firm's approximate number of clients."
+msgstr "Partenariat comptable : nombre approximatif de clients du cabinet."
+
+msgid "preferred time"
+msgstr "moment préféré"
+
+msgid "preferred date"
+msgstr "date préférée"
+
+msgid "referral code"
+msgstr "code de recommandation"
+
+msgid "landing page"
+msgstr "page d’arrivée"
+
+msgid "product news consent"
+msgstr "consentement aux nouveautés"
+
+msgid "Ticked the optional product-news box."
+msgstr "A coché la case facultative des nouveautés."
+
+msgid "newsletter consent"
+msgstr "consentement à l’infolettre"
+
+msgid "Ticked the newsletter box."
+msgstr "A coché la case de l’infolettre."
+
+msgid "consent given at"
+msgstr "consentement donné le"
+
+msgid "When a consent box was ticked and sent (empty when none was)."
+msgstr "Moment où une case de consentement a été cochée et envoyée (vide si aucune ne l’a été)."
+
+msgid "consent wording version"
+msgstr "version du texte de consentement"
+
+msgid "The version of the consent wording the visitor saw."
+msgstr "La version du texte de consentement que le visiteur a vue."
+
+msgid "assigned to"
+msgstr "assigné à"
+
+msgid "team notified at"
+msgstr "équipe avisée le"
+
+msgid "auto-reply sent at"
+msgstr "réponse automatique envoyée le"
+
+msgid "anonymised at"
+msgstr "anonymisé le"
+
+msgid "lead"
+msgstr "prospect"
+
+msgid "leads"
+msgstr "prospects"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

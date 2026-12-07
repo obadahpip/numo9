@@ -122,6 +122,7 @@ nav:
       - "People structure: departments, positions, org chart": architecture/people-structure.md
       - "HR documents & letters": architecture/hr-documents.md
       - "Website CMS": architecture/website-cms.md
+      - "Lead capture": architecture/leads.md
   - Public API:
       - "Public API v1 — engineering guide": api/index.md
       - "Webhooks — receiving Numo9 events": api/webhooks.md

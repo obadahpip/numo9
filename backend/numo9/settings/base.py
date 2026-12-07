@@ -101,6 +101,7 @@ INSTALLED_APPS = [
     "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
     "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     "numo9.website_cms",  # Q-03 website CMS (platform data, Django admin + public API)
+    "numo9.leads",  # Q-02 lead capture (platform data: website enquiries, console list)
     "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
     "numo9.taxpayments",  # G-09 tax payments (Tax)
     "numo9.practice",  # O-01… practice management: services, engagements (the free Practice set)
