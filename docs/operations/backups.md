@@ -45,3 +45,20 @@ repositories (S-05-T02 acceptance).
 
 At deployment (S-05-T03 acceptance): run the backup once, `restic snapshots` lists it, restore one
 known file and compare its checksum with the original.
+
+## Nightly verification (S-05-T04)
+
+`infra/backup/verify/verify-backup.sh` (timer `numo9-backup-verify`, daily 05:15 UTC):
+
+1. `pgbackrest --stanza=numo9 check` on production (repository reachable, WAL archiving works);
+2. restore the latest backup from `repo1` into a **scratch** container and volume
+   (`numo9-verify`, image built from `infra/backup/postgres`), `--archive-mode=off` so the copy
+   never writes into the production repository, WAL replayed to the end of the archive;
+3. `infra/backup/verify/verify.sql` on the copy: row counts of key tables, posted entries and
+   each organisation's books balance, an order-independent checksum of posted journal lines;
+4. compare with the previous successful run (`/var/lib/numo9/backup-verify.state`): no table
+   shrank (soft delete only) and the checksum of the lines that existed last time is unchanged
+   (posted lines are append-only);
+5. publish `numo9_backup_verify_success`, `…_last_run_timestamp_seconds`, `…_duration_seconds`,
+   `numo9_backup_verify_rows{table}` (alert `NUMO9BackupVerificationFailed`), report to the
+   console, remove the scratch copy (always).

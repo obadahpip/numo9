@@ -109,3 +109,20 @@ def test_source_bucket_keeps_versions_and_expires_old_ones() -> None:
     assert rule["NoncurrentVersionExpiration"]["NoncurrentDays"] == 30
     [backup_rule] = _lifecycle("documents-backup")["Rules"]  # type: ignore[misc]
     assert backup_rule["NoncurrentVersionExpiration"]["NoncurrentDays"] == 7
+
+
+# ---- verification (S-05-T04) -------------------------------------------------------------------
+
+
+def test_verification_runs_nightly_after_the_backup_and_feeds_the_alert() -> None:
+    timer = (BACKUP / "systemd" / "numo9-backup-verify.timer").read_text(encoding="utf-8")
+    assert "OnCalendar=*-*-* 05:15:00" in timer
+    script = (BACKUP / "verify" / "verify-backup.sh").read_text(encoding="utf-8")
+    rules = (ROOT / "infra" / "monitoring" / "prometheus" / "rules" / "numo9.yml").read_text(
+        encoding="utf-8"
+    )
+    for metric in ("numo9_backup_verify_success", "numo9_backup_verify_last_run_timestamp_seconds"):
+        assert metric in script and metric in rules
+    # The scratch restore never archives into the production repository.
+    assert "--archive-mode=off" in script and "archive_mode=off" in script
+    assert "pgbackrest --stanza=numo9 check" in script
