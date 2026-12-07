@@ -33261,6 +33261,15 @@ msgstr "règle d’échéance"
 msgid "deadline rules"
 msgstr "règles d’échéance"
 
+msgid "Give the deadline a title."
+msgstr "Donnez un titre à l’échéance."
+
+msgid "Keep the title to %(max)s characters."
+msgstr "Limitez le titre à %(max)s caractères."
+
+msgid "This deadline comes from its source: change it there."
+msgstr "Cette échéance vient de sa source : modifiez-la à cet endroit."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

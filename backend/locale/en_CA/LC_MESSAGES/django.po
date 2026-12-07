@@ -31531,3 +31531,12 @@ msgstr ""
 
 msgid "deadline rules"
 msgstr ""
+
+msgid "Give the deadline a title."
+msgstr ""
+
+msgid "Keep the title to %(max)s characters."
+msgstr ""
+
+msgid "This deadline comes from its source: change it there."
+msgstr ""

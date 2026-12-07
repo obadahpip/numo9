@@ -33,6 +33,17 @@ default); ``due_at`` is 23:59:59 of the rolled date in the organisation's time z
   year end, three for a CCPC, ``details.estimated``); and the **instalments** of the confirmed
   computation's schedule for the next year (one per due date, G-09's key: the due date).
 
+- **Year-end slips** (T07, ``year_end``) — per calendar year in the window: **T4** (the
+  organisation has an RP payroll account or T4 slips), **T4A** (T4A slips or T4A box mappings),
+  **T5** (T5 slips or T5 account flags) and **RL-1** (Revenu Québec payroll remittances or
+  slips' Quebec province), due the **last day of February** of the next year, rolled (28 Feb 2027
+  is a Sunday → 1 Mar).
+- **Engagements** (T07, ``engagements``) — every O-02 engagement of the organisation with a due
+  date and not cancelled (any practice serving it): one deadline on that date (no roll), key
+  period = the engagement's id.
+- **Custom entries** are not generated: people add them (``numo9.deadlines.custom``) and the
+  engine never touches them.
+
 Deadlines of periods ended before the history window (``Context.window_start``) are left out
 unless still open (an unfiled old period stays overdue); the future is bounded by the sources'
 own horizons (G-03a keeps 24 months of periods).
@@ -46,7 +57,7 @@ import zoneinfo
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Any
+from typing import Any, cast
 
 from dateutil.relativedelta import relativedelta
 
@@ -484,11 +495,128 @@ def corporate(ctx: Context) -> list[Planned]:
     return planned
 
 
-#: Every generator, in order (T05 … T07 add theirs).
+# ---- year-end slips (T07) -----------------------------------------------------------------------
+
+SLIP_TYPES = (DeadlineType.T4, DeadlineType.T4A, DeadlineType.T5, DeadlineType.RL1)
+
+
+def _february_end(year: int) -> dt.date:
+    return dt.date(year, 2, _calendar.monthrange(year, 2)[1])
+
+
+def _slip_years(ctx: Context) -> dict[str, set[int]]:
+    """Which slip types each calendar year needs (module docstring)."""
+    from numo9.orgsettings.models import TaxRegistration
+    from numo9.remittances.models import Remittance
+    from numo9.yearend.models import Slip, T4ABoxMapping, T5AccountFlag
+
+    years = set(range(ctx.window_start.year, ctx.today.year + 1))
+    found: dict[str, set[int]] = {t: set() for t in SLIP_TYPES}
+    for slip_type, year, province in Slip.objects.filter(
+        deleted_at__isnull=True, is_current=True
+    ).values_list("slip_type", "slip_year__tax_year", "province"):
+        if slip_type in found:
+            found[slip_type].add(int(year))
+        if slip_type == DeadlineType.T4 and province == "QC":
+            found[DeadlineType.RL1].add(int(year))
+    for registration in TaxRegistration.objects.filter(type="rp", deleted_at__isnull=True):
+        start = registration.effective_from.year if registration.effective_from else 0
+        end = registration.effective_to.year if registration.effective_to else 9999
+        found[DeadlineType.T4] |= {y for y in years if start <= y <= end}
+    if T4ABoxMapping.objects.filter(deleted_at__isnull=True).exists():
+        found[DeadlineType.T4A] |= years
+    if T5AccountFlag.objects.filter(deleted_at__isnull=True).exists():
+        found[DeadlineType.T5] |= years
+    found[DeadlineType.RL1] |= {
+        d.year
+        for d in Remittance.objects.filter(deleted_at__isnull=True, agency="rq").values_list(
+            "period_start", flat=True
+        )
+    }
+    return {t: {y for y in ys if y in years} for t, ys in found.items()}
+
+
+def year_end(ctx: Context) -> list[Planned]:
+    """T4 / T4A / T5 / RL-1 slips and summaries (module docstring)."""
+    from numo9.orgsettings.models import TaxRegistration
+
+    rp = (
+        TaxRegistration.objects.filter(type="rp", deleted_at__isnull=True)
+        .order_by("-effective_from", "-pk")
+        .first()
+    )
+    planned: list[Planned] = []
+    for type_, years in _slip_years(ctx).items():
+        registration = None if type_ == DeadlineType.T5 else rp
+        for year in sorted(years):
+            start, end = dt.date(year, 1, 1), dt.date(year, 12, 31)
+            planned.append(
+                ctx.plan(
+                    type_,
+                    _february_end(year + 1),
+                    registration=registration,
+                    period=start,
+                    label=span_label(registration, start, end),
+                    period_start=start,
+                    period_end=end,
+                    source_type="yearend.slipyear",
+                    source_ref=str(year),
+                    details={"tax_year": year},
+                )
+            )
+    return planned
+
+
+# ---- engagements (T07) --------------------------------------------------------------------------
+
+
+def engagements(ctx: Context) -> list[Planned]:
+    """O-02 engagement due dates (module docstring)."""
+    from numo9.practice.models import Engagement, EngagementStatus
+
+    rows = (
+        Engagement._base_manager.filter(
+            organisation=ctx.organisation, deleted_at__isnull=True, due_date__isnull=False
+        )
+        .exclude(status=EngagementStatus.CANCELLED)
+        .select_related("practice")
+    )
+    planned: list[Planned] = []
+    for row in rows:
+        due = cast(dt.date, row.due_date)  # due_date__isnull=False
+        done = row.status in (EngagementStatus.COMPLETED, EngagementStatus.BILLED)
+        if done and due < ctx.window_start:
+            continue
+        planned.append(
+            ctx.plan(
+                DeadlineType.ENGAGEMENT,
+                due,
+                period=str(row.public_id),
+                label=f"{row.number} · {row.title}",
+                period_start=row.period_start,
+                period_end=row.period_end
+                if row.period_start and row.period_end and row.period_end >= row.period_start
+                else None,
+                source_type="practice.engagement",
+                source_ref=str(row.public_id),
+                details={
+                    "engagement": str(row.public_id),
+                    "practice": str(row.practice.public_id),
+                    "engagement_status": row.status,
+                    "number": row.number,
+                },
+            )
+        )
+    return planned
+
+
+#: Every generator, in order.
 GENERATORS: dict[str, Callable[[Context], list[Planned]]] = {
     "sales_tax": sales_tax,
     "payroll": payroll,
     "corporate": corporate,
+    "year_end": year_end,
+    "engagements": engagements,
 }
 
 
