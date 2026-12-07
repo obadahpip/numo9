@@ -27,6 +27,7 @@ T-04, "ADR-001…004") is:
 |---|---|---|---|
 | ADR-001 | Hosting and data residency (final) | [ADR-0002](0002-hetzner-helsinki-hosting.md) (supersedes [ADR-0001](0001-hosting-and-data-residency.md)) | accepted |
 | ADR-002 | Invoice revisions: reversal + re-post, numbering, filed-period rules | [ADR-0006](0006-invoice-revisions.md) | accepted |
+| ADR-003 | Tax-payment route/provider: chosen provider, assisted fallback, idempotency | [ADR-0017](0017-tax-payment-route.md) | interface, fallbacks and idempotency settled; **production provider pending the Client's choice** |
 
 ## Decisions
 

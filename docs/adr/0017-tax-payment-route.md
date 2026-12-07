@@ -137,3 +137,26 @@ the Client confirms them.
    route (which bank, CPA 005 or bulk CSV), or assisted only for now?
 2. Who pays the provider's fees (organisation, practice, Profitex)?
 3. The provider's data residency (for the [data-residency register](../security/data-residency-register.md)).
+
+## Go-live review (T-04-T04, 2026-12-07)
+
+Phase 5 plan "ADR-003". P-06 is merged (#301) and G-09 uses only the interface. What is settled
+and what is still open for release `v1.0.0`:
+
+| Part of the decision | State at go-live |
+|---|---|
+| `TaxPaymentProvider` interface, normalised statuses, int cents | Implemented (P-06), contract suite green against the stub and the bank-file adapter |
+| Idempotency: the G-09 key on every call; a timeout after *initiate* is followed by *status*, never a second *initiate* | Implemented; covered by the contract suite |
+| Assisted route (pre-filled details, deep link, "record payment") | Always on, for every organisation, whatever the route |
+| Bank bill-payment file fallback (CPA 005 / bulk CSV) | Implemented; per-bank payee details are Client input, unconfirmed until the Client confirms them |
+| **Production provider** (which provider, account owner, fees, residency) | **Open — the Client has not chosen.** The production adapter stays behind the `taxpayments.production_provider` flag, off |
+
+**Go-live configuration if no provider is chosen by the go/no-go meeting (T-05-T12):** every
+organisation's route is *assisted only* or *bank file* (T-05-T08 "assisted route always on"); the
+production adapter flag stays off; the tax-payment provider runbook entries apply to the bank-file
+route only. This is a configuration of the decision above, not a new decision.
+
+This ADR becomes **accepted** when the Client answers the open questions below and the chosen
+provider passes the contract suite against its sandbox; the answer is recorded here (provider,
+account owner, fee model, data-residency register entry) in the same pull request.
+

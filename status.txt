@@ -2933,7 +2933,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-04-T01 — MkDocs Material site skeleton in docs/ with nav (guides, runbook, API, ADR, data dictionary), PDF build via WeasyPrint plugin, CI job publishing artefacts on tag
 ✅ T-04-T02 — ADR-001 Hosting & data residency (final: region, provider, rationale, consequences)
 ✅ T-04-T03 — ADR-002 Invoice revisions (reversal + re-post, numbering, filed-period rules)
-❌ T-04-T04 — ADR-003 Tax-payment route/provider (chosen provider, assisted fallback, idempotency)
+❌ T-04-T04 — ADR-003 Tax-payment route/provider (chosen provider, assisted fallback, idempotency)   [ADR reviewed and go-live configuration recorded; missing for ✅: the Client's choice of provider (account owner, fees, residency) so the ADR can be marked accepted — client input, not buildable here.]
 ❌ T-04-T05 — ADR-004 Two-book model (book dimension, tax-adjustment journals, reconciliation)
 ❌ T-04-T06 — Data dictionary: generated ER diagrams per app + table/field descriptions from model docstrings/help_text; manual notes for ledger, revisions, ExternalRef
 ❌ T-04-T07 — API docs: drf-spectacular OpenAPI 3 + Redoc page; auth (keys/OAuth), scopes = feature keys, webhooks catalogue, rate limits, idempotency, examples
