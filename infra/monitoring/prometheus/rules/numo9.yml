@@ -1,0 +1,445 @@
+# Numo9 alert rules (S-04-T09): one rule per row of the alert catalogue (docs/operations/slo.md).
+# Every rule carries severity, service, runbook (RB-nn) and runbook_url labels, and annotations
+# naming the metric, threshold, duration and runbook link (S-04 UI/UX rule). Checked in CI by
+# tools/ci/check_alert_rules.py and `promtool check rules`; runbook entries: S-04-T14.
+groups:
+- name: numo9-api
+  rules:
+  - alert: NUMO9ApiDown
+    expr: min by (instance) (probe_success{job="blackbox-http"}) == 0
+    for: 2m
+    labels:
+      severity: critical
+      service: api
+      runbook: RB-01
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-01
+    annotations:
+      summary: Numo9 API health check failing on {{ $labels.instance }}
+      description: 'The /healthz probe has failed for 2 minutes: users cannot reach Numo9. Current value:
+        {{ $value | humanize }}.'
+      metric: probe_success (blackbox /healthz)
+      threshold: = 0
+      duration: 2m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-01
+  - alert: NUMO9AvailabilityBudgetBurn
+    expr: (sum(rate(django_http_responses_total_by_status_view_method_total{status=~"5.."}[1h])) / sum(rate(django_http_responses_total_by_status_view_method_total[1h])))
+      > (14.4 * 0.005) and (sum(rate(django_http_responses_total_by_status_view_method_total{status=~"5.."}[5m]))
+      / sum(rate(django_http_responses_total_by_status_view_method_total[5m]))) > (14.4 * 0.005)
+    for: 2m
+    labels:
+      severity: critical
+      service: api
+      runbook: RB-02
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-02
+    annotations:
+      summary: Availability error budget burning 14x too fast
+      description: 'At this rate 2 % of the monthly 99.5 % availability budget is spent every hour. Current
+        value: {{ $value | humanize }}.'
+      metric: 5xx ratio over 1 h and 5 min
+      threshold: '> 7.2 % (14.4 x the 0.5 % budget)'
+      duration: 2m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-02
+  - alert: NUMO9ErrorRateHigh
+    expr: (sum(rate(django_http_responses_total_by_status_view_method_total{status=~"5.."}[10m])) / sum(rate(django_http_responses_total_by_status_view_method_total[10m])))
+      > 0.01 and sum(rate(django_http_responses_total_by_status_view_method_total[10m])) > 0.1
+    for: 10m
+    labels:
+      severity: warning
+      service: api
+      runbook: RB-03
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-03
+    annotations:
+      summary: API error rate above 1 %
+      description: 'More than 1 % of API requests answered 5xx for 10 minutes (SLO-6). Current value:
+        {{ $value | humanize }}.'
+      metric: 5xx responses / all API responses (10 min)
+      threshold: '> 1 %'
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-03
+  - alert: NUMO9ApiLatencyHigh
+    expr: histogram_quantile(0.95, sum by (le) (rate(django_http_requests_latency_seconds_by_view_method_bucket[10m])))
+      > 0.8
+    for: 10m
+    labels:
+      severity: warning
+      service: api
+      runbook: RB-04
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-04
+    annotations:
+      summary: API p95 latency above 800 ms
+      description: 'The 95th percentile of API requests is above the SLO-2 target for 10 minutes. Current
+        value: {{ $value | humanize }}.'
+      metric: API request duration p95 (django-prometheus)
+      threshold: '> 0.8 s'
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-04
+  - alert: NUMO9ReportLatencyHigh
+    expr: histogram_quantile(0.95, sum by (le) (rate(django_http_requests_latency_seconds_by_view_method_bucket{view="report-run"}[15m])))
+      > 3
+    for: 15m
+    labels:
+      severity: warning
+      service: api
+      runbook: RB-05
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-05
+    annotations:
+      summary: Report runs p95 above 3 s
+      description: 'Report runs (P&L, balance sheet, trial balance) are slower than SLO-3 for 15 minutes.
+        Current value: {{ $value | humanize }}.'
+      metric: report-run request duration p95
+      threshold: '> 3 s'
+      duration: 15m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-05
+  - alert: NUMO9DashboardLatencyHigh
+    expr: histogram_quantile(0.95, sum by (le) (rate(django_http_requests_latency_seconds_by_view_method_bucket{view=~"org-dashboard|practice-dashboard"}[15m])))
+      > 1.5
+    for: 15m
+    labels:
+      severity: warning
+      service: api
+      runbook: RB-06
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-06
+    annotations:
+      summary: Dashboard p95 above 1.5 s
+      description: 'Home dashboards are slower than SLO-4 for 15 minutes. Current value: {{ $value | humanize
+        }}.'
+      metric: org / practice dashboard request duration p95
+      threshold: '> 1.5 s'
+      duration: 15m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-06
+  - alert: NUMO9CertificateExpiringSoon
+    expr: (min by (instance) (probe_ssl_earliest_cert_expiry) - time()) < 1209600
+    for: 1h
+    labels:
+      severity: warning
+      service: edge
+      runbook: RB-18
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-18
+    annotations:
+      summary: TLS certificate of {{ $labels.instance }} expires in less than 14 days
+      description: 'Caddy renews certificates automatically 30 days before expiry; this means renewal
+        is failing. Current value: {{ $value | humanize }}.'
+      metric: probe_ssl_earliest_cert_expiry - time()
+      threshold: < 14 days
+      duration: 1h
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-18
+  - alert: NUMO9PublicWebhookBacklog
+    expr: max(numo9_webhook_processing_lag_seconds{source="public_api"}) > 1800
+    for: 10m
+    labels:
+      severity: warning
+      service: api
+      runbook: RB-20
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-20
+    annotations:
+      summary: Public API webhook deliveries overdue by more than 30 minutes
+      description: 'Outgoing webhooks to integrators are behind schedule (W-01). Current value: {{ $value
+        | humanize }}.'
+      metric: numo9_webhook_processing_lag_seconds{source=public_api}
+      threshold: '> 1800 s'
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-20
+  - alert: NUMO9SyntheticGoldenPathFailing
+    expr: min(numo9_synthetic_success{check="golden-path"}) == 0 or (time() - max(numo9_synthetic_last_run_timestamp_seconds{check="golden-path"}))
+      > 900 or absent(numo9_synthetic_success{check="golden-path"})
+    for: 10m
+    labels:
+      severity: critical
+      service: api
+      runbook: RB-25
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-25
+    annotations:
+      summary: Synthetic golden path failing (login, dashboard, trial balance)
+      description: 'The scripted user journey fails: real users likely cannot work. Current value: {{
+        $value | humanize }}.'
+      metric: numo9_synthetic_success{check=golden-path}
+      threshold: = 0, or no result for 15 min
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-25
+- name: numo9-workers
+  rules:
+  - alert: NUMO9QueueLagHigh
+    expr: max by (queue) (numo9_job_queue_lag_seconds) > 60
+    for: 5m
+    labels:
+      severity: warning
+      service: workers
+      runbook: RB-07
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-07
+    annotations:
+      summary: Jobs waiting more than 60 s in queue {{ $labels.queue }}
+      description: 'The oldest job waiting to start has waited longer than SLO-5 for 5 minutes. Current
+        value: {{ $value | humanize }}.'
+      metric: numo9_job_queue_lag_seconds
+      threshold: '> 60 s'
+      duration: 5m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-07
+  - alert: NUMO9CeleryWorkersDown
+    expr: (sum(celery_worker_up) or vector(0)) == 0
+    for: 3m
+    labels:
+      severity: critical
+      service: workers
+      runbook: RB-08
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-08
+    annotations:
+      summary: No Celery worker is up
+      description: 'No worker has reported for 3 minutes: imports, exports, emails and webhooks are not
+        processed. Current value: {{ $value | humanize }}.'
+      metric: sum(celery_worker_up)
+      threshold: = 0
+      duration: 3m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-08
+  - alert: NUMO9ImportFailures
+    expr: sum by (task) (increase(numo9_import_jobs_total{outcome=~"failed|dead"}[1h])) > 0
+    for: 0m
+    labels:
+      severity: warning
+      service: workers
+      runbook: RB-22
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-22
+    annotations:
+      summary: Import jobs failed ({{ $labels.task }})
+      description: 'An import job failed or was dead-lettered in the last hour. Current value: {{ $value
+        | humanize }}.'
+      metric: numo9_import_jobs_total{outcome=failed|dead}
+      threshold: increase > 0 in 1 h
+      duration: 0m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-22
+- name: numo9-database
+  rules:
+  - alert: NUMO9PostgresDown
+    expr: min(pg_up) == 0
+    for: 1m
+    labels:
+      severity: critical
+      service: database
+      runbook: RB-09
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-09
+    annotations:
+      summary: PostgreSQL is down
+      description: 'postgres_exporter cannot connect to the primary database. Current value: {{ $value
+        | humanize }}.'
+      metric: pg_up
+      threshold: = 0
+      duration: 1m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-09
+  - alert: NUMO9PostgresConnectionsHigh
+    expr: sum(pg_stat_activity_count) / max(pg_settings_max_connections) > 0.8
+    for: 10m
+    labels:
+      severity: warning
+      service: database
+      runbook: RB-10
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-10
+    annotations:
+      summary: PostgreSQL connections above 80 % of max_connections
+      description: 'Connections are close to the limit; new requests may be refused. Current value: {{
+        $value | humanize }}.'
+      metric: pg_stat_activity_count / pg_settings_max_connections
+      threshold: '> 80 %'
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-10
+  - alert: NUMO9PostgresReplicaLagHigh
+    expr: max(pg_replication_lag_seconds) > 60
+    for: 5m
+    labels:
+      severity: warning
+      service: database
+      runbook: RB-11
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-11
+    annotations:
+      summary: Read replica more than 60 s behind
+      description: 'Reports served from the replica show data more than a minute old. Current value: {{
+        $value | humanize }}.'
+      metric: pg_replication_lag_seconds
+      threshold: '> 60 s'
+      duration: 5m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-11
+  - alert: NUMO9DiskSpaceLow
+    expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"}
+      < 0.15
+    for: 10m
+    labels:
+      severity: warning
+      service: host
+      runbook: RB-12
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-12
+    annotations:
+      summary: Less than 15 % disk free on {{ $labels.mountpoint }}
+      description: 'A data filesystem is filling up (database volume, Docker, logs). Current value: {{
+        $value | humanize }}.'
+      metric: node_filesystem_avail_bytes / node_filesystem_size_bytes
+      threshold: < 15 %
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-12
+  - alert: NUMO9DiskSpaceCritical
+    expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"}
+      < 0.05
+    for: 5m
+    labels:
+      severity: critical
+      service: host
+      runbook: RB-13
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-13
+    annotations:
+      summary: Less than 5 % disk free on {{ $labels.mountpoint }}
+      description: 'The filesystem is about to fill: PostgreSQL stops writing when it is full. Current
+        value: {{ $value | humanize }}.'
+      metric: node_filesystem_avail_bytes / node_filesystem_size_bytes
+      threshold: < 5 %
+      duration: 5m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-13
+  - alert: NUMO9RedisMemoryHigh
+    expr: redis_memory_used_bytes / (redis_memory_max_bytes > 0) > 0.85
+    for: 10m
+    labels:
+      severity: warning
+      service: redis
+      runbook: RB-14
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-14
+    annotations:
+      summary: Redis memory above 85 % of maxmemory
+      description: 'Redis (broker, cache, rate limits) is close to maxmemory and will start evicting or
+        refusing. Current value: {{ $value | humanize }}.'
+      metric: redis_memory_used_bytes / redis_memory_max_bytes
+      threshold: '> 85 %'
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-14
+- name: numo9-backups
+  rules:
+  - alert: NUMO9BackupTooOld
+    expr: (time() - max(numo9_backup_last_success_timestamp_seconds{kind=~"full|diff"})) > 93600 or absent(numo9_backup_last_success_timestamp_seconds{kind=~"full|diff"})
+    for: 10m
+    labels:
+      severity: critical
+      service: backups
+      runbook: RB-15
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-15
+    annotations:
+      summary: No successful database backup for more than 26 hours
+      description: 'The last pgBackRest full or differential backup is older than a day, or none was ever
+        recorded. Current value: {{ $value | humanize }}.'
+      metric: time() - numo9_backup_last_success_timestamp_seconds (full/diff)
+      threshold: '> 26 h'
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-15
+  - alert: NUMO9WalArchiveStale
+    expr: max(numo9_pg_archiver_last_archive_age_seconds) > 300 or sum(increase(numo9_pg_archiver_failed_count[10m]))
+      > 0
+    for: 5m
+    labels:
+      severity: critical
+      service: backups
+      runbook: RB-16
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-16
+    annotations:
+      summary: WAL archiving stale or failing (RPO at risk)
+      description: 'Point-in-time recovery would lose more than the 5-minute RPO. Current value: {{ $value
+        | humanize }}.'
+      metric: numo9_pg_archiver_last_archive_age_seconds; failed archive attempts
+      threshold: '> 300 s, or any failure in 10 min'
+      duration: 5m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-16
+  - alert: NUMO9BackupVerificationFailed
+    expr: min(numo9_backup_verify_success) == 0 or (time() - max(numo9_backup_verify_last_run_timestamp_seconds))
+      > 93600 or absent(numo9_backup_verify_success)
+    for: 10m
+    labels:
+      severity: critical
+      service: backups
+      runbook: RB-17
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-17
+    annotations:
+      summary: Nightly backup verification failed or did not run
+      description: 'The latest backup could not be restored and checked, so it cannot be trusted. Current
+        value: {{ $value | humanize }}.'
+      metric: numo9_backup_verify_success; numo9_backup_verify_last_run_timestamp_seconds
+      threshold: result = 0, or last run > 26 h
+      duration: 10m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-17
+- name: numo9-payments
+  rules:
+  - alert: NUMO9StripeWebhookFailures
+    expr: sum(increase(stripe_events_failed_total[15m])) > 3 or max(numo9_webhook_processing_lag_seconds{source=~"billing|connect"})
+      > 900
+    for: 5m
+    labels:
+      severity: warning
+      service: payments
+      runbook: RB-19
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-19
+    annotations:
+      summary: Stripe webhook events failing or waiting
+      description: 'Subscription or online-payment events are not being processed: statuses may be wrong.
+        Current value: {{ $value | humanize }}.'
+      metric: stripe_events_failed_total; numo9_webhook_processing_lag_seconds{source=billing|connect}
+      threshold: '> 3 failures in 15 min, or oldest waiting > 900 s'
+      duration: 5m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-19
+  - alert: NUMO9TaxPaymentProviderErrors
+    expr: sum(delta(numo9_tax_payments{route="provider",status=~"failed|needs_review"}[1h])) > 0
+    for: 0m
+    labels:
+      severity: warning
+      service: payments
+      runbook: RB-21
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-21
+    annotations:
+      summary: Tax payments through the provider failed or need review
+      description: 'A provider-route tax payment failed or needs review; a due date may be at risk. Current
+        value: {{ $value | humanize }}.'
+      metric: numo9_tax_payments{route=provider,status=failed|needs_review}
+      threshold: increase > 0 in 1 h
+      duration: 0m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-21
+- name: numo9-monitoring
+  rules:
+  - alert: NUMO9TargetDown
+    expr: up == 0
+    for: 5m
+    labels:
+      severity: warning
+      service: monitoring
+      runbook: RB-23
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-23
+    annotations:
+      summary: Scrape target {{ $labels.job }} / {{ $labels.instance }} is down
+      description: 'Prometheus cannot scrape a target: its metrics and alerts are blind. Current value:
+        {{ $value | humanize }}.'
+      metric: up
+      threshold: = 0
+      duration: 5m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-23
+  - alert: NUMO9Watchdog
+    expr: vector(1)
+    for: 0m
+    labels:
+      severity: none
+      service: monitoring
+      runbook: RB-24
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-24
+    annotations:
+      summary: 'Watchdog (dead-man''s switch): always firing'
+      description: 'This alert fires all the time. The heartbeat service alerts when it stops arriving.
+        Current value: {{ $value | humanize }}.'
+      metric: vector(1)
+      threshold: always firing; absence = monitoring down
+      duration: 0m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-24
+  - alert: NUMO9TestAlert
+    expr: max by (raised_by) (numo9_test_alert_active) > 0
+    for: 0m
+    labels:
+      severity: info
+      service: monitoring
+      runbook: RB-26
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-26
+    annotations:
+      summary: Test alert (drill) raised by {{ $labels.raised_by }}
+      description: 'Raised from /ops/test-alert during an alert drill (S-04-T13). No action except recording
+        receipt. Current value: {{ $value | humanize }}.'
+      metric: numo9_test_alert_active
+      threshold: '> 0'
+      duration: 0m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-26

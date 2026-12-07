@@ -515,6 +515,15 @@ jobs:
             -v /tmp/secrets/metrics_token:/run/secrets/metrics_token:ro \
             prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
 
+      - name: Alert rules lint (S-04-T09) — catalogue, labels, runbook URLs
+        run: python tools/ci/check_alert_rules.py infra/monitoring/prometheus/rules --catalogue docs/operations/slo.md
+
+      - name: promtool check rules
+        run: |
+          docker run --rm --entrypoint promtool \
+            -v "$PWD/infra/monitoring/prometheus/rules:/rules:ro" \
+            prom/prometheus:v3.5.0 check rules /rules/numo9.yml
+
   tenant-sweep:
     # A-01-T09: router sweep over every URL of the real URLconf (`manage.py tenant_sweep`: each
     # organisation-scoped endpoint requested as another organisation's user, every verb -> 404)

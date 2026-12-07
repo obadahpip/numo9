@@ -136,3 +136,16 @@ out of date):
 
 Grafana listens on `127.0.0.1:3000` (SSH tunnel or the protected ops host), no anonymous access,
 admin password `GRAFANA_ADMIN_PASSWORD` in the SOPS file.
+
+## Alert rules (S-04-T09)
+
+`infra/monitoring/prometheus/rules/numo9.yml` — one rule per row of the
+[alert catalogue](slo.md#3-alert-catalogue) (26 rules in groups api, workers, database, backups,
+payments, monitoring). Each rule has the labels `severity`, `service`, `runbook` (`RB-nn`) and
+`runbook_url`, and annotations `summary`, `description`, `metric`, `threshold`, `duration`,
+`runbook_url`, so every notification names the metric, threshold, duration and runbook link.
+
+CI (`monitoring` job): `tools/ci/check_alert_rules.py` (structure, durations, balanced
+expressions, labels/annotations, runbook URL ↔ id, and the rules equal the catalogue: same
+alerts, runbook ids, severities and durations) and `promtool check rules` from the pinned
+Prometheus image. Change a threshold in the catalogue, the rule and the runbook entry together.

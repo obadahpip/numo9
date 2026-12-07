@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -276,7 +277,6 @@ def metric_names(expr: str) -> set[str]:
 
 def test_the_six_dashboards_exist_and_are_generated_from_code() -> None:
     import subprocess
-    import sys
 
     uids = {json.loads(p.read_text(encoding="utf-8"))["uid"] for p in DASHBOARDS}
     assert set(REQUIRED_DASHBOARDS) <= uids
@@ -325,3 +325,83 @@ def test_grafana_provisioning_points_at_the_stack(compose: dict[str, Any]) -> No
     grafana = compose["services"]["grafana"]
     assert "./grafana/dashboards:/var/lib/grafana/dashboards:ro" in grafana["volumes"]
     assert grafana["environment"]["GF_AUTH_ANONYMOUS_ENABLED"] == "false"
+
+
+# ---- alert rules (S-04-T09) --------------------------------------------------------------------
+
+RULES = MON / "prometheus" / "rules"
+SLO = ROOT / "docs" / "operations" / "slo.md"
+
+
+def _checker() -> Any:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "check_alert_rules", ROOT / "tools" / "ci" / "check_alert_rules.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # dataclasses look their module up
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_rules_pass_the_linter_and_match_the_catalogue() -> None:
+    checker = _checker()
+    assert checker.check(RULES, SLO) == []
+    rules, _ = checker.load_rules(RULES)
+    assert len(rules) == 26
+    # The alert classes S-04-T09 lists, each present.
+    names = {rule.alert for rule in rules}
+    for fragment in (
+        "ApiDown", "ErrorRate", "Latency", "QueueLag", "PostgresConnections", "ReplicaLag",
+        "DiskSpace", "RedisMemory", "BackupTooOld", "CertificateExpiring", "StripeWebhook",
+        "TaxPaymentProvider", "ImportFailures", "Watchdog",
+    ):  # fmt: skip
+        assert any(fragment in name for name in names), fragment
+
+
+def test_prometheus_loads_the_rules_directory(prometheus: dict[str, Any]) -> None:
+    assert "/etc/prometheus/rules/*.yml" in prometheus["rule_files"]
+
+
+def test_every_rule_uses_known_metrics() -> None:
+    checker = _checker()
+    rules, _ = checker.load_rules(RULES)
+    known = backend_metric_names()
+    for rule in rules:
+        for name in metric_names(rule.expr):
+            assert name in known or name.startswith(EXPORTER_PREFIXES) or name == "up", (
+                f"{rule.alert}: unknown metric {name}"
+            )
+
+
+def test_every_rule_message_names_metric_threshold_duration_and_runbook() -> None:
+    rules = [r for g in load(RULES / "numo9.yml")["groups"] for r in g["rules"]]
+    for rule in rules:
+        notes = rule["annotations"]
+        assert notes["metric"] and notes["threshold"] and notes["duration"] == rule["for"]
+        assert notes["runbook_url"] == rule["labels"]["runbook_url"]
+        assert notes["runbook_url"].startswith(
+            "https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-"
+        )
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda r: r["labels"].pop("runbook_url"), "missing label 'runbook_url'"),
+        (lambda r: r["labels"].update(severity="page"), "severity 'page'"),
+        (lambda r: r.update({"for": "five minutes"}), "'for' must be a duration"),
+        (lambda r: r.update(expr="sum(rate(x[5m])"), "unbalanced brackets"),
+        (lambda r: r["annotations"].pop("threshold"), "missing annotation 'threshold'"),
+        (lambda r: r["labels"].update(runbook_url="https://x.example/a#rb-99"), "does not point"),
+        (lambda r: r.update(alert="NUMO9Unlisted"), "not in the alert catalogue"),
+    ],
+)
+def test_the_linter_refuses_a_broken_rule(tmp_path: Path, change: Any, message: str) -> None:
+    data = load(RULES / "numo9.yml")
+    change(data["groups"][0]["rules"][0])
+    (tmp_path / "rules.yml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    errors = _checker().check(tmp_path, SLO)
+    assert any(message in error for error in errors), errors
