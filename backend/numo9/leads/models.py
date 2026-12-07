@@ -10,7 +10,11 @@ workflow (``status``, ``assigned_to``). ``notified_at`` / ``auto_reply_sent_at``
 notification and the auto-reply happen once; ``anonymised_at`` marks a lead whose personal data
 the retention job has removed (Q-02-T09).
 
-Leads hold no organisation's data: the model is on the tenancy allow-list (PLATFORM_MODELS) and
+``LeadRoutingRule`` — who is told about a new lead (Q-02-T04): a rule matches a ``type`` and/or a
+``province`` (blank = any) and lists the ``recipients``' addresses. The most specific matching
+active rules win (``routing.py``).
+
+Leads hold no organisation's data: both models are on the tenancy allow-list (PLATFORM_MODELS) and
 only Platform owner roles read it (``platform.leads.manage``).
 """
 
@@ -20,6 +24,7 @@ import uuid
 from typing import ClassVar
 
 from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -171,3 +176,57 @@ class Lead(models.Model):
         if self.referral_code:
             return f"ref: {self.referral_code}"
         return "direct"
+
+
+class LeadRoutingRule(models.Model):
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    name = models.CharField(_("name"), max_length=100)
+    type = models.CharField(
+        _("lead type"),
+        max_length=16,
+        choices=LeadType.choices,
+        blank=True,
+        help_text=_("Leave empty to match every type."),
+    )
+    province = models.CharField(
+        _("province"),
+        max_length=2,
+        choices=Province.choices,
+        blank=True,
+        help_text=_("Leave empty to match every province (and leads without one)."),
+    )
+    recipients = ArrayField(
+        models.EmailField(max_length=254),
+        verbose_name=_("recipients"),
+        help_text=_("Email addresses told about each matching lead, separated by commas."),
+    )
+    active = models.BooleanField(_("active"), default=True)
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+
+    class Meta:
+        ordering = ("type", "province", "name")
+        verbose_name = _("lead routing rule")
+        verbose_name_plural = _("lead routing rules")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(recipients__len__gte=1), name="leads_rule_has_recipients"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(type="") | models.Q(type__in=LeadType.values),
+                name="leads_rule_type_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def matches(self, lead: Lead) -> bool:
+        return (not self.type or self.type == lead.type) and (
+            not self.province or self.province == lead.province
+        )
+
+    @property
+    def specificity(self) -> int:
+        """2 for a type, 1 for a province: type + province (3) beats type (2) beats province (1)."""
+        return (2 if self.type else 0) + (1 if self.province else 0)

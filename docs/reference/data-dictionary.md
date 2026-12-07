@@ -3308,3 +3308,15 @@ Platform owner roles read them (`platform.leads.manage`). Design: [Lead capture]
 | `notified_at`, `auto_reply_sent_at` | timestamptz | yes | Team notification and auto-reply, each once |
 | `anonymised_at` | timestamptz | yes | Personal data removed by the retention job; partial index `leads_retention_due` on `created_at` where not anonymised |
 | `created_at`, `updated_at` | timestamptz | no | |
+
+### `leads_leadroutingrule` — who is told about a lead {#leads-leadroutingrule}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `name` | varchar(100) | no | |
+| `type` | varchar(16) | no | Lead type or blank = any (`leads_rule_type_valid`) |
+| `province` | varchar(2) | no | Province or blank = any |
+| `recipients` | varchar(254)[] | no | At least one address (`leads_rule_has_recipients`) |
+| `active` | boolean | no | |
+| `created_at`, `updated_at` | timestamptz | no | |

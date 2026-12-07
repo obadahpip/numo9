@@ -57,3 +57,34 @@ Spam protection (`numo9/leads/spam.py`), cheapest first:
 
 A stored lead writes the platform audit event `leads.lead.received` (type, province, source and
 consent flags — no personal data) and, after commit, runs the `ON_SUBMITTED` hooks.
+
+## Routing and the team notification (Q-02-T04)
+
+`LeadRoutingRule` (Django admin → Leads → Lead routing rules; `platform.leads.manage` only, every
+save / deletion audited as `leads.routing_rule.saved` / `.deleted`) maps a lead **type** and/or a
+**province** (blank = any) to a list of **recipients**. `routing.recipients_for(lead)`:
+
+1. active rules that match the lead;
+2. the most specific of them win — type + province, then type, then province, then the
+   catch-all — their recipients merged without duplicates;
+3. no rule → `NUMO9_LEADS_NOTIFY_EMAILS` (the Platform owner inbox, comma-separated);
+4. none configured → every active platform user holding `platform.leads.manage`.
+
+| Example rule | Type | Province | Recipients |
+|---|---|---|---|
+| Everything | — | — | owner inbox |
+| Quebec | — | QC | Quebec desk |
+| Partners | partner | — | partnerships |
+| Partners QC | partner | QC | Quebec partnerships |
+
+A partner lead from Quebec goes to "Partners QC" only; a demo lead from Quebec to "Quebec"; a demo
+lead from Ontario to "Everything".
+
+`notify.notify_team(lead)` is the first `ON_SUBMITTED` hook: under a row lock, a lead not yet
+notified gets **one email per recipient** through the A-07 pipeline (`queue_email` → Celery
+`high` queue → provider, Mailpit in development — delivered within seconds of the commit), kind
+`leads.lead.notification`, template `email/lead_notification/` (in English), `Reply-To` the
+visitor. It shows the enquiry, the source and a link to the lead in **Console → Leads**
+(`/console/leads?lead=<id>`, Q-02-T08) — the lead's console entry. `notified_at` is stamped in the
+same transaction (never twice); audit `leads.lead.notified` with the recipient count. Visitor text
+is escaped in the HTML part.

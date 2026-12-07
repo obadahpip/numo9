@@ -203,6 +203,7 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Lead capture (Q-02-T02): reviewed — website enquiries sent to Numo9 itself, no
                 # organisation data.
                 "leads.Lead",
+                "leads.LeadRoutingRule",
             }
         )
         == PLATFORM_MODELS

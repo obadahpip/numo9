@@ -1,0 +1,24 @@
+{% autoescape off %}New lead from the website: {{ type }}
+
+Name: {{ name|default:"—" }}
+Email: {{ email }}{% if phone %}
+Phone: {{ phone }}{% endif %}{% if company %}
+Company: {{ company }}{% endif %}{% if province %}
+Province: {{ province }}{% endif %}{% if client_count %}
+Clients: {{ client_count }}{% endif %}{% if preferred_time %}
+Preferred time: {{ preferred_time }}{% endif %}{% if preferred_date %}
+Preferred date: {{ preferred_date }}{% endif %}
+Language: {{ language }}
+Source: {{ source }}{% if landing_path %} — landed on {{ landing_path }}{% endif %}
+Newsletter: {{ newsletter|yesno:"yes,no" }} · Product news: {{ marketing|yesno:"yes,no" }}
+{% if message %}
+Message:
+{{ message }}
+{% endif %}
+Open it in the console: {{ link }}
+
+Reply to this email to answer {% firstof name email %} directly.
+
+--
+You get this email because a lead routing rule sends {{ type|lower }} leads to you.
+{% endautoescape %}

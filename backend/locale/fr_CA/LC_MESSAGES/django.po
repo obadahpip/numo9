@@ -33759,6 +33759,27 @@ msgstr "Entrez un numéro de téléphone composé uniquement de chiffres, p. ex.
 msgid "The page address must start with /."
 msgstr "L’adresse de la page doit commencer par /."
 
+msgid "lead type"
+msgstr "type de prospect"
+
+msgid "Leave empty to match every type."
+msgstr "Laissez vide pour viser tous les types."
+
+msgid "Leave empty to match every province (and leads without one)."
+msgstr "Laissez vide pour viser toutes les provinces (et les prospects sans province)."
+
+msgid "Email addresses told about each matching lead, separated by commas."
+msgstr "Adresses courriel avisées de chaque prospect visé, séparées par des virgules."
+
+msgid "lead routing rule"
+msgstr "règle d’acheminement des prospects"
+
+msgid "lead routing rules"
+msgstr "règles d’acheminement des prospects"
+
+msgid "Read, assign and export the website's leads; edit lead routing"
+msgstr "Consulter, assigner et exporter les prospects du site Web; modifier l’acheminement des prospects"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

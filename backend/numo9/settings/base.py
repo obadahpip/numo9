@@ -553,6 +553,9 @@ NUMO9_CAPTCHA_SECRET = env_str("NUMO9_CAPTCHA_SECRET", "")
 NUMO9_CAPTCHA_TIMEOUT_SECONDS = 5
 # Lead capture (Q-02): website enquiries accepted per client address per minute (Q-02-T03).
 NUMO9_LEADS_RATE_PER_MINUTE = 10
+# Who is told about a new lead when no routing rule matches (Q-02-T04): comma-separated addresses
+# (the Platform owner inbox); empty = every platform user holding platform.leads.manage.
+NUMO9_LEADS_NOTIFY_EMAILS = env_str("NUMO9_LEADS_NOTIFY_EMAILS", "")
 ACCOUNT_EMAIL_NOTIFICATIONS = True
 
 # ---- Social sign-in (A-02-T16, numo9/accounts/social.py) ----------------------------------------

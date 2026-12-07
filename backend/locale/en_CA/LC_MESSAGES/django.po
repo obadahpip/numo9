@@ -32029,3 +32029,24 @@ msgstr ""
 
 msgid "The page address must start with /."
 msgstr ""
+
+msgid "lead type"
+msgstr ""
+
+msgid "Leave empty to match every type."
+msgstr ""
+
+msgid "Leave empty to match every province (and leads without one)."
+msgstr ""
+
+msgid "Email addresses told about each matching lead, separated by commas."
+msgstr ""
+
+msgid "lead routing rule"
+msgstr ""
+
+msgid "lead routing rules"
+msgstr ""
+
+msgid "Read, assign and export the website's leads; edit lead routing"
+msgstr ""

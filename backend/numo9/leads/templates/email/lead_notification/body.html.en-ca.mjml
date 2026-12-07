@@ -1,0 +1,9 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">New lead: {{ type }}</mj-text>
+        <mj-text padding="0 24px 12px"><strong>{{ name|default:"—" }}</strong> · {{ email }}{% if phone %} · {{ phone }}{% endif %}<br />{% if company %}{{ company }}{% endif %}{% if province %}{% if company %} · {% endif %}{{ province }}{% endif %}{% if client_count %} · {{ client_count }} clients{% endif %}</mj-text>{% if preferred_time or preferred_date %}
+        <mj-text padding="0 24px 12px">Preferred time: {{ preferred_time|default:"—" }}{% if preferred_date %} · {{ preferred_date }}{% endif %}</mj-text>{% endif %}{% if message %}
+        <mj-text padding="0 24px 12px">{{ message|linebreaksbr }}</mj-text>{% endif %}
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px 12px">Language: {{ language }} · Source: {{ source }}{% if landing_path %} · landed on {{ landing_path }}{% endif %} · Newsletter: {{ newsletter|yesno:"yes,no" }} · Product news: {{ marketing|yesno:"yes,no" }}</mj-text>
+        <mj-button href="{{ link }}" align="left" padding="8px 24px 16px">Open in the console</mj-button>
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Reply to this email to answer {% firstof name email %} directly.</mj-text>{% endblock %}
+{% block footer %}You get this email because a lead routing rule sends {{ type|lower }} leads to you.{% endblock %}

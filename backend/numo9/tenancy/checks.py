@@ -221,6 +221,7 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Lead capture (Q-02-T02): enquiries sent to Numo9 itself from the public website —
         # Numo9's own prospects, no organisation's data; only Platform owner roles read them.
         "leads.Lead",
+        "leads.LeadRoutingRule",
     }
 )
 

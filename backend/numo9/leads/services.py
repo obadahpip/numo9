@@ -23,7 +23,7 @@ from .models import Lead
 logger = logging.getLogger("numo9.leads")
 
 #: Called after commit with each new lead.
-ON_SUBMITTED: list[Callable[[Lead], None]] = []
+ON_SUBMITTED: list[Callable[[Lead], object]] = []
 
 TEXT_FIELDS = (
     "name",
