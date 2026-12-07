@@ -58,3 +58,11 @@ def issue_receipt_task(self: Any, payment_pk: int, organisation_pk: int) -> str:
                 countdown=backoff_delay(self.request.retries + 1), exc=error
             ) from error
     return "issued"
+
+
+@shared_task(name="numo9.payments.dispute_alerts")  # type: ignore[untyped-decorator]
+def dispute_alerts_task() -> int:
+    """Announce disputes needing a response (P-05-T09): within one job cycle (15 minutes)."""
+    from .dispute_alerts import alert_disputes
+
+    return alert_disputes()

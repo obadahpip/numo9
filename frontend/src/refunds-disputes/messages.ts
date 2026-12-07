@@ -250,6 +250,26 @@ export const m = defineMessages({
     defaultMessage: "Won — the payment stands.",
     description: "Outcome",
   },
+  tileCount: {
+    id: "refundsDisputes.tile.count",
+    defaultMessage: "{count, plural, one {# dispute needs} other {# disputes need}} a response",
+    description: "Dashboard tile headline",
+  },
+  tileNone: {
+    id: "refundsDisputes.tile.none",
+    defaultMessage: "No dispute needs a response.",
+    description: "Dashboard tile 0 state",
+  },
+  tileItem: {
+    id: "refundsDisputes.tile.item",
+    defaultMessage: "{customer} — {amount}",
+    description: "One dispute in the tile",
+  },
+  tileOpen: {
+    id: "refundsDisputes.tile.open",
+    defaultMessage: "Open refunds & disputes",
+    description: "Tile link",
+  },
   back: {
     id: "refundsDisputes.back",
     defaultMessage: "Refunds & disputes",

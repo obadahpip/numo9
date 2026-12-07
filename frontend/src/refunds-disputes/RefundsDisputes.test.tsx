@@ -237,3 +237,41 @@ it("the dispute detail: checklist, add a file, submit", async () => {
     expect(seen.some((s) => s.startsWith("POST") && s.endsWith("/submit"))).toBe(true),
   );
 });
+
+it("the dashboard tile lists the disputes needing a response", async () => {
+  const { WidgetBody } = await import("@/dashboard/org/widgets");
+  const { testFormatMessage } = await import("@/test/intl");
+  const { container } = renderWithIntl(
+    <WidgetBody
+      data={
+        {
+          widget: "disputes",
+          as_of: "2026-12-07",
+          computed_at: "x",
+          count: 1,
+          items: [
+            {
+              id: "d-1",
+              customer: "Birch Lane Bakery Ltd.",
+              invoice: "INV-0101",
+              amount: "1017.00",
+              currency: "CAD",
+              due_date: "2026-12-18",
+              days_left: 2,
+              href: "/o/org-1/sales/refunds-disputes/disputes/d-1",
+            },
+          ],
+          href: "/o/org-1/sales/refunds-disputes",
+        } as never
+      }
+      locale="en-CA"
+      fm={testFormatMessage()}
+      org="org-1"
+    />,
+  );
+  expect(screen.getByTestId("disputes-count")).toHaveTextContent("1 dispute needs a response");
+  expect(
+    screen.getByRole("link", { name: /Birch Lane Bakery Ltd\. — \$1,017.00/ }),
+  ).toHaveAttribute("href", "/o/org-1/sales/refunds-disputes/disputes/d-1");
+  await expectNoAxeViolations(container);
+});

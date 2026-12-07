@@ -33621,6 +33621,18 @@ msgstr "Entrez un montant, p. ex. 200,00."
 msgid "Choose a file to add."
 msgstr "Choisissez un fichier à ajouter."
 
+msgid "Dispute needs a response by %(date)s"
+msgstr "Contestation à traiter d'ici le %(date)s"
+
+msgid "%(customer)s disputed %(amount)s paid on %(invoice)s. Stripe holds the money; respond with evidence by %(date)s (%(days)s days left) or the dispute is lost."
+msgstr "%(customer)s a contesté %(amount)s payé sur %(invoice)s. Stripe retient l'argent; répondez avec des preuves d'ici le %(date)s (%(days)s jours restants), sinon la contestation est perdue."
+
+msgid "Disputes needing a response"
+msgstr "Contestations à traiter"
+
+msgid "Card disputes waiting for your evidence, with their deadlines."
+msgstr "Contestations de paiement par carte en attente de vos preuves, avec leurs échéances."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

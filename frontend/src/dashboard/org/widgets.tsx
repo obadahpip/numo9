@@ -23,6 +23,7 @@ import { MiniCalendar } from "@/deadlines/MiniCalendar";
 import { LoanPaymentsBody, type LoanPaymentsData } from "@/finance/postings/LoanPaymentsWidget";
 import { TopItemsByMarginBody, type TopItemsData } from "@/inventory/TopItemsByMarginWidget";
 import { ManagementKpisBody, type ManagementKpisData } from "@/kpis/ManagementKpisWidget";
+import { DisputesBody, type DisputesTileData } from "@/refunds-disputes/DisputesWidget";
 import { TaxesDueBody, type TaxesDueData } from "@/tax/payments/TaxesDueWidget";
 import type { useFormatMessage } from "@/i18n";
 
@@ -286,6 +287,10 @@ export function WidgetBody(props: BodyProps): ReactNode {
           t={props.fm}
           today={props.data.as_of}
         />
+      );
+    case "disputes": // P-05-T09
+      return (
+        <DisputesBody data={props.data as DisputesTileData} locale={props.locale} fm={props.fm} />
       );
     case "taxes_due": // G-09-T32
       return <TaxesDueBody data={props.data as TaxesDueData} locale={props.locale} fm={props.fm} />;

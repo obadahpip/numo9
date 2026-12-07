@@ -31891,3 +31891,15 @@ msgstr ""
 
 msgid "Choose a file to add."
 msgstr ""
+
+msgid "Dispute needs a response by %(date)s"
+msgstr ""
+
+msgid "%(customer)s disputed %(amount)s paid on %(invoice)s. Stripe holds the money; respond with evidence by %(date)s (%(days)s days left) or the dispute is lost."
+msgstr ""
+
+msgid "Disputes needing a response"
+msgstr ""
+
+msgid "Card disputes waiting for your evidence, with their deadlines."
+msgstr ""

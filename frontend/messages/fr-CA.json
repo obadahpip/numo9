@@ -14684,6 +14684,12 @@
     "refund": "Rembourser",
     "refunds": "Remboursements",
     "respond": "Répondre",
-    "title": "Remboursements et contestations"
+    "title": "Remboursements et contestations",
+    "tile": {
+      "count": "{count, plural, one {# contestation exige} other {# contestations exigent}} une réponse",
+      "item": "{customer} — {amount}",
+      "none": "Aucune contestation n'exige de réponse.",
+      "open": "Ouvrir les remboursements et contestations"
+    }
   }
 }

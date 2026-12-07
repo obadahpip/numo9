@@ -14684,6 +14684,12 @@
     "refund": "Refund",
     "refunds": "Refunds",
     "respond": "Respond",
-    "title": "Refunds & disputes"
+    "title": "Refunds & disputes",
+    "tile": {
+      "count": "{count, plural, one {# dispute needs} other {# disputes need}} a response",
+      "item": "{customer} — {amount}",
+      "none": "No dispute needs a response.",
+      "open": "Open refunds & disputes"
+    }
   }
 }
