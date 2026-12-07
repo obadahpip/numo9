@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Staff tasks — list view and quick-add with natural dates">
+<title>Numo9 wireframe — Staff tasks — list view and quick-add with natural dates</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Lakeview CPA</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Dashboard</text>
+<text x="407.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Directory</text>
+<text x="515.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Staff</text>
+<text x="592.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Services</text>
+<text x="692.5" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Engagements</text>
+<text x="815.0" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Deadlines</text>
+<text x="922.5" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Tasks</text>
+<rect x="922.5" y="52" width="37.5" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Practice › Tasks</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Tasks</text>
+<rect x="1040" y="100" width="376" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1052" y="121" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Board (b)</text>
+<text x="1164" y="121" font-size="12" fill="#111111" font-weight="700" text-anchor="start">List (l)</text>
+<text x="1276" y="121" font-size="12" fill="#111111" font-weight="600" text-anchor="start">My tasks ✓ (default)</text>
+<circle cx="1404" cy="90" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="94" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="146" width="1392" height="34" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="168" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Filters: Staff: Me ▾   Organisation ▾   Group ▾   Status ▾   Due ▾ (overdue, today, this week, no date)   Source ▾ (manual, engagement, deadline, document request)   Needs reassignment ☐</text>
+<circle cx="1404" cy="152" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="156" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="24" y="196" width="1392" height="44" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="40" y="223" font-size="13" fill="#111111" font-weight="500" text-anchor="start">Prepare HST return for Maple &amp; Pine fri</text>
+<text x="1010" y="223" font-size="12" fill="#0E7A4F" font-weight="700" text-anchor="start">→ Due Fri 11 Dec 2026 (America/Toronto)</text>
+<rect x="1300" y="202" width="104" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1352.0" y="223" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Add (Enter)</text>
+<circle cx="1404" cy="196" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="200" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="40" y="258" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Recognised: “fri”, “tomorrow”, “next monday”, “in 3 days”, “2026-11-14”, “14 nov”. The date text is removed from the title.</text>
+<rect x="24" y="272" width="1392" height="30" rx="0" fill="#F2F4F7" stroke="#F2F4F7" stroke-width="1"/>
+<text x="36" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">☐</text>
+<text x="70" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Task</text>
+<text x="470" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Organisation</text>
+<text x="700" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Assignee</text>
+<text x="860" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Due</text>
+<text x="1000" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Status</text>
+<text x="1150" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start">Source</text>
+<text x="1330" y="292" font-size="12" fill="#344054" font-weight="700" text-anchor="start"></text>
+<rect x="24" y="306" width="1392" height="40" rx="0" fill="#FFFBEA" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="331" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑</text>
+<text x="70" y="331" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Prepare GST/HST return Q3</text>
+<text x="470" y="331" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Maple &amp; Pine Supply</text>
+<text x="700" y="331" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sam M.</text>
+<text x="860" y="331" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Fri 11 Dec</text>
+<text x="1000" y="331" font-size="12" fill="#111111" font-weight="400" text-anchor="start">To do</text>
+<text x="1150" y="331" font-size="12" fill="#111111" font-weight="400" text-anchor="start">★ ENG-0042</text>
+<rect x="24" y="346" width="1392" height="40" rx="0" fill="#FFFBEA" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="371" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☑</text>
+<text x="70" y="371" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Review uploads — REQ-0007</text>
+<text x="470" y="371" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Birch Dental</text>
+<text x="700" y="371" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sam M.</text>
+<text x="860" y="371" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Today</text>
+<text x="1000" y="371" font-size="12" fill="#111111" font-weight="400" text-anchor="start">To do</text>
+<text x="1150" y="371" font-size="12" fill="#111111" font-weight="400" text-anchor="start">▣ REQ-0007</text>
+<rect x="1280" y="357" width="55.4" height="18" rx="9" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="1307.7" y="370" font-size="10" fill="#B42318" font-weight="700" text-anchor="middle">Overdue</text>
+<rect x="24" y="386" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="70" y="411" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Pay payroll remittance Nov</text>
+<text x="470" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Northwind Ltd</text>
+<text x="700" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sam M.</text>
+<text x="860" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Tue 15 Dec</text>
+<text x="1000" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">To do</text>
+<text x="1150" y="411" font-size="12" fill="#111111" font-weight="400" text-anchor="start">● Deadline</text>
+<rect x="24" y="426" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="451" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="70" y="451" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Bank reconciliation Nov</text>
+<text x="470" y="451" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Lac-Brome Inc.</text>
+<text x="700" y="451" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Sam M.</text>
+<text x="860" y="451" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Mon 14 Dec</text>
+<text x="1000" y="451" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Doing</text>
+<text x="1150" y="451" font-size="12" fill="#111111" font-weight="400" text-anchor="start">✎ Manual</text>
+<rect x="24" y="466" width="1392" height="40" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="491" font-size="12" fill="#111111" font-weight="400" text-anchor="start">☐</text>
+<text x="70" y="491" font-size="12" fill="#111111" font-weight="600" text-anchor="start">T2 working papers FY2026</text>
+<text x="470" y="491" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Northwind Ltd</text>
+<text x="700" y="491" font-size="12" fill="#111111" font-weight="400" text-anchor="start">— (lost access)</text>
+<text x="860" y="491" font-size="12" fill="#111111" font-weight="400" text-anchor="start">31 Dec</text>
+<text x="1000" y="491" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Doing</text>
+<text x="1150" y="491" font-size="12" fill="#111111" font-weight="400" text-anchor="start">★ ENG-0039 (deleted)</text>
+<rect x="1280" y="477" width="123.6" height="18" rx="9" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="1341.8" y="490" font-size="10" fill="#B42318" font-weight="700" text-anchor="middle">Needs reassignment</text>
+<circle cx="36" cy="316" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="36" y="320" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<circle cx="1150" cy="316" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1150" y="320" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<circle cx="700" cy="470" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="700" y="474" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<rect x="24" y="520" width="1392" height="44" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="40" y="547" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">2 selected</text>
+<rect x="1080" y="526" width="160" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="1160.0" y="547" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Reassign…</text>
+<rect x="1250" y="526" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1325.0" y="547" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Mark done</text>
+<circle cx="1404" cy="520" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="524" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="24" y="600" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">States: empty (“No tasks match these filters” + clear filters), loading skeleton rows, error with Retry; sorting by due (default), organisation, assignee.</text>
+<rect x="24" y="690" width="1392" height="188" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="36" y="708" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Legend</text>
+<circle cx="48" cy="724" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="728" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="68" y="728" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Views: Board / List; My tasks default</text>
+<circle cx="48" cy="746" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="750" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="68" y="750" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Filters as on the board, kept in the URL</text>
+<circle cx="48" cy="768" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="772" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="68" y="772" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Quick-add (n focuses it): natural due date parsed in the organisation's time zone, preview before Enter</text>
+<circle cx="48" cy="790" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="794" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="68" y="794" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Row checkbox; Shift-click selects a range; x toggles done on the focused row; j / k move focus</text>
+<circle cx="48" cy="812" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="816" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<text x="68" y="816" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Source link opens the engagement, deadline or request; a deleted source keeps its snapshot label</text>
+<circle cx="48" cy="834" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="838" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+<text x="68" y="838" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Assignee lost access → “Needs reassignment” flag and empty assignee</text>
+<circle cx="48" cy="856" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="48" y="860" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">7</text>
+<text x="68" y="860" font-size="12" fill="#344054" font-weight="400" text-anchor="start">Bulk bar: Reassign (preview → per-row result), Mark done</text>
+</svg>
