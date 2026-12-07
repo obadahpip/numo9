@@ -35868,3 +35868,6 @@ msgstr "Bonjour,\n\nVoici la facture révisée %(number)s (révision %(revision)
 
 msgid "These custom fields have no French label, so French readers see the English one: %(fields)s. Add the French label in Settings › Custom fields."
 msgstr "Ces champs personnalisés n’ont pas de libellé français : les lecteurs francophones voient le libellé anglais. Champs : %(fields)s. Ajoutez le libellé français dans Paramètres › Champs personnalisés."
+
+msgid "There's no such sample document."
+msgstr "Il n’y a pas de document exemple de ce type."

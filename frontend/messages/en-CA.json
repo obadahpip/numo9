@@ -3966,6 +3966,18 @@
       "useContact": "Use the contact's language",
       "changed": "Language changed for this document.",
       "changeFailed": "We couldn't change the language. Try again."
+    },
+    "templates": {
+      "title": "Document templates",
+      "intro": "Each document prints in its customer's language. The same template is shown side by side in English and French, filled with Canadian sample data.",
+      "kind": "Document",
+      "invoice": "Invoice",
+      "statement": "Statement",
+      "english": "English — sample customer in Toronto, Ontario",
+      "french": "French — sample customer in Montréal, Quebec",
+      "frameTitle": "{language, select, fr {French} other {English}} preview of the {kind, select, statement {statement} other {invoice}}",
+      "loading": "Loading the preview…",
+      "failed": "The preview couldn't load."
     }
   },
   "emailDomain": {
@@ -8512,7 +8524,8 @@
     "settingsPayments": "Settings: Online payments",
     "settingsDevelopers": "Settings: Developers",
     "taxPayments": "Tax payments",
-    "moveToNumo9": "Move to Numo9"
+    "moveToNumo9": "Move to Numo9",
+    "settingsDocumentTemplates": "Settings: Document templates"
   },
   "sales": {
     "credit": {
@@ -9584,7 +9597,8 @@
       "formulas": "Formula Registry",
       "taxPaymentRoute": "Tax payment route",
       "payments": "Online payments",
-      "developers": "Developers"
+      "developers": "Developers",
+      "documentTemplates": "Document templates"
     },
     "registrations": {
       "actions": "Actions",

@@ -34559,3 +34559,6 @@ msgstr ""
 
 msgid "These custom fields have no French label, so French readers see the English one: %(fields)s. Add the French label in Settings › Custom fields."
 msgstr ""
+
+msgid "There's no such sample document."
+msgstr ""

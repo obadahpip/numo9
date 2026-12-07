@@ -80,4 +80,9 @@ urlpatterns = [
         issued_api.PurchaseRenditionPdfView.as_view(),
         name="documents-purchases-rendition-pdf",
     ),
+    path(
+        f"{ORG}documents/templates/preview",
+        issued_api.TemplatePreviewView.as_view(),
+        name="documents-template-preview",
+    ),
 ]

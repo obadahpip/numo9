@@ -3966,6 +3966,18 @@
       "useContact": "Utiliser la langue du contact",
       "changed": "Langue changée pour ce document.",
       "changeFailed": "Nous n’avons pas pu changer la langue. Réessayez."
+    },
+    "templates": {
+      "title": "Modèles de documents",
+      "intro": "Chaque document s’imprime dans la langue du client. Le même modèle est présenté côte à côte en anglais et en français, rempli de données d’exemple canadiennes.",
+      "kind": "Document",
+      "invoice": "Facture",
+      "statement": "État de compte",
+      "english": "Anglais — client d’exemple à Toronto (Ontario)",
+      "french": "Français — client d’exemple à Montréal (Québec)",
+      "frameTitle": "Aperçu {language, select, fr {français} other {anglais}} {kind, select, statement {de l’état de compte} other {de la facture}}",
+      "loading": "Chargement de l’aperçu…",
+      "failed": "L’aperçu n’a pas pu être chargé."
     }
   },
   "emailDomain": {
@@ -8512,7 +8524,8 @@
     "settingsPayments": "Paramètres : Paiements en ligne",
     "settingsDevelopers": "Paramètres : Développeurs",
     "taxPayments": "Paiements fiscaux",
-    "moveToNumo9": "Passer à Numo9"
+    "moveToNumo9": "Passer à Numo9",
+    "settingsDocumentTemplates": "Paramètres : Modèles de documents"
   },
   "sales": {
     "credit": {
@@ -9584,7 +9597,8 @@
       "formulas": "Registre des formules",
       "taxPaymentRoute": "Mode de paiement des taxes et impôts",
       "payments": "Paiements en ligne",
-      "developers": "Développeurs"
+      "developers": "Développeurs",
+      "documentTemplates": "Modèles de documents"
     },
     "registrations": {
       "actions": "Actions",

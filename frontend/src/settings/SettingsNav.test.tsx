@@ -21,6 +21,7 @@ const SECTIONS = [
   ["Subscription", "/o/acme/settings/subscription"],
   ["Numbering", "/o/acme/settings/numbering"],
   ["Custom fields", "/o/acme/settings/custom-fields"],
+  ["Document templates", "/o/acme/settings/document-templates"],
   ["Audit log", "/o/acme/settings/audit-log"],
   ["Package and features", "/o/acme/settings/package-features"],
   ["Online payments", "/o/acme/settings/payments"],

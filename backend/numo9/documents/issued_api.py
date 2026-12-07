@@ -273,3 +273,35 @@ class PurchaseRenditionPdfView(_Issued):
     @_PDF
     def get(self, request: Request, org: Any, kind: str, public_id: Any, n: int) -> HttpResponse:
         return self._pdf(request, kind, public_id, n)
+
+
+class TemplatePreviewView(APIView):
+    """X-02-T45: ``GET documents/templates/preview?kind=invoice|statement&sample=toronto|montreal``
+    — the template filled with Canadian sample data, as a PDF, for the editor's EN/FR frames."""
+
+    queryset = IssuedDocument._base_manager.none()
+
+    @requires_permission(SALES_DOCUMENTS_VIEW.key)
+    @requires_feature(CORE)
+    @extend_schema(
+        operation_id="documents_template_preview",
+        parameters=[
+            OpenApiParameter("kind", str, enum=["invoice", "statement"]),
+            OpenApiParameter("sample", str, enum=["toronto", "montreal"]),
+        ],
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any) -> HttpResponse:
+        from numo9.tenancy.context import current_org
+
+        from .template_preview import KINDS, SAMPLES, render_sample
+
+        kind = request.query_params.get("kind", "invoice")
+        sample = request.query_params.get("sample", "toronto")
+        if kind not in KINDS or sample not in SAMPLES:
+            raise NotFound(_("There's no such sample document."))
+        data = render_sample(kind, sample, current_org())
+        response = HttpResponse(data, content_type="application/pdf")
+        response["Content-Disposition"] = f'inline; filename="sample-{kind}-{sample}.pdf"'
+        response["Content-Language"] = SAMPLES[sample]
+        return response

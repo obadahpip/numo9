@@ -405,6 +405,11 @@ const labels = defineMessages({
     defaultMessage: "Settings: Custom fields",
     description: "Settings section",
   },
+  settingsDocumentTemplates: {
+    id: "routes.settingsDocumentTemplates",
+    defaultMessage: "Settings: Document templates",
+    description: "Settings section: invoice and statement templates, EN/FR preview (X-02-T45)",
+  },
   settingsAuditLog: {
     id: "routes.settingsAuditLog",
     defaultMessage: "Settings: Audit log",
@@ -502,6 +507,11 @@ const sectionLabels = defineMessages({
     id: "settings.nav.customFields",
     defaultMessage: "Custom fields",
     description: "Settings section",
+  },
+  documentTemplates: {
+    id: "settings.nav.documentTemplates",
+    defaultMessage: "Document templates",
+    description: "Settings section: invoice and statement templates, EN/FR preview",
   },
   auditLog: {
     id: "settings.nav.auditLog",
@@ -1230,6 +1240,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsCustomFields,
     sectionLabel: sectionLabels.customFields,
     aliases: [],
+    feature: CORE,
+  },
+  {
+    // X-02-T45: the templates side by side in English and French with Canadian sample data.
+    path: "settings/document-templates",
+    label: labels.settingsDocumentTemplates,
+    sectionLabel: sectionLabels.documentTemplates,
+    aliases: ["templates", "invoice-templates", "settings/templates", "modeles"],
     feature: CORE,
   },
   {
