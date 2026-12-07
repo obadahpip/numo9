@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2151   Remaining: 636   Progress: 77.18%
+TOTAL ATOMIC TASKS: 2787   Completed: 2152   Remaining: 635   Progress: 77.22%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2790,7 +2790,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-05-T08 — UI: list with countdown, refund dialog with posting preview, dispute detail
 ✅ P-05-T09 — Dashboard/notification: dispute needs response
 ✅ P-05-T10 — Tests: refund > remaining refused; PAD processing refund refused; locked period behaviour
-❌ P-05-T11 — Docs + runbook "Responding to a dispute"
+✅ P-05-T11 — Docs + runbook "Responding to a dispute"
 
 [Q-04]
 ❌ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)
