@@ -29,8 +29,9 @@ books:
       - adr/0020-stripe-connect-topology.md
   - id: api
     title: Public API
-    subtitle: Engineering guide and webhooks
+    subtitle: Reference, engineering guide and webhooks
     pages:
+      - api/reference.md
       - api/index.md
       - api/webhooks.md
   - id: data-dictionary

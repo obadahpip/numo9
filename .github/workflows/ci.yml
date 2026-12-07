@@ -111,6 +111,9 @@ jobs:
       - name: Data dictionary complete and up to date — every model described (T-04-T06)
         run: python manage.py datadict_docs --check
 
+      - name: Public API reference page up to date (T-04-T07)
+        run: python manage.py public_api_docs --check
+
       - name: Permission declarations — canary, an undeclared fixture view must fail (A-03-T06)
         run: |
           if python manage.py permission_check --quiet --urlconf tests.testapp.rbac_urls_ci_canary; then
