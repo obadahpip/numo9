@@ -2799,7 +2799,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-04-T04 — robots.txt per environment (staging noindex + basic auth)
 ✅ Q-04-T05 — next-sitemap with locale alternates; canonical tags
 ✅ Q-04-T06 — hreflang en-CA/fr-CA/x-default on every page
-❌ Q-04-T07 — JSON-LD generators (schema-dts typed) — Organization, SoftwareApplication+Offers from live prices, FAQPage, BreadcrumbList, Article
+❌ Q-04-T07 — JSON-LD generators (schema-dts typed) — Organization, SoftwareApplication+Offers from live prices, FAQPage, BreadcrumbList, Article   [generators, page wiring and property checks per Google's requirements are delivered and unit-tested; the acceptance tool (Google Rich Results Test) is online and runs on the live pages after go-live; the SoftwareApplication rich result also needs genuine ratings, which do not exist yet.]
 ❌ Q-04-T08 — Meta titles/descriptions from CMS with length validation
 ❌ Q-04-T10 — Search Console + Bing verification records, sitemap submission (prod only)
 ❌ Q-04-T11 — Lighthouse SEO ≥ 90 gate in CI; broken-link checker (lychee)

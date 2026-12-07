@@ -14,6 +14,8 @@ import { LEGAL_LINKS } from "@/web/nav";
 import { longDate } from "@/web/resources/date";
 import { Eyebrow, Section } from "@/web/ui";
 import { webAlternates } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { breadcrumbList } from "@/web/seo/jsonld";
 
 interface Params {
   params: Promise<{ locale: string; doc: string }>;
@@ -62,6 +64,10 @@ export default async function LegalPage({ params }: Params) {
     getFormatMessage(),
   ]);
   const path = webPath(segment, `/legal/${doc}`);
+  const crumbs = breadcrumbList([
+    { name: "Numo9", path: webPath(segment, "/") },
+    { name: fm(link.label), path },
+  ]);
   return (
     <main
       id="main"
@@ -70,6 +76,7 @@ export default async function LegalPage({ params }: Params) {
       data-source={page ? "cms" : "pending"}
       data-legal={doc}
     >
+      {page ? <JsonLd data={crumbs} /> : null}
       <Section surface="mist" labelledBy="legal-heading" testId="legal-hero">
         <Eyebrow>{fm(m.eyebrow)}</Eyebrow>
         <h1

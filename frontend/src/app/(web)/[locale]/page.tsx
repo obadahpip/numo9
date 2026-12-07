@@ -12,6 +12,9 @@ import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
 import { WEB_PRODUCTS } from "@/web/nav";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
 import { webAlternates } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { organization, softwareApplication } from "@/web/seo/jsonld";
+import { contactEmail } from "@/web/company/ContactFormSlot";
 
 export async function generateMetadata({
   params,
@@ -44,8 +47,18 @@ export default async function WebHomePage({ params }: { params: Promise<{ locale
     { icon: "bank", title: fm(m.bankTitle), body: fm(m.bankBody) },
     { icon: "books", title: fm(m.booksTitle), body: fm(m.booksBody) },
   ];
+  const structured = [
+    organization({ email: contactEmail() }),
+    softwareApplication({
+      catalogue,
+      path: webPath(segment, "/pricing"),
+      description: fm(m.heroLead),
+      language: WEB_LOCALES[segment],
+    }),
+  ];
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <JsonLd data={structured} />
       <Section surface="ink" labelledBy="home-hero" testId="home-hero">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>

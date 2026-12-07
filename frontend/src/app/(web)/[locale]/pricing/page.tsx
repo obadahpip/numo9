@@ -11,6 +11,8 @@ import { pricingMessages as m } from "@/web/pricing/messages";
 import { PricingView } from "@/web/pricing/PricingView";
 import { Eyebrow, Section } from "@/web/ui";
 import { webAlternates } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { breadcrumbList, faqPage, softwareApplication } from "@/web/seo/jsonld";
 
 export async function generateMetadata({
   params,
@@ -49,8 +51,23 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     { question: fm(m.faqAccountantsQ), answer: fm(m.faqAccountantsA) },
     { question: fm(m.faqFoundingQ), answer: fm(m.faqFoundingA, { total }) },
   ];
+  const pricingPath = webPath(segment, "/pricing");
+  const structured = [
+    softwareApplication({
+      catalogue,
+      path: pricingPath,
+      description: fm(m.lead),
+      language: locale,
+    }),
+    faqPage(faq),
+    breadcrumbList([
+      { name: "Numo9", path: webPath(segment, "/") },
+      { name: fm(m.title), path: pricingPath },
+    ]),
+  ];
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <JsonLd data={structured} />
       <Section surface="mist" labelledBy="pricing-title" className="lg:pb-16">
         <Eyebrow>{fm(m.eyebrow)}</Eyebrow>
         <h1

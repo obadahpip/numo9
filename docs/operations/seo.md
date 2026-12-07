@@ -56,3 +56,27 @@ Automated checks:
   validator run against a running site (CI website job, T11; production after deploy): canonical
   = self, the three codes, absolute URLs, self-reference, return links answering 200 with the same
   set, `x-default` = English.
+
+## Structured data — JSON-LD (Q-04-T07)
+
+Generators in `frontend/src/web/seo/jsonld.ts`, typed with `schema-dts` (dev dependency, types
+only), rendered by `<JsonLd>` as `<script type="application/ld+json">` (`<`, `>`, `&` escaped):
+
+| Page | Types |
+|---|---|
+| Home | `Organization` (name, URL, logo, contact when `NUMO9_CONTACT_EMAIL` is set), `SoftwareApplication` with live `Offer`s |
+| Pricing | `SoftwareApplication` + `Offer` per package × interval from the live catalogue (CAD, `valueAddedTaxIncluded: false`, `UnitPriceSpecification` MON / ANN), `FAQPage`, `BreadcrumbList` |
+| For Accountants | `FAQPage` |
+| Product pages | `BreadcrumbList` (Numo9 › Products › product) |
+| Legal pages (published) | `BreadcrumbList` |
+| Blog articles | `BlogPosting` (headline ≤ 110, dates, author, cover image, language), `BreadcrumbList` |
+
+Rules: only what the page shows — prices are the catalogue's (or the snapshot's when the API is
+down, the same numbers as on the page); **no invented ratings or reviews** — Google shows a
+software rich result only with genuine `aggregateRating` / `review`, so Numo9's software result
+appears once real reviews exist; FAQ rich results are currently shown by Google only for a few
+authoritative sites, the markup stays valid either way.
+
+Validation: unit tests check every generator against the properties Google requires per type;
+the online [Rich Results Test](https://search.google.com/test/rich-results) and the schema.org
+validator are run on the live pages after go-live (runbook).

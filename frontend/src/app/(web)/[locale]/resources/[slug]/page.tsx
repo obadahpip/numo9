@@ -13,6 +13,8 @@ import { longDate } from "@/web/resources/date";
 import { resourcesMessages as m } from "@/web/resources/messages";
 import { ButtonLink, CtaBand, Section } from "@/web/ui";
 import { alternatesFor, articlePaths } from "@/web/seo/alternates";
+import { JsonLd } from "@/web/seo/JsonLd";
+import { article, breadcrumbList } from "@/web/seo/jsonld";
 
 interface Params {
   params: Promise<{ locale: string; slug: string }>;
@@ -54,8 +56,26 @@ export default async function ArticlePage({ params }: Params) {
   const [{ segment, post }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
   if (post === null) notFound();
   const list = webPath(segment, "/resources");
+  const path = webPath(segment, `/resources/${post.slug}`);
+  const structured = [
+    article({
+      title: post.title,
+      description: post.meta_description || post.excerpt || undefined,
+      path,
+      language: WEB_LOCALES[segment],
+      publishedAt: post.published_at,
+      author: post.author_name,
+      image: post.cover?.url ?? null,
+    }),
+    breadcrumbList([
+      { name: "Numo9", path: webPath(segment, "/") },
+      { name: fm(m.title), path: list },
+      { name: post.title, path },
+    ]),
+  ];
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <JsonLd data={structured} />
       <article aria-labelledby="article-title" data-testid="article">
         <Section>
           <nav aria-label={fm(m.breadcrumb)}>
