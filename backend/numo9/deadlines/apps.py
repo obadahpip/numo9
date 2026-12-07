@@ -11,3 +11,9 @@ class DeadlinesConfig(AppConfig):
     name = "numo9.deadlines"
     label = "deadlines"
     verbose_name = _("Deadline calendar")
+
+    def ready(self) -> None:
+        # Source changes enqueue a debounced regeneration (O-04-T09).
+        from .events import connect
+
+        connect()

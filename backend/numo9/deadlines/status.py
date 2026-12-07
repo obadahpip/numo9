@@ -33,3 +33,26 @@ def resolve(deadline: Any, now: dt.datetime, done: str = "") -> str:
 def resolve_planned(ctx: Any, item: Any, now: dt.datetime, sticky: str = "") -> str:
     """The status of a generated row: kept done (``sticky``), else the time status."""
     return sticky or time_status(item.due_at, now)
+
+
+def mark_paid(obligation: Any, payload: dict[str, Any]) -> int:
+    """G-09 paid (``taxpayments.downstream.PAID_HOOKS``): the obligation's payment deadline is
+    paid now — found by the natural key G-09 publishes (``payload["deadline"]["natural_key"]``).
+    Returns the rows changed (0 when the calendar has no such deadline yet: the regeneration
+    that follows resolves it from the obligation)."""
+    from django.utils import timezone
+
+    from numo9.tenancy.context import org_context
+
+    from .models import Deadline
+
+    key = ((payload or {}).get("deadline") or {}).get("natural_key")
+    if not key:
+        return 0
+    with org_context(obligation.organisation):
+        changed: int = (
+            Deadline.objects.filter(natural_key=key, deleted_at__isnull=True)
+            .exclude(status=DeadlineStatus.PAID)
+            .update(status=DeadlineStatus.PAID, paid_at=timezone.now())
+        )
+    return changed
