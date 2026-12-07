@@ -33,3 +33,27 @@ def fixture_bytes(folder: str, name: str) -> bytes:
 
 def fixture_files(folder: str) -> list[Path]:
     return sorted(p for p in (FIXTURES / folder).iterdir() if p.suffix in (".csv", ".xlsx"))
+
+
+def parsed_fixture(folder: str, name: str | None = None) -> list[dict[str, object]]:
+    """A fixture's rows as the parser job leaves them: usable rows' parsed values with
+    ``_file`` / ``_row`` (what the mappers read), without the database."""
+    from numo9.xero_import.dates import detect_format
+    from numo9.xero_import.dialect import inspect
+    from numo9.xero_import.inspection import DATE_FIELDS
+    from numo9.xero_import.schemas import parse_row
+    from numo9.xero_import.signatures import detect_type, sheet_score
+
+    path = FIXTURES / folder / name if name else fixture_files(folder)[0]
+    found = inspect(path.read_bytes(), path.name, score_sheet=sheet_score)
+    columns = detect_type(found.headers, found.title_rows).columns
+    records = found.records()
+    dates = [(n, c[h]) for n, c in records for h, k in columns.items() if k in DATE_FIELDS]
+    fmt = detect_format(dates).format if dates else "dmy"
+    rows: list[dict[str, object]] = []
+    for number, cells in records:
+        values = {columns[h]: v for h, v in cells.items() if h in columns}
+        outcome = parse_row(folder, values, fmt)
+        if outcome.status in ("ok", "warning"):
+            rows.append({**outcome.parsed, "_file": path.name, "_row": number})
+    return rows

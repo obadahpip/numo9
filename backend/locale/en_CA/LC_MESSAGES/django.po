@@ -32530,3 +32530,18 @@ msgstr ""
 #, python-format
 msgid "%(ok)s rows are ready, %(warnings)s have warnings and %(rejected)s were refused. Open Move to Numo9 to review them."
 msgstr ""
+
+#, python-format
+msgid "Xero type %(xero)s is %(subtype)s in Numo9."
+msgstr ""
+
+#, python-format
+msgid "Xero system account %(code)s: %(role)s."
+msgstr ""
+
+msgid "tracking transfers"
+msgstr ""
+
+#, python-format
+msgid "Archived in Xero with a balance of %(balance)s: imported active, archived after the import."
+msgstr ""
