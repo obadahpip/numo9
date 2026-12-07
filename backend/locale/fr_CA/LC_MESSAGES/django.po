@@ -32888,134 +32888,6 @@ msgstr "%(amount)s pour %(obligation)s (%(account)s) est confirmé, confirmation
 msgid "GST/HST instalment %(n)s of 4 — %(start)s to %(end)s"
 msgstr "Acompte provisionnel de TPS/TVH %(n)s sur 4 — du %(start)s au %(end)s"
 
-#~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
-#~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
-
-#~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
-#~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
-
-#, python-format
-#~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
-#~ msgstr "%(shortfalls)s. Une écriture ne peut pas rendre un compte bancaire ou de caisse négatif — enregistrez d'abord l'argent reçu, ou demandez à votre conseiller."
-
-#, python-format
-#~ msgid "%(shortfalls)s. As an adviser you may post it anyway: give the reason (at least %(min)d characters)."
-#~ msgstr "%(shortfalls)s. En tant que conseiller, vous pouvez la passer quand même : indiquez la raison (au moins %(min)d caractères)."
-
-#~ msgid "Letters, digits, dots, hyphens and underscores, e.g. billing."
-#~ msgstr "Lettres, chiffres, points, traits d’union et traits de soulignement, p. ex. facturation."
-
-#~ msgid "Cash flow statement"
-#~ msgstr "État des flux de trésorerie"
-
-#~ msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
-#~ msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
-
-#~ msgid "Cash flow statement (direct method)"
-#~ msgstr "État des flux de trésorerie (méthode directe)"
-
-#~ msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
-#~ msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
-
-#~ msgid "statement of cash flows"
-#~ msgstr "tableau des flux de trésorerie"
-
-#~ msgid "indirect method"
-#~ msgstr "méthode indirecte"
-
-#~ msgid "Receipts from customers"
-#~ msgstr "Encaissements des clients"
-
-#~ msgid "Payments to suppliers"
-#~ msgstr "Paiements aux fournisseurs"
-
-#~ msgid "Sales taxes"
-#~ msgstr "Taxes de vente"
-
-#~ msgid "Income taxes"
-#~ msgstr "Impôts sur le résultat"
-
-#~ msgid "Other operating cash flows"
-#~ msgstr "Autres flux de trésorerie d'exploitation"
-
-#~ msgid "direct method"
-#~ msgstr "méthode directe"
-
-#~ msgid "General ledger detail"
-#~ msgstr "Grand livre détaillé"
-
-#~ msgid "Every posted line of each account for a period, with opening, running and closing balances."
-#~ msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
-
-#~ msgid "Account transactions"
-#~ msgstr "Opérations du compte"
-
-#~ msgid "One account's posted lines for a period, with a running balance."
-#~ msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
-
-#~ msgid "Journal report"
-#~ msgstr "Rapport des écritures"
-
-#~ msgid "The posted journals of a period with their lines."
-#~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
-
-#~ msgid "ledger detail"
-#~ msgstr "détail du grand livre"
-
-#~ msgid "running balance"
-#~ msgstr "solde cumulatif"
-
-#~ msgid "journals"
-#~ msgstr "écritures"
-
-#~ msgid "day book"
-#~ msgstr "journal"
-
-#~ msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
-#~ msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
-
-#~ msgid "Assets, liabilities and equity on a date, with comparisons."
-#~ msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
-
-#~ msgid "Statement of retained earnings"
-#~ msgstr "État des bénéfices non répartis"
-
-#~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
-#~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
-
-#~ msgid "income statement"
-#~ msgstr "état des résultats"
-
-#~ msgid "P&L"
-#~ msgstr "État des résultats"
-
-#~ msgid "BS"
-#~ msgstr "Bilan"
-
-#~ msgid "movements in equity"
-#~ msgstr "variation des capitaux propres"
-
-#~ msgid "retained earnings"
-#~ msgstr "bénéfices non répartis"
-
-#~ msgid "Name"
-#~ msgstr "Nom"
-
-#~ msgid "Asset type"
-#~ msgstr "Type d'immobilisation"
-
-#~ msgid "Purchase date"
-#~ msgstr "Date d'achat"
-
-#~ msgid "Book rate (%)"
-#~ msgstr "Taux comptable (%)"
-
-#~ msgid "Asset number"
-#~ msgstr "Numéro d'immobilisation"
-
-#~ msgid "Residual value"
-#~ msgstr "Valeur résiduelle"
-
 msgid "starter template"
 msgstr "modèle de départ"
 
@@ -33273,3 +33145,228 @@ msgstr "Demandes de documents en suspens"
 
 msgid "Requests sent to clients and not complete yet."
 msgstr "Demandes envoyées aux clients et pas encore terminées."
+
+msgid "Deadline calendar"
+msgstr "Calendrier des échéances"
+
+msgctxt "deadline type"
+msgid "GST/HST return"
+msgstr "Déclaration de TPS/TVH"
+
+msgctxt "deadline type"
+msgid "GST/HST payment"
+msgstr "Paiement de TPS/TVH"
+
+msgctxt "deadline type"
+msgid "QST return"
+msgstr "Déclaration de TVQ"
+
+msgctxt "deadline type"
+msgid "QST payment"
+msgstr "Paiement de TVQ"
+
+msgctxt "deadline type"
+msgid "Payroll remittance"
+msgstr "Versement des retenues à la source"
+
+msgctxt "deadline type"
+msgid "Corporate tax instalment"
+msgstr "Acompte provisionnel d’impôt des sociétés"
+
+msgctxt "deadline type"
+msgid "Corporate tax balance due"
+msgstr "Solde d’impôt des sociétés à payer"
+
+msgctxt "deadline type"
+msgid "T2 corporation income tax return"
+msgstr "Déclaration de revenus des sociétés T2"
+
+msgctxt "deadline type"
+msgid "T4 slips and summary"
+msgstr "Feuillets T4 et sommaire"
+
+msgctxt "deadline type"
+msgid "T4A slips and summary"
+msgstr "Feuillets T4A et sommaire"
+
+msgctxt "deadline type"
+msgid "T5 slips and summary"
+msgstr "Feuillets T5 et sommaire"
+
+msgctxt "deadline type"
+msgid "RL-1 slips and summary"
+msgstr "Relevés 1 et sommaire"
+
+msgctxt "deadline type"
+msgid "Engagement"
+msgstr "Mandat"
+
+msgctxt "deadline type"
+msgid "Custom"
+msgstr "Personnalisée"
+
+msgctxt "deadline status"
+msgid "Upcoming"
+msgstr "À venir"
+
+msgctxt "deadline status"
+msgid "Due soon"
+msgstr "Échéance proche"
+
+msgctxt "deadline status"
+msgid "Overdue"
+msgstr "En retard"
+
+msgctxt "deadline status"
+msgid "Filed"
+msgstr "Produite"
+
+msgctxt "deadline status"
+msgid "Paid"
+msgstr "Payée"
+
+msgid "due date before the business-day roll"
+msgstr "échéance avant le report au jour ouvrable"
+
+msgid "due at"
+msgstr "échéance (date et heure)"
+
+msgid "derived from a source"
+msgstr "tirée d’une source"
+
+msgid "deadline"
+msgstr "échéance"
+
+msgid "deadlines"
+msgstr "échéances"
+
+msgid "Give the due date."
+msgstr "Indiquez la date d’échéance."
+
+#~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
+#~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
+
+#~ msgid "%(document)s is in %(currency)s. Approving documents in a currency other than %(base)s isn't available yet: change its currency to %(base)s to approve it now."
+#~ msgstr "%(document)s est en %(currency)s. L’approbation de documents dans une autre devise que %(base)s n’est pas encore offerte : changez sa devise pour %(base)s afin de l’approuver maintenant."
+
+#, python-format
+#~ msgid "%(shortfalls)s. A journal can't take a bank or cash account below zero — record the money coming in first, or ask your adviser."
+#~ msgstr "%(shortfalls)s. Une écriture ne peut pas rendre un compte bancaire ou de caisse négatif — enregistrez d'abord l'argent reçu, ou demandez à votre conseiller."
+
+#, python-format
+#~ msgid "%(shortfalls)s. As an adviser you may post it anyway: give the reason (at least %(min)d characters)."
+#~ msgstr "%(shortfalls)s. En tant que conseiller, vous pouvez la passer quand même : indiquez la raison (au moins %(min)d caractères)."
+
+#~ msgid "Letters, digits, dots, hyphens and underscores, e.g. billing."
+#~ msgstr "Lettres, chiffres, points, traits d’union et traits de soulignement, p. ex. facturation."
+
+#~ msgid "Cash flow statement"
+#~ msgstr "État des flux de trésorerie"
+
+#~ msgid "Where cash came from and went for a period: operating (indirect method), investing and financing activities."
+#~ msgstr "D'où vient la trésorerie et où elle est allée pendant une période : activités d'exploitation (méthode indirecte), d'investissement et de financement."
+
+#~ msgid "Cash flow statement (direct method)"
+#~ msgstr "État des flux de trésorerie (méthode directe)"
+
+#~ msgid "Cash received and paid for a period by what it was for: customers, suppliers, payroll, taxes, investing and financing."
+#~ msgstr "Encaissements et décaissements d'une période selon leur objet : clients, fournisseurs, paie, taxes, investissement et financement."
+
+#~ msgid "statement of cash flows"
+#~ msgstr "tableau des flux de trésorerie"
+
+#~ msgid "indirect method"
+#~ msgstr "méthode indirecte"
+
+#~ msgid "Receipts from customers"
+#~ msgstr "Encaissements des clients"
+
+#~ msgid "Payments to suppliers"
+#~ msgstr "Paiements aux fournisseurs"
+
+#~ msgid "Sales taxes"
+#~ msgstr "Taxes de vente"
+
+#~ msgid "Income taxes"
+#~ msgstr "Impôts sur le résultat"
+
+#~ msgid "Other operating cash flows"
+#~ msgstr "Autres flux de trésorerie d'exploitation"
+
+#~ msgid "direct method"
+#~ msgstr "méthode directe"
+
+#~ msgid "General ledger detail"
+#~ msgstr "Grand livre détaillé"
+
+#~ msgid "Every posted line of each account for a period, with opening, running and closing balances."
+#~ msgstr "Chaque ligne inscrite de chaque compte pour une période, avec les soldes d'ouverture, cumulatifs et de clôture."
+
+#~ msgid "Account transactions"
+#~ msgstr "Opérations du compte"
+
+#~ msgid "One account's posted lines for a period, with a running balance."
+#~ msgstr "Les lignes inscrites d'un compte pour une période, avec un solde cumulatif."
+
+#~ msgid "Journal report"
+#~ msgstr "Rapport des écritures"
+
+#~ msgid "The posted journals of a period with their lines."
+#~ msgstr "Les écritures inscrites d'une période avec leurs lignes."
+
+#~ msgid "ledger detail"
+#~ msgstr "détail du grand livre"
+
+#~ msgid "running balance"
+#~ msgstr "solde cumulatif"
+
+#~ msgid "journals"
+#~ msgstr "écritures"
+
+#~ msgid "day book"
+#~ msgstr "journal"
+
+#~ msgid "Revenue, cost of sales, gross profit, expenses and net income for a period, with comparisons."
+#~ msgstr "Produits, coût des ventes, marge brute, charges et résultat net d'une période, avec comparaisons."
+
+#~ msgid "Assets, liabilities and equity on a date, with comparisons."
+#~ msgstr "Actifs, passifs et capitaux propres à une date, avec comparaisons."
+
+#~ msgid "Statement of retained earnings"
+#~ msgstr "État des bénéfices non répartis"
+
+#~ msgid "Opening retained earnings, net income, dividends, other movements and closing retained earnings for a period, with comparisons."
+#~ msgstr "Bénéfices non répartis d'ouverture, résultat net, dividendes, autres variations et bénéfices non répartis de clôture d'une période, avec comparaisons."
+
+#~ msgid "income statement"
+#~ msgstr "état des résultats"
+
+#~ msgid "P&L"
+#~ msgstr "État des résultats"
+
+#~ msgid "BS"
+#~ msgstr "Bilan"
+
+#~ msgid "movements in equity"
+#~ msgstr "variation des capitaux propres"
+
+#~ msgid "retained earnings"
+#~ msgstr "bénéfices non répartis"
+
+#~ msgid "Name"
+#~ msgstr "Nom"
+
+#~ msgid "Asset type"
+#~ msgstr "Type d'immobilisation"
+
+#~ msgid "Purchase date"
+#~ msgstr "Date d'achat"
+
+#~ msgid "Book rate (%)"
+#~ msgstr "Taux comptable (%)"
+
+#~ msgid "Asset number"
+#~ msgstr "Numéro d'immobilisation"
+
+#~ msgid "Residual value"
+#~ msgstr "Valeur résiduelle"
