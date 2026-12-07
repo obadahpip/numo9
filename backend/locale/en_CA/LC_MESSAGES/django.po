@@ -31666,3 +31666,18 @@ msgstr ""
 
 msgid "The price of %(service)s changed since you opened the page. The total is now %(total)s — check it and buy again."
 msgstr ""
+
+msgid "record a bill for services bought in the portal"
+msgstr ""
+
+msgid "When you buy a service from your accountant in the portal, a bill from them is recorded in your books and marked paid."
+msgstr ""
+
+msgid "services bought in the portal are paid from"
+msgstr ""
+
+msgid "The bank or credit card account those bills are paid from. Empty: Stripe Clearing."
+msgstr ""
+
+msgid "Bought in the portal from %(practice)s and paid by card or debit."
+msgstr ""

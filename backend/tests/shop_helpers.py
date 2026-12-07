@@ -39,7 +39,18 @@ class ShopWorld(EngagementWorld):
         load_template(self.books, "ON")
         set_province(self.books, "ON")
         if qst:
+            from numo9.ledger.models import Account
+
             with org_context(self.books):
+                # An Ontario chart has no QST control account: a QST-registered practice adds it.
+                Account(
+                    organisation=self.books,
+                    code="2225",
+                    name_i18n={"en-ca": "QST payable"},
+                    type="liability",
+                    subtype="sales_tax_control",
+                    system_role="qst_payable",
+                ).save()
                 TaxRegistration(
                     organisation=self.books,
                     type="qst",

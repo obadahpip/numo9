@@ -33396,6 +33396,21 @@ msgstr "%(practice)s n'a pas fini de configurer sa facturation : ce service ne p
 msgid "The price of %(service)s changed since you opened the page. The total is now %(total)s — check it and buy again."
 msgstr "Le prix de %(service)s a changé depuis l'ouverture de la page. Le total est maintenant de %(total)s — vérifiez-le et achetez de nouveau."
 
+msgid "record a bill for services bought in the portal"
+msgstr "enregistrer une facture fournisseur pour les services achetés dans le portail"
+
+msgid "When you buy a service from your accountant in the portal, a bill from them is recorded in your books and marked paid."
+msgstr "Lorsque vous achetez un service à votre comptable dans le portail, sa facture est enregistrée dans vos livres et marquée payée."
+
+msgid "services bought in the portal are paid from"
+msgstr "compte de paiement des services achetés dans le portail"
+
+msgid "The bank or credit card account those bills are paid from. Empty: Stripe Clearing."
+msgstr "Le compte bancaire ou de carte de crédit qui paie ces factures. Vide : compte d'attente Stripe."
+
+msgid "Bought in the portal from %(practice)s and paid by card or debit."
+msgstr "Acheté dans le portail auprès de %(practice)s et payé par carte ou par prélèvement."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

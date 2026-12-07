@@ -23,6 +23,7 @@ class PaymentsConfig(AppConfig):
             pad,  # PAD failures (P-02-T08)
             payouts,  # noqa: F401  (payout events, P-01-T09)
             receipts,  # receipts (P-02-T10)
+            service_bills,  # the organisation's bill of a service purchase (P-03-T05)
         )
         from .matching import register
 
@@ -31,6 +32,7 @@ class PaymentsConfig(AppConfig):
         fx.register()  # USD invoices: cross-currency payment, payout clearing amounts (P-02-T09)
         receipts.register()  # receipt PDF + email on success (P-02-T10)
         pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
+        service_bills.register()  # service purchase → the organisation's paid bill (P-03-T05)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
