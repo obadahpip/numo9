@@ -2,7 +2,14 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { resolveRedirect } from "@/routing/redirects";
 import { CURRENT_ORG_COOKIE } from "@/routing/routes";
-import { buildCsp, connectSources, cspHeaderName, cspMode, generateNonce } from "@/security/csp";
+import {
+  buildCsp,
+  captchaProvider,
+  connectSources,
+  cspHeaderName,
+  cspMode,
+  generateNonce,
+} from "@/security/csp";
 import { LOCALE_COOKIE, pseudoLocaleEnabled } from "@/i18n/locales";
 import { WEB_LOCALE_HEADER, webLocaleForPath } from "@/web/locale";
 import { resolveWebRedirect, webHosts } from "@/web/redirects";
@@ -40,6 +47,9 @@ export function middleware(request: NextRequest): NextResponse {
     dev: process.env.NODE_ENV === "development",
     connectSrc: connectSources(process.env.NUMO9_CSP_CONNECT_SRC),
     storageSrc: connectSources(process.env.NUMO9_CSP_STORAGE_SRC),
+    captcha: process.env.NUMO9_CAPTCHA_SITE_KEY
+      ? captchaProvider(process.env.NUMO9_CAPTCHA_PROVIDER)
+      : null,
   });
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);

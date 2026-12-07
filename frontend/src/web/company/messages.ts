@@ -78,21 +78,9 @@ export const companyMessages = defineMessages({
     defaultMessage: "Send us a message",
     description: "Heading of the contact form section",
   },
-  formPending: {
-    id: "web.company.formPending",
-    defaultMessage: "Our contact form is coming soon.",
-    description: "Notice while the contact form (lead capture) is not available yet",
-  },
-  formPendingEmail: {
-    id: "web.company.formPendingEmail",
-    defaultMessage: "Until it arrives, write to us at this address:",
-    description:
-      "Notice while the contact form is not available, when a contact address is configured",
-  },
-  formPendingNoEmail: {
-    id: "web.company.formPendingNoEmail",
-    defaultMessage:
-      "Until it arrives, the demo and the free trial are the fastest way to see Numo9.",
-    description: "Notice while the contact form is not available, without a contact address",
+  formEmailAlternative: {
+    id: "web.company.formEmailAlternative",
+    defaultMessage: "Prefer email? Write to us at",
+    description: "Before the public contact address, under the contact form",
   },
 });

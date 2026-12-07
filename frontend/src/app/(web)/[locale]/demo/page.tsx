@@ -4,6 +4,8 @@ import { getFormatMessage } from "@/i18n/server";
 import { DemoLauncher } from "@/web/demo/DemoLauncher";
 import { demoMessages as m } from "@/web/demo/messages";
 import { WebIcon } from "@/web/icons";
+import { captchaConfig } from "@/web/leads/captchaConfig";
+import { LeadForm } from "@/web/leads/LeadForm";
 import { isWebSegment, webPath } from "@/web/locale";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
 
@@ -12,7 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: fm(m.title), description: fm(m.heroLead) };
 }
 
-/** Demo page (Q-01-T18): open an instant demo organisation (U-07) with a progress state. */
+/**
+ * Demo page (Q-01-T18): open an instant demo organisation (U-07) with a progress state; or book a
+ * guided demo with a person (Q-02-T07 lead form, preferred time).
+ */
 export default async function DemoPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const segment = isWebSegment(locale) ? locale : "en";
@@ -44,6 +49,16 @@ export default async function DemoPage({ params }: { params: Promise<{ locale: s
             </li>
           ))}
         </ul>
+      </Section>
+      <Section surface="mist" labelledBy="demo-guided" testId="demo-guided">
+        <div className="max-w-2xl rounded-web-card bg-web-paper p-6 md:p-8">
+          <LeadForm
+            type="demo"
+            locale={segment}
+            captcha={captchaConfig()}
+            headingId="demo-guided"
+          />
+        </div>
       </Section>
       <CtaBand
         id="demo-cta"

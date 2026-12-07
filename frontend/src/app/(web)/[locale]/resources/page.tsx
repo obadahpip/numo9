@@ -8,6 +8,8 @@ import { contentSource } from "@/web/content";
 import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
 import { resourcesMessages as m } from "@/web/resources/messages";
 import { longDate } from "@/web/resources/date";
+import { captchaConfig } from "@/web/leads/captchaConfig";
+import { LeadForm } from "@/web/leads/LeadForm";
 import { ButtonLink, Section } from "@/web/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -111,6 +113,16 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             ) : null}
           </nav>
         ) : null}
+      </Section>
+      <Section surface="mist" labelledBy="resources-newsletter" testId="resources-newsletter">
+        <div className="max-w-xl rounded-web-card bg-web-paper p-6 md:p-8">
+          <LeadForm
+            type="newsletter"
+            locale={segment}
+            captcha={captchaConfig()}
+            headingId="resources-newsletter"
+          />
+        </div>
       </Section>
     </main>
   );

@@ -1,33 +1,39 @@
 import type { FormatMessage } from "@/i18n";
 
+import type { CaptchaConfig } from "../leads/captchaConfig";
+import { LeadForm } from "../leads/LeadForm";
+
 import { companyMessages as m } from "./messages";
 
 /**
- * Where the contact form goes (Q-01-T19). The form, its storage, spam protection and routing are
- * Q-02 (lead capture: `Lead`, `/api/public/v1/leads/`); until Q-02 ships, this slot says plainly
- * that the form is coming and offers the configured address (`NUMO9_CONTACT_EMAIL`), if any.
- * Q-02-T07 replaces this component's body with its Contact form — the page needs no change.
+ * The contact form (Q-01-T19 slot, Q-02-T07 form): the Contact lead form (`LeadForm`, stored as a
+ * `Lead`, routed and acknowledged — Q-02) and, when configured, the public address
+ * (`NUMO9_CONTACT_EMAIL`) as another way to reach us.
  */
-export function ContactFormSlot({ fm, email }: { fm: FormatMessage; email: string | null }) {
+export function ContactFormSlot({
+  fm,
+  email,
+  locale,
+  captcha = null,
+}: {
+  fm: FormatMessage;
+  email: string | null;
+  locale: string;
+  captcha?: CaptchaConfig | null;
+}) {
   return (
-    <div
-      role="status"
-      data-testid="contact-form-pending"
-      className="rounded-web-card border-2 border-dashed border-web-rule bg-web-paper p-6 md:p-8"
-    >
-      <p className="text-lg font-bold">{fm(m.formPending)}</p>
-      <p className="mt-2 text-web-text-muted">
-        {email ? (
-          <>
-            {fm(m.formPendingEmail)}{" "}
-            <a href={`mailto:${email}`} className="font-semibold text-web-link underline">
-              {email}
-            </a>
-          </>
-        ) : (
-          fm(m.formPendingNoEmail)
-        )}
-      </p>
+    <div className="flex flex-col gap-6">
+      <div className="rounded-web-card border border-web-rule bg-web-paper p-6 md:p-8">
+        <LeadForm type="contact" locale={locale} captcha={captcha} headingLevel={3} />
+      </div>
+      {email ? (
+        <p className="text-web-text-muted" data-testid="contact-email">
+          <span className="me-1">{fm(m.formEmailAlternative)}</span>
+          <a href={`mailto:${email}`} className="font-semibold text-web-link underline">
+            {email}
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }

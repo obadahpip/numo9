@@ -31,7 +31,7 @@ catalogue are marked in their message file header ("original wording, for client
 | Article: GST/HST filing frequency | `/en/resources/gst-hst-filing-frequency` | CMS blog post | Placeholder (published) | Approve or replace; check figures against the CRA's current rules | ☐ |
 | Article: revisions instead of voids | `/en/resources/revise-invoices-instead-of-voiding` | CMS blog post | Placeholder (published) | Approve or replace | ☐ |
 | About | `/en/about` | CMS `about` | Placeholder | The company's own story, team | ☐ |
-| Contact | `/en/contact` | CMS `contact` + catalogue `web.company.*` | Placeholder | Intro; public contact address (`NUMO9_CONTACT_EMAIL`); form arrives with Q-02 | ☐ |
+| Contact | `/en/contact` | CMS `contact` + catalogue `web.company.*` | Placeholder | Intro; public contact address (`NUMO9_CONTACT_EMAIL`); contact form (Q-02-T07) | ☐ |
 | Terms of service | `/en/legal/terms` | CMS `legal-terms` | Draft (not published) | Full approved text | ☐ |
 | Privacy policy (PIPEDA / Law 25) | `/en/legal/privacy` | CMS `legal-privacy` | Draft (not published) | Full approved text, privacy officer, storage locations | ☐ |
 | Acceptable use | `/en/legal/acceptable-use` | CMS `legal-acceptable-use` | Draft (not published) | Full approved text | ☐ |

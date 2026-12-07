@@ -125,3 +125,31 @@ is submitted, and it disappears with the tab.
   dropped server-side too).
 
 First touch wins: a later page with other UTM parameters in the same tab does not replace it.
+
+## Website forms (Q-02-T07)
+
+`frontend/src/web/leads/LeadForm.tsx` — one component, four forms (`FORMS` holds what each shows
+and requires — the server's rules):
+
+| Form | Page | Fields (required **bold**) |
+|---|---|---|
+| Contact | `/contact` | **name**, **email**, company, province, **message**, product-news consent |
+| Book a guided demo | `/demo` | **name**, **work email**, phone, **business name**, **province**, preferred time (morning / afternoon / any, Eastern), preferred date (≥ today), message, product-news consent |
+| Accountant partnership | `/accountants` | **name**, **email**, **firm name**, **province**, number of clients, message, product-news consent |
+| Newsletter | `/resources` | **email**, **newsletter consent** (unticked, required) |
+
+Behaviour (wireframes Q-02.1 / Q-02.2): labels above fields; inline errors on blur and on submit
+(border + text, `aria-invalid`, `aria-describedby`) and the funnels' error summary (`role="alert"`,
+focused, links to fields); one request, button disabled while sending; success replaces the form
+(heading focused, `role="status"`); 429, CAPTCHA refusal and network / server failures keep what
+was typed. Hidden: the honeypot `website` (off-screen, `aria-hidden`, `tabindex=-1`) and the
+first-touch source (`leadSource()`, T06). Consent wording comes from message keys that must equal
+the backend's current version (`tests/test_leads_consent_wording.py`); the forms send
+`consent_text_version` (`CONSENT_VERSION` in `web/leads/api.ts`).
+
+CAPTCHA: with `NUMO9_CAPTCHA_PROVIDER` (`turnstile` / `hcaptcha`) and `NUMO9_CAPTCHA_SITE_KEY` set
+on the website, the widget loads (explicit render, visitor's language) and its token is sent; the
+Content Security Policy then allows the provider's origins (`CAPTCHA_SOURCES` in
+`security/csp.ts`), and only then. Without them nothing loads.
+
+Analytics: a `lead_submitted` event with the form type only (cookie-less, Q-01-T26).
