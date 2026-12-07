@@ -20,7 +20,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from numo9.audit.context import audit_context, user_label
+from numo9.audit.context import audit_context, explicit_meta, user_label
 from numo9.audit.mixins import raw_state
 from numo9.audit.models import ActorKind
 from numo9.audit.service import record
@@ -33,12 +33,18 @@ RENUMBERED = "ledger.account.renumbered"
 
 @contextmanager
 def acting_as(actor: Any) -> Iterator[None]:
-    """Attribute the block's audit events to ``actor`` (a user) when one is given."""
+    """Attribute the block's audit events to ``actor`` (a user) when one is given; the enclosing
+    audit context's ``meta`` (an import's source, file and row — T-01-T44) is kept."""
     if actor is None or not getattr(actor, "is_authenticated", False):
         with nullcontext():
             yield
         return
-    with audit_context(kind=ActorKind.USER.value, user=actor, label=user_label(actor)):
+    with audit_context(
+        kind=ActorKind.USER.value,
+        user=actor,
+        label=user_label(actor),
+        meta=explicit_meta(),  # what the enclosing block says about the change stays
+    ):
         yield
 
 

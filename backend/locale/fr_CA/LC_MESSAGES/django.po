@@ -35729,6 +35729,24 @@ msgstr "Vos livres sont maintenant dans Numo9"
 msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
 msgstr "Le transfert depuis Xero est finalisé : les livres concordent avec Xero et tout est verrouillé jusqu’au %(date)s."
 
+msgid "When"
+msgstr "Quand"
+
+msgid "Source file"
+msgstr "Fichier source"
+
+msgid "Source row"
+msgstr "Ligne source"
+
+msgid "Before → after"
+msgstr "Avant → après"
+
+msgid "Import audit"
+msgstr "Audit de l’importation"
+
+msgid "Import audit report"
+msgstr "Rapport d’audit de l’importation"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

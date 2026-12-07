@@ -34005,3 +34005,21 @@ msgstr ""
 
 msgid "The move from Xero is finalised: the books tie out to Xero and everything up to %(date)s is locked."
 msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Source file"
+msgstr ""
+
+msgid "Source row"
+msgstr ""
+
+msgid "Before → after"
+msgstr ""
+
+msgid "Import audit"
+msgstr ""
+
+msgid "Import audit report"
+msgstr ""

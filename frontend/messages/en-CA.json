@@ -15478,6 +15478,23 @@
       "notOk": "To do: {message}",
       "ok": "Done: {message}",
       "refused": "Not finalised: {reason}"
+    },
+    "audit": {
+      "all": "Everything",
+      "colAction": "Action",
+      "colChanges": "Before → after",
+      "colRecord": "Record",
+      "colSource": "Source",
+      "colWhen": "When",
+      "count": "{count, plural, one {# change} other {# changes}}",
+      "created": "Created",
+      "exportAs": "Export {format}",
+      "filter": "Show",
+      "other": "Posted and other",
+      "show": "Show the import audit report",
+      "source": "{file}, row {row}",
+      "title": "What the import wrote",
+      "updated": "Updated"
     }
   },
   "profile": {

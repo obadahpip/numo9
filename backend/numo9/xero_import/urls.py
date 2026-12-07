@@ -13,6 +13,10 @@ urlpatterns = [
     path(f"{BATCH}/tieout", api.BatchTieoutView.as_view(), name="xero-import-tieout"),
     path(f"{BATCH}/exceptions", api.BatchExceptionsView.as_view(), name="xero-import-exceptions"),
     path(f"{BATCH}/undo", api.BatchUndoView.as_view(), name="xero-import-undo"),
+    path(f"{BATCH}/audit", api.BatchAuditView.as_view(), name="xero-import-audit"),
+    path(
+        f"{BATCH}/audit/export", api.BatchAuditExportView.as_view(), name="xero-import-audit-export"
+    ),
     path(f"{BATCH}/finalise", api.BatchFinaliseView.as_view(), name="xero-import-finalise"),
     path(
         f"{BATCH}/exceptions/fix",

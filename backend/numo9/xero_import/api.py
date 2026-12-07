@@ -778,6 +778,72 @@ class BatchFinaliseView(APIView):
         return Response(result)
 
 
+class BatchAuditView(APIView):
+    """``GET audit?action=&record_type=&offset=&limit=`` — the import audit report (T-01-T50):
+    every record the batch created or changed with its source file / row and before → after."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_audit_report",
+        parameters=[
+            OpenApiParameter("action", str, enum=["created", "updated", "other"]),
+            OpenApiParameter("record_type", str),
+            OpenApiParameter("offset", int),
+            OpenApiParameter("limit", int),
+        ],
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .audit_report import audit_rows
+
+        batch = get_batch(public_id)
+        rows = audit_rows(
+            batch,
+            action=request.query_params.get("action", ""),
+            record_type=request.query_params.get("record_type", ""),
+        )
+        offset = max(0, int(request.query_params.get("offset") or 0))
+        limit = min(PAGE_MAX * 10, max(1, int(request.query_params.get("limit") or PAGE)))
+        return Response(
+            {"count": len(rows), "results": [r.as_dict() for r in rows[offset : offset + limit]]}
+        )
+
+
+class BatchAuditExportView(APIView):
+    """``GET audit/export?file_type=csv|xlsx|pdf&action=&record_type=`` — the screen's rows."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_audit_export",
+        parameters=[
+            OpenApiParameter("file_type", str, enum=["csv", "xlsx", "pdf"]),
+            OpenApiParameter("action", str),
+            OpenApiParameter("record_type", str),
+        ],
+        responses={200: OpenApiTypes.BINARY},
+    )
+    def get(self, request: Request, org: Any, public_id: Any) -> HttpResponse:
+        from .audit_report import export
+
+        batch = get_batch(public_id)
+        file_type = request.query_params.get("file_type", "csv")
+        if file_type not in ("csv", "xlsx", "pdf"):
+            raise serializers.ValidationError({"file_type": [_("Choose CSV, XLSX or PDF.")]})
+        content, mime, name = export(
+            batch,
+            file_type,
+            action=request.query_params.get("action", ""),
+            record_type=request.query_params.get("record_type", ""),
+        )
+        response = HttpResponse(content, content_type=mime)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        return response
+
+
 class BatchDryRunRowsView(APIView):
     """``GET dry-run/rows?export_type=&action=&offset=&limit=`` — the report's rows (T-01-T30)."""
 

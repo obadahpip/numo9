@@ -4,6 +4,7 @@
 import { MoveToNumo9 } from "./MoveToNumo9";
 import { DryRunReport } from "./DryRunReport";
 import { FinaliseStep } from "./FinaliseStep";
+import { ImportAuditReport } from "./ImportAuditReport";
 import { ImportExceptions } from "./ImportExceptions";
 import { ImportStep } from "./ImportStep";
 import { ReviewStep } from "./ReviewStep";
@@ -26,6 +27,7 @@ export function MoveToNumo9Screen({ org }: { org: string }) {
             extra={
               <>
                 <ImportExceptions org={org} batch={slot.batch} />
+                <ImportAuditReport org={org} batch={slot.batch} />
                 <UndoImport org={org} batch={slot.batch} onUndone={slot.reload} />
               </>
             }

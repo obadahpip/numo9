@@ -237,6 +237,16 @@ export interface FinaliseChecklist {
   finalise: { locks: string[]; lock_date: string; archived: string[] } | null;
 }
 
+export interface AuditReportRow {
+  when: string;
+  action: string;
+  record_type: string;
+  record: string;
+  file: string;
+  row: string;
+  changes: string;
+}
+
 export interface Refusal {
   code: string;
   detail: string;
@@ -343,6 +353,13 @@ export const xeroImportApi = {
       `${batchUrl(org, batch)}/finalise`,
       { method: "POST", body: { confirm } },
     ),
+  auditReport: (org: string, batch: string, filters: { action?: string; record_type?: string }) => {
+    const params = new URLSearchParams({ limit: "2000" });
+    for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+    return apiRequest<{ count: number; results: AuditReportRow[] }>(
+      `${batchUrl(org, batch)}/audit?${params.toString()}`,
+    );
+  },
   tieout: (org: string, batch: string) =>
     apiRequest<Tieout>(`${batchUrl(org, batch)}/tieout`, { method: "POST" }),
   tieoutReport: (org: string, batch: string) =>
@@ -369,4 +386,15 @@ export function dryRunExportUrl(
   const params = new URLSearchParams({ file_type: fileType });
   for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
   return `${batchUrl(org, batch)}/dry-run/export?${params.toString()}`;
+}
+
+export function auditExportUrl(
+  org: string,
+  batch: string,
+  fileType: "csv" | "xlsx" | "pdf",
+  filters: { action?: string; record_type?: string },
+): string {
+  const params = new URLSearchParams({ file_type: fileType });
+  for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+  return `${batchUrl(org, batch)}/audit/export?${params.toString()}`;
 }

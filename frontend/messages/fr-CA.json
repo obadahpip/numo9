@@ -15478,6 +15478,23 @@
       "notOk": "À faire : {message}",
       "ok": "Fait : {message}",
       "refused": "Non finalisé : {reason}"
+    },
+    "audit": {
+      "all": "Tout",
+      "colAction": "Action",
+      "colChanges": "Avant → après",
+      "colRecord": "Enregistrement",
+      "colSource": "Source",
+      "colWhen": "Quand",
+      "count": "{count, plural, one {# modification} other {# modifications}}",
+      "created": "Créés",
+      "exportAs": "Exporter en {format}",
+      "filter": "Afficher",
+      "other": "Comptabilisés et autres",
+      "show": "Afficher le rapport d’audit de l’importation",
+      "source": "{file}, ligne {row}",
+      "title": "Ce que l’importation a écrit",
+      "updated": "Modifiés"
     }
   },
   "profile": {
