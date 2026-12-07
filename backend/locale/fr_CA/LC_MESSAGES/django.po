@@ -35495,6 +35495,15 @@ msgstr "Aucun compte %(role)s pour la répartition du compte 820."
 msgid "Xero trial balance at %(date)s"
 msgstr "Balance de vérification Xero au %(date)s"
 
+msgid "This report is as at %(as_at)s: the open documents must be as at %(day)s, the day before the conversion date."
+msgstr "Ce rapport est au %(as_at)s : les documents ouverts doivent être au %(day)s, la veille de la date de conversion."
+
+msgid "%(what)s is a credit, not a document owed: enter it as a correcting opening journal after the import."
+msgstr "%(what)s est un crédit, pas un document dû : saisissez-le dans une écriture d’ouverture corrective après l’importation."
+
+msgid "%(contact)s isn't among the imported contacts."
+msgstr "%(contact)s ne figure pas parmi les contacts importés."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

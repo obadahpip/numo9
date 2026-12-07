@@ -33771,3 +33771,12 @@ msgstr ""
 
 msgid "Xero trial balance at %(date)s"
 msgstr ""
+
+msgid "This report is as at %(as_at)s: the open documents must be as at %(day)s, the day before the conversion date."
+msgstr ""
+
+msgid "%(what)s is a credit, not a document owed: enter it as a correcting opening journal after the import."
+msgstr ""
+
+msgid "%(contact)s isn't among the imported contacts."
+msgstr ""
