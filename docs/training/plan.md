@@ -29,7 +29,7 @@ Every role has at least one core session.
 
 | Id | Session | Script | Chapters | Recording length | Live Q&A |
 |---|---|---|---|---|---|
-| S01 | Platform console: packages and prices, founding counter, demo manager, support sign-in audit, feature flags, monitoring and backups | `scripts/s01-platform-owner.md` | 6 | 35 min | 30 min |
+| S01 | Platform console: packages and prices, founding counter, demo manager, support sign-in audit, feature flags, monitoring and backups | [Script](scripts/s01-platform-owner.md) | 6 | 35 min | 30 min |
 | S02 | Accountant workspace: directory, groups and tags, saved views, bulk edit, practice home, staff assignment | `scripts/s02-accountant-workspace.md` | 6 | 30 min | 30 min |
 | S03 | Move from Xero: wizard, mapping review, reconciliation, finalise | `scripts/s03-move-from-xero.md` | 5 | 30 min | 30 min |
 | S04 | Core books: chart of accounts, journals, sales incl. revision 101-1, purchases with 3-way match, banking without feeds, rules, reconciliation | `scripts/s04-core-books.md` | 7 | 50 min | 45 min |
