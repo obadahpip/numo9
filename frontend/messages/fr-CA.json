@@ -13322,7 +13322,8 @@
       "subscribeTo": "S'abonner maintenant à {package}",
       "unlimitedUsers": "Utilisateurs illimités",
       "users": "{count, plural, one {Jusqu'à # utilisateur} other {Jusqu'à # utilisateurs}}",
-      "yearly": "Annuel"
+      "yearly": "Annuel",
+      "packagesHeading": "Choisir un forfait"
     },
     "footer": {
       "about": "À propos",
@@ -13571,6 +13572,65 @@
       "searchHint": "Tapez un mot comme paie, prix ou démo.",
       "serverBody": "Ce n'est pas de votre faute. Réessayez dans un moment ou retournez à la page d'accueil.",
       "serverTitle": "Un problème est survenu de notre côté"
+    },
+    "productPages": {
+      "ctaBody": "30 jours gratuits, tous les produits inclus. Aucune carte requise pour commencer.",
+      "ctaTitle": "Commencez avec vos propres livres",
+      "explore": "Découvrir {product}",
+      "fallbackLead": "{line}. Essayez-le gratuitement pendant 30 jours avec vos propres livres, ou ouvrez d’abord l’entreprise de démonstration.",
+      "otherProducts": "Fonctionne avec le reste de Numo9",
+      "overviewHeading": "Cinq produits. Une seule comptabilité.",
+      "overviewLead": "Choisissez les produits dont votre entreprise a besoin aujourd’hui et ajoutez-en d’autres plus tard. Chaque produit inscrit ses écritures dans le même grand livre : rien n’est saisi deux fois.",
+      "overviewTitle": "Produits",
+      "seePackages": "Voir les forfaits",
+      "startTrial": "Commencer l’essai gratuit"
+    },
+    "company": {
+      "aboutLead": "Numo9 est un logiciel de comptabilité pour les entreprises canadiennes et les comptables qui les servent.",
+      "aboutTitle": "À propos de Numo9",
+      "accountantsBody": "Votre compte de cabinet est gratuit. Configurez-le en quelques minutes.",
+      "accountantsLink": "Pour les comptables",
+      "accountantsTitle": "Comptables et teneurs de livres",
+      "contactLead": "Des questions sur les forfaits, le transfert de vos livres ou le travail avec votre comptable?",
+      "contactTitle": "Nous joindre",
+      "customersBody": "Connectez-vous et ouvrez l’Aide depuis n’importe quel écran pour joindre le soutien.",
+      "customersLink": "Se connecter",
+      "customersTitle": "Déjà client?",
+      "demoBody": "Ouvrez une entreprise de démonstration avec des données d’exemple en quelques secondes.",
+      "demoLink": "Essayer la démo",
+      "demoTitle": "Voir Numo9 maintenant",
+      "formPending": "Notre formulaire de contact arrive bientôt.",
+      "formPendingEmail": "D’ici là, écrivez-nous à cette adresse :",
+      "formPendingNoEmail": "D’ici là, la démo et l’essai gratuit sont la façon la plus rapide de découvrir Numo9.",
+      "formTitle": "Envoyez-nous un message",
+      "waysTitle": "Trouvez la bonne porte"
+    },
+    "legal": {
+      "contact": "Nous joindre",
+      "eyebrow": "Mentions légales",
+      "otherPages": "Pages juridiques",
+      "pendingBody": "Le texte définitif de cette page sera publié ici avant l’ouverture de Numo9 à la clientèle. Des questions d’ici là? Communiquez avec nous.",
+      "pendingTitle": "Cette page est en cours de finalisation",
+      "updated": "Dernière mise à jour : {date}"
+    },
+    "resources": {
+      "backToList": "Toutes les ressources",
+      "breadcrumb": "Fil d’Ariane",
+      "byline": "Par {author}",
+      "ctaBody": "30 jours gratuits, tous les produits inclus. Aucune carte requise pour commencer.",
+      "ctaTitle": "Voyez-le avec vos propres livres",
+      "emptyBody": "D’ici là, l’entreprise de démonstration présente chaque produit avec des données d’exemple — sans inscription.",
+      "emptyTitle": "Les premiers guides arrivent bientôt",
+      "lead": "Des guides clairs sur la tenue de livres, les taxes de vente et la paie au Canada — et sur la façon dont Numo9 s’en occupe.",
+      "newer": "Articles plus récents",
+      "older": "Articles plus anciens",
+      "openDemo": "Essayer la démo",
+      "pageOf": "Page {page} sur {pages}",
+      "pagination": "Pages d’articles",
+      "published": "Publié le {date}",
+      "publishedBy": "Publié le {date} · Par {author}",
+      "startTrial": "Commencer l’essai gratuit",
+      "title": "Ressources"
     }
   },
   "subscribe": {

@@ -61,7 +61,8 @@ def test_upload_stores_original_and_renditions(s3: str) -> None:
     assert asset.renditions["960"]["height"] == 480
     folder = asset.file_key.rsplit("/", 1)[0]
     assert objects(s3) == sorted(
-        [asset.file_key, f"{folder}/w480.webp", f"{folder}/w960.webp", f"{folder}/w1600.webp"]
+        [asset.file_key]
+        + [f"{folder}/w{w}.{ext}" for w in (480, 960, 1600) for ext in ("webp", "avif")]
     )
     small = media.upload(png(600, 300), "small.png", alt_text_en="Logo")
     assert list(small.renditions) == ["480"]  # never wider than the original
@@ -130,3 +131,32 @@ def test_public_redirect_and_page_media_urls(s3: str) -> None:
     MediaAsset.objects.filter(pk=asset.pk).update(archived_at="2026-12-01T00:00:00Z")
     gone = Client().get(entry["url"])
     assert gone.status_code == 404 and gone.json()["code"] == "cms.media.gone"
+
+
+def test_avif_renditions_beside_webp(s3: str) -> None:
+    """Q-01-T22: every rendition also in AVIF, smaller than its WebP; the website asks for it."""
+    out = io.BytesIO()
+    # a photo-like image (gradient + noise), where the formats differ — not a flat colour
+    noise = Image.effect_noise((1200, 800), 24).convert("RGB")
+    gradient = Image.linear_gradient("L").resize((1200, 800)).convert("RGB")
+    Image.blend(noise, gradient, 0.6).save(out, "JPEG", quality=92)
+    asset = media.upload(out.getvalue(), "photo.jpg", alt_text_en="Bookkeeper at work")
+    rendition = asset.renditions["960"]
+    assert rendition["avif_key"].endswith("/w960.avif")
+    assert 0 < rendition["avif_size"] < rendition["size"]
+    entry = media.url_entry(asset)
+    assert entry["renditions"][1] == {
+        "width": 960,
+        "url": f"/api/public/v1/cms/media/{asset.public_id}/?w=960",
+        "avif_url": f"/api/public/v1/cms/media/{asset.public_id}/?w=960&type=avif",
+    }
+    avif = Client().get(entry["renditions"][1]["avif_url"])
+    assert avif.status_code == 302 and "/w960.avif" in avif["Location"]
+    assert "/w960.webp" in Client().get(entry["renditions"][1]["url"])["Location"]
+    # images uploaded before AVIF renditions existed: WebP only, never a broken address
+    MediaAsset.objects.filter(pk=asset.pk).update(
+        renditions={"960": {"key": rendition["key"], "height": 640, "size": rendition["size"]}}
+    )
+    asset.refresh_from_db()
+    assert "avif_url" not in media.url_entry(asset)["renditions"][0]
+    assert media.pick(asset, 900, "avif") == (rendition["key"], "image/webp")

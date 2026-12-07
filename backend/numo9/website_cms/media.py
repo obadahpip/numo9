@@ -56,15 +56,22 @@ def _key(filename: str) -> str:
     return f"cms/{now:%Y}/{now:%m}/{secrets.token_hex(8)}/{safe_filename(filename)}"
 
 
-def _rendition(image: Image.Image, width: int) -> tuple[bytes, int]:
+def _resized(image: Image.Image, width: int) -> Image.Image:
     height = max(1, round(image.height * width / image.width))
     copy = image.copy()
     if copy.mode not in ("RGB", "RGBA"):
         copy = copy.convert("RGBA" if "transparency" in copy.info else "RGB")
-    resized = copy.resize((width, height), Image.Resampling.LANCZOS)
+    return copy.resize((width, height), Image.Resampling.LANCZOS)
+
+
+def _encode(resized: Image.Image, image_format: str) -> bytes:
+    """WebP for every browser; AVIF (Q-01-T22) — about a third smaller again — where supported."""
     out = io.BytesIO()
-    resized.save(out, "WEBP", quality=82, method=4)
-    return out.getvalue(), height
+    if image_format == "AVIF":
+        resized.save(out, "AVIF", quality=60, speed=6)
+    else:
+        resized.save(out, "WEBP", quality=82, method=4)
+    return out.getvalue()
 
 
 def upload(
@@ -98,10 +105,18 @@ def upload(
     for width in RENDITION_WIDTHS:
         if width >= image.width:
             continue
-        rendered, height = _rendition(image, width)
-        rendition_key = f"{key.rsplit('/', 1)[0]}/w{width}.webp"
-        put_bytes(rendition_key, rendered, "image/webp")
-        renditions[str(width)] = {"key": rendition_key, "height": height, "size": len(rendered)}
+        resized = _resized(image, width)
+        folder = key.rsplit("/", 1)[0]
+        webp, avif = _encode(resized, "WEBP"), _encode(resized, "AVIF")
+        put_bytes(f"{folder}/w{width}.webp", webp, "image/webp")
+        put_bytes(f"{folder}/w{width}.avif", avif, "image/avif")
+        renditions[str(width)] = {
+            "key": f"{folder}/w{width}.webp",
+            "height": resized.height,
+            "size": len(webp),
+            "avif_key": f"{folder}/w{width}.avif",
+            "avif_size": len(avif),
+        }
     asset = MediaAsset.objects.create(
         file_key=key,
         filename=filename[:255],
@@ -124,28 +139,39 @@ def upload(
     return asset
 
 
-def public_path(asset: MediaAsset, width: int | None = None) -> str:
+def public_path(asset: MediaAsset, width: int | None = None, image_format: str = "") -> str:
     base = f"/api/public/v1/cms/media/{asset.public_id}/"
-    return f"{base}?w={width}" if width else base
+    if not width:
+        return base
+    return f"{base}?w={width}&type=avif" if image_format == "avif" else f"{base}?w={width}"
 
 
 def url_entry(asset: MediaAsset) -> dict[str, Any]:
-    """The addresses the public API adds to each media entry (``public.MEDIA_URL_BUILDERS``)."""
-    return {
-        "url": public_path(asset),
-        "renditions": [
-            {"width": int(w), "url": public_path(asset, int(w))}
-            for w in sorted(asset.renditions, key=int)
-        ],
-    }
+    """The addresses the public API adds to each media entry (``public.MEDIA_URL_BUILDERS``).
+
+    Each rendition has its WebP address and, for images uploaded since Q-01-T22, an AVIF one.
+    """
+    renditions = []
+    for w in sorted(asset.renditions, key=int):
+        entry: dict[str, Any] = {"width": int(w), "url": public_path(asset, int(w))}
+        if asset.renditions[w].get("avif_key"):
+            entry["avif_url"] = public_path(asset, int(w), "avif")
+        renditions.append(entry)
+    return {"url": public_path(asset), "renditions": renditions}
 
 
-def pick(asset: MediaAsset, wanted: int | None) -> tuple[str, str]:
-    """(key, type) of the smallest rendition at least ``wanted`` wide, else the original."""
+def pick(asset: MediaAsset, wanted: int | None, image_format: str = "") -> tuple[str, str]:
+    """(key, type) of the smallest rendition at least ``wanted`` wide, else the original.
+
+    ``image_format="avif"`` picks that rendition's AVIF copy when it has one (WebP otherwise).
+    """
     if wanted:
         for width in sorted(asset.renditions, key=int):
             if int(width) >= wanted:
-                return asset.renditions[width]["key"], "image/webp"
+                rendition = asset.renditions[width]
+                if image_format == "avif" and rendition.get("avif_key"):
+                    return rendition["avif_key"], "image/avif"
+                return rendition["key"], "image/webp"
     return asset.file_key, asset.content_type
 
 
@@ -157,7 +183,10 @@ class PublicMediaView(APIView):
     @extend_schema(
         operation_id="public_cms_media",
         summary="Website image: redirect to a short-lived signed address (original or rendition)",
-        parameters=[OpenApiParameter("w", OpenApiTypes.INT, description="Wanted width (px)")],
+        parameters=[
+            OpenApiParameter("w", OpenApiTypes.INT, description="Wanted width (px)"),
+            OpenApiParameter("type", OpenApiTypes.STR, description="avif: the AVIF rendition"),
+        ],
         responses={302: None},
         auth=[],
     )
@@ -166,7 +195,11 @@ class PublicMediaView(APIView):
         if asset is None:
             raise api_error(errors.MEDIA_NOT_FOUND_PUBLIC)
         width_text = request.query_params.get("w", "")
-        key, mime = pick(asset, int(width_text) if width_text.isdigit() else None)
+        key, mime = pick(
+            asset,
+            int(width_text) if width_text.isdigit() else None,
+            request.query_params.get("type", ""),
+        )
         signed = signed_key_url(key, name=asset.filename, mime=mime)
         response = HttpResponseRedirect(signed.url)
         response["Cache-Control"] = f"public, max-age={REDIRECT_MAX_AGE}"

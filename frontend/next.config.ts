@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Design-system workspace package (A-10): shipped as TypeScript/CSS source, compiled by Next.
   transpilePackages: ["@numo9/ui"],
+  experimental: {
+    // Q-01-T22: import only the @numo9/ui modules a page uses — the barrel otherwise put every
+    // client component of the design system (dialogs, grids, pickers: ~130 kB gzip) on every page.
+    optimizePackageImports: ["@numo9/ui"],
+  },
+  // Q-01-T22: next/image serves AVIF first, then WebP.
+  images: { formats: ["image/avif", "image/webp"] },
   // Self-contained server bundle for the Docker runtime image. Opt-in via NEXT_OUTPUT=standalone
   // (set in frontend/Dockerfile) because standalone tracing creates symlinks, which plain
   // Windows hosts cannot create without Developer Mode.

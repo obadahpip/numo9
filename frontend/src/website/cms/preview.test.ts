@@ -78,6 +78,21 @@ describe("preview route", () => {
     expect(calls[0]).toContain("/api/public/v1/cms/preview/?token=signed%3Atoken");
   });
 
+  it("a CMS page the website shows opens at its website address (Q-01-T10)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json(
+          cmsPageFixture({ key: "products-payroll", slug: "products-payroll", preview: true }),
+        ),
+      ),
+    );
+    const response = await openPreview(
+      new Request("https://www.numo9.test/api/cms/preview?token=t"),
+    );
+    expect(response.headers.get("location")).toBe("https://www.numo9.test/en/products/payroll");
+  });
+
   it("an invalid or missing token changes nothing", async () => {
     vi.stubGlobal("fetch", backend(false));
     const bad = await openPreview(new Request("https://www.numo9.test/api/cms/preview?token=x"));

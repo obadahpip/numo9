@@ -35,7 +35,10 @@ def exported() -> dict[str, Any]:
 def test_initial_page_set_round_trips_identically() -> None:
     out = StringIO()
     call_command("cms_import", stdout=out)
-    assert "14 pages created, 14 revisions saved, 9 published, 4 FAQ items" in out.getvalue()
+    assert (
+        "15 pages created, 15 revisions saved, 10 published, 4 FAQ items, 2 blog posts written"
+        in out.getvalue()
+    )
     seed = json.loads(SEED.read_text(encoding="utf-8"))
     assert exported() == seed
     assert (
@@ -57,7 +60,7 @@ def test_reimport_changes_nothing() -> None:
     revisions = PageRevision.objects.count()
     report = import_data(json.loads(SEED.read_text(encoding="utf-8")))
     assert (report.pages_created, report.revisions_saved, report.published) == (0, 0, 0)
-    assert report.unchanged == 14 and PageRevision.objects.count() == revisions
+    assert report.unchanged == 15 and PageRevision.objects.count() == revisions
     assert FAQItem.objects.count() == 4
 
 
@@ -130,3 +133,37 @@ def test_invalid_file_imports_nothing(tmp_path: Path) -> None:
     broken.write_text("{not json", encoding="utf-8")
     with pytest.raises(CommandError, match="Can't read"):
         call_command("cms_import", str(broken), stdout=StringIO())
+
+
+def test_initial_page_set_has_content_for_every_page() -> None:
+    """Q-01-T25: every website page has content; placeholders are marked for client review."""
+    seed = json.loads(SEED.read_text(encoding="utf-8"))
+    pages = {p["key"]: p["locales"][0] for p in seed["pages"]}
+    for code in ("accounting", "tax", "payroll", "inventory", "finance"):
+        blocks = [b["type"] for b in pages[f"products-{code}"]["blocks"]]
+        assert blocks == ["hero", "product_highlight", "feature_grid", "faq", "cta"], code
+    for doc in ("terms", "privacy", "acceptable-use", "cookies", "security"):
+        legal = pages[f"legal-{doc}"]
+        html = legal["blocks"][0]["data"]["html"]
+        assert not legal["published"], doc  # legal text is never live before the client approves
+        assert "Draft for client review" in html and html.count("<h2>") >= 2, doc
+    for key in ("about", "contact"):
+        assert pages[key]["published"]
+        assert "for client review" in pages[key]["blocks"][0]["data"]["html"]
+    assert len(seed["blog"]) == 2
+    assert all(
+        p["status"] == "published" and "written for client review" in p["body"]
+        for p in seed["blog"]
+    )
+    call_command("cms_import", stdout=StringIO())
+    client = Client()
+    assert client.get("/api/public/v1/cms/pages/en-ca/contact/").status_code == 200
+    assert client.get("/api/public/v1/cms/pages/en-ca/legal-terms/").status_code == 404
+    listing = client.get("/api/public/v1/cms/blog/en-ca/").json()
+    assert [p["slug"] for p in listing["results"]] == [
+        "gst-hst-filing-frequency",
+        "revise-invoices-instead-of-voiding",
+    ]
+    assert PageRevision.objects.filter(page_locale__page__key="contact").get().note == (
+        "Initial page set: placeholder copy for client review"
+    )

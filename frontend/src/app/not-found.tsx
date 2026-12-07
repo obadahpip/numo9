@@ -1,4 +1,4 @@
-import { BUTTON_BASE, ExplainPanel } from "@numo9/ui";
+import { BUTTON_BASE, ExplainPanel } from "@numo9/ui/server-safe";
 import Link from "next/link";
 
 import { NotFoundSearch } from "@/components/NotFoundSearch";

@@ -11,7 +11,7 @@ import {
   ProductHighlightBlock,
   RichTextBlock,
   type WebImage,
-} from "@numo9/ui";
+} from "@numo9/ui/server-safe";
 
 import type { FormatMessage } from "@/i18n";
 
@@ -56,6 +56,11 @@ export function imageOf(page: CmsPage, id: string | undefined): WebImage | undef
           ", ",
         )
       : undefined,
+    // AVIF first where the browser takes it (Q-01-T22) — only when every rendition has one
+    avifSrcSet:
+      renditions.length && renditions.every((r) => r.avif_url)
+        ? renditions.map((r) => `${r.avif_url} ${r.width}w`).join(", ")
+        : undefined,
     sizes: renditions.length ? "(min-width: 768px) 50vw, 100vw" : undefined,
   };
 }

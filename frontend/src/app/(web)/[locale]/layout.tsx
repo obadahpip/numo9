@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { defineMessages } from "@/i18n";
 import { getFormatMessage } from "@/i18n/server";
+import { webFont } from "@/web/fonts";
 import { SiteFooter } from "@/web/layout/SiteFooter";
 import { SiteHeader } from "@/web/layout/SiteHeader";
 import { WebAnalytics } from "@/web/layout/WebAnalytics";
@@ -78,7 +79,7 @@ export default async function WebLayout({
   return (
     <div
       data-site="web"
-      className="flex min-h-screen flex-col bg-web-paper text-base text-web-text [overflow-wrap:anywhere]"
+      className={`${webFont.className} flex min-h-screen flex-col bg-web-paper text-base text-web-text [overflow-wrap:anywhere]`}
     >
       <SiteHeader segment={locale} />
       {children}

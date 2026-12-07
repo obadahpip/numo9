@@ -4,6 +4,9 @@ The words, images, blog posts and FAQs of the public Numo9 website live in the *
 You change them in your browser — no developer and no deploy needed. Changes go live when you
 publish them, usually within seconds.
 
+Which website page shows which CMS page, how links and French pages behave, articles, legal pages
+and the review checklist: see the [website content-editing guide](website-content-guide.md).
+
 ## Before you start
 
 - You need a Numo9 staff account with the **Content editor** role (or Platform owner). Ask the

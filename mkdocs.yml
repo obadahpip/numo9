@@ -209,6 +209,7 @@ nav:
       - "Year-end slips (T4, T4A, T5, RL-1)": user-guide/year-end-slips.md
       - "Running payroll for client organisations (practice)": user-guide/practice-payroll.md
       - "Editing the Numo9 website (content editors)": user-guide/website-editor-guide.md
+      - "Website content-editing guide (which page shows what)": user-guide/website-content-guide.md
       - "Set up your services (practice)": user-guide/practice-services.md
       - "Engagements (practice)": user-guide/practice-engagements.md
   - Developer guides:
@@ -244,6 +245,7 @@ nav:
       - "Website — content strategy & sitemap": design/website/content-strategy.md
       - "Website — brand system": design/website/brand-web.md
       - "Website — usability test (3 visitors)": design/website/usability-test.md
+      - "Website — content review checklist": design/website/content-checklist.md
   - Security:
       - "Data-residency register": security/data-residency-register.md
       - "Security baseline (S-03)": security/security-baseline.md

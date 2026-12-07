@@ -60,7 +60,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       </Section>
       <Section labelledBy="pricing-packages" className="lg:pt-12">
         <h2 id="pricing-packages" className="sr-only">
-          {fm(m.title)}
+          {fm(m.packagesHeading)}
         </h2>
         <PricesAsOf source={source} asOf={catalogue.as_of} locale={locale} fm={fm} />
         <PricingView
