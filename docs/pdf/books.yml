@@ -38,3 +38,7 @@ books:
     title: Data dictionary
     pages:
       - reference/data-dictionary.md
+  - id: platform-owner-guide
+    title: Platform-owner guide
+    pages:
+      - guides/platform-owner.md
