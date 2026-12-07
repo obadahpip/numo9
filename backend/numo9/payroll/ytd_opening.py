@@ -50,6 +50,10 @@ AMOUNT_FIELDS: tuple[str, ...] = (
 
 
 class YtdOpening(AuditedModel, OrgOwnedModel):
+    """A worker's year-to-date payroll amounts for one tax year brought in from another payroll
+    system (T-01-T43), as at the last day that system paid; added to the YTD accumulator for later
+    pay dates of the year."""
+
     worker = models.ForeignKey(
         "people.Worker",
         on_delete=models.PROTECT,
