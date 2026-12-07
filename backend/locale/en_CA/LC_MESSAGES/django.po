@@ -32583,3 +32583,24 @@ msgstr ""
 
 msgid "The usual GIFI code for this kind of account."
 msgstr ""
+
+msgid "Xero doesn't tell zero-rated supplies (input tax credits allowed) from exempt ones: choose which this rate is."
+msgstr ""
+
+msgid "GST on imports is paid to the CBSA and claimed from the customs documents: the supplier's line is out of scope."
+msgstr ""
+
+#, python-format
+msgid "A 0 % rate without tax: out of scope."
+msgstr ""
+
+#, python-format
+msgid "Same taxes and total rate as %(codes)s."
+msgstr ""
+
+msgid "No Numo9 code has these taxes at this rate: choose one."
+msgstr ""
+
+#, python-format
+msgid "%(rate)s %% of this rate can't be recovered: it is part of the cost, not an ITC."
+msgstr ""

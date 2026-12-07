@@ -34313,6 +34313,27 @@ msgstr "Le nom contient « %(word)s »."
 msgid "The usual GIFI code for this kind of account."
 msgstr "Le code IGRF habituel pour ce type de compte."
 
+msgid "Xero doesn't tell zero-rated supplies (input tax credits allowed) from exempt ones: choose which this rate is."
+msgstr "Xero ne distingue pas les fournitures détaxées (CTI permis) des fournitures exonérées : indiquez ce qu’est ce taux."
+
+msgid "GST on imports is paid to the CBSA and claimed from the customs documents: the supplier's line is out of scope."
+msgstr "La TPS sur les importations est payée à l’ASFC et demandée à partir des documents douaniers : la ligne du fournisseur est hors champ."
+
+#, python-format
+msgid "A 0 % rate without tax: out of scope."
+msgstr "Un taux de 0 % sans taxe : hors champ."
+
+#, python-format
+msgid "Same taxes and total rate as %(codes)s."
+msgstr "Mêmes taxes et même taux total que %(codes)s."
+
+msgid "No Numo9 code has these taxes at this rate: choose one."
+msgstr "Aucun code Numo9 n’a ces taxes à ce taux : choisissez-en un."
+
+#, python-format
+msgid "%(rate)s %% of this rate can't be recovered: it is part of the cost, not an ITC."
+msgstr "%(rate)s %% de ce taux n’est pas récupérable : il fait partie du coût, ce n’est pas un CTI."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
