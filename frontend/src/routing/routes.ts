@@ -1078,6 +1078,7 @@ export const ORG_MODULES: readonly OrgModule[] = [
     path: "settings/data/move-to-numo9",
     feature: CORE,
     label: labels.moveToNumo9,
+    sectionLabel: labels.moveToNumo9, // its short name in the settings navigation (A-05-T10)
     aliases: ["move-to-numo9", "xero-import", "migrate-from-xero", "import/xero"],
   },
   {

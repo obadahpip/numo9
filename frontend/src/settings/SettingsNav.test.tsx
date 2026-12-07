@@ -6,6 +6,7 @@ import { ORG_MODULES, findOrgModule, settingsSections } from "@/routing/routes";
 import { renderWithIntl } from "@/test/intl";
 
 const SECTIONS = [
+  ["Move to Numo9", "/o/acme/settings/data/move-to-numo9"], // T-01-T25 (Settings › Data)
   ["General", "/o/acme/settings/general"],
   ["Tax registrations", "/o/acme/settings/registrations"],
   ["Tax codes", "/o/acme/settings/tax-codes"],
