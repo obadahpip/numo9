@@ -121,4 +121,4 @@ def test_gates_and_permissions(ctx: dict[str, Any]) -> None:
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.payments_sweep_urls")
     assert [r.problems for r in results if not r.ok] == []
-    assert len(results) == 29  # + shop and service sales (P-03), refunds & disputes (P-05-T07)
+    assert len(results) == 32  # + P-03 shop / sales, P-05 refunds & disputes, D-08-T06 settings

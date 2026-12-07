@@ -84,6 +84,8 @@ it("lists payments, pending PAD and manages the link", async () => {
             body: { link: data().links[0], url: "https://app.numo9.ca/pay/NEWTOKEN" },
           };
         }
+        if (url.endsWith("/pay-link-setting"))
+          return { body: { value: null, effective: true, source: "default", inherited: true } };
         return { body: data(active) };
       }),
     ),

@@ -14427,6 +14427,23 @@
       "status": "Status",
       "title": "Online payments",
       "unavailable": "Online payments aren't active for this organisation: customers will see that they can't pay online yet."
+    },
+    "payLink": {
+      "always": "Always include",
+      "backToDefault": "Use the contact's setting",
+      "contactLabel": "Pay link on this contact's invoices and statements",
+      "failed": "The setting couldn't be saved. Try again.",
+      "inherited": "{source, select, contact {From the contact} organisation {From the organisation default} other {Default}}: {state, select, on {included} other {not included}}.",
+      "invoiceLabel": "Include the pay link on this invoice's emails and PDF",
+      "never": "Never include",
+      "off": "off",
+      "on": "on",
+      "orgHelp": "A Pay now button in the emails and a QR code on the invoice PDF. Contacts and invoices can override this default.",
+      "orgLabel": "Include a pay link on invoices, reminders and statements",
+      "ownChoice": "Set on this invoice.",
+      "saved": "Saved.",
+      "title": "Pay link",
+      "useDefault": "Use the organisation default ({state})"
     }
   },
   "developers": {

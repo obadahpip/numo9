@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, invoice_api, portal_api, practice_api, refunds_api
+from . import api, invoice_api, portal_api, practice_api, preferences_api, refunds_api
 
 ORG = "o/<uuid:org>/"
 
@@ -91,6 +91,22 @@ urlpatterns = [
         f"{ORG}portal/services/<uuid:public_id>/buy",
         portal_api.ShopBuyView.as_view(),
         name="portal-service-buy",
+    ),
+    # Pay-link settings (D-08-T06): organisation default, contact override, invoice toggle.
+    path(
+        f"{ORG}payments/pay-link-setting",
+        preferences_api.OrgPayLinkSettingView.as_view(),
+        name="payments-pay-link-setting",
+    ),
+    path(
+        f"{ORG}contacts/<uuid:public_id>/pay-link-setting",
+        preferences_api.ContactPayLinkSettingView.as_view(),
+        name="contact-pay-link-setting",
+    ),
+    path(
+        f"{ORG}invoices/<uuid:public_id>/pay-link-setting",
+        preferences_api.InvoicePayLinkSettingView.as_view(),
+        name="invoice-pay-link-setting",
     ),
     # A practice's own Stripe account (P-01-T17), for P-03 service sales.
     path(

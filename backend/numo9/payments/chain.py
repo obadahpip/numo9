@@ -128,10 +128,15 @@ OPEN = ("approved", "sent", "partially_paid")
 
 def invoice_pay_url(invoice: Any) -> str:
     """The URL the invoice's emails and PDF print (D-08-T03, T04): its chain link when the invoice
-    is open with something owing and online payments are active, else ``""`` (no Pay now block)."""
+    is open with something owing, online payments are active and the pay link is included
+    (``preferences.include_pay_link``, T06), else ``""`` (no Pay now block, no PDF box)."""
     from numo9.sales.current import open_balance
 
+    from .preferences import include_pay_link
+
     if invoice.status not in OPEN or not invoice.current_revision_id:
+        return ""
+    if not include_pay_link(invoice):  # D-08-T06: invoice → contact → organisation
         return ""
     with org_context(invoice.organisation):
         if open_balance(invoice) <= 0:

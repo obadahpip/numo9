@@ -14427,6 +14427,23 @@
       "status": "Statut",
       "title": "Paiements en ligne",
       "unavailable": "Les paiements en ligne ne sont pas actifs pour cette organisation : les clients verront qu’ils ne peuvent pas encore payer en ligne."
+    },
+    "payLink": {
+      "always": "Toujours inclure",
+      "backToDefault": "Utiliser le réglage du contact",
+      "contactLabel": "Lien de paiement sur les factures et les relevés de ce contact",
+      "failed": "Le réglage n’a pas pu être enregistré. Réessayez.",
+      "inherited": "{source, select, contact {Selon le contact} organisation {Selon le réglage par défaut de l’organisation} other {Par défaut}} : {state, select, on {inclus} other {non inclus}}.",
+      "invoiceLabel": "Inclure le lien de paiement dans les courriels et le PDF de cette facture",
+      "never": "Ne jamais inclure",
+      "off": "désactivé",
+      "on": "activé",
+      "orgHelp": "Un bouton Payer maintenant dans les courriels et un code QR sur le PDF de la facture. Les contacts et les factures peuvent remplacer ce réglage par défaut.",
+      "orgLabel": "Inclure un lien de paiement dans les factures, les rappels et les relevés",
+      "ownChoice": "Réglé sur cette facture.",
+      "saved": "Enregistré.",
+      "title": "Lien de paiement",
+      "useDefault": "Utiliser le réglage par défaut de l’organisation ({state})"
     }
   },
   "developers": {

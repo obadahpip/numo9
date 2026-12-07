@@ -1048,3 +1048,61 @@ class PaymentDispute(OrgOwnedModel):
     @property
     def needs_response(self) -> bool:
         return self.status in NEEDS_RESPONSE
+
+
+class PaymentPreference(OrgOwnedModel):
+    """How an organisation's invoices are paid online, set at three levels (D-08-T06).
+
+    One row per level: the **organisation default** (no contact, no invoice), a **contact**
+    override, or one **invoice**'s choice. ``include_pay_link`` — put the chain pay link (Pay now
+    block, PDF payment box with QR) on the invoice's emails and PDF: ``None`` means "as the level
+    above" (invoice → contact → organisation; the organisation's default is on when it has no
+    row). Read by ``numo9.payments.preferences``.
+    """
+
+    contact = models.ForeignKey(
+        "contacts.Contact",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("contact"),
+    )
+    invoice = models.ForeignKey(
+        "sales.Invoice",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("invoice"),
+    )
+    include_pay_link = models.BooleanField(_("include the pay link"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("payment preference")
+        verbose_name_plural = _("payment preferences")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(contact__isnull=True) | models.Q(invoice__isnull=True),
+                name="payments_preference_one_level",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(contact__isnull=True, invoice__isnull=True),
+                name="payments_preference_one_default",
+            ),
+            models.UniqueConstraint(
+                fields=("contact",),
+                condition=models.Q(contact__isnull=False),
+                name="payments_preference_one_per_contact",
+            ),
+            models.UniqueConstraint(
+                fields=("invoice",),
+                condition=models.Q(invoice__isnull=False),
+                name="payments_preference_one_per_invoice",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        level = "invoice" if self.invoice_id else "contact" if self.contact_id else "organisation"
+        return f"payment preference ({level})"

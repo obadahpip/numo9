@@ -34886,6 +34886,18 @@ msgstr "Cette version a été remplacée. Le lien et le code règlent toujours l
 msgid "Scan the code or open the link to pay the current balance by card or pre-authorized debit."
 msgstr "Balayez le code ou ouvrez le lien pour régler le solde actuel par carte ou par débit préautorisé."
 
+msgid "include the pay link"
+msgstr "inclure le lien de paiement"
+
+msgid "payment preference"
+msgstr "préférence de paiement"
+
+msgid "payment preferences"
+msgstr "préférences de paiement"
+
+msgid "Choose on or off."
+msgstr "Choisissez activé ou désactivé."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

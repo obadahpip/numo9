@@ -33156,3 +33156,15 @@ msgstr ""
 
 msgid "Scan the code or open the link to pay the current balance by card or pre-authorized debit."
 msgstr ""
+
+msgid "include the pay link"
+msgstr ""
+
+msgid "payment preference"
+msgstr ""
+
+msgid "payment preferences"
+msgstr ""
+
+msgid "Choose on or off."
+msgstr ""

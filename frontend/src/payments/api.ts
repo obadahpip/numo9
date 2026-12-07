@@ -231,3 +231,37 @@ export const payLinkAction = (
   apiRequest(invoiceOnlineUrl(org, invoice, `/links/${encodeURIComponent(link)}/${action}`), {
     method: "POST",
   });
+
+/** Pay-link settings (D-08-T06): organisation default, contact override, invoice toggle. */
+export interface PayLinkSetting {
+  value: boolean | null;
+  effective: boolean;
+  source: "invoice" | "contact" | "organisation" | "default";
+  /** What applies without this level's own choice. */
+  inherited: boolean;
+}
+
+export type PayLinkScope =
+  { kind: "organisation" } | { kind: "contact"; id: string } | { kind: "invoice"; id: string };
+
+const payLinkSettingUrl = (org: string, scope: PayLinkScope) => {
+  const base = `/api/v1/o/${encodeURIComponent(org)}`;
+  if (scope.kind === "organisation") return `${base}/payments/pay-link-setting`;
+  const folder = scope.kind === "contact" ? "contacts" : "invoices";
+  return `${base}/${folder}/${encodeURIComponent(scope.id)}/pay-link-setting`;
+};
+
+export const getPayLinkSetting = (
+  org: string,
+  scope: PayLinkScope,
+): Promise<ApiResult<PayLinkSetting>> => apiRequest<PayLinkSetting>(payLinkSettingUrl(org, scope));
+
+export const setPayLinkSetting = (
+  org: string,
+  scope: PayLinkScope,
+  value: boolean | null,
+): Promise<ApiResult<PayLinkSetting>> =>
+  apiRequest<PayLinkSetting>(payLinkSettingUrl(org, scope), {
+    method: "PUT",
+    body: { include_pay_link: value },
+  });

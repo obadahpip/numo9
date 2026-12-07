@@ -9,6 +9,7 @@ import { defineMessages, useFormatMessage } from "@/i18n";
 import { m as refundMessages } from "@/refunds-disputes/messages";
 import { RefundDialog } from "@/refunds-disputes/RefundDialog";
 
+import { InvoicePayLinkSetting } from "./PayLinkSettings";
 import { createPayLink, getInvoiceOnline, payLinkAction, type InvoiceOnline } from "./api";
 
 const m = defineMessages({
@@ -240,6 +241,7 @@ export function InvoiceOnlinePayments({
       )}
       <div className="flex flex-col gap-3 border-t border-border pt-3">
         <h3 className="font-semibold">{fm(m.linkTitle)}</h3>
+        <InvoicePayLinkSetting org={org} invoice={invoice} />
         {url && (
           <div className="flex flex-col gap-1" data-new-link="">
             <div className="flex gap-2">
