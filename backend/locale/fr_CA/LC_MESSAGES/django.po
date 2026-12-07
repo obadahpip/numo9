@@ -5326,61 +5326,58 @@ msgid "Clients answer their accountant's requests"
 msgstr "Les clients répondent aux demandes de leur comptable"
 
 msgid "Activity statement"
-msgstr ""
+msgstr "État de compte des opérations"
 
 msgid "Statement"
 msgstr "État de compte"
 
 #, python-format
 msgid "%(kind)s as at %(date)s sent to %(to)s"
-msgstr ""
+msgstr "%(kind)s au %(date)s envoyé à %(to)s"
 
 msgid "Choose outstanding or activity."
-msgstr ""
+msgstr "Choisissez les soldes impayés ou les opérations."
 
 msgid "Choose receivables or payables."
-msgstr ""
+msgstr "Choisissez les comptes clients ou les comptes fournisseurs."
 
 msgid "Write the note."
-msgstr ""
+msgstr "Rédigez la note."
 
 msgid "Nobody at this contact receives emails: add an address to send to."
-msgstr ""
+msgstr "Personne chez ce contact ne reçoit de courriels : ajoutez une adresse à laquelle envoyer."
 
 msgid "Choose the statement file and its date."
-msgstr ""
+msgstr "Choisissez le fichier de l’état de compte et sa date."
 
 msgid "This account doesn't exist."
-msgstr ""
+msgstr "Ce compte n’existe pas."
 
 msgid "This payment term doesn't exist."
-msgstr ""
+msgstr "Cette condition de paiement n’existe pas."
 
 msgid "This row doesn't belong to the contact."
-msgstr ""
+msgstr "Cette ligne n’appartient pas au contact."
 
 msgid "Unknown role."
-msgstr ""
+msgstr "Rôle inconnu."
 
 msgid "Enter the contact's name."
-msgstr ""
+msgstr "Entrez le nom du contact."
 
 msgid "ask someone who manages contacts to release it"
-msgstr ""
+msgstr "demandez à une personne qui gère les contacts de le libérer"
 
-#, fuzzy
-#| msgid "Limits must be a list of named values."
 msgid "Custom fields must be a set of field names and values."
-msgstr "Les limites doivent être une liste de valeurs nommées."
+msgstr "Les champs personnalisés doivent être un ensemble de noms de champs et de valeurs."
 
-#, fuzzy, python-format
-#| msgid "Choose a role used in this organisation."
+#, python-format
 msgid "There is no custom field %(key)s in this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Il n’y a pas de champ personnalisé %(key)s dans cette organisation."
 
 #, python-format
 msgid "%(field)s has been removed from the custom fields."
-msgstr ""
+msgstr "%(field)s a été retiré des champs personnalisés."
 
 #, python-format
 msgid "%(field)s is required."
@@ -5389,25 +5386,22 @@ msgstr "%(field)s est obligatoire."
 msgid "text"
 msgstr "texte"
 
-#, fuzzy
-#| msgid "Number"
 msgid "a number"
-msgstr "Numéro"
+msgstr "un nombre"
 
 msgid "a date (YYYY-MM-DD)"
-msgstr ""
+msgstr "une date (AAAA-MM-JJ)"
 
 msgid "one of its choices"
-msgstr ""
+msgstr "l’un de ses choix"
 
-#, fuzzy, python-format
-#| msgid "Use at most %(max)s characters."
+#, python-format
 msgid "%(field)s is limited to %(max)d characters."
-msgstr "Utilisez au plus %(max)s caractères."
+msgstr "%(field)s est limité à %(max)d caractères."
 
 #, python-format
 msgid "%(field)s needs %(expected)s: %(value)s doesn't fit."
-msgstr ""
+msgstr "%(field)s exige %(expected)s : %(value)s ne convient pas."
 
 msgid "People"
 msgstr "Personnes"
@@ -5416,93 +5410,89 @@ msgid "Contacts"
 msgstr "Contacts"
 
 msgid "A new contact needs a name."
-msgstr ""
+msgstr "Un nouveau contact doit avoir un nom."
 
 #, python-format
 msgid "Contacts import: %(file)s"
-msgstr ""
+msgstr "Importation de contacts : %(file)s"
 
 #, python-format
 msgid "Row %(row)s already has this %(what)s."
-msgstr ""
+msgstr "La ligne %(row)s a déjà ce %(what)s."
 
 msgid "external ID"
 msgstr "identifiant externe"
 
-#, fuzzy
-#| msgid "Number"
 msgid "contact number"
-msgstr "Numéro"
+msgstr "numéro de contact"
 
 #, python-format
 msgid "The external ID points to %(a)s but the contact number to %(b)s. Fix one of them in the file."
-msgstr ""
+msgstr "L’ID externe désigne %(a)s, mais le numéro de contact désigne %(b)s. Corrigez l’un des deux dans le fichier."
 
 msgid "This column can't be cleared."
-msgstr ""
+msgstr "Cette colonne ne peut pas être effacée."
 
 #, python-format
 msgid "'%(value)s' isn't an email address."
-msgstr ""
+msgstr "« %(value)s » n’est pas une adresse courriel."
 
 msgid "Use a 3-letter currency code like CAD or USD."
-msgstr ""
+msgstr "Utilisez un code de devise à 3 lettres comme CAD ou USD."
 
 #, python-format
 msgid "Unknown role: %(words)s. Use Customer, Supplier, Employee, Contractor or Government agency."
-msgstr ""
+msgstr "Rôle inconnu : %(words)s. Utilisez Client, Fournisseur, Employé, Entrepreneur ou Organisme gouvernemental."
 
 #, python-format
 msgid "'%(value)s' isn't an amount."
-msgstr ""
+msgstr "« %(value)s » n’est pas un montant."
 
 msgid "Use Warn or Block."
-msgstr ""
+msgstr "Utilisez Avertir ou Bloquer."
 
 msgid "Use English or French."
-msgstr ""
+msgstr "Utilisez Anglais ou Français."
 
 msgid "Unknown statement preference."
-msgstr ""
+msgstr "Préférence d’état de compte inconnue."
 
 msgid "Use Yes or No."
-msgstr ""
+msgstr "Utilisez Oui ou Non."
 
 #, python-format
 msgid "'%(value)s' isn't a province or territory. Use its code, like ON, or its name."
-msgstr ""
+msgstr "« %(value)s » n’est pas une province ni un territoire. Utilisez son code, comme ON, ou son nom."
 
 #, python-format
 msgid "Postal code should look like 'M5V 2T6'. '%(value)s' doesn't."
-msgstr ""
+msgstr "Le code postal doit ressembler à « M5V 2T6 ». « %(value)s » ne convient pas."
 
 msgid "Use a 2-letter country code like CA or US."
-msgstr ""
+msgstr "Utilisez un code de pays à 2 lettres comme CA ou US."
 
 #, python-format
 msgid "No contact has the external ID or number '%(ref)s'."
-msgstr ""
+msgstr "Aucun contact n’a l’ID externe ou le numéro « %(ref)s »."
 
 #, python-format
 msgid "People import: %(file)s"
-msgstr ""
+msgstr "Importation de personnes : %(file)s"
 
 msgid "External ID"
 msgstr "Identifiant externe"
 
-#, fuzzy
-#| msgid "Number"
 msgid "Contact number"
-msgstr "Numéro"
+msgstr "Numéro de contact"
 
 msgid "Display name"
-msgstr ""
+msgstr "Nom d’affichage"
 
 msgid "Legal name"
 msgstr "Dénomination sociale"
 
 msgid "Roles"
-msgstr ""
+msgstr "Rôles"
 
 msgid "Email"
 msgstr "Courriel"
@@ -5514,92 +5504,64 @@ msgid "Business Number (BN)"
 msgstr "Numéro d’entreprise (NE)"
 
 msgid "Tax ID"
-msgstr ""
+msgstr "Numéro fiscal"
 
 msgid "Currency"
 msgstr "Devise"
 
 msgid "Credit limit"
-msgstr ""
+msgstr "Limite de crédit"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "Credit limit action"
-msgstr "Créer des organisations clientes"
+msgstr "Action à la limite de crédit"
 
 msgid "Statement preference"
-msgstr ""
+msgstr "Préférence d’état de compte"
 
 msgid "T4A slips"
-msgstr ""
+msgstr "Feuillets T4A"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Billing address"
-msgstr "Adresse IP"
+msgstr "Adresse de facturation"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Billing address line 2"
-msgstr "Adresse IP"
+msgstr "Adresse de facturation, ligne 2"
 
-#, fuzzy
-#| msgid "billing interval"
 msgid "Billing city"
-msgstr "fréquence de facturation"
+msgstr "Ville de facturation"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Billing province"
-msgstr "Adresse IP"
+msgstr "Province de facturation"
 
-#, fuzzy
-#| msgid "error code"
 msgid "Billing postal code"
-msgstr "code d’erreur"
+msgstr "Code postal de facturation"
 
-#, fuzzy
-#| msgid "billing interval"
 msgid "Billing country"
-msgstr "fréquence de facturation"
+msgstr "Pays de facturation"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Shipping address"
-msgstr "Adresse IP"
+msgstr "Adresse de livraison"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Shipping address line 2"
-msgstr "Adresse IP"
+msgstr "Adresse de livraison, ligne 2"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Shipping city"
-msgstr "Adresse IP"
+msgstr "Ville de livraison"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Shipping province"
-msgstr "Adresse IP"
+msgstr "Province de livraison"
 
-#, fuzzy
-#| msgid "error code"
 msgid "Shipping postal code"
-msgstr "code d’erreur"
+msgstr "Code postal de livraison"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "Shipping country"
-msgstr "Adresse IP"
+msgstr "Pays de livraison"
 
-#, fuzzy
-#| msgid "Contacts"
 msgid "People at contacts"
-msgstr "Contacts"
+msgstr "Personnes chez les contacts"
 
 msgid "Contact (External ID or number)"
-msgstr ""
+msgstr "Contact (ID externe ou numéro)"
 
 msgid "First name"
 msgstr "Prénom"
@@ -5607,29 +5569,23 @@ msgstr "Prénom"
 msgid "Last name"
 msgstr "Nom de famille"
 
-#, fuzzy
-#| msgid "job type"
 msgid "Job title"
-msgstr "type de tâche"
+msgstr "Titre du poste"
 
-#, fuzzy
-#| msgid "impersonator"
 msgid "Primary person"
-msgstr "personne connectée à sa place"
+msgstr "Personne principale"
 
 msgid "Include in emails"
-msgstr ""
+msgstr "Inclure dans les courriels"
 
 msgid "people"
-msgstr ""
+msgstr "personnes"
 
-#, fuzzy
-#| msgid "IP address"
 msgid "addresses"
-msgstr "Adresse IP"
+msgstr "adresses"
 
 msgid "exemption certificates"
-msgstr ""
+msgstr "certificats d’exemption"
 
 msgid "credit limit overrides"
 msgstr "dérogations à la limite de crédit"
@@ -5641,25 +5597,25 @@ msgid "supplier statements"
 msgstr "relevés des fournisseurs"
 
 msgid "activity"
-msgstr ""
+msgstr "opérations"
 
 msgid "journal lines"
-msgstr ""
+msgstr "lignes de journal"
 
 msgid "Choose two different contacts."
-msgstr ""
+msgstr "Choisissez deux contacts différents."
 
 #, python-format
 msgid "%(contact)s was already merged into another contact."
-msgstr ""
+msgstr "%(contact)s a déjà été fusionné avec un autre contact."
 
 #, python-format
 msgid "%(a)s uses %(x)s and %(b)s uses %(y)s: contacts in different currencies can't be merged."
-msgstr ""
+msgstr "%(a)s utilise %(x)s et %(b)s utilise %(y)s : des contacts dans des devises différentes ne peuvent pas être fusionnés."
 
 #, python-format
 msgid "%(field)s can't be taken from the merged contact."
-msgstr ""
+msgstr "%(field)s ne peut pas être repris du contact fusionné."
 
 msgid "Customer"
 msgstr "Client"
@@ -5674,25 +5630,25 @@ msgid "Contractor"
 msgstr "Entrepreneur"
 
 msgid "Government agency"
-msgstr ""
+msgstr "Organisme gouvernemental"
 
 msgid "Warn"
-msgstr ""
+msgstr "Avertir"
 
 msgid "Block (needs approval)"
-msgstr ""
+msgstr "Bloquer (exige une approbation)"
 
 msgid "Don't send statements"
-msgstr ""
+msgstr "Ne pas envoyer d’états de compte"
 
 msgid "Print and mail"
-msgstr ""
+msgstr "Imprimer et poster"
 
 msgid "Unique in the organisation; the next number is used when left empty."
 msgstr "Unique dans l'organisation; le numéro suivant est utilisé si le champ est vide."
 
 msgid "The contact's ID in another system (an import's match key, B-03-T05); unique in the organisation when set."
-msgstr ""
+msgstr "L’ID du contact dans un autre système (clé de correspondance d’une importation, B-03-T05); unique dans l’organisation lorsqu’il est rempli."
 
 msgid "display name"
 msgstr "nom affiché"
@@ -5701,36 +5657,34 @@ msgid "legal name"
 msgstr "dénomination sociale"
 
 msgid "As registered; printed on statements and tax slips."
-msgstr ""
+msgstr "Tel qu’enregistré; imprimé sur les états de compte et les feuillets fiscaux."
 
 msgid "roles"
-msgstr ""
+msgstr "rôles"
 
 msgid "At least one: customer, supplier, employee, contractor, government agency."
-msgstr ""
+msgstr "Au moins un : client, fournisseur, employé, entrepreneur, organisme gouvernemental."
 
 msgid "tax ID"
-msgstr ""
+msgstr "numéro fiscal"
 
 msgid "Another tax number printed on documents, e.g. a foreign registration number."
-msgstr ""
+msgstr "Un autre numéro fiscal imprimé sur les documents, p. ex. un numéro d’inscription étranger."
 
 msgid "credit limit"
 msgstr "limite de crédit"
 
-#, fuzzy
-#| msgid "Empty = no limit."
 msgid "Empty means no limit."
-msgstr "Vide = aucune limite."
+msgstr "Vide signifie aucune limite."
 
 msgid "when the credit limit is reached"
-msgstr ""
+msgstr "lorsque la limite de crédit est atteinte"
 
 msgid "issue T4A slips"
-msgstr ""
+msgstr "produire des feuillets T4A"
 
 msgid "Payments to this contact are reported on T4A slips."
-msgstr ""
+msgstr "Les paiements à ce contact sont déclarés sur des feuillets T4A."
 
 msgid "client portal access"
 msgstr "accès au portail client"
@@ -5741,129 +5695,110 @@ msgstr "aucun rappel de facture"
 msgid "The customer asked not to receive invoice reminders."
 msgstr "Le client a demandé de ne pas recevoir de rappels de facture."
 
-#, fuzzy
-#| msgid "Closing"
 msgid "on credit hold"
-msgstr "Clôture"
+msgstr "en blocage de crédit"
 
 msgid "New invoices need an approved override (block mode) or show a warning (warn mode)."
-msgstr ""
+msgstr "Les nouvelles factures exigent une dérogation approuvée (mode bloquer) ou affichent un avertissement (mode avertir)."
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "on credit hold since"
-msgstr "Note de crédit"
+msgstr "en blocage de crédit depuis"
 
-#, fuzzy
-#| msgid "Pay credit card"
 msgid "why on credit hold"
-msgstr "Payer la carte de crédit"
+msgstr "motif du blocage de crédit"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "statements"
-msgstr "événements du journal d’audit"
+msgstr "états de compte"
 
 msgid "name key"
 msgstr "clé du nom"
 
 msgid "The display name without case, accents and company forms (duplicates)."
-msgstr ""
+msgstr "Le nom d’affichage sans casse, accents ni formes juridiques (doublons)."
 
 msgid "custom fields"
-msgstr ""
+msgstr "champs personnalisés"
 
 msgid "Values of the organisation's custom fields, by field key (B-01-T09)."
-msgstr ""
+msgstr "Valeurs des champs personnalisés de l’organisation, par clé de champ (B-01-T09)."
 
 msgid "merged into"
-msgstr ""
+msgstr "fusionné avec"
 
 msgid "merged at"
-msgstr ""
+msgstr "fusionné le"
 
 msgid "default sales account"
-msgstr ""
+msgstr "compte de ventes par défaut"
 
 msgid "default invoice terms"
-msgstr ""
+msgstr "conditions de facturation par défaut"
 
 msgid "invoice amounts are"
-msgstr ""
+msgstr "les montants des factures sont"
 
 msgid "default purchase account"
-msgstr ""
+msgstr "compte d’achats par défaut"
 
 msgid "default bill terms"
-msgstr ""
+msgstr "conditions par défaut des factures fournisseurs"
 
 msgid "bill amounts are"
-msgstr ""
+msgstr "les montants des factures fournisseurs sont"
 
-#, fuzzy
-#| msgid "Contacts"
 msgid "contacts"
-msgstr "Contacts"
+msgstr "contacts"
 
-#, fuzzy, python-format
-#| msgid "Choose a role used in this organisation."
+#, python-format
 msgid "Contact number %(number)s is already used in this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Le numéro de contact %(number)s est déjà utilisé dans cette organisation."
 
 #, python-format
 msgid "%(account)s can't be a sales account: choose a revenue or other income account."
-msgstr ""
+msgstr "%(account)s ne peut pas être un compte de ventes : choisissez un compte de produits ou d’autres produits."
 
 #, python-format
 msgid "%(account)s can't be a purchase account: choose an expense or an asset account."
-msgstr ""
+msgstr "%(account)s ne peut pas être un compte d’achats : choisissez un compte de charges ou d’actif."
 
 msgid "Choose an active payment term of this organisation."
-msgstr ""
+msgstr "Choisissez une condition de paiement active de cette organisation."
 
 msgid "No free contact number: check the contact numbering settings."
-msgstr ""
+msgstr "Aucun numéro de contact libre : vérifiez les paramètres de numérotation des contacts."
 
 msgid "first name"
-msgstr ""
+msgstr "prénom"
 
 msgid "last name"
-msgstr ""
+msgstr "nom de famille"
 
 msgid "telephone"
 msgstr "téléphone"
 
-#, fuzzy
-#| msgid "job type"
 msgid "job title"
-msgstr "type de tâche"
+msgstr "titre du poste"
 
-#, fuzzy
-#| msgid "impersonator"
 msgid "primary person"
-msgstr "personne connectée à sa place"
+msgstr "personne principale"
 
 msgid "include in emails"
-msgstr ""
+msgstr "inclure dans les courriels"
 
 msgid "Copied on emails of invoices, statements and other documents."
-msgstr ""
+msgstr "En copie des courriels des factures, des états de compte et des autres documents."
 
-#, fuzzy
-#| msgid "Contacts"
 msgid "contact person"
-msgstr "Contacts"
+msgstr "personne-ressource"
 
 msgid "contact people"
-msgstr ""
+msgstr "personnes-ressources"
 
 msgid "Enter the person's name or email address."
-msgstr ""
+msgstr "Entrez le nom ou l’adresse courriel de la personne."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose a contact of this organisation."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez un contact de cette organisation."
 
 msgid "attention"
 msgstr "à l’attention de"
@@ -5884,7 +5819,7 @@ msgid "Two-letter code (ON, QC…) for a Canadian address."
 msgstr "Code à deux lettres (ON, QC…) pour une adresse canadienne."
 
 msgid "Region or county of an address outside Canada."
-msgstr ""
+msgstr "Région ou comté d’une adresse à l’extérieur du Canada."
 
 msgid "postal code"
 msgstr "code postal"
@@ -5895,102 +5830,92 @@ msgstr "pays"
 msgid "ISO 3166-1 two-letter code; CA for Canada."
 msgstr "Code ISO 3166-1 à deux lettres; CA pour le Canada."
 
-#, fuzzy
-#| msgid "IP address"
 msgid "address"
-msgstr "Adresse IP"
+msgstr "adresse"
 
 msgid "Use the two-letter country code, e.g. CA."
 msgstr "Utilisez le code de pays à deux lettres, p. ex. CA."
 
 #, python-format
 msgid "Provinces are for Canadian addresses: use Region for %(country)s."
-msgstr ""
+msgstr "Les provinces sont pour les adresses canadiennes : utilisez Région pour %(country)s."
 
 #, python-format
 msgid "This contact already has a %(kind)s."
-msgstr ""
+msgstr "Ce contact a déjà une %(kind)s."
 
 msgid "Text"
-msgstr ""
+msgstr "Texte"
 
 msgid "Number"
 msgstr "Numéro"
 
 msgid "Choice list"
-msgstr ""
+msgstr "Liste de choix"
 
-#, fuzzy
-#| msgid "Use 2–40 lower-case letters, digits and _, starting with a letter."
 msgid "Lower-case letters, digits and _; starts with a letter; never changes."
-msgstr "Utilisez de 2 à 40 lettres minuscules, chiffres et _, en commençant par une lettre."
+msgstr "Lettres minuscules, chiffres et _; commence par une lettre; ne change jamais."
 
 msgid "label"
 msgstr "libellé"
 
 msgid "The label per language, e.g. {\"en-ca\": \"Industry\"}."
-msgstr ""
+msgstr "Le libellé par langue, p. ex. {\"en-ca\": \"Industry\"}."
 
 msgid "choices"
-msgstr ""
+msgstr "choix"
 
 msgid "For a choice list: [{\"value\": \"construction\", \"labels\": {\"en-ca\": …}}]."
-msgstr ""
+msgstr "Pour une liste de choix : [{\"value\": \"construction\", \"labels\": {\"en-ca\": …}}]."
 
 msgid "required"
 msgstr "obligatoire"
 
 msgid "custom field"
-msgstr ""
+msgstr "champ personnalisé"
 
-#, fuzzy
-#| msgid "Use 2–40 lower-case letters, digits and _, starting with a letter."
 msgid "Use lower-case letters, digits and _, starting with a letter (e.g. industry)."
-msgstr "Utilisez de 2 à 40 lettres minuscules, chiffres et _, en commençant par une lettre."
+msgstr "Utilisez des lettres minuscules, des chiffres et _, en commençant par une lettre (p. ex. industry)."
 
-#, fuzzy
-#| msgid "Enter the English text."
 msgid "Enter the English label."
-msgstr "Entrez le texte anglais."
+msgstr "Entrez le libellé anglais."
 
 msgid "Labels are limited to 100 characters."
-msgstr ""
+msgstr "Les libellés sont limités à 100 caractères."
 
 #, python-format
 msgid "Another custom field already uses the key %(key)s."
-msgstr ""
+msgstr "Un autre champ personnalisé utilise déjà la clé %(key)s."
 
 #, python-format
 msgid "An organisation can have up to %(max)d custom fields on %(records)s."
-msgstr ""
+msgstr "Une organisation peut avoir jusqu’à %(max)d champs personnalisés sur %(records)s."
 
 msgid "A field's key never changes."
-msgstr ""
+msgstr "La clé d’un champ ne change jamais."
 
 msgid "Records already have values for this field: its type can't change."
-msgstr ""
+msgstr "Des enregistrements ont déjà des valeurs pour ce champ : son type ne peut pas changer."
 
 msgid "Add at least one choice."
-msgstr ""
+msgstr "Ajoutez au moins un choix."
 
 #, python-format
 msgid "A choice list has up to %(max)d choices."
-msgstr ""
+msgstr "Une liste de choix compte au plus %(max)d choix."
 
 msgid "Each choice needs a value and an English label."
-msgstr ""
+msgstr "Chaque choix doit avoir une valeur et un libellé anglais."
 
 #, python-format
 msgid "The choice %(value)s is listed twice."
-msgstr ""
+msgstr "Le choix %(value)s figure deux fois."
 
 msgid "Document total (with tax)"
-msgstr ""
+msgstr "Total du document (taxes comprises)"
 
-#, fuzzy
-#| msgid "Accounting"
 msgid "Amount before tax"
-msgstr "Comptabilité"
+msgstr "Montant avant taxes"
 
 msgid "per month"
 msgstr "par mois"
@@ -6005,32 +5930,28 @@ msgid "Compound"
 msgstr "Composé"
 
 msgid "The name per language, e.g. {\"en-ca\": \"Net 30\"}."
-msgstr ""
+msgstr "Le nom par langue, p. ex. {\"en-ca\": \"Net 30\"}."
 
-#, fuzzy
-#| msgid "Due date"
 msgid "due date"
-msgstr "Date d’échéance"
+msgstr "date d’échéance"
 
-#, fuzzy
-#| msgid "purchase orders"
 msgid "days or day"
-msgstr "bons de commande"
+msgstr "jours ou jour"
 
 msgid "early-payment discount (%)"
-msgstr ""
+msgstr "escompte de règlement (%)"
 
 msgid "discount if paid within (days)"
-msgstr ""
+msgstr "escompte si payé dans un délai de (jours)"
 
 msgid "discount is a percent of"
-msgstr ""
+msgstr "l’escompte est un pourcentage du"
 
 msgid "discount reduces the sales tax"
-msgstr ""
+msgstr "l’escompte réduit la taxe de vente"
 
 msgid "Post the GST/HST and QST share of an early-payment discount to the tax accounts (the input tax credit or the tax charged falls with the price, E-07-T04)."
-msgstr ""
+msgstr "Comptabiliser la part de TPS/TVH et de TVQ d’un escompte de règlement dans les comptes de taxes (le crédit de taxe sur les intrants ou la taxe exigée diminue avec le prix, E-07-T04)."
 
 msgid "late interest rate (%)"
 msgstr "taux des intérêts de retard (%)"
@@ -6048,31 +5969,31 @@ msgid "minimum interest charge"
 msgstr "frais d’intérêts minimaux"
 
 msgid "payment term"
-msgstr ""
+msgstr "condition de paiement"
 
 msgid "payment terms"
-msgstr ""
+msgstr "conditions de paiement"
 
 msgid "Enter the English name."
 msgstr "Entrez le nom anglais."
 
 #, python-format
 msgid "Another payment term is already called %(name)s."
-msgstr ""
+msgstr "Une autre condition de paiement s’appelle déjà %(name)s."
 
 #, python-format
 msgid "A payment term is at most %(max)d days."
-msgstr ""
+msgstr "Une condition de paiement compte au plus %(max)d jours."
 
 msgid "A discount is from 0 to 99.99 %."
-msgstr ""
+msgstr "Un escompte va de 0 à 99,99 %."
 
 msgid "Say within how many days the discount applies."
-msgstr ""
+msgstr "Indiquez dans combien de jours l’escompte s’applique."
 
 #, python-format
 msgid "The discount window must end before the payment is due (%(days)d days)."
-msgstr ""
+msgstr "Le délai de l’escompte doit se terminer avant l’échéance du paiement (%(days)d jours)."
 
 msgid "Late interest is from 0 to 100 % a year (8.333 % a month)."
 msgstr "Les intérêts de retard vont de 0 à 100 % par année (8,333 % par mois)."
@@ -6085,61 +6006,54 @@ msgid "A minimum interest charge can't be negative."
 msgstr "Les frais d’intérêts minimaux ne peuvent pas être négatifs."
 
 msgid "Valid"
-msgstr ""
+msgstr "Valide"
 
 msgid "Expires soon"
-msgstr ""
+msgstr "Expire bientôt"
 
 msgid "Expired"
-msgstr ""
+msgstr "Expiré"
 
-#, fuzzy
-#| msgid "Number"
 msgid "certificate number"
-msgstr "Numéro"
+msgstr "numéro du certificat"
 
 msgid "certificate file"
-msgstr ""
+msgstr "fichier du certificat"
 
 msgid "issued on"
-msgstr ""
+msgstr "délivré le"
 
 msgid "expires on"
 msgstr "expire le"
 
 msgid "Leave empty when the certificate has no expiry date."
-msgstr ""
+msgstr "Laissez vide si le certificat n’a pas de date d’expiration."
 
 msgid "reminder sent"
-msgstr ""
+msgstr "rappel envoyé"
 
 msgid "reminder sent for expiry date"
-msgstr ""
+msgstr "rappel envoyé pour la date d’expiration"
 
 msgid "exemption certificate"
-msgstr ""
+msgstr "certificat d’exemption"
 
-#, fuzzy
-#| msgid "Enter the English text."
 msgid "Enter the certificate number."
-msgstr "Entrez le texte anglais."
+msgstr "Entrez le numéro du certificat."
 
 #, python-format
 msgid "This contact already has certificate %(number)s."
-msgstr ""
+msgstr "Ce contact a déjà le certificat %(number)s."
 
-#, fuzzy
-#| msgid "The start date must be on or before the end date."
 msgid "The expiry date can't be before the issue date."
-msgstr "La date de début doit être égale ou antérieure à la date de fin."
+msgstr "La date d’expiration ne peut pas précéder la date de délivrance."
 
 msgid "This document was deleted: upload the certificate again."
-msgstr ""
+msgstr "Ce document a été supprimé : téléversez de nouveau le certificat."
 
-#, fuzzy, python-format
-#| msgid "%(name)s was quarantined (virus found) and can't be attached or opened."
+#, python-format
 msgid "%(name)s is quarantined (virus found): upload a clean copy."
-msgstr "%(name)s a été mis en quarantaine (virus détecté) et ne peut être ni joint ni ouvert."
+msgstr "%(name)s est en quarantaine (virus détecté) : téléversez une copie saine."
 
 msgid "Waiting for approval"
 msgstr "En attente d'approbation"
@@ -6226,7 +6140,7 @@ msgid "file row"
 msgstr "ligne du fichier"
 
 msgid "matched by hand to"
-msgstr ""
+msgstr "rapproché manuellement avec"
 
 msgid "supplier statement line"
 msgstr "ligne de relevé du fournisseur"
@@ -6244,22 +6158,22 @@ msgid "Payment"
 msgstr "Paiement"
 
 msgid "Statement sent"
-msgstr ""
+msgstr "État de compte envoyé"
 
 msgid "Note"
-msgstr ""
+msgstr "Note"
 
 msgid "Contact changed"
-msgstr ""
+msgstr "Contact modifié"
 
 msgid "what"
-msgstr ""
+msgstr "quoi"
 
 msgid "when"
-msgstr ""
+msgstr "quand"
 
 msgid "contact activity"
-msgstr ""
+msgstr "opération du contact"
 
 msgid "Sending"
 msgstr "Envoi en cours"
@@ -6268,75 +6182,55 @@ msgid "Sent"
 msgstr "Envoyé"
 
 msgid "include contacts with no balance"
-msgstr ""
+msgstr "inclure les contacts sans solde"
 
-#, fuzzy
-#| msgid "result"
 msgid "results"
-msgstr "résultat"
+msgstr "résultats"
 
-#, fuzzy
-#| msgid "sent at"
 msgid "sent"
-msgstr "envoyé le"
+msgstr "envoyés"
 
-#, fuzzy
-#| msgid "Skipped"
 msgid "skipped"
-msgstr "Ignoré"
+msgstr "ignorés"
 
-#, fuzzy
-#| msgid "Failed"
 msgid "failed"
-msgstr "Échec"
+msgstr "échoués"
 
 msgid "run by"
-msgstr ""
+msgstr "lancé par"
 
 msgid "run at"
-msgstr ""
+msgstr "lancé le"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "statement run"
-msgstr "événements du journal d’audit"
+msgstr "envoi d’états de compte"
 
-#, fuzzy
-#| msgid "audit events"
 msgid "statement runs"
-msgstr "événements du journal d’audit"
+msgstr "envois d’états de compte"
 
 msgid "Approve sales over a customer's credit limit"
 msgstr "Approuver les ventes au-delà de la limite de crédit d'un client"
 
 msgid "See contacts: customers, suppliers and their people"
-msgstr ""
+msgstr "Voir les contacts : clients, fournisseurs et leurs personnes"
 
 msgid "Add, edit, archive and merge contacts"
-msgstr ""
+msgstr "Ajouter, modifier, archiver et fusionner des contacts"
 
 msgid "Choose an outstanding or an activity statement."
-msgstr ""
+msgstr "Choisissez un état de compte des soldes impayés ou des opérations."
 
-#, fuzzy
-#| msgid "The start date must be on or before the end date."
 msgid "An activity statement needs a start date on or before its end date."
-msgstr "La date de début doit être égale ou antérieure à la date de fin."
+msgstr "Un état de compte des opérations doit avoir une date de début égale ou antérieure à sa date de fin."
 
-#, fuzzy
-#| msgid "Choose a role used in this organisation."
 msgid "Choose contacts from the list."
-msgstr "Choisissez un rôle utilisé dans cette organisation."
+msgstr "Choisissez des contacts dans la liste."
 
-#, fuzzy
-#| msgid "%(name)s is already uploaded."
 msgid "This statement run has been sent already."
-msgstr "%(name)s est déjà téléversé."
+msgstr "Cet envoi d’états de compte a déjà été fait."
 
-#, fuzzy
-#| msgid "There's no payment with this id in this organisation."
 msgid "There's no statement run with this id in this organisation."
-msgstr "Il n’y a aucun paiement avec cet identifiant dans cette organisation."
+msgstr "Il n’y a pas d’envoi d’états de compte avec cet identifiant dans cette organisation."
 
 msgid "Supplier statement lines"
 msgstr "Lignes de relevé du fournisseur"
@@ -6490,7 +6384,7 @@ msgid "%(first)s; %(second)s"
 msgstr "%(first)s; %(second)s"
 
 msgid "Choose a currency by its three-letter code, e.g. CAD or USD."
-msgstr ""
+msgstr "Choisissez une devise par son code à trois lettres, p. ex. CAD ou USD."
 
 msgid "A Business Number has 9 digits, e.g. 123456782."
 msgstr "Un numéro d’entreprise compte 9 chiffres, p. ex. 123456782."
@@ -6500,12 +6394,11 @@ msgid "%(bn)s is not a valid Business Number: check the digits (the last one is 
 msgstr "%(bn)s n’est pas un numéro d’entreprise valide : vérifiez les chiffres (le dernier est un chiffre de contrôle)."
 
 msgid "Choose at least one role: customer, supplier, employee, contractor or government agency."
-msgstr ""
+msgstr "Choisissez au moins un rôle : client, fournisseur, employé, entrepreneur ou organisme gouvernemental."
 
-#, fuzzy, python-format
-#| msgid "Unknown limit: %(names)s."
+#, python-format
 msgid "Unknown role: %(roles)s."
-msgstr "Limite inconnue : %(names)s."
+msgstr "Rôle inconnu : %(roles)s."
 
 msgid "Start the conversion first."
 msgstr "Commencez d’abord la conversion."
@@ -11015,73 +10908,71 @@ msgstr "Vous allez un peu vite. Réessayez dans %(seconds)s secondes."
 
 #, python-format
 msgid "'%(name)s' is %(size)s MB. The limit is 25 MB per file."
-msgstr ""
+msgstr "« %(name)s » fait %(size)s Mo. La limite est de 25 Mo par fichier."
 
 msgid "This file was already imported."
-msgstr ""
+msgstr "Ce fichier a déjà été importé."
 
 msgid "Review the file first (dry run), then import it."
-msgstr ""
+msgstr "Vérifiez d’abord le fichier (simulation), puis importez-le."
 
 msgid "Unknown record type."
-msgstr ""
+msgstr "Type d’enregistrement inconnu."
 
 msgid "Choose CSV or XLSX."
-msgstr ""
+msgstr "Choisissez CSV ou XLSX."
 
 #, python-format
 msgid "%(items)s and %(last)s"
-msgstr ""
+msgstr "%(items)s et %(last)s"
 
 #, python-format
 msgid "Nothing can be imported as %(entity)s."
-msgstr ""
+msgstr "Rien ne peut être importé comme %(entity)s."
 
 msgid "A mapping pairs each column header with a field."
-msgstr ""
+msgstr "Une correspondance associe chaque en-tête de colonne à un champ."
 
 #, python-format
 msgid "Column %(column)s is mapped to %(field)s, which isn't a field here."
-msgstr ""
+msgstr "La colonne %(column)s correspond à %(field)s, qui n’est pas un champ ici."
 
 #, python-format
 msgid "%(columns)s map to the same field, %(field)s — choose one."
-msgstr ""
+msgstr "%(columns)s correspondent au même champ, %(field)s — choisissez-en un."
 
 #, python-format
 msgid "Map a column to %(fields)s: it is required."
-msgstr ""
+msgstr "Faites correspondre une colonne à %(fields)s : c’est obligatoire."
 
 msgid "columns"
 msgstr "colonnes"
 
 msgid "Column header → field, \"\" for a column that is not imported."
-msgstr ""
+msgstr "En-tête de colonne → champ, \"\" pour une colonne qui n’est pas importée."
 
 msgid "headers fingerprint"
 msgstr "empreinte des en-têtes"
 
 msgid "saved import mapping"
-msgstr ""
+msgstr "correspondance d’importation enregistrée"
 
 msgid "saved import mappings"
-msgstr ""
+msgstr "correspondances d’importation enregistrées"
 
 msgid "Give the mapping a name."
-msgstr ""
+msgstr "Donnez un nom à la correspondance."
 
-#, fuzzy, python-format
-#| msgid "Use at most %(max)s characters."
+#, python-format
 msgid "A mapping name is at most %(max)d characters."
-msgstr "Utilisez au plus %(max)s caractères."
+msgstr "Un nom de correspondance compte au plus %(max)d caractères."
 
-#, fuzzy, python-format
-#| msgid "There's already a role called %(name)s here. Choose another name."
+#, python-format
 msgid "There is already a mapping named %(name)s. Choose another name or update that one."
-msgstr "Il existe déjà un rôle nommé %(name)s ici. Choisissez un autre nom."
+msgstr "Il existe déjà une correspondance nommée %(name)s. Choisissez un autre nom ou mettez celle-ci à jour."
 
 msgid "Checked (dry run)"
-msgstr ""
+msgstr "Vérifié (simulation)"
 
 msgid "Importing"
 msgstr "Importation en cours"
@@ -11090,25 +10981,25 @@ msgid "sheet"
 msgstr "feuille"
 
 msgid "column headers"
-msgstr ""
+msgstr "en-têtes de colonnes"
 
 msgid "[[row number, [cell, …]], …]"
-msgstr ""
+msgstr "[[numéro de ligne, [cellule, …]], …]"
 
 msgid "options"
-msgstr ""
+msgstr "options"
 
 msgid "totals"
 msgstr "totaux"
 
 msgid "imported at"
-msgstr ""
+msgstr "importé le"
 
 msgid "imports"
-msgstr ""
+msgstr "importations"
 
 msgid "match key"
-msgstr ""
+msgstr "clé de correspondance"
 
 msgid "errors"
 msgstr "erreurs"
@@ -11121,38 +11012,38 @@ msgstr "lignes d’importation"
 
 #, python-format
 msgid "The file is larger than %(max)d MB. Split it into smaller files."
-msgstr ""
+msgstr "Le fichier dépasse %(max)d Mo. Divisez-le en fichiers plus petits."
 
 #, python-format
 msgid "%(name)s is an old Excel (.xls) file. Open it in Excel and save it as .xlsx or .csv, then try again."
-msgstr ""
+msgstr "%(name)s est un ancien fichier Excel (.xls). Ouvrez-le dans Excel et enregistrez-le en .xlsx ou en .csv, puis réessayez."
 
 #, python-format
 msgid "%(name)s isn't a CSV or Excel file. Save it as .csv or .xlsx and try again."
-msgstr ""
+msgstr "%(name)s n’est pas un fichier CSV ou Excel. Enregistrez-le en .csv ou en .xlsx et réessayez."
 
 msgid "The file's characters can't be read. Save it as CSV UTF-8 and try again."
-msgstr ""
+msgstr "Les caractères du fichier ne peuvent pas être lus. Enregistrez-le en CSV UTF-8 et réessayez."
 
 #, python-format
 msgid "The CSV file is malformed near line %(line)d: %(reason)s"
-msgstr ""
+msgstr "Le fichier CSV est mal formé près de la ligne %(line)d : %(reason)s"
 
 #, python-format
 msgid "%(name)s expands to more data than an import can take. Split it and try again."
-msgstr ""
+msgstr "%(name)s se décompresse en plus de données qu’une importation ne peut en prendre. Divisez-le et réessayez."
 
 #, python-format
 msgid "%(name)s can't be opened: it may be damaged or password-protected."
-msgstr ""
+msgstr "%(name)s ne peut pas être ouvert : il est peut-être endommagé ou protégé par mot de passe."
 
 #, python-format
 msgid "The sheet %(sheet)s has more than %(max)d rows. Split it into smaller files."
-msgstr ""
+msgstr "La feuille %(sheet)s compte plus de %(max)d lignes. Divisez-la en fichiers plus petits."
 
 #, python-format
 msgid "The sheet %(sheet)s has more than %(max)d columns."
-msgstr ""
+msgstr "La feuille %(sheet)s compte plus de %(max)d colonnes."
 
 #, python-format
 msgid "Column %(letter)s"
@@ -11160,7 +11051,7 @@ msgstr "Colonne %(letter)s"
 
 #, python-format
 msgid "Columns %(first)s and %(second)s in %(sheet)s are both named “%(header)s”. Give each column its own name."
-msgstr ""
+msgstr "Les colonnes %(first)s et %(second)s de %(sheet)s s’appellent toutes deux « %(header)s ». Donnez un nom différent à chaque colonne."
 
 msgid "Add a Goods received not invoiced account (current liability) to the chart of accounts to receive tracked stock."
 msgstr ""

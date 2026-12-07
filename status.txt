@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2394   Remaining: 393   Progress: 85.90%
+TOTAL ATOMIC TASKS: 2787   Completed: 2395   Remaining: 392   Progress: 85.93%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3087,7 +3087,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-02-T06 — Translate auth & onboarding (sign-up, verification, 2FA, invitations, password reset) incl. backend validation messages
 ✅ X-02-T07 — Translate SaaS screens (packages, plan/feature matrix, trial banners, founding badge, billing, dunning notices, demo watermark)
 ✅ X-02-T08 — Translate accountant workspace (directory, filters, groups, tags, bulk actions, cross-org dashboards, staff management)
-❌ X-02-T09 — Translate contacts (editor, roles, terms master, statements, import wizard incl. column-mapping labels and dry-run report)
+✅ X-02-T09 — Translate contacts (editor, roles, terms master, statements, import wizard incl. column-mapping labels and dry-run report)
 ❌ X-02-T10 — Translate ledger (CoA, account types, GIFI editor, journals, journal types, approvals, period close, conversion balances, find & recode)
 ❌ X-02-T11 — Translate sales (overview, quotes, invoices, revisions panel, recurring, payments, credit notes, reminders settings)
 ❌ X-02-T12 — Translate purchases (POs, GRN, 3-way match, bills, duplicate review, expense claims, batch payments, cheque register)
