@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2096   Remaining: 691   Progress: 75.21%
+TOTAL ATOMIC TASKS: 2787   Completed: 2097   Remaining: 690   Progress: 75.24%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2666,7 +2666,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ D-08-T09 — Tests + docs
 
 [O-03]
-❌ O-03-T01 — Figma: builder, request status view, portal checklist (mobile + desktop)
+✅ O-03-T01 — Figma: builder, request status view, portal checklist (mobile + desktop)
 ❌ O-03-T02 — Models DocumentRequestTemplate, DocumentRequestTemplateItem, DocumentRequest (org, engagement?, title, tax_year/period, status, due_date), DocumentRequestItem (label, required, due_date, status pending/uploaded/accepted/rejected/na, na_reason) + migration
 ❌ O-03-T03 — Link DocumentRequestItem ↔ A-06 Document (M2M with uploaded_by, version); period/tax-year tag copied to document
 ❌ O-03-T04 — Seed four original templates (Year-end, GST/HST quarter, Payroll onboarding, New client) EN/FR keys

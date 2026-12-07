@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="860" viewBox="0 0 400 860" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Client portal document checklist (mobile 360 px)">
+<title>Numo9 wireframe — Client portal document checklist (mobile 360 px)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="20" y="10" width="360" height="840" rx="24" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<rect x="20" y="10" width="360" height="52" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="40" y="42" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="40" y="92" font-size="18" fill="#111111" font-weight="700" text-anchor="start">Year-end 2026 documents</text>
+<text x="40" y="112" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Due 2027-02-15 · Lakeview CPA</text>
+<rect x="40" y="124" width="320" height="10" rx="5.0" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="40" y="124" width="128.0" height="10" rx="5.0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="40" y="152" font-size="12" fill="#111111" font-weight="700" text-anchor="start">2 of 5 done</text>
+<circle cx="368" cy="128" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="368" y="132" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="40" y="168" width="320" height="280" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="56" y="194" font-size="13" fill="#111111" font-weight="700" text-anchor="start">December bank statements</text>
+<rect x="56" y="206" width="60.199999999999996" height="20" rx="10" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="86.1" y="220" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Pending</text>
+<rect x="56" y="240" width="288" height="90" rx="8" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="200" y="280" font-size="12" fill="#5B6472" font-weight="400" text-anchor="middle">Tap to choose a file</text>
+<rect x="56" y="340" width="288" height="44" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="200.0" y="366.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Take a photo</text>
+<rect x="56" y="392" width="288" height="44" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="200.0" y="418.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not applicable…</text>
+<rect x="40" y="464" width="320" height="280" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="56" y="490" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Credit card statements</text>
+<rect x="56" y="502" width="119.6" height="20" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="115.8" y="516" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Needs a new file</text>
+<rect x="56" y="536" width="288" height="90" rx="8" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="200" y="576" font-size="12" fill="#5B6472" font-weight="400" text-anchor="middle">Tap to choose a file</text>
+<rect x="56" y="636" width="288" height="44" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="200.0" y="662.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Take a photo</text>
+<rect x="56" y="688" width="288" height="44" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="200.0" y="714.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not applicable…</text>
+<circle cx="368" cy="250" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="368" y="254" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="40" y="770" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Big targets (≥ 44 px), one column,</text>
+<text x="40" y="786" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">camera opens the rear lens (capture).</text>
+<circle cx="368" cy="774" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="368" y="778" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+</svg>

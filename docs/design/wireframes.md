@@ -5572,3 +5572,95 @@ Rules fixed here (binding for P-02-T02 … T19):
 | 2 | Pending PAD | Shown beside the amount due, not deducted until it clears |
 | 3 | Link | Copy, Regenerate (the old token stops working) |
 | 4 | Link settings | Expiry, partial payments, Revoke (the old link shows "expired"), history |
+
+## O-03 · Document requests (O-03-T01)
+
+Phase 4, deliverable O-03 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+O-03 card; gaps 32 and 51). Low-fidelity frames 620–623 for the accountant's request builder, the
+accountant's request status view and the client's checklist in the portal (desktop and a 360 px
+phone). Same conventions as above (yellow numbered markers, legend tables). Sample data continues
+O-01 / O-02 (Lakeview CPA, Ontario; client Maple & Pine Supply Co., owner Ana). Xero has no
+document-request checklist (teardown, gap 32 area), so the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task.
+
+UNDERSTAND note (O-03):
+
+- **Who:** practice staff assigned to an organisation build and send its requests
+  (`practice.requests.manage`) and review what the client sends (`practice.requests.review` —
+  accept, reject with a comment, not applicable); every practice member sees the requests of the
+  organisations they may access (`practice.requests.view`). On the client side the organisation's
+  people with document upload rights (owners first) answer the checklist in the portal.
+- **What exists:** O-01 services (deliverables of kind `document`), O-02 engagements and their
+  `engagement.engaged` event, A-06 documents (25 MB, content-detected type, virus scan, SHA-256
+  duplicates, period / tax-year tags), A-07 email templates, A-08 jobs and beat, A-09 search, the
+  V-04 practice home widgets. The O-05 portal shell does not exist yet: the checklist is a
+  standalone component and route that O-05-T13 embeds.
+- **Rules:** a request belongs to the practice and names one organisation; uploads land only in
+  that organisation's Documents inbox, tagged with the request's period and tax year; an item is
+  pending → uploaded → accepted / rejected (or not applicable with a reason); only practice staff
+  accept, never the person who uploaded the file, and only a file that passed the virus scan; the
+  request closes when every required item is accepted or not applicable; replacing a file keeps
+  the earlier version; the same file twice (SHA-256) warns; reminders 10 / 5 / 2 days before and
+  2 / 5 / 10 days after the due date, once per step, never after completion or cancellation.
+
+Rules fixed here (binding for O-03-T02 … T15):
+
+- **Builder** — client, template (Year-end, GST/HST quarter, Payroll onboarding, New client or
+  blank), tax year and period, title, due date and a message; items with label, required /
+  optional and an own due date (empty = the request's), reordered by dragging or with ↑ / ↓
+  (keyboard); "Preview as the client" renders the real portal checklist read-only. "Send to
+  client" is refused without items; an organisation without an owner shows "Invite the owner
+  first".
+- **Status view** — status chip per item (Pending, Uploaded, Accepted, Rejected, Not applicable;
+  text, never colour alone), the latest file with its version, scan state and uploader, review
+  actions only where they apply; the completion bar updates in place after a review.
+- **Portal checklist** — one column of large cards with the progress bar on top; each open item
+  has a drop zone (drag-drop, browse, "Take a photo" with the rear camera), an upload progress
+  bar, "Replace the file" after a rejection and "Not applicable…" asking for a reason. Accepted
+  types and the 25 MB limit are stated; on a 360 px phone every target is at least 44 px.
+
+### O-03.1 Request builder
+
+![Document request builder](wireframes/o03-620-request-builder.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Request | Client (organisations the user works on), template picker, tax year and period (YYYY-MM), title, due date, message |
+| 2 | Reorder | Drag the handle or use ↑ / ↓; order is saved as positions |
+| 3 | Item row | Label, required / optional, own due date, remove |
+| 4 | Send | Save draft or send; no owner → prompt to invite the owner (A-02) |
+| 5 | Preview | The portal checklist as the client will see it, read-only, mobile or desktop width |
+
+### O-03.2 Request status (accountant)
+
+![Document request status view](wireframes/o03-621-request-status.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Status, organisation, tax year / period, due date, who sent it; Cancel… (reason) |
+| 2 | Completion | Required items accepted or not applicable, as a bar and a percentage |
+| 3 | Review | Accept (clean file, not the uploader), Reject… (comment), N/A… (reason) |
+| 4 | Reject dialog | Comment required; the client sees it on the item |
+
+### O-03.3 Portal checklist (desktop)
+
+![Portal document checklist, desktop](wireframes/o03-622-portal-checklist-desktop.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Progress | Done (accepted or not applicable) of all items, and what is left |
+| 2 | Done item | Accepted file, read-only |
+| 3 | Uploading | Per-file progress bar; refused files explain why (type, 25 MB) |
+| 4 | Open item | Drop zone, browse, take a photo; Not applicable… |
+| 5 | Not applicable | Reason required; types and limits; duplicate warning |
+
+### O-03.4 Portal checklist (mobile, 360 px)
+
+![Portal document checklist, mobile](wireframes/o03-623-portal-checklist-mobile.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Progress | Same bar, compact |
+| 2 | Item card | Tap to choose a file, "Take a photo" (`capture="environment"`), Not applicable… |
+| 3 | Targets | One column, every target ≥ 44 px |

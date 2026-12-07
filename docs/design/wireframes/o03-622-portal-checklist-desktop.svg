@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Client portal document checklist (desktop)">
+<title>Numo9 wireframe — Client portal document checklist (desktop)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Documents › Requests from Lakeview CPA</text>
+<text x="24" y="126" font-size="24" fill="#111111" font-weight="700" text-anchor="start">Year-end 2026 documents</text>
+<text x="24" y="152" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Lakeview CPA asks for these documents by 2027-02-15. Files go to your Documents, tagged 2026.</text>
+<rect x="24" y="170" width="1000" height="56" rx="4" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="192" width="700" height="12" rx="6.0" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="40" y="192" width="280.0" height="12" rx="6.0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="760" y="203" font-size="14" fill="#111111" font-weight="700" text-anchor="start">2 of 5 done · 3 left</text>
+<circle cx="1036" cy="180" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1036" y="184" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="24" y="244" width="1000" height="136" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="274" font-size="15" fill="#111111" font-weight="700" text-anchor="start">T4 slips for every employee</text>
+<rect x="860" y="258" width="66.8" height="20" rx="10" fill="#D1FADF" stroke="#D1FADF" stroke-width="1"/>
+<text x="893.4" y="272" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Accepted</text>
+<text x="44" y="294" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Required · due 2027-01-20</text>
+<text x="44" y="328" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">t4-2026.pdf · accepted by your accountant</text>
+<rect x="24" y="392" width="1000" height="136" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="422" font-size="15" fill="#111111" font-weight="700" text-anchor="start">December bank statements</text>
+<rect x="860" y="406" width="80.0" height="20" rx="10" fill="#DCE7FF" stroke="#DCE7FF" stroke-width="1"/>
+<text x="900.0" y="420" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Uploading…</text>
+<text x="44" y="442" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Required · due 2027-01-20</text>
+<text x="44" y="472" font-size="12" fill="#111111" font-weight="400" text-anchor="start">td-dec.pdf · 3.4 MB</text>
+<rect x="44" y="484" width="600" height="10" rx="5.0" fill="#EAECF0" stroke="#EAECF0" stroke-width="1"/>
+<rect x="44" y="484" width="390.0" height="10" rx="5.0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="660" y="494" font-size="12" fill="#111111" font-weight="600" text-anchor="start">65 %</text>
+<rect x="24" y="540" width="1000" height="136" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="570" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Credit card statements</text>
+<rect x="860" y="554" width="119.6" height="20" rx="10" fill="#FEE4E2" stroke="#FEE4E2" stroke-width="1"/>
+<text x="919.8" y="568" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Needs a new file</text>
+<text x="44" y="590" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Required · due 2027-01-20</text>
+<text x="44" y="616" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Your accountant: “Page 2 is missing — please upload all pages.”</text>
+<rect x="44" y="628" width="150" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="119.0" y="648.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Replace the file</text>
+<text x="210" y="649" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Previous file kept in history</text>
+<rect x="24" y="688" width="1000" height="136" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="718" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Loan and lease statements</text>
+<rect x="860" y="702" width="60.199999999999996" height="20" rx="10" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="890.1" y="716" font-size="11" fill="#111111" font-weight="600" text-anchor="middle">Pending</text>
+<text x="44" y="738" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Required · due 2027-01-20</text>
+<rect x="44" y="750" width="760" height="60" rx="8" fill="#F9FAFB" stroke="#98A2B3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="424" y="785" font-size="13" fill="#5B6472" font-weight="400" text-anchor="middle">Drag a file here, or  Browse · Take a photo</text>
+<rect x="824" y="764" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="914.0" y="784.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Not applicable…</text>
+<circle cx="1036" cy="260" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1036" y="264" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<circle cx="1036" cy="408" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1036" y="412" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<circle cx="1036" cy="704" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1036" y="708" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="1056" y="170" width="360" height="300" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="1076" y="200" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Not applicable</text>
+<text x="1076" y="226" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tell your accountant why (required)</text>
+<rect x="1076" y="236" width="320" height="80" rx="4" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1088" y="260" font-size="12" fill="#111111" font-weight="400" text-anchor="start">We have no loans or leases this year.</text>
+<rect x="1220" y="330" width="80" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="1260.0" y="350.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1308" y="330" width="88" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1352.0" y="350.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Send</text>
+<text x="1076" y="392" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">PDF, JPG, PNG, HEIC, XLSX, DOCX, CSV · up to 25 MB.</text>
+<text x="1076" y="412" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Same file twice? We warn you and keep one copy.</text>
+<circle cx="1404" cy="180" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1404" y="184" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>
