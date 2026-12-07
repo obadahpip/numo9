@@ -71,3 +71,4 @@ to the figures the row needs.
 - [Component V — Accountant workspace](component-v.md)
 - [Component B — Contacts](component-b.md)
 - [Component C — General ledger and journals](component-c.md)
+- [Component D — Sales](component-d.md)

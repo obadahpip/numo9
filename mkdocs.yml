@@ -275,6 +275,7 @@ nav:
       - "Component V — Accountant workspace": uat/component-v.md
       - "Component B — Contacts": uat/component-b.md
       - "Component C — General ledger and journals": uat/component-c.md
+      - "Component D — Sales": uat/component-d.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md
