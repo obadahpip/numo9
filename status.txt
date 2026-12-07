@@ -3063,7 +3063,7 @@ Phase 6 French Language  (90 atomic tasks)
 ❌ X-01-T14 — CI missing-key gate switched from report-only to blocking for fr-CA on release branches; report artefact per surface (backend, frontend, emails, PDFs, CMS, mobile)   [report + gate + CI steps built and tested locally; missing for ✅: one CI run on a release/* branch showing the failing gate and the artefact.]
 ✅ X-01-T15 — ICU validity lint (eslint-plugin-formatjs) + Python ICU validator for .po/JSON; reject concatenation patterns (t('a') + x)
 ✅ X-01-T17 — Pseudo-locale en-XA (+30 % length, accented chars, bracket markers) selectable in dev/staging
-❌ X-01-T18 — Visual regression suite in en-XA and fr-CA for all design-system components and top 40 screens (Storybook + Chromatic/Playwright screenshots)
+❌ X-01-T18 — Visual regression suite in en-XA and fr-CA for all design-system components and top 40 screens (Storybook + Chromatic/Playwright screenshots)   [suites, clipping detector, Storybook globals and baseline workflow built; missing for ✅: run "Visual baselines" (generates ~ 2×stories + 160 PNGs), fix any clipping found, approve the baselines.]
 ❌ X-01-T19 — Runtime fallback: missing FR key renders EN value, never raw key; Sentry event missing_i18n_key with key + route (rate-limited)
 ❌ X-01-T20 — Accent-insensitive search & collation: Postgres unaccent + ICU collation fr-CA-x-icu for sorting names in lists and A-09 search
 ❌ X-01-T21 — <html lang> and fragment lang attributes; direction-agnostic CSS audit (logical properties margin-inline-start)

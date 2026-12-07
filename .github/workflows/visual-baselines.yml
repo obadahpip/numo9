@@ -53,6 +53,9 @@ jobs:
           rm -rf packages/ui/e2e/__screenshots__ frontend/e2e/__screenshots__
           pnpm --filter @numo9/ui run test:visual:update
           pnpm --filter @numo9/frontend run test:visual:update
+          # X-01-T18: localisation suite (en-XA, fr-CA) — components and the top 40 screens.
+          pnpm --filter @numo9/ui run test:visual:i18n:update
+          pnpm --filter @numo9/frontend run test:visual:i18n:update
 
       - name: Upload baselines
         uses: actions/upload-artifact@v7

@@ -18,9 +18,11 @@
     "i18n:extract": "formatjs extract \"src/**/*.{ts,tsx}\" --ignore \"src/**/*.test.{ts,tsx}\" --out-file .i18n/extracted.json --throws",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test --grep-invert @visual",
+    "test:e2e": "playwright test --grep-invert \"@visual|@i18n-visual\"",
     "test:visual": "playwright test --grep @visual",
     "test:visual:update": "playwright test --grep @visual --update-snapshots",
+    "test:visual:i18n": "playwright test --grep @i18n-visual",
+    "test:visual:i18n:update": "playwright test --grep @i18n-visual --update-snapshots",
     "web:snapshot:check": "node scripts/web-catalogue-snapshot.mjs --check",
     "api:types": "openapi-typescript ../docs/api/openapi-public-v1.json -o src/api/public-v1.d.ts && prettier --write src/api/public-v1.d.ts"
   },
