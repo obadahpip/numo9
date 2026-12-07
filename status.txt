@@ -3035,7 +3035,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-05-T26 — Hypercare handoff: open defects list, monitoring watch rota for week 9
 
 [T-04]
-❌ T-04-T13 — Cut-over runbook (T-05) and rollback plan as a dedicated runbook chapter
+❌ T-04-T13 — Cut-over runbook (T-05) and rollback plan as a dedicated runbook chapter   [chapter written; missing for ✅: rehearsal on staging (T-05-T10/T11) — needs the staging/production environment and the team; not possible here.]
 ❌ T-04-T15 — Docs QA: link checker, spell check en-CA (Canadian spelling list), "no Xero wording" check
 ❌ T-04-T16 — PDF set exported and added to acceptance package
 

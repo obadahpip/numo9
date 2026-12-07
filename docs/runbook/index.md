@@ -15,6 +15,7 @@ feature can follow it at 3 a.m.
 | [Stripe webhook replay](stripe-webhook-replay.md) | Stripe events failed or not processed |
 | [Tax-payment provider outage](tax-provider-outage.md) | The tax-payment provider is down |
 | [CRA tables and rates update](cra-tables-update.md) | January/July payroll editions, rate changes (warranty quarterly updates) |
+| [Cut-over and rollback](cutover.md) | The go-live cut-over: steps, owners, checks, rollback per step |
 | [Operations runbook (billing, payments, tax-payment incidents)](../operations/runbook.md) | Detailed Stripe billing, online payments and tax-payment provider incidents (Phases 0–4) |
 
 Alert rules link to their entries; CI (`tools/docs/check_runbook_links.py`) fails when a rule has
