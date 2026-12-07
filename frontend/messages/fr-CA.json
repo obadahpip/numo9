@@ -2874,7 +2874,19 @@
       "typeEquity": "Equity",
       "typeExpense": "Expenses",
       "typeLiability": "Liabilities",
-      "typeRevenue": "Revenue"
+      "typeRevenue": "Revenue",
+      "language": {
+        "section": "Langue",
+        "documents": "Langue des documents",
+        "notChosen": "Automatique ({language, select, fr {français} other {anglais}})",
+        "english": "Anglais",
+        "french": "Français",
+        "bilingual": "Bilingue (anglais et français)",
+        "emails": "Langue des courriels",
+        "sameAsDocuments": "Identique aux documents",
+        "quebecHint": "Ce contact est au Québec : des documents en français sont suggérés (Charte de la langue française).",
+        "useFrench": "Utiliser le français"
+      }
     },
     "list": {
       "actionFailed": "We couldn't make the change. Try again.",

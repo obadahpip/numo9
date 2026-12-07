@@ -47,6 +47,8 @@ from .models import (
     ContactRole,
     ContactStatus,
     CreditMode,
+    DocumentLanguage,
+    EmailLanguage,
     PaymentTerm,
     StatementPreference,
 )
@@ -91,6 +93,8 @@ CONTACT_FIELDS = (
     "reminders_opt_out",
     "statement_pref",
     "language",
+    "document_language",
+    "email_language",
     "custom_fields",
     "sales_amounts_are",
     "purchase_amounts_are",
@@ -186,6 +190,11 @@ def detail(contact: Contact) -> dict[str, Any]:
         body[field] = _ref(term, str(term) if term else "")
     body["people"] = [_person(p) for p in _people(contact)]
     body["addresses"] = [_address(a) for a in _addresses(contact)]
+    # X-02-T23: what documents and emails will use, and the editor's Quebec hint.
+    locales = contact.document_locales()
+    body["document_language_effective"] = {**locales.as_dict(), "source": locales.source}
+    body["email_language_effective"] = contact.email_locale()
+    body["document_language_suggestion"] = contact.quebec_suggestion()
     body["archived_at"] = contact.archived_at
     alias_of = contact.merged_into
     body["merged_into"] = _ref(alias_of, alias_of.display_name if alias_of else "")
@@ -261,6 +270,12 @@ class ContactWriteSerializer(serializers.Serializer[Any]):
     credit_hold_reason = serializers.CharField(max_length=300, allow_blank=True, required=False)
     statement_pref = serializers.ChoiceField(choices=StatementPreference.choices, required=False)
     language = serializers.CharField(max_length=8, required=False)
+    document_language = serializers.ChoiceField(
+        choices=DocumentLanguage.choices, allow_blank=True, required=False
+    )
+    email_language = serializers.ChoiceField(
+        choices=EmailLanguage.choices, allow_blank=True, required=False
+    )
     custom_fields = serializers.DictField(required=False)
     sales_amounts_are = serializers.ChoiceField(choices=AmountsAre.choices, required=False)
     purchase_amounts_are = serializers.ChoiceField(choices=AmountsAre.choices, required=False)
@@ -275,6 +290,9 @@ class ContactWriteSerializer(serializers.Serializer[Any]):
 def _apply(contact: Contact, data: dict[str, Any]) -> None:
     from numo9.ledger.models import Account
 
+    if "language" in data and "document_language" not in data:
+        # Older clients send ``language`` only: it is the contact's document language choice.
+        data["document_language"] = str(data["language"] or "").lower().replace("_", "-")
     for field in CONTACT_FIELDS:
         if field in data:
             setattr(contact, field, data[field])
@@ -348,6 +366,11 @@ def _save(contact: Contact, data: dict[str, Any]) -> Contact:
             _sync(contact, ContactPerson, people, PERSON_FIELDS, "people")
         if addresses is not None:
             _sync(contact, Address, addresses, ADDRESS_FIELDS, "addresses")
+        # X-02-T23: a new Quebec contact without a choice gets French (organisation toggle);
+        # ``language`` follows the resolved primary language.
+        language_fields = contact.apply_language_rules(creating=creating)
+        if language_fields:
+            contact.save(update_fields=[*language_fields, "updated_at"])
         from numo9.public_api.events import contact_updated
 
         changed = [*data, *(["people"] if people is not None else [])]

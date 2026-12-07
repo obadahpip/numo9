@@ -19,7 +19,11 @@ a supplier has both) — never inferred from transactions (gap-19). It is an org
   needs an override approval (B-01-T13, gap-20);
 - ``t4a_flag`` — payments to the contact are reported on T4A slips (withholding flag, gap-20);
 - ``portal_enabled`` — the contact may use the client portal; ``statement_pref`` — how statements
-  reach it; ``language`` — the language of its documents and emails; ``reminders_opt_out`` — the
+  reach it; ``document_language`` (X-02-T23) — ``en-ca``, ``fr-ca``, ``bilingual`` or empty (not
+  chosen: a Quebec address gives French when the organisation's ``qc_contacts_default_fr`` is on,
+  else the organisation's document language — ``DocumentLocaleResolver``); ``email_language`` —
+  the language of its emails, empty = the documents' (primary) language; ``language`` — the
+  resolved primary language, kept in step for older readers; ``reminders_opt_out`` — the
   customer asked for no invoice reminders (D-07-T07: no reminder is sent for its invoices);
   ``credit_hold`` (with ``credit_hold_since`` / ``credit_hold_reason``) — put on hold by hand or
   by a reminder step's escalation (D-07-T05): like a customer over its credit limit, a new
@@ -103,6 +107,23 @@ class AmountsAre(models.TextChoices):
     TAX_EXCLUSIVE = "tax_exclusive", _("Tax exclusive")
     TAX_INCLUSIVE = "tax_inclusive", _("Tax inclusive")
     NO_TAX = "no_tax", _("No tax")
+
+
+class DocumentLanguage(models.TextChoices):
+    """A contact's document language (X-02-T23); empty = not chosen (rules decide)."""
+
+    NOT_CHOSEN = "", _("Not chosen")
+    EN_CA = "en-ca", _("English")
+    FR_CA = "fr-ca", _("French")
+    BILINGUAL = "bilingual", _("Bilingual (English and French)")
+
+
+class EmailLanguage(models.TextChoices):
+    """A contact's email language (X-02-T23); empty = same as its documents."""
+
+    SAME = "", _("Same as documents")
+    EN_CA = "en-ca", _("English")
+    FR_CA = "fr-ca", _("French")
 
 
 class ContactStatus(models.TextChoices):
@@ -214,6 +235,24 @@ class Contact(AuditedModel, OrgOwnedModel):
     )
     language = models.CharField(
         _("language"), max_length=5, choices=Locale.choices, default=Locale.EN_CA
+    )
+    document_language = models.CharField(
+        _("document language"),
+        max_length=9,
+        choices=DocumentLanguage.choices,
+        blank=True,
+        default="",
+        db_default="",
+        help_text=_("English, French or bilingual; empty: Quebec rule, then the organisation's."),
+    )
+    email_language = models.CharField(
+        _("email language"),
+        max_length=5,
+        choices=EmailLanguage.choices,
+        blank=True,
+        default="",
+        db_default="",
+        help_text=_("Empty: the language of its documents."),
     )
     status = models.CharField(
         _("status"), max_length=10, choices=ContactStatus.choices, default=ContactStatus.ACTIVE
@@ -328,6 +367,14 @@ class Contact(AuditedModel, OrgOwnedModel):
                 condition=_in("language", Locale), name="contacts_contact_language_valid"
             ),
             models.CheckConstraint(
+                condition=_in("document_language", DocumentLanguage),
+                name="contacts_contact_document_language_valid",
+            ),
+            models.CheckConstraint(
+                condition=_in("email_language", EmailLanguage),
+                name="contacts_contact_email_language_valid",
+            ),
+            models.CheckConstraint(
                 condition=_in("status", ContactStatus), name="contacts_contact_status_valid"
             ),
             models.UniqueConstraint(
@@ -410,6 +457,47 @@ class Contact(AuditedModel, OrgOwnedModel):
         self.name_key = name_key(self.display_name)
         self.currency = normalise_currency(self.currency) or DEFAULT_CURRENCY
         self.roles = normalise_roles(self.roles, ContactRole.values)
+        self.document_language = (self.document_language or "").strip().lower().replace("_", "-")
+        self.email_language = (self.email_language or "").strip().lower().replace("_", "-")
+        if self._state.adding and not self.document_language and self.language == Locale.FR_CA:
+            self.document_language = DocumentLanguage.FR_CA  # created with French (import, ORM)
+        if self.document_language in (Locale.EN_CA, Locale.FR_CA):
+            self.language = self.document_language  # older readers of ``language`` (X-02-T23)
+
+    # ---- language (X-02-T23) -------------------------------------------------------------
+
+    def document_locales(self) -> Any:
+        """``DocumentLocales(primary, secondary, source)`` of this contact's documents."""
+        from numo9.i18n.documents import document_locales
+
+        return document_locales(self, self.organisation)
+
+    def email_locale(self) -> str:
+        """The language of emails to this contact: its email language, else its documents'."""
+        return self.email_language or self.document_locales().primary
+
+    def quebec_suggestion(self) -> str:
+        """``fr-ca`` when the contact is in Quebec but its documents are not French (the
+        editor's auto-suggest hint, Charter of the French language); else ""."""
+        from numo9.i18n.documents import QUEBEC, contact_province
+
+        if self.document_language in (DocumentLanguage.FR_CA, DocumentLanguage.BILINGUAL):
+            return ""
+        return "fr-ca" if contact_province(self) == QUEBEC else ""
+
+    def apply_language_rules(self, *, creating: bool) -> list[str]:
+        """After the addresses are saved: a **new** contact in Quebec without a choice gets
+        French when the organisation's toggle is on (stored, editable, audited); ``language``
+        follows the resolved primary language. Returns the fields to save."""
+        changed: list[str] = []
+        locales = self.document_locales()
+        if creating and not self.document_language and locales.source == "quebec":
+            self.document_language = DocumentLanguage.FR_CA
+            changed.append("document_language")
+        if self.language != locales.primary:
+            self.language = locales.primary
+            changed.append("language")
+        return changed
 
     def clean(self) -> None:
         errors: dict[str, list[ValidationError]] = {}

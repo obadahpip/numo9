@@ -79,9 +79,10 @@ def test_province_comes_from_the_billing_address_then_the_shipping_address() -> 
         assert contact_province(laval) == "ON"
         Address(contact=laval, kind=AddressKind.BILLING, city="Laval", province="QC").save()
         assert contact_province(laval) == "QC"
-        # Today's Contact.language (B-01) is an explicit choice until X-02-T23's field exists.
+        # X-02-T23: Contact.document_language is the explicit choice; empty = not chosen.
+        laval.document_language = "en-ca"
         assert resolve(laval, organisation).source == "contact"
-        laval.document_language = ""  # type: ignore[attr-defined]  # X-02-T23: not chosen
+        laval.document_language = ""
         assert resolve(laval, organisation) == DocumentLocales("fr-ca", None, "quebec")
         organisation.qc_contacts_default_fr = False
         assert resolve(laval, organisation) == DocumentLocales("en-ca", None, "organisation")

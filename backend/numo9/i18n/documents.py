@@ -12,9 +12,9 @@ secondary)``; first match wins:
 
 The sender's interface language never takes part. The contact's choice is read from
 ``Contact.document_language`` (X-02-T23: ``en-ca`` / ``fr-ca`` / ``bilingual``, empty = not
-chosen). Until that field exists, ``Contact.language`` (B-01, always filled) counts as an explicit
-choice, so documents keep today's language; the Quebec rule then applies to contacts whose
-choice is empty.
+chosen); objects without that attribute fall back to their ``language``. Contacts that existed
+before X-02-T23 got their ``language`` as an explicit choice (migration), so their documents keep
+today's language; the Quebec rule applies to contacts whose choice is empty.
 """
 
 from __future__ import annotations

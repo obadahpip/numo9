@@ -34023,3 +34023,24 @@ msgstr ""
 
 msgid "Import audit report"
 msgstr ""
+
+msgid "Not chosen"
+msgstr ""
+
+msgid "Bilingual (English and French)"
+msgstr ""
+
+msgid "Same as documents"
+msgstr ""
+
+msgid "document language"
+msgstr ""
+
+msgid "English, French or bilingual; empty: Quebec rule, then the organisation's."
+msgstr ""
+
+msgid "email language"
+msgstr ""
+
+msgid "Empty: the language of its documents."
+msgstr ""

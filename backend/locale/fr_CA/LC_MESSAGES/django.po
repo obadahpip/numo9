@@ -35850,3 +35850,24 @@ msgstr "Rapport d’audit de l’importation"
 
 #~ msgid "Book rate (%)"
 #~ msgstr "Taux comptable (%)"
+
+msgid "Not chosen"
+msgstr "Non choisie"
+
+msgid "Bilingual (English and French)"
+msgstr "Bilingue (anglais et français)"
+
+msgid "Same as documents"
+msgstr "Identique aux documents"
+
+msgid "document language"
+msgstr "langue des documents"
+
+msgid "English, French or bilingual; empty: Quebec rule, then the organisation's."
+msgstr "Anglais, français ou bilingue; vide : règle du Québec, puis celle de l’organisation."
+
+msgid "email language"
+msgstr "langue des courriels"
+
+msgid "Empty: the language of its documents."
+msgstr "Vide : la langue de ses documents."
