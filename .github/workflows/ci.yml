@@ -364,6 +364,22 @@ jobs:
       - name: DNS plan check (Q-04-T01)
         run: python tools/ci/check_dns_plan.py infra/dns/zone.toml
 
+      - name: Caddyfile rules (Q-04-T02 / T04)
+        run: >-
+          python tools/ci/check_caddyfile.py infra/caddy/Caddyfile infra/caddy/Caddyfile.staging
+          --zone infra/dns/zone.toml --backend-paths frontend/src/routing/backend.ts
+
+      - name: caddy validate (Q-04-T02)
+        run: |
+          set -euo pipefail
+          for file in Caddyfile Caddyfile.staging; do
+            docker run --rm -v "$PWD/infra/caddy:/etc/caddy:ro" \
+              -e NUMO9_DOMAIN=numo9.example -e NUMO9_ACME_EMAIL=ops@numo9.example \
+              -e NUMO9_STAGING_USER=ci \
+              -e 'NUMO9_STAGING_PASSWORD_HASH=$2a$14$Zkx19XLiW6VYouLHR5NmfOFU0z2GTNmpkT/5qqR7hx4IjWJPDhjvG' \
+              caddy:2.10-alpine caddy validate --adapter caddyfile --config "/etc/caddy/$file"
+          done
+
       - name: Location check unit tests
         run: |
           pip install pytest==9.2.0

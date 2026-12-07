@@ -74,3 +74,32 @@ python tools/ci/check_dns_plan.py infra/dns/zone.toml --strict --bind --values v
 `values.toml` holds `PLACEHOLDER = "value"` lines (not committed). Most DNS providers import a
 BIND zone file; otherwise copy the table. Verification after the change: the
 DNS & SEO runbook (Q-04-T13).
+
+## Edge: Caddy (Q-04-T02)
+
+`infra/caddy/Caddyfile` (production) and `infra/caddy/Caddyfile.staging` serve every host of this
+plan; `NUMO9_DOMAIN` and `NUMO9_ACME_EMAIL` come from the environment.
+
+| Host | Goes to | Notes |
+|---|---|---|
+| `<domain>` | — | 308 → `https://www.<domain>{uri}` |
+| `www` | frontend; backend for `/api/v1/*`, `/_allauth/*`, `/api/public/*`, `/oauth/*` | Canonical website host |
+| `app` | as `www`, plus Django admin, static files and `/healthz` → backend | The web app |
+| `api` | backend | `X-Robots-Tag: noindex`; provider webhooks `/webhooks/*` |
+| `pay` | as `www` | `X-Robots-Tag: noindex, nofollow` |
+| `developers` | as `www`; `/` → `/developers` | Developer portal |
+| `status` | Uptime Kuma | Q-04-T12 |
+
+Every site: automatic Let's Encrypt certificate and HTTP → HTTPS, TLS 1.2 / 1.3 only, HTTP/3,
+HSTS `max-age=63072000; includeSubDomains; preload` (preload-ready — submit to the preload list
+only when every subdomain is HTTPS), `nosniff`, `strict-origin-when-cross-origin`, a
+Permissions-Policy, COOP, no `Server` / `X-Powered-By`, zstd / gzip, JSON access logs. The
+application's own headers (CSP with nonces from Next.js, Django's) pass through.
+
+Staging: the same hosts under `staging.<domain>`, basic auth (`NUMO9_STAGING_USER` +
+`NUMO9_STAGING_PASSWORD_HASH`, a bcrypt hash from `caddy hash-password`) except `/healthz` and
+`/webhooks/*`, and `X-Robots-Tag: noindex, nofollow, noarchive` on every response.
+
+Checked in CI: `tools/ci/check_caddyfile.py` (the rules above, the hosts against this plan, the
+backend paths against the frontend's) and `caddy validate`. The external grades (SSL Labs A+,
+securityheaders.com A) are run against the live hosts — runbook.

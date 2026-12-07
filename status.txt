@@ -2794,7 +2794,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 
 [Q-04]
 ✅ Q-04-T01 — DNS plan document (records table for all subdomains, mail, verification)
-❌ Q-04-T02 — Caddy config for subdomains, TLS, HSTS preload-ready, redirects apex → www
+❌ Q-04-T02 — Caddy config for subdomains, TLS, HSTS preload-ready, redirects apex → www   [Caddy configuration, offline rule checks and the CI validate step are delivered; the acceptance scans (SSL Labs A+, securityheaders.com A) need the live server and domain (S-02-T02 / S-02-T06), not available here.]
 ❌ Q-04-T03 — Mail DNS: SPF, DKIM (transactional provider), DMARC p=quarantine with rua reporting; verify with checkdmarc
 ❌ Q-04-T04 — robots.txt per environment (staging noindex + basic auth)
 ❌ Q-04-T05 — next-sitemap with locale alternates; canonical tags

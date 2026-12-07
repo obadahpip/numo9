@@ -1,0 +1,59 @@
+# Numo9 staging edge (Q-04-T02 / T04): the same hosts under staging.<domain>, behind basic auth
+# and never indexable — X-Robots-Tag noindex on every response (the website's robots.txt also
+# disallows everything on staging, NUMO9_SITE_ENV=staging).
+#
+#   NUMO9_DOMAIN                 the domain, e.g. numo9.ca
+#   NUMO9_ACME_EMAIL             Let's Encrypt account
+#   NUMO9_STAGING_USER           basic-auth user name
+#   NUMO9_STAGING_PASSWORD_HASH  its bcrypt hash: `caddy hash-password` (never the password)
+#
+# Paths reached by machines are left without basic auth: provider webhooks (/webhooks/* — Stripe,
+# email delivery; signed or with their own credentials) and the health check.
+
+{
+	email {$NUMO9_ACME_EMAIL}
+}
+
+(staging_common) {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		-X-Powered-By
+	}
+	encode zstd gzip
+	@public not path /healthz /webhooks/*
+	basic_auth @public {
+		{$NUMO9_STAGING_USER} {$NUMO9_STAGING_PASSWORD_HASH}
+	}
+}
+
+(staging_app_routes) {
+	@backend path /api/v1/* /_allauth/* /api/public/* /oauth/* /admin/* /static/* /healthz /webhooks/*
+	handle @backend {
+		reverse_proxy backend:8000
+	}
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
+
+staging.{$NUMO9_DOMAIN}, www.staging.{$NUMO9_DOMAIN}, app.staging.{$NUMO9_DOMAIN}, pay.staging.{$NUMO9_DOMAIN}, developers.staging.{$NUMO9_DOMAIN} {
+	import staging_common
+	import staging_app_routes
+}
+
+api.staging.{$NUMO9_DOMAIN} {
+	import staging_common
+	reverse_proxy backend:8000
+}
+
+status.staging.{$NUMO9_DOMAIN} {
+	import staging_common
+	reverse_proxy uptime-kuma:3001
+}
