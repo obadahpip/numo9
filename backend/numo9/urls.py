@@ -7,6 +7,7 @@ from drf_spectacular.views import SpectacularAPIView
 from numo9.billing.webhooks import stripe_webhook
 from numo9.deadlines.ical_views import feed_view as deadlines_ical
 from numo9.deadlines.nightly import metrics_view as deadlines_metrics
+from numo9.ops.backups import backup_report_webhook
 from numo9.ops.business import business_metrics_view
 from numo9.ops.monitoring import alertmanager_webhook
 from numo9.ops.scrape import django_metrics_view
@@ -31,6 +32,8 @@ urlpatterns = [
     # Alertmanager notifications → incidents of the console's Monitoring page (S-04-T12);
     # bearer token NUMO9_ALERT_WEBHOOK_TOKEN.
     path("webhooks/alertmanager", alertmanager_webhook, name="alertmanager-webhook"),
+    # Backup jobs report each run (S-05-T09); bearer token NUMO9_BACKUP_REPORT_TOKEN.
+    path("webhooks/backup-report", backup_report_webhook, name="backup-report-webhook"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),

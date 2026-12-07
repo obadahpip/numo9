@@ -46,3 +46,34 @@ export interface Monitoring {
 
 export const getMonitoring = (): Promise<ApiResult<Monitoring>> =>
   apiRequest<Monitoring>("/api/v1/platform/ops/monitoring");
+
+/** Operations › Backups & restores (S-05-T09). */
+export type BackupKind = "full" | "diff" | "documents" | "verify" | "archive" | "drill";
+
+export interface BackupRun {
+  kind: BackupKind;
+  succeeded: boolean;
+  started_at: string;
+  finished_at: string;
+  duration_seconds: number;
+  size_bytes: number;
+  detail: string;
+}
+
+export interface Backups {
+  generated_at: string;
+  status: "green" | "amber" | "red";
+  reasons: string[];
+  last_backup: BackupRun | null;
+  last_full: BackupRun | null;
+  last_documents: BackupRun | null;
+  last_verify: BackupRun | null;
+  last_drill: BackupRun | null;
+  pitr_window: { start: string | null; end: string | null; continuous: boolean };
+  next_runs: { kind: BackupKind; at: string }[];
+  retention: { tier: "daily" | "weekly_full" | "monthly" | "yearly"; keep: string }[];
+  recent_runs: BackupRun[];
+}
+
+export const getBackups = (): Promise<ApiResult<Backups>> =>
+  apiRequest<Backups>("/api/v1/platform/ops/backups");

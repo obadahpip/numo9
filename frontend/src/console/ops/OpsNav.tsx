@@ -9,6 +9,7 @@ import { m } from "./messages";
 
 export const OPS_PAGES: { href: string; label: MessageDescriptor }[] = [
   { href: "/console/operations/monitoring", label: m.monitoringTab },
+  { href: "/console/operations/backups", label: m.backupsTab },
 ];
 
 export function OpsNav({ current }: { current: string }) {

@@ -47,6 +47,8 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "founding.AcquisitionAttribution",
                 # Monitoring (S-04-T12): reviewed — Alertmanager incidents, platform only.
                 "ops.Incident",
+                # Backups (S-05-T09): reviewed — backup job runs, platform only.
+                "ops.BackupRun",
                 "tenancy.PracticeMember",
                 "tenancy.Organisation",
                 "tenancy.OrganisationMember",

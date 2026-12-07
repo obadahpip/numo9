@@ -34808,6 +34808,36 @@ msgstr "seuil"
 msgid "Raise a test alert for an alert drill"
 msgstr "Déclencher une alerte de test pour un exercice d’alerte"
 
+msgid "Archive copy"
+msgstr "Copie d’archive"
+
+msgid "Backup verification"
+msgstr "Vérification des sauvegardes"
+
+msgid "Differential database backup"
+msgstr "Sauvegarde différentielle de la base de données"
+
+msgid "Documents backup"
+msgstr "Sauvegarde des documents"
+
+msgid "Full database backup"
+msgstr "Sauvegarde complète de la base de données"
+
+msgid "Restore drill"
+msgstr "Exercice de restauration"
+
+msgid "backup run"
+msgstr "exécution de sauvegarde"
+
+msgid "backup runs"
+msgstr "exécutions de sauvegarde"
+
+msgid "reported at"
+msgstr "signalée le"
+
+msgid "succeeded"
+msgstr "réussie"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

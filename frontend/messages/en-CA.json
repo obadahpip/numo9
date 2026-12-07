@@ -2644,7 +2644,69 @@
         "retry": "Try again",
         "none": "—",
         "alertTitle": "{severity} · {summary}"
-      }
+      },
+      "backups": {
+        "title": "Backups & restores",
+        "intro": "Encrypted database and document backups, point-in-time recovery and restore drills. Updated {time}.",
+        "status": {
+          "green": "Backups are healthy",
+          "amber": "Backups need attention",
+          "red": "Backups are failing"
+        },
+        "reason": {
+          "failed": "The last {what} failed.",
+          "never": "No {what} has been recorded yet.",
+          "late": "The last successful {what} is more than 26 hours old.",
+          "stale": "No successful {what} for more than 48 hours.",
+          "old": "The last {what} is more than 6 months old."
+        },
+        "what": {
+          "database": "database backup",
+          "documents": "documents backup",
+          "verify": "backup verification",
+          "drill": "restore drill"
+        },
+        "lastBackup": "Last backup",
+        "pitr": "Point-in-time recovery window",
+        "pitrRange": "From {start} to now (continuous)",
+        "nextRun": "Next scheduled",
+        "lastVerify": "Last verification",
+        "lastDrill": "Last restore drill",
+        "drillDuration": "Took {minutes, plural, one {# minute} other {# minutes}}",
+        "none": "None yet",
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "kindAt": "{kind} · {time}",
+        "kind": {
+          "full": "Full database backup",
+          "diff": "Differential database backup",
+          "documents": "Documents backup",
+          "verify": "Backup verification",
+          "archive": "Archive copy",
+          "drill": "Restore drill"
+        },
+        "retentionHeading": "Retention",
+        "tier": {
+          "daily": "Daily backups and point-in-time recovery: 35 days",
+          "weeklyFull": "Weekly full backups: 5 weeks",
+          "monthly": "Monthly copies: 13 months",
+          "yearly": "Yearly copies: 7 years, locked against deletion (CRA requires 6)"
+        },
+        "runsHeading": "Recent runs",
+        "noRuns": "No backup run has been reported yet.",
+        "col": {
+          "kind": "Run",
+          "outcome": "Outcome",
+          "finished": "Finished",
+          "duration": "Duration",
+          "detail": "Detail"
+        },
+        "minutes": "{minutes, plural, one {# min} other {# min}}",
+        "loading": "Reading backup status…",
+        "loadFailed": "We couldn't load the backup status",
+        "retry": "Try again"
+      },
+      "backupsTab": "Backups & restores"
     }
   },
   "contacts": {

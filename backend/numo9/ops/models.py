@@ -1,9 +1,14 @@
-"""Records the monitoring stack reports to Numo9 (S-04-T12).
+"""Records the monitoring stack and the backup jobs report to Numo9 (S-04-T12, S-05-T09).
 
 ``Incident`` — one alert of Alertmanager, by its fingerprint: created when it starts firing,
 updated on every notification, closed when Alertmanager sends ``resolved``. The console's
 "Operations › Monitoring" page lists them (open first). A platform record: it holds no
 organisation's data (alert names, severities, the metric/threshold text of the rule).
+
+``BackupRun`` — one run of a backup job reported by the job itself (``POST
+/webhooks/backup-report``, infra/backup/pgbackrest/report-backup.sh): pgBackRest full / diff,
+documents (restic), nightly verification, archive copies and restore drills, with outcome, times,
+size and a short detail. The console's "Operations › Backups & restores" page reads them.
 """
 
 from __future__ import annotations
@@ -49,3 +54,37 @@ class Incident(models.Model):
 
     def __str__(self) -> str:
         return f"{self.alertname} [{self.status}]"
+
+
+class BackupKind(models.TextChoices):
+    FULL = "full", _("Full database backup")
+    DIFF = "diff", _("Differential database backup")
+    DOCUMENTS = "documents", _("Documents backup")
+    VERIFY = "verify", _("Backup verification")
+    ARCHIVE = "archive", _("Archive copy")
+    DRILL = "drill", _("Restore drill")
+
+
+class BackupRun(models.Model):
+    kind = models.CharField(_("kind"), max_length=12, choices=BackupKind.choices)
+    succeeded = models.BooleanField(_("succeeded"))
+    started_at = models.DateTimeField(_("started at"))
+    finished_at = models.DateTimeField(_("finished at"))
+    size_bytes = models.BigIntegerField(_("size (bytes)"), default=0)
+    detail = models.CharField(_("detail"), max_length=500, blank=True)
+    reported_at = models.DateTimeField(_("reported at"), auto_now_add=True)
+
+    class Meta:
+        ordering = ("-finished_at",)
+        verbose_name = _("backup run")
+        verbose_name_plural = _("backup runs")
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["kind", "-finished_at"], name="ops_backuprun_kind_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} {'ok' if self.succeeded else 'failed'} {self.finished_at:%Y-%m-%d}"
+
+    @property
+    def duration_seconds(self) -> int:
+        return max(0, int((self.finished_at - self.started_at).total_seconds()))

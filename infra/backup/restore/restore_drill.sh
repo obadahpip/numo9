@@ -165,4 +165,9 @@ echo "$report"
 mkdir -p "$report_dir"
 echo "$report" > "$report_dir/$(date -u +%Y-%m-%d)-restore-drill.md"
 echo "restore_drill: duration $((t_end - t0)) s; report in $report_dir"
+if [[ -x "$here/../pgbackrest/report-backup.sh" ]]; then
+  "$here/../pgbackrest/report-backup.sh" drill "$overall" "$t0" "$t_end" 0 \
+    "latest restore ${took[latest]:-n/a} s, RTO $rto; $(printf '%s ' "${rows[@]}" | tr -s ' ')" \
+    || true
+fi
 exit "$overall"

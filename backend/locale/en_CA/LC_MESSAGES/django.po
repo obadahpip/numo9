@@ -33078,3 +33078,33 @@ msgstr ""
 
 msgid "Raise a test alert for an alert drill"
 msgstr ""
+
+msgid "Archive copy"
+msgstr ""
+
+msgid "Backup verification"
+msgstr ""
+
+msgid "Differential database backup"
+msgstr ""
+
+msgid "Documents backup"
+msgstr ""
+
+msgid "Full database backup"
+msgstr ""
+
+msgid "Restore drill"
+msgstr ""
+
+msgid "backup run"
+msgstr ""
+
+msgid "backup runs"
+msgstr ""
+
+msgid "reported at"
+msgstr ""
+
+msgid "succeeded"
+msgstr ""

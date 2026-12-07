@@ -327,6 +327,9 @@ NUMO9_METRICS_TOKEN = env_str("NUMO9_METRICS_TOKEN", "")
 # (empty = the endpoint answers 404).
 NUMO9_PROMETHEUS_URL = env_str("NUMO9_PROMETHEUS_URL", "")
 NUMO9_ALERT_WEBHOOK_TOKEN = env_str("NUMO9_ALERT_WEBHOOK_TOKEN", "")
+# Backup jobs report their runs to /webhooks/backup-report with this bearer token (S-05-T09);
+# empty = the endpoint answers 404.
+NUMO9_BACKUP_REPORT_TOKEN = env_str("NUMO9_BACKUP_REPORT_TOKEN", "")
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of
@@ -379,6 +382,8 @@ TENANT_SWEEP_EXEMPT = [
     r"^webhooks/stripe/",
     # Alertmanager notifications (S-04-T12): bearer-token platform incidents, no tenant data.
     r"^webhooks/alertmanager$",
+    # Backup job reports (S-05-T09): bearer-token platform records, no tenant data.
+    r"^webhooks/backup-report$",
     # Platform console (A-08-T08 job dashboard): no organisation; platform.* permissions only.
     r"^api/v1/platform/",
     # Organisation directory and saved views of a practice (V-01): no organisation in the URL; rows

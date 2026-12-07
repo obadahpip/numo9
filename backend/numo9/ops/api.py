@@ -2,6 +2,9 @@
 
 - ``platform/ops/test-alert`` — GET the alert drill switch; POST ``{"minutes": 1–60}`` raises the
   test alert (``NUMO9TestAlert``), DELETE clears it (``platform.ops.drill``, audited; S-04-T13);
+- ``platform/ops/backups`` — GET Operations › Backups & restores (S-05-T09): last backup, PITR
+  window, next scheduled runs, last verification and restore drill, retention, traffic-light
+  status and recent runs (``numo9.ops.backups.status``); ``platform.ops.view``;
 - ``platform/ops/monitoring`` — GET the production status: SLO tiles from Prometheus (value,
   target, state ok / breach / unknown), open alerts and the last 50 incidents (from Alertmanager's
   notifications), the views with the most 5xx in the last hour and the API p95 over 24 hours
@@ -147,3 +150,62 @@ class TestAlertView(APIView):
 
         clear_test_alert(request.user)
         return Response(status=204)
+
+
+class BackupRunSerializer(serializers.Serializer[Any]):
+    kind = serializers.CharField()
+    succeeded = serializers.BooleanField()
+    started_at = serializers.DateTimeField()
+    finished_at = serializers.DateTimeField()
+    duration_seconds = serializers.IntegerField()
+    size_bytes = serializers.IntegerField()
+    detail = serializers.CharField(allow_blank=True)
+
+
+class PitrWindowSerializer(serializers.Serializer[Any]):
+    start = serializers.DateTimeField(allow_null=True, source="from")
+    end = serializers.DateTimeField(allow_null=True, source="to")
+    continuous = serializers.BooleanField()
+
+
+class NextRunSerializer(serializers.Serializer[Any]):
+    kind = serializers.CharField()
+    at = serializers.DateTimeField()
+
+
+class RetentionSerializer(serializers.Serializer[Any]):
+    tier = serializers.CharField()
+    keep = serializers.CharField()
+
+
+class BackupsSerializer(serializers.Serializer[Any]):
+    generated_at = serializers.DateTimeField()
+    status = serializers.ChoiceField(choices=["green", "amber", "red"])
+    reasons = serializers.ListField(child=serializers.CharField())
+    last_backup = BackupRunSerializer(allow_null=True)
+    last_full = BackupRunSerializer(allow_null=True)
+    last_documents = BackupRunSerializer(allow_null=True)
+    last_verify = BackupRunSerializer(allow_null=True)
+    last_drill = BackupRunSerializer(allow_null=True)
+    pitr_window = PitrWindowSerializer()
+    next_runs = NextRunSerializer(many=True)
+    retention = RetentionSerializer(many=True)
+    recent_runs = BackupRunSerializer(many=True)
+
+
+class BackupsView(APIView):
+    """Operations › Backups & restores (S-05-T09)."""
+
+    required_feature = CORE
+    queryset = Incident.objects.none()  # platform records, no tenant data
+
+    @requires_permission(OPS_VIEW.key)
+    @extend_schema(
+        operation_id="platform_ops_backups",
+        summary="Backup status: last backup, PITR window, next runs, last drill, retention",
+        responses=BackupsSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        from .backups import status
+
+        return Response(BackupsSerializer(status()).data)

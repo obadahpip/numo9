@@ -12,6 +12,11 @@ export const m = defineMessages({
     defaultMessage: "Operations",
     description: "Accessible name of the Operations sub-navigation",
   },
+  backupsTab: {
+    id: "console.ops.backupsTab",
+    defaultMessage: "Backups & restores",
+    description: "Operations sub-navigation link",
+  },
   monitoringTab: {
     id: "console.ops.monitoringTab",
     defaultMessage: "Monitoring",

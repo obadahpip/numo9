@@ -102,3 +102,19 @@ known file and compare its checksum with the original.
 Production is never touched. Restoring to a moment in the middle of an import: choose the
 timestamp just before the import job started (its start time is in the job dashboard), then run
 the import again on the restored copy.
+
+## Console — Operations › Backups & restores (S-05-T09)
+
+`/console/operations/backups` (permission `platform.ops.view`), backed by
+`GET /api/v1/platform/ops/backups` (`backend/numo9/ops/backups.py`):
+
+- **Traffic light** with its reasons — red: the last database backup, documents backup or
+  verification failed, or none succeeded for 48 h, or nothing was ever recorded; amber: one is
+  older than 26 h, or the last restore drill failed, is missing or is older than 6 months;
+  green otherwise.
+- **Tiles:** last backup (full or differential), point-in-time recovery window (oldest full kept
+  → now, continuous WAL), next scheduled run (from the timers' schedule), last verification, last
+  restore drill with its duration; **retention** tiers; **recent runs** (30).
+- **Source:** every job calls `infra/backup/pgbackrest/report-backup.sh` at its end, which POSTs
+  the run to `/webhooks/backup-report` (bearer `NUMO9_BACKUP_REPORT_TOKEN`); the report never
+  fails the job — Prometheus metrics and alerts don't depend on it.

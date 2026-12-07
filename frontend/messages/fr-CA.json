@@ -2644,7 +2644,69 @@
         "retry": "Réessayer",
         "none": "—",
         "alertTitle": "{severity} · {summary}"
-      }
+      },
+      "backups": {
+        "title": "Sauvegardes et restaurations",
+        "intro": "Sauvegardes chiffrées de la base de données et des documents, restauration à un moment précis et exercices de restauration. Mis à jour le {time}.",
+        "status": {
+          "green": "Les sauvegardes sont en bon état",
+          "amber": "Les sauvegardes demandent votre attention",
+          "red": "Les sauvegardes échouent"
+        },
+        "reason": {
+          "failed": "Échec : {what} (dernière exécution).",
+          "never": "Aucune exécution enregistrée pour l’instant : {what}.",
+          "late": "Dernière réussite il y a plus de 26 heures : {what}.",
+          "stale": "Aucune réussite depuis plus de 48 heures : {what}.",
+          "old": "Dernière exécution il y a plus de 6 mois : {what}."
+        },
+        "what": {
+          "database": "sauvegarde de la base de données",
+          "documents": "sauvegarde des documents",
+          "verify": "vérification des sauvegardes",
+          "drill": "exercice de restauration"
+        },
+        "lastBackup": "Dernière sauvegarde",
+        "pitr": "Période de restauration à un moment précis",
+        "pitrRange": "Du {start} à maintenant (en continu)",
+        "nextRun": "Prochaine exécution prévue",
+        "lastVerify": "Dernière vérification",
+        "lastDrill": "Dernier exercice de restauration",
+        "drillDuration": "Durée : {minutes, plural, one {# minute} other {# minutes}}",
+        "none": "Aucune pour l’instant",
+        "succeeded": "Réussie",
+        "failed": "Échouée",
+        "kindAt": "{kind} · {time}",
+        "kind": {
+          "full": "Sauvegarde complète de la base de données",
+          "diff": "Sauvegarde différentielle de la base de données",
+          "documents": "Sauvegarde des documents",
+          "verify": "Vérification des sauvegardes",
+          "archive": "Copie d’archive",
+          "drill": "Exercice de restauration"
+        },
+        "retentionHeading": "Conservation",
+        "tier": {
+          "daily": "Sauvegardes quotidiennes et restauration à un moment précis : 35 jours",
+          "weeklyFull": "Sauvegardes complètes hebdomadaires : 5 semaines",
+          "monthly": "Copies mensuelles : 13 mois",
+          "yearly": "Copies annuelles : 7 ans, protégées contre la suppression (l’ARC exige 6 ans)"
+        },
+        "runsHeading": "Exécutions récentes",
+        "noRuns": "Aucune exécution de sauvegarde n’a encore été signalée.",
+        "col": {
+          "kind": "Exécution",
+          "outcome": "Résultat",
+          "finished": "Terminée le",
+          "duration": "Durée",
+          "detail": "Détail"
+        },
+        "minutes": "{minutes, plural, one {# min} other {# min}}",
+        "loading": "Lecture de l’état des sauvegardes…",
+        "loadFailed": "Nous n’avons pas pu charger l’état des sauvegardes",
+        "retry": "Réessayer"
+      },
+      "backupsTab": "Sauvegardes et restaurations"
     }
   },
   "contacts": {

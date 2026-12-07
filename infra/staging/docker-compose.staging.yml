@@ -91,6 +91,8 @@ services:
       # S-04-T12: console Monitoring page (Prometheus API, Alertmanager webhook token).
       NUMO9_PROMETHEUS_URL: ${NUMO9_PROMETHEUS_URL:-}
       NUMO9_ALERT_WEBHOOK_TOKEN: ${NUMO9_ALERT_WEBHOOK_TOKEN:-}
+      # S-05-T09: backup jobs report their runs to the console.
+      NUMO9_BACKUP_REPORT_TOKEN: ${NUMO9_BACKUP_REPORT_TOKEN:-}
       NUMO9_METRICS_TOKEN: ${NUMO9_METRICS_TOKEN:-}
       NUMO9_RELEASE: ${NUMO9_TAG}
       # Through PgBouncer (transaction pooling, S-06-T01); migrations run through it too (each
