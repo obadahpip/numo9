@@ -571,3 +571,47 @@ def test_message_template_names_metric_threshold_duration_runbook() -> None:
     for field in ("metric", "threshold", "duration", "runbook_url"):
         assert f".Annotations.{field}" in template
     assert template.count("{{") == template.count("}}")
+
+
+# ---- synthetic golden path (S-04-T11) ----------------------------------------------------------
+
+SYNTHETIC = MON / "synthetic"
+
+
+def test_synthetic_runner_writes_the_metrics_the_alert_reads(tmp_path: Path) -> None:
+    import subprocess
+
+    result = subprocess.run(
+        ["bash", str(SYNTHETIC / "run-golden-path.sh")],
+        env={"PATH": "/usr/bin:/bin", "TEXTFILE_DIR": str(tmp_path), "SYNTHETIC_CMD": "false"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1
+    text = (tmp_path / "numo9_synthetic.prom").read_text(encoding="utf-8")
+    parser = pytest.importorskip("prometheus_client.parser")
+    samples = {
+        s.name: s for family in parser.text_string_to_metric_families(text) for s in family.samples
+    }
+    assert samples["numo9_synthetic_success"].value == 0
+    assert samples["numo9_synthetic_success"].labels == {"check": "golden-path"}
+    assert "numo9_synthetic_last_run_timestamp_seconds" in samples
+    rule = next(
+        r
+        for g in load(RULES / "numo9.yml")["groups"]
+        for r in g["rules"]
+        if r["alert"] == "NUMO9SyntheticGoldenPathFailing"
+    )
+    for name in ("numo9_synthetic_success", "numo9_synthetic_last_run_timestamp_seconds"):
+        assert name in rule["expr"]
+
+
+def test_synthetic_timer_runs_every_five_minutes() -> None:
+    timer = (SYNTHETIC / "numo9-synthetic.timer").read_text(encoding="utf-8")
+    assert "OnCalendar=*:0/5" in timer
+    service = (SYNTHETIC / "numo9-synthetic.service").read_text(encoding="utf-8")
+    assert "run-golden-path.sh" in service and "Type=oneshot" in service
+    spec = (ROOT / "frontend" / "synthetic" / "golden-path.spec.ts").read_text(encoding="utf-8")
+    for step in ("sign in", "dashboard", "trial balance", "trial_balance"):
+        assert step in spec

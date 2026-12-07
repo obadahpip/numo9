@@ -503,8 +503,13 @@ jobs:
 
       - name: Static checks (infra/monitoring/tests)
         run: |
-          pip install pytest==9.2.0 PyYAML==6.0.4 jsonschema==4.26.0
+          pip install pytest==9.2.0 PyYAML==6.0.4 jsonschema==4.26.0 prometheus-client==0.26.0
           python -m pytest -q -p no:cacheprovider infra/monitoring/tests
+
+      - name: Shell scripts (shellcheck + synthetic runner tests)
+        run: |
+          shellcheck infra/monitoring/alertmanager/render.sh infra/monitoring/synthetic/*.sh infra/monitoring/synthetic/tests/*.sh
+          bash infra/monitoring/synthetic/tests/test_run_golden_path.sh
 
       - name: promtool check config
         run: |

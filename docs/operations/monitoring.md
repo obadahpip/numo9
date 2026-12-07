@@ -179,3 +179,21 @@ time, description and the runbook link of every alert).
 At deployment: the Client provides the recipients and the webhook/heartbeat accounts; put them in
 the SOPS file, run `render.sh`, start the stack, then stop Alertmanager for 6 minutes and confirm
 the heartbeat service's alert arrives (S-04-T10 acceptance, repeated in the S-04-T13 drill).
+
+## Synthetic golden path (S-04-T11)
+
+`frontend/synthetic/golden-path.spec.ts` (Playwright, config `playwright.synthetic.config.ts`):
+the smoke user signs in → the smoke organisation's dashboard loads → the trial balance runs and
+shows its table. Read-only. `infra/monitoring/synthetic/run-golden-path.sh` runs it (pinned
+Playwright image, 240 s timeout, one retry inside Playwright) and writes
+`numo9_synthetic_success`, `numo9_synthetic_duration_seconds` and
+`numo9_synthetic_last_run_timestamp_seconds` (`check="golden-path"`) to node_exporter's textfile
+directory; `numo9-synthetic.timer` starts it every 5 minutes. Alert
+`NUMO9SyntheticGoldenPathFailing` (RB-25) fires after 10 minutes of failures, or when no run is
+recorded for 15 minutes.
+
+At deployment (after T-05-T13/T-05-T19): create the smoke user (read-only role, smoke
+organisation only, no 2FA requirement), put `SYNTHETIC_BASE_URL`, `SYNTHETIC_EMAIL`,
+`SYNTHETIC_PASSWORD`, `SYNTHETIC_ORG` in `/opt/numo9/.env.synthetic` (from SOPS), install the
+units, and break the smoke user's password once to see the alert arrive. **Status page:** not
+built yet (a public status page on the `status` host of T-05-T05 is still to be chosen).

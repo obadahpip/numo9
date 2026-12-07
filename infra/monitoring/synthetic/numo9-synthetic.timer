@@ -1,0 +1,11 @@
+# Every 5 minutes (S-04-T11).
+[Unit]
+Description=Numo9 synthetic golden path every 5 minutes
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=10s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -3003,7 +3003,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-05-T13 — Production deploy of release tag v1.0.0; migrations; seed reference data (tax codes, CCA classes, CRA tables, packages/prices from client)
 
 [S-04]
-❌ S-04-T11 — Synthetic golden-path monitor (Playwright script: login smoke user → dashboard → run TB) every 5 min + status page
+❌ S-04-T11 — Synthetic golden-path monitor (Playwright script: login smoke user → dashboard → run TB) every 5 min + status page   [journey, 5-minute runner, metrics and alert built and unit-tested; missing for ✅: running against production (needs T-05-T13 deploy + smoke user) so "failure triggers alert" is observed, and the public status page (not built).]
 ❌ S-04-T13 — Test-incident drill: trigger each alert class (/ops/test-alert, kill worker, block DB, expire test cert) and record receipt time
 
 [T-05]
