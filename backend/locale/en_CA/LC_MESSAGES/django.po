@@ -33677,3 +33677,21 @@ msgstr ""
 
 msgid "portal thread read markers"
 msgstr ""
+
+msgid "Only a document awaiting approval can be sent back."
+msgstr ""
+
+msgid "You wrote or submitted it: someone else decides."
+msgstr ""
+
+msgid "Say why, so they can fix it."
+msgstr ""
+
+msgid "Your role can't decide this here."
+msgstr ""
+
+msgid "Sign the engagement letter to approve it."
+msgstr ""
+
+msgid "Open it in the app to decide."
+msgstr ""

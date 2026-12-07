@@ -35407,6 +35407,24 @@ msgstr "marqueur de lecture de conversation"
 msgid "portal thread read markers"
 msgstr "marqueurs de lecture de conversation"
 
+msgid "Only a document awaiting approval can be sent back."
+msgstr "Seul un document en attente d’approbation peut être renvoyé."
+
+msgid "You wrote or submitted it: someone else decides."
+msgstr "Vous l’avez rédigé ou soumis : une autre personne décide."
+
+msgid "Say why, so they can fix it."
+msgstr "Indiquez pourquoi, afin que la correction soit possible."
+
+msgid "Your role can't decide this here."
+msgstr "Votre rôle ne permet pas de décider ceci ici."
+
+msgid "Sign the engagement letter to approve it."
+msgstr "Signez la lettre de mission pour l’approuver."
+
+msgid "Open it in the app to decide."
+msgstr "Ouvrez-le dans l’application pour décider."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

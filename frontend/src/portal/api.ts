@@ -225,6 +225,23 @@ export interface ThreadDetail extends ThreadRow {
   messages: ThreadMessage[];
 }
 
+export interface ApprovalItem {
+  kind: string;
+  id: string;
+  title: string;
+  subtitle: string;
+  amount: string;
+  date: string | null;
+  url: string;
+  submitted_at: string | null;
+  can_approve: boolean;
+  blocked: string | null;
+  limit: string | null;
+  can_reject: boolean;
+  portal: boolean;
+  sign?: boolean;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -259,6 +276,15 @@ export const portalApi = {
       method: "POST",
       body,
     }),
+  approvals: (org: string) =>
+    apiRequest<{ results: ApprovalItem[]; counts: { total: number; can_approve: number } }>(
+      portalUrl(org, "approvals"),
+    ),
+  decide: (org: string, kind: string, id: string, action: "approve" | "reject", reason = "") =>
+    apiRequest<{ status?: string; detail?: string; code?: string }>(
+      portalUrl(org, `approvals/${kind}/${id}/${action}`),
+      { method: "POST", body: { reason } },
+    ),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(
