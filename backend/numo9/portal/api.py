@@ -6,6 +6,9 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
 - ``GET o/<org>/portal/session`` — who is in the portal (O-05-T02): the organisation, the person
   and their role, whether a practice serves the organisation (practice sections are hidden with an
   explanation otherwise) and the "view as client" state.
+- ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
+  KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
+  mini-calendar data and the navigation counts.
 
 Not organisation-scoped (the signed-in person's own memberships, exempt like ``me/``):
 
@@ -109,6 +112,33 @@ class PortalSessionView(PortalView):
     )
     def get(self, request: Request, org: Any) -> Response:
         return Response(session_payload(portal_of(request)))
+
+
+class PortalHomeSerializer(serializers.Serializer[Any]):
+    as_of = serializers.DateField()
+    feed = serializers.DictField()
+    kpis = serializers.ListField(child=serializers.DictField())
+    calendar = serializers.DictField(allow_null=True)
+    counts = serializers.DictField()
+
+
+class PortalHomeView(PortalView):
+    required_feature = HOME
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="portal_home",
+        summary="What needs you: the action feed, KPI tiles and the deadlines calendar",
+        responses=PortalHomeSerializer,
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.contacts.models import organisation_today
+
+        from .home import home
+
+        access = portal_of(request)
+        organisation = access.organisation
+        return Response(home(organisation, request.user, organisation_today(organisation)))
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

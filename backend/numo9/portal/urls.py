@@ -14,4 +14,5 @@ urlpatterns = [
         name="me-portal-organisations",
     ),
     path(f"{ORG}session", api.PortalSessionView.as_view(), name="portal-session"),
+    path(f"{ORG}home", api.PortalHomeView.as_view(), name="portal-home"),
 ]
