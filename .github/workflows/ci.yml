@@ -514,6 +514,7 @@ jobs:
           shellcheck infra/monitoring/drill/*.sh infra/monitoring/drill/tests/*.sh
           bash infra/monitoring/drill/tests/test_alert_drill.sh
           shellcheck infra/backup/*/*.sh infra/backup/tests/*.sh
+          sudo apt-get install -y -q --no-install-recommends age
           for test in infra/backup/tests/test_*.sh; do bash "$test"; done
 
       - name: promtool check config
