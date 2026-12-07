@@ -13,13 +13,15 @@ answers 404, like an unknown id.
   are those completed in the last ``DONE_DAYS`` (30) days unless ``done=all``. Answer: the tasks
   (due date first), ``count``, ``counts`` per status and ``overdue``. "Today" is the
   organisation's date in its time zone (the practice tasks': the server's).
-- ``POST tasks`` — ``{title, organisation?, assignee? (user id), due_date?, priority?, status?,
-  description?, checklist?}`` (``practice.tasks.manage``).
+- ``POST tasks`` — ``{title, organisation?, assignee? (user id) | assign_to_me, due_date?,
+  priority?, status?, description?, checklist?}`` (``practice.tasks.manage``); quick-add sends
+  ``assign_to_me`` so the task lands in "My tasks".
 - ``GET / PATCH / DELETE tasks/<id>`` — PATCH any of title, description, due_date, priority,
   checklist, ``status`` (a move) and ``assignee`` (user id or null — refused 400
   ``practice.task.assignee_no_access`` for someone without access); DELETE soft-deletes.
 - ``GET tasks/assignees?organisation=`` — the members a task of that organisation (or a practice
-  task) may be assigned to: the assignee picker.
+  task) may be assigned to: the assignee picker. ``GET tasks/clients`` — the organisations the
+  user works on with their time zones (quick-add's client picker and its date reading, O-06-T09).
 - ``POST tasks/bulk-reassign`` — ``{tasks: [ids], assignee: user id | null, confirm: bool}``
   (``practice.tasks.reassign``, at most ``BULK_MAX``): the V-03 pattern — without ``confirm`` a
   preview, one line per task: ``change`` (before → after), ``no_change`` or ``skipped`` with its
@@ -326,6 +328,8 @@ class TaskCreateSerializer(serializers.Serializer[Any]):
     title = serializers.CharField(max_length=200)
     organisation = serializers.UUIDField(required=False, allow_null=True)
     assignee = serializers.UUIDField(required=False, allow_null=True)
+    #: Quick-add (O-06-T09): the person adding the task takes it ("My tasks").
+    assign_to_me = serializers.BooleanField(required=False, default=False)
     due_date = serializers.DateField(required=False, allow_null=True)
     priority = serializers.ChoiceField(choices=TaskPriority.choices, required=False)
     status = serializers.ChoiceField(choices=TaskStatus.choices, required=False)
@@ -474,7 +478,12 @@ class TaskListView(APIView):
                 title=values["title"],
                 user=request.user,
                 organisation=organisation,
-                assignee=_assignee(practice, values.get("assignee")),
+                assignee=_assignee(
+                    practice,
+                    request.user.public_id  # type: ignore[union-attr]
+                    if values.get("assign_to_me")
+                    else values.get("assignee"),
+                ),
                 description=values.get("description") or "",
                 due_date=values.get("due_date"),
                 priority=values.get("priority") or TaskPriority.NORMAL,
@@ -578,6 +587,34 @@ class TaskAssigneesView(APIView):
                     {**(_person(m) or {}), "role": m.role}
                     for m in members
                     if task_service.may_assign(m, practice, organisation)
+                ]
+            }
+        )
+
+
+class ClientsSerializer(serializers.Serializer[Any]):
+    clients = serializers.ListField(child=serializers.DictField())
+
+
+class TaskClientsView(APIView):
+    required_feature = {"GET": READ}
+
+    @requires_permission(AUTHENTICATED)  # practice.tasks.view (checked here)
+    @checks_practice_permission(TASKS_VIEW.key)
+    @extend_schema(
+        operation_id="practice_tasks_clients",
+        summary="The clients the user works on, with their time zones (quick-add, filters)",
+        parameters=[PRACTICE_PARAM],
+        responses=ClientsSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        practice = practice_for(request, TASKS_VIEW)
+        rows = served_organisations(practice, request.user).order_by("name")
+        return Response(
+            {
+                "clients": [
+                    {"id": str(o.public_id), "name": o.name, "time_zone": str(zone_of(o))}
+                    for o in rows
                 ]
             }
         )

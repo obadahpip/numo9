@@ -244,4 +244,62 @@ export const m = defineMessages({
   markDone: { id: "practiceTasks.markDone", defaultMessage: "Mark done", description: "Button" },
   reopen: { id: "practiceTasks.reopen", defaultMessage: "Reopen", description: "Button" },
   close: { id: "practiceTasks.close", defaultMessage: "Close", description: "Button" },
+  // ---- quick-add (T09) ----
+  quickAdd: {
+    id: "practiceTasks.quickAdd.label",
+    defaultMessage: "Add a task",
+    description: "Quick-add input label",
+  },
+  quickAddHint: {
+    id: "practiceTasks.quickAdd.hint",
+    defaultMessage:
+      "Type the task and, if you like, when it's due: “fri”, “tomorrow”, “next monday”, “in 3 days”, “2026-11-14”, “14 nov”. Press n to come here.",
+    description: "Help under the quick-add input",
+  },
+  quickAddClient: {
+    id: "practiceTasks.quickAdd.client",
+    defaultMessage: "For",
+    description: "Quick-add: which client the task is for",
+  },
+  quickAddDue: {
+    id: "practiceTasks.quickAdd.due",
+    defaultMessage: "Due {date} ({zone})",
+    description: "Quick-add preview of the due date read from the text",
+  },
+  quickAddNoDue: {
+    id: "practiceTasks.quickAdd.noDue",
+    defaultMessage: "No due date",
+    description: "Quick-add preview when the text names no date",
+  },
+  quickAddSubmit: {
+    id: "practiceTasks.quickAdd.submit",
+    defaultMessage: "Add",
+    description: "Quick-add button (Enter does the same)",
+  },
+  added: {
+    id: "practiceTasks.added",
+    defaultMessage: "“{title}” added.",
+    description: "Announcement after quick-add",
+  },
+  // ---- list (T09) ----
+  listCaption: {
+    id: "practiceTasks.list.caption",
+    defaultMessage: "Tasks",
+    description: "Table caption (screen readers)",
+  },
+  colTask: { id: "practiceTasks.list.task", defaultMessage: "Task", description: "Column" },
+  colClient: { id: "practiceTasks.list.client", defaultMessage: "Client", description: "Column" },
+  colAssignee: {
+    id: "practiceTasks.list.assignee",
+    defaultMessage: "Assignee",
+    description: "Column",
+  },
+  colDue: { id: "practiceTasks.list.due", defaultMessage: "Due", description: "Column" },
+  colStatus: { id: "practiceTasks.list.status", defaultMessage: "Status", description: "Column" },
+  colSource: { id: "practiceTasks.list.source", defaultMessage: "Source", description: "Column" },
+  listKeyboard: {
+    id: "practiceTasks.list.keyboard",
+    defaultMessage: "Keyboard: j / k next / previous row · x done · Enter open · n new task.",
+    description: "Keyboard help under the list",
+  },
 });

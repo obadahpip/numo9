@@ -133,6 +133,11 @@ urlpatterns = [
         name="practice-tasks-assignees",
     ),
     path(
+        "practice/tasks/clients",
+        tasks_api.TaskClientsView.as_view(),
+        name="practice-tasks-clients",
+    ),
+    path(
         "practice/tasks/bulk-reassign",
         tasks_api.TaskBulkReassignView.as_view(),
         name="practice-tasks-bulk-reassign",

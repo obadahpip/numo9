@@ -15543,6 +15543,25 @@
     },
     "views": "View",
     "wip": "{count} / WIP {limit}",
-    "progress": "{done} / {total}"
+    "progress": "{done} / {total}",
+    "added": "“{title}” added.",
+    "list": {
+      "assignee": "Assignee",
+      "caption": "Tasks",
+      "client": "Client",
+      "due": "Due",
+      "keyboard": "Keyboard: j / k next / previous row · x done · Enter open · n new task.",
+      "source": "Source",
+      "status": "Status",
+      "task": "Task"
+    },
+    "quickAdd": {
+      "client": "For",
+      "due": "Due {date} ({zone})",
+      "hint": "Type the task and, if you like, when it's due: “fri”, “tomorrow”, “next monday”, “in 3 days”, “2026-11-14”, “14 nov”. Press n to come here.",
+      "label": "Add a task",
+      "noDue": "No due date",
+      "submit": "Add"
+    }
   }
 }

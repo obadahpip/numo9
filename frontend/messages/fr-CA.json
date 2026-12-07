@@ -15543,6 +15543,25 @@
     },
     "views": "Affichage",
     "wip": "{count} / limite {limit}",
-    "progress": "{done} / {total}"
+    "progress": "{done} / {total}",
+    "added": "« {title} » ajoutée.",
+    "list": {
+      "assignee": "Responsable",
+      "caption": "Tâches",
+      "client": "Client",
+      "due": "Échéance",
+      "keyboard": "Clavier : j / k ligne suivante / précédente · x terminée · Entrée ouvrir · n nouvelle tâche.",
+      "source": "Source",
+      "status": "Statut",
+      "task": "Tâche"
+    },
+    "quickAdd": {
+      "client": "Pour",
+      "due": "Échéance : {date} ({zone})",
+      "hint": "Tapez la tâche et, si vous voulez, son échéance : « vendredi », « demain », « lundi prochain », « dans 3 jours », « 2026-11-14 », « 14 nov ». Appuyez sur n pour venir ici.",
+      "label": "Ajouter une tâche",
+      "noDue": "Sans échéance",
+      "submit": "Ajouter"
+    }
   }
 }

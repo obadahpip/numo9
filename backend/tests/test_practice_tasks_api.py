@@ -198,6 +198,13 @@ def test_create_patch_delete(w: EngagementWorld) -> None:
         {"done": 0, "total": 1},
     )
     url = f"{URL}/{body['id']}?practice={w.firm.public_id}"
+    # quick-add (O-06-T09): assign_to_me puts it in the creator's "My tasks"
+    mine = sam.post(
+        URL,
+        {"practice": str(w.firm.public_id), "title": "Call Ana", "assign_to_me": True},
+        content_type="application/json",
+    ).json()
+    assert mine["assignee"]["id"] == str(w.sam.public_id) and mine["organisation"] is None
     # not served / no access
     refused = sam.post(
         URL,
@@ -259,6 +266,11 @@ def test_assignee_picker(w: EngagementWorld) -> None:
     ]
     assert names(admin.get(base).json()) == ["Kim Lee", "Olivia Admin", "Sam Patel"]
     assert _browser(w.kim).get(f"{base}&organisation={w.maple.public_id}").status_code == 404
+    # quick-add's client picker (O-06-T09): the clients Sam works on, with time zones
+    clients = _browser(w.sam).get(f"{URL}/clients?practice={w.firm.public_id}").json()["clients"]
+    assert [(c["name"], c["time_zone"]) for c in clients] == [
+        ("Maple & Pine Supply Co.", w.maple.time_zone or "America/Toronto")
+    ]
 
 
 def test_bulk_reassign_preview_then_confirm(w: EngagementWorld) -> None:
@@ -314,3 +326,4 @@ def test_practice_sweep_and_openapi(w: EngagementWorld) -> None:
     assert set(paths["/api/v1/practice/tasks/{task_id}"]) >= {"get", "patch", "delete"}
     assert "post" in paths["/api/v1/practice/tasks/bulk-reassign"]
     assert "get" in paths["/api/v1/practice/tasks/assignees"]
+    assert "get" in paths["/api/v1/practice/tasks/clients"]

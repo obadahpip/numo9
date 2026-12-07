@@ -82,6 +82,8 @@ export interface Filters {
 
 export interface TaskInput {
   title?: string;
+  /** Quick-add: the person adding the task takes it. */
+  assign_to_me?: boolean;
   organisation?: string | null;
   assignee?: string | null;
   due_date?: string | null;
@@ -145,6 +147,10 @@ export const tasksApi = {
       `${TASKS_URL}/assignees?${new URLSearchParams(
         organisation ? { practice, organisation } : { practice },
       ).toString()}`,
+    ),
+  clients: (practice: string) =>
+    apiRequest<{ clients: { id: string; name: string; time_zone: string }[] }>(
+      withPractice(`${TASKS_URL}/clients`, practice),
     ),
   bulkReassign: (practice: string, tasks: string[], assignee: string | null, confirm: boolean) =>
     apiRequest<BulkAnswer>(`${TASKS_URL}/bulk-reassign`, {

@@ -43,14 +43,15 @@ export interface TasksScreenProps {
   /** Start filters (the URL's, e.g. `?staff=<id>` from the V-04 workload widget). */
   initialFilters?: Filters;
   initialView?: View;
-  /** The list view (O-06-T09), given the rows, the reload and the panel opener. */
+  /** The list view (O-06-T09), given the rows, the reload, the panel opener and the move. */
   renderList?: (props: {
     tasks: Task[];
     reload: () => void;
     open: (task: Task) => void;
+    move: (task: Task, to: TaskStatus) => void;
   }) => ReactNode;
-  /** Above the views (quick-add, O-06-T09). */
-  renderTop?: (props: { reload: () => void }) => ReactNode;
+  /** Above the views (quick-add, O-06-T09), with the reload and the announcer. */
+  renderTop?: (props: { reload: () => void; announce: (text: string) => void }) => ReactNode;
 }
 
 /**
@@ -237,7 +238,7 @@ export function TasksScreen({
           {t(m.filterReassign)}
         </label>
       </fieldset>
-      {renderTop ? renderTop({ reload }) : null}
+      {renderTop ? renderTop({ reload, announce: setAnnouncement }) : null}
       {error ? (
         <p role="alert" className="text-sm font-medium text-fg-danger">
           {error}
@@ -262,7 +263,12 @@ export function TasksScreen({
         <TaskBoard tasks={rows} onMove={(task, to) => void move(task, to)} onOpen={setOpen} />
       ) : null}
       {state === "ready" && view === "list" && renderList
-        ? renderList({ tasks: rows, reload, open: setOpen })
+        ? renderList({
+            tasks: rows,
+            reload,
+            open: setOpen,
+            move: (task, to) => void move(task, to),
+          })
         : null}
       {open ? (
         <TaskPanel
