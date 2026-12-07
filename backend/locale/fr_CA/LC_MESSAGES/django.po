@@ -4544,7 +4544,7 @@ msgid "Completed"
 msgstr "Terminé"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Annulée"
 
 msgid "Waiting"
 msgstr "En attente"
@@ -4562,7 +4562,7 @@ msgid "{\"ids\": [organisation ids]} or {\"query\": {directory search and filter
 msgstr "{\"ids\": [identifiants d’organisations]} ou {\"query\": {recherche et filtres du répertoire}}"
 
 msgid "organisations"
-msgstr ""
+msgstr "organisations"
 
 msgid "background job"
 msgstr "tâche en arrière-plan"
@@ -24118,13 +24118,11 @@ msgstr "éléments en retard"
 msgid "unfiled returns"
 msgstr "déclarations non produites"
 
-#, fuzzy
-#| msgid "lock date"
 msgid "latest lock date"
-msgstr "date de verrouillage"
+msgstr "dernière date de verrouillage"
 
 msgid "The latest lock date set on any module (A-05); empty = no lock date (V-04)."
-msgstr ""
+msgstr "La dernière date de verrouillage fixée pour un module (A-05); vide = aucune date de verrouillage (V-04)."
 
 msgid "refreshed at"
 msgstr "actualisé le"
@@ -24142,7 +24140,7 @@ msgid "sort"
 msgstr "tri"
 
 msgid "[\"-overdue\", \"name\"]"
-msgstr ""
+msgstr "[\"-overdue\", \"name\"]"
 
 msgid "density"
 msgstr "densité"
@@ -24154,7 +24152,7 @@ msgid "search and filters"
 msgstr "recherche et filtres"
 
 msgid "{\"q\": \"maple\", \"province\": [\"ON\"], \"status\": [\"paid\"]}"
-msgstr ""
+msgstr "{\"q\": \"maple\", \"province\": [\"ON\"], \"status\": [\"paid\"]}"
 
 msgid "saved directory view"
 msgstr "vue de répertoire enregistrée"
@@ -24241,10 +24239,10 @@ msgid "group staff assignments"
 msgstr "affectations aux groupes"
 
 msgid "widget order"
-msgstr ""
+msgstr "ordre des widgets"
 
 msgid "hidden widgets"
-msgstr ""
+msgstr "widgets masqués"
 
 msgid "See the practice's client organisations in the directory"
 msgstr "Voir les organisations clientes du cabinet dans le répertoire"
@@ -24278,45 +24276,35 @@ msgstr "Choisissez l’une des 12 couleurs."
 msgid "There's already a tag called %(name)s."
 msgstr "Il y a déjà une étiquette nommée %(name)s."
 
-#, fuzzy
-#| msgid "trial length (days)"
 msgid "Trials ending in 7 days"
-msgstr "durée de l’essai (jours)"
+msgstr "Essais se terminant dans 7 jours"
 
-#, fuzzy
-#| msgid "Organisations"
 msgid "Organisations without a BN"
-msgstr "Organisations"
+msgstr "Organisations sans NE"
 
-#, fuzzy
-#| msgid "lock dates"
 msgid "No lock date set"
-msgstr "dates de verrouillage"
+msgstr "Aucune date de verrouillage fixée"
 
-#, fuzzy
-#| msgid "active organisations"
 msgid "Read-only organisations"
-msgstr "organisations actives"
+msgstr "Organisations en lecture seule"
 
-#, fuzzy
-#| msgid "dormant staff alert"
 msgid "Dormant staff"
-msgstr "alerte de personnel inactif"
+msgstr "Personnel inactif"
 
 msgid "No sign-in for the practice's dormant threshold (60 days)."
-msgstr ""
+msgstr "Aucune connexion pendant le seuil d’inactivité du cabinet (60 jours)."
 
 msgid "Deadlines in the next 30 days"
-msgstr ""
+msgstr "Échéances dans les 30 prochains jours"
 
 msgid "GST/HST, payroll remittances, T2 and T4 — from the tax and payroll modules."
-msgstr ""
+msgstr "TPS/TVH, versements de retenues sur la paie, T2 et T4 — à partir des modules de taxes et de paie."
 
 msgid "Workload"
-msgstr ""
+msgstr "Charge de travail"
 
 msgid "Organisations per staff member and their open tasks."
-msgstr ""
+msgstr "Organisations par membre du personnel et leurs tâches ouvertes."
 
 msgid "statement of financial position"
 msgstr "état de la situation financière"
