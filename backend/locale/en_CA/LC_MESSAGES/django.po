@@ -31558,3 +31558,21 @@ msgstr ""
 
 msgid "calendar regeneration runs"
 msgstr ""
+
+msgid "See the deadline calendar of the clients you serve"
+msgstr ""
+
+msgid "Add, change and delete custom deadline entries"
+msgstr ""
+
+msgid "The range can't end before it starts."
+msgstr ""
+
+msgid "Ask for at most %(days)s days at a time."
+msgstr ""
+
+msgid "Choose a client you work on."
+msgstr ""
+
+msgid "See the deadlines of the clients you work on"
+msgstr ""

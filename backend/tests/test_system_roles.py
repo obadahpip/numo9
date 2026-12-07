@@ -95,6 +95,8 @@ def test_accountants_keep_books_but_do_not_manage_users() -> None:
         "practice.requests.view",  # document requests of assigned clients (O-03-T07)
         "practice.requests.manage",
         "practice.requests.review",
+        "practice.deadlines.view",  # deadlines of assigned clients (O-04-T12)
+        "practice.deadlines.manage",  # custom deadline entries
     }
 
 

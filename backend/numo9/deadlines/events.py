@@ -129,6 +129,7 @@ SIGNALS: tuple[tuple[str, str, str], ...] = (
     ("practice.Engagement", "delete", "engagement"),
     ("yearend.SlipFiling", "save", "slips"),
     ("taxpayments.TaxObligation", "save", "obligation"),
+    ("taxpayments.TaxPayment", "save", "tax_payment"),  # a payment scheduled: work started
 )
 
 _HANDLERS: dict[str, Any] = {}

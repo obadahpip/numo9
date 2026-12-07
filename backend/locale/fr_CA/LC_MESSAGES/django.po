@@ -33288,6 +33288,24 @@ msgstr "régénération du calendrier"
 msgid "calendar regeneration runs"
 msgstr "régénérations du calendrier"
 
+msgid "See the deadline calendar of the clients you serve"
+msgstr "Voir le calendrier des échéances des clients que vous servez"
+
+msgid "Add, change and delete custom deadline entries"
+msgstr "Ajouter, modifier et supprimer des échéances personnalisées"
+
+msgid "The range can't end before it starts."
+msgstr "La période ne peut pas se terminer avant de commencer."
+
+msgid "Ask for at most %(days)s days at a time."
+msgstr "Demandez au plus %(days)s jours à la fois."
+
+msgid "Choose a client you work on."
+msgstr "Choisissez un client dont vous vous occupez."
+
+msgid "See the deadlines of the clients you work on"
+msgstr "Voir les échéances des clients dont vous vous occupez"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

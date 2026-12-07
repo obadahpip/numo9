@@ -62,6 +62,11 @@ class Facts:
     paid_keys: set[str] = field(default_factory=set)
     paid_remittances: set[str] = field(default_factory=set)
     filed_slips: set[tuple[str, int]] = field(default_factory=set)
+    #: period id → its current return (public id); deadline key → (obligation id, started)
+    returns: dict[str, str] = field(default_factory=dict)
+    obligations: dict[str, tuple[str, bool]] = field(default_factory=dict)
+    part_paid_remittances: set[str] = field(default_factory=set)
+    slip_years: dict[int, str] = field(default_factory=dict)
 
 
 def load_facts() -> Facts:
@@ -69,8 +74,8 @@ def load_facts() -> Facts:
     from numo9.remittances.models import Remittance, RemittanceStatus
     from numo9.tax.models import FilingPeriod, PeriodStatus, ReturnStatus, TaxReturn
     from numo9.taxpayments.downstream import deadline_key
-    from numo9.taxpayments.models import ObligationStatus, TaxObligation
-    from numo9.yearend.models import SlipFiling
+    from numo9.taxpayments.models import IN_FLIGHT, ObligationStatus, TaxObligation, TaxPayment
+    from numo9.yearend.models import SlipFiling, SlipYear
 
     found = Facts()
     for public_id, status in FilingPeriod.objects.values_list("public_id", "status"):
@@ -84,10 +89,38 @@ def load_facts() -> Facts:
             deleted_at__isnull=True, status__in=(ReturnStatus.FILED, ReturnStatus.AMENDED)
         ).values_list("period__public_id", flat=True)
     }
-    for obligation in TaxObligation.objects.filter(
-        deleted_at__isnull=True, status=ObligationStatus.PAID
-    ).select_related("registration", "organisation"):
-        found.paid_keys.add(deadline_key(obligation))
+    in_flight = set(
+        TaxPayment.objects.filter(status__in=IN_FLIGHT, deleted_at__isnull=True).values_list(
+            "obligation_id", flat=True
+        )
+    )
+    for obligation in TaxObligation.objects.filter(deleted_at__isnull=True).select_related(
+        "registration", "organisation"
+    ):
+        key = deadline_key(obligation)
+        if obligation.status == ObligationStatus.PAID:
+            found.paid_keys.add(key)
+        started = obligation.pk in in_flight or obligation.status in (
+            ObligationStatus.PAID,
+            ObligationStatus.PARTLY_PAID,
+        )
+        found.obligations[key] = (str(obligation.public_id), started)
+    for period_id, return_id in (
+        TaxReturn.objects.filter(deleted_at__isnull=True)
+        .order_by("period_id", "version")
+        .values_list("period__public_id", "public_id")
+    ):
+        found.returns[str(period_id)] = str(return_id)  # the latest version wins
+    found.part_paid_remittances = {
+        str(p)
+        for p in Remittance.objects.filter(deleted_at__isnull=True, paid_amount__gt=0)
+        .exclude(status=RemittanceStatus.PAID)
+        .values_list("public_id", flat=True)
+    }
+    found.slip_years = {
+        int(year): str(status)
+        for year, status in SlipYear.objects.values_list("tax_year", "status")
+    }
     found.paid_remittances = {
         str(p)
         for p in Remittance.objects.filter(
@@ -129,6 +162,49 @@ def source_done(ctx: Any, item: Any) -> str:
         done = details.get("engagement_status") in ("completed", "billed")
         return DeadlineStatus.FILED if done else ""
     return ""
+
+
+def started(ctx: Any, item: Any) -> bool | None:
+    """Has the work begun (the risk badge, O-04-T12 / T15)? ``None`` when nothing tells."""
+    known = facts(ctx)
+    type_ = item.type
+    details = item.details or {}
+    if type_ in RETURN_TYPES:
+        return item.source_ref in known.returns
+    if type_ == DeadlineType.PAYROLL_REMITTANCE:
+        if item.source_ref in known.part_paid_remittances:
+            return True
+        return bool(known.obligations.get(item.natural_key, ("", False))[1])
+    if type_ in SALES_PAYMENT_TYPES or type_ in (
+        DeadlineType.CORP_INSTALMENT,
+        DeadlineType.CORP_BALANCE_DUE,
+    ):
+        return bool(known.obligations.get(item.natural_key, ("", False))[1])
+    if type_ in SLIP_TYPES or type_ == DeadlineType.RL1:
+        status = known.slip_years.get(int(details.get("tax_year") or 0), "")
+        return status in ("reviewed", "generated", "amended")
+    if type_ == DeadlineType.ENGAGEMENT:
+        return details.get("engagement_status") in (
+            "in_progress",
+            "in_review",
+            "completed",
+            "billed",
+        )
+    return None
+
+
+def enrich(ctx: Any, item: Any) -> None:
+    """Add the links' targets and the "work started" fact to a generated row's details."""
+    known = facts(ctx)
+    details = item.details
+    if item.type in RETURN_TYPES or item.type in SALES_PAYMENT_TYPES:
+        found = known.returns.get(item.source_ref)
+        if found:
+            details["return"] = found
+    obligation = known.obligations.get(item.natural_key)
+    if obligation:
+        details["obligation"] = obligation[0]
+    details["started"] = started(ctx, item)
 
 
 def resolve_planned(ctx: Any, item: Any, now: dt.datetime, sticky: str = "") -> str:

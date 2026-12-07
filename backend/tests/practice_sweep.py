@@ -26,8 +26,9 @@ VERBS = ("get", "post", "put", "patch", "delete")
 PARAM = re.compile(r"<(?:\w+:)?(\w+)>")
 
 
-def practice_routes() -> list[str]:
-    """Route templates (``practice/services/<uuid:service_id>``) of the numo9.practice app."""
+def practice_routes(apps: tuple[str, ...] = ("numo9.practice.",)) -> list[str]:
+    """Route templates (``practice/services/<uuid:service_id>``) of the numo9.practice app (or
+    the given app module prefixes, e.g. ``numo9.deadlines.`` — O-04-T12)."""
     found: list[str] = []
 
     def walk(patterns: list[Any], prefix: str) -> None:
@@ -38,7 +39,7 @@ def practice_routes() -> list[str]:
                 view = getattr(item.callback, "view_class", None) or getattr(
                     item.callback, "cls", None
                 )
-                if view is not None and view.__module__.startswith("numo9.practice."):
+                if view is not None and view.__module__.startswith(apps):
                     found.append(prefix + str(item.pattern))
 
     walk(get_resolver().url_patterns, "")
@@ -51,10 +52,16 @@ def _send(client: Client, verb: str, url: str, body: dict[str, Any]) -> int:
     return int(getattr(client, verb)(url, body, content_type="application/json").status_code)
 
 
-def sweep(client: Client, own: str, other: str, ids: dict[str, tuple[Any, Any]]) -> list[str]:
+def sweep(
+    client: Client,
+    own: str,
+    other: str,
+    ids: dict[str, tuple[Any, Any]],
+    apps: tuple[str, ...] = ("numo9.practice.",),
+) -> list[str]:
     """Problems found (empty = isolated). ``own`` / ``other``: practice public ids."""
     problems: list[str] = []
-    for route in practice_routes():
+    for route in practice_routes(apps):
         params = PARAM.findall(route)
         if any(p not in ids for p in params):
             problems.append(f"{route}: no ids for {[p for p in params if p not in ids]}")

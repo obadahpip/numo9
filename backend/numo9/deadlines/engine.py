@@ -134,7 +134,7 @@ def regenerate(
     only: list[str] | None = None,
 ) -> dict[str, int]:
     """Make the organisation's derived deadlines equal to its sources (module docstring)."""
-    from .status import resolve_planned
+    from .status import enrich, resolve_planned
 
     moment = now or timezone.now()
     counts = dict.fromkeys(("created", "updated", "deleted", "unchanged", "kept"), 0)
@@ -153,6 +153,7 @@ def regenerate(
         for key, item in planned.items():
             row = existing.pop(key, None)
             sticky = row.status if row is not None and row.status in DONE_STATUSES else ""
+            enrich(ctx, item)
             values = _values(item, resolve_planned(ctx, item, moment, sticky))
             if row is None:
                 row = Deadline(

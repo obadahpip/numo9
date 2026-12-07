@@ -10,7 +10,7 @@
       "status_label": "Active",
       "billable": true,
       "sort": 10,
-      "feature_count": 53
+      "feature_count": 55
     },
     {
       "code": "tax",
@@ -70,7 +70,7 @@
       "status_label": "Active",
       "billable": false,
       "sort": 60,
-      "feature_count": 13
+      "feature_count": 15
     },
     {
       "code": "portal",
@@ -707,6 +707,28 @@
       "packages": []
     },
     {
+      "key": "accounting.online_payments.read",
+      "description": "See the online-payments status: Stripe connection, requirements, payment volume and payouts",
+      "description_i18n_key": "catalogue.feature.accounting.online_payments.read",
+      "area": "online_payments",
+      "action": "read",
+      "is_read_only": true,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
+      "key": "accounting.online_payments.write",
+      "description": "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts payments post to",
+      "description_i18n_key": "catalogue.feature.accounting.online_payments.write",
+      "area": "online_payments",
+      "action": "write",
+      "is_read_only": false,
+      "product": "accounting",
+      "product_name": "Accounting",
+      "packages": []
+    },
+    {
       "key": "tax.codes.read",
       "description": "See GST/HST, QST and PST tax codes and rates",
       "description_i18n_key": "catalogue.feature.tax.codes.read",
@@ -1283,6 +1305,28 @@
       "description": "Build, send and cancel document requests and review what clients send",
       "description_i18n_key": "catalogue.feature.practice.requests.write",
       "area": "requests",
+      "action": "write",
+      "is_read_only": false,
+      "product": "practice",
+      "product_name": "Practice",
+      "packages": []
+    },
+    {
+      "key": "practice.deadlines.read",
+      "description": "See the deadline calendar of the clients you serve",
+      "description_i18n_key": "catalogue.feature.practice.deadlines.read",
+      "area": "deadlines",
+      "action": "read",
+      "is_read_only": true,
+      "product": "practice",
+      "product_name": "Practice",
+      "packages": []
+    },
+    {
+      "key": "practice.deadlines.write",
+      "description": "Add, change and delete custom deadline entries",
+      "description_i18n_key": "catalogue.feature.practice.deadlines.write",
+      "area": "deadlines",
       "action": "write",
       "is_read_only": false,
       "product": "practice",
