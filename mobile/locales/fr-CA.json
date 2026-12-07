@@ -776,12 +776,16 @@
       "staff": "Staff",
       "payroll": "Paie",
       "services": "Services",
-      "engagements": "Mandats"
+      "engagements": "Mandats",
+      "requests": "Demandes",
+      "deadlines": "Échéances",
+      "serviceSales": "Ventes de services"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
       "label": "Account menu",
       "orgSettings": "Organisation settings",
+      "systemStatus": "État des services",
       "languageRegion": "Langue et région"
     },
     "language": {
