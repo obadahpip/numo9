@@ -33807,3 +33807,12 @@ msgstr ""
 
 msgid "%(account)s isn't a bank account."
 msgstr ""
+
+msgid "Opening stock from Xero"
+msgstr ""
+
+msgid "The item wasn't saved."
+msgstr ""
+
+msgid "The asset's account %(code)s isn't in the imported chart of accounts."
+msgstr ""

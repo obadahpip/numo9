@@ -18,6 +18,7 @@ MODULES: tuple[str, ...] = (
     "accounts",
     "bank_accounts",
     "contacts",
+    "items",
     "opening",
     "open_receivables",
     "open_payables",
@@ -28,6 +29,7 @@ MODULES: tuple[str, ...] = (
     "payable_payments",
     "journals",
     "bank_lines",
+    "fixed_assets",
 )
 
 
