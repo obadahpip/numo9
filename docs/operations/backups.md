@@ -80,3 +80,25 @@ known file and compare its checksum with the original.
   an archived object (S-05-T05 acceptance "test object locked").
 - The `numo9-backups` bucket must be **created with object lock enabled** (it can't be switched
   on later) — part of T-05-T03 provisioning.
+
+## Restore drill script (S-05-T07)
+
+`infra/backup/restore/restore_drill.sh --pitr "<timestamp>" --baseline <dir> [--as-of DATE] [--keep]`
+
+1. **Provision** a fresh Hetzner Cloud server in `hel1` (production size, `docker-ce` image,
+   via `hcloud`); Docker commands then run there over SSH (`DOCKER_HOST=ssh://root@<ip>`).
+2. **Restore the latest backup** from `repo1` into a container (`--archive-mode=off`, promoted
+   at the end of the WAL) and time it.
+3. **Restore to the chosen point in time** (`--type=time --target=<timestamp>`) and time it.
+4. **Tie-out:** `infra/backup/restore/tb.sql` (trial balance per organisation, book and account,
+   as of the baseline date, CSV) on each restored copy is compared line by line with the go-live
+   baseline `tb.csv` (T-05-T18 exports the same format) — `0.00 — all N organisations match`, or
+   how many differ.
+5. **Timing report** printed and written to `docs/operations/drills/<date>-restore-drill.md`:
+   provisioning, each restore, each tie-out, total, and **RTO < 60 min PASS/FAIL** on the latest
+   restore. The server is destroyed at the end (`--keep` to inspect it). Exit 0 only when both
+   restores tie out within the RTO.
+
+Production is never touched. Restoring to a moment in the middle of an import: choose the
+timestamp just before the import job started (its start time is in the job dashboard), then run
+the import again on the restored copy.

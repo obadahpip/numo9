@@ -152,3 +152,16 @@ def test_yearly_archives_are_locked_seven_years_and_scheduled() -> None:
     assert "archive-copy=y" in (BACKUP / "pgbackrest" / "pgbackrest.conf").read_text(
         encoding="utf-8"
     )
+
+
+# ---- restore drill (S-05-T07) ------------------------------------------------------------------
+
+
+def test_restore_drill_restores_latest_and_pitr_to_a_new_instance_in_hel1() -> None:
+    script = (BACKUP / "restore" / "restore_drill.sh").read_text(encoding="utf-8")
+    assert "--location hel1" in script
+    assert "--type=time" in script and "--type=default" in script
+    assert "--archive-mode=off" in script  # never writes into the production repository
+    assert 'rto_minutes="${DRILL_RTO_MINUTES:-60}"' in script
+    tb = (BACKUP / "restore" / "tb.sql").read_text(encoding="utf-8")
+    assert "e.date <= :as_of" in tb and "('accounting'), ('tax')" in tb
