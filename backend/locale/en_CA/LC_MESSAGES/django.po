@@ -32165,3 +32165,16 @@ msgstr ""
 
 msgid "parsed values"
 msgstr ""
+
+msgid "source record type"
+msgstr ""
+
+msgid "external reference"
+msgstr ""
+
+msgid "external references"
+msgstr ""
+
+#, python-format
+msgid "%(type)s %(id)s is already imported as another record."
+msgstr ""

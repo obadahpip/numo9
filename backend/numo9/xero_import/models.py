@@ -251,3 +251,55 @@ class ImportRow(OrgOwnedModel):
 
     def __str__(self) -> str:
         return f"{self.file_id} #{self.row_no} {self.status}"
+
+
+class ExternalRef(OrgOwnedModel):
+    """A Numo9 record's identity in the source system (T-01-T06): Xero's stable ID of an account,
+    contact, invoice, journal… (``external_type`` + ``external_id``) → the record it was imported
+    as (``target_ct`` + ``target_id``, the record's public id). Unique per organisation, source,
+    type and ID (``xero_ref_unique``), so a re-import finds the record it made instead of
+    creating a second one (gap #21 — never matched by name). ``batch`` is the import that made
+    the link (undo removes the links of its batch, T-01-T48)."""
+
+    source = models.CharField(
+        _("source"), max_length=10, choices=ImportSource.choices, default=ImportSource.XERO
+    )
+    external_type = models.CharField(_("source record type"), max_length=40)
+    external_id = models.CharField(_("source ID"), max_length=255)
+    target_ct = models.ForeignKey(
+        "contenttypes.ContentType",
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("record type"),
+    )
+    target_id = models.CharField(_("record"), max_length=64)
+    batch = models.ForeignKey(
+        ImportBatch,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="external_refs",
+        verbose_name=_("batch"),
+    )
+
+    class Meta:
+        ordering = ("source", "external_type", "external_id")
+        verbose_name = _("external reference")
+        verbose_name_plural = _("external references")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("organisation", "source", "external_type", "external_id"),
+                name="xero_ref_unique",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(external_id=""), name="xero_ref_id_required"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("organisation", "target_ct", "target_id"), name="xero_ref_target_idx"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.source}:{self.external_type}:{self.external_id}"

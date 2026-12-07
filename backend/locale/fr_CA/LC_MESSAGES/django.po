@@ -33895,6 +33895,19 @@ msgstr "identifiant de la ligne"
 msgid "parsed values"
 msgstr "valeurs lues"
 
+msgid "source record type"
+msgstr "type d’enregistrement d’origine"
+
+msgid "external reference"
+msgstr "référence externe"
+
+msgid "external references"
+msgstr "références externes"
+
+#, python-format
+msgid "%(type)s %(id)s is already imported as another record."
+msgstr "%(type)s %(id)s est déjà importé sous un autre enregistrement."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

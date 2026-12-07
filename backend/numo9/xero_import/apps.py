@@ -19,6 +19,7 @@ class XeroImportConfig(AppConfig):
 
         SWEEP_FACTORIES["xero_import.ImportBatch"] = _sweep_batch
         SWEEP_FACTORIES["xero_import.ImportFile"] = _sweep_file
+        SWEEP_FACTORIES["xero_import.ExternalRef"] = _sweep_ref
 
 
 def _sweep_batch(organisation: Any) -> Any:
@@ -56,3 +57,26 @@ def _sweep_file(organisation: Any) -> Any:
             size=1,
             sha256="0" * 64,
         )
+
+
+def _sweep_ref(organisation: Any) -> Any:
+    """A link from a Xero account ID to the sweep batch itself (any org-owned record will do)."""
+    from django.contrib.contenttypes.models import ContentType
+
+    from numo9.tenancy.context import org_context
+
+    from .models import ExternalRef, ImportBatch
+
+    batch = _sweep_batch(organisation)
+    with org_context(organisation):
+        ref, _created = ExternalRef.objects.get_or_create(
+            organisation=organisation,
+            source="xero",
+            external_type="sweep",
+            external_id="sweep",
+            defaults={
+                "target_ct": ContentType.objects.get_for_model(ImportBatch),
+                "target_id": str(batch.public_id),
+            },
+        )
+        return ref
