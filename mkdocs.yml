@@ -313,6 +313,7 @@ nav:
           - "Dashboard (dashboard)": reference/schema/dashboard.md
           - "Deadline calendar (deadlines)": reference/schema/deadlines.md
           - "Demo organisations (demo)": reference/schema/demo.md
+          - "Documents (documents)": reference/schema/documents.md
           - "EFT files (eft)": reference/schema/eft.md
           - "Entitlements (entitlements)": reference/schema/entitlements.md
           - "Files and documents (files)": reference/schema/files.md

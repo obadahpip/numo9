@@ -111,6 +111,8 @@ Hand-written notes: [data dictionary](../data-dictionary.md#contacts-contact).
 | `credit_hold_reason` | Char(300) | no | Why on credit hold. |  |
 | `statement_pref` | Char(8) | no | Statements. Choices: `none`, `email`, `post`, `portal`. |  |
 | `language` | Char(5) | no | Language. Choices: `en-ca`, `fr-ca`. |  |
+| `document_language` | Char(9) | no | English, French or bilingual; empty: Quebec rule, then the organisation's. Choices: `en-ca`, `fr-ca`, `bilingual`. |  |
+| `email_language` | Char(5) | no | Empty: the language of its documents. Choices: `en-ca`, `fr-ca`. |  |
 | `status` | Char(10) | no | Status. Choices: `active`, `archived`. |  |
 | `archived_at` | DateTime | yes | Archived at. |  |
 | `name_key` | Char(200) | no | The display name without case, accents and company forms (duplicates). |  |
