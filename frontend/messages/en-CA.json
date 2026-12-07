@@ -15724,6 +15724,10 @@
     "lineAmount": "Amount",
     "subtotal": "Subtotal",
     "total": "Total",
-    "notFound": "That invoice version doesn't exist."
+    "notFound": "That invoice version doesn't exist.",
+    "taxesForbiddenTitle": "Tax payments aren't part of your role",
+    "taxesForbiddenBody": "Ask an owner or admin if you need to see or approve tax payments.",
+    "taxesViewOnly": "You can follow these payments. Approving them needs the tax payment approval permission.",
+    "taxesLoadFailed": "Your tax payments couldn't be loaded."
   }
 }

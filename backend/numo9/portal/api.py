@@ -10,6 +10,11 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
   invoices at their current revision with the superseded ones, and one revision as issued
   (O-05-T06, ``invoices.py``; ``sales.invoices.view``, ``accounting.sales_invoices.read``). The
   pay link is created with the P-02 endpoint (``invoices/<id>/online-payments/links``).
+- ``GET o/<org>/portal/taxes`` — tax payments (O-05-T07): G-09 ``widget.portal_summary`` (taxes
+  due — the dashboard tile's figures — and the payments awaiting approval with whether this person
+  may approve each) plus ``may_approve`` / ``may_pay``; ``tax.payments.view``,
+  ``tax.payments.read``. Approving and paying go through the G-09 API (the same checks: limits,
+  never the initiator, step-up).
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -197,6 +202,27 @@ class PortalInvoiceDetailView(PortalView):
         body = revision_view(invoice, wanted)
         if body is None:
             raise NotFound
+        return Response(body)
+
+
+class PortalTaxesView(PortalView):
+    required_feature = "tax.payments.read"
+
+    @requires_permission("tax.payments.view")
+    @extend_schema(
+        operation_id="portal_taxes",
+        summary="Taxes due and the tax payments waiting for approval",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.contacts.models import organisation_today
+        from numo9.rbac.resolver import has_perm
+        from numo9.taxpayments.widget import portal_summary
+
+        organisation = portal_of(request).organisation
+        body = portal_summary(organisation, request.user, organisation_today(organisation))
+        body["may_approve"] = has_perm(request.user, organisation, "tax.payments.approve")
+        body["may_pay"] = has_perm(request.user, organisation, "tax.payments.initiate")
         return Response(body)
 
 

@@ -15724,6 +15724,10 @@
     "lineAmount": "Montant",
     "subtotal": "Sous-total",
     "total": "Total",
-    "notFound": "Cette version de facture n’existe pas."
+    "notFound": "Cette version de facture n’existe pas.",
+    "taxesForbiddenTitle": "Les paiements d’impôt ne font pas partie de votre rôle",
+    "taxesForbiddenBody": "Demandez à un propriétaire ou à un administrateur si vous devez voir ou approuver des paiements d’impôt.",
+    "taxesViewOnly": "Vous pouvez suivre ces paiements. Pour les approuver, il faut l’autorisation d’approuver les paiements d’impôt.",
+    "taxesLoadFailed": "Vos paiements d’impôt n’ont pas pu être chargés."
   }
 }

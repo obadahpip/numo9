@@ -199,4 +199,25 @@ export const pm = defineMessages({
     defaultMessage: "That invoice version doesn't exist.",
     description: "Error when the version isn't found",
   },
+  taxesForbiddenTitle: {
+    id: "portalMoney.taxesForbiddenTitle",
+    defaultMessage: "Tax payments aren't part of your role",
+    description: "Panel when the person's role doesn't include tax payments",
+  },
+  taxesForbiddenBody: {
+    id: "portalMoney.taxesForbiddenBody",
+    defaultMessage: "Ask an owner or admin if you need to see or approve tax payments.",
+    description: "Panel body",
+  },
+  taxesViewOnly: {
+    id: "portalMoney.taxesViewOnly",
+    defaultMessage:
+      "You can follow these payments. Approving them needs the tax payment approval permission.",
+    description: "Note for people who may see but not approve tax payments",
+  },
+  taxesLoadFailed: {
+    id: "portalMoney.taxesLoadFailed",
+    defaultMessage: "Your tax payments couldn't be loaded.",
+    description: "Error state",
+  },
 });

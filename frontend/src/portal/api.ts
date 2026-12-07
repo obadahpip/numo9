@@ -5,6 +5,7 @@
  */
 import { apiRequest } from "@/auth/client";
 import type { MiniCalendarData } from "@/deadlines/api";
+import type { PortalTaxData } from "@/tax/payments/PortalTaxPayments";
 
 export const PORTAL_ORGS_URL = "/api/v1/me/portal-organisations";
 
@@ -117,6 +118,11 @@ export interface PortalInvoiceVersion {
   note: string;
 }
 
+export interface PortalTaxes extends PortalTaxData {
+  may_approve: boolean;
+  may_pay: boolean;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -133,6 +139,7 @@ export const portalApi = {
     apiRequest<PortalInvoiceVersion>(
       portalUrl(org, `invoices/${id}`) + (revision === undefined ? "" : `?revision=${revision}`),
     ),
+  taxes: (org: string) => apiRequest<PortalTaxes>(portalUrl(org, "taxes")),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(
