@@ -31404,3 +31404,9 @@ msgstr ""
 
 msgid "document request reminders"
 msgstr ""
+
+msgid "Choose one of the practice's document request templates."
+msgstr ""
+
+msgid "Sent to the client automatically when an engagement of this service starts."
+msgstr ""

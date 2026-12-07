@@ -140,7 +140,7 @@ export const p = defineMessages({
   },
   uploadFailed: {
     id: "portalRequests.uploadFailed",
-    defaultMessage: "{name} wasn't sent. Check your connection and try again.",
+    defaultMessage: "{name} wasn't sent. Verify your connection and try again.",
     description: "Network failure",
   },
   limits: {

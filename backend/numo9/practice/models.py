@@ -203,6 +203,17 @@ class Service(AuditedModel, PracticeOwnedModel):
     #: The starter-set entry this service was created from (O-01-T09): re-seeding skips it.
     seed_key = models.CharField(_("starter service"), max_length=40, blank=True, editable=False)
     archived_at = models.DateTimeField(_("archived at"), null=True, blank=True)
+    #: The document request template sent to the client when an engagement of this service
+    #: becomes engaged (O-03-T12).
+    request_template = models.ForeignKey(
+        "practice.DocumentRequestTemplate",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="services",
+        verbose_name=_("document request template"),
+        help_text=_("Sent to the client automatically when an engagement of this service starts."),
+    )
 
     class Meta:
         ordering = ("name",)

@@ -52,6 +52,7 @@ EDITABLE = (
     "default_tax_code",
     "portal_visible",
     "deliverables",
+    "request_template",  # O-03-T12
 )
 #: Who still uses a service: callables ``(service) -> int`` registered by the apps that
 #: reference services (O-02 engagements). ``delete_service`` refuses while any count is > 0.
@@ -332,6 +333,28 @@ def _save_service(service: Service) -> None:
 
 
 @transaction.atomic
+def request_template_of(practice: Practice, value: Any) -> Any:
+    """The practice's live document request template named by ``value`` (instance or public
+    id), or None; another practice's or a removed one is refused (O-03-T12)."""
+    from .models import DocumentRequestTemplate
+
+    if value in (None, ""):
+        return None
+    if isinstance(value, DocumentRequestTemplate):
+        found = value if value.practice_id == practice.pk and not value.deleted_at else None
+    else:
+        found = DocumentRequestTemplate._base_manager.filter(
+            practice=practice, public_id=value, deleted_at__isnull=True
+        ).first()
+    if found is None:
+        raise _refuse(
+            "request_template",
+            _("Choose one of the practice's document request templates."),
+            "practice.template",
+        )
+    return found
+
+
 def create_service(
     practice: Practice,
     *,
@@ -344,6 +367,8 @@ def create_service(
     if unknown:
         raise TypeError(f"Unknown service fields: {sorted(unknown)}")
     fields["category"] = _category(practice, fields.get("category"))
+    if "request_template" in fields:
+        fields["request_template"] = request_template_of(practice, fields["request_template"])
     service = Service(
         practice=practice,
         created_by=user if getattr(user, "is_authenticated", False) else None,
@@ -368,6 +393,10 @@ def update_service(service: Service, *, user: Any = None, **changes: Any) -> Sav
         raise TypeError(f"Unknown service fields: {sorted(unknown)}")
     if "category" in changes:
         changes["category"] = _category(service.practice, changes["category"])
+    if "request_template" in changes:
+        changes["request_template"] = request_template_of(
+            service.practice, changes["request_template"]
+        )
     for name, value in changes.items():
         setattr(service, name, value)
     warnings = _validate(service)

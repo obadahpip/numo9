@@ -89,6 +89,7 @@ class PracticeServiceSerializer(serializers.Serializer[Any]):
     default_tax_code = serializers.CharField()
     portal_visible = serializers.BooleanField()
     deliverables = serializers.JSONField()
+    request_template = serializers.UUIDField(allow_null=True)
     archived = serializers.BooleanField()
     archived_at = serializers.DateTimeField(allow_null=True)
     price_today = PracticeServicePriceSerializer(allow_null=True)
@@ -120,6 +121,11 @@ class PracticeServiceWriteSerializer(serializers.Serializer[Any]):
     portal_visible = serializers.BooleanField(required=False)
     deliverables = serializers.JSONField(
         required=False, help_text=f"Checklist items; JSON schema: {SCHEMA}"
+    )
+    request_template = serializers.UUIDField(
+        allow_null=True,
+        required=False,
+        help_text="Document request template sent when an engagement starts (O-03-T12).",
     )
 
 
@@ -198,6 +204,9 @@ def present_service(service: Service, day: dt.date | None = None) -> dict[str, A
         "default_tax_code": service.default_tax_code,
         "portal_visible": service.portal_visible,
         "deliverables": service.deliverables,
+        "request_template": (
+            str(service.request_template.public_id) if service.request_template else None
+        ),
         "archived": service.archived_at is not None,
         "archived_at": service.archived_at,
         "price_today": present_price(catalogue.price_on(service, day)),

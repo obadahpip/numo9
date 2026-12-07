@@ -9137,7 +9137,7 @@
     "sent": "{name} sent. Your accountant will check it.",
     "title": "Requests from your accountant",
     "tooLarge": "{name} is larger than 25 MB. Split or compress it and try again.",
-    "uploadFailed": "{name} wasn't sent. Check your connection and try again.",
+    "uploadFailed": "{name} wasn't sent. Verify your connection and try again.",
     "uploadProgress": "Upload of {name}",
     "uploading": "Uploading {name}… {percent} %",
     "wrongType": "{name} can't be sent: use PDF, JPG, PNG, HEIC, TIFF, XLSX, DOCX, CSV or a bank file.",
