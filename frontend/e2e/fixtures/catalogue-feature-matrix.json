@@ -1334,17 +1334,6 @@
       "packages": []
     },
     {
-      "key": "practice.messages.read",
-      "description": "Read the client portal conversations of the clients you serve",
-      "description_i18n_key": "catalogue.feature.practice.messages.read",
-      "area": "messages",
-      "action": "read",
-      "is_read_only": true,
-      "product": "practice",
-      "product_name": "Practice",
-      "packages": []
-    },
-    {
       "key": "practice.tasks.read",
       "description": "See the staff task board, task list and workload of the clients you serve",
       "description_i18n_key": "catalogue.feature.practice.tasks.read",
@@ -1356,10 +1345,10 @@
       "packages": []
     },
     {
-      "key": "practice.messages.write",
-      "description": "Reply to clients in their portal",
-      "description_i18n_key": "catalogue.feature.practice.messages.write",
-      "area": "messages",
+      "key": "practice.tasks.write",
+      "description": "Create, move, assign and reassign staff tasks",
+      "description_i18n_key": "catalogue.feature.practice.tasks.write",
+      "area": "tasks",
       "action": "write",
       "is_read_only": false,
       "product": "practice",
@@ -1367,10 +1356,21 @@
       "packages": []
     },
     {
-      "key": "practice.tasks.write",
-      "description": "Create, move, assign and reassign staff tasks",
-      "description_i18n_key": "catalogue.feature.practice.tasks.write",
-      "area": "tasks",
+      "key": "practice.messages.read",
+      "description": "Read the client portal conversations of the clients you serve",
+      "description_i18n_key": "catalogue.feature.practice.messages.read",
+      "area": "messages",
+      "action": "read",
+      "is_read_only": true,
+      "product": "practice",
+      "product_name": "Practice",
+      "packages": []
+    },
+    {
+      "key": "practice.messages.write",
+      "description": "Reply to clients in their portal",
+      "description_i18n_key": "catalogue.feature.practice.messages.write",
+      "area": "messages",
       "action": "write",
       "is_read_only": false,
       "product": "practice",
