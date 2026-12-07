@@ -31,6 +31,11 @@ const labels = defineMessages({
     defaultMessage: "Journals",
     description: "Module name (Accounting)",
   },
+  moveToNumo9: {
+    id: "routes.moveToNumo9",
+    defaultMessage: "Move to Numo9",
+    description: "Module name (Settings › Data, the Xero importer, T-01)",
+  },
   conversion: {
     id: "routes.conversion",
     defaultMessage: "Conversion balances",
@@ -1056,6 +1061,14 @@ export const ORG_MODULES: readonly OrgModule[] = [
     feature: "tax.gifi.read",
     label: labels.gifiMapping,
     aliases: ["gifi", "gifi-mapping", "t2", "t2-export", "schedule-100", "schedule-125"],
+  },
+  {
+    // T-01-T25: Move to Numo9, the Xero importer (Settings › Data) — in every package and the
+    // trial (the plan's platform.migration is never gated).
+    path: "settings/data/move-to-numo9",
+    feature: CORE,
+    label: labels.moveToNumo9,
+    aliases: ["move-to-numo9", "xero-import", "migrate-from-xero", "import/xero"],
   },
   {
     // H-13-T09: the management KPI dashboard — each KPI group is gated by its own feature key when

@@ -32084,3 +32084,611 @@ msgstr ""
 
 msgid "how this page appears in search results. You can still save and publish."
 msgstr ""
+
+msgid "Xero importer"
+msgstr ""
+
+msgid "Xero"
+msgstr ""
+
+msgid "Conversion import"
+msgstr ""
+
+msgid "History import"
+msgstr ""
+
+msgid "Files checked"
+msgstr ""
+
+msgid "Mappings reviewed"
+msgstr ""
+
+msgid "Dry run done"
+msgstr ""
+
+msgid "Sales invoices and credit notes"
+msgstr ""
+
+msgid "Bills and supplier credits"
+msgstr ""
+
+msgid "Account transactions (bank lines)"
+msgstr ""
+
+msgid "Fixed asset register"
+msgstr ""
+
+msgid "Aged receivables detail"
+msgstr ""
+
+msgid "Aged payables detail"
+msgstr ""
+
+msgid "Tax rates list"
+msgstr ""
+
+msgid "Unknown file"
+msgstr ""
+
+msgid "figures"
+msgstr ""
+
+msgid "import batch"
+msgstr ""
+
+msgid "import batches"
+msgstr ""
+
+msgid "export type"
+msgstr ""
+
+msgid "size"
+msgstr ""
+
+msgid "encoding"
+msgstr ""
+
+msgid "delimiter"
+msgstr ""
+
+msgid "import file"
+msgstr ""
+
+msgid "import files"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "row ID"
+msgstr ""
+
+msgid "parsed values"
+msgstr ""
+
+msgid "source record type"
+msgstr ""
+
+msgid "external reference"
+msgstr ""
+
+msgid "external references"
+msgstr ""
+
+#, python-format
+msgid "%(type)s %(id)s is already imported as another record."
+msgstr ""
+
+msgid "Choose accept, change or skip."
+msgstr ""
+
+msgid "Say what to use instead of the suggestion."
+msgstr ""
+
+msgid "final values"
+msgstr ""
+
+msgid "mapping decision"
+msgstr ""
+
+msgid "mapping decisions"
+msgstr ""
+
+#, python-format
+msgid "This organisation already has an import in progress (started %(date)s): continue it or undo it first."
+msgstr ""
+
+msgid "Move an organisation's books in from Xero exports: upload the files, review the mappings, run the dry run and the import"
+msgstr ""
+
+#, python-format
+msgid "This import is %(status)s: files can't be added to it any more."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a CSV or Excel file: export it from Xero as CSV or XLSX."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is %(size)s; import files are limited to %(limit)s. Export a shorter date range and upload the files one after the other."
+msgstr ""
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't uploaded. Try again in a few minutes."
+msgstr ""
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't uploaded."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is already uploaded to this import (as %(first)s)."
+msgstr ""
+
+#, python-format
+msgid "Two columns are named “%(header)s”. Give each column its own name."
+msgstr ""
+
+#, python-format
+msgid "The workbook has no sheet named %(sheet)s."
+msgstr ""
+
+msgid "Address line 1"
+msgstr ""
+
+msgid "Province or state"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Contact name"
+msgstr ""
+
+msgid "Tax rate"
+msgstr ""
+
+msgid "Tracking category 1"
+msgstr ""
+
+msgid "Tracking option 1"
+msgstr ""
+
+msgid "Tracking category 2"
+msgstr ""
+
+msgid "Tracking option 2"
+msgstr ""
+
+msgid "Amounts are"
+msgstr ""
+
+msgid "Xero document ID"
+msgstr ""
+
+msgid "Xero contact ID"
+msgstr ""
+
+msgid "Transaction"
+msgstr ""
+
+msgid "Under 1 month"
+msgstr ""
+
+msgid "1 month"
+msgstr ""
+
+msgid "2 months"
+msgstr ""
+
+msgid "3 months"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Enable payments"
+msgstr ""
+
+msgid "Xero account ID"
+msgstr ""
+
+msgid "Attention"
+msgstr ""
+
+msgid "Tax number"
+msgstr ""
+
+msgid "Person 1 first name"
+msgstr ""
+
+msgid "Person 1 last name"
+msgstr ""
+
+msgid "Person 1 email"
+msgstr ""
+
+msgid "Item name"
+msgstr ""
+
+msgid "Quantity on hand"
+msgstr ""
+
+msgid "Purchase description"
+msgstr ""
+
+msgid "Purchase price"
+msgstr ""
+
+msgid "Purchase account"
+msgstr ""
+
+msgid "Purchase tax rate"
+msgstr ""
+
+msgid "Sales description"
+msgstr ""
+
+msgid "Sale price"
+msgstr ""
+
+msgid "Sales account"
+msgstr ""
+
+msgid "Sales tax rate"
+msgstr ""
+
+msgid "Inventory asset account"
+msgstr ""
+
+msgid "Cost of goods sold account"
+msgstr ""
+
+msgid "Total value"
+msgstr ""
+
+msgid "Branding theme"
+msgstr ""
+
+msgid "Narration"
+msgstr ""
+
+msgid "Journal number"
+msgstr ""
+
+msgid "Posted by"
+msgstr ""
+
+msgid "Posted on"
+msgstr ""
+
+msgid "Xero journal ID"
+msgstr ""
+
+msgid "Running balance"
+msgstr ""
+
+msgid "Gross"
+msgstr ""
+
+msgid "Net"
+msgstr ""
+
+msgid "Asset name"
+msgstr ""
+
+msgid "Asset number"
+msgstr ""
+
+msgid "Purchase date"
+msgstr ""
+
+msgid "Asset type"
+msgstr ""
+
+msgid "Depreciation start date"
+msgstr ""
+
+msgid "Depreciation method"
+msgstr ""
+
+msgid "Averaging method"
+msgstr ""
+
+msgid "Effective life"
+msgstr ""
+
+msgid "Residual value"
+msgstr ""
+
+msgid "Opening accumulated depreciation"
+msgstr ""
+
+msgid "Asset account"
+msgstr ""
+
+msgid "Accumulated depreciation account"
+msgstr ""
+
+msgid "Depreciation expense account"
+msgstr ""
+
+msgid "Account type"
+msgstr ""
+
+msgid "Tax rate name"
+msgstr ""
+
+msgid "Total rate"
+msgstr ""
+
+msgid "Component 1"
+msgstr ""
+
+msgid "Component 1 rate"
+msgstr ""
+
+msgid "Component 1 non-recoverable"
+msgstr ""
+
+msgid "Component 2"
+msgstr ""
+
+msgid "Component 2 rate"
+msgstr ""
+
+msgid "Component 2 non-recoverable"
+msgstr ""
+
+msgid "Accounts using"
+msgstr ""
+
+msgid "On tax return"
+msgstr ""
+
+msgid "Choose what this file is before mapping its columns."
+msgstr ""
+
+msgid "File header → field, \"\" for a column that is not imported (T-01-T12)."
+msgstr ""
+
+msgid "import mapping profile"
+msgstr ""
+
+msgid "import mapping profiles"
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't an amount (at most two decimals)."
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't a number."
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't a date in this file's date format."
+msgstr ""
+
+#, python-format
+msgid "%(field)s isn't one of the values Xero uses."
+msgstr ""
+
+#, python-format
+msgid "%(field)s can't be read."
+msgstr ""
+
+msgid "A heading, total or balance line of the report: not imported."
+msgstr ""
+
+msgid "Voided or deleted in Xero: listed in the report, not imported."
+msgstr ""
+
+msgid "Voided in Xero: not imported."
+msgstr ""
+
+msgid "A zero-amount line: kept, but check it."
+msgstr ""
+
+msgid "The email doesn't look like an address: check it."
+msgstr ""
+
+msgid "A line with quantity 0: kept, but check it."
+msgstr ""
+
+msgid "Choose the file's type and confirm its columns first."
+msgstr ""
+
+msgid "Reading rows"
+msgstr ""
+
+msgid "Rows read"
+msgstr ""
+
+msgid "Couldn't be read"
+msgstr ""
+
+msgid "parse key"
+msgstr ""
+
+msgid "chunks read"
+msgstr ""
+
+msgid "rows by status"
+msgstr ""
+
+#, python-format
+msgid "%(file)s checked: %(rows)s rows"
+msgstr ""
+
+#, python-format
+msgid "%(ok)s rows are ready, %(warnings)s have warnings and %(rejected)s were refused. Open Move to Numo9 to review them."
+msgstr ""
+
+#, python-format
+msgid "Xero type %(xero)s is %(subtype)s in Numo9."
+msgstr ""
+
+#, python-format
+msgid "Xero system account %(code)s: %(role)s."
+msgstr ""
+
+msgid "tracking transfers"
+msgstr ""
+
+#, python-format
+msgid "Archived in Xero with a balance of %(balance)s: imported active, archived after the import."
+msgstr ""
+
+#, python-format
+msgid "Named “%(name)s” but typed Current Asset: Numo9 tracks stock only on an Inventory account."
+msgstr ""
+
+#, python-format
+msgid "%(name)s is an intangible asset, not a fixed (tangible) asset: it belongs with the non-current intangibles (GIFI 1900–2178)."
+msgstr ""
+
+#, python-format
+msgid "Accumulated amortization of %(asset)s: kept next to %(code)s."
+msgstr ""
+
+#, python-format
+msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
+msgstr ""
+
+msgid "No tax activity found: the whole balance is proposed as GST/HST payable."
+msgstr ""
+
+#, python-format
+msgid "Xero keeps GST/HST, ITCs, PST and QST in one 820 Sales Tax account; Numo9 keeps each in its own account. The %(balance)s balance is split in proportion to the tax on your invoices and bills."
+msgstr ""
+
+#, python-format
+msgid "System account: the GIFI of Numo9's %(name)s."
+msgstr ""
+
+#, python-format
+msgid "Closest Numo9 template account: %(name)s (%(score)d %% alike)."
+msgstr ""
+
+#, python-format
+msgid "The name contains “%(word)s”."
+msgstr ""
+
+msgid "The usual GIFI code for this kind of account."
+msgstr ""
+
+msgid "Xero doesn't tell zero-rated supplies (input tax credits allowed) from exempt ones: choose which this rate is."
+msgstr ""
+
+msgid "GST on imports is paid to the CBSA and claimed from the customs documents: the supplier's line is out of scope."
+msgstr ""
+
+#, python-format
+msgid "A 0 % rate without tax: out of scope."
+msgstr ""
+
+#, python-format
+msgid "Same taxes and total rate as %(codes)s."
+msgstr ""
+
+msgid "No Numo9 code has these taxes at this rate: choose one."
+msgstr ""
+
+#, python-format
+msgid "%(rate)s %% of this rate can't be recovered: it is part of the cost, not an ITC."
+msgstr ""
+
+msgid "No sales tax is charged on this kind of account: no default code."
+msgstr ""
+
+msgid "This kind of supply is exempt (e.g. bank charges, interest, insurance)."
+msgstr ""
+
+#, python-format
+msgid "On %(xero)s in Xero, so no input tax credit is claimed. Numo9's %(name)s account uses %(code)s."
+msgstr ""
+
+#, python-format
+msgid "On %(xero)s in Xero, so no input tax credit is claimed: %(code)s is proposed."
+msgstr ""
+
+msgid "No invoice or bill names this contact: confirm its role."
+msgstr ""
+
+msgid "Already imported from this Xero contact (matched on its ContactID, not its name)."
+msgstr ""
+
+#, python-format
+msgid "Looks like %(name)s, already in Numo9 (%(why)s): update it instead of a new contact?"
+msgstr ""
+
+#, python-format
+msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
+msgstr ""
+
+#, python-format
+msgid "Tracked in Xero: stock is kept on the Inventory account %(code)s."
+msgstr ""
+
+#, python-format
+msgid "Opening stock at %(date)s: %(qty)s on hand worth %(value)s, as in Xero."
+msgstr ""
+
+#, python-format
+msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
+msgstr ""
+
+#, python-format
+msgid "A passenger vehicle costing %(cost)s, above the %(limit)s prescribed limit of %(year)s: Class 10.1, capital cost capped at the limit."
+msgstr ""
+
+msgid "A passenger vehicle within the prescribed cost limit: Class 10."
+msgstr ""
+
+#, python-format
+msgid "“%(words)s” reads as Class %(class)s (%(rate)s %%)."
+msgstr ""
+
+msgid "Land isn't depreciable: no CCA class."
+msgstr ""
+
+msgid "UCC opening derived as capital cost less opening accumulated depreciation: enter the figure from the last T2 Schedule 8 if it differs."
+msgstr ""
+
+msgid "Choose the decisions, or a kind with all_pending."
+msgstr ""
+
+msgid "A change applies to one decision at a time."
+msgstr ""
+
+msgid "Rejected."
+msgstr ""
+
+#, python-format
+msgid "This part couldn't be loaded: %(error)s"
+msgstr ""
+
+msgid "Choose CSV, XLSX or PDF."
+msgstr ""
+
+msgid "Would create"
+msgstr ""
+
+msgid "Would update"
+msgstr ""
+
+msgid "Trial balance difference"
+msgstr ""
+
+msgid "Dry run"
+msgstr ""
+
+msgid "Dry run report"
+msgstr ""

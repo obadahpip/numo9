@@ -1,0 +1,8 @@
+*Narration,*Date,Description,*AccountCode,*TaxRate,*Amount,TrackingName1,TrackingOption1,JournalNumber,Status,PostedBy,PostedOn
+Ontario Corporation,03-06-2026,Annual corporate filing fee,5590,Tax Exempt (0%),300.00,,,1,POSTED,Sample Bookkeeper,15-06-2026
+Ontario Corporation,03-06-2026,Trade show booth banner,5515,Tax Exempt (0%),26.99,,,1,POSTED,Sample Bookkeeper,15-06-2026
+Ontario Corporation,03-06-2026,Printed brochures,5515,Tax Exempt (0%),89.10,,,1,POSTED,Sample Bookkeeper,15-06-2026
+Ontario Corporation,03-06-2026,Printed brochures - tax,5515,Tax Exempt (0%),1.13,,,1,POSTED,Sample Bookkeeper,15-06-2026
+Ontario Corporation,03-06-2026,Paid from petty cash,1000,Tax Exempt (0%),-417.22,,,1,POSTED,Sample Bookkeeper,15-06-2026
+Las Vegas Trade Show,15-06-2026,Airfare and hotel,5920,Tax Exempt (0%),576.95,,,2,POSTED,Sample Bookkeeper,15-06-2026
+Las Vegas Trade Show,15-06-2026,Paid from petty cash,1000,Tax Exempt (0%),-576.95,,,2,POSTED,Sample Bookkeeper,15-06-2026

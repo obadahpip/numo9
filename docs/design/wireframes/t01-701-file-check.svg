@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Move to Numo9 — step 2, file check and preview">
+<title>Numo9 wireframe — Move to Numo9 — step 2, file check and preview</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Northbay Trail Outfitters</text>
+<text x="330" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="430" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="530" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="630" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="730" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="830" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="930" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Settings</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Data › Move to Numo9</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Check files</text>
+<rect x="24" y="144" width="232" height="330" rx="6" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="40" y="170" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Move to Numo9</text>
+<text x="40" y="188" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">16 % complete</text>
+<circle cx="52" cy="214" r="12" fill="#12B76A" stroke="#111111" stroke-width="1"/>
+<text x="52" y="218" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="74" y="218" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Conversion date &amp; files</text>
+<circle cx="52" cy="256" r="12" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="52" y="260" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">2</text>
+<text x="74" y="260" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Check files</text>
+<circle cx="52" cy="298" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="302" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">3</text>
+<text x="74" y="302" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Review mappings</text>
+<circle cx="52" cy="340" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="344" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">4</text>
+<text x="74" y="344" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dry run report</text>
+<circle cx="52" cy="382" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="386" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">5</text>
+<text x="74" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Import &amp; reconcile</text>
+<circle cx="52" cy="424" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="428" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">6</text>
+<text x="74" y="428" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Finalise &amp; lock</text>
+<text x="40" y="466" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Each step can be revisited</text>
+<rect x="280" y="150" width="520" height="60" rx="6" fill="#FFFFFF" stroke="#12B76A" stroke-width="1.5"/>
+<text x="296" y="172" font-size="12" fill="#111111" font-weight="700" text-anchor="start">refined_chart_of_accounts.csv</text>
+<rect x="296" y="180" width="124.19999999999999" height="22" rx="11" fill="#F2F4F7" stroke="#12B76A" stroke-width="1"/>
+<text x="358.1" y="195" font-size="11" fill="#12B76A" font-weight="600" text-anchor="middle">Chart of accounts</text>
+<text x="470" y="196" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">UTF-8 · comma   —   142 rows</text>
+<text x="784" y="172" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Change ▾</text>
+<rect x="280" y="220" width="520" height="60" rx="6" fill="#FFFFFF" stroke="#12B76A" stroke-width="1"/>
+<text x="296" y="242" font-size="12" fill="#111111" font-weight="700" text-anchor="start">sample_contacts.csv</text>
+<rect x="296" y="250" width="64.8" height="22" rx="11" fill="#F2F4F7" stroke="#12B76A" stroke-width="1"/>
+<text x="328.4" y="265" font-size="11" fill="#12B76A" font-weight="600" text-anchor="middle">Contacts</text>
+<text x="470" y="266" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Windows-1252 · comma   —   8 rows</text>
+<text x="784" y="242" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Change ▾</text>
+<rect x="280" y="290" width="520" height="60" rx="6" fill="#FFFFFF" stroke="#12B76A" stroke-width="1"/>
+<text x="296" y="312" font-size="12" fill="#111111" font-weight="700" text-anchor="start">refined_manual_journals.csv</text>
+<rect x="296" y="320" width="111.0" height="22" rx="11" fill="#F2F4F7" stroke="#12B76A" stroke-width="1"/>
+<text x="351.5" y="335" font-size="11" fill="#12B76A" font-weight="600" text-anchor="middle">Manual journals</text>
+<text x="470" y="336" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">UTF-8 · comma   Day first (03-06-2026)   7 rows</text>
+<text x="784" y="312" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Change ▾</text>
+<rect x="280" y="360" width="520" height="60" rx="6" fill="#FFFFFF" stroke="#F79009" stroke-width="1"/>
+<text x="296" y="382" font-size="12" fill="#111111" font-weight="700" text-anchor="start">export (3).csv</text>
+<rect x="296" y="390" width="91.19999999999999" height="22" rx="11" fill="#F2F4F7" stroke="#F79009" stroke-width="1"/>
+<text x="341.6" y="405" font-size="11" fill="#F79009" font-weight="600" text-anchor="middle">Unknown file</text>
+<text x="470" y="406" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">UTF-8 · semicolon   —   57 rows</text>
+<text x="784" y="382" font-size="11" fill="#111111" font-weight="600" text-anchor="end">Map columns ›</text>
+<rect x="280" y="430" width="520" height="60" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="296" y="452" font-size="12" fill="#111111" font-weight="700" text-anchor="start">trial_balance.xlsx</text>
+<text x="296" y="474" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Reading the file… (sheet, encoding, header row)</text>
+<circle cx="812" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="812" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<text x="296" y="528" font-size="11" fill="#F79009" font-weight="600" text-anchor="start">Unknown file — closest matches: Account transactions (64 %), Bills (41 %)</text>
+<circle cx="812" cy="380" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="812" y="384" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="830" y="150" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Preview — refined_manual_journals.csv (first 20 rows)</text>
+<rect x="830" y="162" width="586" height="28" rx="0" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="838" y="180" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Row</text>
+<text x="882" y="180" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">*Narration</text>
+<text x="1032" y="180" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">*Date</text>
+<text x="1202" y="180" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">*AccountCode</text>
+<text x="1298" y="180" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">*Amount</text>
+<rect x="830" y="190" width="586" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="838" y="208" font-size="11" fill="#111111" font-weight="400" text-anchor="start">2</text>
+<text x="882" y="208" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Ontario Corporation</text>
+<text x="1032" y="208" font-size="11" fill="#111111" font-weight="400" text-anchor="start">03-06-2026 → 3 Jun 2026</text>
+<text x="1202" y="208" font-size="11" fill="#111111" font-weight="400" text-anchor="start">5590</text>
+<text x="1298" y="208" font-size="11" fill="#111111" font-weight="400" text-anchor="start">300.00</text>
+<rect x="830" y="218" width="586" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="838" y="236" font-size="11" fill="#111111" font-weight="400" text-anchor="start">3</text>
+<text x="882" y="236" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Ontario Corporation</text>
+<text x="1032" y="236" font-size="11" fill="#111111" font-weight="400" text-anchor="start">03-06-2026 → 3 Jun 2026</text>
+<text x="1202" y="236" font-size="11" fill="#111111" font-weight="400" text-anchor="start">5515</text>
+<text x="1298" y="236" font-size="11" fill="#111111" font-weight="400" text-anchor="start">26.99</text>
+<rect x="830" y="246" width="586" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="838" y="264" font-size="11" fill="#111111" font-weight="400" text-anchor="start">4</text>
+<text x="882" y="264" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Ontario Corporation</text>
+<text x="1032" y="264" font-size="11" fill="#111111" font-weight="400" text-anchor="start">03-06-2026 → 3 Jun 2026</text>
+<text x="1202" y="264" font-size="11" fill="#111111" font-weight="400" text-anchor="start">5515</text>
+<text x="1298" y="264" font-size="11" fill="#111111" font-weight="400" text-anchor="start">89.10</text>
+<rect x="830" y="274" width="586" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="838" y="292" font-size="11" fill="#111111" font-weight="400" text-anchor="start">7</text>
+<text x="882" y="292" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Las Vegas Trade Show</text>
+<text x="1032" y="292" font-size="11" fill="#111111" font-weight="400" text-anchor="start">15-06-2026 → 15 Jun 2026</text>
+<text x="1202" y="292" font-size="11" fill="#111111" font-weight="400" text-anchor="start">5920</text>
+<text x="1298" y="292" font-size="11" fill="#111111" font-weight="400" text-anchor="start">576.95</text>
+<rect x="830" y="302" width="586" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="838" y="320" font-size="11" fill="#111111" font-weight="400" text-anchor="start">8</text>
+<text x="882" y="320" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Las Vegas Trade Show</text>
+<text x="1032" y="320" font-size="11" fill="#111111" font-weight="400" text-anchor="start">15-06-2026 → 15 Jun 2026</text>
+<text x="1202" y="320" font-size="11" fill="#111111" font-weight="400" text-anchor="start">1000</text>
+<text x="1298" y="320" font-size="11" fill="#111111" font-weight="400" text-anchor="start">-576.95</text>
+<circle cx="1400" cy="150" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="154" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="830" y="356" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Date format: Day first (dd-mm-yyyy)  ▾   decided by row 7: 15-06-2026</text>
+<text x="830" y="378" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Encoding Windows-1252 · sheet ‘Accounts’ · header on row 5 (report titles skipped)</text>
+<circle cx="1400" cy="366" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="370" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="830" y="400" width="586" height="70" rx="6" fill="#FEF3F2" stroke="#D92D20" stroke-width="1"/>
+<text x="846" y="424" font-size="12" fill="#D92D20" font-weight="700" text-anchor="start">Error state — scan.xlsx can't be read</text>
+<text x="846" y="446" font-size="11" fill="#111111" font-weight="400" text-anchor="start">It isn't a CSV or Excel workbook (detected: PDF). Export it from Xero again.</text>
+<rect x="280" y="560" width="200" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="380.0" y="580" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Continue to review</text>
+<text x="496" y="581" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Tab moves between file cards</text>
+<rect x="24" y="760" width="1392" height="96" rx="6" fill="#FFFBEA" stroke="#FFD100" stroke-width="1"/>
+<text x="36" y="780" font-size="11" fill="#111111" font-weight="400" text-anchor="start">1  File card — detected type, encoding, delimiter, date format, rows; Change type overrides detection.</text>
+<text x="36" y="798" font-size="11" fill="#111111" font-weight="400" text-anchor="start">2  Unknown headers → 'Unknown file' with the closest types and a link to column mapping.</text>
+<text x="36" y="816" font-size="11" fill="#111111" font-weight="400" text-anchor="start">3  Preview of the first 20 rows with dates shown as read.</text>
+<text x="36" y="834" font-size="11" fill="#111111" font-weight="400" text-anchor="start">4  Date format decided by an unambiguous row and editable; loading and error states.</text>
+</svg>

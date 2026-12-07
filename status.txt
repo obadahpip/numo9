@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2169   Remaining: 618   Progress: 77.83%
+TOTAL ATOMIC TASKS: 2787   Completed: 2198   Remaining: 589   Progress: 78.87%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2832,36 +2832,36 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-03-T12 — Security policy: vulnerability disclosure, incident contact, security.txt
 
 [T-01]
-❌ T-01-T01 — Restate T-01 objective and acceptance in PR description; inventory existing services the importer must reuse (posting engine, conversion balances, B-03 contact importer, F-02 statement importer) and record "reuse, don't duplicate" list
-❌ T-01-T02 — Collect real Xero export samples (REFINED teardown org + anonymised Profitex samples) and build tests/fixtures/xero/ with one folder per export type and a README describing each file's columns
-❌ T-01-T03 — Wireframes in Figma for wizard steps 1–6, reconciliation screen, mapping review grids; review with Profitex accountant
-❌ T-01-T04 — Models ImportBatch (org, source=xero, conversion_date, status draft/checked/mapped/dry_run/importing/imported/finalised/undone, created_by, stats JSON) and ImportFile (batch, export_type, storage key, encoding, date_format, row_count, sha256) extending OrgOwnedModel
-❌ T-01-T05 — Model ImportRow (file, row_no, raw JSON, parsed JSON, status ok/warning/rejected/skipped, messages[], target_ct + target_id) with index on (batch, status); partitioned by batch for large files
-❌ T-01-T06 — Model ExternalRef (org, source, external_type, external_id, target_ct, target_id, unique(org, source, external_type, external_id)) used for idempotent matching
-❌ T-01-T07 — Model MappingDecision (batch, kind account/tax/gifi/contact/item/asset/column, source_key, suggestion JSON, reason text, decision accepted/changed/skipped, final JSON, decided_by, decided_at)
-❌ T-01-T08 — Upload API POST /api/v1/imports/xero/batches/{id}/files with A-06 storage, 25 MB per file default (configurable to 100 MB for import), MIME + ClamAV scan, SHA-256 dedupe within batch
-❌ T-01-T09 — Encoding & dialect detector (charset-normalizer, BOM strip, delimiter sniff, XLSX sheet pick) returning preview of first 20 rows
-❌ T-01-T10 — Export-type detector: header signature table for the 11 Xero exports (CoA, Contacts, Items, Sales invoices/credit notes, Bills/supplier credits, Manual journals, Account transactions / bank lines, Fixed assets, Trial balance, Aged receivables detail, Aged payables detail) + tax rates list
-❌ T-01-T11 — Date-format detector (day-first vs month-first vs "26 Oct 2026") using unambiguous rows; decision stored on ImportFile and editable
-❌ T-01-T12 — Column-mapping service and saved mapping profiles per practice (ImportMappingProfile) for non-standard headers
-❌ T-01-T13 — Pydantic row schemas per export type with Decimal amounts, required fields, enum normalisation (e.g. "Tax Exclusive"/"Tax Inclusive"/"No Tax")
-❌ T-01-T14 — Parser job (Celery, chunked 2,000 rows, idempotency key = file sha + chunk) writing ImportRow with status/messages; progress events via notification channel
-❌ T-01-T15 — CoA mapper: Xero type → Numo9 type/sub-type table; code normalisation; archived accounts with balance kept active-archived; system accounts 610/800/801/803/820/840/860/877/960 mapped to Numo9 system accounts
-❌ T-01-T16 — Retyping rules engine producing suggestions with reasons: "Inventory" named Current Asset → Inventory; Goodwill/Incorporation Costs/R&D/Licenses/Software typed Fixed Asset → Non-current Asset (intangible); paired Accum. Amort. kept next to its asset; mixed 3-digit system codes → renumber proposal into 4-digit scheme
-❌ T-01-T17 — Sales-tax control split proposal: analyse tax components on documents/journals to split Xero 820 Sales Tax into GST/HST payable, ITC receivable, PST payable, QST payable, QST ITR; opening balance split by component
-❌ T-01-T18 — GIFI suggestion engine (Numo9 template match by code range, type, rapidfuzz on name) with confidence score; unmapped count
-❌ T-01-T19 — Tax-code mapper: each Xero rate (36 on REFINED) → effective-dated Numo9 codes; date-dependent mapping (pre-1 Jul 2019 MB RST, pre-1 Apr 2025 NS 15 %); zero-rated vs exempt question for "Exempt Sales"/"Tax Exempt"; non-recoverable component → recoverable split
-❌ T-01-T20 — "Exempt on taxable expense account" detector proposing home-province purchase code as account default (gap #45)
-❌ T-01-T21 — Contact mapper: ContactID → ExternalRef; role inferred from documents then shown for explicit confirmation; Province from address; currency; duplicate detection (same name/email/tax ID, different IDs) with merge/keep proposal; unlimited people; blank cells never clear fields
-❌ T-01-T22 — Item mapper: code, name, purchase/sale accounts and tax, tracked flag → H-01 items; inventory account auto-assigned when tracked; opening quantities/costs from Items export at conversion date
-❌ T-01-T23 — Fixed-asset mapper: register → I-01 assets with cost, in-service date, accumulated depreciation; book method mapping; CCA class suggestion (keyword + account → class, e.g. furniture → Class 8 20 %, computers → Class 50 55 %, vehicles → Class 10 / 10.1 by cost) with UCC opening entered/derived
-❌ T-01-T24 — Mapping review API: GET/PATCH /api/v1/imports/xero/batches/{id}/decisions?kind= with bulk accept, filter by status, keyboard-friendly pagination; permission data.import
-❌ T-01-T25 — Wizard step 1–2 UI: start screen, conversion date, file checklist with help, drop zone, file cards with detected type/encoding/date format/preview
-❌ T-01-T26 — Column-mapping UI (MappingGrid) with saved profiles
-❌ T-01-T27 — Review UI — Accounts tab: retype/renumber/split/GIFI suggestion chips with reason tooltips, accept/change/skip, bulk accept per group, keyboard shortcuts
-❌ T-01-T28 — Review UI — Tax codes, Contacts (duplicates merge cards, role picker), Items, Fixed assets (CCA class picker) tabs
-❌ T-01-T29 — Dry-run engine: runs all loaders inside a transaction that is rolled back (SAVEPOINT per type) and records would-create/update/skip/reject counts, totals, projected TB
-❌ T-01-T30 — Dry-run report UI + export (CSV/XLSX/PDF): summary tiles, virtualised row table, filters, rejects block "Import"
+✅ T-01-T01 — Restate T-01 objective and acceptance in PR description; inventory existing services the importer must reuse (posting engine, conversion balances, B-03 contact importer, F-02 statement importer) and record "reuse, don't duplicate" list
+❌ T-01-T02 — Collect real Xero export samples (REFINED teardown org + anonymised Profitex samples) and build tests/fixtures/xero/ with one folder per export type and a README describing each file's columns   [synthetic fixtures built; real REFINED/Profitex samples pending from client]
+✅ T-01-T03 — Wireframes in Figma for wizard steps 1–6, reconciliation screen, mapping review grids; review with Profitex accountant
+✅ T-01-T04 — Models ImportBatch (org, source=xero, conversion_date, status draft/checked/mapped/dry_run/importing/imported/finalised/undone, created_by, stats JSON) and ImportFile (batch, export_type, storage key, encoding, date_format, row_count, sha256) extending OrgOwnedModel
+✅ T-01-T05 — Model ImportRow (file, row_no, raw JSON, parsed JSON, status ok/warning/rejected/skipped, messages[], target_ct + target_id) with index on (batch, status); partitioned by batch for large files
+✅ T-01-T06 — Model ExternalRef (org, source, external_type, external_id, target_ct, target_id, unique(org, source, external_type, external_id)) used for idempotent matching
+✅ T-01-T07 — Model MappingDecision (batch, kind account/tax/gifi/contact/item/asset/column, source_key, suggestion JSON, reason text, decision accepted/changed/skipped, final JSON, decided_by, decided_at)
+✅ T-01-T08 — Upload API POST /api/v1/imports/xero/batches/{id}/files with A-06 storage, 25 MB per file default (configurable to 100 MB for import), MIME + ClamAV scan, SHA-256 dedupe within batch
+✅ T-01-T09 — Encoding & dialect detector (charset-normalizer, BOM strip, delimiter sniff, XLSX sheet pick) returning preview of first 20 rows
+✅ T-01-T10 — Export-type detector: header signature table for the 11 Xero exports (CoA, Contacts, Items, Sales invoices/credit notes, Bills/supplier credits, Manual journals, Account transactions / bank lines, Fixed assets, Trial balance, Aged receivables detail, Aged payables detail) + tax rates list
+✅ T-01-T11 — Date-format detector (day-first vs month-first vs "26 Oct 2026") using unambiguous rows; decision stored on ImportFile and editable
+✅ T-01-T12 — Column-mapping service and saved mapping profiles per practice (ImportMappingProfile) for non-standard headers
+✅ T-01-T13 — Pydantic row schemas per export type with Decimal amounts, required fields, enum normalisation (e.g. "Tax Exclusive"/"Tax Inclusive"/"No Tax")
+✅ T-01-T14 — Parser job (Celery, chunked 2,000 rows, idempotency key = file sha + chunk) writing ImportRow with status/messages; progress events via notification channel
+✅ T-01-T15 — CoA mapper: Xero type → Numo9 type/sub-type table; code normalisation; archived accounts with balance kept active-archived; system accounts 610/800/801/803/820/840/860/877/960 mapped to Numo9 system accounts
+✅ T-01-T16 — Retyping rules engine producing suggestions with reasons: "Inventory" named Current Asset → Inventory; Goodwill/Incorporation Costs/R&D/Licenses/Software typed Fixed Asset → Non-current Asset (intangible); paired Accum. Amort. kept next to its asset; mixed 3-digit system codes → renumber proposal into 4-digit scheme
+✅ T-01-T17 — Sales-tax control split proposal: analyse tax components on documents/journals to split Xero 820 Sales Tax into GST/HST payable, ITC receivable, PST payable, QST payable, QST ITR; opening balance split by component
+✅ T-01-T18 — GIFI suggestion engine (Numo9 template match by code range, type, rapidfuzz on name) with confidence score; unmapped count
+✅ T-01-T19 — Tax-code mapper: each Xero rate (36 on REFINED) → effective-dated Numo9 codes; date-dependent mapping (pre-1 Jul 2019 MB RST, pre-1 Apr 2025 NS 15 %); zero-rated vs exempt question for "Exempt Sales"/"Tax Exempt"; non-recoverable component → recoverable split
+✅ T-01-T20 — "Exempt on taxable expense account" detector proposing home-province purchase code as account default (gap #45)
+✅ T-01-T21 — Contact mapper: ContactID → ExternalRef; role inferred from documents then shown for explicit confirmation; Province from address; currency; duplicate detection (same name/email/tax ID, different IDs) with merge/keep proposal; unlimited people; blank cells never clear fields
+✅ T-01-T22 — Item mapper: code, name, purchase/sale accounts and tax, tracked flag → H-01 items; inventory account auto-assigned when tracked; opening quantities/costs from Items export at conversion date
+✅ T-01-T23 — Fixed-asset mapper: register → I-01 assets with cost, in-service date, accumulated depreciation; book method mapping; CCA class suggestion (keyword + account → class, e.g. furniture → Class 8 20 %, computers → Class 50 55 %, vehicles → Class 10 / 10.1 by cost) with UCC opening entered/derived
+✅ T-01-T24 — Mapping review API: GET/PATCH /api/v1/imports/xero/batches/{id}/decisions?kind= with bulk accept, filter by status, keyboard-friendly pagination; permission data.import
+✅ T-01-T25 — Wizard step 1–2 UI: start screen, conversion date, file checklist with help, drop zone, file cards with detected type/encoding/date format/preview
+✅ T-01-T26 — Column-mapping UI (MappingGrid) with saved profiles
+✅ T-01-T27 — Review UI — Accounts tab: retype/renumber/split/GIFI suggestion chips with reason tooltips, accept/change/skip, bulk accept per group, keyboard shortcuts
+✅ T-01-T28 — Review UI — Tax codes, Contacts (duplicates merge cards, role picker), Items, Fixed assets (CCA class picker) tabs
+✅ T-01-T29 — Dry-run engine: runs all loaders inside a transaction that is rolled back (SAVEPOINT per type) and records would-create/update/skip/reject counts, totals, projected TB
+✅ T-01-T30 — Dry-run report UI + export (CSV/XLSX/PDF): summary tiles, virtualised row table, filters, rejects block "Import"
 ❌ T-01-T31 — Loader — Chart of accounts + GIFI + account tax defaults, applying accepted decisions; sub-accounts preserved
 ❌ T-01-T32 — Loader — Contacts (via B-03 service)
 ❌ T-01-T33 — Loader — Opening balances at conversion date via C-05 conversion-balance service (TB at conversion date − open AR/AP documents); never posts a balancing line

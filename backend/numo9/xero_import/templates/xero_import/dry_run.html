@@ -1,0 +1,22 @@
+{% extends "documents/base.html" %}
+{% load i18n %}
+{% comment %}
+  T-01-T30 — dry-run report (PDF): the summary and the rows shown on screen (filters applied).
+{% endcomment %}
+{% block title %}{{ title }}{% endblock %}
+{% block style %}
+  .summary td { font-size: 10pt; padding-inline-end: 12pt; }
+  .rows th, .rows td { font-size: 8pt; }
+{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <table class="summary"><tbody>
+    {% for label, value in summary %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+  </tbody></table>
+  <table class="rows">
+    <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

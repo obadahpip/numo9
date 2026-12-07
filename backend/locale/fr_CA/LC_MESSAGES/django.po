@@ -33814,6 +33814,614 @@ msgstr "Description de recherche courte (%(length)s caractères) : visez de %(mi
 msgid "how this page appears in search results. You can still save and publish."
 msgstr "l’apparence de cette page dans les résultats de recherche. Vous pouvez quand même enregistrer et publier."
 
+msgid "Xero importer"
+msgstr "Importateur Xero"
+
+msgid "Xero"
+msgstr "Xero"
+
+msgid "Conversion import"
+msgstr "Importation de conversion"
+
+msgid "History import"
+msgstr "Importation d’historique"
+
+msgid "Files checked"
+msgstr "Fichiers vérifiés"
+
+msgid "Mappings reviewed"
+msgstr "Correspondances revues"
+
+msgid "Dry run done"
+msgstr "Simulation effectuée"
+
+msgid "Sales invoices and credit notes"
+msgstr "Factures de vente et notes de crédit"
+
+msgid "Bills and supplier credits"
+msgstr "Factures fournisseurs et crédits fournisseurs"
+
+msgid "Account transactions (bank lines)"
+msgstr "Opérations par compte (lignes bancaires)"
+
+msgid "Fixed asset register"
+msgstr "Registre des immobilisations"
+
+msgid "Aged receivables detail"
+msgstr "Détail chronologique des comptes clients"
+
+msgid "Aged payables detail"
+msgstr "Détail chronologique des comptes fournisseurs"
+
+msgid "Tax rates list"
+msgstr "Liste des taux de taxe"
+
+msgid "Unknown file"
+msgstr "Fichier inconnu"
+
+msgid "figures"
+msgstr "chiffres"
+
+msgid "import batch"
+msgstr "lot d’importation"
+
+msgid "import batches"
+msgstr "lots d’importation"
+
+msgid "export type"
+msgstr "type d’exportation"
+
+msgid "size"
+msgstr "taille"
+
+msgid "encoding"
+msgstr "encodage"
+
+msgid "delimiter"
+msgstr "séparateur"
+
+msgid "import file"
+msgstr "fichier importé"
+
+msgid "import files"
+msgstr "fichiers importés"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "row ID"
+msgstr "identifiant de la ligne"
+
+msgid "parsed values"
+msgstr "valeurs lues"
+
+msgid "source record type"
+msgstr "type d’enregistrement d’origine"
+
+msgid "external reference"
+msgstr "référence externe"
+
+msgid "external references"
+msgstr "références externes"
+
+#, python-format
+msgid "%(type)s %(id)s is already imported as another record."
+msgstr "%(type)s %(id)s est déjà importé sous un autre enregistrement."
+
+msgid "Choose accept, change or skip."
+msgstr "Choisissez d’accepter, de modifier ou d’ignorer."
+
+msgid "Say what to use instead of the suggestion."
+msgstr "Indiquez quoi utiliser à la place de la suggestion."
+
+msgid "final values"
+msgstr "valeurs retenues"
+
+msgid "mapping decision"
+msgstr "décision de correspondance"
+
+msgid "mapping decisions"
+msgstr "décisions de correspondance"
+
+#, python-format
+msgid "This organisation already has an import in progress (started %(date)s): continue it or undo it first."
+msgstr "Cette organisation a déjà une importation en cours (commencée le %(date)s) : poursuivez-la ou annulez-la d’abord."
+
+msgid "Move an organisation's books in from Xero exports: upload the files, review the mappings, run the dry run and the import"
+msgstr "Transférer les livres d’une organisation à partir des exportations Xero : téléverser les fichiers, revoir les correspondances, lancer la simulation et l’importation"
+
+#, python-format
+msgid "This import is %(status)s: files can't be added to it any more."
+msgstr "Cette importation est à l’état « %(status)s » : on ne peut plus y ajouter de fichiers."
+
+#, python-format
+msgid "%(name)s isn't a CSV or Excel file: export it from Xero as CSV or XLSX."
+msgstr "%(name)s n’est pas un fichier CSV ou Excel : exportez-le de Xero en CSV ou en XLSX."
+
+#, python-format
+msgid "%(name)s is %(size)s; import files are limited to %(limit)s. Export a shorter date range and upload the files one after the other."
+msgstr "%(name)s fait %(size)s; les fichiers à importer sont limités à %(limit)s. Exportez une période plus courte et téléversez les fichiers l’un après l’autre."
+
+#, python-format
+msgid "%(name)s can't be checked for viruses right now, so it wasn't uploaded. Try again in a few minutes."
+msgstr "%(name)s ne peut pas être analysé pour les virus pour l’instant, il n’a donc pas été téléversé. Réessayez dans quelques minutes."
+
+#, python-format
+msgid "%(name)s contains a virus (%(signature)s) and wasn't uploaded."
+msgstr "%(name)s contient un virus (%(signature)s) et n’a pas été téléversé."
+
+#, python-format
+msgid "%(name)s is already uploaded to this import (as %(first)s)."
+msgstr "%(name)s est déjà téléversé dans cette importation (sous le nom %(first)s)."
+
+#, python-format
+msgid "Two columns are named “%(header)s”. Give each column its own name."
+msgstr "Deux colonnes s’appellent « %(header)s ». Donnez un nom distinct à chaque colonne."
+
+#, python-format
+msgid "The workbook has no sheet named %(sheet)s."
+msgstr "Le classeur n’a pas de feuille nommée %(sheet)s."
+
+msgid "Address line 1"
+msgstr "Adresse, ligne 1"
+
+msgid "Province or state"
+msgstr "Province ou État"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Contact name"
+msgstr "Nom du contact"
+
+msgid "Tax rate"
+msgstr "Taux de taxe"
+
+msgid "Tracking category 1"
+msgstr "Catégorie de suivi 1"
+
+msgid "Tracking option 1"
+msgstr "Option de suivi 1"
+
+msgid "Tracking category 2"
+msgstr "Catégorie de suivi 2"
+
+msgid "Tracking option 2"
+msgstr "Option de suivi 2"
+
+msgid "Amounts are"
+msgstr "Les montants sont"
+
+msgid "Xero document ID"
+msgstr "Identifiant Xero du document"
+
+msgid "Xero contact ID"
+msgstr "Identifiant Xero du contact"
+
+msgid "Transaction"
+msgstr "Opération"
+
+msgid "Under 1 month"
+msgstr "Moins d’un mois"
+
+msgid "1 month"
+msgstr "1 mois"
+
+msgid "2 months"
+msgstr "2 mois"
+
+msgid "3 months"
+msgstr "3 mois"
+
+msgid "Older"
+msgstr "Plus ancien"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Enable payments"
+msgstr "Autoriser les paiements"
+
+msgid "Xero account ID"
+msgstr "Identifiant Xero du compte"
+
+msgid "Attention"
+msgstr "À l’attention de"
+
+msgid "Tax number"
+msgstr "Numéro de taxe"
+
+msgid "Person 1 first name"
+msgstr "Prénom de la personne 1"
+
+msgid "Person 1 last name"
+msgstr "Nom de la personne 1"
+
+msgid "Person 1 email"
+msgstr "Courriel de la personne 1"
+
+msgid "Item name"
+msgstr "Nom de l’article"
+
+msgid "Quantity on hand"
+msgstr "Quantité en stock"
+
+msgid "Purchase description"
+msgstr "Description d’achat"
+
+msgid "Purchase price"
+msgstr "Prix d’achat"
+
+msgid "Purchase account"
+msgstr "Compte d’achat"
+
+msgid "Purchase tax rate"
+msgstr "Taux de taxe à l’achat"
+
+msgid "Sales description"
+msgstr "Description de vente"
+
+msgid "Sale price"
+msgstr "Prix de vente"
+
+msgid "Sales account"
+msgstr "Compte de ventes"
+
+msgid "Sales tax rate"
+msgstr "Taux de taxe à la vente"
+
+msgid "Inventory asset account"
+msgstr "Compte d’actif de stocks"
+
+msgid "Cost of goods sold account"
+msgstr "Compte du coût des marchandises vendues"
+
+msgid "Total value"
+msgstr "Valeur totale"
+
+msgid "Branding theme"
+msgstr "Thème de présentation"
+
+msgid "Narration"
+msgstr "Libellé"
+
+msgid "Journal number"
+msgstr "Numéro d’écriture"
+
+msgid "Posted by"
+msgstr "Comptabilisé par"
+
+msgid "Posted on"
+msgstr "Comptabilisé le"
+
+msgid "Xero journal ID"
+msgstr "Identifiant Xero de l’écriture"
+
+msgid "Running balance"
+msgstr "Solde courant"
+
+msgid "Gross"
+msgstr "Brut"
+
+msgid "Net"
+msgstr "Net"
+
+msgid "Asset name"
+msgstr "Nom de l’immobilisation"
+
+msgid "Asset number"
+msgstr "Numéro de l’immobilisation"
+
+msgid "Purchase date"
+msgstr "Date d’achat"
+
+msgid "Asset type"
+msgstr "Type d’immobilisation"
+
+msgid "Depreciation start date"
+msgstr "Date de début de l’amortissement"
+
+msgid "Depreciation method"
+msgstr "Méthode d’amortissement"
+
+msgid "Averaging method"
+msgstr "Méthode de calcul de la moyenne"
+
+msgid "Effective life"
+msgstr "Durée de vie utile"
+
+msgid "Residual value"
+msgstr "Valeur résiduelle"
+
+msgid "Opening accumulated depreciation"
+msgstr "Amortissement cumulé d’ouverture"
+
+msgid "Asset account"
+msgstr "Compte d’immobilisation"
+
+msgid "Accumulated depreciation account"
+msgstr "Compte d’amortissement cumulé"
+
+msgid "Depreciation expense account"
+msgstr "Compte de charge d’amortissement"
+
+msgid "Account type"
+msgstr "Type de compte"
+
+msgid "Tax rate name"
+msgstr "Nom du taux de taxe"
+
+msgid "Total rate"
+msgstr "Taux total"
+
+msgid "Component 1"
+msgstr "Composante 1"
+
+msgid "Component 1 rate"
+msgstr "Taux de la composante 1"
+
+msgid "Component 1 non-recoverable"
+msgstr "Composante 1 non récupérable"
+
+msgid "Component 2"
+msgstr "Composante 2"
+
+msgid "Component 2 rate"
+msgstr "Taux de la composante 2"
+
+msgid "Component 2 non-recoverable"
+msgstr "Composante 2 non récupérable"
+
+msgid "Accounts using"
+msgstr "Comptes qui l’utilisent"
+
+msgid "On tax return"
+msgstr "Dans la déclaration de taxes"
+
+msgid "Choose what this file is before mapping its columns."
+msgstr "Indiquez ce que contient ce fichier avant d’associer ses colonnes."
+
+msgid "File header → field, \"\" for a column that is not imported (T-01-T12)."
+msgstr "En-tête du fichier → champ, « » pour une colonne qui n’est pas importée (T-01-T12)."
+
+msgid "import mapping profile"
+msgstr "profil de correspondance d’importation"
+
+msgid "import mapping profiles"
+msgstr "profils de correspondance d’importation"
+
+#, python-format
+msgid "%(field)s isn't an amount (at most two decimals)."
+msgstr "%(field)s n’est pas un montant (deux décimales au plus)."
+
+#, python-format
+msgid "%(field)s isn't a number."
+msgstr "%(field)s n’est pas un nombre."
+
+#, python-format
+msgid "%(field)s isn't a date in this file's date format."
+msgstr "%(field)s n’est pas une date dans le format de date de ce fichier."
+
+#, python-format
+msgid "%(field)s isn't one of the values Xero uses."
+msgstr "%(field)s ne fait pas partie des valeurs utilisées par Xero."
+
+#, python-format
+msgid "%(field)s can't be read."
+msgstr "%(field)s est illisible."
+
+msgid "A heading, total or balance line of the report: not imported."
+msgstr "Une ligne de titre, de total ou de solde du rapport : non importée."
+
+msgid "Voided or deleted in Xero: listed in the report, not imported."
+msgstr "Annulé ou supprimé dans Xero : listé dans le rapport, non importé."
+
+msgid "Voided in Xero: not imported."
+msgstr "Annulé dans Xero : non importé."
+
+msgid "A zero-amount line: kept, but check it."
+msgstr "Une ligne à montant nul : conservée, mais vérifiez-la."
+
+msgid "The email doesn't look like an address: check it."
+msgstr "Le courriel ne ressemble pas à une adresse : vérifiez-le."
+
+msgid "A line with quantity 0: kept, but check it."
+msgstr "Une ligne de quantité 0 : conservée, mais vérifiez-la."
+
+msgid "Choose the file's type and confirm its columns first."
+msgstr "Choisissez d’abord le type du fichier et confirmez ses colonnes."
+
+msgid "Reading rows"
+msgstr "Lecture des lignes"
+
+msgid "Rows read"
+msgstr "Lignes lues"
+
+msgid "Couldn't be read"
+msgstr "Illisible"
+
+msgid "parse key"
+msgstr "clé de lecture"
+
+msgid "chunks read"
+msgstr "blocs lus"
+
+msgid "rows by status"
+msgstr "lignes par statut"
+
+#, python-format
+msgid "%(file)s checked: %(rows)s rows"
+msgstr "%(file)s vérifié : %(rows)s lignes"
+
+#, python-format
+msgid "%(ok)s rows are ready, %(warnings)s have warnings and %(rejected)s were refused. Open Move to Numo9 to review them."
+msgstr "%(ok)s lignes sont prêtes, %(warnings)s comportent des avertissements et %(rejected)s ont été refusées. Ouvrez Passer à Numo9 pour les revoir."
+
+#, python-format
+msgid "Xero type %(xero)s is %(subtype)s in Numo9."
+msgstr "Le type Xero %(xero)s correspond à %(subtype)s dans Numo9."
+
+#, python-format
+msgid "Xero system account %(code)s: %(role)s."
+msgstr "Compte système Xero %(code)s : %(role)s."
+
+msgid "tracking transfers"
+msgstr "virements de suivi"
+
+#, python-format
+msgid "Archived in Xero with a balance of %(balance)s: imported active, archived after the import."
+msgstr "Archivé dans Xero avec un solde de %(balance)s : importé actif, puis archivé après l’importation."
+
+#, python-format
+msgid "Named “%(name)s” but typed Current Asset: Numo9 tracks stock only on an Inventory account."
+msgstr "Nommé « %(name)s » mais classé comme actif à court terme : Numo9 ne suit les stocks que dans un compte de type Stocks."
+
+#, python-format
+msgid "%(name)s is an intangible asset, not a fixed (tangible) asset: it belongs with the non-current intangibles (GIFI 1900–2178)."
+msgstr "%(name)s est une immobilisation incorporelle, et non corporelle : elle va avec les immobilisations incorporelles non courantes (IGRF 1900–2178)."
+
+#, python-format
+msgid "Accumulated amortization of %(asset)s: kept next to %(code)s."
+msgstr "Amortissement cumulé de %(asset)s : gardé à côté de %(code)s."
+
+#, python-format
+msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
+msgstr "Un code système Xero à 3 chiffres dans un plan à 4 chiffres : %(old)s devient %(new)s pour être classé avec sa section."
+
+msgid "No tax activity found: the whole balance is proposed as GST/HST payable."
+msgstr "Aucune taxe trouvée dans les opérations : tout le solde est proposé comme TPS/TVH à payer."
+
+#, python-format
+msgid "Xero keeps GST/HST, ITCs, PST and QST in one 820 Sales Tax account; Numo9 keeps each in its own account. The %(balance)s balance is split in proportion to the tax on your invoices and bills."
+msgstr "Xero regroupe la TPS/TVH, les CTI, la TVP et la TVQ dans un seul compte 820 Taxes de vente; Numo9 les tient dans des comptes distincts. Le solde de %(balance)s est réparti en proportion des taxes de vos factures de vente et d’achat."
+
+#, python-format
+msgid "System account: the GIFI of Numo9's %(name)s."
+msgstr "Compte système : le code IGRF du compte %(name)s de Numo9."
+
+#, python-format
+msgid "Closest Numo9 template account: %(name)s (%(score)d %% alike)."
+msgstr "Compte du modèle Numo9 le plus proche : %(name)s (ressemblance de %(score)d %%)."
+
+#, python-format
+msgid "The name contains “%(word)s”."
+msgstr "Le nom contient « %(word)s »."
+
+msgid "The usual GIFI code for this kind of account."
+msgstr "Le code IGRF habituel pour ce type de compte."
+
+msgid "Xero doesn't tell zero-rated supplies (input tax credits allowed) from exempt ones: choose which this rate is."
+msgstr "Xero ne distingue pas les fournitures détaxées (CTI permis) des fournitures exonérées : indiquez ce qu’est ce taux."
+
+msgid "GST on imports is paid to the CBSA and claimed from the customs documents: the supplier's line is out of scope."
+msgstr "La TPS sur les importations est payée à l’ASFC et demandée à partir des documents douaniers : la ligne du fournisseur est hors champ."
+
+#, python-format
+msgid "A 0 % rate without tax: out of scope."
+msgstr "Un taux de 0 % sans taxe : hors champ."
+
+#, python-format
+msgid "Same taxes and total rate as %(codes)s."
+msgstr "Mêmes taxes et même taux total que %(codes)s."
+
+msgid "No Numo9 code has these taxes at this rate: choose one."
+msgstr "Aucun code Numo9 n’a ces taxes à ce taux : choisissez-en un."
+
+#, python-format
+msgid "%(rate)s %% of this rate can't be recovered: it is part of the cost, not an ITC."
+msgstr "%(rate)s %% de ce taux n’est pas récupérable : il fait partie du coût, ce n’est pas un CTI."
+
+msgid "No sales tax is charged on this kind of account: no default code."
+msgstr "Aucune taxe de vente ne s’applique à ce type de compte : pas de code par défaut."
+
+msgid "This kind of supply is exempt (e.g. bank charges, interest, insurance)."
+msgstr "Ce type de fourniture est exonéré (p. ex. frais bancaires, intérêts, assurances)."
+
+#, python-format
+msgid "On %(xero)s in Xero, so no input tax credit is claimed. Numo9's %(name)s account uses %(code)s."
+msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé. Le compte %(name)s de Numo9 utilise %(code)s."
+
+#, python-format
+msgid "On %(xero)s in Xero, so no input tax credit is claimed: %(code)s is proposed."
+msgstr "Sur %(xero)s dans Xero, donc aucun crédit de taxe sur les intrants n’est demandé : %(code)s est proposé."
+
+msgid "No invoice or bill names this contact: confirm its role."
+msgstr "Aucune facture de vente ou d’achat ne nomme ce contact : confirmez son rôle."
+
+msgid "Already imported from this Xero contact (matched on its ContactID, not its name)."
+msgstr "Déjà importé à partir de ce contact Xero (associé par son ContactID, et non par son nom)."
+
+#, python-format
+msgid "Looks like %(name)s, already in Numo9 (%(why)s): update it instead of a new contact?"
+msgstr "Ressemble à %(name)s, déjà dans Numo9 (%(why)s) : le mettre à jour au lieu de créer un nouveau contact?"
+
+#, python-format
+msgid "Two Xero contacts named %(name)s with the same %(why)s: merge them or keep both?"
+msgstr "Deux contacts Xero nommés %(name)s ont le même %(why)s : les fusionner ou garder les deux?"
+
+#, python-format
+msgid "Tracked in Xero: stock is kept on the Inventory account %(code)s."
+msgstr "Suivi dans Xero : le stock est tenu dans le compte de stocks %(code)s."
+
+#, python-format
+msgid "Opening stock at %(date)s: %(qty)s on hand worth %(value)s, as in Xero."
+msgstr "Stock d’ouverture au %(date)s : %(qty)s en main d’une valeur de %(value)s, comme dans Xero."
+
+#, python-format
+msgid "Not tracked in Xero: a service or untracked item never carries stock — the quantity %(qty)s is not imported."
+msgstr "Non suivi dans Xero : un service ou un article non suivi n’a jamais de stock — la quantité %(qty)s n’est pas importée."
+
+#, python-format
+msgid "A passenger vehicle costing %(cost)s, above the %(limit)s prescribed limit of %(year)s: Class 10.1, capital cost capped at the limit."
+msgstr "Une voiture de tourisme de %(cost)s, au-dessus du plafond prescrit de %(limit)s pour %(year)s : catégorie 10.1, coût en capital plafonné."
+
+msgid "A passenger vehicle within the prescribed cost limit: Class 10."
+msgstr "Une voiture de tourisme sous le plafond prescrit : catégorie 10."
+
+#, python-format
+msgid "“%(words)s” reads as Class %(class)s (%(rate)s %%)."
+msgstr "« %(words)s » correspond à la catégorie %(class)s (%(rate)s %%)."
+
+msgid "Land isn't depreciable: no CCA class."
+msgstr "Un terrain n’est pas amortissable : aucune catégorie de DPA."
+
+msgid "UCC opening derived as capital cost less opening accumulated depreciation: enter the figure from the last T2 Schedule 8 if it differs."
+msgstr "FNACC d’ouverture calculée comme le coût en capital moins l’amortissement cumulé d’ouverture : entrez le montant de la dernière annexe 8 de la T2 s’il diffère."
+
+msgid "Choose the decisions, or a kind with all_pending."
+msgstr "Choisissez les décisions, ou un type avec all_pending."
+
+msgid "A change applies to one decision at a time."
+msgstr "Une modification s’applique à une seule décision à la fois."
+
+msgid "Rejected."
+msgstr "Refusée."
+
+#, python-format
+msgid "This part couldn't be loaded: %(error)s"
+msgstr "Cette partie n’a pas pu être chargée : %(error)s"
+
+msgid "Choose CSV, XLSX or PDF."
+msgstr "Choisissez CSV, XLSX ou PDF."
+
+msgid "Would create"
+msgstr "Seraient créés"
+
+msgid "Would update"
+msgstr "Seraient mis à jour"
+
+msgid "Trial balance difference"
+msgstr "Écart de la balance de vérification"
+
+msgid "Dry run"
+msgstr "Simulation"
+
+msgid "Dry run report"
+msgstr "Rapport de simulation"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 
@@ -33924,20 +34532,5 @@ msgstr "l’apparence de cette page dans les résultats de recherche. Vous pouve
 #~ msgid "retained earnings"
 #~ msgstr "bénéfices non répartis"
 
-#~ msgid "Name"
-#~ msgstr "Nom"
-
-#~ msgid "Asset type"
-#~ msgstr "Type d'immobilisation"
-
-#~ msgid "Purchase date"
-#~ msgstr "Date d'achat"
-
 #~ msgid "Book rate (%)"
 #~ msgstr "Taux comptable (%)"
-
-#~ msgid "Asset number"
-#~ msgstr "Numéro d'immobilisation"
-
-#~ msgid "Residual value"
-#~ msgstr "Valeur résiduelle"

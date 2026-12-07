@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Move to Numo9 — column mapping">
+<title>Numo9 wireframe — Move to Numo9 — column mapping</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Northbay Trail Outfitters</text>
+<text x="330" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="430" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="530" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="630" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="730" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="830" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="930" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Settings</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Data › Move to Numo9 › Map columns</text>
+<text x="24" y="124" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Map columns — refined_chart_of_accounts_renamed.csv</text>
+<rect x="24" y="144" width="232" height="330" rx="6" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="40" y="170" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Move to Numo9</text>
+<text x="40" y="188" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">16 % complete</text>
+<circle cx="52" cy="214" r="12" fill="#12B76A" stroke="#111111" stroke-width="1"/>
+<text x="52" y="218" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">✓</text>
+<text x="74" y="218" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Conversion date &amp; files</text>
+<circle cx="52" cy="256" r="12" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="52" y="260" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">2</text>
+<text x="74" y="260" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Check files</text>
+<circle cx="52" cy="298" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="302" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">3</text>
+<text x="74" y="302" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Review mappings</text>
+<circle cx="52" cy="340" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="344" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">4</text>
+<text x="74" y="344" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Dry run report</text>
+<circle cx="52" cy="382" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="386" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">5</text>
+<text x="74" y="386" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Import &amp; reconcile</text>
+<circle cx="52" cy="424" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="52" y="428" font-size="11" fill="#111111" font-weight="700" text-anchor="middle">6</text>
+<text x="74" y="428" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Finalise &amp; lock</text>
+<text x="40" y="466" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Each step can be revisited</text>
+<text x="280" y="170" font-size="12" fill="#5B6472" font-weight="700" text-anchor="start">Saved profile</text>
+<rect x="280" y="180" width="360" height="36" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="292" y="203" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Lakeview CPA — Xero CoA (renamed)  · used 3×  ▾</text>
+<circle cx="660" cy="198" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="660" y="202" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="280" y="236" width="860" height="28" rx="0" fill="#F2F4F7" stroke="#98A2B3" stroke-width="1"/>
+<text x="288" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">File column</text>
+<text x="488" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Sample values</text>
+<text x="748" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Numo9 field</text>
+<text x="968" y="254" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Status</text>
+<rect x="280" y="264" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="282" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Account No.</text>
+<text x="488" y="282" font-size="11" fill="#111111" font-weight="400" text-anchor="start">1000 · 1100 · 1200</text>
+<text x="748" y="282" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Code  ▾</text>
+<text x="968" y="282" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓ profile</text>
+<rect x="280" y="292" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Account Title</text>
+<text x="488" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Petty Cash · Short-term…</text>
+<text x="748" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Name  ▾</text>
+<text x="968" y="310" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓ profile</text>
+<rect x="280" y="320" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="338" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Category</text>
+<text x="488" y="338" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Current Asset · Equity</text>
+<text x="748" y="338" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Type  ▾</text>
+<text x="968" y="338" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓ profile</text>
+<rect x="280" y="348" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="366" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Default Tax</text>
+<text x="488" y="366" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Tax Exempt (0%)</text>
+<text x="748" y="366" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Tax code  ▾</text>
+<text x="968" y="366" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓ profile</text>
+<rect x="280" y="376" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="394" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Balance</text>
+<text x="488" y="394" font-size="11" fill="#111111" font-weight="400" text-anchor="start">-994.17 · 0.00</text>
+<text x="748" y="394" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Balance  ▾</text>
+<text x="968" y="394" font-size="11" fill="#111111" font-weight="400" text-anchor="start">✓ exact</text>
+<rect x="280" y="404" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="422" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Dashboard</text>
+<text x="488" y="422" font-size="11" fill="#111111" font-weight="400" text-anchor="start">No · No</text>
+<text x="748" y="422" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Don't import  ▾</text>
+<text x="968" y="422" font-size="11" fill="#111111" font-weight="400" text-anchor="start">— skipped</text>
+<rect x="280" y="432" width="860" height="28" rx="0" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1"/>
+<text x="288" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Memo</text>
+<text x="488" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start"></text>
+<text x="748" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Choose…  ▾</text>
+<text x="968" y="450" font-size="11" fill="#111111" font-weight="400" text-anchor="start">⚠ needs attention</text>
+<circle cx="1150" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1150" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="280" y="486" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Required fields: Code ✓  Name ✓  Type ✓</text>
+<rect x="280" y="510" width="160" height="32" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="360.0" y="530" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Confirm mapping</text>
+<rect x="456" y="510" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="468" y="531" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Save as profile for the practice…</text>
+<circle cx="770" cy="526" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="770" y="530" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="960" y="160" width="456" height="110" rx="6" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1"/>
+<text x="976" y="184" font-size="12" fill="#111111" font-weight="700" text-anchor="start">States</text>
+<text x="976" y="204" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Auto-mapped (all exact) — one click to confirm</text>
+<text x="976" y="222" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Needs attention — rows marked ⚠ until chosen</text>
+<text x="976" y="240" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Saved profile applied — chips show 'profile'</text>
+<circle cx="1400" cy="160" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1400" y="164" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="24" y="760" width="1392" height="96" rx="6" fill="#FFFBEA" stroke="#FFD100" stroke-width="1"/>
+<text x="36" y="780" font-size="11" fill="#111111" font-weight="400" text-anchor="start">1  Practice profiles (any organisation of the practice reuses them); else the organisation's saved mappings.</text>
+<text x="36" y="798" font-size="11" fill="#111111" font-weight="400" text-anchor="start">2  Grid: ↑/↓ moves, Enter opens the field list, / searches fields; a field can be used once.</text>
+<text x="36" y="816" font-size="11" fill="#111111" font-weight="400" text-anchor="start">3  Confirm (≤ 3 clicks for a renamed-header file); optionally save as a profile.</text>
+<text x="36" y="834" font-size="11" fill="#111111" font-weight="400" text-anchor="start">4  Auto-mapped / needs attention / profile applied.</text>
+</svg>

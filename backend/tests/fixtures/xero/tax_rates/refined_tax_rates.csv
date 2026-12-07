@@ -1,0 +1,37 @@
+Tax Rate Name,Total Rate,Component 1,Component 1 Rate,Component 1 Non-recoverable,Component 2,Component 2 Rate,Component 2 Non-recoverable,Accounts Using,On Tax Return
+AB/NT/NU/YT GST 5% on Purchases (5%),5.00,GST,5.00,No,,,,0,Yes
+AB/NT/NU/YT GST 5% on Sales (5%),5.00,GST,5.00,No,,,,0,Yes
+BC GST/PST 12% on Purchases (12%),12.00,GST,5.00,No,PST British Columbia,7.00,Yes,0,Yes
+BC GST/PST 12% on Sales (12%),12.00,GST,5.00,No,PST British Columbia,7.00,No,0,Yes
+BC GST 5% on Purchases (5%),5.00,GST,5.00,No,,,,0,Yes
+BC GST 5% on Sales (5%),5.00,GST,5.00,No,,,,0,Yes
+MB GST/RST 12% on Purchases (12%),12.00,GST,5.00,No,RST Manitoba,7.00,Yes,0,Yes
+MB GST/RST 12% on Sales (12%),12.00,GST,5.00,No,RST Manitoba,7.00,No,0,Yes
+MB GST/RST 13% (pre 1 July '19) on Purchases (13%),13.00,GST,5.00,No,RST Manitoba,8.00,Yes,0,Yes
+MB GST/RST 13% (pre 1 July '19) on Sales (13%),13.00,GST,5.00,No,RST Manitoba,8.00,No,0,Yes
+MB GST 5% on Purchases (5%),5.00,GST,5.00,No,,,,0,Yes
+MB GST 5% on Sales (5%),5.00,GST,5.00,No,,,,0,Yes
+NB HST 15% on Purchases (15%),15.00,HST,15.00,No,,,,0,Yes
+NB HST 15% on Sales (15%),15.00,HST,15.00,No,,,,0,Yes
+NL HST 15% on Purchases (15%),15.00,HST,15.00,No,,,,0,Yes
+NL HST 15% on Sales (15%),15.00,HST,15.00,No,,,,0,Yes
+NS HST 14% on Purchases (14%),14.00,HST,14.00,No,,,,0,Yes
+NS HST 14% on Sales (14%),14.00,HST,14.00,No,,,,0,Yes
+NS HST 15% (pre 1 April '25) on Purchases (15%),15.00,HST,15.00,No,,,,0,Yes
+NS HST 15% (pre 1 April '25) on Sales (15%),15.00,HST,15.00,No,,,,0,Yes
+ON HST 13% on Purchases (13%),13.00,HST,13.00,No,,,,0,Yes
+ON HST 13% on Sales (13%),13.00,HST,13.00,No,,,,0,Yes
+PE HST 15% on Purchases (15%),15.00,HST,15.00,No,,,,0,Yes
+PE HST 15% on Sales (15%),15.00,HST,15.00,No,,,,0,Yes
+QC GST/QST 14.975% on Purchases (14.975%),14.975,GST,5.00,No,QST Quebec,9.975,No,0,Yes
+QC GST/QST 14.975% on Sales (14.975%),14.975,GST,5.00,No,QST Quebec,9.975,No,0,Yes
+SK GST/PST 11% on Purchases (11%),11.00,GST,5.00,No,PST Saskatchewan,6.00,Yes,0,Yes
+SK GST/PST 11% on Sales (11%),11.00,GST,5.00,No,PST Saskatchewan,6.00,No,0,Yes
+SK GST 5% on Purchases (5%),5.00,GST,5.00,No,,,,0,Yes
+SK GST 5% on Sales (5%),5.00,GST,5.00,No,,,,0,Yes
+QC GST 5% on Purchases (5%),5.00,GST,5.00,No,,,,0,Yes
+Exempt Sales (0%),0.00,Other,0.00,No,,,,0,No
+Sales Tax on Imports (0%),0.00,Other,0.00,No,,,,0,No
+Tax Exempt (0%),0.00,Other,0.00,No,,,,142,No
+Tax on Purchases (0%),0.00,Other,0.00,No,,,,0,No
+Tax on Sales (0%),0.00,Other,0.00,No,,,,0,No

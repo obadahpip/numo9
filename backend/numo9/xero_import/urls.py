@@ -1,0 +1,40 @@
+"""Xero importer routes (T-01), under /api/v1/o/<org>/imports/xero/."""
+
+from django.urls import path
+
+from . import api
+
+BASE = "o/<uuid:org>/imports/xero/"
+BATCH = f"{BASE}batches/<uuid:public_id>"
+
+urlpatterns = [
+    path(f"{BATCH}/dry-run", api.BatchDryRunView.as_view(), name="xero-import-dry-run"),
+    path(
+        f"{BATCH}/dry-run/rows", api.BatchDryRunRowsView.as_view(), name="xero-import-dry-run-rows"
+    ),
+    path(
+        f"{BATCH}/dry-run/export",
+        api.BatchDryRunExportView.as_view(),
+        name="xero-import-dry-run-export",
+    ),
+    path(f"{BATCH}/decisions", api.BatchDecisionsView.as_view(), name="xero-import-decisions"),
+    path(
+        f"{BATCH}/decisions/build",
+        api.BatchDecisionsBuildView.as_view(),
+        name="xero-import-decisions-build",
+    ),
+    path(f"{BASE}batches", api.BatchListView.as_view(), name="xero-import-batches"),
+    path(BATCH, api.BatchDetailView.as_view(), name="xero-import-batch"),
+    path(f"{BATCH}/files", api.BatchFilesView.as_view(), name="xero-import-files"),
+    path(f"{BATCH}/files/<uuid:file_id>", api.BatchFileView.as_view(), name="xero-import-file"),
+    path(
+        f"{BATCH}/files/<uuid:file_id>/columns",
+        api.FileColumnsView.as_view(),
+        name="xero-import-columns",
+    ),
+    path(
+        f"{BATCH}/files/<uuid:file_id>/parse",
+        api.FileParseView.as_view(),
+        name="xero-import-parse",
+    ),
+]

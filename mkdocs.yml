@@ -124,6 +124,7 @@ nav:
       - "Website CMS": architecture/website-cms.md
       - "Lead capture": architecture/leads.md
       - "Website analytics and funnel": architecture/website-analytics.md
+      - "Xero importer (Move to Numo9)": architecture/xero-import.md
   - Public API:
       - "Public API v1 — engineering guide": api/index.md
       - "Webhooks — receiving Numo9 events": api/webhooks.md
