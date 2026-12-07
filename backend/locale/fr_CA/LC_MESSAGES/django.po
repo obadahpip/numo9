@@ -34847,6 +34847,30 @@ msgstr "langue des documents par défaut"
 msgid "Quebec contacts default to French"
 msgstr "Contacts du Québec en français par défaut"
 
+#, python-format
+msgid "The French text can't be saved as it is: %(problems)s"
+msgstr "Le texte français ne peut pas être enregistré tel quel : %(problems)s"
+
+msgid "The translation server didn't accept the change. Try again in a few minutes."
+msgstr "Le serveur de traduction n’a pas accepté la modification. Réessayez dans quelques minutes."
+
+msgid "The translation server isn't set up on this environment, so the change wasn't saved. Ask the platform team to configure it (NUMO9_TMS_URL)."
+msgstr "Le serveur de traduction n’est pas configuré dans cet environnement : la modification n’a pas été enregistrée. Demandez à l’équipe de la plateforme de le configurer (NUMO9_TMS_URL)."
+
+msgid "This message no longer exists."
+msgstr "Ce message n’existe plus."
+
+msgid "the French text is empty"
+msgstr "le texte français est vide"
+
+#, python-format
+msgid "use exactly the arguments of the English: %(names)s"
+msgstr "utilisez exactement les arguments de l’anglais : %(names)s"
+
+#, python-format
+msgid "use exactly the placeholders of the English: %(names)s"
+msgstr "utilisez exactement les variables de l’anglais : %(names)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

@@ -2347,7 +2347,8 @@
       "payrollEditions": "CRA payroll tables",
       "leads": "Leads",
       "uat": "UAT",
-      "operations": "Operations"
+      "operations": "Operations",
+      "translations": "Translations"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2707,6 +2708,47 @@
         "retry": "Try again"
       },
       "backupsTab": "Backups & restores"
+    },
+    "translations": {
+      "crumb": "Translations",
+      "title": "Translations",
+      "intro": "Every message of Numo9 with its English source and its French text. Saving sends the French to the translation server, which adds it to the next catalogue update for review.",
+      "surface": "Catalogue",
+      "surfaceFrontend": "Web app and website",
+      "surfaceBackend": "API, emails and PDFs",
+      "search": "Search keys and text",
+      "statusFilter": "Status",
+      "all": "All",
+      "missing": "Missing ({count, number})",
+      "needsReview": "Needs review ({count, number})",
+      "translated": "Translated ({count, number})",
+      "approved": "Approved ({count, number})",
+      "statusMissing": "Missing",
+      "statusNeedsReview": "Needs review",
+      "statusTranslated": "Translated",
+      "statusApproved": "Approved",
+      "colKey": "Key",
+      "colEnglish": "English",
+      "colFrench": "French",
+      "colStatus": "Status",
+      "empty": "No message matches these filters.",
+      "shown": "{shown, number} of {count, number} messages",
+      "more": "Show more",
+      "editor": "Edit the French",
+      "englishSource": "English source",
+      "frenchText": "French (Canada)",
+      "approve": "Approved by the glossary reviewer",
+      "screenshot": "See where it appears (screenshot)",
+      "noScreenshot": "No screenshot yet.",
+      "hints": "Glossary",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved to the translation server. It arrives with the next catalogue update.",
+      "shortcuts": "J / K: next / previous message · Ctrl+Enter: save",
+      "pick": "Choose a message in the list to edit its French.",
+      "loadFailed": "The messages couldn't be loaded.",
+      "retry": "Try again",
+      "saveFailed": "The French couldn't be saved. Try again."
     }
   },
   "contacts": {

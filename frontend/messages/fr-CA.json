@@ -2347,7 +2347,8 @@
       "payrollEditions": "Tables de paie de l’ARC",
       "leads": "Prospects",
       "uat": "UAT",
-      "operations": "Exploitation"
+      "operations": "Exploitation",
+      "translations": "Traductions"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2707,6 +2708,47 @@
         "retry": "Réessayer"
       },
       "backupsTab": "Sauvegardes et restaurations"
+    },
+    "translations": {
+      "crumb": "Traductions",
+      "title": "Traductions",
+      "intro": "Chaque message de Numo9 avec son texte source anglais et son texte français. L’enregistrement envoie le français au serveur de traduction, qui l’ajoute à la prochaine mise à jour du catalogue pour révision.",
+      "surface": "Catalogue",
+      "surfaceFrontend": "Application Web et site Web",
+      "surfaceBackend": "API, courriels et PDF",
+      "search": "Rechercher des clés et du texte",
+      "statusFilter": "Statut",
+      "all": "Tous",
+      "missing": "Manquants ({count, number})",
+      "needsReview": "À réviser ({count, number})",
+      "translated": "Traduits ({count, number})",
+      "approved": "Approuvés ({count, number})",
+      "statusMissing": "Manquant",
+      "statusNeedsReview": "À réviser",
+      "statusTranslated": "Traduit",
+      "statusApproved": "Approuvé",
+      "colKey": "Clé",
+      "colEnglish": "Anglais",
+      "colFrench": "Français",
+      "colStatus": "Statut",
+      "empty": "Aucun message ne correspond à ces filtres.",
+      "shown": "{shown, number} sur {count, number} messages",
+      "more": "Afficher plus",
+      "editor": "Modifier le français",
+      "englishSource": "Source anglaise",
+      "frenchText": "Français (Canada)",
+      "approve": "Approuvé par la réviseure ou le réviseur du glossaire",
+      "screenshot": "Voir où il apparaît (capture d’écran)",
+      "noScreenshot": "Aucune capture d’écran pour l’instant.",
+      "hints": "Glossaire",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré sur le serveur de traduction. Le texte arrivera avec la prochaine mise à jour du catalogue.",
+      "shortcuts": "J / K : message suivant / précédent · Ctrl+Entrée : enregistrer",
+      "pick": "Choisissez un message dans la liste pour modifier son français.",
+      "loadFailed": "Les messages n’ont pas pu être chargés.",
+      "retry": "Réessayer",
+      "saveFailed": "Le français n’a pas pu être enregistré. Réessayez."
     }
   },
   "contacts": {

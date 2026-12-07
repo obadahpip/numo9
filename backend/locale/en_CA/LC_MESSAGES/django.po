@@ -33117,3 +33117,27 @@ msgstr ""
 
 msgid "Quebec contacts default to French"
 msgstr ""
+
+#, python-format
+msgid "The French text can't be saved as it is: %(problems)s"
+msgstr ""
+
+msgid "The translation server didn't accept the change. Try again in a few minutes."
+msgstr ""
+
+msgid "The translation server isn't set up on this environment, so the change wasn't saved. Ask the platform team to configure it (NUMO9_TMS_URL)."
+msgstr ""
+
+msgid "This message no longer exists."
+msgstr ""
+
+msgid "the French text is empty"
+msgstr ""
+
+#, python-format
+msgid "use exactly the arguments of the English: %(names)s"
+msgstr ""
+
+#, python-format
+msgid "use exactly the placeholders of the English: %(names)s"
+msgstr ""

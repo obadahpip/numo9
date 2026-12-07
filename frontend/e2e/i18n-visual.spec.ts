@@ -41,7 +41,7 @@ test.describe("@i18n-visual screens", () => {
             await expect(page.locator("html")).toHaveAttribute("lang", locale);
             await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
             await page.evaluate(() => document.fonts.ready);
-            expect(await page.evaluate(findLayoutProblems)).toEqual([]);
+            expect(await page.locator("body").evaluate(findLayoutProblems)).toEqual([]);
             await expect(page).toHaveScreenshot(`${locale}-${screen.name}-${viewport.width}.png`, {
               fullPage: true,
             });

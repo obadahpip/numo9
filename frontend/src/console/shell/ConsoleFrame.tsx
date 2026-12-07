@@ -61,6 +61,11 @@ const messages = defineMessages({
     defaultMessage: "Operations",
     description: "Console nav (S-04-T12): monitoring, alerts, backups",
   },
+  translations: {
+    id: "console.shell.translations",
+    defaultMessage: "Translations",
+    description: "Console nav (X-01-T23 translator workbench)",
+  },
   payrollEditions: {
     id: "console.shell.payrollEditions",
     defaultMessage: "CRA payroll tables",
@@ -124,6 +129,11 @@ export const CONSOLE_AREAS: Area[] = [
     href: "/console/operations",
     label: messages.operations,
     permission: "platform.ops.view",
+  },
+  {
+    href: "/console/translations",
+    label: messages.translations,
+    permission: "platform.console.view",
   },
   {
     href: "/console/payroll-editions",

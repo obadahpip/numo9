@@ -32,7 +32,9 @@ from rest_framework.views import APIView
 
 from numo9.accounts.models import Locale, TimeFormat
 from numo9.audit.service import record
+from numo9.catalogue.drf import CORE
 from numo9.rbac.drf import AUTHENTICATED, PUBLIC, RequiresPermission, requires_permission
+from numo9.rbac.permissions import CATALOGUE_MANAGE, CONSOLE_VIEW
 
 from .middleware import sync_cookie
 
@@ -167,3 +169,89 @@ class MissingKeyView(APIView):
         serializer.is_valid(raise_exception=True)
         report_missing_key(**serializer.validated_data)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ---- translator workbench (X-01-T23) ------------------------------------------------------------
+
+
+class TranslationSaveSerializer(serializers.Serializer[Any]):
+    fr = serializers.CharField(allow_blank=True, trim_whitespace=False, max_length=5000)
+    status = serializers.ChoiceField(choices=["translated", "approved"], default="translated")
+
+
+def _surface(value: str) -> str:
+    from .workbench import SURFACES
+
+    if value not in SURFACES:
+        raise serializers.ValidationError({"surface": [f"one of {', '.join(SURFACES)}"]})
+    return value
+
+
+class PlatformTranslationsView(APIView):
+    required_feature = CORE
+
+    @requires_permission(CONSOLE_VIEW.key)
+    @extend_schema(
+        operation_id="platform_translations_list",
+        summary="Messages with English source, French text, status, screenshot, glossary hints",
+        responses={200: dict},
+    )
+    def get(self, request: Request) -> Response:
+        from .workbench import listing
+
+        params = request.query_params
+        status_filter = params.get("status", "")
+        if status_filter and status_filter not in (
+            "missing",
+            "needs_review",
+            "translated",
+            "approved",
+        ):
+            raise serializers.ValidationError({"status": ["unknown status"]})
+        try:
+            page = max(int(params.get("page", "1")), 1)
+        except ValueError:
+            page = 1
+        return Response(
+            listing(
+                _surface(params.get("surface", "frontend")),
+                status_filter,
+                (params.get("q") or "").strip()[:200],
+                page,
+            )
+        )
+
+
+class PlatformTranslationDetailView(APIView):
+    required_feature = CORE
+
+    @requires_permission(CATALOGUE_MANAGE.key)  # the platform's own message catalogue
+    @extend_schema(
+        operation_id="platform_translation_update",
+        summary="Save a French text through the translation server (TMS)",
+        request=TranslationSaveSerializer,
+        responses={200: dict},
+    )
+    def patch(self, request: Request, surface: str, key: str) -> Response:
+        from dataclasses import asdict
+
+        from .workbench import find, save
+
+        incoming = TranslationSaveSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        surface = _surface(surface)
+        before = find(surface, key)
+        row = save(surface, key, incoming.validated_data["fr"], incoming.validated_data["status"])
+        record(
+            "i18n.translation.updated",
+            organisation=None,
+            object_type="i18n.message",
+            object_id=f"{surface}:{key}"[:100],
+            object_label=key[:200],
+            changes={
+                "fr": [before.target if before else "", row.target],
+                "status": [before.status if before else "", row.status],
+            },
+            actor=request.user,
+        )
+        return Response(asdict(row))
