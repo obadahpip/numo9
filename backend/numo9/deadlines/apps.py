@@ -17,3 +17,8 @@ class DeadlinesConfig(AppConfig):
         from .events import connect
 
         connect()
+
+        # The K-05 dashboard widget "Deadline calendar" (O-04-T16).
+        from .widget import register
+
+        register()

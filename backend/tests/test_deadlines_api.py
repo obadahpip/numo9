@@ -194,7 +194,10 @@ def test_practice_sweep_and_openapi(w: EngagementWorld) -> None:
         _browser(w.admin_user),
         str(w.firm.public_id),
         str(rival.public_id),
-        {"deadline_id": (mine.public_id, theirs.public_id)},
+        {
+            "deadline_id": (mine.public_id, theirs.public_id),
+            "org": (w.maple.public_id, rival_client.public_id),  # o/<org>/deadlines (O-04-T16)
+        },
         apps=("numo9.deadlines.",),
     )
     assert problems == []

@@ -58,6 +58,8 @@ def test_no_advertising_and_bank_cash_on_the_default() -> None:
         "top_items_by_margin",  # H-09-T11, registered by the Inventory module
         "management_kpis",  # H-13-T10, registered by the management KPIs
         "finance_kpis",  # FN-05-T13, registered by the Finance module
+        "taxes_due",  # G-09-T32, registered by tax payments
+        "deadline_calendar",  # O-04-T16, registered by the deadline calendar
     }
     for widget in LIBRARY.values():
         assert not ADS.search(f"{widget.key} {widget.name} {widget.description}"), widget.key

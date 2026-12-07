@@ -31591,3 +31591,6 @@ msgstr ""
 
 msgid "calendar feeds"
 msgstr ""
+
+msgid "This month's filing and payment deadlines on a calendar, with the next ones due."
+msgstr ""

@@ -160,3 +160,19 @@ export const deadlinesApi = {
   revokeFeed: (practice: string) =>
     apiRequest<unknown>(withPractice(`${DEADLINES_URL}/ical`, practice), { method: "DELETE" }),
 };
+
+/** The K-05 widget's answer (`dashboard/widgets/deadline_calendar`, O-04-T16). */
+export interface MiniCalendarData {
+  month: string;
+  range: { from: string; to: string };
+  items: Deadline[];
+  next: Deadline[];
+}
+
+/** The organisation's own deadlines (`/api/v1/o/<org>/deadlines`, O-04-T16; the O-05 portal). */
+export const orgDeadlinesApi = {
+  list: (org: string, range: { from: string; to: string }) =>
+    apiRequest<{ range: { from: string; to: string }; count: number; deadlines: Deadline[] }>(
+      `/api/v1/o/${encodeURIComponent(org)}/deadlines?${new URLSearchParams(range).toString()}`,
+    ),
+};

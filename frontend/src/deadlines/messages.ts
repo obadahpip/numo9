@@ -411,4 +411,35 @@ export const m = defineMessages({
     defaultMessage: "The link is revoked.",
     description: "Confirmation",
   },
+  miniTitle: {
+    id: "deadlines.mini.title",
+    defaultMessage: "Deadlines this month",
+    description: "Mini-calendar widget: accessible name of the month grid",
+  },
+  miniPrevious: {
+    id: "deadlines.mini.previous",
+    defaultMessage: "Previous month",
+    description: "Button",
+  },
+  miniNext: { id: "deadlines.mini.next", defaultMessage: "Next month", description: "Button" },
+  miniNextDue: {
+    id: "deadlines.mini.nextDue",
+    defaultMessage: "Next due",
+    description: "Heading of the next deadlines under the grid",
+  },
+  miniDay: {
+    id: "deadlines.mini.day",
+    defaultMessage: "On {date}",
+    description: "Heading of a chosen day's deadlines",
+  },
+  miniLine: {
+    id: "deadlines.mini.line",
+    defaultMessage: "{type} · {date}",
+    description: "A deadline in the widget's list",
+  },
+  miniEmpty: {
+    id: "deadlines.mini.empty",
+    defaultMessage: "Nothing due in the next three months. You're all caught up.",
+    description: "Widget empty state",
+  },
 });

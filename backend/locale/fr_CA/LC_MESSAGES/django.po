@@ -33321,6 +33321,9 @@ msgstr "flux de calendrier"
 msgid "calendar feeds"
 msgstr "flux de calendrier"
 
+msgid "This month's filing and payment deadlines on a calendar, with the next ones due."
+msgstr "Les échéances de production et de paiement du mois sur un calendrier, avec les prochaines à venir."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

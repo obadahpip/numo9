@@ -14484,6 +14484,15 @@
       "source": "Source",
       "weekend": "fin de semaine"
     },
-    "failed": "Cela n’a pas fonctionné. Réessayez."
+    "failed": "Cela n’a pas fonctionné. Réessayez.",
+    "mini": {
+      "day": "Le {date}",
+      "empty": "Rien à remettre dans les trois prochains mois. Vous êtes à jour.",
+      "line": "{type} · {date}",
+      "next": "Mois suivant",
+      "nextDue": "Prochaines échéances",
+      "previous": "Mois précédent",
+      "title": "Échéances du mois"
+    }
   }
 }

@@ -14484,6 +14484,15 @@
       "source": "Source",
       "weekend": "weekend"
     },
-    "failed": "That didn't work. Try again."
+    "failed": "That didn't work. Try again.",
+    "mini": {
+      "day": "On {date}",
+      "empty": "Nothing due in the next three months. You're all caught up.",
+      "line": "{type} · {date}",
+      "next": "Next month",
+      "nextDue": "Next due",
+      "previous": "Previous month",
+      "title": "Deadlines this month"
+    }
   }
 }
