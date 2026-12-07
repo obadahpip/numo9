@@ -22379,45 +22379,30 @@ msgstr "Envoyez la version que vous avez ouverte (en-tête If-Match ou version) 
 msgid "The revision can't be saved: correct the fields shown."
 msgstr "La révision ne peut pas être enregistrée : corrigez les champs indiqués."
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "Credit to"
-msgstr "Note de crédit"
+msgstr "Crédit à"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "Credit note number"
-msgstr "Note de crédit"
+msgstr "Numéro de la note de crédit"
 
-#, fuzzy
-#| msgid "Credit note"
 msgid "Credit note date"
-msgstr "Note de crédit"
+msgstr "Date de la note de crédit"
 
-#, fuzzy
-#| msgid "Stripe invoice"
 msgid "Credits invoice"
-msgstr "Facture Stripe"
+msgstr "Facture créditée"
 
-#, fuzzy, python-format
-#| msgid "Amount due (%(currency)s)"
+#, python-format
 msgid "Total credit (%(currency)s)"
-msgstr "Montant dû (%(currency)s)"
+msgstr "Crédit total (%(currency)s)"
 
-#, fuzzy
-#| msgid "Invoice"
 msgid "Applied to invoices"
-msgstr "Facture"
+msgstr "Appliqué aux factures"
 
-#, fuzzy
-#| msgid "ended"
 msgid "Refunded"
-msgstr "terminée"
+msgstr "Remboursé"
 
-#, fuzzy
-#| msgid "Create client organisations"
 msgid "Credit remaining"
-msgstr "Créer des organisations clientes"
+msgstr "Crédit restant"
 
 #, python-format
 msgid "QST registration: %(qst)s"
