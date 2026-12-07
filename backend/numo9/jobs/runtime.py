@@ -314,7 +314,11 @@ def execute(task: Task, run_id: Any, org_id: str | None, body: Callable[[], Any]
         started = time.monotonic()
         token = _current.set(run)
         context = structlog.contextvars.bound_contextvars(
-            job_id=str(run.public_id), job_task=run.task_name, org_id=org_id
+            job_id=str(run.public_id),
+            job_task=run.task_name,
+            org_id=org_id,
+            # S-04-T02: the person who started the job (None for scheduled platform jobs).
+            user_id=str(run.created_by.public_id) if run.created_by else None,
         )
         try:
             with context:

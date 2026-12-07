@@ -282,7 +282,12 @@ def test_body_logs_carry_the_job_context(sent: list[dict[str, Any]]) -> None:
     start_job(log_context, key="ctx")
     run = JobRun.platform_runs.get(task_name="tests.jobs.log_context")
     deliver(log_context, sent[0])
-    assert seen[0] == {"job_id": str(run.public_id), "job_task": run.task_name, "org_id": None}
+    assert seen[0] == {
+        "job_id": str(run.public_id),
+        "job_task": run.task_name,
+        "org_id": None,
+        "user_id": None,  # S-04-T02: no person started a scheduled platform job
+    }
     assert structlog.contextvars.get_contextvars() == {}
 
 

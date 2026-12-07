@@ -30,6 +30,7 @@ import re
 import uuid
 from collections.abc import Callable
 
+import structlog
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from rest_framework.exceptions import NotFound
 
@@ -115,5 +116,11 @@ class TenantContextMiddleware:
             practice = resolve_acting_practice(request, organisation)
         request.organisation = organisation  # type: ignore[attr-defined]
         request.acting_practice = practice  # type: ignore[attr-defined]
-        with org_context(organisation, practice):
+        # S-04-T02: org_id (public id; null outside an organisation) on every log line.
+        with (
+            org_context(organisation, practice),
+            structlog.contextvars.bound_contextvars(
+                org_id=str(organisation.public_id) if organisation else None
+            ),
+        ):
             return self.get_response(request)
