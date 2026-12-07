@@ -34291,6 +34291,13 @@ msgstr "Amortissement cumulé de %(asset)s : gardé à côté de %(code)s."
 msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
 msgstr "Un code système Xero à 3 chiffres dans un plan à 4 chiffres : %(old)s devient %(new)s pour être classé avec sa section."
 
+msgid "No tax activity found: the whole balance is proposed as GST/HST payable."
+msgstr "Aucune taxe trouvée dans les opérations : tout le solde est proposé comme TPS/TVH à payer."
+
+#, python-format
+msgid "Xero keeps GST/HST, ITCs, PST and QST in one 820 Sales Tax account; Numo9 keeps each in its own account. The %(balance)s balance is split in proportion to the tax on your invoices and bills."
+msgstr "Xero regroupe la TPS/TVH, les CTI, la TVP et la TVQ dans un seul compte 820 Taxes de vente; Numo9 les tient dans des comptes distincts. Le solde de %(balance)s est réparti en proportion des taxes de vos factures de vente et d’achat."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

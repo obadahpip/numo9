@@ -32561,3 +32561,10 @@ msgstr ""
 #, python-format
 msgid "A 3-digit Xero system code in a 4-digit chart: %(old)s becomes %(new)s so it sorts with its section."
 msgstr ""
+
+msgid "No tax activity found: the whole balance is proposed as GST/HST payable."
+msgstr ""
+
+#, python-format
+msgid "Xero keeps GST/HST, ITCs, PST and QST in one 820 Sales Tax account; Numo9 keeps each in its own account. The %(balance)s balance is split in proportion to the tax on your invoices and bills."
+msgstr ""
