@@ -31,3 +31,8 @@ BAD_PHONE = define(
     _("Enter a phone number with digits only, e.g. 416 555 0123."),
 )
 BAD_PATH = define("leads.bad_path", _("The page address must start with /."))
+LEAD_NOT_FOUND = define("leads.not_found", _("This lead doesn't exist."), status.HTTP_404_NOT_FOUND)
+BAD_ASSIGNEE = define(
+    "leads.bad_assignee",
+    _("Choose a person who manages leads (a Platform owner)."),
+)

@@ -33780,6 +33780,12 @@ msgstr "règles d’acheminement des prospects"
 msgid "Read, assign and export the website's leads; edit lead routing"
 msgstr "Consulter, assigner et exporter les prospects du site Web; modifier l’acheminement des prospects"
 
+msgid "This lead doesn't exist."
+msgstr "Ce prospect n’existe pas."
+
+msgid "Choose a person who manages leads (a Platform owner)."
+msgstr "Choisissez une personne qui gère les prospects (un propriétaire de la plateforme)."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

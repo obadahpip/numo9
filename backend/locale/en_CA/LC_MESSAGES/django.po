@@ -32050,3 +32050,9 @@ msgstr ""
 
 msgid "Read, assign and export the website's leads; edit lead routing"
 msgstr ""
+
+msgid "This lead doesn't exist."
+msgstr ""
+
+msgid "Choose a person who manages leads (a Platform owner)."
+msgstr ""

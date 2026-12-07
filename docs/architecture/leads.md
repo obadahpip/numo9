@@ -153,3 +153,20 @@ Content Security Policy then allows the provider's origins (`CAPTCHA_SOURCES` in
 `security/csp.ts`), and only then. Without them nothing loads.
 
 Analytics: a `lead_submitted` event with the form type only (cookie-less, Q-01-T26).
+
+## Console → Leads (Q-02-T08)
+
+`/console/leads` (nav "Leads", only with `platform.leads.manage`) over the API in
+`numo9/leads/console.py`:
+
+| Method | Path | What |
+|---|---|---|
+| GET | `/api/v1/platform/leads` | Newest first; filters `type`, `status`, `province` (`none`), `assigned` (user id, `me`, `none`), `q` (name / email / company, accents and case ignored), `received_from` / `received_to`; `page` / `page_size` (1–200, default 50) |
+| GET | `/api/v1/platform/leads/export` | Same filters → CSV of **every** matching row in the list's order (export equals list); formula-like cells prefixed with `'`; audited `leads.lead.exported` (row count, filters) |
+| PATCH | `/api/v1/platform/leads/<id>` | `status` and / or `assigned_to` (a user holding `platform.leads.manage`, or null); audited `leads.lead.updated` with before / after |
+| GET | `/api/v1/platform/leads/assignees` | People a lead can be assigned to |
+
+A bad filter answers 400 `platform.bad_filter` naming it. The screen keeps the filters in the
+export link, saves a row's status or assignee at once (announced politely), pages through the
+list, and highlights `?lead=<id>` (the link in the team notification). Anonymised leads show
+"Personal data removed".

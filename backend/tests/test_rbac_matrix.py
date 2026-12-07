@@ -252,6 +252,8 @@ def path_for(declaration: Declaration, world: World) -> str:
         "item_id": "00000000-0000-4000-8000-000000000000",
         # Deadlines (O-04-T12): a deadline that doesn't exist — allowed members get its 404.
         "deadline_id": "00000000-0000-4000-8000-000000000000",
+        # Console leads (Q-02-T08): a lead that doesn't exist — Platform owners get its 404.
+        "lead_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:
