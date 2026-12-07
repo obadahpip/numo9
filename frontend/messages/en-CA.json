@@ -14400,7 +14400,10 @@
     },
     "retry": "Try again",
     "risk": {
-      "badge": "At risk"
+      "badge": "At risk",
+      "dueWithin7Days": "Due within 7 days.",
+      "notStarted": "Work not started: no return prepared or payment scheduled.",
+      "overdue": "The due date has passed."
     },
     "row": "{type}, {client}, due {date}, {status}",
     "rowLabel": "{client} · {label}",
@@ -14433,6 +14436,54 @@
       "label": "View",
       "month": "Month",
       "week": "Week"
-    }
+    },
+    "action": {
+      "openEngagement": "Open engagement",
+      "openReturn": "Open return",
+      "openSource": "Open the record",
+      "pay": "Pay"
+    },
+    "custom": {
+      "add": "Add a deadline",
+      "addTitle": "Add a custom deadline",
+      "cancel": "Cancel",
+      "chooseClient": "Choose a client",
+      "date": "Due date",
+      "delete": "Delete",
+      "note": "Note",
+      "save": "Save",
+      "title": "Title"
+    },
+    "ical": {
+      "create": "Create a feed link",
+      "intro": "Subscribe from Outlook, Google or Apple Calendar. Read-only, and only your clients. Anyone with the link can read it: revoke it if it leaks.",
+      "live": "A feed ending in …{hint} is live since {date}.",
+      "none": "No feed yet.",
+      "replace": "Revoke and create a new link",
+      "revoke": "Revoke the link",
+      "revoked": "The link is revoked.",
+      "title": "My calendar feed (iCal)",
+      "url": "Your feed link (shown once — copy it now)"
+    },
+    "panel": {
+      "account": "Program account",
+      "actions": "Actions",
+      "client": "Client",
+      "close": "Close",
+      "customSource": "Added by hand: you can change or delete it.",
+      "derived": "From the client's records: change it at its source.",
+      "due": "Due",
+      "dueAt": "{date}, 11:59 p.m. ({zone})",
+      "facts": "Details",
+      "holidaysUnchecked": "Holidays not checked for this year: weekends only.",
+      "period": "Period",
+      "periodRange": "{from} to {to}",
+      "risk": "Risk",
+      "rolled": "Moved from",
+      "rolledWhy": "{date} — {reasons}: due the next business day",
+      "source": "Source",
+      "weekend": "weekend"
+    },
+    "failed": "That didn't work. Try again."
   }
 }
