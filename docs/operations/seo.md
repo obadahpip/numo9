@@ -80,3 +80,21 @@ authoritative sites, the markup stays valid either way.
 Validation: unit tests check every generator against the properties Google requires per type;
 the online [Rich Results Test](https://search.google.com/test/rich-results) and the schema.org
 validator are run on the live pages after go-live (runbook).
+
+## Titles and descriptions from the CMS (Q-04-T08)
+
+CMS-driven pages (products, about, contact, legal, blog articles) use the page language's
+**search title** and **search description** when set, else their own title / copy; the website
+adds " · Numo9" to every title. Length guidance (`backend/numo9/website_cms/seo.py`) — warnings,
+never a block to saving or publishing (hard limits stay: search title ≤ 70, description ≤ 300):
+
+| Check | Rule |
+|---|---|
+| Search title missing | the page title is used |
+| Title too long / short | title shown + " · Numo9" > 60 characters, or under 15 |
+| Description missing | engines pick text from the page |
+| Description too long / short | > 160 or < 50 characters |
+
+Where the CMS flags them: the **page list** ("Search snippet": `EN ✓ · FR ⚠ 2` per language),
+the **language editor** (a "Search snippet" box above the page fields listing each problem) and
+the **blog list** (description and title length). Tests: `backend/tests/test_cms_seo.py`.

@@ -34,7 +34,7 @@ from django.utils.translation import gettext_lazy as _
 
 from numo9.accounts.models import Locale
 
-from . import blocks, editor, media, preview, revisions, services
+from . import blocks, editor, media, preview, revisions, seo, services
 from .access import can_edit
 from .audit import log
 from .errors import CmsError
@@ -118,7 +118,7 @@ def _status_label(page_locale: PageLocale | None) -> str:
 
 @admin.register(Page)
 class PageAdmin(CmsAdminMixin, _PageAdminBase):
-    list_display = ("key", "kind", "english", "french", "updated_at")
+    list_display = ("key", "kind", "english", "french", "search_snippet", "updated_at")
     list_filter = ("kind",)
     search_fields = ("key", "locales__slug", "locales__revisions__title")
     readonly_fields = ("public_id", "created_at", "updated_at")
@@ -126,7 +126,12 @@ class PageAdmin(CmsAdminMixin, _PageAdminBase):
     change_form_template = "admin/website_cms/page/change_form.html"
 
     def get_queryset(self, request: HttpRequest) -> QuerySet[Page]:
-        return super().get_queryset(request).prefetch_related("locales").distinct()
+        return (
+            super()
+            .get_queryset(request)
+            .prefetch_related("locales", "locales__latest_revision")
+            .distinct()
+        )
 
     def _locale_status(self, page: Page, locale: str) -> str:
         found = next((loc for loc in page.locales.all() if loc.locale == locale), None)
@@ -139,6 +144,16 @@ class PageAdmin(CmsAdminMixin, _PageAdminBase):
     @admin.display(description=_("French"))
     def french(self, page: Page) -> str:
         return self._locale_status(page, Locale.FR_CA)
+
+    @admin.display(description=_("Search snippet"))
+    def search_snippet(self, page: Page) -> str:
+        """Per language: ✓, or ⚠ and the number of search title / description problems
+        (Q-04-T08); hover for the list."""
+        parts = []
+        for page_locale in page.locales.all():
+            findings = seo.revision_findings(page_locale.latest_revision)
+            parts.append(f"{page_locale.locale[:2].upper()} {seo.summary(findings)}")
+        return " · ".join(parts) or "—"
 
     def save_model(self, request: HttpRequest, obj: Page, form: Any, change: bool) -> None:
         if not change and obj.created_by_id is None:
@@ -312,6 +327,10 @@ class PageAdmin(CmsAdminMixin, _PageAdminBase):
             "preview_url": preview.preview_url(page_locale)
             if page_locale is not None and page_locale.latest_revision_id
             else "",
+            # Search snippet warnings of the latest version (Q-04-T08).
+            "seo_findings": seo.revision_findings(
+                page_locale.latest_revision if page_locale is not None else None
+            ),
         }
         context.update(extra)
         return context
@@ -595,10 +614,20 @@ class FAQItemForm(_SanitisedForm):
 @admin.register(BlogPost)
 class BlogPostAdmin(CmsAdminMixin, _BlogAdminBase):
     form = BlogPostForm
-    list_display = ("title", "locale", "status", "published_at", "publish_at")
+    list_display = ("title", "locale", "status", "search_snippet", "published_at", "publish_at")
     list_filter = ("locale", "status", "topic")
     search_fields = ("title", "slug", "excerpt")
     prepopulated_fields = {"slug": ("title",)}  # noqa: RUF012 — Django admin option
+
+    @admin.display(description=_("Search snippet"))
+    def search_snippet(self, post: BlogPost) -> str:
+        """✓ or ⚠ n: title and search description lengths (Q-04-T08); a post's title is its
+        search title."""
+        findings = seo.snippet_findings(post.title, post.title, post.meta_description)
+        problems = [f for f in findings if f.code != "seo.title_missing"]
+        return seo.summary(problems) + (
+            " — " + "; ".join(f.message for f in problems) if problems else ""
+        )
 
     def save_model(self, request: HttpRequest, obj: BlogPost, form: Any, change: bool) -> None:
         if not change and obj.created_by_id is None:
