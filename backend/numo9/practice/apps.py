@@ -45,6 +45,11 @@ class PracticeConfig(AppConfig):
         # Staff tasks from engagement deliverables and uploads to review (O-06-T04).
         task_generators.connect()
 
+        from . import task_rules
+
+        # A done source (deadline paid, engagement completed…) completes its tasks (O-06-T05).
+        task_rules.connect()
+
         from .search import register as register_search
 
         # Sent requests in the organisation's global search (O-03-T14, A-09).

@@ -33498,3 +33498,6 @@ msgstr ""
 
 msgid "Review uploads — %(number)s"
 msgstr ""
+
+msgid "complete tasks when their source is done"
+msgstr ""

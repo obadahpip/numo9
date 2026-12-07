@@ -123,6 +123,11 @@ class PracticeSettings(AuditedModel, PracticeOwnedModel):
     task_deadline_lead_days = models.PositiveSmallIntegerField(
         _("days before a deadline its task appears"), default=14, db_default=14
     )
+    # Auto-complete rule (O-06-T05): a source done (deadline filed / paid, engagement completed,
+    # uploads reviewed) completes the tasks generated from it.
+    tasks_autocomplete = models.BooleanField(
+        _("complete tasks when their source is done"), default=True, db_default=True
+    )
 
     class Meta:
         verbose_name = _("practice settings")
