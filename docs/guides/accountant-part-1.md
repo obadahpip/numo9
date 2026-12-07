@@ -2,7 +2,7 @@
 
 For accountants and bookkeepers who work in Numo9 for their clients or their own organisation.
 Part 1 follows the order of a new engagement: set up the practice workspace, bring the client's
-books in, then run the day-to-day books. Part 2 covers tax, the two books,
+books in, then run the day-to-day books. [Part 2](accountant-part-2.md) covers tax, the two books,
 inventory and finance, payroll, Sheets, reports and the period close. Each section links to the
 detailed page of the user guide.
 

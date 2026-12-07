@@ -50,3 +50,7 @@ books:
     title: Accountant guide — part 1
     pages:
       - guides/accountant-part-1.md
+  - id: accountant-guide-2
+    title: Accountant guide — part 2
+    pages:
+      - guides/accountant-part-2.md
