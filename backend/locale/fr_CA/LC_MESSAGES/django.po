@@ -30425,6 +30425,471 @@ msgstr "exportations du grand livre"
 msgid "This download link has expired or isn't valid. Start a new export."
 msgstr "Ce lien de téléchargement est expiré ou n'est pas valide. Lancez une nouvelle exportation."
 
+msgid "Website CMS"
+msgstr "Gestion du contenu du site Web"
+
+msgid "Standard page"
+msgstr "Page standard"
+
+msgid "Product page"
+msgstr "Page de produit"
+
+msgid "Legal page"
+msgstr "Page juridique"
+
+msgid "Landing page"
+msgstr "Page d’accueil de campagne"
+
+msgid "Internal name, the same in every language (home, pricing, legal-privacy)."
+msgstr "Nom interne, le même dans chaque langue (home, pricing, legal-privacy)."
+
+msgid "website page"
+msgstr "page du site Web"
+
+msgid "website pages"
+msgstr "pages du site Web"
+
+msgid "page"
+msgstr "page"
+
+msgid "The page's address after the language: /en-ca/<address>. Unique per language."
+msgstr "L’adresse de la page après la langue : /fr-ca/<adresse>. Unique pour chaque langue."
+
+msgid "publish at"
+msgstr "publier le"
+
+msgid "latest revision"
+msgstr "dernière version"
+
+msgid "published revision"
+msgstr "version publiée"
+
+msgid "page language"
+msgstr "langue de la page"
+
+msgid "page languages"
+msgstr "langues de la page"
+
+msgid "search title"
+msgstr "titre pour les moteurs de recherche"
+
+msgid "Shown by search engines; the title when empty. 70 characters at most."
+msgstr "Affiché par les moteurs de recherche; le titre s’il est vide. 70 caractères au plus."
+
+msgid "search description"
+msgstr "description pour les moteurs de recherche"
+
+msgid "One or two sentences shown under the title in search results."
+msgstr "Une ou deux phrases affichées sous le titre dans les résultats de recherche."
+
+msgid "blocks"
+msgstr "blocs"
+
+msgid "restored from"
+msgstr "restaurée à partir de"
+
+msgid "saved at"
+msgstr "enregistrée le"
+
+msgid "saved by"
+msgstr "enregistrée par"
+
+msgid "page revision"
+msgstr "version de la page"
+
+msgid "page revisions"
+msgstr "versions de la page"
+
+msgid "width (px)"
+msgstr "largeur (px)"
+
+msgid "height (px)"
+msgstr "hauteur (px)"
+
+msgid "alt text (English)"
+msgstr "texte de remplacement (anglais)"
+
+msgid "What the image shows, for people using a screen reader. Required."
+msgstr "Ce que montre l’image, pour les personnes qui utilisent un lecteur d’écran. Obligatoire."
+
+msgid "alt text (French)"
+msgstr "texte de remplacement (français)"
+
+msgid "renditions"
+msgstr "déclinaisons"
+
+msgid "Resized copies by width: {\"640\": {\"key\": ..., \"height\": ...}}."
+msgstr "Copies redimensionnées par largeur : {\"640\": {\"key\": ..., \"height\": ...}}."
+
+msgid "uploaded at"
+msgstr "téléversé le"
+
+msgid "media asset"
+msgstr "fichier média"
+
+msgid "media library"
+msgstr "médiathèque"
+
+msgid "Shared by the English and French versions of the same article."
+msgstr "Commune aux versions anglaise et française du même article."
+
+msgid "article"
+msgstr "article"
+
+msgid "Formatted text; sanitised on save."
+msgstr "Texte mis en forme; nettoyé à l’enregistrement."
+
+msgid "cover image"
+msgstr "image de couverture"
+
+msgid "topic"
+msgstr "sujet"
+
+msgid "blog post"
+msgstr "billet de blogue"
+
+msgid "blog posts"
+msgstr "billets de blogue"
+
+msgid "Shared by the English and French versions of the same question."
+msgstr "Commune aux versions anglaise et française de la même question."
+
+msgid "pricing, payroll, security…"
+msgstr "tarifs, paie, sécurité…"
+
+msgid "FAQ item"
+msgstr "question de la FAQ"
+
+msgid "FAQ items"
+msgstr "questions de la FAQ"
+
+msgid "The page content has problems. Fix the blocks listed and save again."
+msgstr "Le contenu de la page comporte des problèmes. Corrigez les blocs indiqués et enregistrez de nouveau."
+
+msgid "The blocks must be a list of blocks."
+msgstr "Les blocs doivent former une liste de blocs."
+
+msgid "A page holds %(max)s blocks at most. Split the content into two pages."
+msgstr "Une page contient au plus %(max)s blocs. Répartissez le contenu sur deux pages."
+
+msgid "“%(type)s” isn't a block type. Choose one of: %(types)s."
+msgstr "« %(type)s » n’est pas un type de bloc. Choisissez parmi : %(types)s."
+
+msgid "Two blocks use the id “%(id)s”. Give each block its own id."
+msgstr "Deux blocs utilisent l’identifiant « %(id)s ». Donnez à chaque bloc son propre identifiant."
+
+msgid "Add the %(field)s."
+msgstr "Ajoutez le champ « %(field)s »."
+
+msgid "“%(field)s” isn't a field of this block. Remove it."
+msgstr "« %(field)s » n’est pas un champ de ce bloc. Retirez-le."
+
+msgid "Too long: %(max)s characters at most."
+msgstr "Trop long : %(max)s caractères au plus."
+
+msgid "This can't be empty."
+msgstr "Ce champ ne peut pas être vide."
+
+msgid "Use a site path (/pricing), an https:// address, a mailto: address or an #anchor."
+msgstr "Utilisez un chemin du site (/tarifs), une adresse https://, une adresse mailto: ou une #ancre."
+
+msgid "Choose one of: %(choices)s."
+msgstr "Choisissez parmi : %(choices)s."
+
+msgid "Add at least %(min)s."
+msgstr "Ajoutez-en au moins %(min)s."
+
+msgid "%(max)s at most."
+msgstr "%(max)s au plus."
+
+msgid "This value has the wrong format."
+msgstr "Cette valeur n’a pas le bon format."
+
+msgid "Use lower-case letters, digits and hyphens only."
+msgstr "Utilisez seulement des lettres minuscules, des chiffres et des traits d’union."
+
+msgid "Row “%(row)s” has %(count)s values; the table has %(columns)s columns."
+msgstr "La ligne « %(row)s » contient %(count)s valeurs; le tableau a %(columns)s colonnes."
+
+msgid "This image isn't in the media library (or was archived). Choose another image."
+msgstr "Cette image n’est pas dans la médiathèque (ou a été archivée). Choisissez une autre image."
+
+msgid "This value isn't valid: %(detail)s"
+msgstr "Cette valeur n’est pas valide : %(detail)s"
+
+msgid "Lower-case words joined by hyphens: pricing, products-payroll."
+msgstr "Des mots en minuscules reliés par des traits d’union : tarifs, produits-paie."
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "Search title"
+msgstr "Titre pour les moteurs de recherche"
+
+msgid "70 characters at most; the title when empty."
+msgstr "70 caractères au plus; le titre s’il est vide."
+
+msgid "Search description"
+msgstr "Description pour les moteurs de recherche"
+
+msgid "What changed (optional)"
+msgstr "Ce qui a changé (facultatif)"
+
+msgid "Shown in the page history."
+msgstr "Affiché dans l’historique de la page."
+
+msgid "Publish at (Toronto time)"
+msgstr "Publier le (heure de Toronto)"
+
+msgid "Not written"
+msgstr "Non rédigée"
+
+msgid "unpublished changes"
+msgstr "modifications non publiées"
+
+msgid "Edit “%(page)s” — %(language)s"
+msgstr "Modifier « %(page)s » — %(language)s"
+
+msgid "Review the address and title, then save again."
+msgstr "Vérifiez l’adresse et le titre, puis enregistrez de nouveau."
+
+msgid "Nothing was saved: fix the problems shown on the blocks."
+msgstr "Rien n’a été enregistré : corrigez les problèmes indiqués sur les blocs."
+
+msgid "Version %(number)s saved."
+msgstr "Version %(number)s enregistrée."
+
+msgid "Published: the site shows version %(number)s."
+msgstr "Publiée : le site affiche la version %(number)s."
+
+msgid "Save the page before publishing it."
+msgstr "Enregistrez la page avant de la publier."
+
+msgid "Choose a date and time to publish."
+msgstr "Choisissez une date et une heure de publication."
+
+msgid "Scheduled: the latest version goes live on %(when)s (Toronto time)."
+msgstr "Planifiée : la dernière version sera publiée le %(when)s (heure de Toronto)."
+
+msgid "The schedule is cancelled."
+msgstr "La planification est annulée."
+
+msgid "The page is off the site. Its history is kept."
+msgstr "La page est retirée du site. Son historique est conservé."
+
+msgid "Choose when to publish."
+msgstr "Choisissez quand publier."
+
+msgid "Remove this block"
+msgstr "Retirer ce bloc"
+
+msgid "One item per line: %(columns)s"
+msgstr "Un élément par ligne : %(columns)s"
+
+msgid "One per line."
+msgstr "Un par ligne."
+
+msgid "HTML: headings, paragraphs, lists, links. Sanitised on save."
+msgstr "HTML : titres, paragraphes, listes, liens. Nettoyé à l’enregistrement."
+
+msgid "Another page in this language already uses the address “%(slug)s”. Choose another one."
+msgstr "Une autre page dans cette langue utilise déjà l’adresse « %(slug)s ». Choisissez-en une autre."
+
+msgid "Give the page a title."
+msgstr "Donnez un titre à la page."
+
+msgid "Save the page before publishing it: there is no version yet."
+msgstr "Enregistrez la page avant de la publier : il n’y a encore aucune version."
+
+msgid "Choose a publication time in the future."
+msgstr "Choisissez une heure de publication future."
+
+msgid "This page isn't scheduled."
+msgstr "Cette page n’est pas planifiée."
+
+msgid "This page isn't on the site."
+msgstr "Cette page n’est pas sur le site."
+
+msgid "Languages"
+msgstr "Langues"
+
+msgid "On the site"
+msgstr "Sur le site"
+
+msgid "Version %(number)s, published %(when)s"
+msgstr "Version %(number)s, publiée le %(when)s"
+
+msgid "Latest version"
+msgstr "Dernière version"
+
+msgid "Version %(number)s, saved %(when)s"
+msgstr "Version %(number)s, enregistrée le %(when)s"
+
+msgid "Scheduled for"
+msgstr "Planifiée pour le"
+
+msgid "Publish latest version now"
+msgstr "Publier la dernière version maintenant"
+
+msgid "Cancel schedule"
+msgstr "Annuler la planification"
+
+msgid "Take off the site"
+msgstr "Retirer du site"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Blocks"
+msgstr "Blocs"
+
+msgid "Move block %(n)s up"
+msgstr "Monter le bloc %(n)s"
+
+msgid "Move block %(n)s down"
+msgstr "Descendre le bloc %(n)s"
+
+msgid "No blocks yet. Add the first one below."
+msgstr "Aucun bloc pour l’instant. Ajoutez le premier ci-dessous."
+
+msgid "Add a block"
+msgstr "Ajouter un bloc"
+
+msgid "Add block"
+msgstr "Ajouter le bloc"
+
+msgid "Changes on this screen aren't saved yet."
+msgstr "Les modifications de cet écran ne sont pas encore enregistrées."
+
+msgid "Save and publish"
+msgstr "Enregistrer et publier"
+
+msgid "History of “%(page)s” — %(language)s"
+msgstr "Historique de « %(page)s » — %(language)s"
+
+msgid "Version %(older)s → version %(newer)s"
+msgstr "Version %(older)s → version %(newer)s"
+
+msgid "This version can't be restored as it is:"
+msgstr "Cette version ne peut pas être restaurée telle quelle :"
+
+msgid "Version %(old)s restored as version %(new)s. Publish it to put it on the site."
+msgstr "Version %(old)s restaurée comme version %(new)s. Publiez-la pour la mettre sur le site."
+
+msgid "There's no version %(number)s of this page."
+msgstr "Il n’y a pas de version %(number)s de cette page."
+
+msgid "Restored from version %(number)s"
+msgstr "Restaurée à partir de la version %(number)s"
+
+msgid "Back to the history"
+msgstr "Retour à l’historique"
+
+msgid "These two versions have the same content."
+msgstr "Ces deux versions ont le même contenu."
+
+msgid "Page fields changed:"
+msgstr "Champs de la page modifiés :"
+
+msgid "Blocks added:"
+msgstr "Blocs ajoutés :"
+
+msgid "Blocks removed:"
+msgstr "Blocs retirés :"
+
+msgid "Blocks changed:"
+msgstr "Blocs modifiés :"
+
+msgid "Blocks moved:"
+msgstr "Blocs déplacés :"
+
+msgid "Line by line"
+msgstr "Ligne par ligne"
+
+msgid "Back to the editor"
+msgstr "Retour à l’éditeur"
+
+msgid "Every saved version, newest first. Restoring a version saves it again as a new version."
+msgstr "Chaque version enregistrée, de la plus récente à la plus ancienne. Restaurer une version l’enregistre de nouveau comme nouvelle version."
+
+msgid "Saved"
+msgstr "Enregistrée"
+
+msgid "By"
+msgstr "Par"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "on the site"
+msgstr "sur le site"
+
+msgid "latest"
+msgstr "la plus récente"
+
+msgid "copy of version %(n)s"
+msgstr "copie de la version %(n)s"
+
+msgid "Compare with previous"
+msgstr "Comparer avec la précédente"
+
+msgid "Restore version %(n)s"
+msgstr "Restaurer la version %(n)s"
+
+msgid "History and earlier versions"
+msgstr "Historique et versions antérieures"
+
+msgid "There's no page at this address. It may have moved: start from the home page."
+msgstr "Il n’y a pas de page à cette adresse. Elle a peut-être été déplacée : partez de la page d’accueil."
+
+msgid "There's no article at this address. See the latest articles on the blog."
+msgstr "Il n’y a pas d’article à cette adresse. Consultez les derniers articles du blogue."
+
+msgid "This preview link has expired or isn't valid. Open the preview again from the editor."
+msgstr "Ce lien d’aperçu a expiré ou n’est pas valide. Ouvrez de nouveau l’aperçu à partir de l’éditeur."
+
+msgid "Preview the latest version on the website"
+msgstr "Prévisualiser la dernière version sur le site Web"
+
+msgid "link valid for one hour"
+msgstr "lien valide pendant une heure"
+
+msgid "Image"
+msgstr "Image"
+
+msgid "PNG, JPEG, WebP or GIF, 10 MB at most."
+msgstr "PNG, JPEG, WebP ou GIF, 10 Mo au plus."
+
+msgid "Size (px)"
+msgstr "Taille (px)"
+
+msgid "Archive selected images (kept, no longer offered)"
+msgstr "Archiver les images sélectionnées (conservées, plus proposées)"
+
+msgid "Describe the image in the English alt text: screen-reader users rely on it."
+msgstr "Décrivez l’image dans le texte de remplacement anglais : les utilisateurs de lecteurs d’écran en dépendent."
+
+msgid "Choose an image of %(max)s MB or less."
+msgstr "Choisissez une image de %(max)s Mo ou moins."
+
+msgid "This file isn't a PNG, JPEG, WebP or GIF image of 40 megapixels at most. SVG isn't accepted."
+msgstr "Ce fichier n’est pas une image PNG, JPEG, WebP ou GIF de 40 mégapixels au plus. Le format SVG n’est pas accepté."
+
+msgid "This image isn't available any more."
+msgstr "Cette image n’est plus disponible."
+
+msgid "Content editor"
+msgstr "Rédacteur du contenu"
+
+msgid "Edits and publishes the public website: pages, blog, FAQ and media."
+msgstr "Rédige et publie le site Web public : pages, blogue, FAQ et médias."
+
+msgid "Edit and publish the website's pages, blog posts, FAQ and media"
+msgstr "Modifier et publier les pages, billets de blogue, FAQ et médias du site Web"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

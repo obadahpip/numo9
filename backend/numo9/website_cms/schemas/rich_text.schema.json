@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/rich_text.schema.json",
+  "title": "Rich text",
+  "description": "Formatted text: headings (h2–h4), paragraphs, lists, links, bold / italic, quotes, tables.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "rich_text"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "html"
+      ],
+      "properties": {
+        "html": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/rich_text"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "rich-text-1",
+      "type": "rich_text",
+      "data": {
+        "html": "<h2>Our commitment</h2><p>Plain answers, <strong>Canadian tax rules</strong> and no surprises.</p>"
+      }
+    }
+  ]
+}

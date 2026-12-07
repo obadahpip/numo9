@@ -12891,5 +12891,30 @@
       "back": "Tous les feuillets fiscaux",
       "pick": "Choisissez un feuillet pour en voir les cases."
     }
+  },
+  "website": {
+    "cms": {
+      "preview": {
+        "banner": "Aperçu : version {version}, pas encore publiée. Les visiteurs voient toujours la page publiée.",
+        "exit": "Quitter l’aperçu"
+      },
+      "comparison": {
+        "feature": "Fonctionnalité",
+        "no": "Non inclus",
+        "yes": "Inclus"
+      },
+      "pricing": {
+        "fallback": "Voir les forfaits et les tarifs"
+      },
+      "product": {
+        "accounting": "Comptabilité",
+        "finance": "Finances",
+        "inventory": "Stocks",
+        "payroll": "Paie",
+        "portal": "Portail client",
+        "practice": "Cabinet",
+        "tax": "Taxes"
+      }
+    }
   }
 }

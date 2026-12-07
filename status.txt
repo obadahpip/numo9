@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 1919   Remaining: 868   Progress: 68.86%
+TOTAL ATOMIC TASKS: 2787   Completed: 1933   Remaining: 854   Progress: 69.36%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2510,20 +2510,20 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ Q-01-T27 — Usability test with 3 visitors (find Payroll package, start trial)
 
 [Q-03]
-❌ Q-03-T01 — Content model design (block schema JSON Schema per block type)
-❌ Q-03-T02 — Models Page, PageLocale, PageRevision (append-only), BlogPost, FAQItem, MediaAsset + migrations
-❌ Q-03-T03 — Block validation service (JSON Schema) + rich-text sanitiser (nh3)
-❌ Q-03-T04 — Admin UI: page editor with block inline forms, reorder, locale tabs, status, schedule
-❌ Q-03-T05 — Revisions: history list, diff view, rollback creates new revision
-❌ Q-03-T06 — Scheduled publishing job
-❌ Q-03-T07 — Public content API /api/public/v1/cms/pages/<locale>/<slug>/, blog, FAQ (published only, cached)
-❌ Q-03-T08 — Preview mode (signed token → Next.js draft mode)
-❌ Q-03-T09 — Revalidation webhook on publish → Next.js on-demand ISR
-❌ Q-03-T10 — Media library (upload to S3, alt text required, image renditions)
-❌ Q-03-T11 — Role content_editor (platform level) + audit
-❌ Q-03-T12 — Seed command importing initial page set (cms_import) + cms_export JSON
-❌ Q-03-T13 — Front-end block renderer mapping block types to @numo9/ui web components
-❌ Q-03-T14 — Tests + editor guide
+✅ Q-03-T01 — Content model design (block schema JSON Schema per block type)
+✅ Q-03-T02 — Models Page, PageLocale, PageRevision (append-only), BlogPost, FAQItem, MediaAsset + migrations
+✅ Q-03-T03 — Block validation service (JSON Schema) + rich-text sanitiser (nh3)
+✅ Q-03-T04 — Admin UI: page editor with block inline forms, reorder, locale tabs, status, schedule
+✅ Q-03-T05 — Revisions: history list, diff view, rollback creates new revision
+✅ Q-03-T06 — Scheduled publishing job
+✅ Q-03-T07 — Public content API /api/public/v1/cms/pages/<locale>/<slug>/, blog, FAQ (published only, cached)
+✅ Q-03-T08 — Preview mode (signed token → Next.js draft mode)
+✅ Q-03-T09 — Revalidation webhook on publish → Next.js on-demand ISR
+✅ Q-03-T10 — Media library (upload to S3, alt text required, image renditions)
+✅ Q-03-T11 — Role content_editor (platform level) + audit
+✅ Q-03-T12 — Seed command importing initial page set (cms_import) + cms_export JSON
+✅ Q-03-T13 — Front-end block renderer mapping block types to @numo9/ui web components
+✅ Q-03-T14 — Tests + editor guide
 
 [Q-01]
 ❌ Q-01-T10 — Product page template ×5 (Accounting, Tax, Payroll, Inventory, Finance) driven by CMS blocks

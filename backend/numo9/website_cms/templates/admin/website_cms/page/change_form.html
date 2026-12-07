@@ -1,0 +1,16 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+{% block after_field_sets %}
+{% if cms_languages %}
+<fieldset class="module aligned" aria-labelledby="cms-languages-heading">
+  <h2 id="cms-languages-heading">{% translate "Languages" %}</h2>
+  <div class="form-row">
+    <ul class="cms-languages">
+      {% for language in cms_languages %}
+      <li><a href="{{ language.url }}">{{ language.name }}</a> — {{ language.status }}{% if language.slug %} · /{{ language.code }}/{{ language.slug }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</fieldset>
+{% endif %}
+{% endblock %}

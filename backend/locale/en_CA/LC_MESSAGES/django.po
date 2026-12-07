@@ -28695,3 +28695,468 @@ msgstr ""
 
 msgid "This download link has expired or isn't valid. Start a new export."
 msgstr ""
+
+msgid "Website CMS"
+msgstr ""
+
+msgid "Standard page"
+msgstr ""
+
+msgid "Product page"
+msgstr ""
+
+msgid "Legal page"
+msgstr ""
+
+msgid "Landing page"
+msgstr ""
+
+msgid "Internal name, the same in every language (home, pricing, legal-privacy)."
+msgstr ""
+
+msgid "website page"
+msgstr ""
+
+msgid "website pages"
+msgstr ""
+
+msgid "page"
+msgstr ""
+
+msgid "The page's address after the language: /en-ca/<address>. Unique per language."
+msgstr ""
+
+msgid "publish at"
+msgstr ""
+
+msgid "latest revision"
+msgstr ""
+
+msgid "published revision"
+msgstr ""
+
+msgid "page language"
+msgstr ""
+
+msgid "page languages"
+msgstr ""
+
+msgid "search title"
+msgstr ""
+
+msgid "Shown by search engines; the title when empty. 70 characters at most."
+msgstr ""
+
+msgid "search description"
+msgstr ""
+
+msgid "One or two sentences shown under the title in search results."
+msgstr ""
+
+msgid "blocks"
+msgstr ""
+
+msgid "restored from"
+msgstr ""
+
+msgid "saved at"
+msgstr ""
+
+msgid "saved by"
+msgstr ""
+
+msgid "page revision"
+msgstr ""
+
+msgid "page revisions"
+msgstr ""
+
+msgid "width (px)"
+msgstr ""
+
+msgid "height (px)"
+msgstr ""
+
+msgid "alt text (English)"
+msgstr ""
+
+msgid "What the image shows, for people using a screen reader. Required."
+msgstr ""
+
+msgid "alt text (French)"
+msgstr ""
+
+msgid "renditions"
+msgstr ""
+
+msgid "Resized copies by width: {\"640\": {\"key\": ..., \"height\": ...}}."
+msgstr ""
+
+msgid "uploaded at"
+msgstr ""
+
+msgid "media asset"
+msgstr ""
+
+msgid "media library"
+msgstr ""
+
+msgid "Shared by the English and French versions of the same article."
+msgstr ""
+
+msgid "article"
+msgstr ""
+
+msgid "Formatted text; sanitised on save."
+msgstr ""
+
+msgid "cover image"
+msgstr ""
+
+msgid "topic"
+msgstr ""
+
+msgid "blog post"
+msgstr ""
+
+msgid "blog posts"
+msgstr ""
+
+msgid "Shared by the English and French versions of the same question."
+msgstr ""
+
+msgid "pricing, payroll, security…"
+msgstr ""
+
+msgid "FAQ item"
+msgstr ""
+
+msgid "FAQ items"
+msgstr ""
+
+msgid "The page content has problems. Fix the blocks listed and save again."
+msgstr ""
+
+msgid "The blocks must be a list of blocks."
+msgstr ""
+
+msgid "A page holds %(max)s blocks at most. Split the content into two pages."
+msgstr ""
+
+msgid "“%(type)s” isn't a block type. Choose one of: %(types)s."
+msgstr ""
+
+msgid "Two blocks use the id “%(id)s”. Give each block its own id."
+msgstr ""
+
+msgid "Add the %(field)s."
+msgstr ""
+
+msgid "“%(field)s” isn't a field of this block. Remove it."
+msgstr ""
+
+msgid "Too long: %(max)s characters at most."
+msgstr ""
+
+msgid "This can't be empty."
+msgstr ""
+
+msgid "Use a site path (/pricing), an https:// address, a mailto: address or an #anchor."
+msgstr ""
+
+msgid "Choose one of: %(choices)s."
+msgstr ""
+
+msgid "Add at least %(min)s."
+msgstr ""
+
+msgid "%(max)s at most."
+msgstr ""
+
+msgid "This value has the wrong format."
+msgstr ""
+
+msgid "Use lower-case letters, digits and hyphens only."
+msgstr ""
+
+msgid "Row “%(row)s” has %(count)s values; the table has %(columns)s columns."
+msgstr ""
+
+msgid "This image isn't in the media library (or was archived). Choose another image."
+msgstr ""
+
+msgid "This value isn't valid: %(detail)s"
+msgstr ""
+
+msgid "Lower-case words joined by hyphens: pricing, products-payroll."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Search title"
+msgstr ""
+
+msgid "70 characters at most; the title when empty."
+msgstr ""
+
+msgid "Search description"
+msgstr ""
+
+msgid "What changed (optional)"
+msgstr ""
+
+msgid "Shown in the page history."
+msgstr ""
+
+msgid "Publish at (Toronto time)"
+msgstr ""
+
+msgid "Not written"
+msgstr ""
+
+msgid "unpublished changes"
+msgstr ""
+
+msgid "Edit “%(page)s” — %(language)s"
+msgstr ""
+
+msgid "Review the address and title, then save again."
+msgstr ""
+
+msgid "Nothing was saved: fix the problems shown on the blocks."
+msgstr ""
+
+msgid "Version %(number)s saved."
+msgstr ""
+
+msgid "Published: the site shows version %(number)s."
+msgstr ""
+
+msgid "Save the page before publishing it."
+msgstr ""
+
+msgid "Choose a date and time to publish."
+msgstr ""
+
+msgid "Scheduled: the latest version goes live on %(when)s (Toronto time)."
+msgstr ""
+
+msgid "The schedule is cancelled."
+msgstr ""
+
+msgid "The page is off the site. Its history is kept."
+msgstr ""
+
+msgid "Choose when to publish."
+msgstr ""
+
+msgid "Remove this block"
+msgstr ""
+
+msgid "One item per line: %(columns)s"
+msgstr ""
+
+msgid "One per line."
+msgstr ""
+
+msgid "HTML: headings, paragraphs, lists, links. Sanitised on save."
+msgstr ""
+
+msgid "Another page in this language already uses the address “%(slug)s”. Choose another one."
+msgstr ""
+
+msgid "Give the page a title."
+msgstr ""
+
+msgid "Save the page before publishing it: there is no version yet."
+msgstr ""
+
+msgid "Choose a publication time in the future."
+msgstr ""
+
+msgid "This page isn't scheduled."
+msgstr ""
+
+msgid "This page isn't on the site."
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "On the site"
+msgstr ""
+
+msgid "Version %(number)s, published %(when)s"
+msgstr ""
+
+msgid "Latest version"
+msgstr ""
+
+msgid "Version %(number)s, saved %(when)s"
+msgstr ""
+
+msgid "Scheduled for"
+msgstr ""
+
+msgid "Publish latest version now"
+msgstr ""
+
+msgid "Cancel schedule"
+msgstr ""
+
+msgid "Take off the site"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Blocks"
+msgstr ""
+
+msgid "Move block %(n)s up"
+msgstr ""
+
+msgid "Move block %(n)s down"
+msgstr ""
+
+msgid "No blocks yet. Add the first one below."
+msgstr ""
+
+msgid "Add a block"
+msgstr ""
+
+msgid "Add block"
+msgstr ""
+
+msgid "Changes on this screen aren't saved yet."
+msgstr ""
+
+msgid "Save and publish"
+msgstr ""
+
+msgid "History of “%(page)s” — %(language)s"
+msgstr ""
+
+msgid "Version %(older)s → version %(newer)s"
+msgstr ""
+
+msgid "This version can't be restored as it is:"
+msgstr ""
+
+msgid "Version %(old)s restored as version %(new)s. Publish it to put it on the site."
+msgstr ""
+
+msgid "There's no version %(number)s of this page."
+msgstr ""
+
+msgid "Restored from version %(number)s"
+msgstr ""
+
+msgid "Back to the history"
+msgstr ""
+
+msgid "These two versions have the same content."
+msgstr ""
+
+msgid "Page fields changed:"
+msgstr ""
+
+msgid "Blocks added:"
+msgstr ""
+
+msgid "Blocks removed:"
+msgstr ""
+
+msgid "Blocks changed:"
+msgstr ""
+
+msgid "Blocks moved:"
+msgstr ""
+
+msgid "Line by line"
+msgstr ""
+
+msgid "Back to the editor"
+msgstr ""
+
+msgid "Every saved version, newest first. Restoring a version saves it again as a new version."
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "By"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "on the site"
+msgstr ""
+
+msgid "latest"
+msgstr ""
+
+msgid "copy of version %(n)s"
+msgstr ""
+
+msgid "Compare with previous"
+msgstr ""
+
+msgid "Restore version %(n)s"
+msgstr ""
+
+msgid "History and earlier versions"
+msgstr ""
+
+msgid "There's no page at this address. It may have moved: start from the home page."
+msgstr ""
+
+msgid "There's no article at this address. See the latest articles on the blog."
+msgstr ""
+
+msgid "This preview link has expired or isn't valid. Open the preview again from the editor."
+msgstr ""
+
+msgid "Preview the latest version on the website"
+msgstr ""
+
+msgid "link valid for one hour"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "PNG, JPEG, WebP or GIF, 10 MB at most."
+msgstr ""
+
+msgid "Size (px)"
+msgstr ""
+
+msgid "Archive selected images (kept, no longer offered)"
+msgstr ""
+
+msgid "Describe the image in the English alt text: screen-reader users rely on it."
+msgstr ""
+
+msgid "Choose an image of %(max)s MB or less."
+msgstr ""
+
+msgid "This file isn't a PNG, JPEG, WebP or GIF image of 40 megapixels at most. SVG isn't accepted."
+msgstr ""
+
+msgid "This image isn't available any more."
+msgstr ""
+
+msgid "Content editor"
+msgstr ""
+
+msgid "Edits and publishes the public website: pages, blog, FAQ and media."
+msgstr ""
+
+msgid "Edit and publish the website's pages, blog posts, FAQ and media"
+msgstr ""

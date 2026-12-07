@@ -12891,5 +12891,30 @@
       "back": "All tax slips",
       "pick": "Choose a slip to see its boxes."
     }
+  },
+  "website": {
+    "cms": {
+      "preview": {
+        "banner": "Preview: version {version}, not published yet. Visitors still see the published page.",
+        "exit": "Leave preview"
+      },
+      "comparison": {
+        "feature": "Feature",
+        "no": "Not included",
+        "yes": "Included"
+      },
+      "pricing": {
+        "fallback": "See packages and pricing"
+      },
+      "product": {
+        "accounting": "Accounting",
+        "finance": "Finance",
+        "inventory": "Inventory",
+        "payroll": "Payroll",
+        "portal": "Client portal",
+        "practice": "Practice",
+        "tax": "Tax"
+      }
+    }
   }
 }

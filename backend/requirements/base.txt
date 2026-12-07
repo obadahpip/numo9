@@ -77,3 +77,7 @@ lxml==6.2.1
 # Public API v1 (W-01-T06): OAuth 2.0 provider — authorisation code + PKCE, client credentials
 django-oauth-toolkit==3.4.2
 oauthlib==4.0.1
+# Website CMS (Q-03): JSON Schema validation of typed page blocks
+jsonschema==4.26.0
+# Website CMS (Q-03-T03): allow-list sanitiser of rich text (ammonia bindings)
+nh3==0.3.8

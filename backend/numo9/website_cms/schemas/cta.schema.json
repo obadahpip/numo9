@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/cta.schema.json",
+  "title": "Call to action",
+  "description": "A closing band with a heading, a short line and one or two actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "cta"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "primary_cta"
+      ],
+      "properties": {
+        "heading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/short_text"
+        },
+        "body": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/plain_text"
+        },
+        "primary_cta": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/link"
+        },
+        "secondary_cta": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/link"
+        },
+        "tone": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/tone"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "cta-1",
+      "type": "cta",
+      "data": {
+        "heading": "Ready when you are",
+        "body": "Start a 30-day trial — no card needed.",
+        "primary_cta": {
+          "label": "Start free trial",
+          "href": "/signup"
+        },
+        "tone": "brand"
+      }
+    }
+  ]
+}

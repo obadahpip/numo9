@@ -100,6 +100,7 @@ INSTALLED_APPS = [
     "numo9.remittances",  # N-07 source-deduction remittances (Payroll — Canada)
     "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
     "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
+    "numo9.website_cms",  # Q-03 website CMS (platform data, Django admin + public API)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -467,6 +468,12 @@ HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("browser",)  # "app" (token) clients arrive with the mobile apps (Phase 7)
 # Links in emails open the web app, which calls the API with the key.
 FRONTEND_URL = env_str("NUMO9_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+# Public website (Q-01 / Q-03): where CMS previews open and the revalidation webhook is sent.
+NUMO9_WEBSITE_URL = env_str("NUMO9_WEBSITE_URL", FRONTEND_URL).rstrip("/")
+# On-publish revalidation webhook (Q-03-T09): HMAC secret shared with the website (empty = not
+# sent, development) and its address (empty = <NUMO9_WEBSITE_URL>/api/cms/revalidate).
+NUMO9_CMS_REVALIDATE_SECRET = env_str("NUMO9_CMS_REVALIDATE_SECRET", "")
+NUMO9_CMS_REVALIDATE_URL = env_str("NUMO9_CMS_REVALIDATE_URL", "")
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{FRONTEND_URL}/verify/{{key}}",
     "account_reset_password": f"{FRONTEND_URL}/reset",
@@ -846,6 +853,11 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.yearend.daily": {
         "task": "numo9.yearend.daily",
         "schedule": crontab(minute=17),
+    },
+    # Website CMS (Q-03-T06): scheduled pages and blog posts go live at their minute.
+    "numo9.website_cms.publish_scheduled": {
+        "task": "numo9.website_cms.publish_scheduled",
+        "schedule": crontab(minute="*"),
     },
 }
 

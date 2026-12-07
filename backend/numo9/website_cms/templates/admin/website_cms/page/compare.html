@@ -1,0 +1,27 @@
+{% extends "admin/website_cms/page/locale_editor.html" %}
+{% load i18n %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .cms-diff { font-family: monospace; white-space: pre-wrap; border: 1px solid var(--hairline-color); padding: .5rem; }
+  .cms-diff .add { background: #e6ffed; color: #033a16; }
+  .cms-diff .del { background: #ffeef0; color: #5c0011; }
+  .cms-diff .hunk { color: var(--body-quiet-color); }
+</style>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p><a href="{{ history_url }}">{% translate "Back to the history" %}</a></p>
+  {% if comparison.identical %}
+  <p>{% translate "These two versions have the same content." %}</p>
+  {% else %}
+  <ul id="cms-summary">
+    {% if comparison.fields %}<li>{% translate "Page fields changed:" %} {{ comparison.fields|join:", " }}</li>{% endif %}
+    {% if comparison.added %}<li>{% translate "Blocks added:" %} {{ comparison.added|join:", " }}</li>{% endif %}
+    {% if comparison.removed %}<li>{% translate "Blocks removed:" %} {{ comparison.removed|join:", " }}</li>{% endif %}
+    {% if comparison.changed %}<li>{% translate "Blocks changed:" %} {{ comparison.changed|join:", " }}</li>{% endif %}
+    {% if comparison.moved %}<li>{% translate "Blocks moved:" %} {{ comparison.moved|join:", " }}</li>{% endif %}
+  </ul>
+  <div class="cms-diff" role="region" aria-label="{% translate 'Line by line' %}">{% for kind, text in comparison.lines %}<div class="{% if kind == '+' %}add{% elif kind == '-' %}del{% elif kind == '@' %}hunk{% endif %}">{{ text }}</div>{% endfor %}</div>
+  {% endif %}
+</div>
+{% endblock %}

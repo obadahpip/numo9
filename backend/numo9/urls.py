@@ -76,6 +76,9 @@ urlpatterns = [
     path("api/v1/", include("numo9.roe.urls")),  # Records of Employment (N-09)
     path("api/v1/", include("numo9.holidays.urls")),  # stat holidays, run panel (N-13)
     path("api/v1/", include("numo9.people.me_urls")),  # employee self-service /o/<org>/me (M-06)
+    # Public website API (Phase 4): the CMS content of the Numo9 website (Q-03-T07) — before the
+    # public API v1, whose catch-all answers every other /api/public/v1/ path with problem+json.
+    path("api/public/v1/", include("numo9.website_cms.public_urls")),
     path("api/public/v1/", include("numo9.public_api.urls")),  # public API v1 (W-01)
     path("oauth/", include("numo9.public_api.oauth_urls")),  # OAuth 2.0 of the public API
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,

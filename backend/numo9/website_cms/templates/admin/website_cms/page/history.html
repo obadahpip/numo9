@@ -1,0 +1,33 @@
+{% extends "admin/website_cms/page/locale_editor.html" %}
+{% load i18n %}
+{% block content %}
+<div id="content-main">
+  <p><a href="{{ editor_url }}">{% translate "Back to the editor" %}</a></p>
+  <table id="cms-history">
+    <caption>{% translate "Every saved version, newest first. Restoring a version saves it again as a new version." %}</caption>
+    <thead><tr>
+      <th scope="col">{% translate "Version" %}</th><th scope="col">{% translate "Saved" %}</th><th scope="col">{% translate "By" %}</th>
+      <th scope="col">{% translate "Title" %}</th><th scope="col">{% translate "Note" %}</th><th scope="col">{% translate "Actions" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for revision in revisions %}
+      <tr data-version="{{ revision.number }}">
+        <td>{{ revision.number }}{% if revision.pk == page_locale.published_revision_id %} · <strong>{% translate "on the site" %}</strong>{% endif %}{% if revision.pk == page_locale.latest_revision_id %} · {% translate "latest" %}{% endif %}</td>
+        <td>{{ revision.created_at|date:"Y-m-d H:i" }}</td>
+        <td>{{ revision.created_by.email|default:"—" }}</td>
+        <td>{{ revision.title }}</td>
+        <td>{{ revision.note }}{% if revision.restored_from %} ({% blocktranslate with n=revision.restored_from.number %}copy of version {{ n }}{% endblocktranslate %}){% endif %}</td>
+        <td>
+          {% if not forloop.last %}<a href="{% url 'admin:website_cms_page_compare' page.pk locale %}?from={{ revision.number|add:'-1' }}&amp;to={{ revision.number }}">{% translate "Compare with previous" %}</a>{% endif %}
+          {% if revision.pk != page_locale.latest_revision_id %}
+          <form method="post" action="{% url 'admin:website_cms_page_rollback' page.pk locale revision.number %}" style="display:inline">{% csrf_token %}
+            <button type="submit">{% blocktranslate with n=revision.number %}Restore version {{ n }}{% endblocktranslate %}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

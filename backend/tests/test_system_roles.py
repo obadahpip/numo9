@@ -1,4 +1,5 @@
-"""System roles seeded with default permission sets (A-03-T03). Acceptance: 15 system roles."""
+"""System roles seeded with default permission sets (A-03-T03). Acceptance: 15 system roles —
+16 since the platform content editor of the website CMS (Q-03-T11)."""
 
 from __future__ import annotations
 
@@ -29,9 +30,9 @@ PLATFORM_PERMS = {p.key for p in catalogue if p.scope == Scope.PLATFORM}
 
 def test_fifteen_system_roles_are_seeded() -> None:
     system = Role.objects.filter(is_system=True)
-    assert system.count() == 15
+    assert system.count() == 16
     by_scope = {s: set(system.filter(scope=s).values_list("key", flat=True)) for s in Scope}
-    assert by_scope[Scope.PLATFORM] == {"platform_owner", "platform_support"}
+    assert by_scope[Scope.PLATFORM] == {"platform_owner", "platform_support", "content_editor"}
     # The membership roles of A-01 are exactly the practice and organisation system roles.
     assert by_scope[Scope.PRACTICE] == set(PracticeRole.values)
     assert by_scope[Scope.ORGANISATION] == set(OrganisationRole.values)

@@ -5,7 +5,7 @@
 
 The page is generated from the catalogue in code (every app's ``permissions.py``) and the system
 roles' rules — never edited by hand. It lists, per module, every permission with its English and
-French label, risk, scope and owner-only flag, and which of the 15 system roles give it. CI runs
+French label, risk, scope and owner-only flag, and which of the system roles give it. CI runs
 ``--check`` in the backend job (the page must match the code) and ``mkdocs build --strict`` in
 the docs job (the page must build).
 """

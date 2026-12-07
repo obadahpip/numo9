@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/hero.schema.json",
+  "title": "Hero",
+  "description": "Top-of-page band: one heading, one primary action, optional second action and image.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "hero"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heading",
+        "primary_cta"
+      ],
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "heading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/short_text"
+        },
+        "subheading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/plain_text"
+        },
+        "primary_cta": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/link"
+        },
+        "secondary_cta": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/link"
+        },
+        "image": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/media"
+        },
+        "tone": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/tone"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "data": {
+        "eyebrow": "Canadian accounting, built for accountants",
+        "heading": "Numbers build a brighter tomorrow",
+        "subheading": "Books, GST/HST, payroll and inventory in one place — free for accountants.",
+        "primary_cta": {
+          "label": "Start free trial",
+          "href": "/signup"
+        },
+        "secondary_cta": {
+          "label": "Try the demo",
+          "href": "/demo"
+        },
+        "tone": "dark"
+      }
+    }
+  ]
+}

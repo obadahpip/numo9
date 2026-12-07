@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/common.schema.json",
+  "title": "Shared definitions of the Numo9 CMS blocks",
+  "$defs": {
+    "short_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "\\S"
+    },
+    "plain_text": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "rich_text": {
+      "type": "string",
+      "maxLength": 50000,
+      "contentMediaType": "text/html",
+      "description": "HTML, sanitised on save (nh3 allow-list): no scripts, no event handlers, no inline styles."
+    },
+    "href": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(/[^\\s]*|https://[^\\s]+|mailto:[^\\s]+|#[A-Za-z][A-Za-z0-9_-]*)$",
+      "description": "A site path (/pricing), an https:// address, a mailto: address or an #anchor; never javascript: or http://."
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "href"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "\\S"
+        },
+        "href": {
+          "$ref": "#/$defs/href"
+        }
+      }
+    },
+    "media": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Public id of a MediaAsset; its alt text comes from the media library."
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "light",
+        "dark",
+        "brand"
+      ],
+      "default": "light",
+      "description": "light = white surface; dark = black surface; brand = yellow surface with black text."
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "accounting",
+        "tax",
+        "payroll",
+        "inventory",
+        "finance",
+        "practice",
+        "portal"
+      ]
+    },
+    "icon": {
+      "type": "string",
+      "enum": [
+        "ledger",
+        "receipt",
+        "bank",
+        "tax",
+        "payroll",
+        "inventory",
+        "finance",
+        "people",
+        "shield",
+        "chart",
+        "clock",
+        "sparkle",
+        "globe",
+        "document",
+        "check"
+      ]
+    }
+  }
+}

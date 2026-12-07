@@ -1,4 +1,4 @@
-"""The 15 system roles and their default permission sets (A-03-T03).
+"""The 16 system roles and their default permission sets (A-03-T03; content editor Q-03-T11).
 
 System roles are defined here, in code, and seeded by migration ``0002_seed_system_roles``. Their
 permission sets are **rules over the catalogue**, not fixed lists: when an app declares new
@@ -118,6 +118,13 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
             "platform.impersonate",
             "platform.audit.view",
         ),
+    ),
+    SystemRole(
+        PLATFORM,
+        "content_editor",
+        _("Content editor"),
+        _("Edits and publishes the public website: pages, blog, FAQ and media."),
+        _keys("platform.cms.edit"),
     ),
     # ---- practice (accountants) ----
     SystemRole(

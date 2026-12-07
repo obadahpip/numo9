@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/feature_grid.schema.json",
+  "title": "Feature grid",
+  "description": "Two to four columns of short features, each with an optional icon and link.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "feature_grid"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "heading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/short_text"
+        },
+        "intro": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/plain_text"
+        },
+        "columns": {
+          "type": "integer",
+          "enum": [
+            2,
+            3,
+            4
+          ],
+          "default": 3
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "body"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "\\S"
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "icon": {
+                "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/icon"
+              },
+              "link": {
+                "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/link"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "feature-grid-1",
+      "type": "feature_grid",
+      "data": {
+        "heading": "Why teams switch",
+        "columns": 3,
+        "items": [
+          {
+            "title": "Revisions, not voids",
+            "body": "Change an approved invoice and keep every earlier version.",
+            "icon": "document"
+          },
+          {
+            "title": "Bank accounts without feeds",
+            "body": "Import a statement and keep working — nothing locks.",
+            "icon": "bank"
+          },
+          {
+            "title": "Two books",
+            "body": "Accounting and tax books side by side, one set of entries.",
+            "icon": "ledger"
+          }
+        ]
+      }
+    }
+  ]
+}

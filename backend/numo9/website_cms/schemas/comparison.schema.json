@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.numo9.ca/cms/comparison.schema.json",
+  "title": "Comparison table",
+  "description": "Rows of capabilities compared across two to four columns (yes / no or short text per cell).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,39}$"
+    },
+    "type": {
+      "const": "comparison"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "heading": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/short_text"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "\\S"
+              },
+              "highlight": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "values"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "\\S"
+              },
+              "values": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "note": {
+          "$ref": "https://schemas.numo9.ca/cms/common.schema.json#/$defs/plain_text"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "comparison-1",
+      "type": "comparison",
+      "data": {
+        "heading": "Numo9 compared with a spreadsheet",
+        "columns": [
+          {
+            "label": "Numo9",
+            "highlight": true
+          },
+          {
+            "label": "Spreadsheet"
+          }
+        ],
+        "rows": [
+          {
+            "label": "GST/HST return prepared from your books",
+            "values": [
+              true,
+              false
+            ]
+          },
+          {
+            "label": "Invoice revisions with history",
+            "values": [
+              true,
+              false
+            ]
+          },
+          {
+            "label": "Price",
+            "values": [
+              "From the pricing page",
+              "Free"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
