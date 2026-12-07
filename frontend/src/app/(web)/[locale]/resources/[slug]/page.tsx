@@ -12,6 +12,7 @@ import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/local
 import { longDate } from "@/web/resources/date";
 import { resourcesMessages as m } from "@/web/resources/messages";
 import { ButtonLink, CtaBand, Section } from "@/web/ui";
+import { alternatesFor, articlePaths } from "@/web/seo/alternates";
 
 interface Params {
   params: Promise<{ locale: string; slug: string }>;
@@ -35,9 +36,13 @@ async function resolve(params: Params["params"]) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { post } = await resolve(params);
+  const { segment, post } = await resolve(params);
   if (post === null) return {};
-  return { title: post.title, description: post.meta_description || undefined };
+  return {
+    title: post.title,
+    description: post.meta_description || undefined,
+    alternates: alternatesFor(segment, articlePaths(segment, post)),
+  };
 }
 
 /**

@@ -13,6 +13,7 @@ import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/local
 import { LEGAL_LINKS } from "@/web/nav";
 import { longDate } from "@/web/resources/date";
 import { Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
 
 interface Params {
   params: Promise<{ locale: string; doc: string }>;
@@ -35,10 +36,14 @@ async function resolve(params: Params["params"]) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const [{ page, link }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
+  const [{ segment, doc, page, link }, fm] = await Promise.all([
+    resolve(params),
+    getFormatMessage(),
+  ]);
   return {
     title: page?.meta_title || fm(link.label),
     description: page?.meta_description || undefined,
+    alternates: webAlternates(segment, `/legal/${doc}`),
     // a page without its final text is never indexed
     robots: !page || page.preview ? { index: false, follow: true } : undefined,
   };

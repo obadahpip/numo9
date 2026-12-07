@@ -12,6 +12,7 @@ import { WEB_PRODUCTS } from "@/web/nav";
 import { productMessages as m } from "@/web/products/messages";
 import { ProductTiles } from "@/web/products/ProductTiles";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
 
 interface Params {
   params: Promise<{ locale: string; product: string }>;
@@ -34,10 +35,14 @@ async function resolve(params: Params["params"]) {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const [{ page, info }, fm] = await Promise.all([resolve(params), getFormatMessage()]);
+  const [{ segment, code, page, info }, fm] = await Promise.all([
+    resolve(params),
+    getFormatMessage(),
+  ]);
   return {
     title: page?.meta_title || fm(info.name),
     description: page?.meta_description || fm(info.line),
+    alternates: webAlternates(segment, `/products/${code}`),
     robots: page?.preview ? { index: false, follow: false } : undefined,
   };
 }

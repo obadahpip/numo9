@@ -10,10 +10,21 @@ import { FeatureMatrix } from "@/web/pricing/FeatureMatrix";
 import { pricingMessages as m } from "@/web/pricing/messages";
 import { PricingView } from "@/web/pricing/PricingView";
 import { Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const segment = isWebSegment(locale) ? locale : "en";
   const fm = await getFormatMessage();
-  return { title: fm(m.title), description: fm(m.lead) };
+  return {
+    title: fm(m.title),
+    description: fm(m.lead),
+    alternates: webAlternates(segment, "/pricing"),
+  };
 }
 
 /**

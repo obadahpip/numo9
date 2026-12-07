@@ -6,10 +6,21 @@ import { FunnelShell } from "@/web/funnel/FunnelShell";
 import { trialMessages as t } from "@/web/funnel/trialMessages";
 import { TrialFunnel } from "@/web/funnel/trialSteps";
 import { isWebSegment, WEB_LOCALES } from "@/web/locale";
+import { webAlternates } from "@/web/seo/alternates";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const segment = isWebSegment(locale) ? locale : "en";
   const fm = await getFormatMessage();
-  return { title: fm(t.pageTitle), robots: { index: false } };
+  return {
+    title: fm(t.pageTitle),
+    robots: { index: false },
+    alternates: webAlternates(segment, "/start/trial"),
+  };
 }
 
 const one = (value: string | string[] | undefined) =>

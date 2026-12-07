@@ -11,10 +11,17 @@ import { WebIcon, type WebIconName } from "@/web/icons";
 import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
 import { WEB_PRODUCTS } from "@/web/nav";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
+import { webAlternates } from "@/web/seo/alternates";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const segment = isWebSegment(locale) ? locale : "en";
   const fm = await getFormatMessage();
-  return { description: fm(m.heroLead) };
+  return { description: fm(m.heroLead), alternates: webAlternates(segment, "/") };
 }
 
 /**

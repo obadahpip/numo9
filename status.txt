@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2165   Remaining: 622   Progress: 77.68%
+TOTAL ATOMIC TASKS: 2787   Completed: 2166   Remaining: 621   Progress: 77.72%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2797,7 +2797,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ Q-04-T02 — Caddy config for subdomains, TLS, HSTS preload-ready, redirects apex → www   [Caddy configuration, offline rule checks and the CI validate step are delivered; the acceptance scans (SSL Labs A+, securityheaders.com A) need the live server and domain (S-02-T02 / S-02-T06), not available here.]
 ❌ Q-04-T03 — Mail DNS: SPF, DKIM (transactional provider), DMARC p=quarantine with rua reporting; verify with checkdmarc   [records, offline checks, the platform DMARC harness and the live record check are delivered and tested with a faked receiver / resolver; the records are not published (provider SP-03 not chosen, no live domain), so the harness pass and checkdmarc against the real domain remain for go-live.]
 ✅ Q-04-T04 — robots.txt per environment (staging noindex + basic auth)
-❌ Q-04-T05 — next-sitemap with locale alternates; canonical tags
+✅ Q-04-T05 — next-sitemap with locale alternates; canonical tags
 ❌ Q-04-T06 — hreflang en-CA/fr-CA/x-default on every page
 ❌ Q-04-T07 — JSON-LD generators (schema-dts typed) — Organization, SoftwareApplication+Offers from live prices, FAQPage, BreadcrumbList, Article
 ❌ Q-04-T08 — Meta titles/descriptions from CMS with length validation
