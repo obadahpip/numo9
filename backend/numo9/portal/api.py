@@ -18,6 +18,10 @@ Organisation-scoped (``o/<org>/portal/…``: tenant sweep), every view behind ``
 - ``GET o/<org>/portal/loans`` — loans [v2.1] (O-05-T08, ``loans.py``): balance, next payment,
   interest year to date — the FN-05 reports' figures; ``finance.loans.view``,
   ``finance.reports.read``.
+- ``GET o/<org>/portal/account`` — the subscription & package panel (O-05-T09, ``account.py``):
+  the U-03 entitlements, the U-04 billing overview, the founding slot and the product / feature
+  matrix; ``organisation.billing.view`` (owners), ``portal.home.read`` (a read: open while the
+  organisation is read-only).
 - ``GET o/<org>/portal/home`` — "What needs you" (O-05-T04, ``home.home``): the action feed, the
   KPI tiles (cash, owed to you, to pay, next deadline — each available / gated / forbidden), the
   mini-calendar data and the navigation counts.
@@ -245,6 +249,21 @@ class PortalLoansView(PortalView):
 
         organisation = portal_of(request).organisation
         return Response(loan_rows(organisation, organisation_today(organisation)))
+
+
+class PortalAccountView(PortalView):
+    required_feature = HOME
+
+    @requires_permission("organisation.billing.view")
+    @extend_schema(
+        operation_id="portal_account",
+        summary="Your Numo9 package: products, renewal, trial, founding badge, matrix, invoices",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from .account import account
+
+        return Response(account(portal_of(request).organisation))
 
 
 class MyPortalOrganisationSerializer(serializers.Serializer[Any]):

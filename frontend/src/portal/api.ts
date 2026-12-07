@@ -145,6 +145,64 @@ export interface PortalLoans {
   report_href: string;
 }
 
+export interface MatrixProduct {
+  code: string;
+  name: string;
+  kind: string;
+  included: boolean;
+  read_only: boolean;
+  packages: { code: string; name: string }[];
+  features: { key: string; description: string; included: boolean }[];
+}
+
+export interface PortalAccount {
+  entitlements: {
+    mode: string;
+    reason: string;
+    since: string | null;
+    package: string | null;
+    package_name: string | null;
+    status: string | null;
+    founding: boolean;
+    products: string[];
+    read_products: string[];
+    trial_ends_at: string | null;
+    trial_days_left: number | null;
+    grace_until: string | null;
+  };
+  product_names: Record<string, string>;
+  subscription: {
+    status: string;
+    package: { code: string; name: string } | null;
+    interval: string;
+    amount_cents: number | null;
+    current_period_end: string | null;
+    cancel_at_period_end: boolean;
+    payment_method_type: string;
+    grace_until: string | null;
+    paying: boolean;
+  } | null;
+  pending_change: {
+    package: { code: string; name: string };
+    interval: string;
+    effective_at: string;
+  } | null;
+  invoices: {
+    id: string;
+    number: string;
+    status: string;
+    issued_at: string | null;
+    total_cents: number;
+    currency: string;
+    pdf_url: string;
+    hosted_url: string;
+  }[];
+  billing_available: boolean;
+  founding: { slot: number } | null;
+  matrix: MatrixProduct[];
+  compare_href: string;
+}
+
 export interface ApiFailure {
   detail?: string;
   code?: string;
@@ -163,6 +221,7 @@ export const portalApi = {
     ),
   taxes: (org: string) => apiRequest<PortalTaxes>(portalUrl(org, "taxes")),
   loans: (org: string) => apiRequest<PortalLoans>(portalUrl(org, "loans")),
+  account: (org: string) => apiRequest<PortalAccount>(portalUrl(org, "account")),
   /** A new P-02 pay link of the invoice (its URL is answered once). */
   payLink: (org: string, id: string) =>
     apiRequest<{ url?: string; detail?: string }>(
