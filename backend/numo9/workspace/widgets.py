@@ -11,7 +11,9 @@ filters that list exactly those organisations (V-04-T07):
   who manage staff; its drill-down is the staff list.
 
 ``workload`` (T04) — per active staff member: the organisations they're assigned to (directly or
-through groups, within the dashboard's scope) and their open tasks (0 until tasks exist).
+through groups, within the dashboard's scope) and their open and overdue tasks from the registered
+task counter (O-06-T11 registers the staff task board's; 0 without one), with the drill-down to
+that member's open tasks.
 ``deadlines`` (T05) — the next 30 days' filing and remittance deadlines from the registered
 deadline providers (G-03a GST/HST, N-07 payroll …); none in Phase 0, so an empty list.
 """
@@ -86,24 +88,42 @@ def workload(ctx: DashboardContext) -> WidgetAnswer:
     members = PracticeMember.objects.filter(
         practice=ctx.practice, suspended_at__isnull=True
     ).select_related("user")
+    people = list(members)
+    tasks = _task_counter(ctx, people) if _task_counter is not None else {}
     items: list[dict[str, Any]] = []
-    for member in members:
+    for member in people:
         count = len(member_organisations(member) & visible)
-        items.append(
-            {
-                "id": str(member.user.public_id),
-                "name": member.user.name or member.user.email,
-                "role": member.role,
-                "organisations": count,
-                "open_tasks": open_tasks(member),
-            }
-        )
+        open_count, overdue = tasks.get(member.pk, (0, 0))
+        item: dict[str, Any] = {
+            "id": str(member.user.public_id),
+            "name": member.user.name or member.user.email,
+            "role": member.role,
+            "organisations": count,
+            "open_tasks": open_count,
+            "overdue_tasks": overdue,
+        }
+        if _task_counter is not None:
+            item["tasks_href"] = (
+                f"/p/{ctx.practice.public_id}/tasks?staff={member.user.public_id}&view=list&open=yes"
+            )
+        items.append(item)
     items.sort(key=lambda item: (-item["organisations"], item["name"].lower()))
     return WidgetAnswer(count=len(items), items=items)
 
 
+#: ``counter(ctx, members) -> {member pk: (open tasks, overdue tasks)}`` — the staff task board
+#: (O-06-T11) registers it; without one every member has 0.
+TaskCounter = Callable[[DashboardContext, list[Any]], dict[int, tuple[int, int]]]
+_task_counter: TaskCounter | None = None
+
+
+def register_task_counter(counter: TaskCounter | None) -> None:
+    global _task_counter
+    _task_counter = counter
+
+
 def open_tasks(member: Any) -> int:
-    """Open tasks of the member: none until tasks exist (practice management, Phase 4)."""
+    """Open tasks of the member when no task counter is registered (kept for callers)."""
     return 0
 
 

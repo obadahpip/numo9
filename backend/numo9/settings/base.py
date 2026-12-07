@@ -1009,6 +1009,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.practice.request_reminders",
         "schedule": crontab(minute=37, hour=13),  # 13:37 UTC = 08:37 / 09:37 Toronto
     },
+    # Staff task generators (O-06-T04): one task per engagement deliverable, deadline due within
+    # the practice's lead time and document request with uploads to review — idempotent per source.
+    "numo9.practice.task_generators": {
+        "task": "numo9.practice.task_generators",
+        "schedule": crontab(minute=47, hour=10),  # 10:47 UTC = 05:47 / 06:47 Toronto
+    },
     # Online payments (P-01-T12): every 5 minutes, ask Stripe about each connected account (status
     # and reachability) so the status card reads fresh local data and never calls Stripe itself.
     # Automatic collection (P-04-T07): due collections hourly, each organisation on its own date

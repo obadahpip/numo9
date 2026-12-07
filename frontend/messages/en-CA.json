@@ -3452,7 +3452,9 @@
     "openPayrollLabel": "Open payroll: {title}",
     "payrollSplit": "Payroll due {payroll} · remittances due {remittances}",
     "openRequests": "Open the requests",
-    "openRequestsLabel": "Open the requests: {title}"
+    "openRequestsLabel": "Open the requests: {title}",
+    "workloadOverdue": "{count, plural, one {# overdue} other {# overdue}}",
+    "workloadTasks": "View {name}'s tasks"
   },
   "demo": {
     "bar": {
@@ -7003,7 +7005,15 @@
       "help": "Single-key shortcuts don't work while you're typing in a field.",
       "keys": "Keys",
       "later": "Coming soon",
-      "title": "Keyboard shortcuts"
+      "title": "Keyboard shortcuts",
+      "taskDone": "Mark done / reopen",
+      "taskGo": "Go to the tasks (from any practice page)",
+      "taskMove": "Move the task to the previous / next column",
+      "taskNew": "New task (focus quick-add)",
+      "taskNext": "Next / previous task",
+      "taskOpen": "Open the task",
+      "taskViews": "Board / list",
+      "tasks": "Practice task board (Tasks page)"
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
@@ -7016,7 +7026,9 @@
       "requests": "Document requests",
       "requestsHint": "Practice page — checklists of documents sent to clients · g r",
       "deadlines": "Deadlines",
-      "deadlinesHint": "Practice page — every client's filing and payment due dates"
+      "deadlinesHint": "Practice page — every client's filing and payment due dates",
+      "tasks": "Tasks",
+      "tasksHint": "Practice page — staff task board, list and workload · g t"
     }
   },
   "periodClose": {
@@ -10101,7 +10113,8 @@
       "engagements": "Engagements",
       "requests": "Requests",
       "deadlines": "Deadlines",
-      "serviceSales": "Service sales"
+      "serviceSales": "Service sales",
+      "tasks": "Tasks"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -15460,5 +15473,134 @@
     "watchHow": "Watch how",
     "watchHowLabel": "Watch how: {chapter}",
     "sessionName": "{id} — {title}"
+  },
+  "practiceTasks": {
+    "breadcrumb": "Tasks",
+    "card": "{title}, {organisation}, {status}",
+    "close": "Close",
+    "column": "{status}, {count, plural, one {# task} other {# tasks}}",
+    "dueFilter": {
+      "none": "No due date",
+      "overdue": "Overdue",
+      "today": "Today",
+      "week": "Next 7 days"
+    },
+    "dueOn": "Due {date}",
+    "empty": "No tasks match these filters.",
+    "failed": "The task couldn't be changed. Try again.",
+    "filter": {
+      "allClients": "All clients",
+      "allGroups": "All groups",
+      "anyDue": "Any time",
+      "due": "Due",
+      "group": "Group",
+      "organisation": "Client",
+      "reassign": "Only tasks needing reassignment",
+      "staff": "Staff",
+      "staffAll": "Everyone",
+      "staffMe": "My tasks"
+    },
+    "filters": "Filters",
+    "intro": "Your work and your team's: tasks you add and those made from engagements, deadlines and documents to review.",
+    "keyboard": "Keyboard: n new task · j / k next / previous task · ← / → move the task to the previous / next column · x done · Enter open · b / l board / list.",
+    "loadFailed": "The tasks couldn't be loaded.",
+    "loading": "Loading tasks…",
+    "markDone": "Mark done",
+    "moved": "“{title}” moved to {status}.",
+    "needsReassignment": "Needs reassignment",
+    "noDue": "No due date",
+    "overLimit": "Over the WIP limit",
+    "overdue": "Overdue",
+    "panel": {
+      "add": "Add",
+      "addItem": "Add an item",
+      "assignee": "Assignee",
+      "assigneeHint": "Only people who can access this client are listed.",
+      "checklist": "Checklist ({done} / {total})",
+      "description": "Description",
+      "due": "Due date",
+      "priority": "Priority",
+      "save": "Save",
+      "source": "Source",
+      "sourceGone": "{label} (deleted)",
+      "status": "Status",
+      "timeZone": "Time zone: {zone}"
+    },
+    "practiceTask": "Practice",
+    "priority": {
+      "high": "High",
+      "low": "Low",
+      "normal": "Normal",
+      "urgent": "Urgent"
+    },
+    "reopen": "Reopen",
+    "retry": "Try again",
+    "source": {
+      "deadline": "Deadline",
+      "documentRequest": "Document request",
+      "engagement": "Engagement",
+      "manual": "Manual"
+    },
+    "status": {
+      "doing": "Doing",
+      "done": "Done",
+      "todo": "To do",
+      "waiting": "Waiting on client"
+    },
+    "title": "Tasks",
+    "unassigned": "Unassigned",
+    "view": {
+      "board": "Board",
+      "list": "List"
+    },
+    "views": "View",
+    "wip": "{count} / WIP {limit}",
+    "progress": "{done} / {total}",
+    "added": "“{title}” added.",
+    "list": {
+      "assignee": "Assignee",
+      "caption": "Tasks",
+      "client": "Client",
+      "due": "Due",
+      "keyboard": "Keyboard: j / k next / previous row · x done · Enter open · n new task.",
+      "source": "Source",
+      "status": "Status",
+      "task": "Task"
+    },
+    "quickAdd": {
+      "client": "For",
+      "due": "Due {date} ({zone})",
+      "hint": "Type the task and, if you like, when it's due: “fri”, “tomorrow”, “next monday”, “in 3 days”, “2026-11-14”, “14 nov”. Press n to come here.",
+      "label": "Add a task",
+      "noDue": "No due date",
+      "submit": "Add"
+    },
+    "bulk": {
+      "assignee": "New assignee",
+      "bar": "Selected tasks",
+      "clear": "Clear selection",
+      "confirm": "{count, plural, =0 {Nothing to reassign} one {Reassign # task} other {Reassign # tasks}}",
+      "lines": "One line per selected task",
+      "move": "{before} → {after}",
+      "outcome": {
+        "change": "Change",
+        "changed": "Reassigned",
+        "failed": "Failed",
+        "noChange": "No change",
+        "skipped": "Skipped"
+      },
+      "preview": "Preview",
+      "previewTotals": "{change} will change · {same} already assigned · {skipped} skipped",
+      "reassign": "Reassign…",
+      "resultTotals": "Done: {changed} reassigned · {same} unchanged · {skipped} skipped · {failed} failed",
+      "select": "Select “{title}”",
+      "selectAll": "Select every task shown",
+      "selected": "{count, plural, one {# selected} other {# selected}}",
+      "stepPreview": "Step 1 — Preview: nothing is changed yet.",
+      "stepResult": "Step 2 — Result for each task.",
+      "title": "{count, plural, one {Reassign # task} other {Reassign # tasks}}",
+      "unknownTask": "Unknown task"
+    },
+    "cancel": "Cancel"
   }
 }

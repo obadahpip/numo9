@@ -103,3 +103,36 @@ REQUESTS_REVIEW = register(
         Scope.PRACTICE,
     )
 )
+
+# Staff tasks (O-06-T07): every practice role sees the tasks of the clients it may access (and the
+# practice's own tasks); accountants, reviewers and payroll specialists work them (create, edit,
+# move, assign within access); bulk reassignment across staff is the practice admins'.
+TASKS_VIEW = register(
+    Permission(
+        "practice.tasks.view",
+        _("See the staff tasks of the clients you work on"),
+        "practice",
+        Risk.LOW,
+        Scope.PRACTICE,
+    )
+)
+
+TASKS_MANAGE = register(
+    Permission(
+        "practice.tasks.manage",
+        _("Create, change, move and assign staff tasks"),
+        "practice",
+        Risk.MEDIUM,
+        Scope.PRACTICE,
+    )
+)
+
+TASKS_REASSIGN = register(
+    Permission(
+        "practice.tasks.reassign",
+        _("Reassign many staff tasks at once"),
+        "practice",
+        Risk.MEDIUM,
+        Scope.PRACTICE,
+    )
+)

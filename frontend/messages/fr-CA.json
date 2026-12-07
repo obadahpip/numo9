@@ -3452,7 +3452,9 @@
     "openPayrollLabel": "Ouvrir la paie : {title}",
     "payrollSplit": "Paie à faire {payroll} · versements à faire {remittances}",
     "openRequests": "Ouvrir les demandes",
-    "openRequestsLabel": "Ouvrir les demandes : {title}"
+    "openRequestsLabel": "Ouvrir les demandes : {title}",
+    "workloadOverdue": "{count, plural, one {# en retard} other {# en retard}}",
+    "workloadTasks": "Voir les tâches de {name}"
   },
   "demo": {
     "bar": {
@@ -7003,7 +7005,15 @@
       "help": "Single-key shortcuts don't work while you're typing in a field.",
       "keys": "Keys",
       "later": "Coming soon",
-      "title": "Keyboard shortcuts"
+      "title": "Keyboard shortcuts",
+      "taskDone": "Marquer comme terminée / rouvrir",
+      "taskGo": "Aller aux tâches (depuis toute page du cabinet)",
+      "taskMove": "Déplacer la tâche vers la colonne précédente / suivante",
+      "taskNew": "Nouvelle tâche (ajout rapide)",
+      "taskNext": "Tâche suivante / précédente",
+      "taskOpen": "Ouvrir la tâche",
+      "taskViews": "Tableau / liste",
+      "tasks": "Tableau des tâches du cabinet (page Tâches)"
     },
     "shortcut": "Shortcut {keys}",
     "start": "Type a name, an account code or an amount.",
@@ -7016,7 +7026,9 @@
       "requests": "Demandes de documents",
       "requestsHint": "Page du cabinet — listes de documents envoyées aux clients · g r",
       "deadlines": "Échéances",
-      "deadlinesHint": "Page du cabinet — dates de production et de paiement de chaque client"
+      "deadlinesHint": "Page du cabinet — dates de production et de paiement de chaque client",
+      "tasks": "Tâches",
+      "tasksHint": "Page du cabinet — tableau des tâches, liste et charge de travail · g t"
     }
   },
   "periodClose": {
@@ -10101,7 +10113,8 @@
       "engagements": "Mandats",
       "requests": "Demandes",
       "deadlines": "Échéances",
-      "serviceSales": "Ventes de services"
+      "serviceSales": "Ventes de services",
+      "tasks": "Tâches"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -15460,5 +15473,134 @@
     "watchHow": "Voir comment",
     "watchHowLabel": "Voir comment : {chapter}",
     "sessionName": "{id} — {title}"
+  },
+  "practiceTasks": {
+    "breadcrumb": "Tâches",
+    "card": "{title}, {organisation}, {status}",
+    "close": "Fermer",
+    "column": "{status}, {count, plural, one {# tâche} other {# tâches}}",
+    "dueFilter": {
+      "none": "Sans échéance",
+      "overdue": "En retard",
+      "today": "Aujourd’hui",
+      "week": "7 prochains jours"
+    },
+    "dueOn": "Échéance : {date}",
+    "empty": "Aucune tâche ne correspond à ces filtres.",
+    "failed": "La tâche n’a pas pu être modifiée. Réessayez.",
+    "filter": {
+      "allClients": "Tous les clients",
+      "allGroups": "Tous les groupes",
+      "anyDue": "N’importe quand",
+      "due": "Échéance",
+      "group": "Groupe",
+      "organisation": "Client",
+      "reassign": "Seulement les tâches à réassigner",
+      "staff": "Personnel",
+      "staffAll": "Tout le monde",
+      "staffMe": "Mes tâches"
+    },
+    "filters": "Filtres",
+    "intro": "Votre travail et celui de votre équipe : les tâches que vous ajoutez et celles créées à partir des mandats, des échéances et des documents à réviser.",
+    "keyboard": "Clavier : n nouvelle tâche · j / k tâche suivante / précédente · ← / → déplacer la tâche vers la colonne précédente / suivante · x terminée · Entrée ouvrir · b / l tableau / liste.",
+    "loadFailed": "Les tâches n’ont pas pu être chargées.",
+    "loading": "Chargement des tâches…",
+    "markDone": "Marquer comme terminée",
+    "moved": "« {title} » déplacée vers {status}.",
+    "needsReassignment": "À réassigner",
+    "noDue": "Sans échéance",
+    "overLimit": "Limite de travail en cours dépassée",
+    "overdue": "En retard",
+    "panel": {
+      "add": "Ajouter",
+      "addItem": "Ajouter un élément",
+      "assignee": "Responsable",
+      "assigneeHint": "Seules les personnes ayant accès à ce client sont proposées.",
+      "checklist": "Liste de contrôle ({done} / {total})",
+      "description": "Description",
+      "due": "Date d’échéance",
+      "priority": "Priorité",
+      "save": "Enregistrer",
+      "source": "Source",
+      "sourceGone": "{label} (supprimé)",
+      "status": "Statut",
+      "timeZone": "Fuseau horaire : {zone}"
+    },
+    "practiceTask": "Cabinet",
+    "priority": {
+      "high": "Haute",
+      "low": "Basse",
+      "normal": "Normale",
+      "urgent": "Urgente"
+    },
+    "reopen": "Rouvrir",
+    "retry": "Réessayer",
+    "source": {
+      "deadline": "Échéance",
+      "documentRequest": "Demande de documents",
+      "engagement": "Mandat",
+      "manual": "Manuelle"
+    },
+    "status": {
+      "doing": "En cours",
+      "done": "Terminée",
+      "todo": "À faire",
+      "waiting": "En attente du client"
+    },
+    "title": "Tâches",
+    "unassigned": "Non attribuée",
+    "view": {
+      "board": "Tableau",
+      "list": "Liste"
+    },
+    "views": "Affichage",
+    "wip": "{count} / limite {limit}",
+    "progress": "{done} / {total}",
+    "added": "« {title} » ajoutée.",
+    "list": {
+      "assignee": "Responsable",
+      "caption": "Tâches",
+      "client": "Client",
+      "due": "Échéance",
+      "keyboard": "Clavier : j / k ligne suivante / précédente · x terminée · Entrée ouvrir · n nouvelle tâche.",
+      "source": "Source",
+      "status": "Statut",
+      "task": "Tâche"
+    },
+    "quickAdd": {
+      "client": "Pour",
+      "due": "Échéance : {date} ({zone})",
+      "hint": "Tapez la tâche et, si vous voulez, son échéance : « vendredi », « demain », « lundi prochain », « dans 3 jours », « 2026-11-14 », « 14 nov ». Appuyez sur n pour venir ici.",
+      "label": "Ajouter une tâche",
+      "noDue": "Sans échéance",
+      "submit": "Ajouter"
+    },
+    "bulk": {
+      "assignee": "Nouvelle personne responsable",
+      "bar": "Tâches sélectionnées",
+      "clear": "Effacer la sélection",
+      "confirm": "{count, plural, =0 {Rien à réattribuer} one {Réattribuer # tâche} other {Réattribuer # tâches}}",
+      "lines": "Une ligne par tâche sélectionnée",
+      "move": "{before} → {after}",
+      "outcome": {
+        "change": "Changement",
+        "changed": "Réattribuée",
+        "failed": "Échec",
+        "noChange": "Aucun changement",
+        "skipped": "Ignorée"
+      },
+      "preview": "Aperçu",
+      "previewTotals": "{change} changeront · {same} déjà attribuées · {skipped} ignorées",
+      "reassign": "Réattribuer…",
+      "resultTotals": "Terminé : {changed} réattribuées · {same} inchangées · {skipped} ignorées · {failed} en échec",
+      "select": "Sélectionner « {title} »",
+      "selectAll": "Sélectionner toutes les tâches affichées",
+      "selected": "{count, plural, one {# sélectionnée} other {# sélectionnées}}",
+      "stepPreview": "Étape 1 — Aperçu : rien n’est encore modifié.",
+      "stepResult": "Étape 2 — Résultat pour chaque tâche.",
+      "title": "{count, plural, one {Réattribuer # tâche} other {Réattribuer # tâches}}",
+      "unknownTask": "Tâche inconnue"
+    },
+    "cancel": "Annuler"
   }
 }

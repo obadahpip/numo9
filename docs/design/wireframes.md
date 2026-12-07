@@ -5357,6 +5357,108 @@ Rules fixed here (binding for O-04-T02 … T17):
 | 3 | List | The next rows — the same rows as the deadlines list |
 | 4 | Portal | The same exported component on the O-05 home |
 
+## O-06 · Staff task board (O-06-T01)
+
+Phase 4, deliverable O-06 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+O-06 card). Low-fidelity frames 650–653 for the board with its columns and WIP counts, the list
+with quick-add and natural due dates, the bulk reassign preview and per-row result (the V-03
+pattern) and the task panel with its checklist and source link, plus the workload widget of the
+practice home (V-04). Same conventions as above. Sample data continues O-01 … O-04 (Lakeview CPA,
+Ontario; clients Maple & Pine Supply Co., Northwind Ltd, Birch Dental, Lac-Brome Inc.; staff Sam
+Martin, Ana Kowalski, Kim Tran, Lee Roy). Xero's home "Tasks" widget is a plain list without
+organisation or staff dimension (card "current behaviour"), so the design is original.
+
+**Sign-off: pending — review with project lead.** No Figma access was available for this task.
+
+UNDERSTAND note (O-06):
+
+- **Who:** practice staff work their own tasks ("My tasks", the default view); practice admins
+  and leads also look across staff (filter by staff, organisation, group) and rebalance work with
+  bulk reassign; the practice home shows each member's workload.
+- **What exists:** O-02 engagements and the `engagement.engaged` event with the services'
+  deliverables (`events.ENGAGED_HOOKS`, O-02-T08: one item per `task` / `review` deliverable with
+  its due date); O-04 deadlines (natural key, status upcoming / due soon / overdue / filed / paid,
+  G-09 `PAID_HOOKS`); O-03 document requests whose uploaded items wait for review; the A-01 access
+  resolver (direct assignment, groups V-02, practice admins); the V-03 bulk preview → confirm →
+  per-row outcome pattern; the V-04 workload widget (open tasks 0 until now); A-09 global search
+  and keyboard help.
+- **Rules:** a task belongs to a practice and optionally an organisation; the assignee must be
+  able to access that organisation; generated tasks are idempotent per source; completing a source
+  (deadline filed / paid, engagement completed, request reviewed) completes linked tasks when the
+  practice's rule is on; losing access flags the task "needs reassignment"; a deleted source
+  leaves its snapshot label on the task.
+
+Rules fixed here (binding for O-06-T02 … T13):
+
+- **Columns / statuses:** To do, Doing, Waiting on client, Done; each column shows its count; a
+  WIP limit (Doing) is shown as `n / WIP m` and over the limit is said in text, not colour alone.
+- **Keyboard:** `n` new task (focuses quick-add), `j` / `k` next / previous task, `x` toggle
+  done, `←` / `→` move the focused card to the previous / next column (keyboard-only move), Enter
+  opens the panel, Esc closes it, `b` / `l` board / list; ignored while typing or in a dialog. The
+  keys are listed in the A-09 keyboard help.
+- **Quick-add:** the due date is read from the text ("fri", "tomorrow", "in 3 days",
+  "2026-11-14", "14 nov") in the organisation's time zone (else the practice's), shown before
+  Enter, and removed from the title.
+- **Assignee:** only practice members who can access the task's organisation are offered; a task
+  whose assignee loses access shows "Needs reassignment" and keeps its other data.
+- **Source:** a chip names the source (engagement deliverable, deadline, document request,
+  manual) and links to it; a deleted source keeps its snapshot label, without a link.
+- **Bulk reassign:** select rows (Shift-click range); preview lists change / no change / skipped
+  (with the reason) for the whole selection before anything is written; the result has one line
+  per task; one failure never rolls back the others; each change is audited.
+- **Workload:** per active staff member, open tasks and overdue tasks (overdue also as a number);
+  "View tasks" opens the list filtered by that member — the same count.
+
+### O-06.1 Board — columns, WIP counts, keyboard move
+
+![Task board](wireframes/o06-650-task-board.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Views | Board / List; "My tasks" is the default |
+| 2 | Filters | Staff, organisation, group, status, due, source, needs reassignment |
+| 3 | Column | To do / Doing / Waiting on client / Done with its count |
+| 4 | WIP | `n / WIP m`, amber at the limit, "over limit" text above it |
+| 5 | Focused card | `j` / `k` focus, `←` / `→` move column, `x` done |
+| 6 | Card | Title, organisation, due, source chip, assignee initials, flags |
+
+### O-06.2 List and quick-add
+
+![Task list and quick-add](wireframes/o06-651-task-list-quick-add.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Views | Board / List; My tasks default |
+| 2 | Filters | As on the board, kept in the URL |
+| 3 | Quick-add | Natural due date previewed in the organisation's time zone |
+| 4 | Selection | Checkbox, Shift-click range, `x` done, `j` / `k` focus |
+| 5 | Source | Link to the source, or its snapshot label when deleted |
+| 6 | Lost access | "Needs reassignment" with the assignee cleared |
+| 7 | Bulk bar | Reassign (preview → result), Mark done |
+
+### O-06.3 Bulk reassign — preview and result
+
+![Bulk reassign](wireframes/o06-652-bulk-reassign.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Assignee | Practice members (suspended excluded) |
+| 2 | Counts | Change / no change / skipped for the whole selection |
+| 3 | Skipped | Says why: no access, done, not found |
+| 4 | Result | One line per task, written per row, audited |
+| 5 | Close | Reloads the list; focus back to the bulk bar |
+
+### O-06.4 Task panel and workload widget
+
+![Task panel and workload](wireframes/o06-653-task-panel-workload.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Header | Title, organisation, status and priority |
+| 2 | Facts | Assignee (with access only), due and time zone, source, auto-complete rule |
+| 3 | Checklist | Items with done state; progress on the card |
+| 4 | Workload (V-04) | Open and overdue per member; "View tasks" opens the filtered list |
+
 ## Q-01 · Public website (Q-01-T03)
 
 Phase 4, deliverable Q-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,

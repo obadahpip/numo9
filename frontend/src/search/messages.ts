@@ -105,6 +105,46 @@ export const m = defineMessages({
     defaultMessage: "Coming soon",
     description: "Next to a shortcut whose screen isn't available yet",
   },
+  sheetTasks: {
+    id: "palette.sheet.tasks",
+    defaultMessage: "Practice task board (Tasks page)",
+    description: "Shortcut sheet section: keys of the staff task board (O-06-T12)",
+  },
+  taskNew: {
+    id: "palette.sheet.taskNew",
+    defaultMessage: "New task (focus quick-add)",
+    description: "Shortcut sheet: n on the task board",
+  },
+  taskNext: {
+    id: "palette.sheet.taskNext",
+    defaultMessage: "Next / previous task",
+    description: "Shortcut sheet: j / k on the task board",
+  },
+  taskMove: {
+    id: "palette.sheet.taskMove",
+    defaultMessage: "Move the task to the previous / next column",
+    description: "Shortcut sheet: ← / → on the task board",
+  },
+  taskDone: {
+    id: "palette.sheet.taskDone",
+    defaultMessage: "Mark done / reopen",
+    description: "Shortcut sheet: x on the task board",
+  },
+  taskOpen: {
+    id: "palette.sheet.taskOpen",
+    defaultMessage: "Open the task",
+    description: "Shortcut sheet: Enter on the task board",
+  },
+  taskViews: {
+    id: "palette.sheet.taskViews",
+    defaultMessage: "Board / list",
+    description: "Shortcut sheet: b / l on the task board",
+  },
+  taskGo: {
+    id: "palette.sheet.taskGo",
+    defaultMessage: "Go to the tasks (from any practice page)",
+    description: "Shortcut sheet: g then t",
+  },
   sheetHelp: {
     id: "palette.sheet.help",
     defaultMessage: "Single-key shortcuts don't work while you're typing in a field.",

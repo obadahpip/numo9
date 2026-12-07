@@ -245,3 +245,37 @@ it("the document requests tile opens the outstanding requests (O-03-T13)", async
     within(tile).getByRole("link", { name: "Open the requests: Outstanding document requests" }),
   ).toHaveAttribute("href", href);
 });
+
+it("the workload shows open and overdue tasks and links each member's tasks (O-06-T11)", async () => {
+  const href = `/p/${PRACTICE}/tasks?staff=u1&view=list&open=yes`;
+  serve(
+    dashboard({
+      widgets: [
+        widget({
+          key: "workload",
+          title: "Workload",
+          kind: "workload",
+          count: 1,
+          items: [
+            {
+              id: "u1",
+              name: "Sam Patel",
+              role: "accountant",
+              organisations: 3,
+              open_tasks: 9,
+              overdue_tasks: 3,
+              tasks_href: href,
+            },
+          ],
+        }),
+      ],
+    }),
+  );
+  renderWithIntl(<PracticeHomeScreen practice={PRACTICE} />);
+  expect(await screen.findByText("3 overdue")).toBeVisible();
+  expect(screen.getByText(/3 organisations · 9 open tasks/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "View Sam Patel's tasks" })).toHaveAttribute(
+    "href",
+    href,
+  );
+});
