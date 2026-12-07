@@ -153,7 +153,8 @@ organisation's `locale`, else en-CA (`locale_for`).
   (e.g. "Français" in the language switcher).
 - Styles use **logical** properties / Tailwind logical utilities (`ms-*`, `me-*`, `ps-*`, `pe-*`,
   `start-*`, `end-*`, `text-start`, `border-s`); physical left/right is a lint error in new code
-  (`tools/check_logical_css.py`, X-01-T21), with icons that imply direction mirrored by CSS.
+  (stylelint-use-logical on CSS, `tools/ci/check_logical_css.py` on Tailwind classes with a
+  ratchet baseline, X-01-T21), with icons that imply direction mirrored by CSS.
 - No string is built by concatenation (word order differs between languages).
 
 ### Translation management system

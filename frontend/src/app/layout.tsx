@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 import { RateLimitToast } from "@/components/RateLimitToast";
 import { defineMessages } from "@/i18n";
-import { pseudoLocaleEnabled } from "@/i18n/locales";
+import { localeDirection, pseudoLocaleEnabled } from "@/i18n/locales";
 import { getFormatMessage } from "@/i18n/server";
 import { clientMessagesFor } from "@/web/clientMessages";
 
@@ -28,7 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Root layout: the request's locale (A-10-T13; profile → cookie → browser, ADR-0021) on
- * `<html lang>` and in the i18n provider; the rate-limit toast (S-06-T06) on every page. The
+ * `<html lang dir>` (X-01-T21: `dir` from the locale, ready for a right-to-left one) and in the
+ * i18n provider; the rate-limit toast (S-06-T06) on every page. The
  * browser receives only the messages its page needs: the `web`, `common` and `auth` namespaces on
  * public website pages (Q-01), the route segment's message units on app pages (X-01-T10,
  * src/i18n/routeMessages.ts) — the whole catalogue is ~170 kB gzip.
@@ -38,7 +39,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const catalogue = clientMessagesFor(all, headerList);
   return (
     // data-pseudo-locale: the language switcher offers en-XA here (dev, staging — X-01-T17).
-    <html lang={locale} data-pseudo-locale={pseudoLocaleEnabled() ? "1" : undefined}>
+    <html
+      lang={locale}
+      dir={localeDirection(locale)}
+      data-pseudo-locale={pseudoLocaleEnabled() ? "1" : undefined}
+    >
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider locale={locale} messages={catalogue} timeZone="America/Toronto">
           {children}

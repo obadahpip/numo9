@@ -700,6 +700,11 @@ jobs:
           python backend/tools/check_i18n.py backend \
             --committed "$RUNNER_TEMP/locale-committed" --generated backend/locale
 
+      - name: Direction-agnostic styles — stylelint-use-logical (CSS) + logical Tailwind classes (X-01-T21)
+        run: |
+          pnpm run lint:css
+          python tools/ci/check_logical_css.py
+
       - name: ICU validity and placeholder parity (JSON + .po, X-01-T15)
         run: python backend/tools/check_icu.py
 

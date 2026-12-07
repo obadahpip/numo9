@@ -96,7 +96,7 @@ export function OverviewTiles({
               data-tile={tile.key}
               aria-label={tileLabel(tile, count, amount)}
               className={cn(
-                "flex h-full flex-col gap-1 rounded-lg border bg-surface p-4 text-left",
+                "flex h-full flex-col gap-1 rounded-lg border bg-surface p-4 text-start",
                 "hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2",
                 attention ? "border-border-danger" : "border-border",
               )}
@@ -288,7 +288,7 @@ export function AgingBar({
                 <span
                   key={bucket.key}
                   data-bucket={bucket.key}
-                  className="h-full first:rounded-l last:rounded-r"
+                  className="h-full first:rounded-s last:rounded-e"
                   style={{
                     width: `${(cents(bucket.amount) / sum) * 100}%`,
                     background: AGING_STEPS[Math.min(i, AGING_STEPS.length - 1)],

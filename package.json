@@ -12,9 +12,13 @@
     "test": "pnpm -r --if-present run test",
     "lint": "pnpm -r --if-present run lint",
     "format": "prettier --write --ignore-unknown frontend mobile packages",
-    "format:check": "prettier --check --ignore-unknown frontend mobile packages"
+    "format:check": "prettier --check --ignore-unknown frontend mobile packages",
+    "lint:css": "stylelint \"frontend/src/**/*.css\" \"packages/ui/src/**/*.css\"",
+    "lint:logical": "python3 tools/ci/check_logical_css.py"
   },
   "devDependencies": {
-    "prettier": "3.9.10"
+    "prettier": "3.9.10",
+    "stylelint": "18.2.0",
+    "stylelint-use-logical": "3.0.0"
   }
 }
