@@ -162,6 +162,8 @@ def test_functional_roles_start_small() -> None:
                 "purchases.expenses.write",
                 "purchases.expenses.approve",
                 "purchases.expenses.own",
+                "purchases.practice_services.view",  # buys the accountant's services (P-03)
+                "purchases.practice_services.buy",
                 "accounting.time.own",  # their own time on projects (J-02)
                 "reports.reports.view",
                 "inventory.items.view",  # inventory read-only (H-01-T10)
