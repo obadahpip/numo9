@@ -32667,3 +32667,10 @@ msgstr ""
 
 msgid "A change applies to one decision at a time."
 msgstr ""
+
+msgid "Rejected."
+msgstr ""
+
+#, python-format
+msgid "This part couldn't be loaded: %(error)s"
+msgstr ""

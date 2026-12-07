@@ -11,6 +11,7 @@ declared ``CORE``, U-01).
 - ``POST batches/<id>/files/<file>/parse`` — read the rows in the background (T-01-T14);
 - ``POST batches/<id>/decisions/build`` — run the mappers; ``GET`` / ``PATCH
   batches/<id>/decisions`` — review and answer the mapping decisions (T-01-T24);
+- ``POST`` / ``GET batches/<id>/dry-run`` — the dry run and its report (T-01-T29);
 - ``POST batches/<id>/files`` (multipart, one or more ``file``) — upload (T-01-T08): stored with
   A-06, MIME by content, virus scan, SHA-256 dedupe within the batch ("already uploaded", 409).
   201 with the files; a refused file answers ``{code, detail}`` with its status (413, 415, 409,
@@ -46,6 +47,7 @@ from .columns import confirm_columns, practice_for, suggest_columns
 from .dates import FORMATS as DATE_FORMATS
 from .decisions import decide
 from .dialect import inspect
+from .dryrun import run_dry_run
 from .inspection import inspect_upload
 from .models import Decision, DecisionKind, ExportType, ImportBatch, ImportFile, MappingDecision
 from .permissions import DATA_IMPORT
@@ -490,6 +492,33 @@ class BatchDecisionsBuildView(APIView):
         batch = get_batch(public_id)
         check_batch_open(batch)
         return Response(build_decisions(batch))
+
+
+# ---- dry run (T-01-T29) -------------------------------------------------------------------------
+
+
+class BatchDryRunView(APIView):
+    """``POST dry-run`` — run every loader in a transaction that is rolled back and keep the
+    report; ``GET dry-run`` — the last report (404 before the first)."""
+
+    required_feature = FEATURE
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(operation_id="xero_import_dry_run_report", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request, org: Any, public_id: Any) -> Response:
+        report = get_batch(public_id).stats.get("dry_run")
+        if not report:
+            raise NotFound
+        return Response(report)
+
+    @requires_permission(DATA_IMPORT.key)
+    @extend_schema(
+        operation_id="xero_import_dry_run", request=None, responses={200: OpenApiTypes.OBJECT}
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        batch = get_batch(public_id)
+        check_batch_open(batch)
+        return Response(run_dry_run(batch, user=request.user))
 
 
 class BatchFilesView(APIView):

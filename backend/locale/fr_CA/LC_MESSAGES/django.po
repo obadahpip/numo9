@@ -34397,6 +34397,13 @@ msgstr "Choisissez les décisions, ou un type avec all_pending."
 msgid "A change applies to one decision at a time."
 msgstr "Une modification s’applique à une seule décision à la fois."
 
+msgid "Rejected."
+msgstr "Refusée."
+
+#, python-format
+msgid "This part couldn't be loaded: %(error)s"
+msgstr "Cette partie n’a pas pu être chargée : %(error)s"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

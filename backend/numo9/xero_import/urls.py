@@ -8,6 +8,7 @@ BASE = "o/<uuid:org>/imports/xero/"
 BATCH = f"{BASE}batches/<uuid:public_id>"
 
 urlpatterns = [
+    path(f"{BATCH}/dry-run", api.BatchDryRunView.as_view(), name="xero-import-dry-run"),
     path(f"{BATCH}/decisions", api.BatchDecisionsView.as_view(), name="xero-import-decisions"),
     path(
         f"{BATCH}/decisions/build",

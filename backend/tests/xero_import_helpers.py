@@ -36,9 +36,12 @@ def fixture_files(folder: str) -> list[Path]:
     return sorted(p for p in (FIXTURES / folder).iterdir() if p.suffix in (".csv", ".xlsx"))
 
 
-def parsed_fixture(folder: str, name: str | None = None) -> list[dict[str, Any]]:
+def parsed_fixture(
+    folder: str, name: str | None = None, *, everything: bool = False
+) -> list[dict[str, Any]]:
     """A fixture's rows as the parser job leaves them: usable rows' parsed values with
-    ``_file`` / ``_row`` (what the mappers read), without the database."""
+    ``_file`` / ``_row`` (what the mappers read), without the database. ``everything`` keeps
+    every row with ``_status`` / ``_messages`` (rejected and skipped too)."""
     from numo9.xero_import.dates import detect_format
     from numo9.xero_import.dialect import inspect
     from numo9.xero_import.inspection import DATE_FIELDS
@@ -55,7 +58,17 @@ def parsed_fixture(folder: str, name: str | None = None) -> list[dict[str, Any]]
     for number, cells in records:
         values = {columns[h]: v for h, v in cells.items() if h in columns}
         outcome = parse_row(folder, values, fmt)
-        if outcome.status in ("ok", "warning"):
+        if everything:
+            rows.append(
+                {
+                    **outcome.parsed,
+                    "_file": path.name,
+                    "_row": number,
+                    "_status": outcome.status,
+                    "_messages": outcome.messages,
+                }
+            )
+        elif outcome.status in ("ok", "warning"):
             rows.append({**outcome.parsed, "_file": path.name, "_row": number})
     return rows
 
@@ -88,12 +101,16 @@ def fixture_batch(org: Any, folders: dict[str, str | None], **batch_values: Any)
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 status="parsed",
             )
-            rows: list[dict[str, Any]] = parsed_fixture(folder, path.name)
+            rows: list[dict[str, Any]] = parsed_fixture(folder, path.name, everything=True)
             insert_rows(
                 file,
                 [
                     NewRow(
-                        int(r["_row"]), {}, {k: v for k, v in r.items() if not k.startswith("_")}
+                        int(r["_row"]),
+                        {},
+                        {k: v for k, v in r.items() if not k.startswith("_")},
+                        str(r["_status"]),
+                        list(r["_messages"]),
                     )
                     for r in rows
                 ],
