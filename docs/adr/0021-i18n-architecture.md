@@ -208,5 +208,5 @@ than PRs. Deployment: `infra/tms/` (X-01-T02).
 ## More information
 
 - Phase 6 plan, §1.2, §3, X-01 card; Plan v2 §1.7 (Language), §5.3 rule 5.
-- Developer how-to: Localisation guide (X-01-T26).
+- Developer how-to: [Localisation guide](../dev/localisation-guide.md) (X-01-T26).
 - Revisit when a third locale (e.g. `ar`) is scheduled.

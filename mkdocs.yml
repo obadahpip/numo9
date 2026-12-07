@@ -234,6 +234,7 @@ nav:
       - "Refunds and disputes of online payments (runbook: responding to a dispute)": user-guide/refunds-and-disputes.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
+      - "Localisation guide (en-CA / fr-CA)": dev/localisation-guide.md
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
