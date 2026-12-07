@@ -10,15 +10,34 @@ export function samePaths(path: string): LocalePaths {
   return { en: webPath("en", path), fr: webPath("fr", path) };
 }
 
+/** Hreflang codes of the website's languages (Q-04-T06). */
+export const HREFLANG: Record<WebSegment, string> = { en: "en-CA", fr: "fr-CA" };
+
 /**
- * The `alternates` metadata of a page (Q-04-T05): its **canonical** URL — the page in its own
- * language, without query string (relative to `metadataBase`, the canonical origin
- * `NUMO9_SITE_URL`, so `https://www.<domain>/en/pricing` whatever host or parameters it was
- * reached by).
+ * `<link rel="alternate" hreflang>` targets of a page (Q-04-T06): `en-CA` and `fr-CA` for each
+ * language it exists in, and `x-default` → the English page (the language a visitor without a
+ * match gets) — the same set on every language version, so the links are reciprocal.
+ */
+export function hreflangs(paths: LocalePaths): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const segment of Object.keys(HREFLANG) as WebSegment[]) {
+    const path = paths[segment];
+    if (path) out[HREFLANG[segment]] = path;
+  }
+  const fallback = paths.en ?? paths.fr;
+  if (fallback) out["x-default"] = fallback;
+  return out;
+}
+
+/**
+ * The `alternates` metadata of a page: its **canonical** URL (Q-04-T05) — the page in its own
+ * language, without query string — and its **hreflang** alternates (Q-04-T06). Paths are
+ * relative to `metadataBase` (the canonical origin `NUMO9_SITE_URL`), so they render as
+ * `https://www.<domain>/en/pricing` whatever host or parameters the page was reached by.
  */
 export function alternatesFor(current: WebSegment, paths: LocalePaths): Metadata["alternates"] {
   const canonical = paths[current];
-  return canonical ? { canonical } : {};
+  return canonical ? { canonical, languages: hreflangs(paths) } : {};
 }
 
 /** `alternatesFor` for a page with the same path in both languages. */

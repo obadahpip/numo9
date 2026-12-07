@@ -38,3 +38,21 @@ staging deploy, `tools/ci/check_indexability.py "$STAGING_WEBSITE_URL" --expect 
 
 Checks: `frontend/src/web/seo/sitemap.test.ts` (entries, reciprocity, the XML Next renders parsed
 as XML with the sitemap and xhtml namespaces, canonical helpers).
+
+## hreflang (Q-04-T06)
+
+Every website page carries, in its `<head>`, `<link rel="alternate" hreflang>` for `en-CA`,
+`fr-CA` and `x-default` (→ the English page) as absolute URLs on the canonical origin, plus its
+canonical (T05) — the same set on both language versions, so every page links to itself and its
+translation links back. Pages share their path across languages (`/en/pricing` ↔ `/fr/pricing`);
+blog articles use the CMS translation pair (different slugs); an article in one language only
+lists itself (and `x-default` → itself). The sitemap carries the same alternates.
+
+Automated checks:
+
+- `frontend/src/web/seo/hreflang.test.ts` — the helpers, and that **every** `page.tsx` of the
+  website sets its alternates (a new page without them fails CI);
+- `tools/ci/check_hreflang.py <base> [--origin https://www.<domain>] [--sitemap]` — the
+  validator run against a running site (CI website job, T11; production after deploy): canonical
+  = self, the three codes, absolute URLs, self-reference, return links answering 200 with the same
+  set, `x-default` = English.

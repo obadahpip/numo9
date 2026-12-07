@@ -4,7 +4,7 @@ import { fetchBlogList, fetchBlogPost } from "@/website/cms/api";
 
 import { LEGAL_DOCS, PRODUCT_CODES } from "../content/pages";
 import { WEB_SEGMENTS, type WebSegment } from "../locale";
-import { articlePaths, samePaths, type LocalePaths } from "./alternates";
+import { articlePaths, hreflangs, samePaths, type LocalePaths } from "./alternates";
 import { absoluteUrl } from "./site";
 
 /**
@@ -34,18 +34,11 @@ export interface Article {
   publishedAt: string | null;
 }
 
-/** Hreflang codes of the website (Q-04-T06). */
-export const HREFLANG: Record<WebSegment, string> = { en: "en-CA", fr: "fr-CA" };
-
+/** The page's hreflang alternates (the same set as its `<link>` tags) as absolute URLs. */
 function languages(paths: LocalePaths, origin?: string): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const segment of WEB_SEGMENTS) {
-    const path = paths[segment];
-    if (path) out[HREFLANG[segment]] = absoluteUrl(path, origin);
-  }
-  const fallback = paths.en ?? paths.fr;
-  if (fallback) out["x-default"] = absoluteUrl(fallback, origin);
-  return out;
+  return Object.fromEntries(
+    Object.entries(hreflangs(paths)).map(([code, path]) => [code, absoluteUrl(path, origin)]),
+  );
 }
 
 export function buildSitemap(
