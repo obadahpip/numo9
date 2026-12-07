@@ -31885,3 +31885,9 @@ msgstr ""
 
 msgid "Files you added (%(count)d)"
 msgstr ""
+
+msgid "Enter an amount, e.g. 200.00."
+msgstr ""
+
+msgid "Choose a file to add."
+msgstr ""

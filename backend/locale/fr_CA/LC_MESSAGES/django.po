@@ -33615,6 +33615,12 @@ msgstr "Aucune lettre signée"
 msgid "Files you added (%(count)d)"
 msgstr "Fichiers que vous avez ajoutés (%(count)d)"
 
+msgid "Enter an amount, e.g. 200.00."
+msgstr "Entrez un montant, p. ex. 200,00."
+
+msgid "Choose a file to add."
+msgstr "Choisissez un fichier à ajouter."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

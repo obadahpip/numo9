@@ -191,7 +191,7 @@ def test_403_without_the_permission(ctx: dict[str, Any]) -> None:
 
 def test_tenant_sweep() -> None:
     results = run_sweep(urlconf="tests.payments_sweep_urls")
-    assert len(results) == 23  # org, practice, invoice pay-link, portal shop + service sales
+    assert len(results) == 29  # org, practice, pay-link, portal shop + sales, refunds & disputes
     assert [r.problems for r in results if not r.ok] == []
 
 

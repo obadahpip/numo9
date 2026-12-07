@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import api, invoice_api, portal_api, practice_api
+from . import api, invoice_api, portal_api, practice_api, refunds_api
 
 ORG = "o/<uuid:org>/"
 
@@ -46,6 +46,29 @@ urlpatterns = [
         f"{ORG}invoices/<uuid:invoice_public_id>/online-payments/links/<uuid:public_id>/<str:action>",
         invoice_api.PayLinkActionView.as_view(),
         name="invoice-pay-link-action",
+    ),
+    # Refunds & disputes (P-05-T07).
+    path(f"{ORG}payments/refunds", refunds_api.RefundsView.as_view(), name="payments-refunds"),
+    path(
+        f"{ORG}payments/refunds/preview",
+        refunds_api.RefundPreviewView.as_view(),
+        name="payments-refund-preview",
+    ),
+    path(f"{ORG}payments/disputes", refunds_api.DisputesView.as_view(), name="payments-disputes"),
+    path(
+        f"{ORG}payments/disputes/<uuid:public_id>",
+        refunds_api.DisputeView.as_view(),
+        name="payments-dispute",
+    ),
+    path(
+        f"{ORG}payments/disputes/<uuid:public_id>/files",
+        refunds_api.DisputeFileView.as_view(),
+        name="payments-dispute-files",
+    ),
+    path(
+        f"{ORG}payments/disputes/<uuid:public_id>/submit",
+        refunds_api.DisputeSubmitView.as_view(),
+        name="payments-dispute-submit",
     ),
     # The portal's services shop (P-03-T08).
     path(f"{ORG}portal/services", portal_api.ShopView.as_view(), name="portal-services"),
