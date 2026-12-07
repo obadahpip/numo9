@@ -20349,10 +20349,8 @@ msgstr "Sa note : %(note)s"
 msgid "manual journals"
 msgstr "écritures de journal manuelles"
 
-#, fuzzy
-#| msgid "Invoice"
 msgid "invoices"
-msgstr "Facture"
+msgstr "factures"
 
 msgid "pay runs"
 msgstr "paies"
@@ -20385,19 +20383,19 @@ msgid "High risk"
 msgstr "Risque élevé"
 
 msgid "System roles: stable identifier, e.g. 'owner'. Empty for custom roles."
-msgstr ""
+msgstr "Rôles système : identifiant stable, p. ex. « owner ». Vide pour les rôles personnalisés."
 
 msgid "role"
 msgstr "rôle"
 
 msgid "permission"
-msgstr ""
+msgstr "autorisation"
 
 msgid "role permission"
-msgstr ""
+msgstr "autorisation du rôle"
 
 msgid "role permissions"
-msgstr ""
+msgstr "autorisations du rôle"
 
 #, python-format
 msgid "There is no permission '%(key)s'."
@@ -20408,16 +20406,16 @@ msgid "'%(key)s' is a %(permission_scope)s permission; a %(role_scope)s role can
 msgstr "« %(key)s » est une permission de niveau %(permission_scope)s; un rôle de niveau %(role_scope)s ne peut pas l’accorder."
 
 msgid "assigned by"
-msgstr ""
+msgstr "attribué par"
 
 msgid "role assignment"
-msgstr ""
+msgstr "attribution de rôle"
 
 msgid "role assignments"
-msgstr ""
+msgstr "attributions de rôle"
 
 msgid "platform"
-msgstr ""
+msgstr "plateforme"
 
 msgid "An organisation role is given in an organisation."
 msgstr "Un rôle d’organisation s’attribue dans une organisation."
@@ -20435,10 +20433,10 @@ msgid "Pay run"
 msgstr "Paie"
 
 msgid "maximum amount (CAD)"
-msgstr ""
+msgstr "montant maximal ($ CA)"
 
 msgid "approval limits"
-msgstr ""
+msgstr "limites d’approbation"
 
 msgid "Choose a role used in this organisation."
 msgstr "Choisissez un rôle utilisé dans cette organisation."
@@ -23620,7 +23618,7 @@ msgid "Filed on %(on)s, confirmation %(no)s"
 msgstr "Produite le %(on)s, confirmation %(no)s"
 
 msgid "Tenancy"
-msgstr ""
+msgstr "Locataires"
 
 #, python-format
 msgid "%(inviter)s invited you to %(target)s on Numo9"
@@ -23647,16 +23645,16 @@ msgid "%(value)s is not a valid time zone."
 msgstr "%(value)s n’est pas un fuseau horaire valide."
 
 msgid "Grace period"
-msgstr ""
+msgstr "Délai de grâce"
 
 msgid "Full service"
-msgstr ""
+msgstr "Service complet"
 
 msgid "Bookkeeping"
 msgstr ""
 
 msgid "set-up pending"
-msgstr ""
+msgstr "configuration en attente"
 
 msgid "practice admins must use two-factor authentication"
 msgstr "les administrateurs du cabinet doivent utiliser l’authentification à deux facteurs"
@@ -23668,64 +23666,64 @@ msgid "suspended at"
 msgstr "suspendu le"
 
 msgid "practice member"
-msgstr ""
+msgstr "membre du cabinet"
 
 msgid "practice members"
-msgstr ""
+msgstr "membres du cabinet"
 
 msgid "demo organisation"
-msgstr ""
+msgstr "organisation de démo"
 
 msgid "demo seed version"
-msgstr ""
+msgstr "version des données de démo"
 
 msgid "Version of the sample data the demo was built from (numo9/demo)."
-msgstr ""
+msgstr "Version des données d’exemple à partir desquelles la démo a été créée (numo9/demo)."
 
 msgid "last active at"
-msgstr ""
+msgstr "dernière activité le"
 
 msgid "Last signed-in request to the organisation (demo inactivity purge)."
-msgstr ""
+msgstr "Dernière requête connectée à l’organisation (purge des démos inactives)."
 
 msgid "organisation member"
-msgstr ""
+msgstr "membre de l’organisation"
 
 msgid "organisation members"
-msgstr ""
+msgstr "membres de l’organisation"
 
 msgid "assigned staff"
-msgstr ""
+msgstr "personnel assigné"
 
 msgid "practice assignment"
-msgstr ""
+msgstr "affectation du cabinet"
 
 msgid "practice assignments"
-msgstr ""
+msgstr "affectations du cabinet"
 
 msgid "Assigned staff must be members of the assigned practice."
-msgstr ""
+msgstr "Le personnel assigné doit être membre du cabinet assigné."
 
 msgid "deleted at"
-msgstr ""
+msgstr "supprimé le"
 
 msgid "Practice invites a staff member"
-msgstr ""
+msgstr "Le cabinet invite un membre du personnel"
 
 msgid "Practice invites the organisation's owner"
-msgstr ""
+msgstr "Le cabinet invite le propriétaire de l’organisation"
 
 msgid "Organisation invites a user"
-msgstr ""
+msgstr "L’organisation invite un utilisateur"
 
 msgid "Organisation invites its accountant"
-msgstr ""
+msgstr "L’organisation invite son comptable"
 
 msgid "Revoked"
-msgstr ""
+msgstr "Révoquée"
 
 msgid "invited by"
-msgstr ""
+msgstr "invité par"
 
 msgid "token hash"
 msgstr ""
@@ -23734,16 +23732,16 @@ msgid "accepted by"
 msgstr "acceptée par"
 
 msgid "times sent"
-msgstr ""
+msgstr "nombre d’envois"
 
 msgid "last sent at"
-msgstr ""
+msgstr "dernier envoi le"
 
 msgid "invitation"
 msgstr ""
 
 msgid "invitations"
-msgstr ""
+msgstr "invitations"
 
 msgid "View the organisation's details"
 msgstr "Voir les renseignements de l’organisation"

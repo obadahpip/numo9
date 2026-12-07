@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2391   Remaining: 396   Progress: 85.79%
+TOTAL ATOMIC TASKS: 2787   Completed: 2392   Remaining: 395   Progress: 85.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3084,7 +3084,7 @@ Phase 6 French Language  (90 atomic tasks)
 ❌ X-02-T03 — Glossary review session #1 with client reviewer; record decisions
 ❌ X-02-T04 — Load approved glossary into TMS and glossary lint (X-01-T16)   [lint loads the glossary and enforces approved rows on CI; no row is approved yet (review session T03 skipped) and the upload was not run against a live Weblate (fake transport only).]
 ✅ X-02-T05 — Translate shell & navigation (top bar, menus, quick-create, global search labels, notifications centre, shortcuts help)
-❌ X-02-T06 — Translate auth & onboarding (sign-up, verification, 2FA, invitations, password reset) incl. backend validation messages
+✅ X-02-T06 — Translate auth & onboarding (sign-up, verification, 2FA, invitations, password reset) incl. backend validation messages
 ❌ X-02-T07 — Translate SaaS screens (packages, plan/feature matrix, trial banners, founding badge, billing, dunning notices, demo watermark)
 ❌ X-02-T08 — Translate accountant workspace (directory, filters, groups, tags, bulk actions, cross-org dashboards, staff management)
 ❌ X-02-T09 — Translate contacts (editor, roles, terms master, statements, import wizard incl. column-mapping labels and dry-run report)
