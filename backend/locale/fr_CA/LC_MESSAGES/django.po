@@ -10408,10 +10408,8 @@ msgstr "Cette fonction n'est pas incluse dans le forfait de votre organisation :
 msgid "This organisation is read-only: you can see and export everything, but not change it. The organisation owner can reactivate the subscription."
 msgstr "Cette organisation est en lecture seule : vous pouvez tout consulter et tout exporter, mais rien modifier. Le propriétaire de l'organisation peut réactiver l'abonnement."
 
-#, fuzzy
-#| msgid "Choose an export format: CSV, XLSX or PDF."
 msgid "Choose an export format: CSV or XLSX."
-msgstr "Choisissez un format d’exportation : CSV, XLSX ou PDF."
+msgstr "Choisissez un format d’exportation : CSV ou XLSX."
 
 msgid "This package doesn't exist. Verify the code or choose a package from the list."
 msgstr "Ce forfait n’existe pas. Vérifiez le code ou choisissez un forfait dans la liste."
@@ -10615,8 +10613,7 @@ msgstr "Un essai gratuit a déjà été utilisé avec ce numéro d’entreprise 
 msgid "You belong to more than one practice. Choose the practice whose directory to open."
 msgstr "Vous êtes membre de plus d’un cabinet. Choisissez le cabinet dont vous voulez ouvrir le répertoire."
 
-#, fuzzy, python-format
-#| msgid "%(name)s isn't a valid filter value: %(value)s."
+#, python-format
 msgid "%(value)s isn't a valid value for the %(name)s filter."
 msgstr "%(value)s n’est pas une valeur valide pour le filtre %(name)s."
 
@@ -10632,10 +10629,9 @@ msgstr "Le répertoire n’a aucune colonne nommée %(value)s."
 msgid "Ask for page 1 or later, with 1 to %(max)s organisations a page."
 msgstr "Demandez la page 1 ou une page suivante, avec 1 à %(max)s organisations par page."
 
-#, fuzzy, python-format
-#| msgid "There's already a role called %(name)s here. Choose another name."
+#, python-format
 msgid "You already have a view called %(name)s. Choose another name."
-msgstr "Il existe déjà un rôle nommé %(name)s ici. Choisissez un autre nom."
+msgstr "Vous avez déjà une vue appelée %(name)s. Choisissez un autre nom."
 
 #, python-format
 msgid "You have %(max)s saved views, the most allowed. Delete one you no longer use first."
@@ -10685,15 +10681,13 @@ msgstr "Cela porte le solde de %(contact)s à %(projected)s, soit %(over)s au-de
 msgid "This takes %(contact)s to %(projected)s, %(over)s over its credit limit of %(limit)s. Request an override to go ahead."
 msgstr "Cela porte le solde de %(contact)s à %(projected)s, soit %(over)s au-delà de sa limite de crédit de %(limit)s. Demandez une dérogation pour continuer."
 
-#, fuzzy, python-format
-#| msgid "%(person)s sent your journal back: %(reason)s"
+#, python-format
 msgid "%(contact)s is on credit hold: %(reason)s"
-msgstr "%(person)s a renvoyé votre écriture : %(reason)s"
+msgstr "%(contact)s est en blocage de crédit : %(reason)s"
 
-#, fuzzy, python-format
-#| msgid "This takes %(contact)s to %(projected)s, %(over)s over its credit limit of %(limit)s. Request an override to go ahead."
+#, python-format
 msgid "%(contact)s is on credit hold: %(reason)s. Request an override to go ahead."
-msgstr "Cela porte le solde de %(contact)s à %(projected)s, soit %(over)s au-delà de sa limite de crédit de %(limit)s. Demandez une dérogation pour continuer."
+msgstr "%(contact)s est en blocage de crédit : %(reason)s. Demandez une dérogation pour continuer."
 
 msgid "Say why the sale should go ahead over the credit limit."
 msgstr "Indiquez pourquoi la vente devrait être conclue au-delà de la limite de crédit."
@@ -16452,10 +16446,8 @@ msgstr "du mois suivant"
 msgid "of the current month"
 msgstr "du mois courant"
 
-#, fuzzy
-#| msgid "Choose one of the bulk actions."
 msgid "Choose one or more bank account types, each once."
-msgstr "Choisissez l’une des actions groupées."
+msgstr "Choisissez un ou plusieurs types de comptes bancaires, chacun une seule fois."
 
 msgid "As registered; printed on statements, invoices and tax forms."
 msgstr "Telle qu’enregistrée; imprimée sur les relevés, les factures et les formulaires fiscaux."
@@ -16502,13 +16494,11 @@ msgstr "contact exigé sur les lignes de dépenses"
 msgid "Every line of a journal on an expense account must name a contact."
 msgstr "Chaque ligne d'une écriture sur un compte de dépenses doit indiquer un contact."
 
-#, fuzzy
-#| msgid "invoice number"
 msgid "bills need the supplier's invoice number"
-msgstr "numéro de facture"
+msgstr "les factures fournisseurs exigent le numéro de facture du fournisseur"
 
 msgid "A bill can be approved only with the supplier's invoice number, which must not be on another bill from the same supplier."
-msgstr ""
+msgstr "Une facture fournisseur ne peut être approuvée qu’avec le numéro de facture du fournisseur, qui ne doit pas figurer sur une autre facture fournisseur du même fournisseur."
 
 msgid "always show the currency code on documents"
 msgstr "toujours afficher le code de devise sur les documents"
@@ -16517,10 +16507,10 @@ msgid "Amounts on invoices, credit notes and quotes print with their currency co
 msgstr "Les montants des factures, notes de crédit et soumissions s’impriment avec leur code de devise (« 1 000,00 CAD »), pas seulement ceux dans une autre devise (« 1 000,00 USD »)."
 
 msgid "cash for the cash flow statement"
-msgstr ""
+msgstr "trésorerie de l’état des flux de trésorerie"
 
 msgid "The bank account types the cash flow statement counts as cash: chequing, savings and cash by default; credit cards, lines of credit, loans and clearing accounts only when chosen."
-msgstr ""
+msgstr "Les types de comptes bancaires que l’état des flux de trésorerie compte comme trésorerie : compte d’opérations, épargne et caisse par défaut; cartes de crédit, marges de crédit, prêts et comptes de passage seulement s’ils sont choisis."
 
 msgid "journals need approval from"
 msgstr "les écritures doivent être approuvées à partir de"
@@ -16528,31 +16518,29 @@ msgstr "les écritures doivent être approuvées à partir de"
 msgid "Manual journals of this total or more must be approved by someone other than their author before they post. Empty: journals never need approval (people's own approval limits still apply)."
 msgstr "Les écritures manuelles de ce total ou plus doivent être approuvées par une autre personne que leur auteur avant d'être comptabilisées. Vide : les écritures n'ont jamais besoin d'approbation (les limites d'approbation de chacun s'appliquent toujours)."
 
-#, fuzzy
-#| msgid "journals need approval from"
 msgid "invoices need approval from"
-msgstr "les écritures doivent être approuvées à partir de"
+msgstr "les factures exigent une approbation à partir de"
 
 msgid "Invoices of this total or more wait for approval by someone other than the person who submitted them (D-03a-T05). Empty: no threshold (approval limits for invoices still route larger invoices to an approver)."
-msgstr ""
+msgstr "Les factures de ce total ou plus attendent l’approbation d’une personne autre que celle qui les a soumises (D-03a-T05). Vide : aucun seuil (les limites d’approbation des factures acheminent quand même les factures plus importantes à un approbateur)."
 
 msgid "receipt required above (CAD)"
-msgstr ""
+msgstr "reçu exigé au-delà de ($ CA)"
 
 msgid "An expense claim line above this amount can't be submitted without its receipt attached (E-04-T05). Empty: a receipt is never required."
-msgstr ""
+msgstr "Une ligne de demande de remboursement de dépenses supérieure à ce montant ne peut pas être soumise sans son reçu joint (E-04-T05). Vide : un reçu n’est jamais exigé."
 
 msgid "over-receipt tolerance (%)"
-msgstr ""
+msgstr "tolérance de réception excédentaire (%)"
 
 msgid "How much more than ordered may be received on a purchase order line without a warning, as a percentage of the ordered quantity (E-01-T04)."
-msgstr ""
+msgstr "Quantité qui peut être reçue en plus de la quantité commandée sur une ligne de bon de commande sans avertissement, en pourcentage de la quantité commandée (E-01-T04)."
 
 msgid "receiving more than the tolerance"
-msgstr ""
+msgstr "réception au-delà de la tolérance"
 
 msgid "Warn: allowed once confirmed. Block: refused (E-01-T04)."
-msgstr ""
+msgstr "Avertir : permise une fois confirmée. Bloquer : refusée (E-01-T04)."
 
 msgid "match: quantity tolerance (%)"
 msgstr "rapprochement : tolérance de quantité (%)"
@@ -16698,10 +16686,9 @@ msgstr "Un préfixe n’utilise que des lettres, des chiffres et - / _ . # (p. e
 msgid "A legal name needs letters: %(value)s looks like a number."
 msgstr "Une dénomination sociale contient des lettres : %(value)s ressemble à un numéro."
 
-#, fuzzy, python-format
-#| msgid "A legal name needs letters: %(value)s looks like a number."
+#, python-format
 msgid "A legal name needs at least %(count)s letters: %(value)s is too short a name."
-msgstr "Une dénomination sociale contient des lettres : %(value)s ressemble à un numéro."
+msgstr "Une dénomination sociale doit compter au moins %(count)s lettres : %(value)s est trop court."
 
 msgid "Enter a Canadian postal code like A1A 1A1."
 msgstr "Entrez un code postal canadien comme A1A 1A1."
@@ -18003,7 +17990,7 @@ msgid "On for these organisations."
 msgstr "Activé pour ces organisations."
 
 msgid "practices"
-msgstr ""
+msgstr "cabinets"
 
 msgid "On for these practices (the acting practice, or one the user belongs to)."
 msgstr "Activé pour ces cabinets (le cabinet agissant, ou un cabinet dont l’utilisateur est membre)."
@@ -18597,10 +18584,8 @@ msgstr "Aucun taux de kilométrage n’est fixé pour le %(day)s."
 msgid "Partially received"
 msgstr "Partiellement reçu"
 
-#, fuzzy
-#| msgid "Bill"
 msgid "Billed"
-msgstr "Facture fournisseur"
+msgstr "Facturé"
 
 msgid "delivery attention"
 msgstr "à l’attention de (livraison)"
@@ -22505,7 +22490,7 @@ msgid "Full service"
 msgstr "Service complet"
 
 msgid "Bookkeeping"
-msgstr ""
+msgstr "Tenue de livres"
 
 msgid "set-up pending"
 msgstr "configuration en attente"
