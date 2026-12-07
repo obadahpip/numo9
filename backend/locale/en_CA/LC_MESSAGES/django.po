@@ -32692,3 +32692,350 @@ msgstr ""
 
 msgid "Dry run report"
 msgstr ""
+
+msgid "UAT sign-off"
+msgstr ""
+
+msgid "Use a criterion reference like D-03b-AC1 or gap-27."
+msgstr ""
+
+msgid "Accepted and signed"
+msgstr ""
+
+msgid "Accepted with minor defects listed"
+msgstr ""
+
+msgid "Deemed accepted (no response in 10 business days)"
+msgstr ""
+
+msgid "Staging"
+msgstr ""
+
+msgid "Local / demo"
+msgstr ""
+
+msgid "Acceptance criterion"
+msgstr ""
+
+msgid "Gap row"
+msgstr ""
+
+msgid "Project Plan"
+msgstr ""
+
+msgid "UAT script"
+msgstr ""
+
+msgid "Not started"
+msgstr ""
+
+msgid "Passed"
+msgstr ""
+
+msgid "Blocked"
+msgstr ""
+
+msgid "Waiting for client input"
+msgstr ""
+
+msgid "Environment problem"
+msgstr ""
+
+msgid "Depends on a failed row"
+msgstr ""
+
+msgid "Pasted text"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "delivery phase"
+msgstr ""
+
+msgid "environment address"
+msgstr ""
+
+msgid "Base address for the rows' deep links, e.g. https://staging.numo9.ca."
+msgstr ""
+
+msgid "delivered to the client on"
+msgstr ""
+
+msgid "Starts the 10-business-day deemed-acceptance period (Agreement 7.4)."
+msgstr ""
+
+msgid "typed name of the signatory"
+msgstr ""
+
+msgid "minor defects agreed"
+msgstr ""
+
+msgid "Remaining defects the client lists as minor (Agreement 7.5)."
+msgstr ""
+
+msgid "UAT run"
+msgstr ""
+
+msgid "UAT runs"
+msgstr ""
+
+msgid "Plan component: A, U, D, FN… or GAP."
+msgstr ""
+
+msgid "deliverable"
+msgstr ""
+
+msgid "criterion source"
+msgstr ""
+
+msgid "criterion"
+msgstr ""
+
+msgid "script"
+msgstr ""
+
+msgid "steps"
+msgstr ""
+
+msgid "test data"
+msgstr ""
+
+msgid "expected result"
+msgstr ""
+
+msgid "gap rows"
+msgstr ""
+
+msgid "deep link"
+msgstr ""
+
+msgid "Path in the environment."
+msgstr ""
+
+msgid "blocked because"
+msgstr ""
+
+msgid "tester"
+msgstr ""
+
+msgid "tested at"
+msgstr ""
+
+msgid "defect link"
+msgstr ""
+
+msgid "UAT row"
+msgstr ""
+
+msgid "UAT rows"
+msgstr ""
+
+msgid "pasted text"
+msgstr ""
+
+msgid "added by"
+msgstr ""
+
+msgid "UAT evidence"
+msgstr ""
+
+msgid "UAT tester"
+msgstr ""
+
+msgid "Runs the acceptance test: records row results, evidence and defect links."
+msgstr ""
+
+msgid "UAT decision-maker"
+msgstr ""
+
+msgid "Reviews the acceptance test and signs it off for the client."
+msgstr ""
+
+#, python-format
+msgid "Add evidence to %(ref)s before marking it passed: a screenshot, a file, text or a link."
+msgstr ""
+
+#, python-format
+msgid "Link the defect before marking %(ref)s failed."
+msgstr ""
+
+#, python-format
+msgid "Choose why %(ref)s is blocked."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is signed off. Its rows and evidence can't change any more."
+msgstr ""
+
+#, python-format
+msgid "%(count)s rows have no result yet. Every row needs a result before sign-off."
+msgstr ""
+
+#, python-format
+msgid "%(count)s rows failed or are blocked. Sign as accepted with minor defects and list them, or retest them first."
+msgstr ""
+
+msgid "List the minor defects the client accepts."
+msgstr ""
+
+msgid "Type your full name to sign."
+msgstr ""
+
+msgid "Add a file, pasted text or a link."
+msgstr ""
+
+msgid "Evidence files can be 25 MB at most."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a PDF, image, spreadsheet, document or CSV file."
+msgstr ""
+
+msgid "Run UAT: record row results, evidence and defect links on the sign-off sheet"
+msgstr ""
+
+msgid "Sign the UAT sheet off as the client's decision-maker"
+msgstr ""
+
+msgid "Component"
+msgstr ""
+
+msgid "Ref"
+msgstr ""
+
+msgid "Criterion"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Tester"
+msgstr ""
+
+msgid "Tested at"
+msgstr ""
+
+msgid "Defect link"
+msgstr ""
+
+msgid "Evidence"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Script"
+msgstr ""
+
+msgid "File, link or text"
+msgstr ""
+
+msgid "Added by"
+msgstr ""
+
+msgid "Added at"
+msgstr ""
+
+msgid "Phase"
+msgstr ""
+
+msgid "Environment"
+msgstr ""
+
+msgid "Delivered on"
+msgstr ""
+
+msgid "Deemed accepted on (no response)"
+msgstr ""
+
+msgid "Rows"
+msgstr ""
+
+#, python-format
+msgid "%(total)s rows: %(passed)s passed, %(failed)s failed, %(blocked)s blocked, %(todo)s not started"
+msgstr ""
+
+msgid "Rows in this export"
+msgstr ""
+
+msgid "Decision"
+msgstr ""
+
+msgid "Signed by (typed name)"
+msgstr ""
+
+msgid "Signed by (user)"
+msgstr ""
+
+msgid "Minor defects agreed"
+msgstr ""
+
+msgid "Evidence index"
+msgstr ""
+
+msgid "Sign-off"
+msgstr ""
+
+msgid "UAT sign-off sheet"
+msgstr ""
+
+#, python-format
+msgid "Exported %(when)s · %(count)s pieces of evidence indexed"
+msgstr ""
+
+msgid "Gap rows (Xero gap closure)"
+msgstr ""
+
+#, python-format
+msgid "Component %(component)s"
+msgstr ""
+
+msgid "No rows match these filters."
+msgstr ""
+
+msgid "No evidence yet."
+msgstr ""
+
+msgid "Client sign-off"
+msgstr ""
+
+#, python-format
+msgid "Signed by %(name)s on %(when)s — %(decision)s."
+msgstr ""
+
+msgid "Not signed yet."
+msgstr ""
+
+msgid "Name of the client's decision-maker"
+msgstr ""
+
+msgid "Signature and date"
+msgstr ""
+
+msgid "pytest (backend)"
+msgstr ""
+
+msgid "Playwright (browser)"
+msgstr ""
+
+msgid "test"
+msgstr ""
+
+msgid "test file"
+msgstr ""
+
+msgid "duration (s)"
+msgstr ""
+
+msgid "CI run"
+msgstr ""
+
+msgid "commit"
+msgstr ""
+
+msgid "UAT automated test result"
+msgstr ""
+
+msgid "UAT automated test results"
+msgstr ""

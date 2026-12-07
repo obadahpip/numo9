@@ -55,6 +55,7 @@ const messages = defineMessages({
     description: "Console nav (G-08-T17)",
   },
   jobs: { id: "console.shell.jobs", defaultMessage: "Jobs", description: "Console nav" },
+  uat: { id: "console.shell.uat", defaultMessage: "UAT", description: "Console nav (T-02-T04)" },
   payrollEditions: {
     id: "console.shell.payrollEditions",
     defaultMessage: "CRA payroll tables",
@@ -119,6 +120,7 @@ export const CONSOLE_AREAS: Area[] = [
     label: messages.payrollEditions,
     permission: "platform.console.view",
   },
+  { href: "/console/uat", label: messages.uat, permission: "uat.test" },
 ];
 
 const MeContext = createContext<PlatformMe | null>(null);

@@ -30,7 +30,10 @@ export default defineConfig({
       maxDiffPixels: 100,
     },
   },
-  reporter: process.env.CI ? [["list"], ["github"]] : "list",
+  // CI also writes JUnit XML: the UAT evidence pull attaches it to the sheet rows (T-02-T28).
+  reporter: process.env.CI
+    ? [["list"], ["github"], ["junit", { outputFile: "e2e-junit.xml" }]]
+    : "list",
   use: {
     baseURL: BASE_URL,
     browserName: "chromium",

@@ -268,6 +268,29 @@ nav:
       - Project plan: Numo9_Project_Plan.md
       - Project phases: Project_Phases.md
       - Xero teardown: xero_teardown.md
+  - UAT scripts:
+      - "How to use the scripts": uat/index.md
+      - "Component A — Platform core": uat/component-a.md
+      - "Component U — SaaS, packages and billing": uat/component-u.md
+      - "Component V — Accountant workspace": uat/component-v.md
+      - "Component B — Contacts": uat/component-b.md
+      - "Component C — General ledger and journals": uat/component-c.md
+      - "Component D — Sales": uat/component-d.md
+      - "Component E — Purchases": uat/component-e.md
+      - "Component F — Banking": uat/component-f.md
+      - "Component G — Tax engine and tax payments": uat/component-g.md
+      - "Component H — Inventory (incl. analytics, EOQ, pricing)": uat/component-h.md
+      - "Finance — FN-01 … FN-05 (loans, credit terms)": uat/component-fn.md
+      - "Component I — Fixed assets and CCA": uat/component-i.md
+      - "Components J and L — Projects and time, Sheets": uat/component-j-l.md
+      - "Component K — Reporting (two books)": uat/component-k.md
+      - "Components M and N — HR and payroll": uat/component-m-n.md
+      - "Components O and P — Practice and portal, online payments": uat/component-o-p.md
+      - "Components Q, R and W — Website, multi-currency, public API": uat/component-q-r-w.md
+      - "Components T and S — Importer, infrastructure and security": uat/component-t-s.md
+      - "Gap-closure checks gap-01 … gap-20": uat/gaps-01-20.md
+      - "Gap-closure checks gap-21 … gap-40": uat/gaps-21-40.md
+      - "Gap-closure checks gap-41 … gap-61": uat/gaps-41-61.md
   - Phase plans:
       - "Phase 0 — Foundation and SaaS core": phase_plans/Phase_0_Foundation_and_SaaS_Core.md
       - "Phase 1 — Core books": phase_plans/Phase_1_Core_Books.md

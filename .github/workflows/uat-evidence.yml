@@ -1,0 +1,123 @@
+name: UAT evidence pull
+
+# T-02-T28 — after CI passes on main, attach the latest pytest and Playwright results to the UAT
+# sign-off sheet on staging: every row whose script names a test file ("Automated: `…`") or whose
+# ref a test is tagged with (@pytest.mark.gap / @pytest.mark.uat, @gap-NN in a Playwright title)
+# shows the linked CI run in the console (Console › UAT). Signed runs are never changed.
+# Locally: python manage.py uat_attach_results --junit backend/junit.xml --source pytest
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "CI run id to pull the reports from (default: the latest CI run on main)"
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: uat-evidence
+  cancel-in-progress: false
+
+jobs:
+  attach:
+    name: attach CI results to the UAT sheet (staging)
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: staging
+    env:
+      SSH_HOST: ${{ vars.STAGING_SSH_HOST }}
+      SSH_USER: ${{ vars.STAGING_SSH_USER }}
+      SSH_PORT: ${{ vars.STAGING_SSH_PORT || '22' }}
+      SSH_PROXY: ${{ vars.STAGING_SSH_PROXY }}
+      APP_DIR: ${{ vars.STAGING_APP_DIR }}
+      COMPOSE_FILE: docker-compose.staging.yml
+    steps:
+      - name: Which CI run
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN: ${{ github.event.inputs.run_id }}
+          EVENT_RUN: ${{ github.event.workflow_run.id }}
+          EVENT_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          run_id="${EVENT_RUN:-$INPUT_RUN}"
+          if [ -z "$run_id" ]; then
+            run_id="$(gh run list -R "$GITHUB_REPOSITORY" --workflow CI --branch main --limit 1 --json databaseId -q '.[0].databaseId')"
+          fi
+          sha="${EVENT_SHA:-$(gh run view "$run_id" -R "$GITHUB_REPOSITORY" --json headSha -q .headSha)}"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run_id" >> "$GITHUB_OUTPUT"
+
+      - name: Download the JUnit reports of that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p reports
+          for artifact in backend-coverage gap-junit e2e-junit; do
+            gh run download "${{ steps.source.outputs.run_id }}" -R "$GITHUB_REPOSITORY" \
+              -n "$artifact" -D "reports/$artifact" || echo "::notice::no $artifact artifact in that run"
+          done
+          find reports -name '*.xml' -print
+
+      - name: Check staging configuration
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          missing=()
+          for name in SSH_HOST SSH_USER APP_DIR SSH_KEY KNOWN_HOSTS; do
+            [[ -n "${!name}" ]] || missing+=("$name")
+          done
+          if ((${#missing[@]})); then
+            echo "::error::staging environment is not configured; missing: ${missing[*]} (see infra/deploy/README.md)"
+            exit 1
+          fi
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+          {
+            printf 'Host staging\n  HostName %s\n  Port %s\n  User %s\n' "$SSH_HOST" "$SSH_PORT" "$SSH_USER"
+            printf '  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n'
+            printf '  HostKeyAlias %s\n' "$SSH_HOST"
+            if [[ "$SSH_PROXY" == "cloudflared" ]]; then
+              printf '  ProxyCommand cloudflared access ssh --hostname %%h\n'
+            fi
+          } > ~/.ssh/config
+
+      - name: Install cloudflared (tunnelled host only)
+        if: env.SSH_PROXY == 'cloudflared'
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o /tmp/cloudflared.deb \
+            "https://github.com/cloudflare/cloudflared/releases/download/2026.10.7/cloudflared-linux-amd64.deb"
+          sudo dpkg -i /tmp/cloudflared.deb
+
+      - name: Attach to the open UAT runs on staging
+        env:
+          RUN_URL: ${{ steps.source.outputs.url }}
+          SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          attach() {  # <file> <pytest|playwright>
+            [ -f "$1" ] || return 0
+            # shellcheck disable=SC2029  # expanded on the runner on purpose
+            ssh staging "cd '$APP_DIR' && docker compose -f '$COMPOSE_FILE' exec -T backend \
+              python manage.py uat_attach_results --junit - --source '$2' \
+              --run-url '$RUN_URL' --commit '$SHA'" < "$1"
+          }
+          attach reports/backend-coverage/junit.xml pytest
+          attach reports/gap-junit/gap-junit.xml pytest
+          attach reports/e2e-junit/e2e-junit.xml playwright

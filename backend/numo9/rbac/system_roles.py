@@ -126,6 +126,21 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         _("Edits and publishes the public website: pages, blog, FAQ and media."),
         _keys("platform.cms.edit"),
     ),
+    # UAT (T-02-T03): the client's testers record results; the decision-maker also signs off.
+    SystemRole(
+        PLATFORM,
+        "uat_tester",
+        _("UAT tester"),
+        _("Runs the acceptance test: records row results, evidence and defect links."),
+        _keys("uat.test"),
+    ),
+    SystemRole(
+        PLATFORM,
+        "uat_decision_maker",
+        _("UAT decision-maker"),
+        _("Reviews the acceptance test and signs it off for the client."),
+        _keys("uat.test", "uat.sign"),
+    ),
     # ---- practice (accountants) ----
     SystemRole(
         PRACTICE,

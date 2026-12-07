@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2198   Remaining: 589   Progress: 78.87%
+TOTAL ATOMIC TASKS: 2787   Completed: 2225   Remaining: 562   Progress: 79.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2894,34 +2894,34 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ T-01-T60 — ADR note in data dictionary: ExternalRef matching and conversion rules
 
 [T-02]
-❌ T-02-T01 — Models UATRun (phase, environment, delivered_at, status, signed_by, signed_at) and UATRow (run, component, ref e.g. D-03b-AC1 / gap-27, criterion text, script ref, status not_started/passed/failed/blocked, tester, evidence files, defect_url, notes)
-❌ T-02-T02 — uat_seed command: parses Plan §3 acceptance criteria and §4 gap rows into rows (one per criterion and one per gap row); idempotent
-❌ T-02-T03 — UAT sheet API + permissions (uat.test, uat.sign)
-❌ T-02-T04 — UAT sheet UI: grouped table, filters, progress rings, evidence paste/upload, defect link creation (GitHub issue template with row ref)
-❌ T-02-T05 — Sign-off block + XLSX/PDF export of the sheet with evidence index
+✅ T-02-T01 — Models UATRun (phase, environment, delivered_at, status, signed_by, signed_at) and UATRow (run, component, ref e.g. D-03b-AC1 / gap-27, criterion text, script ref, status not_started/passed/failed/blocked, tester, evidence files, defect_url, notes)
+✅ T-02-T02 — uat_seed command: parses Plan §3 acceptance criteria and §4 gap rows into rows (one per criterion and one per gap row); idempotent
+✅ T-02-T03 — UAT sheet API + permissions (uat.test, uat.sign)
+✅ T-02-T04 — UAT sheet UI: grouped table, filters, progress rings, evidence paste/upload, defect link creation (GitHub issue template with row ref)
+✅ T-02-T05 — Sign-off block + XLSX/PDF export of the sheet with evidence index
 ❌ T-02-T06 — UAT environment preparation: staging refreshed from Profitex + pilot dry-run imports (personal data anonymised where not needed), UAT user accounts per tester role
-❌ T-02-T07 — UAT test scripts — Component A (Platform core: tenancy, auth/2FA, RBAC + limits, audit, settings/locks, documents, notifications, jobs, search, design system)
-❌ T-02-T08 — UAT scripts — Component U (catalogue, packages, entitlements, Stripe billing, trial, console, demo, founding offer)
-❌ T-02-T09 — UAT scripts — Component V (directory, groups/tags, bulk edit, dashboards, staff)
-❌ T-02-T10 — UAT scripts — Component B (contacts, statements, import)
-❌ T-02-T11 — UAT scripts — Component C (CoA, posting, journal types, recurring/approval, conversion, close, recode)
-❌ T-02-T12 — UAT scripts — Component D (grid, quotes, invoices, **revisions 101 → 101-1**, recurring, payments, credit notes, reminders, overview, pay link)
-❌ T-02-T13 — UAT scripts — Component E (PO/GRN/3-way match, bills, recurring/credits, expense claims, OCR capture, batch payments/cheques, early-payment discount)
-❌ T-02-T14 — UAT scripts — Component F (never-locked accounts, import, rules, reconciliation, transfers, negative-balance controls)
-❌ T-02-T15 — UAT scripts — Component G (codes, place of supply, GST/HST return, cycle switch, out-of-cycle, stop/restart, QST, tax reports, settings page, GIFI/T2, corporate tax, tax payments)
-❌ T-02-T16 — UAT scripts — Component H incl. H-09…H-13 analytics/EOQ/price optimisation
-❌ T-02-T17 — UAT scripts — Finance FN-01…FN-05 (loans, schedules, posting, credit-terms interest, reports)
-❌ T-02-T18 — UAT scripts — Component I (register, SL/DB runs, CCA discretionary + full-CCA-as-loss, templates importer, disposals)
-❌ T-02-T19 — UAT scripts — Components J (projects/time) and L (Sheets)
-❌ T-02-T20 — UAT scripts — Component K (engine, statements, AR/AP, budgets, dashboard, pack, two-book, tax-purpose BS/IS, exceptions, adjusted TB)
-❌ T-02-T21 — UAT scripts — Components M and N (HR; payroll multi-province vs CRA calculator, CPP/CPP2/EI, slips T4/T4A/T5 XML, ROE, worker classification, CRA tables upload)
-❌ T-02-T22 — UAT scripts — Components O and P (practice/portal; Stripe, invoice pay, service checkout, PAD, refunds, tax-payment adapter)
-❌ T-02-T23 — UAT scripts — Components Q, R, W (website on staging, multi-currency, public API/webhooks)
-❌ T-02-T24 — UAT scripts — Component T and S (importer, monitoring, backups, scale)
-❌ T-02-T25 — Gap-closure checklist scripts gap-01 … gap-20 (one check per row, expected closing behaviour from Plan §4)
-❌ T-02-T26 — Gap-closure scripts gap-21 … gap-40
-❌ T-02-T27 — Gap-closure scripts gap-41 … gap-61
-❌ T-02-T28 — Automated evidence pull: CI job attaches latest Playwright/pytest results for rows tagged gap-NN or criterion IDs to the sheet
+✅ T-02-T07 — UAT test scripts — Component A (Platform core: tenancy, auth/2FA, RBAC + limits, audit, settings/locks, documents, notifications, jobs, search, design system)
+✅ T-02-T08 — UAT scripts — Component U (catalogue, packages, entitlements, Stripe billing, trial, console, demo, founding offer)
+✅ T-02-T09 — UAT scripts — Component V (directory, groups/tags, bulk edit, dashboards, staff)
+✅ T-02-T10 — UAT scripts — Component B (contacts, statements, import)
+✅ T-02-T11 — UAT scripts — Component C (CoA, posting, journal types, recurring/approval, conversion, close, recode)
+✅ T-02-T12 — UAT scripts — Component D (grid, quotes, invoices, **revisions 101 → 101-1**, recurring, payments, credit notes, reminders, overview, pay link)
+✅ T-02-T13 — UAT scripts — Component E (PO/GRN/3-way match, bills, recurring/credits, expense claims, OCR capture, batch payments/cheques, early-payment discount)
+✅ T-02-T14 — UAT scripts — Component F (never-locked accounts, import, rules, reconciliation, transfers, negative-balance controls)
+✅ T-02-T15 — UAT scripts — Component G (codes, place of supply, GST/HST return, cycle switch, out-of-cycle, stop/restart, QST, tax reports, settings page, GIFI/T2, corporate tax, tax payments)
+✅ T-02-T16 — UAT scripts — Component H incl. H-09…H-13 analytics/EOQ/price optimisation
+✅ T-02-T17 — UAT scripts — Finance FN-01…FN-05 (loans, schedules, posting, credit-terms interest, reports)
+✅ T-02-T18 — UAT scripts — Component I (register, SL/DB runs, CCA discretionary + full-CCA-as-loss, templates importer, disposals)
+✅ T-02-T19 — UAT scripts — Components J (projects/time) and L (Sheets)
+✅ T-02-T20 — UAT scripts — Component K (engine, statements, AR/AP, budgets, dashboard, pack, two-book, tax-purpose BS/IS, exceptions, adjusted TB)
+✅ T-02-T21 — UAT scripts — Components M and N (HR; payroll multi-province vs CRA calculator, CPP/CPP2/EI, slips T4/T4A/T5 XML, ROE, worker classification, CRA tables upload)
+✅ T-02-T22 — UAT scripts — Components O and P (practice/portal; Stripe, invoice pay, service checkout, PAD, refunds, tax-payment adapter)
+✅ T-02-T23 — UAT scripts — Components Q, R, W (website on staging, multi-currency, public API/webhooks)
+✅ T-02-T24 — UAT scripts — Component T and S (importer, monitoring, backups, scale)
+✅ T-02-T25 — Gap-closure checklist scripts gap-01 … gap-20 (one check per row, expected closing behaviour from Plan §4)
+✅ T-02-T26 — Gap-closure scripts gap-21 … gap-40
+✅ T-02-T27 — Gap-closure scripts gap-41 … gap-61
+✅ T-02-T28 — Automated evidence pull: CI job attaches latest Playwright/pytest results for rows tagged gap-NN or criterion IDs to the sheet
 ❌ T-02-T29 — UAT kickoff session with testers (30 min): how to use sheet, severity definitions, defect workflow
 ❌ T-02-T30 — UAT execution day 1 — Components A, U, V, B, C, D, E, F (testers; GMA on call)
 ❌ T-02-T31 — UAT execution day 2 — Components G, H, FN, I, J, L, K, M, N, O, P, Q, R, W, T, S and gap rows

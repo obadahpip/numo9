@@ -34422,6 +34422,353 @@ msgstr "Simulation"
 msgid "Dry run report"
 msgstr "Rapport de simulation"
 
+msgid "UAT sign-off"
+msgstr "Approbation des essais d’acceptation (UAT)"
+
+msgid "Use a criterion reference like D-03b-AC1 or gap-27."
+msgstr "Utilisez une référence de critère comme D-03b-AC1 ou gap-27."
+
+msgid "Accepted and signed"
+msgstr "Accepté et signé"
+
+msgid "Accepted with minor defects listed"
+msgstr "Accepté avec la liste des défauts mineurs"
+
+msgid "Deemed accepted (no response in 10 business days)"
+msgstr "Réputé accepté (aucune réponse en 10 jours ouvrables)"
+
+msgid "Staging"
+msgstr "Préproduction"
+
+msgid "Local / demo"
+msgstr "Local / démo"
+
+msgid "Acceptance criterion"
+msgstr "Critère d’acceptation"
+
+msgid "Gap row"
+msgstr "Ligne d’écart"
+
+msgid "Project Plan"
+msgstr "Plan de projet"
+
+msgid "UAT script"
+msgstr "Scénario d’essai d’acceptation"
+
+msgid "Not started"
+msgstr "Non commencé"
+
+msgid "Passed"
+msgstr "Réussi"
+
+msgid "Blocked"
+msgstr "Bloqué"
+
+msgid "Waiting for client input"
+msgstr "En attente d’information du client"
+
+msgid "Environment problem"
+msgstr "Problème d’environnement"
+
+msgid "Depends on a failed row"
+msgstr "Dépend d’une ligne en échec"
+
+msgid "Pasted text"
+msgstr "Texte collé"
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "delivery phase"
+msgstr "phase de livraison"
+
+msgid "environment address"
+msgstr "adresse de l’environnement"
+
+msgid "Base address for the rows' deep links, e.g. https://staging.numo9.ca."
+msgstr "Adresse de base des liens directs des lignes, p. ex. https://staging.numo9.ca."
+
+msgid "delivered to the client on"
+msgstr "livré au client le"
+
+msgid "Starts the 10-business-day deemed-acceptance period (Agreement 7.4)."
+msgstr "Fait démarrer la période d’acceptation réputée de 10 jours ouvrables (Convention 7.4)."
+
+msgid "typed name of the signatory"
+msgstr "nom du signataire, saisi"
+
+msgid "minor defects agreed"
+msgstr "défauts mineurs convenus"
+
+msgid "Remaining defects the client lists as minor (Agreement 7.5)."
+msgstr "Défauts restants que le client qualifie de mineurs (Convention 7.5)."
+
+msgid "UAT run"
+msgstr "Campagne d’essais d’acceptation"
+
+msgid "UAT runs"
+msgstr "Campagnes d’essais d’acceptation"
+
+msgid "Plan component: A, U, D, FN… or GAP."
+msgstr "Composante du plan : A, U, D, FN… ou GAP."
+
+msgid "deliverable"
+msgstr "livrable"
+
+msgid "criterion source"
+msgstr "source du critère"
+
+msgid "criterion"
+msgstr "critère"
+
+msgid "script"
+msgstr "scénario"
+
+msgid "steps"
+msgstr "étapes"
+
+msgid "test data"
+msgstr "données d’essai"
+
+msgid "expected result"
+msgstr "résultat attendu"
+
+msgid "gap rows"
+msgstr "lignes d’écart"
+
+msgid "deep link"
+msgstr "lien direct"
+
+msgid "Path in the environment."
+msgstr "Chemin dans l’environnement."
+
+msgid "blocked because"
+msgstr "bloqué parce que"
+
+msgid "tester"
+msgstr "testeur"
+
+msgid "tested at"
+msgstr "testé le"
+
+msgid "defect link"
+msgstr "lien vers le défaut"
+
+msgid "UAT row"
+msgstr "Ligne d’essai d’acceptation"
+
+msgid "UAT rows"
+msgstr "Lignes d’essai d’acceptation"
+
+msgid "pasted text"
+msgstr "texte collé"
+
+msgid "added by"
+msgstr "ajouté par"
+
+msgid "UAT evidence"
+msgstr "Preuves d’essai d’acceptation"
+
+msgid "UAT tester"
+msgstr "Testeur UAT"
+
+msgid "Runs the acceptance test: records row results, evidence and defect links."
+msgstr "Effectue l’essai d’acceptation : consigne les résultats des lignes, les preuves et les liens vers les défauts."
+
+msgid "UAT decision-maker"
+msgstr "Décideur UAT"
+
+msgid "Reviews the acceptance test and signs it off for the client."
+msgstr "Examine l’essai d’acceptation et l’approuve au nom du client."
+
+#, python-format
+msgid "Add evidence to %(ref)s before marking it passed: a screenshot, a file, text or a link."
+msgstr "Ajoutez une preuve à %(ref)s avant de la marquer comme réussie : une capture d’écran, un fichier, du texte ou un lien."
+
+#, python-format
+msgid "Link the defect before marking %(ref)s failed."
+msgstr "Liez le défaut avant de marquer %(ref)s en échec."
+
+#, python-format
+msgid "Choose why %(ref)s is blocked."
+msgstr "Indiquez pourquoi %(ref)s est bloquée."
+
+#, python-format
+msgid "%(run)s is signed off. Its rows and evidence can't change any more."
+msgstr "%(run)s est approuvée. Ses lignes et ses preuves ne peuvent plus être modifiées."
+
+#, python-format
+msgid "%(count)s rows have no result yet. Every row needs a result before sign-off."
+msgstr "%(count)s lignes n’ont pas encore de résultat. Chaque ligne doit avoir un résultat avant l’approbation."
+
+#, python-format
+msgid "%(count)s rows failed or are blocked. Sign as accepted with minor defects and list them, or retest them first."
+msgstr "%(count)s lignes sont en échec ou bloquées. Signez comme accepté avec défauts mineurs en les énumérant, ou testez-les de nouveau d’abord."
+
+msgid "List the minor defects the client accepts."
+msgstr "Énumérez les défauts mineurs que le client accepte."
+
+msgid "Type your full name to sign."
+msgstr "Saisissez votre nom complet pour signer."
+
+msgid "Add a file, pasted text or a link."
+msgstr "Ajoutez un fichier, du texte collé ou un lien."
+
+msgid "Evidence files can be 25 MB at most."
+msgstr "Les fichiers de preuve peuvent peser au plus 25 Mo."
+
+#, python-format
+msgid "%(name)s isn't a PDF, image, spreadsheet, document or CSV file."
+msgstr "%(name)s n’est pas un fichier PDF, une image, un classeur, un document ou un fichier CSV."
+
+msgid "Run UAT: record row results, evidence and defect links on the sign-off sheet"
+msgstr "Effectuer l’UAT : consigner les résultats des lignes, les preuves et les liens vers les défauts dans la feuille d’approbation"
+
+msgid "Sign the UAT sheet off as the client's decision-maker"
+msgstr "Signer la feuille d’UAT à titre de décideur du client"
+
+msgid "Component"
+msgstr "Composante"
+
+msgid "Ref"
+msgstr "Réf."
+
+msgid "Criterion"
+msgstr "Critère"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "Tester"
+msgstr "Testeur"
+
+msgid "Tested at"
+msgstr "Testé le"
+
+msgid "Defect link"
+msgstr "Lien vers le défaut"
+
+msgid "Evidence"
+msgstr "Preuves"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Script"
+msgstr "Scénario"
+
+msgid "File, link or text"
+msgstr "Fichier, lien ou texte"
+
+msgid "Added by"
+msgstr "Ajouté par"
+
+msgid "Added at"
+msgstr "Ajouté le"
+
+msgid "Phase"
+msgstr "Phase"
+
+msgid "Environment"
+msgstr "Environnement"
+
+msgid "Delivered on"
+msgstr "Livré le"
+
+msgid "Deemed accepted on (no response)"
+msgstr "Réputé accepté le (sans réponse)"
+
+msgid "Rows"
+msgstr "Lignes"
+
+#, python-format
+msgid "%(total)s rows: %(passed)s passed, %(failed)s failed, %(blocked)s blocked, %(todo)s not started"
+msgstr "%(total)s lignes : %(passed)s réussies, %(failed)s en échec, %(blocked)s bloquées, %(todo)s non commencées"
+
+msgid "Rows in this export"
+msgstr "Lignes de cette exportation"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Signed by (typed name)"
+msgstr "Signé par (nom saisi)"
+
+msgid "Signed by (user)"
+msgstr "Signé par (utilisateur)"
+
+msgid "Minor defects agreed"
+msgstr "Défauts mineurs convenus"
+
+msgid "Evidence index"
+msgstr "Index des preuves"
+
+msgid "Sign-off"
+msgstr "Approbation"
+
+msgid "UAT sign-off sheet"
+msgstr "Feuille d’approbation des essais d’acceptation (UAT)"
+
+#, python-format
+msgid "Exported %(when)s · %(count)s pieces of evidence indexed"
+msgstr "Exporté le %(when)s · %(count)s preuves indexées"
+
+msgid "Gap rows (Xero gap closure)"
+msgstr "Lignes d’écart (comblement des écarts Xero)"
+
+#, fuzzy, python-format
+msgid "Component %(component)s"
+msgstr "Composante %(component)s"
+
+msgid "No rows match these filters."
+msgstr "Aucune ligne ne correspond à ces filtres."
+
+msgid "No evidence yet."
+msgstr "Aucune preuve pour l’instant."
+
+msgid "Client sign-off"
+msgstr "Approbation du client"
+
+#, fuzzy, python-format
+msgid "Signed by %(name)s on %(when)s — %(decision)s."
+msgstr "Signé par %(name)s le %(when)s — %(decision)s."
+
+msgid "Not signed yet."
+msgstr "Pas encore signé."
+
+msgid "Name of the client's decision-maker"
+msgstr "Nom du décideur du client"
+
+msgid "Signature and date"
+msgstr "Signature et date"
+
+msgid "pytest (backend)"
+msgstr "pytest (serveur)"
+
+msgid "Playwright (browser)"
+msgstr "Playwright (navigateur)"
+
+msgid "test"
+msgstr "test"
+
+msgid "test file"
+msgstr "fichier de test"
+
+msgid "duration (s)"
+msgstr "durée (s)"
+
+msgid "CI run"
+msgstr "exécution CI"
+
+msgid "commit"
+msgstr "commit"
+
+msgid "UAT automated test result"
+msgstr "Résultat de test automatisé UAT"
+
+msgid "UAT automated test results"
+msgstr "Résultats de tests automatisés UAT"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

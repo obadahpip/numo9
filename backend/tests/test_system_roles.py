@@ -30,9 +30,15 @@ PLATFORM_PERMS = {p.key for p in catalogue if p.scope == Scope.PLATFORM}
 
 def test_fifteen_system_roles_are_seeded() -> None:
     system = Role.objects.filter(is_system=True)
-    assert system.count() == 16
+    assert system.count() == 18
     by_scope = {s: set(system.filter(scope=s).values_list("key", flat=True)) for s in Scope}
-    assert by_scope[Scope.PLATFORM] == {"platform_owner", "platform_support", "content_editor"}
+    assert by_scope[Scope.PLATFORM] == {
+        "platform_owner",
+        "platform_support",
+        "content_editor",
+        "uat_tester",  # T-02-T03
+        "uat_decision_maker",
+    }
     # The membership roles of A-01 are exactly the practice and organisation system roles.
     assert by_scope[Scope.PRACTICE] == set(PracticeRole.values)
     assert by_scope[Scope.ORGANISATION] == set(OrganisationRole.values)
@@ -263,6 +269,9 @@ def test_platform_roles() -> None:
         "platform.impersonate",
         "platform.audit.view",  # A-04-T07
     }
+    # UAT (T-02-T03): a tester can't sign; the decision-maker signs and reads the sheet.
+    assert grants("platform", "uat_tester") == {"uat.test"}
+    assert grants("platform", "uat_decision_maker") == {"uat.test", "uat.sign"}
 
 
 def test_every_tenant_role_can_see_the_organisation_details() -> None:
