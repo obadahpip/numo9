@@ -5,7 +5,7 @@
 | **Deliverable** | T-01 · Xero importer, Phase 5 (Migration, UAT and go-live) |
 | **Branch** | `feature/T-01-xero-import` |
 | **Code** | `backend/numo9/xero_import/` (batches, files, rows, external references, mapping decisions, detectors, mappers, dry run); `frontend/src/xeroimport/` (wizard) |
-| **Wireframes** | T-01-T03 frames in [the wireframes](../design/wireframes.md) |
+| **Wireframes** | [T-01 wireframes](../design/wireframes.md#t-01-move-to-numo9-xero-importer-t-01-t03) |
 | **Depends on** | A-01, A-03, A-04, A-05, A-06, A-08, B-01, B-03, C-01, C-02, C-05, C-06, D-03a, D-05, D-06, E-02, E-03, F-01, F-02, G-01, G-02, H-01, I-01, I-03, K-02, K-03, K-09, N (YTD), R-01 |
 | **Gaps** | 15, 21, 29, 30, 45, 47, 33/36/59 (on import), 37, 44, 54, 57 |
 

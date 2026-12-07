@@ -5995,3 +5995,134 @@ Rules fixed here (binding for Q-02-T02 … T10):
 | 5 | Export CSV | Same rows as the filtered list |
 | 6 | Filters | Type, status, province, search |
 | 7 | Row actions | Status and assignee (audited) |
+## T-01 · Move to Numo9 (Xero importer) (T-01-T03)
+
+Phase 5, deliverable T-01 (`docs/phase_plans/Phase_5_Migration_UAT_and_Go-Live.md`, T-01 card,
+§3.1 principles 1–14, §3.2 Settings › Data, §3.3 rows "Move to Numo9 — Start" through "Import
+history", flows A and B). Low-fidelity frames 700–707 for the six wizard steps, the column
+mapping, the review grids, the dry-run report, the reconciliation screen and finalisation. Same
+conventions as above. Sample data: the teardown organisation's chart and journals and the
+invented Ontario retailer of the T-01 fixtures (`backend/tests/fixtures/xero/`). Xero's own
+conversion is a balances grid with a guide (teardown §6.11); the design here is original.
+
+**Sign-off: pending — review with the Profitex accountant and the project lead.** No Figma
+access was available for this task.
+
+UNDERSTAND note (T-01):
+
+- **Who:** an accountant (any practice) or the organisation's owner with `data.import` moves an
+  organisation's books from Xero; reviewers read the reconciliation; the organisation owner is
+  told when the batch is finalised.
+- **What exists:** B-03 parser and column mapping, A-06 storage and virus scan, A-08 jobs and the
+  job tray, C-05 conversion balances (difference, finalise, lock), C-02 posting engine, G-01 tax
+  codes with effective dates, G-07 GIFI suggestions, I-03 CCA classes, K-09 exceptions.
+- **Rules:** nothing is written before the import; every automatic choice is a suggestion with a
+  reason that needs Accept / Change / Skip (bulk accept only where safe: GIFI); rejects block the
+  import; the difference must be 0.00 to finalise; finalise needs a typed confirmation and sets
+  per-module lock dates at the conversion date; undo is possible until finalised.
+
+Rules fixed here (binding for T-01-T25 … T30 and the later screens):
+
+- The stepper (left, with a percentage) has six steps: conversion date & files, check files,
+  review mappings, dry run, import & reconcile, finalise & lock; each step can be revisited.
+- Step 1 lists the 11 Xero exports and the tax rates list with "How to export" help in Numo9's
+  own words; the drop zone takes several files at once (Ctrl+U); "Check my files" is the primary
+  action, never "Import".
+- File cards show the detected type, encoding, delimiter, date format and row count; an unknown
+  file shows the closest types and opens column mapping; dates in the preview are shown as read.
+- The review grid uses ↑/↓, Enter (accept), E (edit), S (skip), `/` (search), Shift+A (accept the
+  group); every suggestion has its reason as a tooltip on focus or hover.
+- The dry-run report's export holds exactly the rows on screen; rejects disable Import with the
+  reason.
+- The hero difference is green at 0.00 and amber otherwise with "Explain this difference".
+
+### T-01.1 Step 1 — conversion date and files
+
+![Move to Numo9 — start](wireframes/t01-700-start-files.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Conversion date | Default start of the fiscal year; editable until finalised |
+| 2 | File checklist | 11 exports + tax rates, ticked when a file of that type is detected; help per file |
+| 3 | Drop zone | Several files at once, CSV or XLSX, up to 100 MB each; Ctrl+U |
+| 4 | States | Empty / partial / locked (finalised → read-only summary, history import only) |
+
+### T-01.2 Step 2 — file check and preview
+
+![Move to Numo9 — file check](wireframes/t01-701-file-check.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | File card | Type, encoding, delimiter, date format, rows; Change type |
+| 2 | Unknown file | Closest types with a score; Map columns |
+| 3 | Preview | First 20 rows, dates as read |
+| 4 | Date format / errors | Decided by an unambiguous row, editable; loading and unreadable-file states |
+
+### T-01.3 Column mapping
+
+![Move to Numo9 — column mapping](wireframes/t01-702-column-mapping.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Saved profile | Practice profiles first, else the organisation's saved mappings |
+| 2 | Mapping grid | File column, samples, Numo9 field, status; ↑/↓, Enter, `/` |
+| 3 | Confirm | ≤ 3 clicks for a renamed-header file; save as profile |
+| 4 | States | Auto-mapped / needs attention / profile applied |
+
+### T-01.4 Review — accounts
+
+![Move to Numo9 — review accounts](wireframes/t01-703-review-accounts.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tabs | Accounts, tax codes, contacts, items, fixed assets with counts |
+| 2 | Bulk bar | Accept all in a safe group (GIFI); retypes and the 820 split one by one |
+| 3 | Suggestions | Retype, renumber, split, GIFI with confidence; Accept · Change · Skip |
+| 4 | Reason | Tooltip on focus or hover |
+| 5 | Keyboard | Enter, E, S, `/`, Shift+A |
+
+### T-01.5 Review — tax codes, contacts, items, fixed assets
+
+![Move to Numo9 — other review tabs](wireframes/t01-704-review-other-tabs.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tax codes | Effective-dated code per Xero rate; expired rates by document date; zero-rated vs exempt question |
+| 2 | Contacts | Duplicate merge card (M), keep both; role picker from documents |
+| 3 | Items | Tracked → inventory account; services never stock |
+| 4 | Fixed assets | CCA class picker with reason; register vs CoA difference |
+
+### T-01.6 Step 4 — dry run report
+
+![Move to Numo9 — dry run](wireframes/t01-705-dry-run-report.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Tiles | Create / update / skip / reject counts, projected TB difference |
+| 2 | Filters | By action and type (F) |
+| 3 | Rows | Virtualised; file and row, type, action, reason |
+| 4 | Import | Disabled with the reason while rejects remain |
+| 5 | Export | CSV / XLSX / PDF = the screen |
+
+### T-01.7 Step 5 — import and reconcile
+
+![Move to Numo9 — import and reconcile](wireframes/t01-706-import-reconcile.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Progress | Type, rows, ETA; notification when done |
+| 2 | Hero difference | 0.00 green, otherwise amber with Explain |
+| 3 | Month strip | `[` `]`; first month with a difference highlighted |
+| 4 | Comparison | By code, opening / movement / closing |
+| 5 | Drill-down | Source rows and Numo9 records side by side (D) |
+
+### T-01.8 Step 6 — finalise and lock, import history
+
+![Move to Numo9 — finalise](wireframes/t01-707-finalise-history.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Preconditions | Difference 0.00, 0 rejects, all decisions, GIFI unmapped 0; blocked with the reason |
+| 2 | Lock dates | Per module at the conversion date |
+| 3 | Typed confirmation | FINALISE; owner notified |
+| 4 | History | Audit report per batch; Undo until finalised |
