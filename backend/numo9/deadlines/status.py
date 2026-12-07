@@ -28,3 +28,8 @@ def time_status(due_at: dt.datetime, now: dt.datetime) -> str:
 
 def resolve(deadline: Any, now: dt.datetime, done: str = "") -> str:
     return done or time_status(deadline.due_at, now)
+
+
+def resolve_planned(ctx: Any, item: Any, now: dt.datetime, sticky: str = "") -> str:
+    """The status of a generated row: kept done (``sticky``), else the time status."""
+    return sticky or time_status(item.due_at, now)
