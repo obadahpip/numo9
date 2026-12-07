@@ -12,6 +12,7 @@ import { Button, Dialog, Input, RadioGroup } from "@numo9/ui";
 import { useId, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { WatchHow } from "@/training/WatchHow";
 
 import { filingApi, type FilingDiff, type Frequency, type SwitchChange } from "./api";
 import { DiffList } from "./DiffList";
@@ -142,6 +143,7 @@ export function ChangeFrequencyWizard({
       }
     >
       <div className="flex flex-col gap-3" data-wizard-step={step + 1}>
+        <WatchHow topic="cycleSwitch" />
         {error ? (
           <p role="alert" className="text-sm text-fg-danger">
             {error}

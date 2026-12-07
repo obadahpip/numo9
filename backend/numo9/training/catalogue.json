@@ -1,0 +1,384 @@
+[
+ {
+  "id": "S01",
+  "title": "Platform owner: the console",
+  "audience": "Platform owner (core); platform support",
+  "minutes": 35,
+  "chapters": [
+   {
+    "title": "The console and who can open it",
+    "start": 0
+   },
+   {
+    "title": "Packages, products and effective-dated prices",
+    "start": 240
+   },
+   {
+    "title": "The founding offer counter",
+    "start": 660
+   },
+   {
+    "title": "Demo organisations",
+    "start": 900
+   },
+   {
+    "title": "Signing in as a user, and the audit trail it leaves",
+    "start": 1140
+   },
+   {
+    "title": "Feature flags, jobs, monitoring and backups",
+    "start": 1620
+   }
+  ],
+  "script": "training/scripts/s01-platform-owner/",
+  "core": [
+   "platform_owner"
+  ],
+  "optional": []
+ },
+ {
+  "id": "S02",
+  "title": "Accountant workspace",
+  "audience": "Practice admin, accountant (core); platform owner, payroll specialist (optional)",
+  "minutes": 30,
+  "chapters": [
+   {
+    "title": "The directory: find any client in seconds",
+    "start": 0
+   },
+   {
+    "title": "Saved views and columns",
+    "start": 300
+   },
+   {
+    "title": "Groups and tags",
+    "start": 540
+   },
+   {
+    "title": "Bulk actions with a preview",
+    "start": 900
+   },
+   {
+    "title": "The practice home",
+    "start": 1260
+   },
+   {
+    "title": "Staff and assignments",
+    "start": 1500
+   }
+  ],
+  "script": "training/scripts/s02-accountant-workspace/",
+  "core": [
+   "practice_admin",
+   "accountant"
+  ],
+  "optional": [
+   "platform_owner",
+   "payroll_specialist"
+  ]
+ },
+ {
+  "id": "S03",
+  "title": "Move from Xero",
+  "audience": "Practice admin, accountant (core); platform owner, org owner (optional)",
+  "minutes": 30,
+  "chapters": [
+   {
+    "title": "Conversion date and the files you need",
+    "start": 0
+   },
+   {
+    "title": "Checking the files",
+    "start": 300
+   },
+   {
+    "title": "Reviewing the mappings",
+    "start": 540
+   },
+   {
+    "title": "Dry run, import and the difference",
+    "start": 1080
+   },
+   {
+    "title": "Exceptions and finalising",
+    "start": 1500
+   }
+  ],
+  "script": "training/scripts/s03-move-from-xero/",
+  "core": [
+   "practice_admin",
+   "accountant"
+  ],
+  "optional": [
+   "platform_owner",
+   "org_owner"
+  ]
+ },
+ {
+  "id": "S04",
+  "title": "Core books",
+  "audience": "Accountant, org user (core); practice admin, org owner (optional)",
+  "minutes": 50,
+  "chapters": [
+   {
+    "title": "Chart of accounts",
+    "start": 0
+   },
+   {
+    "title": "Journals: types, approval, reversal",
+    "start": 360
+   },
+   {
+    "title": "Sales and the invoice revision 101 → 101-1",
+    "start": 840
+   },
+   {
+    "title": "Purchases with the three-way match",
+    "start": 1380
+   },
+   {
+    "title": "Banking without feeds",
+    "start": 1920
+   },
+   {
+    "title": "Bank rules",
+    "start": 2340
+   },
+   {
+    "title": "Reconciliation when you want it",
+    "start": 2640
+   }
+  ],
+  "script": "training/scripts/s04-core-books/",
+  "core": [
+   "accountant",
+   "org_user"
+  ],
+  "optional": [
+   "practice_admin",
+   "org_owner"
+  ]
+ },
+ {
+  "id": "S05",
+  "title": "Sales tax: codes, returns, cycles and payments",
+  "audience": "Accountant (core); practice admin, org owner (optional)",
+  "minutes": 40,
+  "chapters": [
+   {
+    "title": "Tax codes and place of supply",
+    "start": 0
+   },
+   {
+    "title": "The GST/HST return: prepare, review, file",
+    "start": 420
+   },
+   {
+    "title": "The QST return",
+    "start": 960
+   },
+   {
+    "title": "Changing the filing frequency; an out-of-cycle period",
+    "start": 1320
+   },
+   {
+    "title": "Stopping and restarting",
+    "start": 1740
+   },
+   {
+    "title": "Paying the CRA and Revenu Québec",
+    "start": 1980
+   }
+  ],
+  "script": "training/scripts/s05-tax/",
+  "core": [
+   "accountant"
+  ],
+  "optional": [
+   "practice_admin",
+   "org_owner"
+  ]
+ },
+ {
+  "id": "S06",
+  "title": "Two books, CCA, corporate tax, adjusted TB and Sheets",
+  "audience": "Accountant (core); practice admin (optional)",
+  "minutes": 40,
+  "chapters": [
+   {
+    "title": "One ledger, two books",
+    "start": 0
+   },
+   {
+    "title": "Depreciation and the CCA schedule",
+    "start": 480
+   },
+   {
+    "title": "Claiming full CCA even when it creates a loss",
+    "start": 1020
+   },
+   {
+    "title": "Corporate tax computation",
+    "start": 1380
+   },
+   {
+    "title": "Adjusted trial balance and Sheets",
+    "start": 1860
+   }
+  ],
+  "script": "training/scripts/s06-two-books/",
+  "core": [
+   "accountant"
+  ],
+  "optional": [
+   "practice_admin"
+  ]
+ },
+ {
+  "id": "S07",
+  "title": "Inventory, analytics, EOQ, pricing; loans",
+  "audience": "Accountant (core); org owner, org user (optional)",
+  "minutes": 35,
+  "chapters": [
+   {
+    "title": "Items, locations and costing",
+    "start": 0
+   },
+   {
+    "title": "Which products make money",
+    "start": 480
+   },
+   {
+    "title": "EOQ and reorder points",
+    "start": 840
+   },
+   {
+    "title": "Margins and price scenarios",
+    "start": 1200
+   },
+   {
+    "title": "Loans",
+    "start": 1560
+   }
+  ],
+  "script": "training/scripts/s07-inventory-finance/",
+  "core": [
+   "accountant"
+  ],
+  "optional": [
+   "org_owner",
+   "org_user"
+  ]
+ },
+ {
+  "id": "S08",
+  "title": "Payroll and HR",
+  "audience": "Payroll specialist (core); accountant, practice admin, org owner (optional)",
+  "minutes": 45,
+  "chapters": [
+   {
+    "title": "CRA tables in force",
+    "start": 0
+   },
+   {
+    "title": "Worker classification",
+    "start": 300
+   },
+   {
+    "title": "Employees and pay set-up",
+    "start": 660
+   },
+   {
+    "title": "A pay run from draft to approved",
+    "start": 1080
+   },
+   {
+    "title": "Remitting source deductions",
+    "start": 1860
+   },
+   {
+    "title": "Stubs, register, ROE and year-end slips",
+    "start": 2220
+   }
+  ],
+  "script": "training/scripts/s08-payroll/",
+  "core": [
+   "payroll_specialist"
+  ],
+  "optional": [
+   "practice_admin",
+   "accountant",
+   "org_owner"
+  ]
+ },
+ {
+  "id": "S09",
+  "title": "Organisation owner and employee self-service",
+  "audience": "Org owner, employee (core); accountant, payroll specialist, org user (optional)",
+  "minutes": 25,
+  "chapters": [
+   {
+    "title": "Your dashboard",
+    "start": 0
+   },
+   {
+    "title": "Approvals",
+    "start": 300
+   },
+   {
+    "title": "Your subscription",
+    "start": 600
+   },
+   {
+    "title": "Paying invoices and taxes",
+    "start": 840
+   },
+   {
+    "title": "Employee self-service",
+    "start": 1140
+   }
+  ],
+  "script": "training/scripts/s09-owner-and-employee/",
+  "core": [
+   "org_owner",
+   "employee"
+  ],
+  "optional": [
+   "accountant",
+   "payroll_specialist",
+   "org_user"
+  ]
+ },
+ {
+  "id": "S10",
+  "title": "SaaS administration: subscriptions, trials, dunning, cancellation",
+  "audience": "Platform owner (core); practice admin, org owner (optional)",
+  "minutes": 20,
+  "chapters": [
+   {
+    "title": "Subscriptions at a glance",
+    "start": 0
+   },
+   {
+    "title": "Trials and conversion",
+    "start": 300
+   },
+   {
+    "title": "Dunning and read-only",
+    "start": 600
+   },
+   {
+    "title": "Cancellation and the data export",
+    "start": 900
+   }
+  ],
+  "script": "training/scripts/s10-saas-admin/",
+  "core": [
+   "platform_owner"
+  ],
+  "optional": [
+   "practice_admin",
+   "org_owner"
+  ]
+ }
+]

@@ -33322,3 +33322,18 @@ msgstr ""
 
 msgid "training organisations"
 msgstr ""
+
+msgid "session"
+msgstr ""
+
+msgid "Training session id, e.g. S04."
+msgstr ""
+
+msgid "watched at"
+msgstr ""
+
+msgid "watched training session"
+msgstr ""
+
+msgid "watched training sessions"
+msgstr ""

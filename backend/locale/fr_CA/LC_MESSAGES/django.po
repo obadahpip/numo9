@@ -35052,6 +35052,21 @@ msgstr "organisation de formation"
 msgid "training organisations"
 msgstr "organisations de formation"
 
+msgid "session"
+msgstr "séance"
+
+msgid "Training session id, e.g. S04."
+msgstr "Identifiant de la séance de formation, p. ex. S04."
+
+msgid "watched at"
+msgstr "regardée le"
+
+msgid "watched training session"
+msgstr "séance de formation regardée"
+
+msgid "watched training sessions"
+msgstr "séances de formation regardées"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

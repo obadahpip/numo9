@@ -15,6 +15,7 @@ import { Button, Checkbox, cn } from "@numo9/ui";
 import { useCallback, useId, useMemo, useState, type ReactNode } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { WatchHow } from "@/training/WatchHow";
 
 import type { Invoice } from "../api";
 import type { InvoiceActionContext } from "../InvoiceEditor";
@@ -151,6 +152,8 @@ export function RevisionNotice({
         {fm(rm.modeTitle, { number: invoice.number_display || invoice.number })}
       </h2>
       <p>{fm(rm.notice, { next })}</p>
+      {/* T-03-T15: the training chapter on revisions. */}
+      <WatchHow topic="revision" />
       <div role="group" aria-label={fm(rm.kinds)} className="flex flex-wrap gap-2">
         {REASON_KINDS.map((kind) => (
           <button
