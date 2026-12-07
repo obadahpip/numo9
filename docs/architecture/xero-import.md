@@ -50,6 +50,8 @@ undo, reports and the operator commands (T45 … T60) plug into the seams named 
 - Idempotent: every imported record is matched on Xero's stable ID through `ExternalRef`
   (`ContactID`, `InvoiceID`, `AccountID`, `JournalID`…), never by name; blank cells never clear a
   field.
+  The keys per record type and the matching and conversion rules are recorded in the
+  [data dictionary](../reference/data-dictionary.md#xero-import-rules) (T-01-T60).
 - Tax rates map to effective-dated Numo9 codes **by document date**: an expired Xero rate (MB RST
   before 1 Jul 2019, NS HST 15 % before 1 Apr 2025) never maps to a current code.
 - Every automatic choice is a `MappingDecision` with a reason; retypes and the 820 split need a
