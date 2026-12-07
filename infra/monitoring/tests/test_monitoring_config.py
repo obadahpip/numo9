@@ -152,3 +152,16 @@ def test_alloy_sin_mask_catches_the_test_value() -> None:
     for pattern in patterns:
         line = re.sub(pattern, "[REDACTED]", line)
     assert "046 454 286" not in line and "4242" not in line
+
+
+# ---- traces (S-04-T07) -------------------------------------------------------------------------
+
+
+def test_tempo_receives_otlp_http_and_keeps_a_week(compose: dict[str, Any]) -> None:
+    tempo = load(MON / "tempo" / "tempo.yml")
+    assert tempo["distributor"]["receivers"]["otlp"]["protocols"]["http"]["endpoint"].endswith(
+        ":4318"
+    )
+    assert tempo["compactor"]["compaction"]["block_retention"] == "168h"
+    assert "tempo" in compose["services"]
+    assert not compose["services"]["tempo"].get("ports")  # Compose network only

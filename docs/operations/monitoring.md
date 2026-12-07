@@ -98,3 +98,20 @@ not months.
 
 At deployment: start the monitoring Compose file, open Explore, and run the org_id query above
 for the smoke organisation (S-04-T06 acceptance "logs searchable by org_id").
+
+## Traces — OpenTelemetry and Tempo (S-04-T07)
+
+`backend/numo9/ops/tracing.py`. With `OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo:4318` the backend
+and workers send spans over OTLP/HTTP to Grafana Tempo (7-day retention,
+`infra/monitoring/tempo/tempo.yml`); without it tracing is a no-op. Sampling:
+`NUMO9_OTEL_SAMPLE_RATIO` (default 1.0). Resource: `service.name=numo9-<service>`,
+`service.version=<release>`, `deployment.environment`.
+
+| Span | Where | Attributes |
+|---|---|---|
+| `report.run` | every report run (screen, export, API) | `numo9.report`, `numo9.org_id`, `numo9.report.date_from` / `date_to` / `book`, `numo9.report.cache_hit`, `numo9.report.layout` |
+| `report.compute` (child) | the engine's work (absent on a cache hit) | `numo9.report` |
+| `job <task>` | every background job delivery — imports (`numo9.imports.apply`, bank statement imports, Xero migration), exports, … | `numo9.job_id`, `numo9.job_task`, `numo9.job_queue`, `numo9.job_attempt`, `numo9.org_id`; error status + exception event on failure |
+
+Attributes hold public ids only — never names, emails or amounts. To see a 12-month report's
+trace: Grafana › Explore › Tempo, search `{ name = "report.run" && span.numo9.report = "profit_and_loss" }`.

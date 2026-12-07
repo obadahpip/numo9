@@ -20,6 +20,7 @@ networks:
 volumes:
   prometheus-data:
   loki-data:
+  tempo-data:
   node-textfile:
     name: numo9-node-textfile # backup + synthetic jobs write *.prom files here (S-05, S-04-T11)
 
@@ -114,4 +115,14 @@ services:
       - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
     depends_on: [loki]
+    networks: [app]
+
+  # Traces (S-04-T07): OTLP/HTTP on tempo:4318 (Compose network only).
+  tempo:
+    <<: *restart
+    image: grafana/tempo:2.8.2
+    command: [-config.file=/etc/tempo/tempo.yml]
+    volumes:
+      - ./tempo/tempo.yml:/etc/tempo/tempo.yml:ro
+      - tempo-data:/var/tempo
     networks: [app]
