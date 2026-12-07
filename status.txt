@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2207   Remaining: 580   Progress: 79.19%
+TOTAL ATOMIC TASKS: 2787   Completed: 2208   Remaining: 579   Progress: 79.22%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2904,7 +2904,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-02-T08 — UAT scripts — Component U (catalogue, packages, entitlements, Stripe billing, trial, console, demo, founding offer)
 ✅ T-02-T09 — UAT scripts — Component V (directory, groups/tags, bulk edit, dashboards, staff)
 ✅ T-02-T10 — UAT scripts — Component B (contacts, statements, import)
-❌ T-02-T11 — UAT scripts — Component C (CoA, posting, journal types, recurring/approval, conversion, close, recode)
+✅ T-02-T11 — UAT scripts — Component C (CoA, posting, journal types, recurring/approval, conversion, close, recode)
 ❌ T-02-T12 — UAT scripts — Component D (grid, quotes, invoices, **revisions 101 → 101-1**, recurring, payments, credit notes, reminders, overview, pay link)
 ❌ T-02-T13 — UAT scripts — Component E (PO/GRN/3-way match, bills, recurring/credits, expense claims, OCR capture, batch payments/cheques, early-payment discount)
 ❌ T-02-T14 — UAT scripts — Component F (never-locked accounts, import, rules, reconciliation, transfers, negative-balance controls)
