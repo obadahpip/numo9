@@ -1366,6 +1366,11 @@ export function practiceDeadlinesUrl(practice: string): string {
   return `/p/${practice}/deadlines`;
 }
 
+/** The practice's staff tasks (O-06-T08): board and list, "My tasks" by default. */
+export function practiceTasksUrl(practice: string): string {
+  return `/p/${practice}/tasks`;
+}
+
 /** A practice staff member (V-05-T09): activity, assignments, suspend / remove. */
 export function practiceStaffMemberUrl(practice: string, member: string): string {
   return `/p/${practice}/staff/${member}`;

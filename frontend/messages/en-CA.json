@@ -10101,7 +10101,8 @@
       "engagements": "Engagements",
       "requests": "Requests",
       "deadlines": "Deadlines",
-      "serviceSales": "Service sales"
+      "serviceSales": "Service sales",
+      "tasks": "Tasks"
     },
     "skipToContent": "Skip to content",
     "userMenu": {
@@ -15460,5 +15461,88 @@
     "watchHow": "Watch how",
     "watchHowLabel": "Watch how: {chapter}",
     "sessionName": "{id} — {title}"
+  },
+  "practiceTasks": {
+    "breadcrumb": "Tasks",
+    "card": "{title}, {organisation}, {status}",
+    "close": "Close",
+    "column": "{status}, {count, plural, one {# task} other {# tasks}}",
+    "dueFilter": {
+      "none": "No due date",
+      "overdue": "Overdue",
+      "today": "Today",
+      "week": "Next 7 days"
+    },
+    "dueOn": "Due {date}",
+    "empty": "No tasks match these filters.",
+    "failed": "The task couldn't be changed. Try again.",
+    "filter": {
+      "allClients": "All clients",
+      "allGroups": "All groups",
+      "anyDue": "Any time",
+      "due": "Due",
+      "group": "Group",
+      "organisation": "Client",
+      "reassign": "Only tasks needing reassignment",
+      "staff": "Staff",
+      "staffAll": "Everyone",
+      "staffMe": "My tasks"
+    },
+    "filters": "Filters",
+    "intro": "Your work and your team's: tasks you add and those made from engagements, deadlines and documents to review.",
+    "keyboard": "Keyboard: n new task · j / k next / previous task · ← / → move the task to the previous / next column · x done · Enter open · b / l board / list.",
+    "loadFailed": "The tasks couldn't be loaded.",
+    "loading": "Loading tasks…",
+    "markDone": "Mark done",
+    "moved": "“{title}” moved to {status}.",
+    "needsReassignment": "Needs reassignment",
+    "noDue": "No due date",
+    "overLimit": "Over the WIP limit",
+    "overdue": "Overdue",
+    "panel": {
+      "add": "Add",
+      "addItem": "Add an item",
+      "assignee": "Assignee",
+      "assigneeHint": "Only people who can access this client are listed.",
+      "checklist": "Checklist ({done} / {total})",
+      "description": "Description",
+      "due": "Due date",
+      "priority": "Priority",
+      "save": "Save",
+      "source": "Source",
+      "sourceGone": "{label} (deleted)",
+      "status": "Status",
+      "timeZone": "Time zone: {zone}"
+    },
+    "practiceTask": "Practice",
+    "priority": {
+      "high": "High",
+      "low": "Low",
+      "normal": "Normal",
+      "urgent": "Urgent"
+    },
+    "reopen": "Reopen",
+    "retry": "Try again",
+    "source": {
+      "deadline": "Deadline",
+      "documentRequest": "Document request",
+      "engagement": "Engagement",
+      "manual": "Manual"
+    },
+    "status": {
+      "doing": "Doing",
+      "done": "Done",
+      "todo": "To do",
+      "waiting": "Waiting on client"
+    },
+    "title": "Tasks",
+    "unassigned": "Unassigned",
+    "view": {
+      "board": "Board",
+      "list": "List"
+    },
+    "views": "View",
+    "wip": "{count} / WIP {limit}",
+    "progress": "{done} / {total}"
   }
 }

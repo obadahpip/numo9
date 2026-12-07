@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2303   Remaining: 484   Progress: 82.63%
+TOTAL ATOMIC TASKS: 2787   Completed: 2304   Remaining: 483   Progress: 82.67%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2757,7 +2757,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ O-06-T05 — Auto-complete rule on source completion (setting per practice)
 ✅ O-06-T06 — Access-loss handler: on assignment revocation flag tasks "needs reassignment"
 ✅ O-06-T07 — API /api/v1/practice/tasks/ (+ bulk reassign) with filters staff/org/group/status/due
-❌ O-06-T08 — Board UI (dnd-kit, keyboard, columns, WIP counts)
+✅ O-06-T08 — Board UI (dnd-kit, keyboard, columns, WIP counts)
 ❌ O-06-T09 — List UI + quick-add with natural-date parsing (chrono-node)
 ❌ O-06-T10 — Bulk select + reassign with preview and per-row result (V-03 pattern)
 ❌ O-06-T11 — Workload widget data for V-04 (open tasks per staff, overdue)
