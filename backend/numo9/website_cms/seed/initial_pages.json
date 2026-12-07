@@ -774,6 +774,23 @@
           "published": false,
           "slug": "legal-acceptable-use",
           "title": "Acceptable use policy"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Objet</h2><p>Cette politique décrit ce qu’il est interdit de faire avec Numo9, afin que le service demeure sûr et fiable pour tous.</p><h2>Interdictions</h2><ul><li>Enfreindre la loi, notamment les lois fiscales, les lois sur la protection des renseignements personnels et la Loi canadienne anti-pourriel.</li><li>Tenter d’accéder aux données d’une autre organisation ou de contourner les mesures de sécurité.</li><li>Transmettre des logiciels malveillants ou surcharger le service.</li><li>Revendre l’accès au service sans entente avec Numo9.</li></ul><h2>En cas de manquement</h2><p>Selon la gravité du manquement, Numo9 peut vous adresser un avertissement, restreindre certaines fonctions ou suspendre le compte. Sauf urgence, nous vous avisons avant d’agir et vous pouvez contester la décision en nous écrivant à partir de la page <a href=\"/contact\" rel=\"noopener noreferrer\">Nous joindre</a>.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Politique d’utilisation acceptable de Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-acceptable-use",
+          "title": "Politique d’utilisation acceptable"
         }
       ]
     },
@@ -797,6 +814,23 @@
           "published": false,
           "slug": "legal-cookies",
           "title": "Cookie notice"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Notre approche</h2><p>Le site Web de Numo9 n’utilise aucun témoin de suivi ni de publicité. Les visites sont comptées au moyen d’une mesure d’audience sans témoin, qui ne permet pas de vous identifier.</p><h2>Témoins nécessaires à l’application</h2><ul><li>Les témoins de session et de sécurité, déposés seulement lorsque vous vous connectez.</li><li>Votre choix de langue, pour vous présenter le site et l’application dans la langue que vous avez choisie.</li></ul><h2>Vos choix</h2><p>Comme ces témoins sont nécessaires au fonctionnement du service, ils ne peuvent pas être désactivés pendant que vous êtes connecté. Vous pouvez les supprimer en tout temps dans les paramètres de votre navigateur.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Avis sur les témoins (cookies) de Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-cookies",
+          "title": "Avis sur les témoins"
         }
       ]
     },
@@ -820,6 +854,23 @@
           "published": false,
           "slug": "legal-privacy",
           "title": "Privacy policy"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Notre engagement</h2><p>Numo9 traite les renseignements personnels conformément à la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) et, au Québec, à la Loi sur la protection des renseignements personnels dans le secteur privé, telle que modifiée par la Loi 25.</p><h2>Renseignements que nous recueillons</h2><ul><li>Les renseignements de votre compte : nom, adresse courriel, organisation, province.</li><li>Les livres que vous tenez dans Numo9, y compris les renseignements sur vos clients, vos fournisseurs et vos employés.</li><li>Les renseignements techniques nécessaires au fonctionnement sécuritaire du service : historique des connexions, type d’appareil et de navigateur.</li></ul><h2>Pourquoi nous les recueillons</h2><p>Pour fournir le service auquel vous êtes abonné, le facturer, en assurer la sécurité et respecter nos obligations légales. Nous ne vendons aucun renseignement personnel et ne l’utilisons pas à des fins publicitaires.</p><h2>Consentement et vos droits</h2><p>Nous recueillons vos renseignements avec votre consentement, pour les fins décrites ici. Vous pouvez retirer votre consentement, demander l’accès à vos renseignements, les faire rectifier ou, au Québec, en demander la portabilité. Nous répondons à toute demande dans les 30 jours.</p><h2>Technologies de suivi</h2><p>Le site Web de Numo9 n’utilise aucun témoin de suivi ni de publicité. Aucune technologie permettant de vous identifier, de vous localiser ou d’établir votre profil n’est activée sans votre consentement. Les témoins nécessaires au service sont décrits dans notre <a href=\"/legal/cookies\" rel=\"noopener noreferrer\">avis sur les témoins</a>.</p><h2>Hébergement et fournisseurs de services</h2><p>Nous confions certains traitements à des fournisseurs de services (hébergement, envoi de courriels, paiement) liés par contrat à des obligations de confidentialité et de sécurité équivalentes aux nôtres. Avant toute communication de renseignements personnels à l’extérieur du Québec, nous procédons à une évaluation des facteurs relatifs à la vie privée, comme l’exige la Loi 25.</p><h2>Conservation</h2><p>Nous conservons les renseignements de votre compte tant qu’il est actif, puis pendant les délais exigés par les lois fiscales canadiennes pour les registres comptables, généralement six ans après la fin de l’exercice visé. Ils sont ensuite détruits de façon sécuritaire.</p><h2>Incidents de confidentialité</h2><p>Nous tenons un registre des incidents de confidentialité et avisons sans délai les personnes concernées et les autorités compétentes de tout incident présentant un risque de préjudice sérieux.</p><h2>Responsable de la protection des renseignements personnels</h2><p>La personne ayant la plus haute autorité au sein de Numo9 agit comme responsable de la protection des renseignements personnels. Pour exercer vos droits ou poser une question, écrivez-nous à partir de la page <a href=\"/contact\" rel=\"noopener noreferrer\">Nous joindre</a> en indiquant « Confidentialité » dans votre message.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Comment Numo9 protège vos renseignements personnels (LPRPDE et Loi 25).",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-privacy",
+          "title": "Politique de confidentialité"
         }
       ]
     },
@@ -843,6 +894,23 @@
           "published": false,
           "slug": "legal-security",
           "title": "Security"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>Comment nous protégeons vos livres</h2><ul><li>Des connexions chiffrées (HTTPS) partout.</li><li>La vérification en deux étapes pour chaque compte, et un nouveau code pour les actions sensibles comme les paiements d’impôt importants.</li><li>Les données de chaque organisation séparées de celles des autres.</li><li>Un journal d’audit de chaque modification.</li><li>Des sauvegardes régulières, dont la restauration est testée.</li></ul><h2>Signaler une vulnérabilité</h2><p>Si vous croyez avoir trouvé une faille de sécurité, écrivez-nous à partir de la page <a href=\"/contact\" rel=\"noopener noreferrer\">Nous joindre</a> en indiquant « Sécurité » dans votre message, sans divulguer publiquement la faille ni accéder aux données d’autrui. Nous accusons réception dans un délai de deux jours ouvrables et vous tenons informé jusqu’à la correction.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Comment Numo9 protège vos livres.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-security",
+          "title": "Sécurité"
         }
       ]
     },
@@ -866,6 +934,23 @@
           "published": false,
           "slug": "legal-terms",
           "title": "Terms of service"
+        },
+        {
+          "blocks": [
+            {
+              "data": {
+                "html": "<p><strong>Ébauche en attente de l’approbation juridique du client.</strong> Ce texte a été rédigé par l’équipe Numo9 pour donner à la page sa structure et son contenu complets. Il n’est pas en vigueur et ne constitue pas un avis juridique : il sera publié seulement après sa révision et son approbation par le client.</p><h2>1. Parties</h2><p>Les présentes conditions d’utilisation lient Numo9 et l’organisation ou le cabinet qui ouvre un compte, ainsi que chaque personne qui utilise ce compte. En créant un compte ou en utilisant Numo9, vous acceptez ces conditions.</p><h2>2. Votre compte</h2><p>Vous gardez vos identifiants confidentiels, fournissez des renseignements exacts sur votre organisation et êtes responsable des personnes que vous invitez. Avisez-nous sans délai de toute utilisation non autorisée de votre compte.</p><h2>3. Forfaits, essais et paiement</h2><p>Chaque organisation peut essayer Numo9 gratuitement pendant 30 jours, une fois par entreprise, puis choisit un forfait. Les prix sont en dollars canadiens, avant TPS/TVH et TVQ, et sont facturés mensuellement ou annuellement selon la période choisie. Les comptables et les cabinets utilisent Numo9 gratuitement. Un changement de forfait est calculé au prorata.</p><h2>4. Vos données</h2><p>Vos livres vous appartiennent. Vous pouvez les exporter en tout temps, y compris pendant les 90 jours qui suivent la résiliation de votre abonnement. Nous traitons les renseignements personnels conformément à notre <a href=\"/legal/privacy\" rel=\"noopener noreferrer\">politique de confidentialité</a>.</p><h2>5. Utilisation acceptable</h2><p>L’utilisation de Numo9 est soumise à la <a href=\"/legal/acceptable-use\" rel=\"noopener noreferrer\">politique d’utilisation acceptable</a>.</p><h2>6. Disponibilité et modifications</h2><p>Nous maintenons le service avec diligence et annonçons à l’avance les entretiens planifiés sur notre page d’état du système. Toute modification importante des présentes conditions vous est communiquée au moins 30 jours avant son entrée en vigueur. Vous pouvez résilier votre abonnement en tout temps à partir des paramètres de votre organisation.</p><h2>7. Responsabilité et droit applicable</h2><p>Dans la mesure permise par la loi, la responsabilité de Numo9 est limitée aux sommes payées pour le service au cours des 12 mois précédant l’événement en cause. Les présentes conditions sont régies par les lois de la province où Numo9 a son siège et par les lois fédérales du Canada qui s’y appliquent. Si vous résidez au Québec, les règles d’ordre public de la Loi sur la protection du consommateur demeurent applicables, le cas échéant.</p><h2>8. Langue</h2><p>Les présentes conditions sont offertes en français et en anglais; les deux versions ont la même valeur.</p>"
+              },
+              "id": "rich-text-1",
+              "type": "rich_text"
+            }
+          ],
+          "locale": "fr-ca",
+          "meta_description": "Conditions d’utilisation de Numo9.",
+          "meta_title": "",
+          "published": false,
+          "slug": "legal-terms",
+          "title": "Conditions d’utilisation"
         }
       ]
     },

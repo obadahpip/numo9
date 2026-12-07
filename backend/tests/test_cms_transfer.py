@@ -18,11 +18,13 @@ from django.test import Client
 
 from numo9.website_cms import services
 from numo9.website_cms.management.commands.cms_import import SEED
-from numo9.website_cms.models import FAQItem, Page, PageLocale, PageRevision
+from numo9.website_cms.models import ContentStatus, FAQItem, Page, PageLocale, PageRevision
 from numo9.website_cms.transfer import ImportRefused, export_data, import_data
 from tests.cms_helpers import example, page_with_revision
 
 pytestmark = pytest.mark.django_db
+
+LEGAL = ("terms", "privacy", "acceptable-use", "cookies", "security")
 
 
 def exported() -> dict[str, Any]:
@@ -37,8 +39,8 @@ def test_initial_page_set_round_trips_identically() -> None:
     call_command("cms_import", stdout=out)
     assert (
         # X-03-T06: French versions of the 10 non-legal pages (published like the English ones),
-        # of the 4 pricing FAQ items and of the 2 articles
-        "15 pages created, 25 revisions saved, 20 published, 8 FAQ items, 4 blog posts written"
+        # of the 4 pricing FAQ items and of the 2 articles; X-03-T07: the 5 French legal drafts
+        "15 pages created, 30 revisions saved, 20 published, 8 FAQ items, 4 blog posts written"
         in out.getvalue()
     )
     seed = json.loads(SEED.read_text(encoding="utf-8"))
@@ -66,7 +68,7 @@ def test_reimport_changes_nothing() -> None:
     revisions = PageRevision.objects.count()
     report = import_data(json.loads(SEED.read_text(encoding="utf-8")))
     assert (report.pages_created, report.revisions_saved, report.published) == (0, 0, 0)
-    assert report.unchanged == 25 and PageRevision.objects.count() == revisions
+    assert report.unchanged == 30 and PageRevision.objects.count() == revisions
     assert FAQItem.objects.count() == 8
 
 
@@ -217,3 +219,42 @@ def test_initial_page_set_has_french_copy_linked_to_english() -> None:
         "frequence-declaration-tps-tvh",
         "reviser-factures-plutot-qu-annuler",
     }
+
+
+def test_french_legal_pages_are_complete_drafts_pending_client_approval() -> None:
+    """X-03-T07: terms, privacy (PIPEDA / Law 25 notice), cookies, acceptable use and security in
+    French — complete text without placeholders, marked as a draft, never live before approval."""
+    seed = json.loads(SEED.read_text(encoding="utf-8"))
+    legal = {
+        p["key"]: {loc["locale"]: loc for loc in p["locales"]}
+        for p in seed["pages"]
+        if p["kind"] == "legal"
+    }
+    assert set(legal) == {f"legal-{d}" for d in LEGAL}
+    for key, versions in legal.items():
+        fr = versions["fr-ca"]
+        html = fr["blocks"][0]["data"]["html"]
+        assert fr["slug"] == versions["en-ca"]["slug"] == key  # same page, linked translation
+        assert not fr["published"], key
+        assert "Ébauche en attente de l’approbation juridique du client" in html, key
+        assert "[" not in html and "Profitex" not in html, key  # placeholder-free
+        assert html.count("<h2>") >= 2, key
+    assert legal["legal-terms"]["fr-ca"]["title"] == "Conditions d’utilisation"
+    privacy = legal["legal-privacy"]["fr-ca"]["blocks"][0]["data"]["html"]
+    for required in (
+        "LPRPDE",
+        "Loi 25",
+        "Responsable de la protection des renseignements personnels",
+        "retirer votre consentement",
+        "évaluation des facteurs relatifs à la vie privée",
+        "Incidents de confidentialité",
+    ):
+        assert required in privacy, required
+    assert "témoin" in legal["legal-cookies"]["fr-ca"]["blocks"][0]["data"]["html"]
+    call_command("cms_import", stdout=StringIO())
+    browser = Client()
+    for key in legal:
+        # not on the site until the client approves (then: publish both languages)
+        assert browser.get(f"/api/public/v1/cms/pages/fr-ca/{key}/").status_code == 404
+        loc = PageLocale.objects.get(page__key=key, locale="fr-ca")
+        assert loc.status == ContentStatus.DRAFT and loc.latest_revision is not None
