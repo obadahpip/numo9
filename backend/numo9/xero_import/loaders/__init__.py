@@ -14,7 +14,7 @@ from importlib import import_module
 from ..dryrun import register_loader
 
 #: Loader modules in dependency order (each has NAME, ORDER, EXPORT_TYPES or NAME, run).
-MODULES: tuple[str, ...] = ("accounts",)
+MODULES: tuple[str, ...] = ("accounts", "contacts")
 
 
 def register_all() -> None:
