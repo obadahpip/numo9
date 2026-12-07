@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2363   Remaining: 424   Progress: 84.79%
+TOTAL ATOMIC TASKS: 2787   Completed: 2364   Remaining: 423   Progress: 84.82%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3073,7 +3073,7 @@ Phase 6 French Language  (90 atomic tasks)
 ❌ X-01-T25 — Mobile catalogue export (same JSON → mobile/locales/) and expo-localization contract for Phase 7   [export, contract and gate coverage built; missing for ✅: the Phase 7 Expo build loading mobile/locales/fr-CA.json (Y-01-T10).]
 
 [X-02]
-❌ X-02-T01 — Collect terminology sources (CRA FR guides RC4022/RC4110, T4127 FR, RQ FPZ-500, RL-1 guide, TERMIUM, OQLF) into docs/i18n/sources.md
+✅ X-02-T01 — Collect terminology sources (CRA FR guides RC4022/RC4110, T4127 FR, RQ FPZ-500, RL-1 guide, TERMIUM, OQLF) into docs/i18n/sources.md
 ❌ X-02-T02 — Draft glossary docs/i18n/glossary_fr-CA.csv (≥ 300 terms: accounting, tax, payroll, inventory, finance, SaaS) with EN term, FR term, definition, source, status
 
 [X-01]
