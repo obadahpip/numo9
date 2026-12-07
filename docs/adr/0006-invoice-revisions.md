@@ -146,3 +146,20 @@ link always opens the current revision and says the invoice was revised (T23).
 
 Phase 1 plan, card D-03b · ADR-0003 (posting engine) · G-03-T08 (late adjustments) ·
 `docs/specs/gst-hst-return-line-mapping.md`.
+
+## Go-live review (T-04-T03, 2026-12-07)
+
+Phase 5 plan "ADR-002". The decision is implemented as written (D-03b, pull requests #145, #165,
+#166, #191, #198) and re-confirmed for release `v1.0.0`; nothing in it changes:
+
+| Rule | Where it is enforced |
+|---|---|
+| Reversal + re-post in one transaction, both journals linked to the revision | `numo9/sales/revise.py` |
+| Numbering `101` → `101-1` → `101-2`; the customer keeps the base number | `numo9/sales/revisions.py` |
+| Filed period: the original stays in the filed return; the difference is a late adjustment in the next open period | `numo9/tax/returns.py` (`record_late_adjustment`) |
+| Reports read the current revision only | the `InvoiceCurrent` query layer (`numo9/sales/current.py`) |
+
+Confirmation re-run for this review: `tests/test_invoice_revision_golden.py` and
+`tests/test_invoice_revision_late_adjustment.py` pass. Accountant-facing explanation:
+[Revising an invoice](../user-guide/revising-invoices.md).
+
