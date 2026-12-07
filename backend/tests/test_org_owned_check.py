@@ -187,6 +187,11 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # Tax-payment provider accounts (P-06-T18): reviewed — the Platform Owner's
                 # encrypted provider credentials, no organisation data.
                 "taxproviders.ProviderAccount",
+                # Payment gateway accounts (P-01-T03): reviewed — the Stripe Connect account of
+                # an organisation or a practice, no business records.
+                "payments.PaymentGatewayAccount",
+                # Connect webhook events (P-01-T06): reviewed — like billing.StripeEvent.
+                "payments.ConnectEvent",
             }
         )
         == PLATFORM_MODELS

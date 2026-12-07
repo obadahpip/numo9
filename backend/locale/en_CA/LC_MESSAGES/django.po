@@ -30387,3 +30387,342 @@ msgstr ""
 
 msgid "chosen package"
 msgstr ""
+
+msgid "Online payments"
+msgstr ""
+
+msgid "Stripe"
+msgstr ""
+
+msgid "Express (onboarded in Numo9)"
+msgstr ""
+
+msgid "Standard (existing Stripe account)"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Restricted"
+msgstr ""
+
+msgid "Disconnected"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Apple Pay / Google Pay"
+msgstr ""
+
+msgid "Pre-authorized debit (PAD)"
+msgstr ""
+
+msgid "Stripe account"
+msgstr ""
+
+msgid "charges enabled"
+msgstr ""
+
+msgid "payouts enabled"
+msgstr ""
+
+msgid "details submitted"
+msgstr ""
+
+msgid "requirements"
+msgstr ""
+
+msgid "capabilities"
+msgstr ""
+
+msgid "payment methods"
+msgstr ""
+
+msgid "settlement currency"
+msgstr ""
+
+msgid "Stripe clearing account"
+msgstr ""
+
+msgid "processing fees account"
+msgstr ""
+
+msgid "payouts bank account"
+msgstr ""
+
+msgid "status refreshed at"
+msgstr ""
+
+msgid "restriction notified at"
+msgstr ""
+
+msgid "connected by"
+msgstr ""
+
+msgid "connected at"
+msgstr ""
+
+msgid "disconnected at"
+msgstr ""
+
+msgid "disconnected by"
+msgstr ""
+
+msgid "payment gateway account"
+msgstr ""
+
+msgid "payment gateway accounts"
+msgstr ""
+
+msgid "Online payments aren't set up on this Numo9 server yet. Nothing was changed — contact Numo9 support."
+msgstr ""
+
+msgid "Stripe isn't responding. Nothing was changed — try again in a few minutes."
+msgstr ""
+
+msgid "Stripe refused the request: %(reason)s"
+msgstr ""
+
+msgid "Online payments aren't connected yet. Connect Stripe in Settings ▸ Payments first."
+msgstr ""
+
+msgid "This Stripe account was connected in another mode (test / live) than this server uses."
+msgstr ""
+
+msgid "That isn't a Stripe secret or restricted key of the mode this server uses."
+msgstr ""
+
+msgid "account secret key"
+msgstr ""
+
+msgid "gateway account"
+msgstr ""
+
+msgid "Connect event"
+msgstr ""
+
+msgid "Connect events"
+msgstr ""
+
+msgid "Stripe needs information before you can keep accepting online payments"
+msgstr ""
+
+msgid "Stripe has limited your account (%(account)s). Still needed: %(items)s. Finish setup in Settings ▸ Payments — customers can't pay online until it's done."
+msgstr ""
+
+msgid "see Settings ▸ Payments"
+msgstr ""
+
+msgid "last account event at"
+msgstr ""
+
+msgid "A bank account for payouts"
+msgstr ""
+
+msgid "Business representative's date of birth"
+msgstr ""
+
+msgid "Business representative's legal name"
+msgstr ""
+
+msgid "Business representative's home address"
+msgstr ""
+
+msgid "Business representative's social insurance number (SIN)"
+msgstr ""
+
+msgid "A photo ID of the business representative"
+msgstr ""
+
+msgid "Business representative's email address"
+msgstr ""
+
+msgid "Business representative's phone number"
+msgstr ""
+
+msgid "Business representative's job title and role"
+msgstr ""
+
+msgid "Your business website, or a description of what you sell"
+msgstr ""
+
+msgid "A description of what you sell"
+msgstr ""
+
+msgid "Your industry"
+msgstr ""
+
+msgid "Your business profile"
+msgstr ""
+
+msgid "Your type of business (corporation, sole proprietorship…)"
+msgstr ""
+
+msgid "Your business's legal name"
+msgstr ""
+
+msgid "Your business number (BN)"
+msgstr ""
+
+msgid "Your business address"
+msgstr ""
+
+msgid "Your business phone number"
+msgstr ""
+
+msgid "A document showing your business is registered"
+msgstr ""
+
+msgid "The directors of the business"
+msgstr ""
+
+msgid "The owners of the business"
+msgstr ""
+
+msgid "The executives of the business"
+msgstr ""
+
+msgid "Details of your business"
+msgstr ""
+
+msgid "Accept Stripe's services agreement"
+msgstr ""
+
+msgid "The name customers see on their card statements"
+msgstr ""
+
+msgid "Other information Stripe asked for (%(code)s)"
+msgstr ""
+
+msgid "Stripe declined this account, so it can't accept payments. Contact Stripe support, or disconnect and record payments manually."
+msgstr ""
+
+msgid "Stripe has paused payments and payouts until it gets more information."
+msgstr ""
+
+msgid "Stripe has paused payments until it gets more information."
+msgstr ""
+
+msgid "Stripe has paused payouts until it gets more information."
+msgstr ""
+
+msgid "Stripe needs more information, or it will pause payments and payouts."
+msgstr ""
+
+msgid "Stripe is checking your details. This usually takes a few minutes."
+msgstr ""
+
+msgid "Stripe needs one more detail before you can accept payments."
+msgstr ""
+
+msgid "Stripe needs a few more details before you can accept payments."
+msgstr ""
+
+msgid "Choose a bank account of type Clearing for Stripe payments."
+msgstr ""
+
+msgid "Choose an active expense account for Stripe's processing fees."
+msgstr ""
+
+msgid "Choose the bank account Stripe pays out to (not a clearing account)."
+msgstr ""
+
+msgid "Only an organisation's Stripe account posts to a chart of accounts."
+msgstr ""
+
+msgid "Payments land in the clearing account until Stripe pays them out; payouts post to the payouts bank account with Stripe's fees as an expense."
+msgstr ""
+
+msgid "Paid out"
+msgstr ""
+
+msgid "Stripe payout"
+msgstr ""
+
+msgid "amount paid out"
+msgstr ""
+
+msgid "cleared from Stripe"
+msgstr ""
+
+msgid "Stripe fees"
+msgstr ""
+
+msgid "exchange difference"
+msgstr ""
+
+msgid "arrival date"
+msgstr ""
+
+msgid "balance transactions"
+msgstr ""
+
+msgid "paid into"
+msgstr ""
+
+msgid "why it isn't posted"
+msgstr ""
+
+msgid "Stripe payouts"
+msgstr ""
+
+msgid "Stripe fees %(payout)s"
+msgstr ""
+
+msgid "Exchange difference on payout"
+msgstr ""
+
+msgid "Stripe payout %(payout)s"
+msgstr ""
+
+msgid "Stripe payout: the money already moved at Stripe."
+msgstr ""
+
+msgid "Stripe payout %(payout)s failed"
+msgstr ""
+
+msgid "Stripe unreachable since %(time)s, retrying."
+msgstr ""
+
+msgid "unreachable since"
+msgstr ""
+
+msgid "why unreachable"
+msgstr ""
+
+msgid "incident reference"
+msgstr ""
+
+msgid "See the online-payments status: Stripe connection, requirements, payment volume and payouts"
+msgstr ""
+
+msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts payments post to"
+msgstr ""
+
+msgid "Stripe hasn't enabled this method on your account yet."
+msgstr ""
+
+msgid "Apple Pay and Google Pay need cards turned on."
+msgstr ""
+
+msgid "Stripe hasn't enabled %(methods)s on your account yet."
+msgstr ""
+
+msgid "See the online-payments status: Stripe connection, requirements, volume and payouts"
+msgstr ""
+
+msgid "Connect or disconnect Stripe, finish onboarding, choose payment methods and the accounts online payments post to"
+msgstr ""
+
+msgid "Type DISCONNECT to confirm."
+msgstr ""
+
+msgid "%(count)s payment(s) are still pending (%(amount)s): wait until they settle, then disconnect."
+msgstr ""
+
+msgid "payouts to book"
+msgstr ""
+
+msgid "Connect the practice's own Stripe account to sell services to client organisations (P-03), finish onboarding and see its status"
+msgstr ""

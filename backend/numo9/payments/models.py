@@ -1,0 +1,446 @@
+"""Online-payment records (P-01, ADR-0017).
+
+``PaymentGatewayAccount`` (P-01-T03) — the Stripe Connect account through which one owner — an
+**organisation** (its customers pay its invoices, P-02) or a **practice** (its client
+organisations buy its services, P-03) — accepts payments. Exactly one owner per row (database
+check). **One active account per owner**: partial unique constraints on the organisation and on
+the practice among rows not disconnected, so a second "connect" can never create a second live
+account; disconnecting (``disconnected_at``) frees the slot and keeps the row (history, payouts
+already posted point to it).
+
+It is a platform record (listed in ``tenancy.checks.PLATFORM_MODELS``): a practice's account
+belongs to no organisation, so it can't be an ``OrgOwnedModel``. It is read and written only through
+``numo9.payments`` services, which always resolve it from the request's organisation or practice;
+the API never takes its id.
+
+The row mirrors what Stripe says about the account (``charges_enabled``, ``payouts_enabled``,
+``details_submitted``, ``requirements`` — Stripe's ``currently_due`` / ``eventually_due`` /
+``past_due`` / ``disabled_reason`` / ``current_deadline`` — and ``capabilities``), refreshed by the
+``account.updated`` / ``capability.updated`` webhooks (P-01-T07) and the background check
+(P-01-T12), so status screens read local data and never call Stripe while rendering (gap 5).
+``status`` is derived from those fields (``derive_status``). ``methods_enabled`` are the methods the
+owner turned on (``card``, ``wallets`` — Apple Pay / Google Pay ride on cards — and
+``acss_debit``, Canadian PAD). The accounting mapping (organisations only): the Stripe clearing
+bank account (F-01 type Clearing), the processing-fee expense account and the bank account payouts
+arrive in (P-01-T08, T09).
+"""
+
+from __future__ import annotations
+
+import uuid
+from typing import Any, ClassVar
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+from numo9.security.fields import EncryptedField
+from numo9.tenancy.models import OrgOwnedModel
+
+
+class GatewayProvider(models.TextChoices):
+    STRIPE = "stripe", _("Stripe")
+
+
+class GatewayTopology(models.TextChoices):
+    """ADR-0017: Express accounts created and onboarded by Numo9 (default); Standard accounts
+    connected by OAuth (an organisation that already runs its own Stripe account)."""
+
+    EXPRESS = "express", _("Express (onboarded in Numo9)")
+    STANDARD = "standard", _("Standard (existing Stripe account)")
+
+
+class GatewayMode(models.TextChoices):
+    TEST = "test", _("Test")
+    LIVE = "live", _("Live")
+
+
+class GatewayStatus(models.TextChoices):
+    """``onboarding`` — created, Stripe still needs details (or hasn't enabled charges yet);
+    ``active`` — charges and payouts enabled, nothing past due; ``restricted`` — Stripe paused
+    charges or payouts, or requirements are past due; ``rejected`` — Stripe refused the account;
+    ``disconnected`` — the owner disconnected it (the row is kept)."""
+
+    ONBOARDING = "onboarding", _("Onboarding")
+    ACTIVE = "active", _("Active")
+    RESTRICTED = "restricted", _("Restricted")
+    REJECTED = "rejected", _("Rejected")
+    DISCONNECTED = "disconnected", _("Disconnected")
+
+
+class PaymentMethod(models.TextChoices):
+    CARD = "card", _("Cards")
+    WALLETS = "wallets", _("Apple Pay / Google Pay")
+    ACSS_DEBIT = "acss_debit", _("Pre-authorized debit (PAD)")
+
+
+DEFAULT_METHODS: tuple[str, ...] = (PaymentMethod.CARD, PaymentMethod.WALLETS)
+
+
+def default_methods() -> list[str]:
+    return list(DEFAULT_METHODS)
+
+
+class PaymentGatewayAccount(models.Model):
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    organisation = models.ForeignKey(
+        "tenancy.Organisation",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("organisation"),
+    )
+    practice = models.ForeignKey(
+        "tenancy.Practice",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("practice"),
+    )
+    provider = models.CharField(
+        _("provider"),
+        max_length=16,
+        choices=GatewayProvider.choices,
+        default=GatewayProvider.STRIPE,
+    )
+    topology = models.CharField(
+        _("account type"),
+        max_length=16,
+        choices=GatewayTopology.choices,
+        default=GatewayTopology.EXPRESS,
+    )
+    stripe_account_id = models.CharField(_("Stripe account"), max_length=64, blank=True)
+    mode = models.CharField(
+        _("mode"), max_length=8, choices=GatewayMode.choices, default=GatewayMode.TEST
+    )
+    status = models.CharField(
+        _("status"),
+        max_length=16,
+        choices=GatewayStatus.choices,
+        default=GatewayStatus.ONBOARDING,
+    )
+    charges_enabled = models.BooleanField(_("charges enabled"), default=False)
+    payouts_enabled = models.BooleanField(_("payouts enabled"), default=False)
+    details_submitted = models.BooleanField(_("details submitted"), default=False)
+    requirements = models.JSONField(_("requirements"), default=dict, blank=True)
+    capabilities = models.JSONField(_("capabilities"), default=dict, blank=True)
+    methods_enabled = models.JSONField(_("payment methods"), default=default_methods, blank=True)
+    country = models.CharField(_("country"), max_length=2, default="CA")
+    default_currency = models.CharField(_("settlement currency"), max_length=3, default="CAD")
+    clearing_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("Stripe clearing account"),
+    )
+    fee_account = models.ForeignKey(
+        "ledger.Account",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("processing fees account"),
+    )
+    payout_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("payouts bank account"),
+    )
+    #: A Standard account's own secret key (P-01-T05) — encrypted at rest, never logged or
+    #: answered; empty for Express accounts (Numo9 acts with the platform key).
+    secret_key = EncryptedField(_("account secret key"), max_length=255, blank=True)
+    status_synced_at = models.DateTimeField(_("status refreshed at"), null=True, blank=True)
+    #: Stripe ``created`` time of the last account event applied: an older event delivered late
+    #: never overwrites a newer state (P-01-T07).
+    account_event_at = models.DateTimeField(_("last account event at"), null=True, blank=True)
+    #: Background check (P-01-T12): when Stripe was last asked, since when it hasn't answered (null
+    #: = reachable), why, and the incident reference shown to people and support.
+    last_ping_at = models.DateTimeField(_("last checked at"), null=True, blank=True)
+    unreachable_since = models.DateTimeField(_("unreachable since"), null=True, blank=True)
+    unreachable_reason = models.CharField(_("why unreachable"), max_length=255, blank=True)
+    incident_id = models.CharField(_("incident reference"), max_length=16, blank=True)
+    restricted_notified_at = models.DateTimeField(
+        _("restriction notified at"), null=True, blank=True
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("connected by"),
+    )
+    created_at = models.DateTimeField(_("connected at"), default=timezone.now)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+    disconnected_at = models.DateTimeField(_("disconnected at"), null=True, blank=True)
+    disconnected_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("disconnected by"),
+    )
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+        verbose_name = _("payment gateway account")
+        verbose_name_plural = _("payment gateway accounts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(organisation__isnull=False, practice__isnull=True)
+                    | models.Q(organisation__isnull=True, practice__isnull=False)
+                ),
+                name="payments_gateway_one_owner",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation",),
+                condition=models.Q(organisation__isnull=False, disconnected_at__isnull=True),
+                name="payments_gateway_one_active_org",
+            ),
+            models.UniqueConstraint(
+                fields=("practice",),
+                condition=models.Q(practice__isnull=False, disconnected_at__isnull=True),
+                name="payments_gateway_one_active_practice",
+            ),
+            models.UniqueConstraint(
+                fields=("stripe_account_id",),
+                condition=~models.Q(stripe_account_id="") & models.Q(disconnected_at__isnull=True),
+                name="payments_gateway_account_unique",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(stripe_account_id="")
+                | models.Q(stripe_account_id__startswith="acct_"),
+                name="payments_gateway_account_format",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(mode__in=GatewayMode.values), name="payments_gateway_mode_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=GatewayStatus.values),
+                name="payments_gateway_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(topology__in=GatewayTopology.values),
+                name="payments_gateway_topology_valid",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(disconnected_at__isnull=True)
+                    & ~models.Q(status=GatewayStatus.DISCONNECTED)
+                )
+                | models.Q(disconnected_at__isnull=False, status=GatewayStatus.DISCONNECTED),
+                name="payments_gateway_disconnected_status",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.stripe_account_id or f"gateway {self.public_id}"
+
+    @property
+    def owner(self) -> Any:
+        return self.organisation if self.organisation_id else self.practice
+
+    @property
+    def owner_kind(self) -> str:
+        return "organisation" if self.organisation_id else "practice"
+
+    @property
+    def is_active(self) -> bool:
+        return self.disconnected_at is None
+
+    @property
+    def masked_account(self) -> str:
+        """``acct_…8XYZ`` — enough to recognise it, never the whole id on screen."""
+        value = self.stripe_account_id
+        return f"acct_…{value[-4:]}" if len(value) > 9 else value
+
+    @property
+    def currently_due(self) -> list[str]:
+        return [str(code) for code in (self.requirements or {}).get("currently_due") or []]
+
+    @property
+    def past_due(self) -> list[str]:
+        return [str(code) for code in (self.requirements or {}).get("past_due") or []]
+
+
+#: Stripe's ``disabled_reason`` values that mean "Stripe is still checking": still onboarding.
+VERIFYING_REASONS: frozenset[str] = frozenset({"requirements.pending_verification", "under_review"})
+
+
+def derive_status(account: PaymentGatewayAccount) -> str:
+    """The status the Stripe fields mean (model docstring)."""
+    if account.disconnected_at is not None:
+        return GatewayStatus.DISCONNECTED
+    requirements = account.requirements or {}
+    reason = str(requirements.get("disabled_reason") or "")
+    if reason.startswith("rejected"):
+        return GatewayStatus.REJECTED
+    if account.charges_enabled and account.payouts_enabled and not account.past_due and not reason:
+        return GatewayStatus.ACTIVE
+    if reason in VERIFYING_REASONS and not account.past_due:
+        return GatewayStatus.ONBOARDING
+    if account.details_submitted and (
+        account.past_due or reason or not (account.charges_enabled and account.payouts_enabled)
+    ):
+        return GatewayStatus.RESTRICTED
+    return GatewayStatus.ONBOARDING
+
+
+class ConnectEvent(models.Model):
+    """A webhook event from a connected account (P-01-T06), kept once.
+
+    The Connect endpoint's own ``StripeEvent`` table (ADR-0017: separate from U-04's
+    ``billing.StripeEvent`` so a connected account's event never reaches the subscription
+    handlers). ``event_id`` (``evt_…``) is unique: a replayed or re-delivered event is recognised
+    and never processed twice. ``account`` is the connected account it happened on and
+    ``gateway`` the Numo9 account it was matched to (empty when Numo9 doesn't know the account —
+    stored all the same, never processed against anyone). ``processed_at`` / ``attempts`` /
+    ``error`` record processing. A platform record: a practice's events belong to no organisation.
+    """
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    event_id = models.CharField(_("Stripe event"), max_length=255, unique=True)
+    type = models.CharField(_("event type"), max_length=100)
+    account = models.CharField(_("Stripe account"), max_length=64, blank=True)
+    payload = models.JSONField(_("payload"))
+    stripe_created = models.DateTimeField(_("created at Stripe"))
+    livemode = models.BooleanField(_("live mode"), default=False)
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="events",
+        verbose_name=_("gateway account"),
+    )
+    received_at = models.DateTimeField(_("received at"), default=timezone.now)
+    processed_at = models.DateTimeField(_("processed at"), null=True, blank=True)
+    attempts = models.PositiveSmallIntegerField(_("attempts"), default=0)
+    error = models.TextField(_("last error"), blank=True)
+
+    class Meta:
+        ordering = ("-stripe_created", "-id")
+        verbose_name = _("Connect event")
+        verbose_name_plural = _("Connect events")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(event_id__startswith="evt_"),
+                name="payments_event_id_format",
+            ),
+            models.CheckConstraint(condition=~models.Q(type=""), name="payments_event_type"),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(
+                fields=("processed_at",),
+                condition=models.Q(processed_at__isnull=True),
+                name="payments_event_unprocessed",
+            ),
+            models.Index(fields=("gateway", "received_at"), name="payments_event_gateway"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.event_id} {self.type}"
+
+    @property
+    def data_object(self) -> dict[str, Any]:
+        """The event's ``data.object`` (the Stripe object the event is about)."""
+        data = (self.payload or {}).get("data") or {}
+        obj = data.get("object") or {}
+        return obj if isinstance(obj, dict) else {}
+
+
+class PayoutStatus(models.TextChoices):
+    PAID = "paid", _("Paid out")
+    FAILED = "failed", _("Failed")
+    CANCELED = "canceled", _("Cancelled")
+
+
+class StripePayout(OrgOwnedModel):
+    """A Stripe payout of an organisation's connected account to its bank (P-01-T09).
+
+    One row per Stripe payout (``payout_id`` unique), made from the ``payout.paid`` event and the
+    payout's balance transactions: ``gross`` = what the payout clears from Stripe Clearing (charges
+    less refunds), ``fees`` = Stripe's fees on them, ``amount`` = what reached the bank (gross −
+    fees). ``journal_entry`` is the posting (Dr payouts bank / Dr processing fees / Cr Stripe
+    Clearing); empty while ``problem`` says why it can't post yet (``payout_account_missing``: the
+    owner hasn't chosen the payouts bank account — it posts when they do). A payout that fails
+    after it was posted (``payout.failed``) is reversed (``reversal_entry``). Amounts are in
+    ``currency`` (the settlement currency, CAD).
+    """
+
+    gateway = models.ForeignKey(
+        PaymentGatewayAccount,
+        on_delete=models.PROTECT,
+        related_name="payouts",
+        verbose_name=_("gateway account"),
+    )
+    payout_id = models.CharField(_("Stripe payout"), max_length=64, unique=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=PayoutStatus.choices, default=PayoutStatus.PAID
+    )
+    currency = models.CharField(_("currency"), max_length=3, default="CAD")
+    amount = models.DecimalField(_("amount paid out"), max_digits=18, decimal_places=2)
+    gross = models.DecimalField(_("cleared from Stripe"), max_digits=18, decimal_places=2)
+    fees = models.DecimalField(_("Stripe fees"), max_digits=18, decimal_places=2, default=0)
+    fx_difference = models.DecimalField(
+        _("exchange difference"), max_digits=18, decimal_places=2, default=0
+    )
+    arrival_date = models.DateField(_("arrival date"))
+    transactions = models.JSONField(_("balance transactions"), default=list, blank=True)
+    bank_account = models.ForeignKey(
+        "banking.BankAccount",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("paid into"),
+    )
+    journal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("journal"),
+    )
+    reversal_entry = models.OneToOneField(
+        "ledger.JournalEntry",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reversal journal"),
+    )
+    problem = models.CharField(_("why it isn't posted"), max_length=40, blank=True)
+    stripe_created = models.DateTimeField(_("created at Stripe"), null=True, blank=True)
+
+    class Meta:
+        ordering = ("-arrival_date", "-id")
+        verbose_name = _("Stripe payout")
+        verbose_name_plural = _("Stripe payouts")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(payout_id__startswith="po_"), name="payments_payout_id_format"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=PayoutStatus.values),
+                name="payments_payout_status_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(amount=models.F("gross") - models.F("fees")),
+                name="payments_payout_amount_is_gross_less_fees",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.payout_id

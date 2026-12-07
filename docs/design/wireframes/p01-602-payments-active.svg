@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Settings › Payments — active: status, methods, account mapping, disconnect">
+<title>Numo9 wireframe — Settings › Payments — active: status, methods, account mapping, disconnect</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Sales</text>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Settings › Payments</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="24" y="150" width="200" height="356" rx="8" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="48" y="185" font-size="13" fill="#111111" font-weight="400" text-anchor="start">General</text>
+<text x="48" y="219" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Users &amp; roles</text>
+<text x="48" y="253" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Tax</text>
+<text x="48" y="287" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Currencies</text>
+<text x="48" y="321" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Payment terms</text>
+<rect x="32" y="336" width="184" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="32" y="336" width="4" height="28" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="48" y="355" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Payments</text>
+<text x="48" y="389" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Email domain</text>
+<text x="48" y="423" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Notifications</text>
+<text x="48" y="457" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Subscription</text>
+<text x="48" y="491" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Lock dates</text>
+<rect x="256" y="150" width="200" height="34" rx="17" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="356" y="172" font-size="12" fill="#067647" font-weight="700" text-anchor="middle">✓ 1 Connect</text>
+<line x1="456" y1="167" x2="472" y2="167" stroke="#111111" stroke-width="1"/>
+<rect x="472" y="150" width="200" height="34" rx="17" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="572" y="172" font-size="12" fill="#067647" font-weight="700" text-anchor="middle">✓ 2 Verify</text>
+<line x1="672" y1="167" x2="688" y2="167" stroke="#111111" stroke-width="1"/>
+<rect x="688" y="150" width="200" height="34" rx="17" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="788" y="172" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">3 Choose methods</text>
+<rect x="256" y="204" width="860" height="104" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="280" y="222" width="90" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="325.0" y="237" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<text x="384" y="238" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Accepting payments · Payouts enabled · acct_…8XYZ · Test mode</text>
+<text x="280" y="270" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Last update from Stripe 10:42 · Next payout Dec 9 (2 business days)</text>
+<text x="280" y="290" font-size="12" fill="#111111" font-weight="600" text-anchor="start">Open Stripe Express dashboard →</text>
+<rect x="952" y="236" width="140" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1022.0" y="256" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Refresh status</text>
+<circle cx="1102" cy="214" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1102" y="218" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="256" y="324" width="420" height="230" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="280" y="354" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Payment methods</text>
+<rect x="280" y="376" width="40" height="22" rx="11" fill="#111111" stroke="#111111" stroke-width="1"/>
+<circle cx="309" cy="387" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="332" y="391" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Cards</text>
+<text x="332" y="409" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Visa, Mastercard, Amex — 2.9 % + 30¢ (Stripe)</text>
+<rect x="280" y="428" width="40" height="22" rx="11" fill="#111111" stroke="#111111" stroke-width="1"/>
+<circle cx="309" cy="439" r="8" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="332" y="443" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Apple Pay / Google Pay</text>
+<text x="332" y="461" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Shown on supported devices</text>
+<rect x="280" y="480" width="40" height="22" rx="11" fill="#E4E7EC" stroke="#D0D5DD" stroke-width="1"/>
+<circle cx="291" cy="491" r="8" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<text x="332" y="495" font-size="13" fill="#111111" font-weight="600" text-anchor="start">Pre-authorized debit (PAD)</text>
+<text x="332" y="513" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Canadian bank accounts — pending until it clears</text>
+<circle cx="654" cy="340" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="654" y="344" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="696" y="324" width="420" height="230" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="720" y="354" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Accounts</text>
+<text x="720" y="380" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Stripe clearing account</text>
+<rect x="720" y="388" width="372" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="410" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1090 · Stripe Clearing</text>
+<text x="1074" y="410" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▾</text>
+<text x="720" y="444" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Processing fees</text>
+<rect x="720" y="452" width="372" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="474" font-size="13" fill="#111111" font-weight="400" text-anchor="start">6040 · Payment processing fees</text>
+<text x="1074" y="474" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▾</text>
+<text x="720" y="508" font-size="12" fill="#5B6472" font-weight="600" text-anchor="start">Payouts arrive in</text>
+<rect x="720" y="516" width="372" height="34" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="732" y="538" font-size="13" fill="#111111" font-weight="400" text-anchor="start">1000 · Operating chequing</text>
+<text x="1074" y="538" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">▾</text>
+<circle cx="1094" cy="340" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1094" y="344" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="256" y="570" width="860" height="96" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="280" y="600" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Disconnect Stripe</text>
+<text x="280" y="624" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Customers will no longer see a Pay button. Refused while payments are still pending.</text>
+<rect x="956" y="594" width="136" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1024.0" y="614" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Disconnect…</text>
+<circle cx="1102" cy="580" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1102" y="584" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="980" y="640" width="440" height="200" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="1000" y="670" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Disconnect Stripe?</text>
+<rect x="1000" y="684" width="400" height="54" rx="6" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="1012" y="706" font-size="12" fill="#B42318" font-weight="700" text-anchor="start">2 payments are still pending (PAD, $1,250.00).</text>
+<text x="1012" y="726" font-size="12" fill="#B42318" font-weight="400" text-anchor="start">Wait until they settle, then disconnect.</text>
+<text x="1000" y="762" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Type DISCONNECT to confirm</text>
+<rect x="1000" y="770" width="220" height="30" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="1236" y="770" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1274.0" y="790" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Cancel</text>
+<rect x="1320" y="770" width="84" height="32" rx="6" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1362.0" y="790" font-size="12" fill="#98A2B3" font-weight="600" text-anchor="middle">Disconnect</text>
+<circle cx="1410" cy="652" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1410" y="656" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+</svg>

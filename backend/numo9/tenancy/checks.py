@@ -200,6 +200,15 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Tax-payment provider accounts (P-06-T18): the Platform Owner's provider credentials,
         # encrypted, one per provider (ADR-0017 "credentials platform-level").
         "taxproviders.ProviderAccount",
+        # Payment gateway accounts (P-01-T03, ADR-0017): the Stripe Connect account of one
+        # organisation or one practice — a practice's belongs to no organisation, so they can't be
+        # OrgOwned; no business records (status mirrored from Stripe and the account mapping). Read
+        # and written only through numo9.payments services, resolved from the request's
+        # organisation or practice (tests/test_payments_models.py).
+        "payments.PaymentGatewayAccount",
+        # Connect webhook events (P-01-T06): stored before the account is matched, a practice's
+        # belong to no organisation — like billing.StripeEvent.
+        "payments.ConnectEvent",
     }
 )
 

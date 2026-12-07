@@ -1,0 +1,180 @@
+/** Online-payments API client (P-01): `/api/v1/o/<org>/payments/…` — Stripe Connect. */
+import { apiRequest, type ApiResult } from "@/auth/client";
+
+export type CardState = "not_connected" | "onboarding" | "active" | "restricted" | "unreachable";
+export type GatewayStatus = "onboarding" | "active" | "restricted" | "rejected" | "disconnected";
+export type MethodKey = "card" | "wallets" | "acss_debit";
+export type StepKey = "connect" | "verify" | "methods";
+
+export interface Banner {
+  level: "info" | "warning" | "error";
+  title: string;
+  items: string[];
+  deadline: string | null;
+  action: "finish_setup" | "refresh" | "support";
+}
+
+export interface HealthCard {
+  state: CardState;
+  status?: GatewayStatus;
+  account?: string;
+  mode?: "test" | "live";
+  charges_enabled?: boolean;
+  payouts_enabled?: boolean;
+  figures: {
+    currency: string;
+    volume_30_days: { count: number; amount: string };
+    pending_payout: string;
+    failed_30_days: number;
+    last_webhook_at: string | null;
+    status_refreshed_at: string | null;
+    last_checked_at: string | null;
+    as_of: string;
+  } | null;
+  banner: Banner | null;
+  unreachable: { since: string; reason: string; incident_id: string; message: string } | null;
+}
+
+export interface AccountRef {
+  id: string;
+  code: string;
+  name: string;
+}
+
+export interface MethodRow {
+  method: MethodKey;
+  label: string;
+  enabled: boolean;
+  available: boolean;
+  reason: string;
+}
+
+export interface GatewayState {
+  connected: boolean;
+  steps: { current: StepKey; done: StepKey[] };
+  card: HealthCard;
+  publishable_key: string;
+  can: { manage: boolean };
+  client_secret?: string;
+  gateway: {
+    status: GatewayStatus;
+    status_label: string;
+    topology: "express" | "standard";
+    mode: "test" | "live";
+    account: string;
+    charges_enabled: boolean;
+    payouts_enabled: boolean;
+    details_submitted: boolean;
+    status_refreshed_at: string | null;
+    banner: Banner | null;
+    methods: MethodRow[];
+    mapping: {
+      clearing_account: AccountRef | null;
+      fee_account: AccountRef | null;
+      payout_account: AccountRef | null;
+      explanation: string;
+    };
+    choices: {
+      clearing_accounts: AccountRef[];
+      fee_accounts: AccountRef[];
+      payout_accounts: AccountRef[];
+    };
+  } | null;
+}
+
+export interface Mapping {
+  clearing_account?: string;
+  fee_account?: string;
+  payout_account?: string;
+}
+
+export const paymentsUrl = (org: string, suffix: string) =>
+  `/api/v1/o/${encodeURIComponent(org)}/payments/${suffix}`;
+
+export const getGateway = (org: string): Promise<ApiResult<GatewayState>> =>
+  apiRequest<GatewayState>(paymentsUrl(org, "gateway"));
+
+export const getHealth = (org: string): Promise<ApiResult<HealthCard>> =>
+  apiRequest<HealthCard>(paymentsUrl(org, "health"));
+
+export const connectStripe = (org: string): Promise<ApiResult<GatewayState>> =>
+  apiRequest<GatewayState>(paymentsUrl(org, "gateway/connect"), { method: "POST" });
+
+export const onboardingLink = (org: string): Promise<ApiResult<{ url: string }>> =>
+  apiRequest<{ url: string }>(paymentsUrl(org, "gateway/onboarding-link"), {
+    method: "POST",
+    body: {},
+  });
+
+export const refreshGateway = (org: string): Promise<ApiResult<GatewayState>> =>
+  apiRequest<GatewayState>(paymentsUrl(org, "gateway/refresh"), { method: "POST" });
+
+export const dashboardLink = (org: string): Promise<ApiResult<{ url: string }>> =>
+  apiRequest<{ url: string }>(paymentsUrl(org, "gateway/dashboard"), { method: "POST" });
+
+export const saveMethods = (org: string, methods: MethodKey[]): Promise<ApiResult<GatewayState>> =>
+  apiRequest<GatewayState>(paymentsUrl(org, "gateway/methods"), {
+    method: "PATCH",
+    body: { methods },
+  });
+
+export const saveMapping = (org: string, mapping: Mapping): Promise<ApiResult<GatewayState>> =>
+  apiRequest<GatewayState>(paymentsUrl(org, "gateway/mapping"), {
+    method: "PATCH",
+    body: mapping,
+  });
+
+export interface Pending {
+  count: number;
+  amount: string;
+  parts: { label: string; count: number; amount: string }[];
+}
+
+export const getPending = (org: string): Promise<ApiResult<Pending>> =>
+  apiRequest<Pending>(paymentsUrl(org, "gateway/disconnect"));
+
+export const disconnectStripe = (
+  org: string,
+): Promise<ApiResult<GatewayState & { detail?: string; code?: string; pending?: Pending }>> =>
+  apiRequest(paymentsUrl(org, "gateway/disconnect"), {
+    method: "POST",
+    body: { confirm: "DISCONNECT" },
+  });
+
+/** A practice's own Stripe account (P-01-T17): `/api/v1/practice/payments/…?practice=<id>`. */
+export interface PracticeGatewayState {
+  practice: { id: string; name: string };
+  connected: boolean;
+  steps: { current: StepKey; done: StepKey[] };
+  card: HealthCard;
+  publishable_key: string;
+  client_secret?: string;
+  gateway: {
+    status: GatewayStatus;
+    status_label: string;
+    mode: "test" | "live";
+    account: string;
+    charges_enabled: boolean;
+    payouts_enabled: boolean;
+    banner: Banner | null;
+  } | null;
+}
+
+const practiceUrl = (practice: string, suffix: string) =>
+  `/api/v1/practice/payments/${suffix}?practice=${encodeURIComponent(practice)}`;
+
+export const getPracticeGateway = (practice: string): Promise<ApiResult<PracticeGatewayState>> =>
+  apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway"));
+
+export const connectPracticeStripe = (practice: string): Promise<ApiResult<PracticeGatewayState>> =>
+  apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway/connect"), { method: "POST" });
+
+export const practiceOnboardingLink = (practice: string): Promise<ApiResult<{ url: string }>> =>
+  apiRequest<{ url: string }>(practiceUrl(practice, "gateway/onboarding-link"), {
+    method: "POST",
+  });
+
+export const refreshPracticeGateway = (
+  practice: string,
+): Promise<ApiResult<PracticeGatewayState>> =>
+  apiRequest<PracticeGatewayState>(practiceUrl(practice, "gateway/refresh"), { method: "POST" });

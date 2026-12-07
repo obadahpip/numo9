@@ -4852,6 +4852,16 @@ O-01 card, §3.1 principles 8–12, §3.3 "Services list & editor" row; gap 51).
 empty state with the starter set and the client card states. Same conventions as above (yellow
 numbered markers, legend under each frame). Sample practice: Lakeview CPA (Ontario, HST 13 %).
 Xero's ledger app has no practice service catalogue (teardown §7), so the design is original.
+## P-01 · Stripe connection (P-01-T01 … P-01-T02)
+
+Phase 4, deliverable P-01 (`docs/phase_plans/Phase_4_Practice_Payments_Tax_Payments_and_Website.md`,
+P-01 card, §3.1 principles 2–4, 11 and 13, §3.3 "Online payments settings", §3.5 microcopy; gaps 5
+and 6; [ADR-0017](../adr/0017-stripe-connect-topology.md)). Low-fidelity frames 600–603 for
+Settings ▸ Payments (connect, verify, active with methods, mapping and disconnect) and the
+online-payments status card in its five states. Same conventions as above (yellow numbered markers,
+legend under each frame, sample organisation Maple & Pine Supply Co., Ontario). Xero's
+"Online payments" card failed with "Unable to load – Refresh" and no reason (teardown §2.1), and
+its payment settings are paywalled behind a generic banner (§2.2): the design here is original.
 
 **Sign-off: pending — review with project lead.** No Figma access was available for this task; the
 SVG frames import into Figma as editable layers.
@@ -5395,3 +5405,77 @@ Visual specification for the pages not drawn in hi-fi (they reuse the same parts
 | Demo / Trial | ink demo hero with progress card on inkRaised · mist funnel background with a 480 px paper card | H1 display-sm (30/38) on mobile | stepper (12 px circles, sun = done/current), fields 44 px, primary button 48 px |
 | Blog / article | mist header · paper cards (2 columns) · article at prose width 720 px | article H1 display-md, body 18/30 | breadcrumb, meta line, figure with caption |
 | Legal template | paper; side list (mist card) of the five legal pages; prose 720 px | H1 display-md | version and date line, amber "for client review" note until supplied |
+Rules fixed here (binding for P-01-T03 … T20):
+
+- **Three steps, always visible**: Connect → Verify → Choose methods. A finished step shows a tick;
+  the current step is black; the status panel under the steps always says what happens next.
+- **Plain language for Stripe's requirements**: Stripe's requirement codes
+  (`individual.dob.day`, `external_account`, …) are shown as sentences ("Business representative's
+  date of birth", "A bank account for payouts") with the due date; never a raw code without a
+  sentence (§3.5 "Connect onboarding incomplete").
+- **Embedded onboarding first**, hosted Account Link as a fallback link under it; Numo9 never sees
+  ID documents or full bank numbers.
+- **Statuses** (one chip vocabulary): Not connected (neutral), Onboarding (info), Active (green),
+  Restricted (amber — payouts or charges paused by Stripe; banner + email to admins), Unreachable
+  (red — Stripe did not answer the background check; the last figures stay with "since hh:mm" and
+  an incident ID). Disconnected accounts go back to Not connected.
+- **Methods**: Cards, Apple Pay / Google Pay (wallets ride on cards), PAD (pending until it
+  clears). A method Stripe has not enabled for the account (capability inactive) is shown disabled
+  with the reason.
+- **Accounts**: Stripe clearing account (a bank account of type Clearing created on connect),
+  processing fees (template row 6040, any expense account), payouts bank account (any non-clearing
+  bank account). Each is editable; changing the mapping never rewrites posted journals.
+- **Disconnect** is a typed confirmation (money surface, §3.1 principle 8) and is refused while
+  payments are pending, naming how many and how much.
+- **Status card** reads only local tables (volume of the last 30 days, pending payout, failed
+  payments, last webhook) — never a live Stripe call on render (gap 5); gated organisations see
+  "Included in Accounting — compare packages", never a redirect (gap 6).
+
+### P-01.1 Connect (step 1)
+
+![Settings › Payments — connect](wireframes/p01-600-payments-connect.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Step indicator | Connect → Verify → Choose methods; current step black, done steps ticked |
+| 2 | Connect | "Connect with Stripe" creates the Express account (once) and opens onboarding; the OAuth link connects an existing Standard account |
+| 3 | What Numo9 sets up | Stripe Clearing (type Clearing) and Payment processing fees (6040), editable later; payout posting and bank matching explained |
+| 4 | Mode | Test mode chip on staging; live keys only in production |
+
+### P-01.2 Verify (step 2)
+
+![Settings › Payments — verify](wireframes/p01-601-payments-verify.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Requirements banner | Stripe's currently-due requirements as plain sentences, the due date and "Finish setup" |
+| 2 | Embedded onboarding | Stripe's embedded onboarding component (Account Session) inside the page |
+| 3 | Fallback | Hosted Account Link when the component can't load; returns to this page, which refreshes the status |
+
+### P-01.3 Active — status, methods, accounts, disconnect
+
+![Settings › Payments — active](wireframes/p01-602-payments-active.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Status panel | Active chip, charges / payouts enabled, masked account id, mode, last update, Express dashboard link, Refresh status |
+| 2 | Methods | Toggles for Cards, Apple Pay / Google Pay, PAD with a one-line explanation each |
+| 3 | Accounts | Clearing, fees and payout bank account pickers (saved on change) |
+| 4 | Disconnect | Explains the effect; opens the confirm dialog |
+| 5 | Confirm dialog | Refusal when payments are pending (count and amount); typed DISCONNECT otherwise |
+
+### P-01.4 Online-payments status card
+
+![Online-payments status card — states](wireframes/p01-603-payments-status-card.svg)
+
+| Marker | Region | Behaviour |
+|---|---|---|
+| 1 | Not connected | Invitation and "Set up online payments" |
+| 2 | Onboarding | The first currently-due requirement in plain language, "Finish setup" |
+| 3 | Active | Volume (30 days), pending payout, failed payments, last webhook time |
+| 4 | Restricted | What Stripe paused and by when; "Fix in settings" |
+| 5 | Unreachable | Since when, the cached figures and their time, "Retry now", the incident ID |
+
+Walkthrough: an owner connects (600), completes the embedded form (601), turns on PAD and keeps the
+default accounts (602); the Sales overview card turns Active (603-3). Weeks later Stripe asks for a
+bank account: the card and the settings banner turn Restricted and the admins get an email (603-4).

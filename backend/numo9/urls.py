@@ -5,11 +5,15 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
 from numo9.billing.webhooks import stripe_webhook
+from numo9.payments.metrics import metrics_view as payments_metrics
+from numo9.payments.webhooks import connect_webhook
 
 from .health import healthz
 
 urlpatterns = [
     path("healthz", healthz, name="healthz"),
+    # Online-payments metrics for Prometheus (P-01-T18), bearer token NUMO9_METRICS_TOKEN.
+    path("metrics/payments", payments_metrics, name="payments-metrics"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),
@@ -64,6 +68,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.taxproviders.urls")),  # tax-payment providers (P-06)
     path("api/v1/", include("numo9.documents.urls")),  # document calculation (D-01-T09)
     path("api/v1/", include("numo9.billing.urls")),  # subscription billing (U-04)
+    path("api/v1/", include("numo9.payments.urls")),  # online payments — Stripe Connect (P-01)
     path("api/v1/", include("numo9.platform.urls")),  # platform console (U-06)
     path("api/v1/", include("numo9.bulk.urls")),  # bulk actions over organisations (V-03)
     path("api/v1/", include("numo9.staff.urls")),  # practice staff management (V-05)
@@ -93,4 +98,6 @@ urlpatterns = [
     path("webhooks/email/", include("anymail.urls")),
     # Stripe billing webhooks (U-04-T06): signed by Stripe, stored once, processed by Celery.
     path("webhooks/stripe/", stripe_webhook, name="stripe-webhook"),
+    # Stripe Connect webhooks (P-01-T06): connected accounts' events, own signing secret.
+    path("webhooks/stripe/connect/", connect_webhook, name="stripe-connect-webhook"),
 ]

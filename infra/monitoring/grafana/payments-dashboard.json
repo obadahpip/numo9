@@ -1,0 +1,57 @@
+{
+  "title": "Numo9 — Online payments (Stripe Connect)",
+  "uid": "numo9-payments",
+  "description": "P-01-T18: webhook lag, failed Stripe events, backlog and connected accounts. Data source: the Prometheus job scraping https://<host>/metrics/payments with the NUMO9_METRICS_TOKEN bearer token (S-04, Phase 5).",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "now-24h", "to": "now" },
+  "refresh": "1m",
+  "tags": ["numo9", "payments", "stripe"],
+  "templating": {
+    "list": [
+      { "name": "datasource", "type": "datasource", "query": "prometheus", "label": "Prometheus" }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Webhook delivery lag (p95, seconds)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "payments_webhook_lag_seconds{stage=\"delivery\",quantile=\"0.95\"}", "legendFormat": "delivery p95" },
+        { "refId": "B", "expr": "payments_webhook_lag_seconds{stage=\"processing\",quantile=\"0.95\"}", "legendFormat": "processing p95" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s", "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 60 }, { "color": "red", "value": 300 } ] } } }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Failed Stripe event attempts (per 5 min, by type)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (type) (increase(stripe_events_failed_total[5m]))", "legendFormat": "{{type}}" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Unprocessed events (backlog)",
+      "gridPos": { "x": 0, "y": 8, "w": 6, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [ { "refId": "A", "expr": "stripe_events_unprocessed" } ],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "orange", "value": 10 }, { "color": "red", "value": 100 } ] } } }
+    },
+    {
+      "id": 4,
+      "type": "bargauge",
+      "title": "Connected accounts by state",
+      "gridPos": { "x": 6, "y": 8, "w": 18, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [ { "refId": "A", "expr": "payments_gateways", "legendFormat": "{{state}}" } ]
+    }
+  ],
+  "annotations": { "list": [] }
+}

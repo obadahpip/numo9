@@ -8101,7 +8101,8 @@
     "yearEnd": "Year-end slips",
     "selfService": "My self-service",
     "payrollRegister": "Payroll register",
-    "settingsTaxPaymentRoute": "Settings: Tax payment route"
+    "settingsTaxPaymentRoute": "Settings: Tax payment route",
+    "settingsPayments": "Settings: Online payments"
   },
   "sales": {
     "credit": {
@@ -9164,7 +9165,8 @@
       "taxCodes": "Tax codes",
       "usersRoles": "Users and roles",
       "formulas": "Formula Registry",
-      "taxPaymentRoute": "Tax payment route"
+      "taxPaymentRoute": "Tax payment route",
+      "payments": "Online payments"
     },
     "registrations": {
       "actions": "Actions",
@@ -13582,5 +13584,114 @@
     "subscriptionPage": "Open the subscription page",
     "working": "Taking you to secure payment…",
     "workingBody": "{package}, billed {interval, select, year {yearly} other {monthly}}. Payment is handled by Stripe."
+  },
+  "payments": {
+    "settings": {
+      "accountsTitle": "Accounts",
+      "actionFailed": "That didn't work: {reason}",
+      "chargesOff": "Not accepting payments yet",
+      "chargesOn": "Accepting payments",
+      "choose": "Choose an account",
+      "clearing": "Stripe clearing account",
+      "comparePackages": "Compare packages",
+      "connect": "Connect with Stripe",
+      "connectNote": "Takes about 5 minutes. You'll need your business number, a bank account for payouts and ID for the business representative.",
+      "connectTitle": "Get paid online",
+      "dashboard": "Open Stripe Express dashboard",
+      "due": "Due by {date}",
+      "embeddedFailed": "Stripe's form couldn't load here. Use Stripe's secure page instead.",
+      "fees": "Processing fees",
+      "finishSetup": "Finish setup",
+      "gated": "Online payments are included in the Accounting product, which isn't in your current package.",
+      "hostedFallback": "Can't load the form? Open Stripe's secure page instead",
+      "intro": "Let customers pay your invoices by card, Apple Pay / Google Pay or pre-authorized debit (PAD). Money goes to your own Stripe account — you are the merchant, and Numo9 takes no fee.",
+      "loadFailed": "Online payments couldn't be loaded",
+      "loadFailedBody": "Verify your connection, then try again.",
+      "loading": "Loading online payments…",
+      "method": {
+        "card": "Visa, Mastercard and American Express",
+        "pad": "Canadian bank accounts; shown as pending until the payment clears",
+        "wallets": "Shown on phones and browsers that support them; needs cards"
+      },
+      "methodsTitle": "Payment methods",
+      "payouts": "Payouts arrive in",
+      "payoutsOff": "Payouts paused",
+      "payoutsOn": "Payouts enabled",
+      "readOnly": "Only people who manage online payments can change these settings.",
+      "refresh": "Refresh status",
+      "refreshed": "Last update from Stripe {time}",
+      "retry": "Try again",
+      "saved": "Saved.",
+      "setsUpClearing": "A “Stripe Clearing” account where payments wait until Stripe pays them out",
+      "setsUpFees": "“Payment processing fees” for Stripe's fees — you can change both accounts",
+      "setsUpPayouts": "Payouts post to your bank account and are suggested for matching with your bank import",
+      "setsUpTitle": "What Numo9 sets up for you",
+      "status": "Status",
+      "step": {
+        "connect": "Connect",
+        "done": "{step} (done)",
+        "methods": "Choose methods",
+        "verify": "Verify"
+      },
+      "steps": "Setup steps",
+      "testMode": "Test mode",
+      "testModeNote": "Test mode: no real money moves.",
+      "title": "Online payments",
+      "verifyNote": "Stripe checks identity. Numo9 never sees ID documents or full bank numbers."
+    },
+    "card": {
+      "comparePackages": "Compare packages",
+      "failed": "Failed (30 days)",
+      "failedToLoad": "The online-payments card couldn't be loaded. Your connection may be down.",
+      "figuresFrom": "Figures from Numo9's records ({time}).",
+      "finishSetup": "Finish setup",
+      "fixInSettings": "Fix in settings",
+      "gated": "Included in the Accounting product.",
+      "incident": "Incident {id}",
+      "invite": "Get paid faster: let customers pay your invoices online.",
+      "lastWebhook": "Last update from Stripe {time}",
+      "loading": "Loading online payments…",
+      "payments": "{count, plural, one {# payment} other {# payments}}",
+      "pending": "Pending payout",
+      "retry": "Retry now",
+      "setUp": "Set up online payments",
+      "state": {
+        "active": "Active",
+        "notConnected": "Not connected",
+        "onboarding": "Onboarding",
+        "restricted": "Restricted",
+        "unreachable": "Unreachable"
+      },
+      "title": "Online payments",
+      "viewSettings": "View settings",
+      "volume": "Volume (30 days)"
+    },
+    "disconnect": {
+      "body": "Customers will no longer see a Pay button on your invoices. Refused while payments are still pending.",
+      "cancel": "Cancel",
+      "checking": "Checking pending payments…",
+      "close": "Close",
+      "confirm": "Disconnect",
+      "dialogBody": "Your Stripe account stays yours. Payouts Stripe still owes you are booked when they arrive.",
+      "dialogTitle": "Disconnect Stripe?",
+      "open": "Disconnect…",
+      "pending": "{count, plural, one {# payment is} other {# payments are}} still pending ({amount}). Wait until they settle, then disconnect.",
+      "title": "Disconnect Stripe",
+      "typeIt": "Type DISCONNECT to confirm",
+      "part": "{label}: {count} ({amount})"
+    },
+    "practice": {
+      "connect": "Connect with Stripe",
+      "embeddedFailed": "Stripe's form couldn't load here. Use Stripe's secure page instead.",
+      "finishSetup": "Finish setup",
+      "hosted": "Can't load the form? Open Stripe's secure page instead",
+      "intro": "Connect your practice's own Stripe account so client organisations can buy your services in their portal. Practices are free on Numo9 and keep their whole service price; Stripe charges its own fees.",
+      "loadFailed": "Payouts couldn't be loaded",
+      "loading": "Loading payouts…",
+      "ready": "Ready: client organisations can pay for your services online.",
+      "refresh": "Refresh status",
+      "retry": "Try again",
+      "title": "Payouts for your services"
+    }
   }
 }

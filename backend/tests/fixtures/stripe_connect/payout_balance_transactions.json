@@ -1,0 +1,50 @@
+[
+  {
+    "id": "txn_1QmapleCHARGE001",
+    "object": "balance_transaction",
+    "amount": 101700,
+    "available_on": 1796947200,
+    "created": 1796774400,
+    "currency": "cad",
+    "description": "Invoice INV-0101-1",
+    "exchange_rate": null,
+    "fee": 2979,
+    "net": 98721,
+    "reporting_category": "charge",
+    "source": "ch_1QmapleCHARGE001",
+    "status": "available",
+    "type": "charge"
+  },
+  {
+    "id": "txn_1QmapleCHARGE002",
+    "object": "balance_transaction",
+    "amount": 50000,
+    "available_on": 1796947200,
+    "created": 1796778000,
+    "currency": "cad",
+    "description": "Invoice INV-0102",
+    "exchange_rate": null,
+    "fee": 1480,
+    "net": 48520,
+    "reporting_category": "charge",
+    "source": "ch_1QmapleCHARGE002",
+    "status": "available",
+    "type": "charge"
+  },
+  {
+    "id": "txn_1QmaplePOTXN0001",
+    "object": "balance_transaction",
+    "amount": -147241,
+    "available_on": 1797033600,
+    "created": 1796860800,
+    "currency": "cad",
+    "description": "STRIPE PAYOUT",
+    "exchange_rate": null,
+    "fee": 0,
+    "net": -147241,
+    "reporting_category": "payout",
+    "source": "po_1QmaplePAYOUT001",
+    "status": "available",
+    "type": "payout"
+  }
+]

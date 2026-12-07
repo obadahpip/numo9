@@ -25,6 +25,10 @@ transfer        20    F-06-T04: the candidate is a side of a transfer and the da
                       3 days apart — a transfer outranks a payment of the same amount. Such a
                       side is suggested even when the account's window is shorter than 3 days
 coded           30    the candidate is the transaction the line is already coded to (F-04)
+source bonus    ≤ 20  ``SOURCE_BONUSES``: another app's postings that a bank line is expected to
+                      clear within a few days — e.g. a Stripe payout (P-01-T10, reason
+                      ``payout``: 20 points up to 3 days apart; such a candidate is suggested
+                      even when the account's window is shorter)
 ==============  ====  ==========================================================================
 
 The total is capped at 100. Ties go to the closer date, then ledger lines before invoices, then
@@ -58,6 +62,9 @@ CODED_BONUS = 30
 #: F-06-T04: a transfer's sides are suggested with the bonus up to 3 days apart.
 TRANSFER_DAYS = 3
 CONTACT_THRESHOLD = 50
+#: ``source_type`` → (reason, points, days): a candidate posted by that source and at most
+#: ``days`` from the line gets ``points`` under ``reason`` (P-01-T10 registers Stripe payouts).
+SOURCE_BONUSES: dict[str, tuple[str, int, int]] = {}
 LEGAL_SUFFIXES = re.compile(
     r"\b(ltd|ltee|limited|inc|incorporated|corp|corporation|co|llc|llp|lp|enr|senc)\b\.?"
 )
@@ -140,7 +147,7 @@ def _coded_source(line: StatementLine) -> str | None:
 def _ledger_suggestions(line: StatementLine, window: int) -> list[Suggestion]:
     amount = Decimal(line.amount)
     coded = _coded_source(line)
-    reach = max(window, TRANSFER_DAYS)
+    reach = max(window, TRANSFER_DAYS, *(days for _r, _p, days in SOURCE_BONUSES.values()))
     found = []
     for candidate in open_ledger_lines(
         line.bank_account,
@@ -150,7 +157,9 @@ def _ledger_suggestions(line: StatementLine, window: int) -> list[Suggestion]:
     ):
         days = abs((candidate.date - line.date).days)
         is_transfer = candidate.journal_type == JournalType.TRANSFER
-        if days > window and not (is_transfer and days <= TRANSFER_DAYS):
+        bonus = SOURCE_BONUSES.get(candidate.source_type)
+        in_bonus = bonus is not None and days <= bonus[2]
+        if days > window and not (is_transfer and days <= TRANSFER_DAYS) and not in_bonus:
             continue
         reasons = {"amount": AMOUNT_POINTS, "date": date_points(days, window)}
         points = contact_points(line, candidate.contact)
@@ -162,6 +171,8 @@ def _ledger_suggestions(line: StatementLine, window: int) -> list[Suggestion]:
             reasons["transfer"] = TRANSFER_BONUS
         if coded is not None and candidate.source_id == coded:
             reasons["coded"] = CODED_BONUS
+        if bonus is not None and in_bonus:
+            reasons[bonus[0]] = bonus[1]
         found.append(
             Suggestion(
                 kind="ledger",

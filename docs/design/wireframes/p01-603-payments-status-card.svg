@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Online-payments status card — states (Sales overview / dashboard)">
+<title>Numo9 wireframe — Online-payments status card — states (Sales overview / dashboard)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="16" y="12" width="32" height="32" rx="6" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="32" y="33" font-size="13" fill="#111111" font-weight="800" text-anchor="middle">N9</text>
+<text x="60" y="33" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<text x="300" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Home</text>
+<text x="396" y="33" font-size="13" fill="#FFD100" font-weight="700" text-anchor="start">Sales</text>
+<rect x="396" y="52" width="56" height="4" rx="0" fill="#FFD100" stroke="#FFD100" stroke-width="1"/>
+<text x="492" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Purchases</text>
+<text x="588" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Banking</text>
+<text x="684" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Accounting</text>
+<text x="780" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">People</text>
+<text x="876" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Reports</text>
+<text x="972" y="33" font-size="13" fill="#D0D5DD" font-weight="500" text-anchor="start">Tax</text>
+<rect x="1180" y="14" width="236" height="28" rx="6" fill="#2A2F36" stroke="#3A4049" stroke-width="1"/>
+<text x="1192" y="33" font-size="12" fill="#98A2B3" font-weight="400" text-anchor="start">Search or jump to…   Ctrl+K</text>
+<text x="24" y="92" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Sales › Overview</text>
+<text x="24" y="126" font-size="22" fill="#111111" font-weight="700" text-anchor="start">Sales overview</text>
+<rect x="24" y="150" width="448" height="270" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="182" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="336" y="166" width="116" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="394.0" y="181" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Not connected</text>
+<text x="44" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Get paid faster: let customers pay</text>
+<text x="44" y="244" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">invoices online.</text>
+<rect x="44" y="356" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="144.0" y="376" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Set up online payments</text>
+<circle cx="460" cy="162" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="460" y="166" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="492" y="150" width="448" height="270" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="512" y="182" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="804" y="166" width="116" height="22" rx="11" fill="#EFF8FF" stroke="#B2DDFF" stroke-width="1"/>
+<text x="862.0" y="181" font-size="11" fill="#175CD3" font-weight="600" text-anchor="middle">Onboarding</text>
+<text x="512" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Stripe needs: business representative's</text>
+<text x="512" y="244" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">date of birth.</text>
+<rect x="512" y="356" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="612.0" y="376" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Finish setup</text>
+<circle cx="928" cy="162" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="928" y="166" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="960" y="150" width="448" height="270" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="980" y="182" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="1272" y="166" width="116" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="1330.0" y="181" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<text x="980" y="222" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Last 30 days  $12,480.00 · 37 payments</text>
+<text x="980" y="244" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Pending payout  $1,017.00 · Failed 1</text>
+<rect x="980" y="278" width="408" height="54" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="992" y="300" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Volume (30 d)</text>
+<text x="992" y="320" font-size="14" fill="#111111" font-weight="700" text-anchor="start">$12,480.00</text>
+<text x="1132" y="300" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Pending</text>
+<text x="1132" y="320" font-size="14" fill="#111111" font-weight="700" text-anchor="start">$1,017.00</text>
+<text x="1260" y="300" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Failed</text>
+<text x="1260" y="320" font-size="14" fill="#111111" font-weight="700" text-anchor="start">1</text>
+<rect x="980" y="356" width="200" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1080.0" y="376" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">View payments</text>
+<text x="1388" y="376" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Last webhook 10:42</text>
+<circle cx="1396" cy="162" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1396" y="166" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="24" y="450" width="448" height="270" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="482" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="336" y="466" width="116" height="22" rx="11" fill="#FFFAEB" stroke="#FEC84B" stroke-width="1"/>
+<text x="394.0" y="481" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Restricted</text>
+<text x="44" y="522" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Payouts paused by Stripe: a bank account</text>
+<text x="44" y="544" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">for payouts is needed by Dec 20.</text>
+<rect x="44" y="656" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="144.0" y="676" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Fix in settings</text>
+<circle cx="460" cy="462" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="460" y="466" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<rect x="492" y="450" width="448" height="270" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="512" y="482" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Online payments</text>
+<rect x="804" y="466" width="116" height="22" rx="11" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="862.0" y="481" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">Unreachable</text>
+<text x="512" y="522" font-size="13" fill="#111111" font-weight="400" text-anchor="start">Stripe unreachable since 09:58, retrying.</text>
+<text x="512" y="544" font-size="13" fill="#5B6472" font-weight="400" text-anchor="start">Figures below are from 09:55.</text>
+<rect x="512" y="578" width="408" height="54" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="524" y="600" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Volume (30 d)</text>
+<text x="524" y="620" font-size="14" fill="#111111" font-weight="700" text-anchor="start">$12,480.00</text>
+<text x="664" y="600" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Pending</text>
+<text x="664" y="620" font-size="14" fill="#111111" font-weight="700" text-anchor="start">$1,017.00</text>
+<text x="792" y="600" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Failed</text>
+<text x="792" y="620" font-size="14" fill="#111111" font-weight="700" text-anchor="start">1</text>
+<rect x="512" y="656" width="200" height="32" rx="6" fill="#FFD100" stroke="#111111" stroke-width="1"/>
+<text x="612.0" y="676" font-size="12" fill="#111111" font-weight="700" text-anchor="middle">Retry now</text>
+<text x="920" y="676" font-size="11" fill="#5B6472" font-weight="400" text-anchor="end">Incident INC-7Q2F</text>
+<circle cx="928" cy="462" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="928" y="466" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="960" y="450" width="456" height="270" rx="10" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="980" y="482" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Rules</text>
+<text x="980" y="512" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  Reads local tables only — never calls Stripe on render</text>
+<text x="980" y="538" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  Background ping every 5 min refreshes status and reachability</text>
+<text x="980" y="564" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  Unreachable keeps the last figures + since when + incident ID</text>
+<text x="980" y="590" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  Loading: skeleton; gated: “Included in Accounting — compare</text>
+<text x="980" y="616" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  packages” (no silent redirect, gap 6)</text>
+<text x="980" y="642" font-size="12" fill="#111111" font-weight="400" text-anchor="start">•  Status chip and live region (aria-live=polite) announce changes</text>
+</svg>

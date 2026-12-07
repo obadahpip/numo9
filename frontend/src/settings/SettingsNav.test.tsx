@@ -22,6 +22,7 @@ const SECTIONS = [
   ["Custom fields", "/o/acme/settings/custom-fields"],
   ["Audit log", "/o/acme/settings/audit-log"],
   ["Package and features", "/o/acme/settings/package-features"],
+  ["Online payments", "/o/acme/settings/payments"],
 ];
 
 describe("SettingsNav (A-05-T10)", () => {

@@ -8101,7 +8101,8 @@
     "yearEnd": "Feuillets de fin d’année",
     "selfService": "Mon libre-service",
     "payrollRegister": "Registre de paie",
-    "settingsTaxPaymentRoute": "Paramètres : mode de paiement des taxes et impôts"
+    "settingsTaxPaymentRoute": "Paramètres : mode de paiement des taxes et impôts",
+    "settingsPayments": "Paramètres : Paiements en ligne"
   },
   "sales": {
     "credit": {
@@ -9164,7 +9165,8 @@
       "taxCodes": "Tax codes",
       "usersRoles": "Utilisateurs et rôles",
       "formulas": "Registre des formules",
-      "taxPaymentRoute": "Mode de paiement des taxes et impôts"
+      "taxPaymentRoute": "Mode de paiement des taxes et impôts",
+      "payments": "Paiements en ligne"
     },
     "registrations": {
       "actions": "Actions",
@@ -13582,5 +13584,114 @@
     "subscriptionPage": "Ouvrir la page Abonnement",
     "working": "Redirection vers le paiement sécurisé…",
     "workingBody": "{package}, facturé {interval, select, year {annuellement} other {mensuellement}}. Le paiement est traité par Stripe."
+  },
+  "payments": {
+    "settings": {
+      "accountsTitle": "Comptes",
+      "actionFailed": "Cela n’a pas fonctionné : {reason}",
+      "chargesOff": "N’accepte pas encore de paiements",
+      "chargesOn": "Accepte les paiements",
+      "choose": "Choisissez un compte",
+      "clearing": "Compte d’attente Stripe",
+      "comparePackages": "Comparer les forfaits",
+      "connect": "Se connecter à Stripe",
+      "connectNote": "Environ 5 minutes. Vous aurez besoin de votre numéro d’entreprise, d’un compte bancaire pour les versements et d’une pièce d’identité du représentant de l’entreprise.",
+      "connectTitle": "Se faire payer en ligne",
+      "dashboard": "Ouvrir le tableau de bord Stripe Express",
+      "due": "À fournir d’ici le {date}",
+      "embeddedFailed": "Le formulaire de Stripe n’a pas pu s’afficher ici. Utilisez plutôt la page sécurisée de Stripe.",
+      "fees": "Frais de traitement",
+      "finishSetup": "Terminer la configuration",
+      "gated": "Les paiements en ligne font partie du produit Comptabilité, qui n’est pas inclus dans votre forfait actuel.",
+      "hostedFallback": "Le formulaire ne s’affiche pas? Ouvrez plutôt la page sécurisée de Stripe",
+      "intro": "Permettez à vos clients de payer vos factures par carte, Apple Pay / Google Pay ou débit préautorisé (DPA). L’argent est versé dans votre propre compte Stripe — vous êtes le commerçant, et Numo9 ne prend aucuns frais.",
+      "loadFailed": "Les paiements en ligne n’ont pas pu être chargés",
+      "loadFailedBody": "Vérifiez votre connexion, puis réessayez.",
+      "loading": "Chargement des paiements en ligne…",
+      "method": {
+        "card": "Visa, Mastercard et American Express",
+        "pad": "Comptes bancaires canadiens; affiché comme en attente jusqu’à ce que le paiement soit compensé",
+        "wallets": "Offert sur les téléphones et navigateurs compatibles; nécessite les cartes"
+      },
+      "methodsTitle": "Modes de paiement",
+      "payouts": "Les versements arrivent dans",
+      "payoutsOff": "Versements suspendus",
+      "payoutsOn": "Versements activés",
+      "readOnly": "Seules les personnes qui gèrent les paiements en ligne peuvent modifier ces paramètres.",
+      "refresh": "Actualiser le statut",
+      "refreshed": "Dernière mise à jour de Stripe : {time}",
+      "retry": "Réessayer",
+      "saved": "Enregistré.",
+      "setsUpClearing": "Un compte « Compte d’attente Stripe » où les paiements attendent le versement par Stripe",
+      "setsUpFees": "« Frais de traitement des paiements » pour les frais de Stripe — vous pouvez changer les deux comptes",
+      "setsUpPayouts": "Les versements sont comptabilisés dans votre compte bancaire et proposés pour le rapprochement avec votre relevé importé",
+      "setsUpTitle": "Ce que Numo9 configure pour vous",
+      "status": "Statut",
+      "step": {
+        "connect": "Connecter",
+        "done": "{step} (terminé)",
+        "methods": "Choisir les modes",
+        "verify": "Vérifier"
+      },
+      "steps": "Étapes de configuration",
+      "testMode": "Mode test",
+      "testModeNote": "Mode test : aucun argent réel n’est transféré.",
+      "title": "Paiements en ligne",
+      "verifyNote": "Stripe vérifie l’identité. Numo9 ne voit jamais les pièces d’identité ni les numéros de compte complets."
+    },
+    "card": {
+      "comparePackages": "Comparer les forfaits",
+      "failed": "Échoués (30 jours)",
+      "failedToLoad": "La carte des paiements en ligne n’a pas pu être chargée. Votre connexion est peut-être interrompue.",
+      "figuresFrom": "Données tirées des registres de Numo9 ({time}).",
+      "finishSetup": "Terminer la configuration",
+      "fixInSettings": "Corriger dans les paramètres",
+      "gated": "Inclus dans le produit Comptabilité.",
+      "incident": "Incident {id}",
+      "invite": "Soyez payé plus vite : laissez vos clients payer vos factures en ligne.",
+      "lastWebhook": "Dernière mise à jour de Stripe : {time}",
+      "loading": "Chargement des paiements en ligne…",
+      "payments": "{count, plural, one {# paiement} other {# paiements}}",
+      "pending": "Versement en attente",
+      "retry": "Réessayer maintenant",
+      "setUp": "Configurer les paiements en ligne",
+      "state": {
+        "active": "Actif",
+        "notConnected": "Non connecté",
+        "onboarding": "Inscription en cours",
+        "restricted": "Restreint",
+        "unreachable": "Injoignable"
+      },
+      "title": "Paiements en ligne",
+      "viewSettings": "Voir les paramètres",
+      "volume": "Volume (30 jours)"
+    },
+    "disconnect": {
+      "body": "Vos clients ne verront plus de bouton Payer sur vos factures. Refusé tant que des paiements sont en attente.",
+      "cancel": "Annuler",
+      "checking": "Vérification des paiements en attente…",
+      "close": "Fermer",
+      "confirm": "Déconnecter",
+      "dialogBody": "Votre compte Stripe vous appartient toujours. Les versements que Stripe vous doit encore seront comptabilisés à leur arrivée.",
+      "dialogTitle": "Déconnecter Stripe?",
+      "open": "Déconnecter…",
+      "pending": "{count, plural, one {# paiement est} other {# paiements sont}} encore en attente ({amount}). Attendez qu’ils soient réglés, puis déconnectez.",
+      "title": "Déconnecter Stripe",
+      "typeIt": "Tapez DISCONNECT pour confirmer",
+      "part": "{label} : {count} ({amount})"
+    },
+    "practice": {
+      "connect": "Se connecter à Stripe",
+      "embeddedFailed": "Le formulaire de Stripe n’a pas pu s’afficher ici. Utilisez plutôt la page sécurisée de Stripe.",
+      "finishSetup": "Terminer la configuration",
+      "hosted": "Le formulaire ne s’affiche pas? Ouvrez plutôt la page sécurisée de Stripe",
+      "intro": "Connectez le compte Stripe de votre cabinet pour que les organisations clientes puissent acheter vos services dans leur portail. Les cabinets utilisent Numo9 gratuitement et conservent tout le prix de leurs services; Stripe facture ses propres frais.",
+      "loadFailed": "Les versements n’ont pas pu être chargés",
+      "loading": "Chargement des versements…",
+      "ready": "Prêt : les organisations clientes peuvent payer vos services en ligne.",
+      "refresh": "Actualiser le statut",
+      "retry": "Réessayer",
+      "title": "Versements pour vos services"
+    }
   }
 }

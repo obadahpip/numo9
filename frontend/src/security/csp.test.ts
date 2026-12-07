@@ -29,6 +29,7 @@ describe("Content Security Policy (S-03-T02)", () => {
       "'nonce-abc'",
       "https://js.stripe.com",
       "https://*.js.stripe.com",
+      "https://connect-js.stripe.com",
     ]);
     const policy = buildCsp({ nonce: "abc" });
     expect(policy).not.toMatch(/script-src[^;]*unsafe/);

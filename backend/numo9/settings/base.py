@@ -104,6 +104,7 @@ INSTALLED_APPS = [
     "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
     "numo9.taxpayments",  # G-09 tax payments (Tax)
     "numo9.practice",  # O-01… practice management: services, engagements (the free Practice set)
+    "numo9.payments",  # P-01…P-05 online payments — Stripe Connect (Phase 4)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -279,6 +280,21 @@ NUMO9_BILLING_GATEWAY = ""
 # Gateway used by the sync job: a dotted path to a class (tests), or empty = the Stripe API when a
 # key is set, otherwise off.
 NUMO9_STRIPE_GATEWAY = ""
+# Online payments (P-01, ADR-0017): Stripe Connect for organisations' and practices' own customer
+# payments, on the platform account (STRIPE_SECRET_KEY). The Connect webhook endpoint
+# (/webhooks/stripe/connect/) has its own signing secret; empty = the endpoint refuses every event.
+# NUMO9_CONNECT_GATEWAY: a dotted path to a class (tests), or empty = the Stripe API when a key is
+# set. Live keys (sk_live_ / rk_live_) are used only where NUMO9_STRIPE_LIVE_ALLOWED is True —
+# production settings only (P-01-T05); elsewhere a live key is refused (system check payments.E001
+# and no gateway). Application fee in basis points on organisations' / practices' charges: 0 =
+# none (ADR-0017 default; a Platform Owner decision).
+STRIPE_CONNECT_WEBHOOK_SECRET = env_str("STRIPE_CONNECT_WEBHOOK_SECRET", "")
+NUMO9_CONNECT_GATEWAY = ""
+NUMO9_STRIPE_LIVE_ALLOWED = False
+NUMO9_CONNECT_APPLICATION_FEE_BPS = env_int("NUMO9_CONNECT_APPLICATION_FEE_BPS", 0)
+# Prometheus scrape of the online-payments metrics (P-01-T18): GET /metrics/payments with
+# "Authorization: Bearer <token>"; empty = the endpoint answers 404.
+NUMO9_METRICS_TOKEN = env_str("NUMO9_METRICS_TOKEN", "")
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of
@@ -890,6 +906,12 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.practice.recurring_engagements": {
         "task": "numo9.practice.recurring_engagements",
         "schedule": crontab(minute=23, hour=9),  # 09:23 UTC = 04:23 / 05:23 Toronto
+    },
+    # Online payments (P-01-T12): every 5 minutes, ask Stripe about each connected account (status
+    # and reachability) so the status card reads fresh local data and never calls Stripe itself.
+    "numo9.payments.ping_gateways": {
+        "task": "numo9.payments.ping_gateways",
+        "schedule": crontab(minute="*/5"),
     },
 }
 
