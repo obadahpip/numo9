@@ -16,6 +16,7 @@ from ..dryrun import register_loader
 #: Loader modules in dependency order (each has NAME, ORDER, EXPORT_TYPES or NAME, run).
 MODULES: tuple[str, ...] = (
     "accounts",
+    "bank_accounts",
     "contacts",
     "opening",
     "open_receivables",
@@ -26,6 +27,7 @@ MODULES: tuple[str, ...] = (
     "bills",
     "payable_payments",
     "journals",
+    "bank_lines",
 )
 
 

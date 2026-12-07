@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2348   Remaining: 439   Progress: 84.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 2349   Remaining: 438   Progress: 84.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2872,7 +2872,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ T-01-T38 — Loader — Bills and supplier credits after conversion date via E-02/E-03, incl. supplier invoice no. uniqueness (duplicates reported, not blocked, for historic data)
 ✅ T-01-T39 — Loader — Bill payments and allocations
 ✅ T-01-T40 — Loader — Manual journals (narration, date, lines, tax rate per line, posted-by/posted-on metadata) via C-02 with journal type general; contact empty (as in Xero) and flagged by K-09
-❌ T-01-T41 — Loader — Bank accounts (F-01 types: chequing, savings, credit card…) and bank transactions from Account Transactions export (spend/receive/transfer), with de-duplication against journals and documents already imported (same account, date, amount, reference)
+✅ T-01-T41 — Loader — Bank accounts (F-01 types: chequing, savings, credit card…) and bank transactions from Account Transactions export (spend/receive/transfer), with de-duplication against journals and documents already imported (same account, date, amount, reference)
 ❌ T-01-T42 — Loader — Items opening stock and fixed assets (accepted CCA classes, opening accumulated depreciation, UCC by class)
 ❌ T-01-T43 — Loader — Payroll YTD per employee per box (CPP/CPP2/EI/QPP/QPIP/tax/gross) from client's payroll export into N-01/N-08 YTD tables
 ❌ T-01-T44 — Import orchestrator job: runs loaders in dependency order, per-type transaction, resumable, idempotent, audit source=xero_import with file + row reference on every record

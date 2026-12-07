@@ -33795,3 +33795,15 @@ msgstr ""
 
 msgid "Imported from Xero: the source books show this balance on this day."
 msgstr ""
+
+msgid "This transfer isn't complete in the export: both bank accounts must be in it."
+msgstr ""
+
+msgid "This %(source)s isn't complete in the export (its bank line and the lines it was coded to): export the account transactions of every account."
+msgstr ""
+
+msgid "%(source)s lines can't be imported from the account transactions."
+msgstr ""
+
+msgid "%(account)s isn't a bank account."
+msgstr ""

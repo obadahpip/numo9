@@ -35519,6 +35519,18 @@ msgstr "%(amount)s de ce paiement à %(supplier)s ne règle aucune facture fourn
 msgid "Imported from Xero: the source books show this balance on this day."
 msgstr "Importé de Xero : les livres d’origine présentent ce solde à cette date."
 
+msgid "This transfer isn't complete in the export: both bank accounts must be in it."
+msgstr "Ce virement est incomplet dans l’exportation : les deux comptes bancaires doivent y figurer."
+
+msgid "This %(source)s isn't complete in the export (its bank line and the lines it was coded to): export the account transactions of every account."
+msgstr "Cette opération « %(source)s » est incomplète dans l’exportation (sa ligne bancaire et les lignes auxquelles elle a été imputée) : exportez les opérations de tous les comptes."
+
+msgid "%(source)s lines can't be imported from the account transactions."
+msgstr "Les lignes « %(source)s » ne peuvent pas être importées à partir des opérations par compte."
+
+msgid "%(account)s isn't a bank account."
+msgstr "%(account)s n’est pas un compte bancaire."
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

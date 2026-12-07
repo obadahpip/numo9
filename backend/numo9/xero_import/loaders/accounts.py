@@ -15,7 +15,8 @@ An existing account is **updated only where the decision differs** (unchanged â†
 re-import changes nothing); its parent is never cleared, so sub-accounts stay where they are
 (a decision may name a ``parent`` code). A type change on an account that already has postings
 is refused for that account (the reason names it). The 820 split (T-01-T17) creates the
-GST/HST receivable, PST payable, QST payable and QST receivable accounts its parts need.
+GST/HST receivable (always: every taxed purchase needs it), and the PST payable, QST payable and
+QST receivable accounts its parts or the tax activity need.
 Accounts archived in Xero **with a balance** are imported active and listed in
 ``batch.stats["archive_after_import"]`` (archived when the batch is finalised, T-01-T49).
 """
@@ -153,9 +154,12 @@ def _split_accounts(batch: ImportBatch, report: LoaderReport, person: Any) -> No
     if not split:
         return
     province = home_province(batch.organisation) or "ON"
+    activity = split.get("activity") or {}
     for part in split.get("parts") or []:
         role = str(part.get("role") or "")
-        if role == SystemRole.GST_HST_PAYABLE or Decimal(str(part.get("amount") or "0")) == 0:
+        used = Decimal(str(part.get("amount") or "0")) or Decimal(str(activity.get(role) or "0"))
+        # GST/HST payable is 820 itself; the ITC account is needed by any purchase with tax.
+        if role == SystemRole.GST_HST_PAYABLE or (not used and role != SystemRole.ITC_RECEIVABLE):
             continue
         if Account.objects.filter(system_role=role).exists():
             continue
