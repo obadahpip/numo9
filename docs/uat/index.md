@@ -74,3 +74,4 @@ to the figures the row needs.
 - [Component D — Sales](component-d.md)
 - [Component E — Purchases](component-e.md)
 - [Component F — Banking](component-f.md)
+- [Component G — Tax engine and tax payments](component-g.md)
