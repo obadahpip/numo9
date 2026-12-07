@@ -34044,3 +34044,54 @@ msgstr ""
 
 msgid "Empty: the language of its documents."
 msgstr ""
+
+msgid "Contact's choice"
+msgstr ""
+
+msgid "Quebec contact"
+msgstr ""
+
+msgid "Organisation's document language"
+msgstr ""
+
+msgid "Default (English)"
+msgstr ""
+
+msgid "Same as the original issue"
+msgstr ""
+
+msgid "Regenerated in another language"
+msgstr ""
+
+msgid "document kind"
+msgstr ""
+
+msgid "rendition"
+msgstr ""
+
+msgid "second language"
+msgstr ""
+
+msgid "why this language"
+msgstr ""
+
+msgid "issued document language"
+msgstr ""
+
+msgid "issued document languages"
+msgstr ""
+
+msgid "Regenerate an issued quote, invoice, credit note or statement in another language"
+msgstr ""
+
+msgid "Regenerate an issued purchase order in another language"
+msgstr ""
+
+msgid "There's no such document."
+msgstr ""
+
+msgid "This document hasn't been issued yet: it prints in its contact's language."
+msgstr ""
+
+msgid "There's no such rendition of this document."
+msgstr ""

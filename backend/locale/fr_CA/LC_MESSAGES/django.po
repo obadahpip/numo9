@@ -35871,3 +35871,54 @@ msgstr "langue des courriels"
 
 msgid "Empty: the language of its documents."
 msgstr "Vide : la langue de ses documents."
+
+msgid "Contact's choice"
+msgstr "Choix du contact"
+
+msgid "Quebec contact"
+msgstr "Contact au Québec"
+
+msgid "Organisation's document language"
+msgstr "Langue des documents de l’organisation"
+
+msgid "Default (English)"
+msgstr "Par défaut (anglais)"
+
+msgid "Same as the original issue"
+msgstr "Même langue que l’émission d’origine"
+
+msgid "Regenerated in another language"
+msgstr "Générée de nouveau dans une autre langue"
+
+msgid "document kind"
+msgstr "type de document"
+
+msgid "rendition"
+msgstr "version linguistique"
+
+msgid "second language"
+msgstr "deuxième langue"
+
+msgid "why this language"
+msgstr "motif de cette langue"
+
+msgid "issued document language"
+msgstr "langue d’un document émis"
+
+msgid "issued document languages"
+msgstr "langues des documents émis"
+
+msgid "Regenerate an issued quote, invoice, credit note or statement in another language"
+msgstr "Générer de nouveau une soumission, une facture, une note de crédit ou un état de compte émis dans une autre langue"
+
+msgid "Regenerate an issued purchase order in another language"
+msgstr "Générer de nouveau un bon de commande émis dans une autre langue"
+
+msgid "There's no such document."
+msgstr "Ce document n’existe pas."
+
+msgid "This document hasn't been issued yet: it prints in its contact's language."
+msgstr "Ce document n’a pas encore été émis : il s’imprime dans la langue de son contact."
+
+msgid "There's no such rendition of this document."
+msgstr "Cette version linguistique du document n’existe pas."

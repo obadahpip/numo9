@@ -219,7 +219,11 @@ ACTION_LABELS = {
 
 
 def send(quote: Quote, user: Any = None, *, now: dt.datetime | None = None) -> Quote:
-    return _transition(quote, "send", user=user, now=now)
+    sent = _transition(quote, "send", user=user, now=now)
+    from numo9.documents.issued import freeze
+
+    freeze("quote", sent, user=user)  # X-02-T24: issue language frozen when first sent
+    return sent
 
 
 def mark_viewed(quote: Quote, *, now: dt.datetime | None = None) -> Quote:

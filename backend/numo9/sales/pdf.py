@@ -7,7 +7,8 @@ fetches nothing), the customer and billing address, number (``Draft`` before app
 terms, the lines (quantity, unit price, discount, tax code, amount), **tax per component** (GST,
 HST, PST, QST — never one lumped "Tax"), the totals and amount due, the **QST number** when the
 organisation is registered in Quebec, notes and terms, and a **pay-advice** slip to tear off and
-send back with a cheque. The language is the customer's (``Contact.language``).
+send back with a cheque. The language is the one frozen when the invoice was issued
+(``numo9.documents.issued``, X-02-T24) — for a draft, the customer's document language now.
 
 ``invoice_context(invoice)`` builds the data; ``sample_invoice_context()`` is the Canadian sample
 the theme preview uses (Refined Interiors Inc., Toronto, billing Maple Leaf Supply Ltd., HST 13 %);
@@ -266,7 +267,20 @@ def pay_box_context(invoice: Invoice, *, superseded: bool = False) -> dict[str, 
     }
 
 
-def render_invoice_pdf(invoice: Invoice) -> bytes:
+def _locales(kind: str, document: Any, revision: int = 0) -> Any:
+    """The language frozen when the document was issued (X-02-T24); a draft: the contact's."""
+    from numo9.documents.issued import issue_locales
+
+    with org_context(document.organisation):
+        return issue_locales(kind, document, revision=revision)
+
+
+def _render(template: str, context: dict[str, Any], locales: Any) -> bytes:
+    context = {**context, "secondary_locale": locales.secondary or ""}
+    return render_pdf(template, context, locale=locales.primary)
+
+
+def render_invoice_pdf(invoice: Invoice, *, locales: Any = None) -> bytes:
     """The invoice as it stands: its current revision, stamped when it is a revision (≥ 1)."""
     from .revisions import stamp_context
 
@@ -276,7 +290,8 @@ def render_invoice_pdf(invoice: Invoice) -> bytes:
         if current is not None:
             context.update(stamp_context(invoice, current))
         context.update(pay_box_context(invoice))
-    return render_pdf(TEMPLATE, context, locale=invoice.contact.language)
+    revision = current.revision if current is not None else 0
+    return _render(TEMPLATE, context, locales or _locales("invoice", invoice, revision))
 
 
 def revision_context(revision: Any) -> dict[str, Any]:
@@ -296,14 +311,14 @@ def revision_context(revision: Any) -> dict[str, Any]:
     return dict(context)
 
 
-def render_revision_pdf(revision: Any) -> bytes:
-    return render_pdf(
-        TEMPLATE, revision_context(revision), locale=revision.invoice.contact.language
-    )
+def render_revision_pdf(revision: Any, *, locales: Any = None) -> bytes:
+    locales = locales or _locales("invoice", revision.invoice, revision.revision)
+    return _render(TEMPLATE, revision_context(revision), locales)
 
 
-def render_credit_note_pdf(note: CreditNote) -> bytes:
-    return render_pdf(CREDIT_NOTE_TEMPLATE, credit_note_context(note), locale=note.contact.language)
+def render_credit_note_pdf(note: CreditNote, *, locales: Any = None) -> bytes:
+    locales = locales or _locales("credit_note", note)
+    return _render(CREDIT_NOTE_TEMPLATE, credit_note_context(note), locales)
 
 
 # ---- quotes (D-02-T10) -------------------------------------------------------------------------
@@ -378,5 +393,5 @@ def quote_context(quote: Any) -> dict[str, Any]:
         return base
 
 
-def render_quote_pdf(quote: Any) -> bytes:
-    return render_pdf(QUOTE_TEMPLATE, quote_context(quote), locale=quote.contact.language)
+def render_quote_pdf(quote: Any, *, locales: Any = None) -> bytes:
+    return _render(QUOTE_TEMPLATE, quote_context(quote), locales or _locales("quote", quote))

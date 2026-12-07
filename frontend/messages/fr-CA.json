@@ -3947,6 +3947,17 @@
     },
     "warnings": {
       "title": "Review before saving"
+    },
+    "language": {
+      "renditions": "Langues de ce document",
+      "original": "Tel qu’émis",
+      "regenerated": "Générée de nouveau",
+      "name": "{language, select, fr {Français} bilingualEn {Bilingue (anglais d’abord)} bilingualFr {Bilingue (français d’abord)} other {Anglais}}",
+      "regenerateIn": "Générer de nouveau en {language, select, fr {français} bilingual {anglais et français} other {anglais}}",
+      "openPdf": "Ouvrir le PDF",
+      "regenerateDone": "Une copie en {language, select, fr {français} bilingual {anglais et français} other {anglais}} est prête. L’original reste tel qu’émis.",
+      "regenerateFailed": "Nous n’avons pas pu produire la copie. Réessayez.",
+      "notIssued": "Pas encore émis : il s’imprime dans la langue du contact."
     }
   },
   "emailDomain": {

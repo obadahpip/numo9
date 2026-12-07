@@ -306,6 +306,12 @@ def send_statement(
         email_messages=[str(message.public_id) for message in messages],
         sent_by=user if getattr(user, "is_authenticated", False) else None,
     )
+    from numo9.documents.issued import freeze
+    from numo9.i18n.documents import DocumentLocales
+
+    # X-02-T24: the statement's language as sent (re-print and "regenerate" read it).
+    sent_in = DocumentLocales(locale, None, "contact")
+    freeze("statement", row, contact=contact, user=user, locales=sent_in)
     record(
         "contacts.statement.sent",
         obj=contact,

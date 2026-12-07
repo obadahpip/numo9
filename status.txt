@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2366   Remaining: 421   Progress: 84.89%
+TOTAL ATOMIC TASKS: 2787   Completed: 2367   Remaining: 420   Progress: 84.93%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3102,7 +3102,7 @@ Phase 6 French Language  (90 atomic tasks)
 ❌ X-02-T21 — Translate practice management & settings (service catalogue, engagements, document requests, deadline calendar, task board, all settings pages incl. lock dates)
 ❌ X-02-T22 — Translate backend API error catalogue and enum labels (numo9/errors.py, choices) + DRF validation messages
 ✅ X-02-T23 — Contact.document_language (en-CA/fr-CA/bilingual) + email_language, QC-address default rule, migration, API, contact editor field with auto-suggest hint
-❌ X-02-T24 — IssuedDocument.language frozen on issue for invoices, revisions, quotes, credit notes, POs, statements; "Regenerate in other language" action storing a new rendition
+✅ X-02-T24 — IssuedDocument.language frozen on issue for invoices, revisions, quotes, credit notes, POs, statements; "Regenerate in other language" action storing a new rendition
 ❌ X-02-T25 — LanguageChip + "Change for this document" popover in all document editors (shared design-system component)
 ❌ X-02-T26 — PDF template i18n framework: Jinja2 i18n extension, lang attribute, babel filters (money, date_long), embedded fonts with French glyphs, hyphenation
 ❌ X-02-T27 — French invoice PDF (headings, terms, tax breakdown TPS/TVH/TVQ with registration numbers, payment instructions, pay-link label)

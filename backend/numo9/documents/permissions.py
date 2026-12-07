@@ -23,3 +23,22 @@ PURCHASE_DOCUMENTS_VIEW = register(
         Risk.LOW,
     )
 )
+
+# X-02-T24: "Regenerate in other language" — a new rendition of an issued document.
+SALES_DOCUMENTS_REGENERATE = register(
+    Permission(
+        "sales.document.regenerate",
+        _("Regenerate an issued quote, invoice, credit note or statement in another language"),
+        "sales",
+        Risk.LOW,
+    )
+)
+
+PURCHASE_DOCUMENTS_REGENERATE = register(
+    Permission(
+        "purchases.document.regenerate",
+        _("Regenerate an issued purchase order in another language"),
+        "purchases",
+        Risk.LOW,
+    )
+)
