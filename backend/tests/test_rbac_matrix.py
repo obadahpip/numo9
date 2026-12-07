@@ -254,6 +254,11 @@ def path_for(declaration: Declaration, world: World) -> str:
         "deadline_id": "00000000-0000-4000-8000-000000000000",
         # Console leads (Q-02-T08): a lead that doesn't exist — Platform owners get its 404.
         "lead_id": "00000000-0000-4000-8000-000000000000",
+        # UAT sheet (T-02-T03): a run, row and evidence that don't exist — allowed platform staff
+        # get past the permission check to their 404.
+        "run_id": "00000000-0000-4000-8000-000000000000",
+        "row_id": "00000000-0000-4000-8000-000000000000",
+        "evidence_id": "00000000-0000-4000-8000-000000000000",
     }
     acting = Practice.objects.filter(name="Matrix Practice").first()
     if acting is not None:

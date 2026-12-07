@@ -32839,3 +32839,61 @@ msgstr ""
 
 msgid "UAT evidence"
 msgstr ""
+
+msgid "UAT tester"
+msgstr ""
+
+msgid "Runs the acceptance test: records row results, evidence and defect links."
+msgstr ""
+
+msgid "UAT decision-maker"
+msgstr ""
+
+msgid "Reviews the acceptance test and signs it off for the client."
+msgstr ""
+
+#, python-format
+msgid "Add evidence to %(ref)s before marking it passed: a screenshot, a file, text or a link."
+msgstr ""
+
+#, python-format
+msgid "Link the defect before marking %(ref)s failed."
+msgstr ""
+
+#, python-format
+msgid "Choose why %(ref)s is blocked."
+msgstr ""
+
+#, python-format
+msgid "%(run)s is signed off. Its rows and evidence can't change any more."
+msgstr ""
+
+#, python-format
+msgid "%(count)s rows have no result yet. Every row needs a result before sign-off."
+msgstr ""
+
+#, python-format
+msgid "%(count)s rows failed or are blocked. Sign as accepted with minor defects and list them, or retest them first."
+msgstr ""
+
+msgid "List the minor defects the client accepts."
+msgstr ""
+
+msgid "Type your full name to sign."
+msgstr ""
+
+msgid "Add a file, pasted text or a link."
+msgstr ""
+
+msgid "Evidence files can be 25 MB at most."
+msgstr ""
+
+#, python-format
+msgid "%(name)s isn't a PDF, image, spreadsheet, document or CSV file."
+msgstr ""
+
+msgid "Run UAT: record row results, evidence and defect links on the sign-off sheet"
+msgstr ""
+
+msgid "Sign the UAT sheet off as the client's decision-maker"
+msgstr ""

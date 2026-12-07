@@ -34569,6 +34569,64 @@ msgstr "ajouté par"
 msgid "UAT evidence"
 msgstr "Preuves d’essai d’acceptation"
 
+msgid "UAT tester"
+msgstr "Testeur UAT"
+
+msgid "Runs the acceptance test: records row results, evidence and defect links."
+msgstr "Effectue l’essai d’acceptation : consigne les résultats des lignes, les preuves et les liens vers les défauts."
+
+msgid "UAT decision-maker"
+msgstr "Décideur UAT"
+
+msgid "Reviews the acceptance test and signs it off for the client."
+msgstr "Examine l’essai d’acceptation et l’approuve au nom du client."
+
+#, python-format
+msgid "Add evidence to %(ref)s before marking it passed: a screenshot, a file, text or a link."
+msgstr "Ajoutez une preuve à %(ref)s avant de la marquer comme réussie : une capture d’écran, un fichier, du texte ou un lien."
+
+#, python-format
+msgid "Link the defect before marking %(ref)s failed."
+msgstr "Liez le défaut avant de marquer %(ref)s en échec."
+
+#, python-format
+msgid "Choose why %(ref)s is blocked."
+msgstr "Indiquez pourquoi %(ref)s est bloquée."
+
+#, python-format
+msgid "%(run)s is signed off. Its rows and evidence can't change any more."
+msgstr "%(run)s est approuvée. Ses lignes et ses preuves ne peuvent plus être modifiées."
+
+#, python-format
+msgid "%(count)s rows have no result yet. Every row needs a result before sign-off."
+msgstr "%(count)s lignes n’ont pas encore de résultat. Chaque ligne doit avoir un résultat avant l’approbation."
+
+#, python-format
+msgid "%(count)s rows failed or are blocked. Sign as accepted with minor defects and list them, or retest them first."
+msgstr "%(count)s lignes sont en échec ou bloquées. Signez comme accepté avec défauts mineurs en les énumérant, ou testez-les de nouveau d’abord."
+
+msgid "List the minor defects the client accepts."
+msgstr "Énumérez les défauts mineurs que le client accepte."
+
+msgid "Type your full name to sign."
+msgstr "Saisissez votre nom complet pour signer."
+
+msgid "Add a file, pasted text or a link."
+msgstr "Ajoutez un fichier, du texte collé ou un lien."
+
+msgid "Evidence files can be 25 MB at most."
+msgstr "Les fichiers de preuve peuvent peser au plus 25 Mo."
+
+#, python-format
+msgid "%(name)s isn't a PDF, image, spreadsheet, document or CSV file."
+msgstr "%(name)s n’est pas un fichier PDF, une image, un classeur, un document ou un fichier CSV."
+
+msgid "Run UAT: record row results, evidence and defect links on the sign-off sheet"
+msgstr "Effectuer l’UAT : consigner les résultats des lignes, les preuves et les liens vers les défauts dans la feuille d’approbation"
+
+msgid "Sign the UAT sheet off as the client's decision-maker"
+msgstr "Signer la feuille d’UAT à titre de décideur du client"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

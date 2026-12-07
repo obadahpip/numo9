@@ -80,6 +80,7 @@ urlpatterns = [
     # Invoice pay page (P-02-T11): public, under /api/v1/ so the proxy routes it like the API.
     path("api/v1/public/", include("numo9.payments.public_urls")),
     path("api/v1/", include("numo9.platform.urls")),  # platform console (U-06)
+    path("api/v1/", include("numo9.uat.urls")),  # UAT sign-off sheet (T-02)
     path("api/v1/", include("numo9.bulk.urls")),  # bulk actions over organisations (V-03)
     path("api/v1/", include("numo9.staff.urls")),  # practice staff management (V-05)
     path("api/v1/", include("numo9.demo.urls")),  # demo organisations (U-07)
