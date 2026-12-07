@@ -33141,3 +33141,6 @@ msgstr ""
 #, python-format
 msgid "use exactly the placeholders of the English: %(names)s"
 msgstr ""
+
+msgid "chain link"
+msgstr ""

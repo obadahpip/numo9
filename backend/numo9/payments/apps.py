@@ -39,6 +39,9 @@ class PaymentsConfig(AppConfig):
         pad.register()  # PAD failure → reverse, notify organisation and payer (P-02-T08)
         service_bills.register()  # service purchase → the organisation's paid bill (P-03-T05)
         service_engagements.register()  # service purchase → engaged engagement (P-03-T06)
+        from .chain import register as register_chain
+
+        register_chain()  # chain pay link on invoice approval (D-08-T02)
 
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 

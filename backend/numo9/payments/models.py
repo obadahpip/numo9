@@ -458,6 +458,12 @@ class InvoicePayLink(OrgOwnedModel):
     screen. Revocable (``revoked_at``), optional expiry (``expires_at``), partial payments allowed
     or not (``allow_partial``), views counted.
 
+    ``is_chain`` (D-08-T02) marks the invoice's **chain link** — the one link created on approval
+    and printed / emailed on every channel (``numo9.payments.chain``): at most one active per
+    invoice (partial unique constraint), never replaced on revision. Its token is derived from the
+    row's public id with a keyed HMAC of the server secret, so the URL can be rebuilt for the next
+    email or PDF while the database still holds only its hash.
+
     Looked up without an active organisation (the payer isn't signed in), like the quote links
     (D-02): no row-level-security policy on this table; it holds no amounts or personal data.
     """
@@ -481,6 +487,7 @@ class InvoicePayLink(OrgOwnedModel):
     expires_at = models.DateTimeField(_("expires at"), null=True, blank=True)
     revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
     allow_partial = models.BooleanField(_("partial payments allowed"), default=False)
+    is_chain = models.BooleanField(_("chain link"), default=False)
     views = models.PositiveIntegerField(_("views"), default=0)
     last_viewed_at = models.DateTimeField(_("last viewed at"), null=True, blank=True)
 
@@ -492,6 +499,11 @@ class InvoicePayLink(OrgOwnedModel):
             models.CheckConstraint(
                 condition=models.Q(token_hash__regex=r"^[0-9a-f]{64}$"),  # noqa: S106
                 name="payments_paylink_hash_format",
+            ),
+            models.UniqueConstraint(
+                fields=("invoice",),
+                condition=models.Q(is_chain=True, revoked_at__isnull=True, deleted_at__isnull=True),
+                name="payments_paylink_one_chain",
             ),
         ]
 

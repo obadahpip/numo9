@@ -57,6 +57,7 @@ def link_row(link: InvoicePayLink) -> dict[str, Any]:
         "created_at": _iso(link.created_at),
         "expires_at": _iso(link.expires_at),
         "allow_partial": link.allow_partial,
+        "chain": link.is_chain,
         "revoked_at": _iso(link.revoked_at),
         "active": not link.is_revoked and not link.is_expired(),
         "views": link.views,
