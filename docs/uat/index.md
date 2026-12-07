@@ -67,3 +67,4 @@ to the figures the row needs.
 ## Scripts
 
 - [Component A — Platform core](component-a.md)
+- [Component U — SaaS, packages and billing](component-u.md)

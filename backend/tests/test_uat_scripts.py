@@ -20,6 +20,7 @@ UAT = DOCS / "uat"
 #: Script page → the components it covers (T-02-T07…T27).
 PAGES: dict[str, set[str]] = {
     "component-a.md": {"A"},
+    "component-u.md": {"U"},
 }
 PLAN = plan_rows((DOCS / "Numo9_Project_Plan.md").read_text(encoding="utf-8"))
 PHASES = phase_of(DOCS / "phase_plans")
