@@ -1,0 +1,5 @@
+{
+  "//": "scripts/i18n/*.ts are ES modules run with node --experimental-strip-types (X-01-T24)",
+  "private": true,
+  "type": "module"
+}

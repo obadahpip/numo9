@@ -7,6 +7,8 @@ djangorestframework==3.18.3
 drf-spectacular==0.30.0
 # PDF documents (A-10-T16); needs Pango (libpango-1.0-0, libpangoft2-1.0-0) in the image
 weasyprint==70.0
+# Locale formatting on CLDR data — numo9.i18n.fmt (X-01-T06, ADR-0021)
+babel==2.18.0
 # AES-256-GCM envelope encryption for EncryptedField (S-03-T04)
 cryptography==50.0.2
 # Structured, scrubbed logs and error reports (S-03-T06)

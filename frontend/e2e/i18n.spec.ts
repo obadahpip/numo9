@@ -60,3 +60,26 @@ for (const width of [360, 1280]) {
     await context.close();
   });
 }
+
+test("X-01-T17: XA in the top-bar language switcher selects the pseudo-locale (dev/staging)", async ({
+  page,
+}) => {
+  await page.goto(PAGE);
+  await expect(page.locator("html")).toHaveAttribute("data-pseudo-locale", "1");
+  await page.getByRole("button", { name: "[Ƥšéûðö ~~]" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en-XA");
+  // Hard-coded (untranslated) text would show without brackets; every heading is bracketed.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\[.*~+\]$/);
+});
+
+test("X-01-T21: <html lang dir> and the language switcher's options carry their own lang", async ({
+  page,
+}) => {
+  await page.goto(PAGE);
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.locator("html")).toHaveAttribute("lang", /^(en|fr)-/);
+  await expect(page.getByRole("button", { name: "Français (Canada)" })).toHaveAttribute(
+    "lang",
+    "fr-CA",
+  );
+});

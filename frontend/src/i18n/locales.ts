@@ -12,6 +12,14 @@ export const DEFAULT_LOCALE: Locale = "en-CA";
 /** Cookie holding the chosen locale (A-02 writes it from the user's `locale` preference). */
 export const LOCALE_COOKIE = "numo9_locale";
 
+/** Locales written right to left (none yet; `ar` would be added here — ADR-0021, Gap #61). */
+const RTL_LANGUAGES = new Set(["ar", "fa", "he", "ur"]);
+
+/** `dir` of a locale's pages: `rtl` for right-to-left languages, else `ltr`. */
+export function localeDirection(locale: string): "ltr" | "rtl" {
+  return RTL_LANGUAGES.has(locale.split("-")[0]!.toLowerCase()) ? "rtl" : "ltr";
+}
+
 /** True when the pseudo-locale may be chosen: never in production unless explicitly enabled. */
 export function pseudoLocaleEnabled(
   env: Record<string, string | undefined> = process.env,

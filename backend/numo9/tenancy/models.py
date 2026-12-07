@@ -225,6 +225,30 @@ class Organisation(models.Model):
         default=Locale.EN_CA,
         db_default=Locale.EN_CA,
     )
+    # Language defaults (X-01-T03, ADR-0021). ``default_ui_locale``: the interface language of
+    # users invited to the organisation and of its organisation-scoped pages when no user or
+    # browser choice applies (LocaleResolver step 3). ``default_document_locale``: the language
+    # of documents and emails to contacts without their own choice (DocumentLocaleResolver step
+    # 3). ``qc_contacts_default_fr``: contacts in Quebec without their own choice get French
+    # documents (Bill 96; on by default). ``locale`` above stays the organisation's language for
+    # existing callers; the migration copies it into both defaults.
+    default_ui_locale = models.CharField(
+        _("default interface language"),
+        max_length=5,
+        choices=Locale.choices,
+        default=Locale.EN_CA,
+        db_default=Locale.EN_CA,
+    )
+    default_document_locale = models.CharField(
+        _("default document language"),
+        max_length=5,
+        choices=Locale.choices,
+        default=Locale.EN_CA,
+        db_default=Locale.EN_CA,
+    )
+    qc_contacts_default_fr = models.BooleanField(
+        _("Quebec contacts default to French"), default=True, db_default=True
+    )
     # Demo organisations (U-07): seeded sample data, isolated, resettable, purged when idle.
     is_demo = models.BooleanField(_("demo organisation"), default=False, db_default=False)
     demo_seed_version = models.PositiveSmallIntegerField(
@@ -253,6 +277,14 @@ class Organisation(models.Model):
             models.CheckConstraint(
                 condition=_in_choices("locale", Locale),
                 name="tenancy_organisation_locale_valid",
+            ),
+            models.CheckConstraint(
+                condition=_in_choices("default_ui_locale", Locale),
+                name="tenancy_organisation_default_ui_locale_valid",
+            ),
+            models.CheckConstraint(
+                condition=_in_choices("default_document_locale", Locale),
+                name="tenancy_organisation_default_document_locale_valid",
             ),
             # A demo always records the seed it was built from; a real organisation never has one.
             models.CheckConstraint(

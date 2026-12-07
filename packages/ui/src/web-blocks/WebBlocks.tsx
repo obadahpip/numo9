@@ -29,7 +29,7 @@ export interface WebImage {
 
 /** Typography of sanitised rich text (headings, paragraphs, lists, links, tables). */
 const RICH =
-  "[&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-5 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-fg-link [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-border-accent [&_blockquote]:pl-4 [&_table]:mt-4 [&_td]:border [&_td]:border-border [&_td]:p-2 [&_th]:border [&_th]:border-border [&_th]:p-2";
+  "[&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-5 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-fg-link [&_a]:underline [&_blockquote]:border-s-4 [&_blockquote]:border-border-accent [&_blockquote]:ps-4 [&_table]:mt-4 [&_td]:border [&_td]:border-border [&_td]:p-2 [&_th]:border [&_th]:border-border [&_th]:p-2";
 
 const TONES: Record<WebTone, string> = {
   light: "bg-surface text-fg",
@@ -289,7 +289,7 @@ export function ProductHighlightBlock({
           </h2>
           {body ? <p className="mt-3 text-fg-muted">{body}</p> : null}
           {bullets && bullets.length > 0 ? (
-            <ul className="mt-4 list-disc space-y-1 pl-5">
+            <ul className="mt-4 list-disc space-y-1 ps-5">
               {bullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>
               ))}
@@ -330,9 +330,9 @@ export function ComparisonBlock({
   return (
     <Band id={id}>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full border-collapse text-start">
           {heading ? (
-            <caption className="mb-4 text-left text-3xl font-bold">{heading}</caption>
+            <caption className="mb-4 text-start text-3xl font-bold">{heading}</caption>
           ) : null}
           <thead>
             <tr>

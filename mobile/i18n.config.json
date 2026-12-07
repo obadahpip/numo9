@@ -1,0 +1,15 @@
+{
+  "//": "X-01-T25: the namespaces of frontend/messages exported to mobile/locales for the Phase 7 apps (Y-01-T10). Add a namespace here when a mobile screen needs it, then run python3 scripts/i18n/export_mobile.py.",
+  "locales": ["en-CA", "fr-CA"],
+  "namespaces": [
+    "common",
+    "form",
+    "shell",
+    "auth",
+    "notifications",
+    "selfService",
+    "leave",
+    "timesheets",
+    "capture"
+  ]
+}

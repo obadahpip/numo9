@@ -83,6 +83,7 @@ nav:
       - "ADR-0018 — Engagement e-signature evidence": adr/0018-engagement-esignature-evidence.md
       - "ADR-0019 — Public API versioning and webhooks": adr/0019-public-api-versioning-and-webhooks.md
       - "ADR-0020 — Stripe Connect topology": adr/0020-stripe-connect-topology.md
+      - "ADR-0021 — i18n architecture": adr/0021-i18n-architecture.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -233,6 +234,7 @@ nav:
       - "Refunds and disputes of online payments (runbook: responding to a dispute)": user-guide/refunds-and-disputes.md
   - Developer guides:
       - "Feature keys": dev/feature-keys.md
+      - "Localisation guide (en-CA / fr-CA)": dev/localisation-guide.md
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md

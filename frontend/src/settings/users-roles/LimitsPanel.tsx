@@ -16,6 +16,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useState } from "react";
 
 import { apiRequest } from "@/auth/client";
+import { useAmountHint } from "@/components/useAmountHint";
 import { useFormatMessage } from "@/i18n";
 import type { AppLocale } from "@/i18n/locales";
 
@@ -194,6 +195,7 @@ function LimitRow({
   onChanged: (message: string) => Promise<void>;
 }) {
   const fm = useFormatMessage();
+  const amountHint = useAmountHint();
   const locale = useLocale() as AppLocale;
   const [editing, setEditing] = useState(false);
   const [amount, setAmount] = useState<string | null>(row.max_amount);
@@ -246,6 +248,7 @@ function LimitRow({
             onChange={setAmount}
             locale={locale}
             unreadableMessage={fm(lm.amountInvalid)}
+            ambiguousMessage={amountHint}
             className="ms-auto max-w-40"
           />
         ) : (
@@ -296,6 +299,7 @@ function AddLimit({
   onSaved: (row: ApprovalLimit) => Promise<void>;
 }) {
   const fm = useFormatMessage();
+  const amountHint = useAmountHint();
   const locale = useLocale() as AppLocale;
   const ids = { type: useId(), who: useId(), amount: useId(), error: useId() };
   const [type, setType] = useState<DocType>("bill");
@@ -388,6 +392,7 @@ function AddLimit({
             }}
             locale={locale}
             unreadableMessage={fm(lm.amountInvalid)}
+            ambiguousMessage={amountHint}
           />
         </div>
         <Button type="submit" loading={busy}>
@@ -405,6 +410,7 @@ function AddLimit({
 
 function CheckAmount({ org, people }: { org: string; people: Member[] }) {
   const fm = useFormatMessage();
+  const amountHint = useAmountHint();
   const locale = useLocale() as AppLocale;
   const ids = { type: useId(), person: useId(), amount: useId() };
   const [type, setType] = useState<DocType>("bill");
@@ -486,6 +492,7 @@ function CheckAmount({ org, people }: { org: string; people: Member[] }) {
             onChange={setAmount}
             locale={locale}
             unreadableMessage={fm(lm.amountInvalid)}
+            ambiguousMessage={amountHint}
           />
         </div>
         <Button type="submit" variant="secondary">

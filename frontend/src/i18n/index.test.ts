@@ -76,3 +76,13 @@ describe("pseudo-locale en-XA (A-10-T13)", () => {
     expect(pseudoCatalog({ a: { b: "Home" } })).toEqual({ a: { b: "[Ĥöɱé ~~]" } });
   });
 });
+
+describe("page direction (X-01-T21)", () => {
+  it("is ltr for the app's locales and rtl for a right-to-left language", async () => {
+    const { localeDirection } = await import("./locales");
+    expect(localeDirection("en-CA")).toBe("ltr");
+    expect(localeDirection("fr-CA")).toBe("ltr");
+    expect(localeDirection("en-XA")).toBe("ltr");
+    expect(localeDirection("ar")).toBe("rtl");
+  });
+});

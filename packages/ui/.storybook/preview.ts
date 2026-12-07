@@ -1,8 +1,13 @@
 import type { Preview } from "@storybook/react";
 
+import { i18nGlobalTypes, i18nInitialGlobals, withI18nGlobals } from "./pseudo";
 import "./storybook.css";
 
 const preview: Preview = {
+  // X-01-T18: en-XA pseudo-locale and fr-CA locale for the localisation visual suite.
+  globalTypes: i18nGlobalTypes,
+  initialGlobals: i18nInitialGlobals,
+  decorators: [withI18nGlobals],
   parameters: {
     layout: "padded",
     controls: { expanded: true },

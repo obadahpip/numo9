@@ -183,7 +183,7 @@ const Cell = memo(function Cell(props: CellProps) {
       aria-describedby={describedBy}
       data-cell={`${props.row}:${props.col}`}
       className={cn(
-        "box-border border-r border-b border-border px-1.5 text-[13px] leading-none",
+        "box-border border-e border-b border-border px-1.5 text-[13px] leading-none",
         props.editor ? "z-20 overflow-visible whitespace-nowrap" : "truncate",
         props.sticky ? "relative" : "absolute top-0",
         props.selected ? "bg-surface-info-subtle" : "bg-surface",
@@ -209,14 +209,14 @@ const Cell = memo(function Cell(props: CellProps) {
       {props.commented ? (
         <span
           aria-hidden="true"
-          className="absolute top-0 right-0 size-0 border-t-[7px] border-l-[7px] border-t-fg-warning border-l-transparent"
+          className="absolute top-0 end-0 size-0 border-t-[7px] border-s-[7px] border-t-fg-warning border-s-transparent"
         />
       ) : null}
       {props.linked ? (
         <span
           aria-hidden="true"
           data-linked=""
-          className="absolute top-0 left-0 size-0 border-t-[7px] border-r-[7px] border-t-fg-link border-r-transparent"
+          className="absolute top-0 start-0 size-0 border-t-[7px] border-e-[7px] border-t-fg-link border-e-transparent"
         />
       ) : null}
       {props.description ? (
@@ -566,7 +566,7 @@ export function SheetGrid({
         onFocus={() => {
           if (edit.source !== "cell") setEdit({ ...edit, source: "cell" });
         }}
-        className="absolute top-0 left-0 z-20 box-border border-2 border-border-focus bg-surface px-1 text-[13px] text-fg outline-none"
+        className="absolute top-0 start-0 z-20 box-border border-2 border-border-focus bg-surface px-1 text-[13px] text-fg outline-none"
         style={{
           height: rowHeight,
           width: Math.min(640, Math.max(colWidth(edit.col), edit.text.length * 8 + 24)),
@@ -612,11 +612,11 @@ export function SheetGrid({
         role="row"
         aria-rowindex={row + 2}
         data-row={row}
-        className="absolute left-0"
+        className="absolute start-0"
         style={{ top, height: rowHeight, width: totalWidth }}
       >
         <div
-          className="sticky left-0 z-10 flex"
+          className="sticky start-0 z-10 flex"
           style={{ width: ROW_HEADER_WIDTH + frozenWidth, height: rowHeight }}
         >
           <div
@@ -624,7 +624,7 @@ export function SheetGrid({
             aria-colindex={1}
             data-header={`row:${row}`}
             className={cn(
-              "box-border flex-none cursor-default border-r border-b border-border-strong text-center text-xs leading-none text-fg-muted select-none",
+              "box-border flex-none cursor-default border-e border-b border-border-strong text-center text-xs leading-none text-fg-muted select-none",
               rowSelected ? "bg-surface-accent-subtle font-bold text-fg" : "bg-surface-subtle",
             )}
             style={{ width: ROW_HEADER_WIDTH, height: rowHeight, lineHeight: `${rowHeight}px` }}
@@ -635,7 +635,7 @@ export function SheetGrid({
           {frozenC > 0 ? (
             <span
               aria-hidden="true"
-              className="absolute top-0 right-0 h-full w-0.5 bg-border-strong"
+              className="absolute top-0 end-0 h-full w-0.5 bg-border-strong"
             />
           ) : null}
         </div>
@@ -658,7 +658,7 @@ export function SheetGrid({
       aria-colindex={col + 2}
       data-header={`col:${col}`}
       className={cn(
-        "box-border cursor-default border-r border-b border-border-strong text-center text-xs leading-none text-fg-muted select-none",
+        "box-border cursor-default border-e border-b border-border-strong text-center text-xs leading-none text-fg-muted select-none",
         sticky ? "relative flex-none" : "absolute top-0",
         col >= range.left && col <= range.right
           ? "bg-surface-accent-subtle font-bold text-fg"
@@ -714,17 +714,17 @@ export function SheetGrid({
             <div
               role="row"
               aria-rowindex={1}
-              className="absolute top-0 left-0"
+              className="absolute top-0 start-0"
               style={{ height: HEADER_HEIGHT, width: totalWidth }}
             >
               <div
-                className="sticky left-0 z-10 flex"
+                className="sticky start-0 z-10 flex"
                 style={{ width: ROW_HEADER_WIDTH + frozenWidth, height: HEADER_HEIGHT }}
               >
                 <div
                   role="columnheader"
                   aria-colindex={1}
-                  className="box-border flex-none border-r border-b border-border-strong bg-surface-subtle"
+                  className="box-border flex-none border-e border-b border-border-strong bg-surface-subtle"
                   style={{ width: ROW_HEADER_WIDTH, height: HEADER_HEIGHT }}
                 >
                   <span className="sr-only">{labels.corner}</span>
@@ -737,7 +737,7 @@ export function SheetGrid({
             {frozenR > 0 ? (
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-0.5 bg-border-strong"
+                className="absolute bottom-0 start-0 h-0.5 bg-border-strong"
                 style={{ width: totalWidth }}
               />
             ) : null}

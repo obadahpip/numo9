@@ -73,6 +73,7 @@ it("shows the console navigation by permission, current area marked", async () =
     "Organisations",
     "Founding offer",
     "Jobs",
+    "Translations", // X-01-T23: the translator workbench reads with platform.console.view
     "CRA payroll tables", // N-12-T14: platform.console.view reads the editions
   ]);
   expect(within(nav).getByRole("link", { name: "Organisations" })).toHaveAttribute(

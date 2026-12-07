@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Design-system workspace package (A-10): shipped as TypeScript/CSS source, compiled by Next.
-  transpilePackages: ["@numo9/ui"],
+  transpilePackages: ["@numo9/ui", "@numo9/i18n-format"],
   experimental: {
     // Q-01-T22: import only the @numo9/ui modules a page uses — the barrel otherwise put every
     // client component of the design system (dialogs, grids, pickers: ~130 kB gzip) on every page.

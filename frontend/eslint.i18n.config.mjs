@@ -1,9 +1,12 @@
 /**
- * i18n lint rules (S-01-T10). Used on its own by the CI i18n job
+ * i18n lint rules (S-01-T10; ICU validity and no concatenation, X-01-T15). Used on its own by
+ * the CI i18n job
  * (`pnpm run lint:i18n`) and included in the main eslint.config.mjs.
  */
 import tsParser from "@typescript-eslint/parser";
 import formatjs from "eslint-plugin-formatjs";
+
+import numo9i18n from "./eslint/no-message-concat.mjs";
 
 export const i18nConfig = [
   {
@@ -16,7 +19,7 @@ export const i18nConfig = [
       parser: tsParser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
-    plugins: { formatjs },
+    plugins: { formatjs, "numo9-i18n": numo9i18n },
     rules: {
       // No hard-coded user-visible text in JSX children or accessible/text attributes.
       "formatjs/no-literal-string-in-jsx": [
@@ -32,6 +35,11 @@ export const i18nConfig = [
       "formatjs/enforce-default-message": ["error", "literal"],
       "formatjs/enforce-description": ["error", "literal"],
       "formatjs/no-multiple-whitespaces": "error",
+      // ICU validity (X-01-T15): the default message parses as ICU MessageFormat, every plural
+      // has an `other` case, and a sentence is never built by concatenation.
+      "formatjs/no-invalid-icu": "error",
+      "formatjs/enforce-plural-rules": ["error", { other: true }],
+      "numo9-i18n/no-message-concat": "error",
     },
   },
 ];

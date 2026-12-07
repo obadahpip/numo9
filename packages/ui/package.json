@@ -26,9 +26,11 @@
     "test": "vitest run",
     "storybook": "storybook dev --port 6006 --no-open",
     "build-storybook": "storybook build --quiet --output-dir storybook-static",
-    "test:e2e": "playwright test --grep-invert @visual",
+    "test:e2e": "playwright test --grep-invert \"@visual|@i18n-visual\"",
     "test:visual": "playwright test --grep @visual",
-    "test:visual:update": "playwright test --grep @visual --update-snapshots"
+    "test:visual:update": "playwright test --grep @visual --update-snapshots",
+    "test:visual:i18n": "playwright test --grep @i18n-visual",
+    "test:visual:i18n:update": "playwright test --grep @i18n-visual --update-snapshots"
   },
   "peerDependencies": {
     "react": "^19.1.0",

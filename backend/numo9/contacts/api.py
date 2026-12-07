@@ -34,6 +34,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import requires_feature
+from numo9.i18n.collation import collated, unaccented_icontains
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 
@@ -387,7 +388,8 @@ class ContactListView(APIView):
     )
     def get(self, request: Request, org: Any) -> Response:
         params = request.query_params
-        contacts = _queryset().order_by("display_name", "number", "pk")
+        # French (Canada) collation: École with the E's, accents second (X-01-T20).
+        contacts = _queryset().order_by(collated("display_name"), "number", "pk")
         role = params.get("role")
         if role:
             if role not in ContactRole.values:
@@ -398,9 +400,12 @@ class ContactListView(APIView):
             contacts = contacts.filter(status=wanted)
         text = (params.get("q") or "").strip()
         if text:
+            # Accent-insensitive names: "elise" finds "Élise" (X-01-T20).
+            names = unaccented_icontains(_queryset(), ("display_name", "legal_name"), text).values(
+                "pk"
+            )
             contacts = contacts.filter(
-                Q(display_name__icontains=text)
-                | Q(legal_name__icontains=text)
+                Q(pk__in=names)
                 | Q(number__iexact=text)
                 | Q(bn__startswith=text.replace(" ", ""))
                 | Q(people__email__icontains=text, people__deleted_at__isnull=True)

@@ -69,7 +69,9 @@ Co-Authored-By: Name <email>
 
 ## Code rules (summary)
 
-- Every user-visible string is an i18n message with en-CA and fr-CA keys; Canadian spelling.
+- Every user-visible string is an i18n message with en-CA and fr-CA keys; Canadian spelling. How to
+  add a key, ICU rules, the glossary and the translation review flow: the
+  Localisation guide (`docs/dev/localisation-guide.md`, in the docs site under Developer guides).
 - Every new endpoint declares a feature key (U-01) and is covered by the tenant-isolation sweep (A-01).
 - Every new screen uses the design system (A-10).
 - No secrets in the repository; configuration comes from environment variables.

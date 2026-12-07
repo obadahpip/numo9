@@ -23,6 +23,7 @@ ALLOWED_HOSTS: list[str] = []
 INSTALLED_APPS = [
     # Project apps first so their templates/static override contrib defaults.
     "numo9.accounts",
+    "numo9.i18n",  # localisation commands (X-01-T22: manage.py i18n_report); no models
     "numo9.tenancy",
     # Roles, permission catalogue, approval limits (A-03).
     "numo9.rbac",
@@ -166,13 +167,16 @@ MIDDLEWARE = [
     # Impersonation (U-06-T09): inside an open, time-boxed session the request acts as the user
     # (one organisation, blocked endpoints refused); after the 2FA policy (the staff member's).
     "numo9.platform.middleware.ImpersonationMiddleware",
-    # Request language: user's locale → numo9_locale cookie → Accept-Language (A-10-T14).
+    # Request language (A-10-T14, X-01-T04, ADR-0021): user's locale → numo9_locale cookie →
+    # (organisation default, below) → Accept-Language → en-CA; sets request.locale.
     "numo9.i18n.middleware.LocaleMiddleware",
     # Audit context (A-04-T04): request id, client IP, device and the request's user for every
     # audit event; X-Request-ID on every response.
     "numo9.audit.context.AuditContextMiddleware",
     # Active organisation + acting practice into contextvars (A-01-T03); needs request.user.
     "numo9.tenancy.middleware.TenantContextMiddleware",
+    # The organisation's default interface language when only the browser decided (X-01-T04).
+    "numo9.i18n.middleware.OrganisationLocaleMiddleware",
     # Per-organisation rate limit (S-06-T05): token bucket per organisation (needs the tenant).
     "numo9.scale.ratelimit.OrgRateLimitMiddleware",
     # Demo organisations (U-07-T09): a signed-in request keeps the demo alive (last_active_at).
@@ -356,6 +360,8 @@ RBAC_EXEMPT_VIEWS = {
 TENANT_SWEEP_EXEMPT = [
     r"^api/schema/",  # OpenAPI schema (no tenant data)
     r"^api/v1/me/",  # the signed-in user's own memberships (A-01-T13)
+    r"^api/v1/me$",  # the signed-in user's own language and time format (X-01-T11)
+    r"^api/v1/i18n/missing-key$",  # a report about the app's own catalogue (X-01-T19)
     r"^api/v1/practices$",  # create a practice (A-01-T13)
     r"^api/v1/organisations$",  # create an organisation (A-01-T13)
     r"^api/v1/auth/csrf$",  # CSRF token for the web app (S-03-T01)
@@ -1066,6 +1072,12 @@ NUMO9_CAPTURE_AZURE_REGION = env_str("NUMO9_CAPTURE_AZURE_REGION", "")
 # Audit log (A-04-T04): proxies in front of the app whose X-Forwarded-For is trusted for the
 # client IP (Caddy in staging/prod: 1). 0 = use REMOTE_ADDR.
 NUMO9_TRUSTED_PROXY_COUNT = env_int("NUMO9_TRUSTED_PROXY_COUNT", 0)
+
+# Translation management system (X-01-T02, ADR-0021): Weblate on the staging subdomain
+# (infra/tms). Empty URL = not configured (the translator workbench says so; nothing is sent).
+NUMO9_TMS_URL = env_str("NUMO9_TMS_URL", "")
+NUMO9_TMS_TOKEN = env_str("NUMO9_TMS_TOKEN", "")
+NUMO9_TMS_PROJECT = env_str("NUMO9_TMS_PROJECT", "numo9")
 
 LANGUAGE_CODE = "en-ca"
 LANGUAGES = [("en-ca", _("English (Canada)")), ("fr-ca", _("French (Canada)"))]

@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node -e \"console.log('@numo9/mobile: placeholder workspace, nothing to build (Phase 7)')\"",
     "typecheck": "node -e \"console.log('@numo9/mobile: placeholder workspace, nothing to type-check (Phase 7)')\"",
-    "test": "node -e \"console.log('@numo9/mobile: placeholder workspace, no tests yet (Phase 7)')\""
-  }
+    "test": "node --experimental-strip-types --no-warnings --test src/i18n/contract.test.ts",
+    "i18n:export": "python3 ../scripts/i18n/export_mobile.py"
+  },
+  "type": "module"
 }

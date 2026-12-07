@@ -1,0 +1,61 @@
+# Forbidden terms in fr-CA text (X-01-T16; gaps #31, #38; Phase 6 §3.5) — read by
+# scripts/i18n/glossary_lint.py together with the en-CA list in backend/tools/glossary.toml.
+# X-02-T04 adds the approved glossary (docs/i18n/glossary_fr-CA.csv) here.
+#
+# `pattern` is a Python regex, matched on the text outside placeholders ({amount}, %(name)s) and
+# HTML/template tags; `case_sensitive` defaults to false; `exclude` drops matches that fully match
+# it; `allow` lists keys (frontend id, backend msgid, template path) with a justification.
+# Sources: CRA / Revenu Québec French forms, TERMIUM Plus, OQLF Grand dictionnaire terminologique.
+
+[[banned]]
+term = "taxe à valeur ajoutée / TVA"
+pattern = '\btaxes?\s+(?:à|a|sur)\s+la\s+valeur\s+ajoutée\b|\bTVA\b'
+use = "TPS/TVH (fédérale) ou TVQ (Québec)"
+gap = "gap-31"
+
+[[banned]]
+term = "chèque (misspellings)"
+# Only "chèque(s)" is correct; "cheque", "chéque", "chêque", "check" in French text.
+pattern = '\bch(?:e|é|ê)ques?\b|\bchecks?\b'
+exclude = 'chèques?'
+use = "chèque"
+gap = "gap-31"
+
+[[banned]]
+term = "e-mail / email / mail (courriel)"
+# OQLF: « courriel » (also « adresse courriel »); "Gmail"-like product names don't match.
+pattern = '\be-?mails?\b|\bmails?\b|\bmél\.?(?=\s|$)'
+use = "courriel (adresse courriel, par courriel)"
+gap = "gap-38"
+
+[[banned]]
+term = "courrier électronique"
+pattern = '\bcourriers?\s+électroniques?\b'
+use = "courriel"
+gap = "gap-38"
+
+[[banned]]
+term = "congé annuel"
+pattern = '\bcongés?\s+annuels?\b'
+use = "vacances (indemnité de vacances)"
+gap = "gap-31"
+
+[[banned]]
+term = "organization"
+pattern = '\borganizations?\b'
+use = "organisation"
+gap = "gap-38"
+
+[[banned]]
+term = "État (province)"
+# Canadian addresses have provinces and territories, not states.
+pattern = '\bÉtats?\s*/\s*province\b|\bprovince\s*/\s*État\b'
+use = "province ou territoire"
+gap = "gap-31"
+
+[[banned]]
+term = "code ZIP"
+pattern = '\b(?:code\s+)?ZIP\b'
+case_sensitive = true
+use = "code postal"
+gap = "gap-31"

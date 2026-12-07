@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2235   Remaining: 552   Progress: 80.19%
+TOTAL ATOMIC TASKS: 2787   Completed: 2255   Remaining: 532   Progress: 80.91%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3047,38 +3047,38 @@ Phase 6 French Language  (90 atomic tasks)
 ================================================================================
 
 [X-01]
-❌ X-01-T01 — Write ADR-005 "i18n architecture": locales, catalogue formats (ICU JSON / .po / XLIFF), precedence rules, URL strategy, fallback policy, RTL-readiness
-❌ X-01-T02 — Select and deploy translation management system (Weblate or Tolgee self-hosted) via Docker; connect to repo with bot account
-❌ X-01-T03 — Add/confirm User.locale, Organisation.default_ui_locale, Organisation.default_document_locale, Organisation.qc_contacts_default_fr fields + migration (choices en-CA,fr-CA)
-❌ X-01-T04 — LocaleResolver service (backend) implementing UI precedence; DRF middleware sets request.locale and activates Django translation
-❌ X-01-T05 — DocumentLocaleResolver (contact → org → en-CA; bilingual flag) returning {primary, secondary?}
-❌ X-01-T06 — Backend formatting module numo9.i18n.fmt (Babel): money, decimal, percent, date (short/long), time, datetime with tz, account-style negatives
-❌ X-01-T07 — Frontend formatting package @numo9/i18n-format wrapping Intl.* with identical outputs to backend for shared cases
-❌ X-01-T08 — Locale-aware amount input parser (1 234,56, 1234,56, 1,234.56, 1234.56) with ambiguity rule and inline hint; integrated in design-system AmountInput
-❌ X-01-T09 — Localised DatePicker/DateInput (month names, first day Sunday per CA convention, ISO entry accepted)
-❌ X-01-T10 — next-intl provider wiring: locale from profile/cookie, server components load catalogue per route segment (code-split)
-❌ X-01-T11 — Top-bar language switcher component + PATCH /api/v1/me {locale}; keeps unsaved form state; Alt+L shortcut
-❌ X-01-T12 — Profile › Language and region page with live format preview
-❌ X-01-T13 — Catalogue sync script scripts/i18n/sync_catalogues.py: extract (formatjs + makemessages), merge, mark stale FR when EN source changed (hash), emit XLIFF
-❌ X-01-T14 — CI missing-key gate switched from report-only to blocking for fr-CA on release branches; report artefact per surface (backend, frontend, emails, PDFs, CMS, mobile)
-❌ X-01-T15 — ICU validity lint (eslint-plugin-formatjs) + Python ICU validator for .po/JSON; reject concatenation patterns (t('a') + x)
-❌ X-01-T17 — Pseudo-locale en-XA (+30 % length, accented chars, bracket markers) selectable in dev/staging
-❌ X-01-T18 — Visual regression suite in en-XA and fr-CA for all design-system components and top 40 screens (Storybook + Chromatic/Playwright screenshots)
-❌ X-01-T19 — Runtime fallback: missing FR key renders EN value, never raw key; Sentry event missing_i18n_key with key + route (rate-limited)
-❌ X-01-T20 — Accent-insensitive search & collation: Postgres unaccent + ICU collation fr-CA-x-icu for sorting names in lists and A-09 search
-❌ X-01-T21 — <html lang> and fragment lang attributes; direction-agnostic CSS audit (logical properties margin-inline-start)
-❌ X-01-T22 — manage.py i18n_report command: per-surface counts (total, missing, needs_review, approved) in JSON/Markdown
-❌ X-01-T23 — Translator workbench in platform console (U-06): list keys by status, EN source, FR edit, screenshot context, glossary hints; writes via TMS API
-❌ X-01-T24 — Screenshot-context capture script (Playwright walks routes in en-XA, maps keys → screenshots, uploads to TMS)
-❌ X-01-T25 — Mobile catalogue export (same JSON → mobile/locales/) and expo-localization contract for Phase 7
+✅ X-01-T01 — Write ADR-005 "i18n architecture": locales, catalogue formats (ICU JSON / .po / XLIFF), precedence rules, URL strategy, fallback policy, RTL-readiness
+❌ X-01-T02 — Select and deploy translation management system (Weblate or Tolgee self-hosted) via Docker; connect to repo with bot account   [Weblate stack, config, bootstrap and checks built and validated; missing for ✅: deploy on the staging subdomain, run tms_bootstrap, first bot sync PR (README steps 1–9).]
+✅ X-01-T03 — Add/confirm User.locale, Organisation.default_ui_locale, Organisation.default_document_locale, Organisation.qc_contacts_default_fr fields + migration (choices en-CA,fr-CA)
+✅ X-01-T04 — LocaleResolver service (backend) implementing UI precedence; DRF middleware sets request.locale and activates Django translation
+✅ X-01-T05 — DocumentLocaleResolver (contact → org → en-CA; bilingual flag) returning {primary, secondary?}
+✅ X-01-T06 — Backend formatting module numo9.i18n.fmt (Babel): money, decimal, percent, date (short/long), time, datetime with tz, account-style negatives
+✅ X-01-T07 — Frontend formatting package @numo9/i18n-format wrapping Intl.* with identical outputs to backend for shared cases
+✅ X-01-T08 — Locale-aware amount input parser (1 234,56, 1234,56, 1,234.56, 1234.56) with ambiguity rule and inline hint; integrated in design-system AmountInput
+✅ X-01-T09 — Localised DatePicker/DateInput (month names, first day Sunday per CA convention, ISO entry accepted)
+✅ X-01-T10 — next-intl provider wiring: locale from profile/cookie, server components load catalogue per route segment (code-split)
+✅ X-01-T11 — Top-bar language switcher component + PATCH /api/v1/me {locale}; keeps unsaved form state; Alt+L shortcut
+✅ X-01-T12 — Profile › Language and region page with live format preview
+✅ X-01-T13 — Catalogue sync script scripts/i18n/sync_catalogues.py: extract (formatjs + makemessages), merge, mark stale FR when EN source changed (hash), emit XLIFF
+❌ X-01-T14 — CI missing-key gate switched from report-only to blocking for fr-CA on release branches; report artefact per surface (backend, frontend, emails, PDFs, CMS, mobile)   [report + gate + CI steps built and tested locally; missing for ✅: one CI run on a release/* branch showing the failing gate and the artefact.]
+✅ X-01-T15 — ICU validity lint (eslint-plugin-formatjs) + Python ICU validator for .po/JSON; reject concatenation patterns (t('a') + x)
+✅ X-01-T17 — Pseudo-locale en-XA (+30 % length, accented chars, bracket markers) selectable in dev/staging
+❌ X-01-T18 — Visual regression suite in en-XA and fr-CA for all design-system components and top 40 screens (Storybook + Chromatic/Playwright screenshots)   [suites, clipping detector, Storybook globals and baseline workflow built; missing for ✅: run "Visual baselines" (generates ~ 2×stories + 160 PNGs), fix any clipping found, approve the baselines.]
+✅ X-01-T19 — Runtime fallback: missing FR key renders EN value, never raw key; Sentry event missing_i18n_key with key + route (rate-limited)
+✅ X-01-T20 — Accent-insensitive search & collation: Postgres unaccent + ICU collation fr-CA-x-icu for sorting names in lists and A-09 search
+✅ X-01-T21 — <html lang> and fragment lang attributes; direction-agnostic CSS audit (logical properties margin-inline-start)
+✅ X-01-T22 — manage.py i18n_report command: per-surface counts (total, missing, needs_review, approved) in JSON/Markdown
+❌ X-01-T23 — Translator workbench in platform console (U-06): list keys by status, EN source, FR edit, screenshot context, glossary hints; writes via TMS API   [workbench API + console screen built and tested against a recorded Weblate API; missing for ✅: the Platform Owner edit observed in a running Weblate and in its next sync PR (needs X-01-T02 deployed).]
+❌ X-01-T24 — Screenshot-context capture script (Playwright walks routes in en-XA, maps keys → screenshots, uploads to TMS)   [capture, key mapping and upload built and tested; missing for ✅: run against a built app with seeded data and a live TMS, reach ≥ 90 % coverage (add states/routes to the walk).]
+❌ X-01-T25 — Mobile catalogue export (same JSON → mobile/locales/) and expo-localization contract for Phase 7   [export, contract and gate coverage built; missing for ✅: the Phase 7 Expo build loading mobile/locales/fr-CA.json (Y-01-T10).]
 
 [X-02]
 ❌ X-02-T01 — Collect terminology sources (CRA FR guides RC4022/RC4110, T4127 FR, RQ FPZ-500, RL-1 guide, TERMIUM, OQLF) into docs/i18n/sources.md
 ❌ X-02-T02 — Draft glossary docs/i18n/glossary_fr-CA.csv (≥ 300 terms: accounting, tax, payroll, inventory, finance, SaaS) with EN term, FR term, definition, source, status
 
 [X-01]
-❌ X-01-T16 — Glossary lint scripts/i18n/glossary_lint.py: forbidden terms per locale (EN: "VAT", "annual leave", "Organization", "Check(s)"; FR: "taxe à valeur ajoutée", "chèque" misspellings, "courriel" rules)
-❌ X-01-T26 — Documentation: "Localisation guide" (how to add a key, ICU rules, glossary, review flow)
+✅ X-01-T16 — Glossary lint scripts/i18n/glossary_lint.py: forbidden terms per locale (EN: "VAT", "annual leave", "Organization", "Check(s)"; FR: "taxe à valeur ajoutée", "chèque" misspellings, "courriel" rules)
+✅ X-01-T26 — Documentation: "Localisation guide" (how to add a key, ICU rules, glossary, review flow)
 
 [X-02]
 ❌ X-02-T03 — Glossary review session #1 with client reviewer; record decisions

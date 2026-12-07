@@ -18,6 +18,7 @@ import { ReadOnlyNotice } from "@/entitlements/ReadOnlyNotice";
 import { GoToOrganisationSlot } from "@/directory/GoToOrganisationSlot";
 import { decide, EntitlementsProvider, useEntitlements } from "@/entitlements/store";
 import { defineMessages, useFormatMessage } from "@/i18n";
+import { LanguageSwitch } from "@/i18n/LanguageSwitch";
 import { JobTray } from "@/jobs/JobTray";
 import {
   centreMessages,
@@ -89,6 +90,11 @@ const messages = defineMessages({
     id: "shell.userMenu.label",
     defaultMessage: "Account menu",
     description: "User menu button in the top bar",
+  },
+  languageRegion: {
+    id: "shell.userMenu.languageRegion",
+    defaultMessage: "Language and region",
+    description: "User menu item: opens Profile › Language and region (X-01-T12)",
   },
   orgSettings: {
     id: "shell.userMenu.orgSettings",
@@ -232,6 +238,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           </>
         ) : undefined
       }
+      language={<LanguageSwitch />}
       notifications={
         org
           ? {
@@ -255,6 +262,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
             : []),
           // The status page (Q-04-T12): /status redirects to NUMO9_STATUS_URL.
           { id: "system-status", label: fm(messages.systemStatus), href: "/status" },
+          { id: "language-region", label: fm(messages.languageRegion), href: "/account/language" },
         ],
       }}
       linkComponent={NextLink}

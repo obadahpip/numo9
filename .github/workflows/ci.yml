@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "release/**"]  # release/*: the fr-CA missing-key gate blocks (X-01-T14)
   workflow_dispatch:
 
 permissions:
@@ -239,6 +239,14 @@ jobs:
       - name: vitest (@numo9/ui)
         run: pnpm --filter @numo9/ui run test
 
+      - name: Per-route catalogues under 60 kB gzip per locale (X-01-T10)
+        run: pnpm --filter @numo9/frontend run i18n:routes:report
+
+      - name: "@numo9/i18n-format — typecheck and shared format cases (X-01-T07)"
+        run: |
+          pnpm --filter @numo9/i18n-format run typecheck
+          pnpm --filter @numo9/i18n-format run test
+
       - name: Storybook build (@numo9/ui)
         run: pnpm --filter @numo9/ui run build-storybook
 
@@ -467,6 +475,11 @@ jobs:
           pip install pytest==9.2.0
           python -m pytest -q tools/tests
 
+      - name: Translation management system stack check (X-01-T02, docker compose config)
+        run: |
+          pip install PyYAML==6.0.4
+          python scripts/i18n/tms_check.py --compose
+
       - uses: opentofu/setup-opentofu@v2
         with:
           tofu_version: ${{ env.TOFU_VERSION }}
@@ -671,7 +684,7 @@ jobs:
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: No hard-coded strings (eslint formatjs rules)
+      - name: No hard-coded strings, valid ICU, no concatenation (eslint formatjs + numo9-i18n)
         run: pnpm --filter @numo9/frontend run lint:i18n
 
       - name: FormatJS extract
@@ -687,5 +700,42 @@ jobs:
           python backend/tools/check_i18n.py backend \
             --committed "$RUNNER_TEMP/locale-committed" --generated backend/locale
 
+      - name: Direction-agnostic styles — stylelint-use-logical (CSS) + logical Tailwind classes (X-01-T21)
+        run: |
+          pnpm run lint:css
+          python tools/ci/check_logical_css.py
+
+      - name: Mobile catalogues exported from the web app's (X-01-T25; regenerate with scripts/i18n/export_mobile.py)
+        continue-on-error: true  # other deliverables change shared namespaces; the release gate counts mobile keys
+        run: |
+          python scripts/i18n/export_mobile.py --check
+          pnpm --filter @numo9/mobile run test
+
+      - name: ICU validity and placeholder parity (JSON + .po, X-01-T15)
+        run: python backend/tools/check_icu.py
+
       - name: Glossary lint (catalogues + design-system stories/fixtures, gap-26/gap-31/gap-38)
         run: python backend/tools/check_glossary.py
+
+      - name: Glossary lint per locale — fr-CA forbidden terms (X-01-T16)
+        run: python scripts/i18n/glossary_lint.py --locale fr-CA
+
+      # X-01-T14: per-surface fr-CA report on every build (artefact); blocking on release/*.
+      - name: fr-CA report per surface (backend, frontend, emails, PDFs, CMS, mobile)
+        run: |
+          mkdir -p i18n-report
+          python backend/tools/i18n_report.py --json-out i18n-report/fr-CA.json \
+            --md-out i18n-report/fr-CA.md > /dev/null
+          cat i18n-report/fr-CA.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the fr-CA report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: i18n-report-fr-CA
+          path: i18n-report/
+          retention-days: 30
+
+      - name: Missing-key gate — blocking for fr-CA on release branches
+        if: startsWith(github.ref_name, 'release/') || startsWith(github.base_ref, 'release/')
+        run: python backend/tools/i18n_report.py --fail-on-missing > /dev/null
