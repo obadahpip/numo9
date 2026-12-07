@@ -1,0 +1,11 @@
+{% extends "email/base.mjml" %}
+{% block content %}        <mj-text font-size="20px" line-height="28px" font-weight="700" padding="0 24px 12px">{% if name %}Bonjour {{ name }},{% else %}Bonjour,{% endif %}</mj-text>{% if type == "newsletter" %}
+        <mj-text padding="0 24px 12px">Merci de vous être abonné à l’infolettre de Numo9. Vous recevrez environ un courriel par mois sur Numo9 et la tenue de livres au Canada.</mj-text>
+        <mj-text padding="0 24px 12px">Vous pouvez vous désabonner en tout temps : répondez à ce courriel en écrivant « désabonnement ».</mj-text>{% elif type == "demo" %}
+        <mj-text padding="0 24px 12px">Merci d’avoir demandé une démonstration guidée de Numo9. Un spécialiste vous écrira d’ici un jour ouvrable pour fixer un moment{% if preferred_time %} ({{ preferred_time|lower }}{% if preferred_date %}, {{ preferred_date }}{% endif %}, heure de l’Est){% endif %}.</mj-text>
+        <mj-button href="{{ demo_link }}" align="left" padding="8px 24px 16px">Ouvrir la démo instantanée</mj-button>{% elif type == "partner" %}
+        <mj-text padding="0 24px 12px">Merci de votre intérêt à servir vos clients avec Numo9. Notre équipe des partenariats vous écrira d’ici deux jours ouvrables.</mj-text>
+        <mj-button href="{{ accountants_link }}" align="left" padding="8px 24px 16px">Numo9 pour les comptables</mj-button>{% else %}
+        <mj-text padding="0 24px 12px">Merci d’avoir communiqué avec Numo9. Nous avons reçu votre message et vous répondrons d’ici un jour ouvrable.</mj-text>{% endif %}
+        <mj-text font-size="13px" color="#5C6370" padding="0 24px">Ceci est une réponse automatique : nous l’envoyons une seule fois pour confirmer la réception de votre envoi.</mj-text>{% endblock %}
+{% block footer %}Numo9 · {{ site_link }}{% endblock %}

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getFormatMessage } from "@/i18n/server";
 import { accountantsMessages as m } from "@/web/accountants/messages";
 import { WebIcon, type WebIconName } from "@/web/icons";
+import { captchaConfig } from "@/web/leads/captchaConfig";
+import { LeadForm } from "@/web/leads/LeadForm";
 import { isWebSegment, webPath } from "@/web/locale";
 import { Faq } from "@/web/pricing/Faq";
 import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
@@ -15,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * For Accountants (Q-01-T14): the free practice account (decision 1), the workspace (directory,
  * client portal, practice tools, two books), how it works, FAQ; every CTA leads to the
- * accountant funnel (Q-01-T15) — never to a trial.
+ * accountant funnel (Q-01-T15) — never to a trial. Firms that want to talk first use the
+ * partnership enquiry (Q-02-T07 lead form).
  */
 export default async function AccountantsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -102,6 +105,16 @@ export default async function AccountantsPage({ params }: { params: Promise<{ lo
             { question: fm(m.faqMoveQ), answer: fm(m.faqMoveA) },
           ]}
         />
+      </Section>
+      <Section surface="mist" labelledBy="accountants-partner" testId="accountants-partner">
+        <div className="max-w-2xl rounded-web-card bg-web-paper p-6 md:p-8">
+          <LeadForm
+            type="partner"
+            locale={segment}
+            captcha={captchaConfig()}
+            headingId="accountants-partner"
+          />
+        </div>
       </Section>
       <CtaBand
         id="accountants-cta"

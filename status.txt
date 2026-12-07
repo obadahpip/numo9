@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2152   Remaining: 635   Progress: 77.22%
+TOTAL ATOMIC TASKS: 2787   Completed: 2163   Remaining: 624   Progress: 77.61%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2717,15 +2717,15 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-03-T13 — Docs: "Sell your services through the portal"
 
 [Q-02]
-❌ Q-02-T01 — Figma form designs (inline validation, success states)
-❌ Q-02-T02 — Lead model (type, name, email, phone, company, province, message, utm_*, referral_code, consent flags + timestamp + text version, status, assigned_to) + migration (platform-level, not org-owned)
-❌ Q-02-T03 — Public endpoint /api/public/v1/leads/ with validation, honeypot, Turnstile/hCaptcha verify, rate limit per IP
-❌ Q-02-T04 — Routing rules (type/province → recipients) + notification email + console entry
-❌ Q-02-T05 — Auto-reply templates EN/FR keys
-❌ Q-02-T07 — Forms UI (Contact, Demo request with preferred time, Partner enquiry, Newsletter)
-❌ Q-02-T08 — Platform console leads list (status, assign, export CSV)
-❌ Q-02-T09 — Retention job (delete/anonymise after configurable months)
-❌ Q-02-T10 — Tests + docs
+✅ Q-02-T01 — Figma form designs (inline validation, success states)
+✅ Q-02-T02 — Lead model (type, name, email, phone, company, province, message, utm_*, referral_code, consent flags + timestamp + text version, status, assigned_to) + migration (platform-level, not org-owned)
+✅ Q-02-T03 — Public endpoint /api/public/v1/leads/ with validation, honeypot, Turnstile/hCaptcha verify, rate limit per IP
+✅ Q-02-T04 — Routing rules (type/province → recipients) + notification email + console entry
+✅ Q-02-T05 — Auto-reply templates EN/FR keys
+✅ Q-02-T07 — Forms UI (Contact, Demo request with preferred time, Partner enquiry, Newsletter)
+✅ Q-02-T08 — Platform console leads list (status, assign, export CSV)
+✅ Q-02-T09 — Retention job (delete/anonymise after configurable months)
+✅ Q-02-T10 — Tests + docs
 
 [O-05]
 ❌ O-05-T01 — UX research note (owner jobs-to-be-done) + Figma portal shell, home, each section, mobile
@@ -2807,10 +2807,10 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ❌ Q-04-T13 — Docs: DNS & SEO runbook
 
 [Q-01]
-❌ Q-01-T26 — Funnel analytics events (page → CTA → sign-up step → completed) without cookies
+✅ Q-01-T26 — Funnel analytics events (page → CTA → sign-up step → completed) without cookies
 
 [Q-02]
-❌ Q-02-T06 — UTM/referral capture on site (first-touch cookie-less via sessionStorage → form hidden fields) and on sign-up (U-08 hooks)
+✅ Q-02-T06 — UTM/referral capture on site (first-touch cookie-less via sessionStorage → form hidden fields) and on sign-up (U-08 hooks)
 
 [Q-04]
 ❌ Q-04-T09 — Analytics (Plausible self-hosted or client choice) with goals: trial started, accountant sign-up, demo created, subscription started

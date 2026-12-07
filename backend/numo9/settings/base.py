@@ -101,6 +101,7 @@ INSTALLED_APPS = [
     "numo9.roe",  # N-09 Record of Employment data (Payroll — Canada)
     "numo9.public_api",  # W-01 public API v1, OAuth clients, webhooks (ADR-0019)
     "numo9.website_cms",  # Q-03 website CMS (platform data, Django admin + public API)
+    "numo9.leads",  # Q-02 lead capture (platform data: website enquiries, console list)
     "numo9.taxproviders",  # P-06 tax-payment provider adapter (ADR-0017)
     "numo9.taxpayments",  # G-09 tax payments (Tax)
     "numo9.practice",  # O-01… practice management: services, engagements (the free Practice set)
@@ -545,6 +546,22 @@ NUMO9_LOGIN_LOCKOUT_THRESHOLD = 10
 NUMO9_LOGIN_LOCKOUT_SECONDS = 15 * 60
 NUMO9_LOGIN_CAPTCHA_AFTER = 5
 NUMO9_CAPTCHA_VERIFIER = env_str("NUMO9_CAPTCHA_VERIFIER", "")
+# CAPTCHA provider (Q-02-T03, data-residency register SP-06): the verifier above is
+# "numo9.security.captcha.turnstile" (Cloudflare Turnstile) or "numo9.security.captcha.hcaptcha";
+# its secret key here. The website gets the matching public site key (NUMO9_CAPTCHA_SITE_KEY).
+NUMO9_CAPTCHA_SECRET = env_str("NUMO9_CAPTCHA_SECRET", "")
+NUMO9_CAPTCHA_TIMEOUT_SECONDS = 5
+# Lead capture (Q-02): website enquiries accepted per client address per minute (Q-02-T03).
+NUMO9_LEADS_RATE_PER_MINUTE = 10
+# Who is told about a new lead when no routing rule matches (Q-02-T04): comma-separated addresses
+# (the Platform owner inbox); empty = every platform user holding platform.leads.manage.
+NUMO9_LEADS_NOTIFY_EMAILS = env_str("NUMO9_LEADS_NOTIFY_EMAILS", "")
+# Reply-To of the auto-reply sent to the visitor (Q-02-T05); empty = the default sender.
+NUMO9_LEADS_REPLY_TO = env_str("NUMO9_LEADS_REPLY_TO", "")
+# Lead retention (Q-02-T09): personal data of leads older than this many months is removed
+# (0 = never); leads marked spam are deleted after NUMO9_LEADS_SPAM_RETENTION_DAYS.
+NUMO9_LEADS_RETENTION_MONTHS = env_int("NUMO9_LEADS_RETENTION_MONTHS", 24)
+NUMO9_LEADS_SPAM_RETENTION_DAYS = env_int("NUMO9_LEADS_SPAM_RETENTION_DAYS", 30)
 ACCOUNT_EMAIL_NOTIFICATIONS = True
 
 # ---- Social sign-in (A-02-T16, numo9/accounts/social.py) ----------------------------------------
@@ -915,6 +932,11 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.yearend.daily": {
         "task": "numo9.yearend.daily",
         "schedule": crontab(minute=17),
+    },
+    # Lead retention (Q-02-T09): anonymise old leads, delete old spam — daily at 03:41.
+    "numo9.leads.retention": {
+        "task": "numo9.leads.retention",
+        "schedule": crontab(hour=3, minute=41),
     },
     # Website CMS (Q-03-T06): scheduled pages and blog posts go live at their minute.
     "numo9.website_cms.publish_scheduled": {

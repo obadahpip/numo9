@@ -5,6 +5,7 @@ import { middleware } from "@/middleware";
 
 import {
   buildCsp,
+  captchaProvider,
   connectSources,
   cspDirectives,
   cspHeaderName,
@@ -163,5 +164,33 @@ describe("CSP violation reports", () => {
     expect(stripUrl(42)).toBe("");
     expect(stripUrl("https://x.test/" + "a".repeat(1000)).length).toBeLessThanOrEqual(512);
     expect(normaliseReport({}).effectiveDirective).toBe("");
+  });
+});
+
+describe("CAPTCHA sources (Q-02-T07)", () => {
+  it("adds nothing without a provider", () => {
+    const csp = buildCsp({ nonce: "n" });
+    expect(csp).not.toContain("challenges.cloudflare.com");
+    expect(csp).not.toContain("hcaptcha.com");
+  });
+
+  it("adds Turnstile's script and frame origin", () => {
+    const csp = buildCsp({ nonce: "n", captcha: "turnstile" });
+    expect(csp).toMatch(/script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+    expect(csp).toMatch(/frame-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+  });
+
+  it("adds hCaptcha's script, frame, style and connect origins", () => {
+    const csp = buildCsp({ nonce: "n", captcha: "hcaptcha" });
+    for (const directive of ["script-src", "frame-src", "style-src", "connect-src"]) {
+      expect(csp).toMatch(new RegExp(`${directive}[^;]*https://\\*\\.hcaptcha\\.com`));
+    }
+  });
+
+  it("reads the provider name", () => {
+    expect(captchaProvider(" Turnstile ")).toBe("turnstile");
+    expect(captchaProvider("hcaptcha")).toBe("hcaptcha");
+    expect(captchaProvider("recaptcha")).toBeNull();
+    expect(captchaProvider(undefined)).toBeNull();
   });
 });

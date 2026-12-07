@@ -3280,3 +3280,49 @@ position).
 | `alt_text_fr` | varchar(250) | no | Blank = the English alt text is used |
 | `renditions` | jsonb | no | Resized copies by width |
 | `created_at`, `created_by_id`, `archived_at` | | | |
+
+## Lead capture (`leads`, Q-02) {#leads}
+
+Platform data (no organisation, no RLS): enquiries sent to Numo9 from the public website. Only
+Platform owner roles read them (`platform.leads.manage`). Design: [Lead capture](../architecture/leads.md).
+
+### `leads_lead` — a website enquiry {#leads-lead}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `type` | varchar(16) | no | `contact` / `demo` / `partner` / `newsletter` (`leads_type_valid`) |
+| `name`, `email`, `phone`, `company` | varchar | no | Only what the form asks; blank when not asked. `email` required until anonymised (`leads_email_until_anonymised`) |
+| `province` | varchar(2) | no | Canada Post code or blank |
+| `message` | text | no | ≤ 5,000 characters |
+| `client_count` | varchar(16) | no | Partner enquiry: approximate number of clients |
+| `preferred_time`, `preferred_date` | varchar(16), date | date yes | Demo request: `morning` / `afternoon` / `any`, optional date |
+| `locale` | varchar(8) | no | `en-ca` / `fr-ca` — language of the auto-reply |
+| `utm_source` … `utm_content`, `referral_code` | varchar(100) | no | First-touch source (Q-02-T06) |
+| `referrer`, `landing_path` | varchar(500), varchar(300) | no | First-touch referring page (no query string) and landing path |
+| `consent_marketing`, `consent_newsletter` | boolean | no | Box states (CASL). A ticked box needs `consent_at` and `consent_text_version` (`leads_consent_recorded`); a newsletter lead needs `consent_newsletter` (`leads_newsletter_needs_consent`) |
+| `consent_at` | timestamptz | yes | When the consent was given |
+| `consent_text_version` | varchar(32) | no | Version of the wording shown (`numo9/leads/consent.py`) |
+| `status` | varchar(16) | no | `new` / `contacted` / `qualified` / `won` / `lost` / `spam` (`leads_status_valid`) |
+| `assigned_to_id` | bigint → user | yes | Platform user following up |
+| `notified_at`, `auto_reply_sent_at` | timestamptz | yes | Team notification and auto-reply, each once |
+| `anonymised_at` | timestamptz | yes | Personal data removed by the retention job; partial index `leads_retention_due` on `created_at` where not anonymised |
+| `created_at`, `updated_at` | timestamptz | no | |
+
+### `leads_leadroutingrule` — who is told about a lead {#leads-leadroutingrule}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `public_id` | uuid | no | Unique |
+| `name` | varchar(100) | no | |
+| `type` | varchar(16) | no | Lead type or blank = any (`leads_rule_type_valid`) |
+| `province` | varchar(2) | no | Province or blank = any |
+| `recipients` | varchar(254)[] | no | At least one address (`leads_rule_has_recipients`) |
+| `active` | boolean | no | |
+| `created_at`, `updated_at` | timestamptz | no | |
+
+### `founding_acquisitionattribution.landing_path` (Q-02-T06) {#founding-attribution-landing-path}
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `landing_path` | varchar(300) | no | First page of the website visit (first touch, path only); blank when unknown |

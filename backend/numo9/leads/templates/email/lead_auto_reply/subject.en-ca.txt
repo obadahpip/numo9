@@ -1,0 +1,1 @@
+{% autoescape off %}{% if type == "newsletter" %}You're subscribed to the Numo9 newsletter{% elif type == "demo" %}We received your demo request — Numo9{% elif type == "partner" %}We received your partnership enquiry — Numo9{% else %}We received your message — Numo9{% endif %}{% endautoescape %}

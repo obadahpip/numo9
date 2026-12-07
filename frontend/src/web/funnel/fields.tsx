@@ -66,6 +66,8 @@ export function TextInput({
   type = "text",
   autoComplete,
   inputMode,
+  min,
+  onBlur,
 }: {
   id: string;
   label: string;
@@ -74,9 +76,12 @@ export function TextInput({
   error?: string;
   hint?: ReactNode;
   optional?: boolean;
-  type?: "text" | "email";
+  type?: "text" | "email" | "tel" | "date";
   autoComplete?: string;
-  inputMode?: "text" | "email" | "numeric";
+  inputMode?: "text" | "email" | "numeric" | "tel";
+  /** Smallest value of a date field (`YYYY-MM-DD`). */
+  min?: string;
+  onBlur?: () => void;
 }) {
   return (
     <FieldFrame id={id} label={label} hint={hint} error={error} optional={optional}>
@@ -88,7 +93,9 @@ export function TextInput({
         autoComplete={autoComplete}
         inputMode={inputMode}
         spellCheck={type === "email" ? false : undefined}
+        min={min}
         required={!optional}
+        onBlur={onBlur}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
         onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
@@ -106,6 +113,8 @@ export function SelectInput({
   options,
   placeholder,
   error,
+  optional,
+  onBlur,
 }: {
   id: string;
   label: string;
@@ -114,14 +123,17 @@ export function SelectInput({
   options: { value: string; label: string }[];
   placeholder: string;
   error?: string;
+  optional?: boolean;
+  onBlur?: () => void;
 }) {
   return (
-    <FieldFrame id={id} label={label} error={error}>
+    <FieldFrame id={id} label={label} error={error} optional={optional}>
       <select
         id={id}
         name={id}
         value={value}
-        required
+        required={!optional}
+        onBlur={onBlur}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, undefined, error)}
         onChange={(event) => onChange(event.target.value)}
@@ -135,6 +147,96 @@ export function SelectInput({
         ))}
       </select>
     </FieldFrame>
+  );
+}
+
+/** Multi-line text (lead forms, Q-02-T07). */
+export function TextArea({
+  id,
+  label,
+  value,
+  onChange,
+  error,
+  optional,
+  maxLength = 5000,
+  onBlur,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+  optional?: boolean;
+  maxLength?: number;
+  onBlur?: () => void;
+}) {
+  return (
+    <FieldFrame id={id} label={label} error={error} optional={optional}>
+      <textarea
+        id={id}
+        name={id}
+        value={value}
+        rows={5}
+        maxLength={maxLength}
+        required={!optional}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, undefined, error)}
+        onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
+        className={`${input} py-2 ${error ? "border-border-danger" : "border-border-strong"}`}
+      />
+    </FieldFrame>
+  );
+}
+
+/** A checkbox with its label to the right and an error under it (consent boxes, Q-02-T07). */
+export function CheckboxInput({
+  id,
+  label,
+  checked,
+  onChange,
+  error,
+  hint,
+  tag,
+}: {
+  id: string;
+  label: string;
+  /** Muted text after the label, e.g. "(optional)". */
+  tag?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  error?: string;
+  hint?: ReactNode;
+}) {
+  return (
+    <div>
+      <div className="flex items-start gap-3">
+        <input
+          id={id}
+          name={id}
+          type="checkbox"
+          checked={checked}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(id, hint, error)}
+          onChange={(event) => onChange(event.target.checked)}
+          className="mt-1 size-5 shrink-0 accent-web-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus"
+        />
+        <label htmlFor={id} className="text-base">
+          {label}
+          {tag ? <span className="ms-1 text-web-text-muted">{tag}</span> : null}
+        </label>
+      </div>
+      {hint ? (
+        <p id={`${id}-hint`} className="mt-1 ms-8 text-sm text-web-text-muted">
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 ms-8 text-sm font-semibold text-fg-danger">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

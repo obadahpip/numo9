@@ -31903,3 +31903,156 @@ msgstr ""
 
 msgid "Card disputes waiting for your evidence, with their deadlines."
 msgstr ""
+
+msgid "Leads"
+msgstr ""
+
+msgid "Yes, send me the Numo9 newsletter (about one email a month). I can unsubscribe at any time."
+msgstr ""
+
+msgid "Send me Numo9 product news and offers by email. I can unsubscribe at any time."
+msgstr ""
+
+msgid "Guided demo"
+msgstr ""
+
+msgid "Accountant partnership"
+msgstr ""
+
+msgid "Newsletter"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Contacted"
+msgstr ""
+
+msgid "Qualified"
+msgstr ""
+
+msgid "Spam"
+msgstr ""
+
+msgid "Morning"
+msgstr ""
+
+msgid "Afternoon"
+msgstr ""
+
+msgid "Any time"
+msgstr ""
+
+msgid "phone"
+msgstr ""
+
+msgid "company"
+msgstr ""
+
+msgid "number of clients"
+msgstr ""
+
+msgid "Accountant partnership: the firm's approximate number of clients."
+msgstr ""
+
+msgid "preferred time"
+msgstr ""
+
+msgid "preferred date"
+msgstr ""
+
+msgid "referral code"
+msgstr ""
+
+msgid "landing page"
+msgstr ""
+
+msgid "product news consent"
+msgstr ""
+
+msgid "Ticked the optional product-news box."
+msgstr ""
+
+msgid "newsletter consent"
+msgstr ""
+
+msgid "Ticked the newsletter box."
+msgstr ""
+
+msgid "consent given at"
+msgstr ""
+
+msgid "When a consent box was ticked and sent (empty when none was)."
+msgstr ""
+
+msgid "consent wording version"
+msgstr ""
+
+msgid "The version of the consent wording the visitor saw."
+msgstr ""
+
+msgid "assigned to"
+msgstr ""
+
+msgid "team notified at"
+msgstr ""
+
+msgid "auto-reply sent at"
+msgstr ""
+
+msgid "anonymised at"
+msgstr ""
+
+msgid "lead"
+msgstr ""
+
+msgid "leads"
+msgstr ""
+
+msgid "Too many messages from this connection. Wait a minute and send it again."
+msgstr ""
+
+msgid "We couldn't confirm you're not a robot. Complete the check and send it again."
+msgstr ""
+
+msgid "Tick the box to confirm you want the newsletter."
+msgstr ""
+
+msgid "The consent wording on this page is out of date. Reload the page and send it again."
+msgstr ""
+
+msgid "Choose today or a later date."
+msgstr ""
+
+msgid "Enter a phone number with digits only, e.g. 416 555 0123."
+msgstr ""
+
+msgid "The page address must start with /."
+msgstr ""
+
+msgid "lead type"
+msgstr ""
+
+msgid "Leave empty to match every type."
+msgstr ""
+
+msgid "Leave empty to match every province (and leads without one)."
+msgstr ""
+
+msgid "Email addresses told about each matching lead, separated by commas."
+msgstr ""
+
+msgid "lead routing rule"
+msgstr ""
+
+msgid "lead routing rules"
+msgstr ""
+
+msgid "Read, assign and export the website's leads; edit lead routing"
+msgstr ""
+
+msgid "This lead doesn't exist."
+msgstr ""
+
+msgid "Choose a person who manages leads (a Platform owner)."
+msgstr ""

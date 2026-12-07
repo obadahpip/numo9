@@ -159,6 +159,8 @@ class AcquisitionAttribution(models.Model):
     utm_content = models.CharField(_("UTM content"), max_length=100, blank=True)
     promo_code = models.CharField(_("promo code"), max_length=64, blank=True)
     referrer = models.CharField(_("referring page"), max_length=500, blank=True)
+    # First page of the visit on the website (Q-02-T06, first touch; path only, no query string).
+    landing_path = models.CharField(_("landing page"), max_length=300, blank=True)
     # Chosen on the website's pricing page and sent by the trial funnel (Q-01-T16): the package
     # to subscribe to after the trial, and its billing interval.
     chosen_package = models.CharField(

@@ -1,0 +1,1 @@
+{% autoescape off %}New {{ type|lower }} lead: {% firstof name email %}{% if company %} ({{ company }}){% endif %}{% endautoescape %}

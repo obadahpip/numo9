@@ -9,6 +9,7 @@ import { companyMessages as m } from "@/web/company/messages";
 import { contentSource } from "@/web/content";
 import { CmsSections } from "@/web/content/CmsSections";
 import { WebIcon, type WebIconName } from "@/web/icons";
+import { captchaConfig } from "@/web/leads/captchaConfig";
 import { isWebSegment, webPath, type WebSegment } from "@/web/locale";
 import { Section } from "@/web/ui";
 
@@ -32,8 +33,8 @@ export async function generateMetadata({
 
 /**
  * Contact (Q-01-T19): heading, the CMS page `contact` (editable intro) when published, three
- * routes (demo, accountants, existing customers), and the contact form slot — the form itself is
- * Q-02 (lead capture); until then the slot says the form is coming (`ContactFormSlot`).
+ * routes (demo, accountants, existing customers), and the contact form (Q-02-T07 lead form, with
+ * the public address as an alternative when configured).
  */
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const [{ segment, page }, fm] = await Promise.all([load(params), getFormatMessage()]);
@@ -103,7 +104,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           {fm(m.formTitle)}
         </h2>
         <div className="mt-6 max-w-3xl">
-          <ContactFormSlot fm={fm} email={contactEmail()} />
+          <ContactFormSlot
+            fm={fm}
+            email={contactEmail()}
+            locale={segment}
+            captcha={captchaConfig()}
+          />
         </div>
       </Section>
     </main>

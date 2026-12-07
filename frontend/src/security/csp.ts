@@ -22,6 +22,38 @@ export const STRIPE_SOURCES = {
   img: ["https://*.stripe.com"],
 } as const;
 
+/**
+ * CAPTCHA widget of the website's lead forms (Q-02-T07), only when a provider is configured
+ * (`NUMO9_CAPTCHA_PROVIDER` + site key): Cloudflare Turnstile or hCaptcha.
+ * https://developers.cloudflare.com/turnstile/reference/content-security-policy/ ·
+ * https://docs.hcaptcha.com/#content-security-policy-settings
+ */
+export type CaptchaProvider = "turnstile" | "hcaptcha";
+
+export const CAPTCHA_SOURCES: Record<
+  CaptchaProvider,
+  { script: string[]; frame: string[]; connect: string[]; style: string[] }
+> = {
+  turnstile: {
+    script: ["https://challenges.cloudflare.com"],
+    frame: ["https://challenges.cloudflare.com"],
+    connect: [],
+    style: [],
+  },
+  hcaptcha: {
+    script: ["https://hcaptcha.com", "https://*.hcaptcha.com"],
+    frame: ["https://hcaptcha.com", "https://*.hcaptcha.com"],
+    connect: ["https://hcaptcha.com", "https://*.hcaptcha.com"],
+    style: ["https://hcaptcha.com", "https://*.hcaptcha.com"],
+  },
+};
+
+/** `NUMO9_CAPTCHA_PROVIDER` → the provider, or null (no CAPTCHA, no extra sources). */
+export function captchaProvider(value: string | undefined): CaptchaProvider | null {
+  const name = value?.trim().toLowerCase();
+  return name === "turnstile" || name === "hcaptcha" ? name : null;
+}
+
 export const CSP_REPORT_PATH = "/api/csp-report";
 
 export type CspMode = "enforce" | "report-only";
@@ -37,6 +69,8 @@ export interface CspOptions {
    * from its signed URLs, so it is allowed for connect-src and img-src.
    */
   storageSrc?: readonly string[];
+  /** The lead forms' CAPTCHA provider (Q-02-T07); its sources are added only when set. */
+  captcha?: CaptchaProvider | null;
 }
 
 /** 128 random bits, base64 — a new value for every response. */
@@ -53,12 +87,20 @@ export function cspDirectives({
   dev = false,
   connectSrc = [],
   storageSrc = [],
+  captcha = null,
 }: CspOptions) {
   const n = `'nonce-${nonce}'`;
+  const c = captcha ? CAPTCHA_SOURCES[captcha] : { script: [], frame: [], connect: [], style: [] };
   return {
     "default-src": ["'self'"],
-    "script-src": ["'self'", n, ...STRIPE_SOURCES.script, ...(dev ? ["'unsafe-eval'"] : [])],
-    "style-src": ["'self'", n],
+    "script-src": [
+      "'self'",
+      n,
+      ...STRIPE_SOURCES.script,
+      ...c.script,
+      ...(dev ? ["'unsafe-eval'"] : []),
+    ],
+    "style-src": ["'self'", n, ...c.style],
     // React renders `style` attributes (virtualised grids, positioning); no inline <style>.
     "style-src-attr": ["'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", ...STRIPE_SOURCES.img, ...storageSrc],
@@ -66,13 +108,14 @@ export function cspDirectives({
     "connect-src": [
       "'self'",
       ...STRIPE_SOURCES.connect,
+      ...c.connect,
       ...connectSrc,
       ...storageSrc,
       ...(dev ? ["ws:"] : []),
     ],
     // blob: — PDF previews (D-03a-T15): the PDF is fetched from the API and shown from a blob
     // URL, since the API's own responses can't be framed (frame-ancestors 'none').
-    "frame-src": ["blob:", ...STRIPE_SOURCES.frame],
+    "frame-src": ["blob:", ...STRIPE_SOURCES.frame, ...c.frame],
     "worker-src": ["'self'", "blob:"],
     "manifest-src": ["'self'"],
     "object-src": ["'none'"],

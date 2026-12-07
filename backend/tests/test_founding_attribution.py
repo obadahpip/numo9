@@ -104,3 +104,28 @@ def test_values_are_trimmed_and_unknown_keys_ignored() -> None:
     record_attribution(organisation=organisation, source="in_app", data={"utm_source": "a"})
     record_attribution(organisation=organisation, source="in_app", data={"utm_source": "b"})
     assert AcquisitionAttribution.objects.get(organisation=organisation).utm_source == "b"
+
+
+def test_first_touch_landing_path_and_clean_referrer_q02_t06() -> None:
+    """Q-02-T06 — the sign-up carries the visit's first touch: landing page and a referrer
+    without query string; the lead forms' ``referral_code`` name is accepted too."""
+    response = signup(
+        {
+            "path": "organisation",
+            "name": "Lee Park",
+            "email": "lee@park.ca",
+            "password": PASSWORD,
+            "organisation_name": "Park Studio",
+            "utm_source": "google",
+            "utm_medium": "cpc",
+            "referral_code": "CPA-BC",
+            "referrer": "https://search.example/results?q=lee%40park.ca#top",
+            "landing_path": "/en/pricing?utm_source=google",
+        }
+    )
+    assert response.status_code == 401
+    organisation = OrganisationMember.objects.get(user__email="lee@park.ca").organisation
+    row = AcquisitionAttribution.objects.get(organisation=organisation)
+    assert (row.utm_source, row.utm_medium, row.referral_source) == ("google", "cpc", "CPA-BC")
+    assert row.referrer == "https://search.example/results"
+    assert row.landing_path == "/en/pricing"

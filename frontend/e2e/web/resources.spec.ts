@@ -90,7 +90,7 @@ test("about renders the CMS page under its own h1", async ({ page }) => {
   await noBlockingAxe(page);
 });
 
-test("contact: routes and the 'form coming' notice (Q-02 form later)", async ({ page }) => {
+test("contact: routes and the contact form (Q-02-T07)", async ({ page }) => {
   const hasCmsContact = seed.pages.some((p) => p.key === "contact");
   await page.goto("/en/contact");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contact us");
@@ -108,9 +108,9 @@ test("contact: routes and the 'form coming' notice (Q-02 form later)", async ({ 
     "/en/accountants",
   );
   await expect(ways.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
-  const pending = page.getByTestId("contact-form-pending");
-  await expect(pending).toHaveAttribute("role", "status");
-  await expect(pending).toContainText("Our contact form is coming soon.");
+  const form = page.getByTestId("lead-form-contact");
+  await expect(form.getByRole("heading", { name: "Send us a message" })).toBeVisible();
+  await expect(form.getByLabel("Your name")).toBeVisible();
   await noBlockingAxe(page);
 });
 

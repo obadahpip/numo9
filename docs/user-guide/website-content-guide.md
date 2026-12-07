@@ -85,9 +85,11 @@ To publish the client's text:
 ## Contact page
 
 The CMS page `contact` is the short intro under the "Contact us" heading. Below it the website
-shows three routes (demo, accountants, existing customers) and the contact form. The form arrives
-with lead capture (Q-02); until then a notice says it is coming, with the address set in
-`NUMO9_CONTACT_EMAIL` if there is one.
+shows three routes (demo, accountants, existing customers) and the contact form (lead capture,
+Q-02), with the address set in `NUMO9_CONTACT_EMAIL` under it as another way to write, if there is
+one. The Demo page also has "Book a guided demo", For Accountants the partnership enquiry and
+Resources the newsletter sign-up — all four forms are described in
+[Lead capture](../architecture/leads.md).
 
 ## Images
 
@@ -117,7 +119,9 @@ placeholder, remove the marker and tick the page in the checklist.
 
 - `NUMO9_PUBLIC_API_URL` (else `NUMO9_BACKEND_URL`) — where the website reads the catalogue and
   the CMS on the server. If the CMS doesn't answer within 3 seconds, pages show their fallback copy.
-- `NUMO9_CONTACT_EMAIL` — the public address shown on Contact until the contact form (Q-02) ships.
+- `NUMO9_CONTACT_EMAIL` — the public address shown under the contact form on Contact.
+- `NUMO9_CAPTCHA_PROVIDER` (`turnstile` or `hcaptcha`) and `NUMO9_CAPTCHA_SITE_KEY` — the lead
+  forms' CAPTCHA widget (Q-02); the API needs the matching secret (`NUMO9_CAPTCHA_SECRET`).
 - `NUMO9_CMS_REVALIDATE_SECRET` — shared with the backend so a publication shows within seconds
   (otherwise within a minute).
 - Page ↔ CMS slug mapping: `frontend/src/web/content/pages.ts`; link rewriting:

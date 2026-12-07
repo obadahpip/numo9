@@ -1,0 +1,15 @@
+{% autoescape off %}{% if name %}Bonjour {{ name }},{% else %}Bonjour,{% endif %}
+
+{% if type == "newsletter" %}Merci de vous être abonné à l’infolettre de Numo9. Vous recevrez environ un courriel par mois sur Numo9 et la tenue de livres au Canada.
+
+Vous pouvez vous désabonner en tout temps : répondez à ce courriel en écrivant « désabonnement ».{% elif type == "demo" %}Merci d’avoir demandé une démonstration guidée de Numo9. Un spécialiste vous écrira d’ici un jour ouvrable pour fixer un moment{% if preferred_time %} ({{ preferred_time|lower }}{% if preferred_date %}, {{ preferred_date }}{% endif %}, heure de l’Est){% endif %}.
+
+Vous ne voulez pas attendre? Ouvrez la démo instantanée : {{ demo_link }}{% elif type == "partner" %}Merci de votre intérêt à servir vos clients avec Numo9. Notre équipe des partenariats vous écrira d’ici deux jours ouvrables.
+
+Numo9 est gratuit pour les comptables : {{ accountants_link }}{% else %}Merci d’avoir communiqué avec Numo9. Nous avons reçu votre message et vous répondrons d’ici un jour ouvrable.{% endif %}
+
+Ceci est une réponse automatique : nous l’envoyons une seule fois pour confirmer la réception de votre envoi.
+
+--
+Numo9 · {{ site_link }}
+{% endautoescape %}

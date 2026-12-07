@@ -1,0 +1,24 @@
+{% autoescape off %}Nouveau prospect venant du site Web : {{ type }}
+
+Nom : {{ name|default:"—" }}
+Courriel : {{ email }}{% if phone %}
+Téléphone : {{ phone }}{% endif %}{% if company %}
+Entreprise : {{ company }}{% endif %}{% if province %}
+Province : {{ province }}{% endif %}{% if client_count %}
+Clients : {{ client_count }}{% endif %}{% if preferred_time %}
+Moment préféré : {{ preferred_time }}{% endif %}{% if preferred_date %}
+Date préférée : {{ preferred_date }}{% endif %}
+Langue : {{ language }}
+Source : {{ source }}{% if landing_path %} — arrivé sur {{ landing_path }}{% endif %}
+Infolettre : {{ newsletter|yesno:"oui,non" }} · Nouveautés : {{ marketing|yesno:"oui,non" }}
+{% if message %}
+Message :
+{{ message }}
+{% endif %}
+Ouvrez-le dans la console : {{ link }}
+
+Répondez à ce courriel pour écrire directement à {% firstof name email %}.
+
+--
+Vous recevez ce courriel parce qu’une règle d’acheminement vous envoie ces prospects.
+{% endautoescape %}

@@ -79,6 +79,8 @@ class SignupForm(forms.Form):
     utm_content = forms.CharField(max_length=100, required=False)
     promo_code = forms.CharField(max_length=64, required=False)
     referrer = forms.CharField(max_length=500, required=False)
+    landing_path = forms.CharField(max_length=300, required=False)  # first touch (Q-02-T06)
+    referral_code = forms.CharField(max_length=100, required=False)  # the lead forms' name
 
     def clean(self) -> dict[str, Any]:
         data = super().clean() or {}
