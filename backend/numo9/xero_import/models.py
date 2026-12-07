@@ -167,3 +167,87 @@ class ImportFile(AuditedModel, OrgOwnedModel):
 
     def as_dict(self) -> dict[str, Any]:
         return {"name": self.name, "export_type": self.export_type, "rows": self.row_count}
+
+
+class RowStatus(models.TextChoices):
+    OK = "ok", _("OK")
+    WARNING = "warning", _("Warning")
+    REJECTED = "rejected", _("Rejected")
+    SKIPPED = "skipped", _("Skipped")
+
+
+class ImportRow(OrgOwnedModel):
+    """One data row of an import file (T-01-T05): the cells as read (``raw`` — header → text),
+    the row after its schema (``parsed``, T-01-T13), its ``status`` and ``messages``
+    (``[{"field", "code", "message"}]``) and, once a loader has written it, the record it became
+    (``target_ct`` + ``target_id``, the record's public id).
+
+    Files reach 100k rows and more, so the table is **hash-partitioned by batch** (16
+    partitions, ``numo9.xero_import.partitions``): primary key ``(batch, id)``, ``id`` from the
+    sequence ``xero_import_importrow_id_seq``; every query is per batch and reads one partition.
+    ``(batch, file, row_no)`` is unique, so a parser chunk that runs again (a restarted job,
+    T-01-T14) inserts nothing twice. Rows are bulk-written by the parser: no public id, creator,
+    soft delete or audit line of their own (the batch and the file carry those).
+    """
+
+    pk = models.CompositePrimaryKey("batch", "id")
+    id = models.BigIntegerField(
+        _("row ID"),
+        editable=False,
+        db_default=models.Func(models.Value("xero_import_importrow_id_seq"), function="nextval"),
+    )
+    batch = models.ForeignKey(
+        ImportBatch,
+        on_delete=models.PROTECT,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("batch"),
+    )
+    file = models.ForeignKey(
+        ImportFile,
+        on_delete=models.PROTECT,
+        related_name="rows",
+        db_index=False,
+        verbose_name=_("file"),
+    )
+    row_no = models.PositiveIntegerField(_("row"))
+    raw = models.JSONField(_("cells"), default=dict)
+    parsed = models.JSONField(_("parsed values"), default=dict, blank=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=RowStatus.choices, default=RowStatus.OK
+    )
+    messages = models.JSONField(_("messages"), default=list, blank=True)
+    target_ct = models.ForeignKey(
+        "contenttypes.ContentType",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        db_index=False,
+        verbose_name=_("record type"),
+    )
+    target_id = models.CharField(_("record"), max_length=64, blank=True)
+
+    public_id = None  # type: ignore[assignment]
+    created_by = None
+    deleted_at = None
+
+    class Meta:
+        ordering = ("file_id", "row_no")
+        verbose_name = _("import row")
+        verbose_name_plural = _("import rows")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            # Includes the partition key (a unique constraint of a partitioned table must).
+            models.UniqueConstraint(
+                fields=("batch", "file", "row_no"), name="xero_row_unique_per_file"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=RowStatus.values), name="xero_row_status_valid"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("batch", "status"), name="xero_row_batch_status_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.file_id} #{self.row_no} {self.status}"

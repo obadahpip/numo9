@@ -32156,3 +32156,12 @@ msgstr ""
 
 msgid "import files"
 msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "row ID"
+msgstr ""
+
+msgid "parsed values"
+msgstr ""
