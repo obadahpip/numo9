@@ -6,7 +6,8 @@
 reaches the console, a file or the log pipeline unscrubbed. ``configure_structlog`` sets the
 same chain for ``structlog.get_logger()``.
 
-``init_sentry`` starts Sentry only when ``SENTRY_DSN`` is set, collecting no user identity,
+``init_sentry`` starts Sentry only when a DSN is set (S-04-T03: per-service projects, release tag,
+Celery integration, ``service`` tag), collecting no user identity,
 request bodies, frame variables or SQL parameters, and ``before_send`` /
 ``before_send_transaction`` / ``before_breadcrumb`` scrubbing every event.
 """
@@ -96,15 +97,29 @@ def configure_structlog() -> None:
     )
 
 
+#: Sentry projects (S-04-T03): one per service, each with its own DSN — backend (Django API),
+#: celery (worker + beat, ``SENTRY_DSN_CELERY``), frontend (Next.js, ``NEXT_PUBLIC_SENTRY_DSN``)
+#: and, later, mobile. ``NUMO9_SERVICE`` names the process; it becomes the ``service`` tag.
+SERVICES = ("backend", "celery-worker", "celery-beat")
+
+
 def sentry_options(dsn: str, environment: str, release: str | None = None) -> dict[str, Any]:
+    from sentry_sdk.integrations.celery import CeleryIntegration
     from sentry_sdk.integrations.django import DjangoIntegration
     from sentry_sdk.integrations.logging import LoggingIntegration
 
     return {
         "dsn": dsn,
         "environment": environment,
+        # The release tag (S-04-T03) is the deployed image tag (NUMO9_RELEASE = NUMO9_TAG):
+        # every event names the release it came from, so a regression maps to a deploy.
         "release": release,
-        "integrations": [DjangoIntegration(), LoggingIntegration()],
+        # Celery (S-04-T03): task failures with the task name; beat schedules not monitored.
+        "integrations": [
+            DjangoIntegration(),
+            LoggingIntegration(),
+            CeleryIntegration(monitor_beat_tasks=False),
+        ],
         # No user identity, request bodies, frame variables or SQL parameters leave the server
         # (frames and bodies would carry SINs, passwords, tokens); before_send scrubs the rest.
         "data_collection": {
@@ -122,10 +137,21 @@ def sentry_options(dsn: str, environment: str, release: str | None = None) -> di
     }
 
 
-def init_sentry(dsn: str, environment: str, release: str | None = None) -> bool:
+def sentry_dsn(service: str, backend_dsn: str, celery_dsn: str) -> str:
+    """The DSN of the service's Sentry project: Celery processes report to their own project
+    when ``SENTRY_DSN_CELERY`` is set, otherwise to the backend's."""
+    if service.startswith("celery") and celery_dsn:
+        return celery_dsn
+    return backend_dsn
+
+
+def init_sentry(
+    dsn: str, environment: str, release: str | None = None, service: str = "backend"
+) -> bool:
     if not dsn:
         return False
     import sentry_sdk
 
     sentry_sdk.init(**sentry_options(dsn, environment, release))
+    sentry_sdk.get_global_scope().set_tag("service", service)
     return True

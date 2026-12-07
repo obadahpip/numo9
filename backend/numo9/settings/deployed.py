@@ -6,7 +6,7 @@ reverse proxy (Caddy / Cloudflare tunnel), which sets ``X-Forwarded-Proto: https
 
 import os
 
-from numo9.security.logging import init_sentry, logging_config
+from numo9.security.logging import init_sentry, logging_config, sentry_dsn
 
 from .base import *  # noqa: F403
 from .env import env_bool, env_int, env_list, env_str
@@ -58,7 +58,10 @@ LOGGING = logging_config(
     json=env_bool("NUMO9_LOG_JSON", True), level=env_str("NUMO9_LOG_LEVEL", "INFO")
 )
 # Sentry (EU region, data-residency register) only when a DSN is configured; every event scrubbed.
-SENTRY_DSN = env_str("SENTRY_DSN", "")
+# S-04-T03: one project per service — NUMO9_SERVICE (backend | celery-worker | celery-beat, set in
+# the Compose file) picks SENTRY_DSN_CELERY for Celery processes when set; release = image tag.
+NUMO9_SERVICE = env_str("NUMO9_SERVICE", "backend")
+SENTRY_DSN = sentry_dsn(NUMO9_SERVICE, env_str("SENTRY_DSN", ""), env_str("SENTRY_DSN_CELERY", ""))
 init_sentry(
     SENTRY_DSN,
     # "staging" / "prod" from the settings module unless SENTRY_ENVIRONMENT says otherwise.
@@ -66,4 +69,5 @@ init_sentry(
         "SENTRY_ENVIRONMENT", os.environ.get("DJANGO_SETTINGS_MODULE", "").rpartition(".")[2]
     ),
     release=env_str("NUMO9_RELEASE", "") or None,
+    service=NUMO9_SERVICE,
 )

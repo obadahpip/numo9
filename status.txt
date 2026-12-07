@@ -2946,7 +2946,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 [S-04]
 ✅ S-04-T01 — Define SLOs and alert catalogue (availability 99.5 %, API p95 < 800 ms, report p95 < 3 s, dashboard < 1.5 s, queue lag < 60 s, error rate < 1 %)
 ✅ S-04-T02 — Structured JSON logging (structlog) with request_id, org_id, user_id, job_id; PII masking filter (SIN, bank, card, tokens)
-❌ S-04-T03 — Sentry production projects (backend, frontend, Celery, later mobile) with release tagging and source maps; PII scrubbing
+❌ S-04-T03 — Sentry production projects (backend, frontend, Celery, later mobile) with release tagging and source maps; PII scrubbing   [backend + Celery Sentry config, release tag and scrubbing built and tested with a capturing transport; missing for ✅: production Sentry projects/DSNs in the Client's org (bought at deployment, ADR-0002), the frontend SDK (@sentry/nextjs + source-map upload) and a live test exception seen in Sentry.]
 ❌ S-04-T04 — Prometheus exporters: django-prometheus, celery-exporter, postgres_exporter, redis_exporter, node_exporter, Caddy metrics
 ❌ S-04-T05 — Business metrics: posting rate, import job duration/failures, webhook processing lag, tax-payment status counts, dunning queue
 ❌ S-04-T06 — Log aggregation (Loki/Promtail or hosted) with retention policy
