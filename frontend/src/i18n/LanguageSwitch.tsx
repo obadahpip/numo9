@@ -34,16 +34,22 @@ const messages = defineMessages({
   },
   failed: {
     id: "shell.language.failed",
-    defaultMessage: "Your language couldn't be saved. Check your connection and try again.",
+    defaultMessage: "Your language couldn't be saved. Verify your connection and try again.",
     description: "Toast when saving the chosen language to the profile fails",
   },
 });
 
 /** Each language named in itself (never translated): screen readers read it with its `lang`. */
+export const LANGUAGE_NAMES: Record<AppLocale, string> = {
+  "en-CA": "English (Canada)",
+  "fr-CA": "Français (Canada)",
+  "en-XA": "[Ƥšéûðö ~~]",
+};
+
 const OPTIONS: Record<AppLocale, LanguageOption> = {
-  "en-CA": { value: "en-CA", short: "EN", name: "English (Canada)" },
-  "fr-CA": { value: "fr-CA", short: "FR", name: "Français (Canada)" },
-  "en-XA": { value: "en-XA", short: "XA", name: "[Ƥšéûðö ~~]" },
+  "en-CA": { value: "en-CA", short: "EN", name: LANGUAGE_NAMES["en-CA"] },
+  "fr-CA": { value: "fr-CA", short: "FR", name: LANGUAGE_NAMES["fr-CA"] },
+  "en-XA": { value: "en-XA", short: "XA", name: LANGUAGE_NAMES["en-XA"] },
 };
 
 export const ME_URL = "/api/v1/me";
@@ -58,7 +64,8 @@ export function toggled(locale: string): AppLocale {
 }
 
 export function languageOptions(pseudo: boolean): LanguageOption[] {
-  return [...LOCALES, ...(pseudo ? [PSEUDO_LOCALE] : [])].map((code) => OPTIONS[code]);
+  const codes: AppLocale[] = pseudo ? [...LOCALES, PSEUDO_LOCALE] : [...LOCALES];
+  return codes.map((code) => OPTIONS[code]);
 }
 
 export function LanguageSwitch({

@@ -10022,11 +10022,12 @@
     "userMenu": {
       "label": "Account menu",
       "orgSettings": "Organisation settings",
-      "systemStatus": "System status"
+      "systemStatus": "System status",
+      "languageRegion": "Language and region"
     },
     "language": {
       "label": "Language",
-      "failed": "Your language couldn't be saved. Check your connection and try again."
+      "failed": "Your language couldn't be saved. Verify your connection and try again."
     }
   },
   "staff": {
@@ -15192,5 +15193,29 @@
     "tile": "{label}: {value}",
     "wouldCreate": "Would create",
     "wouldUpdate": "Would update"
+  },
+  "profile": {
+    "language": {
+      "title": "Language and region",
+      "intro": "Choose the language of Numo9 and how times are shown. Your choice follows you on every device. Documents you send use each customer's or supplier's own language.",
+      "language": "Language",
+      "timeFormat": "Time format",
+      "h12": "12-hour (4:33 p.m.)",
+      "h24": "24-hour (16:33)",
+      "preview": "Preview",
+      "previewAmount": "Amount",
+      "previewNegative": "Negative amount on reports",
+      "previewDate": "Date",
+      "previewLongDate": "Date in letters and emails",
+      "previewTime": "Time",
+      "previewPercent": "Rate",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved. Numo9 now uses your choice everywhere you sign in.",
+      "failed": "Your choice couldn't be saved. Verify your connection and try again.",
+      "loadFailed": "Your language settings couldn't be loaded.",
+      "retry": "Try again",
+      "loading": "Loading your language settings"
+    }
   }
 }

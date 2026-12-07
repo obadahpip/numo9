@@ -10022,7 +10022,8 @@
     "userMenu": {
       "label": "Account menu",
       "orgSettings": "Organisation settings",
-      "systemStatus": "État des services"
+      "systemStatus": "État des services",
+      "languageRegion": "Langue et région"
     },
     "language": {
       "label": "Langue",
@@ -15192,5 +15193,29 @@
     "tile": "{label} : {value}",
     "wouldCreate": "Seraient créés",
     "wouldUpdate": "Seraient mis à jour"
+  },
+  "profile": {
+    "language": {
+      "title": "Langue et région",
+      "intro": "Choisissez la langue de Numo9 et l’affichage des heures. Votre choix vous suit sur tous vos appareils. Les documents que vous envoyez utilisent la langue de chaque client ou fournisseur.",
+      "language": "Langue",
+      "timeFormat": "Format de l’heure",
+      "h12": "12 heures (4 h 33 p.m.)",
+      "h24": "24 heures (16 h 33)",
+      "preview": "Aperçu",
+      "previewAmount": "Montant",
+      "previewNegative": "Montant négatif dans les rapports",
+      "previewDate": "Date",
+      "previewLongDate": "Date dans les lettres et les courriels",
+      "previewTime": "Heure",
+      "previewPercent": "Taux",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré. Numo9 utilise maintenant votre choix partout où vous vous connectez.",
+      "failed": "Votre choix n’a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
+      "loadFailed": "Vos paramètres de langue n’ont pas pu être chargés.",
+      "retry": "Réessayer",
+      "loading": "Chargement de vos paramètres de langue"
+    }
   }
 }

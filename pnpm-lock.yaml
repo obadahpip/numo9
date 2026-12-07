@@ -26,6 +26,9 @@ importers:
       '@dnd-kit/utilities':
         specifier: 3.2.2
         version: 3.2.2(react@19.1.10)
+      '@numo9/i18n-format':
+        specifier: workspace:*
+        version: link:../packages/i18n-format
       '@numo9/ui':
         specifier: workspace:*
         version: link:../packages/ui

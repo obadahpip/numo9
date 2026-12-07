@@ -97,7 +97,7 @@ describe("LanguageSwitch", () => {
     setup();
     await user.click(screen.getByRole("button", { name: "Français (Canada)" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Your language couldn't be saved. Check your connection and try again.",
+      "Your language couldn't be saved. Verify your connection and try again.",
     );
     expect(refresh).not.toHaveBeenCalled();
     expect(document.cookie).toContain("numo9_locale=en-CA");
