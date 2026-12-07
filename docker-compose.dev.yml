@@ -24,7 +24,7 @@ x-dev-env: &dev-env
 
 services:
   postgres:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_DB: numo9
       POSTGRES_USER: numo9
@@ -71,7 +71,7 @@ services:
       retries: 10
 
   mailpit:
-    image: axllent/mailpit:v1.33.0
+    image: axllent/mailpit:v1.34.0
     ports:
       - "127.0.0.1:${MAILPIT_SMTP_HOST_PORT:-1025}:1025"
       - "127.0.0.1:${MAILPIT_UI_HOST_PORT:-8025}:8025"
@@ -82,7 +82,7 @@ services:
       retries: 10
 
   clamav:
-    image: clamav/clamav:1.5.4
+    image: clamav/clamav:1.5.5
     ports:
       - "127.0.0.1:${CLAMAV_HOST_PORT:-3310}:3310"
     volumes:
