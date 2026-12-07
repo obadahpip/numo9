@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2136   Remaining: 651   Progress: 76.64%
+TOTAL ATOMIC TASKS: 2787   Completed: 2137   Remaining: 650   Progress: 76.68%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2710,7 +2710,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-03-T06 — Engagement auto-creation (O-02) from purchase, status engaged (purchase = acceptance) with letter if template requires signature
 ✅ P-03-T07 — Failure/expiry handling (checkout.session.expired, async failure) → status + notify
 ✅ P-03-T08 — Portal API /api/v1/portal/services/ (list portal-visible, buy)
-❌ P-03-T09 — Portal shop UI + detail + success page
+✅ P-03-T09 — Portal shop UI + detail + success page
 ❌ P-03-T10 — Practice view: purchases list with status and links
 ❌ P-03-T11 — Not-onboarded and gated states (explicit messages)
 ❌ P-03-T12 — Tests: acceptance "checkout creates invoice and payment"; tax correct for ON org (HST 13 %) and QC org (GST+QST)

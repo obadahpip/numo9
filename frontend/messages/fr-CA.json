@@ -14497,5 +14497,65 @@
       "previous": "Mois précédent",
       "title": "Échéances du mois"
     }
+  },
+  "portalServices": {
+    "back": "Services",
+    "buyFor": "Acheter — {total}",
+    "buying": "Ouverture du paiement sécurisé…",
+    "cancelled": "Paiement annulé. Rien n'a été prélevé.",
+    "col": {
+      "date": "Date",
+      "service": "Service",
+      "status": "Statut",
+      "total": "Total"
+    },
+    "empty": "Votre comptable ne vend pas encore de services dans le portail.",
+    "engagementNote": "Un mandat avec {practice} commence lorsque le paiement est encaissé.",
+    "expired": {
+      "body": "La page de paiement s'est fermée avant le paiement. Rien n'a été prélevé ni créé.",
+      "title": "Paiement expiré"
+    },
+    "failed": {
+      "body": "Rien n'a été prélevé. {reason}",
+      "title": "Le paiement n'a pas abouti"
+    },
+    "fromPractice": "Services de {practice}",
+    "included": "Ce qui est inclus",
+    "intro": "Acheté ici, facturé par {practice}. Payé par carte ou par prélèvement préautorisé avec Stripe.",
+    "letterBody": "{practice} demande une lettre de mission signée : vous la signerez dans le portail après le paiement.",
+    "letterTitle": "Lettre de mission",
+    "loadError": "Les services n'ont pas pu être chargés. Réessayez dans un instant.",
+    "loading": "Chargement des services…",
+    "noPurchases": "Aucun achat pour le moment.",
+    "notFound": "Cet achat n'existe pas ou vous n'avez pas accès à celui-ci.",
+    "pending": {
+      "body": "Le prélèvement préautorisé prend de 3 à 5 jours ouvrables. Votre mandat commence lorsqu'il est encaissé; rien à faire pour l'instant.",
+      "title": "Paiement en attente"
+    },
+    "price": "Prix",
+    "priceChanged": {
+      "body": "{practice} a modifié ce prix depuis l'ouverture de la page. Le nouveau total est de {total}.",
+      "continue": "Continuer à {total}",
+      "title": "Prix modifié"
+    },
+    "purchases": "Vos achats",
+    "resumeCheckout": "Revenir au paiement",
+    "stripeNote": "Vous paierez sur la page sécurisée de Stripe.",
+    "success": {
+      "billRecorded": "La facture fournisseur {number} est enregistrée dans vos livres et marquée payée.",
+      "body": "Vous avez payé {total} à {practice} pour {service}. Votre reçu vous sera envoyé par courriel.",
+      "engagement": "Ouvrir le mandat {number}",
+      "title": "Paiement reçu"
+    },
+    "taxLine": "{name} {rate} %",
+    "taxNote": "Les prix sont avant taxes. Les taxes sont calculées pour votre province et affichées avant le paiement.",
+    "title": "Services",
+    "total": "Total",
+    "tryAgain": "Réessayer",
+    "waiting": {
+      "body": "Cette page se met à jour d'elle-même lorsque Stripe confirme le paiement.",
+      "title": "Confirmation de votre paiement…"
+    },
+    "statusWithEngagement": "{status} · {engagement}"
   }
 }

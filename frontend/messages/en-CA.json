@@ -14497,5 +14497,65 @@
       "previous": "Previous month",
       "title": "Deadlines this month"
     }
+  },
+  "portalServices": {
+    "back": "Services",
+    "buyFor": "Buy — {total}",
+    "buying": "Opening the secure checkout…",
+    "cancelled": "Checkout cancelled. Nothing was charged.",
+    "col": {
+      "date": "Date",
+      "service": "Service",
+      "status": "Status",
+      "total": "Total"
+    },
+    "empty": "Your accountant doesn't sell services in the portal yet.",
+    "engagementNote": "An engagement with {practice} starts when the payment clears.",
+    "expired": {
+      "body": "The checkout page closed before payment. Nothing was charged and nothing was created.",
+      "title": "Checkout expired"
+    },
+    "failed": {
+      "body": "Nothing was charged. {reason}",
+      "title": "Payment didn't go through"
+    },
+    "fromPractice": "Services from {practice}",
+    "included": "What's included",
+    "intro": "Bought here, billed by {practice}. Paid by card or pre-authorized debit through Stripe.",
+    "letterBody": "{practice} asks for a signed engagement letter: you'll sign it in the portal after paying.",
+    "letterTitle": "Engagement letter",
+    "loadError": "The services couldn't be loaded. Try again in a moment.",
+    "loading": "Loading services…",
+    "noPurchases": "Nothing bought yet.",
+    "notFound": "This purchase doesn't exist or isn't yours to see.",
+    "pending": {
+      "body": "Pre-authorized debit takes 3–5 business days. Your engagement starts when it clears; nothing to do now.",
+      "title": "Payment pending"
+    },
+    "price": "Price",
+    "priceChanged": {
+      "body": "{practice} changed this price since you opened the page. The new total is {total}.",
+      "continue": "Continue at {total}",
+      "title": "Price changed"
+    },
+    "purchases": "Your purchases",
+    "resumeCheckout": "Return to checkout",
+    "stripeNote": "You'll pay on Stripe's secure page.",
+    "success": {
+      "billRecorded": "Bill {number} is recorded in your books and marked paid.",
+      "body": "You paid {total} to {practice} for {service}. Your receipt is on its way by email.",
+      "engagement": "Open engagement {number}",
+      "title": "Payment received"
+    },
+    "taxLine": "{name} {rate} %",
+    "taxNote": "Prices are before tax. Tax is worked out for your province and shown before you pay.",
+    "title": "Services",
+    "total": "Total",
+    "tryAgain": "Try again",
+    "waiting": {
+      "body": "This page updates by itself when Stripe confirms the payment.",
+      "title": "Confirming your payment…"
+    },
+    "statusWithEngagement": "{status} · {engagement}"
   }
 }
