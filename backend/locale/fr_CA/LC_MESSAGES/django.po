@@ -35285,6 +35285,69 @@ msgstr "Les clients approuvent ou refusent factures fournisseurs, cycles de paie
 msgid "The person may open the organisation's client portal."
 msgstr "La personne peut ouvrir le portail client de l’organisation."
 
+#, fuzzy, python-format
+msgid "Pay run paid on %(date)s"
+msgstr "Paie versée le %(date)s"
+
+#, fuzzy, python-format
+msgid "Period %(start)s to %(end)s"
+msgstr "Période du %(start)s au %(end)s"
+
+msgid "Your organisation is read-only"
+msgstr "Votre organisation est en lecture seule"
+
+msgid "You can still view and export everything. Pay to make changes again."
+msgstr "Vous pouvez encore tout consulter et exporter. Payez pour pouvoir modifier de nouveau."
+
+msgid "Your Numo9 payment failed"
+msgstr "Votre paiement Numo9 a échoué"
+
+msgid "Update the payment method before the grace period ends."
+msgstr "Mettez à jour le mode de paiement avant la fin du délai de grâce."
+
+#, fuzzy, python-format
+msgid "Your trial ends in %(days)s day"
+msgid_plural "Your trial ends in %(days)s days"
+msgstr[0] "Votre essai se termine dans %(days)s jour"
+msgstr[1] "Votre essai se termine dans %(days)s jours"
+
+msgid "Choose a package to keep working without a break."
+msgstr "Choisissez un forfait pour continuer sans interruption."
+
+#, fuzzy, python-format
+msgid "Sign the engagement letter: %(title)s"
+msgstr "Signez la lettre de mission : %(title)s"
+
+#, fuzzy, python-format
+msgid "%(practice)s · version %(version)s"
+msgstr "%(practice)s · version %(version)s"
+
+#, fuzzy, python-format
+msgid "Approve the tax payment: %(label)s"
+msgstr "Approuvez le paiement d’impôt : %(label)s"
+
+#, fuzzy, python-format
+msgid "Started by %(person)s"
+msgstr "Lancé par %(person)s"
+
+#, fuzzy, python-format
+msgid "Send documents: %(title)s"
+msgstr "Envoyez des documents : %(title)s"
+
+#, fuzzy, python-format
+msgid "%(practice)s · %(done)s of %(total)s done"
+msgstr "%(practice)s · %(done)s sur %(total)s terminés"
+
+#, fuzzy, python-format
+msgid "%(count)s bill to pay"
+msgid_plural "%(count)s bills to pay"
+msgstr[0] "%(count)s facture fournisseur à payer"
+msgstr[1] "%(count)s factures fournisseurs à payer"
+
+#, python-format
+msgid "%(overdue)s overdue · the rest due within 7 days"
+msgstr "%(overdue)s en retard · les autres dues d’ici 7 jours"
+
 #~ msgid "See inventory analytics (best sellers, margins, ABC classes), export their lines and refresh them"
 #~ msgstr "Voir les analyses des stocks (meilleurs vendeurs, marges, classes ABC), exporter leurs lignes et les actualiser"
 

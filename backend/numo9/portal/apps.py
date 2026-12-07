@@ -11,3 +11,9 @@ class PortalConfig(AppConfig):
     name = "numo9.portal"
     label = "portal"
     verbose_name = _("Client portal")
+
+    def ready(self) -> None:
+        # "What needs you" (O-05-T03): the feed's sources; other apps (P-03) add theirs.
+        from .feed import register_sources
+
+        register_sources()

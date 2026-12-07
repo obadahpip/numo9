@@ -33555,3 +33555,66 @@ msgstr ""
 
 msgid "The person may open the organisation's client portal."
 msgstr ""
+
+#, python-format
+msgid "Pay run paid on %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Period %(start)s to %(end)s"
+msgstr ""
+
+msgid "Your organisation is read-only"
+msgstr ""
+
+msgid "You can still view and export everything. Pay to make changes again."
+msgstr ""
+
+msgid "Your Numo9 payment failed"
+msgstr ""
+
+msgid "Update the payment method before the grace period ends."
+msgstr ""
+
+#, python-format
+msgid "Your trial ends in %(days)s day"
+msgid_plural "Your trial ends in %(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a package to keep working without a break."
+msgstr ""
+
+#, python-format
+msgid "Sign the engagement letter: %(title)s"
+msgstr ""
+
+#, python-format
+msgid "%(practice)s · version %(version)s"
+msgstr ""
+
+#, python-format
+msgid "Approve the tax payment: %(label)s"
+msgstr ""
+
+#, python-format
+msgid "Started by %(person)s"
+msgstr ""
+
+#, python-format
+msgid "Send documents: %(title)s"
+msgstr ""
+
+#, python-format
+msgid "%(practice)s · %(done)s of %(total)s done"
+msgstr ""
+
+#, python-format
+msgid "%(count)s bill to pay"
+msgid_plural "%(count)s bills to pay"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(overdue)s overdue · the rest due within 7 days"
+msgstr ""
