@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Pay now block in invoice, reminder and statement emails (D-08)">
+<title>Numo9 wireframe — Pay now block in invoice, reminder and statement emails (D-08)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Emails with a “Pay now” block — invoice, reminder, statement (600 px email column)</text>
+<text x="24" y="64" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Shown only when online payments are active, the invoice is approved and the pay link is included (organisation → contact → invoice).</text>
+<text x="24" y="100" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Invoice email</text>
+<rect x="24" y="112" width="440" height="600" rx="8" fill="#F4F5F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="144" font-size="16" fill="#1F4E79" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<rect x="40" y="160" width="408" height="520" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="40" y="160" width="408" height="4" rx="0" fill="#1F4E79" stroke="#1F4E79" stroke-width="1"/>
+<text x="56" y="196" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Invoice 101 from Maple &amp; Pine Supply Co.</text>
+<text x="56" y="224" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Hello, here is the message the sender wrote…</text>
+<text x="56" y="256" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Amount due: $1,130.00 CAD</text>
+<text x="56" y="278" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Due: Jul 15, 2026</text>
+<rect x="56" y="300" width="376" height="150" rx="8" fill="#F9FAFB" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="72" y="328" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Pay online</text>
+<text x="72" y="350" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Card, Apple Pay / Google Pay or pre-authorized debit.</text>
+<rect x="72" y="364" width="200" height="40" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="172.0" y="388.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Pay $1,130.00 now</text>
+<text x="72" y="428" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Always pays the current version of the invoice.</text>
+<circle cx="444" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="444" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="56" y="474" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="136.0" y="494.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">View invoice</text>
+<text x="56" y="534" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The PDF is attached.</text>
+<text x="56" y="600" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Plain-text part:</text>
+<text x="56" y="620" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Pay online: https://app.numo9.ca/pay/k3Vf…Qw</text>
+<circle cx="444" cy="612" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="444" y="616" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="494" y="100" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Reminder (overdue)</text>
+<rect x="494" y="112" width="440" height="600" rx="8" fill="#F4F5F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="514" y="144" font-size="16" fill="#1F4E79" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<rect x="510" y="160" width="408" height="520" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="510" y="160" width="408" height="4" rx="0" fill="#1F4E79" stroke="#1F4E79" stroke-width="1"/>
+<text x="526" y="196" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Invoice 101-1 is 5 days overdue</text>
+<text x="526" y="224" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Hello, here is the message the sender wrote…</text>
+<text x="526" y="256" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Amount owing: $1,017.00 CAD</text>
+<text x="526" y="278" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Due: Jul 15, 2026</text>
+<rect x="526" y="300" width="376" height="150" rx="8" fill="#F9FAFB" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="542" y="328" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Pay online</text>
+<text x="542" y="350" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Card, Apple Pay / Google Pay or pre-authorized debit.</text>
+<rect x="542" y="364" width="200" height="40" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="642.0" y="388.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Pay $1,017.00 now</text>
+<text x="542" y="428" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Always pays the current version of the invoice.</text>
+<circle cx="914" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="914" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="526" y="474" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="606.0" y="494.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">View invoice</text>
+<text x="526" y="534" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The PDF is attached.</text>
+<text x="526" y="600" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Plain-text part:</text>
+<text x="526" y="620" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Pay online: https://app.numo9.ca/pay/k3Vf…Qw</text>
+<circle cx="914" cy="612" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="914" y="616" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="964" y="100" font-size="14" fill="#111111" font-weight="700" text-anchor="start">Statement</text>
+<rect x="964" y="112" width="440" height="600" rx="8" fill="#F4F5F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="984" y="144" font-size="16" fill="#1F4E79" font-weight="700" text-anchor="start">Maple &amp; Pine Supply Co.</text>
+<rect x="980" y="160" width="408" height="520" rx="0" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<rect x="980" y="160" width="408" height="4" rx="0" fill="#1F4E79" stroke="#1F4E79" stroke-width="1"/>
+<text x="996" y="196" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Statement for Birch Lane Bakery Ltd.</text>
+<text x="996" y="224" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Hello, here is the message the sender wrote…</text>
+<text x="996" y="256" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Amount due: $2,147.00 CAD</text>
+<text x="996" y="278" font-size="12" fill="#111111" font-weight="400" text-anchor="start">3 open invoices, oldest first</text>
+<rect x="996" y="300" width="376" height="150" rx="8" fill="#F9FAFB" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="1012" y="328" font-size="13" fill="#111111" font-weight="700" text-anchor="start">Pay online</text>
+<text x="1012" y="350" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Card, Apple Pay / Google Pay or pre-authorized debit.</text>
+<rect x="1012" y="364" width="200" height="40" rx="6" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="1112.0" y="388.0" font-size="12" fill="#FFFFFF" font-weight="600" text-anchor="middle">Pay $2,147.00 now</text>
+<text x="1012" y="428" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Always pays the current version of the invoice.</text>
+<circle cx="1384" cy="300" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1384" y="304" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="996" y="474" width="160" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="1076.0" y="494.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">View invoice</text>
+<text x="996" y="534" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">The statement PDF is attached.</text>
+<text x="996" y="600" font-size="11" fill="#5B6472" font-weight="700" text-anchor="start">Plain-text part:</text>
+<text x="996" y="620" font-size="11" fill="#111111" font-weight="400" text-anchor="start">Pay online: https://app.numo9.ca/pay/statement/9dQ…a1</text>
+<circle cx="1384" cy="612" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1384" y="616" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<text x="24" y="748" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">French (fr-CA): “Payer en ligne” · « Payer 1 130,00 $ maintenant » · « Règle toujours la version à jour de la facture. »</text>
+<circle cx="1410" cy="744" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1410" y="748" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<text x="24" y="776" font-size="12" fill="#B54708" font-weight="600" text-anchor="start">No block when: online payments not active · invoice not approved or void · nothing owing · the pay link is turned off for the organisation, the contact or this invoice.</text>
+<circle cx="1410" cy="772" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1410" y="776" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+</svg>

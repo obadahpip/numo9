@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Numo9 wireframe — Invoice viewer pay link (copy, QR preview, status) and pay-link settings (D-08)">
+<title>Numo9 wireframe — Invoice viewer pay link (copy, QR preview, status) and pay-link settings (D-08)</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="40" font-size="20" fill="#111111" font-weight="700" text-anchor="start">Invoice 101-1 — pay link on the invoice page; settings at organisation and contact level</text>
+<rect x="24" y="64" width="880" height="330" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="44" y="96" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Pay link</text>
+<rect x="130" y="82" width="80" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="170.0" y="97" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Active</text>
+<circle cx="890" cy="74" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="78" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">1</text>
+<rect x="44" y="112" width="560" height="34" rx="6" fill="#F9FAFB" stroke="#D0D5DD" stroke-width="1"/>
+<text x="56" y="134" font-size="12" fill="#111111" font-weight="400" text-anchor="start">https://app.numo9.ca/pay/k3VfY2…Qw</text>
+<rect x="616" y="113" width="96" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="664.0" y="133.0" font-size="12" fill="#111111" font-weight="600" text-anchor="middle">Copy link</text>
+<text x="724" y="134" font-size="11" fill="#067647" font-weight="600" text-anchor="start">Copied ✓ (announced)</text>
+<circle cx="890" cy="128" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="132" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">2</text>
+<rect x="44" y="164" width="120" height="120" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+<rect x="44.0" y="164.0" width="40.0" height="40.0" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="49.714285714285715" y="169.71428571428572" width="28.571428571428573" height="28.571428571428573" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="55.42857142857143" y="175.42857142857142" width="17.142857142857142" height="17.142857142857142" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="124.0" y="164.0" width="40.0" height="40.0" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="129.71428571428572" y="169.71428571428572" width="28.571428571428573" height="28.571428571428573" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="135.42857142857144" y="175.42857142857142" width="17.142857142857142" height="17.142857142857142" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="44.0" y="244.0" width="40.0" height="40.0" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="49.714285714285715" y="249.71428571428572" width="28.571428571428573" height="28.571428571428573" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="55.42857142857143" y="255.42857142857144" width="17.142857142857142" height="17.142857142857142" rx="0" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="44.0" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="44.0" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="44.0" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="49.7" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="49.7" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="49.7" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="49.7" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="55.4" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="55.4" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="55.4" y="221.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="55.4" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="61.1" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="61.1" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="66.9" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="66.9" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="66.9" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="72.6" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="72.6" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="72.6" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="78.3" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="78.3" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="78.3" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="84.0" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="84.0" y="221.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="84.0" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="169.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="186.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="89.7" y="255.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="164.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="249.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="272.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="95.4" y="278.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="164.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="175.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="181.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="186.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="198.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="204.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="266.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="272.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="101.1" y="278.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="175.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="181.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="186.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="192.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="266.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="106.9" y="272.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="164.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="169.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="175.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="181.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="186.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="192.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="198.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="204.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="221.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="249.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="255.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="112.6" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="221.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="249.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="266.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="118.3" y="278.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="124.0" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="124.0" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="124.0" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="124.0" y="266.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="124.0" y="272.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="129.7" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="129.7" y="249.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="129.7" y="255.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="129.7" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="129.7" y="266.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="129.7" y="272.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="135.4" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="135.4" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="135.4" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="135.4" y="249.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="135.4" y="255.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="135.4" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="141.1" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="141.1" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="141.1" y="272.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="146.9" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="146.9" y="221.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="146.9" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="146.9" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="146.9" y="249.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="146.9" y="266.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="152.6" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="152.6" y="226.9" width="5.7" height="5.7" fill="#111111"/>
+<rect x="152.6" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="152.6" y="261.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="152.6" y="278.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="209.7" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="215.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="221.1" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="232.6" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="238.3" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="244.0" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="255.4" width="5.7" height="5.7" fill="#111111"/>
+<rect x="158.3" y="278.3" width="5.7" height="5.7" fill="#111111"/>
+<text x="184" y="184" font-size="12" fill="#111111" font-weight="600" text-anchor="start">QR preview — the code printed on the PDF</text>
+<text x="184" y="206" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Always pays the current version; the same link on every revision.</text>
+<text x="184" y="228" font-size="12" fill="#5B6472" font-weight="400" text-anchor="start">Viewed 3 times · last viewed Jul 2, 2026</text>
+<circle cx="890" cy="190" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="194" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">3</text>
+<rect x="184" y="248" width="18" height="18" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="212" y="262" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Include the pay link on this invoice's emails and PDF</text>
+<text x="212" y="282" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Default from Birch Lane Bakery Ltd.: included</text>
+<circle cx="890" cy="258" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="890" y="262" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">4</text>
+<text x="44" y="330" font-size="12" fill="#111111" font-weight="700" text-anchor="start">Other states:</text>
+<rect x="140" y="316" width="150" height="22" rx="11" fill="#F2F4F7" stroke="#D0D5DD" stroke-width="1"/>
+<text x="215.0" y="331" font-size="11" fill="#344054" font-weight="600" text-anchor="middle">Not included</text>
+<rect x="300" y="316" width="190" height="22" rx="11" fill="#FFFAEB" stroke="#FEDF89" stroke-width="1"/>
+<text x="395.0" y="331" font-size="11" fill="#B54708" font-weight="600" text-anchor="middle">Online payments off</text>
+<rect x="500" y="316" width="110" height="22" rx="11" fill="#ECFDF3" stroke="#ABEFC6" stroke-width="1"/>
+<text x="555.0" y="331" font-size="11" fill="#067647" font-weight="600" text-anchor="middle">Paid</text>
+<rect x="620" y="316" width="110" height="22" rx="11" fill="#FEF3F2" stroke="#FECDCA" stroke-width="1"/>
+<text x="675.0" y="331" font-size="11" fill="#B42318" font-weight="600" text-anchor="middle">Revoked</text>
+<text x="44" y="370" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Revoked → the next approval or “Create chain link” issues a new one; old emails stop working.</text>
+<rect x="940" y="64" width="476" height="160" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="960" y="96" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Settings ▸ Payments — Pay links</text>
+<rect x="960" y="112" width="18" height="18" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="988" y="126" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Include a pay link on invoices, reminders and statements</text>
+<text x="988" y="146" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Organisation default; contacts and invoices can override it.</text>
+<circle cx="1402" cy="74" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="78" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">5</text>
+<rect x="940" y="244" width="476" height="150" rx="8" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="960" y="276" font-size="15" fill="#111111" font-weight="700" text-anchor="start">Contact — Birch Lane Bakery Ltd. — Pay link</text>
+<rect x="960" y="292" width="220" height="32" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="1"/>
+<text x="972" y="313" font-size="12" fill="#111111" font-weight="400" text-anchor="start">Use organisation default ▾</text>
+<text x="960" y="346" font-size="11" fill="#5B6472" font-weight="400" text-anchor="start">Options: Use organisation default (on) · Always include · Never include</text>
+<circle cx="1402" cy="254" r="11" fill="#FFD100" stroke="#111111" stroke-width="1.5"/>
+<text x="1402" y="258" font-size="11" fill="#111111" font-weight="800" text-anchor="middle">6</text>
+</svg>
