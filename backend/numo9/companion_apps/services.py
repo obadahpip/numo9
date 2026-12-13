@@ -213,3 +213,81 @@ def install(
             raise
         return found, False
     return installation, True
+
+
+# ---- uninstall (W-02-T11) ----------------------------------------------------------------------
+
+
+def revoke_tokens(application: Any) -> int:
+    """Revoke every access and refresh token of the client (RFC 7009 semantics, as
+    ``/oauth/revoke/``): the next call with any of them answers 401."""
+    from oauth2_provider.models import get_access_token_model, get_refresh_token_model
+
+    if application is None:
+        return 0
+    count = 0
+    refresh_model = get_refresh_token_model()
+    for refresh in refresh_model.objects.filter(application=application, revoked__isnull=True):
+        refresh.revoke()
+        count += 1
+    for access in get_access_token_model().objects.filter(application=application):
+        access.revoke()
+        count += 1
+    return count
+
+
+def end_installation(
+    installation: AppInstallation, *, user: Any = None, reason: str = "uninstalled"
+) -> AppInstallation:
+    """The uninstall itself, in the caller's transaction (also the incident command's)."""
+    from numo9.public_api import oauth
+
+    from .webhooks import unsubscribe
+
+    now = timezone.now()
+    client = installation.oauth_client
+    revoked = revoke_tokens(installation.oauth_application)
+    if client is not None and client.disabled_at is None:
+        oauth.disable(client)
+    hooks = unsubscribe(installation, now)
+    installation.status = InstallStatus.UNINSTALLED
+    installation.uninstalled_at = now
+    installation.uninstalled_by = user if getattr(user, "pk", None) else None
+    installation.oauth_application = None
+    installation.client_secret = ""
+    installation.pending_version = None
+    installation.save()
+    if installation.billing == Billing.ADDON:
+        _addon_event(installation, "companion_app.addon.ended")
+    audit.record(
+        "companion_apps.installation.uninstalled",
+        obj=installation,
+        actor=user,
+        meta={
+            "app": installation.app.key,
+            "tokens_revoked": revoked,
+            "webhooks_removed": hooks,
+            "billing": installation.billing,
+            "reason": reason,
+        },
+    )
+    return installation
+
+
+def uninstall(organisation: Any, key: str, *, user: Any) -> AppInstallation:
+    """Uninstall ``key`` (ADR-0022 § Uninstall): one transaction — tokens revoked and the client
+    disabled, webhook endpoints removed with their pending deliveries, an add-on ended (outbox for
+    Stripe), status ``uninstalled`` with who and when, audit. Records the app created stay."""
+    app = app_by_key(key)
+    if not can_manage(user, organisation):
+        raise api_error(errors.NOT_ALLOWED)
+    with transaction.atomic(), org_context(organisation):
+        installation = (
+            AppInstallation.objects.select_for_update()
+            .filter(app=app, deleted_at__isnull=True)
+            .exclude(status=InstallStatus.UNINSTALLED)
+            .first()
+        )
+        if installation is None:
+            raise api_error(errors.NOT_INSTALLED, app=app.display_name())
+        return end_installation(installation, user=user)

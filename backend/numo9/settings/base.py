@@ -1003,6 +1003,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.yearend.daily",
         "schedule": crontab(minute=17),
     },
+    # Companion-app add-ons (W-02-T11): apply add-on starts / ends from the outbox.
+    "numo9.companion_apps.addon_billing": {
+        "task": "numo9.companion_apps.addon_billing",
+        "schedule": crontab(minute="*/5"),
+    },
     # Lead retention (Q-02-T09): anonymise old leads, delete old spam — daily at 03:41.
     "numo9.leads.retention": {
         "task": "numo9.leads.retention",
