@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2449   Remaining: 338   Progress: 87.87%
+TOTAL ATOMIC TASKS: 2787   Completed: 2450   Remaining: 337   Progress: 87.91%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3414,7 +3414,7 @@ Phase H Hypercare and Warranty  (44 atomic tasks)
 ❌ T-05H-T29 — Mobile fix pipeline: OTA for JS-only fixes, binary resubmission for native fixes, store review tracking
 ❌ T-05H-T30 — Tenant-isolation sweep re-run through production mobile build against staging data
 ❌ T-05H-T31 — Statutory calendar for 12 months (January year change: CPP/CPP2/EI/QPP/QPIP constants, T4127 January edition, provincial rates; July: T4127 July edition; quarterly: tax rate notices, CCA class changes, Bank of Canada FX source check) published to client   [backend/numo9/support/statutory_calendar.py (January year change CPP/CPP2/EI/QPP/QPIP + T4127 January + provincial rates, T4127 July, quarterly rate notices/CCA classes/Bank of Canada FX source check, preparation dates), manage.py statutory_calendar, A-08 job numo9.support.statutory_reminders (daily; one statutory-update ticket per event, once), published page docs/runbook/statutory-calendar.md (2027); tests/test_support_statutory_calendar.py 4 passed; missing for ✅: calendar shared with and confirmed by the client; editions' exact publication dates confirmed against CRA/RQ notices]
-❌ T-05H-T32 — Statutory update loader & diff: manage.py statutory_diff --edition comparing new vs current constants/tables/rates/classes, producing a human-readable diff for client confirmation (Agreement 9.1(c))
+✅ T-05H-T32 — Statutory update loader & diff: manage.py statutory_diff --edition comparing new vs current constants/tables/rates/classes, producing a human-readable diff for client confirmation (Agreement 9.1(c))   [backend/numo9/support/statutory.py (edition bundle: N-12 payroll file, sales-tax components, CCA classes, corporate rates; compared with the data in force on the effective date, reusing payroll.diff.diff_documents), manage.py statutory_diff --edition [--json], docs/runbook/cra-tables-update.md#statutory-diff; tests/test_support_statutory_diff.py 8 passed (test edition: exactly the 5 changed values listed, added values, bad files refused)]
 ❌ T-05H-T33 — Quarterly statutory release procedure (template atomic task): load edition as effective-dated data → run compliance fixtures (40 payroll scenarios, provincial tax matrix, GST/QST lines, CCA fixtures, T2 fixture, XSD) → release notes → client confirmation → publish before effective date
 ❌ T-05H-T34 — First scheduled update rehearsal (January 2027 year-change data set on staging)
 ❌ T-05H-T35 — Warranty feature-adjustment intake: form + register (request, module, Schedule A item, effort vs task-card comparison, decision: adjustment / change request per 12.3 & §11, target release)
