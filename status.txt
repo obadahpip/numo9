@@ -3383,7 +3383,7 @@ Phase H Hypercare and Warranty  (44 atomic tasks)
 ================================================================================
 
 [T-05H]
-❌ T-05H-T01 — Hypercare plan & runbook section: windows, roles (incident lead, on-call engineer, comms), overlap hours, escalation path
+❌ T-05H-T01 — Hypercare plan & runbook section: windows, roles (incident lead, on-call engineer, comms), overlap hours, escalation path   [docs/runbook/hypercare.md: windows, roles, ET business-day clock, overlap 08:00–12:00 ET (Amman 15–19 EDT / 16–20 EST), severity targets, escalation path, daily routine; mkdocs --strict build OK; missing for ✅: runbook section approved by the project lead and the client]
 ❌ T-05H-T02 — Contact & escalation matrix (client decision-maker, backup, GMA on-call rota for weeks 9 and 13)
 ❌ T-05H-T03 — Severity matrix and SLA definitions confirmed with client (table above), timezone rule (ET business days)
 ❌ T-05H-T04 — GitHub issue forms (defect, request, warranty adjustment, statutory update), labels, "Hypercare" project board with SLA fields

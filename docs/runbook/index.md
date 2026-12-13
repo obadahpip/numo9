@@ -16,6 +16,7 @@ feature can follow it at 3 a.m.
 | [Tax-payment provider outage](tax-provider-outage.md) | The tax-payment provider is down |
 | [CRA tables and rates update](cra-tables-update.md) | January/July payroll editions, rate changes (warranty quarterly updates) |
 | [Cut-over and rollback](cutover.md) | The go-live cut-over: steps, owners, checks, rollback per step |
+| [Hypercare and warranty](hypercare.md) | The two hypercare windows and the warranty: roles, overlap hours, severity targets, escalation |
 | [Operations runbook (billing, payments, tax-payment incidents)](../operations/runbook.md) | Detailed Stripe billing, online payments and tax-payment provider incidents (Phases 0–4) |
 
 Alert rules link to their entries; CI (`tools/docs/check_runbook_links.py`) fails when a rule has
