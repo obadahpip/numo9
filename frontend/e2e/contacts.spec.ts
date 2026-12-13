@@ -214,3 +214,58 @@ test("merge dialog: choose fields, see what moves, merge", async ({ page }) => {
   ).toBeVisible();
   expect(body).toMatchObject({ survivor: C1, merged: C2, field_sources: { legal_name: "merged" } });
 });
+
+test("form: possible duplicates show within 300 ms of the last keystroke (B-01-T16)", async ({
+  page,
+}) => {
+  await mockList(page);
+  const asked: URLSearchParams[] = [];
+  await page.route("**/api/v1/o/acme/contacts/duplicates?*", (r) => {
+    const params = new URL(r.request().url()).searchParams;
+    asked.push(params);
+    const name = (params.get("q") ?? "").toLowerCase();
+    return r.fulfill({
+      json: {
+        results: name.startsWith("maple")
+          ? [
+              {
+                contact: summary(C1, "Maple Leaf Supply Ltd.", ["supplier"]),
+                reasons: ["name"],
+                similarity: 0.91,
+                exact: false,
+              },
+            ]
+          : [],
+      },
+    });
+  });
+  await page.goto(`/o/${ORG}/contacts/new`);
+  await expect(page.getByRole("heading", { name: "New contact", level: 1 })).toBeVisible();
+  // Timestamps taken in the page: the last input event and the panel's first paint.
+  await page.evaluate(() => {
+    const w = window as unknown as { lastInput: number; panelAt: number };
+    w.lastInput = 0;
+    w.panelAt = 0;
+    document.addEventListener("input", () => (w.lastInput = performance.now()), true);
+    new MutationObserver(() => {
+      if (!w.panelAt && document.querySelector("[data-testid=duplicate-panel]")) {
+        w.panelAt = performance.now();
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  await page.getByLabel("Name", { exact: true }).pressSequentially("Maple Leaf", { delay: 40 });
+  const panel = page.getByTestId("duplicate-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "Possible duplicates (1)" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: /Maple Leaf Supply Ltd\./ })).toBeVisible();
+  const elapsed = await page.evaluate(() => {
+    const w = window as unknown as { lastInput: number; panelAt: number };
+    return w.panelAt - w.lastInput;
+  });
+  expect(elapsed).toBeGreaterThan(0);
+  expect(elapsed).toBeLessThan(300);
+  // Debounced: one request for the whole word, not one per keystroke.
+  expect(asked.length).toBeLessThanOrEqual(2);
+  expect(asked.at(-1)?.get("q")).toBe("Maple Leaf");
+  await expectAccessible(page);
+});

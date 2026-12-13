@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2409   Remaining: 378   Progress: 86.44%
+TOTAL ATOMIC TASKS: 2787   Completed: 2410   Remaining: 377   Progress: 86.47%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -224,7 +224,7 @@ Phase 0 Foundation and SaaS Core  (443 atomic tasks)  — 10 server tasks moved 
 ✅ B-01-T07 — Province tax hint resolver (QC → GST+QST, ON → HST13, BC → GST+PST …) exposed for G-02
 ✅ B-01-T09 — Custom field definitions + values (JSONB validated by definition schema)
 ✅ B-01-T10 — Duplicate detection service (trigram name similarity ≥0.6, exact email/BN/tax ID)
-❌ B-01-T16 — Live duplicate panel while typing (debounced)   [panel + debounced check built (frontend/src/contacts), Vitest: shows in < 300 ms, axe clean; ✅ once the B-01-T15 contact form mounts it on the B-01-T11 /duplicates API and the Playwright check runs]
+✅ B-01-T16 — Live duplicate panel while typing (debounced)   [mounted on the B-01-T15 form on /contacts/duplicates; Playwright e2e/contacts.spec.ts: panel < 300 ms after the last keystroke, one debounced request]
 ✅ B-01-T18 — i18n keys, Canadian terms (Province, Postal code), a11y review   [i18n lint, FormatJS + makemessages catalogues, glossary lint and axe on the duplicate panel pass; review in docs/design/accessibility.md; list/form screens join the page a11y suite with B-01-T14/T15]
 ✅ B-01-T19 — Gap tests gap-19/20 + QC → GST+QST fixture   [gap-19 and gap-20 tests + QC → GST+QST fixture pass (tests/test_contacts_gaps.py); exemption certificate and credit override join gap-20 with B-01-T08/T13]
 
