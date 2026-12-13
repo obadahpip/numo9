@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2427   Remaining: 360   Progress: 87.08%
+TOTAL ATOMIC TASKS: 2787   Completed: 2428   Remaining: 359   Progress: 87.12%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3343,7 +3343,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T09 — Token scope enforcement middleware for installation tokens (endpoint scope map; 403 on outside scope, 402 when entitlement lapses)   [public_api/guards.py (principal guards + endpoint_scope_map from the URLconf), companion_apps/enforcement.py (suspended/switched-off 403, lapsed product 402, then W-01 scope 403); generated sweep tests/test_companion_apps_enforcement.py: every endpoint × every non-granted scope → 403]
 ✅ W-02-T10 — Webhook binding: subscriptions created from manifest on install; deliveries check installation status at send   [companion_apps/webhooks.py (manifest endpoints on install, InstallationWebhook binding), public_api.delivery SEND_GUARDS (send/pause/drop at send time); tests/test_companion_apps_webhooks.py with Celery-free worker calls (fan_out/deliver_due)]
 ✅ W-02-T11 — Uninstall service: revoke tokens (RFC 7009), delete subscriptions, end entitlement add-on (Stripe proration if paid), status uninstalled, keep data, audit — single transaction + outbox for Stripe   [services.uninstall/end_installation: tokens revoked (RFC 7009 semantics) + client disabled, webhooks removed, add-on ended via outbox (companion_app.addon.ended; billing.py consumer, CAD 0.00 needs no Stripe call), status uninstalled, data kept, audit; revoke_installation incident command; tests/test_companion_apps_uninstall.py. Paid-add-on Stripe item/proration is a BILLING_HANDLERS seam: no paid app exists (pricing = client input)]
-❌ W-02-T12 — Re-install idempotency (new installation row, old kept for history) and re-consent on version scope change
+✅ W-02-T12 — Re-install idempotency (new installation row, old kept for history) and re-consent on version scope change   [services.install (active → same row; after uninstall → new row on the latest version with fresh consent) + services.history; tests/test_companion_apps_reinstall.py]
 ❌ W-02-T13 — Version upgrade flow: new scopes → pending_consent; old version continues until accept or retirement deadline
 ❌ W-02-T14 — Kill switches: platform-level per app/version, org-level suspend; suspended → tokens rejected, webhooks paused
 ❌ W-02-T15 — Demo organisation sandbox mode: installs on demo orgs flagged, writes allowed only to demo data, excluded from metrics (U-07 rules)

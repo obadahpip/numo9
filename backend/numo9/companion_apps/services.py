@@ -22,6 +22,11 @@ re-consent, upgrade, kill switches — ADR-0022 § Installation).
    runtime); the audit log records ``companion_apps.installation.installed``.
 
 Installations on demo organisations are ``sandbox`` (U-07, T15).
+
+Re-installing (T12): while an installation is active, installing again returns it unchanged
+(idempotent); after an uninstall it creates a **new** installation of the latest approved
+version, with a new consent to that version's scopes (re-consent when they changed) — the
+uninstalled row stays (``history``).
 """
 
 from __future__ import annotations
@@ -291,3 +296,17 @@ def uninstall(organisation: Any, key: str, *, user: Any) -> AppInstallation:
         if installation is None:
             raise api_error(errors.NOT_INSTALLED, app=app.display_name())
         return end_installation(installation, user=user)
+
+
+# ---- re-install and history (W-02-T12) ---------------------------------------------------------
+
+
+def history(organisation: Any, app: CompanionApp) -> list[AppInstallation]:
+    """Every installation of ``app`` in ``organisation``, newest first — uninstalled ones too
+    (re-installing creates a new row; the old one is kept for history)."""
+    with org_context(organisation):
+        return list(
+            AppInstallation.objects.filter(app=app, deleted_at__isnull=True)
+            .select_related("app_version", "consent_by", "uninstalled_by")
+            .order_by("-created_at", "-pk")
+        )
