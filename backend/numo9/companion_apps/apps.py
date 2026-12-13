@@ -34,6 +34,10 @@ class CompanionAppsConfig(AppConfig):
 
         install_upgrades()  # T13: a new approved version upgrades or waits for consent
 
+        from numo9.audit.query import register_scope
+
+        register_scope("apps", ("companion_apps.AppInstallation",))  # audit log: app events
+
         from numo9.tenancy.sweep import SWEEP_FACTORIES
 
         SWEEP_FACTORIES.setdefault("companion_apps.AppInstallation", _sweep_installation)

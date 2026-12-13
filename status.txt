@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2432   Remaining: 355   Progress: 87.26%
+TOTAL ATOMIC TASKS: 2787   Completed: 2433   Remaining: 354   Progress: 87.30%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3348,7 +3348,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T14 — Kill switches: platform-level per app/version, org-level suspend; suspended → tokens rejected, webhooks paused   [companion_apps/killswitch.py: platform per app / per version, organisation suspend/resume (audited); token guard 403 + webhook pause; tests/test_companion_apps_killswitch.py]
 ✅ W-02-T15 — Demo organisation sandbox mode: installs on demo orgs flagged, writes allowed only to demo data, excluded from metrics (U-07 rules)   [sandbox flag on demo installs, writes confined to the demo's own data, metrics.install_counts excludes sandboxes/demos, token refused once the org stops being a demo; tests/test_companion_apps_sandbox.py]
 ✅ W-02-T16 — API: GET/POST /api/v1/apps/, GET /api/v1/apps/{key}, POST /api/v1/apps/{key}/install, POST /api/v1/apps/{key}/uninstall, GET /api/v1/apps/installations/{id}/activity with OpenAPI docs   [/api/v1/o/<org>/apps/ (list, detail, install, uninstall, accept-upgrade, suspend, resume, installations/<id>/activity) — companion_apps/api.py, presenter.py, activity.py; drf-spectacular docs; Schemathesis contract tests of the read operations + flow tests + tenant sweep in tests/test_companion_apps_api.py; permission_check 0 problems]
-❌ W-02-T17 — Console API & permissions for Platform Owner (/api/platform/v1/companion-apps/…), Platform-only role
+✅ W-02-T17 — Console API & permissions for Platform Owner (/api/platform/v1/companion-apps/…), Platform-only role   [/api/v1/platform/companion-apps/… (list, register, lint, detail/status, approve version, kill per app/version, installations) — companion_apps/console.py; permission platform.apps.manage (Platform owner); role-matrix tests/test_companion_apps_console.py: org users and practice staff 404, support 403, owner 200]
 ❌ W-02-T18 — Wireframes + Figma for catalogue, detail, consent, uninstall, activity, console screens (EN/FR copy)
 ❌ W-02-T19 — Org UI: Settings › Numo9 apps catalogue with tile states (installed/available/included/add-on/coming soon)
 ❌ W-02-T20 — Org UI: app detail + install consent dialog (ScopeList, billing summary)

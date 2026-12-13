@@ -11,7 +11,9 @@ log (``PlatformAudited``):
   webhook events, its status (draft → approved → retired), who approved it and when, a
   retirement deadline, a per-version kill switch. An approved manifest never changes.
 
-Organisation records (``OrgOwnedModel``, row-level security):
+Organisation records (``OrgOwnedModel``; ``AppInstallation`` without row-level security, like
+``public_api.OAuthClient``: token checks and platform jobs find it across organisations — it
+holds no business data; ``InstallationWebhook`` with it):
 
 - ``AppInstallation`` (T04) — one organisation's installation of an app (see its docstring);
   at most one per organisation and app that is not uninstalled (a database constraint).
@@ -335,7 +337,11 @@ class AppInstallation(AuditedModel, OrgOwnedModel):
     """One organisation's installation of a companion app: the version it runs, its status,
     the scopes the organisation consented to (who and when), the W-01 OAuth client bound to it,
     how it is billed, whether it is a demo sandbox, and its health. At most one installation per
-    organisation and app is not uninstalled; uninstalled rows stay for history."""
+    organisation and app is not uninstalled; uninstalled rows stay for history.
+
+    No row-level security, by design (like ``OAuthClient``): the token guard and the platform
+    console / jobs find installations across organisations; every organisation read goes through
+    the organisation-scoped manager. The client secret is encrypted (S-03)."""
 
     audit_masked = frozenset({"client_secret"})
     audit_exclude = frozenset({"last_call_at", "last_success_at", "failure_count", "failing_since"})

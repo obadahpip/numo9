@@ -66,7 +66,8 @@ surface the client ruled out, option 2 breaks driver 2 and duplicates authorisat
 
 ### Installation (organisation records)
 
-- **`AppInstallation`** (`OrgOwnedModel`, row-level security) — app, app version, `status`
+- **`AppInstallation`** (`OrgOwnedModel`; no row-level security, like the W-01 `OAuthClient`:
+  token checks and platform jobs find it across organisations, it holds no business data) — app, app version, `status`
   `installed | suspended | uninstalled`, `granted_scopes`, consent (`consent_by`, `consent_at`),
   the W-01 `OAuthClient` and its DOT `Application`, billing `included | addon`, `sandbox`
   (demo organisations), an optional `pending_version` (upgrade waiting for consent), health
