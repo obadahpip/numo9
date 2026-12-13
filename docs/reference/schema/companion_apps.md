@@ -12,6 +12,7 @@ erDiagram
     companion_apps_appinstallation }o--o| oauth2_provider_application : "oauth_application"
     companion_apps_appinstallation }o--o| companion_apps_appversion : "pending_version"
     companion_apps_appversion }o--|| companion_apps_companionapp : "app"
+    companion_apps_companionapp |o--|| catalogue_product : "product"
 ```
 
 ## `companion_apps_appinstallation` — App installation { #companion-apps-appinstallation }
@@ -92,6 +93,9 @@ Model `companion_apps.CompanionApp` · platform-wide.
 | `description` | JSON | no | {"en": …, "fr": …}. |  |
 | `publisher` | Char(20) | no | Always numo9: only Numo9-owned apps can be registered. |  |
 | `icon` | Char(40) | no | Icon. |  |
+| `product_id` | OneToOne | yes | The U-01 product the app is sold as (kind companion, code app.<key>) (unique). | `catalogue_product` (PROTECT) |
+| `included_in_founding` | Boolean | no | The founding-1,000 'all products' rule (U-08) covers this app. |  |
+| `addon_price_monthly` | Decimal(8,2) | yes | Empty: not sold as an add-on (only when the package includes it). |  |
 | `status` | Char(16) | no | Status. Choices: `draft`, `available`, `planned`, `retired`. |  |
 | `sort` | PositiveInteger | no | Sort order. |  |
 | `disabled_at` | DateTime | yes | Platform kill switch: every installation's calls are refused while set. |  |

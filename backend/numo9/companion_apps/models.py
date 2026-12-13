@@ -5,8 +5,8 @@ log (``PlatformAudited``):
 
 - ``CompanionApp`` (T03) — one Numo9-owned app: its stable ``key``, names and descriptions EN/FR,
   publisher (always ``numo9``: a database check constraint, besides the manifest schema and the
-  registration service), the U-01 product it is sold as, its life-cycle ``status``, the founding
-  flag and the add-on price, the platform kill switch.
+  registration service), the U-01 product it is sold as (T05, ``products.py``), its life-cycle
+  ``status``, the founding flag and the add-on price (T05), the platform kill switch.
 - ``AppVersion`` (T03) — one version of an app's manifest: the manifest snapshot, its scopes and
   webhook events, its status (draft → approved → retired), who approved it and when, a
   retirement deadline, a per-version kill switch. An approved manifest never changes.
@@ -90,6 +90,28 @@ class CompanionApp(PlatformAudited, models.Model):
         help_text=_("Always numo9: only Numo9-owned apps can be registered."),
     )
     icon = models.CharField(_("icon"), max_length=40, default="app")
+    product = models.OneToOneField(
+        "catalogue.Product",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="companion_app",
+        verbose_name=_("product"),
+        help_text=_("The U-01 product the app is sold as (kind companion, code app.<key>)."),
+    )
+    included_in_founding = models.BooleanField(
+        _("included in the founding offer"),
+        default=True,
+        help_text=_("The founding-1,000 'all products' rule (U-08) covers this app."),
+    )
+    addon_price_monthly = models.DecimalField(
+        _("add-on price a month (CAD)"),
+        max_digits=8,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text=_("Empty: not sold as an add-on (only when the package includes it)."),
+    )
     status = models.CharField(
         _("status"), max_length=16, choices=AppStatus.choices, default=AppStatus.DRAFT
     )
@@ -126,6 +148,11 @@ class CompanionApp(PlatformAudited, models.Model):
             ),
             models.CheckConstraint(
                 condition=models.Q(key__regex=APP_KEY.pattern), name="companion_apps_key_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(addon_price_monthly__isnull=True)
+                | models.Q(addon_price_monthly__gte=0),
+                name="companion_apps_price_not_negative",
             ),
         ]
 

@@ -26,8 +26,10 @@ no organisation                            none         ``no_organisation``
 
 **Products** entitled: the subscription's package (``trialing`` / ``demo`` / no subscription
 without a package: ``settings.NUMO9_TRIAL_PACKAGE`` / ``NUMO9_DEMO_PACKAGE``, else every active
-product), plus every active product when ``founding`` (U-08 — products that ship later included),
-plus ``override["products"]``, plus each unexpired ``EntitlementOverride``, plus the free sets
+product), plus every active product when ``founding`` (U-08 — products that ship later
+included; companion apps only when marked ``included_in_founding``, W-02), plus
+``override["products"]``, plus the add-ons of ``providers.ADDON_PROVIDERS`` (companion apps
+installed as add-ons, W-02), plus each unexpired ``EntitlementOverride``, plus the free sets
 (Practice, Client portal — in every package). Planned products are never entitled (not shipped).
 
 **Features**: in ``full`` mode every key of the entitled products; in ``read_only`` mode only their
@@ -248,11 +250,14 @@ def resolve_entitlements(
     else:
         products = _package_products(package)
 
+    from .providers import addon_products, founding_excluded
+
     founding = bool(subscription and subscription.founding)
-    if founding:
-        products |= active
+    if founding:  # U-08: every active product, companion apps only when marked (W-02-T05)
+        products |= active - founding_excluded()
     if subscription is not None:
         products |= set(subscription.extra_products)
+    products |= addon_products(organisation, now)  # W-02: companion apps installed as add-ons
     for grant in active_overrides(organisation, now):
         products.add(grant.product.code)
         if valid_until is None or grant.expires_at < valid_until:

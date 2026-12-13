@@ -10,3 +10,8 @@ class CompanionAppsConfig(AppConfig):
     name = "numo9.companion_apps"
     label = "companion_apps"
     verbose_name = _("Companion apps")
+
+    def ready(self) -> None:
+        from .products import connect_signals
+
+        connect_signals()  # T05: the app product in the entitlement engine (add-ons, founding)
