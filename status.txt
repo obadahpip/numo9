@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2419   Remaining: 368   Progress: 86.80%
+TOTAL ATOMIC TASKS: 2787   Completed: 2420   Remaining: 367   Progress: 86.83%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3325,7 +3325,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T01 — ADR-006 "Companion apps": first-party only, OAuth model, scope binding, entitlement model, uninstall semantics   [docs/adr/0022-companion-apps.md (plan 'ADR-006'; repository numbering is sequential); accepted when the PR is merged; mkdocs nav + ADR index; mkdocs build --strict green]
 ✅ W-02-T02 — Manifest JSON Schema (key, name{en,fr}, description{en,fr}, publisher, scopes[], webhooks[], product_key, redirect_uris[], icon, status) + validator   [backend/numo9/companion_apps/manifest.schema.json + manifest.py; tests/test_companion_apps_manifest.py]
 ✅ W-02-T03 — Models CompanionApp, AppVersion (manifest snapshot, approved_by, approved_at), migration; platform-level (not org-owned) with audit   [backend/numo9/companion_apps/models.py, migration 0001_registry; platform allow-list; data dictionary page; tests/test_companion_apps_models.py]
-❌ W-02-T04 — Model AppInstallation (OrgOwnedModel: app_version, status installed/suspended/uninstalled, granted_scopes, consent_by, consent_at, oauth_application FK) + unique active install per org/app
+✅ W-02-T04 — Model AppInstallation (OrgOwnedModel: app_version, status installed/suspended/uninstalled, granted_scopes, consent_by, consent_at, oauth_application FK) + unique active install per org/app   [AppInstallation (OrgOwnedModel, RLS), partial unique companion_apps_one_active_install; tests/test_companion_apps_installation_model.py]
 ❌ W-02-T05 — Link app → U-01 product and feature keys (product_key), founding-inclusion flag
 ❌ W-02-T06 — Registration service + manage.py register_companion_app manifest.json (draft → approved → available / planned / retired)
 ❌ W-02-T07 — Scope validator: requested scopes ⊆ W-01 catalogue; write scopes require matching feature keys
