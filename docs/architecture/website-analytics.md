@@ -60,3 +60,28 @@ step → trial started) in Plausible's Funnels screen from these goals plus a `c
 `signup_step` goal. Check on staging (manual acceptance): open `/en`, click "Start free trial",
 complete a sign-up and a demo, run a test-mode subscription, then see the four goals in the
 staging site's dashboard.
+
+## Language dimension and funnels by language (X-03-T15)
+
+Every event carries the custom property **`locale`** — `en-CA` or `fr-CA`:
+
+| Source | Value | Code |
+|---|---|---|
+| Website pages and the app pages that send events (`/subscribe`) | the page's language, `<html lang>` (`fr…` → `fr-CA`, anything else → `en-CA`) | `frontend/src/web/analytics.ts` (`pageLocale`, added by `trackEvent` to every event) |
+| Server goal `subscription_started` | the organisation's interface language (`Organisation.default_ui_locale`) | `numo9.platform.analytics.send_goal(locale=…)` from `billing.subscriptions` |
+
+It is the only new value sent: a language, never a person or an organisation.
+
+**Dashboard set-up** (once per Plausible site; `infra/analytics/goals.json`):
+
+1. `PLAUSIBLE_API_KEY=… python tools/ci/plausible_goals.py https://stats.<domain> infra/analytics/goals.json`
+   creates the goals, the funnel step goals (`cta_click`, `signup_step`) and the custom property
+   `locale` (Sites API `custom-props`).
+2. In Plausible → *Funnels*, create the three funnels of `goals.json` (`Website → trial`,
+   `Website → accountant`, `Trial → subscription`); the Sites API has no funnel endpoint.
+3. **EN vs FR sign-ups:** the dashboard's *Goal conversions* with the *Properties* breakdown
+   `locale`; a funnel by language is the funnel with the filter `locale is fr-CA` (or `en-CA`).
+
+Manual acceptance (staging): complete one sign-up from `/en/start/trial` and one from
+`/fr/commencer/essai`, then see `trial_started` broken down as one `en-CA` and one `fr-CA`.
+

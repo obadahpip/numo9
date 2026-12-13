@@ -182,6 +182,7 @@ def apply_status(subscription: Subscription, stripe_status: str, at: dt.datetime
             "subscription_started",
             path="/subscribe",
             props={"package": package, "interval": str(subscription.interval or "")},
+            locale=subscription.organisation.default_ui_locale,
         )
     if target == SubscriptionStatus.ACTIVE:
         subscription.grace_until, subscription.status_reason = None, ""
