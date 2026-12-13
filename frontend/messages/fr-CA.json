@@ -16180,6 +16180,16 @@
       "intro": "La version {version} ajoute :",
       "review": "Examiner",
       "title": "Nouvelles autorisations pour {name}"
+    },
+    "uninstall": {
+      "button": "Désinstaller",
+      "confirm": "Désinstaller maintenant",
+      "done": "{name} est désinstallée",
+      "failed": "Impossible de désinstaller {name}. Réessayez dans un moment.",
+      "stays": "Ce qui est conservé",
+      "stops": "Ce qui s'arrête",
+      "title": "Désinstaller {name}?",
+      "working": "Désinstallation…"
     }
   }
 }

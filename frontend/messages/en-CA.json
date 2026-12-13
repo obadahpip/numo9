@@ -16180,6 +16180,16 @@
       "intro": "Version {version} adds:",
       "review": "Review",
       "title": "New permissions for {name}"
+    },
+    "uninstall": {
+      "button": "Uninstall",
+      "confirm": "Uninstall now",
+      "done": "{name} uninstalled",
+      "failed": "{name} couldn't be uninstalled. Try again in a moment.",
+      "stays": "What stays",
+      "stops": "What stops",
+      "title": "Uninstall {name}?",
+      "working": "Uninstalling…"
     }
   }
 }

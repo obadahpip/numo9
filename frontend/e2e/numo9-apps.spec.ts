@@ -95,3 +95,22 @@ test("T20: install Numo9 Bank in four clicks with consent to its two scopes", as
   await expect(page.getByText(/Installed by Dana Lee on/)).toBeVisible();
   expect(state.installs).toEqual([{ consent: SCOPES.map((s) => s.name) }]);
 });
+
+test("T21: uninstall in two clicks — what stops, what stays; tile back to available", async ({
+  page,
+}) => {
+  await mockShell(page);
+  const state = await mockBank(page);
+  state.installed = true;
+  await page.goto(`/o/${ORG}/settings/apps/bank`);
+  await page.getByRole("button", { name: "Uninstall" }).click(); // 1
+  const dialog = page.getByRole("dialog", { name: "Uninstall Numo9 Bank?" });
+  await expect(dialog.locator("[data-stays]")).toContainText("imported statement lines");
+  await expect(dialog.locator("[data-stops]")).toContainText("Webhook notifications");
+  await expectAccessible(page);
+  await dialog.getByRole("button", { name: "Uninstall now" }).click(); // 2
+  await expect(page.getByText("Numo9 Bank uninstalled")).toBeVisible();
+  expect(state.uninstalls).toBe(1);
+  await page.getByRole("link", { name: "All Numo9 apps" }).click();
+  await expect(page.locator('[data-app="bank"]')).toContainText("Included in your package");
+});
