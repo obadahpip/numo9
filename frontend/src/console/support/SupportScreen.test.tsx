@@ -79,6 +79,27 @@ function serve(rows: QueueRow[], seen: string[] = []) {
             },
           };
         if (url.includes("/dashboard")) return { body: dashboard };
+        if (url.includes("/integrity"))
+          return {
+            body: {
+              run: 3,
+              started_at: "2026-11-20T09:17:00Z",
+              finished_at: "2026-11-20T09:20:00Z",
+              organisations: 2,
+              failures: 1,
+              summary: {},
+              failing: [
+                {
+                  org: "o-1",
+                  org_name: "Maple Bakery Inc.",
+                  check: "loan_schedule",
+                  status: "failed",
+                  difference: "0.01",
+                  details: [],
+                },
+              ],
+            },
+          };
         if (url.endsWith("/acknowledge"))
           return { body: { ...rows[0], acknowledged_at: "2026-11-20T17:00:00Z" } };
         return { body: { requests: rows } };
@@ -117,6 +138,9 @@ it("shows a breaching ticket in red with its state written, and the KPIs", async
   expect(within(kpis).getByText("2 of 3")).toBeInTheDocument();
   expect(within(kpis).getByText("1.5 business h")).toBeInTheDocument();
   expect(within(kpis).getByText("SLA breached").nextSibling).toHaveTextContent("1");
+  const checks = screen.getByTestId("integrity");
+  expect(within(checks).getByRole("alert")).toHaveTextContent("1 verification fails");
+  expect(within(checks).getByText("Loan liability = schedule")).toBeInTheDocument();
   await expectNoAxeViolations(container);
 });
 

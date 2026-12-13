@@ -23,6 +23,9 @@ urlpatterns = [
         name="support-screenshot",
     ),
     path(
+        "platform/support/integrity", console_api.IntegrityView.as_view(), name="support-integrity"
+    ),
+    path(
         "platform/support/dashboard", console_api.DashboardView.as_view(), name="support-dashboard"
     ),
 ]

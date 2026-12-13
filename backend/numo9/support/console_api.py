@@ -152,6 +152,49 @@ class ScreenshotView(APIView):
         return HttpResponseRedirect(signed.url)
 
 
+class IntegrityResultSerializer(serializers.Serializer[Any]):
+    org = serializers.CharField()
+    org_name = serializers.CharField()
+    check = serializers.CharField()
+    status = serializers.ChoiceField(choices=["ok", "failed", "skipped", "error"])
+    difference = serializers.CharField()
+    details = serializers.ListField(child=serializers.DictField())
+
+
+class IntegritySerializer(serializers.Serializer[Any]):
+    run = serializers.IntegerField(allow_null=True)
+    started_at = serializers.DateTimeField(allow_null=True)
+    finished_at = serializers.DateTimeField(allow_null=True)
+    organisations = serializers.IntegerField()
+    failures = serializers.IntegerField()
+    summary = serializers.DictField(child=serializers.DictField(child=serializers.IntegerField()))
+    failing = IntegrityResultSerializer(many=True)
+
+
+class IntegrityView(APIView):
+    """The latest nightly integrity run (T-05H-T13): counts per check and the failing results."""
+
+    required_feature = CORE
+    queryset = SupportRequest.objects.none()
+
+    @requires_permission(SUPPORT_VIEW.key)
+    @extend_schema(operation_id="platform_support_integrity", responses=IntegritySerializer)
+    def get(self, request: Request) -> Response:
+        from .integrity import ERROR, FAILED, latest
+
+        run = latest()
+        body: dict[str, Any] = {
+            "run": run.pk if run else None,
+            "started_at": run.started_at if run else None,
+            "finished_at": run.finished_at if run else None,
+            "organisations": run.organisations if run else 0,
+            "failures": run.failures if run else 0,
+            "summary": run.summary if run else {},
+            "failing": [r for r in (run.results if run else []) if r["status"] in (FAILED, ERROR)],
+        }
+        return Response(IntegritySerializer(body).data)
+
+
 class SupportStatsSerializer(serializers.Serializer[Any]):
     due = serializers.IntegerField()
     on_time = serializers.IntegerField()

@@ -87,3 +87,25 @@ export const acknowledge = (id: string): Promise<ApiResult<QueueRow>> =>
   apiRequest(`${BASE}/requests/${id}/acknowledge`, { method: "POST" });
 
 export const screenshotUrl = (id: string): string => `${BASE}/requests/${id}/screenshot`;
+
+/** The latest nightly integrity run (T-05H-T13). */
+export interface IntegrityResult {
+  org: string;
+  org_name: string;
+  check: string;
+  status: "ok" | "failed" | "skipped" | "error";
+  difference: string;
+  details: Record<string, unknown>[];
+}
+
+export interface Integrity {
+  run: number | null;
+  started_at: string | null;
+  finished_at: string | null;
+  organisations: number;
+  failures: number;
+  summary: Record<string, Record<string, number>>;
+  failing: IntegrityResult[];
+}
+
+export const getIntegrity = (): Promise<ApiResult<Integrity>> => apiRequest(`${BASE}/integrity`);

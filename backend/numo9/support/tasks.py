@@ -25,3 +25,15 @@ def expire_data_access_job() -> int:
     from .access import expire_due
 
     return expire_due()
+
+
+INTEGRITY_JOB = "numo9.support.integrity_nightly"
+
+
+@platform_job(name=INTEGRITY_JOB, queue=DEFAULT, atomic=False)
+def integrity_nightly_job() -> dict[str, int]:
+    """The nightly integrity check suite over every organisation (T-05H-T13)."""
+    from .integrity import run_all
+
+    run = run_all()
+    return {"run": run.pk, "organisations": run.organisations, "failures": run.failures}

@@ -914,6 +914,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.support.push_pending",
         "schedule": crontab(minute="*/10"),
     },
+    # Nightly integrity check suite (T-05H-T13): every organisation's ledger invariants.
+    "numo9.support.integrity_nightly": {
+        "task": "numo9.support.integrity_nightly",
+        "schedule": crontab(minute=17, hour=9),  # 09:17 UTC = 04:17 / 05:17 Toronto
+    },
     # Just-in-time read-only database roles are dropped once expired (T-05H-T07).
     "numo9.support.expire_data_access": {
         "task": "numo9.support.expire_data_access",

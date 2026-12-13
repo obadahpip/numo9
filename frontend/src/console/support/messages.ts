@@ -231,4 +231,86 @@ export const m = defineMessages({
     defaultMessage: "Closed",
     description: "Ticket status",
   },
+  integrityHeading: {
+    id: "console.support.integrity.heading",
+    defaultMessage: "Nightly integrity",
+    description: "Section heading: results of the nightly integrity check suite (T-05H-T13)",
+  },
+  integrityNever: {
+    id: "console.support.integrity.never",
+    defaultMessage: "The integrity verifications haven't run yet.",
+    description: "No integrity run stored",
+  },
+  integrityOk: {
+    id: "console.support.integrity.ok",
+    defaultMessage:
+      "All verifications passed for {count, plural, one {# organisation} other {# organisations}} (run of {time}).",
+    description: "Every integrity check passed",
+  },
+  integrityFailing: {
+    id: "console.support.integrity.failing",
+    defaultMessage:
+      "{count, plural, one {# verification fails} other {# verifications fail}} (run of {time}). Treat each as Sev-1.",
+    description: "Some integrity checks failed",
+  },
+  integrityCheck: {
+    id: "console.support.integrity.check",
+    defaultMessage: "Verification",
+    description: "Column",
+  },
+  integrityResult: {
+    id: "console.support.integrity.result",
+    defaultMessage: "Result",
+    description: "Column",
+  },
+  integrityDifference: {
+    id: "console.support.integrity.difference",
+    defaultMessage: "Difference",
+    description: "Column: amount the invariant is off by",
+  },
+  integrity_failed: {
+    id: "console.support.integrity.statusFailed",
+    defaultMessage: "Failed",
+    description: "Integrity result",
+  },
+  integrity_error: {
+    id: "console.support.integrity.statusError",
+    defaultMessage: "Couldn't run",
+    description: "Integrity result: the check itself raised an error",
+  },
+  check_trial_balance: {
+    id: "console.support.integrity.trialBalance",
+    defaultMessage: "Trial balance = 0 (each book)",
+    description: "Integrity check name",
+  },
+  check_ar_ap_subledger: {
+    id: "console.support.integrity.subledger",
+    defaultMessage: "AR/AP control = sub-ledger",
+    description: "Integrity check name",
+  },
+  check_ar_open_revisions: {
+    id: "console.support.integrity.openRevisions",
+    defaultMessage: "AR = open current invoice revisions",
+    description: "Integrity check name",
+  },
+  check_inventory_valuation: {
+    id: "console.support.integrity.inventory",
+    defaultMessage: "Inventory GL = valuation",
+    description: "Integrity check name",
+  },
+  check_loan_schedule: {
+    id: "console.support.integrity.loans",
+    defaultMessage: "Loan liability = schedule",
+    description: "Integrity check name",
+  },
+  check_stripe_clearing: {
+    id: "console.support.integrity.stripe",
+    defaultMessage: "Stripe clearing = Stripe balance",
+    description: "Integrity check name",
+  },
+  check_tax_payment_status: {
+    id: "console.support.integrity.taxPayments",
+    defaultMessage: "Tax-payment status = provider",
+    description: "Integrity check name",
+  },
 });

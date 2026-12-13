@@ -77,6 +77,7 @@ rule). Grouping by `alertname` + `service`, and inhibition (a `critical` silence
 | RB-24 | NUMO9Watchdog | none | always firing (`vector(1)`) | — (absence = monitoring down) | 0m |
 | RB-25 | NUMO9SyntheticGoldenPathFailing | critical | `numo9_synthetic_success` of the golden path | = 0, or no result for 15 min | 10m |
 | RB-26 | NUMO9TestAlert | info | `numo9_test_alert_active` (drill switch) | > 0 | 0m |
+| RB-27 | NUMO9IntegrityCheckFailed | critical | `numo9_integrity_failures` (nightly integrity run, T-05H-T13) | > 0 | 0m |
 
 Thresholds are reviewed after the first 30 days of production traffic and after every incident
 post-mortem; a change edits this table, the rule file and the runbook entry in one commit.

@@ -189,3 +189,25 @@ class DataAccessGrant(models.Model):
 
     def audit_label(self) -> str:
         return f"Data access {self.role_name}"
+
+
+class IntegrityRun(models.Model):
+    """One run of the nightly integrity check suite (T-05H-T13, ``numo9.support.integrity``):
+    per organisation and check the status (ok / failed / skipped / error), the difference and up
+    to 20 details. Platform monitoring data: figures and names of accounts and contacts with a
+    difference, no personal data."""
+
+    started_at = models.DateTimeField(_("started at"))
+    finished_at = models.DateTimeField(_("finished at"))
+    organisations = models.PositiveIntegerField(_("organisations"), default=0)
+    failures = models.PositiveIntegerField(_("failures"), default=0)
+    summary = models.JSONField(_("summary"), default=dict, blank=True)
+    results = models.JSONField(_("results"), default=list, blank=True)
+
+    class Meta:
+        ordering = ("-started_at",)
+        verbose_name = _("integrity run")
+        verbose_name_plural = _("integrity runs")
+
+    def __str__(self) -> str:
+        return f"Integrity {self.started_at:%Y-%m-%d} ({self.failures} failing)"

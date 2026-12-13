@@ -2906,7 +2906,25 @@
       },
       "title": "Soutien",
       "severity": "Gravité {level}",
-      "severityCount": "Gravité {level} : {count}"
+      "severityCount": "Gravité {level} : {count}",
+      "integrity": {
+        "check": "Vérification",
+        "difference": "Écart",
+        "failing": "{count, plural, one {# vérification échoue} other {# vérifications échouent}} (exécution du {time}). Traitez chacune comme une gravité 1.",
+        "heading": "Intégrité de nuit",
+        "inventory": "Stocks au GL = évaluation",
+        "loans": "Passif des prêts = échéancier",
+        "never": "Les vérifications d’intégrité n’ont pas encore été exécutées.",
+        "ok": "Toutes les vérifications sont réussies pour {count, plural, one {# organisation} other {# organisations}} (exécution du {time}).",
+        "openRevisions": "CC = révisions courantes ouvertes des factures",
+        "result": "Résultat",
+        "statusError": "Exécution impossible",
+        "statusFailed": "Échec",
+        "stripe": "Compte d’attente Stripe = solde Stripe",
+        "subledger": "Contrôle CC/CF = grand livre auxiliaire",
+        "taxPayments": "État des paiements d’impôt = fournisseur",
+        "trialBalance": "Balance de vérification = 0 (chaque livre)"
+      }
     }
   },
   "contacts": {

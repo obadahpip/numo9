@@ -25,9 +25,11 @@ import { useFormatMessage, type MessageDescriptor } from "@/i18n";
 import {
   acknowledge,
   getDashboard,
+  getIntegrity,
   getQueue,
   screenshotUrl,
   type Dashboard,
+  type Integrity,
   type QueueFilters,
   type QueueRow,
   type SlaState,
@@ -73,6 +75,84 @@ function Tile({ label, value, detail }: { label: string; value: string; detail?:
   );
 }
 
+const CHECK_LABEL: Record<string, MessageDescriptor> = {
+  trial_balance: m.check_trial_balance,
+  ar_ap_subledger: m.check_ar_ap_subledger,
+  ar_open_revisions: m.check_ar_open_revisions,
+  inventory_valuation: m.check_inventory_valuation,
+  loan_schedule: m.check_loan_schedule,
+  stripe_clearing: m.check_stripe_clearing,
+  tax_payment_status: m.check_tax_payment_status,
+};
+
+function IntegritySection({
+  data,
+  when,
+}: {
+  data: Integrity;
+  when: (iso: string | null) => string;
+}) {
+  const fm = useFormatMessage();
+  const id = useId();
+  const label = (check: string) => {
+    const found = CHECK_LABEL[check];
+    return found ? fm(found) : check;
+  };
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-2" data-testid="integrity">
+      <h2 id={id} className="text-lg font-semibold text-fg">
+        {fm(m.integrityHeading)}
+      </h2>
+      {data.run === null ? (
+        <p className="text-sm text-fg-muted">{fm(m.integrityNever)}</p>
+      ) : data.failures === 0 ? (
+        <p className="text-sm text-fg">
+          {fm(m.integrityOk, { count: data.organisations, time: when(data.started_at) })}
+        </p>
+      ) : (
+        <>
+          <p role="alert" className="text-sm font-semibold text-fg-danger">
+            {fm(m.integrityFailing, { count: data.failures, time: when(data.started_at) })}
+          </p>
+          <table className="w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col" className="text-start">
+                  {fm(m.colOrg)}
+                </th>
+                <th scope="col" className="text-start">
+                  {fm(m.integrityCheck)}
+                </th>
+                <th scope="col" className="text-start">
+                  {fm(m.integrityResult)}
+                </th>
+                <th scope="col" className="text-end">
+                  {fm(m.integrityDifference)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.failing.map((row) => (
+                <tr
+                  key={`${row.org}-${row.check}`}
+                  className="border-t border-border bg-surface-danger-subtle"
+                >
+                  <td className="py-1 pe-2">{row.org_name}</td>
+                  <td className="py-1 pe-2">{label(row.check)}</td>
+                  <td className="py-1 pe-2 font-semibold text-fg-danger">
+                    {fm(row.status === "error" ? m.integrity_error : m.integrity_failed)}
+                  </td>
+                  <td className="py-1 text-end tabular-nums">{row.difference}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </section>
+  );
+}
+
 export function SupportScreen() {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -82,6 +162,7 @@ export function SupportScreen() {
   const [filters, setFilters] = useState<QueueFilters>({ open: true });
   const [rows, setRows] = useState<QueueRow[] | null>(null);
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
+  const [integrity, setIntegrity] = useState<Integrity | null>(null);
   const [loadedAt, setLoadedAt] = useState<string>("");
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -89,7 +170,12 @@ export function SupportScreen() {
   const table = useRef<HTMLTableElement>(null);
 
   const load = useCallback(async () => {
-    const [queue, kpis] = await Promise.all([getQueue(filters), getDashboard(30)]);
+    const [queue, kpis, checks] = await Promise.all([
+      getQueue(filters),
+      getDashboard(30),
+      getIntegrity(),
+    ]);
+    if (checks.status === 200) setIntegrity(checks.body);
     if (queue.status === 200 && kpis.status === 200) {
       setRows(queue.body.requests);
       setDashboard(kpis.body);
@@ -212,6 +298,8 @@ export function SupportScreen() {
           </ul>
         </div>
       </section>
+
+      {integrity ? <IntegritySection data={integrity} when={when} /> : null}
 
       <section aria-labelledby={`${ids}-queue`} className="flex flex-col gap-3">
         <h2 id={`${ids}-queue`} className="text-lg font-semibold text-fg">

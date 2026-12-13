@@ -23,7 +23,9 @@ aggregates, scraped once a minute:
   ``numo9_job_queue_lag_seconds{queue}`` — age of the oldest job waiting to start in each queue
   (SLO-5: < 60 s);
 - ``numo9_test_alert_active{raised_by}`` — 1 while an alert drill's test alert is raised
-  (S-04-T13, ``numo9.ops.drill``).
+  (S-04-T13, ``numo9.ops.drill``);
+- ``numo9_integrity_failures{check}`` — organisations failing each check of the latest nightly
+  integrity run (T-05H-T13, ``numo9.support.integrity``), 0 when all pass.
 
 Bearer token as every ``/metrics/*`` endpoint (``numo9.ops.scrape.check_token``).
 """
@@ -265,6 +267,17 @@ class BusinessCollector(Collector):
         )
         test_alert.add_metric([drill["raised_by"] if drill else ""], 1 if drill else 0)
         yield test_alert
+
+        from numo9.support.integrity import failures_by_check
+
+        integrity = GaugeMetricFamily(
+            "numo9_integrity_failures",
+            "Organisations failing each check of the latest nightly integrity run (T-05H-T13).",
+            labels=["check"],
+        )
+        for check, n in sorted(failures_by_check().items()):
+            integrity.add_metric([check], n)
+        yield integrity
 
         counts, queue_lag = jobs(now)
         active = GaugeMetricFamily("numo9_jobs", "Job runs still going.", labels=["status"])

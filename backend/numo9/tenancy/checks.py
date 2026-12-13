@@ -247,6 +247,7 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # platform record naming the reporter's organisation, no ledger or personal data of it.
         "support.SupportRequest",
         "support.DataAccessGrant",
+        "support.IntegrityRun",
     }
 )
 

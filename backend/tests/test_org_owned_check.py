@@ -227,6 +227,7 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # context) naming the reporter's organisation, no ledger or personal data.
                 "support.SupportRequest",
                 "support.DataAccessGrant",
+                "support.IntegrityRun",
             }
         )
         == PLATFORM_MODELS
