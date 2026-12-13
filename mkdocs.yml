@@ -307,6 +307,7 @@ nav:
           - "Bulk actions (bulk)": reference/schema/bulk.md
           - "Receipt and bill capture (capture)": reference/schema/capture.md
           - "Product catalogue (catalogue)": reference/schema/catalogue.md
+          - "Companion apps (companion_apps)": reference/schema/companion_apps.md
           - "Contacts (contacts)": reference/schema/contacts.md
           - "Conversion balances (conversion)": reference/schema/conversion.md
           - "Corporate tax (corptax)": reference/schema/corptax.md
