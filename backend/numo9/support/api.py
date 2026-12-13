@@ -89,6 +89,9 @@ class SupportRequestSerializer(serializers.Serializer[Any]):
     has_screenshot = serializers.SerializerMethodField()
     on_github = serializers.SerializerMethodField()
     reported_at = serializers.DateTimeField()
+    acknowledge_by = serializers.SerializerMethodField(
+        help_text="When the team responds by (SLA clock, ET business days; T-05H-T08)."
+    )
     acknowledged_at = serializers.DateTimeField(allow_null=True)
     resolved_at = serializers.DateTimeField(allow_null=True)
     closed_at = serializers.DateTimeField(allow_null=True)
@@ -99,6 +102,14 @@ class SupportRequestSerializer(serializers.Serializer[Any]):
 
     def get_on_github(self, item: SupportRequest) -> bool:
         return item.github_number is not None
+
+    @extend_schema_field(serializers.DateTimeField())
+    def get_acknowledge_by(self, item: SupportRequest) -> str:
+        from .sla import BusinessClock, for_request
+
+        shared: dict[str, Any] = self.context  # type: ignore[assignment]
+        clock = shared.setdefault("clock", BusinessClock())
+        return for_request(item, clock).acknowledge_by.isoformat()
 
 
 class SupportRequestListSerializer(serializers.Serializer[Any]):
