@@ -8525,7 +8525,8 @@
     "settingsDevelopers": "Paramètres : Développeurs",
     "taxPayments": "Paiements fiscaux",
     "moveToNumo9": "Passer à Numo9",
-    "settingsDocumentTemplates": "Paramètres : Modèles de documents"
+    "settingsDocumentTemplates": "Paramètres : Modèles de documents",
+    "settingsApps": "Paramètres : Applications Numo9"
   },
   "sales": {
     "credit": {
@@ -9598,7 +9599,8 @@
       "taxPaymentRoute": "Mode de paiement des taxes et impôts",
       "payments": "Paiements en ligne",
       "developers": "Développeurs",
-      "documentTemplates": "Modèles de documents"
+      "documentTemplates": "Modèles de documents",
+      "apps": "Applications Numo9"
     },
     "registrations": {
       "actions": "Actions",
@@ -16111,5 +16113,31 @@
     "stageChip": "{stage} ({count, number})",
     "stages": "Étapes",
     "title": "Migrations depuis Xero"
+  },
+  "numo9Apps": {
+    "byNumo9": "Par Numo9",
+    "comingSoonNote": "Bientôt offerte — {name}. Dites-nous ce dont vous avez besoin",
+    "empty": "Aucune application Numo9 pour l'instant",
+    "emptyBody": "Les applications de Numo9 s'afficheront ici à mesure qu'elles seront offertes.",
+    "filterAll": "Toutes les applications",
+    "filterAvailable": "Non installées",
+    "filterInstalled": "Installées",
+    "filterLabel": "Afficher",
+    "intro": "Des applications conçues et exploitées par Numo9 qui complètent votre comptabilité. Chacune indique exactement ce qu'elle peut consulter et modifier, et vous pouvez la retirer en deux clics.",
+    "listLabel": "Applications Numo9 — utilisez les flèches pour passer d'une application à l'autre et Entrée pour en ouvrir une",
+    "loadFailed": "Impossible de charger les applications Numo9.",
+    "noneInFilter": "Aucune application ne correspond à ce filtre.",
+    "open": "Ouvrir {name}",
+    "pendingConsent": "Votre approbation est requise",
+    "retry": "Réessayer",
+    "state": {
+      "addon": "Module complémentaire — {price} $ par mois",
+      "comingSoon": "Bientôt offerte",
+      "included": "Incluse dans votre forfait",
+      "installed": "Installée",
+      "suspended": "Désactivée",
+      "unavailable": "Non offerte"
+    },
+    "title": "Applications Numo9"
   }
 }

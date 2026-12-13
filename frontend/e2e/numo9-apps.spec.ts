@@ -1,0 +1,39 @@
+import { expect, test, type Page } from "@playwright/test";
+
+import { BANK_TILE, COMMERCE_TILE, ORG, RECEIPTS_TILE } from "../src/companion-apps/fixtures";
+import { expectAccessible, mockCsrf } from "./auth-helpers";
+
+/**
+ * W-02-T19 … T22 — Settings › Numo9 apps: the catalogue states each app's tile explicitly (the
+ * planned Numo9 Commerce tile is "Coming soon" and not installable), and there is no
+ * third-party marketplace surface (every app is by Numo9, no ratings, no external listing).
+ */
+const API = `**/api/v1/o/${ORG}/apps`;
+
+export async function mockShell(page: Page) {
+  await mockCsrf(page);
+  await page.route(`**/api/v1/o/${ORG}/notifications/unread-count`, (r) =>
+    r.fulfill({ json: { unread_count: 0 } }),
+  );
+}
+
+test.use({ viewport: { width: 1280, height: 1000 } });
+
+test("T19: catalogue tiles — included, add-on with price, Commerce coming soon", async ({
+  page,
+}) => {
+  await mockShell(page);
+  await page.route(API, (r) =>
+    r.fulfill({ json: { apps: [BANK_TILE, RECEIPTS_TILE, COMMERCE_TILE] } }),
+  );
+  await page.goto(`/o/${ORG}/settings/apps`);
+  await expect(page.getByRole("heading", { level: 1, name: "Numo9 apps" })).toBeVisible();
+  const commerce = page.locator('[data-app="commerce"]');
+  await expect(commerce.getByText("Coming soon", { exact: true })).toBeVisible();
+  await expect(commerce.getByRole("button")).toHaveCount(0);
+  await expect(page.locator('[data-app="bank"]')).toContainText("Included in your package");
+  await expect(page.locator('[data-app="receipts"]')).toContainText("Add-on — CAD 0.00/month");
+  await expect(page.getByText("By Numo9")).toHaveCount(3);
+  await expect(page.getByText(/rating|reviews|third-party/i)).toHaveCount(0);
+  await expectAccessible(page);
+});

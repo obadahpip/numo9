@@ -8525,7 +8525,8 @@
     "settingsDevelopers": "Settings: Developers",
     "taxPayments": "Tax payments",
     "moveToNumo9": "Move to Numo9",
-    "settingsDocumentTemplates": "Settings: Document templates"
+    "settingsDocumentTemplates": "Settings: Document templates",
+    "settingsApps": "Settings: Numo9 apps"
   },
   "sales": {
     "credit": {
@@ -9598,7 +9599,8 @@
       "taxPaymentRoute": "Tax payment route",
       "payments": "Online payments",
       "developers": "Developers",
-      "documentTemplates": "Document templates"
+      "documentTemplates": "Document templates",
+      "apps": "Numo9 apps"
     },
     "registrations": {
       "actions": "Actions",
@@ -16111,5 +16113,31 @@
     "stageChip": "{stage} ({count, number})",
     "stages": "Stages",
     "title": "Migrations from Xero"
+  },
+  "numo9Apps": {
+    "byNumo9": "By Numo9",
+    "comingSoonNote": "Coming soon — {name}. Tell us what you need",
+    "empty": "No Numo9 apps yet",
+    "emptyBody": "Numo9's own apps will appear here as they are released.",
+    "filterAll": "All apps",
+    "filterAvailable": "Not installed",
+    "filterInstalled": "Installed",
+    "filterLabel": "Show",
+    "intro": "Apps built and run by Numo9 that extend your books. Each one lists exactly what it can read and change, and you can remove it in two clicks.",
+    "listLabel": "Numo9 apps — use the arrow keys to move between apps, Enter to open one",
+    "loadFailed": "Numo9 apps couldn't be loaded.",
+    "noneInFilter": "No apps match this filter.",
+    "open": "Open {name}",
+    "pendingConsent": "Needs your approval",
+    "retry": "Try again",
+    "state": {
+      "addon": "Add-on — CAD {price}/month",
+      "comingSoon": "Coming soon",
+      "included": "Included in your package",
+      "installed": "Installed",
+      "suspended": "Switched off",
+      "unavailable": "Not available"
+    },
+    "title": "Numo9 apps"
   }
 }
