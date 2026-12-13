@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2423   Remaining: 364   Progress: 86.94%
+TOTAL ATOMIC TASKS: 2787   Completed: 2424   Remaining: 363   Progress: 86.98%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3329,7 +3329,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T05 — Link app → U-01 product and feature keys (product_key), founding-inclusion flag   [companion_apps/products.py (link_product, add-on provider, founding exclusion) + numo9/entitlements/providers.py hooks; tests/test_companion_apps_products.py; entitlement/founding regressions green]
 ✅ W-02-T06 — Registration service + manage.py register_companion_app manifest.json (draft → approved → available / planned / retired)   [companion_apps/registry.py + manage.py register_companion_app (approves unless --draft); tests/test_companion_apps_registry.py]
 ✅ W-02-T07 — Scope validator: requested scopes ⊆ W-01 catalogue; write scopes require matching feature keys   [companion_apps/scopes.py (unknown scope field error, write scopes need a write feature key, feature keys / events / product kind checks) registered as a registry linter; new W-01 scope bank_statements:write (docs/api reference + OpenAPI + typed client regenerated); tests/test_companion_apps_scopes.py]
-❌ W-02-T08 — Install service: permission check (Owner/Admin), entitlement check, create OAuth application bound to installation with granted_scopes, audit event
+✅ W-02-T08 — Install service: permission check (Owner/Admin), entitlement check, create OAuth application bound to installation with granted_scopes, audit event   [companion_apps/services.py install(): Owner/Admin, availability, grace/read-only block, included/add-on/not-in-package, exact consent, client-credentials OAuth client bound to the installation, audit; tests/test_companion_apps_install.py (token calls only granted endpoints)]
 
 [W-03]
 ❌ W-03-T01 — Discovery plan: objectives, interview guide, stakeholder list, annex outline, schedule (week 12)
