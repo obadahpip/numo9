@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2410   Remaining: 377   Progress: 86.47%
+TOTAL ATOMIC TASKS: 2787   Completed: 2411   Remaining: 376   Progress: 86.51%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -244,7 +244,7 @@ Phase 0 Foundation and SaaS Core  (443 atomic tasks)  — 10 server tasks moved 
 ✅ A-06-T10 — Tagging API (period YYYY-MM, tax year, custom tags), archive/unarchive, bulk
 ✅ A-06-T11 — "Create from file" action registry (modules register actions: bill, expense, asset — Phase 1/2) with disabled-explained state until available
 ✅ A-06-T12 — Inbox UI: DropZone, virtualised list, filters, previewer, bulk tag, copy address   [/o/:org/documents; Playwright: 1,000 files, first paint < 1 s; the visual baseline for /o/acme/documents must be regenerated (visual-baselines workflow)]
-❌ A-06-T13 — Attachments panel component for detail pages   [component built (frontend/src/files/AttachmentsPanel.tsx: list, download, remove, attach = upload + link, drop, read-only), Vitest + axe; ✅ once the B-01 contact detail page mounts it (recordType contacts.Contact) and the Playwright check runs]
+✅ A-06-T13 — Attachments panel component for detail pages   [AttachmentsPanel on the contact page (contacts.Contact); Playwright e2e/contacts.spec.ts list/attach/remove — route glob fixed in d1f51b2c]
 ✅ A-06-T14 — Isolation & security tests (cross-org file id → 404, signed URL for other org refused)   [backend/tests/test_files_isolation.py, marker tenant_isolation: sweep + 404s + signed URL/key refusal + bulk/attachments + RLS]
 ✅ A-06-T15 — Audit hooks + i18n keys   [backend/tests/test_files_audit.py; adds files.document.downloaded and files.inbound.processed events and labels; makemessages en_CA/fr_CA + frontend catalogues (fr-CA holds English placeholders until Phase 6)]
 

@@ -269,3 +269,96 @@ test("form: possible duplicates show within 300 ms of the last keystroke (B-01-T
   expect(asked.at(-1)?.get("q")).toBe("Maple Leaf");
   await expectAccessible(page);
 });
+
+test("contact page: attachments panel lists, attaches and removes files (A-06-T13)", async ({
+  page,
+}) => {
+  await mockList(page);
+  await page.route(`**/api/v1/o/acme/contacts/${C1}`, (r) =>
+    r.fulfill({ json: detail(C1, "Maple Leaf Supply Ltd.") }),
+  );
+  await page.route("**/api/v1/o/acme/contacts/duplicates?*", (r) =>
+    r.fulfill({ json: { results: [] } }),
+  );
+  const doc = (id: string, name: string) => ({
+    id,
+    name,
+    mime: "application/pdf",
+    size: 4821,
+    sha256: "x",
+    status: "clean",
+    status_label: "Clean",
+    source: "upload",
+    sender: "",
+    sender_known: false,
+    period: "",
+    tax_year: null,
+    tags: [],
+    folder: "inbox",
+    preview_status: "ready",
+    password_protected: false,
+    uploaded_by: "Owner",
+    created_at: "2026-06-15T12:00:00Z",
+  });
+  const link = (id: string, document: ReturnType<typeof doc>) => ({
+    id,
+    record_type: "contacts.Contact",
+    record_id: C1,
+    document,
+    attached_at: "2026-06-15T12:00:00Z",
+    attached_by: "Owner",
+  });
+  let attached = [link("l1", doc("d1", "signed-agreement.pdf"))];
+  const listed: string[] = [];
+  let linkBody: Record<string, unknown> = {};
+  await page.route("**/api/v1/o/acme/files/attachments*", async (r) => {
+    const url = new URL(r.request().url());
+    if (r.request().method() === "GET") {
+      listed.push(url.search);
+      return r.fulfill({ json: { results: attached } });
+    }
+    if (r.request().method() === "POST") {
+      linkBody = r.request().postDataJSON() as Record<string, unknown>;
+      attached = [link("l2", doc("d2", "w9-form.pdf")), ...attached];
+      return r.fulfill({ status: 201, json: attached[0] });
+    }
+    attached = attached.filter((a) => !url.pathname.endsWith(`/${a.id}`));
+    return r.fulfill({ status: 204, body: "" });
+  });
+  await page.route("**/api/v1/o/acme/files/uploads", (r) =>
+    r.fulfill({
+      status: 201,
+      json: {
+        document: { ...doc("d2", "w9-form.pdf"), status: "uploading" },
+        upload: { url: "/bucket-upload", fields: { key: "org/acme/d2" } },
+        max_size: 26214400,
+      },
+    }),
+  );
+  await page.route("**/bucket-upload", (r) => r.fulfill({ status: 204, body: "" }));
+  await page.route("**/api/v1/o/acme/files/d2/finalize", (r) =>
+    r.fulfill({ json: { ...doc("d2", "w9-form.pdf"), duplicate: false } }),
+  );
+
+  await page.goto(`/o/${ORG}/contacts/${C1}`);
+  const panel = page.getByRole("region", { name: /Attachments/ });
+  await expect(panel.getByTestId("attachment")).toHaveCount(1);
+  await expect(panel.getByTestId("attachment")).toContainText("signed-agreement.pdf");
+  expect(new URLSearchParams(listed[0]).get("record_type")).toBe("contacts.Contact");
+  expect(new URLSearchParams(listed[0]).get("record_id")).toBe(C1);
+  await expectAccessible(page);
+
+  await panel.getByTestId("attach-input").setInputFiles({
+    name: "w9-form.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4 test"),
+  });
+  await expect(panel.getByTestId("attachment").filter({ hasText: "w9-form.pdf" })).toBeVisible();
+  await expect(panel.getByTestId("attachment")).toHaveCount(2);
+  expect(linkBody).toMatchObject({ record_type: "contacts.Contact", record_id: C1 });
+
+  await panel.getByRole("button", { name: "Remove signed-agreement.pdf" }).click();
+  await expect(panel.getByTestId("attachment")).toHaveCount(1);
+  await expect(panel.getByTestId("attachment")).toContainText("w9-form.pdf");
+  await expect(page.getByText("signed-agreement.pdf removed from this record")).toBeAttached();
+});
