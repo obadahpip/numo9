@@ -28,6 +28,7 @@ A scope belongs to one product of the catalogue. A call needs the operation's sc
 | `inventory:read` | inventory | read | Read stock levels and stock movements | 1 | `inventory.items.read` |
 | `inventory:write` | inventory | write | Create and change inventory items | 0 | — |
 | `finance:read` | finance | read | Read loans | 0 | — |
+| `bank_statements:write` | accounting | write | Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted | 0 | — |
 | `files:write` | accounting | write | Upload attachments to records and the documents inbox | 1 | `accounting.documents.write` |
 | `webhooks:manage` | accounting | manage | Add, change and remove webhook endpoints | 0 | — |
 

@@ -15,3 +15,7 @@ class CompanionAppsConfig(AppConfig):
         from .products import connect_signals
 
         connect_signals()  # T05: the app product in the entitlement engine (add-ons, founding)
+
+        from .scopes import install as install_scope_validator
+
+        install_scope_validator()  # T07: scopes ⊆ W-01 catalogue, write scopes need feature keys

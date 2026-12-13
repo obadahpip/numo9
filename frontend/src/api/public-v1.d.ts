@@ -1291,6 +1291,8 @@ export interface components {
      */
     BillStatusEnum:
       "draft" | "awaiting_approval" | "awaiting_payment" | "partially_paid" | "paid" | "void";
+    /** @enum {unknown} */
+    BlankEnum: "";
     Category: {
       category: string;
       options: components["schemas"]["Option"][];
@@ -1357,6 +1359,10 @@ export interface components {
       credit_hold_reason?: string;
       statement_pref?: components["schemas"]["StatementPrefEnum"];
       language?: string;
+      document_language?:
+        components["schemas"]["DocumentLanguageEnum"] | components["schemas"]["BlankEnum"];
+      email_language?:
+        components["schemas"]["EmailLanguageEnum"] | components["schemas"]["BlankEnum"];
       custom_fields?: {
         [key: string]: unknown;
       };
@@ -1456,6 +1462,14 @@ export interface components {
      * @enum {string}
      */
     DiscountTypeEnum: "none" | "amount" | "percent";
+    /**
+     * @description * `` - Not chosen
+     *     * `en-ca` - English
+     *     * `fr-ca` - French
+     *     * `bilingual` - Bilingual (English and French)
+     * @enum {string}
+     */
+    DocumentLanguageEnum: "en-ca" | "fr-ca" | "bilingual";
     DocumentLine: {
       /** Format: uuid */
       id: string;
@@ -1475,6 +1489,13 @@ export interface components {
       tax_amount: string;
       amount: string;
     };
+    /**
+     * @description * `` - Same as documents
+     *     * `en-ca` - English
+     *     * `fr-ca` - French
+     * @enum {string}
+     */
+    EmailLanguageEnum: "en-ca" | "fr-ca";
     FiscalYearEnd: {
       month: number;
       day: number;
@@ -1871,6 +1892,10 @@ export interface components {
       credit_hold_reason?: string;
       statement_pref?: components["schemas"]["StatementPrefEnum"];
       language?: string;
+      document_language?:
+        components["schemas"]["DocumentLanguageEnum"] | components["schemas"]["BlankEnum"];
+      email_language?:
+        components["schemas"]["EmailLanguageEnum"] | components["schemas"]["BlankEnum"];
       custom_fields?: {
         [key: string]: unknown;
       };

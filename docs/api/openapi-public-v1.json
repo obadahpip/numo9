@@ -10364,6 +10364,11 @@
         "type": "string",
         "description": "* `draft` - Draft\n* `awaiting_approval` - Awaiting approval\n* `awaiting_payment` - Awaiting payment\n* `partially_paid` - Partially paid\n* `paid` - Paid\n* `void` - Void"
       },
+      "BlankEnum": {
+        "enum": [
+          ""
+        ]
+      },
       "Category": {
         "type": "object",
         "properties": {
@@ -10621,6 +10626,26 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 8
+          },
+          "document_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DocumentLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
+          },
+          "email_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EmailLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
           },
           "custom_fields": {
             "type": "object",
@@ -10915,6 +10940,15 @@
         "type": "string",
         "description": "* `none` - none\n* `amount` - amount\n* `percent` - percent"
       },
+      "DocumentLanguageEnum": {
+        "enum": [
+          "en-ca",
+          "fr-ca",
+          "bilingual"
+        ],
+        "type": "string",
+        "description": "* `` - Not chosen\n* `en-ca` - English\n* `fr-ca` - French\n* `bilingual` - Bilingual (English and French)"
+      },
       "DocumentLine": {
         "type": "object",
         "properties": {
@@ -10981,6 +11015,14 @@
           "tracking",
           "unit_price"
         ]
+      },
+      "EmailLanguageEnum": {
+        "enum": [
+          "en-ca",
+          "fr-ca"
+        ],
+        "type": "string",
+        "description": "* `` - Same as documents\n* `en-ca` - English\n* `fr-ca` - French"
       },
       "FiscalYearEnd": {
         "type": "object",
@@ -12224,6 +12266,26 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 8
+          },
+          "document_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DocumentLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
+          },
+          "email_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EmailLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
           },
           "custom_fields": {
             "type": "object",
@@ -14327,6 +14389,7 @@
               "inventory:read": "Read stock levels and stock movements",
               "inventory:write": "Create and change inventory items",
               "finance:read": "Read loans",
+              "bank_statements:write": "Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted",
               "files:write": "Upload attachments to records and the documents inbox",
               "webhooks:manage": "Add, change and remove webhook endpoints"
             }
@@ -14341,6 +14404,7 @@
               "inventory:read": "Read stock levels and stock movements",
               "inventory:write": "Create and change inventory items",
               "finance:read": "Read loans",
+              "bank_statements:write": "Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted",
               "files:write": "Upload attachments to records and the documents inbox",
               "webhooks:manage": "Add, change and remove webhook endpoints"
             }
