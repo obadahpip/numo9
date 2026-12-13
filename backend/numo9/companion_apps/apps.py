@@ -19,3 +19,7 @@ class CompanionAppsConfig(AppConfig):
         from .scopes import install as install_scope_validator
 
         install_scope_validator()  # T07: scopes ⊆ W-01 catalogue, write scopes need feature keys
+
+        from .enforcement import install as install_guard
+
+        install_guard()  # T09: installation tokens refused when suspended / not entitled

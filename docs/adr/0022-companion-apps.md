@@ -92,7 +92,7 @@ surface the client ruled out, option 2 breaks driver 2 and duplicates authorisat
 - Token scopes are capped at the client's scopes, which are always the **latest consented
   version's** scopes. Every call of an installation token passes an installation guard before the
   W-01 scope check: uninstalled → 401 (the client and its tokens are gone), suspended / app or
-  version switched off / sandbox outside a demo → 403 `companion_app_suspended`, app product no
+  version switched off / sandbox outside a demo → 403 `companion_apps.suspended`, app product no
   longer entitled → 402 `product_not_in_package`; then the operation's declared scope (403
   `scope_missing`), product (402) and read-only (402) rules of W-01 apply unchanged.
 - The **endpoint scope map** (every public route and method → its declared scope) is generated from

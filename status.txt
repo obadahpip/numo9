@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2424   Remaining: 363   Progress: 86.98%
+TOTAL ATOMIC TASKS: 2787   Completed: 2425   Remaining: 362   Progress: 87.01%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3340,7 +3340,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ❌ W-03-T06 — Functional requirements catalogue with MoSCoW priority (catalogue sync from H items, variants, pricing/price lists, cart, checkout, shipping, taxes, discounts/promo codes, orders, returns, customer accounts, email notifications EN/FR)
 
 [W-02]
-❌ W-02-T09 — Token scope enforcement middleware for installation tokens (endpoint scope map; 403 on outside scope, 402 when entitlement lapses)
+✅ W-02-T09 — Token scope enforcement middleware for installation tokens (endpoint scope map; 403 on outside scope, 402 when entitlement lapses)   [public_api/guards.py (principal guards + endpoint_scope_map from the URLconf), companion_apps/enforcement.py (suspended/switched-off 403, lapsed product 402, then W-01 scope 403); generated sweep tests/test_companion_apps_enforcement.py: every endpoint × every non-granted scope → 403]
 ❌ W-02-T10 — Webhook binding: subscriptions created from manifest on install; deliveries check installation status at send
 ❌ W-02-T11 — Uninstall service: revoke tokens (RFC 7009), delete subscriptions, end entitlement add-on (Stripe proration if paid), status uninstalled, keep data, audit — single transaction + outbox for Stripe
 ❌ W-02-T12 — Re-install idempotency (new installation row, old kept for history) and re-consent on version scope change
