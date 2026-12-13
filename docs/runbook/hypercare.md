@@ -134,6 +134,12 @@ labels: *Received* (no status label) → *Acknowledged* → *In progress* → *F
 - Ledger history is never edited: corrections are reversal or adjusting journals, or audited field
   updates, through `python manage.py data_fix <ticket> --org <id> --dry-run` then `--apply`; every
   audit entry carries `ticket=<id>`.
+- A data fix is code: a `DataFix` registered for the ticket in
+  `backend/numo9/support/datafixes/t<ticket>.py` (on the fix branch, reviewed like any change).
+  `--dry-run` (the default) runs it in a rolled-back transaction and prints the diff — the
+  journal lines it would post, the fields it would change; `--apply` writes it. A record of
+  another organisation than `--org` is refused and nothing is written; journals themselves can't
+  be edited by a fix.
 - Production data is read only with the client's authorisation and a just-in-time read-only role
   that expires after 4 hours ([Production data access](data-access.md)).
 - Statutory data (payroll constants, CRA tables, tax rates, CCA classes) changes only as
