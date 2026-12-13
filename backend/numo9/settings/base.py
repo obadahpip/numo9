@@ -1008,6 +1008,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.companion_apps.addon_billing",
         "schedule": crontab(minute="*/5"),
     },
+    # Companion-app versions (W-02-T13): installations past a retired version's deadline.
+    "numo9.companion_apps.enforce_retirement": {
+        "task": "numo9.companion_apps.enforce_retirement",
+        "schedule": crontab(hour=4, minute=17),
+    },
     # Lead retention (Q-02-T09): anonymise old leads, delete old spam — daily at 03:41.
     "numo9.leads.retention": {
         "task": "numo9.leads.retention",

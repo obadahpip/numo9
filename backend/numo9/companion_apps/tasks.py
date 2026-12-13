@@ -16,3 +16,14 @@ def addon_billing_job() -> dict[str, Any]:
     from .billing import process_addon_events
 
     return process_addon_events()
+
+
+RETIREMENT_JOB = "numo9.companion_apps.enforce_retirement"
+
+
+@platform_job(name=RETIREMENT_JOB, queue=DEFAULT)
+def retirement_job() -> dict[str, Any]:
+    """T13: suspend installations still on a retired version past its deadline."""
+    from .upgrades import enforce_retirement
+
+    return {"suspended": enforce_retirement()}

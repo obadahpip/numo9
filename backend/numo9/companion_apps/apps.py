@@ -27,3 +27,7 @@ class CompanionAppsConfig(AppConfig):
         from .webhooks import install as install_webhooks
 
         install_webhooks()  # T10: manifest webhooks on install; status checked at send time
+
+        from .upgrades import install as install_upgrades
+
+        install_upgrades()  # T13: a new approved version upgrades or waits for consent
