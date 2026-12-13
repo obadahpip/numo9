@@ -79,3 +79,11 @@ SUSPENDED = define(
     ),
     status.HTTP_403_FORBIDDEN,
 )
+UPGRADE_REQUIRED = define(
+    "companion_apps.upgrade_required",
+    _(
+        "The version of %(app)s this organisation uses was retired. Review and accept the new "
+        "permissions to turn it back on."
+    ),
+    status.HTTP_409_CONFLICT,
+)
