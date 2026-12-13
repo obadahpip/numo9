@@ -37,3 +37,14 @@ def integrity_nightly_job() -> dict[str, int]:
 
     run = run_all()
     return {"run": run.pk, "organisations": run.organisations, "failures": run.failures}
+
+
+STATUTORY_REMINDERS_JOB = "numo9.support.statutory_reminders"
+
+
+@platform_job(name=STATUTORY_REMINDERS_JOB, queue=DEFAULT)
+def statutory_reminders_job() -> list[int]:
+    """Statutory calendar reminders (T-05H-T31): a ticket per event whose preparation starts."""
+    from .statutory_calendar import create_reminders
+
+    return create_reminders()

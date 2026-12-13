@@ -109,6 +109,7 @@ nav:
       - "Stripe webhook replay": runbook/stripe-webhook-replay.md
       - "Tax-payment provider outage": runbook/tax-provider-outage.md
       - "CRA tables and rates update": runbook/cra-tables-update.md
+      - "Statutory calendar (warranty)": runbook/statutory-calendar.md
       - "Cut-over and rollback (go-live)": runbook/cutover.md
       - "Hypercare and warranty": runbook/hypercare.md
       - "Hypercare templates": runbook/hypercare-templates.md

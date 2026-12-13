@@ -919,6 +919,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.support.integrity_nightly",
         "schedule": crontab(minute=17, hour=9),  # 09:17 UTC = 04:17 / 05:17 Toronto
     },
+    # Statutory calendar reminders (T-05H-T31): a statutory-update ticket when preparation starts.
+    "numo9.support.statutory_reminders": {
+        "task": "numo9.support.statutory_reminders",
+        "schedule": crontab(minute=7, hour=13),  # 13:07 UTC = 08:07 / 09:07 Toronto
+    },
     # Just-in-time read-only database roles are dropped once expired (T-05H-T07).
     "numo9.support.expire_data_access": {
         "task": "numo9.support.expire_data_access",

@@ -15,6 +15,7 @@ feature can follow it at 3 a.m.
 | [Stripe webhook replay](stripe-webhook-replay.md) | Stripe events failed or not processed |
 | [Tax-payment provider outage](tax-provider-outage.md) | The tax-payment provider is down |
 | [CRA tables and rates update](cra-tables-update.md) | January/July payroll editions, rate changes (warranty quarterly updates) |
+| [Statutory calendar](statutory-calendar.md) | What statutory data changes when over the next 12 months |
 | [Cut-over and rollback](cutover.md) | The go-live cut-over: steps, owners, checks, rollback per step |
 | [Production data access](data-access.md) | Reading production data for a ticket: authorisation, just-in-time read-only role |
 | [Hypercare templates](hypercare-templates.md) | Daily log, incident report, blameless PIR, release notes, closing log |

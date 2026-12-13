@@ -8,6 +8,10 @@ a code release.
 
 ## Calendar { #calendar }
 
+The dated 12-month plan, with what changes on each date, is the
+[Statutory calendar](statutory-calendar.md) (`manage.py statutory_calendar`); each event opens a
+*statutory update* ticket when its preparation starts.
+
 | When | Check |
 |---|---|
 | Early December | January payroll edition (CRA T4127 and the provinces' tables), CPP/EI maximums, sales-tax rate changes on 1 January |
