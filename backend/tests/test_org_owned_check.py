@@ -223,6 +223,9 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # their approved versions (manifests), no organisation data.
                 "companion_apps.CompanionApp",
                 "companion_apps.AppVersion",
+                # Hypercare support (T-05H): reviewed — tickets (scrubbed text, technical
+                # context) naming the reporter's organisation, no ledger or personal data.
+                "support.SupportRequest",
             }
         )
         == PLATFORM_MODELS

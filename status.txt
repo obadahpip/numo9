@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2444   Remaining: 343   Progress: 87.69%
+TOTAL ATOMIC TASKS: 2787   Completed: 2445   Remaining: 342   Progress: 87.73%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3387,7 +3387,7 @@ Phase H Hypercare and Warranty  (44 atomic tasks)
 ❌ T-05H-T02 — Contact & escalation matrix (client decision-maker, backup, GMA on-call rota for weeks 9 and 13)
 ❌ T-05H-T03 — Severity matrix and SLA definitions confirmed with client (table above), timezone rule (ET business days)
 ❌ T-05H-T04 — GitHub issue forms (defect, request, warranty adjustment, statutory update), labels, "Hypercare" project board with SLA fields   [.github/ISSUE_TEMPLATE hypercare-defect/hypercare-request/warranty-adjustment/statutory-update forms, .github/labels.yml, .github/projects/hypercare.yml (SLA fields), tools/ci/github_hypercare.py check|labels|board with injectable transport, tools/tests/test_github_hypercare.py 10 passed, CI check step; missing for ✅: forms live on the real repository, labels synced and the Hypercare board created with a real token (views by hand), test issue landing on the board with severity (manual)]
-❌ T-05H-T05 — "Report a problem" API POST /api/v1/support/requests (auto-context: route, org, role, app version, last error ID, optional screenshot to A-06 storage) → GitHub issue via API; PII scrubbing (no SIN/bank)
+✅ T-05H-T05 — "Report a problem" API POST /api/v1/support/requests (auto-context: route, org, role, app version, last error ID, optional screenshot to A-06 storage) → GitHub issue via API; PII scrubbing (no SIN/bank)   [backend/numo9/support (models, services, redaction, tracker interface: GitHub REST + memory fake), POST/GET /api/v1/support/requests; tests/test_support_requests.py 12 passed (context, SIN/card/bank redaction, screenshot to storage, GitHub-down retry); live GitHub token/repo not exercised (no network)]
 ❌ T-05H-T06 — Report-a-problem dialog (web) + My requests list with status sync from GitHub (webhook) EN/FR
 ❌ T-05H-T07 — Production data-access procedure: authorisation request template, just-in-time read-only DB role, access logged to audit and ticket
 ❌ T-05H-T08 — SLA timer service: computes ack/resolve deadlines in ET business days (Ontario holidays), flags at-risk/breached

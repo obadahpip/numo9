@@ -1,0 +1,146 @@
+"""Support records of hypercare and warranty (T-05H) — platform data.
+
+``SupportRequest`` — one ticket: reported in the app ("Report a problem", T-05H-T05) or opened on
+GitHub with an issue form and mirrored here by the webhook (T-05H-T06). Text is scrubbed of SIN,
+bank and card numbers before it is stored or sent anywhere. The GitHub issue is the working copy
+for GMA; this row is what the reporter's *My requests* list and the console's support queue read,
+with the SLA clock (``numo9.support.sla``).
+
+A platform record (``tenancy.checks.PLATFORM_MODELS``): it names the organisation the reporter was
+in, but holds no ledger or personal data of it — only the scrubbed description and the technical
+context (route, role keys, app version, last error reference).
+"""
+
+from __future__ import annotations
+
+import uuid
+from typing import ClassVar
+
+from django.conf import settings
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+from numo9.tenancy.models import Organisation
+
+
+class Severity(models.TextChoices):
+    SEV_1 = "sev-1", _("Sev-1 Critical")
+    SEV_2 = "sev-2", _("Sev-2 High")
+    SEV_3 = "sev-3", _("Sev-3 Medium")
+    SEV_4 = "sev-4", _("Sev-4 Low")
+
+
+class Impact(models.TextChoices):
+    """What the reporter picks, in plain words (hypercare plan §3.3)."""
+
+    CANT_WORK = "cant_work", _("I can't work")
+    WRONG = "wrong", _("Something is wrong")
+    QUESTION = "question", _("Question or suggestion")
+
+
+class Kind(models.TextChoices):
+    DEFECT = "defect", _("Defect")
+    REQUEST = "request", _("Request or question")
+    WARRANTY_ADJUSTMENT = "warranty_adjustment", _("Warranty adjustment")
+    CHANGE_REQUEST = "change_request", _("Change request")
+    STATUTORY_UPDATE = "statutory_update", _("Statutory update")
+
+
+class Source(models.TextChoices):
+    IN_APP = "in_app", _("In the app")
+    GITHUB = "github", _("GitHub issue form")
+
+
+class Status(models.TextChoices):
+    RECEIVED = "received", _("Received")
+    ACKNOWLEDGED = "acknowledged", _("Acknowledged")
+    IN_PROGRESS = "in_progress", _("In progress")
+    FIX_RELEASED = "fix_released", _("Fix released")
+    CLOSED = "closed", _("Closed")
+
+
+class SyncState(models.TextChoices):
+    PENDING = "pending", _("Waiting to be sent to GitHub")
+    SYNCED = "synced", _("On GitHub")
+    FAILED = "failed", _("Sending to GitHub failed")
+
+
+#: From what the reporter picks to the proposed kind and severity (GMA confirms at triage).
+IMPACT_PROPOSAL: dict[str, tuple[str, str]] = {
+    Impact.CANT_WORK: (Kind.DEFECT, Severity.SEV_2),
+    Impact.WRONG: (Kind.DEFECT, Severity.SEV_3),
+    Impact.QUESTION: (Kind.REQUEST, Severity.SEV_4),
+}
+
+
+class SupportRequest(models.Model):
+    """A hypercare / warranty ticket (see the module docstring). ``pk`` is the number the
+    reporter sees ("request #1234")."""
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    source = models.CharField(_("source"), max_length=10, choices=Source.choices)
+    reporter = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("reporter"),
+    )
+    organisation = models.ForeignKey(
+        Organisation,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("organisation"),
+    )
+    kind = models.CharField(_("kind"), max_length=20, choices=Kind.choices)
+    impact = models.CharField(_("impact"), max_length=10, choices=Impact.choices, blank=True)
+    severity = models.CharField(_("severity"), max_length=5, choices=Severity.choices)
+    module = models.CharField(_("module"), max_length=40, blank=True)
+    title = models.CharField(_("title"), max_length=200)
+    description = models.TextField(_("description"), blank=True)
+    context = models.JSONField(_("context"), default=dict, blank=True)
+    screenshot_key = models.CharField(_("screenshot"), max_length=300, blank=True)
+    screenshot_type = models.CharField(_("screenshot type"), max_length=50, blank=True)
+    screenshot_size = models.PositiveIntegerField(_("screenshot size"), default=0)
+    status = models.CharField(
+        _("status"), max_length=15, choices=Status.choices, default=Status.RECEIVED
+    )
+    github_number = models.PositiveIntegerField(_("GitHub issue"), null=True, blank=True)
+    github_url = models.URLField(_("GitHub link"), max_length=300, blank=True)
+    sync_state = models.CharField(
+        _("GitHub sync"), max_length=10, choices=SyncState.choices, default=SyncState.PENDING
+    )
+    sync_error = models.CharField(_("GitHub sync error"), max_length=300, blank=True)
+    sync_attempts = models.PositiveSmallIntegerField(_("GitHub sync attempts"), default=0)
+    target_release = models.CharField(_("target release"), max_length=50, blank=True)
+    reported_at = models.DateTimeField(_("reported at"))
+    acknowledged_at = models.DateTimeField(_("acknowledged at"), null=True, blank=True)
+    resolved_at = models.DateTimeField(_("resolved at"), null=True, blank=True)
+    closed_at = models.DateTimeField(_("closed at"), null=True, blank=True)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+
+    class Meta:
+        ordering = ("-reported_at",)
+        verbose_name = _("support request")
+        verbose_name_plural = _("support requests")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=["github_number"],
+                condition=models.Q(github_number__isnull=False),
+                name="support_request_github_number_uniq",
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["reporter", "-reported_at"], name="support_req_reporter_idx"),
+            models.Index(fields=["status", "severity"], name="support_req_status_idx"),
+            models.Index(fields=["sync_state"], name="support_req_sync_idx"),
+        ]
+
+    def __str__(self) -> str:
+        return f"#{self.pk} {self.title}"
+
+    def audit_label(self) -> str:
+        return f"Support request #{self.pk}"

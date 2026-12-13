@@ -34893,3 +34893,74 @@ msgstr "Applications Numo9"
 
 msgid "Keys of the Numo9 apps the organisation has installed (W-02-T24)."
 msgstr "Clés des applications Numo9 installées par l'organisation (W-02-T24)."
+msgid "The screenshot is larger than 5 MB. Send the request without it, or a smaller one."
+msgstr "La capture d’écran dépasse 5 Mo. Envoyez la demande sans elle, ou avec une capture plus petite."
+
+msgid "The screenshot must be a PNG or JPEG image."
+msgstr "La capture d’écran doit être une image PNG ou JPEG."
+
+msgid "You have sent many requests in the last hour. Wait a few minutes, or call support."
+msgstr "Vous avez envoyé beaucoup de demandes au cours de la dernière heure. Attendez quelques minutes, ou appelez le soutien."
+
+msgid "The organisation of this request can't be found."
+msgstr "L’organisation de cette demande est introuvable."
+
+msgid "Sev-1 Critical"
+msgstr "Gravité 1 – critique"
+
+msgid "Sev-2 High"
+msgstr "Gravité 2 – élevée"
+
+msgid "Sev-3 Medium"
+msgstr "Gravité 3 – moyenne"
+
+msgid "Sev-4 Low"
+msgstr "Gravité 4 – faible"
+
+msgid "I can't work"
+msgstr "Je ne peux pas travailler"
+
+msgid "Something is wrong"
+msgstr "Quelque chose ne va pas"
+
+msgid "Question or suggestion"
+msgstr "Question ou suggestion"
+
+msgid "Defect"
+msgstr "Anomalie"
+
+msgid "Request or question"
+msgstr "Demande ou question"
+
+msgid "Warranty adjustment"
+msgstr "Ajustement sous garantie"
+
+msgid "Change request"
+msgstr "Demande de modification"
+
+msgid "Statutory update"
+msgstr "Mise à jour réglementaire"
+
+msgid "GitHub issue form"
+msgstr "Formulaire de ticket GitHub"
+
+msgid "Fix released"
+msgstr "Correctif publié"
+
+msgid "Waiting to be sent to GitHub"
+msgstr "En attente d’envoi à GitHub"
+
+msgid "On GitHub"
+msgstr "Sur GitHub"
+
+msgid "Sending to GitHub failed"
+msgstr "L’envoi à GitHub a échoué"
+
+msgid "Support (hypercare and warranty)"
+msgstr "Soutien (accompagnement post-lancement et garantie)"
+
+msgid "support request"
+msgstr "demande de soutien"
+
+msgid "support requests"
+msgstr "demandes de soutien"

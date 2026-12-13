@@ -117,6 +117,7 @@ INSTALLED_APPS = [
     "numo9.uat",  # T-02 UAT sign-off sheet (platform data, platform console)
     "numo9.portal",  # O-05 client portal (the free Client portal set)
     "numo9.companion_apps",  # W-02 companion-app registry, Numo9-owned apps only (ADR-0022)
+    "numo9.support",  # T-05H hypercare & warranty: Report a problem, SLA, integrity, data fixes
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -342,6 +343,14 @@ NUMO9_ALERT_WEBHOOK_TOKEN = env_str("NUMO9_ALERT_WEBHOOK_TOKEN", "")
 # Backup jobs report their runs to /webhooks/backup-report with this bearer token (S-05-T09);
 # empty = the endpoint answers 404.
 NUMO9_BACKUP_REPORT_TOKEN = env_str("NUMO9_BACKUP_REPORT_TOKEN", "")
+# Hypercare support (T-05H-T05/T06): GitHub repository of the tickets, a fine-grained token with
+# Issues read/write on it, and the secret of its issues webhook. NUMO9_SUPPORT_TRACKER: "github"
+# (default when a token is set), "memory" (tests, development) or "" (not configured: requests
+# stay pending in Numo9).
+NUMO9_SUPPORT_TRACKER = env_str("NUMO9_SUPPORT_TRACKER", "")
+NUMO9_SUPPORT_GITHUB_REPO = env_str("NUMO9_SUPPORT_GITHUB_REPO", "")
+NUMO9_SUPPORT_GITHUB_TOKEN = env_str("NUMO9_SUPPORT_GITHUB_TOKEN", "")
+NUMO9_SUPPORT_GITHUB_WEBHOOK_SECRET = env_str("NUMO9_SUPPORT_GITHUB_WEBHOOK_SECRET", "")
 # Subscriptions as packages see them (U-02-T05, T10): the U-03 subscriptions.
 NUMO9_SUBSCRIPTION_SOURCE = "numo9.entitlements.source.Subscriptions"
 # Entitlement engine (U-03): package code of trials and demo organisations without a package of
@@ -899,6 +908,11 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.ledger.recurring_journals": {
         "task": "numo9.ledger.recurring_journals",
         "schedule": crontab(minute=41),
+    },
+    # Support requests GitHub could not take yet are sent again (T-05H-T05).
+    "numo9.support.push_pending": {
+        "task": "numo9.support.push_pending",
+        "schedule": crontab(minute="*/10"),
     },
     # Platform metrics (U-06-T05): the day's snapshot for the console's trend charts.
     "numo9.platform.snapshot_metrics": {

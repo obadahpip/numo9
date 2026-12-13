@@ -126,6 +126,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.deadlines.urls")),  # deadline calendar (O-04)
     path("api/v1/", include("numo9.portal.urls")),  # client portal (O-05)
     path("api/v1/", include("numo9.companion_apps.urls")),  # Numo9 apps (W-02, ADR-0022)
+    path("api/v1/", include("numo9.support.urls")),  # Report a problem, support queue (T-05H)
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,
     # browser client only (/_allauth/browser/v1/…). OpenAPI: /_allauth/openapi.html in dev.
     path("_allauth/", include("numo9.accounts.urls")),

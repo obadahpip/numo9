@@ -243,6 +243,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Numo9's own prospects, no organisation's data; only Platform owner roles read them.
         "leads.Lead",
         "leads.LeadRoutingRule",
+        # Hypercare support (T-05H): tickets with their scrubbed text and technical context — a
+        # platform record naming the reporter's organisation, no ledger or personal data of it.
+        "support.SupportRequest",
     }
 )
 

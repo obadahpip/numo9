@@ -358,6 +358,7 @@ nav:
           - "Global search (search)": reference/schema/search.md
           - "Sheets (sheets)": reference/schema/sheets.md
           - "Practice staff (staff)": reference/schema/staff.md
+          - "Support — hypercare and warranty (support)": reference/schema/support.md
           - "Sales tax (tax)": reference/schema/tax.md
           - "Tax payments (taxpayments)": reference/schema/taxpayments.md
           - "Tax-payment providers (taxproviders)": reference/schema/taxproviders.md
