@@ -466,3 +466,28 @@ class AppInstallation(AuditedModel, OrgOwnedModel):
     @property
     def pending_consent(self) -> bool:
         return self.pending_version_id is not None
+
+
+class InstallationWebhook(OrgOwnedModel):
+    """A W-01 webhook endpoint created for an installation from its manifest (W-02-T10): the
+    delivery worker asks the installation's status before every attempt."""
+
+    installation = models.ForeignKey(
+        AppInstallation,
+        on_delete=models.CASCADE,
+        related_name="webhooks",
+        verbose_name=_("installation"),
+    )
+    endpoint = models.OneToOneField(
+        "public_api.WebhookEndpoint",
+        on_delete=models.CASCADE,
+        related_name="companion_installation",
+        verbose_name=_("webhook endpoint"),
+    )
+
+    class Meta:
+        verbose_name = _("installation webhook")
+        verbose_name_plural = _("installation webhooks")
+
+    def __str__(self) -> str:
+        return f"{self.installation_id} → {self.endpoint_id}"

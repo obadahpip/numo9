@@ -23,3 +23,7 @@ class CompanionAppsConfig(AppConfig):
         from .enforcement import install as install_guard
 
         install_guard()  # T09: installation tokens refused when suspended / not entitled
+
+        from .webhooks import install as install_webhooks
+
+        install_webhooks()  # T10: manifest webhooks on install; status checked at send time
