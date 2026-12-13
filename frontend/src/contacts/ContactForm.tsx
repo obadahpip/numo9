@@ -6,7 +6,8 @@
  * and shipping addresses with the province picker and postal-code entry, credit limit with
  * warn/block, default accounts filtered by side (sales: revenue…; purchase: expenses and assets).
  * While the name, email or BN is typed, possible duplicates show with Open · Merge… · Ignore
- * (B-01-T16, T17). Server refusals land on their fields.
+ * (B-01-T16, T17). Server refusals land on their fields. A saved contact has its History drawer
+ * next to the heading (A-04-T10).
  */
 import {
   AccountPicker,
@@ -24,6 +25,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 
 import { accountsApi } from "@/accounts/api";
+import { RecordHistory } from "@/audit/RecordHistory";
 import { useFormatMessage } from "@/i18n";
 import { orgModuleUrl } from "@/routing/routes";
 
@@ -307,9 +309,19 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
       <a href={orgModuleUrl(org, "contacts")} className="text-sm font-semibold underline">
         {fm(fmsg.back)}
       </a>
-      <h1 className="text-2xl font-bold text-fg">
-        {contact ? contact.display_name : fm(fmsg.newTitle)}
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-fg">
+          {contact ? contact.display_name : fm(fmsg.newTitle)}
+        </h1>
+        {contact ? (
+          <RecordHistory
+            org={org}
+            type="contacts.Contact"
+            id={contact.id}
+            label={contact.display_name}
+          />
+        ) : null}
+      </div>
       {contact?.merged_into ? (
         <p role="note" className="text-sm">
           <a href={contactUrl(org, contact.merged_into.id)} className="underline">

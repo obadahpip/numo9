@@ -7,9 +7,9 @@ import real from "./fixtures/roles.json" with { type: "json" };
 
 /**
  * A-04-T10 — record history drawer, the component every detail page puts next to its heading
- * (`src/audit/RecordHistory.tsx`). Acceptance: the drawer on detail pages — mounted today on the
- * role editor (custom roles); the contact (B-01) and account (C-01) detail pages mount the same
- * component when they are built. The history API is answered with fixtures in its real shape
+ * (`src/audit/RecordHistory.tsx`). Acceptance: the drawer on detail pages — the role editor
+ * (custom roles), the contact page (B-01, `contacts.Contact`) and the chart of accounts' account
+ * drawer (C-01, `ledger.Account`). The history API is answered with fixtures in its real shape
  * (backend/tests/test_audit_api.py).
  */
 const ORG = "7f3c2a10-1b2c-4d5e-8f90-a1b2c3d4e5f6";
@@ -166,3 +166,131 @@ test("View as of a date: the record's fields as they were then (A-04-T11)", asyn
   await drawer.getByRole("button", { name: "Show", exact: true }).click();
   await expect(drawer.getByText("This record didn't exist yet on that date.")).toBeVisible();
 });
+
+/** Answers the history API for any record with one edit, and records what was asked. */
+async function mockHistory(page: Page, org: string, rec: Record<string, string>) {
+  const asked: string[] = [];
+  await page.route(`**/api/v1/o/${org}/audit/records/**`, (r) => {
+    asked.push(new URL(r.request().url()).pathname);
+    return r.fulfill({
+      json: {
+        record: rec,
+        results: [auditEvent({ id: "e9", at: "2026-11-10T21:05:00Z", record: rec })],
+        next: null,
+        viewer,
+      },
+    });
+  });
+  return asked;
+}
+
+const CONTACT_ID = "11111111-1111-4111-8111-111111111111";
+
+test("the contact page has the History drawer (contacts.Contact)", async ({ page }) => {
+  await mockCsrf(page);
+  await page.route("**/api/v1/o/acme/accounts?*", (r) =>
+    r.fulfill({ json: { results: [], count: 0 } }),
+  );
+  await page.route("**/api/v1/o/acme/contacts/duplicates?*", (r) =>
+    r.fulfill({ json: { results: [] } }),
+  );
+  await page.route("**/api/v1/o/acme/files/attachments*", (r) =>
+    r.fulfill({ json: { results: [] } }),
+  );
+  await page.route(`**/api/v1/o/acme/contacts/${CONTACT_ID}`, (r) =>
+    r.fulfill({ json: contactDetail }),
+  );
+  const asked = await mockHistory(page, "acme", {
+    type: "contacts.Contact",
+    type_label: "Contact",
+    id: CONTACT_ID,
+    label: "Maple Leaf Supply Ltd.",
+  });
+  await page.goto(`/o/acme/contacts/${CONTACT_ID}`);
+  await expect(
+    page.getByRole("heading", { name: "Maple Leaf Supply Ltd.", level: 1 }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "History" }).click();
+  const drawer = page.getByRole("dialog", { name: "History of Maple Leaf Supply Ltd." });
+  await expect(drawer.getByRole("list", { name: "Changes, newest first" })).toBeVisible();
+  await expect(drawer.getByText("Credit limit")).toBeVisible();
+  expect(asked[0]).toBe(`/api/v1/o/acme/audit/records/contacts.Contact/${CONTACT_ID}`);
+  await expectAccessible(page);
+});
+
+test("the account drawer has the History drawer (ledger.Account)", async ({ page }) => {
+  await mockCsrf(page);
+  await page.route("**/api/v1/o/acme/accounts?*", (r) =>
+    r.fulfill({ json: { results: [chequing], count: 1 } }),
+  );
+  const asked = await mockHistory(page, "acme", {
+    type: "ledger.Account",
+    type_label: "Account",
+    id: "a1",
+    label: "1000 Chequing",
+  });
+  await page.goto("/o/acme/accounting/chart-of-accounts");
+  await page.getByRole("button", { name: "Chequing" }).click();
+  const account = page.getByRole("dialog", { name: "1000 Chequing" });
+  await account.getByRole("button", { name: "History" }).click();
+  const drawer = page.getByRole("dialog", { name: "History of 1000 Chequing" });
+  await expect(drawer.getByRole("list", { name: "Changes, newest first" })).toBeVisible();
+  expect(asked[0]).toBe("/api/v1/o/acme/audit/records/ledger.Account/a1");
+  await expectAccessible(page);
+});
+
+const contactDetail = {
+  id: CONTACT_ID,
+  number: "C-0001",
+  display_name: "Maple Leaf Supply Ltd.",
+  legal_name: "",
+  roles: ["supplier"],
+  email: "",
+  phone: "",
+  person: "",
+  province: "ON",
+  city: "Toronto",
+  currency: "CAD",
+  bn: "",
+  status: "active",
+  archived: false,
+  tax_id: "",
+  credit_limit: null,
+  credit_mode: "warn",
+  t4a_flag: false,
+  portal_enabled: false,
+  statement_pref: "email",
+  language: "en-ca",
+  sales_account: null,
+  purchase_account: null,
+  sales_amounts_are: "tax_exclusive",
+  purchase_amounts_are: "tax_exclusive",
+  people: [],
+  addresses: [],
+  merged_into: null,
+};
+
+const chequing = {
+  id: "a1",
+  code: "1000",
+  name: "Chequing",
+  description: "",
+  type: "asset",
+  type_label: "Asset",
+  subtype: "bank",
+  subtype_label: "Bank",
+  parent: null,
+  depth: 1,
+  has_children: false,
+  system_role: "",
+  system_role_label: "",
+  is_bank: true,
+  gifi: { code: "1001", description: "Cash and deposits" },
+  require_contact: false,
+  require_tracking: false,
+  require_attachment: false,
+  default_tax_key: "",
+  status: "active",
+  archived_at: null,
+  balance: { accounting: "2500.00", tax: "2500.00" },
+};

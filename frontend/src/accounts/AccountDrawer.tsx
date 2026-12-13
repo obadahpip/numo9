@@ -3,12 +3,14 @@
 /**
  * Account drawer (C-01-T12): an account's details, balance in each book, posting rules (contact,
  * tracking, project — J-01-T04 — attachment required), GIFI mapping with search by number or description, the default
- * tax key, and archive / restore (the server's reason shown when refused).
+ * tax key, and archive / restore (the server's reason shown when refused). History opens the
+ * account's record history drawer (A-04-T10).
  */
 import { Button, Checkbox, Drawer, formatMoney, Input, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import { useEffect, useId, useState } from "react";
 
+import { RecordHistory } from "@/audit/RecordHistory";
 import { useFormatMessage } from "@/i18n";
 
 import { accountsApi, refusal, type Account, type AccountChanges, type GifiOption } from "./api";
@@ -123,9 +125,17 @@ export function AccountDrawer({
     >
       <div className="flex flex-col gap-6">
         <section className="flex flex-col gap-3" aria-labelledby={`${id}-details`}>
-          <h3 id={`${id}-details`} className="text-sm font-semibold">
-            {fm(m.details)}
-          </h3>
+          <div className="flex items-center justify-between gap-2">
+            <h3 id={`${id}-details`} className="text-sm font-semibold">
+              {fm(m.details)}
+            </h3>
+            <RecordHistory
+              org={org}
+              type="ledger.Account"
+              id={account.id}
+              label={fm(m.drawerTitle, { code: account.code, name: account.name })}
+            />
+          </div>
           <label className="flex flex-col gap-1 text-sm">
             {fm(m.name)}
             <Input value={name} onChange={(event) => setName(event.target.value)} />
