@@ -3704,7 +3704,8 @@
       "province": "Province",
       "status": "Statut",
       "tags": "Étiquettes",
-      "unfiled": "Non produites"
+      "unfiled": "Non produites",
+      "apps": "Applications Numo9"
     },
     "create": {
       "body": "Démarre l’essai du client, assigné à votre cabinet. Vous pourrez inviter le propriétaire ensuite.",
@@ -3741,7 +3742,8 @@
       "status": "Statut",
       "tag": "Étiquettes",
       "trialEnding": "Essai se terminant dans 7 jours",
-      "unfiled": "Déclarations non produites"
+      "unfiled": "Déclarations non produites",
+      "app": "Applications Numo9 installées"
     },
     "filters": {
       "button": "Filtres",

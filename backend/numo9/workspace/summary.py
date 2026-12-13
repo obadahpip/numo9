@@ -25,8 +25,8 @@ package, status,       the entitlement engine (U-03): package code; Organisation
 trial_ends_at,         the directory status (active/grace → paid, cancelled → archived); a
 payroll_enabled        trialing subscription's period end; Payroll entitled
 gst_cycle,             **providers** registered by later phases (``register_summary_provider``):
-overdue_count,         empty / 0 until a provider answers
-unfiled_count
+overdue_count,         empty / 0 until a provider answers; ``apps`` — the installed Numo9 apps
+unfiled_count, apps    (W-02-T24, ``numo9.companion_apps``)
 tags                   the tags provider (V-02 ``register_tags_provider``), per practice
 =====================  ======================================================================
 
@@ -76,7 +76,9 @@ DIRECTORY_STATUS: dict[str, str] = {
 }
 
 #: Fields a summary provider may fill (later phases: GST/HST returns, invoices, filings).
-PROVIDER_FIELDS: frozenset[str] = frozenset({"gst_cycle", "overdue_count", "unfiled_count"})
+PROVIDER_FIELDS: frozenset[str] = frozenset(
+    {"gst_cycle", "overdue_count", "unfiled_count", "apps"}  # apps: W-02-T24 (companion apps)
+)
 
 SummaryProvider = Callable[[Organisation], Mapping[str, Any]]
 TagsProvider = Callable[[Practice, Organisation], Iterable[str]]
@@ -190,7 +192,7 @@ def _commercial(organisation: Organisation) -> dict[str, Any]:
 
 
 def _provided(organisation: Organisation) -> dict[str, Any]:
-    values: dict[str, Any] = {"gst_cycle": "", "overdue_count": 0, "unfiled_count": 0}
+    values: dict[str, Any] = {"gst_cycle": "", "overdue_count": 0, "unfiled_count": 0, "apps": []}
     for name, provider in _providers.items():
         try:
             answer = dict(provider(organisation))

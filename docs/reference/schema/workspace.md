@@ -73,6 +73,7 @@ Hand-written notes: [data dictionary](../data-dictionary.md#workspace-orgdirecto
 | `unfiled_count` | PositiveInteger | no | Unfiled returns. |  |
 | `lock_date` | Date | yes | The latest lock date set on any module (A-05); empty = no lock date (V-04). |  |
 | `tags` | JSON | no | Tags. |  |
+| `apps` | JSON | no | Keys of the Numo9 apps the organisation has installed (W-02-T24). |  |
 | `search_vector` | SearchVector | yes | Search vector. |  |
 | `refreshed_at` | DateTime | no | Refreshed at. |  |
 

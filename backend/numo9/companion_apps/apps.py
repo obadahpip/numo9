@@ -34,6 +34,10 @@ class CompanionAppsConfig(AppConfig):
 
         install_upgrades()  # T13: a new approved version upgrades or waits for consent
 
+        from .directory import install as install_directory
+
+        install_directory()  # T24: the accountant directory's "Numo9 apps" column and filter
+
         from .health import install as install_health
 
         install_health()  # T22: health from calls and webhook deliveries, owner notification

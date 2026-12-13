@@ -107,6 +107,12 @@ class OrgDirectorySummary(models.Model):
         help_text=_("The latest lock date set on any module (A-05); empty = no lock date (V-04)."),
     )
     tags = models.JSONField(_("tags"), default=list, blank=True)
+    apps = models.JSONField(
+        _("Numo9 apps"),
+        default=list,
+        blank=True,
+        help_text=_("Keys of the Numo9 apps the organisation has installed (W-02-T24)."),
+    )
     search_vector = SearchVectorField(_("search vector"), null=True, editable=False)
     refreshed_at = models.DateTimeField(_("refreshed at"))
 

@@ -10,7 +10,8 @@
 ``package``,       filters, repeatable (``?province=ON&province=QC`` = either);
 ``status``,        ``payroll`` / ``overdue`` / ``unfiled`` take ``yes`` / ``no``
 ``province``,
-``fye``, ``gst_cycle``, ``payroll``, ``overdue``, ``unfiled``, ``tag``
+``fye``, ``gst_cycle``, ``payroll``, ``overdue``, ``unfiled``, ``tag``,
+``app``            (W-02-T24) an installed Numo9 app's key (``commerce``), repeatable
 ``archived``       ``include`` shows archived (cancelled) organisations, hidden by default
 ``sort``           comma-separated column keys, ``-`` for descending (``-overdue,name``); default
                    relevance when searching, else name
@@ -90,6 +91,7 @@ COLUMNS: dict[str, tuple[str, ...]] = {
     "unfiled": ("unfiled_count",),
     "tags": ("tags",),
     "groups": ("groups",),
+    "apps": ("apps",),  # W-02-T24: the Numo9 apps installed
 }
 
 
@@ -280,7 +282,18 @@ def _labels(
         return {YES: str(translation.gettext("Yes")), NO: str(translation.gettext("No"))}
     if name == "package":
         return package_names
+    if name == "app":  # W-02-T24: the app's product name ("Numo9 Commerce")
+        return _AppNames()
     return {}
+
+
+class _AppNames(dict[str, str]):
+    """App key → its product's display name, looked up on demand."""
+
+    def get(self, key: str, default: Any = None) -> Any:
+        from numo9.catalogue.texts import product_name
+
+        return product_name(f"app.{key}") or default
 
 
 def present_facets(

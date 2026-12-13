@@ -166,6 +166,11 @@ export const m = defineMessages({
     description: "Column: unfiled returns",
   },
   colTags: { id: "directory.col.tags", defaultMessage: "Tags", description: "Column" },
+  colApps: {
+    id: "directory.col.apps",
+    defaultMessage: "Numo9 apps",
+    description: "Column (W-02-T24): the Numo9 apps the organisation has installed",
+  },
   manageGroups: {
     id: "directory.manageGroups",
     defaultMessage: "Groups and tags",
@@ -326,6 +331,11 @@ export const m = defineMessages({
     description: "Filter group: organisations I'm assigned to (V-04)",
   },
   facetTag: { id: "directory.facet.tag", defaultMessage: "Tags", description: "Filter group" },
+  facetApp: {
+    id: "directory.facet.app",
+    defaultMessage: "Numo9 apps installed",
+    description: "Filter group (W-02-T24)",
+  },
   facetGroup: {
     id: "directory.facet.group",
     defaultMessage: "Groups",

@@ -25,6 +25,7 @@ export const ALL_COLUMNS = [
   "industry",
   "tags",
   "groups",
+  "apps",
 ] as const;
 
 /** Shown when nothing else is chosen (wireframe 03: Organisation, BN, Province, Package, Status,
@@ -217,6 +218,26 @@ export function directoryColumns({
               className="rounded-full border border-border bg-surface-subtle px-2 text-xs font-semibold text-fg"
             >
               {group.name}
+            </li>
+          ))}
+        </ul>
+      ),
+      width: 200,
+    },
+    {
+      // W-02-T24: which Numo9 apps the organisation uses (Commerce, Bank…).
+      id: "apps",
+      header: t(m.colApps),
+      accessor: (row) => (row.apps ?? []).map((key) => labels("app", key)).join(", "),
+      cell: (row) => (
+        <ul className="flex flex-wrap gap-1" aria-label={t(m.colApps)}>
+          {(row.apps ?? []).map((key) => (
+            <li
+              key={key}
+              data-app-chip={key}
+              className="rounded-full bg-surface-accent-subtle px-2 text-xs font-semibold text-fg-accent-strong"
+            >
+              {labels("app", key)}
             </li>
           ))}
         </ul>

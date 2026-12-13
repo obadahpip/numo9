@@ -44,6 +44,11 @@ class DirectoryRowSerializer(serializers.Serializer[Any]):
     overdue_count = serializers.IntegerField(required=False)
     unfiled_count = serializers.IntegerField(required=False)
     tags = serializers.ListField(child=serializers.CharField(), required=False)
+    apps = serializers.ListField(
+        child=serializers.CharField(),
+        required=False,
+        help_text="Keys of the Numo9 apps installed (W-02-T24).",
+    )
     groups = serializers.ListField(
         child=serializers.DictField(child=serializers.CharField()),
         required=False,
@@ -78,6 +83,7 @@ class DirectoryFacetsSerializer(serializers.Serializer[Any]):
     mine = FacetValueSerializer(many=True)
     tag = FacetValueSerializer(many=True)
     group = FacetValueSerializer(many=True)
+    app = FacetValueSerializer(many=True)
 
 
 class DirectoryGroupSerializer(serializers.Serializer[Any]):

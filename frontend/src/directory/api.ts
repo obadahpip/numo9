@@ -32,6 +32,8 @@ export interface DirectoryRow {
   overdue_count?: number;
   unfiled_count?: number;
   tags?: string[];
+  /** Keys of the Numo9 apps the organisation has installed (W-02-T24). */
+  apps?: string[];
   /** Groups the organisation is filed in directly (badges, V-02-T08). */
   groups?: { id: string; name: string }[];
 }
@@ -67,6 +69,8 @@ export const FILTER_KEYS = [
   "mine",
   "tag",
   "group",
+  // W-02-T24: organisations with a Numo9 app installed.
+  "app",
 ] as const;
 export type FilterKey = (typeof FILTER_KEYS)[number];
 

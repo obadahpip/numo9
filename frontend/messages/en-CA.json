@@ -3704,7 +3704,8 @@
       "province": "Province",
       "status": "Status",
       "tags": "Tags",
-      "unfiled": "Unfiled"
+      "unfiled": "Unfiled",
+      "apps": "Numo9 apps"
     },
     "create": {
       "body": "Starts the client’s trial, assigned to your practice. You can invite the owner afterwards.",
@@ -3741,7 +3742,8 @@
       "status": "Status",
       "tag": "Tags",
       "trialEnding": "Trial ending in 7 days",
-      "unfiled": "Unfiled returns"
+      "unfiled": "Unfiled returns",
+      "app": "Numo9 apps installed"
     },
     "filters": {
       "button": "Filters",
