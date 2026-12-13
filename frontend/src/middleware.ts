@@ -20,7 +20,7 @@ import {
   webLocaleForPath,
 } from "@/web/locale";
 import { robotsHeader } from "@/web/seo/site";
-import { resolveWebRedirect, webHosts } from "@/web/redirects";
+import { resolveWebRedirect, REWRITTEN_HEADER, webHosts } from "@/web/redirects";
 
 /**
  * Every page request:
@@ -39,13 +39,17 @@ import { resolveWebRedirect, webHosts } from "@/web/redirects";
  *    (the address bar keeps `/fr/tarifs`); the English spelling was redirected in step 1.
  */
 export function middleware(request: NextRequest): NextResponse {
+  const pathname = request.nextUrl.pathname;
+  const ourRewrite = request.headers.get(REWRITTEN_HEADER) === pathname;
   const redirect =
-    resolveWebRedirect(request.nextUrl.pathname, {
-      host: request.headers.get("host") ?? request.nextUrl.host,
-      webHosts: webHosts(process.env.NUMO9_WEB_HOSTS),
-      cookie: request.cookies.get(LOCALE_COOKIE)?.value,
-      acceptLanguage: request.headers.get("accept-language"),
-    }) ??
+    (ourRewrite
+      ? null
+      : resolveWebRedirect(pathname, {
+          host: request.headers.get("host") ?? request.nextUrl.host,
+          webHosts: webHosts(process.env.NUMO9_WEB_HOSTS),
+          cookie: request.cookies.get(LOCALE_COOKIE)?.value,
+          acceptLanguage: request.headers.get("accept-language"),
+        })) ??
     resolveRedirect(request.nextUrl.pathname, {
       currentOrg: request.cookies.get(CURRENT_ORG_COOKIE)?.value,
     });
@@ -73,6 +77,7 @@ export function middleware(request: NextRequest): NextResponse {
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", policy);
   requestHeaders.delete(WEB_LOCALE_HEADER); // never trust a client-sent value
+  requestHeaders.delete(REWRITTEN_HEADER);
   // A localised French address is served by its internal (English-named) route (X-03-T02).
   const segment = segmentOfPath(request.nextUrl.pathname);
   const route =
@@ -91,6 +96,7 @@ export function middleware(request: NextRequest): NextResponse {
   if (segment !== null && route !== request.nextUrl.pathname.replace(/\/$/, "")) {
     const target = request.nextUrl.clone(); // keeps the query string
     target.pathname = route;
+    requestHeaders.set(REWRITTEN_HEADER, route);
     response = NextResponse.rewrite(target, { request: { headers: requestHeaders } });
   } else {
     response = NextResponse.next({ request: { headers: requestHeaders } });

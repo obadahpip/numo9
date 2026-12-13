@@ -91,3 +91,46 @@ describe("middleware: localised French slugs (X-03-T02)", () => {
     }
   });
 });
+
+describe("middleware: no redirect loop on localised slugs (Q-01-T23)", () => {
+  it("marks its rewrite, and the proxied second pass serves the route instead of redirecting", () => {
+    const first = middleware(new NextRequest("http://localhost/fr/tarifs"));
+    expect(first.headers.get("x-middleware-rewrite")).toBe("http://localhost/fr/pricing");
+    expect(first.headers.get("x-middleware-request-x-numo9-rewritten")).toBe("/fr/pricing");
+    // Next.js proxies a rewrite whose origin isn't its own (127.0.0.1 vs localhost): middleware
+    // runs again on the internal route with the forwarded request headers.
+    const second = middleware(
+      new NextRequest("http://localhost/fr/pricing", {
+        headers: { "x-numo9-rewritten": "/fr/pricing" },
+      }),
+    );
+    expect(second.status).toBe(200);
+    expect(second.headers.get("location")).toBeNull();
+    expect(second.headers.get("x-middleware-next")).toBe("1");
+    const nested = middleware(new NextRequest("http://localhost/fr/produits/paie"));
+    expect(nested.headers.get("x-middleware-request-x-numo9-rewritten")).toBe(
+      "/fr/products/payroll",
+    );
+  });
+
+  it("still redirects the English spelling typed by a visitor, even with a stale marker", () => {
+    const typed = middleware(new NextRequest("http://localhost/fr/pricing"));
+    expect(typed.status).toBe(301);
+    expect(typed.headers.get("location")).toBe("http://localhost/fr/tarifs");
+    const other = middleware(
+      new NextRequest("http://localhost/fr/pricing", {
+        headers: { "x-numo9-rewritten": "/fr/products" },
+      }),
+    );
+    expect(other.status).toBe(301);
+  });
+
+  it("drops a client-sent marker on pages it doesn't rewrite", () => {
+    const response = middleware(
+      new NextRequest("http://localhost/en/pricing", {
+        headers: { "x-numo9-rewritten": "/en/pricing" },
+      }),
+    );
+    expect(response.headers.get("x-middleware-request-x-numo9-rewritten")).toBeNull();
+  });
+});

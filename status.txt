@@ -2529,7 +2529,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T10 — Product page template ×5 (Accounting, Tax, Payroll, Inventory, Finance) driven by CMS blocks
 ✅ Q-01-T19 — Resources/Blog list + article template (CMS), About, Contact (Q-02 form), Legal template ×5
 ❌ Q-01-T22 — Performance pass: image optimisation (AVIF/WebP), font subsetting, JS budget 170 kB gz, no layout shift
-❌ Q-01-T23 — Accessibility pass WCAG 2.1 AA (focus order, landmarks, reduced motion, alt text, form labels)
+❌ Q-01-T23 — Accessibility pass WCAG 2.1 AA (focus order, landmarks, reduced motion, alt text, form labels)   [e2e/web/a11y.spec.ts 45/45 green (axe 0 serious desktop + phone on every website page incl. /fr/tarifs and /fr/produits/paie, focus order with visible focus, skip link, reduced motion); French localised-slug 301-to-self loop fixed in src/middleware.ts + src/web/redirects.ts (REWRITTEN_HEADER marks the rewrite; Next proxies it when its origin differs, 127.0.0.1→localhost, and the second pass now serves the route) — regression tests src/web/middleware.test.ts, localised-slugs/hreflang/language specs green; missing for ✅: the manual NVDA/VoiceOver smoke]
 ✅ Q-01-T25 — Content entry of client-supplied copy and legal pages (placeholder original copy marked "for client review" until supplied)
 ✅ Q-01-T28 — Docs: website content-editing guide
 
