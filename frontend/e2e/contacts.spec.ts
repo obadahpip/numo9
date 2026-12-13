@@ -135,11 +135,11 @@ test("form: create with a person and an address; server errors land on their fie
   );
   await page.goto(`/o/${ORG}/contacts/new`);
   await expect(page.getByRole("heading", { name: "New contact", level: 1 })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Sections" }).getByRole("link")).toHaveCount(5);
+  await expect(page.getByRole("navigation", { name: "Sections" }).getByRole("link")).toHaveCount(6);
   await page.getByLabel("Name", { exact: true }).fill("Maple Leaf Supply Ltd.");
   await page.getByRole("checkbox", { name: "Supplier" }).click();
   await page.getByLabel("First name").fill("Dana");
-  await page.getByLabel("Email").fill("dana@mapleleaf.ca");
+  await page.getByLabel("Email", { exact: true }).fill("dana@mapleleaf.ca");
   await page.getByLabel("Street address or PO box").first().fill("1 King St W");
   await page.getByLabel("Postal code").first().fill("M5V2T");
   await expectAccessible(page);
@@ -311,7 +311,7 @@ test("contact page: attachments panel lists, attaches and removes files (A-06-T1
   let attached = [link("l1", doc("d1", "signed-agreement.pdf"))];
   const listed: string[] = [];
   let linkBody: Record<string, unknown> = {};
-  await page.route("**/api/v1/o/acme/files/attachments*", async (r) => {
+  await page.route("**/api/v1/o/acme/files/attachments**", async (r) => {
     const url = new URL(r.request().url());
     if (r.request().method() === "GET") {
       listed.push(url.search);
