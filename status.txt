@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2412   Remaining: 375   Progress: 86.54%
+TOTAL ATOMIC TASKS: 2787   Completed: 2413   Remaining: 374   Progress: 86.58%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -869,7 +869,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ G-03b-T09 — API endpoints /stop, /restart, /events; permission tax.manage; audit
 ✅ G-03b-T10 — Danger-zone stop UI with a typed confirmation of the registration number, and the restart wizard
 ✅ G-03b-T11 — Timeline "Not registered" gap band and event markers
-❌ G-03b-T12 — Inline editor warning for post-stop documents   [REGISTRATION_STOPPED in the documents calculate answer for both sides (backend/tests/test_documents_stop_warning.py) and shown inline by the shared live calculation (DocumentWarnings) in the bill editor (Playwright e2e/document-stop-warning.spec.ts); ✅ once the invoice editor (D-03a-T13) exists and shows it on a 15 Jul invoice]
+✅ G-03b-T12 — Inline editor warning for post-stop documents   [invoice editor (D-03a-T13) shows REGISTRATION_STOPPED on a 15 Jul invoice and still saves; Playwright e2e/document-stop-warning.spec.ts]
 ✅ G-03b-T13 — Fixtures and property test extension (stop/restart sequences keep no-overlap invariants)
 ✅ G-03b-T14 — i18n, docs
 
