@@ -6,7 +6,7 @@ WAIT_TIMEOUT ?= 900
 PYTHON ?= python
 MAKEMESSAGES := python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap
 
-.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard perf-scale scale-fixture fixtures-phase1
+.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve seed-companion-apps perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard perf-scale scale-fixture fixtures-phase1
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -53,6 +53,9 @@ docs: ## Build the documentation site (strict) into site/
 
 docs-serve: ## Preview the documentation site on http://127.0.0.1:8001
 	$(PYTHON) -m mkdocs serve --dev-addr 127.0.0.1:8001
+
+seed-companion-apps: ## Register Numo9 Bank, Receipts and Commerce (planned) in the app registry (W-02-T25; idempotent)
+	$(COMPOSE_DEV) exec -T backend python manage.py seed_companion_apps
 
 perf-directory: ## k6: organisation directory p95 < 300 ms over 2,000 orgs (V-01-T07; needs k6)
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_practice --orgs 2000 --password "$${SEED_PASSWORD:?set SEED_PASSWORD}"

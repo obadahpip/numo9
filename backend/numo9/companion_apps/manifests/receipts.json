@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "key": "receipts",
+  "version": "1.0.0",
+  "name": { "en": "Numo9 Receipts", "fr": "Numo9 Reçus" },
+  "description": {
+    "en": "Snap receipts and bills with the Numo9 mobile app: they land in your documents inbox, read and ready to code.",
+    "fr": "Photographiez vos reçus et factures avec l'application mobile Numo9 : ils arrivent dans votre boîte de documents, lus et prêts à être imputés."
+  },
+  "publisher": "numo9",
+  "scopes": ["accounting:read", "files:write"],
+  "webhooks": [],
+  "product_key": "app.receipts",
+  "feature_keys": ["app.receipts.capture.read", "app.receipts.capture.write"],
+  "redirect_uris": ["https://app.numo9.ca/oauth/mobile/callback"],
+  "icon": "receipt",
+  "status": "available",
+  "included_in_founding": true,
+  "addon_price_monthly": "0.00",
+  "platforms": ["ios", "android"]
+}
