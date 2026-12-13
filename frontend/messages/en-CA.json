@@ -16190,6 +16190,31 @@
       "stops": "What stops",
       "title": "Uninstall {name}?",
       "working": "Uninstalling…"
+    },
+    "activity": {
+      "abandoned": "Not sent",
+      "attempt": "Attempt",
+      "calls": "API calls",
+      "delivered": "Delivered",
+      "deliveries": "Webhook deliveries",
+      "deliveryFailed": "Failed",
+      "event": "Event",
+      "failing": "Failing",
+      "health": "Health",
+      "healthy": "Healthy",
+      "idle": "No activity yet",
+      "lastCall": "Last call {date}",
+      "loadFailed": "The activity couldn't be loaded.",
+      "noCalls": "The app hasn't called Numo9 yet.",
+      "noDeliveries": "No webhook deliveries yet.",
+      "request": "Request",
+      "result": "Result",
+      "scheduled": "Scheduled",
+      "status": "Status",
+      "suspended": "Switched off",
+      "time": "Time (ms)",
+      "title": "Activity",
+      "when": "When"
     }
   }
 }

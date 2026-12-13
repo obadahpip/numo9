@@ -7,7 +7,7 @@ import { renderWithIntl } from "@/test/intl";
 
 import { expectNoAxeViolations } from "../../../packages/ui/src/test/axe";
 import { AppDetailPage } from "./AppDetailPage";
-import { bankDetail, ORG } from "./fixtures";
+import { bankDetail, IDLE_ACTIVITY, ORG } from "./fixtures";
 
 /**
  * W-02-T21 — uninstall in two clicks: the dialog lists what stops and what stays (the
@@ -24,6 +24,7 @@ describe("Uninstall dialog (W-02-T21)", () => {
       "fetch",
       vi.fn(
         serveJson((url, init) => {
+          if (url.endsWith("/activity")) return { body: IDLE_ACTIVITY };
           if (init?.method === "POST") {
             posts.push(url);
             installed = false;
@@ -47,7 +48,14 @@ describe("Uninstall dialog (W-02-T21)", () => {
   });
 
   it("opens with the U shortcut", async () => {
-    vi.stubGlobal("fetch", vi.fn(serveJson(() => ({ body: bankDetail(true) }))));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        serveJson((url) => ({
+          body: url.endsWith("/activity") ? IDLE_ACTIVITY : bankDetail(true),
+        })),
+      ),
+    );
     const user = userEvent.setup();
     renderWithIntl(<AppDetailPage org={ORG} appKey="bank" />);
     await screen.findByRole("button", { name: "Uninstall" });

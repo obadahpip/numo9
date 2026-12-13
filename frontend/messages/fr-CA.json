@@ -16190,6 +16190,31 @@
       "stops": "Ce qui s'arrête",
       "title": "Désinstaller {name}?",
       "working": "Désinstallation…"
+    },
+    "activity": {
+      "abandoned": "Non envoyé",
+      "attempt": "Tentative",
+      "calls": "Appels à l'API",
+      "delivered": "Livré",
+      "deliveries": "Envois de webhooks",
+      "deliveryFailed": "Échec",
+      "event": "Événement",
+      "failing": "En échec",
+      "health": "État",
+      "healthy": "Fonctionne bien",
+      "idle": "Aucune activité pour l'instant",
+      "lastCall": "Dernier appel : {date}",
+      "loadFailed": "Impossible de charger l'activité.",
+      "noCalls": "L'application n'a pas encore communiqué avec Numo9.",
+      "noDeliveries": "Aucun envoi de webhook pour l'instant.",
+      "request": "Requête",
+      "result": "Résultat",
+      "scheduled": "Planifié",
+      "status": "Statut",
+      "suspended": "Désactivée",
+      "time": "Durée (ms)",
+      "title": "Activité",
+      "when": "Moment"
     }
   }
 }

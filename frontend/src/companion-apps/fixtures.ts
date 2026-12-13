@@ -1,5 +1,5 @@
 /** Test data of Numo9 apps (W-02 component tests and Playwright specs). */
-import type { AppDetail, AppScope, AppTile, Installation } from "./api";
+import type { Activity, AppDetail, AppScope, AppTile, Installation } from "./api";
 
 export const ORG = "5d2e8c1a-7b3f-4e6a-9c0d-1f2a3b4c5d6e";
 
@@ -98,3 +98,17 @@ export function bankDetail(installed = false, extra: Partial<AppDetail> = {}): A
     ...extra,
   };
 }
+
+export const IDLE_ACTIVITY: Activity = {
+  installation: INSTALLATION,
+  health: {
+    state: "idle",
+    last_call_at: null,
+    last_success_at: null,
+    failure_count: 0,
+    failing_since: null,
+    message: "The app hasn't called Numo9 yet.",
+  },
+  calls: [],
+  deliveries: [],
+};

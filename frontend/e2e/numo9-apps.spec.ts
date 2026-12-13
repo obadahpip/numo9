@@ -63,6 +63,7 @@ export async function mockBank(page: Page) {
     }),
   );
   await page.route(`${API}/bank`, (r) => r.fulfill({ json: bankDetail(state.installed) }));
+  await page.route(`${API}/installations/*/activity`, (r) => r.fulfill({ json: IDLE_ACTIVITY }));
   await page.route(`${API}/bank/install`, (r) => {
     state.installs.push(jsonBody(r));
     state.installed = true;
@@ -113,4 +114,41 @@ test("T21: uninstall in two clicks — what stops, what stays; tile back to avai
   expect(state.uninstalls).toBe(1);
   await page.getByRole("link", { name: "All Numo9 apps" }).click();
   await expect(page.locator('[data-app="bank"]')).toContainText("Included in your package");
+});
+
+test("T22: a failing webhook shows red health with the fix", async ({ page }) => {
+  await mockShell(page);
+  const state = await mockBank(page);
+  state.installed = true;
+  await page.route(`${API}/installations/*/activity`, (r) =>
+    r.fulfill({
+      json: {
+        ...IDLE_ACTIVITY,
+        health: {
+          ...IDLE_ACTIVITY.health,
+          state: "failing",
+          failure_count: 3,
+          last_call_at: "2026-12-14T16:00:00Z",
+          message:
+            "The app's last attempts failed. Check the errors below; if it continues, contact Numo9 support.",
+        },
+        deliveries: [
+          {
+            at: "2026-12-14T16:01:00Z",
+            event_type: "invoice.posted",
+            attempt: 3,
+            status: "failed",
+            status_code: 500,
+            error: "",
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto(`/o/${ORG}/settings/apps/bank`);
+  const health = page.locator('[data-health="failing"]');
+  await expect(health).toContainText("Failing");
+  await expect(health).toContainText("contact Numo9 support");
+  await expect(page.locator("[data-deliveries]")).toContainText("Failed");
+  await expectAccessible(page);
 });

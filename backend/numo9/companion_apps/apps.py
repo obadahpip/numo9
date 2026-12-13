@@ -34,6 +34,10 @@ class CompanionAppsConfig(AppConfig):
 
         install_upgrades()  # T13: a new approved version upgrades or waits for consent
 
+        from .health import install as install_health
+
+        install_health()  # T22: health from calls and webhook deliveries, owner notification
+
         from numo9.audit.query import register_scope
 
         register_scope("apps", ("companion_apps.AppInstallation",))  # audit log: app events
