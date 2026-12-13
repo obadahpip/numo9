@@ -914,6 +914,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.support.push_pending",
         "schedule": crontab(minute="*/10"),
     },
+    # Just-in-time read-only database roles are dropped once expired (T-05H-T07).
+    "numo9.support.expire_data_access": {
+        "task": "numo9.support.expire_data_access",
+        "schedule": crontab(minute="*/15"),
+    },
     # Platform metrics (U-06-T05): the day's snapshot for the console's trend charts.
     "numo9.platform.snapshot_metrics": {
         "task": "numo9.platform.snapshot_metrics",

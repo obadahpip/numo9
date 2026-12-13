@@ -144,3 +144,48 @@ class SupportRequest(models.Model):
 
     def audit_label(self) -> str:
         return f"Support request #{self.pk}"
+
+
+class DataAccessGrant(models.Model):
+    """A just-in-time read-only database role for one ticket (T-05H-T07, Agreement §14).
+
+    Created by ``manage.py data_access grant`` only with a support ticket, the client's written
+    authorisation and a GMA approver other than the requester; the PostgreSQL role it names
+    expires by itself (``VALID UNTIL``, at most 4 hours) and is dropped by
+    ``numo9.support.expire_data_access``. Granting, revoking and expiry are audited with
+    ``ticket=`` and commented on the ticket's GitHub issue.
+    """
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    request = models.ForeignKey(
+        SupportRequest,
+        on_delete=models.PROTECT,
+        related_name="data_access_grants",
+        verbose_name=_("ticket"),
+    )
+    organisation = models.ForeignKey(
+        Organisation,
+        on_delete=models.PROTECT,
+        related_name="+",
+        verbose_name=_("organisation"),
+    )
+    role_name = models.CharField(_("database role"), max_length=63, unique=True)
+    requested_by = models.CharField(_("requested by"), max_length=200)
+    approved_by = models.CharField(_("approved by"), max_length=200)
+    client_authorisation = models.CharField(_("client authorisation"), max_length=500)
+    reason = models.CharField(_("reason"), max_length=500)
+    granted_at = models.DateTimeField(_("granted at"))
+    expires_at = models.DateTimeField(_("expires at"))
+    revoked_at = models.DateTimeField(_("revoked at"), null=True, blank=True)
+    revoked_reason = models.CharField(_("revoked because"), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("-granted_at",)
+        verbose_name = _("data access grant")
+        verbose_name_plural = _("data access grants")
+
+    def __str__(self) -> str:
+        return f"{self.role_name} (#{self.request_id})"
+
+    def audit_label(self) -> str:
+        return f"Data access {self.role_name}"

@@ -22,6 +22,7 @@ CARD = "4111 1111 1111 1111"
 def reset_tracker() -> None:
     tracker = memory_tracker()
     tracker.issues.clear()
+    tracker.comments.clear()
     tracker.fail = ""
 
 

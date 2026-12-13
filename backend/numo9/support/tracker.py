@@ -21,7 +21,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Any, Protocol
 
 from django.conf import settings
 
@@ -41,6 +41,8 @@ class CreatedIssue:
 class IssueTracker(Protocol):
     def create_issue(self, title: str, body: str, labels: Sequence[str]) -> CreatedIssue: ...
 
+    def comment(self, number: int, body: str) -> None: ...
+
 
 @dataclass
 class MemoryIssue:
@@ -55,6 +57,7 @@ class MemoryTracker:
     """In-process tracker (tests, development). ``fail`` makes the next calls raise."""
 
     issues: list[MemoryIssue] = field(default_factory=list)
+    comments: list[tuple[int, str]] = field(default_factory=list)
     fail: str = ""
     repo: str = "numo9/numo9"
 
@@ -65,9 +68,17 @@ class MemoryTracker:
         self.issues.append(MemoryIssue(number, title, body, list(labels)))
         return CreatedIssue(number, f"https://github.com/{self.repo}/issues/{number}")
 
+    def comment(self, number: int, body: str) -> None:
+        if self.fail:
+            raise TrackerError(self.fail)
+        self.comments.append((number, body))
+
 
 class NotConfigured:
     def create_issue(self, title: str, body: str, labels: Sequence[str]) -> CreatedIssue:
+        raise TrackerError("The GitHub tracker is not configured (NUMO9_SUPPORT_GITHUB_*).")
+
+    def comment(self, number: int, body: str) -> None:
         raise TrackerError("The GitHub tracker is not configured (NUMO9_SUPPORT_GITHUB_*).")
 
 
@@ -80,9 +91,18 @@ class GitHubTracker:
     def create_issue(  # pragma: no cover — network; the tests use MemoryTracker
         self, title: str, body: str, labels: Sequence[str]
     ) -> CreatedIssue:
+        answer = self._post(
+            f"/repos/{self.repo}/issues", {"title": title, "body": body, "labels": list(labels)}
+        )
+        return CreatedIssue(int(answer["number"]), str(answer["html_url"]))
+
+    def comment(self, number: int, body: str) -> None:  # pragma: no cover — network
+        self._post(f"/repos/{self.repo}/issues/{number}/comments", {"body": body})
+
+    def _post(self, path: str, payload: dict[str, Any]) -> Any:  # pragma: no cover — network
         request = urllib.request.Request(  # noqa: S310 — fixed https address
-            f"{API}/repos/{self.repo}/issues",
-            data=json.dumps({"title": title, "body": body, "labels": list(labels)}).encode(),
+            f"{API}{path}",
+            data=json.dumps(payload).encode(),
             method="POST",
             headers={
                 "Accept": "application/vnd.github+json",
@@ -93,12 +113,11 @@ class GitHubTracker:
         )
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:  # noqa: S310
-                answer = json.loads(response.read().decode())
+                return json.loads(response.read().decode())
         except urllib.error.HTTPError as error:
             raise TrackerError(f"GitHub answered {error.code}") from None
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
             raise TrackerError(f"GitHub unreachable: {type(error).__name__}") from None
-        return CreatedIssue(int(answer["number"]), str(answer["html_url"]))
 
 
 _memory = MemoryTracker()

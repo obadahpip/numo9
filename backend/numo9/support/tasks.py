@@ -14,3 +14,14 @@ def push_pending_job() -> int:
     from .services import push_pending
 
     return push_pending()
+
+
+EXPIRE_ACCESS_JOB = "numo9.support.expire_data_access"
+
+
+@platform_job(name=EXPIRE_ACCESS_JOB, queue=DEFAULT)
+def expire_data_access_job() -> int:
+    """Just-in-time database roles past their expiry are dropped (T-05H-T07)."""
+    from .access import expire_due
+
+    return expire_due()

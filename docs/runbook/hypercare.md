@@ -97,7 +97,7 @@ Client decision-maker  +  GMA CEO
 | Ticket at risk (amber on the SLA dashboard) | Incident lead | Same business day |
 | SLA breached (red) | Incident lead → client in the daily log | Same business day |
 | Personal information exposed | Incident lead → client decision-maker (PIPEDA breach decision, [Incident response](incident-response.md#communication)) | At once |
-| Production data access needed | Client decision-maker authorises (production data-access procedure, T-05H-T07) | Before any access |
+| Production data access needed | Client decision-maker authorises ([Production data access](data-access.md)) | Before any access |
 
 The 30-minute principle (Rule 6): when an engineer has worked 30 minutes on a Sev-1 without a
 confirmed hypothesis, they stop, write down what they know and call the incident lead.
@@ -135,7 +135,7 @@ labels: *Received* (no status label) → *Acknowledged* → *In progress* → *F
   updates, through `python manage.py data_fix <ticket> --org <id> --dry-run` then `--apply`; every
   audit entry carries `ticket=<id>`.
 - Production data is read only with the client's authorisation and a just-in-time read-only role
-  that expires after 4 hours (production data-access procedure, T-05H-T07).
+  that expires after 4 hours ([Production data access](data-access.md)).
 - Statutory data (payroll constants, CRA tables, tax rates, CCA classes) changes only as
   effective-dated data ([CRA tables and rates update](cra-tables-update.md)), checked with
   `python manage.py statutory_diff --edition <file>`.
