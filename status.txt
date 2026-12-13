@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2414   Remaining: 373   Progress: 86.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 2415   Remaining: 372   Progress: 86.65%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -2829,7 +2829,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-02-T08 — Caddyfile: automatic TLS, HTTP→HTTPS, HSTS (preload-ready), compression, maintenance page
 ❌ S-02-T10 — Access policy: named SSH accounts, session logging, break-glass procedure
 ❌ S-03-T08 — OWASP ZAP baseline scan job against staging (nightly + pre-release)
-❌ S-03-T12 — Security policy: vulnerability disclosure, incident contact, security.txt
+✅ S-03-T12 — Security policy: vulnerability disclosure, incident contact, security.txt   [docs/security/security-policy.md (disclosure, safe harbour, response targets, incident contact) + frontend/src/app/.well-known/security.txt/route.ts (RFC 9116: Contact, Expires < 1 year, Policy, Canonical, Preferred-Languages); curl on next start: 200 text/plain; Vitest securityTxt.test.ts; ops note: the security@numo9.ca mailbox must exist]
 
 [T-01]
 ✅ T-01-T01 — Restate T-01 objective and acceptance in PR description; inventory existing services the importer must reuse (posting engine, conversion balances, B-03 contact importer, F-02 statement importer) and record "reuse, don't duplicate" list

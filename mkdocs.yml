@@ -401,6 +401,7 @@ nav:
       - "Security baseline (S-03)": security/security-baseline.md
       - "Secrets and rotation runbook": security/secrets-runbook.md
       - "Threat model (STRIDE)": security/threat-model.md
+      - "Security policy and security.txt": security/security-policy.md
       - "Employee data and privacy (PIPEDA)": security/employee-data-privacy.md
   - Project:
       - Project plan: Numo9_Project_Plan.md
