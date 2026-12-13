@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2430   Remaining: 357   Progress: 87.19%
+TOTAL ATOMIC TASKS: 2787   Completed: 2431   Remaining: 356   Progress: 87.23%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3346,7 +3346,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T12 — Re-install idempotency (new installation row, old kept for history) and re-consent on version scope change   [services.install (active → same row; after uninstall → new row on the latest version with fresh consent) + services.history; tests/test_companion_apps_reinstall.py]
 ✅ W-02-T13 — Version upgrade flow: new scopes → pending_consent; old version continues until accept or retirement deadline   [companion_apps/upgrades.py: approve hook upgrades (scopes within granted) or sets pending_version; accept_upgrade with consent; enforce_retirement daily job suspends past the 30-day deadline; tests/test_companion_apps_upgrades.py (added scope 403 before consent)]
 ✅ W-02-T14 — Kill switches: platform-level per app/version, org-level suspend; suspended → tokens rejected, webhooks paused   [companion_apps/killswitch.py: platform per app / per version, organisation suspend/resume (audited); token guard 403 + webhook pause; tests/test_companion_apps_killswitch.py]
-❌ W-02-T15 — Demo organisation sandbox mode: installs on demo orgs flagged, writes allowed only to demo data, excluded from metrics (U-07 rules)
+✅ W-02-T15 — Demo organisation sandbox mode: installs on demo orgs flagged, writes allowed only to demo data, excluded from metrics (U-07 rules)   [sandbox flag on demo installs, writes confined to the demo's own data, metrics.install_counts excludes sandboxes/demos, token refused once the org stops being a demo; tests/test_companion_apps_sandbox.py]
 ❌ W-02-T16 — API: GET/POST /api/v1/apps/, GET /api/v1/apps/{key}, POST /api/v1/apps/{key}/install, POST /api/v1/apps/{key}/uninstall, GET /api/v1/apps/installations/{id}/activity with OpenAPI docs
 ❌ W-02-T17 — Console API & permissions for Platform Owner (/api/platform/v1/companion-apps/…), Platform-only role
 ❌ W-02-T18 — Wireframes + Figma for catalogue, detail, consent, uninstall, activity, console screens (EN/FR copy)

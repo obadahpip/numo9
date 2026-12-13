@@ -21,7 +21,10 @@ re-consent, upgrade, kill switches — ADR-0022 § Installation).
    the granted scopes and bound to the installation (its secret kept encrypted for Numo9's app
    runtime); the audit log records ``companion_apps.installation.installed``.
 
-Installations on demo organisations are ``sandbox`` (U-07, T15).
+Installations on demo organisations are ``sandbox`` (U-07, T15): their client is the demo's,
+so every write lands in the demo's own data (watermarked, never real books); they are left out
+of platform metrics (``metrics.install_counts``) and refused (403) if the organisation stops
+being a demo (``enforcement``).
 
 Re-installing (T12): while an installation is active, installing again returns it unchanged
 (idempotent); after an uninstall it creates a **new** installation of the latest approved
