@@ -111,6 +111,22 @@ confirmed hypothesis, they stop, write down what they know and call the incident
 | 12:00 | 19:00 / 20:00 | Overlap ends; the on-call engineer keeps the Sev-1 pager |
 | by 17:00 | — | Daily log published (`hypercare_daily_log`), reviewed by the incident lead |
 
+## Ticketing on GitHub { #ticketing }
+
+Tickets are GitHub issues of the Numo9 repository, mirrored in Console › Support with their SLA
+timers. Everything on GitHub is defined in the repository and applied with one script:
+
+| What | Defined in | Applied with |
+|---|---|---|
+| Issue forms: Defect, Request or question, Warranty feature adjustment, Statutory data update | `.github/ISSUE_TEMPLATE/*.yml` | Live as soon as merged to `main` |
+| Labels: `sev-1…4`, `type/*`, `module/*`, `status/*`, `warranty-adjustment`, `change-request`, `statutory-update`, `third-party` | `.github/labels.yml` | `GITHUB_TOKEN=… python tools/ci/github_hypercare.py labels --repo <owner/repo>` |
+| "Hypercare" project board with the SLA fields (Severity, Status, Acknowledge by, Resolve by, SLA state…) | `.github/projects/hypercare.yml` | `GITHUB_TOKEN=… python tools/ci/github_hypercare.py board --owner <owner>`, then the views by hand |
+
+Run each with `--dry-run` first. CI runs `python tools/ci/github_hypercare.py check` so a form
+can't name a label that does not exist. The reporter-facing status comes from the `status/*`
+labels: *Received* (no status label) → *Acknowledged* → *In progress* → *Fix released* →
+*Closed* (issue closed).
+
 ## Fixes and data corrections { #fixes }
 
 - Each defect: its own branch `fix/<issue#>-<short>`, a reproduction test, the regression suite,

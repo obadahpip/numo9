@@ -1,0 +1,30 @@
+name: Request or question
+description: A question, a "how do I…?" or a suggestion. Acknowledged within one business day.
+title: "[Request] <short summary>"
+labels: ["type/request", "sev-4"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For something that is broken, use **Defect** instead. A suggestion that changes how a module works is assessed as a warranty adjustment or a change request (Agreement 12.3, §11).
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [Accounting, Sales, Purchases, Banking, Payroll, People, Tax, Tax payments, Payments, Billing, Inventory, Assets, Finance, Reports, Practice, Portal, Website, Mobile, Platform, "Not sure"]
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation
+  - type: textarea
+    id: request
+    attributes:
+      label: What do you need?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why (what you are trying to achieve)
