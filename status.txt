@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2421   Remaining: 366   Progress: 86.87%
+TOTAL ATOMIC TASKS: 2787   Completed: 2422   Remaining: 365   Progress: 86.90%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3327,7 +3327,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T03 — Models CompanionApp, AppVersion (manifest snapshot, approved_by, approved_at), migration; platform-level (not org-owned) with audit   [backend/numo9/companion_apps/models.py, migration 0001_registry; platform allow-list; data dictionary page; tests/test_companion_apps_models.py]
 ✅ W-02-T04 — Model AppInstallation (OrgOwnedModel: app_version, status installed/suspended/uninstalled, granted_scopes, consent_by, consent_at, oauth_application FK) + unique active install per org/app   [AppInstallation (OrgOwnedModel, RLS), partial unique companion_apps_one_active_install; tests/test_companion_apps_installation_model.py]
 ✅ W-02-T05 — Link app → U-01 product and feature keys (product_key), founding-inclusion flag   [companion_apps/products.py (link_product, add-on provider, founding exclusion) + numo9/entitlements/providers.py hooks; tests/test_companion_apps_products.py; entitlement/founding regressions green]
-❌ W-02-T06 — Registration service + manage.py register_companion_app manifest.json (draft → approved → available / planned / retired)
+✅ W-02-T06 — Registration service + manage.py register_companion_app manifest.json (draft → approved → available / planned / retired)   [companion_apps/registry.py + manage.py register_companion_app (approves unless --draft); tests/test_companion_apps_registry.py]
 ❌ W-02-T07 — Scope validator: requested scopes ⊆ W-01 catalogue; write scopes require matching feature keys
 ❌ W-02-T08 — Install service: permission check (Owner/Admin), entitlement check, create OAuth application bound to installation with granted_scopes, audit event
 
