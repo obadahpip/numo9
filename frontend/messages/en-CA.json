@@ -16138,6 +16138,48 @@
       "suspended": "Switched off",
       "unavailable": "Not available"
     },
-    "title": "Numo9 apps"
+    "title": "Numo9 apps",
+    "consent": {
+      "cancel": "Cancel",
+      "check": "I allow {name} to do the things listed above",
+      "close": "Close",
+      "confirm": "Install app",
+      "confirmHint": "Ctrl+Enter installs once you've ticked the box.",
+      "failed": "{name} couldn't be installed. Try again in a moment.",
+      "installed": "{name} installed",
+      "installing": "Installing…",
+      "intro": "{name} will be able to do exactly this in {organisation}, and nothing else:",
+      "title": "Install {name}?"
+    },
+    "detail": {
+      "back": "All Numo9 apps",
+      "billing": "Billing",
+      "canDo": "What {name} can do",
+      "comingSoon": "{name} is coming soon: it can't be installed yet.",
+      "install": "Install",
+      "installShortcut": "Shortcut: I",
+      "installedSince": "Installed by {person} on {date} · version {version}",
+      "notFound": "This Numo9 app doesn't exist.",
+      "read": "read",
+      "resume": "Turn back on",
+      "resumedToast": "{name} turned back on",
+      "sandboxNote": "Demo sandbox: this app works only with the demo organisation's data.",
+      "suspend": "Switch off",
+      "suspendedNote": "{name} is switched off for this organisation: its calls are refused and its webhooks wait.",
+      "suspendedToast": "{name} switched off",
+      "write": "write"
+    },
+    "thisOrganisation": "this organisation",
+    "toastRegion": "Notifications ({hotkey})",
+    "upgrade": {
+      "all": "With them, {name} will be able to:",
+      "approve": "Approve",
+      "approved": "{name} updated to version {version}",
+      "banner": "{name} needs {count, plural, one {one new permission} other {# new permissions}}",
+      "deadline": "The current version keeps working until {date}.",
+      "intro": "Version {version} adds:",
+      "review": "Review",
+      "title": "New permissions for {name}"
+    }
   }
 }

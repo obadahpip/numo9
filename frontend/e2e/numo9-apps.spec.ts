@@ -37,3 +37,61 @@ test("T19: catalogue tiles — included, add-on with price, Commerce coming soon
   await expect(page.getByText(/rating|reviews|third-party/i)).toHaveCount(0);
   await expectAccessible(page);
 });
+
+/** A stateful mock of one app's detail endpoints (install / uninstall flip the state). */
+export async function mockBank(page: Page) {
+  const state = { installed: false, installs: [] as unknown[], uninstalls: 0 };
+  await page.route(API, (r) =>
+    r.fulfill({
+      json: {
+        apps: [
+          state.installed
+            ? {
+                ...BANK_TILE,
+                state: "installed",
+                installation: {
+                  id: "i1",
+                  status: "installed",
+                  billing: "included",
+                  pending_consent: false,
+                },
+              }
+            : BANK_TILE,
+          COMMERCE_TILE,
+        ],
+      },
+    }),
+  );
+  await page.route(`${API}/bank`, (r) => r.fulfill({ json: bankDetail(state.installed) }));
+  await page.route(`${API}/bank/install`, (r) => {
+    state.installs.push(jsonBody(r));
+    state.installed = true;
+    return r.fulfill({ status: 201, json: bankDetail(true) });
+  });
+  await page.route(`${API}/bank/uninstall`, (r) => {
+    jsonBody(r);
+    state.uninstalls += 1;
+    state.installed = false;
+    return r.fulfill({ json: bankDetail(false) });
+  });
+  return state;
+}
+
+test("T20: install Numo9 Bank in four clicks with consent to its two scopes", async ({ page }) => {
+  await mockShell(page);
+  const state = await mockBank(page);
+  await page.goto(`/o/${ORG}/settings/apps`);
+  await page.getByRole("link", { name: "Open Numo9 Bank" }).click(); // 1
+  await expect(page.getByRole("heading", { level: 1, name: "Numo9 Bank" })).toBeVisible();
+  await expect(page.locator("[data-scope-list] li")).toHaveCount(2);
+  await page.getByRole("button", { name: "Install", exact: true }).click(); // 2
+  const dialog = page.getByRole("dialog", { name: "Install Numo9 Bank?" });
+  await expect(dialog.locator("[data-scope]")).toHaveCount(2);
+  await expect(dialog).toContainText("Included in your package: no change to your bill.");
+  await expectAccessible(page);
+  await dialog.getByRole("checkbox", { name: /I allow Numo9 Bank/ }).click(); // 3
+  await dialog.getByRole("button", { name: "Install app" }).click(); // 4
+  await expect(page.getByText("Numo9 Bank installed")).toBeVisible();
+  await expect(page.getByText(/Installed by Dana Lee on/)).toBeVisible();
+  expect(state.installs).toEqual([{ consent: SCOPES.map((s) => s.name) }]);
+});

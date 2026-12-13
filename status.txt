@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2434   Remaining: 353   Progress: 87.33%
+TOTAL ATOMIC TASKS: 2787   Completed: 2435   Remaining: 352   Progress: 87.37%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3351,7 +3351,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T17 — Console API & permissions for Platform Owner (/api/platform/v1/companion-apps/…), Platform-only role   [/api/v1/platform/companion-apps/… (list, register, lint, detail/status, approve version, kill per app/version, installations) — companion_apps/console.py; permission platform.apps.manage (Platform owner); role-matrix tests/test_companion_apps_console.py: org users and practice staff 404, support 403, owner 200]
 ❌ W-02-T18 — Wireframes + Figma for catalogue, detail, consent, uninstall, activity, console screens (EN/FR copy)
 ✅ W-02-T19 — Org UI: Settings › Numo9 apps catalogue with tile states (installed/available/included/add-on/coming soon)   [Settings › Numo9 apps (frontend/src/companion-apps/AppsCatalogue.tsx, route settings/apps): tiles Installed / Included / Add-on CAD x/month / Coming soon / Not available + reason, arrow-key navigation, filter chips; vitest + Playwright e2e/numo9-apps.spec.ts T19 (Commerce "Coming soon", not installable)]
-❌ W-02-T20 — Org UI: app detail + install consent dialog (ScopeList, billing summary)
+✅ W-02-T20 — Org UI: app detail + install consent dialog (ScopeList, billing summary)   [AppDetailScreen.tsx + ScopeList.tsx (read/write icons, word "write"), consent dialog (checkbox, billing summary, Ctrl+Enter, explicit error), re-consent banner/dialog, switch off/on, shortcut I; vitest + Playwright T20 (install in 4 clicks, consent = exact scopes)]
 ❌ W-02-T21 — Org UI: uninstall dialog ("what stops / what stays")
 ❌ W-02-T22 — Org UI: installation activity (calls, webhook deliveries, errors) + health indicator and owner notification on repeated failure
 ❌ W-02-T23 — Console UI: registry list, app editor with manifest lint results, version approval, installations with kill switch

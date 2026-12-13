@@ -16138,6 +16138,48 @@
       "suspended": "Désactivée",
       "unavailable": "Non offerte"
     },
-    "title": "Applications Numo9"
+    "title": "Applications Numo9",
+    "consent": {
+      "cancel": "Annuler",
+      "check": "J'autorise {name} à faire ce qui est indiqué ci-dessus",
+      "close": "Fermer",
+      "confirm": "Installer l'application",
+      "confirmHint": "Ctrl+Entrée lance l'installation une fois la case cochée.",
+      "failed": "Impossible d'installer {name}. Réessayez dans un moment.",
+      "installed": "{name} est installée",
+      "installing": "Installation…",
+      "intro": "{name} pourra faire exactement ce qui suit dans {organisation}, et rien d'autre :",
+      "title": "Installer {name}?"
+    },
+    "detail": {
+      "back": "Toutes les applications Numo9",
+      "billing": "Facturation",
+      "canDo": "Ce que {name} peut faire",
+      "comingSoon": "{name} sera bientôt offerte : elle ne peut pas encore être installée.",
+      "install": "Installer",
+      "installShortcut": "Raccourci : I",
+      "installedSince": "Installée par {person} le {date} · version {version}",
+      "notFound": "Cette application Numo9 n'existe pas.",
+      "read": "lecture",
+      "resume": "Réactiver",
+      "resumedToast": "{name} est réactivée",
+      "sandboxNote": "Bac à sable de démonstration : cette application fonctionne uniquement avec les données de l'organisation de démonstration.",
+      "suspend": "Désactiver",
+      "suspendedNote": "{name} est désactivée pour cette organisation : ses appels sont refusés et ses webhooks sont en attente.",
+      "suspendedToast": "{name} est désactivée",
+      "write": "écriture"
+    },
+    "thisOrganisation": "cette organisation",
+    "toastRegion": "Notifications ({hotkey})",
+    "upgrade": {
+      "all": "Avec celles-ci, {name} pourra :",
+      "approve": "Approuver",
+      "approved": "{name} est passée à la version {version}",
+      "banner": "{name} a besoin {count, plural, one {d'une nouvelle autorisation} other {de # nouvelles autorisations}}",
+      "deadline": "La version actuelle continue de fonctionner jusqu'au {date}.",
+      "intro": "La version {version} ajoute :",
+      "review": "Examiner",
+      "title": "Nouvelles autorisations pour {name}"
+    }
   }
 }

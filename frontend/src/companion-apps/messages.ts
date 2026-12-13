@@ -92,5 +92,10 @@ export const m = defineMessages({
     defaultMessage: "Coming soon — {name}. Tell us what you need",
     description: "Link on a planned app's tile to the feedback form",
   },
+  thisOrganisation: {
+    id: "numo9Apps.thisOrganisation",
+    defaultMessage: "this organisation",
+    description: "Used in sentences: '… in this organisation'",
+  },
   open: { id: "numo9Apps.open", defaultMessage: "Open {name}", description: "Tile link name" },
 });
