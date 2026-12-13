@@ -2349,7 +2349,8 @@
       "uat": "UAT",
       "operations": "Operations",
       "translations": "Translations",
-      "cutover": "Cut-over"
+      "cutover": "Cut-over",
+      "companionApps": "Companion apps"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2792,6 +2793,55 @@
       "doneToast": "{key}: {status, select, running {started} done {done} rolled_back {rolled back} skipped {skipped} pending {reopened} other {{status}}}.",
       "readOnly": "You can read the checklist; running it needs the cut-over permission.",
       "stepHead": "{key} · {phase}"
+    },
+    "companionApps": {
+      "approve": "Approve version",
+      "approvedBy": "Approved by {name} on {date}",
+      "back": "All companion apps",
+      "badJson": "This isn't valid JSON yet.",
+      "changeStatus": "App status",
+      "col": {
+        "app": "App",
+        "installs": "Installations",
+        "organisation": "Organisation",
+        "status": "Status",
+        "version": "Version"
+      },
+      "crumb": "Platform console · Companion apps",
+      "empty": "No apps registered yet. Register Numo9 Bank's manifest below.",
+      "installations": "Installations",
+      "intro": "Numo9's own apps only: register a manifest, approve its version, link it to its product, and switch an app off at once if needed. Third-party publishers can't be registered.",
+      "killReason": "Reason (shown in the audit log)",
+      "killSwitch": "Kill switch: refuse every installation's calls now",
+      "lintOk": "The manifest passes every check.",
+      "lintProblems": "{count, plural, one {# problem} other {# problems}} to fix",
+      "loadFailed": "The registry couldn't be loaded.",
+      "manifest": "Manifest (JSON)",
+      "manifestHint": "Checked as you type: scopes, feature keys, French texts, publisher. Ctrl+S registers it.",
+      "newVersion": "New version",
+      "no": "not included",
+      "noInstallations": "No organisation has installed this app.",
+      "notSold": "not sold",
+      "open": "Open {name}",
+      "price": "CAD {price}/month",
+      "product": "Product {code} · founding offer: {founding} · add-on: {price}",
+      "register": "Register manifest",
+      "registered": "{name} {version} registered as a draft. Approve it to make it live.",
+      "retry": "Try again",
+      "sandbox": "demo sandbox",
+      "saved": "Saved.",
+      "status": {
+        "approved": "Approved",
+        "available": "Available",
+        "draft": "Draft",
+        "planned": "Planned",
+        "retired": "Retired"
+      },
+      "switchedOff": "Switched off",
+      "title": "Companion apps",
+      "versionOff": "Switch this version off",
+      "versions": "Versions",
+      "yes": "included"
     }
   },
   "contacts": {

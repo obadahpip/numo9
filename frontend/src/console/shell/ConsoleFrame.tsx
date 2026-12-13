@@ -43,6 +43,11 @@ const messages = defineMessages({
     defaultMessage: "Founding offer",
     description: "Console nav",
   },
+  companionApps: {
+    id: "console.shell.companionApps",
+    defaultMessage: "Companion apps",
+    description: "Console nav (W-02-T23): the registry of Numo9-owned apps",
+  },
   flags: { id: "console.shell.flags", defaultMessage: "Feature flags", description: "Console nav" },
   leads: {
     id: "console.shell.leads",
@@ -127,6 +132,11 @@ export const CONSOLE_AREAS: Area[] = [
   { href: "/console/founding", label: messages.founding, permission: "platform.console.view" },
   { href: "/console/leads", label: messages.leads, permission: "platform.leads.manage" },
   { href: "/console/packages", label: messages.packages, permission: "platform.catalogue.manage" },
+  {
+    href: "/console/companion-apps",
+    label: messages.companionApps,
+    permission: "platform.apps.manage",
+  },
   { href: "/console/flags", label: messages.flags, permission: "platform.flags.manage" },
   { href: "/console/tax-rates", label: messages.taxRates, permission: "platform.tax_rates.manage" },
   { href: "/console/jobs", label: messages.jobs, permission: "platform.jobs.view" },

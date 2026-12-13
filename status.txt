@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2437   Remaining: 350   Progress: 87.44%
+TOTAL ATOMIC TASKS: 2787   Completed: 2438   Remaining: 349   Progress: 87.48%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3354,7 +3354,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T20 — Org UI: app detail + install consent dialog (ScopeList, billing summary)   [AppDetailScreen.tsx + ScopeList.tsx (read/write icons, word "write"), consent dialog (checkbox, billing summary, Ctrl+Enter, explicit error), re-consent banner/dialog, switch off/on, shortcut I; vitest + Playwright T20 (install in 4 clicks, consent = exact scopes)]
 ✅ W-02-T21 — Org UI: uninstall dialog ("what stops / what stays")   [UninstallDialog.tsx (what stops / what stays, shortcut U, toast); vitest + Playwright T21 (2 clicks, tile back to available)]
 ✅ W-02-T22 — Org UI: installation activity (calls, webhook deliveries, errors) + health indicator and owner notification on repeated failure   [ActivityPanel.tsx (calls, deliveries, health badge/banner) + backend companion_apps/health.py (request-log and delivery hooks, failing after 3, one owner notification companion_apps.app_failing); tests/test_companion_apps_health.py + vitest + Playwright T22]
-❌ W-02-T23 — Console UI: registry list, app editor with manifest lint results, version approval, installations with kill switch
+✅ W-02-T23 — Console UI: registry list, app editor with manifest lint results, version approval, installations with kill switch   [Console › Companion apps (frontend/src/console/companion-apps: RegistryScreen, AppEditorScreen, ManifestEditor with live lint, Ctrl+S), nav item (platform.apps.manage); vitest + Playwright e2e/console-companion-apps.spec.ts (Platform Owner approves a version from the UI)]
 ❌ W-02-T24 — Accountant directory column/filter "Numo9 apps" (V-01)
 ❌ W-02-T25 — Seed registry: Numo9 Bank (planned/available stub using BankStatementSource), Numo9 Receipts (first-party, mobile Y), Numo9 Commerce (planned)
 ❌ W-02-T26 — Numo9 Bank reference stub: client-credentials job posting statement lines through BankStatementSource via public API only

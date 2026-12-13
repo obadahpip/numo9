@@ -2349,7 +2349,8 @@
       "uat": "UAT",
       "operations": "Exploitation",
       "translations": "Traductions",
-      "cutover": "Bascule"
+      "cutover": "Bascule",
+      "companionApps": "Applications compagnes"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2792,6 +2793,55 @@
       "doneToast": "{key} : {status, select, running {commencée} done {terminée} rolled_back {annulée} skipped {sautée} pending {rouverte} other {{status}}}.",
       "readOnly": "Vous pouvez consulter la liste; l’exécuter exige la permission de bascule.",
       "stepHead": "{key} · {phase}"
+    },
+    "companionApps": {
+      "approve": "Approuver la version",
+      "approvedBy": "Approuvée par {name} le {date}",
+      "back": "Toutes les applications compagnes",
+      "badJson": "Ce n'est pas encore du JSON valide.",
+      "changeStatus": "Statut de l'application",
+      "col": {
+        "app": "Application",
+        "installs": "Installations",
+        "organisation": "Organisation",
+        "status": "Statut",
+        "version": "Version"
+      },
+      "crumb": "Console de la plateforme · Applications compagnes",
+      "empty": "Aucune application enregistrée pour l'instant. Enregistrez le manifeste de Numo9 Banque ci-dessous.",
+      "installations": "Installations",
+      "intro": "Les applications de Numo9 seulement : enregistrez un manifeste, approuvez sa version, liez-la à son produit et désactivez une application sur-le-champ au besoin. Aucun éditeur tiers ne peut être enregistré.",
+      "killReason": "Raison (inscrite au journal d'audit)",
+      "killSwitch": "Interrupteur d'urgence : refuser dès maintenant les appels de toutes les installations",
+      "lintOk": "Le manifeste réussit toutes les vérifications.",
+      "lintProblems": "{count, plural, one {# problème} other {# problèmes}} à corriger",
+      "loadFailed": "Impossible de charger le registre.",
+      "manifest": "Manifeste (JSON)",
+      "manifestHint": "Vérifié pendant la saisie : autorisations, clés de fonctionnalité, textes français, éditeur. Ctrl+S l'enregistre.",
+      "newVersion": "Nouvelle version",
+      "no": "non incluse",
+      "noInstallations": "Aucune organisation n'a installé cette application.",
+      "notSold": "non vendue",
+      "open": "Ouvrir {name}",
+      "price": "{price} $ par mois",
+      "product": "Produit {code} · offre des fondateurs : {founding} · module complémentaire : {price}",
+      "register": "Enregistrer le manifeste",
+      "registered": "{name} {version} est enregistrée comme brouillon. Approuvez-la pour la mettre en service.",
+      "retry": "Réessayer",
+      "sandbox": "bac à sable de démonstration",
+      "saved": "Enregistré.",
+      "status": {
+        "approved": "Approuvée",
+        "available": "Offerte",
+        "draft": "Brouillon",
+        "planned": "Prévue",
+        "retired": "Retirée"
+      },
+      "switchedOff": "Désactivée",
+      "title": "Applications compagnes",
+      "versionOff": "Désactiver cette version",
+      "versions": "Versions",
+      "yes": "incluse"
     }
   },
   "contacts": {
