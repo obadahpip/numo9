@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _
 
@@ -31,3 +33,29 @@ class CompanionAppsConfig(AppConfig):
         from .upgrades import install as install_upgrades
 
         install_upgrades()  # T13: a new approved version upgrades or waits for consent
+
+        from numo9.tenancy.sweep import SWEEP_FACTORIES
+
+        SWEEP_FACTORIES.setdefault("companion_apps.AppInstallation", _sweep_installation)
+
+
+def _sweep_installation(organisation: Any) -> Any:
+    """A row for the tenant sweep (A-01-T09): an installation of a sweep-only app."""
+    from django.utils import timezone
+
+    from numo9.tenancy.context import org_context
+
+    from .models import AppInstallation, AppVersion, CompanionApp, VersionStatus
+
+    app, _ = CompanionApp.objects.get_or_create(
+        key="sweep", defaults={"name": {"en": "Sweep", "fr": "Sweep"}, "status": "available"}
+    )
+    version, _ = AppVersion.objects.get_or_create(
+        app=app,
+        version="1.0.0",
+        defaults={"manifest": {}, "status": VersionStatus.APPROVED, "approved_at": timezone.now()},
+    )
+    with org_context(organisation):
+        row = AppInstallation(organisation=organisation, app=app, app_version=version)
+        row.save()
+        return row
