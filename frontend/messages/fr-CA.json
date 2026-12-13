@@ -2350,7 +2350,8 @@
       "operations": "Exploitation",
       "translations": "Traductions",
       "cutover": "Bascule",
-      "companionApps": "Applications compagnes"
+      "companionApps": "Applications compagnes",
+      "support": "Soutien"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2842,6 +2843,70 @@
       "versionOff": "Désactiver cette version",
       "versions": "Versions",
       "yes": "incluse"
+    },
+    "support": {
+      "acknowledge": "Prendre en charge le no {number}",
+      "acknowledgedNotice": "Billet no {number} pris en charge.",
+      "col": {
+        "ackBy": "Prise en charge d’ici (HE)",
+        "action": "Action",
+        "number": "No",
+        "org": "Organisation",
+        "resolveBy": "Résolution d’ici (HE)",
+        "severity": "Gravité",
+        "sla": "Délai de service",
+        "status": "État",
+        "title": "Billet"
+      },
+      "crumb": "Console de la plateforme · Soutien",
+      "dashboardHeading": "Tableau de bord des délais de service (30 derniers jours)",
+      "empty": "Aucun billet ne correspond à ces filtres.",
+      "filter": {
+        "all": "Tous",
+        "open": "Billets ouverts seulement",
+        "severity": "Gravité",
+        "state": "Délai de service"
+      },
+      "holidaysUnchecked": "Jours fériés non vérifiés",
+      "hours": "{hours, number} h ouvrables",
+      "intro": "Billets d’accompagnement post-lancement et de garantie repris de GitHub, avec leurs délais de service en jours ouvrables, heure de l’Est (jours fériés de l’Ontario). Mis à jour {time}.",
+      "keys": "Touches : J / K pour passer d’un billet à l’autre, A pour prendre en charge le billet sélectionné.",
+      "kpi": {
+        "ackMedian": "Délai médian de prise en charge",
+        "ackOnTime": "Pris en charge dans les délais",
+        "atRisk": "À risque",
+        "breached": "Délai dépassé",
+        "of": "{done} sur {total}",
+        "open": "Billets ouverts",
+        "resolveOnTime": "Résolus dans les délais"
+      },
+      "loadFailed": "Impossible de charger la file de soutien.",
+      "loading": "Chargement de la file de soutien…",
+      "noData": "Pas encore de données",
+      "none": "—",
+      "notOnGithub": "Pas encore sur GitHub",
+      "onGithub": "GitHub no {number}",
+      "openBySeverity": "Ouverts par gravité",
+      "queueHeading": "File d’attente",
+      "retry": "Réessayer",
+      "screenshot": "Capture d’écran",
+      "search": "Rechercher un numéro ou un titre",
+      "state": {
+        "atRisk": "À risque",
+        "breached": "Dépassé",
+        "met": "Respecté",
+        "onTrack": "Dans les délais"
+      },
+      "status": {
+        "acknowledged": "Pris en charge",
+        "closed": "Fermé",
+        "fixReleased": "Correctif publié",
+        "inProgress": "En cours",
+        "received": "Reçu"
+      },
+      "title": "Soutien",
+      "severity": "Gravité {level}",
+      "severityCount": "Gravité {level} : {count}"
     }
   },
   "contacts": {

@@ -2350,7 +2350,8 @@
       "operations": "Operations",
       "translations": "Translations",
       "cutover": "Cut-over",
-      "companionApps": "Companion apps"
+      "companionApps": "Companion apps",
+      "support": "Support"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2842,6 +2843,70 @@
       "versionOff": "Switch this version off",
       "versions": "Versions",
       "yes": "included"
+    },
+    "support": {
+      "acknowledge": "Acknowledge #{number}",
+      "acknowledgedNotice": "Ticket #{number} acknowledged.",
+      "col": {
+        "ackBy": "Acknowledge by (ET)",
+        "action": "Action",
+        "number": "#",
+        "org": "Organisation",
+        "resolveBy": "Resolve by (ET)",
+        "severity": "Severity",
+        "sla": "SLA",
+        "status": "Status",
+        "title": "Ticket"
+      },
+      "crumb": "Platform console · Support",
+      "dashboardHeading": "SLA dashboard (last 30 days)",
+      "empty": "No ticket matches these filters.",
+      "filter": {
+        "all": "All",
+        "open": "Open tickets only",
+        "severity": "Severity",
+        "state": "SLA"
+      },
+      "holidaysUnchecked": "Holidays not checked",
+      "hours": "{hours, number} business h",
+      "intro": "Hypercare and warranty tickets mirrored from GitHub, with their SLA clocks in Eastern-time business days (Ontario holidays). Updated {time}.",
+      "keys": "Keys: J / K move between tickets, A acknowledges the selected one.",
+      "kpi": {
+        "ackMedian": "Median time to acknowledge",
+        "ackOnTime": "Acknowledged on time",
+        "atRisk": "At risk",
+        "breached": "SLA breached",
+        "of": "{done} of {total}",
+        "open": "Open tickets",
+        "resolveOnTime": "Resolved on time"
+      },
+      "loadFailed": "The support queue couldn't be loaded.",
+      "loading": "Loading the support queue…",
+      "noData": "No data yet",
+      "none": "—",
+      "notOnGithub": "Not on GitHub yet",
+      "onGithub": "GitHub #{number}",
+      "openBySeverity": "Open by severity",
+      "queueHeading": "Queue",
+      "retry": "Try again",
+      "screenshot": "Screenshot",
+      "search": "Search number or title",
+      "state": {
+        "atRisk": "At risk",
+        "breached": "Breached",
+        "met": "Met",
+        "onTrack": "On track"
+      },
+      "status": {
+        "acknowledged": "Acknowledged",
+        "closed": "Closed",
+        "fixReleased": "Fix released",
+        "inProgress": "In progress",
+        "received": "Received"
+      },
+      "title": "Support",
+      "severity": "Sev-{level}",
+      "severityCount": "Sev-{level}: {count}"
     }
   },
   "contacts": {

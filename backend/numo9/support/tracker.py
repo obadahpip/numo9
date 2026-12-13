@@ -43,6 +43,8 @@ class IssueTracker(Protocol):
 
     def comment(self, number: int, body: str) -> None: ...
 
+    def add_labels(self, number: int, labels: Sequence[str]) -> None: ...
+
 
 @dataclass
 class MemoryIssue:
@@ -73,12 +75,21 @@ class MemoryTracker:
             raise TrackerError(self.fail)
         self.comments.append((number, body))
 
+    def add_labels(self, number: int, labels: Sequence[str]) -> None:
+        if self.fail:
+            raise TrackerError(self.fail)
+        issue = self.issues[number - 1]
+        issue.labels.extend(name for name in labels if name not in issue.labels)
+
 
 class NotConfigured:
     def create_issue(self, title: str, body: str, labels: Sequence[str]) -> CreatedIssue:
         raise TrackerError("The GitHub tracker is not configured (NUMO9_SUPPORT_GITHUB_*).")
 
     def comment(self, number: int, body: str) -> None:
+        raise TrackerError("The GitHub tracker is not configured (NUMO9_SUPPORT_GITHUB_*).")
+
+    def add_labels(self, number: int, labels: Sequence[str]) -> None:
         raise TrackerError("The GitHub tracker is not configured (NUMO9_SUPPORT_GITHUB_*).")
 
 
@@ -98,6 +109,9 @@ class GitHubTracker:
 
     def comment(self, number: int, body: str) -> None:  # pragma: no cover — network
         self._post(f"/repos/{self.repo}/issues/{number}/comments", {"body": body})
+
+    def add_labels(self, number: int, labels: Sequence[str]) -> None:  # pragma: no cover
+        self._post(f"/repos/{self.repo}/issues/{number}/labels", {"labels": list(labels)})
 
     def _post(self, path: str, payload: dict[str, Any]) -> Any:  # pragma: no cover — network
         request = urllib.request.Request(  # noqa: S310 — fixed https address

@@ -34964,3 +34964,9 @@ msgstr "demande de soutien"
 
 msgid "support requests"
 msgstr "demandes de soutien"
+
+msgid "See the support queue, SLA dashboard, integrity results and warranty register"
+msgstr "Voir la file de soutien, le tableau de bord des délais de service, les résultats d’intégrité et le registre de garantie"
+
+msgid "Acknowledge support tickets and record warranty register decisions"
+msgstr "Prendre en charge les billets de soutien et consigner les décisions du registre de garantie"

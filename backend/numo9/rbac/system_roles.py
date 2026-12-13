@@ -116,6 +116,8 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
             "platform.console.view",
             "platform.jobs.view",
             "platform.ops.view",  # S-04-T12 / S-05-T09: monitoring and backups (read only)
+            "platform.support.view",  # T-05H-T09: support queue, SLA dashboard
+            "platform.support.manage",  # T-05H-T09: acknowledge tickets
             "platform.impersonate",
             "platform.audit.view",
         ),
