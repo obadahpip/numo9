@@ -887,6 +887,11 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.purchases.recurring_bills",
         "schedule": crontab(minute=47),
     },
+    # Stale-dated cheques (E-06-T09): daily, uncleared cheques older than the organisation's days.
+    "numo9.purchases.stale_cheques": {
+        "task": "numo9.purchases.stale_cheques",
+        "schedule": crontab(minute=11, hour=9),  # 09:11 UTC = 04:11 / 05:11 Toronto
+    },
     # Recurring journals (C-04-T06): hourly, each organisation on its own date; idempotent.
     "numo9.ledger.recurring_journals": {
         "task": "numo9.ledger.recurring_journals",

@@ -390,6 +390,19 @@ class OrganisationSettings(AuditedModel, OrgOwnedModel):
         ),
     )
 
+    # ---- cheques (E-06-T09) ------------------------------------------------------------------
+    cheque_stale_days = models.PositiveSmallIntegerField(
+        _("cheques: stale-dated after (days)"),
+        default=180,
+        db_default=180,
+        validators=[MinValueValidator(1), MaxValueValidator(3650)],
+        help_text=_(
+            "An issued or printed cheque still not cleared this many days after its date becomes "
+            "Stale-dated (the daily job, E-06-T09). Canadian banks may refuse a cheque older "
+            "than six months: 180 days by default."
+        ),
+    )
+
     # ---- default payment terms -------------------------------------------------------------
     sales_terms_type = models.CharField(
         _("sales: default due date"),
