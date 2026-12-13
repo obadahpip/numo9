@@ -11,6 +11,8 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { m as supportMessages } from "@/support/messages";
+import { flushQueue, ReportProblemDialog } from "@/support/ReportProblemDialog";
 
 import { m } from "./messages";
 import { docsUrl, searchGuides, type GuideSection } from "./search";
@@ -29,10 +31,13 @@ export function HelpPanel({
   open,
   onOpenChange,
   initialQuery = "",
+  onReport,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   initialQuery?: string;
+  /** Opens Report a problem (T-05H-T06); the action is hidden without it. */
+  onReport?: () => void;
 }) {
   const fm = useFormatMessage();
   const inputId = useId();
@@ -117,6 +122,25 @@ export function HelpPanel({
           </>
         )}
         <nav className="flex flex-wrap gap-4 border-t border-border pt-3 text-sm">
+          {onReport ? (
+            <button
+              type="button"
+              className="font-semibold underline"
+              aria-keyshortcuts="Control+Shift+H"
+              onClick={() => {
+                onOpenChange(false);
+                onReport();
+              }}
+            >
+              {fm(supportMessages.open)}
+            </button>
+          ) : null}
+          <Link href="/help/requests" className="underline" onClick={() => onOpenChange(false)}>
+            {fm(supportMessages.requestsTitle)}
+          </Link>
+          <Link href="/status" className="underline" onClick={() => onOpenChange(false)}>
+            {fm(m.systemStatus)}
+          </Link>
           <a
             href={docsUrl("guides/")}
             target="_blank"
@@ -138,10 +162,32 @@ export function HelpPanel({
   );
 }
 
-/** The top bar's Help button with its panel. */
+/**
+ * The top bar's Help button with its panel and Report a problem (T-05H-T06): `Ctrl+Shift+H`
+ * opens Report a problem from anywhere; requests queued offline are sent when the page loads and
+ * whenever the connection returns.
+ */
 export function HelpButton() {
   const fm = useFormatMessage();
   const [open, setOpen] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "h") {
+        event.preventDefault();
+        setOpen(false);
+        setReporting(true);
+      }
+    };
+    const flush = () => void flushQueue();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("online", flush);
+    flush();
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("online", flush);
+    };
+  }, []);
   return (
     <>
       <button
@@ -152,7 +198,8 @@ export function HelpButton() {
       >
         {fm(m.button)}
       </button>
-      <HelpPanel open={open} onOpenChange={setOpen} />
+      <HelpPanel open={open} onOpenChange={setOpen} onReport={() => setReporting(true)} />
+      <ReportProblemDialog open={reporting} onOpenChange={setReporting} />
     </>
   );
 }

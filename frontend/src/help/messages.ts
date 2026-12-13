@@ -34,6 +34,11 @@ export const m = defineMessages({
     defaultMessage: "Type what you want to do. Guides open on the documentation site in a new tab.",
     description: "Help panel before any search",
   },
+  systemStatus: {
+    id: "help.systemStatus",
+    defaultMessage: "System status",
+    description: "Help panel link to the Numo9 status page",
+  },
   allGuides: {
     id: "help.allGuides",
     defaultMessage: "All guides",

@@ -158,6 +158,7 @@ export async function apiRequest<Body = AuthBody>(
     }
   } catch {
     // Offline: the reference the caller sent (if any) still names the attempt.
+    rememberError(headerValue(headers, REQUEST_ID_HEADER));
     return { status: 0, body: {} as Body, requestId: headerValue(headers, REQUEST_ID_HEADER) };
   }
   let parsed: unknown = {};
@@ -167,12 +168,29 @@ export async function apiRequest<Body = AuthBody>(
     parsed = {};
   }
   const retry = Number(response.headers.get("Retry-After"));
+  const requestId =
+    response.headers.get(REQUEST_ID_HEADER) ?? headerValue(headers, REQUEST_ID_HEADER);
+  if (response.status >= 400 && response.status !== 401) rememberError(requestId);
   return {
     status: response.status,
     body: (parsed ?? {}) as Body,
     retryAfter: Number.isFinite(retry) && retry > 0 ? retry : undefined,
-    requestId: response.headers.get(REQUEST_ID_HEADER) ?? headerValue(headers, REQUEST_ID_HEADER),
+    requestId,
   };
+}
+
+let lastError: string | undefined;
+
+function rememberError(requestId: string | undefined): void {
+  if (requestId) lastError = requestId;
+}
+
+/**
+ * The support reference of the last API call that failed in this tab (T-05H-T05): Report a
+ * problem sends it, so support finds the request in the logs without asking the user.
+ */
+export function lastErrorId(): string | undefined {
+  return lastError;
 }
 
 /** Request id header: sent by the client when it wants a reference, echoed by the API (A-04-T04). */
