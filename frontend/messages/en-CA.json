@@ -10619,6 +10619,7 @@
       "sendBack": "Send back",
       "sendBackReason": "Why does it go back?",
       "sentBack": "Return sent back to draft.",
+      "settingsLink": "{method, select, quick {Quick method election in tax settings} other {Reporting basis in tax settings}}",
       "showDocuments": "Show the documents behind line {line}",
       "status": "{status, select, draft {Draft} reviewed {Reviewed} filed {Filed} amended {Amended} other {Not started}}",
       "statusHeading": "Status",

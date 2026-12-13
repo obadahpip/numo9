@@ -8,7 +8,8 @@
  * the typed lines (104, 107, 110, 111, 113B) as fields on a draft; the status stepper (prepare →
  * review → file); and, on a draft, the "books changed since" banner with Recalculate. Review and
  * send back here; mark as filed and amend in `ReturnActions` (G-03-T12); the "Ready to file"
- * checklist (G-04-T06) on a return not filed yet.
+ * checklist (G-04-T06) on a return not filed yet. The method line links to its card on the tax
+ * settings page (G-06-T09): the quick-method election or the reporting basis.
  */
 import {
   Button,
@@ -24,6 +25,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
+import { taxSettingsUrl } from "@/tax/settings/links";
 
 import {
   kindOf,
@@ -127,6 +129,13 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
           <p className="text-sm text-fg-muted">
             {fm(retm.meta, { version: data.version, method: data.method, status: data.status })}
           </p>
+          <Link
+            href={taxSettingsUrl(org, data.method === "quick" ? "quick-method" : "tax-basis")}
+            className="text-sm underline"
+            data-tax-settings-link={data.method === "quick" ? "quick-method" : "tax-basis"}
+          >
+            {fm(retm.settingsLink, { method: data.method })}
+          </Link>
           {data.form ? (
             <p className="text-sm text-fg-muted" data-testid="return-form">
               {fm(retm.formEdition, {

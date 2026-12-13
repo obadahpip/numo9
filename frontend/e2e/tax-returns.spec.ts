@@ -313,3 +313,19 @@ test.describe("gap-54: the GST/HST return is on every package with Tax", () => {
     await expectAccessible(page);
   });
 });
+
+test("G-06-T09: the worksheet's method line links to its tax settings card", async ({ page }) => {
+  await mock(page, taxReturn());
+  await page.goto(`/o/${ORG}/tax/returns/${ID}`);
+  const basis = page.locator("[data-tax-settings-link='tax-basis']");
+  await expect(basis).toHaveText("Reporting basis in tax settings");
+  await expect(basis).toHaveAttribute("href", `/o/${ORG}/settings/registrations#tax-basis`);
+  await basis.click();
+  await expect(page).toHaveURL(new RegExp(`/o/${ORG}/settings/registrations#tax-basis$`));
+
+  await mock(page, taxReturn({ method: "quick" }));
+  await page.goto(`/o/${ORG}/tax/returns/${ID}`);
+  const quick = page.locator("[data-tax-settings-link='quick-method']");
+  await expect(quick).toHaveText("Quick method election in tax settings");
+  await expect(quick).toHaveAttribute("href", `/o/${ORG}/settings/registrations#quick-method`);
+});
