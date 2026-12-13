@@ -17,6 +17,7 @@ feature can follow it at 3 a.m.
 | [CRA tables and rates update](cra-tables-update.md) | January/July payroll editions, rate changes (warranty quarterly updates) |
 | [Cut-over and rollback](cutover.md) | The go-live cut-over: steps, owners, checks, rollback per step |
 | [Production data access](data-access.md) | Reading production data for a ticket: authorisation, just-in-time read-only role |
+| [Hypercare templates](hypercare-templates.md) | Daily log, incident report, blameless PIR, release notes, closing log |
 | [Hypercare and warranty](hypercare.md) | The two hypercare windows and the warranty: roles, overlap hours, severity targets, escalation |
 | [Operations runbook (billing, payments, tax-payment incidents)](../operations/runbook.md) | Detailed Stripe billing, online payments and tax-payment provider incidents (Phases 0–4) |
 

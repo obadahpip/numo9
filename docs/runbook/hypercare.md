@@ -20,7 +20,7 @@ overlap, and how a problem climbs the escalation path.
 
 During a window GMA watches production every business day (alerts, nightly integrity results,
 the exceptions engine on Profitex and the pilot organisation) and publishes a **daily hypercare
-log** by 17:00 ET (`python manage.py hypercare_daily_log`, templates (T-05H-T16)).
+log** by 17:00 ET (`python manage.py hypercare_daily_log`, [templates](hypercare-templates.md)).
 Open items at the end of a window move to the warranty register with their severity and target
 release.
 

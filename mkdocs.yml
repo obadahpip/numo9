@@ -111,6 +111,7 @@ nav:
       - "CRA tables and rates update": runbook/cra-tables-update.md
       - "Cut-over and rollback (go-live)": runbook/cutover.md
       - "Hypercare and warranty": runbook/hypercare.md
+      - "Hypercare templates": runbook/hypercare-templates.md
       - "Production data access": runbook/data-access.md
   - Architecture decisions:
       - adr/index.md
