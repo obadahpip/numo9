@@ -2565,7 +2565,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T29 — Sandbox org per developer from U-07 demo seed with test-mode keys [EXTRA E9]
 ✅ W-01-T30 — OpenAPI generation (drf-spectacular) with examples, error schemas, webhook payload schemas (OpenAPI webhooks)
 ✅ W-01-T31 — Contract tests from spec (Schemathesis) in CI against seeded org
-❌ W-01-T32 — Developer portal /developers: rendered reference (Scalar/Redoc), quick starts (curl, Python, JS), auth guide, webhooks guide with signature verification snippets, changelog, deprecation policy
+❌ W-01-T32 — Developer portal /developers: rendered reference (Scalar/Redoc), quick starts (curl, Python, JS), auth guide, webhooks guide with signature verification snippets, changelog, deprecation policy   [portal /developers built (quick starts curl/Python/JS, auth and webhooks guides with signature snippets, rendered reference, changelog + deprecation policy); the 5 DevelopersScreen lint errors fixed (next/link); Playwright developer-portal.spec.ts + developers.spec.ts green; missing for ✅: pages live on staging]
 ✅ W-01-T33 — Generated typed clients (openapi-typescript for internal use; publish later) and Postman/Bruno collection
 ✅ W-01-T34 — Versioning headers (Numo9-Api-Version, Deprecation, Sunset support)
 ✅ W-01-T35 — Security: ZAP API scan, key leakage semgrep rule, gitleaks pattern for n9_live_ keys, audit entries carry api_client_id

@@ -12,6 +12,7 @@ import {
   SkeletonText,
   Tabs,
 } from "@numo9/ui";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 
 import { defineMessages, useFormatMessage } from "@/i18n";
@@ -1336,9 +1337,9 @@ export function DevelopersScreen({ org }: Readonly<{ org: string }>) {
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
         <p className="max-w-3xl text-fg-muted">{fm(m.intro)}</p>
-        <a className="self-start text-sm underline" href="/developers">
+        <Link className="self-start text-sm underline" href="/developers">
           {fm(m.portal)}
-        </a>
+        </Link>
       </header>
       <Tabs
         label={fm(m.tabs)}
