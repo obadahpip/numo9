@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "key": "bank",
+  "version": "1.0.0",
+  "name": { "en": "Numo9 Bank", "fr": "Numo9 Banque" },
+  "description": {
+    "en": "Brings your bank statement lines into Numo9 automatically, through the same import rules as a statement file: no duplicates, nothing posted without you.",
+    "fr": "Importe automatiquement les lignes de vos relevés bancaires dans Numo9, selon les mêmes règles qu'un fichier de relevé : aucun doublon, rien n'est comptabilisé sans vous."
+  },
+  "publisher": "numo9",
+  "scopes": ["accounting:read", "bank_statements:write"],
+  "webhooks": [],
+  "product_key": "app.bank",
+  "feature_keys": ["app.bank.statements.read", "app.bank.statements.write"],
+  "redirect_uris": [],
+  "icon": "bank",
+  "status": "available",
+  "included_in_founding": true,
+  "addon_price_monthly": "0.00",
+  "platforms": ["background"]
+}

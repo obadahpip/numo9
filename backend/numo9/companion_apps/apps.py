@@ -1,0 +1,12 @@
+from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
+
+
+class CompanionAppsConfig(AppConfig):
+    """Companion-app registry (W-02, ADR-0022): Numo9-owned apps (Numo9 Bank, Numo9 Receipts,
+    Numo9 Commerce) registered from a manifest, installed per organisation as a W-01 OAuth client
+    bound to the installation, sold as U-01 products. No third-party publisher can exist."""
+
+    name = "numo9.companion_apps"
+    label = "companion_apps"
+    verbose_name = _("Companion apps")

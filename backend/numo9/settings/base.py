@@ -116,6 +116,7 @@ INSTALLED_APPS = [
     "numo9.xero_import",  # T-01 Xero importer — Move to Numo9 (Phase 5)
     "numo9.uat",  # T-02 UAT sign-off sheet (platform data, platform console)
     "numo9.portal",  # O-05 client portal (the free Client portal set)
+    "numo9.companion_apps",  # W-02 companion-app registry, Numo9-owned apps only (ADR-0022)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
