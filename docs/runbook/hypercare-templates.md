@@ -114,3 +114,22 @@ business days.
 - GMA project lead: <name>, <date>
 - Client decision-maker: <name>, <date> — or deemed accepted on <date>
 ```
+
+## Monthly warranty report { #monthly-warranty-report }
+
+Sent to the client in the first week of each month of the warranty (T-05H-T36). Generated, then
+completed and reviewed by the GMA project lead:
+
+```bash
+python manage.py warranty_report --month 2027-01 --warranty-month 2 --out warranty-2027-01.md
+```
+
+```markdown
+# Monthly warranty report — <Month YYYY> (warranty month <n>)
+1. Defects by severity — reported, resolved, open at month end (Sev-1…Sev-4, total)
+2. SLA compliance — acknowledged within 1 business day, resolved on time, median times (business h)
+3. Statutory updates — done this month; upcoming in the next 3 months (statutory calendar)
+4. Warranty adjustments — delivered this month; decided this month (adjustment / change request); scheduled
+5. Risks — open Sev-1/2, SLA breaches, nightly integrity failures, register entries waiting for a decision
+6. Notes — client feedback and decisions; prepared by / reviewed by
+```
