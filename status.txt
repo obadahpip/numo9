@@ -2253,7 +2253,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-04-T22 — payroll_fixture_runner command: run all fixtures, print diff table (expected vs actual per line), exit non-zero on any cent difference
 ✅ N-04-T23 — Property tests: net = gross − Σ deductions; YTD maxima never exceeded across random run sequences; employer EI = 1.4 × employee
 ✅ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
-❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)
+❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)   [drawer already built (frontend/src/payroll/runs/ExplainDrawer.tsx: every variable with value, formula, working, edition; maxima; E shortcut) — Vitest ExplainDrawer.test.tsx 9/9, Playwright e2e/payroll-run-review.spec.ts; no code change in this lane; missing for ✅: the usability check (an accountant identifies each line in < 2 min) with a person]
 ✅ N-04-T26 — Per-employee breakdown table + maxima badges in review step
 ✅ N-04-T27 — i18n of trace labels; docs: calculation reference (formula ↔ code map)
 
