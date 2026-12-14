@@ -2457,7 +2457,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-01-T11 — reconcile_stripe_clearing command + report (clearing balance vs Stripe balance)
 ✅ P-01-T12 — Health card data: local aggregates (last 30 days volume, pending, failed, last webhook at) + background ping; never calls Stripe on render
 ✅ P-01-T13 — API /api/v1/payments/gateway/ (status, start onboarding, refresh, methods, mapping), permission payments.gateway.manage, feature key accounting.online_payments
-❌ P-01-T14 — Settings ▸ Payments UI with embedded Connect onboarding, step indicator, plain-language requirements, methods toggles, account mapping
+❌ P-01-T14 — Settings ▸ Payments UI with embedded Connect onboarding, step indicator, plain-language requirements, methods toggles, account mapping   [already built: Settings ▸ Payments (frontend/src/payments/PaymentsSettingsScreen.tsx: embedded Connect onboarding with hosted fallback, step indicator, requirements in words, method toggles, account mapping); Playwright e2e/payments-settings.spec.ts with the API mocked; no code change in this lane; missing for ✅: onboarding completed in Stripe test mode (needs a Stripe test account and network)]
 ✅ P-01-T15 — Online-payments status card on Sales overview / dashboard (states: not connected, onboarding, active, restricted, unreachable)
 ✅ P-01-T16 — Disconnect flow (refused while payments pending; confirm dialog)
 ✅ P-01-T17 — Practice Connect account (same service, owner practice) for P-03
