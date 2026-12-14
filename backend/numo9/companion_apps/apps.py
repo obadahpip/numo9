@@ -22,6 +22,10 @@ class CompanionAppsConfig(AppConfig):
 
         install_scope_validator()  # T07: scopes ⊆ W-01 catalogue, write scopes need feature keys
 
+        from .french import install as install_french
+
+        install_french()  # T28: French texts of manifests and scope consent texts required
+
         from .enforcement import install as install_guard
 
         install_guard()  # T09: installation tokens refused when suspended / not entitled

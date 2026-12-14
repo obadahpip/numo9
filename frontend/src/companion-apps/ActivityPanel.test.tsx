@@ -18,7 +18,7 @@ const FAILING = {
     failure_count: 4,
     failing_since: "2026-12-14T15:30:00Z",
     message:
-      "The app's last attempts failed. Check the errors below; if it continues, contact Numo9 support.",
+      "The app's last attempts failed. Review the errors below; if it continues, contact Numo9 support.",
   },
   calls: [
     {

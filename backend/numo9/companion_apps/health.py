@@ -63,7 +63,7 @@ def health_of(row: AppInstallation) -> dict[str, Any]:
     elif failures >= FAILING_AFTER:
         state = "failing"
         message = _(
-            "The app's last attempts failed. Check the errors below; if it continues, contact "
+            "The app's last attempts failed. Review the errors below; if it continues, contact "
             "Numo9 support."
         )
     elif row.last_call_at is None:

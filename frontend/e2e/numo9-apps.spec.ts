@@ -152,7 +152,7 @@ test("T22: a failing webhook shows red health with the fix", async ({ page }) =>
           failure_count: 3,
           last_call_at: "2026-12-14T16:00:00Z",
           message:
-            "The app's last attempts failed. Check the errors below; if it continues, contact Numo9 support.",
+            "The app's last attempts failed. Review the errors below; if it continues, contact Numo9 support.",
         },
         deliveries: [
           {

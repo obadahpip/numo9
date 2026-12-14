@@ -34562,3 +34562,313 @@ msgstr ""
 
 msgid "There's no such sample document."
 msgstr ""
+
+# W-02 companion-app registry (ADR-0022)
+msgid "Companion apps"
+msgstr ""
+
+msgid "This Numo9 app doesn't exist."
+msgstr ""
+
+msgid "This installation doesn't exist in this organisation."
+msgstr ""
+
+msgid "Only the organisation's owner or an admin can install, change or uninstall Numo9 apps."
+msgstr ""
+
+msgid "%(app)s is coming soon: it can't be installed yet."
+msgstr ""
+
+msgid "%(app)s isn't available to install right now. Try again later or contact Numo9 support."
+msgstr ""
+
+msgid "%(app)s isn't included in your current package. Change your package or contact your accountant."
+msgstr ""
+
+msgid "Apps can't be installed while the subscription is read-only or waiting for a payment. Update the payment method in Settings › Subscription, then install %(app)s."
+msgstr ""
+
+msgid "Review the permissions %(app)s asks for and confirm them all to install it — the list may have changed since the page was opened."
+msgstr ""
+
+msgid "%(app)s isn't installed in this organisation."
+msgstr ""
+
+msgid "%(app)s has no new permissions waiting for your approval."
+msgstr ""
+
+msgid "%(app)s isn't suspended."
+msgstr ""
+
+msgid "%(app)s is switched off for this organisation. An owner or admin can turn it back on in Settings › Numo9 apps."
+msgstr ""
+
+msgid "The version of %(app)s this organisation uses was retired. Review and accept the new permissions to turn it back on."
+msgstr ""
+
+msgid "The French description is a copy of the English one: translate it."
+msgstr ""
+
+msgid "Write the French text of this field."
+msgstr ""
+
+msgid "%(scope)s has no French consent text yet: add it to the fr-CA catalogue."
+msgstr ""
+
+msgid "%(app)s is failing"
+msgstr ""
+
+msgid "The last %(count)s attempts of %(app)s failed (last: %(last)s). Open Settings › Numo9 apps › %(app)s › Activity to see the errors; if it continues, contact Numo9 support."
+msgstr ""
+
+msgid "The app is switched off: its calls are refused."
+msgstr ""
+
+msgid "The app's last attempts failed. Review the errors below; if it continues, contact Numo9 support."
+msgstr ""
+
+msgid "The app hasn't called Numo9 yet."
+msgstr ""
+
+msgid "Only Numo9-owned apps can be registered."
+msgstr ""
+
+msgid "Remove the fields the manifest doesn't define."
+msgstr ""
+
+msgid "The manifest must be a JSON object."
+msgstr ""
+
+msgid "The manifest isn't valid JSON."
+msgstr ""
+
+msgid "The product of app %(key)s is app.%(key)s."
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Planned (coming soon)"
+msgstr ""
+
+msgid "publisher"
+msgstr ""
+
+msgid "icon"
+msgstr ""
+
+msgid "included in the founding offer"
+msgstr ""
+
+msgid "add-on price a month (CAD)"
+msgstr ""
+
+msgid "switched off"
+msgstr ""
+
+msgid "why switched off"
+msgstr ""
+
+msgid "companion app"
+msgstr ""
+
+msgid "companion apps"
+msgstr ""
+
+msgid "manifest"
+msgstr ""
+
+msgid "installations move by"
+msgstr ""
+
+msgid "app version"
+msgstr ""
+
+msgid "app versions"
+msgstr ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "Suspended"
+msgstr ""
+
+msgid "Uninstalled"
+msgstr ""
+
+msgid "Included in the package"
+msgstr ""
+
+msgid "Add-on"
+msgstr ""
+
+msgid "client secret"
+msgstr ""
+
+msgid "demo sandbox"
+msgstr ""
+
+msgid "why suspended"
+msgstr ""
+
+msgid "uninstalled at"
+msgstr ""
+
+msgid "last API call"
+msgstr ""
+
+msgid "last successful call"
+msgstr ""
+
+msgid "owner notified at"
+msgstr ""
+
+msgid "app installation"
+msgstr ""
+
+msgid "app installations"
+msgstr ""
+
+msgid "installation webhook"
+msgstr ""
+
+msgid "installation webhooks"
+msgstr ""
+
+msgid "Stable identifier, e.g. 'bank'. Never changes; the product is app.<key>."
+msgstr ""
+
+msgid "{\"en\": …, \"fr\": …}"
+msgstr ""
+
+msgid "Always numo9: only Numo9-owned apps can be registered."
+msgstr ""
+
+msgid "The U-01 product the app is sold as (kind companion, code app.<key>)."
+msgstr ""
+
+msgid "The founding-1,000 'all products' rule (U-08) covers this app."
+msgstr ""
+
+msgid "Empty: not sold as an add-on (only when the package includes it)."
+msgstr ""
+
+msgid "Platform kill switch: every installation's calls are refused while set."
+msgstr ""
+
+msgid "switched off by"
+msgstr ""
+
+msgid "app"
+msgstr ""
+
+msgid "Semantic version."
+msgstr ""
+
+msgid "The manifest as registered."
+msgstr ""
+
+msgid "webhook events"
+msgstr ""
+
+msgid "After this moment installations still on this version are suspended."
+msgstr ""
+
+msgid "Per-version kill switch: installations on it are refused while set."
+msgstr ""
+
+msgid "granted scopes"
+msgstr ""
+
+msgid "consent given by"
+msgstr ""
+
+msgid "OAuth application"
+msgstr ""
+
+msgid "For Numo9's own app runtime only (encrypted); never shown in any screen."
+msgstr ""
+
+msgid "Installed on a demo organisation: demo data only, left out of metrics."
+msgstr ""
+
+msgid "version waiting for consent"
+msgstr ""
+
+msgid "suspended by"
+msgstr ""
+
+msgid "uninstalled by"
+msgstr ""
+
+msgid "installation"
+msgstr ""
+
+msgid "Use lower-case letters, digits and _ (2–30 characters)."
+msgstr ""
+
+msgid "An app's key never changes: its product and installations use it."
+msgstr ""
+
+msgid "An approved manifest never changes: register a new version."
+msgstr ""
+
+msgid "Register Numo9 apps, approve their versions and switch them off"
+msgstr ""
+
+msgid "Included in your package: no change to your bill."
+msgstr ""
+
+msgid "Adds CAD %(price)s a month to your subscription, prorated."
+msgstr ""
+
+msgid "Its access to this organisation's data, at once"
+msgstr ""
+
+msgid "Syncing and background jobs"
+msgstr ""
+
+msgid "Webhook notifications to the app"
+msgstr ""
+
+msgid "Everything the app already created (for example imported statement lines)"
+msgstr ""
+
+msgid "The activity history and the audit log"
+msgstr ""
+
+msgid "Only a draft version can be approved."
+msgstr ""
+
+msgid "Version %(version)s is already registered: use a new version number."
+msgstr ""
+
+msgid "%(product)s isn't a companion-app product."
+msgstr ""
+
+msgid "Unknown scope: %(scope)s. Use a scope of the public API catalogue."
+msgstr ""
+
+msgid "%(scope)s changes data: add a write feature key of %(product)s to feature_keys."
+msgstr ""
+
+msgid "%(key)s isn't a feature key of %(product)s."
+msgstr ""
+
+msgid "Unknown webhook event: %(event)s."
+msgstr ""
+
+msgid "Send at most %(max)s lines per request."
+msgstr ""
+
+msgid "Bank statements — import"
+msgstr ""
+
+msgid "Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted"
+msgstr ""
+
+msgid "Numo9 apps"
+msgstr ""
+
+msgid "Keys of the Numo9 apps the organisation has installed (W-02-T24)."
+msgstr ""
