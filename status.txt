@@ -2502,7 +2502,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T14 — For Accountants page (free account, workspace, portal, practice tools) + accountant sign-up CTA
 ✅ Q-01-T15 — Accountant sign-up funnel (≤ 3 steps: account, practice name/province, verify email) via A-02
 ✅ Q-01-T16 — Organisation trial funnel (≤ 3 steps: account, organisation + province + BN optional, package) via U-05; duplicate BN/email messages
-❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout
+❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout   [already built: pricing → Subscribe now → sign-in/sign-up → U-04 Checkout (src/web/subscribe, src/app/subscribe); Playwright e2e/web/subscribe.spec.ts green with Checkout mocked; no code change in this lane; missing for ✅: a test-mode subscription completed against Stripe]
 ✅ Q-01-T18 — Demo page → instant demo org (U-07) with progress state
 ✅ Q-01-T20 — Error pages (404 with search + key links, 500), redirects for root/legacy paths (gap #2 pattern)
 ✅ Q-01-T21 — Original OG images per page (satori) and favicon set from logo
