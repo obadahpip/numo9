@@ -2461,7 +2461,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-01-T15 — Online-payments status card on Sales overview / dashboard (states: not connected, onboarding, active, restricted, unreachable)
 ✅ P-01-T16 — Disconnect flow (refused while payments pending; confirm dialog)
 ✅ P-01-T17 — Practice Connect account (same service, owner practice) for P-03
-❌ P-01-T18 — Metrics payments_webhook_lag_seconds, stripe_events_failed_total; Sentry tags
+❌ P-01-T18 — Metrics payments_webhook_lag_seconds, stripe_events_failed_total; Sentry tags   [already built: backend/numo9/payments/metrics.py (/metrics/payments: payments_webhook_lag_seconds summary by stage, stripe_events_failed_total by type; Sentry tags payments.event_type/account/gateway in processing), Grafana dashboard infra/monitoring/grafana/dashboards/payments.json (build_dashboards.py --check up to date) — tests/test_payments_metrics.py green; no code change in this lane; missing for ✅: the manual check that the panels show data in the running Grafana]
 ❌ P-01-T19 — Test-mode end-to-end checkout harness (fixture org, test card 4242…, test PAD account)
 ✅ P-01-T20 — Docs: admin guide "Accept online payments", runbook "Stripe webhook failures"
 
