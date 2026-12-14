@@ -160,6 +160,10 @@ def apply_issue(issue: dict[str, Any], action: str = "") -> SupportRequest | Non
             for field, old in before.items()
             if old != getattr(item, field)
         }
+        if item.kind == Kind.WARRANTY_ADJUSTMENT:
+            from .warranty import from_request
+
+            from_request(item)  # the register entry (T-05H-T35), once
         if created or changes:
             record(
                 "support.request.synced",

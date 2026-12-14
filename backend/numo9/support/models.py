@@ -14,6 +14,7 @@ context (route, role keys, app version, last error reference).
 from __future__ import annotations
 
 import uuid
+from decimal import Decimal
 from typing import ClassVar
 
 from django.conf import settings
@@ -211,3 +212,80 @@ class IntegrityRun(models.Model):
 
     def __str__(self) -> str:
         return f"Integrity {self.started_at:%Y-%m-%d} ({self.failures} failing)"
+
+
+class AdjustmentDecision(models.TextChoices):
+    PENDING = "pending", _("Not decided")
+    ADJUSTMENT = "adjustment", _("Warranty adjustment")
+    CHANGE_REQUEST = "change_request", _("Change request")
+    DECLINED = "declined", _("Declined")
+
+
+class AdjustmentStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    SCHEDULED = "scheduled", _("Scheduled")
+    DELIVERED = "delivered", _("Delivered")
+    CLOSED = "closed", _("Closed")
+
+
+class WarrantyAdjustment(models.Model):
+    """One entry of the warranty feature-adjustment register (T-05H-T35; Agreement 12.3, §11).
+
+    Opened from the *Warranty feature adjustment* issue form (mirrored by the webhook) or by
+    ``manage.py warranty_register add``; triage records the effort estimate against the task-card
+    size, the decision — adjustment (refines an existing Schedule A module, comparable effort to a
+    task card) or change request under §11 — and the target release. The register's monthly
+    export and the GitHub "Warranty register" view read it."""
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    request = models.OneToOneField(
+        SupportRequest,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="warranty_adjustment",
+        verbose_name=_("ticket"),
+    )
+    title = models.CharField(_("request"), max_length=200)
+    module = models.CharField(_("module"), max_length=40)
+    schedule_a_item = models.CharField(_("Schedule A item"), max_length=40)
+    requested_by = models.CharField(_("requested by"), max_length=200)
+    requested_on = models.DateField(_("requested on"))
+    current_behaviour = models.TextField(_("current behaviour"), blank=True)
+    wanted_behaviour = models.TextField(_("wanted behaviour"), blank=True)
+    refines_existing = models.BooleanField(
+        _("refines an existing Schedule A module"), null=True, blank=True
+    )
+    effort_hours = models.DecimalField(
+        _("effort estimate (hours)"), max_digits=6, decimal_places=1, null=True, blank=True
+    )
+    task_card_hours = models.DecimalField(
+        _("task-card size (hours)"), max_digits=4, decimal_places=1, default=Decimal("1.5")
+    )
+    decision = models.CharField(
+        _("decision"),
+        max_length=15,
+        choices=AdjustmentDecision.choices,
+        default=AdjustmentDecision.PENDING,
+    )
+    decision_reason = models.CharField(_("decision reason"), max_length=500, blank=True)
+    decided_by = models.CharField(_("decided by"), max_length=200, blank=True)
+    decided_on = models.DateField(_("decided on"), null=True, blank=True)
+    target_release = models.CharField(_("target release"), max_length=50, blank=True)
+    status = models.CharField(
+        _("status"), max_length=10, choices=AdjustmentStatus.choices, default=AdjustmentStatus.OPEN
+    )
+    delivered_on = models.DateField(_("delivered on"), null=True, blank=True)
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("updated at"), auto_now=True)
+
+    class Meta:
+        ordering = ("-requested_on", "-pk")
+        verbose_name = _("warranty adjustment")
+        verbose_name_plural = _("warranty adjustments")
+
+    def __str__(self) -> str:
+        return f"WA-{self.pk} {self.title}"
+
+    def audit_label(self) -> str:
+        return f"Warranty register WA-{self.pk}"

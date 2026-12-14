@@ -248,6 +248,7 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "support.SupportRequest",
         "support.DataAccessGrant",
         "support.IntegrityRun",
+        "support.WarrantyAdjustment",
     }
 )
 

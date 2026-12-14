@@ -34970,3 +34970,12 @@ msgstr "Voir la file de soutien, le tableau de bord des délais de service, les 
 
 msgid "Acknowledge support tickets and record warranty register decisions"
 msgstr "Prendre en charge les billets de soutien et consigner les décisions du registre de garantie"
+
+msgid "Not decided"
+msgstr "Non décidé"
+
+msgid "warranty adjustment"
+msgstr "ajustement sous garantie"
+
+msgid "warranty adjustments"
+msgstr "ajustements sous garantie"

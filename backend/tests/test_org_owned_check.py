@@ -228,6 +228,7 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 "support.SupportRequest",
                 "support.DataAccessGrant",
                 "support.IntegrityRun",
+                "support.WarrantyAdjustment",
             }
         )
         == PLATFORM_MODELS

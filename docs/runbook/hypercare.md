@@ -127,6 +127,26 @@ can't name a label that does not exist. The reporter-facing status comes from th
 labels: *Received* (no status label) → *Acknowledged* → *In progress* → *Fix released* →
 *Closed* (issue closed).
 
+## Warranty adjustments { #warranty-adjustments }
+
+A request to change how a module works is a **warranty adjustment** when it refines an existing
+Schedule A module with an effort comparable to a task card — at most 2 task cards of 1.5 h —
+and a **change request** under §11 otherwise (Agreement 12.3). Requests come in through the
+*Warranty feature adjustment* issue form; each opens an entry in the warranty register (`WA-n`).
+At the triage meeting GMA estimates the effort and records the decision:
+
+```bash
+python manage.py warranty_register list
+python manage.py warranty_register triage WA-3 --effort 2.5 --refines     # shows what 12.3 says
+python manage.py warranty_register decide WA-3 --decision adjustment --by "<GMA lead>" --release 1.6.0
+python manage.py warranty_register delivered WA-3 --release 1.6.0
+python manage.py warranty_register export --out register-2027-01.csv       # monthly export
+```
+
+Deciding against the rule needs `--reason`; an adjustment needs its target release; a change
+request turns the ticket's kind to *Change request*. The GitHub board's *Warranty register* view
+shows the same tickets.
+
 ## Fixes and data corrections { #fixes }
 
 - Each defect: its own branch `fix/<issue#>-<short>`, a reproduction test, the regression suite,
