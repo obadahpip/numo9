@@ -74,7 +74,9 @@ def test_breaching_ticket_first_and_flagged() -> None:
     ]
 
 
-def test_acknowledge_stops_the_clock_and_labels_the_issue(django_capture_on_commit_callbacks: Any) -> None:
+def test_acknowledge_stops_the_clock_and_labels_the_issue(
+    django_capture_on_commit_callbacks: Any,
+) -> None:
     browser, _, organisation = reporter()
     report(browser, organisation)
     item = SupportRequest.objects.get()
@@ -98,14 +100,23 @@ def test_dashboard_kpis() -> None:
     now = dt.datetime(2026, 11, 20, 12, tzinfo=ET)
     # Acknowledged in 1 business hour, resolved in 16 business hours (in time for Sev-2).
     ticket(
-        "A", Severity.SEV_2, monday, module="payroll", acknowledged_at=monday + dt.timedelta(hours=1),
-        resolved_at=dt.datetime(2026, 11, 11, 10, tzinfo=ET), status=Status.CLOSED,
-    )  # fmt: skip
+        "A",
+        Severity.SEV_2,
+        monday,
+        module="payroll",
+        acknowledged_at=monday + dt.timedelta(hours=1),
+        resolved_at=dt.datetime(2026, 11, 11, 10, tzinfo=ET),
+        status=Status.CLOSED,
+    )
     # Acknowledged late (next day 11:00 = 9 business hours).
     ticket(
-        "B", Severity.SEV_3, monday, module="payroll",
-        acknowledged_at=dt.datetime(2026, 11, 10, 11, tzinfo=ET), status=Status.IN_PROGRESS,
-    )  # fmt: skip
+        "B",
+        Severity.SEV_3,
+        monday,
+        module="payroll",
+        acknowledged_at=dt.datetime(2026, 11, 10, 11, tzinfo=ET),
+        status=Status.IN_PROGRESS,
+    )
     # Never acknowledged — breached.
     ticket("C", Severity.SEV_1, monday, module="sales")
     # Outside the period.

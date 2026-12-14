@@ -90,7 +90,7 @@ def test_decision_rules_and_delivery() -> None:
     warranty.decide(entry, "change_request", decided_by="GMA lead", today=dt.date(2027, 1, 12))
     entry.refresh_from_db()
     assert entry.status == AdjustmentStatus.CLOSED and "§11" in entry.decision_reason
-    assert SupportRequest.objects.get(pk=entry.request_id).kind == Kind.CHANGE_REQUEST
+    assert SupportRequest.objects.get(pk=entry.request_id or 0).kind == Kind.CHANGE_REQUEST
 
     small = opened_second()
     warranty.triage(small, refines_existing=True, effort_hours=Decimal("2"))
