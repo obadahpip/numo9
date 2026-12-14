@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2439   Remaining: 348   Progress: 87.51%
+TOTAL ATOMIC TASKS: 2787   Completed: 2440   Remaining: 347   Progress: 87.55%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3357,7 +3357,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T23 — Console UI: registry list, app editor with manifest lint results, version approval, installations with kill switch   [Console › Companion apps (frontend/src/console/companion-apps: RegistryScreen, AppEditorScreen, ManifestEditor with live lint, Ctrl+S), nav item (platform.apps.manage); vitest + Playwright e2e/console-companion-apps.spec.ts (Platform Owner approves a version from the UI)]
 ✅ W-02-T24 — Accountant directory column/filter "Numo9 apps" (V-01)   [OrgDirectorySummary.apps (migration) filled by a companion_apps summary provider, filter app=<key> + facet + column "Numo9 apps" (backend workspace + frontend/src/directory); tests/test_companion_apps_directory.py + vitest DirectoryApps.test.tsx + Playwright e2e/directory-apps.spec.ts (filter returns orgs with Commerce installed)]
 ❌ W-02-T25 — Seed registry: Numo9 Bank (planned/available stub using BankStatementSource), Numo9 Receipts (first-party, mobile Y), Numo9 Commerce (planned)   [manifests numo9/companion_apps/manifests/{bank,receipts,commerce}.json + seed.py + manage.py seed_companion_apps (idempotent; make seed-companion-apps); tests/test_companion_apps_seed.py: three records (Bank available, Receipts first-party mobile, Commerce planned); missing for ✅: run seed_companion_apps on staging and check the three records there]
-❌ W-02-T26 — Numo9 Bank reference stub: client-credentials job posting statement lines through BankStatementSource via public API only
+✅ W-02-T26 — Numo9 Bank reference stub: client-credentials job posting statement lines through BankStatementSource via public API only   [companion_apps/bank_stub.py (client-credentials token → GET /api/public/v1/bank-accounts → POST …/statement-lines) + manage.py run_bank_stub (behind NUMO9_BANK_STUB_ENABLED); new public endpoints bank-accounts and bank-accounts/<id>/statement-lines via banking/statements/api_source.py (BankStatementSource, numo9_bank); tests/test_companion_apps_bank_stub.py: 10 new then 0 new / 10 duplicates on rerun]
 ❌ W-02-T27 — "No third-party marketplace" guard: CI test asserting no publisher ≠ Numo9 can be registered and no external listing routes exist
 ❌ W-02-T28 — i18n keys EN/FR for all app strings; manifest FR fields required by lint
 ❌ W-02-T29 — Security review: OAuth flows ZAP scan, PKCE enforced, redirect URI exact match, token lifetimes, semgrep rule against scope-bypass

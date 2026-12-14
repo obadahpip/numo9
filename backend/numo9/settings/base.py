@@ -563,6 +563,8 @@ HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("browser",)  # "app" (token) clients arrive with the mobile apps (Phase 7)
 # Links in emails open the web app, which calls the API with the key.
 FRONTEND_URL = env_str("NUMO9_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+# Numo9 Bank reference stub (W-02-T26): a development / demo tool, off unless switched on.
+NUMO9_BANK_STUB_ENABLED = env_bool("NUMO9_BANK_STUB_ENABLED", False)
 # Public website (Q-01 / Q-03): where CMS previews open and the revalidation webhook is sent.
 NUMO9_WEBSITE_URL = env_str("NUMO9_WEBSITE_URL", FRONTEND_URL).rstrip("/")
 # On-publish revalidation webhook (Q-03-T09): HMAC secret shared with the website (empty = not
