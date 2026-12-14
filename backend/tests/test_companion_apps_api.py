@@ -195,8 +195,8 @@ def apps_schema(world: dict[str, Any], wsgi_app: WSGIHandler) -> Any:
     from drf_spectacular.generators import SchemaGenerator
     from schemathesis.openapi.loaders import _from_dict
 
-    document = json.loads(json.dumps(SchemaGenerator().get_schema(request=None, public=True),
-                                     default=str))  # fmt: skip
+    schema = SchemaGenerator().get_schema(request=None, public=True)  # type: ignore[no-untyped-call]
+    document = json.loads(json.dumps(schema, default=str))
 
     def app(environ: dict[str, Any], start_response: Any) -> Any:
         environ.setdefault("REMOTE_ADDR", "127.0.0.1")  # allauth's user sessions need it

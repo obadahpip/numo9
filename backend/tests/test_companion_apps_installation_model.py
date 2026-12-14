@@ -6,6 +6,8 @@ database constraint; after an uninstall a new one is allowed and the old row sta
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 from django.db import IntegrityError, transaction
 
@@ -17,12 +19,12 @@ from tests.companion_app_helpers import registry_app
 pytestmark = pytest.mark.django_db
 
 
-def install(org: Organisation, app: object, **fields: object) -> AppInstallation:
+def install(org: Organisation, app: Any, **fields: object) -> AppInstallation:
     with org_context(org):
         row = AppInstallation(
             organisation=org,
             app=app,
-            app_version=app.latest_approved(),  # type: ignore[attr-defined]
+            app_version=app.latest_approved(),
             granted_scopes=["accounting:read"],
             **fields,
         )

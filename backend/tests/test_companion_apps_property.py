@@ -119,7 +119,7 @@ def test_granted_scopes_follow_the_consented_version_and_uninstall_kills_tokens(
                 assert version is not None
                 row, created = services.install(org, key, user=owner, consent=list(version.scopes))
                 if created:
-                    clients.append(row.oauth_application_id)
+                    clients.append(int(row.oauth_application_id or 0))
                     _token(row, owner)
             elif op == "uninstall":
                 services.uninstall(org, key, user=owner)

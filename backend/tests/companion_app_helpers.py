@@ -53,6 +53,7 @@ def install_app(org: Any, user: Any, key: str = "bank") -> Any:
     from numo9.companion_apps.services import install
 
     version = CompanionApp.objects.get(key=key).latest_approved()
+    assert version is not None
     installation, _ = install(org, key, user=user, consent=list(version.scopes))
     return installation
 

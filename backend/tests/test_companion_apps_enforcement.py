@@ -60,7 +60,7 @@ def _installation_with(org, owner, scopes: list[str]) -> str:  # type: ignore[no
         expires=timezone.now() + timedelta(hours=1),
         scope=" ".join(SCOPES),  # asks for everything: the client's scopes cap it
     )
-    return token.token
+    return str(token.token)
 
 
 def _multipart(row: object) -> bool:

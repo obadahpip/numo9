@@ -72,6 +72,7 @@ def test_new_version_retires_the_previous_with_a_deadline() -> None:
     second = registry.register(manifest(version="1.1.0"), approve=True)
     first.refresh_from_db()
     assert first.status == VersionStatus.RETIRED and first.retire_deadline is not None
+    assert first.retired_at is not None
     assert (first.retire_deadline - first.retired_at).days == 30
     assert CompanionApp.objects.get(key="bank").latest_approved() == second
 

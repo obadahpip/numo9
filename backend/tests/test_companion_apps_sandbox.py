@@ -6,6 +6,8 @@ no longer a demo."""
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from numo9.companion_apps.metrics import install_counts
@@ -16,7 +18,10 @@ from tests.companion_app_helpers import app_token, call, install_app, registered
 from tests.public_api_helpers import org_and_owner
 
 pytestmark = pytest.mark.django_db
-WRITER = {"scopes": ["accounting:read", "accounting:write"], "feature_keys": ["app.bank.x.write"]}
+WRITER: dict[str, Any] = {
+    "scopes": ["accounting:read", "accounting:write"],
+    "feature_keys": ["app.bank.x.write"],
+}
 
 
 def test_demo_install_is_a_sandbox_left_out_of_metrics() -> None:

@@ -6,6 +6,8 @@ Owner/Admin can uninstall."""
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 from django.db import transaction
 from oauth2_provider.models import AccessToken, Application
@@ -28,18 +30,26 @@ from tests.entitlement_helpers import package, subscribe
 from tests.public_api_helpers import org_and_owner
 
 pytestmark = pytest.mark.django_db
-WRITER = {
+WRITER: dict[str, Any] = {
     "scopes": ["accounting:read", "accounting:write"],
     "feature_keys": ["app.bank.statements.write"],
     "webhooks": [{"url": "https://hooks.numo9.ca/bank", "events": ["invoice.posted"]}],
 }
 
 
+def _recorder(sent: list[str]) -> object:
+    def send(url: str, *args: object) -> Outcome:
+        sent.append(url)
+        return Outcome(200)
+
+    return send
+
+
 def test_uninstall_revokes_everything_at_once_and_keeps_the_data(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     sent: list[str] = []
-    monkeypatch.setattr(delivery, "TRANSPORT", [lambda url, *a: sent.append(url) or Outcome(200)])
+    monkeypatch.setattr(delivery, "TRANSPORT", [_recorder(sent)])
     registered(**WRITER)
     org, owner = org_and_owner()
     installation = install_app(org, owner)

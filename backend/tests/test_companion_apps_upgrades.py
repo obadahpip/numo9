@@ -7,6 +7,7 @@ granted scopes upgrades at once; past the retirement deadline the installation i
 from __future__ import annotations
 
 from datetime import timedelta
+from typing import Any
 
 import pytest
 from django.utils import timezone
@@ -21,13 +22,16 @@ from tests.companion_app_helpers import app_token, call, install_app, registered
 from tests.public_api_helpers import org_and_owner
 
 pytestmark = pytest.mark.django_db
-V1 = {"scopes": ["accounting:read"], "feature_keys": []}
+V1: dict[str, Any] = {"scopes": ["accounting:read"], "feature_keys": []}
 V2 = ["accounting:read", "tax:read"]
 
 
-def load(org: object) -> AppInstallation:
+def load(org: Any) -> AppInstallation:
     with org_context(org):
-        return AppInstallation.objects.select_related("app_version", "pending_version").get()
+        row: AppInstallation = AppInstallation.objects.select_related(
+            "app_version", "pending_version"
+        ).get()
+        return row
 
 
 def test_added_scope_is_unusable_before_consent() -> None:
@@ -36,6 +40,7 @@ def test_added_scope_is_unusable_before_consent() -> None:
     install_app(org, owner)
     registered(version="1.1.0", scopes=V2, feature_keys=[])
     row = load(org)
+    assert row.pending_version is not None
     assert row.pending_consent and row.pending_version.version == "1.1.0"
     assert row.app_version.version == "1.0.0" and row.granted_scopes == ["accounting:read"]
     token = app_token(row)

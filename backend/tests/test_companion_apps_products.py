@@ -38,7 +38,7 @@ def available_bank(**fields: Any) -> CompanionApp:
     app.status = AppStatus.AVAILABLE
     app.save()
     link_product(app, KEYS)
-    return app
+    return app  # type: ignore[no-any-return]
 
 
 def test_link_product_creates_the_companion_product_and_keys() -> None:

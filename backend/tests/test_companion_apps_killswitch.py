@@ -25,9 +25,17 @@ HOOKS = [{"url": "https://hooks.numo9.ca/bank", "events": ["invoice.posted"]}]
 ACCOUNTS = "/api/public/v1/accounts"
 
 
+def _recorder(sent: list[str]) -> object:
+    def send(url: str, *args: object) -> Outcome:
+        sent.append(url)
+        return Outcome(200)
+
+    return send
+
+
 def test_organisation_suspend_and_resume(monkeypatch: pytest.MonkeyPatch) -> None:
     sent: list[str] = []
-    monkeypatch.setattr(delivery, "TRANSPORT", [lambda url, *a: sent.append(url) or Outcome(200)])
+    monkeypatch.setattr(delivery, "TRANSPORT", [_recorder(sent)])
     registered(webhooks=HOOKS)
     org, owner = org_and_owner()
     token = app_token(install_app(org, owner))
