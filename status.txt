@@ -2340,7 +2340,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-08-T15 — XSD validation service + validate_slips <year> command; errors mapped to slip/box with human message
 ✅ N-08-T16 — RL-1 data export (box mapping from N-03 RL fields; RQ file layout as data)
 ✅ N-08-T17 — Slip PDFs (employee copies) EN/FR keys, Letter
-❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history
+❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history   [amendment flow already built (backend/numo9/yearend/amendments.py: change_slip → amended slip A, cancel_slip → C, file_amendments → T619/Summary type A, history; API slips/<id> + amendments) — tests/test_yearend_amendments.py 19 passed; no code change in this lane; missing for ✅: 'amended XML validates' needs the official CRA XSD bundle xmlschm1-27-1.zip (N-08-T02) — that test skips until it is installed]
 ✅ N-08-T20 — APIs /payroll/year-end/{year}/… feature payroll.yearend
 ✅ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads
 ✅ N-08-T22 — Due-date reminder (last day of February) + "> 5 slips: e-file required" notice
