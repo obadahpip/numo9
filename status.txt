@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2442   Remaining: 345   Progress: 87.62%
+TOTAL ATOMIC TASKS: 2787   Completed: 2443   Remaining: 344   Progress: 87.66%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3361,7 +3361,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T27 — "No third-party marketplace" guard: CI test asserting no publisher ≠ Numo9 can be registered and no external listing routes exist   [tests/test_companion_apps_no_marketplace.py (third-party publisher refused by schema, service, command, console API, model, DB; no marketplace/app-store/listing route in the backend URLconf or the web app; catalogue tiles by Numo9 only, no rating/vendor fields, no external links) wired as a backend CI step in .github/workflows/ci.yml; Playwright T19 asserts no external listing]
 ✅ W-02-T28 — i18n keys EN/FR for all app strings; manifest FR fields required by lint   [frontend en-CA/fr-CA for numo9Apps.* / console.companionApps.* / directory app column+facet (written in Canadian French as each screen landed); backend fr_CA/en_CA .po entries for every companion-app message (103) compiled; manifest lint companion_apps/french.py (blank FR, untranslated FR description, scope consent text without French); tests/test_companion_apps_i18n.py (0 missing / 0 left in English in the app namespaces); check_i18n + check_glossary green]
 ❌ W-02-T29 — Security review: OAuth flows ZAP scan, PKCE enforced, redirect URI exact match, token lifetimes, semgrep rule against scope-bypass
-❌ W-02-T30 — Property test: random install/uninstall/upgrade sequences → granted scopes always equal latest consented version's scopes; no live tokens after uninstall
+✅ W-02-T30 — Property test: random install/uninstall/upgrade sequences → granted scopes always equal latest consented version's scopes; no live tokens after uninstall   [tests/test_companion_apps_property.py: random install/uninstall/upgrade/accept/suspend/resume sequences, max_examples=1000 — passed (1 passed in 609 s): granted = consented version scopes = OAuth client scopes, pending only for new scopes, no live access/refresh token after uninstall, ≤1 active installation]
 ❌ W-02-T31 — Documentation: "Building a Numo9 companion app" internal guide (manifest, scopes, webhooks, testing), platform-owner guide section
 
 [W-03]
