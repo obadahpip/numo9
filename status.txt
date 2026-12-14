@@ -2605,7 +2605,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-02-T09 — FX: foreign-currency invoices charged in invoice currency; realised FX on payout via R-02
 ✅ P-02-T10 — Receipt: PDF (Letter/inch, EN/FR keys) stored in org Documents, emailed from org domain in contact language
 ✅ P-02-T11 — Public endpoints /api/public/pay/<token>/ (GET summary, POST intent, GET status) with rate limiting, no auth, minimal data exposure
-❌ P-02-T12 — Pay page UI with Payment Element, branding, line items, primary pay button with amount, live status region
+❌ P-02-T12 — Pay page UI with Payment Element, branding, line items, primary pay button with amount, live status region   [already built: pay page (frontend/src/payments/pay/PayPage.tsx: Payment Element, org branding, line items, primary button with the amount, live status region); Playwright e2e/pay-page.spec.ts green with Stripe mocked; no code change in this lane; missing for ✅: a card 4242 payment in Stripe test mode (needs Stripe test keys and network)]
 ✅ P-02-T13 — Superseded banner + redirect handling; paid/voided/expired/gateway-down states
 ✅ P-02-T14 — Receipt screen + "download receipt"
 ✅ P-02-T15 — Org-side: invoice page shows online payments, pending PAD, link management (copy, revoke, regenerate, expiry)
