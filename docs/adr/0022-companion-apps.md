@@ -179,5 +179,5 @@ the app created stays** — statement lines, invoices, journal entries are never
 ## More information
 
 - Phase 8 plan: [Phase_8_Companion-App_Roadmap.md](../phase_plans/Phase_8_Companion-App_Roadmap.md)
-  (W-02); developer guide: "Building a Numo9 companion app" (W-02-T31, `docs/guides/`).
+  (W-02); developer guide: [Building a Numo9 companion app](../guides/companion-apps.md).
 - Revisit when Numo9 Commerce leaves the annex stage (W-03) or if the client reconsiders decision 4.

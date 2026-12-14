@@ -6,9 +6,10 @@ and is also published as a PDF (see [PDF set](#pdf-set)).
 
 | Guide | For | What it covers |
 |---|---|---|
-| [Platform-owner guide](platform-owner.md) | Numo9 staff who run the platform | Packages and prices, the founding offer, demos, trials and dunning, support sign-in, feature flags, operations screens, the UAT sheet |
-| [Organisation admin guide](organisation-admin.md) | The person who administers one organisation | Settings, registrations, lock dates, users, roles and limits, the sending domain, the subscription |
+| [Platform-owner guide](platform-owner.md) | Numo9 staff who run the platform | Packages and prices, companion apps, the founding offer, demos, trials and dunning, support sign-in, feature flags, operations screens, the UAT sheet |
+| [Organisation admin guide](organisation-admin.md) | The person who administers one organisation | Settings, registrations, lock dates, users, roles and limits, the sending domain, the subscription, Numo9 apps |
 | [Accountant guide — part 1](accountant-part-1.md) | Accountants and bookkeepers | The practice workspace, moving from another system, chart of accounts and journals, sales, purchases, banking |
+| [Building a Numo9 companion app](companion-apps.md) | The Numo9 product team (internal) | Manifest, registration and approval, scopes and tokens, webhooks, uninstall and billing, testing |
 | [Accountant guide — part 2](accountant-part-2.md) | Accountants and payroll specialists | Tax engine, returns, filing cycles and payments; two books, CCA and corporate tax; inventory and finance; payroll and HR; Sheets; reports, exceptions and period close |
 
 The guides are added to this section as they are written (T-04-T08 … T-04-T11). Operations

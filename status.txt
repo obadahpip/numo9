@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2443   Remaining: 344   Progress: 87.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 2444   Remaining: 343   Progress: 87.69%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3362,7 +3362,7 @@ Phase 8 Companion-App Roadmap  (49 atomic tasks)
 ✅ W-02-T28 — i18n keys EN/FR for all app strings; manifest FR fields required by lint   [frontend en-CA/fr-CA for numo9Apps.* / console.companionApps.* / directory app column+facet (written in Canadian French as each screen landed); backend fr_CA/en_CA .po entries for every companion-app message (103) compiled; manifest lint companion_apps/french.py (blank FR, untranslated FR description, scope consent text without French); tests/test_companion_apps_i18n.py (0 missing / 0 left in English in the app namespaces); check_i18n + check_glossary green]
 ❌ W-02-T29 — Security review: OAuth flows ZAP scan, PKCE enforced, redirect URI exact match, token lifetimes, semgrep rule against scope-bypass
 ✅ W-02-T30 — Property test: random install/uninstall/upgrade sequences → granted scopes always equal latest consented version's scopes; no live tokens after uninstall   [tests/test_companion_apps_property.py: random install/uninstall/upgrade/accept/suspend/resume sequences, max_examples=1000 — passed (1 passed in 609 s): granted = consented version scopes = OAuth client scopes, pending only for new scopes, no live access/refresh token after uninstall, ≤1 active installation]
-❌ W-02-T31 — Documentation: "Building a Numo9 companion app" internal guide (manifest, scopes, webhooks, testing), platform-owner guide section
+✅ W-02-T31 — Documentation: "Building a Numo9 companion app" internal guide (manifest, scopes, webhooks, testing), platform-owner guide section   [docs/guides/companion-apps.md (internal guide: manifest, registration/approval, scopes and tokens, webhooks, uninstall/billing, testing) + platform-owner guide section #companion-apps + organisation-admin section #numo9-apps (Settings help link settings/apps), mkdocs nav + guides index; help index regenerated; mkdocs build --strict exit 0]
 
 [W-03]
 ❌ W-03-T07 — Canadian tax & compliance requirements for online sales: place of supply by shipping address (G-02), GST/HST/PST/QST collection, zero-rated exports, CASL consent for marketing emails, PIPEDA/Law 25 privacy, French-language obligations for Quebec storefronts, PCI kept at Stripe

@@ -74,6 +74,7 @@ nav:
       - "Organisation admin guide": guides/organisation-admin.md
       - "Accountant guide — part 1": guides/accountant-part-1.md
       - "Accountant guide — part 2": guides/accountant-part-2.md
+      - "Building a Numo9 companion app": guides/companion-apps.md
   - Go-live:
       - "Cut-over plan": golive/cutover-plan.md
       - "Parallel-run reconciliation": golive/parallel-run.md
