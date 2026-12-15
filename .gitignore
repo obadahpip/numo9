@@ -103,3 +103,9 @@ backend/locale/**/*.mo
 
 # Microsoft Office lock files (an open .xlsx/.docx creates ~$name next to it)
 ~$*
+
+# Expo (Y-01-T02)
+mobile/.expo/
+mobile/dist/
+mobile/ios/
+mobile/android/

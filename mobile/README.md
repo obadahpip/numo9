@@ -1,14 +1,19 @@
-# mobile — Numo9 native apps (placeholder)
+# mobile — Numo9 for iOS and Android
 
-This pnpm workspace exists so CI paths and workspace commands include `mobile/` from Phase 0 (S-01-T05).
+Expo SDK 58 (managed workflow, Expo Router, Hermes, TypeScript strict). One role-aware app per
+store (ADR-0023): owners and limited org roles get the owner experience, employees the employee
+experience, a person who is both gets a role switcher.
 
-- No Expo project, dependencies, bundle identifiers or store credentials exist yet.
-- Phase 7 (Y-01) initialises the Expo managed-workflow app here and pins the Expo SDK in `package.json`.
-- `build`, `typecheck` and `test` scripts are no-op placeholders that succeed.
-- Release tags for mobile are reserved as `mobile-vX.Y.Z`.
+```bash
+pnpm install                                  # from the repository root
+pnpm --filter @numo9/mobile start             # Metro; press i / a for a simulator
+APP_VARIANT=development pnpm --filter @numo9/mobile ios   # dev client (ca.numo9.app.dev)
+pnpm --filter @numo9/mobile typecheck
+pnpm --filter @numo9/mobile test              # Node contract test + Jest (jest-expo, RNTL)
+```
 
-Install every workspace from the repository root with `pnpm install` (or `pnpm install --frozen-lockfile` in CI).
-Note: `pnpm -w install` succeeds but installs only the workspace root's own dependencies.
+Bundle ids follow `APP_VARIANT`: `ca.numo9.app.dev` (development), `ca.numo9.app.preview`
+(preview), `ca.numo9.app` (production) — see `app.config.ts`. Release tags are `mobile-vX.Y.Z`.
 
 ## Localisation contract (X-01-T25)
 
