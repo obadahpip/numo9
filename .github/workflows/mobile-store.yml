@@ -9,6 +9,7 @@ on:
       - "mobile/store/**"
       - "mobile/assets/**"
       - "mobile/scripts/gen_brand_assets.py"
+      - "mobile/eas.json"
       - ".github/workflows/mobile-*.yml"
       - "i18n/glossary_forbidden_fr-CA.toml"
   push:
@@ -61,3 +62,18 @@ jobs:
         run: |
           python scripts/i18n/glossary_lint.py --locale fr-CA --json mobile/store/listing/fr-CA.json
           python scripts/i18n/glossary_lint.py --locale en-CA --json mobile/store/listing/en-CA.json
+
+      - name: Release workflow and EAS config are valid
+        run: |
+          python - <<'PY'
+          import json, yaml
+          for path in (".github/workflows/mobile-release.yml", ".github/workflows/mobile-store.yml"):
+              yaml.safe_load(open(path, encoding="utf-8"))
+          json.load(open("mobile/eas.json", encoding="utf-8"))
+          print("mobile workflows and eas.json parse")
+          PY
+
+      - name: actionlint
+        run: |
+          docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color \
+            .github/workflows/mobile-release.yml .github/workflows/mobile-store.yml

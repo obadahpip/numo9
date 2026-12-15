@@ -74,7 +74,10 @@ test("splash (light and dark) and the notification icon use brand assets", () =>
     dark: { image: "./assets/splash-icon.png", backgroundColor: BRAND.black },
   });
   const notifications = pluginOptions(cfg, "expo-notifications");
-  expect(notifications).toEqual({ icon: "./assets/notification-icon.png", color: BRAND.darkYellow });
+  expect(notifications).toEqual({
+    icon: "./assets/notification-icon.png",
+    color: BRAND.darkYellow,
+  });
   for (const path of [splash.image, notifications.icon]) {
     expect(existsSync(join(ROOT, path as string))).toBe(true);
   }
@@ -87,4 +90,25 @@ test("store pre-flight: no microphone or draw-over-apps permission on Android (Y
       "android.permission.SYSTEM_ALERT_WINDOW",
     ]),
   );
+});
+
+test("OTA updates follow ADR-0025: runtime version = app version, never block start", () => {
+  const local = config();
+  expect(local.runtimeVersion).toEqual({ policy: "appVersion" });
+  expect(local.updates).toMatchObject({
+    enabled: false,
+    checkAutomatically: "ON_LOAD",
+    fallbackToCacheTimeout: 0,
+  });
+  process.env.EAS_PROJECT_ID = "00000000-0000-4000-8000-000000000000";
+  try {
+    const eas = config();
+    expect(eas.updates).toMatchObject({
+      enabled: true,
+      url: "https://u.expo.dev/00000000-0000-4000-8000-000000000000",
+    });
+    expect(eas.extra?.eas).toEqual({ projectId: "00000000-0000-4000-8000-000000000000" });
+  } finally {
+    delete process.env.EAS_PROJECT_ID;
+  }
 });

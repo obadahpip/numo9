@@ -109,3 +109,5 @@ mobile/.expo/
 mobile/dist/
 mobile/ios/
 mobile/android/
+# Store credentials written by the release workflow (Y-04-T16); never committed.
+mobile/.secrets/
