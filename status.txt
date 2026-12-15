@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2461   Remaining: 326   Progress: 88.30%
+TOTAL ATOMIC TASKS: 2787   Completed: 2462   Remaining: 325   Progress: 88.34%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3157,7 +3157,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-04-T06 — App icon (iOS all sizes, Android adaptive + monochrome), splash screen, notification icon from Numo9 brand assets
 
 [Y-01]
-❌ Y-01-T01 — Restate objective, confirm ADR-005 (one vs two apps), ADR-006 (offline policy: queue captures/drafts only), ADR-007 (OTA policy); record in docs/adr/
+✅ Y-01-T01 — Restate objective, confirm ADR-005 (one vs two apps), ADR-006 (offline policy: queue captures/drafts only), ADR-007 (OTA policy); record in docs/adr/   [ADR-0023 one role-aware app, ADR-0024 online-only (does not run offline), ADR-0025 OTA policy; decisions by the project lead 2026-12-16; mkdocs build --strict green]
 ✅ Y-01-T02 — Initialise Expo project in mobile/ (TypeScript strict, Expo Router, Hermes, pnpm workspace), app.config.ts with env-based bundle IDs (ca.numo9.app, .dev, .preview)   [mobile/ Expo SDK 58 (TS strict, Expo Router, Hermes, pnpm workspace), app.config.ts bundle ids ca.numo9.app/.dev/.preview; expo config per APP_VARIANT checked; expo export android → Hermes bundle; Jest + tsc green; missing simulator run not possible here]
 
 [Y-04]

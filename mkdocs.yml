@@ -138,6 +138,9 @@ nav:
       - "ADR-0020 — Stripe Connect topology": adr/0020-stripe-connect-topology.md
       - "ADR-0021 — i18n architecture": adr/0021-i18n-architecture.md
       - "ADR-0022 — Companion apps": adr/0022-companion-apps.md
+      - "ADR-0023 — One role-aware mobile app": adr/0023-one-role-aware-mobile-app.md
+      - "ADR-0024 — Mobile app needs a connection": adr/0024-mobile-online-only-policy.md
+      - "ADR-0025 — Mobile OTA update policy": adr/0025-mobile-ota-update-policy.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
