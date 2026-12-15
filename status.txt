@@ -3298,7 +3298,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-04-T07 — Privacy: iOS Privacy Manifest (PrivacyInfo.xcprivacy required-reason APIs), App Privacy nutrition labels, Google Play Data safety form; usage descriptions (camera, photos, Face ID, notifications) EN/FR
 ❌ Y-04-T08 — Account deletion compliance: in-app request flow (Y-02-T44) + web URL for Play listing
 ❌ Y-04-T09 — App Review demo account: seed-review-account script creating/refreshing a demo org (U-07) with owner + employee users, no 2FA for reviewer or documented code, review notes text
-❌ Y-04-T10 — Store listing copy EN/FR: name, subtitle/short description, full description, keywords, promotional text, what's new; Canadian terms; glossary reviewer sign-off
+❌ Y-04-T10 — Store listing copy EN/FR: name, subtitle/short description, full description, keywords, promotional text, what's new; Canadian terms; glossary reviewer sign-off   [built: mobile/store/listing/{en-CA,fr-CA}.json + docs/mobile/store-listing.md, glossary_lint 0 findings; missing for ✅: the client's written approval and glossary reviewer sign-off]
 ❌ Y-04-T11 — Screenshots: Fastlane snapshot / Maestro-driven capture on demo data for required device sizes, EN + FR sets, framed with captions
 ❌ Y-04-T12 — Store metadata as code in mobile/store/ (Fastlane deliver/supply folders) and upload automation
 ❌ Y-04-T13 — Content rating questionnaires (Play IARC, App Store age rating), category (Finance / Business), pricing free, availability (Canada first; other regions per client)

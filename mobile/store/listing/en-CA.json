@@ -1,0 +1,28 @@
+{
+  "appStore": {
+    "name": "Numo9: Accounting & Payroll",
+    "subtitle": "Invoices, receipts & pay stubs",
+    "keywords": "bookkeeping,invoice,receipt,scanner,GST,HST,payroll,pay stub,T4,expense,timesheet,small business",
+    "promotionalText": "Approve bills, send invoices and snap receipts from your phone. Employees see pay stubs, T4 slips and leave balances. In English and French, made for Canada.",
+    "description": "{intro}\n\n{body}",
+    "releaseNotes": "First release of Numo9 for {device}. Owners and their team can follow cash, send and revise invoices, approve bills and capture receipts. Employees can see pay stubs and T4 slips, request leave, submit expense claims and fill in timesheets. In English and French."
+  },
+  "play": {
+    "title": "Numo9: Accounting & Payroll",
+    "shortDescription": "Invoices, bill approvals, receipts, pay stubs and T4 slips, made for Canada.",
+    "fullDescription": "{intro}\n\n{body}",
+    "changelog": "First release of Numo9 for Android. Owners and their team can follow cash, send and revise invoices, approve bills and capture receipts. Employees can see pay stubs and T4 slips, request leave, submit expense claims and fill in timesheets. In English and French."
+  },
+  "shared": {
+    "intro": "Numo9 puts your organisation's books in your pocket: for owners who act on cash and approvals, and for employees who want their pay information without a desk.",
+    "body": "FOR OWNERS AND THEIR TEAM\n• Home: bank and cash balances first, money in and out, what needs you, and taxes coming due.\n• Invoices: create, send and correct invoices. Editing a sent invoice creates a revision (101 → 101-1) with its full history, and the pay link always follows the current revision.\n• Bill approvals: approve or reject bills within your approval limit, with the attachment, supplier and amounts in front of you.\n• Receipt capture: photograph a receipt or bill, or import a PDF. Numo9 reads the fields and highlights the ones it is unsure of, so you confirm them before anything is recorded.\n• Spend and receive money from any bank or cash account, petty cash included, with a warning before a balance goes below zero.\n• Tax payments, GST/HST included: amounts owing, due dates and status.\n• Loans: balance, next payment and interest paid this year.\n• Inventory insights: best sellers, margins and low-stock alerts.\n\nFOR EMPLOYEES\n• Pay stubs with earnings, deductions, vacation pay and year-to-date totals; save or share the PDF.\n• T4 and T4A slips by year.\n• Leave balances and leave requests.\n• Expense claims with a receipt photo, or mileage with the per-kilometre rate shown.\n• Timesheets and a timer.\n\nIf you are both an owner and an employee, you switch between the two views in the same app.\n\nPRIVATE BY DEFAULT\n• Unlock with {biometric}.\n• You choose whether notifications show amounts on the lock screen.\n• The app is blurred in the app switcher.\n• Data is encrypted on the device and in transit, and removed from the device when you sign out.\n\nCANADIAN, IN ENGLISH AND FRENCH\nCanadian terms throughout (GST/HST, QST, cheque, vacation pay, T4 slip), amounts in Canadian dollars and a complete French version. Choose your language in the app, whatever your phone's language.\n\nGOOD TO KNOW\n• You need a Numo9 account and an internet connection.\n• Your organisation's package and your role decide which features you can use. A feature outside your package is labelled as such, never hidden.\n• Employees see only their own records.\n• There is nothing to buy in the app.\n• Accountants: practice tools stay on the web; you can still sign in to the organisations you belong to.",
+    "biometricAppStore": "Face ID or Touch ID",
+    "biometricPlay": "your fingerprint or face unlock",
+    "deviceAppStore": "iPhone and iPad"
+  },
+  "urls": {
+    "marketing": "https://www.numo9.ca/en",
+    "support": "https://www.numo9.ca/en/contact",
+    "privacy": "https://www.numo9.ca/en/legal/privacy"
+  }
+}
