@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2459   Remaining: 328   Progress: 88.23%
+TOTAL ATOMIC TASKS: 2787   Completed: 2460   Remaining: 327   Progress: 88.27%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3174,7 +3174,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-01-T09 — Storybook React Native setup + Loki visual snapshots in CI (iOS/Android, EN/FR, 100 %/200 %)
 ✅ Y-01-T10 — i18n: i18next + ICU plugin loading shared X-01 catalogues (packages/i18n/en-CA, fr-CA), language follows user profile then device; check-i18n script (missing keys, +30 % length warnings)   [i18next + ICU on the shared catalogues, profile → device → en-CA, setLanguage re-renders, check-i18n (missing keys fail, +30 % warnings); i18n.test 7 + check-i18n.test 4]
 ✅ Y-01-T11 — Formatting utils: money (integer cents → locale string), dates in org time zone, relative dates, percent; accessible spoken money string   [money ($1,017.00 / 1 017,00 $, $0.00, negatives, foreign code), org-zone dates, relative, percent, spoken money EN/FR; 26 Jest tests incl. the shared i18n-format cases]
-❌ Y-01-T12 — Generated API client from W-01 OpenAPI (openapi-typescript + fetch wrapper): base URL per env, auth header, X-Organisation-Id, Idempotency-Key on writes, X-Client: numo9-mobile/<version>
+✅ Y-01-T12 — Generated API client from W-01 OpenAPI (openapi-typescript + fetch wrapper): base URL per env, auth header, X-Organisation-Id, Idempotency-Key on writes, X-Client: numo9-mobile/<version>   [openapi-typescript types from docs/api/openapi-internal-v1.json (manage.py spectacular), api:check drift gate, openapi-fetch client with bearer, X-Numo9-Org, Idempotency-Key, X-Client; client.test 7/7]
 ❌ Y-01-T13 — Error mapping layer: 400 field errors → form errors, 401 → refresh/logout, 402 → GatedError(product), 403 → PermissionError(reason), 404 → NotFound, 409 → Conflict(latest), 429 → backoff, 5xx → retryable
 ❌ Y-01-T14 — Backend: mobile device model MobileDevice (user, org-agnostic, platform, model, app_version, push_token, last_seen, revoked_at) + endpoints POST/DELETE /api/v1/mobile/devices
 ❌ Y-01-T15 — Backend: GET /api/v1/mobile/config (min supported version, feature flags from U-06, support URLs)

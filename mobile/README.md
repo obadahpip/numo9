@@ -72,3 +72,31 @@ Bundle ids follow `APP_VARIANT`: `ca.numo9.app.dev` (development), `ca.numo9.app
 
 - **CI**: the `mobile` job in `.github/workflows/ci.yml` runs lint, typecheck, Jest, the token and
   API drift checks and the i18n check.
+
+## API client (Y-01-T12)
+
+The app calls the **internal API** `/api/v1/*` (the web app's API), typed from its OpenAPI
+document:
+
+- `docs/api/openapi-internal-v1.json` — `manage.py spectacular` (numo9.settings.test, no
+  database), committed; `src/api/schema.d.ts` — openapi-typescript, committed. Never edit them.
+- After a backend API change: `cd backend && source ../.agent-env && cd ../mobile && pnpm api:gen`
+  (or with any venv that has `backend/requirements/dev.txt`; `$NUMO9_PYTHON` picks the
+  interpreter). `pnpm api:gen -- --types-only` rebuilds the types from the committed JSON.
+  CI runs `pnpm api:check`, which regenerates both into a temp dir and fails on drift.
+- `createApiClient({ tokens, activeOrg })` from `@/api` returns an openapi-fetch client:
+  `api.GET("/api/v1/me")`, `api.POST("/api/v1/o/{org}/invoices", { params: { path: { org } }, body })`.
+  Each request carries `Authorization: Bearer` (TokenProvider), `X-Numo9-Org`, `X-Request-ID`
+  (`mob-…`, the support reference the backend echoes), `X-Client`
+  (`numo9-mobile/1.0.0 (ios 18.2)`) and, on POST/PUT/PATCH/DELETE, an `Idempotency-Key` (a key
+  the caller sets — the write queue's per-job key — is kept).
+- **Active organisation.** The backend has no `X-Organisation-Id`; it reads the organisation
+  from the URL (`/api/v1/o/{org}/…`, every organisation-scoped endpoint) or from the
+  **`X-Numo9-Org`** header (endpoints whose URL names none), and answers 400 when both are given
+  and differ (`numo9.tenancy.middleware`). So: pass `org` in the path of `/o/{org}/` endpoints;
+  the client adds `X-Numo9-Org` from the `activeOrg` getter only when it agrees with the URL.
+- Base URL: `EXPO_PUBLIC_API_BASE_URL` → `extra.apiBaseUrl` (app.config.ts) → variant default
+  (`http://localhost:8000`, `https://staging.numo9.ca`, `https://app.numo9.ca`).
+- Tests: `src/test/msw.ts` (`server`, `http`, `HttpResponse`, `apiUrl`) and `src/test/api.ts`
+  (`createTestApiClient`, `fakeTokens`). MSW runs for every Jest file with unhandled requests as
+  errors; Node's fetch replaces the expo/fetch stub (`src/test/environment.js`).

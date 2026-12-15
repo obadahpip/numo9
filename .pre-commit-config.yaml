@@ -30,6 +30,8 @@ repos:
       - id: check-json
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+        # Generated internal OpenAPI document and the mobile client's types (Y-01-T12).
+        exclude: ^(docs/api/openapi-internal-v1\.json|mobile/src/api/schema\.d\.ts)$
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.4
