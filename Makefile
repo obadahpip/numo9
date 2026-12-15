@@ -6,7 +6,7 @@ WAIT_TIMEOUT ?= 900
 PYTHON ?= python
 MAKEMESSAGES := python manage.py makemessages -l en_CA -l fr_CA --no-location --no-wrap
 
-.PHONY: help up down restart ps logs build clean images i18n i18n-check docs docs-serve seed-companion-apps perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard perf-scale scale-fixture fixtures-phase1
+.PHONY: mobile-metadata help up down restart ps logs build clean images i18n i18n-check docs docs-serve seed-companion-apps perf-directory perf-dashboard perf-search perf-reports perf-invoices perf-org-dashboard perf-assurance perf-sku-rankings perf-movement-analysis perf-kpi-dashboard perf-scale scale-fixture fixtures-phase1
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -53,6 +53,20 @@ docs: ## Build the documentation site (strict) into site/
 
 docs-serve: ## Preview the documentation site on http://127.0.0.1:8001
 	$(PYTHON) -m mkdocs serve --dev-addr 127.0.0.1:8001
+
+# Store listings as code (Y-04-T12). DRY_RUN=1 (default): Fastlane validates against App Store
+# Connect and Play Console without changing them; DRY_RUN=0 publishes; DRY_RUN=local never
+# contacts a console (no credentials needed). Credentials: see mobile/store/README.md.
+DRY_RUN ?= 1
+mobile-metadata: ## Store listings EN/FR: build + check limits, then Fastlane upload (DRY_RUN=1 validate, 0 publish, local offline)
+	$(PYTHON) mobile/store/build_metadata.py
+	$(PYTHON) mobile/store/build_metadata.py --check --report
+ifeq ($(DRY_RUN),local)
+	@echo "mobile-metadata: local dry run, consoles not contacted"
+else
+	cd mobile/store && DRY_RUN=$(DRY_RUN) fastlane ios metadata
+	cd mobile/store && DRY_RUN=$(DRY_RUN) fastlane android metadata
+endif
 
 seed-companion-apps: ## Register Numo9 Bank, Receipts and Commerce (planned) in the app registry (W-02-T25; idempotent)
 	$(COMPOSE_DEV) exec -T backend python manage.py seed_companion_apps

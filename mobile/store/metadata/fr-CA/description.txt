@@ -1,0 +1,36 @@
+Numo9 met la comptabilité de votre organisation dans votre poche : pour les propriétaires qui gèrent la trésorerie et les approbations, et pour les employés qui veulent consulter leur paie sans ordinateur.
+
+POUR LES PROPRIÉTAIRES ET LEUR ÉQUIPE
+• Accueil : soldes bancaires et de caisse en premier, entrées et sorties d’argent, ce qui attend votre action et les taxes à payer bientôt.
+• Factures : créez, envoyez et corrigez vos factures. Modifier une facture envoyée crée une révision (101 → 101-1) avec tout son historique, et le lien de paiement suit toujours la révision courante.
+• Approbation des factures fournisseurs : approuvez ou refusez les factures fournisseurs dans les limites de votre approbation, avec la pièce jointe, le fournisseur et les montants sous les yeux.
+• Saisie de pièces : photographiez un reçu ou une facture fournisseur, ou importez un PDF. Numo9 lit les champs et signale ceux dont il n’est pas certain, pour que vous les confirmiez avant tout enregistrement.
+• Dépenses et encaissements à partir de n’importe quel compte bancaire ou de caisse, petite caisse comprise, avec un avertissement avant qu’un solde devienne négatif.
+• Paiements de taxes, dont la TPS/TVH : montants dus, échéances et état.
+• Prêts : solde, prochain versement et intérêts payés depuis le début de l’année.
+• Analyse des stocks : meilleurs vendeurs, marges et alertes de stock bas.
+
+POUR LES EMPLOYÉS
+• Talons de paie avec gains, retenues, indemnité de vacances et cumuls depuis le début de l’année; enregistrez ou partagez le PDF.
+• Feuillets T4 et T4A par année.
+• Soldes de congés et demandes de congé.
+• Demandes de remboursement de dépenses avec la photo du reçu, ou kilométrage avec le taux par kilomètre affiché.
+• Feuilles de temps et minuterie.
+
+Si vous êtes à la fois propriétaire et employé, vous passez d’une vue à l’autre dans la même application.
+
+CONFIDENTIALITÉ PAR DÉFAUT
+• Déverrouillage avec Face ID ou Touch ID.
+• Vous choisissez si les notifications affichent les montants à l’écran verrouillé.
+• L’application est floutée dans le sélecteur d’applications.
+• Les données sont chiffrées sur l’appareil et pendant leur transmission, et retirées de l’appareil à la déconnexion.
+
+CANADIENNE, EN FRANÇAIS ET EN ANGLAIS
+Termes canadiens partout (TPS/TVH, TVQ, chèque, indemnité de vacances, feuillet T4), montants en dollars canadiens et version française complète. Choisissez votre langue dans l’application, quelle que soit celle de votre téléphone.
+
+BON À SAVOIR
+• Il vous faut un compte Numo9 et une connexion Internet.
+• Le forfait de votre organisation et votre rôle déterminent les fonctions que vous pouvez utiliser. Une fonction qui ne fait pas partie de votre forfait est indiquée comme telle, jamais cachée.
+• Les employés ne voient que leurs propres dossiers.
+• Il n’y a rien à acheter dans l’application.
+• Comptables : les outils du cabinet restent sur le Web; vous pouvez tout de même vous connecter aux organisations dont vous faites partie.

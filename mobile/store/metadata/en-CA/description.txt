@@ -1,0 +1,36 @@
+Numo9 puts your organisation's books in your pocket: for owners who act on cash and approvals, and for employees who want their pay information without a desk.
+
+FOR OWNERS AND THEIR TEAM
+• Home: bank and cash balances first, money in and out, what needs you, and taxes coming due.
+• Invoices: create, send and correct invoices. Editing a sent invoice creates a revision (101 → 101-1) with its full history, and the pay link always follows the current revision.
+• Bill approvals: approve or reject bills within your approval limit, with the attachment, supplier and amounts in front of you.
+• Receipt capture: photograph a receipt or bill, or import a PDF. Numo9 reads the fields and highlights the ones it is unsure of, so you confirm them before anything is recorded.
+• Spend and receive money from any bank or cash account, petty cash included, with a warning before a balance goes below zero.
+• Tax payments, GST/HST included: amounts owing, due dates and status.
+• Loans: balance, next payment and interest paid this year.
+• Inventory insights: best sellers, margins and low-stock alerts.
+
+FOR EMPLOYEES
+• Pay stubs with earnings, deductions, vacation pay and year-to-date totals; save or share the PDF.
+• T4 and T4A slips by year.
+• Leave balances and leave requests.
+• Expense claims with a receipt photo, or mileage with the per-kilometre rate shown.
+• Timesheets and a timer.
+
+If you are both an owner and an employee, you switch between the two views in the same app.
+
+PRIVATE BY DEFAULT
+• Unlock with Face ID or Touch ID.
+• You choose whether notifications show amounts on the lock screen.
+• The app is blurred in the app switcher.
+• Data is encrypted on the device and in transit, and removed from the device when you sign out.
+
+CANADIAN, IN ENGLISH AND FRENCH
+Canadian terms throughout (GST/HST, QST, cheque, vacation pay, T4 slip), amounts in Canadian dollars and a complete French version. Choose your language in the app, whatever your phone's language.
+
+GOOD TO KNOW
+• You need a Numo9 account and an internet connection.
+• Your organisation's package and your role decide which features you can use. A feature outside your package is labelled as such, never hidden.
+• Employees see only their own records.
+• There is nothing to buy in the app.
+• Accountants: practice tools stay on the web; you can still sign in to the organisations you belong to.

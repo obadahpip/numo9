@@ -1,0 +1,1 @@
+Première version de Numo9 pour Android. Les propriétaires et leur équipe suivent leur trésorerie, envoient et révisent leurs factures, approuvent les factures fournisseurs et saisissent leurs reçus. Les employés consultent leurs talons de paie et feuillets T4, demandent des congés et remplissent leurs feuilles de temps. En français et en anglais.

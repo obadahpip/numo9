@@ -15,7 +15,8 @@ repos:
     rev: v6.0.0
     hooks:
       - id: end-of-file-fixer
-        exclude: ^(docs/|status\.txt$)
+        # Store metadata files have no final newline: it would count towards the store limits.
+        exclude: ^(docs/|status\.txt$|mobile/store/metadata/)
       - id: trailing-whitespace
         exclude: ^(docs/|status\.txt$)
       - id: check-merge-conflict
