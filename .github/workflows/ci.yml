@@ -508,8 +508,11 @@ jobs:
 
       - name: Location check unit tests
         run: |
-          pip install pytest==9.2.0
+          pip install pytest==9.2.0 PyYAML==6.0.4
           python -m pytest -q tools/tests
+
+      - name: Hypercare issue forms, labels and board definition (T-05H-T04)
+        run: python tools/ci/github_hypercare.py check
 
       - name: Translation management system stack check (X-01-T02, docker compose config)
         run: |

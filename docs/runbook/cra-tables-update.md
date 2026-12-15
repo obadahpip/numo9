@@ -8,6 +8,10 @@ a code release.
 
 ## Calendar { #calendar }
 
+The dated 12-month plan, with what changes on each date, is the
+[Statutory calendar](statutory-calendar.md) (`manage.py statutory_calendar`); each event opens a
+*statutory update* ticket when its preparation starts.
+
 | When | Check |
 |---|---|
 | Early December | January payroll edition (CRA T4127 and the provinces' tables), CPP/EI maximums, sales-tax rate changes on 1 January |
@@ -32,6 +36,33 @@ a code release.
   use (documents dated earlier keep it). Verify with an invoice dated on each side of the change.
 - Corporate tax: Console › *Corporate tax rates* — add the new rate with its start date
   (proposals are approved by a second person).
+
+## Statutory edition diff { #statutory-diff }
+
+Before any load, gather the quarter's changes in one **statutory edition** file and print what it
+changes against the data in force on its effective date — the diff the client confirms
+(Agreement 9.1(c)):
+
+```bash
+python manage.py statutory_diff --edition data/2027-Q1/edition.json          # human-readable
+python manage.py statutory_diff --edition data/2027-Q1/edition.json --json   # for the ticket
+```
+
+```json
+{
+  "edition": "2027-Q1",
+  "effective": "2027-01-01",
+  "source": "CRA T4127 January 2027; GST/HST notices of Q4 2026",
+  "payroll": "t4127-2027-01.json",
+  "tax_components": [{"key": "hst_ns", "rate": "14"}],
+  "cca_classes": [{"class_no": "8", "rate": "20", "method": "db"}],
+  "corporate_rates": [{"jurisdiction": "ON", "rate_type": "small_business", "rate": "3.2"}]
+}
+```
+
+Every section is optional; `payroll` is an N-12 edition file next to it. The output lists each
+changed, added or removed value; paste it into the *Statutory data update* issue. The command
+writes nothing.
 
 ## Record { #record }
 

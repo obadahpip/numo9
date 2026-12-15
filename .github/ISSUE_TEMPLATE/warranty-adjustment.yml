@@ -1,0 +1,52 @@
+name: Warranty feature adjustment
+description: A refinement of an existing Schedule A module (Agreement 12.3). GMA compares the effort with a task card and decides adjustment or change request (§11).
+title: "[Adjustment] <short summary>"
+labels: ["warranty-adjustment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Rule (Agreement 12.3):** accepted as a warranty adjustment when it refines an existing Schedule A module and its effort is comparable to one task card (≈ 1–2 h atomic task, at most a few cards). Anything larger or new is a change request under §11.
+        GMA records the decision in the warranty register (Console › Support › Warranty register) and on this issue.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [Accounting, Sales, Purchases, Banking, Payroll, People, Tax, Tax payments, Payments, Billing, Inventory, Assets, Finance, Reports, Practice, Portal, Website, Mobile, Platform]
+    validations:
+      required: true
+  - type: input
+    id: schedule_a
+    attributes:
+      label: Schedule A item
+      description: The deliverable this refines (e.g. D-03 Invoices, N-02 Pay runs).
+      placeholder: D-03
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: Wanted behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why it matters
+  - type: input
+    id: requested_by
+    attributes:
+      label: Requested by (client role)
+      placeholder: Profitex decision-maker
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        _Filled in by GMA at triage:_ effort estimate (hours) vs task-card size, decision (adjustment / change request), target release.

@@ -1,4 +1,4 @@
-# Alert runbook (RB-01 … RB-26)
+# Alert runbook (RB-01 … RB-27)
 
 One entry per alert rule of `infra/monitoring/prometheus/rules/numo9.yml` — the alert catalogue
 of [SLOs and alert catalogue](slo.md#3-alert-catalogue). Every notification links here
@@ -200,3 +200,18 @@ the console's **Operations › Monitoring** page, `docker compose` on the app se
 - **Means:** raised on purpose from `/ops/test-alert` during an alert drill (S-04-T13).
 - **Act:** record the time it was received in the drill report; nothing else. It clears itself
   when the drill switch expires.
+
+## RB-27 · NUMO9IntegrityCheckFailed { #rb-27 }
+
+- **Means:** the nightly integrity run (T-05H-T13) found an organisation where a ledger invariant
+  doesn't hold: a book's trial balance isn't 0.00, AR/AP control ≠ the aging sub-ledger, AR ≠ the
+  open current invoice revisions, inventory GL ≠ valuation, a loan account ≠ its schedule, Stripe
+  Clearing ≠ the Stripe balance, or a tax payment's status ≠ the provider's. `error` means the
+  check itself could not run (e.g. Stripe unreachable).
+- **Check:** Console › Support › *Nightly integrity* (organisation, check, difference, details);
+  the module's own tie-out (`manage.py tieout_books`, `ledger_check`, `tieout_inventory`,
+  `tieout_loans`, `reconcile_stripe_clearing`).
+- **Act:** treat as **Sev-1** (data integrity) in hypercare: open a ticket, find the journal, and
+  correct only with `manage.py data_fix <ticket> --org <id>` (reversal or adjusting journal).
+  Re-run `python manage.py integrity_check --org <id>` to confirm.
+

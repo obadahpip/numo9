@@ -13,6 +13,7 @@ from numo9.ops.monitoring import alertmanager_webhook
 from numo9.ops.scrape import django_metrics_view
 from numo9.payments.metrics import metrics_view as payments_metrics
 from numo9.payments.webhooks import connect_webhook
+from numo9.support.webhooks import github_webhook
 
 from .health import healthz
 
@@ -34,6 +35,8 @@ urlpatterns = [
     path("webhooks/alertmanager", alertmanager_webhook, name="alertmanager-webhook"),
     # Backup jobs report each run (S-05-T09); bearer token NUMO9_BACKUP_REPORT_TOKEN.
     path("webhooks/backup-report", backup_report_webhook, name="backup-report-webhook"),
+    # GitHub issues → support request status (T-05H-T06); HMAC NUMO9_SUPPORT_GITHUB_WEBHOOK_SECRET.
+    path("webhooks/github", github_webhook, name="support-github-webhook"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),
@@ -126,6 +129,7 @@ urlpatterns = [
     path("api/v1/", include("numo9.deadlines.urls")),  # deadline calendar (O-04)
     path("api/v1/", include("numo9.portal.urls")),  # client portal (O-05)
     path("api/v1/", include("numo9.companion_apps.urls")),  # Numo9 apps (W-02, ADR-0022)
+    path("api/v1/", include("numo9.support.urls")),  # Report a problem, support queue (T-05H)
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,
     # browser client only (/_allauth/browser/v1/…). OpenAPI: /_allauth/openapi.html in dev.
     path("_allauth/", include("numo9.accounts.urls")),

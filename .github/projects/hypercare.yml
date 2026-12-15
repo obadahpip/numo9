@@ -1,0 +1,29 @@
+# The "Hypercare" GitHub Project (Projects v2) as code (T-05H-T04). Created or completed by
+#   python tools/ci/github_hypercare.py board --owner <org-or-user> [--dry-run]
+# with a token that has the `project` scope. Fields that already exist (same name) are kept.
+# The SLA dates are written by GMA's sync from Numo9's SLA timer service (Console › Support is the
+# source of truth; the board mirrors it).
+title: Hypercare
+description: >-
+  Numo9 hypercare and warranty tickets — severity, module, organisation and the SLA clock
+  (acknowledge / resolve deadlines in Eastern-time business days, Ontario holidays).
+fields:
+  - {name: Status, type: single_select, options: [Received, Acknowledged, In progress, Fix released, Closed]}
+  - {name: Severity, type: single_select, options: [Sev-1, Sev-2, Sev-3, Sev-4]}
+  - {name: Module, type: single_select, options: [Accounting, Sales, Purchases, Banking, Payroll, People, Tax, Tax payments, Payments, Billing, Inventory, Assets, Finance, Reports, Practice, Portal, Website, Mobile, Platform]}
+  - {name: Kind, type: single_select, options: [Defect, Request, Warranty adjustment, Change request, Statutory update]}
+  - {name: SLA state, type: single_select, options: [On track, At risk, Breached, Met]}
+  - {name: Organisation, type: text}
+  - {name: Reported at (ET), type: text}
+  - {name: Acknowledge by, type: date}
+  - {name: Resolve by, type: date}
+  - {name: Acknowledged on, type: date}
+  - {name: Resolved on, type: date}
+  - {name: Target release, type: text}
+views:
+  # Views can't be created through the API (GitHub GraphQL has no createProjectV2View); they are
+  # set up by hand once, as described here, and checked in the monthly report.
+  - {name: Triage, layout: table, filter: "status:Received", sort: "Severity"}
+  - {name: Board, layout: board, group_by: Status}
+  - {name: SLA, layout: table, filter: "-status:Closed", sort: "Acknowledge by"}
+  - {name: Warranty register, layout: table, filter: "kind:\"Warranty adjustment\",\"Change request\""}

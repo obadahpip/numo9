@@ -1,0 +1,59 @@
+name: Statutory data update
+description: A scheduled or ad-hoc statutory update (payroll constants, CRA/RQ tables, tax rates, CCA classes) loaded as effective-dated data (Agreement 15.1).
+title: "[Statutory] <edition> effective <YYYY-MM-DD>"
+labels: ["statutory-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Procedure: docs/runbook/cra-tables-update.md. Branch `data/<YYYY-QN>-statutory-update`. The client confirms each edition before release (Agreement 9.1(c)).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What changes
+      multiple: true
+      options:
+        - "Payroll constants (CPP / CPP2 / EI / QPP / QPIP)"
+        - "CRA T4127 payroll tables (January / July edition)"
+        - "Provincial payroll tax rates"
+        - "Sales-tax rates (GST/HST/QST/PST)"
+        - "Corporate tax rates"
+        - "CCA classes"
+        - "Bank of Canada FX source"
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition / publication
+      placeholder: T4127 122nd edition, effective 2027-01-01
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Effective date
+      placeholder: "2027-01-01"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source (link)
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: statutory_diff output
+      description: Paste the output of `python manage.py statutory_diff --edition <file>`.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Release checks
+      options:
+        - label: Compliance fixtures 100 % pass (payroll scenarios, provincial matrix, GST/QST lines, CCA, T2, XSD)
+        - label: Release notes written
+        - label: Client confirmed the edition (Agreement 9.1(c))
+        - label: Published before the effective date

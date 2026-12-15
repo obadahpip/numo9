@@ -1,0 +1,69 @@
+name: Defect (hypercare / warranty)
+description: Something in production does not work as it should. Severity starts the SLA clock (Eastern-time business days).
+title: "[Defect] <what went wrong>"
+labels: ["type/defect"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste SINs, bank or card numbers, passwords or a client's personal data here — describe them ("the employee's SIN") instead.
+        Severity matrix: docs/runbook/hypercare.md#severity. GMA acknowledges every defect within one business day (Agreement 12.1).
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Pick the higher one when in doubt; GMA confirms it at triage.
+      options:
+        - "Sev-1 Critical — posting, payroll, billing, payments or data integrity affected; production down; data leak"
+        - "Sev-2 High — major function unusable, no workaround"
+        - "Sev-3 Medium — function impaired, workaround exists"
+        - "Sev-4 Low — cosmetic"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [Accounting, Sales, Purchases, Banking, Payroll, People, Tax, Tax payments, Payments, Billing, Inventory, Assets, Finance, Reports, Practice, Portal, Website, Mobile, Platform, "Not sure"]
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation
+      description: Name or ID of the affected organisation (or "several").
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Page or screen
+      placeholder: /o/acme/sales/invoices/new
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the support reference (request ID) shown on the error, if any.
+    validations:
+      required: true
+  - type: dropdown
+    id: workaround
+    attributes:
+      label: Is there a workaround?
+      options: ["No", "Yes (describe below)", "Not sure"]
+  - type: textarea
+    id: notes
+    attributes:
+      label: Workaround or other notes

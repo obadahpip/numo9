@@ -2350,7 +2350,8 @@
       "operations": "Operations",
       "translations": "Translations",
       "cutover": "Cut-over",
-      "companionApps": "Companion apps"
+      "companionApps": "Companion apps",
+      "support": "Support"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2842,6 +2843,88 @@
       "versionOff": "Switch this version off",
       "versions": "Versions",
       "yes": "included"
+    },
+    "support": {
+      "acknowledge": "Acknowledge #{number}",
+      "acknowledgedNotice": "Ticket #{number} acknowledged.",
+      "col": {
+        "ackBy": "Acknowledge by (ET)",
+        "action": "Action",
+        "number": "#",
+        "org": "Organisation",
+        "resolveBy": "Resolve by (ET)",
+        "severity": "Severity",
+        "sla": "SLA",
+        "status": "Status",
+        "title": "Ticket"
+      },
+      "crumb": "Platform console · Support",
+      "dashboardHeading": "SLA dashboard (last 30 days)",
+      "empty": "No ticket matches these filters.",
+      "filter": {
+        "all": "All",
+        "open": "Open tickets only",
+        "severity": "Severity",
+        "state": "SLA"
+      },
+      "holidaysUnchecked": "Holidays not checked",
+      "hours": "{hours, number} business h",
+      "intro": "Hypercare and warranty tickets mirrored from GitHub, with their SLA clocks in Eastern-time business days (Ontario holidays). Updated {time}.",
+      "keys": "Keys: J / K move between tickets, A acknowledges the selected one.",
+      "kpi": {
+        "ackMedian": "Median time to acknowledge",
+        "ackOnTime": "Acknowledged on time",
+        "atRisk": "At risk",
+        "breached": "SLA breached",
+        "of": "{done} of {total}",
+        "open": "Open tickets",
+        "resolveOnTime": "Resolved on time"
+      },
+      "loadFailed": "The support queue couldn't be loaded.",
+      "loading": "Loading the support queue…",
+      "noData": "No data yet",
+      "none": "—",
+      "notOnGithub": "Not on GitHub yet",
+      "onGithub": "GitHub #{number}",
+      "openBySeverity": "Open by severity",
+      "queueHeading": "Queue",
+      "retry": "Try again",
+      "screenshot": "Screenshot",
+      "search": "Search number or title",
+      "state": {
+        "atRisk": "At risk",
+        "breached": "Breached",
+        "met": "Met",
+        "onTrack": "On track"
+      },
+      "status": {
+        "acknowledged": "Acknowledged",
+        "closed": "Closed",
+        "fixReleased": "Fix released",
+        "inProgress": "In progress",
+        "received": "Received"
+      },
+      "title": "Support",
+      "severity": "Sev-{level}",
+      "severityCount": "Sev-{level}: {count}",
+      "integrity": {
+        "check": "Verification",
+        "difference": "Difference",
+        "failing": "{count, plural, one {# verification fails} other {# verifications fail}} (run of {time}). Treat each as Sev-1.",
+        "heading": "Nightly integrity",
+        "inventory": "Inventory GL = valuation",
+        "loans": "Loan liability = schedule",
+        "never": "The integrity verifications haven't run yet.",
+        "ok": "All verifications passed for {count, plural, one {# organisation} other {# organisations}} (run of {time}).",
+        "openRevisions": "AR = open current invoice revisions",
+        "result": "Result",
+        "statusError": "Couldn't run",
+        "statusFailed": "Failed",
+        "stripe": "Stripe clearing = Stripe balance",
+        "subledger": "AR/AP control = sub-ledger",
+        "taxPayments": "Tax-payment status = provider",
+        "trialBalance": "Trial balance = 0 (each book)"
+      }
     }
   },
   "contacts": {
@@ -15643,7 +15726,8 @@
     "training": "Training videos",
     "apiDocs": "API documentation",
     "newTab": "(opens in a new tab)",
-    "settingsLink": "Help with this page"
+    "settingsLink": "Help with this page",
+    "systemStatus": "System status"
   },
   "training": {
     "crumb": "Help · Training",
@@ -16267,6 +16351,68 @@
       "time": "Time (ms)",
       "title": "Activity",
       "when": "When"
+    }
+  },
+  "support": {
+    "report": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "context": {
+        "error": "Last error reference",
+        "none": "None",
+        "org": "Organisation",
+        "page": "Page",
+        "version": "App version"
+      },
+      "contextSummary": "Details we add for you",
+      "descriptionHint": "What you did, what you expected and what you saw. Don't include SINs, bank or card numbers — we remove them anyway.",
+      "descriptionLabel": "What happened? (optional)",
+      "done": "Done",
+      "failed": "We couldn't send your request. Your text is kept — try again in a moment. Reference: {reference}",
+      "impact": {
+        "cantWork": "I can't work",
+        "cantWorkHint": "Something stops me from finishing my work, and there is no other way.",
+        "question": "Question or suggestion",
+        "questionHint": "I need help with something, or I have an idea.",
+        "wrong": "Something is wrong",
+        "wrongHint": "A figure, a screen or an email isn't right, but I can keep working."
+      },
+      "impactLegend": "How much does it affect you?",
+      "impactRequired": "Choose how much it affects you.",
+      "intro": "Tell us what happened. We add the page, your organisation and the technical details for you. Your work on this page stays as it is.",
+      "offline": "You seem to be offline. Your request is saved on this device and will be sent as soon as you're back online.",
+      "open": "Report a problem",
+      "queuedSent": "Your saved request was sent: #{number}.",
+      "respondBy": "A member of our team will respond by {deadline} ET.",
+      "respondWithin": "A member of our team will respond within one business day.",
+      "screenshotLabel": "Attach a screenshot (optional, PNG or JPEG, up to 5 MB)",
+      "send": "Send",
+      "sent": "We've received your request #{number}.",
+      "titleHint": "For example: The invoice total doesn't match the lines",
+      "titleLabel": "Summary",
+      "titleRequired": "Write a short summary of the problem.",
+      "trackIt": "Follow it in My requests"
+    },
+    "requests": {
+      "crumb": "Help · My requests",
+      "empty": "You haven't sent any request yet.",
+      "failed": "Your requests couldn't be loaded. Try again.",
+      "intro": "Problems and questions you sent to Numo9 support, newest first, with where each one stands.",
+      "loading": "Loading your requests…",
+      "refresh": "Refresh",
+      "retry": "Try again",
+      "timeline": "Progress of request #{number}",
+      "title": "My requests",
+      "meta": "Request #{number} · Sent {date}"
+    },
+    "status": {
+      "acknowledged": "Acknowledged",
+      "closed": "Closed",
+      "fixReleased": "Fix released",
+      "inProgress": "In progress",
+      "received": "Received",
+      "stepCurrent": "{step} (current)",
+      "stepDone": "{step} (done)"
     }
   }
 }

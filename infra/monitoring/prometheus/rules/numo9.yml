@@ -443,3 +443,20 @@ groups:
       threshold: '> 0'
       duration: 0m
       runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-26
+  - alert: NUMO9IntegrityCheckFailed
+    expr: max by (check) (numo9_integrity_failures) > 0
+    for: 0m
+    labels:
+      severity: critical
+      service: ledger
+      runbook: RB-27
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-27
+    annotations:
+      summary: Nightly integrity check {{ $labels.check }} failing
+      description: 'The latest nightly integrity run (T-05H-T13) found {{ $value | humanize }} organisation(s)
+        failing {{ $labels.check }}: a ledger invariant (trial balance, control vs sub-ledger, inventory,
+        loans, Stripe clearing or tax-payment status) does not hold.'
+      metric: numo9_integrity_failures
+      threshold: '> 0'
+      duration: 0m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-27

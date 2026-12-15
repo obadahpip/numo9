@@ -1,0 +1,48 @@
+# Labels of the Numo9 repository as code (T-05H-T04). Synced by tools/ci/github_hypercare.py:
+#   python tools/ci/github_hypercare.py labels --repo <owner/repo> [--dry-run]
+# A label missing on GitHub is created, a changed colour or description is updated; labels not
+# listed here are left alone (never deleted by the script).
+#
+# The in-app "Report a problem" API (T-05H-T05) and the status webhook (T-05H-T06) rely on the
+# sev-*, type/*, module/* and status/* names below — rename them only together with
+# backend/numo9/support/labels.py.
+labels:
+  # Severity (hypercare plan §6 matrix; SLA clock in ET business days)
+  - {name: sev-1, color: b60205, description: "Critical: posting, payroll, billing, payments or data integrity; production down; data leak"}
+  - {name: sev-2, color: d93f0b, description: "High: major function unusable, no workaround"}
+  - {name: sev-3, color: fbca04, description: "Medium: function impaired, workaround exists"}
+  - {name: sev-4, color: c2e0c6, description: "Low: cosmetic, question or suggestion"}
+  # Type
+  - {name: type/defect, color: d73a4a, description: "Something does not work as specified"}
+  - {name: type/request, color: 0075ca, description: "Question or request from a user"}
+  - {name: warranty-adjustment, color: 5319e7, description: "Warranty feature adjustment (Agreement 12.3) — goes to the register"}
+  - {name: change-request, color: 7057ff, description: "Outside warranty: change request under Agreement §11"}
+  - {name: statutory-update, color: 006b75, description: "Quarterly or ad-hoc statutory data update (Agreement 15.1)"}
+  - {name: third-party, color: bfdadc, description: "Caused by a third-party service (Agreement 12.4)"}
+  - {name: not-a-defect, color: e4e669, description: "Reporter data or usage question — guidance given (Agreement 12.4)"}
+  - {name: hypercare, color: 1d76db, description: "Raised during a hypercare window"}
+  - {name: source/in-app, color: ededed, description: "Created by the in-app Report a problem dialog"}
+  # Status shown to the reporter (My requests); closed issues are "Closed"
+  - {name: status/acknowledged, color: 0e8a16, description: "Acknowledged by GMA (stops the acknowledgement clock)"}
+  - {name: status/in-progress, color: 1d76db, description: "Being worked on"}
+  - {name: status/fix-released, color: 5319e7, description: "Fix released; waiting for the reporter's confirmation"}
+  # Module (Schedule A)
+  - {name: module/accounting, color: c5def5, description: "Ledger, journals, chart of accounts, lock dates"}
+  - {name: module/sales, color: c5def5, description: "Quotes, invoices, credit notes, customers"}
+  - {name: module/purchases, color: c5def5, description: "Purchase orders, bills, suppliers, expenses"}
+  - {name: module/banking, color: c5def5, description: "Bank feeds, reconciliation, rules"}
+  - {name: module/payroll, color: c5def5, description: "Pay runs, remittances, T4/ROE, constants"}
+  - {name: module/people, color: c5def5, description: "Worker master, leave, HR documents, timesheets"}
+  - {name: module/tax, color: c5def5, description: "GST/HST/QST returns, corporate tax, tax book"}
+  - {name: module/tax-payments, color: c5def5, description: "Tax payments through the provider"}
+  - {name: module/payments, color: c5def5, description: "Online payments (Stripe Connect)"}
+  - {name: module/billing, color: c5def5, description: "Numo9 subscription billing"}
+  - {name: module/inventory, color: c5def5, description: "Items, stock, valuation"}
+  - {name: module/assets, color: c5def5, description: "Fixed assets, depreciation, CCA"}
+  - {name: module/finance, color: c5def5, description: "Loans and interest"}
+  - {name: module/reports, color: c5def5, description: "Reports, dashboards, KPIs, packs"}
+  - {name: module/practice, color: c5def5, description: "Practice workspace, engagements, deadlines"}
+  - {name: module/portal, color: c5def5, description: "Client portal"}
+  - {name: module/website, color: c5def5, description: "Public website and pricing"}
+  - {name: module/mobile, color: c5def5, description: "iOS and Android apps"}
+  - {name: module/platform, color: c5def5, description: "Sign-in, organisations, roles, console, imports"}

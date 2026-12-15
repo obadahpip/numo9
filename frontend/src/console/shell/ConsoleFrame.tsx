@@ -61,6 +61,11 @@ const messages = defineMessages({
   },
   jobs: { id: "console.shell.jobs", defaultMessage: "Jobs", description: "Console nav" },
   uat: { id: "console.shell.uat", defaultMessage: "UAT", description: "Console nav (T-02-T04)" },
+  support: {
+    id: "console.shell.support",
+    defaultMessage: "Support",
+    description: "Console nav (T-05H-T09): hypercare support queue and SLA dashboard",
+  },
   operations: {
     id: "console.shell.operations",
     defaultMessage: "Operations",
@@ -156,6 +161,7 @@ export const CONSOLE_AREAS: Area[] = [
     permission: "platform.console.view",
   },
   { href: "/console/uat", label: messages.uat, permission: "uat.test" },
+  { href: "/console/support", label: messages.support, permission: "platform.support.view" },
   { href: "/console/cutover", label: messages.cutover, permission: "platform.console.view" },
 ];
 

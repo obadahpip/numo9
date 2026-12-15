@@ -2350,7 +2350,8 @@
       "operations": "Exploitation",
       "translations": "Traductions",
       "cutover": "Bascule",
-      "companionApps": "Applications compagnes"
+      "companionApps": "Applications compagnes",
+      "support": "Soutien"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2842,6 +2843,88 @@
       "versionOff": "Désactiver cette version",
       "versions": "Versions",
       "yes": "incluse"
+    },
+    "support": {
+      "acknowledge": "Prendre en charge le no {number}",
+      "acknowledgedNotice": "Billet no {number} pris en charge.",
+      "col": {
+        "ackBy": "Prise en charge d’ici (HE)",
+        "action": "Action",
+        "number": "No",
+        "org": "Organisation",
+        "resolveBy": "Résolution d’ici (HE)",
+        "severity": "Gravité",
+        "sla": "Délai de service",
+        "status": "État",
+        "title": "Billet"
+      },
+      "crumb": "Console de la plateforme · Soutien",
+      "dashboardHeading": "Tableau de bord des délais de service (30 derniers jours)",
+      "empty": "Aucun billet ne correspond à ces filtres.",
+      "filter": {
+        "all": "Tous",
+        "open": "Billets ouverts seulement",
+        "severity": "Gravité",
+        "state": "Délai de service"
+      },
+      "holidaysUnchecked": "Jours fériés non vérifiés",
+      "hours": "{hours, number} h ouvrables",
+      "intro": "Billets d’accompagnement post-lancement et de garantie repris de GitHub, avec leurs délais de service en jours ouvrables, heure de l’Est (jours fériés de l’Ontario). Mis à jour {time}.",
+      "keys": "Touches : J / K pour passer d’un billet à l’autre, A pour prendre en charge le billet sélectionné.",
+      "kpi": {
+        "ackMedian": "Délai médian de prise en charge",
+        "ackOnTime": "Pris en charge dans les délais",
+        "atRisk": "À risque",
+        "breached": "Délai dépassé",
+        "of": "{done} sur {total}",
+        "open": "Billets ouverts",
+        "resolveOnTime": "Résolus dans les délais"
+      },
+      "loadFailed": "Impossible de charger la file de soutien.",
+      "loading": "Chargement de la file de soutien…",
+      "noData": "Pas encore de données",
+      "none": "—",
+      "notOnGithub": "Pas encore sur GitHub",
+      "onGithub": "GitHub no {number}",
+      "openBySeverity": "Ouverts par gravité",
+      "queueHeading": "File d’attente",
+      "retry": "Réessayer",
+      "screenshot": "Capture d’écran",
+      "search": "Rechercher un numéro ou un titre",
+      "state": {
+        "atRisk": "À risque",
+        "breached": "Dépassé",
+        "met": "Respecté",
+        "onTrack": "Dans les délais"
+      },
+      "status": {
+        "acknowledged": "Pris en charge",
+        "closed": "Fermé",
+        "fixReleased": "Correctif publié",
+        "inProgress": "En cours",
+        "received": "Reçu"
+      },
+      "title": "Soutien",
+      "severity": "Gravité {level}",
+      "severityCount": "Gravité {level} : {count}",
+      "integrity": {
+        "check": "Vérification",
+        "difference": "Écart",
+        "failing": "{count, plural, one {# vérification échoue} other {# vérifications échouent}} (exécution du {time}). Traitez chacune comme une gravité 1.",
+        "heading": "Intégrité de nuit",
+        "inventory": "Stocks au GL = évaluation",
+        "loans": "Passif des prêts = échéancier",
+        "never": "Les vérifications d’intégrité n’ont pas encore été exécutées.",
+        "ok": "Toutes les vérifications sont réussies pour {count, plural, one {# organisation} other {# organisations}} (exécution du {time}).",
+        "openRevisions": "CC = révisions courantes ouvertes des factures",
+        "result": "Résultat",
+        "statusError": "Exécution impossible",
+        "statusFailed": "Échec",
+        "stripe": "Compte d’attente Stripe = solde Stripe",
+        "subledger": "Contrôle CC/CF = grand livre auxiliaire",
+        "taxPayments": "État des paiements d’impôt = fournisseur",
+        "trialBalance": "Balance de vérification = 0 (chaque livre)"
+      }
     }
   },
   "contacts": {
@@ -15643,7 +15726,8 @@
     "training": "Vidéos de formation",
     "apiDocs": "Documentation de l’API",
     "newTab": "(s’ouvre dans un nouvel onglet)",
-    "settingsLink": "Aide pour cette page"
+    "settingsLink": "Aide pour cette page",
+    "systemStatus": "État du système"
   },
   "training": {
     "crumb": "Aide · Formation",
@@ -16267,6 +16351,68 @@
       "time": "Durée (ms)",
       "title": "Activité",
       "when": "Moment"
+    }
+  },
+  "support": {
+    "report": {
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "context": {
+        "error": "Référence de la dernière erreur",
+        "none": "Aucune",
+        "org": "Organisation",
+        "page": "Page",
+        "version": "Version de l’application"
+      },
+      "contextSummary": "Détails que nous ajoutons pour vous",
+      "descriptionHint": "Ce que vous avez fait, ce à quoi vous vous attendiez et ce que vous avez vu. N’indiquez pas de NAS ni de numéro de compte bancaire ou de carte — nous les retirons de toute façon.",
+      "descriptionLabel": "Que s’est-il passé? (facultatif)",
+      "done": "Terminé",
+      "failed": "Nous n’avons pas pu envoyer votre demande. Votre texte est conservé — réessayez dans un instant. Référence : {reference}",
+      "impact": {
+        "cantWork": "Je ne peux pas travailler",
+        "cantWorkHint": "Quelque chose m’empêche de terminer mon travail, et il n’y a pas d’autre moyen.",
+        "question": "Question ou suggestion",
+        "questionHint": "J’ai besoin d’aide, ou j’ai une idée.",
+        "wrong": "Quelque chose ne va pas",
+        "wrongHint": "Un montant, un écran ou un courriel n’est pas correct, mais je peux continuer à travailler."
+      },
+      "impactLegend": "Dans quelle mesure cela vous touche-t-il?",
+      "impactRequired": "Indiquez dans quelle mesure cela vous touche.",
+      "intro": "Dites-nous ce qui s’est passé. Nous ajoutons pour vous la page, votre organisation et les détails techniques. Votre travail sur cette page reste tel quel.",
+      "offline": "Vous semblez être hors ligne. Votre demande est enregistrée sur cet appareil et sera envoyée dès que vous serez de nouveau en ligne.",
+      "open": "Signaler un problème",
+      "queuedSent": "Votre demande enregistrée a été envoyée : no {number}.",
+      "respondBy": "Un membre de notre équipe vous répondra d’ici le {deadline} HE.",
+      "respondWithin": "Un membre de notre équipe vous répondra dans un délai d’un jour ouvrable.",
+      "screenshotLabel": "Joindre une capture d’écran (facultatif, PNG ou JPEG, 5 Mo au maximum)",
+      "send": "Envoyer",
+      "sent": "Nous avons reçu votre demande no {number}.",
+      "titleHint": "Par exemple : Le total de la facture ne correspond pas aux lignes",
+      "titleLabel": "Résumé",
+      "titleRequired": "Écrivez un court résumé du problème.",
+      "trackIt": "Suivez-la dans Mes demandes"
+    },
+    "requests": {
+      "crumb": "Aide · Mes demandes",
+      "empty": "Vous n’avez encore envoyé aucune demande.",
+      "failed": "Impossible de charger vos demandes. Réessayez.",
+      "intro": "Les problèmes et questions que vous avez envoyés au soutien Numo9, des plus récents aux plus anciens, avec l’état de chacun.",
+      "loading": "Chargement de vos demandes…",
+      "refresh": "Actualiser",
+      "retry": "Réessayer",
+      "timeline": "Progression de la demande no {number}",
+      "title": "Mes demandes",
+      "meta": "Demande no {number} · Envoyée le {date}"
+    },
+    "status": {
+      "acknowledged": "Prise en charge",
+      "closed": "Fermée",
+      "fixReleased": "Correctif publié",
+      "inProgress": "En cours",
+      "received": "Reçue",
+      "stepCurrent": "{step} (étape actuelle)",
+      "stepDone": "{step} (terminé)"
     }
   }
 }

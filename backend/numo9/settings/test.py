@@ -98,3 +98,6 @@ if not FIELD_ENCRYPTION_KEYS:
 # Job tray event stream (A-08-T06): fast and short in tests.
 JOBS_SSE_POLL_SECONDS = 0.02
 JOBS_SSE_MAX_SECONDS = 1.0
+
+# Hypercare support (T-05H-T05): issues go to the in-process memory tracker, never to GitHub.
+NUMO9_SUPPORT_TRACKER = "memory"
