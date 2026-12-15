@@ -33,9 +33,13 @@ test("instants are shown in the organisation's time zone", () => {
   );
   expect(formatTime(late, "en-CA", { timeZone: "America/Toronto" })).toBe("10:30 p.m.");
   expect(formatTime(late, "fr-CA", { timeZone: "America/Toronto" })).toBe("22 h 30");
-  expect(formatTime(late, "en-CA", { timeZone: "America/Toronto", timeFormat: "24h" })).toBe("22:30");
+  expect(formatTime(late, "en-CA", { timeZone: "America/Toronto", timeFormat: "24h" })).toBe(
+    "22:30",
+  );
   expect(formatTime("09:05", "fr-CA")).toBe("09 h 05");
-  expect(formatDateTime(late, "fr-CA", { timeZone: "America/Toronto" })).toBe("7 nov. 2026, 22 h 30");
+  expect(formatDateTime(late, "fr-CA", { timeZone: "America/Toronto" })).toBe(
+    "7 nov. 2026, 22 h 30",
+  );
   expect(todayIn("America/Toronto", late)).toBe("2026-11-07");
   expect(todayIn("Europe/Paris", late)).toBe("2026-11-08");
 });
@@ -58,7 +62,9 @@ test("relative calendar dates (in the org's zone)", () => {
   expect(formatRelative("2026-11-09", "en-CA", opts)).toBe("in 2 days");
   expect(formatRelative("2026-10-01", "fr-CA", opts)).toBe("1 oct. 2026");
   // Same instant, Paris organisation: it is already the 8th there.
-  expect(formatRelative("2026-11-08", "en-CA", { now: late, timeZone: "Europe/Paris" })).toBe("Today");
+  expect(formatRelative("2026-11-08", "en-CA", { now: late, timeZone: "Europe/Paris" })).toBe(
+    "Today",
+  );
 });
 
 test("relative instants", () => {
@@ -77,7 +83,9 @@ test("percent: ratios and percentage points", () => {
   expect(formatPercent("0.125", "en-CA")).toBe("12.5%");
   expect(formatPercent("0.125", "fr-CA")).toBe(nb("12,5 %"));
   expect(formatPercent("13.000", "en-CA", { points: true })).toBe("13%");
-  expect(formatPercent("14.975", "fr-CA", { points: true, maxFractionDigits: 3 })).toBe(nb("14,975 %"));
+  expect(formatPercent("14.975", "fr-CA", { points: true, maxFractionDigits: 3 })).toBe(
+    nb("14,975 %"),
+  );
   expect(formatPercent("0.5", "en-CA", { points: true })).toBe("0.5%");
   expect(formatPercent("-7", "en-CA", { points: true })).toBe("-7%");
   expect(formatPercent("0", "en-CA")).toBe("0%");

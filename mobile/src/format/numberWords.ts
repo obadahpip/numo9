@@ -6,11 +6,39 @@
 import type { MobileLocale } from "@/i18n";
 
 const EN_SMALL = [
-  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-  "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
   "nineteen",
 ];
-const EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const EN_TENS = [
+  "",
+  "",
+  "twenty",
+  "thirty",
+  "forty",
+  "fifty",
+  "sixty",
+  "seventy",
+  "eighty",
+  "ninety",
+];
 const EN_SCALES = ["", "thousand", "million", "billion", "trillion", "quadrillion"];
 
 function enBelowThousand(n: number): string {
@@ -22,17 +50,48 @@ function enBelowThousand(n: number): string {
     if (rest < 20) parts.push(EN_SMALL[rest]!);
     else {
       const unit = rest % 10;
-      parts.push(unit ? `${EN_TENS[Math.floor(rest / 10)]}-${EN_SMALL[unit]}` : EN_TENS[rest / 10]!);
+      parts.push(
+        unit ? `${EN_TENS[Math.floor(rest / 10)]}-${EN_SMALL[unit]}` : EN_TENS[rest / 10]!,
+      );
     }
   }
   return parts.join(" ");
 }
 
 const FR_SMALL = [
-  "zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
-  "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf",
+  "zéro",
+  "un",
+  "deux",
+  "trois",
+  "quatre",
+  "cinq",
+  "six",
+  "sept",
+  "huit",
+  "neuf",
+  "dix",
+  "onze",
+  "douze",
+  "treize",
+  "quatorze",
+  "quinze",
+  "seize",
+  "dix-sept",
+  "dix-huit",
+  "dix-neuf",
 ];
-const FR_TENS = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante", "soixante", "quatre-vingt", "quatre-vingt"];
+const FR_TENS = [
+  "",
+  "",
+  "vingt",
+  "trente",
+  "quarante",
+  "cinquante",
+  "soixante",
+  "soixante",
+  "quatre-vingt",
+  "quatre-vingt",
+];
 
 function frBelowHundred(n: number, final: boolean): string {
   if (n < 20) return FR_SMALL[n]!;
@@ -82,7 +141,8 @@ export function numberWords(value: number | bigint, locale: MobileLocale): strin
     if (!chunk) continue;
     if (locale === "fr-CA") {
       if (i === 0) parts.push(frBelowThousand(chunk, true));
-      else if (i === 1) parts.push(chunk === 1 ? "mille" : `${frBelowThousand(chunk, false)} mille`);
+      else if (i === 1)
+        parts.push(chunk === 1 ? "mille" : `${frBelowThousand(chunk, false)} mille`);
       else {
         const noun = ["", "", "million", "milliard", "billion", "billiard"][i]!;
         parts.push(`${frBelowThousand(chunk, true)} ${noun}${chunk > 1 ? "s" : ""}`);

@@ -61,7 +61,9 @@ describe("formatMoney — same output as the web app", () => {
     expect(formatMoney("-5", "en-CA", { sign: "never" })).toBe("$5.00");
     expect(formatMoney("1017", "en-CA", { currency: "usd" })).toBe(nb("USD 1,017.00"));
     expect(formatMoney("-1017", "fr-CA", { currency: "USD" })).toBe(nb("-1 017,00 USD"));
-    expect(formatMoney("1017", "en-CA", { currency: "EUR", accounting: true })).toBe(nb("EUR 1,017.00"));
+    expect(formatMoney("1017", "en-CA", { currency: "EUR", accounting: true })).toBe(
+      nb("EUR 1,017.00"),
+    );
     expect(formatMoney("1017", "en-CA", { currency: "USD", currencyDisplay: "symbol" })).toBe(
       "US$1,017.00",
     );

@@ -31,7 +31,10 @@ export function AppTestProviders({
   wrappers = [],
   i18n,
 }: ProvidersOptions & { children: ReactNode }): ReactElement {
-  const inner = wrappers.reduceRight<ReactNode>((acc, Wrapper) => <Wrapper>{acc}</Wrapper>, children);
+  const inner = wrappers.reduceRight<ReactNode>(
+    (acc, Wrapper) => <Wrapper>{acc}</Wrapper>,
+    children,
+  );
   return (
     <I18nProvider locale={locale} instance={i18n}>
       {inner}

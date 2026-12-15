@@ -115,7 +115,9 @@ export function checkCatalogues(en, fr, { ratio = 1.3, parse } = {}) {
       const a = icuArguments(parse, enMessage);
       const b = icuArguments(parse, frMessage);
       if (a && b && a.join(",") !== b.join(",")) {
-        errors.push(`different ICU arguments in ${key}: en-CA {${a.join(", ")}} / fr-CA {${b.join(", ")}}`);
+        errors.push(
+          `different ICU arguments in ${key}: en-CA {${a.join(", ")}} / fr-CA {${b.join(", ")}}`,
+        );
       }
     }
     const enLength = visibleLength(enMessage, parse);

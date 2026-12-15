@@ -47,7 +47,12 @@ export function isForeignCurrency(currency: string | null | undefined): boolean 
 const NBSP = " ";
 const codeFormats = new Map<string, Intl.NumberFormat>();
 
-function moneyWithCode(value: string, locale: string, currency: string, accounting: boolean): string {
+function moneyWithCode(
+  value: string,
+  locale: string,
+  currency: string,
+  accounting: boolean,
+): string {
   const tag = formatLocale(locale);
   const key = `${tag}|${currency}|${accounting}`;
   let format = codeFormats.get(key);
@@ -73,7 +78,12 @@ function moneyWithCode(value: string, locale: string, currency: string, accounti
 export function formatMoney(
   value: MoneyValue,
   locale: string,
-  { currency = HOME_CURRENCY, accounting = false, sign = "auto", currencyDisplay = "code" }: FormatMoneyOptions = {},
+  {
+    currency = HOME_CURRENCY,
+    accounting = false,
+    sign = "auto",
+    currencyDisplay = "code",
+  }: FormatMoneyOptions = {},
 ): string {
   let decimal = moneyDecimal(value);
   const code = currency.toUpperCase();

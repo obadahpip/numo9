@@ -10,7 +10,12 @@
  * Calendar dates from the API (`"2026-10-26"`) never shift with the zone; instants (`Date` or an
  * ISO date-time string) are shown in `timeZone` (default America/Toronto).
  */
-import { DEFAULT_TIME_ZONE, date as i18nDate, formatLocale, time as i18nTime } from "@numo9/i18n-format";
+import {
+  DEFAULT_TIME_ZONE,
+  date as i18nDate,
+  formatLocale,
+  time as i18nTime,
+} from "@numo9/i18n-format";
 
 import type { MobileLocale } from "@/i18n";
 
@@ -94,7 +99,8 @@ export function formatDate(
     year: "numeric",
     timeZone: "UTC",
   }).formatToParts(utc(iso));
-  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? "";
   return `${get("day")} ${get("month")} ${get("year")}`;
 }
 
@@ -151,7 +157,8 @@ export function formatRelative(
     if (diff === 0) return message(locale, "mobileUi.relative.today");
     if (diff === -1) return message(locale, "mobileUi.relative.yesterday");
     if (diff === 1) return message(locale, "mobileUi.relative.tomorrow");
-    if (diff < 0 && diff > -7) return message(locale, "mobileUi.relative.daysAgo", { count: -diff });
+    if (diff < 0 && diff > -7)
+      return message(locale, "mobileUi.relative.daysAgo", { count: -diff });
     if (diff > 0 && diff < 7) return message(locale, "mobileUi.relative.inDays", { count: diff });
     return null;
   };

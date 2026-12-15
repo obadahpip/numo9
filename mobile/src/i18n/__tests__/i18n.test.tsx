@@ -7,9 +7,11 @@ import { renderWithProviders } from "@/test/render";
 import { createI18n, I18nProvider, initialLocale, setMissingKeyReporter, useI18n, useT } from "..";
 
 function mockDevice(...tags: string[]) {
-  jest.spyOn(Localization, "getLocales").mockReturnValue(
-    tags.map((tag) => ({ languageTag: tag, languageCode: tag.split("-")[0] ?? null })) as never,
-  );
+  jest
+    .spyOn(Localization, "getLocales")
+    .mockReturnValue(
+      tags.map((tag) => ({ languageTag: tag, languageCode: tag.split("-")[0] ?? null })) as never,
+    );
 }
 
 afterEach(() => {
