@@ -3154,7 +3154,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-04-T01 — Confirm client Apple Developer (organisation) and Google Play Console accounts; GMA invited with Admin/App Manager and Release Manager roles
 ❌ Y-04-T02 — Register bundle id / application id (ca.numo9.app; flavour ids if ADR-005 = two apps), App Store Connect app record, Play app entry, default language en-CA + fr-CA localisation
 ❌ Y-04-T05 — Push credentials: APNs auth key (.p8) and FCM v1 service account uploaded to Expo; Associated Domains / App Links entitlements configured
-❌ Y-04-T06 — App icon (iOS all sizes, Android adaptive + monochrome), splash screen, notification icon from Numo9 brand assets
+❌ Y-04-T06 — App icon (iOS all sizes, Android adaptive + monochrome), splash screen, notification icon from Numo9 brand assets   [built: mobile/scripts/gen_brand_assets.py → iOS light/dark/tinted 1024, Android adaptive + monochrome, splash, notification icon, wired in app.config.ts; expo prebuild output checked; missing for ✅: App Store Connect validation and a look on Pixel/Samsung launchers]
 
 [Y-01]
 ✅ Y-01-T01 — Restate objective, confirm ADR-005 (one vs two apps), ADR-006 (offline policy: queue captures/drafts only), ADR-007 (OTA policy); record in docs/adr/   [ADR-0023 one role-aware app, ADR-0024 online-only (does not run offline), ADR-0025 OTA policy; decisions by the project lead 2026-12-16; mkdocs build --strict green]

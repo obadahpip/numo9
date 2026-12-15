@@ -23,7 +23,9 @@
     "api:gen": "node scripts/gen-api.mjs",
     "api:check": "node scripts/gen-api.mjs --check",
     "check-i18n": "node scripts/check-i18n.mjs",
-    "i18n:export": "python3 ../scripts/i18n/export_mobile.py"
+    "i18n:export": "python3 ../scripts/i18n/export_mobile.py",
+    "assets": "python3 scripts/gen_brand_assets.py",
+    "assets:check": "python3 scripts/gen_brand_assets.py --check"
   },
   "dependencies": {
     "@numo9/i18n-format": "workspace:*",
