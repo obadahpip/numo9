@@ -3,6 +3,10 @@
 # Prerequisites: backend venv with requirements/dev.txt (provides pre-commit), and `pnpm install`
 # at the repository root (provides eslint and prettier).
 
+# commit-msg: commitlint (mobile/commitlint.config.js, Y-01-T03) checks every commit subject
+# ("<TASK-ID>: <subject>"); `pre-commit install` installs both hook types below.
+default_install_hook_types: [pre-commit, commit-msg]
+
 # Client documents and the task tracker are not reformatted.
 exclude: ^(docs/.*\.docx|To_delete/.*)$
 
@@ -83,6 +87,21 @@ repos:
         language: system
         entry: python tools/precommit/run_in.py . pnpm exec prettier --write --ignore-unknown --
         files: ^(frontend|mobile)/
+
+      # Mobile (Y-01-T03): lint-staged runs ESLint on the staged files and tsc for the project
+      # (mobile/lint-staged.config.js). pre-commit has already stashed unstaged changes.
+      - id: mobile-lint-staged
+        name: lint-staged (mobile — eslint, tsc)
+        language: system
+        entry: python tools/precommit/run_in.py mobile pnpm exec lint-staged --no-stash
+        pass_filenames: false
+        files: ^mobile/.*\.(ts|tsx|js|mjs|cjs)$
+
+      - id: commitlint
+        name: "commitlint (subject: <TASK-ID>: <subject>)"
+        language: system
+        entry: python tools/precommit/run_in.py mobile pnpm exec commitlint --config commitlint.config.js --edit --
+        stages: [commit-msg]
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1

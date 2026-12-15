@@ -39,3 +39,36 @@ Bundle ids follow `APP_VARIANT`: `ca.numo9.app.dev` (development), `ca.numo9.app
   dates, percent, spoken money for screen readers; `useFormat(org.timeZone)` binds them.
 - Tests: `renderWithProviders(ui, { locale, colorScheme, fontScale, wrappers })` from
   `src/test/render.tsx`.
+
+## Tooling (Y-01-T03)
+
+| Command (from the repository root)      | What it runs                                                |
+| --------------------------------------- | ----------------------------------------------------------- |
+| `pnpm --filter @numo9/mobile lint`      | ESLint 9 flat config `eslint.config.js` (Expo + a11y)       |
+| `pnpm --filter @numo9/mobile typecheck` | `tsc --noEmit` (strict)                                     |
+| `pnpm --filter @numo9/mobile test`      | Node contract test + Jest (jest-expo, RNTL, MSW)            |
+| `pnpm --filter @numo9/mobile knip`      | Knip (`knip.json`: Expo Router `app/` routes are entries)   |
+| `pnpm run format:check`                 | Prettier with the root `.prettierrc.json` (shared with web) |
+
+- **ESLint**: `eslint-config-expo/flat` plus every rule of `eslint-plugin-react-native-a11y`.
+  That plugin (3.5) declares `eslint <= 8` as its peer and ships only eslintrc configs; its rules
+  use no API removed in ESLint 9, so `eslint.config.js` registers the plugin object and its
+  `configs.all.rules` in a flat block (the pnpm peer warning is expected). `has-accessibility-hint`
+  is off: a hint is optional, role + label are required.
+- **Jest**: every file in `src/test/setup/` runs before each test file (sorted by name) — add your
+  own file (`20-mmkv.ts`, …) instead of editing another one.
+- **Git hooks — pre-commit, not Husky.** The repository already uses the Python
+  [pre-commit](https://pre-commit.com) framework (`.pre-commit-config.yaml`). Husky would replace
+  `.git/hooks/pre-commit` and fight it, so the mobile tools are local pre-commit hooks instead:
+  - `mobile-lint-staged` — `lint-staged --no-stash` with `lint-staged.config.js` (ESLint on the
+    staged files, `tsc --noEmit` for the project; Prettier is the shared `prettier` hook).
+    pre-commit already stashes unstaged changes, hence `--no-stash`.
+  - `commitlint` (`commit-msg` stage) — `commitlint.config.js`: conventional rules adapted to
+    our subjects `<TASK-ID>: <subject>` (`Y-01-T03: …`, `Y-01-T05, Y-01-T06: …`,
+    `X-03-T11…T12: …`), conventional `feat(scope): …` still valid, header ≤ 100 characters.
+
+  Install once per clone: `pre-commit install` (installs the `pre-commit` and `commit-msg` hook
+  types, `default_install_hook_types`).
+
+- **CI**: the `mobile` job in `.github/workflows/ci.yml` runs lint, typecheck, Jest, the token and
+  API drift checks and the i18n check.
