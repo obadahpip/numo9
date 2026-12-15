@@ -100,3 +100,20 @@ document:
 - Tests: `src/test/msw.ts` (`server`, `http`, `HttpResponse`, `apiUrl`) and `src/test/api.ts`
   (`createTestApiClient`, `fakeTokens`). MSW runs for every Jest file with unhandled requests as
   errors; Node's fetch replaces the expo/fetch stub (`src/test/environment.js`).
+
+## API errors (Y-01-T13)
+
+`unwrap(api.GET(…))` returns the data or throws one of these (`@/api`, `src/api/errors.ts`), all
+`ApiError` with `status`, `code` (the backend's stable code), `message` (already in the user's
+language) and `reference` (the `X-Request-ID`, shown as the support reference):
+
+| Response                | Error                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 400                     | `ValidationError` — `fieldErrors` (`"lines.1.amount"` paths), `formErrors`                                        |
+| 401                     | one `refresh()` + retry in the transport; then `onAuthFailure()` and `UnauthenticatedError`                       |
+| 402                     | `GatedError` — `kind` `feature` (`product`, `productName`, `packages`) or `read_only` (`readOnlyReason`, `since`) |
+| 403                     | `PermissionError` — `reason` (code), `explain`                                                                    |
+| 404                     | `NotFoundError`                                                                                                   |
+| 409                     | `ConflictError` — `latest` (body without detail/code, e.g. `version`), `etag`                                     |
+| 429                     | retried after `Retry-After` (or 1 s, 2 s) up to 2 times, ≤ 30 s each; then `RateLimitedError` (`retryAfterMs`)    |
+| 5xx, network (status 0) | `RetryableError` — not retried by the client (the caller or write queue decides)                                  |

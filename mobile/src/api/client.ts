@@ -14,13 +14,24 @@ import createClient, { type Client } from "openapi-fetch";
 
 import { clientHeaderValue, resolveApiBaseUrl } from "./config";
 import type { ActiveOrgGetter, TokenProvider } from "./contracts";
+import { errorFromResponse } from "./errors";
+import { REQUEST_ID_HEADER } from "./headers";
 import { createTransport, type TransportOptions } from "./transport";
 import type { paths } from "./types";
 
 export type ApiClient = Client<paths>;
 
 export interface ApiClientOptions extends Partial<
-  Pick<TransportOptions, "fetch" | "newIdempotencyKey" | "newRequestId">
+  Pick<
+    TransportOptions,
+    | "fetch"
+    | "newIdempotencyKey"
+    | "newRequestId"
+    | "rateLimitRetries"
+    | "maxRetryWaitMs"
+    | "backoffBaseMs"
+    | "sleep"
+  >
 > {
   tokens: TokenProvider;
   /** Active organisation (X-Numo9-Org); omit for screens without one. */
@@ -32,16 +43,51 @@ export interface ApiClientOptions extends Partial<
 }
 
 export function createApiClient(options: ApiClientOptions): ApiClient {
+  const { tokens, activeOrg, baseUrl, clientHeader, ...transportOptions } = options;
   const transport = createTransport({
-    tokens: options.tokens,
-    activeOrg: options.activeOrg ?? (() => null),
-    clientHeader: options.clientHeader ?? clientHeaderValue(),
-    ...(options.fetch ? { fetch: options.fetch } : {}),
-    ...(options.newIdempotencyKey ? { newIdempotencyKey: options.newIdempotencyKey } : {}),
-    ...(options.newRequestId ? { newRequestId: options.newRequestId } : {}),
+    ...withoutUndefined(transportOptions),
+    tokens,
+    activeOrg: activeOrg ?? (() => null),
+    clientHeader: clientHeader ?? clientHeaderValue(),
   });
   return createClient<paths>({
-    baseUrl: options.baseUrl ?? resolveApiBaseUrl(),
+    baseUrl: baseUrl ?? resolveApiBaseUrl(),
     fetch: transport,
   });
+}
+
+function withoutUndefined<T extends object>(value: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(value).filter(([, entry]) => entry !== undefined),
+  ) as Partial<T>;
+}
+
+interface FetchResult {
+  data?: unknown;
+  error?: unknown;
+  response: Response;
+}
+
+/** The success data of an openapi-fetch result (`undefined` for 204 / empty responses). */
+export type DataOf<R extends FetchResult> = [Exclude<R["data"], undefined>] extends [never]
+  ? undefined
+  : Exclude<R["data"], undefined>;
+
+/**
+ * Y-01-T13: the data of a call, or a typed error thrown (src/api/errors.ts):
+ *
+ *   const me = await unwrap(api.GET("/api/v1/me"));      // Me, or throws ApiError subclass
+ *
+ * Network failures already reject with RetryableError (status 0) from the transport.
+ */
+export async function unwrap<R extends FetchResult>(call: Promise<R>): Promise<DataOf<R>> {
+  const result = await call;
+  if (!result.response.ok) {
+    throw errorFromResponse(
+      result.response,
+      result.error,
+      result.response.headers.get(REQUEST_ID_HEADER),
+    );
+  }
+  return result.data as DataOf<R>;
 }
