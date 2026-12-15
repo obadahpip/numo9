@@ -16420,14 +16420,43 @@
       "hidden": "Amount hidden",
       "masked": "••••••"
     },
+    "amountKeypad": {
+      "decimal": "Decimal separator",
+      "delete": "Delete last digit",
+      "done": "Done",
+      "enterAmount": "Enter amount",
+      "keypad": "Amount keypad"
+    },
     "button": {
       "working": "{label}, in progress"
+    },
+    "dateChips": {
+      "change": "Change date",
+      "pick": "Pick a date",
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "datePicker": {
+      "cancel": "Cancel",
+      "nextMonth": "Next month",
+      "outOfRange": "Not available",
+      "previousMonth": "Previous month",
+      "title": "Choose a date"
+    },
+    "field": {
+      "error": "Error: {message}",
+      "optional": "Optional"
     },
     "language": {
       "changed": "Language changed to {language}.",
       "enCA": "English",
       "frCA": "Français",
       "label": "Language"
+    },
+    "picker": {
+      "choose": "Choose…",
+      "noResults": "No match for “{query}”. Check the spelling or try fewer letters.",
+      "search": "Search"
     },
     "relative": {
       "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
@@ -16439,6 +16468,13 @@
       "tomorrow": "Tomorrow",
       "yesterday": "Yesterday",
       "yesterdayAt": "Yesterday at {time}"
+    },
+    "search": {
+      "clear": "Clear search",
+      "placeholder": "Search"
+    },
+    "sheet": {
+      "close": "Close"
     },
     "spokenMoney": {
       "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",

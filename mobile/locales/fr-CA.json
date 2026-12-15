@@ -500,14 +500,43 @@
       "hidden": "Montant masqué",
       "masked": "••••••"
     },
+    "amountKeypad": {
+      "decimal": "Séparateur décimal",
+      "delete": "Effacer le dernier chiffre",
+      "done": "Terminé",
+      "enterAmount": "Saisir le montant",
+      "keypad": "Clavier de montant"
+    },
     "button": {
       "working": "{label}, en cours"
+    },
+    "dateChips": {
+      "change": "Changer la date",
+      "pick": "Choisir une date",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier"
+    },
+    "datePicker": {
+      "cancel": "Annuler",
+      "nextMonth": "Mois suivant",
+      "outOfRange": "Non disponible",
+      "previousMonth": "Mois précédent",
+      "title": "Choisir une date"
+    },
+    "field": {
+      "error": "Erreur : {message}",
+      "optional": "Facultatif"
     },
     "language": {
       "changed": "La langue est maintenant : {language}.",
       "enCA": "English",
       "frCA": "Français",
       "label": "Langue"
+    },
+    "picker": {
+      "choose": "Choisir…",
+      "noResults": "Aucun résultat pour « {query} ». Vérifiez l’orthographe ou tapez moins de lettres.",
+      "search": "Rechercher"
     },
     "relative": {
       "daysAgo": "{count, plural, one {il y a # jour} other {il y a # jours}}",
@@ -519,6 +548,13 @@
       "tomorrow": "Demain",
       "yesterday": "Hier",
       "yesterdayAt": "Hier à {time}"
+    },
+    "search": {
+      "clear": "Effacer la recherche",
+      "placeholder": "Rechercher"
+    },
+    "sheet": {
+      "close": "Fermer"
     },
     "spokenMoney": {
       "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
