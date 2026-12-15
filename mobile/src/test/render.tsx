@@ -10,6 +10,7 @@ import { render, type RenderOptions } from "@testing-library/react-native";
 import type { ComponentType, ReactElement, ReactNode } from "react";
 
 import { I18nProvider, type I18nInstance, type MobileLocale } from "@/i18n";
+import { ThemeProvider, type ColorScheme } from "@/theme";
 
 export type TestWrapper = ComponentType<{ children: ReactNode }>;
 
@@ -20,6 +21,10 @@ export interface ProvidersOptions {
   wrappers?: TestWrapper[];
   /** Reuse an i18next instance (e.g. to assert on language changes). */
   i18n?: I18nInstance;
+  /** The phone's appearance; default light. */
+  colorScheme?: ColorScheme;
+  /** The phone's text size (1 = 100 %, 2 = 200 %); default 1. */
+  fontScale?: number;
 }
 
 export type RenderWithProvidersOptions = ProvidersOptions & Omit<RenderOptions, "wrapper">;
@@ -30,6 +35,8 @@ export function AppTestProviders({
   locale = "en-CA",
   wrappers = [],
   i18n,
+  colorScheme = "light",
+  fontScale = 1,
 }: ProvidersOptions & { children: ReactNode }): ReactElement {
   const inner = wrappers.reduceRight<ReactNode>(
     (acc, Wrapper) => <Wrapper>{acc}</Wrapper>,
@@ -37,7 +44,9 @@ export function AppTestProviders({
   );
   return (
     <I18nProvider locale={locale} instance={i18n}>
-      {inner}
+      <ThemeProvider colorScheme={colorScheme} fontScale={fontScale}>
+        {inner}
+      </ThemeProvider>
     </I18nProvider>
   );
 }
@@ -51,10 +60,17 @@ export function providersWrapper(options: ProvidersOptions = {}): TestWrapper {
 
 export async function renderWithProviders(
   ui: ReactElement,
-  { locale, wrappers, i18n, ...renderOptions }: RenderWithProvidersOptions = {},
+  {
+    locale,
+    wrappers,
+    i18n,
+    colorScheme,
+    fontScale,
+    ...renderOptions
+  }: RenderWithProvidersOptions = {},
 ) {
   return render(ui, {
     ...renderOptions,
-    wrapper: providersWrapper({ locale, wrappers, i18n }),
+    wrapper: providersWrapper({ locale, wrappers, i18n, colorScheme, fontScale }),
   });
 }
