@@ -53,7 +53,6 @@ export function LanguageSwitcher({
             type="button"
             lang={option.value}
             aria-pressed={active}
-            aria-label={option.name}
             disabled={busy && !active}
             onClick={() => {
               if (!active) onChange(option.value);
@@ -65,7 +64,11 @@ export function LanguageSwitcher({
                 : "text-fg-inverse hover:bg-surface-inverse-hover disabled:opacity-60",
             )}
           >
-            {option.short}
+            {/* The name is the language's full name; the short code is what shows. No aria-label,
+                so the visible text never contradicts the accessible name (axe
+                label-content-name-mismatch, WCAG 2.5.3). */}
+            <span aria-hidden="true">{option.short}</span>
+            <span className="sr-only">{option.name}</span>
           </button>
         );
       })}

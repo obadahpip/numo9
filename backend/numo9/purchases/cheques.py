@@ -14,8 +14,10 @@ a payee and links the bill payments it pays (their ``reference`` becomes the che
 **Register statuses** (``ChequeStatus``) and the moves ``change_status`` allows:
 
 - Issued → Printed (the print run, E-06-T07) → Cleared (``cleared_on``: the bank paid it);
-- Issued / Printed → Stale-dated (not cleared after the organisation's days, default 180; the
-  job is E-06-T09) → Cleared (a late deposit) or Void;
+- Issued / Printed → Stale-dated (not cleared after the organisation's days,
+  ``OrganisationSettings.cheque_stale_days``, default 180; the daily job
+  ``numo9.purchases.stale_cheques`` — ``mark_stale_all`` — E-06-T09) → Cleared (a late deposit)
+  or Void;
 - Issued / Printed / Stale-dated → **Void** — a reason is required and audited. A cheque whose
   bill payments are already **posted** is voided by the void-and-reverse flow (E-06-T08), which
   reverses them; here it is refused (``purchases.cheque.void_posted``) so a void never leaves a
@@ -266,6 +268,58 @@ def change_status(
 def is_stale(cheque: Cheque, today: dt.date, days: int = DEFAULT_STALE_DAYS) -> bool:
     """Issued or printed and still not cleared ``days`` after its date (the E-06-T09 rule)."""
     return cheque.status in (S.ISSUED, S.PRINTED) and (today - cheque.date).days > days
+
+
+def stale_days(organisation: Any) -> int:
+    """The organisation's stale-dating threshold (``OrganisationSettings.cheque_stale_days``)."""
+    from numo9.orgsettings.models import OrganisationSettings
+
+    days = (
+        OrganisationSettings._base_manager.filter(organisation=organisation)
+        .values_list("cheque_stale_days", flat=True)
+        .first()
+    )
+    return int(days or DEFAULT_STALE_DAYS)
+
+
+def mark_stale(organisation: Any, today: dt.date | None = None) -> list[Cheque]:
+    """Stale-date (E-06-T09) every Issued or Printed cheque of the organisation dated more than
+    its configured days before ``today`` (the organisation's today by default). Each move goes
+    through ``change_status`` (locked, audited with no person: the job did it). Safe to run
+    again: a stale cheque is no longer a candidate."""
+    from numo9.contacts.models import organisation_today
+
+    day = today or organisation_today(organisation)
+    days = stale_days(organisation)
+    cutoff = day - dt.timedelta(days=days)
+    candidates = Cheque._base_manager.filter(
+        organisation=organisation, status__in=(S.ISSUED, S.PRINTED), date__lt=cutoff
+    ).order_by("bank_account_id", "number")
+    marked: list[Cheque] = []
+    for cheque in candidates:
+        try:
+            marked.append(change_status(cheque, S.STALE))
+        except ChequeRefused:  # moved by someone else meanwhile (cleared, voided): leave it
+            continue
+    return marked
+
+
+def mark_stale_all(now: dt.datetime | None = None) -> dict[str, int]:
+    """The daily job (E-06-T09): every organisation with an uncleared cheque, on its own date."""
+    from numo9.contacts.models import organisation_today
+    from numo9.tenancy.models import Organisation
+
+    moment = now or timezone.now()
+    orgs = Organisation._base_manager.filter(
+        pk__in=Cheque._base_manager.filter(status__in=(S.ISSUED, S.PRINTED)).values(
+            "organisation_id"
+        )
+    ).order_by("pk")
+    counts = {"organisations": 0, "stale": 0}
+    for org in orgs:
+        counts["organisations"] += 1
+        counts["stale"] += len(mark_stale(org, organisation_today(org, now=moment)))
+    return counts
 
 
 def void_cheque(

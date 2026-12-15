@@ -68,3 +68,45 @@ describe("AccountDrawer — require a project (J-01-T04)", () => {
     );
   });
 });
+
+describe("AccountDrawer — record history (A-04-T10)", () => {
+  it("History opens the account's record history drawer", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        serveJson((url) => {
+          asked.push(url);
+          if (url.includes("/audit/records/")) {
+            return {
+              body: {
+                record: { type: "ledger.Account", type_label: "Account", id: ACCOUNT.id },
+                results: [],
+                next: null,
+                viewer: { locale: "en-ca", time_format: "24h", time_zone: "America/Toronto" },
+              },
+            };
+          }
+          return { body: { results: [] } };
+        }),
+      ),
+    );
+    renderWithIntl(
+      <AccountDrawer
+        org={ORG}
+        account={ACCOUNT}
+        onClose={() => undefined}
+        onChange={() => undefined}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "History" }));
+    expect(
+      await screen.findByRole("dialog", { name: "History of 5100 Job materials" }),
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(asked.some((u) => u.includes(`/audit/records/ledger.Account/${ACCOUNT.id}`))).toBe(
+        true,
+      ),
+    );
+  });
+});

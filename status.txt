@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2408   Remaining: 379   Progress: 86.40%
+TOTAL ATOMIC TASKS: 2787   Completed: 2416   Remaining: 371   Progress: 86.69%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -155,7 +155,7 @@ Phase 0 Foundation and SaaS Core  (443 atomic tasks)  — 10 server tasks moved 
 ✅ A-04-T07 — API: list with filters (date range default 90 days, user, type, action, object), per-record timeline, cursor pagination
 ✅ A-04-T08 — Exports CSV/XLSX/PDF from the same query object as the screen
 ✅ A-04-T09 — Global audit viewer screen (DataGrid, presets, filters, DiffViewer, export menu)
-❌ A-04-T10 — Record history drawer component reusable on every detail page   [component built + mounted on the role editor (custom roles); ✅ once the B-01 contact and C-01 account detail pages mount it]
+✅ A-04-T10 — Record history drawer component reusable on every detail page   [History drawer on the contact page (contacts.Contact) and the chart of accounts account drawer (ledger.Account); Playwright e2e/record-history.spec.ts 6/6, Vitest AccountDrawer.test.tsx]
 ✅ A-04-T11 — "View as of date" reconstruct endpoint + UI [EXTRA]
 ✅ A-04-T12 — Time display honours user preference (24 h or 12 h with am/pm, never "16:33PM")
 ✅ A-04-T13 — Tests: export equality, append-only, masking, performance (1M rows list < 1 s with index)
@@ -224,7 +224,7 @@ Phase 0 Foundation and SaaS Core  (443 atomic tasks)  — 10 server tasks moved 
 ✅ B-01-T07 — Province tax hint resolver (QC → GST+QST, ON → HST13, BC → GST+PST …) exposed for G-02
 ✅ B-01-T09 — Custom field definitions + values (JSONB validated by definition schema)
 ✅ B-01-T10 — Duplicate detection service (trigram name similarity ≥0.6, exact email/BN/tax ID)
-❌ B-01-T16 — Live duplicate panel while typing (debounced)   [panel + debounced check built (frontend/src/contacts), Vitest: shows in < 300 ms, axe clean; ✅ once the B-01-T15 contact form mounts it on the B-01-T11 /duplicates API and the Playwright check runs]
+✅ B-01-T16 — Live duplicate panel while typing (debounced)   [mounted on the B-01-T15 form on /contacts/duplicates; Playwright e2e/contacts.spec.ts: panel < 300 ms after the last keystroke, one debounced request]
 ✅ B-01-T18 — i18n keys, Canadian terms (Province, Postal code), a11y review   [i18n lint, FormatJS + makemessages catalogues, glossary lint and axe on the duplicate panel pass; review in docs/design/accessibility.md; list/form screens join the page a11y suite with B-01-T14/T15]
 ✅ B-01-T19 — Gap tests gap-19/20 + QC → GST+QST fixture   [gap-19 and gap-20 tests + QC → GST+QST fixture pass (tests/test_contacts_gaps.py); exemption certificate and credit override join gap-20 with B-01-T08/T13]
 
@@ -244,7 +244,7 @@ Phase 0 Foundation and SaaS Core  (443 atomic tasks)  — 10 server tasks moved 
 ✅ A-06-T10 — Tagging API (period YYYY-MM, tax year, custom tags), archive/unarchive, bulk
 ✅ A-06-T11 — "Create from file" action registry (modules register actions: bill, expense, asset — Phase 1/2) with disabled-explained state until available
 ✅ A-06-T12 — Inbox UI: DropZone, virtualised list, filters, previewer, bulk tag, copy address   [/o/:org/documents; Playwright: 1,000 files, first paint < 1 s; the visual baseline for /o/acme/documents must be regenerated (visual-baselines workflow)]
-❌ A-06-T13 — Attachments panel component for detail pages   [component built (frontend/src/files/AttachmentsPanel.tsx: list, download, remove, attach = upload + link, drop, read-only), Vitest + axe; ✅ once the B-01 contact detail page mounts it (recordType contacts.Contact) and the Playwright check runs]
+✅ A-06-T13 — Attachments panel component for detail pages   [AttachmentsPanel on the contact page (contacts.Contact); Playwright e2e/contacts.spec.ts list/attach/remove — route glob fixed in d1f51b2c]
 ✅ A-06-T14 — Isolation & security tests (cross-org file id → 404, signed URL for other org refused)   [backend/tests/test_files_isolation.py, marker tenant_isolation: sweep + 404s + signed URL/key refusal + bulk/attachments + RLS]
 ✅ A-06-T15 — Audit hooks + i18n keys   [backend/tests/test_files_audit.py; adds files.document.downloaded and files.inbound.processed events and labels; makemessages en_CA/fr_CA + frontend catalogues (fr-CA holds English placeholders until Phase 6)]
 
@@ -832,7 +832,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ G-06-T04 — Registration CRUD service bound to G-03a/G-03b (create triggers initial cycle and periods)
 ✅ G-06-T07 — API /api/v1/tax/settings, /registrations; permission tax.manage
 ✅ G-06-T08 — Single page UI: cards (BN and programs, registrations, basis, defaults, quick method, restricted ITC), inline edit, history drawer
-❌ G-06-T09 — Deep links from module settings and from the G-03 worksheet; remove/redirect any other tax-setting entry points   [links built (frontend/src/tax/settings/links.ts) from Tax codes, the filing timeline and the report basis label; each lands on its card, settings/tax and tax-settings redirect (Playwright e2e/tax-settings.spec.ts); ✅ once the G-03 worksheet page and the Sales/Purchases settings pages exist and link here]
+✅ G-06-T09 — Deep links from module settings and from the G-03 worksheet; remove/redirect any other tax-setting entry points   [worksheet method line → #tax-basis / #quick-method (Playwright e2e/tax-returns.spec.ts, Vitest ReturnWorksheet.test.tsx); tax-settings.spec T09 green; the app has no Sales/Purchases settings pages to link from]
 ✅ G-06-T10 — CI check: settings registry asserts every tax setting key has exactly one editing route
 ✅ G-06-T11 — Gap tests gap-03, gap-44, gap-49, gap-39; i18n
 
@@ -869,7 +869,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ G-03b-T09 — API endpoints /stop, /restart, /events; permission tax.manage; audit
 ✅ G-03b-T10 — Danger-zone stop UI with a typed confirmation of the registration number, and the restart wizard
 ✅ G-03b-T11 — Timeline "Not registered" gap band and event markers
-❌ G-03b-T12 — Inline editor warning for post-stop documents   [REGISTRATION_STOPPED in the documents calculate answer for both sides (backend/tests/test_documents_stop_warning.py) and shown inline by the shared live calculation (DocumentWarnings) in the bill editor (Playwright e2e/document-stop-warning.spec.ts); ✅ once the invoice editor (D-03a-T13) exists and shows it on a 15 Jul invoice]
+✅ G-03b-T12 — Inline editor warning for post-stop documents   [invoice editor (D-03a-T13) shows REGISTRATION_STOPPED on a 15 Jul invoice and still saves; Playwright e2e/document-stop-warning.spec.ts]
 ✅ G-03b-T13 — Fixtures and property test extension (stop/restart sequences keep no-overlap invariants)
 ✅ G-03b-T14 — i18n, docs
 
@@ -915,7 +915,7 @@ Phase 1 Core Books  (572 atomic tasks)
 ✅ D-04-T04 — Proration calculator for first/last partial period
 
 [E-06]
-❌ E-06-T09 — Stale-dated job (days configurable)  [PENDING: needs the Cheque register model, E-06-T06 — not built yet]
+✅ E-06-T09 — Stale-dated job (days configurable)   [OrganisationSettings.cheque_stale_days (default 180) + daily job numo9.purchases.stale_cheques (purchases/cheques.py mark_stale_all); backend/tests/test_cheque_stale_job.py]
 ✅ E-06-T15 — Spelling lint dictionary ("cheque", not "check") for UI catalogues
 
 [C-07]
@@ -2253,7 +2253,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ✅ N-04-T22 — payroll_fixture_runner command: run all fixtures, print diff table (expected vs actual per line), exit non-zero on any cent difference
 ✅ N-04-T23 — Property tests: net = gross − Σ deductions; YTD maxima never exceeded across random run sequences; employer EI = 1.4 × employee
 ✅ N-04-T24 — API: /payroll/runs/{id}/lines/{id}/explain/ returns trace
-❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)
+❌ N-04-T25 — Explain drawer UI (variables, values, formula names, edition)   [drawer already built (frontend/src/payroll/runs/ExplainDrawer.tsx: every variable with value, formula, working, edition; maxima; E shortcut) — Vitest ExplainDrawer.test.tsx 9/9, Playwright e2e/payroll-run-review.spec.ts; no code change in this lane; missing for ✅: the usability check (an accountant identifies each line in < 2 min) with a person]
 ✅ N-04-T26 — Per-employee breakdown table + maxima badges in review step
 ✅ N-04-T27 — i18n of trace labels; docs: calculation reference (formula ↔ code map)
 
@@ -2340,7 +2340,7 @@ Phase 3 People HR and Payroll  (287 atomic tasks)
 ❌ N-08-T15 — XSD validation service + validate_slips <year> command; errors mapped to slip/box with human message
 ✅ N-08-T16 — RL-1 data export (box mapping from N-03 RL fields; RQ file layout as data)
 ✅ N-08-T17 — Slip PDFs (employee copies) EN/FR keys, Letter
-❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history
+❌ N-08-T19 — Amendment flow: change after generation → amended slip, new XML with amendment code, history   [amendment flow already built (backend/numo9/yearend/amendments.py: change_slip → amended slip A, cancel_slip → C, file_amendments → T619/Summary type A, history; API slips/<id> + amendments) — tests/test_yearend_amendments.py 19 passed; no code change in this lane; missing for ✅: 'amended XML validates' needs the official CRA XSD bundle xmlschm1-27-1.zip (N-08-T02) — that test skips until it is installed]
 ✅ N-08-T20 — APIs /payroll/year-end/{year}/… feature payroll.yearend
 ✅ N-08-T21 — Year-end hub UI: readiness cards, review grids (T4/T4A/T5), validation results, downloads
 ✅ N-08-T22 — Due-date reminder (last day of February) + "> 5 slips: e-file required" notice
@@ -2457,11 +2457,11 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-01-T11 — reconcile_stripe_clearing command + report (clearing balance vs Stripe balance)
 ✅ P-01-T12 — Health card data: local aggregates (last 30 days volume, pending, failed, last webhook at) + background ping; never calls Stripe on render
 ✅ P-01-T13 — API /api/v1/payments/gateway/ (status, start onboarding, refresh, methods, mapping), permission payments.gateway.manage, feature key accounting.online_payments
-❌ P-01-T14 — Settings ▸ Payments UI with embedded Connect onboarding, step indicator, plain-language requirements, methods toggles, account mapping
+❌ P-01-T14 — Settings ▸ Payments UI with embedded Connect onboarding, step indicator, plain-language requirements, methods toggles, account mapping   [already built: Settings ▸ Payments (frontend/src/payments/PaymentsSettingsScreen.tsx: embedded Connect onboarding with hosted fallback, step indicator, requirements in words, method toggles, account mapping); Playwright e2e/payments-settings.spec.ts with the API mocked; no code change in this lane; missing for ✅: onboarding completed in Stripe test mode (needs a Stripe test account and network)]
 ✅ P-01-T15 — Online-payments status card on Sales overview / dashboard (states: not connected, onboarding, active, restricted, unreachable)
 ✅ P-01-T16 — Disconnect flow (refused while payments pending; confirm dialog)
 ✅ P-01-T17 — Practice Connect account (same service, owner practice) for P-03
-❌ P-01-T18 — Metrics payments_webhook_lag_seconds, stripe_events_failed_total; Sentry tags
+❌ P-01-T18 — Metrics payments_webhook_lag_seconds, stripe_events_failed_total; Sentry tags   [already built: backend/numo9/payments/metrics.py (/metrics/payments: payments_webhook_lag_seconds summary by stage, stripe_events_failed_total by type; Sentry tags payments.event_type/account/gateway in processing), Grafana dashboard infra/monitoring/grafana/dashboards/payments.json (build_dashboards.py --check up to date) — tests/test_payments_metrics.py green; no code change in this lane; missing for ✅: the manual check that the panels show data in the running Grafana]
 ❌ P-01-T19 — Test-mode end-to-end checkout harness (fixture org, test card 4242…, test PAD account)
 ✅ P-01-T20 — Docs: admin guide "Accept online payments", runbook "Stripe webhook failures"
 
@@ -2474,7 +2474,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-06-T06 — Program-account validator (BN checksum Luhn-style per CRA, program identifiers RT/RP/RC configurable as data, reference number format)
 ✅ P-06-T07 — StubTaxPaymentProvider (deterministic; controls: delay, forced outcome, fail-on-nth; respects idempotency)
 ✅ P-06-T08 — Stub control panel (Django admin page + management command) to force Confirmed/Failed/Pending for demos
-❌ P-06-T09 — provider-stub docker-compose service exposing stub over HTTP (to exercise HTTP client path)
+❌ P-06-T09 — provider-stub docker-compose service exposing stub over HTTP (to exercise HTTP client path)   [already built: docker-compose.dev.yml service provider-stub (python -m numo9.taxproviders.stubserver, healthcheck /health); compose config lists it; its command run directly answered /health 200 {"provider": "stub_http", "status": "ok"}; tests/test_taxproviders_stubserver.py + test_taxproviders_http.py green; no code change in this lane; missing for ✅: 'docker compose up provider-stub' healthy — no Docker daemon in this environment]
 ✅ P-06-T10 — HTTP client base (httpx, timeout 10 s, tenacity retries on idempotent ops, mTLS option, request signing hook)
 ✅ P-06-T11 — BankBillPaymentFileProvider: generate file (CPA 005 credit or configurable bank CSV) with payee CRA/RQ and remittance reference; file stored in Documents; status submitted on download, confirmed on user confirmation
 ✅ P-06-T12 — Production provider adapter skeleton per ADR-003 (behind feature flag; contract tests from provider sandbox when available)
@@ -2495,14 +2495,14 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T06 — Public catalogue API /api/public/v1/catalogue/ (packages, products, prices monthly/annual, feature matrix, founding remaining) cached 60 s
 ✅ Q-01-T07 — Static fallback snapshot generation at build + "prices as of" display when API unavailable
 ✅ Q-01-T08 — Layout components: header with locale switch, mega-nav (Products), footer (legal, status link [EXTRA E12]), cookie-less analytics hook
-❌ Q-01-T09 — Home page (hero, product tiles, differentiators, accountant band, founding counter band, social proof placeholder for client-supplied genuine testimonials only, CTA band)
+❌ Q-01-T09 — Home page (hero, product tiles, differentiators, accountant band, founding counter band, social proof placeholder for client-supplied genuine testimonials only, CTA band)   [already built: home page (src/app/(web)/[locale]/page.tsx: hero, 5 product tiles, differentiators, accountant band, live founding band, testimonials section only when genuine client-supplied quotes exist — none yet, CTA band); Playwright e2e/web/home.spec.ts green; Lighthouse (lhci 0.15.1, lighthouserc.json, 3 runs, /en and /en/pricing): performance 0.90–0.95, accessibility 1.00, best practices 0.96, SEO 0.54–0.66 — robots.txt 'Disallow: /' because robots.ts is evaluated at build time and this build was not made with NUMO9_SITE_ENV=production, and the meta description intermittently missing for Lighthouse (Next 15 streamed metadata; present in the HTML by curl); missing for ✅: Lighthouse SEO ≥ 90 on a production-env build]
 ✅ Q-01-T11 — Packages & Pricing page: monthly/annual toggle, package cards, full feature matrix (sticky header, expandable groups), GST/HST note, FAQ
 ✅ Q-01-T12 — Founding counter component (live remaining "x of 1,000 left", closed state)
 ✅ Q-01-T13 — Package recommender (3 questions → suggested package from live data) [EXTRA E11]
 ✅ Q-01-T14 — For Accountants page (free account, workspace, portal, practice tools) + accountant sign-up CTA
 ✅ Q-01-T15 — Accountant sign-up funnel (≤ 3 steps: account, practice name/province, verify email) via A-02
 ✅ Q-01-T16 — Organisation trial funnel (≤ 3 steps: account, organisation + province + BN optional, package) via U-05; duplicate BN/email messages
-❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout
+❌ Q-01-T17 — "Subscribe now" path from pricing → U-04 Stripe Checkout   [already built: pricing → Subscribe now → sign-in/sign-up → U-04 Checkout (src/web/subscribe, src/app/subscribe); Playwright e2e/web/subscribe.spec.ts green with Checkout mocked; no code change in this lane; missing for ✅: a test-mode subscription completed against Stripe]
 ✅ Q-01-T18 — Demo page → instant demo org (U-07) with progress state
 ✅ Q-01-T20 — Error pages (404 with search + key links, 500), redirects for root/legacy paths (gap #2 pattern)
 ✅ Q-01-T21 — Original OG images per page (satori) and favicon set from logo
@@ -2529,7 +2529,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ Q-01-T10 — Product page template ×5 (Accounting, Tax, Payroll, Inventory, Finance) driven by CMS blocks
 ✅ Q-01-T19 — Resources/Blog list + article template (CMS), About, Contact (Q-02 form), Legal template ×5
 ❌ Q-01-T22 — Performance pass: image optimisation (AVIF/WebP), font subsetting, JS budget 170 kB gz, no layout shift
-❌ Q-01-T23 — Accessibility pass WCAG 2.1 AA (focus order, landmarks, reduced motion, alt text, form labels)
+❌ Q-01-T23 — Accessibility pass WCAG 2.1 AA (focus order, landmarks, reduced motion, alt text, form labels)   [e2e/web/a11y.spec.ts 45/45 green (axe 0 serious desktop + phone on every website page incl. /fr/tarifs and /fr/produits/paie, focus order with visible focus, skip link, reduced motion); French localised-slug 301-to-self loop fixed in src/middleware.ts + src/web/redirects.ts (REWRITTEN_HEADER marks the rewrite; Next proxies it when its origin differs, 127.0.0.1→localhost, and the second pass now serves the route) — regression tests src/web/middleware.test.ts, localised-slugs/hreflang/language specs green; missing for ✅: the manual NVDA/VoiceOver smoke]
 ✅ Q-01-T25 — Content entry of client-supplied copy and legal pages (placeholder original copy marked "for client review" until supplied)
 ✅ Q-01-T28 — Docs: website content-editing guide
 
@@ -2565,7 +2565,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ W-01-T29 — Sandbox org per developer from U-07 demo seed with test-mode keys [EXTRA E9]
 ✅ W-01-T30 — OpenAPI generation (drf-spectacular) with examples, error schemas, webhook payload schemas (OpenAPI webhooks)
 ✅ W-01-T31 — Contract tests from spec (Schemathesis) in CI against seeded org
-❌ W-01-T32 — Developer portal /developers: rendered reference (Scalar/Redoc), quick starts (curl, Python, JS), auth guide, webhooks guide with signature verification snippets, changelog, deprecation policy
+❌ W-01-T32 — Developer portal /developers: rendered reference (Scalar/Redoc), quick starts (curl, Python, JS), auth guide, webhooks guide with signature verification snippets, changelog, deprecation policy   [portal /developers built (quick starts curl/Python/JS, auth and webhooks guides with signature snippets, rendered reference, changelog + deprecation policy); the 5 DevelopersScreen lint errors fixed (next/link); Playwright developer-portal.spec.ts + developers.spec.ts green; missing for ✅: pages live on staging]
 ✅ W-01-T33 — Generated typed clients (openapi-typescript for internal use; publish later) and Postman/Bruno collection
 ✅ W-01-T34 — Versioning headers (Numo9-Api-Version, Deprecation, Sunset support)
 ✅ W-01-T35 — Security: ZAP API scan, key leakage semgrep rule, gitleaks pattern for n9_live_ keys, audit entries carry api_client_id
@@ -2605,7 +2605,7 @@ Phase 4 Practice Payments Tax Payments and Website  (345 atomic tasks)
 ✅ P-02-T09 — FX: foreign-currency invoices charged in invoice currency; realised FX on payout via R-02
 ✅ P-02-T10 — Receipt: PDF (Letter/inch, EN/FR keys) stored in org Documents, emailed from org domain in contact language
 ✅ P-02-T11 — Public endpoints /api/public/pay/<token>/ (GET summary, POST intent, GET status) with rate limiting, no auth, minimal data exposure
-❌ P-02-T12 — Pay page UI with Payment Element, branding, line items, primary pay button with amount, live status region
+❌ P-02-T12 — Pay page UI with Payment Element, branding, line items, primary pay button with amount, live status region   [already built: pay page (frontend/src/payments/pay/PayPage.tsx: Payment Element, org branding, line items, primary button with the amount, live status region); Playwright e2e/pay-page.spec.ts green with Stripe mocked; no code change in this lane; missing for ✅: a card 4242 payment in Stripe test mode (needs Stripe test keys and network)]
 ✅ P-02-T13 — Superseded banner + redirect handling; paid/voided/expired/gateway-down states
 ✅ P-02-T14 — Receipt screen + "download receipt"
 ✅ P-02-T15 — Org-side: invoice page shows online payments, pending PAD, link management (copy, revoke, regenerate, expiry)
@@ -2829,7 +2829,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ❌ S-02-T08 — Caddyfile: automatic TLS, HTTP→HTTPS, HSTS (preload-ready), compression, maintenance page
 ❌ S-02-T10 — Access policy: named SSH accounts, session logging, break-glass procedure
 ❌ S-03-T08 — OWASP ZAP baseline scan job against staging (nightly + pre-release)
-❌ S-03-T12 — Security policy: vulnerability disclosure, incident contact, security.txt
+✅ S-03-T12 — Security policy: vulnerability disclosure, incident contact, security.txt   [docs/security/security-policy.md (disclosure, safe harbour, response targets, incident contact) + frontend/src/app/.well-known/security.txt/route.ts (RFC 9116: Contact, Expires < 1 year, Policy, Canonical, Preferred-Languages); curl on next start: 200 text/plain; Vitest securityTxt.test.ts; ops note: the security@numo9.ca mailbox must exist]
 
 [T-01]
 ✅ T-01-T01 — Restate T-01 objective and acceptance in PR description; inventory existing services the importer must reuse (posting engine, conversion balances, B-03 contact importer, F-02 statement importer) and record "reuse, don't duplicate" list
@@ -3019,7 +3019,7 @@ Phase 5 Migration UAT and Go-Live  (181 atomic tasks)  + 10 deferred Phase 0 ser
 ✅ S-05-T14 — Runbook entries: backup failure, PITR restore, full restore, key rotation, scale degradation
 
 [T-04]
-❌ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)   [chapters and the CI check are built; missing for ✅: the per-rule RB-01… entries live in the S-04 alert catalogue (other branch) — the check was run against that branch's 26 rules and docs/operations/alerts.md (26 rules, 0 problems) but on main there are 0 rules to check until S-04 merges.]
+✅ T-04-T12 — Runbook: deploy/rollback, migrations, scaling, incident response, alert-by-alert entries (RB-01…), backup/restore/PITR, secret rotation, Stripe webhook replay, tax-payment provider outage, CRA tables/rates update procedure (warranty quarterly updates)   [re-run on the merged S-04 catalogue (#321): tools/docs/check_runbook_links.py infra — 26 alert rules, every one links to an existing runbook entry; tools/ci/check_alert_runbooks.py — OK (26 RB entries in docs/operations/alerts.md, none stale); tools/docs/tests 5 passed; mkdocs build --strict OK; no gaps, no change needed]
 
 [S-04]
 ✅ S-04-T14 — CI check: every alert rule has a runbook entry in T-04
@@ -3144,7 +3144,7 @@ Phase 6 French Language  (90 atomic tasks)
 ✅ X-03-T12 — Portal content FR: dashboard, messaging, approvals, e-signature, subscription/package view, loan and tax-payment views, revision badges ("Révisée")
 ❌ X-03-T13 — E-signature page and consent text FR (legal wording reviewed)
 ❌ X-03-T14 — Lighthouse CI on both locales (home, pricing, sign-up, blog post) with budgets SEO ≥ 90, a11y ≥ 90, perf ≥ 90
-❌ X-03-T15 — Analytics locale dimension (site + app) and funnel by language
+❌ X-03-T15 — Analytics locale dimension (site + app) and funnel by language   [locale (en-CA/fr-CA) on every browser event — website and app pages (frontend/src/web/analytics.ts pageLocale) — and on the server goal subscription_started (organisation language); goals.json: custom property locale, funnel step goals, 3 funnels split by locale; plausible_goals.py registers the property (Sites API custom-props); docs/architecture/website-analytics.md § Language; Vitest analytics.test.ts, pytest test_analytics_goals.py + tools/tests/test_plausible_goals.py green; missing for ✅: the manual check that the Plausible dashboard shows EN vs FR sign-ups on staging]
 
 ================================================================================
 Phase 7 Native Mobile Apps  (153 atomic tasks)

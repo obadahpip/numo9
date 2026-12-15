@@ -70,7 +70,7 @@ def test_goal_sent_after_commit_without_personal_data(
         "name": "subscription_started",
         "url": "https://www.numo9.example/subscribe",
         "domain": "www.numo9.example",
-        "props": {"package": "growth"},
+        "props": {"package": "growth", "locale": "en-CA"},
     }
     assert post.call_args.kwargs["headers"]["User-Agent"] == analytics.USER_AGENT
     assert "X-Forwarded-For" not in post.call_args.kwargs["headers"]
@@ -132,4 +132,31 @@ def test_billing_sends_subscription_started_once_not_on_recovery(
     started = [b for b in sent if b["name"] == "subscription_started"]
     assert len(started) == 1, sent  # past_due → active is a recovery, not a start
     assert started[0]["props"]["package"] == "growth"
+    assert started[0]["props"]["locale"] == "en-CA"
     assert "Goal" not in str(started[0]) and "goal@maple.ca" not in str(started[0])
+
+
+def test_language_dimension_on_server_goals() -> None:
+    """X-03-T15 — the server's goal carries the same ``locale`` property as browser events."""
+    assert analytics.analytics_locale("fr-ca") == "fr-CA"
+    assert analytics.analytics_locale("fr") == "fr-CA"
+    assert analytics.analytics_locale("en-ca") == "en-CA"
+    assert analytics.analytics_locale(None) == "en-CA"
+
+
+@override_settings(NUMO9_ANALYTICS_EVENTS_URL=URL, NUMO9_WEBSITE_URL="https://www.numo9.example")
+def test_french_organisation_subscription_is_counted_as_french(
+    django_capture_on_commit_callbacks: Any,
+) -> None:
+    org, _ = owned_org("Boulangerie Érable inc.", "erable@maple.ca")
+    org.default_ui_locale = "fr-ca"
+    org.save(update_fields=["default_ui_locale"])
+    sent: list[dict[str, Any]] = []
+    with (
+        mock.patch.object(analytics, "_post", side_effect=lambda body: _record(sent, body)),
+        django_capture_on_commit_callbacks(execute=True),
+    ):
+        for event in _events(org, "cus_fr", "sub_fr", ["active"]):
+            deliver(event)
+    started = [b for b in sent if b["name"] == "subscription_started"]
+    assert [b["props"]["locale"] for b in started] == ["fr-CA"]

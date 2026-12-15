@@ -1,4 +1,4 @@
-import { cleanUrl, configureAnalytics, trackEvent } from "./analytics";
+import { cleanUrl, configureAnalytics, pageLocale, trackEvent } from "./analytics";
 
 describe("cookie-less analytics (Q-01-T08)", () => {
   const beacon = vi.fn(() => true);
@@ -32,7 +32,7 @@ describe("cookie-less analytics (Q-01-T08)", () => {
       url: "http://localhost:3000/en/pricing",
       domain: "numo9.example",
       referrer: null,
-      props: { cta: "start_trial" },
+      props: { cta: "start_trial", locale: "en-CA" },
     });
     expect(document.cookie).toBe("");
     expect(window.localStorage.length).toBe(0);
@@ -48,5 +48,36 @@ describe("cookie-less analytics (Q-01-T08)", () => {
   it("strips queries and fragments from URLs", () => {
     expect(cleanUrl("https://www.x/en/pricing?token=1#a")).toBe("https://www.x/en/pricing");
     expect(cleanUrl("not a url")).toBe("");
+  });
+
+  it("carries the page's language on every event (X-03-T15)", async () => {
+    configureAnalytics({ endpoint: "https://stats.example/api/event", domain: "numo9.example" });
+    document.documentElement.lang = "fr-CA";
+    trackEvent("pageview");
+    document.documentElement.lang = "en-CA";
+    trackEvent("signup_completed", { path: "accountant", locale: "fr-CA" }); // the page decides
+    const bodies = await Promise.all(
+      beacon.mock.calls.map(
+        (call) =>
+          new Promise<{ props: Record<string, string> }>((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(JSON.parse(String(reader.result)));
+            reader.readAsText((call as unknown as [string, Blob])[1]);
+          }),
+      ),
+    );
+    expect(bodies.map((b) => b.props)).toEqual([
+      { locale: "fr-CA" },
+      { path: "accountant", locale: "en-CA" },
+    ]);
+    document.documentElement.lang = "";
+  });
+
+  it("maps any lang to the two dimension values", () => {
+    expect(pageLocale("fr")).toBe("fr-CA");
+    expect(pageLocale("fr-ca")).toBe("fr-CA");
+    expect(pageLocale("en-CA")).toBe("en-CA");
+    expect(pageLocale("en-XA")).toBe("en-CA");
+    expect(pageLocale("")).toBe("en-CA");
   });
 });

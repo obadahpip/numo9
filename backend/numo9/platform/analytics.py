@@ -7,9 +7,11 @@ endpoint (``NUMO9_ANALYTICS_EVENTS_URL``, e.g. ``https://stats.<domain>/api/even
 transaction commits:
 
     {"name": "subscription_started", "url": "https://www.<domain>/subscribe",
-     "domain": "<NUMO9_ANALYTICS_DOMAIN>", "props": {"package": "...", "interval": "..."}}
+     "domain": "<NUMO9_ANALYTICS_DOMAIN>",
+     "props": {"package": "...", "interval": "...", "locale": "en-CA"}}
 
-No personal data: no organisation, user, email or amount — the package code and interval only.
+No personal data: no organisation, user, email or amount — the package code, interval and the
+organisation's language (``locale``, ``en-CA`` / ``fr-CA``: the language dimension, X-03-T15).
 A generic ``User-Agent`` and no client address are sent (the analytics service then counts it as
 a server event, not as a visitor). Off when the URL is empty; a failure is logged and never
 affects the caller (billing webhooks).
@@ -64,8 +66,25 @@ def _post(body: dict[str, Any]) -> bool:
     return True
 
 
-def send_goal(name: str, *, path: str = "/", props: Mapping[str, str] | None = None) -> bool:
-    """Queue a goal event for after the commit; returns False when analytics is off."""
+#: The language dimension (X-03-T15): every event, browser or server, carries ``locale``.
+LOCALES = ("en-CA", "fr-CA")
+
+
+def analytics_locale(value: str | None) -> str:
+    """``fr-ca`` / ``fr`` / ``fr-CA`` → ``fr-CA``; anything else → ``en-CA`` (the source)."""
+    return "fr-CA" if (value or "").strip().lower().startswith("fr") else "en-CA"
+
+
+def send_goal(
+    name: str,
+    *,
+    path: str = "/",
+    props: Mapping[str, str] | None = None,
+    locale: str | None = None,
+) -> bool:
+    """Queue a goal event for after the commit; returns False when analytics is off. ``locale``
+    (the organisation's language) becomes the ``locale`` property, the same dimension the
+    browser events carry, so the dashboard splits EN and FR (X-03-T15)."""
     if name not in GOALS or not _endpoint():
         return False
     site = str(getattr(settings, "NUMO9_WEBSITE_URL", "")).rstrip("/")
@@ -74,7 +93,9 @@ def send_goal(name: str, *, path: str = "/", props: Mapping[str, str] | None = N
         "url": f"{site}{path}",
         "domain": str(getattr(settings, "NUMO9_ANALYTICS_DOMAIN", "") or "numo9"),
     }
-    if props:
-        body["props"] = {k: str(v)[:100] for k, v in props.items()}
+    body["props"] = {
+        **{k: str(v)[:100] for k, v in (props or {}).items()},
+        "locale": analytics_locale(locale),
+    }
     transaction.on_commit(lambda: _post(body))
     return True

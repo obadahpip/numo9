@@ -100,3 +100,19 @@ it("a reviewed return has no fields and can be sent back", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Send back" }));
   expect(screen.getByRole("textbox", { name: "Why does it go back?" })).toBeVisible();
 });
+
+it("links the method line to its card on the tax settings page (G-06-T09)", async () => {
+  serve([]);
+  renderWithIntl(<ReturnWorksheet org="acme" id={RETURN_ID} />);
+  expect(
+    await screen.findByRole("link", { name: "Reporting basis in tax settings" }),
+  ).toHaveAttribute("href", "/o/acme/settings/registrations#tax-basis");
+});
+
+it("a quick-method return links to the quick method card (G-06-T09)", async () => {
+  serve([], taxReturn({ method: "quick" }));
+  renderWithIntl(<ReturnWorksheet org="acme" id={RETURN_ID} />);
+  expect(
+    await screen.findByRole("link", { name: "Quick method election in tax settings" }),
+  ).toHaveAttribute("href", "/o/acme/settings/registrations#quick-method");
+});

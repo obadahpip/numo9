@@ -22,7 +22,8 @@ Payment batches:
 Cheques (the register):
 
 - ``GET cheques`` — ``status``, ``bank_account``, ``batch``, ``q`` (number or payee), ``page``;
-  each row says whether it is ``stale`` (Issued/Printed and older than 180 days);
+  each row says whether it is ``stale`` (Issued/Printed and older than the organisation's
+  ``cheque_stale_days``, default 180 — the daily job stale-dates them, E-06-T09);
 - ``GET cheques/<id>``; ``GET cheques/<id>/pdf`` (preview, ``inline``); ``POST cheques/print``
   ``{cheques: [ids]}`` — the PDF of the run, issued cheques become Printed;
 - ``POST cheques/<id>/void`` ``{reason, date?}`` — void and reverse its payments (E-06-T08);
@@ -65,6 +66,7 @@ from numo9.contacts.models import Contact
 from numo9.documents import recurring_api as shared
 from numo9.ledger.models import LedgerError
 from numo9.rbac.drf import requires_permission
+from numo9.tenancy.context import current_org
 
 from . import batches, bill_payments, cheques, cpa005, originators, positive_pay
 from .api import APPROVE, PAGE_SIZE, READ, WRITE, _money, _refused, _uuid, bill_url
@@ -142,13 +144,16 @@ def batch_row(batch: PaymentBatch) -> dict[str, Any]:
     }
 
 
-def cheque_row(cheque: Cheque, today: dt.date | None = None) -> dict[str, Any]:
+def cheque_row(
+    cheque: Cheque, today: dt.date | None = None, stale_days: int | None = None
+) -> dict[str, Any]:
     today = today or timezone.localdate()
+    days = stale_days if stale_days is not None else cheques.stale_days(cheque.organisation_id)
     return {
         "id": str(cheque.public_id),
         "number": str(cheque),
         "status": cheque.status,
-        "stale": cheques.is_stale(cheque, today),
+        "stale": cheques.is_stale(cheque, today, days),
         "date": cheque.date.isoformat(),
         "amount": _money(cheque.amount),
         "currency": cheque.currency,
@@ -212,7 +217,11 @@ def batch_detail(batch: PaymentBatch) -> dict[str, Any]:
             }
             for p in payments.order_by("contact__display_name", "pk")
         ],
-        "cheques": [cheque_row(c, today) for c in batch_cheques.order_by("number")],
+        "cheques": [
+            cheque_row(c, today, days)
+            for days in [cheques.stale_days(batch.organisation_id)]
+            for c in batch_cheques.order_by("number")
+        ],
     }
 
 
@@ -617,7 +626,11 @@ class ChequeListView(ChequeView):
                 "presets": [
                     {"key": p.key, "label": str(p.label)} for p in positive_pay.PRESETS.values()
                 ],
-                "results": [cheque_row(c, today) for c in chunk],
+                "results": [
+                    cheque_row(c, today, days)
+                    for days in [cheques.stale_days(current_org())]
+                    for c in chunk
+                ],
             }
         )
 

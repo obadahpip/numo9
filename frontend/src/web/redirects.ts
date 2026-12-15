@@ -19,6 +19,18 @@ import { resolveLocale } from "@/i18n/locales";
 
 import { canonicalWebPath, segmentForLocale, webPath, type WebSegment } from "./locale";
 
+/**
+ * Set on the request a localised-slug rewrite forwards (middleware step 6): the internal route it was
+ * rewritten to. Next.js turns a rewrite into a proxied request — middleware runs again on the
+ * internal route — whenever the rewrite URL's origin differs from the server's own (it normalises
+ * `127.0.0.1` to `localhost`, so `next start --hostname 127.0.0.1` always proxies). Without this
+ * marker that second pass saw `/fr/pricing`, redirected it to its canonical `/fr/tarifs`, and the
+ * browser looped (`/fr/tarifs` → 301 `/fr/tarifs`). A client sending it gains nothing: it only
+ * skips the website's canonical redirect for that exact path, and the page names its canonical
+ * address anyway.
+ */
+export const REWRITTEN_HEADER = "x-numo9-rewritten";
+
 export interface WebRedirect {
   location: string;
   status: 301 | 307;

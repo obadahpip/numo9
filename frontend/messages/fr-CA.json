@@ -10619,6 +10619,7 @@
       "sendBack": "Renvoyer",
       "sendBackReason": "Pourquoi est-elle renvoyée?",
       "sentBack": "Déclaration renvoyée en brouillon.",
+      "settingsLink": "{method, select, quick {Choix de la méthode rapide dans les paramètres fiscaux} other {Méthode de déclaration dans les paramètres fiscaux}}",
       "showDocuments": "Afficher les documents derrière la ligne {line}",
       "status": "{status, select, draft {Brouillon} reviewed {Révisée} filed {Produite} amended {Modifiée} other {Non commencée}}",
       "statusHeading": "Statut",

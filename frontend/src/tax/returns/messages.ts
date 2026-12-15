@@ -69,6 +69,13 @@ export const retm = defineMessages({
     defaultMessage: "GST/HST return {period}",
     description: "Heading of the worksheet",
   },
+  settingsLink: {
+    id: "tax.returns.settingsLink",
+    defaultMessage:
+      "{method, select, quick {Quick method election in tax settings} other {Reporting basis in tax settings}}",
+    description:
+      "Link under the worksheet heading to the tax settings card for the method (G-06-T09)",
+  },
   meta: {
     id: "tax.returns.meta",
     defaultMessage:

@@ -109,6 +109,7 @@ Hand-written notes: [data dictionary](../data-dictionary.md#orgsettings-organisa
 | `po_match_quantity_tolerance_percent` | Decimal(5,2) | yes | How much more than ordered or received may be billed on a purchase order line and still be within tolerance (amber), as a percentage (E-01-T07). Empty: the over-receipt tolerance. |  |
 | `po_match_price_tolerance_percent` | Decimal(5,2) | yes | How far a bill's unit price may be from the purchase order's and still be within tolerance (amber), as a percentage (E-01-T07). Empty: the over-receipt tolerance. |  |
 | `inventory_allow_backorder` | Boolean | no | Whether a tracked item may be issued beyond what is on hand (stock goes below zero until it is received) when the item has no setting of its own (H-03-T04). |  |
+| `cheque_stale_days` | PositiveSmallInteger | no | An issued or printed cheque still not cleared this many days after its date becomes Stale-dated (the daily job, E-06-T09). Canadian banks may refuse a cheque older than six months: 180 days by default. |  |
 | `sales_terms_type` | Char(32) | no | Sales: default due date. Choices: `days_after_document`, `days_after_month_end`, `day_of_following_month`, `day_of_current_month`. |  |
 | `sales_terms_days` | PositiveSmallInteger | no | Sales: days or day. |  |
 | `purchase_terms_type` | Char(32) | no | Purchases: default due date. Choices: `days_after_document`, `days_after_month_end`, `day_of_following_month`, `day_of_current_month`. |  |

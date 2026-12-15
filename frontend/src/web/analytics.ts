@@ -6,6 +6,11 @@
  * configured (`NUMO9_ANALYTICS_URL`, passed to `<WebAnalytics>` by the website layout), when the
  * visitor asks not to be tracked (Do Not Track / Global Privacy Control), or on the server.
  * Query strings are dropped from URLs (they can carry e-mail addresses or tokens).
+ *
+ * **Language dimension** (X-03-T15): every event carries the custom property `locale` — `en-CA`
+ * or `fr-CA`, the language of the page that sent it (`<html lang>`, set by the website and the app
+ * layouts) — and the server's goal carries the organisation's (`numo9.platform.analytics`), so the
+ * dashboard and the funnels split EN and FR (docs/architecture/website-analytics.md § Language).
  */
 export interface AnalyticsConfig {
   endpoint: string;
@@ -35,6 +40,11 @@ function optedOut(): boolean {
   return nav.doNotTrack === "1" || nav.globalPrivacyControl === true;
 }
 
+/** The page's language as the analytics dimension: `fr…` → `fr-CA`, anything else `en-CA`. */
+export function pageLocale(lang = document.documentElement.lang): "en-CA" | "fr-CA" {
+  return lang.trim().toLowerCase().startsWith("fr") ? "fr-CA" : "en-CA";
+}
+
 /** Send one event (`pageview`, `cta_click`, `signup_step` …); returns true when it was sent. */
 export function trackEvent(name: string, props?: AnalyticsProps): boolean {
   if (typeof window === "undefined" || config === null || optedOut()) return false;
@@ -43,7 +53,7 @@ export function trackEvent(name: string, props?: AnalyticsProps): boolean {
     url: cleanUrl(window.location.href),
     domain: config.domain,
     referrer: document.referrer ? cleanUrl(document.referrer) : null,
-    ...(props ? { props } : {}),
+    props: { ...props, locale: pageLocale() },
   });
   if (typeof navigator.sendBeacon === "function") {
     return navigator.sendBeacon(config.endpoint, new Blob([body], { type: "text/plain" }));
