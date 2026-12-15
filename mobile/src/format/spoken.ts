@@ -17,7 +17,10 @@ const SPOKEN_CURRENCIES = new Set(["CAD", "USD", "EUR", "GBP"]);
 export function spokenMoney(
   value: MoneyValue,
   locale: MobileLocale,
-  { currency = HOME_CURRENCY }: { currency?: string } = {},
+  {
+    currency = HOME_CURRENCY,
+    sign = "auto",
+  }: { currency?: string; sign?: "auto" | "always" | "never" } = {},
 ): string {
   const cents = BigInt(toCents(moneyDecimal(value)));
   const negative = cents < 0n;
@@ -43,5 +46,11 @@ export function spokenMoney(
     });
     text = message(locale, "mobileUi.spokenMoney.join", { whole: text, cents: centsText });
   }
-  return negative ? message(locale, "mobileUi.spokenMoney.negative", { amount: text }) : text;
+  if (negative && sign !== "never") {
+    return message(locale, "mobileUi.spokenMoney.negative", { amount: text });
+  }
+  if (!negative && abs > 0n && sign === "always") {
+    return message(locale, "mobileUi.spokenMoney.positive", { amount: text });
+  }
+  return text;
 }

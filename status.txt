@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2455   Remaining: 332   Progress: 88.09%
+TOTAL ATOMIC TASKS: 2787   Completed: 2456   Remaining: 331   Progress: 88.12%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3168,7 +3168,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-01-T03 — Tooling: ESLint (expo + a11y plugin), Prettier, tsc, Knip, Husky/lint-staged, commitlint; Jest (jest-expo) + RNTL configured with one sample test
 ✅ Y-01-T04 — Design tokens pipeline: Style Dictionary reads A-10 token JSON → generates mobile/src/theme/tokens.ts (colour, type scale, spacing, radius, elevation) incl. dark mode tokens   [Style Dictionary 5 → mobile/src/theme/tokens.ts (light + dark) from A-10 tokens.json; tokens:check fails on stale; tokens.test.ts 7/7]
 ✅ Y-01-T05 — Theme provider + typography components (Text variants mapping to Dynamic Type / font scale with max multiplier 2.0, reflow-safe)   [ThemeProvider (phone light/dark, font scale) + Text variants, maxFontSizeMultiplier 2.0; theme.test.tsx 6/6 at 100/150/200 %]
-❌ Y-01-T06 — Core components batch 1: Button (primary/secondary/destructive, loading, disabled-with-reason), IconButton, Card, ListRow, StatusChip (text+icon), AmountText (locale, sign, accessible label)
+✅ Y-01-T06 — Core components batch 1: Button (primary/secondary/destructive, loading, disabled-with-reason), IconButton, Card, ListRow, StatusChip (text+icon), AmountText (locale, sign, accessible label)   [Button, IconButton, Card, ListRow, StatusChip, AmountText (spoken amounts, masked); Button.test 9 + display.test 17 (≥44 pt targets, a11y labels, EN/FR)]
 ❌ Y-01-T07 — Core components batch 2: TextField, AmountKeypad field, DateChips + DatePicker, Picker sheet (searchable), Switch, SegmentedFilter, SearchField
 ❌ Y-01-T08 — Feedback components: Skeleton, EmptyState, ErrorState (retry + ref code), OfflineBanner (queue count), Snackbar with Undo, ConfirmSheet (bottom sheet with summary), GatedCard (product name + web link)
 ❌ Y-01-T09 — Storybook React Native setup + Loki visual snapshots in CI (iOS/Android, EN/FR, 100 %/200 %)

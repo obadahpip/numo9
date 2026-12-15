@@ -31,3 +31,4 @@ export {
   type TimeFormat,
 } from "./dates";
 export { formatPercent, type FormatPercentOptions } from "./percent";
+export { makeFormatters, useFormat, type Formatters } from "./useFormat";

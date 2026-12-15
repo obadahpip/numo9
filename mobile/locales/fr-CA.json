@@ -496,6 +496,13 @@
     }
   },
   "mobileUi": {
+    "amount": {
+      "hidden": "Montant masqué",
+      "masked": "••••••"
+    },
+    "button": {
+      "working": "{label}, en cours"
+    },
     "language": {
       "changed": "La langue est maintenant : {language}.",
       "enCA": "English",
@@ -517,6 +524,7 @@
       "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
       "join": "{whole} et {cents}",
       "negative": "moins {amount}",
+      "positive": "plus {amount}",
       "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {dollar américain} other {dollars américains}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {livre sterling} other {livres sterling}}} other {{code}}}"
     }
   },
