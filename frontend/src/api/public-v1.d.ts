@@ -64,6 +64,49 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/public/v1/bank-accounts": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Bank accounts (name, currency, last four digits)
+     * @description Bank accounts: name, type, currency and last four digits — never the full account,
+     *     transit or institution number.
+     */
+    get: operations["bank_accounts_list"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/public/v1/bank-accounts/{public_id}/statement-lines": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Import bank statement lines (duplicates skipped)
+     * @description Import statement lines into a bank account through ``BankStatementSource`` (F-02): the
+     *     same duplicate rule as a statement file — sending the same lines again imports none. Lines
+     *     are imported, never reconciled or posted.
+     */
+    post: operations["bank_statement_lines_import"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/public/v1/bank-transactions": {
     parameters: {
       query?: never;
@@ -1127,6 +1170,25 @@ export interface components {
       /** Format: uuid */
       record_id?: string;
     };
+    BankAccount: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      type: string;
+      currency: string;
+      /** @description Last four digits, may be empty. */
+      last4: string;
+      statement_balance: string | null;
+      /** Format: date */
+      statement_balance_date: string | null;
+      /** Format: date-time */
+      updated_at: string;
+    };
+    BankAccountPage: {
+      data: components["schemas"]["BankAccount"][];
+      has_more: boolean;
+      next_cursor: string | null;
+    };
     BankTransaction: {
       /** Format: uuid */
       id: string;
@@ -1291,6 +1353,8 @@ export interface components {
      */
     BillStatusEnum:
       "draft" | "awaiting_approval" | "awaiting_payment" | "partially_paid" | "paid" | "void";
+    /** @enum {unknown} */
+    BlankEnum: "";
     Category: {
       category: string;
       options: components["schemas"]["Option"][];
@@ -1357,6 +1421,10 @@ export interface components {
       credit_hold_reason?: string;
       statement_pref?: components["schemas"]["StatementPrefEnum"];
       language?: string;
+      document_language?:
+        components["schemas"]["DocumentLanguageEnum"] | components["schemas"]["BlankEnum"];
+      email_language?:
+        components["schemas"]["EmailLanguageEnum"] | components["schemas"]["BlankEnum"];
       custom_fields?: {
         [key: string]: unknown;
       };
@@ -1456,6 +1524,14 @@ export interface components {
      * @enum {string}
      */
     DiscountTypeEnum: "none" | "amount" | "percent";
+    /**
+     * @description * `` - Not chosen
+     *     * `en-ca` - English
+     *     * `fr-ca` - French
+     *     * `bilingual` - Bilingual (English and French)
+     * @enum {string}
+     */
+    DocumentLanguageEnum: "en-ca" | "fr-ca" | "bilingual";
     DocumentLine: {
       /** Format: uuid */
       id: string;
@@ -1475,6 +1551,13 @@ export interface components {
       tax_amount: string;
       amount: string;
     };
+    /**
+     * @description * `` - Same as documents
+     *     * `en-ca` - English
+     *     * `fr-ca` - French
+     * @enum {string}
+     */
+    EmailLanguageEnum: "en-ca" | "fr-ca";
     FiscalYearEnd: {
       month: number;
       day: number;
@@ -1871,6 +1954,10 @@ export interface components {
       credit_hold_reason?: string;
       statement_pref?: components["schemas"]["StatementPrefEnum"];
       language?: string;
+      document_language?:
+        components["schemas"]["DocumentLanguageEnum"] | components["schemas"]["BlankEnum"];
+      email_language?:
+        components["schemas"]["EmailLanguageEnum"] | components["schemas"]["BlankEnum"];
       custom_fields?: {
         [key: string]: unknown;
       };
@@ -2166,6 +2253,34 @@ export interface components {
      * @enum {string}
      */
     SideEnum: "sales" | "purchase";
+    StatementImportOut: {
+      /** Format: uuid */
+      import_id: string;
+      source: string;
+      total: number;
+      new: number;
+      duplicate: number;
+      error: number;
+    };
+    StatementLineInRequest: {
+      /** Format: date */
+      date: string;
+      /**
+       * Format: decimal
+       * @description Signed: positive = money in.
+       */
+      amount: string;
+      description?: string;
+      payee?: string;
+      reference?: string;
+      /** @description The bank's transaction id: the strongest duplicate key. */
+      fitid?: string;
+      /** Format: decimal */
+      balance?: string | null;
+    };
+    StatementLinesInRequest: {
+      lines: components["schemas"]["StatementLineInRequest"][];
+    };
     /**
      * @description * `none` - Don't send statements
      *     * `email` - Email
@@ -3155,6 +3270,393 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  bank_accounts_list: {
+    parameters: {
+      query?: {
+        /** @description next_cursor of the previous page */
+        cursor?: string;
+        /** @description 1–200, default 50 */
+        limit?: number;
+        /** @description Rows changed at or after */
+        updated_since?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BankAccountPage"];
+        };
+      };
+      /** @description Invalid request (validation_failed, malformed_request, invalid_cursor, …) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/validation_failed",
+           *       "status": 400,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "validation_failed",
+           *       "title": "Invalid request",
+           *       "detail": "Some fields are not valid.",
+           *       "errors": {
+           *         "date": [
+           *           {
+           *             "code": "required",
+           *             "message": "This field is required."
+           *           }
+           *         ]
+           *       }
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Missing, invalid, revoked or expired credential (unauthenticated) */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/unauthenticated",
+           *       "status": 401,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "unauthenticated",
+           *       "title": "Unauthenticated",
+           *       "detail": "Missing, invalid, revoked or expired credential."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Product not in the organisation's package, or the organisation is read-only */
+      402: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/product_not_in_package",
+           *       "status": 402,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "product_not_in_package",
+           *       "title": "Product not in package",
+           *       "detail": "This organisation's package does not include Payroll.",
+           *       "product": "payroll",
+           *       "packages": [
+           *         {
+           *           "code": "complete",
+           *           "name": "Complete"
+           *         }
+           *       ]
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Scope missing, or (OAuth for a person) the person lacks the permission */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/scope_missing",
+           *       "status": 403,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "scope_missing",
+           *       "title": "Scope missing",
+           *       "detail": "This credential doesn't have the scope accounting:write."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Not found, or not visible to this credential */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/not_found",
+           *       "status": 404,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "not_found",
+           *       "title": "Not found",
+           *       "detail": "Not found."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Rate limit reached (rate_limited); see Retry-After */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/rate_limited",
+           *       "status": 429,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "rate_limited",
+           *       "title": "Too many requests",
+           *       "detail": "Rate limit reached. Retry after 12 seconds.",
+           *       "retry_after": 12
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  bank_statement_lines_import: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        public_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StatementLinesInRequest"];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StatementImportOut"];
+        };
+      };
+      /** @description Invalid request (validation_failed, malformed_request, invalid_cursor, …) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/validation_failed",
+           *       "status": 400,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "validation_failed",
+           *       "title": "Invalid request",
+           *       "detail": "Some fields are not valid.",
+           *       "errors": {
+           *         "date": [
+           *           {
+           *             "code": "required",
+           *             "message": "This field is required."
+           *           }
+           *         ]
+           *       }
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Missing, invalid, revoked or expired credential (unauthenticated) */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/unauthenticated",
+           *       "status": 401,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "unauthenticated",
+           *       "title": "Unauthenticated",
+           *       "detail": "Missing, invalid, revoked or expired credential."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Product not in the organisation's package, or the organisation is read-only */
+      402: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/product_not_in_package",
+           *       "status": 402,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "product_not_in_package",
+           *       "title": "Product not in package",
+           *       "detail": "This organisation's package does not include Payroll.",
+           *       "product": "payroll",
+           *       "packages": [
+           *         {
+           *           "code": "complete",
+           *           "name": "Complete"
+           *         }
+           *       ]
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Scope missing, or (OAuth for a person) the person lacks the permission */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/scope_missing",
+           *       "status": 403,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "scope_missing",
+           *       "title": "Scope missing",
+           *       "detail": "This credential doesn't have the scope accounting:write."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Not found, or not visible to this credential */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/not_found",
+           *       "status": 404,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "not_found",
+           *       "title": "Not found",
+           *       "detail": "Not found."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Conflict (idempotency_in_progress, a state that refuses the change, …) */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/idempotency_in_progress",
+           *       "status": 409,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "idempotency_in_progress",
+           *       "title": "Request in progress",
+           *       "detail": "A request with this Idempotency-Key is still running."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description If-Match doesn't match the current ETag (precondition_failed) */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/precondition_failed",
+           *       "status": 412,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "precondition_failed",
+           *       "title": "Precondition failed",
+           *       "detail": "The record changed since you read it (ETag mismatch)."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Idempotency-Key reused with another request (idempotency_key_reused) */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/idempotency_key_reused",
+           *       "status": 422,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "idempotency_key_reused",
+           *       "title": "Idempotency key reused",
+           *       "detail": "This Idempotency-Key was used with a different request."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description If-Match required (precondition_required) */
+      428: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/precondition_required",
+           *       "status": 428,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "precondition_required",
+           *       "title": "Precondition required",
+           *       "detail": "Send If-Match with the ETag you read."
+           *     }
+           */
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Rate limit reached (rate_limited); see Retry-After */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "type": "https://numo9.ca/problems/rate_limited",
+           *       "status": 429,
+           *       "instance": "urn:numo9:request:5f0c2a9e1b",
+           *       "code": "rate_limited",
+           *       "title": "Too many requests",
+           *       "detail": "Rate limit reached. Retry after 12 seconds.",
+           *       "retry_after": 12
+           *     }
+           */
           "application/problem+json": components["schemas"]["Problem"];
         };
       };

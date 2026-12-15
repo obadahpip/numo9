@@ -116,6 +116,7 @@ INSTALLED_APPS = [
     "numo9.xero_import",  # T-01 Xero importer — Move to Numo9 (Phase 5)
     "numo9.uat",  # T-02 UAT sign-off sheet (platform data, platform console)
     "numo9.portal",  # O-05 client portal (the free Client portal set)
+    "numo9.companion_apps",  # W-02 companion-app registry, Numo9-owned apps only (ADR-0022)
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -562,6 +563,8 @@ HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("browser",)  # "app" (token) clients arrive with the mobile apps (Phase 7)
 # Links in emails open the web app, which calls the API with the key.
 FRONTEND_URL = env_str("NUMO9_FRONTEND_URL", "http://localhost:3000").rstrip("/")
+# Numo9 Bank reference stub (W-02-T26): a development / demo tool, off unless switched on.
+NUMO9_BANK_STUB_ENABLED = env_bool("NUMO9_BANK_STUB_ENABLED", False)
 # Public website (Q-01 / Q-03): where CMS previews open and the revalidation webhook is sent.
 NUMO9_WEBSITE_URL = env_str("NUMO9_WEBSITE_URL", FRONTEND_URL).rstrip("/")
 # On-publish revalidation webhook (Q-03-T09): HMAC secret shared with the website (empty = not
@@ -1001,6 +1004,16 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.yearend.daily": {
         "task": "numo9.yearend.daily",
         "schedule": crontab(minute=17),
+    },
+    # Companion-app add-ons (W-02-T11): apply add-on starts / ends from the outbox.
+    "numo9.companion_apps.addon_billing": {
+        "task": "numo9.companion_apps.addon_billing",
+        "schedule": crontab(minute="*/5"),
+    },
+    # Companion-app versions (W-02-T13): installations past a retired version's deadline.
+    "numo9.companion_apps.enforce_retirement": {
+        "task": "numo9.companion_apps.enforce_retirement",
+        "schedule": crontab(hour=4, minute=17),
     },
     # Lead retention (Q-02-T09): anonymise old leads, delete old spam — daily at 03:41.
     "numo9.leads.retention": {

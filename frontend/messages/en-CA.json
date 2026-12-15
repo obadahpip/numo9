@@ -2349,7 +2349,8 @@
       "uat": "UAT",
       "operations": "Operations",
       "translations": "Translations",
-      "cutover": "Cut-over"
+      "cutover": "Cut-over",
+      "companionApps": "Companion apps"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2792,6 +2793,55 @@
       "doneToast": "{key}: {status, select, running {started} done {done} rolled_back {rolled back} skipped {skipped} pending {reopened} other {{status}}}.",
       "readOnly": "You can read the checklist; running it needs the cut-over permission.",
       "stepHead": "{key} · {phase}"
+    },
+    "companionApps": {
+      "approve": "Approve version",
+      "approvedBy": "Approved by {name} on {date}",
+      "back": "All companion apps",
+      "badJson": "This isn't valid JSON yet.",
+      "changeStatus": "App status",
+      "col": {
+        "app": "App",
+        "installs": "Installations",
+        "organisation": "Organisation",
+        "status": "Status",
+        "version": "Version"
+      },
+      "crumb": "Platform console · Companion apps",
+      "empty": "No apps registered yet. Register Numo9 Bank's manifest below.",
+      "installations": "Installations",
+      "intro": "Numo9's own apps only: register a manifest, approve its version, link it to its product, and switch an app off at once if needed. Third-party publishers can't be registered.",
+      "killReason": "Reason (shown in the audit log)",
+      "killSwitch": "Kill switch: refuse every installation's calls now",
+      "lintOk": "The manifest passes every check.",
+      "lintProblems": "{count, plural, one {# problem} other {# problems}} to fix",
+      "loadFailed": "The registry couldn't be loaded.",
+      "manifest": "Manifest (JSON)",
+      "manifestHint": "Checked as you type: scopes, feature keys, French texts, publisher. Ctrl+S registers it.",
+      "newVersion": "New version",
+      "no": "not included",
+      "noInstallations": "No organisation has installed this app.",
+      "notSold": "not sold",
+      "open": "Open {name}",
+      "price": "CAD {price}/month",
+      "product": "Product {code} · founding offer: {founding} · add-on: {price}",
+      "register": "Register manifest",
+      "registered": "{name} {version} registered as a draft. Approve it to make it live.",
+      "retry": "Try again",
+      "sandbox": "demo sandbox",
+      "saved": "Saved.",
+      "status": {
+        "approved": "Approved",
+        "available": "Available",
+        "draft": "Draft",
+        "planned": "Planned",
+        "retired": "Retired"
+      },
+      "switchedOff": "Switched off",
+      "title": "Companion apps",
+      "versionOff": "Switch this version off",
+      "versions": "Versions",
+      "yes": "included"
     }
   },
   "contacts": {
@@ -3654,7 +3704,8 @@
       "province": "Province",
       "status": "Status",
       "tags": "Tags",
-      "unfiled": "Unfiled"
+      "unfiled": "Unfiled",
+      "apps": "Numo9 apps"
     },
     "create": {
       "body": "Starts the client’s trial, assigned to your practice. You can invite the owner afterwards.",
@@ -3691,7 +3742,8 @@
       "status": "Status",
       "tag": "Tags",
       "trialEnding": "Trial ending in 7 days",
-      "unfiled": "Unfiled returns"
+      "unfiled": "Unfiled returns",
+      "app": "Numo9 apps installed"
     },
     "filters": {
       "button": "Filters",
@@ -8525,7 +8577,8 @@
     "settingsDevelopers": "Settings: Developers",
     "taxPayments": "Tax payments",
     "moveToNumo9": "Move to Numo9",
-    "settingsDocumentTemplates": "Settings: Document templates"
+    "settingsDocumentTemplates": "Settings: Document templates",
+    "settingsApps": "Settings: Numo9 apps"
   },
   "sales": {
     "credit": {
@@ -9598,7 +9651,8 @@
       "taxPaymentRoute": "Tax payment route",
       "payments": "Online payments",
       "developers": "Developers",
-      "documentTemplates": "Document templates"
+      "documentTemplates": "Document templates",
+      "apps": "Numo9 apps"
     },
     "registrations": {
       "actions": "Actions",
@@ -16111,5 +16165,108 @@
     "stageChip": "{stage} ({count, number})",
     "stages": "Stages",
     "title": "Migrations from Xero"
+  },
+  "numo9Apps": {
+    "byNumo9": "By Numo9",
+    "comingSoonNote": "Coming soon — {name}. Tell us what you need",
+    "empty": "No Numo9 apps yet",
+    "emptyBody": "Numo9's own apps will appear here as they are released.",
+    "filterAll": "All apps",
+    "filterAvailable": "Not installed",
+    "filterInstalled": "Installed",
+    "filterLabel": "Show",
+    "intro": "Apps built and run by Numo9 that extend your books. Each one lists exactly what it can read and change, and you can remove it in two clicks.",
+    "listLabel": "Numo9 apps — use the arrow keys to move between apps, Enter to open one",
+    "loadFailed": "Numo9 apps couldn't be loaded.",
+    "noneInFilter": "No apps match this filter.",
+    "open": "Open {name}",
+    "pendingConsent": "Needs your approval",
+    "retry": "Try again",
+    "state": {
+      "addon": "Add-on — CAD {price}/month",
+      "comingSoon": "Coming soon",
+      "included": "Included in your package",
+      "installed": "Installed",
+      "suspended": "Switched off",
+      "unavailable": "Not available"
+    },
+    "title": "Numo9 apps",
+    "consent": {
+      "cancel": "Cancel",
+      "check": "I allow {name} to do the things listed above",
+      "close": "Close",
+      "confirm": "Install app",
+      "confirmHint": "Ctrl+Enter installs once you've ticked the box.",
+      "failed": "{name} couldn't be installed. Try again in a moment.",
+      "installed": "{name} installed",
+      "installing": "Installing…",
+      "intro": "{name} will be able to do exactly this in {organisation}, and nothing else:",
+      "title": "Install {name}?"
+    },
+    "detail": {
+      "back": "All Numo9 apps",
+      "billing": "Billing",
+      "canDo": "What {name} can do",
+      "comingSoon": "{name} is coming soon: it can't be installed yet.",
+      "install": "Install",
+      "installShortcut": "Shortcut: I",
+      "installedSince": "Installed by {person} on {date} · version {version}",
+      "notFound": "This Numo9 app doesn't exist.",
+      "read": "read",
+      "resume": "Turn back on",
+      "resumedToast": "{name} turned back on",
+      "sandboxNote": "Demo sandbox: this app works only with the demo organisation's data.",
+      "suspend": "Switch off",
+      "suspendedNote": "{name} is switched off for this organisation: its calls are refused and its webhooks wait.",
+      "suspendedToast": "{name} switched off",
+      "write": "write"
+    },
+    "thisOrganisation": "this organisation",
+    "toastRegion": "Notifications ({hotkey})",
+    "upgrade": {
+      "all": "With them, {name} will be able to:",
+      "approve": "Approve",
+      "approved": "{name} updated to version {version}",
+      "banner": "{name} needs {count, plural, one {one new permission} other {# new permissions}}",
+      "deadline": "The current version keeps working until {date}.",
+      "intro": "Version {version} adds:",
+      "review": "Review",
+      "title": "New permissions for {name}"
+    },
+    "uninstall": {
+      "button": "Uninstall",
+      "confirm": "Uninstall now",
+      "done": "{name} uninstalled",
+      "failed": "{name} couldn't be uninstalled. Try again in a moment.",
+      "stays": "What stays",
+      "stops": "What stops",
+      "title": "Uninstall {name}?",
+      "working": "Uninstalling…"
+    },
+    "activity": {
+      "abandoned": "Not sent",
+      "attempt": "Attempt",
+      "calls": "API calls",
+      "delivered": "Delivered",
+      "deliveries": "Webhook deliveries",
+      "deliveryFailed": "Failed",
+      "event": "Event",
+      "failing": "Failing",
+      "health": "Health",
+      "healthy": "Healthy",
+      "idle": "No activity yet",
+      "lastCall": "Last call {date}",
+      "loadFailed": "The activity couldn't be loaded.",
+      "noCalls": "The app hasn't called Numo9 yet.",
+      "noDeliveries": "No webhook deliveries yet.",
+      "request": "Request",
+      "result": "Result",
+      "scheduled": "Scheduled",
+      "status": "Status",
+      "suspended": "Switched off",
+      "time": "Time (ms)",
+      "title": "Activity",
+      "when": "When"
+    }
   }
 }

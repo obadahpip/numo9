@@ -74,6 +74,7 @@ nav:
       - "Organisation admin guide": guides/organisation-admin.md
       - "Accountant guide — part 1": guides/accountant-part-1.md
       - "Accountant guide — part 2": guides/accountant-part-2.md
+      - "Building a Numo9 companion app": guides/companion-apps.md
   - Go-live:
       - "Cut-over plan": golive/cutover-plan.md
       - "Parallel-run reconciliation": golive/parallel-run.md
@@ -132,6 +133,7 @@ nav:
       - "ADR-0019 — Public API versioning and webhooks": adr/0019-public-api-versioning-and-webhooks.md
       - "ADR-0020 — Stripe Connect topology": adr/0020-stripe-connect-topology.md
       - "ADR-0021 — i18n architecture": adr/0021-i18n-architecture.md
+      - "ADR-0022 — Companion apps": adr/0022-companion-apps.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -306,6 +308,7 @@ nav:
           - "Bulk actions (bulk)": reference/schema/bulk.md
           - "Receipt and bill capture (capture)": reference/schema/capture.md
           - "Product catalogue (catalogue)": reference/schema/catalogue.md
+          - "Companion apps (companion_apps)": reference/schema/companion_apps.md
           - "Contacts (contacts)": reference/schema/contacts.md
           - "Conversion balances (conversion)": reference/schema/conversion.md
           - "Corporate tax (corptax)": reference/schema/corptax.md

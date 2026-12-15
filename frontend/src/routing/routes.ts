@@ -380,6 +380,12 @@ const labels = defineMessages({
     defaultMessage: "Settings: Developers",
     description: "Settings section (W-01-T28: API keys, OAuth apps, webhooks, request log)",
   },
+  settingsApps: {
+    id: "routes.settingsApps",
+    defaultMessage: "Settings: Numo9 apps",
+    description:
+      "Settings section (W-02-T19: Numo9's own companion apps — install, uninstall, activity)",
+  },
   settingsNotifications: {
     id: "routes.settingsNotifications",
     defaultMessage: "Settings: Notifications",
@@ -481,6 +487,11 @@ const sectionLabels = defineMessages({
   developers: {
     id: "settings.nav.developers",
     defaultMessage: "Developers",
+    description: "Settings section",
+  },
+  apps: {
+    id: "settings.nav.apps",
+    defaultMessage: "Numo9 apps",
     description: "Settings section",
   },
   notifications: {
@@ -1214,6 +1225,15 @@ export const ORG_MODULES: readonly OrgModule[] = [
     label: labels.settingsDevelopers,
     sectionLabel: sectionLabels.developers,
     aliases: ["developers/settings", "settings/api", "settings/api-keys", "settings/webhooks"],
+  },
+  {
+    // W-02-T19: Numo9's own companion apps (Numo9 Bank, Receipts, Commerce) — every organisation;
+    // what an installed app may do is its scopes and its own product (ADR-0022).
+    path: "settings/apps",
+    feature: CORE,
+    label: labels.settingsApps,
+    sectionLabel: sectionLabels.apps,
+    aliases: ["apps", "numo9-apps", "connected-apps", "settings/connected-apps", "app-store"],
   },
   {
     path: "settings/notifications",

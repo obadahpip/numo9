@@ -2349,7 +2349,8 @@
       "uat": "UAT",
       "operations": "Exploitation",
       "translations": "Traductions",
-      "cutover": "Bascule"
+      "cutover": "Bascule",
+      "companionApps": "Applications compagnes"
     },
     "payrollEditions": {
       "actions": "Actions",
@@ -2792,6 +2793,55 @@
       "doneToast": "{key} : {status, select, running {commencée} done {terminée} rolled_back {annulée} skipped {sautée} pending {rouverte} other {{status}}}.",
       "readOnly": "Vous pouvez consulter la liste; l’exécuter exige la permission de bascule.",
       "stepHead": "{key} · {phase}"
+    },
+    "companionApps": {
+      "approve": "Approuver la version",
+      "approvedBy": "Approuvée par {name} le {date}",
+      "back": "Toutes les applications compagnes",
+      "badJson": "Ce n'est pas encore du JSON valide.",
+      "changeStatus": "Statut de l'application",
+      "col": {
+        "app": "Application",
+        "installs": "Installations",
+        "organisation": "Organisation",
+        "status": "Statut",
+        "version": "Version"
+      },
+      "crumb": "Console de la plateforme · Applications compagnes",
+      "empty": "Aucune application enregistrée pour l'instant. Enregistrez le manifeste de Numo9 Banque ci-dessous.",
+      "installations": "Installations",
+      "intro": "Les applications de Numo9 seulement : enregistrez un manifeste, approuvez sa version, liez-la à son produit et désactivez une application sur-le-champ au besoin. Aucun éditeur tiers ne peut être enregistré.",
+      "killReason": "Raison (inscrite au journal d'audit)",
+      "killSwitch": "Interrupteur d'urgence : refuser dès maintenant les appels de toutes les installations",
+      "lintOk": "Le manifeste réussit toutes les vérifications.",
+      "lintProblems": "{count, plural, one {# problème} other {# problèmes}} à corriger",
+      "loadFailed": "Impossible de charger le registre.",
+      "manifest": "Manifeste (JSON)",
+      "manifestHint": "Vérifié pendant la saisie : autorisations, clés de fonctionnalité, textes français, éditeur. Ctrl+S l'enregistre.",
+      "newVersion": "Nouvelle version",
+      "no": "non incluse",
+      "noInstallations": "Aucune organisation n'a installé cette application.",
+      "notSold": "non vendue",
+      "open": "Ouvrir {name}",
+      "price": "{price} $ par mois",
+      "product": "Produit {code} · offre des fondateurs : {founding} · module complémentaire : {price}",
+      "register": "Enregistrer le manifeste",
+      "registered": "{name} {version} est enregistrée comme brouillon. Approuvez-la pour la mettre en service.",
+      "retry": "Réessayer",
+      "sandbox": "bac à sable de démonstration",
+      "saved": "Enregistré.",
+      "status": {
+        "approved": "Approuvée",
+        "available": "Offerte",
+        "draft": "Brouillon",
+        "planned": "Prévue",
+        "retired": "Retirée"
+      },
+      "switchedOff": "Désactivée",
+      "title": "Applications compagnes",
+      "versionOff": "Désactiver cette version",
+      "versions": "Versions",
+      "yes": "incluse"
     }
   },
   "contacts": {
@@ -3654,7 +3704,8 @@
       "province": "Province",
       "status": "Statut",
       "tags": "Étiquettes",
-      "unfiled": "Non produites"
+      "unfiled": "Non produites",
+      "apps": "Applications Numo9"
     },
     "create": {
       "body": "Démarre l’essai du client, assigné à votre cabinet. Vous pourrez inviter le propriétaire ensuite.",
@@ -3691,7 +3742,8 @@
       "status": "Statut",
       "tag": "Étiquettes",
       "trialEnding": "Essai se terminant dans 7 jours",
-      "unfiled": "Déclarations non produites"
+      "unfiled": "Déclarations non produites",
+      "app": "Applications Numo9 installées"
     },
     "filters": {
       "button": "Filtres",
@@ -8525,7 +8577,8 @@
     "settingsDevelopers": "Paramètres : Développeurs",
     "taxPayments": "Paiements fiscaux",
     "moveToNumo9": "Passer à Numo9",
-    "settingsDocumentTemplates": "Paramètres : Modèles de documents"
+    "settingsDocumentTemplates": "Paramètres : Modèles de documents",
+    "settingsApps": "Paramètres : Applications Numo9"
   },
   "sales": {
     "credit": {
@@ -9598,7 +9651,8 @@
       "taxPaymentRoute": "Mode de paiement des taxes et impôts",
       "payments": "Paiements en ligne",
       "developers": "Développeurs",
-      "documentTemplates": "Modèles de documents"
+      "documentTemplates": "Modèles de documents",
+      "apps": "Applications Numo9"
     },
     "registrations": {
       "actions": "Actions",
@@ -16111,5 +16165,108 @@
     "stageChip": "{stage} ({count, number})",
     "stages": "Étapes",
     "title": "Migrations depuis Xero"
+  },
+  "numo9Apps": {
+    "byNumo9": "Par Numo9",
+    "comingSoonNote": "Bientôt offerte — {name}. Dites-nous ce dont vous avez besoin",
+    "empty": "Aucune application Numo9 pour l'instant",
+    "emptyBody": "Les applications de Numo9 s'afficheront ici à mesure qu'elles seront offertes.",
+    "filterAll": "Toutes les applications",
+    "filterAvailable": "Non installées",
+    "filterInstalled": "Installées",
+    "filterLabel": "Afficher",
+    "intro": "Des applications conçues et exploitées par Numo9 qui complètent votre comptabilité. Chacune indique exactement ce qu'elle peut consulter et modifier, et vous pouvez la retirer en deux clics.",
+    "listLabel": "Applications Numo9 — utilisez les flèches pour passer d'une application à l'autre et Entrée pour en ouvrir une",
+    "loadFailed": "Impossible de charger les applications Numo9.",
+    "noneInFilter": "Aucune application ne correspond à ce filtre.",
+    "open": "Ouvrir {name}",
+    "pendingConsent": "Votre approbation est requise",
+    "retry": "Réessayer",
+    "state": {
+      "addon": "Module complémentaire — {price} $ par mois",
+      "comingSoon": "Bientôt offerte",
+      "included": "Incluse dans votre forfait",
+      "installed": "Installée",
+      "suspended": "Désactivée",
+      "unavailable": "Non offerte"
+    },
+    "title": "Applications Numo9",
+    "consent": {
+      "cancel": "Annuler",
+      "check": "J'autorise {name} à faire ce qui est indiqué ci-dessus",
+      "close": "Fermer",
+      "confirm": "Installer l'application",
+      "confirmHint": "Ctrl+Entrée lance l'installation une fois la case cochée.",
+      "failed": "Impossible d'installer {name}. Réessayez dans un moment.",
+      "installed": "{name} est installée",
+      "installing": "Installation…",
+      "intro": "{name} pourra faire exactement ce qui suit dans {organisation}, et rien d'autre :",
+      "title": "Installer {name}?"
+    },
+    "detail": {
+      "back": "Toutes les applications Numo9",
+      "billing": "Facturation",
+      "canDo": "Ce que {name} peut faire",
+      "comingSoon": "{name} sera bientôt offerte : elle ne peut pas encore être installée.",
+      "install": "Installer",
+      "installShortcut": "Raccourci : I",
+      "installedSince": "Installée par {person} le {date} · version {version}",
+      "notFound": "Cette application Numo9 n'existe pas.",
+      "read": "lecture",
+      "resume": "Réactiver",
+      "resumedToast": "{name} est réactivée",
+      "sandboxNote": "Bac à sable de démonstration : cette application fonctionne uniquement avec les données de l'organisation de démonstration.",
+      "suspend": "Désactiver",
+      "suspendedNote": "{name} est désactivée pour cette organisation : ses appels sont refusés et ses webhooks sont en attente.",
+      "suspendedToast": "{name} est désactivée",
+      "write": "écriture"
+    },
+    "thisOrganisation": "cette organisation",
+    "toastRegion": "Notifications ({hotkey})",
+    "upgrade": {
+      "all": "Avec celles-ci, {name} pourra :",
+      "approve": "Approuver",
+      "approved": "{name} est passée à la version {version}",
+      "banner": "{name} a besoin {count, plural, one {d'une nouvelle autorisation} other {de # nouvelles autorisations}}",
+      "deadline": "La version actuelle continue de fonctionner jusqu'au {date}.",
+      "intro": "La version {version} ajoute :",
+      "review": "Examiner",
+      "title": "Nouvelles autorisations pour {name}"
+    },
+    "uninstall": {
+      "button": "Désinstaller",
+      "confirm": "Désinstaller maintenant",
+      "done": "{name} est désinstallée",
+      "failed": "Impossible de désinstaller {name}. Réessayez dans un moment.",
+      "stays": "Ce qui est conservé",
+      "stops": "Ce qui s'arrête",
+      "title": "Désinstaller {name}?",
+      "working": "Désinstallation…"
+    },
+    "activity": {
+      "abandoned": "Non envoyé",
+      "attempt": "Tentative",
+      "calls": "Appels à l'API",
+      "delivered": "Livré",
+      "deliveries": "Envois de webhooks",
+      "deliveryFailed": "Échec",
+      "event": "Événement",
+      "failing": "En échec",
+      "health": "État",
+      "healthy": "Fonctionne bien",
+      "idle": "Aucune activité pour l'instant",
+      "lastCall": "Dernier appel : {date}",
+      "loadFailed": "Impossible de charger l'activité.",
+      "noCalls": "L'application n'a pas encore communiqué avec Numo9.",
+      "noDeliveries": "Aucun envoi de webhook pour l'instant.",
+      "request": "Requête",
+      "result": "Résultat",
+      "scheduled": "Planifié",
+      "status": "Statut",
+      "suspended": "Désactivée",
+      "time": "Durée (ms)",
+      "title": "Activité",
+      "when": "Moment"
+    }
   }
 }

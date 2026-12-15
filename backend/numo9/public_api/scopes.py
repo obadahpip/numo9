@@ -70,6 +70,16 @@ SCOPES: dict[str, Scope] = {
         ),
         Scope("finance:read", "finance", "read", _("Finance — read"), _("Read loans")),
         Scope(
+            "bank_statements:write",
+            "accounting",
+            "write",
+            _("Bank statements — import"),
+            _(
+                "Read bank accounts (name, currency, last four digits) and import bank statement "
+                "lines — duplicates are skipped, nothing is reconciled or posted"
+            ),
+        ),
+        Scope(
             "files:write",
             "accounting",
             "write",

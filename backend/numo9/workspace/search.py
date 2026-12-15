@@ -14,7 +14,8 @@ BN first) unless a sort is chosen.
 
 **Filters** — any of several values within a filter (OR), every filter together (AND):
 ``package``, ``status``, ``province``, ``fye`` (month), ``gst_cycle``, ``payroll``, ``overdue``,
-``unfiled`` (``yes`` / ``no``), ``tag`` and ``group`` (V-02-T08: a group's public id; an
+``unfiled`` (``yes`` / ``no``), ``tag``, ``app`` (W-02-T24: an installed Numo9 app's key) and
+``group`` (V-02-T08: a group's public id; an
 organisation in the group **or any of its sub-groups** matches). The practice dashboard's
 drill-downs (V-04-T07) add ``trial_ending`` (a trial ending within 7 days), ``bn_missing``,
 ``lock_missing`` (no lock date on any module) and ``mine`` (the organisations the user is assigned
@@ -69,7 +70,16 @@ VALUE_FILTERS: dict[str, str] = {
     "fye": "fye_month",
     "gst_cycle": "gst_cycle",
 }
-FILTERS: tuple[str, ...] = (*VALUE_FILTERS, *BOOLEAN_FILTERS, *DYNAMIC_FILTERS, "tag", "group")
+FILTERS: tuple[str, ...] = (
+    *VALUE_FILTERS,
+    *BOOLEAN_FILTERS,
+    *DYNAMIC_FILTERS,
+    "tag",
+    "group",
+    "app",  # W-02-T24: organisations with a Numo9 app installed (any of the chosen keys)
+)
+#: Filters whose row value is a set (the row matches when it holds any chosen value).
+SET_FILTERS: frozenset[str] = frozenset({"tag", "group", "app"})
 #: Every yes/no filter (static and per request).
 YES_NO_FILTERS: frozenset[str] = frozenset({*BOOLEAN_FILTERS, *DYNAMIC_FILTERS})
 
@@ -291,6 +301,10 @@ class DirectoryQuery:
                 cover |= Q(group__path__startswith=path)
             inside = OrgGroupMembership.objects.filter(group__practice=self.practice).filter(cover)
             return Q(organisation_id__in=inside.values("organisation_id"))
+        if name == "app":  # any of the chosen Numo9 apps installed (W-02-T24)
+            for key in values:
+                condition |= Q(apps__contains=[key])
+            return condition
         for tag in values:  # tag: any of the chosen tags
             condition |= Q(tags__contains=[tag])
         return condition
@@ -368,6 +382,7 @@ class DirectoryQuery:
         "bn",
         "lock_date",
         "trial_ends_at",
+        "apps",
     )
 
     def groups_of(self) -> tuple[dict[int, set[str]], dict[int, list[str]]]:
@@ -399,6 +414,7 @@ class DirectoryQuery:
                     and trial_ends is not None
                     and start <= trial_ends <= end,
                     "mine": organisation_id in mine,
+                    "app": set(apps or []),
                 }
                 for (
                     status,
@@ -414,6 +430,7 @@ class DirectoryQuery:
                     bn,
                     lock_date,
                     trial_ends,
+                    apps,
                 ) in self._searched().values_list(*self._SLIM)
             ]
         return self._slim_rows
@@ -423,7 +440,7 @@ class DirectoryQuery:
             if name == skip or not values:
                 continue
             value = row[name]
-            if name in ("tag", "group"):
+            if name in SET_FILTERS:
                 if not value & set(values):
                     return False
             elif name in YES_NO_FILTERS:
@@ -458,7 +475,7 @@ class DirectoryQuery:
                 if not self._passes(row, skip=name):
                     continue
                 value = row[name]
-                if name in ("tag", "group"):
+                if name in SET_FILTERS:
                     counts.update(value)
                 elif name in YES_NO_FILTERS:
                     counts[YES if value else NO] += 1

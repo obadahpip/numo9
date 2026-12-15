@@ -26,6 +26,7 @@ export const SETTINGS_HELP: Readonly<Record<string, string>> = {
   "settings/payments": "user-guide/accept-online-payments/",
   "settings/tax-payment-route": "user-guide/pay-your-taxes/",
   "settings/developers": "api/reference/",
+  "settings/apps": `${ADMIN}#numo9-apps`, // W-02 Numo9 apps (detail pages too: settings/apps/…)
 };
 
 export function helpPathFor(section: string): string | undefined {

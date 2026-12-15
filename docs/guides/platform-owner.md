@@ -14,7 +14,7 @@ is never confused with an organisation. Engineering detail is in
 
 | Role | What it opens |
 |---|---|
-| Platform owner | Everything below: catalogue, prices, flags, founding offer, demos, support sign-in, jobs |
+| Platform owner | Everything below: catalogue, prices, companion apps, flags, founding offer, demos, support sign-in, jobs |
 | Platform support | Console (read), background jobs, audit log, support sign-in as a user |
 | Content editor | The public website editor only ([website editor guide](../user-guide/website-editor-guide.md)) |
 
@@ -136,6 +136,24 @@ as "*user* — signed in by *you*".
 
 Every change is in the platform audit log and takes effect on the next page load. Delete a flag
 once the feature is released for everyone and the code no longer checks it.
+
+## Companion apps { #companion-apps }
+
+**How do I publish a Numo9 app (Numo9 Bank, Numo9 Receipts, Numo9 Commerce)?** Console ›
+*Companion apps* (platform owner only; everyone else, organisations included, gets "page not
+found"). Only Numo9-owned apps exist here — a manifest with another publisher is refused with
+"Only Numo9-owned apps can be registered."
+
+| Task | How |
+|---|---|
+| Register an app or a new version | Paste its manifest in *Register manifest*; problems are listed by field as you type (scopes, feature keys, French texts, publisher). The version is saved as a **draft**. |
+| Make a version live | Open the app → *Versions* → *Approve version*. The previous version is retired with a 30-day deadline: installations that need new permissions see "*App* needs one new permission" until an owner or admin approves; after the deadline they are switched off until they do. |
+| Show an app as "Coming soon" | *App status* → Planned. Planned apps (Numo9 Commerce) are never installable. |
+| Stop an app now (incident) | Type the reason, then turn on *Kill switch*: every installation's calls are refused on the next request and webhooks wait. Turn it off to restore. A single bad version has its own switch. |
+| See who uses it | *Installations* lists the organisations (demo sandboxes marked, and left out of the counts). |
+
+The three first apps are registered by `python manage.py seed_companion_apps` (deploy step).
+Engineering detail: [Building a Numo9 companion app](companion-apps.md).
 
 ## Background jobs
 

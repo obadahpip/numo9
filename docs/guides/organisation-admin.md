@@ -147,6 +147,32 @@ the owner only.
 During the free trial a chip in the header shows the days left; when the trial ends unpaid the
 organisation becomes read-only (nothing is deleted) until a package is chosen.
 
+## Numo9 apps { #numo9-apps }
+
+**How do I add Numo9 Bank (or another Numo9 app)?** Settings › *Numo9 apps* — owners and admins
+install and remove apps; everyone else, your accountant included, can see what is installed. Every
+app here is built and run by Numo9: there are no third-party apps and no advertising.
+
+Each tile says where the app stands: *Installed*, *Included in your package*, *Add-on — CAD
+x/month*, *Coming soon* (not installable yet — tell us what you need) or *Not available* with the
+reason and what to do.
+
+1. Open the app (shortcut **I** installs). The page lists exactly what the app can read and what it
+   can change (marked *write*) and what it does to your bill.
+2. *Install* → tick "I allow … to do the things listed above" → *Install app* (or Ctrl+Enter).
+   Your consent is recorded with your name and the time. Installing isn't possible while the
+   subscription is read-only or waiting for a payment.
+3. When a new version asks for more, a banner says "*App* needs one new permission": *Review* →
+   *Approve*. Until you approve, the app keeps working with what you allowed before.
+
+**Activity** on the app's page lists its calls to Numo9 and its webhook deliveries. When its last
+attempts fail the health turns red with what to do, and owners and admins get a notification.
+
+**Switch off** stops the app for this organisation at once (its calls are refused, nothing is
+lost); *Turn back on* restores it. **Uninstall** (shortcut **U**) stops its access, syncing and
+webhooks immediately — everything it already created (for example imported statement lines)
+stays in your books.
+
 ## Other settings
 
 | Page | What |

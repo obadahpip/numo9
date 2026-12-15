@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://numo9.ca/schemas/companion-app-manifest/1.json",
+  "title": "Numo9 companion-app manifest",
+  "description": "What a Numo9-owned companion app is and what it may do (W-02-T02, ADR-0022). Only publisher 'numo9' is accepted: there is no third-party marketplace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "version",
+    "name",
+    "description",
+    "publisher",
+    "scopes",
+    "webhooks",
+    "product_key",
+    "redirect_uris",
+    "icon",
+    "status"
+  ],
+  "$defs": {
+    "texts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "fr"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "fr": { "type": "string", "minLength": 1, "maxLength": 600 }
+      }
+    },
+    "https_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s/$.?#][^\\s]*$",
+      "maxLength": 2000
+    }
+  },
+  "properties": {
+    "schema_version": { "const": 1 },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,29}$",
+      "description": "Stable identifier, e.g. 'bank'. Never changes; the product is app.<key>."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Semantic version of this manifest, e.g. 1.0.0."
+    },
+    "name": {
+      "allOf": [{ "$ref": "#/$defs/texts" }],
+      "properties": {
+        "en": { "maxLength": 60 },
+        "fr": { "maxLength": 60 }
+      }
+    },
+    "description": { "$ref": "#/$defs/texts" },
+    "publisher": {
+      "const": "numo9",
+      "description": "Always numo9: only Numo9-owned apps can be registered."
+    },
+    "scopes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z_]+:[a-z_]+$" },
+      "uniqueItems": true,
+      "maxItems": 30
+    },
+    "webhooks": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "events"],
+        "properties": {
+          "url": { "$ref": "#/$defs/https_url" },
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_.]+$" }
+          }
+        }
+      }
+    },
+    "product_key": {
+      "type": "string",
+      "pattern": "^app\\.[a-z][a-z0-9_]*$",
+      "description": "The U-01 product of the app (kind companion): app.<key>."
+    },
+    "feature_keys": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^app\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*\\.(read|write|approve)$" }
+    },
+    "redirect_uris": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 10,
+      "items": { "$ref": "#/$defs/https_url" }
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,39}$",
+      "description": "Name of a design-system icon (bank, receipt, storefront…)."
+    },
+    "status": {
+      "enum": ["draft", "available", "planned", "retired"],
+      "description": "draft: being built; available: installable; planned: 'Coming soon', never installable; retired."
+    },
+    "included_in_founding": {
+      "type": "boolean",
+      "description": "The founding-1,000 'all products' rule (U-08) covers this app. Default true."
+    },
+    "addon_price_monthly": {
+      "type": ["string", "null"],
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.[0-9]{2}$",
+      "description": "Monthly add-on price in CAD ('0.00' allowed); null: not sold as an add-on."
+    },
+    "platforms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["web", "ios", "android", "background"] }
+    }
+  }
+}

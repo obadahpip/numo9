@@ -21,13 +21,14 @@ A scope belongs to one product of the catalogue. A call needs the operation's sc
 
 | Scope | Product | Access | What it allows | Operations | Feature keys |
 |---|---|---|---|---|---|
-| `accounting:read` | accounting | read | Read the organisation, accounts, contacts, items, invoices, bills, payments, journals, bank transactions and reports | 24 | `accounting.banking.read`, `accounting.bills.read`, `accounting.chart_of_accounts.read`, `accounting.contacts.read`, `accounting.credit_notes.read`, `accounting.items_basic.read`, `accounting.journals.read`, `accounting.payments_received.read`, `accounting.reports.read`, `accounting.sales_invoices.read` |
+| `accounting:read` | accounting | read | Read the organisation, accounts, contacts, items, invoices, bills, payments, journals, bank transactions and reports | 25 | `accounting.banking.read`, `accounting.bills.read`, `accounting.chart_of_accounts.read`, `accounting.contacts.read`, `accounting.credit_notes.read`, `accounting.items_basic.read`, `accounting.journals.read`, `accounting.payments_received.read`, `accounting.reports.read`, `accounting.sales_invoices.read` |
 | `accounting:write` | accounting | write | Create and change contacts, items, invoices (as revisions once posted), bills and payments | 15 | `accounting.bills.approve`, `accounting.bills.write`, `accounting.contacts.write`, `accounting.items_basic.write`, `accounting.payments_received.write`, `accounting.sales_invoices.approve`, `accounting.sales_invoices.write` |
 | `tax:read` | tax | read | Read tax codes and tax payments | 3 | `tax.codes.read`, `tax.returns.read` |
 | `payroll:read` | payroll | read | Read pay-run summaries (no SIN or bank details) | 2 | `payroll.core.read` |
 | `inventory:read` | inventory | read | Read stock levels and stock movements | 1 | `inventory.items.read` |
 | `inventory:write` | inventory | write | Create and change inventory items | 0 | — |
 | `finance:read` | finance | read | Read loans | 0 | — |
+| `bank_statements:write` | accounting | write | Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted | 1 | `accounting.banking.write` |
 | `files:write` | accounting | write | Upload attachments to records and the documents inbox | 1 | `accounting.documents.write` |
 | `webhooks:manage` | accounting | manage | Add, change and remove webhook endpoints | 0 | — |
 
@@ -40,6 +41,8 @@ A scope belongs to one product of the catalogue. A call needs the operation's sc
 | GET | `/api/public/v1/journals` | `accounting:read` | `accounting.journals.read` | `journals_list` | Posted journals with their lines |
 | GET | `/api/public/v1/journals/{public_id}` | `accounting:read` | `accounting.journals.read` | `journals_get` | One journal |
 | GET | `/api/public/v1/tracking` | `accounting:read` | `accounting.journals.read` | `tracking_list` | Tracking categories and options in use |
+| GET | `/api/public/v1/bank-accounts` | `accounting:read` | `accounting.banking.read` | `bank_accounts_list` | Bank accounts (name, currency, last four digits) |
+| POST | `/api/public/v1/bank-accounts/{public_id}/statement-lines` | `bank_statements:write` | `accounting.banking.write` | `bank_statement_lines_import` | Import bank statement lines (duplicates skipped) |
 | GET | `/api/public/v1/bank-transactions` | `accounting:read` | `accounting.banking.read` | `bank_transactions_list` | Bank transactions (spend and receive money) |
 | GET | `/api/public/v1/bank-transactions/{public_id}` | `accounting:read` | `accounting.banking.read` | `bank_transactions_get` | One bank transaction |
 | GET | `/api/public/v1/bills` | `accounting:read` | `accounting.bills.read` | `bills_list` | Supplier bills |

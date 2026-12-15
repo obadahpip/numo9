@@ -79,6 +79,12 @@ urlpatterns = [
         banking.BankTransactionDetail.as_view(),
         name="bank-transaction",
     ),
+    path("bank-accounts", banking.BankAccountList.as_view(), name="bank-accounts"),
+    path(
+        "bank-accounts/<uuid:public_id>/statement-lines",
+        banking.StatementLinesImport.as_view(),
+        name="bank-statement-lines",
+    ),
     path("tax-payments", tax_payments.TaxPaymentList.as_view(), name="tax-payments"),
     path("pay-runs", payroll.PayRunList.as_view(), name="pay-runs"),
     path("pay-runs/<uuid:public_id>", payroll.PayRunDetail.as_view(), name="pay-run"),

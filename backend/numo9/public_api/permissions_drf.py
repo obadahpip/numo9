@@ -5,6 +5,8 @@ public view enforce its declaration (``rbac.E003``); the semantics are the publi
 
 - ``PUBLIC`` — no credential needed (the API root, the 404 view);
 - anything else needs a valid credential (``request.auth`` is a ``Principal``), else **401**;
+- the principal guards of ``guards.PRINCIPAL_GUARDS`` run next (W-02-T09: a companion-app
+  installation that is suspended / switched off → 403, its app no longer entitled → 402);
 - ``AUTHENTICATED`` — any valid credential (credential introspection);
 - a catalogue permission key — the operation's **scope** (``drf.requires_scope``):
   1. not granted to the credential → **403** ``scope_missing`` naming the scope;
@@ -79,6 +81,9 @@ class PublicApiPermission(RequiresPermission):
         principal = principal_of(request)
         if principal is None:
             raise NotAuthenticated
+        from .guards import run_guards
+
+        run_guards(principal, request)  # W-02-T09: companion-app installation tokens
         if key == AUTHENTICATED:
             return True
         self.check_scope(principal, declared_scope(type(view), method), method)

@@ -219,6 +219,10 @@ def test_platform_allow_list_is_exactly_the_tenancy_and_user_models() -> None:
                 # organisation data.
                 "leads.Lead",
                 "leads.LeadRoutingRule",
+                # Companion-app registry (W-02, ADR-0022): reviewed — Numo9-owned app records and
+                # their approved versions (manifests), no organisation data.
+                "companion_apps.CompanionApp",
+                "companion_apps.AppVersion",
             }
         )
         == PLATFORM_MODELS

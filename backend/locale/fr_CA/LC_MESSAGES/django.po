@@ -34583,3 +34583,313 @@ msgstr "Ces champs personnalisés n’ont pas de libellé français : les lecte
 
 msgid "There's no such sample document."
 msgstr "Il n’y a pas de document exemple de ce type."
+
+# W-02 companion-app registry (ADR-0022)
+msgid "Companion apps"
+msgstr "Applications compagnes"
+
+msgid "This Numo9 app doesn't exist."
+msgstr "Cette application Numo9 n'existe pas."
+
+msgid "This installation doesn't exist in this organisation."
+msgstr "Cette installation n'existe pas dans cette organisation."
+
+msgid "Only the organisation's owner or an admin can install, change or uninstall Numo9 apps."
+msgstr "Seuls le propriétaire ou un administrateur de l'organisation peuvent installer, modifier ou désinstaller des applications Numo9."
+
+msgid "%(app)s is coming soon: it can't be installed yet."
+msgstr "%(app)s sera bientôt offerte : elle ne peut pas encore être installée."
+
+msgid "%(app)s isn't available to install right now. Try again later or contact Numo9 support."
+msgstr "%(app)s ne peut pas être installée pour le moment. Réessayez plus tard ou communiquez avec le soutien de Numo9."
+
+msgid "%(app)s isn't included in your current package. Change your package or contact your accountant."
+msgstr "%(app)s n'est pas incluse dans votre forfait actuel. Changez de forfait ou communiquez avec votre comptable."
+
+msgid "Apps can't be installed while the subscription is read-only or waiting for a payment. Update the payment method in Settings › Subscription, then install %(app)s."
+msgstr "Aucune application ne peut être installée tant que l'abonnement est en lecture seule ou en attente d'un paiement. Mettez à jour le mode de paiement dans Paramètres › Abonnement, puis installez %(app)s."
+
+msgid "Review the permissions %(app)s asks for and confirm them all to install it — the list may have changed since the page was opened."
+msgstr "Examinez les autorisations demandées par %(app)s et confirmez-les toutes pour l'installer — la liste peut avoir changé depuis l'ouverture de la page."
+
+msgid "%(app)s isn't installed in this organisation."
+msgstr "%(app)s n'est pas installée dans cette organisation."
+
+msgid "%(app)s has no new permissions waiting for your approval."
+msgstr "%(app)s n'a aucune nouvelle autorisation en attente de votre approbation."
+
+msgid "%(app)s isn't suspended."
+msgstr "%(app)s n'est pas désactivée."
+
+msgid "%(app)s is switched off for this organisation. An owner or admin can turn it back on in Settings › Numo9 apps."
+msgstr "%(app)s est désactivée pour cette organisation. Le propriétaire ou un administrateur peut la réactiver dans Paramètres › Applications Numo9."
+
+msgid "The version of %(app)s this organisation uses was retired. Review and accept the new permissions to turn it back on."
+msgstr "La version de %(app)s utilisée par cette organisation a été retirée. Examinez et acceptez les nouvelles autorisations pour la réactiver."
+
+msgid "The French description is a copy of the English one: translate it."
+msgstr "La description française est une copie de la description anglaise : traduisez-la."
+
+msgid "Write the French text of this field."
+msgstr "Rédigez le texte français de ce champ."
+
+msgid "%(scope)s has no French consent text yet: add it to the fr-CA catalogue."
+msgstr "%(scope)s n'a pas encore de texte de consentement en français : ajoutez-le au catalogue fr-CA."
+
+msgid "%(app)s is failing"
+msgstr "%(app)s est en échec"
+
+msgid "The last %(count)s attempts of %(app)s failed (last: %(last)s). Open Settings › Numo9 apps › %(app)s › Activity to see the errors; if it continues, contact Numo9 support."
+msgstr "Les %(count)s dernières tentatives de %(app)s ont échoué (dernière : %(last)s). Ouvrez Paramètres › Applications Numo9 › %(app)s › Activité pour voir les erreurs; si le problème persiste, communiquez avec le soutien de Numo9."
+
+msgid "The app is switched off: its calls are refused."
+msgstr "L'application est désactivée : ses appels sont refusés."
+
+msgid "The app's last attempts failed. Review the errors below; if it continues, contact Numo9 support."
+msgstr "Les dernières tentatives de l'application ont échoué. Consultez les erreurs ci-dessous; si le problème persiste, communiquez avec le soutien de Numo9."
+
+msgid "The app hasn't called Numo9 yet."
+msgstr "L'application n'a pas encore communiqué avec Numo9."
+
+msgid "Only Numo9-owned apps can be registered."
+msgstr "Seules les applications appartenant à Numo9 peuvent être enregistrées."
+
+msgid "Remove the fields the manifest doesn't define."
+msgstr "Retirez les champs que le manifeste ne définit pas."
+
+msgid "The manifest must be a JSON object."
+msgstr "Le manifeste doit être un objet JSON."
+
+msgid "The manifest isn't valid JSON."
+msgstr "Le manifeste n'est pas du JSON valide."
+
+msgid "The product of app %(key)s is app.%(key)s."
+msgstr "Le produit de l'application %(key)s est app.%(key)s."
+
+msgid "Available"
+msgstr "Offerte"
+
+msgid "Planned (coming soon)"
+msgstr "Prévue (bientôt offerte)"
+
+msgid "publisher"
+msgstr "éditeur"
+
+msgid "icon"
+msgstr "icône"
+
+msgid "included in the founding offer"
+msgstr "incluse dans l'offre des fondateurs"
+
+msgid "add-on price a month (CAD)"
+msgstr "prix mensuel du module complémentaire (CAD)"
+
+msgid "switched off"
+msgstr "désactivée"
+
+msgid "why switched off"
+msgstr "raison de la désactivation"
+
+msgid "companion app"
+msgstr "application compagne"
+
+msgid "companion apps"
+msgstr "applications compagnes"
+
+msgid "manifest"
+msgstr "manifeste"
+
+msgid "installations move by"
+msgstr "date limite de migration des installations"
+
+msgid "app version"
+msgstr "version d'application"
+
+msgid "app versions"
+msgstr "versions d'application"
+
+msgid "Installed"
+msgstr "Installée"
+
+msgid "Suspended"
+msgstr "Désactivée"
+
+msgid "Uninstalled"
+msgstr "Désinstallée"
+
+msgid "Included in the package"
+msgstr "Incluse dans le forfait"
+
+msgid "Add-on"
+msgstr "Module complémentaire"
+
+msgid "client secret"
+msgstr "secret client"
+
+msgid "demo sandbox"
+msgstr "bac à sable de démonstration"
+
+msgid "why suspended"
+msgstr "raison de la désactivation"
+
+msgid "uninstalled at"
+msgstr "désinstallée le"
+
+msgid "last API call"
+msgstr "dernier appel à l'API"
+
+msgid "last successful call"
+msgstr "dernier appel réussi"
+
+msgid "owner notified at"
+msgstr "propriétaire avisé le"
+
+msgid "app installation"
+msgstr "installation d'application"
+
+msgid "app installations"
+msgstr "installations d'application"
+
+msgid "installation webhook"
+msgstr "webhook d'installation"
+
+msgid "installation webhooks"
+msgstr "webhooks d'installation"
+
+msgid "Stable identifier, e.g. 'bank'. Never changes; the product is app.<key>."
+msgstr "Identifiant stable, p. ex. « bank ». Ne change jamais; le produit est app.<clé>."
+
+msgid "{\"en\": …, \"fr\": …}"
+msgstr "{\"en\": …, \"fr\": …}"
+
+msgid "Always numo9: only Numo9-owned apps can be registered."
+msgstr "Toujours numo9 : seules les applications appartenant à Numo9 peuvent être enregistrées."
+
+msgid "The U-01 product the app is sold as (kind companion, code app.<key>)."
+msgstr "Le produit U-01 sous lequel l'application est vendue (type application compagne, code app.<clé>)."
+
+msgid "The founding-1,000 'all products' rule (U-08) covers this app."
+msgstr "La règle « tous les produits » des 1 000 fondateurs (U-08) couvre cette application."
+
+msgid "Empty: not sold as an add-on (only when the package includes it)."
+msgstr "Vide : non vendue comme module complémentaire (seulement si le forfait l'inclut)."
+
+msgid "Platform kill switch: every installation's calls are refused while set."
+msgstr "Interrupteur d'urgence de la plateforme : les appels de toutes les installations sont refusés tant qu'il est activé."
+
+msgid "switched off by"
+msgstr "désactivée par"
+
+msgid "app"
+msgstr "application"
+
+msgid "Semantic version."
+msgstr "Version sémantique."
+
+msgid "The manifest as registered."
+msgstr "Le manifeste tel qu'il a été enregistré."
+
+msgid "webhook events"
+msgstr "événements de webhook"
+
+msgid "After this moment installations still on this version are suspended."
+msgstr "Après ce moment, les installations encore sur cette version sont désactivées."
+
+msgid "Per-version kill switch: installations on it are refused while set."
+msgstr "Interrupteur d'urgence par version : les installations qui l'utilisent sont refusées tant qu'il est activé."
+
+msgid "granted scopes"
+msgstr "portées accordées"
+
+msgid "consent given by"
+msgstr "consentement donné par"
+
+msgid "OAuth application"
+msgstr "application OAuth"
+
+msgid "For Numo9's own app runtime only (encrypted); never shown in any screen."
+msgstr "Uniquement pour l'exécution des applications de Numo9 (chiffré); jamais affiché à l'écran."
+
+msgid "Installed on a demo organisation: demo data only, left out of metrics."
+msgstr "Installée dans une organisation de démonstration : données de démonstration seulement, exclue des statistiques."
+
+msgid "version waiting for consent"
+msgstr "version en attente de consentement"
+
+msgid "suspended by"
+msgstr "désactivée par"
+
+msgid "uninstalled by"
+msgstr "désinstallée par"
+
+msgid "installation"
+msgstr "installation"
+
+msgid "Use lower-case letters, digits and _ (2–30 characters)."
+msgstr "Utilisez des lettres minuscules, des chiffres et _ (2 à 30 caractères)."
+
+msgid "An app's key never changes: its product and installations use it."
+msgstr "La clé d'une application ne change jamais : son produit et ses installations l'utilisent."
+
+msgid "An approved manifest never changes: register a new version."
+msgstr "Un manifeste approuvé ne change jamais : enregistrez une nouvelle version."
+
+msgid "Register Numo9 apps, approve their versions and switch them off"
+msgstr "Enregistrer les applications Numo9, approuver leurs versions et les désactiver"
+
+msgid "Included in your package: no change to your bill."
+msgstr "Incluse dans votre forfait : aucun changement à votre facture."
+
+msgid "Adds CAD %(price)s a month to your subscription, prorated."
+msgstr "Ajoute %(price)s $ par mois à votre abonnement, au prorata."
+
+msgid "Its access to this organisation's data, at once"
+msgstr "Son accès aux données de cette organisation, immédiatement"
+
+msgid "Syncing and background jobs"
+msgstr "La synchronisation et les tâches en arrière-plan"
+
+msgid "Webhook notifications to the app"
+msgstr "Les notifications par webhook envoyées à l'application"
+
+msgid "Everything the app already created (for example imported statement lines)"
+msgstr "Tout ce que l'application a déjà créé (par exemple les lignes de relevé importées)"
+
+msgid "The activity history and the audit log"
+msgstr "L'historique d'activité et le journal d'audit"
+
+msgid "Only a draft version can be approved."
+msgstr "Seule une version brouillon peut être approuvée."
+
+msgid "Version %(version)s is already registered: use a new version number."
+msgstr "La version %(version)s est déjà enregistrée : utilisez un nouveau numéro de version."
+
+msgid "%(product)s isn't a companion-app product."
+msgstr "%(product)s n'est pas un produit d'application compagne."
+
+msgid "Unknown scope: %(scope)s. Use a scope of the public API catalogue."
+msgstr "Portée inconnue : %(scope)s. Utilisez une portée du catalogue de l'API publique."
+
+msgid "%(scope)s changes data: add a write feature key of %(product)s to feature_keys."
+msgstr "%(scope)s modifie des données : ajoutez une clé de fonctionnalité d'écriture de %(product)s à feature_keys."
+
+msgid "%(key)s isn't a feature key of %(product)s."
+msgstr "%(key)s n'est pas une clé de fonctionnalité de %(product)s."
+
+msgid "Unknown webhook event: %(event)s."
+msgstr "Événement de webhook inconnu : %(event)s."
+
+msgid "Send at most %(max)s lines per request."
+msgstr "Envoyez au plus %(max)s lignes par requête."
+
+msgid "Bank statements — import"
+msgstr "Relevés bancaires — importation"
+
+msgid "Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted"
+msgstr "Lire les comptes bancaires (nom, devise, quatre derniers chiffres) et importer des lignes de relevé bancaire — les doublons sont ignorés, rien n'est rapproché ni comptabilisé"
+
+msgid "Numo9 apps"
+msgstr "Applications Numo9"
+
+msgid "Keys of the Numo9 apps the organisation has installed (W-02-T24)."
+msgstr "Clés des applications Numo9 installées par l'organisation (W-02-T24)."

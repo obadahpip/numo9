@@ -651,6 +651,434 @@
         "description": "Upload a file (≤ 25 MB), optionally attached to a record. Send an `Idempotency-Key` header to retry safely. Errors are RFC 9457 problem+json."
       }
     },
+    "/api/public/v1/bank-accounts": {
+      "get": {
+        "operationId": "bank_accounts_list",
+        "description": "Bank accounts: name, type, currency and last four digits — never the full account,\ntransit or institution number.",
+        "summary": "Bank accounts (name, currency, last four digits)",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next_cursor of the previous page"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1–200, default 50"
+          },
+          {
+            "in": "query",
+            "name": "updated_since",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Rows changed at or after"
+          }
+        ],
+        "tags": [
+          "Banking"
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankAccountPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/bank-accounts/{public_id}/statement-lines": {
+      "post": {
+        "operationId": "bank_statement_lines_import",
+        "description": "Import statement lines into a bank account through ``BankStatementSource`` (F-02): the\nsame duplicate rule as a statement file — sending the same lines again imports none. Lines\nare imported, never reconciled or posted.",
+        "summary": "Import bank statement lines (duplicates skipped)",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "Banking"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatementLinesInRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatementImportOut"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid request (validation_failed, malformed_request, invalid_cursor, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/validation_failed",
+                  "status": 400,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "validation_failed",
+                  "title": "Invalid request",
+                  "detail": "Some fields are not valid.",
+                  "errors": {
+                    "date": [
+                      {
+                        "code": "required",
+                        "message": "This field is required."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, revoked or expired credential (unauthenticated)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/unauthenticated",
+                  "status": 401,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "unauthenticated",
+                  "title": "Unauthenticated",
+                  "detail": "Missing, invalid, revoked or expired credential."
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Product not in the organisation's package, or the organisation is read-only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/product_not_in_package",
+                  "status": 402,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "product_not_in_package",
+                  "title": "Product not in package",
+                  "detail": "This organisation's package does not include Payroll.",
+                  "product": "payroll",
+                  "packages": [
+                    {
+                      "code": "complete",
+                      "name": "Complete"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope missing, or (OAuth for a person) the person lacks the permission",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/scope_missing",
+                  "status": 403,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "scope_missing",
+                  "title": "Scope missing",
+                  "detail": "This credential doesn't have the scope accounting:write."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not visible to this credential",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/not_found",
+                  "status": 404,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "not_found",
+                  "title": "Not found",
+                  "detail": "Not found."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached (rate_limited); see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/rate_limited",
+                  "status": 429,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "rate_limited",
+                  "title": "Too many requests",
+                  "detail": "Rate limit reached. Retry after 12 seconds.",
+                  "retry_after": 12
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict (idempotency_in_progress, a state that refuses the change, …)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/idempotency_in_progress",
+                  "status": 409,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "idempotency_in_progress",
+                  "title": "Request in progress",
+                  "detail": "A request with this Idempotency-Key is still running."
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match doesn't match the current ETag (precondition_failed)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/precondition_failed",
+                  "status": 412,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "precondition_failed",
+                  "title": "Precondition failed",
+                  "detail": "The record changed since you read it (ETag mismatch)."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Idempotency-Key reused with another request (idempotency_key_reused)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/idempotency_key_reused",
+                  "status": 422,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "idempotency_key_reused",
+                  "title": "Idempotency key reused",
+                  "detail": "This Idempotency-Key was used with a different request."
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "If-Match required (precondition_required)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "type": "https://numo9.ca/problems/precondition_required",
+                  "status": 428,
+                  "instance": "urn:numo9:request:5f0c2a9e1b",
+                  "code": "precondition_required",
+                  "title": "Precondition required",
+                  "detail": "Send If-Match with the ETag you read."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/public/v1/bank-transactions": {
       "get": {
         "operationId": "bank_transactions_list",
@@ -9912,6 +10340,80 @@
           "file"
         ]
       },
+      "BankAccount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "last4": {
+            "type": "string",
+            "description": "Last four digits, may be empty."
+          },
+          "statement_balance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statement_balance_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "currency",
+          "id",
+          "last4",
+          "name",
+          "statement_balance",
+          "statement_balance_date",
+          "type",
+          "updated_at"
+        ]
+      },
+      "BankAccountPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankAccount"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "next_cursor"
+        ]
+      },
       "BankTransaction": {
         "type": "object",
         "properties": {
@@ -10364,6 +10866,11 @@
         "type": "string",
         "description": "* `draft` - Draft\n* `awaiting_approval` - Awaiting approval\n* `awaiting_payment` - Awaiting payment\n* `partially_paid` - Partially paid\n* `paid` - Paid\n* `void` - Void"
       },
+      "BlankEnum": {
+        "enum": [
+          ""
+        ]
+      },
       "Category": {
         "type": "object",
         "properties": {
@@ -10621,6 +11128,26 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 8
+          },
+          "document_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DocumentLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
+          },
+          "email_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EmailLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
           },
           "custom_fields": {
             "type": "object",
@@ -10915,6 +11442,15 @@
         "type": "string",
         "description": "* `none` - none\n* `amount` - amount\n* `percent` - percent"
       },
+      "DocumentLanguageEnum": {
+        "enum": [
+          "en-ca",
+          "fr-ca",
+          "bilingual"
+        ],
+        "type": "string",
+        "description": "* `` - Not chosen\n* `en-ca` - English\n* `fr-ca` - French\n* `bilingual` - Bilingual (English and French)"
+      },
       "DocumentLine": {
         "type": "object",
         "properties": {
@@ -10981,6 +11517,14 @@
           "tracking",
           "unit_price"
         ]
+      },
+      "EmailLanguageEnum": {
+        "enum": [
+          "en-ca",
+          "fr-ca"
+        ],
+        "type": "string",
+        "description": "* `` - Same as documents\n* `en-ca` - English\n* `fr-ca` - French"
       },
       "FiscalYearEnd": {
         "type": "object",
@@ -12225,6 +12769,26 @@
             "minLength": 1,
             "maxLength": 8
           },
+          "document_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DocumentLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
+          },
+          "email_language": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EmailLanguageEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              }
+            ]
+          },
           "custom_fields": {
             "type": "object",
             "additionalProperties": {}
@@ -13139,6 +13703,96 @@
         ],
         "type": "string",
         "description": "* `sales` - Sales\n* `purchase` - Purchases"
+      },
+      "StatementImportOut": {
+        "type": "object",
+        "properties": {
+          "import_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "new": {
+            "type": "integer"
+          },
+          "duplicate": {
+            "type": "integer"
+          },
+          "error": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "duplicate",
+          "error",
+          "import_id",
+          "new",
+          "source",
+          "total"
+        ]
+      },
+      "StatementLineInRequest": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "amount": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,13}(?:\\.\\d{0,2})?$",
+            "description": "Signed: positive = money in."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "payee": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "fitid": {
+            "type": "string",
+            "description": "The bank's transaction id: the strongest duplicate key.",
+            "maxLength": 255
+          },
+          "balance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "decimal",
+            "pattern": "^-?\\d{0,13}(?:\\.\\d{0,2})?$"
+          }
+        },
+        "required": [
+          "amount",
+          "date"
+        ]
+      },
+      "StatementLinesInRequest": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatementLineInRequest"
+            }
+          }
+        },
+        "required": [
+          "lines"
+        ]
       },
       "StatementPrefEnum": {
         "enum": [
@@ -14327,6 +14981,7 @@
               "inventory:read": "Read stock levels and stock movements",
               "inventory:write": "Create and change inventory items",
               "finance:read": "Read loans",
+              "bank_statements:write": "Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted",
               "files:write": "Upload attachments to records and the documents inbox",
               "webhooks:manage": "Add, change and remove webhook endpoints"
             }
@@ -14341,6 +14996,7 @@
               "inventory:read": "Read stock levels and stock movements",
               "inventory:write": "Create and change inventory items",
               "finance:read": "Read loans",
+              "bank_statements:write": "Read bank accounts (name, currency, last four digits) and import bank statement lines — duplicates are skipped, nothing is reconciled or posted",
               "files:write": "Upload attachments to records and the documents inbox",
               "webhooks:manage": "Add, change and remove webhook endpoints"
             }

@@ -55,6 +55,10 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "rbac.RoleAssignment",
         # Product catalogue (U-01): products and feature keys are the same for every tenant.
         "catalogue.Product",
+        # Companion-app registry (W-02-T03, ADR-0022): Numo9-owned apps and their manifest
+        # versions — the same for every tenant; installations are OrgOwned.
+        "companion_apps.CompanionApp",
+        "companion_apps.AppVersion",
         # Free trial (U-05): the platform's trial settings (one row) and the registry of trials
         # started (normalised BN / owner email → organisation) that prevents a second trial.
         "entitlements.TrialConfig",

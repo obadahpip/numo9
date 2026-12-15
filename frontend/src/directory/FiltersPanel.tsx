@@ -23,6 +23,7 @@ export const FACET_TITLES: Record<FilterKey, MessageDescriptor> = {
   mine: m.facetMine,
   tag: m.facetTag,
   group: m.facetGroup,
+  app: m.facetApp,
 };
 
 export interface FiltersPanelProps {

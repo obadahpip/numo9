@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "key": "commerce",
+  "version": "0.1.0",
+  "name": { "en": "Numo9 Commerce", "fr": "Numo9 Commerce" },
+  "description": {
+    "en": "Sell online from your Numo9 items and stock: orders become invoices, payments and stock movements in your books automatically.",
+    "fr": "Vendez en ligne à partir de vos articles et de votre stock Numo9 : les commandes deviennent automatiquement des factures, des paiements et des mouvements de stock dans vos livres."
+  },
+  "publisher": "numo9",
+  "scopes": ["accounting:read", "accounting:write", "inventory:read", "inventory:write"],
+  "webhooks": [],
+  "product_key": "app.commerce",
+  "feature_keys": ["app.commerce.orders.read", "app.commerce.orders.write"],
+  "redirect_uris": [],
+  "icon": "storefront",
+  "status": "planned",
+  "included_in_founding": true,
+  "addon_price_monthly": null,
+  "platforms": ["web"]
+}

@@ -30,7 +30,10 @@ with any ``v1``, reject timestamps more than 5 minutes away (replay protection).
 
 The HTTP transport is ``http_transport`` (``requests``; it resolves the host and refuses private
 addresses again before connecting — DNS rebinding); tests replace ``TRANSPORT`` with a sink.
-Delivery runs in the Celery beat job ``numo9.public_api.webhooks`` every minute
+Before each attempt the ``SEND_GUARDS`` decide send / pause / drop (W-02-T10: a companion-app
+installation's endpoint pauses while it is suspended and drops in-flight deliveries once it is
+uninstalled — the status is checked at send time). Delivery runs in the Celery beat job
+``numo9.public_api.webhooks`` every minute
 (``tasks.relay_webhooks``), per organisation in its tenant context (row-level security).
 """
 
@@ -172,6 +175,19 @@ def http_transport(url: str, body: bytes, headers: dict[str, str], timeout: floa
 
 #: ``hook(endpoint, now)`` after every recorded attempt, in its transaction (T24 health).
 AFTER_ATTEMPT: list[Callable[[WebhookEndpoint, Any], None]] = []
+
+#: ``guard(endpoint) -> "send" | "pause" | "drop"`` before each attempt (W-02-T10: endpoints of a
+#: companion-app installation pause while it is suspended and drop once it is uninstalled).
+SEND_GUARDS: list[Callable[[WebhookEndpoint], str]] = []
+
+
+def send_verdict(endpoint: WebhookEndpoint) -> str:
+    for guard in SEND_GUARDS:
+        verdict = guard(endpoint)
+        if verdict != "send":
+            return verdict
+    return "send"
+
 
 #: Replaced in tests by a webhook sink.
 TRANSPORT: list[Transport] = [http_transport]
@@ -341,6 +357,14 @@ def deliver_endpoint(endpoint_pk: int, now: Any = None, limit: int = 100) -> int
                     status=DeliveryStatus.ABANDONED, error="Endpoint disabled."
                 )
                 return sent
+            verdict = send_verdict(endpoint)
+            if verdict == "drop":
+                _due(endpoint, current).update(
+                    status=DeliveryStatus.ABANDONED, error="The app was uninstalled."
+                )
+                return sent
+            if verdict == "pause":
+                return sent  # kept pending: sent when the installation is resumed
             row = _next_due(endpoint, current)
             if row is None:
                 return sent

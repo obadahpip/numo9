@@ -18,6 +18,7 @@ const SECTIONS = [
   ["Users and roles", "/o/acme/settings/users-roles"],
   ["Email domain", "/o/acme/settings/email-domain"],
   ["Developers", "/o/acme/settings/developers"],
+  ["Numo9 apps", "/o/acme/settings/apps"],
   ["Notifications", "/o/acme/settings/notifications"],
   ["Subscription", "/o/acme/settings/subscription"],
   ["Numbering", "/o/acme/settings/numbering"],
