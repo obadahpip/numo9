@@ -49,6 +49,12 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       package: bundleId,
+      // Store pre-flight (Y-04-T14): receipts are photos (no microphone) and nothing draws over
+      // other apps; the library defaults would otherwise declare these permissions.
+      blockedPermissions: [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+      ],
       adaptiveIcon: {
         foregroundImage: "./assets/adaptive-icon-foreground.png",
         backgroundImage: "./assets/adaptive-icon-background.png",

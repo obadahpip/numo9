@@ -301,6 +301,7 @@ nav:
       - "French terminology sources": i18n/sources.md
   - Mobile:
       - "Store listing copy (EN / FR)": mobile/store-listing.md
+      - "Store-review pre-flight checklist": mobile/store-checklist.md
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md

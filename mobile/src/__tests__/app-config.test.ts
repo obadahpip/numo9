@@ -79,3 +79,12 @@ test("splash (light and dark) and the notification icon use brand assets", () =>
     expect(existsSync(join(ROOT, path as string))).toBe(true);
   }
 });
+
+test("store pre-flight: no microphone or draw-over-apps permission on Android (Y-04-T14)", () => {
+  expect(config().android?.blockedPermissions).toEqual(
+    expect.arrayContaining([
+      "android.permission.RECORD_AUDIO",
+      "android.permission.SYSTEM_ALERT_WINDOW",
+    ]),
+  );
+});
