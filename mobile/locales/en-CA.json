@@ -501,6 +501,23 @@
       "enCA": "English",
       "frCA": "Français",
       "label": "Language"
+    },
+    "relative": {
+      "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+      "hoursAgo": "{count, plural, one {# h ago} other {# h ago}}",
+      "inDays": "{count, plural, one {in # day} other {in # days}}",
+      "justNow": "Just now",
+      "minutesAgo": "{count, plural, one {# min ago} other {# min ago}}",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "yesterdayAt": "Yesterday at {time}"
+    },
+    "spokenMoney": {
+      "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
+      "join": "{whole} and {cents}",
+      "negative": "minus {amount}",
+      "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {US dollar} other {US dollars}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {pound} other {pounds}}} other {{code}}}"
     }
   },
   "notifications": {

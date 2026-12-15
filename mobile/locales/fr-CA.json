@@ -501,6 +501,23 @@
       "enCA": "English",
       "frCA": "Français",
       "label": "Langue"
+    },
+    "relative": {
+      "daysAgo": "{count, plural, one {il y a # jour} other {il y a # jours}}",
+      "hoursAgo": "{count, plural, one {il y a # h} other {il y a # h}}",
+      "inDays": "{count, plural, one {dans # jour} other {dans # jours}}",
+      "justNow": "À l’instant",
+      "minutesAgo": "{count, plural, one {il y a # min} other {il y a # min}}",
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "yesterday": "Hier",
+      "yesterdayAt": "Hier à {time}"
+    },
+    "spokenMoney": {
+      "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
+      "join": "{whole} et {cents}",
+      "negative": "moins {amount}",
+      "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {dollar américain} other {dollars américains}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {livre sterling} other {livres sterling}}} other {{code}}}"
     }
   },
   "notifications": {
