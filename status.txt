@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2462   Remaining: 325   Progress: 88.34%
+TOTAL ATOMIC TASKS: 2787   Completed: 2463   Remaining: 324   Progress: 88.37%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3311,7 +3311,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-04-T20 — UAT round on beta builds with client testers; defects logged against Y-01…Y-03 task IDs; regression re-run
 ❌ Y-04-T21 — French QA of the entire app and store copy with the client glossary reviewer
 ❌ Y-04-T22 — Submit to App Store review and Play production (staged rollout 20 % → 100 %) after authorisation
-❌ Y-04-T23 — Rejection playbook: response templates per common guideline, fix-resubmit loop SLA (same day)
+✅ Y-04-T23 — Rejection playbook: response templates per common guideline, fix-resubmit loop SLA (same day)   [docs/mobile/rejection-playbook.md (same-day SLA, templates per guideline); mkdocs strict build green]
 ❌ Y-04-T24 — Release-health dashboards: Sentry crash-free sessions/users, ANR rate, app start time, adoption by version; alert when crash-free < 99 %
 ❌ Y-04-T25 — Store ratings & feedback: in-app review prompt (expo-store-review) after positive moments (3rd successful capture), support link
 ❌ Y-04-T26 — Maintenance runbook: Expo SDK upgrade procedure, yearly target-API update, certificate/key expiry calendar, push key rotation, store policy watch — feeds warranty (Agreement §12.1)
