@@ -10,6 +10,7 @@
     "selfService",
     "leave",
     "timesheets",
-    "capture"
+    "capture",
+    "mobileUi"
   ]
 }

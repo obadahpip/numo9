@@ -16414,5 +16414,13 @@
       "stepCurrent": "{step} (étape actuelle)",
       "stepDone": "{step} (terminé)"
     }
+  },
+  "mobileUi": {
+    "language": {
+      "changed": "La langue est maintenant : {language}.",
+      "enCA": "English",
+      "frCA": "Français",
+      "label": "Langue"
+    }
   }
 }
