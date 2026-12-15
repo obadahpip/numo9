@@ -304,6 +304,7 @@ nav:
       - "Store-review pre-flight checklist": mobile/store-checklist.md
       - "Versioning policy": mobile/versioning.md
       - "Store rejection playbook": mobile/rejection-playbook.md
+      - "Release and maintenance runbook": mobile/release-runbook.md
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md

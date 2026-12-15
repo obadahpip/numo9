@@ -307,6 +307,8 @@ jobs:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release tag is compared with the fix
 
       - uses: pnpm/action-setup@v6
         with:
@@ -327,6 +329,23 @@ jobs:
           eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
           token: ${{ secrets.EXPO_TOKEN }}
           packager: pnpm
+
+      - name: Native fingerprint unchanged since the release tag (ADR-0025, JS/assets only)
+        if: inputs.channel == 'production'
+        working-directory: .
+        run: |
+          version="$(node -p "require('./mobile/package.json').version")"
+          tag="mobile-v$version"
+          git worktree add --detach /tmp/release "$tag"
+          (cd /tmp/release && pnpm install --frozen-lockfile --silent)
+          fingerprint() { (cd "$1/mobile" && pnpm exec fingerprint fingerprint:generate | jq -r .hash); }
+          released="$(fingerprint /tmp/release)"
+          current="$(fingerprint "$PWD")"
+          echo "native fingerprint: $tag $released · this commit $current" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$released" != "$current" ]]; then
+            echo "::error::native code or config changed since $tag: ship a new store version, not an OTA update"
+            exit 1
+          fi
 
       - name: Publish the update (production starts at the rollout percentage)
         env:
