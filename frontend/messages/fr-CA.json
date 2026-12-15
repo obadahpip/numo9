@@ -16430,6 +16430,9 @@
     "button": {
       "working": "{label}, en cours"
     },
+    "confirm": {
+      "cancel": "Annuler"
+    },
     "dateChips": {
       "change": "Changer la date",
       "pick": "Choisir une date",
@@ -16443,15 +16446,40 @@
       "previousMonth": "Mois précédent",
       "title": "Choisir une date"
     },
+    "error": {
+      "defaultBody": "Vérifiez votre connexion, puis réessayez. Si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous.",
+      "defaultTitle": "Le chargement n’a pas fonctionné",
+      "reference": "Réf. : {code}",
+      "referenceSpoken": "Code de référence {code}",
+      "retry": "Réessayer"
+    },
     "field": {
       "error": "Erreur : {message}",
       "optional": "Facultatif"
+    },
+    "gated": {
+      "askOwner": "Demandez au propriétaire de votre organisation de l’ajouter.",
+      "body": "{feature} fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
+      "bodyNoFeature": "Cela fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
+      "opensBrowser": "S’ouvre dans votre navigateur",
+      "seePackages": "Voir les forfaits sur le Web",
+      "title": "Inclus dans {product}"
     },
     "language": {
       "changed": "La langue est maintenant : {language}.",
       "enCA": "English",
       "frCA": "Français",
       "label": "Langue"
+    },
+    "loading": "Chargement…",
+    "offline": {
+      "banner": "Vous êtes hors ligne. {count, plural, =0 {Données enregistrées affichées.} one {# élément en attente d’envoi.} other {# éléments en attente d’envoi.}}",
+      "body": "Numo9 a besoin d’une connexion pour afficher les derniers chiffres de votre organisation. Rien de ce que vous avez saisi n’est perdu.",
+      "queue": "{count, plural, =0 {Rien n’est en attente d’envoi.} one {# élément est en attente d’envoi. Il partira dès que vous serez de nouveau en ligne.} other {# éléments sont en attente d’envoi. Ils partiront dès que vous serez de nouveau en ligne.}}",
+      "retry": "Réessayer",
+      "retrying": "Vérification de la connexion…",
+      "title": "Vous êtes hors ligne",
+      "updated": "Mis à jour à {time}"
     },
     "picker": {
       "choose": "Choisir…",
@@ -16475,6 +16503,10 @@
     },
     "sheet": {
       "close": "Fermer"
+    },
+    "snackbar": {
+      "dismiss": "Fermer",
+      "undo": "Annuler"
     },
     "spokenMoney": {
       "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",

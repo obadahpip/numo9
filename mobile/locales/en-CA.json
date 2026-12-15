@@ -510,6 +510,9 @@
     "button": {
       "working": "{label}, in progress"
     },
+    "confirm": {
+      "cancel": "Cancel"
+    },
     "dateChips": {
       "change": "Change date",
       "pick": "Pick a date",
@@ -523,15 +526,40 @@
       "previousMonth": "Previous month",
       "title": "Choose a date"
     },
+    "error": {
+      "defaultBody": "Check your connection, then try again. If it keeps happening, contact support with the reference below.",
+      "defaultTitle": "This didn't load",
+      "reference": "Ref: {code}",
+      "referenceSpoken": "Reference code {code}",
+      "retry": "Try again"
+    },
     "field": {
       "error": "Error: {message}",
       "optional": "Optional"
+    },
+    "gated": {
+      "askOwner": "Ask your organisation's owner to add it.",
+      "body": "{feature} is part of the {product} product. Your package doesn't include it yet.",
+      "bodyNoFeature": "This is part of the {product} product. Your package doesn't include it yet.",
+      "opensBrowser": "Opens in your browser",
+      "seePackages": "See packages on the web",
+      "title": "Included in {product}"
     },
     "language": {
       "changed": "Language changed to {language}.",
       "enCA": "English",
       "frCA": "Français",
       "label": "Language"
+    },
+    "loading": "Loading…",
+    "offline": {
+      "banner": "You're offline. {count, plural, =0 {Showing saved data.} one {# item waiting to send.} other {# items waiting to send.}}",
+      "body": "Numo9 needs a connection to show your organisation's latest numbers. Nothing you entered is lost.",
+      "queue": "{count, plural, =0 {Nothing is waiting to send.} one {# item is waiting to send. It goes out as soon as you're back online.} other {# items are waiting to send. They go out as soon as you're back online.}}",
+      "retry": "Try again",
+      "retrying": "Checking the connection…",
+      "title": "You're offline",
+      "updated": "Updated {time}"
     },
     "picker": {
       "choose": "Choose…",
@@ -555,6 +583,10 @@
     },
     "sheet": {
       "close": "Close"
+    },
+    "snackbar": {
+      "dismiss": "Dismiss",
+      "undo": "Undo"
     },
     "spokenMoney": {
       "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
