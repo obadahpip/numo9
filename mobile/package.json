@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier --check --ignore-unknown .",
-    "test": "node --experimental-strip-types --no-warnings --test src/i18n/contract.test.ts && jest --ci",
+    "test": "node --experimental-strip-types --no-warnings --test src/i18n/contract.test.ts scripts/changelog.nodetest.mjs && jest --ci",
     "test:jest": "jest",
     "knip": "knip",
     "tokens": "node scripts/gen-tokens.mjs",
@@ -25,7 +25,8 @@
     "check-i18n": "node scripts/check-i18n.mjs",
     "i18n:export": "python3 ../scripts/i18n/export_mobile.py",
     "assets": "python3 scripts/gen_brand_assets.py",
-    "assets:check": "python3 scripts/gen_brand_assets.py --check"
+    "assets:check": "python3 scripts/gen_brand_assets.py --check",
+    "changelog": "node scripts/changelog.mjs"
   },
   "dependencies": {
     "@numo9/i18n-format": "workspace:*",

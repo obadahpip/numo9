@@ -1,18 +1,19 @@
-# Mobile release pipeline (Y-04-T16). Written for the client's accounts; it needs the
+# Mobile release pipeline (Y-04-T16, Y-04-T17). Written for the client's accounts; it needs the
 # secrets below before its first run.
 #
 #   git tag mobile-v1.2.0 && git push origin mobile-v1.2.0
-#     → verify   tag = mobile/package.json version, typecheck + tests
+#     → verify   tag = mobile/package.json version, typecheck + tests, changelog from Y-task commits
 #     → build    EAS Build production, iOS + Android, in Expo's cloud (no local machine);
 #                build numbers are incremented by EAS (remote app versions)
 #     → submit   EAS Submit: iOS to TestFlight, Android to the Play internal track
+#     → sentry   checks the Sentry releases ca.numo9.app@<version>+<build> exist
 #     → promote  waits for the project lead's approval (GitHub Environment "store-production"),
 #                then sends the iOS build to App Review (phased release) and promotes Android
 #                from internal to production at 20 % (Plan §5.4: nothing reaches production
 #                without the project lead).
 #
 # Manual runs (workflow_dispatch): `ota` publishes an EAS Update (ADR-0025) to a channel at a
-# rollout percentage.
+# rollout percentage and uploads its source maps to Sentry.
 #
 # Secrets (repository or environment secrets; names only here):
 #   EXPO_TOKEN                 robot token of the client's Expo account (EAS Build / Submit / Update)
@@ -69,7 +70,7 @@ defaults:
 
 jobs:
   verify:
-    name: verify tag, typecheck, tests
+    name: verify tag, typecheck, tests, changelog
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -77,6 +78,8 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the changelog reads the commits since the previous mobile tag
 
       - uses: pnpm/action-setup@v6
         with:
@@ -113,6 +116,18 @@ jobs:
           python3 -m pip install --quiet "$(grep -E '^pillow==' backend/requirements/base.txt)"
           python3 mobile/scripts/gen_brand_assets.py --check
           python3 mobile/store/build_metadata.py --check
+
+      - name: Changelog from Y-task commits since the previous mobile tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node mobile/scripts/changelog.mjs --to "$TAG" > mobile-changelog.md
+          cat mobile-changelog.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mobile-changelog
+          path: mobile-changelog.md
 
   build:
     name: EAS Build production (iOS + Android)
@@ -213,9 +228,38 @@ jobs:
         if: always()
         run: rm -rf .secrets
 
+  sentry:
+    name: Sentry releases exist (Y-04-T17)
+    needs: [verify, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check ca.numo9.app@<version>+<build> on both platforms
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_URL: ${{ vars.SENTRY_URL || 'https://sentry.io' }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          IOS_BUILD: ${{ needs.build.outputs.ios_build_number }}
+          ANDROID_BUILD: ${{ needs.build.outputs.android_version_code }}
+        run: |
+          # Source maps are uploaded during EAS Build by the Sentry Expo plugin's Xcode / Gradle
+          # steps (SENTRY_AUTH_TOKEN in the EAS "production" environment). This job fails the
+          # release when a platform's Sentry release is missing; that symbolication works is
+          # proven once per version by the test crash of the versioning policy.
+          for build in "$IOS_BUILD" "$ANDROID_BUILD"; do
+            release="$APP_ID@$VERSION+$build"
+            url="$SENTRY_URL/api/0/organizations/$SENTRY_ORG/releases/$(jq -rn --arg r "$release" '$r|@uri')/"
+            if ! curl -sSf -o /dev/null -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" "$url"; then
+              echo "::error::Sentry release $release not found (source maps not uploaded by EAS Build)"
+              exit 1
+            fi
+            echo "- Sentry release $release found" >> "$GITHUB_STEP_SUMMARY"
+          done
+
   promote:
     name: Promote to production (project lead approval)
-    needs: [build, submit]
+    needs: [build, submit, sentry]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -251,7 +295,7 @@ jobs:
         run: fastlane android promote
 
   ota:
-    name: EAS Update (ADR-0025)
+    name: EAS Update (ADR-0025) + Sentry source maps
     if: github.event_name == 'workflow_dispatch' && inputs.action == 'ota'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -296,3 +340,11 @@ jobs:
             args+=(--rollout-percentage "$ROLLOUT")
           fi
           eas update "${args[@]}"
+
+      - name: Upload the update's source maps to Sentry
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_URL: ${{ vars.SENTRY_URL || 'https://sentry.io' }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+        run: pnpm exec sentry-expo-upload-sourcemaps dist

@@ -4,6 +4,10 @@
  */
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
+// Y-04-T17: the semantic app version lives in mobile/package.json only; build numbers are set by
+// EAS (remote app versions, autoIncrement) and never committed.
+import { version as APP_VERSION } from "./package.json";
+
 export type AppVariant = "development" | "preview" | "production";
 
 export const BUNDLE_IDS: Record<AppVariant, string> = {
@@ -40,7 +44,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     name: NAMES[variant],
     slug: "numo9",
     scheme: "numo9",
-    version: "1.0.0",
+    version: APP_VERSION,
     orientation: "default",
     userInterfaceStyle: "automatic",
     icon: "./assets/icon.png",

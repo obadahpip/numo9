@@ -62,7 +62,7 @@ before each submission.
 | B2 | Listing generated and within limits | `make mobile-metadata DRY_RUN=local` | ✅ |
 | B3 | App icon, adaptive icon (incl. monochrome), splash and notification icon generated and valid (1024 px, no alpha on iOS, safe zone on Android, white-on-transparent notification icon) | `python3 mobile/scripts/gen_brand_assets.py --check` · `src/__tests__/app-config.test.ts` | ✅ · ⏳ visual check on Pixel / Samsung launchers |
 | B4 | Version and build number bumped; changelog generated from Y-task commits | [Versioning policy](versioning.md) · `mobile/scripts/changelog.mjs` | ✅ |
-| B5 | Sentry release `ca.numo9.app@<version>+<build>` with source maps | `mobile-release.yml` (`sourcemaps` step) | ✅ pipeline · ⏳ first symbolicated crash (Y-04-T17) |
+| B5 | Sentry release `ca.numo9.app@<version>+<build>` with source maps | `mobile-release.yml` (`sentry` job; `ota` job uploads update source maps) | ✅ pipeline · ⏳ first symbolicated crash (Y-04-T17) |
 | B6 | Rejection playbook ready | [Rejection playbook](rejection-playbook.md) | ✅ |
 
 ## Findings to fix before the first submission

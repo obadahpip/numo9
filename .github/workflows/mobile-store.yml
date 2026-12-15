@@ -10,6 +10,7 @@ on:
       - "mobile/assets/**"
       - "mobile/scripts/gen_brand_assets.py"
       - "mobile/eas.json"
+      - "mobile/scripts/changelog*.mjs"
       - ".github/workflows/mobile-*.yml"
       - "i18n/glossary_forbidden_fr-CA.toml"
   push:
@@ -57,6 +58,9 @@ jobs:
 
       - name: Store metadata builder tests
         run: python -m pytest -q -p no:cacheprovider mobile/store/tests
+
+      - name: Changelog script tests (Node test runner, standard library only)
+        run: node --test mobile/scripts/changelog.nodetest.mjs
 
       - name: French and English glossary on the listing copy (standard library only)
         run: |
