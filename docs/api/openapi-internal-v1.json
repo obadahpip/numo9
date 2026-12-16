@@ -16762,6 +16762,67 @@
                 }
             }
         },
+        "/api/v1/o/{org}/contacts/{public_id}/receivables": {
+            "get": {
+                "operationId": "contacts_receivables",
+                "summary": "A customer's balance owing and overdue (the AR aging row)",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "as_of",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "org",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "public_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/o/{org}/contacts/{public_id}/restore": {
             "post": {
                 "operationId": "contacts_restore",
@@ -44660,6 +44721,14 @@
                 "operationId": "invoices_create",
                 "parameters": [
                     {
+                        "in": "header",
+                        "name": "Idempotency-Key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Same key + same body within 24 h → the first response again."
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -45536,6 +45605,17 @@
             "get": {
                 "operationId": "invoice_email_defaults",
                 "parameters": [
+                    {
+                        "in": "query",
+                        "name": "language",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en-ca",
+                                "fr-ca"
+                            ]
+                        }
+                    },
                     {
                         "in": "path",
                         "name": "org",

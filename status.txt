@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2536   Remaining: 251   Progress: 90.99%
+TOTAL ATOMIC TASKS: 2787   Completed: 2539   Remaining: 248   Progress: 91.10%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3220,9 +3220,9 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T13 — Invoice detail: current revision header ("Invoice 101-1"), status chip, contact, lines, tax breakdown, totals, payments, activity timeline, sticky action bar (Send, Share pay link, Edit, More) per permissions   [invoice detail at the current revision ("Invoice 101-1" + Revised badge), lines, tax per component, totals, payments, activity, permission-aware action bar, long-press copy; invoiceDetail.test 9]
 ✅ Y-02-T14 — Revision history sheet with diff rows (old/new qty, price, tax, total) from A-04 diffs; tap a superseded revision opens read-only view with "Superseded" banner   [revision history sheet with diff rows (10 → 9, $1,130.00 → $1,017.00, −$113.00), superseded revision read-only with banner; invoiceRevisions.test 5]
 ✅ Y-02-T15 — Superseded-link handling: opening an old revision id (push/email) redirects visibly to current with banner "Updated to 101-2"   [old revision links open the current revision with "Updated to 101-2", never stale cached data; invoiceLinks + links tests 38]
-❌ Y-02-T16 — Invoice create: contact picker with create-new (name, email, province), line editor sheet (item search, qty, price, discount), tax preview from G-02 rules via POST /api/v1/invoices/preview, due date chips from terms, save draft (offline-capable via queue)
-❌ Y-02-T17 — Invoice approve & send: confirm sheet (total, contact email, language), online-only, push/email result
-❌ Y-02-T18 — Invoice edit → revision: edit form pre-filled from current revision, required reason, confirm sheet explaining revision and payment re-allocation, filed-period late-adjustment message, 409 conflict reload
+✅ Y-02-T16 — Invoice create: contact picker with create-new (name, email, province), line editor sheet (item search, qty, price, discount), tax preview from G-02 rules via POST /api/v1/invoices/preview, due date chips from terms, save draft (offline-capable via queue)   [invoice create: customer search + create-new, line editor, Ontario → HST 13 % from tax/resolve + sales/calculate, due-date chips, draft through the invoice-draft send-queue job with one Idempotency-Key (backend honours it); invoiceCreate.test 9 + pytest 3]
+✅ Y-02-T17 — Invoice approve & send: confirm sheet (total, contact email, language), online-only, push/email result   [approve & send ConfirmSheet (total, email, language), online-only, approve posts a balanced JE and status Awaiting payment/Sent (pytest); invoiceSend.test 6]
+✅ Y-02-T18 — Invoice edit → revision: edit form pre-filled from current revision, required reason, confirm sheet explaining revision and payment re-allocation, filed-period late-adjustment message, 409 conflict reload   [edit → revision: required reason, "Saving creates revision 101-1…", 1,130.00 → 1,017.00 with AR −$113.00, If-Match, 409 reload message, filed-period late adjustment; invoiceRevise.test 6 + test_invoice_revisions_api]
 ❌ Y-02-T19 — Invoice PDF viewer (current revision PDF with stamp), download for offline, share   [built: InvoicePdfScreen downloads the revision PDF, saves it on the phone, opens offline, shares; invoicePdf.test 4 (device module mocked); missing for ✅: real PDF rendering and revision stamp on a device]
 ✅ Y-02-T20 — Pay link: share sheet with copy/QR; link resolves to current revision (P-02); "Stripe not connected" state   [pay link sheet: QR, copy, share; chain link always charges the current revision (P-02 payments/chain.py); Stripe not connected / revoked / paid states; invoicePayLink.test 4]
 ✅ Y-02-T21 — Send reminder action (D-07) with preview; hidden for paid/disputed   [send reminder with preview (new POST reminders/send, dry_run), hidden for paid/disputed, paused reason shown; invoiceReminder.test 4 + pytest]

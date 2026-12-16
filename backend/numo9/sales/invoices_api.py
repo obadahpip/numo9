@@ -14,7 +14,13 @@
   (``kind: credit_note``), 402 without them in the package;
 - ``POST invoices`` — a draft: ``customer``, ``date``, ``due_date``, ``reference``, ``terms``,
   ``tax_mode``, ``ship_to_country`` / ``ship_to_province``, discount, ``notes``, ``lines`` and
-  optional ``attachments`` (files of the documents inbox); the figures are the server's;
+  optional ``attachments`` (files of the documents inbox); the figures are the server's.
+  Y-02-T16: an ``Idempotency-Key`` header (the mobile send queue's ``invoice-draft`` job sends
+  the same key on every retry) makes it safe to send twice: the same key and body within 24
+  hours answer the first 201 again (``Idempotent-Replayed: true``) and create nothing; the same
+  key with another body → 422 ``public_api.idempotency_key_reused``; while the first is running
+  → 409 ``public_api.idempotency_in_progress`` (the W-01 rules, per signed-in person, as spend
+  money). A body the serializer refuses frees the key;
 - ``GET`` / ``PATCH`` / ``DELETE invoices/<id>`` — an invoice; drafts are edited (409 when the
   ``version`` sent isn't the invoice's: someone else saved first) and deleted (soft);
 - ``GET invoices/<id>/preview`` — the journal approval posts (Dr Accounts receivable, Cr revenue,
@@ -33,6 +39,7 @@ A refusal is a ``400`` ``{code, detail}`` (``sales.invoice.locked``, ``.filed_pe
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
@@ -556,6 +563,42 @@ class InvoiceView(APIView):
     queryset = Invoice._base_manager.none()
 
 
+@dataclass(frozen=True)
+class _PersonCredential:
+    """The signed-in person as the W-01 idempotency store's credential (Y-02-T16)."""
+
+    id: str
+    organisation: Any
+
+
+def idempotent(request: Request, create: Any) -> Response:
+    """Run ``create()`` once per ``Idempotency-Key`` (module docstring); no header: just run it."""
+    from numo9.public_api.idempotency import HEADER, Replay, begin, finish
+    from numo9.public_api.models import IdempotencyRecord
+
+    key = request.headers.get(HEADER)
+    if key is None:
+        response: Response = create()
+        return response
+    try:
+        record = begin(
+            _PersonCredential(f"user:{request.user.pk}", current_org()),  # type: ignore[arg-type]
+            key,
+            "POST",
+            request.path,
+            request.data,
+        )
+    except Replay as replay:
+        return replay.response
+    try:
+        response = create()
+    except Exception:
+        IdempotencyRecord.objects.filter(pk=record.pk).delete()
+        raise
+    finish(record, response)
+    return response
+
+
 class InvoiceListView(InvoiceView):
     @requires_permission(INVOICES_VIEW.key)
     @requires_feature(READ)
@@ -650,10 +693,21 @@ class InvoiceListView(InvoiceView):
     @requires_feature(WRITE)
     @extend_schema(
         operation_id="invoices_create",
+        parameters=[
+            OpenApiParameter(
+                "Idempotency-Key",
+                str,
+                location=OpenApiParameter.HEADER,
+                description="Same key + same body within 24 h → the first response again.",
+            )
+        ],
         request=InvoiceSerializer,
         responses={201: OpenApiTypes.OBJECT},
     )
     def post(self, request: Request, org: Any) -> Response:
+        return idempotent(request, lambda: self._create(request))
+
+    def _create(self, request: Request) -> Response:
         incoming = InvoiceSerializer(data=request.data)
         incoming.is_valid(raise_exception=True)
         values = dict(incoming.validated_data)

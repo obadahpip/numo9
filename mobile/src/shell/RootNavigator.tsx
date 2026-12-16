@@ -33,7 +33,7 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["settings/notifications", "mobileSettings.titles.notifications"],
   ["settings/delete-account", "mobileSettings.titles.deleteAccount"],
   ["invoices/[id]", "invoice"],
-  // Y-02-T13: the invoice screens' targets (create / edit / send are placeholders, Y-02-T16…T18)
+  // Y-02-T13: the invoice screens' targets (create / edit / send: Y-02-T16…T18)
   ["invoices/new", "invoice"],
   ["invoices/[id]/edit", "invoice"],
   ["invoices/[id]/send", "invoice"],

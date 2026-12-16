@@ -3859,6 +3859,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/o/{org}/contacts/{public_id}/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A customer's balance owing and overdue (the AR aging row) */
+        get: operations["contacts_receivables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/o/{org}/contacts/{public_id}/restore": {
         parameters: {
             query?: never;
@@ -40243,6 +40260,32 @@ export interface operations {
             };
         };
     };
+    contacts_receivables: {
+        parameters: {
+            query?: {
+                as_of?: string;
+            };
+            header?: never;
+            path: {
+                org: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     contacts_restore: {
         parameters: {
             query?: never;
@@ -52739,7 +52782,10 @@ export interface operations {
     invoices_create: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Same key + same body within 24 h → the first response again. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 org: string;
             };
@@ -53123,7 +53169,9 @@ export interface operations {
     };
     invoice_email_defaults: {
         parameters: {
-            query?: never;
+            query?: {
+                language?: "en-ca" | "fr-ca";
+            };
             header?: never;
             path: {
                 org: string;

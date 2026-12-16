@@ -472,6 +472,39 @@
       "note": "tax and totals preview of the invoice form"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/tax/resolve",
+      "scope": "org",
+      "body": {
+        "side": "sales",
+        "date": "2026-06-15",
+        "lines": []
+      },
+      "note": "Y-02-T16 invoice form: each line's tax code (G-02 place of supply)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/payment-terms",
+      "scope": "org",
+      "note": "Y-02-T16 due date chips"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/items",
+      "scope": "org",
+      "note": "Y-02-T16 line editor item search"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/prices/resolve",
+      "scope": "org",
+      "query": {
+        "item": "item",
+        "side": "=sales"
+      },
+      "note": "Y-02-T16 the picked item's description, account and price"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/o/{org}/invoices/{public_id}",
       "scope": "org",

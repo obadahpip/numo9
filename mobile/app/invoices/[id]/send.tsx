@@ -1,2 +1,2 @@
-// Y-02-T17: approve and send (placeholder until Y-02-T17).
+// Y-02-T17: approve and send.
 export { InvoiceSendScreen as default } from "@/features/sales";

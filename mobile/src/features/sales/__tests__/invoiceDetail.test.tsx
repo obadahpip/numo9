@@ -6,6 +6,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react-nativ
 
 import { useShellPrefs } from "@/shell";
 import { useOrgStore } from "@/state";
+import { editorEndpoints, emailDefaultsEndpoint } from "@/test/invoiceEditor";
 import { INVOICE_IDS, invoiceDetail, invoiceEndpoints, invoiceListEndpoint } from "@/test/invoices";
 import { resetMockMMKV } from "@/test/mmkv";
 import { apiUrl, http, HttpResponse, server } from "@/test/msw";
@@ -74,19 +75,19 @@ test("long press on the number copies it", async () => {
   expect(await screen.findByText("Invoice number 101-1 copied")).toBeTruthy();
 });
 
-test("Send and Edit open the next screens' targets", async () => {
-  server.use(...invoiceEndpoints());
+test("Edit opens the edit / revise form (Y-02-T18)", async () => {
+  server.use(...invoiceEndpoints(), ...editorEndpoints());
   const app = await openInvoice();
   await fireEvent.press(await screen.findByTestId("action-edit"));
   await waitFor(() => expect(app.getPathname()).toBe(`/invoices/${INVOICE_IDS.revised}/edit`));
-  expect(await screen.findByTestId("invoice-placeholder-edit")).toBeTruthy();
+  expect(await screen.findByTestId("invoice-edit", {}, SLOW)).toBeTruthy();
 });
 
-test("Send opens the send target", async () => {
-  server.use(...invoiceEndpoints());
-  const app = await openInvoice();
+test("Send opens the approve-and-send sheet (Y-02-T17)", async () => {
+  server.use(...invoiceEndpoints(), emailDefaultsEndpoint());
+  await openInvoice();
   await fireEvent.press(await screen.findByTestId("action-send"));
-  await waitFor(() => expect(app.getPathname()).toBe(`/invoices/${INVOICE_IDS.revised}/send`));
+  expect(await screen.findByTestId("invoice-send", {}, SLOW)).toBeTruthy();
 });
 
 test("the action bar follows permissions: view only → no Send, no Edit", async () => {

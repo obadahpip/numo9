@@ -97,7 +97,11 @@ class InvoiceEmailView(APIView):
 
     @requires_permission(INVOICES_VIEW.key)
     @requires_feature(READ)
-    @extend_schema(operation_id="invoice_email_defaults", responses={200: dict})
+    @extend_schema(
+        operation_id="invoice_email_defaults",
+        parameters=[OpenApiParameter("language", str, enum=list(SUPPORTED))],
+        responses={200: dict},
+    )
     def get(self, request: Request, org: Any, public_id: Any) -> Response:
         invoice = _invoice(public_id)
         # X-02-T41: ?language=fr-ca re-drafts the subject and message in the picked language.

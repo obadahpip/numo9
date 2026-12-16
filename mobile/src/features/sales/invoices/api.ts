@@ -90,6 +90,9 @@ export interface InvoiceLine {
   discount_type: string;
   discount_value: string;
   tax_code: { id: string; code: string } | null;
+  /** The line's revenue account (Y-02-T18: the edit form sends it back). */
+  account?: { id: string; code: string; name: string } | null;
+  tax_overridden?: boolean;
   net: string;
   tax_amount: string;
   amount: string;
