@@ -460,3 +460,24 @@ groups:
       threshold: '> 0'
       duration: 0m
       runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-27
+- name: numo9-mobile
+  rules:
+  - alert: NUMO9MobileCrashFreeLow
+    expr: (min by (release, window) (numo9_mobile_crash_free_sessions_ratio) < 0.99 and on (release, window)
+      min by (release, window) (numo9_mobile_sessions) >= 50) or min(numo9_mobile_release_health_up) == 0
+      or (time() - max(numo9_mobile_release_health_last_run_timestamp_seconds)) > 1800
+    for: 15m
+    labels:
+      severity: warning
+      service: mobile
+      runbook: RB-28
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-28
+    annotations:
+      summary: Mobile crash-free sessions below 99 % ({{ $labels.release }}, {{ $labels.window }})
+      description: 'Crash-free sessions of the Numo9 app (Sentry release health, Y-04-T24) are below the
+        99 % target for a release or for all releases with at least 50 sessions in the window, or the
+        release-health exporter cannot read Sentry. Current value: {{ $value | humanize }}.'
+      metric: numo9_mobile_crash_free_sessions_ratio
+      threshold: < 0.99 with >= 50 sessions, or exporter down / no result for 30 min
+      duration: 15m
+      runbook_url: https://github.com/obadahpip/numo9/blob/main/docs/operations/alerts.md#rb-28

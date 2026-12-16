@@ -215,3 +215,24 @@ the console's **Operations › Monitoring** page, `docker compose` on the app se
   correct only with `manage.py data_fix <ticket> --org <id>` (reversal or adjusting journal).
   Re-run `python manage.py integrity_check --org <id>` to confirm.
 
+## RB-28 · NUMO9MobileCrashFreeLow { #rb-28 }
+
+- **Means:** crash-free sessions of the Numo9 app fell below 99 % (the hypercare target, Phase 7
+  Y-04) for one release or for all releases, in the last hour or day, with at least 50 sessions —
+  or the release-health exporter (`infra/monitoring/mobile/sentry_release_health.py`) cannot read
+  Sentry or has not run for 30 minutes. The `release` label names the release
+  (`ca.numo9.app@<version>+<build>`, or `all`).
+- **Check:** Grafana › *Numo9 — Mobile release health* (crash-free by release, adoption, ANR,
+  app start); Sentry › Releases › the release › new issues since it shipped; was an OTA update
+  published recently (release log, EAS dashboard)? Exporter: `systemctl status
+  numo9-mobile-health.timer`, `journalctl -u numo9-mobile-health` (token expired, Sentry down).
+- **Act:** a crash introduced by an **OTA update** → roll it back now
+  ([OTA rollback](../mobile/release-runbook.md#ota-updates)); a crash in a **store build** → fix,
+  then a JS-only fix ships as an OTA update at 10 %, a native fix as a patch release; on Google
+  Play, halt the staged rollout (Play Console › Release › Halt rollout) while the share is below
+  100 %. Open a hypercare ticket (Sev-2, or Sev-1 if sign-in or capture is broken). Exporter
+  problem → renew `SENTRY_AUTH_TOKEN_FILE` or wait for Sentry's status page.
+- **Drill (staging):** stop the timer (`systemctl stop numo9-mobile-health.timer`), then
+  `python3 infra/monitoring/mobile/sentry_release_health.py --fixture
+  infra/monitoring/mobile/fixtures/crash-spike` writes a 96.2 % crash-free hour; the alert fires
+  after 15 minutes. Re-run with `fixtures/healthy` and restart the timer to resolve it.

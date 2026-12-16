@@ -192,7 +192,18 @@ Agreement §12.1.
 
 ## Release health
 
-Dashboards and the crash-free alert are kept as code with the rest of the monitoring stack:
-Grafana dashboard "Numo9 — Mobile release health" and alert `NUMO9MobileCrashFreeLow`
-([alert runbook RB-28](../operations/alerts.md#rb-28)). Review them monthly and after every
-release and OTA publish.
+Dashboards and the crash-free alert are kept as code with the rest of the monitoring stack
+(Y-04-T24):
+
+| Piece | Where |
+|---|---|
+| Exporter (Sentry sessions and performance API → Prometheus textfile, every 5 minutes) | `infra/monitoring/mobile/sentry_release_health.py`, `numo9-mobile-health.service` / `.timer` |
+| Dashboard "Numo9 — Mobile release health" (crash-free sessions and users, ANR rate, cold / warm start, adoption by version) | `infra/monitoring/grafana/build_dashboards.py` → `dashboards/mobile-release-health.json` |
+| Alert `NUMO9MobileCrashFreeLow` (crash-free sessions < 99 % with ≥ 50 sessions, or no data) | `infra/monitoring/prometheus/rules/numo9.yml` · [alert runbook RB-28](../operations/alerts.md#rb-28) · catalogue in [SLOs](../operations/slo.md) |
+
+Install on the monitoring host once the client's Sentry project exists: copy both units to
+`/etc/systemd/system/`, create `/opt/numo9/.env.mobile-health` with `SENTRY_ORG`,
+`SENTRY_PROJECT_ID`, `SENTRY_AUTH_TOKEN_FILE` (a token with `org:read` and `project:read`, kept
+as a file readable by root only) and, if not sentry.io, `SENTRY_URL`, then
+`systemctl enable --now numo9-mobile-health.timer`. Review the dashboard monthly and after every
+release and OTA publish; the alert drill is in RB-28.

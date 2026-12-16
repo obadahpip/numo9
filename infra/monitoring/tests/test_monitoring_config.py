@@ -180,6 +180,7 @@ REQUIRED_DASHBOARDS = {
     "numo9-database": "Database",
     "numo9-billing": "Billing & payments",
     "numo9-imports": "Imports",
+    "numo9-mobile": "Mobile release health",
 }
 # A subset of Grafana's dashboard model: what provisioning needs and what the review relies on.
 DASHBOARD_SCHEMA: dict[str, Any] = {
@@ -247,6 +248,7 @@ EXPORTER_PREFIXES = (
     "numo9_backup_",
     "numo9_synthetic_",
     "numo9_test_alert_",
+    "numo9_mobile_",
 )
 PROMQL_WORDS = {
     "histogram_quantile", "avg_over_time", "max_over_time", "min_over_time", "clamp_min",
@@ -350,13 +352,13 @@ def test_rules_pass_the_linter_and_match_the_catalogue() -> None:
     checker = _checker()
     assert checker.check(RULES, SLO) == []
     rules, _ = checker.load_rules(RULES)
-    assert len(rules) == 26
+    assert len(rules) == 28
     # The alert classes S-04-T09 lists, each present.
     names = {rule.alert for rule in rules}
     for fragment in (
         "ApiDown", "ErrorRate", "Latency", "QueueLag", "PostgresConnections", "ReplicaLag",
         "DiskSpace", "RedisMemory", "BackupTooOld", "CertificateExpiring", "StripeWebhook",
-        "TaxPaymentProvider", "ImportFailures", "Watchdog",
+        "TaxPaymentProvider", "ImportFailures", "Watchdog", "MobileCrashFree",
     ):  # fmt: skip
         assert any(fragment in name for name in names), fragment
 
@@ -682,7 +684,7 @@ def _runbook_checker() -> Any:
 def test_every_alert_rule_has_its_runbook_entry() -> None:
     checker = _runbook_checker()
     assert checker.check(RULES, RUNBOOK) == []
-    assert len(checker.entries(RUNBOOK.read_text(encoding="utf-8"))) == 26
+    assert len(checker.entries(RUNBOOK.read_text(encoding="utf-8"))) == 28
 
 
 def _broken(tmp_path: Path, old: str, new: str) -> Path:

@@ -1,0 +1,13 @@
+{
+ "groups": [
+  {
+   "by": {},
+   "totals": {
+    "crash_free_rate(session)": 0.9975,
+    "crash_free_rate(user)": 0.998,
+    "sum(session)": 400,
+    "count_unique(user)": 180
+   }
+  }
+ ]
+}

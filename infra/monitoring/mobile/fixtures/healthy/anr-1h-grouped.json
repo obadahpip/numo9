@@ -1,0 +1,28 @@
+{
+ "groups": [
+  {
+   "by": {
+    "release": "ca.numo9.app@1.2.0+42"
+   },
+   "totals": {
+    "anr_rate()": 0.0021
+   }
+  },
+  {
+   "by": {
+    "release": "ca.numo9.app@1.2.0+57"
+   },
+   "totals": {
+    "anr_rate()": 0.0021
+   }
+  },
+  {
+   "by": {
+    "release": "ca.numo9.app@1.1.0+40"
+   },
+   "totals": {
+    "anr_rate()": 0.0021
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "groups": [
+  {
+   "by": {
+    "release": "ca.numo9.app@1.2.0+42"
+   },
+   "totals": {
+    "crash_free_rate(session)": 0.9945,
+    "crash_free_rate(user)": 0.9955,
+    "sum(session)": 6100,
+    "count_unique(user)": 1300
+   }
+  },
+  {
+   "by": {
+    "release": "ca.numo9.app@1.2.0+57"
+   },
+   "totals": {
+    "crash_free_rate(session)": 0.996,
+    "crash_free_rate(user)": 0.997,
+    "sum(session)": 1900,
+    "count_unique(user)": 520
+   }
+  },
+  {
+   "by": {
+    "release": "ca.numo9.app@1.1.0+40"
+   },
+   "totals": {
+    "crash_free_rate(session)": 0.995,
+    "crash_free_rate(user)": 0.996,
+    "sum(session)": 300,
+    "count_unique(user)": 80
+   }
+  }
+ ]
+}

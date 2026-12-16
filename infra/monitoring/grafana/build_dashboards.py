@@ -3,8 +3,9 @@
     python infra/monitoring/grafana/build_dashboards.py           # write dashboards/*.json
     python infra/monitoring/grafana/build_dashboards.py --check   # CI: fail when out of date
 
-Six dashboards — Platform overview, API, Workers & queues, Database, Billing & payments,
-Imports — built from small panel helpers so every panel has the same shape: a ``${datasource}``
+Seven dashboards — Platform overview, API, Workers & queues, Database, Billing & payments,
+Imports, Mobile release health (Y-04-T24) —
+built from small panel helpers so every panel has the same shape: a ``${datasource}``
 Prometheus variable (or ``${logs}`` for Loki), a unit, and thresholds at the SLO bounds of
 docs/operations/slo.md. ``dashboards/payments.json`` (P-01-T18, Stripe Connect detail) is kept
 as written by hand and provisioned with these.
@@ -580,6 +581,113 @@ def imports() -> Board:
     return b
 
 
+def mobile() -> Board:
+    """Y-04-T24: release health of the Numo9 app from Sentry (infra/monitoring/mobile)."""
+    b = Board(
+        "numo9-mobile",
+        "Numo9 — Mobile release health",
+        "Crash-free sessions and users, ANR rate, app start and adoption by version of the Numo9 "
+        "app (Sentry release health via the textfile exporter). Target: crash-free >= 99 %.",
+        ["mobile"],
+    )
+    every = 'release="all",window="24h"'
+    crash_free = [(BAD, None), (WARN, 0.99), (GOOD, 0.995)]
+    b.stat(
+        "Crash-free sessions (24 h)",
+        f"numo9_mobile_crash_free_sessions_ratio{{{every}}}",
+        "percentunit",
+        crash_free,
+        decimals=2,
+    )
+    b.stat(
+        "Crash-free users (24 h)",
+        f"numo9_mobile_crash_free_users_ratio{{{every}}}",
+        "percentunit",
+        crash_free,
+        decimals=2,
+    )
+    b.stat(
+        "ANR rate, Android (24 h)",
+        f"numo9_mobile_anr_rate_ratio{{{every}}}",
+        "percentunit",
+        [(GOOD, None), (WARN, 0.0047), (BAD, 0.01)],
+        decimals=2,
+    )
+    b.stat(
+        "Cold start p75 (24 h)",
+        f'numo9_mobile_app_start_seconds{{{every},kind="cold"}}',
+        "s",
+        [(GOOD, None), (WARN, 2.5), (BAD, 4)],
+        decimals=2,
+    )
+    b.stat("Sessions (24 h)", f"numo9_mobile_sessions{{{every}}}", "none", [(GOOD, None)])
+    b.stat(
+        "Release-health data age",
+        "time() - max(numo9_mobile_release_health_last_run_timestamp_seconds)",
+        "s",
+        [(GOOD, None), (WARN, 900), (BAD, 1800)],
+    )
+    b.series(
+        "Crash-free sessions by release (last hour)",
+        [
+            ('numo9_mobile_crash_free_sessions_ratio{window="1h",release!="all"}', "{{release}}"),
+            ('numo9_mobile_crash_free_sessions_ratio{window="1h",release="all"}', "all releases"),
+        ],
+        "percentunit",
+        crash_free,
+    )
+    b.series(
+        "Crash-free users by release (last hour)",
+        [('numo9_mobile_crash_free_users_ratio{window="1h",release!="all"}', "{{release}}")],
+        "percentunit",
+        crash_free,
+    )
+    b.series(
+        "Adoption by version (share of sessions, 24 h)",
+        [
+            (
+                'sum by (version) (numo9_mobile_adoption_ratio{window="24h",release!="all"})',
+                "{{version}}",
+            )
+        ],
+        "percentunit",
+    )
+    b.series(
+        "App start p75 by release (24 h)",
+        [
+            (
+                'numo9_mobile_app_start_seconds{window="24h",release!="all",kind="cold"}',
+                "cold {{release}}",
+            ),
+            (
+                'numo9_mobile_app_start_seconds{window="24h",release!="all",kind="warm"}',
+                "warm {{release}}",
+            ),
+        ],
+        "s",
+        [(GOOD, None), (WARN, 2.5)],
+    )
+    b.series(
+        "ANR rate by release (24 h)",
+        [('numo9_mobile_anr_rate_ratio{window="24h",release!="all"}', "{{release}}")],
+        "percentunit",
+        [(GOOD, None), (BAD, 0.0047)],
+    )
+    b.table(
+        "Releases: crash-free sessions (24 h)",
+        'numo9_mobile_crash_free_sessions_ratio{window="24h",release!="all"}',
+        "percentunit",
+    )
+    b.table(
+        "Mobile alerts firing",
+        'ALERTS{alertname="NUMO9MobileCrashFreeLow",alertstate="firing"}',
+        "none",
+        w=24,
+        h=6,
+    )
+    return b
+
+
 BOARDS = {
     "platform-overview.json": overview,
     "api.json": api,
@@ -587,6 +695,7 @@ BOARDS = {
     "database.json": database,
     "billing-payments.json": billing,
     "imports.json": imports,
+    "mobile-release-health.json": mobile,
 }
 
 
