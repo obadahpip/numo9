@@ -153,7 +153,9 @@ export function OrgSwitcherSheet() {
   const t = useT("mobileShell.orgSwitcher");
   const router = useRouter();
   const signOut = useSession((s) => s.signOut);
-  const { organisations, activeOrg, switchOrg, orgSwitcherVisible, closeOrgSwitcher } = useShell();
+  const { organisations, activeOrg, switchOrg, orgSwitcherVisible, closeOrgSwitcher, experience } =
+    useShell();
+  const tProfile = useT("mobileEmployee.profile");
 
   const select = (org: MyOrganisation) => {
     closeOrgSwitcher();
@@ -171,15 +173,29 @@ export function OrgSwitcherSheet() {
       onClose={closeOrgSwitcher}
       title={t("title")}
       footer={
-        <Button
-          testID="sign-out"
-          label={t("signOut")}
-          variant="secondary"
-          onPress={() => {
-            closeOrgSwitcher();
-            void signOut("user");
-          }}
-        />
+        <View style={{ gap: theme.space["2"] }}>
+          {/* Y-03-T22: the employee's profile, from the header avatar. */}
+          {experience === "employee" ? (
+            <Button
+              testID="open-profile"
+              label={tProfile("open")}
+              variant="secondary"
+              onPress={() => {
+                closeOrgSwitcher();
+                router.push("/profile");
+              }}
+            />
+          ) : null}
+          <Button
+            testID="sign-out"
+            label={t("signOut")}
+            variant="secondary"
+            onPress={() => {
+              closeOrgSwitcher();
+              void signOut("user");
+            }}
+          />
+        </View>
       }
     >
       <View style={{ paddingBottom: theme.space["2"] }}>

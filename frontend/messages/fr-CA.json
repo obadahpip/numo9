@@ -16997,6 +16997,27 @@
       "savedToast": "PDF enregistré sur ce téléphone.",
       "share": "Partager le PDF"
     },
+    "profile": {
+      "bankLabel": "Compte bancaire se terminant par {digits}",
+      "bankPending": "Modification en attente des RH : {account}",
+      "changeOnWeb": "Pour modifier vos renseignements, utilisez le libre-service sur le Web.",
+      "department": "Service",
+      "email": "Courriel",
+      "emergencyNone": "Aucune personne à joindre en cas d’urgence au dossier.",
+      "employeeNumber": "Employé no {number}",
+      "hired": "Date d’embauche",
+      "manager": "Gestionnaire",
+      "notSet": "Non indiqué",
+      "open": "Votre profil",
+      "phone": "Téléphone",
+      "position": "Poste",
+      "sinNote": "Votre numéro d’assurance sociale (NAS) n’est jamais affiché dans l’application.",
+      "td1": "Formulaires TD1",
+      "td1Federal": "TD1 fédéral au dossier pour {year}",
+      "td1None": "Aucun TD1 au dossier pour {year} : les montants personnels de base s’appliquent.",
+      "td1Provincial": "TD1 provincial ({province}) au dossier pour {year}",
+      "title": "Profil"
+    },
     "slips": {
       "notYet": "Vos feuillets fiscaux de {year} seront ici au plus tard le {date}.",
       "pdfUnavailable": "Il n’y a pas encore de PDF de ce feuillet ici. Les cases affichées sont celles que votre employeur a produites.",

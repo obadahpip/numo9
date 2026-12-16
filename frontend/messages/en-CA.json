@@ -16997,6 +16997,27 @@
       "savedToast": "PDF saved on this phone.",
       "share": "Share PDF"
     },
+    "profile": {
+      "bankLabel": "Bank account ending in {digits}",
+      "bankPending": "Change waiting for HR: {account}",
+      "changeOnWeb": "To change your details, use self-service on the web.",
+      "department": "Department",
+      "email": "Email",
+      "emergencyNone": "No emergency contact on file.",
+      "employeeNumber": "Employee no. {number}",
+      "hired": "Hired",
+      "manager": "Manager",
+      "notSet": "Not set",
+      "open": "Your profile",
+      "phone": "Telephone",
+      "position": "Position",
+      "sinNote": "Your social insurance number (SIN) is never shown in the app.",
+      "td1": "TD1 forms",
+      "td1Federal": "Federal TD1 on file for {year}",
+      "td1None": "No TD1 on file for {year}: the basic personal amounts apply.",
+      "td1Provincial": "Provincial TD1 ({province}) on file for {year}",
+      "title": "Profile"
+    },
     "slips": {
       "notYet": "Your {year} tax slips will be here by {date}.",
       "pdfUnavailable": "There’s no PDF of this slip here yet. The boxes on screen are the ones your employer filed.",
