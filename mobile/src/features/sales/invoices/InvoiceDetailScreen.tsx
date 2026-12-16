@@ -47,6 +47,7 @@ import {
 } from "./api";
 import { copyText } from "./device";
 import { invoiceRoutes, useInvoiceSendAction } from "./navigation";
+import { PayLinkSheet } from "./PayLinkSheet";
 import { RevisionHistorySheet } from "./RevisionHistorySheet";
 import { OPEN_STATUSES, useInvoiceStatus } from "./status";
 
@@ -587,6 +588,7 @@ function ActionBar({
   const can = (permission: string) => permissions.data?.has(permission) ?? false;
   const send = useInvoiceSendAction(invoice);
   const [more, setMore] = useState(false);
+  const [payLink, setPayLink] = useState(false);
 
   const status = invoice.status;
   const canSend =
@@ -626,6 +628,15 @@ function ActionBar({
       {canSend ? (
         <Button testID="action-send" label={t("send")} icon="external" onPress={send.start} />
       ) : null}
+      {OPEN_STATUSES.has(status) ? (
+        <Button
+          testID="action-pay-link"
+          variant="secondary"
+          label={t("shareLink")}
+          icon="wallet"
+          onPress={() => setPayLink(true)}
+        />
+      ) : null}
       {canEdit ? (
         <Button
           testID="action-edit"
@@ -643,6 +654,13 @@ function ActionBar({
           onPress={() => setMore(true)}
         />
       ) : null}
+      <PayLinkSheet
+        visible={payLink}
+        onClose={() => setPayLink(false)}
+        orgId={orgId}
+        invoice={invoice}
+        canCreate={can(PERMISSIONS.send)}
+      />
       <Sheet
         testID="invoice-more"
         visible={more}
