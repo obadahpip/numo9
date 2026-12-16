@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2471   Remaining: 316   Progress: 88.66%
+TOTAL ATOMIC TASKS: 2787   Completed: 2472   Remaining: 315   Progress: 88.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3177,7 +3177,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-01-T12 — Generated API client from W-01 OpenAPI (openapi-typescript + fetch wrapper): base URL per env, auth header, X-Organisation-Id, Idempotency-Key on writes, X-Client: numo9-mobile/<version>   [openapi-typescript types from docs/api/openapi-internal-v1.json (manage.py spectacular), api:check drift gate, openapi-fetch client with bearer, X-Numo9-Org, Idempotency-Key, X-Client; client.test 7/7]
 ✅ Y-01-T13 — Error mapping layer: 400 field errors → form errors, 401 → refresh/logout, 402 → GatedError(product), 403 → PermissionError(reason), 404 → NotFound, 409 → Conflict(latest), 429 → backoff, 5xx → retryable   [typed errors 400/401/402/403/404/409/429/5xx with ref code, single-flight 401 refresh, Retry-After backoff; errors.test 18 MSW tests]
 ✅ Y-01-T14 — Backend: mobile device model MobileDevice (user, org-agnostic, platform, model, app_version, push_token, last_seen, revoked_at) + endpoints POST/DELETE /api/v1/mobile/devices   [backend/numo9/mobile: MobileDevice, POST/GET/DELETE /api/v1/mobile/devices, first-party OAuth client numo9-mobile (password + refresh grants, same A-02 rules), bearer auth on /api/v1; device shown in the session list as "iPhone 15 · Numo9 1.0.0", web revoke signs the app out; pytest 23]
-❌ Y-01-T15 — Backend: GET /api/v1/mobile/config (min supported version, feature flags from U-06, support URLs)
+✅ Y-01-T15 — Backend: GET /api/v1/mobile/config (min supported version, feature flags from U-06, support URLs)   [GET /api/v1/mobile/config: versions per platform from the console release policy (no deploy), U-06 flags per org, links; pytest 10]
 ❌ Y-01-T16 — OAuth2 PKCE login with expo-auth-session against W-01 (django-oauth-toolkit), email/password native screen posting to token endpoint, unverified-user and locked-account errors
 ❌ Y-01-T17 — TOTP 2FA screen with one-time-code autofill, rate-limit message
 ❌ Y-01-T18 — Secure token storage (expo-secure-store), refresh-token rotation with single-flight refresh lock, logout clears secure store

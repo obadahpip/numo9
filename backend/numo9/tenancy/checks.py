@@ -252,6 +252,8 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         # Native app (Y-01-T14): the devices a person signed in on — platform records about the
         # person (one app for all their organisations), no organisation's data.
         "mobile.MobileDevice",
+        # The app's supported versions (Y-01-T15): one platform row, no organisation's data.
+        "mobile.MobileReleasePolicy",
     }
 )
 

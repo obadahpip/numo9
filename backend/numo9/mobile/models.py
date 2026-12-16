@@ -91,3 +91,42 @@ class MobileDevice(models.Model):
 
     def audit_label(self) -> str:
         return self.name
+
+
+class MobileReleasePolicy(models.Model):
+    """The app versions Numo9 supports (Y-01-T15): per platform, the oldest version that may still
+    be used (older ones must update before anything else) and the newest one in the stores. One
+    row, edited in the platform console and read by ``GET /api/v1/mobile/config`` — a change
+    takes effect on the next call, without a deploy. Empty values fall back to the settings."""
+
+    min_version_ios = models.CharField(
+        _("oldest supported iOS version"), max_length=32, blank=True, default=""
+    )
+    min_version_android = models.CharField(
+        _("oldest supported Android version"), max_length=32, blank=True, default=""
+    )
+    latest_version_ios = models.CharField(
+        _("latest iOS version"), max_length=32, blank=True, default=""
+    )
+    latest_version_android = models.CharField(
+        _("latest Android version"), max_length=32, blank=True, default=""
+    )
+    updated_at = models.DateTimeField(_("updated"), auto_now=True)
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("updated by"),
+    )
+
+    class Meta:
+        verbose_name = _("mobile app release policy")
+        verbose_name_plural = _("mobile app release policies")
+
+    def __str__(self) -> str:
+        return f"iOS ≥ {self.min_version_ios or '-'} · Android ≥ {self.min_version_android or '-'}"
+
+    def audit_label(self) -> str:
+        return "Mobile app versions"

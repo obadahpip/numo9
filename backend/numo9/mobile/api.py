@@ -7,6 +7,12 @@ Devices (Y-01-T14) — the signed-in person's own devices only (another person's
   ``device_id``): ``201`` the first time, ``200`` after;
 - ``DELETE /mobile/devices/{id}`` — sign the device out (its tokens revoked): ``204``.
 
+Start-up configuration (Y-01-T15, ``config.py``) — open to signed-out callers:
+
+- ``GET /mobile/config`` — supported versions, flags, links;
+- ``GET / PUT /platform/mobile/release`` — the console's version policy
+  (``platform.flags.manage``).
+
 Authentication: the app's bearer access token (``numo9.mobile.auth``), or a web session.
 """
 
@@ -19,19 +25,21 @@ from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
+from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import CORE
-from numo9.rbac.drf import AUTHENTICATED, requires_permission
+from numo9.rbac.drf import AUTHENTICATED, PUBLIC, RequiresPermission, requires_permission
+from numo9.rbac.permissions import FLAGS_MANAGE
 
-from . import devices
+from . import config, devices
 from .auth import REQUEST_TOKEN
+from .client import VERSION_RE as VERSION
 from .models import PLATFORMS, MobileDevice
 
 DEVICE_ID = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
-VERSION = re.compile(r"^\d{1,4}(\.\d{1,4}){0,3}([-+][0-9A-Za-z.-]{1,32})?$")
 PUSH_TOKEN = re.compile(r"^Expo(nent)?PushToken\[[A-Za-z0-9_-]{8,200}\]$")
 
 
@@ -151,3 +159,101 @@ class DeviceDetailView(APIView):
         device = get_object_or_404(devices.active(request.user), public_id=public_id)
         devices.revoke(device, actor=request.user)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ---- start-up configuration (Y-01-T15) --------------------------------------------------------
+
+
+class PlatformVersionsSerializer(serializers.Serializer[Any]):
+    minimum = serializers.CharField(help_text="Older versions must update before anything else")
+    latest = serializers.CharField(allow_null=True, help_text="Newest version in the store")
+    store_url = serializers.URLField()
+
+
+class VersionsSerializer(serializers.Serializer[Any]):
+    ios = PlatformVersionsSerializer()
+    android = PlatformVersionsSerializer()
+
+
+class ClientStatusSerializer(serializers.Serializer[Any]):
+    platform = serializers.ChoiceField(choices=list(PLATFORMS))
+    app_version = serializers.CharField()
+    update_required = serializers.BooleanField()
+    update_available = serializers.BooleanField()
+
+
+class UrlsSerializer(serializers.Serializer[Any]):
+    support = serializers.URLField()
+    privacy = serializers.URLField()
+    terms = serializers.URLField()
+    status = serializers.URLField()
+
+
+class MobileConfigSerializer(serializers.Serializer[Any]):
+    versions = VersionsSerializer()
+    client = ClientStatusSerializer(
+        allow_null=True, help_text="This app (from the X-Client header); null without it"
+    )
+    flags = serializers.DictField(child=serializers.BooleanField())
+    organisation = serializers.UUIDField(
+        allow_null=True, help_text="The organisation the flags were evaluated for (X-Numo9-Org)"
+    )
+    urls = UrlsSerializer()
+
+
+class MobileConfigView(APIView):
+    # AllowAny adds nothing to RequiresPermission; it marks the operation open to signed-out
+    # callers (the app checks its version before signing in).
+    permission_classes = [RequiresPermission, AllowAny]
+    required_feature = CORE
+
+    @requires_permission(PUBLIC)
+    @extend_schema(
+        operation_id="mobile_config",
+        summary="The app's start-up configuration: supported versions, feature flags, links",
+        responses=MobileConfigSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        return Response(config.app_config(request._request))
+
+
+class ReleasePolicySerializer(serializers.Serializer[Any]):
+    min_version_ios = serializers.CharField(max_length=32, allow_blank=True, required=False)
+    min_version_android = serializers.CharField(max_length=32, allow_blank=True, required=False)
+    latest_version_ios = serializers.CharField(max_length=32, allow_blank=True, required=False)
+    latest_version_android = serializers.CharField(max_length=32, allow_blank=True, required=False)
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        problems = {
+            name: [_("Enter a version number such as 1.0.0.")]
+            for name, value in attrs.items()
+            if value and not VERSION.match(value)
+        }
+        if problems:
+            raise serializers.ValidationError(problems)
+        return attrs
+
+
+class ReleasePolicyView(APIView):
+    required_feature = CORE
+
+    @requires_permission(FLAGS_MANAGE.key)
+    @extend_schema(
+        operation_id="platform_mobile_release_get",
+        summary="Supported app versions (empty = the deployment's default)",
+        responses=ReleasePolicySerializer,
+    )
+    def get(self, request: Request) -> Response:
+        return Response(config.release_policy())
+
+    @requires_permission(FLAGS_MANAGE.key)
+    @extend_schema(
+        operation_id="platform_mobile_release_update",
+        summary="Change the supported app versions — effective on the app's next start",
+        request=ReleasePolicySerializer,
+        responses=ReleasePolicySerializer,
+    )
+    def put(self, request: Request) -> Response:
+        body = ReleasePolicySerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        return Response(config.update_release_policy(dict(body.validated_data), request.user))

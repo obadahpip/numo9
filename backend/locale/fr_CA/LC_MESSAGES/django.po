@@ -35045,3 +35045,24 @@ msgstr "Entrez un numéro de version comme 1.0.0."
 
 msgid "This isn't an Expo push token (ExponentPushToken[…])."
 msgstr "Ce n’est pas un jeton de notification poussée Expo (ExponentPushToken[…])."
+
+msgid "oldest supported iOS version"
+msgstr "plus ancienne version iOS prise en charge"
+
+msgid "oldest supported Android version"
+msgstr "plus ancienne version Android prise en charge"
+
+msgid "latest iOS version"
+msgstr "dernière version iOS"
+
+msgid "latest Android version"
+msgstr "dernière version Android"
+
+msgid "mobile app release policy"
+msgstr "politique de versions de l’application mobile"
+
+msgid "mobile app release policies"
+msgstr "politiques de versions de l’application mobile"
+
+msgid "Supported app versions changed"
+msgstr "Versions prises en charge de l’application modifiées"

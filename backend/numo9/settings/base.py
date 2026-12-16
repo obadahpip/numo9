@@ -513,6 +513,21 @@ OAUTH2_PROVIDER = {
 # migration numo9/mobile/migrations/0002; it signs in with email + password (+ TOTP) at
 # /oauth/token/ and its access tokens work on the internal API (/api/v1/) only.
 NUMO9_MOBILE_OAUTH_CLIENT_ID = env_str("NUMO9_MOBILE_OAUTH_CLIENT_ID", "numo9-mobile")
+# Versions older than these must update before signing in (GET /api/v1/mobile/config, Y-01-T15):
+# the defaults until the platform console saves its own (MobileReleasePolicy, no deploy needed).
+NUMO9_MOBILE_MIN_VERSION_IOS = env_str("NUMO9_MOBILE_MIN_VERSION_IOS", "1.0.0")
+NUMO9_MOBILE_MIN_VERSION_ANDROID = env_str("NUMO9_MOBILE_MIN_VERSION_ANDROID", "1.0.0")
+NUMO9_MOBILE_STORE_URL_IOS = env_str(
+    "NUMO9_MOBILE_STORE_URL_IOS", "https://apps.apple.com/ca/app/numo9/id0000000000"
+)
+NUMO9_MOBILE_STORE_URL_ANDROID = env_str(
+    "NUMO9_MOBILE_STORE_URL_ANDROID", "https://play.google.com/store/apps/details?id=ca.numo9.app"
+)
+# Links the app opens (Y-01-T15).
+NUMO9_SUPPORT_URL = env_str("NUMO9_SUPPORT_URL", "https://numo9.ca/support")
+NUMO9_PRIVACY_URL = env_str("NUMO9_PRIVACY_URL", "https://numo9.ca/privacy")
+NUMO9_TERMS_URL = env_str("NUMO9_TERMS_URL", "https://numo9.ca/terms")
+NUMO9_STATUS_URL = env_str("NUMO9_STATUS_URL", "https://status.numo9.ca")
 
 # Overridden per environment.
 DATABASES: dict[str, Any] = {}
