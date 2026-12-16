@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2503   Remaining: 284   Progress: 89.81%
+TOTAL ATOMIC TASKS: 2787   Completed: 2504   Remaining: 283   Progress: 89.85%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3234,7 +3234,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T27 — Expense-claim approvals (for roles with permission) — list, detail with receipt, approve/reject   [expense-claim approvals for permitted roles: list, detail with receipt, approve/reject; submitter cannot approve own claim; Jest + pytest]
 ❌ Y-02-T28 — Capture tab hub: Photo, Import PDF/image, Spend money, Receive money
 ❌ Y-02-T29 — Camera capture screen: expo-camera with edge detection overlay, auto-crop, flash, multi-page, volume-button shutter, permission-denied state
-❌ Y-02-T30 — Image processing: rotate/crop adjust, compress to ≤ 2 MB JPEG, perceptual hash, duplicate-on-device check (90 days)
+✅ Y-02-T30 — Image processing: rotate/crop adjust, compress to ≤ 2 MB JPEG, perceptual hash, duplicate-on-device check (90 days)   [crop/rotate, ≤ 2 MB JPEG compression loop, dHash perceptual hash, 90-day per-org duplicate guard; imageProcessing.test 30]
 ❌ Y-02-T31 — Share-sheet / Files import (iOS share extension via config plugin, Android intent filter) for PDFs and images
 ✅ Y-02-T32 — Backend: resumable upload session POST /api/v1/documents/upload-sessions → S3 presigned parts, finalise triggers virus scan + E-05 extraction job   [resumable upload sessions (S3 multipart presigned parts, resume, complete → inbox + virus scan + E-05), 20 MB resume, >25 MB → 413, idempotent; pytest 5]
 ❌ Y-02-T33 — Upload via offline queue with progress, push "Receipt ready to review" when extraction completes
