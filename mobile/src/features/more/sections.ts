@@ -35,4 +35,26 @@ export const MONEY_SECTION: MoreSection = {
   ],
 };
 
-export const MORE_SECTIONS: readonly MoreSection[] = [MONEY_SECTION];
+/** Y-02-T36, Y-02-T37: the subscription (read-only) and the feature matrix. */
+export const ACCOUNT_SECTION: MoreSection = {
+  key: "account",
+  title: "mobileMore.menu.accountTitle",
+  entries: [
+    {
+      key: "subscription",
+      title: "mobileMore.menu.subscription",
+      hint: "mobileMore.menu.subscriptionHint",
+      icon: "star",
+      href: "/subscription",
+    },
+    {
+      key: "package",
+      title: "mobileMore.menu.package",
+      hint: "mobileMore.menu.packageHint",
+      icon: "document",
+      href: "/subscription/features",
+    },
+  ],
+};
+
+export const MORE_SECTIONS: readonly MoreSection[] = [MONEY_SECTION, ACCOUNT_SECTION];

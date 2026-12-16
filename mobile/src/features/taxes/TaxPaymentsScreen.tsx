@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 
 import { useEntitlement } from "@/entitlements";
-import { packagesWebUrl, QueryErrorView } from "@/errors";
+import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { daysBetween, todayIn, useFormat } from "@/format";
 import { useT } from "@/i18n";
@@ -71,7 +71,6 @@ export function TaxPaymentsScreen() {
           testID="tax-payments-gated"
           product={entitlement.productName ?? "Tax"}
           feature={t("feature")}
-          webUrl={packagesWebUrl(org)}
         />
       </MoreScroll>
     );

@@ -22,6 +22,8 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["tax-payments/[id]", "mobileMore.titles.taxPayment"],
   // Y-02-T35…T41: More ▸ tax payments, subscription, loans, inventory insights.
   ["tax-payments/index", "mobileMore.titles.taxPayments"],
+  ["subscription/index", "mobileMore.titles.subscription"],
+  ["subscription/features", "mobileMore.titles.package"],
   ["invoices/[id]", "invoice"],
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],

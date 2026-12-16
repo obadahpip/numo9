@@ -6,7 +6,7 @@ import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
 import { useEntitlement } from "@/entitlements";
-import { packagesWebUrl, QueryErrorView } from "@/errors";
+import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
@@ -43,7 +43,6 @@ export function TaxPaymentDetailScreen() {
           testID="tax-payment-gated"
           product={entitlement.productName ?? "Tax"}
           feature={t("feature")}
-          webUrl={packagesWebUrl(org)}
         />
       </MoreScroll>
     );

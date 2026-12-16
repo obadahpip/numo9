@@ -340,6 +340,8 @@ test("gated without the Tax product: a GatedCard, no tax request", async () => {
   await openMore("/tax-payments", taxHandlers({ features: ["accounting.core.read"], requests }));
   const card = await screen.findByTestId("tax-payments-gated");
   expect(within(card).getAllByText(/Tax/).length).toBeGreaterThan(0);
+  // store rules (A8 / G7): no link to buy on the web
+  expect(within(card).queryByText("See packages on the web")).toBeNull();
   expect(requests).toEqual([]);
 });
 
