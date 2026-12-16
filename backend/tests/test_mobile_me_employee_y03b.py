@@ -151,3 +151,22 @@ def test_profile_position_department_manager_and_no_sin(t: dict[str, Any]) -> No
     # nobody assigned: the three are null
     other = call(t["m_omar"], "get", "/profile").json()
     assert (other["position"], other["department"], other["manager"]) == (None, None, None)
+
+
+# ---- T18 -----------------------------------------------------------------------------------------
+
+
+def test_resubmitting_a_rejected_claim_records_a_new_submission(t: dict[str, Any]) -> None:
+    from numo9.audit.models import AuditEvent
+
+    claim = submitted_claim(t)
+    expense_claims.reject(claim, t["dana"], "Missing receipt")
+    edited = call(t["m_maya"], "patch", f"/claims/{claim.public_id}", claim_payload(t))
+    assert edited.status_code == 200
+    again = call(t["m_maya"], "post", f"/claims/{claim.public_id}/resubmit")
+    assert again.status_code == 200 and again.json()["status"] == "submitted"
+    with org_context(t["org"]):
+        submissions = AuditEvent.objects.filter(
+            action="purchases.expenseclaim.submitted", object_id=str(claim.public_id)
+        )
+        assert submissions.count() == 2  # the first submission and the resubmission
