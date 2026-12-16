@@ -34939,3 +34939,306 @@ msgid ""
 "\n"
 "If you didn't ask for this, reply to this email or contact support at %(support)s right away."
 msgstr ""
+
+#: numo9/audit/presenter.py
+msgid "Mobile device signed out"
+msgstr ""
+
+#: numo9/audit/presenter.py
+#, python-format
+msgid "via %(client)s"
+msgstr ""
+
+#: numo9/audit/presenter.py
+msgid "Mobile device signed in"
+msgstr ""
+
+#: numo9/audit/presenter.py
+msgid "Supported app versions changed"
+msgstr ""
+
+#: numo9/audit/presenter.py
+msgid "Test push notification sent"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "content type"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "part size"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "resulting document"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "upload session"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "multipart upload id"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "parts"
+msgstr ""
+
+#: numo9/files/upload_session_models.py
+msgid "upload sessions"
+msgstr ""
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "This upload of %(name)s failed. Upload it again."
+msgstr ""
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "Some parts of %(name)s haven't arrived yet: send them, then try again."
+msgstr ""
+
+#: numo9/files/upload_sessions.py
+msgid "This upload key was already used for another file. Start a new upload."
+msgstr ""
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "%(name)s arrived damaged (its checksum doesn't match). Upload it again."
+msgstr ""
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "This upload expired. Upload %(name)s again."
+msgstr ""
+
+#: numo9/i18n/errors.py
+msgid "The email address or password isn't right. Check them and try again."
+msgstr ""
+
+#: numo9/i18n/errors.py
+#, python-format
+msgid "This account is locked after too many failed sign-in attempts. Try again in %(minutes)s minutes, or reset your password to unlock it now."
+msgstr ""
+
+#: numo9/i18n/errors.py
+msgid "That code didn't work. Enter the current code from your authenticator app, or an unused recovery code."
+msgstr ""
+
+#: numo9/i18n/errors.py
+msgid "Enter the 6-digit code from your authenticator app, or one of your recovery codes."
+msgstr ""
+
+#: numo9/i18n/errors.py
+msgid "Verify your email address first. We've sent you a link: open it, then sign in again."
+msgstr ""
+
+#: numo9/i18n/errors.py
+msgid "Your session in the app has ended. Sign in again to continue."
+msgstr ""
+
+#: numo9/i18n/errors.py
+msgid "This device can't receive push notifications: it's signed out, or the app has no valid push token. Open the app on the device and allow notifications."
+msgstr ""
+
+#: numo9/mobile/api.py
+msgid "Enter a version number such as 1.0.0."
+msgstr ""
+
+#: numo9/mobile/api.py
+msgid "This isn't an Expo push token (ExponentPushToken[…])."
+msgstr ""
+
+#: numo9/mobile/api.py
+msgid "Use 8 to 128 letters, digits, dots, colons, dashes or underscores."
+msgstr ""
+
+#: numo9/mobile/apps.py
+msgid "Mobile app"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "model"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "push messages"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "receipt checked"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "mobile device"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "mobile app preferences"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "Expo ticket"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "mobile app release policies"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "oldest supported Android version"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "latest iOS version"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "latest Android version"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "mobile app release policy"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "last IP address"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "push token"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "signed out"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "mobile devices"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "system version"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "show amounts in push notifications"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "installation ID"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "push message"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "oldest supported iOS version"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "push token rejected"
+msgstr ""
+
+#: numo9/mobile/models.py
+msgid "sign-in token family"
+msgstr ""
+
+#: numo9/mobile_home/approvals.py
+msgid "This list couldn't be loaded. Try again."
+msgstr ""
+
+#: numo9/mobile_home/approvals.py
+msgid "Your role doesn't include approving these."
+msgstr ""
+
+#: numo9/mobile_home/home.py
+msgid "Your role doesn't include what this card shows."
+msgstr ""
+
+#: numo9/mobile_home/home.py
+#, python-format
+msgid "This comes with %(product)s."
+msgstr ""
+
+#: numo9/mobile_home/home.py
+msgid "This card couldn't be loaded. Try again."
+msgstr ""
+
+#: numo9/notifications/models.py
+msgid "on the phone"
+msgstr ""
+
+#: numo9/notifications/models.py
+msgid "Push notification on the phone"
+msgstr ""
+
+#: numo9/notifications/push.py
+msgid "Push notifications work on this device."
+msgstr ""
+
+#: numo9/notifications/push.py
+msgid "Test notification from Numo9"
+msgstr ""
+
+#: numo9/notifications/push.py
+msgid "Check push notification receipts"
+msgstr ""
+
+#: numo9/notifications/texts.py
+#, python-format
+msgid "%(name)s couldn't be read. Open it to enter the details yourself or read it again."
+msgstr ""
+
+#: numo9/notifications/texts.py
+#, python-format
+msgid "%(name)s was read. Check the highlighted fields, then create the bill or expense."
+msgstr ""
+
+#: numo9/notifications/texts.py
+msgid "Receipt couldn't be read"
+msgstr ""
+
+#: numo9/notifications/texts.py
+msgid "Receipt ready to review"
+msgstr ""
+
+#: numo9/people/mobile_me_api.py
+msgid "Choose this year or an earlier one."
+msgstr ""
+
+#: numo9/people/mobile_me_api.py
+msgid "This attachment isn't one of your uploaded files. Upload it again."
+msgstr ""
+
+#: numo9/people/mobile_me_api.py
+msgid "This request is still being sent. Try again in a few seconds."
+msgstr ""
+
+#: numo9/people/mobile_me_api.py
+msgid "Only a rejected claim can be sent again. Submit a draft claim instead."
+msgstr ""
+
+#: numo9/purchases/routing.py
+msgid "You wrote or submitted this bill: someone else must approve or reject it."
+msgstr ""
+
+#: numo9/purchases/routing.py
+#, python-format
+msgid "%(bill)s isn't waiting for approval any more."
+msgstr ""
+
+#: numo9/purchases/routing.py
+msgid "Say why the bill is rejected."
+msgstr ""
+
+#: numo9/sales/reminder_runs.py
+#, python-format
+msgid "This invoice can't be reminded now (%(reason)s)."
+msgstr ""
+
+#: numo9/sales/reminder_runs.py
+msgid "The customer has no email address to send the reminder to."
+msgstr ""
