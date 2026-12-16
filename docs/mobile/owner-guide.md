@@ -7,7 +7,7 @@ what needs you, invoices and their revisions, receipts to capture, bills and exp
 approve, and what you owe in taxes. It is the same Numo9 as the website — same organisations,
 same numbers, same statuses — and it shows what your package includes and your role allows.
 This guide is for **organisation owners, admins and the sales and purchasing roles**. Employees
-have their own guide: Numo9 app for employees.
+have their own guide: [Numo9 app for employees](employee-guide.md).
 
 !!! info "Screenshots"
     The boxes marked **Screenshot to capture** list the pictures to add before publishing (taken

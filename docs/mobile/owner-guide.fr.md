@@ -8,7 +8,7 @@ factures fournisseurs et les notes de frais à approuver, et ce que vous devez e
 même Numo9 que le site Web — mêmes organisations, mêmes chiffres, mêmes statuts — et l'application
 affiche ce que comprend votre forfait et ce que votre rôle permet. Ce guide s'adresse aux
 **propriétaires d'organisation, aux administrateurs et aux rôles Ventes et Achats**. Les employés
-ont leur propre guide : L'application Numo9 pour les employés.
+ont leur propre guide : [L'application Numo9 pour les employés](employee-guide.fr.md).
 
 !!! info "Captures d'écran"
     Les encadrés **Capture d'écran à prendre** énumèrent les images à ajouter avant la publication
