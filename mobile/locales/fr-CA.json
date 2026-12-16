@@ -2343,6 +2343,10 @@
       "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {dollar américain} other {dollars américains}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {livre sterling} other {livres sterling}}} other {{code}}}"
     }
   },
+  "mobileUpdates": {
+    "ready": "Une nouvelle version de Numo9 est prête.",
+    "restart": "Redémarrer"
+  },
   "notifications": {
     "announce": "{count, plural, one {Vous avez # notification non lue.} other {Vous avez # notifications non lues.}}",
     "bell": "{count, plural, =0 {Notifications} one {Notifications, # non lue} other {Notifications, # non lues}}",

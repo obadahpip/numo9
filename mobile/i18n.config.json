@@ -27,6 +27,7 @@
     "mobilePlatform",
     "mobileSettings",
     "mobileShell",
-    "mobileUi"
+    "mobileUi",
+    "mobileUpdates"
   ]
 }

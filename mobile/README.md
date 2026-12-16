@@ -261,6 +261,16 @@ refresh }`; `compareVersions` (semver, missing parts = 0, pre-release < release)
   module vs the app's privacy manifest; run after an SDK upgrade. `src/__tests__/privacy.test.ts`
   runs it.
 
+## Over-the-air updates (Y-04-T18, ADR-0025) — `@/updates`
+
+- `UpdateRuntime` (mounted by `AppProviders` inside the snackbar provider; `updateRuntime={false}`
+  turns it off): on every return to the foreground, `createUpdateChecker(expoUpdatesApi)` checks
+  (≤ 1 per 30 min, never two at once, errors swallowed), downloads, and shows "A new version of
+  Numo9 is ready. · Restart" once per update (`mobileUpdates` strings). Cold start stays
+  expo-updates' own `ON_LOAD` check; nothing runs when updates are off (dev, no `EAS_PROJECT_ID`).
+- `pnpm ota publish|rollout|rollback …` (`scripts/ota.mjs`) — dry run unless `--execute`;
+  commands and guards in docs/mobile/release-runbook.md#ota-updates.
+
 ## Errors and refusal screens (Y-01-T32) — `@/errors`
 
 - `QueryErrorView({ error, onRetry, compact, org, canManage, onOpenWeb, onBack })` /

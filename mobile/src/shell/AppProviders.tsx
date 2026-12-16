@@ -10,7 +10,7 @@
 //   QueryProvider (encrypted speed cache)       — QueueRuntime (send queue) + SessionBridge
 //   ApiProvider → EntitlementsProvider          — once for every screen (useEntitlement,
 //                                                  useWriteGuard; Y-02-T45)
-//   SnackbarProvider → ShellProvider (organisations, experience)
+//   SnackbarProvider (+ UpdateRuntime, Y-04-T18) → ShellProvider (organisations, experience)
 //
 // Tests pass their own session / API client / query client and switch off persistence.
 import type { QueryClient } from "@tanstack/react-query";
@@ -29,6 +29,7 @@ import { QueueRuntime } from "@/queue";
 import { beginReviewSession } from "@/review";
 import { ThemeProvider } from "@/theme";
 import { SnackbarProvider } from "@/ui";
+import { UpdateRuntime } from "@/updates";
 
 import { ApiProvider, useApi } from "./api";
 import { useShellPrefs } from "./prefs";
@@ -46,6 +47,8 @@ export interface AppProvidersProps {
   remoteConfig?: Omit<RemoteConfigProviderProps, "children">;
   /** The send queue runtime (default on). */
   queueRuntime?: boolean;
+  /** The foreground OTA update check (default on; a no-op when updates are off). */
+  updateRuntime?: boolean;
 }
 
 export function AppProviders({
@@ -57,6 +60,7 @@ export function AppProviders({
   locale,
   remoteConfig,
   queueRuntime = true,
+  updateRuntime = true,
 }: AppProvidersProps) {
   // Idempotent (app/_layout.tsx already did it at module scope): query-key user, sign-out purge.
   useState(installSessionLayers);
@@ -79,6 +83,7 @@ export function AppProviders({
                         <SessionBridge />
                         <ShellEntitlements>
                           <SnackbarProvider>
+                            {updateRuntime ? <UpdateRuntime /> : null}
                             <ShellProvider>{children}</ShellProvider>
                           </SnackbarProvider>
                         </ShellEntitlements>

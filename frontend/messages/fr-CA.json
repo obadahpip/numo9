@@ -18275,5 +18275,9 @@
       "notifications": "Paramètres des notifications",
       "settings": "Paramètres"
     }
+  },
+  "mobileUpdates": {
+    "ready": "Une nouvelle version de Numo9 est prête.",
+    "restart": "Redémarrer"
   }
 }
