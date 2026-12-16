@@ -231,7 +231,15 @@ def issue(slip_year: SlipYear, user: Any = None) -> IssueResult:
             user=user,
         )
     email_issues(result)
+    _notify_issued(result)
     return result
+
+
+def _notify_issued(result: IssueResult) -> None:
+    """Y-03-T23: each employee told in the app / on their phone (once per issue)."""
+    from numo9.people.self_service_notices import slips_issued
+
+    slips_issued(result.issued)
 
 
 # ---- email ---------------------------------------------------------------------------------------

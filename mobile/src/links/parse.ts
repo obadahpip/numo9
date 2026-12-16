@@ -22,6 +22,9 @@ export const LINK_KINDS = [
   "pay-stubs",
   "slips",
   "leave",
+  // Y-03-T23: the employee's own expense claims and timesheet weeks (id = the week's Monday).
+  "my-claims",
+  "timesheets",
 ] as const;
 export type LinkKind = (typeof LINK_KINDS)[number];
 
@@ -44,9 +47,17 @@ const RECORD_ROUTES: Record<LinkKind, (id: string) => string> = {
   "pay-stubs": (id) => `/pay-stubs/${id}`,
   slips: (id) => `/slips/${id}`,
   leave: (id) => `/leave/${id}`,
+  "my-claims": (id) => `/claims/${id}`,
+  timesheets: (week) => `/time?week=${week}`,
 };
 
-const EMPLOYEE_KINDS: ReadonlySet<LinkKind> = new Set(["pay-stubs", "slips", "leave"]);
+const EMPLOYEE_KINDS: ReadonlySet<LinkKind> = new Set([
+  "pay-stubs",
+  "slips",
+  "leave",
+  "my-claims",
+  "timesheets",
+]);
 
 /** Web app paths → kinds (frontend/src/app/o/[org]/…). */
 const WEB_PATHS: readonly [RegExp, LinkKind][] = [
@@ -56,6 +67,34 @@ const WEB_PATHS: readonly [RegExp, LinkKind][] = [
   [/^tax\/payments\/([^/]+)/, "tax-payments"],
   [/^sales\/invoices\/([^/]+)/, "invoices"],
 ];
+
+/**
+ * Y-03-T23: the web self-service pages the employee notifications link to — the record is in
+ * the query (`/o/<org>/me/pay?stub=<id>`), or the path (`/o/<org>/me/claims/<id>/edit`).
+ */
+const SELF_SERVICE_PATHS: readonly [RegExp, string | null, LinkKind][] = [
+  [/^me\/pay$/, "stub", "pay-stubs"],
+  [/^me\/slips$/, "slip", "slips"],
+  [/^me\/leave$/, "request", "leave"],
+  [/^me\/claims$/, "claim", "my-claims"],
+  [/^me\/claims\/([^/]+)(?:\/edit)?$/, null, "my-claims"],
+  [/^me\/timesheets$/, "week", "timesheets"],
+];
+
+/** A query parameter of `search` ("a=1&b=2") without URLSearchParams (partial in React Native). */
+function queryParam(search: string, name: string): string | null {
+  for (const pair of search.split("&")) {
+    const [key, value = ""] = pair.split("=");
+    if (key === name) {
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return null;
+      }
+    }
+  }
+  return null;
+}
 
 const ID = /^[0-9A-Za-z][0-9A-Za-z-]{0,63}$/;
 
@@ -103,6 +142,13 @@ export function parseRecordLink(input: string | null | undefined): RecordLink | 
   if (web) {
     const [, orgId, rest] = web;
     if (!isLinkId(orgId) || !rest) return null;
+    const search = path.split("?")[1]?.split("#")[0] ?? "";
+    for (const [pattern, param, kind] of SELF_SERVICE_PATHS) {
+      const match = pattern.exec(rest);
+      if (!match) continue;
+      const id = param ? queryParam(search, param) : match[1];
+      return isLinkId(id) ? { orgId, kind, id } : null;
+    }
     for (const [pattern, kind] of WEB_PATHS) {
       const match = pattern.exec(rest);
       if (match && isLinkId(match[1])) return { orgId, kind, id: match[1] };

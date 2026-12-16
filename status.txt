@@ -3283,7 +3283,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-03-T20 — Timer: start/stop with project/task, persisted across app kill/restart (start timestamp stored), Home card, optional ongoing notification (Android) / Live Activity not in scope   [timer stores only the start timestamp (MMKV); kill + reopen 90 min later shows 1:30:00 (fake clock), Home card, Android ongoing notification; Jest (a real phone restart not run)]
 ✅ Y-03-T21 — Time entry add/edit/delete with offline queue, submit week online   [time entries add/edit/delete via timesheet-entry send-queue job (one key → one entry, pytest), week submit online; Jest]
 ✅ Y-03-T22 — Profile: name, position, department, manager, masked bank (•••123), SIN never shown, TD1 status, emergency contact view; screen-capture blocked   [profile: position, department, manager, bank •••521, TD1, emergency contact, SIN never in UI or cache, screen capture blocked; profile.test + pytest]
-❌ Y-03-T23 — Employee notifications: stub ready, slip issued, leave decision, claim decision/reimbursed, timesheet reminder
+❌ Y-03-T23 — Employee notifications: stub ready, slip issued, leave decision, claim decision/reimbursed, timesheet reminder   [built: backend events pay_stub_ready, slip_issued, claim approved/rejected/reimbursed, timesheet reminder, leave decision link; each link opens the right screen (Jest) + pytest 7; missing for ✅: real push delivery on a device]
 ❌ Y-03-T24 — Multi-org employee switching and dual-role (owner + employee) switcher integration
 ❌ Y-03-T25 — Terminated employee state: read-only access to stubs/slips, no new requests
 ❌ Y-03-T26 — Employee isolation sweep through mobile: employee A requests employee B's stub/slip/leave/claim ids → 404

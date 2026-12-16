@@ -1037,6 +1037,12 @@ CELERY_BEAT_SCHEDULE = {
         "task": "numo9.inventory.stock_snapshots",
         "schedule": crontab(minute=27, hour=8),  # 08:27 UTC = 03:27 / 04:27 Toronto
     },
+    # Timesheet reminder (Y-03-T23): Fridays, self-service people with time of the week still to
+    # submit are reminded once for the week.
+    "numo9.people.timesheet_reminders": {
+        "task": "numo9.people.timesheet_reminders",
+        "schedule": crontab(minute=7, hour=19, day_of_week=5),  # 19:07 UTC = 14:07 / 15:07 Toronto
+    },
     # Overnight timer guard (J-02-T11): a timer running 10 hours is reminded once (its stamp).
     "numo9.timesheets.timer_reminders": {
         "task": "numo9.timesheets.timer_reminders",

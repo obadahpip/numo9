@@ -172,10 +172,21 @@ def can_decide(request: LeaveRequest, user: Any) -> bool:
 
 def decided(request: LeaveRequest, user: Any) -> None:
     """Tell the employee (and the submitter) the decision (on commit)."""
-    people = [user_for_worker(request.worker), request.submitted_by]
-    recipients = [p for p in people if p is not None and getattr(user, "pk", None) != p.pk]
+    employee = user_for_worker(request.worker)
+    deciding = getattr(user, "pk", None)
+    others = [
+        p
+        for p in (request.submitted_by,)
+        if p is not None and p.pk != deciding and (employee is None or p.pk != employee.pk)
+    ]
     event = APPROVED if request.status == "approved" else REJECTED
-    _notify(event, request, recipients, person=user)
+    if employee is not None and employee.pk != deciding:
+        # Y-03-T23: the employee's copy opens their self-service (web and app).
+        from numo9.people.self_service_notices import leave_link
+
+        _notify(event, request, [employee], person=user, link=leave_link(request))
+    if others:
+        _notify(event, request, others, person=user)
 
 
 # ---- notifications -------------------------------------------------------------------------------
@@ -211,7 +222,13 @@ def _send(
         notify(event, recipients, organisation=organisation, params=data, link=link)
 
 
-def _notify(event: str, request: LeaveRequest, recipients: list[Any], person: Any = None) -> None:
+def _notify(
+    event: str,
+    request: LeaveRequest,
+    recipients: list[Any],
+    person: Any = None,
+    link: str | None = None,
+) -> None:
     transaction.on_commit(
         partial(
             _send,
@@ -219,7 +236,7 @@ def _notify(event: str, request: LeaveRequest, recipients: list[Any], person: An
             list(recipients),
             request.organisation,
             params(request, person),
-            _link(request),
+            link or _link(request),
         )
     )
 
