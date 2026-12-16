@@ -527,9 +527,18 @@ mode="spend" | "receive"`, `?account=<bank account id>`). Submit sends one `Idem
   → `invoices`, `sales`, `mobile/home`, `mobile/needs-you`; `payment.received` → + `payments`;
   `bill.approved` → `bills`, `approvals`, …; leave decisions → `me/employee/leave`. Applied on receive,
   tap, and the tray when the app returns to the foreground. **Feature screens: key your queries with
-  these first parts** (`orgKey(org, "invoices", id)`…).
+  these first parts** (`orgKey(org, "invoices", id)`…); `payment.received` also refreshes `contacts`
+  and `banking`. `src/push/__tests__/screenKeys.test.tsx` proves the keys on the real Sales,
+  Approvals, Home and Needs-you screens.
+- **Write guards in use**: spend / receive (`accounting.banking.write`), invoice save / revise
+  (`accounting.sales_invoices.write`), approve & send (`…sales_invoices.approve` for a draft), bill
+  and claim decisions (`APPROVE_FEATURE[kind]` from `src/features/approvals/api.ts`), reorder PO.
+- **Receipt photo of a claim** (`@/features/expenses`): the default `ReceiptCapture` is
+  `sharedReceiptCapture` — the capture's `CaptureCamera` (one page, hosted by `ReceiptCameraHost`
+  inside `ReceiptPhotoField`) and `processImage`; `setReceiptCapture()` replaces it (tests).
 - **Review prompt** (`@/review`): `recordPositiveMoment("capture" | "approval")` — the OS prompt after the
   3rd capture or an approval, never in the first session, at most once per 90 days.
+  Called by `queueCapture()` (every capture saved for sending) and `useDecision` (an approval).
 - Jest: `src/test/setup/60-shell-defaults.ts` answers `/o/{org}/entitlements` and `/o/{org}/my-permissions`
   with 404 unless a test adds its own handler, and adds the notification tray
   (`setPresentedNotifications()` in `src/test/push-tray.ts`).
