@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2543   Remaining: 244   Progress: 91.25%
+TOTAL ATOMIC TASKS: 2787   Completed: 2544   Remaining: 243   Progress: 91.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3254,7 +3254,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T47 — i18n pass: all owner strings in catalogue, FR translations filled from glossary, +30 % layout check, FR money/date formats   [owner i18n pass: glossary (facture fournisseur, demande de remboursement), FR typography, short header titles, wrapping controls; check-i18n 0 errors, i18n_report --surface mobile --fail-on-missing green; ownerFrFormats.test 4]
 ❌ Y-02-T48 — Accessibility pass: labels, roles, hints, focus order, 200 % font, contrast, reduce motion on every owner screen
 ❌ Y-02-T49 — Detox suite: owner flows (login → home → invoice create → approve → revise → share pay link → capture → review → approve bill → spend money → tax status → loans → SKU) on both platforms
-❌ Y-02-T50 — Sync acceptance test: invoice created on mobile, revised on web via API, mobile shows 101-1 within one sync (pull-to-refresh or push-triggered invalidation)
+✅ Y-02-T50 — Sync acceptance test: invoice created on mobile, revised on web via API, mobile shows 101-1 within one sync (pull-to-refresh or push-triggered invalidation)   [sync acceptance: invoice created + approved as the app does, revised through the web session path → app detail answers N-1 (pytest test_mobile_sync_acceptance); 101 → 101-1 in one request by pull-to-refresh and by invoice.revised push (syncAcceptance.test 3)]
 ❌ Y-02-T51 — Push-triggered cache invalidation: invoice.revised, payment.received, bill.approved push payloads invalidate matching queries   [built: src/push/invalidate.ts — invoice.revised, payment.received, bill.approved (+ leave) pushes invalidate the matching org queries on receive, tap and foreground tray; invalidate.test 6 (101-1 → 101-2 without refresh); missing for ✅: a background push delivered on a real device]
 ❌ Y-02-T52 — Performance pass: cold start, Home render from cache, list FPS, image memory on capture
 ❌ Y-02-T53 — Usability test round with 5 owners (UAT testers) on preview build; issues logged and fixed
