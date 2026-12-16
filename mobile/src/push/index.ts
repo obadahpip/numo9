@@ -15,3 +15,12 @@ export {
   type PushMoment,
 } from "./push";
 export { PushRuntime } from "./PushRuntime";
+export {
+  PUSH_INVALIDATIONS,
+  invalidateForPush,
+  markPushHandled,
+  prefixesFor,
+  pushQueryKeys,
+  resetHandledPushes,
+  usePushCacheSync,
+} from "./invalidate";

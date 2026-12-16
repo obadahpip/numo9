@@ -2,6 +2,8 @@
 // - foreground notification → an in-app banner (Snackbar) with "Open";
 // - tap on a notification (warm or cold start) → its record through the link router;
 // - signed in → the push token is (re)registered when the permission is already granted.
+// - Y-02-T51: pushes about changed records refresh the matching queries (usePushCacheSync,
+//   invalidate.ts) — foreground, tap, and the tray when the app returns to the foreground.
 // It never asks for the permission: requestPushPermissionAfter() does, after a first approval or
 // capture.
 import * as Notifications from "expo-notifications";
@@ -13,6 +15,7 @@ import { useT } from "@/i18n";
 import { useApi } from "@/shell/api";
 import { useSnackbar } from "@/ui";
 
+import { usePushCacheSync } from "./invalidate";
 import {
   configureForegroundHandling,
   forgetPushToken,
@@ -34,6 +37,7 @@ export function PushRuntime() {
   }, [ready]);
 
   useEffect(() => configureForegroundHandling(), []);
+  usePushCacheSync(ready);
 
   // Taps: the listener and the notification that started the app.
   useEffect(() => {

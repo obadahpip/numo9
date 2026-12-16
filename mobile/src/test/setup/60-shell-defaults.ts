@@ -15,3 +15,16 @@ beforeEach(() => {
   );
 });
 
+// Y-02-T51: the notification tray (expo-notifications getPresentedNotificationsAsync) — the pushes
+// delivered while the app was in the background; tests fill it with setPresentedNotifications()
+// (src/test/push-tray.ts). Added to the shared mock here, before any module imports it.
+const notifications = jest.requireMock<Record<string, unknown>>("expo-notifications");
+const tray: unknown[] = [];
+notifications.getPresentedNotificationsAsync = jest.fn(async () => [...tray]);
+notifications.__setPresented = (list: readonly unknown[]) => {
+  tray.length = 0;
+  tray.push(...list);
+};
+beforeEach(() => {
+  tray.length = 0;
+});
