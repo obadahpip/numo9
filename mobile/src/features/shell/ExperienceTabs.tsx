@@ -79,7 +79,9 @@ export function ExperienceTabs({ experience }: { experience: Experience }) {
                   color={tab.raised ? theme.colors.text.onAccent : String(color)}
                 />
               ),
-              ...(tab.raised
+              // expo-router refuses `href: null` together with `tabBarButton`: a raised tab the
+              // role hides (Capture for a limited role) is simply hidden.
+              ...(tab.raised && shown.has(tab.name)
                 ? {
                     tabBarButton: (props) => <RaisedTabButton {...props} />,
                     tabBarShowLabel: false,
