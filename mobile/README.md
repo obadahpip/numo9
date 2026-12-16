@@ -228,3 +228,48 @@ refresh }`; `compareVersions` (semver, missing parts = 0, pre-release < release)
   mark and the native `enableAppSwitcherProtectionAsync`; Android: opaque brand cover).
 - `useScreenCaptureBlock(enabled?)` on SIN / bank / pay stub / T4 screens (expo-screen-capture,
   per-screen key; Android FLAG_SECURE also blanks the recents preview).
+
+## Errors and refusal screens (Y-01-T32) — `@/errors`
+
+- `QueryErrorView({ error, onRetry, compact, org, canManage, onOpenWeb, onBack })` /
+  `renderApiError(error, options)` — the one mapping of `@/api` errors: `GatedError` →
+  `GatedScreen` (GatedCard with `productName` from the 402 body, "Included in Payroll"; read-only
+  organisation → reason + web link; never redirects), `PermissionError` → `PermissionScreen` (the
+  backend's reason + Ref), `NotFoundError` → `NotFoundScreen` ("Not found in this organisation",
+  never data), session / conflict / rate-limit / network / 5xx / validation / unknown →
+  `ErrorState` with cause, fix, "Try again" and Ref. Non-API errors and 5xx go to telemetry.
+- `AppErrorBoundary({ onReset })` — global boundary: `CrashScreen` (Try again re-mounts, Ref from the
+  Sentry event id); API errors thrown in render show their state and aren't reported as crashes.
+  `RouteErrorBoundary` fits Expo Router's per-route `export { RouteErrorBoundary as ErrorBoundary }`.
+- `packagesWebUrl(org)` → `<base>/o/<org>/settings/subscription`. `app/+not-found.tsx` →
+  `RouteNotFoundScreen` ("Go to Home").
+
+## Mounting the platform layers (for the app shell)
+
+`app/_layout.tsx` is composed by the shell; the platform pieces go in this order:
+
+```tsx
+initTelemetry(); // module scope, before any render
+export default wrapRoot(function RootLayout() {
+  return (
+    <I18nProvider profileLocale={me?.locale}>
+      <ThemeProvider>
+        <AppErrorBoundary onReset={() => queryClient.resetQueries()}>
+          <RemoteConfigProvider>
+            <ForcedUpdateGate>
+              <PrivacyModeProvider>
+                <PrivacyShield>{/* auth, query client, queue, Stack… */}</PrivacyShield>
+              </PrivacyModeProvider>
+            </ForcedUpdateGate>
+          </RemoteConfigProvider>
+        </AppErrorBoundary>
+      </ThemeProvider>
+    </I18nProvider>
+  );
+});
+```
+
+I18n and theme sit outside the boundary so the crash screen is translated and themed; the
+forced-update gate comes before sign-in (the config needs no auth); `PrivacyShield` is the last
+visual layer so it covers everything. After sign-in call `setTelemetryUser({ id, name, email })`,
+on sign-out `clearTelemetryUser()`.

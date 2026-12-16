@@ -549,6 +549,61 @@
     }
   },
   "mobilePlatform": {
+    "errors": {
+      "conflict": {
+        "body": "Someone changed this a moment ago. Try again to load the latest version, then check your change.",
+        "title": "This was changed by someone else"
+      },
+      "crash": {
+        "body": "Try again. If it keeps happening, contact support with the reference below — nothing you saved is lost.",
+        "title": "This screen hit a problem"
+      },
+      "gated": {
+        "unknownProduct": "another product"
+      },
+      "network": {
+        "body": "Numo9 couldn't reach the server. Check your connection, then try again.",
+        "title": "No connection"
+      },
+      "notFound": {
+        "back": "Go back",
+        "body": "It may have been deleted, or it belongs to another organisation. Check that you're in the right organisation.",
+        "title": "Not found in this organisation"
+      },
+      "permission": {
+        "ask": "Ask an owner or admin if you need it.",
+        "back": "Go back",
+        "body": "Your role doesn't include this. Ask an owner or admin if you need it.",
+        "title": "You don't have access to this"
+      },
+      "rateLimited": {
+        "body": "Numo9 received many requests in a short time. Wait {seconds, plural, one {# second} other {# seconds}}, then try again.",
+        "title": "Too many requests"
+      },
+      "readOnly": {
+        "action": "See the subscription on the web",
+        "bodyMember": "You can still view everything. Ask your organisation's owner to update the subscription.",
+        "bodyOwner": "You can still view everything. Update the subscription on the web to make changes again.",
+        "title": "This organisation is read-only"
+      },
+      "route": {
+        "body": "The link may be out of date. Go to Home and find it from there.",
+        "home": "Go to Home",
+        "title": "We can't find this page"
+      },
+      "server": {
+        "body": "The problem is on our side, not yours. Try again in a moment; if it keeps happening, contact support with the reference below.",
+        "title": "Numo9 couldn't finish this"
+      },
+      "session": {
+        "body": "For your security you were signed out. Sign in again to continue.",
+        "title": "Your session ended"
+      },
+      "validation": {
+        "body": "Check the highlighted information, then try again.",
+        "title": "Some information needs a fix"
+      }
+    },
     "featureOff": {
       "body": "{feature} is switched off for a moment while we fix a problem. Your data is safe and the rest of Numo9 works as usual.",
       "bodyNoFeature": "This part of Numo9 is switched off for a moment while we fix a problem. Your data is safe and the rest of the app works as usual.",

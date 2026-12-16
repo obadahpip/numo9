@@ -16570,6 +16570,61 @@
     }
   },
   "mobilePlatform": {
+    "errors": {
+      "conflict": {
+        "body": "Quelqu’un vient de modifier cet élément. Réessayez pour charger la dernière version, puis vérifiez votre modification.",
+        "title": "Quelqu’un d’autre a modifié cet élément"
+      },
+      "crash": {
+        "body": "Réessayez. Si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous — rien de ce que vous avez enregistré n’est perdu.",
+        "title": "Cet écran a rencontré un problème"
+      },
+      "gated": {
+        "unknownProduct": "un autre produit"
+      },
+      "network": {
+        "body": "Numo9 n’a pas pu joindre le serveur. Vérifiez votre connexion, puis réessayez.",
+        "title": "Aucune connexion"
+      },
+      "notFound": {
+        "back": "Retour",
+        "body": "L’élément a peut-être été supprimé ou il appartient à une autre organisation. Vérifiez que vous êtes dans la bonne organisation.",
+        "title": "Introuvable dans cette organisation"
+      },
+      "permission": {
+        "ask": "Demandez-le à un propriétaire ou à un administrateur au besoin.",
+        "back": "Retour",
+        "body": "Votre rôle ne comprend pas cette action. Demandez-la à un propriétaire ou à un administrateur au besoin.",
+        "title": "Vous n’avez pas accès à cet élément"
+      },
+      "rateLimited": {
+        "body": "Numo9 a reçu beaucoup de demandes en peu de temps. Attendez {seconds, plural, one {# seconde} other {# secondes}}, puis réessayez.",
+        "title": "Trop de demandes"
+      },
+      "readOnly": {
+        "action": "Voir l’abonnement sur le Web",
+        "bodyMember": "Vous pouvez encore tout consulter. Demandez au propriétaire de votre organisation de mettre l’abonnement à jour.",
+        "bodyOwner": "Vous pouvez encore tout consulter. Mettez l’abonnement à jour sur le Web pour pouvoir apporter des modifications.",
+        "title": "Cette organisation est en lecture seule"
+      },
+      "route": {
+        "body": "Le lien est peut-être périmé. Allez à l’accueil et retrouvez la page à partir de là.",
+        "home": "Aller à l’accueil",
+        "title": "Nous ne trouvons pas cette page"
+      },
+      "server": {
+        "body": "Le problème vient de notre côté, pas du vôtre. Réessayez dans un moment; si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous.",
+        "title": "Numo9 n’a pas pu terminer cette action"
+      },
+      "session": {
+        "body": "Pour votre sécurité, vous avez été déconnecté. Connectez-vous de nouveau pour continuer.",
+        "title": "Votre session a pris fin"
+      },
+      "validation": {
+        "body": "Vérifiez les renseignements en surbrillance, puis réessayez.",
+        "title": "Certains renseignements doivent être corrigés"
+      }
+    },
     "featureOff": {
       "body": "{feature} est désactivé pour un moment, le temps de corriger un problème. Vos données sont en sécurité et le reste de Numo9 fonctionne normalement.",
       "bodyNoFeature": "Cette partie de Numo9 est désactivée pour un moment, le temps de corriger un problème. Vos données sont en sécurité et le reste de l’application fonctionne normalement.",
