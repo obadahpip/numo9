@@ -563,6 +563,13 @@
       "update": "{platform, select, ios {Mettre à jour dans l’App Store} android {Mettre à jour sur Google Play} other {Mettre l’application à jour}}",
       "updateHint": "{platform, select, ios {Ouvre l’App Store} android {Ouvre Google Play} other {Ouvre la boutique d’applications}}",
       "versions": "Vous avez la version {current}. La version {required} ou une version ultérieure est requise."
+    },
+    "privacy": {
+      "coverTitle": "Numo9",
+      "modeDescription": "Masquer les montants sur tous les écrans. Maintenez le doigt sur un montant pour l’afficher quelques secondes.",
+      "modeLabel": "Mode confidentialité",
+      "reveal": "Afficher le montant",
+      "revealHint": "Maintenez le doigt pour afficher le montant quelques secondes"
     }
   },
   "mobileUi": {

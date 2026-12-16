@@ -216,3 +216,15 @@ refresh }`; `compareVersions` (semver, missing parts = 0, pre-release < release)
   `withFeature(flag, { feature, Fallback })(Screen)`, `<FeatureUnavailable feature />`
   ("Temporarily unavailable" + status link). Outside a provider everything is on.
 - Jest: `src/test/setup/30-platform.ts` replaces `@/config/storage` with in-memory stores.
+
+## Privacy (Y-01-T29) — `@/privacy`
+
+- `PrivacyModeProvider` / `usePrivacyMode()` (`privacyMode`, `setPrivacyMode`,
+  `togglePrivacyMode`), persisted in `deviceStore("numo9.privacy")`; `PrivacyModeSwitch` for
+  Settings. `AmountText` follows it when `masked` is unset — screens need nothing extra: dots, read
+  "Amount hidden"; long press (or the screen-reader action "Show amount") reveals that one amount
+  for `REVEAL_MS` (10 s). `masked` = always hidden, `masked={false}` = never (e.g. keypad entry).
+- `PrivacyShield` covers the app while `AppState` is `inactive` / `background` (iOS: blur + brand
+  mark and the native `enableAppSwitcherProtectionAsync`; Android: opaque brand cover).
+- `useScreenCaptureBlock(enabled?)` on SIN / bank / pay stub / T4 screens (expo-screen-capture,
+  per-screen key; Android FLAG_SECURE also blanks the recents preview).

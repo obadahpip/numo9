@@ -16584,6 +16584,13 @@
       "update": "{platform, select, ios {Update in the App Store} android {Update on Google Play} other {Update the app}}",
       "updateHint": "{platform, select, ios {Opens the App Store} android {Opens Google Play} other {Opens the app store}}",
       "versions": "You have version {current}. Version {required} or later is needed."
+    },
+    "privacy": {
+      "coverTitle": "Numo9",
+      "modeDescription": "Hide amounts on every screen. Touch and hold an amount to show it for a few seconds.",
+      "modeLabel": "Privacy mode",
+      "reveal": "Show amount",
+      "revealHint": "Touch and hold to show the amount for a few seconds"
     }
   }
 }
