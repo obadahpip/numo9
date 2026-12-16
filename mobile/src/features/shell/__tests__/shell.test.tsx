@@ -67,7 +67,7 @@ describe("signed-in shell", () => {
     expect(screen.queryByTestId("role-switcher")).toBeNull();
     expect(useOrgStore.getState()).toMatchObject({ activeOrgId: ORG_IDS.birch, role: "owner" });
 
-    fireEvent.press(screen.getByTestId("tab-sales"));
+    await fireEvent.press(screen.getByTestId("tab-sales"));
     await waitFor(() => expect(app.getPathname()).toBe("/sales"));
     expect(screen.getByTestId("placeholder-sales")).toBeTruthy();
   });
@@ -99,7 +99,7 @@ describe("signed-in shell", () => {
     expect(switcher.props.accessibilityLabel).toBe("Owner view, switch view");
     expectTabs(OWNER_TAB_IDS, EMPLOYEE_TAB_IDS);
 
-    fireEvent.press(switcher);
+    await fireEvent.press(switcher);
     await waitFor(() => expect(app.getPathname()).toBe("/me"));
     expectTabs(EMPLOYEE_TAB_IDS, OWNER_TAB_IDS);
     expect(screen.getByTestId("role-switcher").props.accessibilityLabel).toBe(
@@ -108,7 +108,7 @@ describe("signed-in shell", () => {
     // Remembered per organisation.
     expect(useShellPrefs.getState().experienceByOrg[ORG_IDS.birch]).toBe("employee");
 
-    fireEvent.press(screen.getByTestId("role-switcher"));
+    await fireEvent.press(screen.getByTestId("role-switcher"));
     await waitFor(() => expect(app.getPathname()).toBe("/home"));
   });
 
@@ -120,7 +120,7 @@ describe("signed-in shell", () => {
     expect(await screen.findByLabelText("Notifications, 3 unread")).toBeTruthy();
     expect(screen.getByTestId("notifications-badge", { includeHiddenElements: true })).toBeTruthy();
 
-    fireEvent.press(screen.getByTestId("header-notifications"));
+    await fireEvent.press(screen.getByTestId("header-notifications"));
     await waitFor(() => expect(app.getPathname()).toBe("/notifications"));
   });
 

@@ -26204,6 +26204,8 @@ export interface components {
             /** @description The user's own role in the organisation, if a member. */
             membership: components["schemas"]["Membership"] | null;
             via_practices: components["schemas"]["ViaPractice"][];
+            /** @description A founding organisation (U-08 founding offer) — the badge in the apps' switcher. */
+            founding: boolean;
         };
         MyPermissions: {
             permissions: string[];

@@ -39,6 +39,7 @@ export function organisation(overrides: Partial<MyOrganisation> = {}): MyOrganis
     locale: "en-ca",
     membership: { role: "owner" },
     via_practices: [],
+    founding: false,
     ...overrides,
   };
 }
@@ -47,7 +48,8 @@ export interface ShellEndpointsOptions {
   organisations: readonly MyOrganisation[] | (() => readonly MyOrganisation[]);
   /** Organisation id → is an employee there (GET /api/v1/me/employee 200, else 404). */
   employees?: Record<string, boolean>;
-  unread?: number;
+  /** Unread notifications: one count, or per organisation id. */
+  unread?: number | Record<string, number>;
   me?: { email: string; name: string; locale?: "en-ca" | "fr-ca" };
 }
 
@@ -71,8 +73,10 @@ export function shellEndpoints({
         { status: 404 },
       );
     }),
-    http.get(apiUrl("/api/v1/o/:org/notifications/unread-count"), () =>
-      HttpResponse.json({ unread_count: unread }),
+    http.get(apiUrl("/api/v1/o/:org/notifications/unread-count"), ({ params }) =>
+      HttpResponse.json({
+        unread_count: typeof unread === "number" ? unread : (unread[String(params.org)] ?? 0),
+      }),
     ),
   ];
 }

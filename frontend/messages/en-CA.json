@@ -16706,10 +16706,14 @@
   },
   "mobileShell": {
     "gate": {
+      "checkAgain": "Check again",
+      "checking": "Checking…",
       "chooseBody": "You can switch at any time from the organisation name at the top of the screen.",
       "chooseTitle": "Choose an organisation",
       "loading": "Loading your organisations…",
-      "noOrganisationsTitle": "Your account isn’t in an organisation yet"
+      "noOrganisationsBody": "When an organisation adds {email}, it appears here. If your employer or accountant invited you, ask them to finish setting up your access, then check again.",
+      "noOrganisationsTitle": "Your account isn’t in an organisation yet",
+      "signOut": "Sign out"
     },
     "header": {
       "organisation": "Organisation: {name}",
@@ -16718,6 +16722,16 @@
     },
     "orgSwitcher": {
       "current": "Current organisation",
+      "labels": {
+        "cancelled": "Cancelled",
+        "demo": "Demo",
+        "founding": "Founding",
+        "grace": "Payment due",
+        "readOnly": "Read-only",
+        "trial": "Trial"
+      },
+      "noResults": "No organisation matches. Try another spelling.",
+      "search": "Search organisations",
       "signOut": "Sign out",
       "switchHint": "Opens this organisation",
       "title": "Switch organisation",

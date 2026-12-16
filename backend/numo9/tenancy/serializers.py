@@ -46,6 +46,9 @@ class MyOrganisationSerializer(serializers.Serializer[Any]):
         allow_null=True, help_text="The user's own role in the organisation, if a member."
     )
     via_practices = ViaPracticeSerializer(many=True)
+    founding = serializers.BooleanField(
+        help_text="A founding organisation (U-08 founding offer) — the badge in the apps' switcher."
+    )
 
 
 class PracticeCreateSerializer(serializers.Serializer[Any]):

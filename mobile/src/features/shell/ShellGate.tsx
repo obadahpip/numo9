@@ -9,7 +9,7 @@ import { ScrollView, View } from "react-native";
 import { useSession } from "@/auth";
 import { QueryErrorView } from "@/errors";
 import { useT } from "@/i18n";
-import { SkeletonList, Text, useTheme } from "@/ui";
+import { EmptyState, SkeletonList, Text, useTheme } from "@/ui";
 
 import { OrgList } from "./OrgSwitcherSheet";
 import { useShell } from "./ShellProvider";
@@ -84,18 +84,35 @@ export function OrgChooserScreen() {
   );
 }
 
-/** Signed in, member of no organisation (invited employee not onboarded yet…). */
+/**
+ * Signed in, member of no organisation yet (an invited employee whose employer hasn't finished
+ * setting them up, an owner who hasn't created one on the web): explain, offer Check again and
+ * Sign out — never a blank screen.
+ */
 export function NoOrganisationsScreen() {
   const theme = useTheme();
   const t = useT("mobileShell.gate");
+  const email = useSession((s) => s.email) ?? "";
+  const signOut = useSession((s) => s.signOut);
+  const { refetch, refetching } = useShell();
   return (
-    <View
+    <ScrollView
       testID="no-organisations"
-      style={{ flex: 1, padding: theme.space["4"], backgroundColor: theme.colors.surface.default }}
+      style={{ backgroundColor: theme.colors.surface.default }}
+      contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: theme.space["4"] }}
     >
-      <Text variant="title" accessibilityRole="header">
-        {t("noOrganisationsTitle")}
-      </Text>
-    </View>
+      <EmptyState
+        icon="info"
+        title={t("noOrganisationsTitle")}
+        body={t("noOrganisationsBody", { email })}
+        action={{ label: t("checkAgain"), onPress: refetch }}
+        secondaryAction={{ label: t("signOut"), onPress: () => void signOut("user") }}
+      />
+      {refetching ? (
+        <Text tone="muted" align="center" accessibilityLiveRegion="polite">
+          {t("checking")}
+        </Text>
+      ) : null}
+    </ScrollView>
   );
 }

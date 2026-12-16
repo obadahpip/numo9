@@ -94,8 +94,26 @@ def test_me_organisations_lists_memberships_and_assignments(user: User, client: 
                 "assigned_staff": True,
             }
         ],
+        "founding": False,
     }
     assert birch["membership"] == {"role": "owner"} and birch["via_practices"] == []
+
+
+def test_me_organisations_founding_badge(user: User, client: APIClient) -> None:
+    """Y-01-T21: the apps' organisation switcher shows the founding badge."""
+    from numo9.entitlements.models import Subscription
+    from numo9.tenancy.context import org_context
+
+    founding = Organisation.objects.create(name="Aspen Founding")
+    plain = Organisation.objects.create(name="Birch Plain")
+    for org in (founding, plain):
+        OrganisationMember.objects.create(organisation=org, user=user, role=OrganisationRole.OWNER)
+    with org_context(founding):
+        Subscription.objects.create(organisation=founding, founding=True)
+    with org_context(plain):
+        Subscription.objects.create(organisation=plain)
+    body = {o["name"]: o["founding"] for o in client.get(ME).json()}
+    assert body == {"Aspen Founding": True, "Birch Plain": False}
 
 
 def test_me_organisations_practice_admin_sees_all_assigned(user: User, client: APIClient) -> None:

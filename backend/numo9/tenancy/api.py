@@ -84,7 +84,19 @@ def _describe(organisation: Organisation, user: Any) -> dict[str, Any]:
         "locale": organisation.locale,
         "membership": {"role": membership.role} if membership else None,
         "via_practices": via,
+        "founding": _is_founding(organisation),
     }
+
+
+def _is_founding(organisation: Organisation) -> bool:
+    """The organisation's current subscription carries the founding offer (U-08, Y-01-T21)."""
+    from numo9.entitlements.models import current_subscription  # entitlements → tenancy
+
+    from .context import org_context
+
+    with org_context(organisation):  # the organisation's own row (RLS-safe)
+        subscription = current_subscription(organisation)
+    return bool(subscription is not None and subscription.founding)
 
 
 class MyOrganisationsView(APIView):

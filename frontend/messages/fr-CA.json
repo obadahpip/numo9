@@ -16706,10 +16706,14 @@
   },
   "mobileShell": {
     "gate": {
+      "checkAgain": "Vérifier de nouveau",
+      "checking": "Vérification…",
       "chooseBody": "Vous pouvez en changer en tout temps en touchant le nom de l’organisation en haut de l’écran.",
       "chooseTitle": "Choisissez une organisation",
       "loading": "Chargement de vos organisations…",
-      "noOrganisationsTitle": "Votre compte n’est pas encore lié à une organisation"
+      "noOrganisationsBody": "Quand une organisation ajoutera {email}, elle apparaîtra ici. Si votre employeur ou votre comptable vous a invité, demandez-lui de terminer la configuration de votre accès, puis vérifiez de nouveau.",
+      "noOrganisationsTitle": "Votre compte n’est pas encore lié à une organisation",
+      "signOut": "Se déconnecter"
     },
     "header": {
       "organisation": "Organisation : {name}",
@@ -16718,6 +16722,16 @@
     },
     "orgSwitcher": {
       "current": "Organisation actuelle",
+      "labels": {
+        "cancelled": "Annulée",
+        "demo": "Démo",
+        "founding": "Fondatrice",
+        "grace": "Paiement en retard",
+        "readOnly": "Lecture seule",
+        "trial": "Essai"
+      },
+      "noResults": "Aucune organisation ne correspond. Essayez une autre orthographe.",
+      "search": "Rechercher une organisation",
       "signOut": "Se déconnecter",
       "switchHint": "Ouvre cette organisation",
       "title": "Changer d’organisation",

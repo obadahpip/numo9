@@ -111398,9 +111398,14 @@
                         "items": {
                             "$ref": "#/components/schemas/ViaPractice"
                         }
+                    },
+                    "founding": {
+                        "type": "boolean",
+                        "description": "A founding organisation (U-08 founding offer) — the badge in the apps' switcher."
                     }
                 },
                 "required": [
+                    "founding",
                     "id",
                     "locale",
                     "membership",
