@@ -131,7 +131,6 @@ urlpatterns = [
     path("api/v1/", include("numo9.companion_apps.urls")),  # Numo9 apps (W-02, ADR-0022)
     path("api/v1/", include("numo9.support.urls")),  # Report a problem, support queue (T-05H)
     path("api/v1/", include("numo9.mobile.urls")),  # native app: devices, config (Y-01)
-
     # Mobile app support (Phase 7, Y-02/Y-03): organisation from the X-Numo9-Org header.
     path("api/v1/", include("numo9.mobile_home.urls")),  # home, needs-you (Y-02-T03, T04)
     path("api/v1/", include("numo9.files.upload_session_urls")),  # resumable uploads (Y-02-T32)
