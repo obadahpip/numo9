@@ -91,6 +91,9 @@ To_delete/
 
 # ---- CI reports ----
 junit.xml
+# Y-01-T36: mobile tenant-sweep report (written by the test run, uploaded by CI)
+backend/reports/
+mobile/reports/
 
 # ---- Security scan caches ----
 .trivy-cache/

@@ -101,6 +101,17 @@ document:
   (`createTestApiClient`, `fakeTokens`). MSW runs for every Jest file with unhandled requests as
   errors; Node's fetch replaces the expo/fetch stub (`src/test/environment.js`).
 
+## Endpoint manifest and tenant sweep (Y-01-T36)
+
+`src/api/endpoints.manifest.json` lists **every** endpoint the app calls (method, path, scope,
+and the resource kind of each id parameter). It is the single source of the mobile tenant sweep:
+`backend/tests/test_mobile_tenant_sweep.py` (CI, marker `tenant_isolation`) and
+`scripts/tenant-sweep.ts` (staging). `src/api/__tests__/endpoints-manifest.test.ts` scans `src/`
+and `app/` for API path literals and **fails when one is missing from the manifest** — when a
+feature calls a new endpoint, add it to the manifest in the same change (and, if it has a new id
+kind, an Org 2 row for that kind in `backend/tests/mobile_sweep_helpers.py`). Details:
+`docs/mobile/tenant-sweep.md`.
+
 ## API errors (Y-01-T13)
 
 `unwrap(api.GET(…))` returns the data or throws one of these (`@/api`, `src/api/errors.ts`), all

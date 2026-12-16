@@ -692,6 +692,18 @@ jobs:
       - name: Tenant isolation tests (marker tenant_isolation)
         run: bash tools/ci/pytest_marker.sh tenant_isolation -v
 
+      # Y-01-T36: the mobile sweep (tests/test_mobile_tenant_sweep.py, in the marker run above)
+      # writes its report here — attach it to the PR description.
+      - name: Upload the mobile tenant-sweep report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mobile-tenant-sweep-report
+          path: |
+            backend/reports/mobile-tenant-sweep.md
+            backend/reports/mobile-tenant-sweep.json
+          if-no-files-found: ignore
+
   gap-tests:
     # Placeholder (S-01-T11): runs tests marked @pytest.mark.gap("gap-NN") and passes while none
     # exist. Playwright gap specs (e.g. gap-02, S-01-T14) are added to this job when they land.

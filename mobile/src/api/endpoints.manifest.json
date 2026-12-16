@@ -1,0 +1,804 @@
+{
+  "$comment": [
+    "Y-01-T36: EVERY endpoint the app calls, with its method. Single source of the mobile tenant sweep",
+    "(backend/tests/test_mobile_tenant_sweep.py, mobile/scripts/tenant-sweep.ts) and checked by",
+    "src/api/__tests__/endpoints-manifest.test.ts: a path literal in src/ or app/ that is missing",
+    "here fails Jest. Add the endpoint here in the same commit that first calls it.",
+    "scope: public (no sign-in) | user (signed-in, no organisation) | header (organisation from",
+    "X-Numo9-Org) | org (organisation in the path, /api/v1/o/{org}/...).",
+    "ids: path (and query) parameter -> the resource kind the sweep fills with Org 2's real id;",
+    "'=value' is a literal (a revision or page number). body: a valid request body the sweeps",
+    "send (only where the view validates the body before it looks the record up; default {}).",
+    "See docs/mobile/tenant-sweep.md."
+  ],
+  "version": 1,
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/oauth/token/",
+      "scope": "public",
+      "note": "password and refresh_token grants"
+    },
+    {
+      "method": "POST",
+      "path": "/oauth/revoke/",
+      "scope": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "scope": "user"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "scope": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/organisations",
+      "scope": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/config",
+      "scope": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/devices",
+      "scope": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mobile/devices",
+      "scope": "user"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/mobile/devices/{public_id}",
+      "scope": "user",
+      "ids": {
+        "public_id": "device"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/preferences",
+      "scope": "user"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/mobile/preferences",
+      "scope": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/home",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/needs-you",
+      "scope": "header"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/upload-sessions",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/upload-sessions/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "upload_session"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/upload-sessions/{public_id}/complete",
+      "scope": "header",
+      "ids": {
+        "public_id": "upload_session"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/profile",
+      "scope": "header"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/employee/profile",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/pay-stubs",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/pay-stubs/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "pay_stub"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/pay-stubs/{public_id}/pdf",
+      "scope": "header",
+      "ids": {
+        "public_id": "pay_stub"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/slips",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/slips/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "slip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/slips/{public_id}/pdf",
+      "scope": "header",
+      "ids": {
+        "public_id": "slip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/leave",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/leave/preview",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/leave/requests",
+      "scope": "header"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/leave/requests",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/leave/requests/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "leave_request"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/leave/requests/{public_id}/cancel",
+      "scope": "header",
+      "ids": {
+        "public_id": "leave_request"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/claims",
+      "scope": "header"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/claims",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/claims/mileage-rate",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/claims/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "my_claim"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/employee/claims/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "my_claim"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/claims/{public_id}/submit",
+      "scope": "header",
+      "ids": {
+        "public_id": "my_claim"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/claims/{public_id}/resubmit",
+      "scope": "header",
+      "ids": {
+        "public_id": "my_claim"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/timesheets",
+      "scope": "header"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/timesheets",
+      "scope": "header"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/employee/timesheets/submit",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/employee/timesheets/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "time_entry"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/employee/timesheets/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "time_entry"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/me/employee/timesheets/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "time_entry"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/entitlements",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/billing",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/package-features",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/search",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/notifications",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/notifications/unread-count",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/notifications/read-all",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/notifications/{public_id}/read",
+      "scope": "org",
+      "ids": {
+        "public_id": "notification"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/notifications/preferences",
+      "scope": "org"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/o/{org}/notifications/preferences",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/accounts",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/tax/codes",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-accounts",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-accounts/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "bank_account"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-accounts/{public_id}/register",
+      "scope": "org",
+      "ids": {
+        "public_id": "bank_account"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-accounts/{public_id}/statement-lines",
+      "scope": "org",
+      "ids": {
+        "public_id": "bank_account"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-transactions",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/bank-transactions",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-transactions/tax-default",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bank-transactions/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "bank_transaction"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/contacts",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/contacts",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/contacts/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "contact"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/contacts/{public_id}/statement",
+      "scope": "org",
+      "ids": {
+        "public_id": "contact"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/contacts/{public_id}/statement.pdf",
+      "scope": "org",
+      "ids": {
+        "public_id": "contact"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/documents/sales/calculate",
+      "scope": "org",
+      "note": "tax and totals preview of the invoice form"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/o/{org}/invoices/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/approve",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/email",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/email",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/pdf",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/preview",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/revisions",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/revisions",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/revisions/preview",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/revisions/{revision}/diff",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice",
+        "revision": "=1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/online-payments",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/online-payments/links",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/reminders",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/reminders/pause",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      },
+      "body": {
+        "paused": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/quotes",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/quotes/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "quote"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/quotes/{public_id}/pdf",
+      "scope": "org",
+      "ids": {
+        "public_id": "quote"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bills",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bills/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "bill"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/bills/{public_id}/preview",
+      "scope": "org",
+      "ids": {
+        "public_id": "bill"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/bills/{public_id}/approve",
+      "scope": "org",
+      "ids": {
+        "public_id": "bill"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/files/attachments",
+      "scope": "org",
+      "query": {
+        "record_type": "=bill",
+        "record_id": "bill"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/files/{public_id}/url",
+      "scope": "org",
+      "ids": {
+        "public_id": "document"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/expense-claims",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/expense-claims",
+      "scope": "org",
+      "note": "queued capture (src/queue)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/expense-claims/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "expense_claim"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/expense-claims/{public_id}/approve",
+      "scope": "org",
+      "ids": {
+        "public_id": "expense_claim"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/expense-claims/{public_id}/reject",
+      "scope": "org",
+      "ids": {
+        "public_id": "expense_claim"
+      },
+      "body": {
+        "reason": "Tenant sweep"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/capture/items",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/capture/items/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "capture_item"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/capture/items/{public_id}/pages/{number}",
+      "scope": "org",
+      "ids": {
+        "public_id": "capture_item",
+        "number": "=1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/capture/items/{public_id}/confirm",
+      "scope": "org",
+      "ids": {
+        "public_id": "capture_item"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/capture/items/{public_id}/dismiss",
+      "scope": "org",
+      "ids": {
+        "public_id": "capture_item"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/tax-payments/obligations/",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/tax-payments/obligations/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "tax_obligation"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/tax-payments/payments/",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/tax-payments/payments/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "tax_payment"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/tax-payments/payments/{public_id}/status",
+      "scope": "org",
+      "ids": {
+        "public_id": "tax_payment"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/finance/loans",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/finance/loans/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "loan"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/finance/loans/{public_id}/schedule",
+      "scope": "org",
+      "ids": {
+        "public_id": "loan"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/analytics/rankings",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/reorder/suggestions",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/inventory/reorder/purchase-orders",
+      "scope": "org"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/items/{public_id}",
+      "scope": "org",
+      "ids": {
+        "public_id": "item"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/items/{public_id}/analytics",
+      "scope": "org",
+      "ids": {
+        "public_id": "item"
+      }
+    }
+  ]
+}
