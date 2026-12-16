@@ -16863,6 +16863,18 @@
       "usesOf": "Utilise {requested} de vos {available} jours",
       "weekends": "{count, plural, one {# jour de fin de semaine non compté} other {# jours de fin de semaine non comptés}}"
     },
+    "home": {
+      "latestStubLabel": "Dernier talon de paie, payé le {date}",
+      "latestStubTitle": "Dernier talon de paie",
+      "nextPayPeriod": "Période de paie du {start} au {end}",
+      "noPay": "Votre premier talon de paie apparaîtra ici après votre première paie.",
+      "openBalances": "Ouvre vos soldes de congés",
+      "openRequests": "Ouvre vos demandes",
+      "openStub": "Ouvre le talon de paie",
+      "pending": "{count, plural, =0 {Rien en attente d’approbation} one {# demande en attente d’approbation} other {# demandes en attente d’approbation}}",
+      "pendingTitle": "Demandes en attente",
+      "waiting": "{count, plural, one {# demande attend d’être envoyée} other {# demandes attendent d’être envoyées}}"
+    },
     "leave": {
       "attachmentsTitle": "Pièces jointes",
       "cancelFailed": "La demande n’a pas pu être annulée. Réessayez.",

@@ -1146,6 +1146,43 @@ class UploadFinalizeView(SelfServiceScope, APIView):
 # ---- the root: who you are here and the home cards -------------------------------------------
 
 
+def next_pay(worker: Worker, today: dt.date | None = None) -> dict[str, Any] | None:
+    """The worker's next scheduled pay date (Y-03-T04): the first period of the pay schedule of
+    their pay setup in force today (N-02 ``periods.upcoming``: weekends and statutory holidays
+    moved) whose pay date is on or after today and after the schedule's last posted regular run.
+    ``None`` without a pay setup or with an inactive / archived schedule."""
+    from numo9.payroll import periods
+    from numo9.payroll.population import pay_on
+    from numo9.payroll.run_models import POSTED_STATUSES, PayRun, PayRunType
+
+    day = today or _today()
+    pay = pay_on(worker, None, day)
+    schedule = pay.schedule if pay is not None else None
+    if schedule is None or not schedule.active or schedule.deleted_at is not None:
+        return None
+    last_paid = (
+        PayRun.objects.filter(
+            schedule=schedule,
+            run_type=PayRunType.REGULAR,
+            status__in=POSTED_STATUSES,
+            deleted_at__isnull=True,
+        )
+        .order_by("-pay_date")
+        .values_list("pay_date", flat=True)
+        .first()
+    )
+    for period in periods.upcoming(schedule, day, 3):
+        if last_paid is None or period.pay_date > last_paid:
+            return {
+                "pay_date": period.pay_date,
+                "period_start": period.start,
+                "period_end": period.end,
+                "schedule": schedule.name,
+                "frequency": schedule.frequency,
+            }
+    return None
+
+
 def _cards(
     view: SelfServiceScope, request: Request, worker: Worker, sections: dict[str, bool]
 ) -> dict[str, Any]:
@@ -1155,6 +1192,7 @@ def _cards(
         cards["latest_pay"] = (
             stub_row(latest, _issued_stubs(worker).get(latest.pk)) if latest is not None else None
         )
+        cards["next_pay"] = next_pay(worker) if access(worker) == "full" else None
     if sections["leave"] and access(worker) == "full":
         from numo9.leave import accrual, ledger, requests
         from numo9.leave.api import _num

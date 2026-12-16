@@ -1,8 +1,9 @@
-"""Y-03-T06, T10…T12 — the app's additions to the employee self-service
-(``/api/v1/me/employee/*``): the pay stub's employer contributions and YTD column per item
-(tie-out with the register line), leave balances at the end of a past year, the leave preview's
-overlap / past-dated checks, and a leave request that is never made twice for one
-``Idempotency-Key`` (the app's send queue) with its attachments (your own uploads only)."""
+"""Y-03-T04…T13 — the app's additions to the employee self-service (``/api/v1/me/employee/*``):
+the next pay date on the home card (the employee's pay schedule, after the last posted regular
+run), the pay stub's employer contributions and YTD column per item (tie-out with the register
+line), leave balances at the end of a past year, the leave preview's overlap / past-dated checks,
+and a leave request that is never made twice for one ``Idempotency-Key`` (the app's send queue)
+with its attachments (your own uploads only)."""
 
 from __future__ import annotations
 
@@ -14,7 +15,9 @@ import pytest
 from django.core.cache import cache
 from django.test import Client
 
-from numo9.payroll.run_models import PayItemKind, PayRunItem
+from numo9.payroll import periods
+from numo9.payroll.run_models import PayItemKind, PayRunItem, PaySchedule
+from numo9.people.me_api import next_pay
 from numo9.tenancy.context import org_context
 from tests.request_helpers import document
 from tests.test_mobile_me_employee import BASE, call
@@ -30,6 +33,35 @@ def _fresh_cache() -> None:
 
 def leave_body(t: dict[str, Any], start: str, end: str, **extra: Any) -> dict[str, Any]:
     return {"policy": str(t["vacation"].public_id), "start_date": start, "end_date": end, **extra}
+
+
+def test_home_card_has_the_next_pay_date_of_the_schedule(t: dict[str, Any]) -> None:
+    card = call(t["m_maya"], "get", "").json()["cards"]["next_pay"]
+    assert card is not None
+    with org_context(t["org"]):
+        schedule = t["run"].schedule
+        expected = [
+            p
+            for p in periods.upcoming(schedule, dt.date.today(), 3)
+            if p.pay_date > t["run"].pay_date
+        ][0]
+    assert card["pay_date"] == expected.pay_date.isoformat()
+    assert card["period_start"] == expected.start.isoformat()
+    assert card["schedule"] == schedule.name and card["frequency"] == schedule.frequency
+    assert dt.date.fromisoformat(card["pay_date"]) >= dt.date.today()
+
+
+def test_next_pay_after_the_last_posted_run_and_none_without_an_active_schedule(
+    t: dict[str, Any],
+) -> None:
+    with org_context(t["org"]):
+        run = t["run"]
+        # on the day of the posted run, its pay date is already paid: the next one is shown
+        on_payday = next_pay(t["maya"], today=run.pay_date)
+        assert on_payday is not None and on_payday["pay_date"] > run.pay_date
+        PaySchedule.objects.filter(pk=run.schedule_id).update(active=False)
+        assert next_pay(t["maya"]) is None
+    assert call(t["m_maya"], "get", "").json()["cards"]["next_pay"] is None
 
 
 def test_pay_stub_employer_contributions_and_ytd_column_tie_out(t: dict[str, Any]) -> None:

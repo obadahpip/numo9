@@ -646,6 +646,18 @@
       "usesOf": "Uses {requested} of {available} days",
       "weekends": "{count, plural, one {# weekend day not counted} other {# weekend days not counted}}"
     },
+    "home": {
+      "latestStubLabel": "Latest pay stub, paid {date}",
+      "latestStubTitle": "Latest pay stub",
+      "nextPayPeriod": "Pay period {start} – {end}",
+      "noPay": "Your first pay stub appears here after your first payday.",
+      "openBalances": "Opens your leave balances",
+      "openRequests": "Opens your requests",
+      "openStub": "Opens the pay stub",
+      "pending": "{count, plural, =0 {Nothing waiting for approval} one {# request waiting for approval} other {# requests waiting for approval}}",
+      "pendingTitle": "Pending requests",
+      "waiting": "{count, plural, one {# request is waiting to send} other {# requests are waiting to send}}"
+    },
     "leave": {
       "attachmentsTitle": "Attachments",
       "cancelFailed": "The request couldn’t be cancelled. Try again.",

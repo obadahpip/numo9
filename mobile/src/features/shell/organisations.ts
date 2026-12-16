@@ -29,9 +29,16 @@ export interface EmployeeSummary {
   access?: string;
   sections?: Record<string, boolean>;
   cards?: {
-    latest_pay?: { id: string; pay_date: string; net?: string } | null;
-    /** Not sent by the backend yet (Y-03 Home): the next scheduled pay date. */
-    next_pay?: { pay_date: string } | null;
+    latest_pay?: { id: string; pay_date: string; net?: string | null } | null;
+    /** Y-03-T04: the next pay date of the employee's pay schedule (null: none scheduled). */
+    next_pay?: {
+      pay_date: string;
+      period_start?: string;
+      period_end?: string;
+      schedule?: string;
+      frequency?: string;
+    } | null;
+    vacation?: { policy: { id: string; name: string }; available: string | null } | null;
   };
 }
 
