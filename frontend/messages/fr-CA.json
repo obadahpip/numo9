@@ -17163,5 +17163,202 @@
       "openOnWeb": "Ouvrir sur le Web",
       "opensBrowser": "Ouvre le site Web de Numo9 dans une fenêtre de navigateur"
     }
+  },
+  "mobileApprovals": {
+    "attachments": {
+      "close": "Fermer",
+      "file": "Fichier — téléchargez-le pour l’ouvrir ou le partager",
+      "image": "Photo — touchez pour l’afficher et zoomer",
+      "none": "Aucun document n’est joint.",
+      "openFailed": "Impossible d’ouvrir {name}. Vérifiez votre connexion et réessayez.",
+      "openHint": "Télécharge le fichier et ouvre le menu de partage",
+      "openLabel": "Ouvrir {name}",
+      "opening": "Ouverture…",
+      "pdf": "PDF — téléchargez-le pour l’ouvrir ou le partager",
+      "shareUnavailable": "Ce téléphone ne peut pas ouvrir ni partager les fichiers de Numo9.",
+      "viewHint": "Affiche la photo en plein écran",
+      "viewLabel": "Afficher {name}",
+      "zoomDouble": "Zoomer",
+      "zoomHint": "Pincez ou touchez deux fois pour zoomer",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer",
+      "zoomReset": "Revenir à la taille normale",
+      "zoomValue": "Zoom {percent, number} %"
+    },
+    "bill": {
+      "account": "{count, plural, one {Compte} other {Comptes}}",
+      "accounts": "{count, plural, one {# compte} other {# comptes}}",
+      "approvalTitle": "Approbation",
+      "approvedBy": "Approuvée par {name} le {date}",
+      "attachments": "Pièces jointes",
+      "dates": "Datée du {date} · Échéance : {due}",
+      "discount": "Remise",
+      "history": {
+        "by": "{name} · {date}",
+        "empty": "Aucun historique pour l’instant.",
+        "numo9": "Numo9",
+        "reason": "Motif : {reason}",
+        "title": "Historique",
+        "verbs": {
+          "approved": "Approuvée",
+          "created": "Créée",
+          "deleted": "Supprimée",
+          "rejected": "Refusée — renvoyée en brouillon",
+          "submitted": "Soumise pour approbation",
+          "updated": "Modifiée",
+          "voided": "Annulée"
+        }
+      },
+      "holdback": "Retenue",
+      "lineNoDescription": "Ligne sans description",
+      "lines": "{count, plural, one {# ligne} other {# lignes}}",
+      "match": {
+        "figures": "Commandé {ordered, number} · Reçu {received, number} · Facturé {billed, number}",
+        "none": "Aucun bon de commande : rien à rapprocher.",
+        "po": "Bon de commande {po}",
+        "status": {
+          "amber": "Écart",
+          "green": "Concorde",
+          "red": "Ne concorde pas"
+        },
+        "title": "Bon de commande et réceptions"
+      },
+      "noAccount": "Aucun compte",
+      "noDue": "aucune date d’échéance",
+      "noNumber": "Numérotée à l’approbation",
+      "offline": "L’approbation exige une connexion pour que tout le monde voie les mêmes chiffres. Nous gardons cette facture fournisseur ouverte pour vous.",
+      "quantityPrice": "{quantity, number} × {price}",
+      "refresh": "Actualiser la facture fournisseur",
+      "someone": "quelqu’un",
+      "subtotal": "Sous-total",
+      "supplierInvoice": "N° de facture du fournisseur",
+      "supplierInvoiceNo": "Facture du fournisseur {number}",
+      "tax": "Taxes",
+      "total": "Total",
+      "totals": "Totaux"
+    },
+    "blocked": {
+      "limit": {
+        "bill": "Vous pouvez approuver les factures fournisseurs jusqu’à {limit}. Celle-ci est de {amount} — demandez à un propriétaire ou à un administrateur de l’approuver.",
+        "claim": "Vous pouvez approuver les notes de frais jusqu’à {limit}. Celle-ci est de {amount} — demandez à un propriétaire ou à un administrateur de l’approuver."
+      },
+      "noLimit": {
+        "bill": "Vous n’avez pas de limite d’approbation pour les factures fournisseurs : vous ne pouvez donc pas approuver celle-ci ({amount}). Demandez à un propriétaire ou à un administrateur de l’approuver.",
+        "claim": "Vous n’avez pas de limite d’approbation pour les notes de frais : vous ne pouvez donc pas approuver celle-ci ({amount}). Demandez à un propriétaire ou à un administrateur de l’approuver."
+      },
+      "notRouted": "{routing} : vous n’en faites pas partie.",
+      "notRoutedPlain": "Cette facture fournisseur est acheminée vers d’autres approbateurs.",
+      "reasonRequired": "Indiquez pourquoi vous la refusez.",
+      "self": {
+        "bill": "Vous avez saisi ou soumis cette facture fournisseur : quelqu’un d’autre doit l’approuver.",
+        "claim": "Il s’agit de votre propre note de frais : quelqu’un d’autre doit l’approuver."
+      },
+      "variance": "La facture fournisseur ne concorde pas avec son bon de commande et ses réceptions. Vérifiez le rapprochement, puis approuvez de nouveau pour accepter l’écart."
+    },
+    "chips": {
+      "duplicate": "{count, plural, one {Doublon possible} other {# doublons possibles}}",
+      "match": {
+        "amber": "BC {po} : écart",
+        "green": "BC {po} : concorde",
+        "red": "BC {po} : ne concorde pas"
+      },
+      "mine": "Vous l’avez créée",
+      "mineClaim": "Votre note de frais",
+      "noLimit": "Aucune limite d’approbation",
+      "overLimit": "Au-delà de votre limite de {limit}",
+      "receipts": "{count, plural, one {# reçu} other {# reçus}}",
+      "withinLimit": "Dans votre limite de {limit}"
+    },
+    "claim": {
+      "approvalTitle": "Approbation",
+      "approvedBy": "Approuvée par {name} le {date}",
+      "distance": "{km, number} km",
+      "lines": "{count, plural, one {# dépense} other {# dépenses}}",
+      "noPermission": "Votre rôle ne comprend pas l’approbation des notes de frais.",
+      "noReceipt": "Aucun reçu joint",
+      "number": "Note de frais",
+      "offline": "L’approbation exige une connexion pour que tout le monde voie les mêmes chiffres. Nous gardons cette note de frais ouverte pour vous.",
+      "receiptLine": "Reçu",
+      "refresh": "Actualiser la note de frais",
+      "rejectedBy": "Refusée par {name} le {date} : {reason}",
+      "submitted": "Soumise par {name} le {date}",
+      "titleLabel": "Objet",
+      "trip": "Déplacement : {from} → {to}"
+    },
+    "decision": {
+      "alreadyDecided": {
+        "bill": "Quelqu’un a déjà approuvé ou refusé cette facture fournisseur. Nous avons chargé la version la plus récente.",
+        "claim": "Quelqu’un a déjà approuvé ou refusé cette note de frais. Nous avons chargé la version la plus récente."
+      },
+      "amount": "Montant",
+      "approve": "Approuver",
+      "approveAmount": "Approuver {amount}",
+      "approveMessage": {
+        "bill": "L’approbation comptabilise la facture fournisseur, qui passe à « En attente de paiement ».",
+        "claim": "L’approbation crée le remboursement dû à l’employé."
+      },
+      "approveTitle": {
+        "bill": "Approuver cette facture fournisseur?",
+        "claim": "Approuver cette note de frais?"
+      },
+      "approved": {
+        "bill": "Facture fournisseur approuvée.",
+        "claim": "Note de frais approuvée."
+      },
+      "party": {
+        "bill": "Fournisseur",
+        "claim": "Employé"
+      },
+      "reasonNeeded": "Ajoutez d’abord un motif",
+      "reject": "Refuser",
+      "rejectMessage": {
+        "bill": "La facture fournisseur retourne en brouillon à la personne qui l’a saisie, avec votre motif.",
+        "claim": "L’employé verra votre motif et pourra corriger et soumettre de nouveau sa note de frais."
+      },
+      "rejectTitle": {
+        "bill": "Refuser cette facture fournisseur?",
+        "claim": "Refuser cette note de frais?"
+      },
+      "rejected": {
+        "bill": "Facture fournisseur refusée et renvoyée en brouillon.",
+        "claim": "Note de frais refusée."
+      },
+      "varianceMessage": "Cette facture fournisseur ne concorde pas entièrement avec son bon de commande et ses réceptions. L’approuver accepte l’écart."
+    },
+    "reasons": {
+      "hint": "La personne qui l’a saisie verra ce motif.",
+      "label": "Motif",
+      "presets": {
+        "amountMismatch": "Le montant ne correspond pas à la soumission ou au bon de commande",
+        "duplicate": "Doublon — déjà saisie",
+        "missingReceipt": "Reçu ou facture manquant",
+        "notOurs": "Ce n’est pas notre dépense",
+        "wrongSupplier": "Mauvais fournisseur"
+      },
+      "quickReplies": "Réponses rapides",
+      "useHint": "Utilise ce motif"
+    },
+    "row": {
+      "due": "Échéance : {date}",
+      "noDueDate": "Aucune date d’échéance",
+      "openBill": "Ouvre la facture fournisseur et sa pièce jointe",
+      "openClaim": "Ouvre la note de frais et ses reçus",
+      "overdue": "En retard depuis le {date}"
+    },
+    "tab": {
+      "bills": "Factures fournisseurs",
+      "claims": "Notes de frais",
+      "empty": {
+        "bills": "Aucune facture fournisseur n’attend d’approbation.",
+        "claims": "Aucune note de frais n’attend d’approbation.",
+        "title": "Vous êtes à jour"
+      },
+      "noneForRole": {
+        "body": "Votre rôle ne comprend pas l’approbation des factures fournisseurs ni des notes de frais dans cette organisation.",
+        "title": "Rien à approuver"
+      },
+      "refresh": "Actualiser les approbations",
+      "segments": "Ce qu’il faut approuver"
+    }
   }
 }

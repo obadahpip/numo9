@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2500   Remaining: 287   Progress: 89.70%
+TOTAL ATOMIC TASKS: 2787   Completed: 2503   Remaining: 284   Progress: 89.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3228,10 +3228,10 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T21 — Send reminder action (D-07) with preview; hidden for paid/disputed
 ❌ Y-02-T22 — Quotes read-only list/detail with status (Draft/Sent/Accepted/Declined/Expired consistent with web)
 ❌ Y-02-T23 — Customer lookup: search, contact card (balance owing, overdue, statement PDF share)
-❌ Y-02-T24 — Approvals list: bills awaiting approval with supplier, amount, due date, limit indicator, duplicate flag, PO match status
+✅ Y-02-T24 — Approvals list: bills awaiting approval with supplier, amount, due date, limit indicator, duplicate flag, PO match status   [Approvals tab from GET /api/v1/mobile/approvals: supplier, amount, due, limit chip, duplicate flag, PO match; over-limit Approve disabled with the §3.5 sentence; approvalsTab.test 15 + pytest 8]
 ❌ Y-02-T25 — Bill detail: attachment viewer (image/PDF zoom), lines, tax, PO/GRN match summary, history
-❌ Y-02-T26 — Approve / reject sheet with reason templates, approver ≠ creator, $5,000 limit enforcement message, 409 already-decided handling
-❌ Y-02-T27 — Expense-claim approvals (for roles with permission) — list, detail with receipt, approve/reject
+✅ Y-02-T26 — Approve / reject sheet with reason templates, approver ≠ creator, $5,000 limit enforcement message, 409 already-decided handling   [approve/reject sheet with reason templates, online-only, server codes mapped (limit $5,000 → $5,001 refused, own bill), 409/already decided → reload; new POST bills/{id}/reject; Jest + pytest]
+✅ Y-02-T27 — Expense-claim approvals (for roles with permission) — list, detail with receipt, approve/reject   [expense-claim approvals for permitted roles: list, detail with receipt, approve/reject; submitter cannot approve own claim; Jest + pytest]
 ❌ Y-02-T28 — Capture tab hub: Photo, Import PDF/image, Spend money, Receive money
 ❌ Y-02-T29 — Camera capture screen: expo-camera with edge detection overlay, auto-crop, flash, multi-page, volume-button shutter, permission-denied state
 ❌ Y-02-T30 — Image processing: rotate/crop adjust, compress to ≤ 2 MB JPEG, perceptual hash, duplicate-on-device check (90 days)

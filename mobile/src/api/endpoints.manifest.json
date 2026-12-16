@@ -641,15 +641,6 @@
     },
     {
       "method": "GET",
-      "path": "/api/v1/o/{org}/files/attachments",
-      "scope": "org",
-      "query": {
-        "record_type": "=bill",
-        "record_id": "bill"
-      }
-    },
-    {
-      "method": "GET",
       "path": "/api/v1/o/{org}/files/{public_id}/url",
       "scope": "org",
       "ids": {
@@ -816,6 +807,39 @@
       "scope": "org",
       "ids": {
         "public_id": "item"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/approvals",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/approvals/bills/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "bill"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/bills/{public_id}/reject",
+      "scope": "org",
+      "ids": {
+        "public_id": "bill"
+      },
+      "body": {
+        "reason": "Tenant sweep"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/files/attachments",
+      "scope": "org",
+      "query": {
+        "record_type": "=purchases.Bill",
+        "record_id": "bill"
       }
     }
   ]

@@ -775,6 +775,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mobile/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bills and expense claims awaiting approval, and whether I may approve each */
+        get: operations["mobile_approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/approvals/bills/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One bill's approval state for me, and its history */
+        get: operations["mobile_bill_approval"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mobile/config": {
         parameters: {
             query?: never;
@@ -3076,6 +3110,23 @@ export interface paths {
         get: operations["bills_preview"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/o/{org}/bills/{public_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Send a bill awaiting approval back to Draft with a reason (Y-02-T26, ``routing.reject``). */
+        post: operations["bills_reject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -21934,6 +21985,11 @@ export interface components {
          * @enum {string}
          */
         BetterEnum: "higher" | "lower";
+        /** @description The approve options (documentation: the view reads them leniently). */
+        BillApproveRequest: {
+            with_variance?: boolean;
+            late_adjustment?: boolean;
+        };
         BillLineRequest: {
             /** Format: uuid */
             item?: string | null;
@@ -21975,6 +22031,9 @@ export interface components {
             billable_customer?: string | null;
             /** @default false */
             interest_included: boolean;
+        };
+        BillRejectRequest: {
+            reason: string;
         };
         BillRequest: {
             /** Format: uuid */
@@ -25478,15 +25537,6 @@ export interface components {
         MarkdownRequest: {
             items: components["schemas"]["PickRequest"][];
         };
-        /**
-         * @description * `code` - code
-         *     * `code_prefix` - code_prefix
-         *     * `amount` - amount
-         *     * `text` - text
-         *     * `similar` - similar
-         * @enum {string}
-         */
-        MatchEnum: "code" | "code_prefix" | "amount" | "text" | "similar";
         MatchInputRequest: {
             ledger_lines?: string[];
             invoices?: components["schemas"]["InvoiceTargetRequest"][];
@@ -25615,6 +25665,27 @@ export interface components {
             amount: string;
             count: number;
         };
+        MobileApprovalPerson: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        MobileApprovalPurchaseOrder: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+        };
+        MobileApprovalSupplier: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        MobileApprovals: {
+            /** Format: date */
+            as_of: string;
+            bills: components["schemas"]["MobileBillApprovals"];
+            expense_claims: components["schemas"]["MobileClaimApprovals"];
+        };
         MobileBankAccount: {
             /** Format: uuid */
             id: string;
@@ -25656,6 +25727,124 @@ export interface components {
             computed_at: string;
             /** @description Web path of the report the figure comes from. */
             href: string;
+        };
+        MobileBillApproval: {
+            /** Format: uuid */
+            id: string;
+            approval: components["schemas"]["MobileBillApprovalRow"] | null;
+            history: components["schemas"]["MobileBillHistoryEvent"][];
+        };
+        MobileBillApprovalRow: {
+            /** Format: uuid */
+            id: string;
+            /** @description Numo9's number; empty until approved. */
+            number: string;
+            supplier: components["schemas"]["MobileApprovalSupplier"];
+            supplier_invoice_no: string;
+            /** Format: date */
+            date: string;
+            /** Format: date */
+            due_date: string | null;
+            overdue: boolean;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            currency: string;
+            /** Format: date-time */
+            submitted_at: string | null;
+            submitted_by: components["schemas"]["MobileApprovalPerson"] | null;
+            created_by: components["schemas"]["MobileApprovalPerson"] | null;
+            /** @description I wrote or submitted it. */
+            mine: boolean;
+            can_approve: boolean;
+            blocked: (components["schemas"]["MobileBillApprovalRowBlockedEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            /** @description The routing explanation (E-02-T07); empty without a rule. */
+            routing: string;
+            /** @description Duplicate suspects (E-02-T03). */
+            duplicates: number;
+            duplicate_message: string | null;
+            match: components["schemas"]["MobileBillApprovalRowMatchEnum"];
+            purchase_order: components["schemas"]["MobileApprovalPurchaseOrder"] | null;
+            deep_link: string;
+            web_href: string;
+        };
+        /**
+         * @description * `self` - self
+         *     * `not_routed` - not_routed
+         *     * `no_limit` - no_limit
+         *     * `limit` - limit
+         * @enum {string}
+         */
+        MobileBillApprovalRowBlockedEnum: "self" | "not_routed" | "no_limit" | "limit";
+        /**
+         * @description * `none` - none
+         *     * `green` - green
+         *     * `amber` - amber
+         *     * `red` - red
+         * @enum {string}
+         */
+        MobileBillApprovalRowMatchEnum: "none" | "green" | "amber" | "red";
+        MobileBillApprovals: {
+            state: components["schemas"]["State0a6Enum"];
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            count: number;
+            results: components["schemas"]["MobileBillApprovalRow"][];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileBillHistoryEvent: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            at: string;
+            action: string;
+            /** @description created, updated, submitted, approved, rejected, voided… */
+            verb: string;
+            label: string;
+            /** @description Empty for Numo9 itself. */
+            actor: string;
+            reason: string | null;
+        };
+        MobileClaimApprovalRow: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            title: string;
+            claimant: components["schemas"]["MobileApprovalPerson"] | null;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            currency: string;
+            /** Format: date-time */
+            submitted_at: string | null;
+            receipts: number;
+            /** @description My own claim (claimant, writer or submitter). */
+            mine: boolean;
+            can_approve: boolean;
+            blocked: (components["schemas"]["MobileClaimApprovalRowBlockedEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            deep_link: string;
+            web_href: string;
+        };
+        /**
+         * @description * `self` - self
+         *     * `no_limit` - no_limit
+         *     * `limit` - limit
+         * @enum {string}
+         */
+        MobileClaimApprovalRowBlockedEnum: "self" | "no_limit" | "limit";
+        MobileClaimApprovals: {
+            state: components["schemas"]["State0a6Enum"];
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            count: number;
+            results: components["schemas"]["MobileClaimApprovalRow"][];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
         };
         MobileConfig: {
             versions: components["schemas"]["Versions"];
@@ -29978,10 +30167,19 @@ export interface components {
             /** Format: date */
             date: string | null;
             url: string;
-            match: components["schemas"]["MatchEnum"];
+            match: components["schemas"]["RecordResultMatchEnum"];
             locked: boolean;
             reason: string;
         };
+        /**
+         * @description * `code` - code
+         *     * `code_prefix` - code_prefix
+         *     * `amount` - amount
+         *     * `text` - text
+         *     * `similar` - similar
+         * @enum {string}
+         */
+        RecordResultMatchEnum: "code" | "code_prefix" | "amount" | "text" | "similar";
         /**
          * @description * `unchecked` - Not checked yet
          *     * `ok` - Found and correct
@@ -33506,6 +33704,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MyPortalOrganisation"][];
+                };
+            };
+        };
+    };
+    mobile_approvals: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated lists (default all): bills, expense_claims. */
+                sections?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileApprovals"];
+                };
+            };
+        };
+    };
+    mobile_bill_approval: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileBillApproval"];
                 };
             };
         };
@@ -38318,7 +38565,13 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BillApproveRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BillApproveRequest"];
+                "multipart/form-data": components["schemas"]["BillApproveRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -38343,6 +38596,36 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    bills_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillRejectRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BillRejectRequest"];
+                "multipart/form-data": components["schemas"]["BillRejectRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {

@@ -11,6 +11,12 @@ answer for all three, A-01-T06).
 - ``GET mobile/loans`` — the loan cards (Y-02-T38, ``loans.loan_cards``): ``finance.loans.view``
   and the Finance product (``finance.loans.read`` — a 402 naming Finance without it).
 
+- ``GET mobile/approvals`` — the Approvals tab: bills and expense claims awaiting approval, each
+  with whether this person may approve it and why not (``approvals``, Y-02-T24/T27);
+  ``?sections=bills`` asks for one list;
+- ``GET mobile/approvals/bills/<id>`` — one bill's approval row and history (Y-02-T25), for
+  people who may view bills (``purchases.bills.view``; another organisation's bill → 404).
+
 Both need ``organisation.profile.view`` (every member) and are part of every package: each card
 and each Needs-you source gates itself (``gated`` in place, never a 402 for the whole answer).
 """
@@ -31,6 +37,8 @@ from numo9.tenancy.context import current_org
 from numo9.tenancy.middleware import ORG_HEADER
 
 from . import schema
+from .approvals import NAMES as APPROVAL_SECTIONS
+from .approvals import approvals, bill_approval
 from .home import NAMES, home
 from .loans import loan_cards
 from .needs_you import needs_you
@@ -110,3 +118,52 @@ class MobileLoansView(APIView):
     def get(self, request: Request) -> Response:
         organisation = _org()
         return Response(loan_cards(organisation, _today(organisation)))
+
+class MobileApprovalsView(APIView):
+    required_feature = CORE  # every list gates itself
+
+    @requires_permission(VIEW)
+    @extend_schema(
+        operation_id="mobile_approvals",
+        summary="Bills and expense claims awaiting approval, and whether I may approve each",
+        parameters=[
+            ORG_PARAMETER,
+            OpenApiParameter(
+                "sections",
+                str,
+                description=f"Comma-separated lists (default all): {', '.join(APPROVAL_SECTIONS)}.",
+            ),
+        ],
+        responses={200: schema.Approvals},
+    )
+    def get(self, request: Request) -> Response:
+        organisation = _org()
+        raw = str(request.query_params.get("sections") or "")
+        names = [n for n in raw.split(",") if n in APPROVAL_SECTIONS] if raw else None
+        return Response(approvals(request.user, organisation, _today(organisation), names))
+
+
+class MobileBillApprovalView(APIView):
+    required_feature = "accounting.bills.read"
+
+    @requires_permission("purchases.bills.view")
+    @extend_schema(
+        operation_id="mobile_bill_approval",
+        summary="One bill's approval state for me, and its history",
+        parameters=[ORG_PARAMETER],
+        responses={200: schema.BillApproval},
+    )
+    def get(self, request: Request, public_id: Any) -> Response:
+        from numo9.purchases.models import Bill
+
+        organisation = _org()
+        bill = (
+            Bill.objects.select_related(
+                "contact", "created_by", "submitted_by", "purchase_order", "organisation"
+            )
+            .filter(public_id=public_id, deleted_at__isnull=True)
+            .first()
+        )
+        if bill is None:
+            raise NotFound()
+        return Response(bill_approval(request.user, organisation, bill, _today(organisation)))

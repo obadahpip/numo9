@@ -17163,5 +17163,202 @@
       "openOnWeb": "Open on the web",
       "opensBrowser": "Opens the Numo9 website in a browser window"
     }
+  },
+  "mobileApprovals": {
+    "attachments": {
+      "close": "Close",
+      "file": "File — download to open or share",
+      "image": "Photo — tap to view and zoom",
+      "none": "No document is attached.",
+      "openFailed": "{name} couldn’t be opened. Check your connection and try again.",
+      "openHint": "Downloads the file and opens the share sheet",
+      "openLabel": "Open {name}",
+      "opening": "Opening…",
+      "pdf": "PDF — download to open or share",
+      "shareUnavailable": "This phone can’t open or share files from Numo9.",
+      "viewHint": "Opens the photo full screen",
+      "viewLabel": "View {name}",
+      "zoomDouble": "Zoom in",
+      "zoomHint": "Pinch or double-tap to zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomReset": "Back to full size",
+      "zoomValue": "Zoom {percent, number}%"
+    },
+    "bill": {
+      "account": "{count, plural, one {Account} other {Accounts}}",
+      "accounts": "{count, plural, one {# account} other {# accounts}}",
+      "approvalTitle": "Approval",
+      "approvedBy": "Approved by {name} on {date}",
+      "attachments": "Attachments",
+      "dates": "Dated {date} · Due {due}",
+      "discount": "Discount",
+      "history": {
+        "by": "{name} · {date}",
+        "empty": "No history yet.",
+        "numo9": "Numo9",
+        "reason": "Reason: {reason}",
+        "title": "History",
+        "verbs": {
+          "approved": "Approved",
+          "created": "Created",
+          "deleted": "Deleted",
+          "rejected": "Rejected — sent back to draft",
+          "submitted": "Submitted for approval",
+          "updated": "Edited",
+          "voided": "Voided"
+        }
+      },
+      "holdback": "Holdback",
+      "lineNoDescription": "Line without a description",
+      "lines": "{count, plural, one {# line} other {# lines}}",
+      "match": {
+        "figures": "Ordered {ordered, number} · Received {received, number} · Billed {billed, number}",
+        "none": "No purchase order: nothing to match.",
+        "po": "Purchase order {po}",
+        "status": {
+          "amber": "Variance",
+          "green": "Matches",
+          "red": "Doesn’t match"
+        },
+        "title": "Purchase order and receipts"
+      },
+      "noAccount": "No account",
+      "noDue": "no due date",
+      "noNumber": "Numbered when approved",
+      "offline": "Approving needs a connection so everyone sees the same numbers. We’ll keep this bill open for you.",
+      "quantityPrice": "{quantity, number} × {price}",
+      "refresh": "Refresh the bill",
+      "someone": "someone",
+      "subtotal": "Subtotal",
+      "supplierInvoice": "Supplier invoice no.",
+      "supplierInvoiceNo": "Supplier invoice {number}",
+      "tax": "Tax",
+      "total": "Total",
+      "totals": "Totals"
+    },
+    "blocked": {
+      "limit": {
+        "bill": "You can approve bills up to {limit}. This bill is {amount} — ask an owner or admin to approve it.",
+        "claim": "You can approve expense claims up to {limit}. This claim is {amount} — ask an owner or admin to approve it."
+      },
+      "noLimit": {
+        "bill": "You don’t have an approval limit for bills, so you can’t approve this one ({amount}) — ask an owner or admin to approve it.",
+        "claim": "You don’t have an approval limit for expense claims, so you can’t approve this one ({amount}) — ask an owner or admin to approve it."
+      },
+      "notRouted": "{routing}: you aren’t one of them.",
+      "notRoutedPlain": "This bill is routed to other approvers.",
+      "reasonRequired": "Say why you’re rejecting it.",
+      "self": {
+        "bill": "You wrote or submitted this bill, so someone else has to approve it.",
+        "claim": "This is your own expense claim, so someone else has to approve it."
+      },
+      "variance": "The bill doesn’t match its purchase order and receipts. Review the match, then approve again to accept the variance."
+    },
+    "chips": {
+      "duplicate": "{count, plural, one {Possible duplicate} other {# possible duplicates}}",
+      "match": {
+        "amber": "PO {po}: variance",
+        "green": "PO {po}: matches",
+        "red": "PO {po}: doesn’t match"
+      },
+      "mine": "You created this",
+      "mineClaim": "Your claim",
+      "noLimit": "No approval limit",
+      "overLimit": "Over your limit of {limit}",
+      "receipts": "{count, plural, one {# receipt} other {# receipts}}",
+      "withinLimit": "Within your limit of {limit}"
+    },
+    "claim": {
+      "approvalTitle": "Approval",
+      "approvedBy": "Approved by {name} on {date}",
+      "distance": "{km, number} km",
+      "lines": "{count, plural, one {# expense} other {# expenses}}",
+      "noPermission": "Your role doesn’t include approving expense claims.",
+      "noReceipt": "No receipt attached",
+      "number": "Claim",
+      "offline": "Approving needs a connection so everyone sees the same numbers. We’ll keep this claim open for you.",
+      "receiptLine": "Receipt",
+      "refresh": "Refresh the claim",
+      "rejectedBy": "Rejected by {name} on {date}: {reason}",
+      "submitted": "Submitted by {name} on {date}",
+      "titleLabel": "Purpose",
+      "trip": "Trip: {from} → {to}"
+    },
+    "decision": {
+      "alreadyDecided": {
+        "bill": "Someone already approved or rejected this bill. We’ve loaded the latest.",
+        "claim": "Someone already approved or rejected this claim. We’ve loaded the latest."
+      },
+      "amount": "Amount",
+      "approve": "Approve",
+      "approveAmount": "Approve {amount}",
+      "approveMessage": {
+        "bill": "Approving posts the bill to your books and it becomes awaiting payment.",
+        "claim": "Approving creates the reimbursement owed to the employee."
+      },
+      "approveTitle": {
+        "bill": "Approve this bill?",
+        "claim": "Approve this expense claim?"
+      },
+      "approved": {
+        "bill": "Bill approved.",
+        "claim": "Expense claim approved."
+      },
+      "party": {
+        "bill": "Supplier",
+        "claim": "Employee"
+      },
+      "reasonNeeded": "Add a reason first",
+      "reject": "Reject",
+      "rejectMessage": {
+        "bill": "The bill goes back to draft for whoever entered it, with your reason.",
+        "claim": "The employee sees your reason and can correct and resubmit the claim."
+      },
+      "rejectTitle": {
+        "bill": "Reject this bill?",
+        "claim": "Reject this expense claim?"
+      },
+      "rejected": {
+        "bill": "Bill rejected and sent back to draft.",
+        "claim": "Expense claim rejected."
+      },
+      "varianceMessage": "This bill doesn’t fully match its purchase order and receipts. Approving accepts the variance."
+    },
+    "reasons": {
+      "hint": "Whoever entered it will see this.",
+      "label": "Reason",
+      "presets": {
+        "amountMismatch": "The amount doesn’t match the quote or purchase order",
+        "duplicate": "Duplicate — already entered",
+        "missingReceipt": "Missing receipt or invoice",
+        "notOurs": "Not our expense",
+        "wrongSupplier": "Wrong supplier"
+      },
+      "quickReplies": "Quick replies",
+      "useHint": "Uses this reason"
+    },
+    "row": {
+      "due": "Due {date}",
+      "noDueDate": "No due date",
+      "openBill": "Opens the bill with its attachment",
+      "openClaim": "Opens the claim with its receipts",
+      "overdue": "Overdue since {date}"
+    },
+    "tab": {
+      "bills": "Bills",
+      "claims": "Expense claims",
+      "empty": {
+        "bills": "No bills are waiting for approval.",
+        "claims": "No expense claims are waiting for approval.",
+        "title": "You’re all caught up"
+      },
+      "noneForRole": {
+        "body": "Your role doesn’t include approving bills or expense claims in this organisation.",
+        "title": "Nothing to approve"
+      },
+      "refresh": "Refresh approvals",
+      "segments": "What to approve"
+    }
   }
 }

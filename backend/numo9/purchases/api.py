@@ -17,7 +17,8 @@
   ``version`` sent isn't the bill's: someone else saved first); a deleted draft is kept (soft);
 - ``GET bills/<id>/preview`` — the journal it posts, the ITC split per line, the routing
   explanation, duplicate suspects and the PO match panel (the editor's side panels);
-- ``POST bills/<id>/submit`` · ``/approve`` (``with_variance``) · ``/void`` (``date``, ``reason``)
+- ``POST bills/<id>/submit`` · ``/approve`` (``with_variance``) · ``/reject`` (``reason``,
+  Y-02-T26) · ``/void`` (``date``, ``reason``)
   · ``/release-holdback`` (``amount``, ``date``);
 - ``POST bills/from-po`` — ``purchase_order`` (and ``receipt``): the draft bill of what was
   received and isn't billed (E-02-T08);
@@ -736,10 +737,21 @@ class BillSubmitView(_ActionView):
         return submit(bill, request.user)
 
 
+class BillApproveSerializer(serializers.Serializer[Any]):
+    """The approve options (documentation: the view reads them leniently)."""
+
+    with_variance = serializers.BooleanField(required=False)
+    late_adjustment = serializers.BooleanField(required=False)
+
+
 class BillApproveView(_ActionView):
     @requires_permission(BILLS_APPROVE.key)
     @requires_feature(APPROVE)
-    @extend_schema(operation_id="bills_approve", request=None, responses={200: OpenApiTypes.OBJECT})
+    @extend_schema(
+        operation_id="bills_approve",
+        request=BillApproveSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request, org: Any, public_id: Any) -> Response:
         return self.run(request, public_id)
 
@@ -752,6 +764,34 @@ class BillApproveView(_ActionView):
         # ``late_adjustment``: a bill dated in a filed tax period, reported on the next return.
         with late_adjustments(bool(data.get("late_adjustment"))):
             return approve(bill, request.user, with_variance=bool(data.get("with_variance")))
+
+
+class BillRejectSerializer(serializers.Serializer[Any]):
+    reason = serializers.CharField(max_length=2000, allow_blank=True)
+
+
+class BillRejectView(_ActionView):
+    """Send a bill awaiting approval back to Draft with a reason (Y-02-T26, ``routing.reject``)."""
+
+    reason: str = ""
+
+    @requires_permission(BILLS_APPROVE.key)
+    @requires_feature(APPROVE)
+    @extend_schema(
+        operation_id="bills_reject",
+        request=BillRejectSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        incoming = BillRejectSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        self.reason = str(incoming.validated_data["reason"])
+        return self.run(request, public_id)
+
+    def act(self, bill: Bill, request: Request) -> Bill:
+        from .routing import reject
+
+        return reject(bill, request.user, self.reason)
 
 
 class BillVoidView(_ActionView):

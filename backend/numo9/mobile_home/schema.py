@@ -304,3 +304,93 @@ MobileLoans = _obj(
     count=S.IntegerField(),
     loans=_many(LoanCard),
 )
+
+
+# ---- Approvals tab (Y-02-T24…T27, ``approvals``) ------------------------------------------------
+
+Person = _obj("MobileApprovalPerson", allow_null=True, id=S.UUIDField(), name=S.CharField())
+BILL_BLOCKED = ("self", "not_routed", "no_limit", "limit")
+CLAIM_BLOCKED = ("self", "no_limit", "limit")
+
+BILL_ROW: dict[str, Any] = {
+    "id": S.UUIDField(),
+    "number": S.CharField(help_text="Numo9's number; empty until approved."),
+    "supplier": _obj("MobileApprovalSupplier", id=S.UUIDField(), name=S.CharField()),
+    "supplier_invoice_no": S.CharField(),
+    "date": S.DateField(),
+    "due_date": S.DateField(allow_null=True),
+    "overdue": S.BooleanField(),
+    "amount": _money(),
+    "currency": S.CharField(),
+    "submitted_at": S.DateTimeField(allow_null=True),
+    "submitted_by": copy.deepcopy(Person),
+    "created_by": copy.deepcopy(Person),
+    "mine": S.BooleanField(help_text="I wrote or submitted it."),
+    "can_approve": S.BooleanField(),
+    "blocked": S.ChoiceField(choices=BILL_BLOCKED, allow_null=True),
+    "limit": _money(allow_null=True),  # my bill approval limit (A-03); null: none
+    "routing": S.CharField(help_text="The routing explanation (E-02-T07); empty without a rule."),
+    "duplicates": S.IntegerField(help_text="Duplicate suspects (E-02-T03)."),
+    "duplicate_message": S.CharField(allow_null=True),
+    "match": S.ChoiceField(choices=("none", "green", "amber", "red")),
+    "purchase_order": _obj(
+        "MobileApprovalPurchaseOrder", allow_null=True, id=S.UUIDField(), number=S.CharField()
+    ),
+    "deep_link": S.CharField(),
+    "web_href": S.CharField(),
+}
+BillApprovalRow = _obj("MobileBillApprovalRow", **copy.deepcopy(BILL_ROW))
+ClaimApprovalRow = _obj(
+    "MobileClaimApprovalRow",
+    id=S.UUIDField(),
+    number=S.CharField(),
+    title=S.CharField(),
+    claimant=copy.deepcopy(Person),
+    amount=_money(),
+    currency=S.CharField(),
+    submitted_at=S.DateTimeField(allow_null=True),
+    receipts=S.IntegerField(),
+    mine=S.BooleanField(help_text="My own claim (claimant, writer or submitter)."),
+    can_approve=S.BooleanField(),
+    blocked=S.ChoiceField(choices=CLAIM_BLOCKED, allow_null=True),
+    limit=_money(allow_null=True),
+    deep_link=S.CharField(),
+    web_href=S.CharField(),
+)
+
+
+def _approval_section(component: str, row: Any) -> Any:
+    return _obj(
+        component,
+        state=S.ChoiceField(choices=STATES),
+        limit=_money(allow_null=True),
+        count=S.IntegerField(),
+        results=_many(row),
+        gated=_optional(Gate),
+        forbidden=_optional(Forbidden),
+        error=_optional(SectionError),
+    )
+
+
+Approvals = _obj(
+    "MobileApprovals",
+    as_of=S.DateField(),
+    bills=_optional(_approval_section("MobileBillApprovals", BillApprovalRow)),
+    expense_claims=_optional(_approval_section("MobileClaimApprovals", ClaimApprovalRow)),
+)
+BillHistoryEvent = _obj(
+    "MobileBillHistoryEvent",
+    id=S.UUIDField(),
+    at=S.DateTimeField(),
+    action=S.CharField(),
+    verb=S.CharField(help_text="created, updated, submitted, approved, rejected, voided…"),
+    label=S.CharField(),
+    actor=S.CharField(help_text="Empty for Numo9 itself."),
+    reason=S.CharField(allow_null=True),
+)
+BillApproval = _obj(
+    "MobileBillApproval",
+    id=S.UUIDField(),
+    approval=_obj("MobileBillApprovalRow", allow_null=True, **copy.deepcopy(BILL_ROW)),
+    history=_many(BillHistoryEvent),
+)
