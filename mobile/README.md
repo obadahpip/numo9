@@ -434,6 +434,22 @@ channel `default`. Foreground → in-app Snackbar banner with "Open"; tap (warm 
 Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `receivePush`,
 `tapPush`).
 
+### Home, Needs-you and banking (Y-02-T05…T11)
+
+- `OwnerHomeScreen` (`src/features/home`): one `GET /api/v1/mobile/home?sections=<all>` (key
+  `ownerHomeKey(org)`); each card's gated / forbidden / error state is drawn by `SectionCard`, whose
+  "Try again" asks `?sections=<card>` and merges it into the cache (`useRetrySection`). Money in /
+  out chart: `MoneyInOutChart` (react-native-svg, month buttons read "October: in $12,400.00, out
+  $9,100.00"). Needs-you: `useNeedsYou(org)` (`GET /api/v1/mobile/needs-you`), `/needs-you`
+  (`NeedsYouScreen`), swipe right on a bill / claim → ConfirmSheet that only opens the record; swipe
+  left → local one-day snooze (`useSnoozeStore`, plain MMKV `numo9.state`, per user + org).
+- Banking (`src/features/banking`): `/banking` (`BankAccountsScreen`, export `BANKING_ROUTE` for the
+  More tab), `/banking/<id>` (register, FlashList, `?direction=&reconciled=&order=newest&limit=&
+offset=`), `/bank-transactions/<id>`, `/spend-money` and `/receive-money` (`SpendReceiveScreen
+mode="spend" | "receive"`, `?account=<bank account id>`). Submit sends one `Idempotency-Key` per
+  request body (the backend replays it); F-07 refusals: `negativeCashOf(error)`.
+- Test data: `src/test/fixtures/home.ts`, `src/test/fixtures/banking.ts`.
+
 ### Home (Y-01-T34)
 
 `OwnerHomeScreen`: `GET /api/v1/mobile/home?sections=bank_accounts` (key

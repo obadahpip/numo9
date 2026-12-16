@@ -10,7 +10,9 @@ Bank accounts:
 - ``POST bank-accounts`` ``{type, display_name, institution, currency, account_last4,
   loan_current}`` — creates the account and its ledger account (F-01-T03). 201.
 - ``GET bank-accounts/<id>/register`` — the transactions with their running balance and filters
-  (F-01-T11); ``?export=csv|xlsx`` downloads them.
+  (F-01-T11); ``?export=csv|xlsx`` downloads them. Y-02-T09: ``direction=in|out``,
+  ``reconciled=true|false``, ``order=newest``, ``limit`` / ``offset`` (with ``count`` and
+  ``next_offset``) for the mobile transactions list; each row says whether it is ``reconciled``.
 - ``GET`` / ``PATCH`` / ``DELETE bank-accounts/<id>`` — read; edit the name (the ledger account is
   renamed too), institution, last 4 digits, statement balance and date, reconciliation tracking,
   currency (refused once the account has transactions); delete — **409**
@@ -24,7 +26,13 @@ Bank transactions (spend money / receive money, F-01-T05):
   [{account, amount, description, tax_code, taxes: [{role, amount, recoverable}], tracking}],
   attachments, override_reason}`` — posts it (201 with the transaction and its journal). On a
   foreign-currency account the amounts are in its currency and post converted at the rate of
-  the date (R-02-T06).
+  the date (R-02-T06). Y-02-T11: an ``Idempotency-Key`` header makes it safe to send twice (a
+  double tap, a retry after a dropped connection): the same key and body within 24 hours answer
+  the first response again (``Idempotent-Replayed: true``) and post nothing; the same key with
+  another body → 422 ``public_api.idempotency_key_reused``; while the first is running → 409
+  ``public_api.idempotency_in_progress`` (the W-01 rules, per signed-in person). A refusal the
+  view answers (F-07 422 / 409, a ledger 400) is stored like a success; a body the serializer
+  refuses frees the key.
 - ``GET bank-transactions/tax-default`` ``?kind=&date=&account=&contact=&amount=&tax_mode=`` —
   the line's default tax code (G-02-T09: spend → account default, then the supplier's province;
   receive → the sales place-of-supply table), why, and its portions. A posted line with
@@ -45,6 +53,7 @@ Permissions ``accounting.banking.view`` / ``.manage`` / ``.transact``; features
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
@@ -53,7 +62,8 @@ from django.db import transaction
 from django.db.models import Count, Max, QuerySet
 from django.http import HttpResponse
 from django.utils.translation import gettext as _
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
@@ -68,6 +78,11 @@ from numo9.ledger.models import Account, JournalEntry, LedgerError
 from numo9.ledger.policy import JournalRuleError
 from numo9.ledger.renumber import acting_as
 from numo9.orgsettings.locks import acting_user
+from numo9.public_api.idempotency import HEADER as IDEMPOTENCY_HEADER
+from numo9.public_api.idempotency import Replay as IdempotentReplay
+from numo9.public_api.idempotency import begin as idempotency_begin
+from numo9.public_api.idempotency import finish as idempotency_finish
+from numo9.public_api.models import IdempotencyRecord
 from numo9.rbac.drf import requires_permission
 from numo9.tax.models import TaxError
 from numo9.tenancy.context import current_org
@@ -100,6 +115,15 @@ from .transactions import (
     record_bank_transaction,
     void_bank_transaction,
 )
+
+
+@dataclass(frozen=True)
+class _PersonCredential:
+    """The signed-in person as the W-01 idempotency store's credential (Y-02-T11)."""
+
+    id: str
+    organisation: Any
+
 
 READ = "accounting.banking.read"
 WRITE = "accounting.banking.write"
@@ -490,7 +514,17 @@ class BankTransactionListView(APIView):
 
     @requires_permission(BANKING_VIEW.key)
     @requires_feature(READ)
-    @extend_schema(operation_id="bank_transactions_list", responses={200: dict})
+    @extend_schema(
+        operation_id="bank_transactions_list",
+        parameters=[
+            OpenApiParameter("bank_account", str),
+            OpenApiParameter("kind", str, enum=list(BankTransactionKind.values)),
+            OpenApiParameter("status", str, enum=list(BankTransactionStatus.values)),
+            OpenApiParameter("from", OpenApiTypes.DATE),
+            OpenApiParameter("to", OpenApiTypes.DATE),
+        ],
+        responses={200: dict},
+    )
     def get(self, request: Request, org: Any) -> Response:
         items = BankTransaction.objects.select_related("bank_account", "contact", "journal_entry")
         params = request.query_params
@@ -509,10 +543,42 @@ class BankTransactionListView(APIView):
     @requires_feature(WRITE)
     @extend_schema(
         operation_id="bank_transactions_create",
+        parameters=[
+            OpenApiParameter(
+                IDEMPOTENCY_HEADER,
+                str,
+                location=OpenApiParameter.HEADER,
+                description="Same key + same body within 24 h → the first response again.",
+            )
+        ],
         request=TransactionInputSerializer,
         responses={201: dict},
     )
     def post(self, request: Request, org: Any) -> Response:
+        key = request.headers.get(IDEMPOTENCY_HEADER)
+        if key is None:
+            return self._create(request)
+        try:
+            record = idempotency_begin(
+                _PersonCredential(f"user:{request.user.pk}", current_org()),  # type: ignore[arg-type]
+                key,
+                "POST",
+                request.path,
+                request.data,
+            )
+        except IdempotentReplay as replay:
+            return replay.response
+        try:
+            response = self._create(request)
+        except Exception:
+            IdempotencyRecord.objects.filter(pk=record.pk).delete()
+            raise
+        # A 4xx raised as an exception (validation) never reaches here: drop the claim so the
+        # corrected request can use the key; a returned response is stored (5xx dropped).
+        idempotency_finish(record, response)
+        return response
+
+    def _create(self, request: Request) -> Response:
         data = TransactionInputSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         spec, documents = _spec(dict(data.validated_data))
@@ -553,7 +619,11 @@ class BankTransactionTaxDefaultView(APIView):
 
     @requires_permission(BANKING_VIEW.key)
     @requires_feature(READ)
-    @extend_schema(operation_id="bank_transactions_tax_default", responses={200: dict})
+    @extend_schema(
+        operation_id="bank_transactions_tax_default",
+        parameters=[TaxDefaultInputSerializer],
+        responses={200: dict},
+    )
     def get(self, request: Request, org: Any) -> Response:
         data = TaxDefaultInputSerializer(data=request.query_params)
         data.is_valid(raise_exception=True)
@@ -647,6 +717,13 @@ class RegisterQuerySerializer(serializers.Serializer[Any]):
     amount_min = serializers.DecimalField(max_digits=18, decimal_places=2, required=False)
     amount_max = serializers.DecimalField(max_digits=18, decimal_places=2, required=False)
     status = serializers.ChoiceField(choices=["posted", "reversed"], required=False)
+    #: Y-02-T09 (mobile transactions list): money in / out, reconciled or not, newest first and
+    #: pages (``limit`` ≤ 500, ``offset``); without ``limit`` every row, as before.
+    direction = serializers.ChoiceField(choices=["in", "out"], required=False)
+    reconciled = serializers.BooleanField(required=False, allow_null=True, default=None)
+    order = serializers.ChoiceField(choices=["oldest", "newest"], required=False, default="oldest")
+    limit = serializers.IntegerField(required=False, min_value=1, max_value=500)
+    offset = serializers.IntegerField(required=False, min_value=0, default=0)
     #: ``format`` is DRF's content-negotiation parameter: the download is ``export``.
     export = serializers.ChoiceField(choices=["csv", "xlsx"], required=False)
 
@@ -678,6 +755,9 @@ class BankAccountRegisterView(APIView):
         query.is_valid(raise_exception=True)
         data = dict(query.validated_data)
         fmt = data.pop("export", None)
+        order = data.pop("order", "oldest")
+        limit = data.pop("limit", None)
+        offset = data.pop("offset", 0) or 0
         if data.get("contact"):
             data["contact"] = str(data["contact"])
         bank = _bank(public_id)
@@ -687,9 +767,18 @@ class BankAccountRegisterView(APIView):
             response = HttpResponse(content, content_type=content_type)
             response["Content-Disposition"] = f'attachment; filename="{name}"'
             return response
+        if order == "newest":
+            rows.reverse()
+        count = len(rows)
+        if limit is not None:
+            rows = rows[offset : offset + limit]
+        following = offset + len(rows)
         return Response(
             {
                 "account": account_row(bank),
                 "results": [_register_row(row) for row in rows],
+                "count": count,
+                "offset": offset,
+                "next_offset": following if limit is not None and following < count else None,
             }
         )

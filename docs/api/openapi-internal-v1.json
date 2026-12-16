@@ -10808,6 +10808,19 @@
                     },
                     {
                         "in": "query",
+                        "name": "direction",
+                        "schema": {
+                            "enum": [
+                                "in",
+                                "out"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `in` - in\n* `out` - out"
+                    },
+                    {
+                        "in": "query",
                         "name": "export",
                         "schema": {
                             "enum": [
@@ -10818,6 +10831,38 @@
                             "minLength": 1
                         },
                         "description": "* `csv` - csv\n* `xlsx` - xlsx"
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 500,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "order",
+                        "schema": {
+                            "enum": [
+                                "oldest",
+                                "newest"
+                            ],
+                            "type": "string",
+                            "default": "oldest",
+                            "minLength": 1
+                        },
+                        "description": "* `oldest` - oldest\n* `newest` - newest"
                     },
                     {
                         "in": "path",
@@ -10836,6 +10881,14 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "reconciled",
+                        "schema": {
+                            "type": "boolean",
+                            "nullable": true
+                        }
                     },
                     {
                         "in": "query",
@@ -11654,6 +11707,32 @@
                 "operationId": "bank_transactions_list",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "bank_account",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "from",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "receive",
+                                "spend"
+                            ]
+                        }
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -11661,6 +11740,26 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "draft",
+                                "posted",
+                                "voided"
+                            ]
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "to",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
                     }
                 ],
                 "tags": [
@@ -11694,6 +11793,14 @@
             "post": {
                 "operationId": "bank_transactions_create",
                 "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Idempotency-Key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Same key + same body within 24 h → the first response again."
+                    },
                     {
                         "in": "path",
                         "name": "org",
@@ -11882,6 +11989,57 @@
                 "description": "``GET bank-transactions/tax-default`` (G-02-T09) ``?kind=&date=&account=&contact=\n&amount=&tax_mode=`` — the default code of a spend / receive line with why (explanation key\nand parameters, flags, warnings) and, with an amount, its tax portions.",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "account",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "amount",
+                        "schema": {
+                            "type": "string",
+                            "format": "decimal",
+                            "pattern": "^-?\\d{0,16}(?:\\.\\d{0,2})?$",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "contact",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "enum": [
+                                "spend",
+                                "receive"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `spend` - Spend money\n* `receive` - Receive money",
+                        "required": true
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -11889,6 +12047,21 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "tax_mode",
+                        "schema": {
+                            "enum": [
+                                "exclusive",
+                                "inclusive",
+                                "no_tax"
+                            ],
+                            "type": "string",
+                            "default": "exclusive",
+                            "minLength": 1
+                        },
+                        "description": "* `exclusive` - Tax exclusive\n* `inclusive` - Tax inclusive\n* `no_tax` - No tax"
                     }
                 ],
                 "tags": [
@@ -79793,6 +79966,35 @@
                 "operationId": "tax_codes_list",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "archived",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "1"
+                            ]
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "Codes in effect that day."
+                    },
+                    {
+                        "in": "query",
+                        "name": "expired",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "1"
+                            ]
+                        }
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -79800,6 +80002,24 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "side",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "purchase",
+                                "sales"
+                            ]
+                        }
                     }
                 ],
                 "tags": [

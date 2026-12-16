@@ -17672,5 +17672,155 @@
     "titles": {
       "needsYou": "Needs you"
     }
+  },
+  "mobileBanking": {
+    "accounts": {
+      "emptyBody": "Add your bank, cash, credit card or line of credit accounts on the web. You can record spend and receive money here as soon as one exists — no bank feed needed.",
+      "emptyTitle": "No bank account yet",
+      "negative": "Negative",
+      "negativeBank": "The books show more money out than in. If the bank account isn’t overdrawn, a deposit is probably missing in Numo9 — record it with Receive money.",
+      "negativeCash": "Cash on hand can’t be negative. Record who funded the spending (for example an owner’s contribution), or correct a payment that came from another account.",
+      "negativeTitle": "{name} is below zero: {amount}",
+      "openHint": "Opens the account’s transactions",
+      "owed": "Owed",
+      "receive": "Receive money",
+      "refresh": "Refresh",
+      "setUpOnWeb": "Set up on the web",
+      "spend": "Spend money"
+    },
+    "detail": {
+      "bankAccount": "Bank account",
+      "contact": "Contact",
+      "date": "Date",
+      "journal": "Journal",
+      "lineTax": "{code}: tax {amount}",
+      "lines": "Lines",
+      "overrideBody": "{by} recorded it although the account went below zero: “{reason}”",
+      "overrideTitle": "Recorded below zero",
+      "posted": "Posted",
+      "receive": "Receive money",
+      "reference": "Reference",
+      "spend": "Spend money",
+      "subtotal": "Subtotal",
+      "tax": "Tax",
+      "total": "Total",
+      "voided": "Voided"
+    },
+    "form": {
+      "account": "Account",
+      "amount": "Amount",
+      "amountHint": "The total that left or reached the account, tax included",
+      "attach": {
+        "camera": "Take photo",
+        "cameraDenied": "Numo9 needs camera access to photograph receipts. Turn it on in Settings.",
+        "library": "Choose photo",
+        "libraryDenied": "Numo9 needs access to your photos to attach a receipt. Turn it on in Settings.",
+        "remove": "Remove {name}",
+        "retry": "Upload {name} again",
+        "settings": "Settings",
+        "status": {
+          "done": "Attached",
+          "failed": "Failed",
+          "uploading": "Uploading"
+        },
+        "title": "Receipts",
+        "waiting": "Wait for the receipts to finish uploading"
+      },
+      "chooseBank": "Choose a bank or cash account",
+      "chooseExpense": "Choose an expense account",
+      "chooseRevenue": "Choose a revenue account",
+      "confirm": {
+        "message": "It posts to the books at once. You can void it later from the web.",
+        "receiveTitle": "Record this money received?",
+        "record": "Record",
+        "recordAnyway": "Record with this reason",
+        "spendTitle": "Record this payment?"
+      },
+      "date": "Date",
+      "description": "Description",
+      "done": {
+        "receive": "Receive money recorded",
+        "spend": "Spend money recorded"
+      },
+      "errors": {
+        "account": "Choose the account this is for.",
+        "amount": "Enter an amount above $0.00.",
+        "bankAccount": "Choose the bank or cash account."
+      },
+      "negative": {
+        "bankHint": "You may be asked for a reason when you record it.",
+        "blockChip": "Can’t be recorded",
+        "blockedBody": "Your role can’t take this account below zero. Choose another account, or record the money that funded it first (an adviser can record it with a reason).",
+        "blockedReason": "This account can’t go below zero",
+        "cashHint": "Cash on hand can’t be negative — record who funded it, or choose another account.",
+        "chip": "Below zero",
+        "preview": "This payment takes {name} to {amount}.",
+        "reason": "Reason",
+        "reasonHint": "Why it’s right to go below zero, e.g. “Deposit clears Friday”. It’s kept with the transaction.",
+        "reasonNeeded": "Enter a reason first",
+        "warnChip": "Reason needed"
+      },
+      "noBankBody": "Spend and receive money need an account to record against. Add your bank or petty cash account on the web — no bank feed needed.",
+      "noBankTitle": "Add a bank or cash account first",
+      "noTax": "No tax",
+      "optional": "Optional",
+      "paidFrom": "Paid from",
+      "paidInto": "Paid into",
+      "paidTo": "Paid to",
+      "receivedFrom": "Received from",
+      "reference": "Reference",
+      "review": "Review",
+      "setUpOnWeb": "Set up on the web",
+      "tax": "Tax",
+      "taxDefault": "{rate} · suggested",
+      "taxDefaultHint": "{code} suggested for this account and contact. Change it if it doesn’t apply.",
+      "taxIncluded": "Tax included"
+    },
+    "titles": {
+      "accounts": "Banking",
+      "receive": "Receive money",
+      "spend": "Spend money",
+      "transaction": "Transaction",
+      "transactions": "Transactions"
+    },
+    "transactions": {
+      "balanceAfter": "balance after {amount}",
+      "count": "{count, plural, =0 {No transactions} one {# transaction} other {# transactions}}",
+      "detail": {
+        "balance": "Balance after",
+        "contact": "Contact",
+        "date": "Date",
+        "description": "Description",
+        "journal": "Journal",
+        "reconciliation": "Reconciliation",
+        "reference": "Reference"
+      },
+      "emptyBody": "Nothing has moved this account yet.",
+      "emptyFiltered": "No transaction matches these filters.",
+      "emptyTitle": "No transactions",
+      "filters": {
+        "all": "All dates",
+        "allMoney": "In and out",
+        "custom": "Custom",
+        "days": "Last {count} days",
+        "direction": "Money in or out",
+        "from": "From {date}",
+        "in": "Money in",
+        "out": "Money out",
+        "pickFrom": "Start date",
+        "pickTo": "End date",
+        "range": "Date range",
+        "to": "To {date}",
+        "unreconciled": "Unreconciled only",
+        "year": "This year"
+      },
+      "in": "Money in",
+      "lineTitle": "Transaction line",
+      "out": "Money out",
+      "reconciled": "Reconciled",
+      "refresh": "Refresh",
+      "unreconciled": "Unreconciled",
+      "voided": "Voided"
+    }
   }
 }

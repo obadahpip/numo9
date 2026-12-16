@@ -41,6 +41,11 @@ const RECORD_SCREENS: readonly [string, string][] = [
 /** Y-02 owner screens with their own title namespace: [route, namespace.key]. */
 const OWNER_SCREENS: readonly [string, string][] = [
   ["needs-you", "mobileHome.titles.needsYou"],
+  ["banking/index", "mobileBanking.titles.accounts"],
+  ["banking/[id]", "mobileBanking.titles.transactions"],
+  ["bank-transactions/[id]", "mobileBanking.titles.transaction"],
+  ["spend-money", "mobileBanking.titles.spend"],
+  ["receive-money", "mobileBanking.titles.receive"],
 ];
 
 export function RootNavigator() {

@@ -37549,10 +37549,23 @@ export interface operations {
                 date_from?: string;
                 date_to?: string;
                 /**
+                 * @description * `in` - in
+                 *     * `out` - out
+                 */
+                direction?: "in" | "out";
+                /**
                  * @description * `csv` - csv
                  *     * `xlsx` - xlsx
                  */
                 export?: "csv" | "xlsx";
+                limit?: number;
+                offset?: number;
+                /**
+                 * @description * `oldest` - oldest
+                 *     * `newest` - newest
+                 */
+                order?: "oldest" | "newest";
+                reconciled?: boolean | null;
                 /**
                  * @description * `posted` - posted
                  *     * `reversed` - reversed
@@ -37944,7 +37957,13 @@ export interface operations {
     };
     bank_transactions_list: {
         parameters: {
-            query?: never;
+            query?: {
+                bank_account?: string;
+                from?: string;
+                kind?: "receive" | "spend";
+                status?: "draft" | "posted" | "voided";
+                to?: string;
+            };
             header?: never;
             path: {
                 org: string;
@@ -37968,7 +37987,10 @@ export interface operations {
     bank_transactions_create: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Same key + same body within 24 h → the first response again. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 org: string;
             };
@@ -38050,7 +38072,23 @@ export interface operations {
     };
     bank_transactions_tax_default: {
         parameters: {
-            query?: never;
+            query: {
+                account?: string | null;
+                amount?: string | null;
+                contact?: string | null;
+                date: string;
+                /**
+                 * @description * `spend` - Spend money
+                 *     * `receive` - Receive money
+                 */
+                kind: "spend" | "receive";
+                /**
+                 * @description * `exclusive` - Tax exclusive
+                 *     * `inclusive` - Tax inclusive
+                 *     * `no_tax` - No tax
+                 */
+                tax_mode?: "exclusive" | "inclusive" | "no_tax";
+            };
             header?: never;
             path: {
                 org: string;
@@ -69000,7 +69038,14 @@ export interface operations {
     };
     tax_codes_list: {
         parameters: {
-            query?: never;
+            query?: {
+                archived?: "1";
+                /** @description Codes in effect that day. */
+                date?: string;
+                expired?: "1";
+                q?: string;
+                side?: "purchase" | "sales";
+            };
             header?: never;
             path: {
                 org: string;

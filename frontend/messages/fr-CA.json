@@ -17672,5 +17672,155 @@
     "titles": {
       "needsYou": "À traiter"
     }
+  },
+  "mobileBanking": {
+    "accounts": {
+      "emptyBody": "Ajoutez vos comptes bancaires, d’encaisse, de carte de crédit ou de marge de crédit sur le Web. Vous pourrez inscrire ici l’argent dépensé et reçu dès qu’un compte existe — aucun flux bancaire requis.",
+      "emptyTitle": "Aucun compte bancaire pour l’instant",
+      "negative": "Négatif",
+      "negativeBank": "Les livres indiquent plus de sorties que d’entrées. Si le compte bancaire n’est pas à découvert, il manque probablement un dépôt dans Numo9 — inscrivez-le avec Recevoir de l’argent.",
+      "negativeCash": "L’encaisse ne peut pas être négative. Inscrivez qui a financé la dépense (par exemple un apport du propriétaire), ou corrigez un paiement qui provenait d’un autre compte.",
+      "negativeTitle": "{name} est sous zéro : {amount}",
+      "openHint": "Ouvre les opérations du compte",
+      "owed": "Dû",
+      "receive": "Recevoir de l’argent",
+      "refresh": "Actualiser",
+      "setUpOnWeb": "Configurer sur le Web",
+      "spend": "Dépenser de l’argent"
+    },
+    "detail": {
+      "bankAccount": "Compte bancaire",
+      "contact": "Contact",
+      "date": "Date",
+      "journal": "Écriture",
+      "lineTax": "{code} : taxes {amount}",
+      "lines": "Lignes",
+      "overrideBody": "{by} l’a inscrite même si le compte passait sous zéro : « {reason} »",
+      "overrideTitle": "Inscrite sous zéro",
+      "posted": "Comptabilisée",
+      "receive": "Argent reçu",
+      "reference": "Référence",
+      "spend": "Dépense d’argent",
+      "subtotal": "Sous-total",
+      "tax": "Taxes",
+      "total": "Total",
+      "voided": "Annulée"
+    },
+    "form": {
+      "account": "Compte",
+      "amount": "Montant",
+      "amountHint": "Le total sorti du compte ou reçu, taxes comprises",
+      "attach": {
+        "camera": "Prendre une photo",
+        "cameraDenied": "Numo9 a besoin d’accéder à l’appareil photo pour photographier les reçus. Activez-le dans Réglages.",
+        "library": "Choisir une photo",
+        "libraryDenied": "Numo9 a besoin d’accéder à vos photos pour joindre un reçu. Activez-le dans Réglages.",
+        "remove": "Retirer {name}",
+        "retry": "Téléverser {name} de nouveau",
+        "settings": "Réglages",
+        "status": {
+          "done": "Joint",
+          "failed": "Échec",
+          "uploading": "Téléversement"
+        },
+        "title": "Reçus",
+        "waiting": "Attendez la fin du téléversement des reçus"
+      },
+      "chooseBank": "Choisissez un compte bancaire ou d’encaisse",
+      "chooseExpense": "Choisissez un compte de charges",
+      "chooseRevenue": "Choisissez un compte de produits",
+      "confirm": {
+        "message": "L’opération est comptabilisée immédiatement. Vous pourrez l’annuler plus tard sur le Web.",
+        "receiveTitle": "Inscrire cet argent reçu?",
+        "record": "Inscrire",
+        "recordAnyway": "Inscrire avec cette raison",
+        "spendTitle": "Inscrire ce paiement?"
+      },
+      "date": "Date",
+      "description": "Description",
+      "done": {
+        "receive": "Argent reçu inscrit",
+        "spend": "Dépense d’argent inscrite"
+      },
+      "errors": {
+        "account": "Choisissez le compte visé.",
+        "amount": "Entrez un montant supérieur à 0,00 $.",
+        "bankAccount": "Choisissez le compte bancaire ou d’encaisse."
+      },
+      "negative": {
+        "bankHint": "Une raison pourrait vous être demandée à l’inscription.",
+        "blockChip": "Inscription impossible",
+        "blockedBody": "Votre rôle ne permet pas de faire passer ce compte sous zéro. Choisissez un autre compte, ou inscrivez d’abord l’argent qui l’a financé (un conseiller peut l’inscrire avec une raison).",
+        "blockedReason": "Ce compte ne peut pas passer sous zéro",
+        "cashHint": "L’encaisse ne peut pas être négative — inscrivez qui l’a financée, ou choisissez un autre compte.",
+        "chip": "Sous zéro",
+        "preview": "Ce paiement fait passer {name} à {amount}.",
+        "reason": "Raison",
+        "reasonHint": "Pourquoi il est justifié de passer sous zéro, p. ex. « Dépôt encaissé vendredi ». Elle est conservée avec l’opération.",
+        "reasonNeeded": "Entrez d’abord une raison",
+        "warnChip": "Raison requise"
+      },
+      "noBankBody": "Pour dépenser ou recevoir de l’argent, il faut un compte où l’inscrire. Ajoutez votre compte bancaire ou votre petite caisse sur le Web — aucun flux bancaire requis.",
+      "noBankTitle": "Ajoutez d’abord un compte bancaire ou d’encaisse",
+      "noTax": "Aucune taxe",
+      "optional": "Facultatif",
+      "paidFrom": "Payé à partir de",
+      "paidInto": "Déposé dans",
+      "paidTo": "Payé à",
+      "receivedFrom": "Reçu de",
+      "reference": "Référence",
+      "review": "Vérifier",
+      "setUpOnWeb": "Configurer sur le Web",
+      "tax": "Taxes",
+      "taxDefault": "{rate} · suggéré",
+      "taxDefaultHint": "{code} est suggéré pour ce compte et ce contact. Changez-le s’il ne s’applique pas.",
+      "taxIncluded": "Taxes comprises"
+    },
+    "titles": {
+      "accounts": "Banque",
+      "receive": "Recevoir de l’argent",
+      "spend": "Dépenser de l’argent",
+      "transaction": "Opération",
+      "transactions": "Opérations"
+    },
+    "transactions": {
+      "balanceAfter": "solde après {amount}",
+      "count": "{count, plural, =0 {Aucune opération} one {# opération} other {# opérations}}",
+      "detail": {
+        "balance": "Solde après",
+        "contact": "Contact",
+        "date": "Date",
+        "description": "Description",
+        "journal": "Écriture",
+        "reconciliation": "Rapprochement",
+        "reference": "Référence"
+      },
+      "emptyBody": "Aucun mouvement dans ce compte pour l’instant.",
+      "emptyFiltered": "Aucune opération ne correspond à ces filtres.",
+      "emptyTitle": "Aucune opération",
+      "filters": {
+        "all": "Toutes les dates",
+        "allMoney": "Entrées et sorties",
+        "custom": "Personnalisée",
+        "days": "{count} derniers jours",
+        "direction": "Entrées ou sorties",
+        "from": "Du {date}",
+        "in": "Entrées",
+        "out": "Sorties",
+        "pickFrom": "Date de début",
+        "pickTo": "Date de fin",
+        "range": "Période",
+        "to": "Au {date}",
+        "unreconciled": "Non rapprochées seulement",
+        "year": "Cette année"
+      },
+      "in": "Entrée",
+      "lineTitle": "Ligne d’opération",
+      "out": "Sortie",
+      "reconciled": "Rapprochée",
+      "refresh": "Actualiser",
+      "unreconciled": "Non rapprochée",
+      "voided": "Annulée"
+    }
   }
 }
