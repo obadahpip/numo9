@@ -548,6 +548,23 @@
       }
     }
   },
+  "mobilePlatform": {
+    "featureOff": {
+      "body": "{feature} is switched off for a moment while we fix a problem. Your data is safe and the rest of Numo9 works as usual.",
+      "bodyNoFeature": "This part of Numo9 is switched off for a moment while we fix a problem. Your data is safe and the rest of the app works as usual.",
+      "status": "Check service status",
+      "title": "Temporarily unavailable"
+    },
+    "forcedUpdate": {
+      "body": "This version of Numo9 is no longer supported. Update the app to keep working with your organisation's data. Nothing you entered is lost.",
+      "checkAgain": "Check again",
+      "support": "Contact support",
+      "title": "Update Numo9 to continue",
+      "update": "{platform, select, ios {Update in the App Store} android {Update on Google Play} other {Update the app}}",
+      "updateHint": "{platform, select, ios {Opens the App Store} android {Opens Google Play} other {Opens the app store}}",
+      "versions": "You have version {current}. Version {required} or later is needed."
+    }
+  },
   "mobileUi": {
     "amount": {
       "hidden": "Amount hidden",

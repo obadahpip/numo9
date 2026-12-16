@@ -196,3 +196,23 @@ preview, 0 in development. No screenshots, view hierarchy, replay or default PII
   `SENTRY_AUTH_TOKEN` (+ `SENTRY_ORG`, `SENTRY_PROJECT`, optional `SENTRY_URL`) is set, and is
   turned off without a token. OTA updates: `sentry-expo-upload-sourcemaps dist`
   (docs/mobile/release-runbook.md).
+
+## Remote config, forced update, kill-switches (Y-01-T31) — `@/config`
+
+- `GET /api/v1/mobile/config` (no auth; `X-Client`, `Accept-Language`) →
+  `{ min_supported_version: { ios, android }, flags: { "<flag>": bool }, urls: { support, privacy,
+status } }`. **`parseRemoteConfig` in `src/config/remoteConfig.ts` is the only reader** — tolerant
+  (envelope, camelCase, one version string, flag shapes, junk dropped, never throws); align it there.
+- `RemoteConfigProvider` fetches on mount and when the app returns to the foreground (≥ 5 min
+  apart), caches the last good config in a plain MMKV store (`deviceStore("numo9.remote-config")`)
+  so the minimum and kill-switches apply at the next start before the network answers. A failed
+  fetch keeps the cached / default config — it never blocks the app.
+- `useRemoteConfig()` → `{ config, status, fetchedAt, appVersion, platform, updateRequired,
+refresh }`; `compareVersions` (semver, missing parts = 0, pre-release < release).
+- `ForcedUpdateGate` renders `ForcedUpdateScreen` when the app version < the platform minimum: store
+  link (Android `market://` → Play web page; iOS `urls.app_store` → `EXPO_PUBLIC_APP_STORE_ID` →
+  App Store search), "Check again", support link.
+- Kill-switch: a flag that is **absent is on**, `false` is off. `useFeature(flag)`,
+  `withFeature(flag, { feature, Fallback })(Screen)`, `<FeatureUnavailable feature />`
+  ("Temporarily unavailable" + status link). Outside a provider everything is on.
+- Jest: `src/test/setup/30-platform.ts` replaces `@/config/storage` with in-memory stores.

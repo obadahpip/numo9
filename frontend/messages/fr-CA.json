@@ -16568,5 +16568,22 @@
         "timesheetEntry": "Saisie de feuille de temps"
       }
     }
+  },
+  "mobilePlatform": {
+    "featureOff": {
+      "body": "{feature} est désactivé pour un moment, le temps de corriger un problème. Vos données sont en sécurité et le reste de Numo9 fonctionne normalement.",
+      "bodyNoFeature": "Cette partie de Numo9 est désactivée pour un moment, le temps de corriger un problème. Vos données sont en sécurité et le reste de l’application fonctionne normalement.",
+      "status": "Consulter l’état du service",
+      "title": "Temporairement non disponible"
+    },
+    "forcedUpdate": {
+      "body": "Cette version de Numo9 n’est plus prise en charge. Mettez l’application à jour pour continuer à travailler avec les données de votre organisation. Rien de ce que vous avez saisi n’est perdu.",
+      "checkAgain": "Vérifier de nouveau",
+      "support": "Communiquer avec le soutien",
+      "title": "Mettez Numo9 à jour pour continuer",
+      "update": "{platform, select, ios {Mettre à jour dans l’App Store} android {Mettre à jour sur Google Play} other {Mettre l’application à jour}}",
+      "updateHint": "{platform, select, ios {Ouvre l’App Store} android {Ouvre Google Play} other {Ouvre la boutique d’applications}}",
+      "versions": "Vous avez la version {current}. La version {required} ou une version ultérieure est requise."
+    }
   }
 }
