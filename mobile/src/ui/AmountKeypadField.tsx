@@ -6,7 +6,7 @@
  * - `entry="keyboard"`: a text field on the phone's decimal keyboard; "12,50" and "12.50" are
  *   both accepted (fr-CA phones type a comma), unreadable text shows an error, never a guess.
  */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { formatMoney, spokenMoney } from "@/format";
@@ -107,9 +107,6 @@ function KeypadAmount({
   const t = useT("mobileUi.amountKeypad");
   const [open, setOpen] = useState(false);
   const [entry, setEntry] = useState(() => centsToEntry(value));
-  useEffect(() => {
-    if (!open) setEntry(centsToEntry(value));
-  }, [open, value]);
 
   const shown = value === null ? null : formatMoney({ cents: value }, locale, { currency });
   const spoken =
@@ -131,7 +128,10 @@ function KeypadAmount({
         accessibilityHint={error ? `${error}` : (hint ?? t("enterAmount"))}
         accessibilityState={{ disabled }}
         disabled={disabled}
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          setEntry(centsToEntry(value));
+          setOpen(true);
+        }}
         style={{
           minHeight: TOUCH_TARGET,
           justifyContent: "center",

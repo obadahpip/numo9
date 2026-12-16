@@ -3,7 +3,7 @@
  * Weeks start on Sunday (Canada). Each day is a ≥ 44 pt button announced with its full date
  * ("Monday, October 26, 2026"); days outside min/max are disabled; tapping a day picks it.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { addDays, formatDate, type IsoDate } from "@/format";
@@ -91,9 +91,13 @@ export function DatePicker({
   const locale = useLocale();
   const t = useT("mobileUi.datePicker");
   const [month, setMonth] = useState(() => monthStart(value ?? today));
-  useEffect(() => {
+  // Re-centre on the selected date each time the picker opens (state adjusted during render,
+  // not in an effect, so no extra render pass).
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
     if (visible) setMonth(monthStart(value ?? today));
-  }, [visible, value, today]);
+  }
   const weeks = useMemo(() => monthGrid(month), [month]);
   const weekdays = useMemo(() => weekdayNames(locale), [locale]);
   const c = theme.colors;

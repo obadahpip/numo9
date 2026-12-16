@@ -3,7 +3,7 @@
  * One "Loading…" announcement per region (the blocks themselves are hidden); the pulse stops
  * when the phone asks for reduced motion.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, View, type DimensionValue } from "react-native";
 
 import { useT } from "@/i18n";
@@ -35,7 +35,7 @@ function useReducedMotion(): boolean {
 export function Skeleton({ width = "100%", height = 16, radius, testID }: SkeletonProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
-  const opacity = useRef(new Animated.Value(1)).current;
+  const [opacity] = useState(() => new Animated.Value(1));
   useEffect(() => {
     if (reduced) return;
     const loop = Animated.loop(

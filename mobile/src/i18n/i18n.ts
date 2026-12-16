@@ -8,7 +8,7 @@
  *   reporter set with `setMissingKeyReporter` (the API layer posts it like the web app).
  */
 import { getLocales } from "expo-localization";
-import i18next, { type i18n as I18nInstance } from "i18next";
+import { createInstance, type i18n as I18nInstance } from "i18next";
 import ICU from "i18next-icu";
 
 import { RESOURCES } from "./catalogues";
@@ -49,7 +49,7 @@ export function isMobileLocale(value: unknown): value is MobileLocale {
 }
 
 export function createI18n(locale: MobileLocale = FALLBACK_LOCALE): I18nInstance {
-  const instance = i18next.createInstance();
+  const instance = createInstance();
   const reported = new Set<string>();
   instance.use(ICU);
   void instance.init({

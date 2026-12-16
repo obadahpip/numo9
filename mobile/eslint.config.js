@@ -53,6 +53,8 @@ module.exports = defineConfig([
     // Node-side files: configs and generator scripts.
     files: ["*.config.{js,cjs,mjs,ts}", "babel.config.js", "metro.config.js", "scripts/**"],
     languageOptions: { globals: { ...globals.node } },
+    // eslint-plugin-import cannot read prettier 3's ESM named exports (format, resolveConfig).
+    rules: { "import/namespace": "off" },
   },
   {
     files: ["**/*.test.{ts,tsx}", "**/__tests__/**", "src/test/**"],

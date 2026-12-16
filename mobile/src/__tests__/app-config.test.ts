@@ -114,7 +114,6 @@ test("OTA updates follow ADR-0025: runtime version = app version, never block st
 });
 
 test("the app version is mobile/package.json's semantic version (Y-04-T17)", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const pkg = require("../../package.json") as { version: string };
   expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
   expect(config().version).toBe(pkg.version);
