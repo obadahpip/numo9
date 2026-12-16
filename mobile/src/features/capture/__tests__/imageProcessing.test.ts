@@ -167,7 +167,10 @@ describe("dHash", () => {
 describe("compress to ≤ 2 MB", () => {
   test("a 12 MP photo (4000 × 3000) ends ≤ 2 MB, intermediates deleted", async () => {
     const { ops, renders, removed, files } = fakeOps();
-    const result = await compressToLimit({ uri: "file:///photo.jpg", width: 4000, height: 3000 }, ops);
+    const result = await compressToLimit(
+      { uri: "file:///photo.jpg", width: 4000, height: 3000 },
+      ops,
+    );
     expect(result.withinLimit).toBe(true);
     expect(result.size).toBeLessThanOrEqual(MAX_UPLOAD_BYTES);
     // First the size cap (3200 px), then quality steps; only the result is left on disk.
@@ -181,11 +184,15 @@ describe("compress to ≤ 2 MB", () => {
 
   test("a small photo that already fits is rendered once at the best quality", async () => {
     const { ops } = fakeOps();
-    const result = await compressToLimit({ uri: "file:///small.jpg", width: 1200, height: 900 }, ops, {
-      actions: [],
-      width: 1200,
-      height: 900,
-    });
+    const result = await compressToLimit(
+      { uri: "file:///small.jpg", width: 1200, height: 900 },
+      ops,
+      {
+        actions: [],
+        width: 1200,
+        height: 900,
+      },
+    );
     expect(result.attempts).toBe(1);
     expect(result.quality).toBe(0.82);
   });
@@ -230,7 +237,11 @@ describe("compress to ≤ 2 MB", () => {
       width: 3000,
       height: 2000,
     });
-    expect(editActions({ width: 10, height: 20 }, {})).toEqual({ actions: [], width: 10, height: 20 });
+    expect(editActions({ width: 10, height: 20 }, {})).toEqual({
+      actions: [],
+      width: 10,
+      height: 20,
+    });
   });
 });
 
@@ -263,7 +274,11 @@ describe("processImage", () => {
         return options.format === "png" ? { ...out, base64: "bm90IGEgcG5n" } : out;
       },
     };
-    const page = await processImage({ uri: "file:///c.jpg", width: 2000, height: 1500 }, {}, broken);
+    const page = await processImage(
+      { uri: "file:///c.jpg", width: 2000, height: 1500 },
+      {},
+      broken,
+    );
     expect(page.hash).toBeNull();
     expect(page.withinLimit).toBe(true);
   });
