@@ -4,6 +4,10 @@ Every URL pattern of the URLconf is enumerated and classified:
 
 - **organisation-scoped** — the URL carries an organisation (``/o/<org>/…`` or
   ``/api/v<n>/o/<org>/…``; the segment must be a named group called ``org``);
+- **header-scoped** — no organisation in the URL, but listed in
+  ``settings.TENANT_SWEEP_HEADER_SCOPED``: the ``X-Numo9-Org`` header names the organisation
+  (the mobile app's ``/api/v1/mobile/home``, upload sessions, …). Swept exactly like a URL one,
+  with the organisation sent in the header instead of the path;
 - **exempt** — not organisation-scoped and listed in ``EXEMPT_ROUTES`` /
   ``settings.TENANT_SWEEP_EXEMPT`` (health check, Django admin, …);
 - anything else fails the sweep: an endpoint without an organisation that is not on the exempt
@@ -14,12 +18,15 @@ Org 2 (when the view names a model), signs in as the owner of Org 2, and sends G
 PATCH and DELETE:
 
 1. to the Org 1 URL with Org 1's object → must be ``404``;
-2. to the Org 2 URL with Org 1's object (only when the URL has an object id) → must be ``404``;
+2. to the Org 2 URL with Org 1's object (only when the URL has an object id, and only when that
+   URL differs from Org 2's own: a tax year is not an identity) → must be ``404``;
    (``405`` for a verb the view does not support is accepted in 1–2: it reveals nothing);
 3. to the Org 2 URL with Org 2's object → must **not** be ``404`` for at least one verb — otherwise
    the URL was built wrongly and steps 1–2 proved nothing.
 
-Any other answer is a leak. Everything runs in one transaction that is rolled back.
+For a header-scoped endpoint "the Org 1 URL" is the URL with ``X-Numo9-Org: <Org 1>``, and
+"the Org 2 URL" the URL with ``X-Numo9-Org: <Org 2>``. Any other answer is a leak. Everything
+runs in one transaction that is rolled back.
 """
 
 from __future__ import annotations
@@ -37,7 +44,7 @@ from django.test import Client
 from django.test.utils import override_settings
 from django.urls import URLPattern, URLResolver, get_resolver
 
-from .middleware import ORG_PATH_RE
+from .middleware import ORG_HEADER, ORG_PATH_RE
 from .models import Organisation, OrganisationMember, OrganisationRole, OrgOwnedModel
 
 VERBS: tuple[str, ...] = ("get", "post", "put", "patch", "delete")
@@ -70,7 +77,7 @@ class Endpoint:
 @dataclass
 class Result:
     route: str  # as written in urls.py
-    kind: str  # "scoped" | "exempt" | "error"
+    kind: str  # "scoped" | "header" | "exempt" | "error"
     statuses: dict[str, str] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
 
@@ -209,14 +216,25 @@ def _is_exempt(route: str, extra: tuple[str, ...]) -> bool:
     return any(re.search(p, route) for p in (*EXEMPT_ROUTES, *extra))
 
 
-def _request_all(client: Client, path: str) -> dict[str, int]:
-    return {verb: getattr(client, verb)(path).status_code for verb in VERBS}
+def _is_header_scoped(route: str) -> bool:
+    return any(re.search(p, route) for p in getattr(settings, "TENANT_SWEEP_HEADER_SCOPED", ()))
+
+
+def _request_all(client: Client, path: str, header_org: str | None = None) -> dict[str, int]:
+    headers = {ORG_HEADER: header_org} if header_org else {}
+    return {verb: getattr(client, verb)(path, headers=headers).status_code for verb in VERBS}
 
 
 def _sweep_endpoint(
-    endpoint: Endpoint, client: Client, org1: Organisation, org2: Organisation
+    endpoint: Endpoint,
+    client: Client,
+    org1: Organisation,
+    org2: Organisation,
+    *,
+    header: bool = False,
 ) -> Result:
-    result = Result(route=endpoint.display, kind="scoped")
+    """``header``: the organisation goes in ``X-Numo9-Org`` (the URL has none)."""
+    result = Result(route=endpoint.display, kind="header" if header else "scoped")
     model = view_model(endpoint)
     try:
         row1 = make_row(model, org1) if model else None
@@ -229,19 +247,24 @@ def _sweep_endpoint(
     if foreign is None or own is None:
         result.kind, result.problems = "error", ["URL could not be built from the pattern"]
         return result
-    checks: list[tuple[str, str]] = [("org1", foreign)]
+    org1_header = str(org1.public_id) if header else None
+    org2_header = str(org2.public_id) if header else None
+    checks: list[tuple[str, str, str | None]] = [("org1", foreign, org1_header)]
     has_object = any(name != ORG_PARAM for name in endpoint.groups)
     if has_object and row1 is not None:
         cross_values = {**_values(endpoint, org1, row1), ORG_PARAM: str(org2.public_id)}
         cross = build_path(endpoint, cross_values)
-        if cross is not None:
-            checks.append(("org2+org1-id", cross))
-    for label, path in checks:
-        for verb, status in _request_all(client, path).items():
+        # A URL value that is not an identity (a tax year, a period) can be the same in both
+        # organisations: "Org 1's value in Org 2's URL" is then Org 2's own URL — nothing to prove.
+        if cross is not None and cross != own:
+            checks.append(("org2+org1-id", cross, org2_header))
+    for label, path, header_org in checks:
+        for verb, status in _request_all(client, path, header_org).items():
             result.statuses[f"{label}:{verb.upper()}"] = str(status)
             if status not in SAFE_STATUSES:
-                result.problems.append(f"{verb.upper()} {path} as Org 2 → {status}, expected 404")
-    own_statuses = _request_all(client, own)
+                shown = f"{path} ({ORG_HEADER}: {header_org})" if header_org else path
+                result.problems.append(f"{verb.upper()} {shown} as Org 2 → {status}, expected 404")
+    own_statuses = _request_all(client, own, org2_header)
     result.statuses.update({f"own:{v.upper()}": str(s) for v, s in own_statuses.items()})
     if all(status == 404 for status in own_statuses.values()):
         result.problems.append(
@@ -278,6 +301,8 @@ def run_sweep(urlconf: str | None = None, exempt: tuple[str, ...] = ()) -> list[
                     scoped = probe is not None and ORG_PATH_RE.match(probe) is not None
                     if scoped:
                         results.append(_sweep_endpoint(endpoint, client, org1, org2))
+                    elif probe is not None and _is_header_scoped(endpoint.display):
+                        results.append(_sweep_endpoint(endpoint, client, org1, org2, header=True))
                     elif _is_exempt(endpoint.display, extra):
                         results.append(Result(route=endpoint.display, kind="exempt"))
                     else:

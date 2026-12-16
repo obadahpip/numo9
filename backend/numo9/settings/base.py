@@ -454,14 +454,40 @@ TENANT_SWEEP_EXEMPT = [
     r"^api/v1/training/",
 ]
 
-# Mobile app support endpoints (Phase 7): no organisation in the URL — the X-Numo9-Org header
-# names the active organisation (TenantContextMiddleware), checked like a URL one (404 when the
-# person may not open it). Isolation is proven by tests/test_mobile_home.py and
-# tests/test_mobile_needs_you.py, tests/test_upload_sessions.py (another organisation's header,
-# another person's session → 404).
-TENANT_SWEEP_EXEMPT += [
-    r"^api/v1/mobile/(home|needs-you)$",  # Y-02-T03, Y-02-T04
+# Header-scoped routes (Phase 7, mobile app): no organisation in the URL — the X-Numo9-Org header
+# names the active organisation (TenantContextMiddleware: 404 when the person may not open it).
+# `manage.py tenant_sweep` sweeps them like URL-scoped ones, with the organisation in the header
+# (numo9.tenancy.sweep, kind "header"). The app's own sweep through its bearer token is
+# tests/test_mobile_tenant_sweep.py (`org2-header`, `org1-header+org2-ids`).
+TENANT_SWEEP_HEADER_SCOPED = [
+    r"^api/v1/mobile/(home|needs-you|loans)$",  # Y-02-T03, Y-02-T04, Y-02-T38
+    r"^api/v1/mobile/approvals",  # Y-02 approvals queue + bill detail
     r"^api/v1/documents/upload-sessions",  # Y-02-T32
+]
+
+# User-scoped routes (no organisation at all): the signed-in person's own rows only, by
+# construction (filtered on request.user); another person's id answers 404. Proven by the tests
+# named on each line and by tests/test_mobile_tenant_sweep.py (`org2-owned`, `org1-list`).
+TENANT_SWEEP_EXEMPT += [
+    # The person's own devices and push preferences (Y-01-T14, Y-01-T27) — test_mobile_devices.py,
+    # test_mobile_push.py.
+    r"^api/v1/mobile/(devices|preferences)",
+    # The app's start-up configuration (Y-01-T15): open before sign-in (versions, links, global
+    # flags); an X-Numo9-Org the caller can't open is ignored, never revealed (organisation: null,
+    # the global flags only) — tests/test_mobile_config.py
+    # (test_flags_per_organisation_for_the_signed_in_person).
+    r"^api/v1/mobile/config$",
+    # The person's own support requests (T-05H) — filtered on reporter=request.user; the
+    # organisation in a new request's context must be one the person can open (400 otherwise).
+    r"^api/v1/support/requests",
+    # The person's own account-deletion request (Y-02-T44) — user-level, no organisation data.
+    r"^api/v1/support/account-deletion$",
+    # GitHub issue webhook of the support desk (T-05H): HMAC-signed (404 when no secret is set);
+    # updates the support request named by the issue, no organisation data returned.
+    r"^webhooks/github$",
+    # /api/v1/me/employee/* (Y-03-T03) is covered by ^api/v1/me/ above: the person's own employee
+    # record in the X-Numo9-Org organisation; swept per organisation AND per employee (same
+    # organisation) by tests/test_mobile_tenant_sweep.py.
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------

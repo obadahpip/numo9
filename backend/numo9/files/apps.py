@@ -19,6 +19,7 @@ class FilesConfig(AppConfig):
         SWEEP_FACTORIES["files.Document"] = _sweep_document
         SWEEP_FACTORIES["files.InboundAddress"] = _sweep_inbound_address
         SWEEP_FACTORIES["files.Attachment"] = _sweep_attachment
+        SWEEP_FACTORIES["files.UploadSession"] = _sweep_upload_session  # Y-02-T32
 
 
 def _sweep_document(organisation: Any) -> Any:
@@ -57,3 +58,42 @@ def _sweep_attachment(organisation: Any) -> Any:
     )
     link.save()
     return link
+
+
+def _sweep_upload_session(organisation: Any) -> Any:
+    """An open upload session of the organisation, started by one of its members (the sweep's
+    signed-in owner in Org 2), so the session endpoints are reachable for their own person."""
+    import datetime as dt
+
+    from django.contrib.auth import get_user_model
+    from django.utils import timezone
+
+    from numo9.tenancy.models import OrganisationMember
+
+    from .upload_session_models import UploadSession
+
+    member = OrganisationMember.objects.filter(organisation=organisation).first()
+    user = (
+        member.user
+        if member is not None
+        else get_user_model().objects.create_user(
+            f"sweep-upload-{organisation.public_id}@example.invalid", name="Sweep"
+        )
+    )
+    document = _sweep_document(organisation)
+    session = UploadSession(
+        organisation=organisation,
+        document=document,
+        idempotency_key=f"sweep-{document.public_id}",
+        filename="sweep.pdf",
+        content_type="application/pdf",
+        size=10,
+        sha256="0" * 64,
+        upload_id="sweep",
+        part_size=5 * 1024 * 1024,
+        part_count=1,
+        expires_at=timezone.now() + dt.timedelta(hours=1),
+        uploaded_by=user,
+    )
+    session.save()
+    return session
