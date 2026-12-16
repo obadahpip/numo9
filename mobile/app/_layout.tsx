@@ -1,19 +1,21 @@
-import { Stack } from "expo-router";
+// Y-01-T20: the root layout — telemetry first (module scope, before any render), the session
+// layers (query-key user, sign-out purge), then every provider in the documented order
+// (src/shell/AppProviders.tsx) around the root stack (src/shell/RootNavigator.tsx).
+import * as SplashScreen from "expo-splash-screen";
 
-import { I18nProvider } from "@/i18n";
-import { QueryProvider } from "@/query";
-import { QueueRuntime } from "@/queue";
-import { ThemeProvider } from "@/theme";
+import { AppProviders, installSessionLayers, RootNavigator } from "@/shell";
+import { initTelemetry, wrapRoot } from "@/telemetry";
 
-export default function RootLayout() {
+initTelemetry();
+installSessionLayers();
+void SplashScreen.preventAutoHideAsync().catch(() => undefined);
+
+function RootLayout() {
   return (
-    <I18nProvider>
-      <ThemeProvider>
-        <QueryProvider>
-          <QueueRuntime />
-          <Stack screenOptions={{ headerShown: false }} />
-        </QueryProvider>
-      </ThemeProvider>
-    </I18nProvider>
+    <AppProviders>
+      <RootNavigator />
+    </AppProviders>
   );
 }
+
+export default wrapRoot(RootLayout);

@@ -1,0 +1,88 @@
+// Y-01-T20 (wiring): every app-wide provider, in the order README "Mounting the platform layers"
+// documents. app/_layout.tsx renders <AppProviders><RootNavigator /></AppProviders>.
+//
+//   I18nProvider (profile language)            — outside the boundary: the crash screen is
+//   ThemeProvider                                 translated and themed
+//   AppErrorBoundary (reset → query cache)
+//   RemoteConfigProvider → ForcedUpdateGate     — before sign-in: the config needs no auth
+//   PrivacyModeProvider → PrivacyShield         — the shield covers everything below
+//   SessionProvider (keychain restore, app lock on AppState)
+//   QueryProvider (encrypted speed cache)       — QueueRuntime (send queue) + SessionBridge
+//   ApiProvider → SnackbarProvider → ShellProvider (organisations, experience)
+//
+// Tests pass their own session / API client / query client and switch off persistence.
+import type { QueryClient } from "@tanstack/react-query";
+import { useState, type ReactNode } from "react";
+
+import type { ApiClient } from "@/api";
+import { SessionProvider, type Session } from "@/auth";
+import { ForcedUpdateGate, RemoteConfigProvider, type RemoteConfigProviderProps } from "@/config";
+import { AppErrorBoundary } from "@/errors";
+import { ShellProvider } from "@/features/shell/ShellProvider";
+import { I18nProvider, type MobileLocale } from "@/i18n";
+import { PrivacyModeProvider, PrivacyShield } from "@/privacy";
+import { getQueryClient, QueryProvider } from "@/query";
+import { QueueRuntime } from "@/queue";
+import { ThemeProvider } from "@/theme";
+import { SnackbarProvider } from "@/ui";
+
+import { ApiProvider } from "./api";
+import { useShellPrefs } from "./prefs";
+import { installSessionLayers, SessionBridge } from "./SessionBridge";
+
+export interface AppProvidersProps {
+  children: ReactNode;
+  session?: Session;
+  apiClient?: ApiClient;
+  queryClient?: QueryClient;
+  /** Persist the query cache (default true). */
+  persist?: boolean;
+  /** Force a language (tests). */
+  locale?: MobileLocale;
+  remoteConfig?: Omit<RemoteConfigProviderProps, "children">;
+  /** The send queue runtime (default on). */
+  queueRuntime?: boolean;
+}
+
+export function AppProviders({
+  children,
+  session,
+  apiClient,
+  queryClient,
+  persist = true,
+  locale,
+  remoteConfig,
+  queueRuntime = true,
+}: AppProvidersProps) {
+  // Idempotent (app/_layout.tsx already did it at module scope): query-key user, sign-out purge.
+  useState(installSessionLayers);
+  const profileLocale = useShellPrefs((s) => s.profileLocale);
+  const client = queryClient ?? getQueryClient();
+  return (
+    <I18nProvider profileLocale={profileLocale} locale={locale}>
+      <ThemeProvider>
+        <AppErrorBoundary onReset={() => void client.resetQueries()}>
+          <RemoteConfigProvider {...remoteConfig}>
+            <ForcedUpdateGate>
+              <PrivacyModeProvider>
+                <PrivacyShield>
+                  <SessionProvider session={session}>
+                    <QueryProvider client={client} persist={persist}>
+                      {queueRuntime ? <QueueRuntime /> : null}
+                      <ApiProvider client={apiClient}>
+                        <SessionBridge />
+                        <SnackbarProvider>
+                          <ShellProvider>{children}</ShellProvider>
+                        </SnackbarProvider>
+                      </ApiProvider>
+                    </QueryProvider>
+                  </SessionProvider>
+                </PrivacyShield>
+              </PrivacyModeProvider>
+            </ForcedUpdateGate>
+          </RemoteConfigProvider>
+        </AppErrorBoundary>
+      </ThemeProvider>
+    </I18nProvider>
+  );
+}

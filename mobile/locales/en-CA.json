@@ -683,6 +683,69 @@
       "revealHint": "Touch and hold to show the amount for a few seconds"
     }
   },
+  "mobileShell": {
+    "gate": {
+      "chooseBody": "You can switch at any time from the organisation name at the top of the screen.",
+      "chooseTitle": "Choose an organisation",
+      "loading": "Loading your organisations…",
+      "noOrganisationsTitle": "Your account isn’t in an organisation yet"
+    },
+    "header": {
+      "organisation": "Organisation: {name}",
+      "organisationHint": "Opens the list of your organisations",
+      "search": "Search"
+    },
+    "orgSwitcher": {
+      "current": "Current organisation",
+      "signOut": "Sign out",
+      "switchHint": "Opens this organisation",
+      "title": "Switch organisation",
+      "viaPractice": "Through {practice}"
+    },
+    "placeholder": {
+      "body": "This screen is coming in the next update of Numo9.",
+      "bodyWithReference": "This screen is coming in the next update of Numo9. Reference: {id}",
+      "titles": {
+        "approvals": "Approvals",
+        "bill": "Bill",
+        "capture": "Capture",
+        "captureReview": "Receipt to review",
+        "expenseClaim": "Expense claim",
+        "home": "Home",
+        "invoice": "Invoice",
+        "leaveRequest": "Leave request",
+        "more": "More",
+        "notifications": "Notifications",
+        "pay": "Pay",
+        "payStub": "Pay stub",
+        "requests": "Requests",
+        "sales": "Sales",
+        "search": "Search",
+        "slip": "Tax slip",
+        "taxPayment": "Tax payment",
+        "time": "Time"
+      }
+    },
+    "roleSwitcher": {
+      "current": "{current, select, employee {Employee} other {Owner}}",
+      "hint": "{next, select, employee {Shows your pay, requests and time as an employee} other {Shows the organisation’s sales, approvals and banking}}",
+      "label": "{current, select, employee {Employee view} other {Owner view}}, switch view"
+    },
+    "screens": {
+      "notifications": "Notifications",
+      "search": "Search"
+    },
+    "tabs": {
+      "approvals": "Approvals",
+      "capture": "Capture",
+      "home": "Home",
+      "more": "More",
+      "pay": "Pay",
+      "requests": "Requests",
+      "sales": "Sales",
+      "time": "Time"
+    }
+  },
   "mobileUi": {
     "amount": {
       "hidden": "Amount hidden",

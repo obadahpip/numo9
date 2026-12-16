@@ -683,6 +683,69 @@
       "revealHint": "Maintenez le doigt pour afficher le montant quelques secondes"
     }
   },
+  "mobileShell": {
+    "gate": {
+      "chooseBody": "Vous pouvez en changer en tout temps en touchant le nom de l’organisation en haut de l’écran.",
+      "chooseTitle": "Choisissez une organisation",
+      "loading": "Chargement de vos organisations…",
+      "noOrganisationsTitle": "Votre compte n’est pas encore lié à une organisation"
+    },
+    "header": {
+      "organisation": "Organisation : {name}",
+      "organisationHint": "Ouvre la liste de vos organisations",
+      "search": "Rechercher"
+    },
+    "orgSwitcher": {
+      "current": "Organisation actuelle",
+      "signOut": "Se déconnecter",
+      "switchHint": "Ouvre cette organisation",
+      "title": "Changer d’organisation",
+      "viaPractice": "Par l’entremise de {practice}"
+    },
+    "placeholder": {
+      "body": "Cet écran arrive dans la prochaine mise à jour de Numo9.",
+      "bodyWithReference": "Cet écran arrive dans la prochaine mise à jour de Numo9. Référence : {id}",
+      "titles": {
+        "approvals": "Approbations",
+        "bill": "Facture fournisseur",
+        "capture": "Saisie",
+        "captureReview": "Reçu à vérifier",
+        "expenseClaim": "Note de frais",
+        "home": "Accueil",
+        "invoice": "Facture",
+        "leaveRequest": "Demande de congé",
+        "more": "Plus",
+        "notifications": "Notifications",
+        "pay": "Paie",
+        "payStub": "Relevé de paie",
+        "requests": "Demandes",
+        "sales": "Ventes",
+        "search": "Recherche",
+        "slip": "Feuillet fiscal",
+        "taxPayment": "Paiement d’impôt",
+        "time": "Temps"
+      }
+    },
+    "roleSwitcher": {
+      "current": "{current, select, employee {Employé} other {Propriétaire}}",
+      "hint": "{next, select, employee {Affiche votre paie, vos demandes et votre temps comme employé} other {Affiche les ventes, les approbations et la banque de l’organisation}}",
+      "label": "{current, select, employee {Vue employé} other {Vue propriétaire}}, changer de vue"
+    },
+    "screens": {
+      "notifications": "Notifications",
+      "search": "Recherche"
+    },
+    "tabs": {
+      "approvals": "Approbations",
+      "capture": "Saisie",
+      "home": "Accueil",
+      "more": "Plus",
+      "pay": "Paie",
+      "requests": "Demandes",
+      "sales": "Ventes",
+      "time": "Temps"
+    }
+  },
   "mobileUi": {
     "amount": {
       "hidden": "Montant masqué",

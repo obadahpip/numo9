@@ -1,7 +1,7 @@
 // Y-01-T22…T25: native modules of the data layer, for every Jest file.
 // - @react-native-community/netinfo: a controllable connection (online by default); tests switch
 //   it with setNetworkOnline() from src/test/net.ts.
-// - expo-secure-store: an in-memory keychain (the encryption key of the query cache and queue).
+// - expo-secure-store: see 25-auth.ts (the one keychain mock).
 // - expo-task-manager / expo-background-task: recorded calls; the task body is callable through
 //   src/test/net.ts runBackgroundTask().
 interface MockNetState {
@@ -49,28 +49,11 @@ jest.mock("@react-native-community/netinfo", () => {
   };
 });
 
-jest.mock("expo-secure-store", () => {
-  const items = new Map<string, string>();
-  return {
-    AFTER_FIRST_UNLOCK: 0,
-    AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 1,
-    WHEN_UNLOCKED: 5,
-    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 6,
-    isAvailableAsync: async () => true,
-    getItemAsync: jest.fn(async (key: string) => items.get(key) ?? null),
-    setItemAsync: jest.fn(async (key: string, value: string) => {
-      items.set(key, value);
-    }),
-    deleteItemAsync: jest.fn(async (key: string) => {
-      items.delete(key);
-    }),
-    getItem: (key: string) => items.get(key) ?? null,
-    setItem: (key: string, value: string) => {
-      items.set(key, value);
-    },
-    __clear: () => items.clear(),
-  };
-});
+// expo-secure-store: ONE mock for every file — src/test/setup/25-auth.ts (an in-memory keychain
+// with the auth layer's biometric items; the same API this layer uses: getItemAsync,
+// setItemAsync, deleteItemAsync, getItem, setItem, the keychain constants, __clear). Two
+// jest.mock() calls for one module silently keep only the last factory, so it lives there only
+// (checked by src/test/__tests__/setupMocks.test.ts).
 
 type MockTaskExecutor = (taskBody: { data: unknown; error: null }) => unknown;
 

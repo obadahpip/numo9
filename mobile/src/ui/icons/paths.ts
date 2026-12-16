@@ -72,6 +72,19 @@ export const ICONS = {
   star: {
     stroke: ["M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8L12 3.5z"],
   },
+  // Y-01-T20: the tab bar and the shell header.
+  home: { stroke: ["M3.5 11L12 4l8.5 7", "M6 9.5V20h12V9.5", "M10 20v-5.5h4V20"] },
+  sales: { stroke: ["M6 3h12v18l-3-2-3 2-3-2-3 2z", "M9 8h6", "M9 12h6", "M9 16h3"] },
+  camera: {
+    stroke: [
+      "M3.5 8h4l1.5-2.5h6L16.5 8h4v11h-17z",
+      "M12 10.5a3.2 3.2 0 1 1 0 6.4a3.2 3.2 0 1 1 0-6.4z",
+    ],
+  },
+  approvals: { stroke: ["M4 4h16v16H4z", "M8 12.3l2.8 2.8L16.2 9.5"] },
+  wallet: { stroke: ["M4 7h15v13H4z", "M4 7l11-3.5V7", "M15 12.5h4v3h-4z"] },
+  inbox: { stroke: ["M4 13l2.5-8h11l2.5 8v6H4z", "M4 13h4.5l1 2.5h5l1-2.5H20"] },
+  swap: { stroke: ["M7 4L3.5 7.5 7 11", "M3.5 7.5h14", "M17 13l3.5 3.5L17 20", "M20.5 16.5h-14"] },
 } as const satisfies Record<string, IconPaths>;
 
 export type IconName = keyof typeof ICONS;

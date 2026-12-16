@@ -25,7 +25,7 @@ module.exports = {
     "^.+\\.mjs$": "babel-jest",
   },
   transformIgnorePatterns: [
-    "node_modules/(?!(\\.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|react-native-svg|@shopify/flash-list|react-native-mmkv|react-native-nitro-modules|react-native-qrcode-svg|i18next|react-i18next|i18next-icu|intl-messageformat|@formatjs|@numo9|msw|@mswjs|@msw|@open-draft|until-async|outvariant|strict-event-emitter|headers-polyfill|rettime|is-node-process|tough-cookie|tldts|tldts-core|cookie|graphql|statuses|path-to-regexp|type-fest))",
+    "node_modules/(?!(\\.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|react-native-svg|@shopify/flash-list|react-native-mmkv|react-native-nitro-modules|react-native-qrcode-svg|i18next|react-i18next|i18next-icu|intl-messageformat|@formatjs|@numo9|msw|@mswjs|@msw|@open-draft|until-async|outvariant|strict-event-emitter|headers-polyfill|rettime|is-node-process|tough-cookie|tldts|tldts-core|cookie|graphql|statuses|path-to-regexp|type-fest|standard-navigation))",
   ],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",

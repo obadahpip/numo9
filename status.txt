@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2482   Remaining: 305   Progress: 89.06%
+TOTAL ATOMIC TASKS: 2787   Completed: 2483   Remaining: 304   Progress: 89.09%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3182,7 +3182,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-01-T17 — TOTP 2FA screen with one-time-code autofill, rate-limit message   [TOTP screen with one-time-code autofill, recovery code, wrong-code message, lockout wait; TwoFactorScreen.test 8]
 ✅ Y-01-T18 — Secure token storage (expo-secure-store), refresh-token rotation with single-flight refresh lock, logout clears secure store   [refresh token in expo-secure-store only, rotating single-flight refresh (10 parallel expired requests → exactly 1 refresh), sign-out clears keychain + hooks + device revoke; tokens.test 11]
 ❌ Y-01-T19 — Biometric enrolment prompt + unlock (expo-local-authentication), PIN/password fallback, background timeout setting (1/5/15 min), invalidate on biometric set change   [built: biometric offer after first full sign-in, UnlockScreen with password/passcode fallback, timeout 1/5/15 min, invalidation on biometric set change; lock 10 + biometrics 12 + screens 12 tests; missing for ✅: unlock ≤ 2 s and new-fingerprint invalidation observed on a device]
-❌ Y-01-T20 — Authenticated shell: role-aware root layout (owner tabs / employee tabs / role switcher), header with org avatar, search, bell
+✅ Y-01-T20 — Authenticated shell: role-aware root layout (owner tabs / employee tabs / role switcher), header with org avatar, search, bell   [root providers wired in app/_layout.tsx; owner 5 tabs, employee 4, dual-role switcher, header with org, search, bell; shell.test 11 + wiring.test 5 on the real app/ routes]
 ❌ Y-01-T21 — Org switcher sheet: list user's orgs (/api/v1/me/organisations) with role, trial/demo/founding labels, search when > 7; persist last org; query cache keyed by org id (no cross-org cache reuse)
 ✅ Y-01-T22 — Query layer: TanStack Query with MMKV encrypted persister (key from secure store), stale times per resource, "last updated" timestamp, purge on logout/org removal   [TanStack Query + encrypted MMKV persister (key in secure store), keys scoped by user + org, stale times, "Updated 10:42", purgeAll/purgeOrg; org store; query.test 11 + org.test 4]
 ✅ Y-01-T23 — Offline write queue: MMKV-backed queue of typed jobs (capture upload, expense draft, leave draft, timesheet entry, invoice draft) with idempotency key, retry with exponential backoff, per-item status, flush on NetInfo reconnect and background fetch   [persistent send queue (ADR-0024: durability while sending), idempotency key per job, backoff with jitter, flush on reconnect + background task; queue.test 10 — 3 offline jobs → 3 records, 0 duplicates]
