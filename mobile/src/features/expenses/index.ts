@@ -39,4 +39,5 @@ export {
   type ReceiptCapture,
   type ReceiptPhoto,
 } from "./ReceiptPhotoField";
+export { ReceiptCameraHost, sharedReceiptCapture } from "./sharedReceiptCapture";
 export { jobOutcome, resultId, sendJob, type JobOutcome } from "./sendJob";

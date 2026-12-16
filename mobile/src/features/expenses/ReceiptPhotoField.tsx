@@ -2,10 +2,11 @@
 // compressed to a JPEG of at most 2 MB and kept in the app's documents folder (so a draft saved
 // while the connection drops still has its photo when the send queue uploads it).
 //
-// The device layer is the `ReceiptCapture` interface: today `expoReceiptCapture` (expo-image-picker
-// + expo-image-manipulator). When the owner capture components (src/features/capture:
-// CaptureCamera, processImage) land, a capture built on them replaces it with
-// `setReceiptCapture(…)` — the field and the claim form don't change. Tests replace it too.
+// The device layer is the `ReceiptCapture` interface. The default is `sharedReceiptCapture`
+// (./sharedReceiptCapture.tsx): the owner capture's CaptureCamera (receipt guide, crop, scanner)
+// and processImage from @/features/capture, the camera hosted by `ReceiptCameraHost` below.
+// `expoReceiptCapture` (expo-image-picker + expo-image-manipulator) is kept as a fallback;
+// `setReceiptCapture(…)` replaces the default (tests) — the field and the claim form don't change.
 import * as ImageManipulator from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import { Directory, File, Paths } from "expo-file-system";
@@ -14,6 +15,8 @@ import { Image, View } from "react-native";
 
 import { useT } from "@/i18n";
 import { Button, Text, useTheme } from "@/ui";
+
+import { ReceiptCameraHost, sharedReceiptCapture } from "./sharedReceiptCapture";
 
 /** A receipt picture on the phone, or one already uploaded (`id`). */
 export interface ReceiptPhoto {
@@ -91,7 +94,7 @@ export const expoReceiptCapture: ReceiptCapture = {
   },
 };
 
-let capture: ReceiptCapture = expoReceiptCapture;
+let capture: ReceiptCapture = sharedReceiptCapture;
 
 export function receiptCapture(): ReceiptCapture {
   return capture;
@@ -180,6 +183,7 @@ export function ReceiptPhotoField({ value, onChange, disabled, testID }: Receipt
           {error}
         </Text>
       ) : null}
+      <ReceiptCameraHost />
     </View>
   );
 }
