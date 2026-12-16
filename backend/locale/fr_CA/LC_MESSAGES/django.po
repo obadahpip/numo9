@@ -35066,3 +35066,42 @@ msgstr "politiques de versions de l’application mobile"
 
 msgid "Supported app versions changed"
 msgstr "Versions prises en charge de l’application modifiées"
+
+msgid "Push notification on the phone"
+msgstr "Notification poussée sur le téléphone"
+
+msgid "on the phone"
+msgstr "sur le téléphone"
+
+msgid "show amounts in push notifications"
+msgstr "afficher les montants dans les notifications poussées"
+
+msgid "mobile app preferences"
+msgstr "préférences de l’application mobile"
+
+msgid "Expo ticket"
+msgstr "billet Expo"
+
+msgid "receipt checked"
+msgstr "accusé de réception vérifié"
+
+msgid "push message"
+msgstr "notification poussée"
+
+msgid "push messages"
+msgstr "notifications poussées"
+
+msgid "Check push notification receipts"
+msgstr "Vérifier les accusés de réception des notifications poussées"
+
+msgid "Test notification from Numo9"
+msgstr "Notification de test de Numo9"
+
+msgid "Push notifications work on this device."
+msgstr "Les notifications poussées fonctionnent sur cet appareil."
+
+msgid "This device can't receive push notifications: it's signed out, or the app has no valid push token. Open the app on the device and allow notifications."
+msgstr "Cet appareil ne peut pas recevoir de notifications poussées : il est déconnecté, ou l’application n’a pas de jeton valide. Ouvrez l’application sur l’appareil et autorisez les notifications."
+
+msgid "Test push notification sent"
+msgstr "Notification poussée de test envoyée"

@@ -254,6 +254,10 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "mobile.MobileDevice",
         # The app's supported versions (Y-01-T15): one platform row, no organisation's data.
         "mobile.MobileReleasePolicy",
+        # A person's app choices and the pushes sent to their devices (Y-01-T26): the device and
+        # Expo's ticket; the text is cleared once sent.
+        "mobile.MobilePreferences",
+        "mobile.PushMessage",
     }
 )
 

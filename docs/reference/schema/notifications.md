@@ -108,6 +108,7 @@ Hand-written notes: [data dictionary](../data-dictionary.md#notifications-notifi
 | `category` | Char(20) | no | Category. Choices: `system`, `security`, `jobs`, `documents`, `approvals`, `reminders`, `billing`. |  |
 | `in_app` | Boolean | no | In the app. |  |
 | `email` | Boolean | no | By email. |  |
+| `push` | Boolean | no | On the phone. |  |
 
 ## `notifications_organisationbranding` — Organisation email branding { #notifications-organisationbranding }
 

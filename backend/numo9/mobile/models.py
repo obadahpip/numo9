@@ -130,3 +130,73 @@ class MobileReleasePolicy(models.Model):
 
     def audit_label(self) -> str:
         return "Mobile app versions"
+
+
+class MobilePreferences(models.Model):
+    """A person's app-wide choices (Y-01-T26): whether push notifications on the lock screen may
+    show amounts — off by default (amount-free text); per-type choices are the notification
+    preferences of A-07 (``NotificationPreference.push``)."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        primary_key=True,
+        related_name="mobile_preferences",
+        verbose_name=_("person"),
+    )
+    show_amounts = models.BooleanField(_("show amounts in push notifications"), default=False)
+    updated_at = models.DateTimeField(_("updated"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("mobile app preferences")
+        verbose_name_plural = _("mobile app preferences")
+
+    def __str__(self) -> str:
+        return f"{self.user_id} · amounts {'shown' if self.show_amounts else 'hidden'}"
+
+
+#: ``PushMessage.status`` values (no choices: technical states, shown in no screen).
+QUEUED, SENT, FAILED, DELIVERED, UNDELIVERED = (
+    "queued",
+    "sent",
+    "failed",
+    "delivered",
+    "undelivered",
+)
+PUSH_STATUSES: tuple[str, ...] = (QUEUED, SENT, FAILED, DELIVERED, UNDELIVERED)
+
+
+class PushMessage(models.Model):
+    """One push notification to one device through the Expo Push API (Y-01-T26): queued, then
+    sent (Expo's ticket id kept) or failed, then — by the receipts job — delivered or undelivered.
+    The rendered text is kept only until it is sent; the event key stays for the record."""
+
+    device = models.ForeignKey(
+        MobileDevice,
+        on_delete=models.CASCADE,
+        related_name="push_messages",
+        verbose_name=_("device"),
+    )
+    kind = models.CharField(_("event"), max_length=100)
+    payload = models.JSONField(_("message"), default=dict, blank=True)
+    status = models.CharField(_("status"), max_length=12, default=QUEUED)
+    ticket_id = models.CharField(_("Expo ticket"), max_length=64, blank=True, default="")
+    error = models.CharField(_("error"), max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(_("created"), auto_now_add=True)
+    sent_at = models.DateTimeField(_("sent"), null=True, blank=True)
+    checked_at = models.DateTimeField(_("receipt checked"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("push message")
+        verbose_name_plural = _("push messages")
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=PUSH_STATUSES), name="mobile_push_status_valid"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("status", "sent_at"), name="mobile_push_status_sent"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} → {self.device_id} ({self.status})"

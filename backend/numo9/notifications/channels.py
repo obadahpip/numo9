@@ -9,7 +9,8 @@ the person's preferences allow. Channels register under their name:
   Logged and sent by the worker after the surrounding transaction commits
   (``mail.queue_email``, A-07-T03), so a rolled-back event never emails anyone.
 
-SMS and WhatsApp follow the same interface (A-07-T12).
+SMS and WhatsApp follow the same interface (A-07-T12); ``push`` (the Numo9 app's phones,
+Y-01-T26) is in ``push.py``.
 """
 
 from __future__ import annotations
@@ -131,4 +132,5 @@ register_channel(InAppChannel())
 register_channel(EmailChannel())
 
 # SMS and WhatsApp (A-07-T12): registered by numo9.notifications.messaging (no provider yet).
-from . import messaging  # noqa: E402, F401
+# Push to the Numo9 app (Y-01-T26): registered by numo9.notifications.push.
+from . import messaging, push  # noqa: E402, F401

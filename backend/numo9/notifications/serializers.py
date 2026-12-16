@@ -90,6 +90,7 @@ class PreferenceSerializer(serializers.Serializer[Any]):
     category_label = serializers.SerializerMethodField()
     in_app = serializers.BooleanField()
     email = serializers.BooleanField()
+    push = serializers.BooleanField(help_text="On the person's phones (the Numo9 app)")
     locked = serializers.BooleanField(read_only=True, help_text="Cannot be turned off (security)")
     is_default = serializers.BooleanField(read_only=True, help_text="Nobody changed it yet")
 
@@ -105,3 +106,4 @@ class PreferenceUpdateSerializer(serializers.Serializer[Any]):
     category = serializers.ChoiceField(choices=NotificationCategory.choices)
     in_app = serializers.BooleanField(required=False)
     email = serializers.BooleanField(required=False)
+    push = serializers.BooleanField(required=False)

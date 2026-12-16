@@ -13,23 +13,30 @@ Start-up configuration (Y-01-T15, ``config.py``) — open to signed-out callers:
 - ``GET / PUT /platform/mobile/release`` — the console's version policy
   (``platform.flags.manage``).
 
+Push notifications (Y-01-T26, ``numo9.notifications.push``):
+
+- ``GET / PATCH /mobile/preferences`` — ``{"show_amounts": bool}`` (lock-screen privacy);
+- ``GET /platform/mobile/devices?email=`` and ``POST /platform/mobile/test-push
+  {"device": id}`` — the console's "send test push to device" (``platform.flags.manage``).
+
 Authentication: the app's bearer access token (``numo9.mobile.auth``), or a web session.
 """
 
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, cast
 
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from numo9.accounts.models import User
 from numo9.catalogue.drf import CORE
 from numo9.rbac.drf import AUTHENTICATED, PUBLIC, RequiresPermission, requires_permission
 from numo9.rbac.permissions import FLAGS_MANAGE
@@ -257,3 +264,114 @@ class ReleasePolicyView(APIView):
         body = ReleasePolicySerializer(data=request.data)
         body.is_valid(raise_exception=True)
         return Response(config.update_release_policy(dict(body.validated_data), request.user))
+
+
+# ---- push notifications (Y-01-T26) ------------------------------------------------------------
+
+
+class MobilePreferencesSerializer(serializers.Serializer[Any]):
+    show_amounts = serializers.BooleanField(
+        help_text="Show amounts in push notifications (off: amount-free text on the lock screen)"
+    )
+
+
+class MobilePreferencesView(APIView):
+    required_feature = CORE
+
+    @requires_permission(AUTHENTICATED)
+    @extend_schema(
+        operation_id="mobile_preferences",
+        summary="My app-wide choices (amounts in push notifications)",
+        responses=MobilePreferencesSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        from numo9.notifications.push import shows_amounts
+
+        return Response({"show_amounts": shows_amounts(request.user)})
+
+    @requires_permission(AUTHENTICATED)
+    @extend_schema(
+        operation_id="mobile_preferences_update",
+        summary="Change my app-wide choices",
+        request=MobilePreferencesSerializer,
+        responses=MobilePreferencesSerializer,
+    )
+    def patch(self, request: Request) -> Response:
+        from .models import MobilePreferences
+
+        body = MobilePreferencesSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        row, _created = MobilePreferences.objects.update_or_create(
+            user=cast(User, request.user),
+            defaults={"show_amounts": body.validated_data["show_amounts"]},
+        )
+        return Response({"show_amounts": row.show_amounts})
+
+
+class ConsoleDeviceSerializer(DeviceSerializer):
+    revoked_at = serializers.DateTimeField(read_only=True)
+
+
+class ConsoleDeviceListSerializer(serializers.Serializer[Any]):
+    results = ConsoleDeviceSerializer(many=True)
+
+
+class ConsoleDevicesView(APIView):
+    required_feature = CORE
+
+    @requires_permission(FLAGS_MANAGE.key)
+    @extend_schema(
+        operation_id="platform_mobile_devices",
+        summary="A person's app devices, by email (for the test push)",
+        parameters=[
+            OpenApiParameter("email", str, required=True, description="The person's email")
+        ],
+        responses=ConsoleDeviceListSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        from numo9.accounts.models import normalise_email
+
+        email = normalise_email(str(request.query_params.get("email", "")))
+        rows = (
+            MobileDevice.objects.filter(user__email=email) if email else MobileDevice.objects.none()
+        )
+        return Response({"results": ConsoleDeviceSerializer(rows, many=True).data})
+
+
+class TestPushRequestSerializer(serializers.Serializer[Any]):
+    device = serializers.UUIDField(help_text="The device's id")
+
+
+class TestPushResultSerializer(serializers.Serializer[Any]):
+    message = serializers.IntegerField(help_text="The queued push message")
+    device = serializers.UUIDField()
+
+
+class ConsoleTestPushView(APIView):
+    required_feature = CORE
+
+    @requires_permission(FLAGS_MANAGE.key)
+    @extend_schema(
+        operation_id="platform_mobile_test_push",
+        summary="Send a test push notification to one device (no amounts, no personal data)",
+        request=TestPushRequestSerializer,
+        responses={202: TestPushResultSerializer},
+    )
+    def post(self, request: Request) -> Response:
+        from numo9.audit.service import record
+        from numo9.i18n import errors
+        from numo9.i18n.errors import api_error
+        from numo9.notifications.push import push_devices, send_test_push
+
+        body = TestPushRequestSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        device = get_object_or_404(MobileDevice, public_id=body.validated_data["device"])
+        if not push_devices(device.user).filter(pk=device.pk).exists():
+            raise api_error(errors.MOBILE_PUSH_UNAVAILABLE)
+        message = send_test_push(device)
+        record(
+            "mobile.push.test_sent", organisation=None, obj=device, actor=request.user, changes={}
+        )
+        return Response(
+            {"message": message, "device": str(device.public_id)}, status=status.HTTP_202_ACCEPTED
+        )

@@ -836,6 +836,14 @@ AUTH_MFA_REQUIRED = define(
     "auth.mfa_required",
     _("Enter the 6-digit code from your authenticator app, or one of your recovery codes."),
 )
+MOBILE_PUSH_UNAVAILABLE = define(
+    "mobile.push_unavailable",
+    _(
+        "This device can't receive push notifications: it's signed out, or the app has no valid "
+        "push token. Open the app on the device and allow notifications."
+    ),
+    status.HTTP_409_CONFLICT,
+)
 AUTH_MFA_INVALID = define(
     "auth.mfa_invalid",
     _(

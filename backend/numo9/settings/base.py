@@ -528,6 +528,14 @@ NUMO9_SUPPORT_URL = env_str("NUMO9_SUPPORT_URL", "https://numo9.ca/support")
 NUMO9_PRIVACY_URL = env_str("NUMO9_PRIVACY_URL", "https://numo9.ca/privacy")
 NUMO9_TERMS_URL = env_str("NUMO9_TERMS_URL", "https://numo9.ca/terms")
 NUMO9_STATUS_URL = env_str("NUMO9_STATUS_URL", "https://status.numo9.ca")
+# Expo Push API (Y-01-T26): sending and receipts; the access token is optional (Expo's "enhanced
+# push security"); empty = no Authorization header.
+NUMO9_EXPO_PUSH_URL = env_str("NUMO9_EXPO_PUSH_URL", "https://exp.host/--/api/v2/push/send")
+NUMO9_EXPO_RECEIPTS_URL = env_str(
+    "NUMO9_EXPO_RECEIPTS_URL", "https://exp.host/--/api/v2/push/getReceipts"
+)
+NUMO9_EXPO_ACCESS_TOKEN = env_str("NUMO9_EXPO_ACCESS_TOKEN", "")
+NUMO9_EXPO_TIMEOUT = float(env_int("NUMO9_EXPO_TIMEOUT", 10))  # seconds per request
 
 # Overridden per environment.
 DATABASES: dict[str, Any] = {}
@@ -837,6 +845,12 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.workspace.rebuild_directory": {
         "task": "numo9.workspace.rebuild_directory",
         "schedule": crontab(minute=41, hour=8),  # 08:41 UTC = 03:41 / 04:41 Toronto
+    },
+    # Push receipts (Y-01-T26): Expo's receipts of pushes sent 15+ minutes ago; a device that is
+    # no longer registered loses its push token.
+    "numo9.notifications.check_push_receipts": {
+        "task": "numo9.notifications.check_push_receipts",
+        "schedule": crontab(minute="11,26,41,56"),
     },
     # Sending-domain DNS checks (A-07-T06): new domains until verified, verified ones daily.
     "numo9.notifications.check_sending_domains": {

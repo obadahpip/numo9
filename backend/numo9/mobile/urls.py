@@ -11,4 +11,11 @@ urlpatterns = [
     path(
         "platform/mobile/release", api.ReleasePolicyView.as_view(), name="platform-mobile-release"
     ),
+    path("mobile/preferences", api.MobilePreferencesView.as_view(), name="mobile-preferences"),
+    path(
+        "platform/mobile/devices", api.ConsoleDevicesView.as_view(), name="platform-mobile-devices"
+    ),
+    path(
+        "platform/mobile/test-push", api.ConsoleTestPushView.as_view(), name="platform-mobile-push"
+    ),
 ]
