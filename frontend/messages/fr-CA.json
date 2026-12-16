@@ -18200,6 +18200,30 @@
         "titleSince": "En lecture seule depuis le {date}"
       }
     },
+    "search": {
+      "clearRecents": "Effacer",
+      "groups": {
+        "accounts": "Comptes",
+        "bills": "Factures fournisseurs",
+        "contacts": "Contacts",
+        "invoices": "Factures",
+        "journals": "Écritures",
+        "other": "Autres dossiers",
+        "settings": "Paramètres"
+      },
+      "label": "Rechercher",
+      "locked": "Non compris dans votre forfait",
+      "noResults": "Rien dans cette organisation ne correspond à « {query} ».",
+      "noResultsTitle": "Aucun résultat",
+      "offline": "La recherche nécessite une connexion.",
+      "opensInApp": "L’ouvre",
+      "opensOnWeb": "L’ouvre sur le site Web de Numo9",
+      "placeholder": "Écritures, comptes, contacts, factures…",
+      "recentHint": "Relance la recherche",
+      "recents": "Recherches récentes",
+      "start": "Trouvez une écriture par son libellé, un compte par son code, un contact, une facture ou une facture fournisseur par son numéro ou son montant.",
+      "startTitle": "Rechercher dans cette organisation"
+    },
     "settings": {
       "accountTitle": "Compte",
       "deleteAccount": "Supprimer mon compte",

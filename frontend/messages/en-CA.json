@@ -18200,6 +18200,30 @@
         "titleSince": "Read-only since {date}"
       }
     },
+    "search": {
+      "clearRecents": "Clear",
+      "groups": {
+        "accounts": "Accounts",
+        "bills": "Bills",
+        "contacts": "Contacts",
+        "invoices": "Invoices",
+        "journals": "Journals",
+        "other": "Other records",
+        "settings": "Settings"
+      },
+      "label": "Search",
+      "locked": "Not included in your package",
+      "noResults": "Nothing in this organisation matches “{query}”.",
+      "noResultsTitle": "No results",
+      "offline": "Search needs a connection.",
+      "opensInApp": "Opens it",
+      "opensOnWeb": "Opens it on the Numo9 website",
+      "placeholder": "Journals, accounts, contacts, invoices…",
+      "recentHint": "Searches again",
+      "recents": "Recent searches",
+      "start": "Find a journal by its narration, an account by its code, a contact, an invoice or a bill by its number or amount.",
+      "startTitle": "Search this organisation"
+    },
     "settings": {
       "accountTitle": "Account",
       "deleteAccount": "Delete my account",
