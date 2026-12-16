@@ -10,6 +10,7 @@ import { useReportGated } from "@/entitlements";
 import { useT } from "@/i18n";
 import { requestPushPermissionAfter } from "@/push";
 import { orgKey } from "@/query";
+import { recordPositiveMoment } from "@/review";
 import { useApi } from "@/shell/api";
 import { useSnackbar } from "@/ui";
 
@@ -45,6 +46,7 @@ export function useDecision({ orgId, kind, id, onSettled, onRejected }: UseDecis
       if (decision.action === "approve") {
         snackbar.show({ message: t(`approved.${kind}`) });
         void requestPushPermissionAfter("approval");
+        void recordPositiveMoment("approval"); // Y-04-T25: the store review prompt
       } else {
         onRejected?.(decision.reason);
         snackbar.show({ message: t(`rejected.${kind}`) });

@@ -8,7 +8,16 @@ import { ActivityIndicator, Modal, View } from "react-native";
 import { ApiError } from "@/api";
 import { useT } from "@/i18n";
 import { useApi } from "@/shell/api";
-import { Button, ErrorState, ListRow, shortReference, Text, useSnackbar, useTheme } from "@/ui";
+import {
+  Button,
+  ErrorState,
+  ListRow,
+  shortReference,
+  Text,
+  useReducedMotion,
+  useSnackbar,
+  useTheme,
+} from "@/ui";
 
 import { signedUrl } from "./api";
 import { documentKind, downloadAndShare } from "./files";
@@ -36,6 +45,7 @@ function referenceOf(error: unknown): string {
 export function AttachmentViewer({ orgId, documents, testID }: AttachmentViewerProps) {
   const theme = useTheme();
   const t = useT("mobileApprovals.attachments");
+  const reduceMotion = useReducedMotion();
   const api = useApi();
   const snackbar = useSnackbar();
   const [open, setOpen] = useState<Open | null>(null);
@@ -100,7 +110,7 @@ export function AttachmentViewer({ orgId, documents, testID }: AttachmentViewerP
       })}
       <Modal
         visible={open !== null}
-        animationType="fade"
+        animationType={reduceMotion ? "none" : "fade"}
         onRequestClose={() => setOpen(null)}
         testID="attachment-viewer"
       >

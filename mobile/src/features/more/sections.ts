@@ -1,6 +1,7 @@
 // Y-02: the More tab's menu — a list of sections, each a list of entries (route + texts). Feature
 // agents add their section (or entries) here; MoreTab renders them in this order. Texts are full
 // i18n keys (each feature's own namespace).
+import { BANKING_ROUTE } from "@/features/banking";
 import type { IconName } from "@/ui";
 
 export interface MoreEntry {
@@ -20,11 +21,18 @@ export interface MoreSection {
   entries: readonly MoreEntry[];
 }
 
-/** Y-02-T35…T41: taxes, loans and inventory insights. */
+/** Y-02-T09…T11 banking; Y-02-T35…T41: taxes, loans and inventory insights. */
 export const MONEY_SECTION: MoreSection = {
   key: "money",
   title: "mobileMore.menu.title",
   entries: [
+    {
+      key: "banking",
+      title: "mobileMore.menu.banking",
+      hint: "mobileMore.menu.bankingHint",
+      icon: "wallet",
+      href: BANKING_ROUTE,
+    },
     {
       key: "tax-payments",
       title: "mobileMore.menu.taxPayments",

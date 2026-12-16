@@ -176,7 +176,7 @@ describe("pay stub detail (Y-03-T06) — tie-out with the API", () => {
     expect(within(employer).getByText("EI (employer share)")).toBeTruthy();
     expect(screen.getByText("Taxable benefits")).toBeTruthy();
     expect(screen.getByText("Deposited to •••521")).toBeTruthy();
-    expect(screen.getByText("2.00 × 50.0000")).toBeTruthy();
+    expect(screen.getByText("2 × $50.00")).toBeTruthy();
   });
 
   test("Québec stub: QPP and QPIP", async () => {

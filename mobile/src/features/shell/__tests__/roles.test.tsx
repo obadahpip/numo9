@@ -159,6 +159,15 @@ describe("the app for each role (Detox matrix)", () => {
     await waitFor(() => expectTabs(["home", "sales", "capture", "approvals", "more"], []));
   });
 
+  test("a custom role without capture: the raised Capture tab is hidden, the app still opens", async () => {
+    // expo-router throws on `href: null` + `tabBarButton` (the raised button) — integration fix.
+    await openAs("sales", ["sales.invoices.view"]);
+    await waitFor(() => expectTabs(["home", "sales", "more"], ["capture", "approvals"]));
+    expect(screen.queryByTestId("app-error")).toBeNull();
+    await fireEvent.press(screen.getByTestId("tab-sales"));
+    await waitFor(() => expect(screen.getByTestId("tab-sales")).toBeTruthy());
+  });
+
   test("permissions unavailable (404 / offline start): the role's defaults", async () => {
     server.use(
       ...shellEndpoints({ organisations: [organisation({ membership: { role: "sales" } })] }),

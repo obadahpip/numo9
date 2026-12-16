@@ -457,7 +457,7 @@ channel `default`. Foreground → in-app Snackbar banner with "Open"; tap (warm 
 Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `receivePush`,
 `tapPush`).
 
-### Home, Needs-you and banking (Y-02-T05…T11)
+### Home, Needs-you and banking (Y-01-T34, Y-02-T05…T11, Y-03-T04)
 
 - `OwnerHomeScreen` (`src/features/home`): one `GET /api/v1/mobile/home?sections=<all>` (key
   `ownerHomeKey(org)`); each card's gated / forbidden / error state is drawn by `SectionCard`, whose
@@ -471,15 +471,11 @@ Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `
 offset=`), `/bank-transactions/<id>`, `/spend-money` and `/receive-money` (`SpendReceiveScreen
 mode="spend" | "receive"`, `?account=<bank account id>`). Submit sends one `Idempotency-Key` per
   request body (the backend replays it); F-07 refusals: `negativeCashOf(error)`.
+- `EmployeeHomeScreen` (`src/features/home`): `GET /api/v1/me/employee` (+ `…/leave` when the
+  package has leave) → next pay date (`cards.next_pay`, from the employee's pay schedule; none →
+  "Not scheduled yet"), latest pay stub, the running-timer slot, leave balances and pending
+  requests; a person not linked to an employee record sees why.
 - Test data: `src/test/fixtures/home.ts`, `src/test/fixtures/banking.ts`.
-
-### Home (Y-01-T34)
-
-`OwnerHomeScreen`: `GET /api/v1/mobile/home?sections=bank_accounts` (key
-`orgKey(org, "mobile", "home", "bank_accounts")`) → `BankBalancesCard` (accounts, total, "Negative"
-chips, `$0.00` with no account, "Updated 10:42", gated → GatedCard). `EmployeeHomeScreen`:
-`GET /api/v1/me/employee` → next pay date (`cards.next_pay.pay_date` — **not sent by the backend
-yet**, Y-03) else "Not scheduled yet" + last pay date; not linked → explanation.
 
 ### Invoices (Y-02-T12…T15, T19…T21) — `src/features/sales/invoices/`
 
@@ -531,9 +527,18 @@ yet**, Y-03) else "Not scheduled yet" + last pay date; not linked → explanatio
   → `invoices`, `sales`, `mobile/home`, `mobile/needs-you`; `payment.received` → + `payments`;
   `bill.approved` → `bills`, `approvals`, …; leave decisions → `me/employee/leave`. Applied on receive,
   tap, and the tray when the app returns to the foreground. **Feature screens: key your queries with
-  these first parts** (`orgKey(org, "invoices", id)`…).
+  these first parts** (`orgKey(org, "invoices", id)`…); `payment.received` also refreshes `contacts`
+  and `banking`. `src/push/__tests__/screenKeys.test.tsx` proves the keys on the real Sales,
+  Approvals, Home and Needs-you screens.
+- **Write guards in use**: spend / receive (`accounting.banking.write`), invoice save / revise
+  (`accounting.sales_invoices.write`), approve & send (`…sales_invoices.approve` for a draft), bill
+  and claim decisions (`APPROVE_FEATURE[kind]` from `src/features/approvals/api.ts`), reorder PO.
+- **Receipt photo of a claim** (`@/features/expenses`): the default `ReceiptCapture` is
+  `sharedReceiptCapture` — the capture's `CaptureCamera` (one page, hosted by `ReceiptCameraHost`
+  inside `ReceiptPhotoField`) and `processImage`; `setReceiptCapture()` replaces it (tests).
 - **Review prompt** (`@/review`): `recordPositiveMoment("capture" | "approval")` — the OS prompt after the
   3rd capture or an approval, never in the first session, at most once per 90 days.
+  Called by `queueCapture()` (every capture saved for sending) and `useDecision` (an approval).
 - Jest: `src/test/setup/60-shell-defaults.ts` answers `/o/{org}/entitlements` and `/o/{org}/my-permissions`
   with 404 unless a test adds its own handler, and adds the notification tray
   (`setPresentedNotifications()` in `src/test/push-tray.ts`).

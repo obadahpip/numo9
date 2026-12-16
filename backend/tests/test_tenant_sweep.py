@@ -30,6 +30,13 @@ def test_project_urlconf_has_no_leaks() -> None:
     report, error = sweep("numo9.urls")
     assert error is None, report
     assert "healthz" in report and "admin/" in report
+    # Header-scoped routes (X-Numo9-Org, Phase 7) are swept, not exempt: another organisation in
+    # the header answers 404 for every verb.
+    for route in ("/api/v1/mobile/home ", "/api/v1/documents/upload-sessions/<uuid:public_id> "):
+        line = next(line for line in report.splitlines() if route in line)
+        assert line.startswith("OK   header"), line
+        assert "org1:GET=404" in line, line
+    assert "by the X-Numo9-Org header" in report
 
 
 def test_clean_api_passes_and_report_lists_every_endpoint() -> None:

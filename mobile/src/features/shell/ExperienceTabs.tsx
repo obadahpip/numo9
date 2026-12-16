@@ -9,10 +9,11 @@
 //   chosen → "/" (the chooser).
 import { Redirect, Tabs, useRouter } from "expo-router";
 import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useT } from "@/i18n";
 import { ConnectivityGate } from "@/net";
-import { Icon, useTheme } from "@/ui";
+import { Icon, ScreenReaderHeading, useTheme } from "@/ui";
 
 import { DemoWatermark } from "./OrgStateBanner";
 import { OrgSwitcherSheet } from "./OrgSwitcherSheet";
@@ -21,11 +22,15 @@ import { EMPLOYEE_TABS, OWNER_TABS, type Experience } from "./roles";
 import { ShellHeader } from "./ShellHeader";
 import { useShell } from "./ShellProvider";
 
+/** React Navigation's bottom tab bar height (UIKit), without the safe-area inset. */
+const TAB_BAR_HEIGHT = 49;
+
 export function ExperienceTabs({ experience }: { experience: Experience }) {
   const theme = useTheme();
   const t = useT("mobileShell.tabs");
   const router = useRouter();
   const shell = useShell();
+  const insets = useSafeAreaInsets();
 
   if (shell.status !== "ready" && shell.status !== "loading") return <Redirect href="/" />;
   if (shell.status === "ready" && shell.experience !== experience && shell.homeRoute) {
@@ -51,13 +56,22 @@ export function ExperienceTabs({ experience }: { experience: Experience }) {
           tabBarStyle: {
             backgroundColor: theme.colors.surface.default,
             borderTopColor: theme.colors.border.default,
+            // Y-02-T48: the bar's fixed UIKit height (49) cuts the labels at a large text size:
+            // it grows with them instead (never shorter than the default).
+            height: undefined,
+            minHeight: TAB_BAR_HEIGHT + insets.bottom,
           },
           tabBarLabelStyle: { fontSize: theme.typeScale.xs.fontSize },
           tabBarAllowFontScaling: true,
         }}
-        screenLayout={({ children }) => (
+        screenLayout={({ children, options }) => (
           <ConnectivityGate>
             <View style={{ flex: 1 }}>
+              {/* Y-02-T48: the tab's name as the screen's first heading for screen readers (the
+                  visible header shows the organisation, not a title). */}
+              {typeof options.title === "string" ? (
+                <ScreenReaderHeading label={options.title} testID="tab-heading" />
+              ) : null}
               {children}
               <DemoWatermark />
             </View>
@@ -79,7 +93,9 @@ export function ExperienceTabs({ experience }: { experience: Experience }) {
                   color={tab.raised ? theme.colors.text.onAccent : String(color)}
                 />
               ),
-              ...(tab.raised
+              // expo-router refuses `href: null` together with `tabBarButton`: a raised tab the
+              // role hides (Capture for a limited role) is simply hidden.
+              ...(tab.raised && shown.has(tab.name)
                 ? {
                     tabBarButton: (props) => <RaisedTabButton {...props} />,
                     tabBarShowLabel: false,

@@ -36,10 +36,12 @@ class Command(BaseCommand):
                 self.stdout.write(f"       - {problem}")
         failures = [r for r in results if not r.ok]
         scoped = sum(r.kind == "scoped" for r in results)
+        header = sum(r.kind == "header" for r in results)
         exempt = sum(r.kind == "exempt" for r in results)
+        by_header = f" ({header} by the X-Numo9-Org header)" if header else ""
         self.stdout.write(
-            f"\ntenant_sweep: {len(results)} endpoints — {scoped} organisation-scoped, "
-            f"{exempt} exempt, {len(failures)} failing"
+            f"\ntenant_sweep: {len(results)} endpoints — {scoped + header} organisation-scoped"
+            f"{by_header}, {exempt} exempt, {len(failures)} failing"
         )
         if failures:
             raise CommandError(f"{len(failures)} endpoint(s) failed the tenant sweep")

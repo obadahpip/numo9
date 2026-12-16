@@ -7,13 +7,13 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { useWriteGuard } from "@/entitlements";
 import { QueryErrorView } from "@/errors";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import { ConfirmSheet, Text, TextField, useTheme, type ConfirmSummaryRow } from "@/ui";
 
-import type { DecisionKind } from "./api";
+import { APPROVE_FEATURE, type DecisionKind } from "./api";
 import { useProblemText, type BlockedContext } from "./reasons";
 import { MAX_REASON_LENGTH, quickReplies, useSavedReasons } from "./reasonTemplates";
 import { useDecision } from "./useDecision";
@@ -53,7 +53,8 @@ export function DecisionSheet({
   const t = useT("mobileApprovals.decision");
   const tReasons = useT("mobileApprovals.reasons");
   const f = useFormat();
-  const online = useOnlineAction();
+  // Y-02-T45: online + not read-only + approving in the package.
+  const online = useWriteGuard(APPROVE_FEATURE[kind]);
   const problemText = useProblemText();
   const { saved, remember } = useSavedReasons();
   const [reason, setReason] = useState("");

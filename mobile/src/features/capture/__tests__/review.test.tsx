@@ -393,3 +393,15 @@ test("the push 'Receipt ready to review' opens the review", async () => {
   await waitFor(() => expect(app.getPathname()).toBe(`/captures/${ITEM}`));
   expect(await screen.findByTestId("capture-review")).toBeTruthy();
 });
+
+test("Y-02-T47 fr-CA: date and amount in Canadian French, bill = facture fournisseur", async () => {
+  server.use(...endpoints(() => item(), calls));
+  const { session } = await signedInSession();
+  await renderApp({ session, initialUrl: `/captures/${ITEM}`, locale: "fr-CA" });
+  await screen.findByTestId("capture-review", {}, { timeout: 10_000 });
+  expect(within(screen.getByTestId("capture-field-date")).getByText("15 déc. 2026")).toBeTruthy();
+  expect(within(screen.getByTestId("capture-field-total")).getByDisplayValue("45,20")).toBeTruthy();
+  expect(screen.getByText("Créer une facture fournisseur")).toBeTruthy();
+  expect(screen.getByText("Créer la facture fournisseur en brouillon")).toBeTruthy();
+  expect(screen.getByText("2 champs à vérifier avant de créer quoi que ce soit")).toBeTruthy();
+});

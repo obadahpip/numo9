@@ -20,10 +20,11 @@ import { useMemo, useRef, useState } from "react";
 import { Linking, ScrollView, View } from "react-native";
 
 import { ApiError, IDEMPOTENCY_HEADER, unwrap, ValidationError } from "@/api";
+import { useWriteGuard } from "@/entitlements";
 import { useShell } from "@/features/shell/ShellProvider";
 import { centsToDecimal, todayIn, toCents, useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { isOnline, useOnlineAction } from "@/net";
+import { isOnline } from "@/net";
 import { orgKey } from "@/query";
 import { useApi } from "@/shell/api";
 import {
@@ -130,7 +131,8 @@ export function SpendReceiveScreen({
   const router = useRouter();
   const queryClient = useQueryClient();
   const snackbar = useSnackbar();
-  const online = useOnlineAction();
+  // Y-02-T45: online + not read-only + Banking in the package.
+  const online = useWriteGuard("accounting.banking.write");
   const { activeOrg } = useShell();
   const orgId = activeOrg?.id ?? null;
   const f = useFormat(activeOrg?.time_zone);

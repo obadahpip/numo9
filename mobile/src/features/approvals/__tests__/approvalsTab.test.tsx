@@ -27,6 +27,11 @@ jest.mock("@/push", () => ({
   ...jest.requireActual<object>("@/push"),
   requestPushPermissionAfter: (...args: unknown[]) => mockPushPermission(...(args as [])),
 }));
+const mockPositiveMoment = jest.fn(async () => "notYet" as const);
+jest.mock("@/review", () => ({
+  ...jest.requireActual<object>("@/review"),
+  recordPositiveMoment: (...args: unknown[]) => mockPositiveMoment(...(args as [])),
+}));
 
 // Whole-app renders on two shared cores: the first one compiles every route.
 jest.setTimeout(30_000);
@@ -36,6 +41,7 @@ beforeEach(() => {
   useOrgStore.getState().clear();
   useShellPrefs.getState().clear();
   mockPushPermission.mockClear();
+  mockPositiveMoment.mockClear();
 });
 
 const BILLS = [
@@ -219,6 +225,8 @@ test("Y-02-T26: approve → confirm sheet with the amount → approved, lists re
     expect(api.calls.filter((call) => call.startsWith("GET approvals")).length).toBe(2),
   );
   expect(mockPushPermission).toHaveBeenCalledWith("approval");
+  // Y-04-T25: an approval is a positive moment for the store review prompt.
+  expect(mockPositiveMoment).toHaveBeenCalledWith("approval");
   // A matched (green) PO: no variance flag sent.
   expect(api.bodies[0]).toEqual({});
 });
@@ -237,6 +245,7 @@ test("Y-02-T26: the server refuses $5,001.00 to a $5,000 approver — the sheet 
   );
   expect(api.calls).toContain(`POST approve bill ${BILL_IDS.over}`);
   expect(mockPushPermission).not.toHaveBeenCalled();
+  expect(mockPositiveMoment).not.toHaveBeenCalled();
 });
 
 test("Y-02-T26: the creator can't approve their own bill (server code mapped)", async () => {

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2541   Remaining: 246   Progress: 91.17%
+TOTAL ATOMIC TASKS: 2787   Completed: 2544   Remaining: 243   Progress: 91.28%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3202,7 +3202,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-01-T37 — Entitlement leak test from mobile: org without Payroll hitting payroll endpoints → 402 and GatedCard; downgrade mid-session removes write buttons   [test_mobile_entitlement_leak.py 3 passed (org without Payroll → 402 naming Payroll on every payroll endpoint the app uses; downgrade mid-session → next write 402); @/entitlements useEntitlement — GatedCard shown, write buttons removed after downgrade (Jest 7)]
 ❌ Y-01-T38 — CI pipeline: GitHub Actions (lint, typecheck, Jest, i18n check, Detox iOS on macOS runner, Detox Android on Linux emulator, EAS preview build on label), cache config
 ❌ Y-01-T39 — Security baseline: MASVS L1 checklist, Semgrep RN rules, gitleaks, pnpm audit, MobSF scan of preview APK, certificate pinning decision (pin to staging/prod CA via config plugin)
-❌ Y-01-T40 — Foundation docs: docs/mobile/architecture.md (layers, cache, queue, auth), developer setup guide
+❌ Y-01-T40 — Foundation docs: docs/mobile/architecture.md (layers, cache, queue, auth), developer setup guide   [built: docs/mobile/architecture.md (4 Mermaid diagrams) and developer-setup.md in the mkdocs Mobile nav, mkdocs build --strict green; missing for ✅: peer review — a new engineer running the app in ≤ 30 min]
 
 [Y-02]
 ❌ Y-02-T01 — Figma: owner wireframes for all §3.3 owner screens (iOS + Android variants), FigJam flows for §3.4 flows 1–7
@@ -3251,14 +3251,14 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T44 — Settings: language, biometric timeout, privacy mode, notification types, lock-screen amounts toggle, sign out, sign out all devices, account-deletion request flow (store requirement)   [Settings: language, app lock timeout, privacy mode, notification types, lock-screen amounts, sign out (purges cache, revokes device), sign out all devices, account deletion request (new /api/v1/support/account-deletion: ticket + email); settings.test 10 + pytest 6]
 ✅ Y-02-T45 — Read-only / grace / demo states across owner screens (banner + disabled writes with reason, demo watermark)   [read-only / grace / demo banner + watermark, useWriteGuard (online + read-only + product) disables every write with the reason, also after a read-only 402; orgState.test 13]
 ✅ Y-02-T46 — Limited roles (Sales, Purchasing) tab/action visibility from permission catalogue   [tabs and actions from the member's permissions (/o/{org}/my-permissions): Sales clerk sees Home, Sales, Capture, More — no Approvals; Purchasing sees Capture + Approvals; roles.test 9]
-❌ Y-02-T47 — i18n pass: all owner strings in catalogue, FR translations filled from glossary, +30 % layout check, FR money/date formats
-❌ Y-02-T48 — Accessibility pass: labels, roles, hints, focus order, 200 % font, contrast, reduce motion on every owner screen
+✅ Y-02-T47 — i18n pass: all owner strings in catalogue, FR translations filled from glossary, +30 % layout check, FR money/date formats   [owner i18n pass: glossary (facture fournisseur, demande de remboursement), FR typography, short header titles, wrapping controls; check-i18n 0 errors, i18n_report --surface mobile --fail-on-missing green; ownerFrFormats.test 4]
+❌ Y-02-T48 — Accessibility pass: labels, roles, hints, focus order, 200 % font, contrast, reduce motion on every owner screen   [built: a11y-owner.test.tsx 87/87 — 41 owner screen states in EN/FR at 100/200 %: role + label on every touchable, ≥ 44 pt targets, no truncation, headings, react-native-a11y lint 0, contrast light/dark, reduce motion; fixes (tab bar height, tab headings, draft title, reduce motion); missing for ✅: the VoiceOver/TalkBack walkthrough on devices (script docs/mobile/a11y-walkthrough.md O1–O20)]
 ❌ Y-02-T49 — Detox suite: owner flows (login → home → invoice create → approve → revise → share pay link → capture → review → approve bill → spend money → tax status → loans → SKU) on both platforms
-❌ Y-02-T50 — Sync acceptance test: invoice created on mobile, revised on web via API, mobile shows 101-1 within one sync (pull-to-refresh or push-triggered invalidation)
+✅ Y-02-T50 — Sync acceptance test: invoice created on mobile, revised on web via API, mobile shows 101-1 within one sync (pull-to-refresh or push-triggered invalidation)   [sync acceptance: invoice created + approved as the app does, revised through the web session path → app detail answers N-1 (pytest test_mobile_sync_acceptance); 101 → 101-1 in one request by pull-to-refresh and by invoice.revised push (syncAcceptance.test 3)]
 ❌ Y-02-T51 — Push-triggered cache invalidation: invoice.revised, payment.received, bill.approved push payloads invalidate matching queries   [built: src/push/invalidate.ts — invoice.revised, payment.received, bill.approved (+ leave) pushes invalidate the matching org queries on receive, tap and foreground tray; invalidate.test 6 (101-1 → 101-2 without refresh); missing for ✅: a background push delivered on a real device]
 ❌ Y-02-T52 — Performance pass: cold start, Home render from cache, list FPS, image memory on capture
 ❌ Y-02-T53 — Usability test round with 5 owners (UAT testers) on preview build; issues logged and fixed
-❌ Y-02-T54 — Owner user guide (EN/FR) section in docs/mobile/owner-guide.md with screenshots
+❌ Y-02-T54 — Owner user guide (EN/FR) section in docs/mobile/owner-guide.md with screenshots   [built: docs/mobile/owner-guide.md + owner-guide.fr.md (all owner topics, glossary_lint clean), screenshot placeholders O-01…O-30; missing for ✅: simulator screenshots and the guide review]
 
 [Y-03]
 ❌ Y-03-T01 — Figma: employee wireframes for all employee screens (iOS/Android), flows 8–10
@@ -3287,12 +3287,12 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-03-T24 — Multi-org employee switching and dual-role (owner + employee) switcher integration   [multi-org employee switching and owner ↔ employee switch without re-login; employee.test]
 ✅ Y-03-T25 — Terminated employee state: read-only access to stubs/slips, no new requests   [terminated employee: ended banner, no request/claim/time actions, stubs/slips readable, 403 self_service.ended mapped; employee.test]
 ✅ Y-03-T26 — Employee isolation sweep through mobile: employee A requests employee B's stub/slip/leave/claim ids → 404   [employee-vs-employee sweep in the same org through the app's sign-in: 14 manifest entries (stub, slip, leave, claim, time entry, upload) → 404 with the missing-record body; no SIN pattern in any response; report backend/reports/mobile-employee-sweep.md; pytest 4/4 (tenant_isolation)]
-❌ Y-03-T27 — i18n pass employee screens (vacation pay / indemnité de vacances, T4 / T4 — état de la rémunération payée) incl. glossary terms
-❌ Y-03-T28 — Accessibility pass employee screens (VoiceOver/TalkBack, 200 % font, contrast)
+✅ Y-03-T27 — i18n pass employee screens (vacation pay / indemnité de vacances, T4 / T4 — état de la rémunération payée) incl. glossary terms   [employee i18n pass: indemnité de vacances, Feuillet T4 / État de la rémunération payée, localized hours × rate; employeeFrFormats.test 7; 0 missing fr-CA keys]
+❌ Y-03-T28 — Accessibility pass employee screens (VoiceOver/TalkBack, 200 % font, contrast)   [built: a11y-employee.test.tsx 38/38 — 19 employee screen states with the same audit; missing for ✅: the device walkthrough (E1–E15 in docs/mobile/a11y-walkthrough.md)]
 ❌ Y-03-T29 — Detox suite employee flows (login → home → stub → PDF → slip → leave request → expense with photo → mileage → timer → submit week) both platforms
 ❌ Y-03-T30 — Performance pass (stub PDF open ≤ 1.5 s cached, home ≤ 300 ms from cache)
 ❌ Y-03-T31 — Usability round with 5 employees
-❌ Y-03-T32 — Employee guide (EN/FR) docs/mobile/employee-guide.md
+❌ Y-03-T32 — Employee guide (EN/FR) docs/mobile/employee-guide.md   [built: docs/mobile/employee-guide.md + employee-guide.fr.md, screenshot placeholders E-01…E-16; missing for ✅: screenshots and the guide review]
 
 [Y-04]
 ❌ Y-04-T07 — Privacy: iOS Privacy Manifest (PrivacyInfo.xcprivacy required-reason APIs), App Privacy nutrition labels, Google Play Data safety form; usage descriptions (camera, photos, Face ID, notifications) EN/FR   [built: ios.privacyManifests from a scan of the linked native modules (privacy:check), EN/FR iOS purpose strings, no microphone, docs/mobile/privacy-declarations.md with App Privacy / Data safety tables; prebuild checked; privacy.test 8; missing for ✅: project lead review, entering the answers in both consoles, the merged manifest on the first EAS iOS build]

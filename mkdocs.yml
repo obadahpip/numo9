@@ -300,6 +300,13 @@ nav:
       - "Localisation guide (en-CA / fr-CA)": dev/localisation-guide.md
       - "French terminology sources": i18n/sources.md
   - Mobile:
+      - "Owner guide": mobile/owner-guide.md
+      - "Guide du propriétaire (FR)": mobile/owner-guide.fr.md
+      - "Employee guide": mobile/employee-guide.md
+      - "Guide de l'employé (FR)": mobile/employee-guide.fr.md
+      - "Architecture": mobile/architecture.md
+      - "Developer setup": mobile/developer-setup.md
+      - "Accessibility walkthrough (VoiceOver / TalkBack)": mobile/a11y-walkthrough.md
       - "Store listing copy (EN / FR)": mobile/store-listing.md
       - "Store-review pre-flight checklist": mobile/store-checklist.md
       - "Versioning policy": mobile/versioning.md

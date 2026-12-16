@@ -35020,7 +35020,7 @@ msgid "The email address or password isn't right. Check them and try again."
 msgstr "L’adresse courriel ou le mot de passe est incorrect. Vérifiez-les, puis réessayez."
 
 msgid "Verify your email address first. We've sent you a link: open it, then sign in again."
-msgstr "Vérifiez d’abord votre adresse courriel. Nous vous avons envoyé un lien : ouvrez-le, puis reconnectez-vous."
+msgstr "Vérifiez d’abord votre adresse courriel. Nous vous avons envoyé un lien : ouvrez-le, puis reconnectez-vous."
 
 msgid "This account is locked after too many failed sign-in attempts. Try again in %(minutes)s minutes, or reset your password to unlock it now."
 msgstr "Ce compte est verrouillé après trop de tentatives de connexion échouées. Réessayez dans %(minutes)s minutes, ou réinitialisez votre mot de passe pour le déverrouiller maintenant."
@@ -35101,7 +35101,7 @@ msgid "Push notifications work on this device."
 msgstr "Les notifications poussées fonctionnent sur cet appareil."
 
 msgid "This device can't receive push notifications: it's signed out, or the app has no valid push token. Open the app on the device and allow notifications."
-msgstr "Cet appareil ne peut pas recevoir de notifications poussées : il est déconnecté, ou l’application n’a pas de jeton valide. Ouvrez l’application sur l’appareil et autorisez les notifications."
+msgstr "Cet appareil ne peut pas recevoir de notifications poussées : il est déconnecté, ou l’application n’a pas de jeton valide. Ouvrez l’application sur l’appareil et autorisez les notifications."
 
 msgid "Test push notification sent"
 msgstr "Notification poussée de test envoyée"
@@ -35197,3 +35197,114 @@ msgstr ""
 "Notre équipe de soutien confirmera que la demande vient bien de vous, puis supprimera votre compte et vos renseignements personnels dans un délai de 30 jours. Les dossiers qu’une organisation doit conserver selon la loi (par exemple ses dossiers comptables et de paie) restent à cette organisation.\n"
 "\n"
 "Si vous n’avez pas fait cette demande, répondez à ce courriel ou communiquez sans tarder avec le soutien à %(support)s."
+
+#: numo9/files/upload_session_models.py
+msgid "content type"
+msgstr "type de contenu"
+
+#: numo9/files/upload_session_models.py
+msgid "part size"
+msgstr "taille des parties"
+
+#: numo9/files/upload_session_models.py
+msgid "resulting document"
+msgstr "document obtenu"
+
+#: numo9/files/upload_session_models.py
+msgid "upload session"
+msgstr "session de téléversement"
+
+#: numo9/files/upload_session_models.py
+msgid "multipart upload id"
+msgstr "identifiant du téléversement en plusieurs parties"
+
+#: numo9/files/upload_session_models.py
+msgid "parts"
+msgstr "parties"
+
+#: numo9/files/upload_session_models.py
+msgid "upload sessions"
+msgstr "sessions de téléversement"
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "This upload of %(name)s failed. Upload it again."
+msgstr "Le téléversement de %(name)s a échoué. Téléversez-le de nouveau."
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "Some parts of %(name)s haven't arrived yet: send them, then try again."
+msgstr "Certaines parties de %(name)s ne sont pas encore arrivées : envoyez-les, puis réessayez."
+
+#: numo9/files/upload_sessions.py
+msgid "This upload key was already used for another file. Start a new upload."
+msgstr "Cette clé de téléversement a déjà servi pour un autre fichier. Commencez un nouveau téléversement."
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "%(name)s arrived damaged (its checksum doesn't match). Upload it again."
+msgstr "%(name)s est arrivé endommagé (sa somme de contrôle ne correspond pas). Téléversez-le de nouveau."
+
+#: numo9/files/upload_sessions.py
+#, python-format
+msgid "This upload expired. Upload %(name)s again."
+msgstr "Ce téléversement a expiré. Téléversez %(name)s de nouveau."
+
+#: numo9/mobile_home/approvals.py
+msgid "This list couldn't be loaded. Try again."
+msgstr "Impossible de charger cette liste. Réessayez."
+
+#: numo9/mobile_home/approvals.py
+msgid "Your role doesn't include approving these."
+msgstr "Votre rôle ne comprend pas l’approbation de ces éléments."
+
+#: numo9/mobile_home/home.py
+msgid "Your role doesn't include what this card shows."
+msgstr "Votre rôle ne comprend pas ce que montre cette carte."
+
+#: numo9/mobile_home/home.py
+#, python-format
+msgid "This comes with %(product)s."
+msgstr "Inclus dans %(product)s."
+
+#: numo9/mobile_home/home.py
+msgid "This card couldn't be loaded. Try again."
+msgstr "Impossible de charger cette carte. Réessayez."
+
+#: numo9/people/mobile_me_api.py
+msgid "Choose this year or an earlier one."
+msgstr "Choisissez cette année ou une année antérieure."
+
+#: numo9/people/mobile_me_api.py
+msgid "This attachment isn't one of your uploaded files. Upload it again."
+msgstr "Cette pièce jointe ne fait pas partie de vos fichiers téléversés. Téléversez-la de nouveau."
+
+#: numo9/people/mobile_me_api.py
+msgid "This request is still being sent. Try again in a few seconds."
+msgstr "Cette demande est encore en cours d’envoi. Réessayez dans quelques secondes."
+
+#: numo9/people/mobile_me_api.py
+msgid "Only a rejected claim can be sent again. Submit a draft claim instead."
+msgstr "Seule une demande de remboursement refusée peut être renvoyée. Soumettez plutôt une demande à l’état de brouillon."
+
+#: numo9/purchases/routing.py
+msgid "You wrote or submitted this bill: someone else must approve or reject it."
+msgstr "Vous avez rédigé ou soumis cette facture fournisseur : une autre personne doit l’approuver ou la refuser."
+
+#: numo9/purchases/routing.py
+#, python-format
+msgid "%(bill)s isn't waiting for approval any more."
+msgstr "%(bill)s n’est plus en attente d’approbation."
+
+#: numo9/purchases/routing.py
+msgid "Say why the bill is rejected."
+msgstr "Indiquez pourquoi la facture fournisseur est refusée."
+
+#: numo9/sales/reminder_runs.py
+#, python-format
+msgid "This invoice can't be reminded now (%(reason)s)."
+msgstr "Impossible d’envoyer un rappel pour cette facture maintenant (%(reason)s)."
+
+#: numo9/sales/reminder_runs.py
+msgid "The customer has no email address to send the reminder to."
+msgstr "Le client n’a pas d’adresse courriel à laquelle envoyer le rappel."

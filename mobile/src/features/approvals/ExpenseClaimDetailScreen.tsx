@@ -6,11 +6,11 @@ import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 
+import { useWriteGuard } from "@/entitlements";
 import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import {
   AmountText,
   Button,
@@ -24,7 +24,13 @@ import {
 } from "@/ui";
 
 import { LimitChip } from "./ApprovalChips";
-import { useApprovals, useClaim, type ClaimApprovalRow, type ClaimDetail } from "./api";
+import {
+  APPROVE_FEATURE,
+  useApprovals,
+  useClaim,
+  type ClaimApprovalRow,
+  type ClaimDetail,
+} from "./api";
 import { AttachmentViewer } from "./AttachmentViewer";
 import { DecisionSheet, type DecisionAction } from "./DecisionSheet";
 import { documentKind } from "./files";
@@ -159,7 +165,7 @@ function ClaimApproval({
   const theme = useTheme();
   const t = useT("mobileApprovals.claim");
   const tDecision = useT("mobileApprovals.decision");
-  const online = useOnlineAction();
+  const online = useWriteGuard(APPROVE_FEATURE.claim);
   const blockedText = useBlockedText();
   const context = { amount: claim.total, limit: row?.limit ?? null, currency: claim.currency };
   // The claim's own answer first (E-04 `_blocked`), the tab's for the limit wording.
@@ -182,7 +188,7 @@ function ClaimApproval({
           {t("approvalTitle")}
         </Text>
         {row ? <LimitChip row={row} testID="claim-limit" /> : null}
-        {!online.online ? (
+        {online.blockedBy === "offline" ? (
           <Text tone="warning" testID="claim-offline" accessibilityRole="alert">
             {t("offline")}
           </Text>

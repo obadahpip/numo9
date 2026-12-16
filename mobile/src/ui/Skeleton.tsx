@@ -4,32 +4,18 @@
  * when the phone asks for reduced motion.
  */
 import { useEffect, useState, type ReactNode } from "react";
-import { AccessibilityInfo, Animated, View, type DimensionValue } from "react-native";
+import { Animated, View, type DimensionValue } from "react-native";
 
 import { useT } from "@/i18n";
 import { useTheme } from "@/theme";
+
+import { useReducedMotion } from "./motion";
 
 export interface SkeletonProps {
   width?: DimensionValue;
   height?: number;
   radius?: number;
   testID?: string;
-}
-
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    AccessibilityInfo.isReduceMotionEnabled?.()
-      .then((value) => alive && setReduced(value))
-      .catch(() => undefined);
-    const sub = AccessibilityInfo.addEventListener?.("reduceMotionChanged", setReduced);
-    return () => {
-      alive = false;
-      sub?.remove();
-    };
-  }, []);
-  return reduced;
 }
 
 export function Skeleton({ width = "100%", height = 16, radius, testID }: SkeletonProps) {

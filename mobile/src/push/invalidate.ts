@@ -6,9 +6,10 @@
 // a manual refresh. Every push also refreshes the notifications centre and the bell's count.
 //
 // Query-key convention for feature screens (orgKey(org, <first part>, …)): invoices "invoices",
-// customer payments "payments", bills "bills", the approvals inbox "approvals", sales overview
-// "sales", the owner Home "mobile" "home", Needs-you "mobile" "needs-you", the employee's own
-// records "me" "employee" …. A prefix invalidates every query under it (TanStack partial match).
+// customer payments "payments", the approvals inbox and bill / claim records "approvals" (bills
+// opened elsewhere "bills"), sales overview "sales", customer cards "contacts", bank accounts
+// "banking", the owner Home "mobile" "home", Needs-you "mobile" "needs-you", the employee's own
+// records "me" "employee" …. src/push/__tests__/screenKeys.test.tsx proves it on the real screens. A prefix invalidates every query under it (TanStack partial match).
 import { useQueryClient, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import * as Notifications from "expo-notifications";
 import { useEffect, useRef } from "react";
@@ -27,7 +28,16 @@ const NEEDS_YOU: Prefix = ["mobile", "needs-you"];
 /** Push event → the organisation-scoped key prefixes it makes stale. */
 export const PUSH_INVALIDATIONS: Readonly<Record<string, readonly Prefix[]>> = {
   "invoice.revised": [["invoices"], ["sales"], HOME, NEEDS_YOU],
-  "payment.received": [["invoices"], ["payments"], ["sales"], HOME, NEEDS_YOU],
+  // A payment also moves the customer's balance (contact card) and the bank register.
+  "payment.received": [
+    ["invoices"],
+    ["payments"],
+    ["sales"],
+    ["contacts"],
+    ["banking"],
+    HOME,
+    NEEDS_YOU,
+  ],
   "bill.approved": [["bills"], ["approvals"], HOME, NEEDS_YOU],
   // The employee's own records (Y-03): a leave decision, a published pay stub.
   "leave.request_approved": [

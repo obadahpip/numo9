@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { useSession } from "@/auth";
 import { useT } from "@/i18n";
 import { PushRuntime } from "@/push";
+import { useReducedMotion } from "@/ui";
 
 import { SessionRouter } from "./SessionRouter";
 
@@ -77,6 +78,8 @@ export function RootNavigator() {
 
   const tScreens = useT();
   const hasSession = status === "signedIn" || status === "locked";
+  // Y-02-T48: Reduce motion → the camera appears without sliding up (Android; iOS fades by itself).
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (status !== "restoring") void SplashScreen.hideAsync().catch(() => undefined);
@@ -101,7 +104,10 @@ export function RootNavigator() {
           {/* Y-02-T29 / T31: the receipt camera (full screen) and files handed over by other apps. */}
           <Stack.Screen
             name="capture-camera"
-            options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }}
+            options={{
+              presentation: "fullScreenModal",
+              animation: reduceMotion ? "none" : "slide_from_bottom",
+            }}
           />
           <Stack.Screen
             name="capture-import"
