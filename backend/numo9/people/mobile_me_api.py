@@ -94,9 +94,28 @@ def last3(masked: Any) -> Any:
     return f"{DOT}{digits[-3:]}" if digits else masked
 
 
-def mobile_profile(body: dict[str, Any]) -> dict[str, Any]:
-    """The web profile without the SIN, bank numbers to three digits."""
+def assignment_fields(worker: Worker, day: dt.date | None = None) -> dict[str, str | None]:
+    """Position, department and manager of the worker's primary assignment today (Y-03-T22)."""
+    from .assignments import primary_on
+
+    found = primary_on(worker, day or web._today())
+    if found is None:
+        return {"position": None, "department": None, "manager": None}
+    position = found.position
+    return {
+        "position": position.title if position is not None else None,
+        "department": position.department.name
+        if position is not None and position.department is not None
+        else None,
+        "manager": found.manager.display_name if found.manager is not None else None,
+    }
+
+
+def mobile_profile(body: dict[str, Any], worker: Worker | None = None) -> dict[str, Any]:
+    """The web profile without the SIN, bank numbers to three digits, plus the assignment."""
     body = {k: v for k, v in body.items() if k != "sin"}
+    if worker is not None:
+        body.update(assignment_fields(worker))
     deposit = dict(body.get("direct_deposit") or {})
     deposit["account"] = last3(deposit.get("account"))
     deposit["pending"] = last3(deposit.get("pending"))
@@ -252,6 +271,9 @@ Profile = _obj(
     language=S.CharField(),
     hire_date=S.DateField(allow_null=True),
     termination_date=S.DateField(allow_null=True),
+    position=S.CharField(allow_null=True, help_text="Title of your primary position today."),
+    department=S.CharField(allow_null=True),
+    manager=S.CharField(allow_null=True, help_text="Your manager's name (no other detail)."),
     email=S.CharField(),
     phone=S.CharField(),
     address=S.DictField(child=S.CharField(allow_blank=True)),
@@ -310,11 +332,6 @@ PayStubPdf = _mobile(
 SlipPdf = _mobile(web.SlipPdfView, get=_schema("slip_pdf", responses={200: SignedLink, 404: LIST}))
 LeaveRequestCancel = _mobile(web.LeaveRequestCancelView, post=_schema("leave_request_cancel"))
 ClaimSubmit = _mobile(web.ClaimSubmitView, post=_schema("claim_submit"))
-Timesheets = _mobile(
-    web.TimesheetListView,
-    get=_schema("timesheets_list", summary="Your entries of a week, with totals"),
-    post=_schema("timesheets_create", request=_entry_serializer(), responses={201: LIST}),
-)
 Timesheet = _mobile(
     web.TimesheetDetailView,
     get=_schema("timesheet_get"),
@@ -678,18 +695,114 @@ class LeaveRequests(web.LeaveRequestListView):
         return Response(body, status=status.HTTP_201_CREATED)
 
 
+# ---- the send queue's creates: one record per Idempotency-Key ------------------------------------
+
+
+def idempotent_create(
+    request: Request, kind: str, create: Callable[[], Response], replay: Callable[[str], Response]
+) -> Response:
+    """Create once per ``Idempotency-Key`` (the app's send queue sends the same key on every
+    retry, Y-03-T15 / T21): a repeated key answers the record made the first time
+    (``Idempotent-Replayed: true``) instead of making a second one; a key still being processed →
+    409 ``self_service.leave_in_progress`` (retryable). ``create`` answers 201 with ``id``."""
+    from django.core.cache import cache
+
+    key = (request.headers.get("Idempotency-Key") or "").strip()[:255]
+    if not key:
+        return create()
+    slot = f"mobile-{kind}:{request.user.pk}:{key}"
+    if not cache.add(slot, "", IDEMPOTENCY_TTL):
+        made = cache.get(slot)
+        if not made:
+            raise api_error(LEAVE_IN_PROGRESS)
+        response = replay(made)
+        response["Idempotent-Replayed"] = "true"
+        return response
+    try:
+        response = create()
+    except BaseException:
+        cache.delete(slot)
+        raise
+    if response.status_code == status.HTTP_201_CREATED and isinstance(response.data, dict):
+        cache.set(slot, str(response.data["id"]), IDEMPOTENCY_TTL)
+    else:
+        cache.delete(slot)  # refused: the next attempt may succeed
+    return response
+
+
+# ---- expense claims ------------------------------------------------------------------------------
+
+
+def reimbursements(claims: list[Any]) -> dict[int, dict[str, Any]]:
+    """When each claim is (or is due to be) reimbursed (Y-03-T14), from its reimbursement bill:
+    ``reimbursed_on`` — the last posted payment's date once the bill is paid; else
+    ``reimbursement_due`` — the bill's due date once the claim is approved."""
+    from django.db.models import Max
+
+    from numo9.purchases.models import BillPayment, BillPaymentStatus, BillStatus
+
+    bills = {c.bill_id for c in claims if c.bill_id}
+    paid_on = dict(
+        BillPayment.objects.filter(bill_id__in=bills, status=BillPaymentStatus.POSTED)
+        .values("bill_id")
+        .annotate(last=Max("date"))
+        .values_list("bill_id", "last")
+    )
+    found: dict[int, dict[str, Any]] = {}
+    for claim in claims:
+        bill = claim.bill if claim.bill_id else None
+        if bill is None:
+            found[claim.pk] = {"reimbursed_on": None, "reimbursement_due": None}
+        elif bill.status == BillStatus.PAID:
+            last = paid_on.get(bill.pk) or bill.updated_at.date()
+            found[claim.pk] = {"reimbursed_on": last, "reimbursement_due": None}
+        else:
+            found[claim.pk] = {"reimbursed_on": None, "reimbursement_due": bill.due_date}
+    return found
+
+
+def _with_reimbursement(view: SelfServiceScope, request: Request, rows: list[Any]) -> list[Any]:
+    ids = [r["id"] for r in rows]
+    claims = list(web._own_claims(view, request).filter(public_id__in=ids))
+    by_id = {str(c.public_id): c for c in claims}
+    dates = reimbursements(claims)
+    empty = {"reimbursed_on": None, "reimbursement_due": None}
+    return [{**r, **(dates[by_id[r["id"]].pk] if r["id"] in by_id else empty)} for r in rows]
+
+
 class Claims(web.ClaimListView):
     @requires_permission(web.MEMBER)
     @requires_feature(web.CLAIMS_READ)
     @_schema("claims_list", parameters=[OpenApiParameter("status", str)])
     def get(self, request: Request, org: Any = None) -> Response:
-        return super().get(request, org)
+        body = dict(super().get(request, org).data)
+        body["results"] = _with_reimbursement(self, request, list(body["results"]))
+        return Response(body)
 
     @requires_permission(web.EXPENSES_OWN)
     @requires_feature(web.CLAIMS_WRITE)
-    @_schema("claims_create", request=_claim_serializer(), responses={201: LIST})
+    @_schema(
+        "claims_create",
+        request=_claim_serializer(),
+        responses={201: LIST},
+        summary="Create a claim; the same Idempotency-Key never makes a second one",
+    )
     def post(self, request: Request, org: Any = None) -> Response:
-        return super().post(request, org)
+        self.self_worker(request)  # a terminated employee: 403 before anything
+
+        def replay(made: str) -> Response:
+            return Response(_claim_body(self, request, made), status=status.HTTP_201_CREATED)
+
+        return idempotent_create(
+            request, "claim", lambda: super(Claims, self).post(request, org), replay
+        )
+
+
+def _claim_body(view: SelfServiceScope, request: Request, public_id: Any) -> dict[str, Any]:
+    from numo9.purchases.expense_api import claim_detail
+
+    claim = view.own(request, web._own_claims(view, request), public_id)
+    return {**claim_detail(claim, request.user), **reimbursements([claim])[claim.pk]}
 
 
 def _update_claim(view: SelfServiceScope, request: Request, claim: Any) -> Any:
@@ -713,7 +826,7 @@ class Claim(web.ClaimDetailView):
     @requires_feature(web.CLAIMS_READ)
     @_schema("claim_get")
     def get(self, request: Request, org: Any = None, public_id: Any = None) -> Response:
-        return super().get(request, org, public_id)
+        return Response(_claim_body(self, request, public_id))
 
     @requires_permission(web.EXPENSES_OWN)
     @requires_feature(web.CLAIMS_WRITE)
@@ -721,7 +834,7 @@ class Claim(web.ClaimDetailView):
         "claim_update", request=_claim_serializer(), summary="Edit your draft or rejected claim"
     )
     def patch(self, request: Request, org: Any = None, public_id: Any = None) -> Response:
-        from numo9.purchases.expense_api import claim_detail, may_edit
+        from numo9.purchases.expense_api import may_edit
 
         claim = self.own(request, web._own_claims(self, request), public_id)
         if not may_edit(claim, request.user):
@@ -732,7 +845,8 @@ class Claim(web.ClaimDetailView):
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        return Response(claim_detail(_update_claim(self, request, claim), request.user))
+        _update_claim(self, request, claim)
+        return Response(_claim_body(self, request, public_id))
 
 
 class ClaimResubmit(SelfServiceScope, APIView):
@@ -743,7 +857,7 @@ class ClaimResubmit(SelfServiceScope, APIView):
     @_schema("claim_resubmit", request=None, summary="Send a rejected claim again")
     def post(self, request: Request, public_id: Any, org: Any = None) -> Response:
         from numo9.i18n.errors import api_error
-        from numo9.purchases.expense_api import _refused, claim_detail
+        from numo9.purchases.expense_api import _refused
         from numo9.purchases.expense_claims import ExpenseClaimRefused, submit
         from numo9.purchases.models import ExpenseClaimStatus
 
@@ -754,8 +868,7 @@ class ClaimResubmit(SelfServiceScope, APIView):
             submit(claim, request.user)
         except (ExpenseClaimRefused, DjangoValidationError) as error:
             return _refused(error)
-        claim = self.own(request, web._own_claims(self, request), public_id)
-        return Response(claim_detail(claim, request.user))
+        return Response(_claim_body(self, request, public_id))
 
 
 class ClaimMileageRate(SelfServiceScope, MileageRateView):
@@ -774,12 +887,49 @@ class ClaimMileageRate(SelfServiceScope, MileageRateView):
         return super().get(request, org)
 
 
+class Timesheets(web.TimesheetListView):
+    @requires_permission(web.MEMBER)
+    @requires_feature(web.TIME_READ)
+    @_schema(
+        "timesheets_list",
+        summary="Your entries of a week, with totals",
+        parameters=[
+            OpenApiParameter("from", OpenApiTypes.DATE),
+            OpenApiParameter("to", OpenApiTypes.DATE),
+        ],
+    )
+    def get(self, request: Request, org: Any = None) -> Response:
+        return super().get(request, org)
+
+    @requires_permission(web.TIME_OWN)
+    @requires_feature(web.TIME_WRITE)
+    @_schema(
+        "timesheets_create",
+        request=_entry_serializer(),
+        responses={201: LIST},
+        summary="Add a time entry; the same Idempotency-Key never makes a second one",
+    )
+    def post(self, request: Request, org: Any = None) -> Response:
+        from numo9.timesheets.api import entry_body
+
+        self.self_worker(request)
+
+        def replay(made: str) -> Response:
+            entry = self.own(request, web._own_entries(self, request), made)
+            return Response(entry_body(entry, request.user, False), status=status.HTTP_201_CREATED)
+
+        return idempotent_create(
+            request, "time-entry", lambda: super(Timesheets, self).post(request, org), replay
+        )
+
+
 class ProfileView(web.ProfileView):
     @requires_permission(web.MEMBER)
     @requires_feature(web.HR_READ)
     @_schema("profile_get", responses={200: Profile})
     def get(self, request: Request, org: Any = None) -> Response:
-        return Response(mobile_profile(web.profile_body(self.self_worker(request))))
+        worker = self.self_worker(request)
+        return Response(mobile_profile(web.profile_body(worker), worker))
 
     @requires_permission(web.MEMBER)
     @requires_feature(web.HR_WRITE)
@@ -788,7 +938,7 @@ class ProfileView(web.ProfileView):
         response = super().patch(request, org)
         if response.status_code != 200:
             return response
-        return Response(mobile_profile(dict(response.data)))
+        return Response(mobile_profile(dict(response.data), self.self_worker(request)))
 
 
 __all__ = ["available_by", "last3", "mobile_profile"]

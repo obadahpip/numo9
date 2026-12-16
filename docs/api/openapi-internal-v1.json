@@ -926,6 +926,7 @@
             "post": {
                 "operationId": "mobile_me_claims_create",
                 "description": "Mixin for self-service API views (module docstring).",
+                "summary": "Create a claim; the same Idempotency-Key never makes a second one",
                 "parameters": [
                     {
                         "in": "header",
@@ -2182,6 +2183,7 @@
             "post": {
                 "operationId": "mobile_me_timesheets_create",
                 "description": "Mixin for self-service API views (module docstring).",
+                "summary": "Add a time entry; the same Idempotency-Key never makes a second one",
                 "parameters": [
                     {
                         "in": "header",
@@ -110590,6 +110592,20 @@
                         "format": "date",
                         "nullable": true
                     },
+                    "position": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Title of your primary position today."
+                    },
+                    "department": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "manager": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Your manager's name (no other detail)."
+                    },
                     "email": {
                         "type": "string"
                     },
@@ -110640,6 +110656,7 @@
                     "address",
                     "approvals",
                     "changes",
+                    "department",
                     "direct_deposit",
                     "email",
                     "emergency_contact",
@@ -110650,10 +110667,12 @@
                     "legal_first_name",
                     "legal_last_name",
                     "legal_name",
+                    "manager",
                     "name",
                     "next_effective",
                     "pay_method",
                     "phone",
+                    "position",
                     "preferred_name",
                     "province_of_employment",
                     "status",

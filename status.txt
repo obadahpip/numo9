@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2512   Remaining: 275   Progress: 90.13%
+TOTAL ATOMIC TASKS: 2787   Completed: 2515   Remaining: 272   Progress: 90.24%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3274,15 +3274,15 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-03-T11 — Leave request form: type, date range with partial-day option, working-days calculation preview (excludes weekends and provincial statutory holidays), notes, attachment   [leave form: type, dates, half days, server working-days preview ("Uses 3 of 10 days"), notes, attachment upload; leave.test + pytest]
 ✅ Y-03-T12 — Leave request validation: insufficient balance warning, overlapping request, past-dated rules; offline draft via queue   [server verdicts: insufficient balance and overlap block, past-dated warns; leave-draft send queue with one Idempotency-Key, server dedupes; leave.test + pytest]
 ✅ Y-03-T13 — Leave requests list with status (Pending/Approved/Rejected/Cancelled), cancel pending request with Undo   [requests list with status chips; cancel with 5 s Undo, sent once; leave.test (fake timers)]
-❌ Y-03-T14 — Expense claims list with status and reimbursement date
+✅ Y-03-T14 — Expense claims list with status and reimbursement date   [expense claims list with status and reimbursed-on / expected date (backend fields); claims.test + pytest]
 ❌ Y-03-T15 — New expense claim: camera capture (reuses Y-02 capture components), amount, date, category, tax (G-02 default), project (J-01) optional, notes
 ❌ Y-03-T16 — Mileage claim: km entry or from/to with distance, CRA per-km rate from org settings, total preview, purpose
 ❌ Y-03-T17 — Multi-receipt claim (several lines in one claim) and submit online with confirm
 ❌ Y-03-T18 — Rejected claim: reason displayed, edit and resubmit
 ❌ Y-03-T19 — Timesheet week view: days, hours per project/task, totals, status (Draft/Submitted/Approved)
 ❌ Y-03-T20 — Timer: start/stop with project/task, persisted across app kill/restart (start timestamp stored), Home card, optional ongoing notification (Android) / Live Activity not in scope
-❌ Y-03-T21 — Time entry add/edit/delete with offline queue, submit week online
-❌ Y-03-T22 — Profile: name, position, department, manager, masked bank (•••123), SIN never shown, TD1 status, emergency contact view; screen-capture blocked
+✅ Y-03-T21 — Time entry add/edit/delete with offline queue, submit week online   [time entries add/edit/delete via timesheet-entry send-queue job (one key → one entry, pytest), week submit online; Jest]
+✅ Y-03-T22 — Profile: name, position, department, manager, masked bank (•••123), SIN never shown, TD1 status, emergency contact view; screen-capture blocked   [profile: position, department, manager, bank •••521, TD1, emergency contact, SIN never in UI or cache, screen capture blocked; profile.test + pytest]
 ❌ Y-03-T23 — Employee notifications: stub ready, slip issued, leave decision, claim decision/reimbursed, timesheet reminder
 ❌ Y-03-T24 — Multi-org employee switching and dual-role (owner + employee) switcher integration
 ❌ Y-03-T25 — Terminated employee state: read-only access to stubs/slips, no new requests

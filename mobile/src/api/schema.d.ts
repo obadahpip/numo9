@@ -355,7 +355,10 @@ export interface paths {
         /** @description Mixin for self-service API views (module docstring). */
         get: operations["mobile_me_claims_list"];
         put?: never;
-        /** @description Mixin for self-service API views (module docstring). */
+        /**
+         * Create a claim; the same Idempotency-Key never makes a second one
+         * @description Mixin for self-service API views (module docstring).
+         */
         post: operations["mobile_me_claims_create"];
         delete?: never;
         options?: never;
@@ -676,7 +679,10 @@ export interface paths {
          */
         get: operations["mobile_me_timesheets_list"];
         put?: never;
-        /** @description Mixin for self-service API views (module docstring). */
+        /**
+         * Add a time entry; the same Idempotency-Key never makes a second one
+         * @description Mixin for self-service API views (module docstring).
+         */
         post: operations["mobile_me_timesheets_create"];
         delete?: never;
         options?: never;
@@ -25891,6 +25897,11 @@ export interface components {
             hire_date: string | null;
             /** Format: date */
             termination_date: string | null;
+            /** @description Title of your primary position today. */
+            position: string | null;
+            department: string | null;
+            /** @description Your manager's name (no other detail). */
+            manager: string | null;
             email: string;
             phone: string;
             address: {
