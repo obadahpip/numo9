@@ -48,6 +48,7 @@ import {
 import { copyText } from "./device";
 import { invoiceRoutes, useInvoiceSendAction } from "./navigation";
 import { PayLinkSheet } from "./PayLinkSheet";
+import { reminderActionVisible, ReminderSheet } from "./ReminderSheet";
 import { RevisionHistorySheet } from "./RevisionHistorySheet";
 import { OPEN_STATUSES, useInvoiceStatus } from "./status";
 
@@ -144,7 +145,12 @@ export function InvoiceDetailScreen() {
             reminders={reminders.data}
           />
         </ScrollView>
-        <ActionBar invoice={data} orgId={orgId} onHistory={() => setHistory(true)} />
+        <ActionBar
+          invoice={data}
+          orgId={orgId}
+          reminders={reminders.data}
+          onHistory={() => setHistory(true)}
+        />
         <RevisionHistorySheet
           visible={history}
           onClose={() => setHistory(false)}
@@ -574,10 +580,12 @@ function ActivityCard(props: {
 function ActionBar({
   invoice,
   orgId,
+  reminders,
   onHistory,
 }: {
   invoice: InvoiceDetail;
   orgId: string | null;
+  reminders: InvoiceReminders | undefined;
   onHistory: () => void;
 }) {
   const theme = useTheme();
@@ -589,6 +597,7 @@ function ActionBar({
   const send = useInvoiceSendAction(invoice);
   const [more, setMore] = useState(false);
   const [payLink, setPayLink] = useState(false);
+  const [remind, setRemind] = useState(false);
 
   const status = invoice.status;
   const canSend =
@@ -604,6 +613,15 @@ function ActionBar({
     icon: "document",
     onPress: () => router.push(invoiceRoutes.pdf(invoice.id)),
   });
+  // Y-02-T21: never for paid, void or disputed invoices.
+  if (can(PERMISSIONS.send) && reminderActionVisible(invoice, reminders)) {
+    moreItems.push({
+      key: "remind",
+      label: t("remind"),
+      icon: "bell",
+      onPress: () => setRemind(true),
+    });
+  }
   if ((invoice.revision ?? 0) > 0) {
     moreItems.push({ key: "history", label: t("revisions"), icon: "clock", onPress: onHistory });
   }
@@ -660,6 +678,12 @@ function ActionBar({
         orgId={orgId}
         invoice={invoice}
         canCreate={can(PERMISSIONS.send)}
+      />
+      <ReminderSheet
+        visible={remind}
+        onClose={() => setRemind(false)}
+        orgId={orgId}
+        invoice={invoice}
       />
       <Sheet
         testID="invoice-more"
