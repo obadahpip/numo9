@@ -46,10 +46,33 @@ function useItemLabel() {
   };
 }
 
+/**
+ * "2 × $50.00" / "2 × 50,00 $": hours or units and the rate in the person's language (the API sends
+ * "2.00" and "50.0000"; up to 4 decimals are kept for a rate such as $23.4567). Intl formats the
+ * decimal strings exactly (no binary floating point), as formatMoney does.
+ */
+export function quantityTimesRate(
+  quantity: string,
+  rate: string,
+  locale: string,
+): { quantity: string; rate: string } {
+  const exact = (value: string) => value as unknown as number;
+  return {
+    quantity: new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(exact(quantity)),
+    rate: new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "CAD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4,
+    }).format(exact(rate)),
+  };
+}
+
 function FigureRow({ row, label }: { row: StubFigureRow; label: string }) {
   const theme = useTheme();
   const te = useT("mobileEmployee.stub");
   const tp = useT("selfService.pay");
+  const f = useFormat();
   return (
     <View
       testID={`stub-item-${row.kind}-${row.code}`}
@@ -64,7 +87,7 @@ function FigureRow({ row, label }: { row: StubFigureRow; label: string }) {
         <Text>{label}</Text>
         {row.quantity && row.rate ? (
           <Text variant="caption" tone="muted">
-            {tp("quantity", { quantity: row.quantity, rate: row.rate })}
+            {tp("quantity", quantityTimesRate(row.quantity, row.rate, f.locale))}
           </Text>
         ) : null}
       </View>
