@@ -61,6 +61,8 @@ const OWNER_SCREENS: readonly [string, string][] = [
   ["bank-transactions/[id]", "mobileBanking.titles.transaction"],
   ["spend-money", "mobileBanking.titles.spend"],
   ["receive-money", "mobileBanking.titles.receive"],
+  // Y-02-T22: a quote (read-only; the screen sets its title).
+  ["quotes/[id]", "mobileInvoices.titles.quote"],
 ];
 
 export function RootNavigator() {

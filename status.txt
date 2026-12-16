@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2539   Remaining: 248   Progress: 91.10%
+TOTAL ATOMIC TASKS: 2787   Completed: 2540   Remaining: 247   Progress: 91.14%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3226,7 +3226,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T19 — Invoice PDF viewer (current revision PDF with stamp), download for offline, share   [built: InvoicePdfScreen downloads the revision PDF, saves it on the phone, opens offline, shares; invoicePdf.test 4 (device module mocked); missing for ✅: real PDF rendering and revision stamp on a device]
 ✅ Y-02-T20 — Pay link: share sheet with copy/QR; link resolves to current revision (P-02); "Stripe not connected" state   [pay link sheet: QR, copy, share; chain link always charges the current revision (P-02 payments/chain.py); Stripe not connected / revoked / paid states; invoicePayLink.test 4]
 ✅ Y-02-T21 — Send reminder action (D-07) with preview; hidden for paid/disputed   [send reminder with preview (new POST reminders/send, dry_run), hidden for paid/disputed, paused reason shown; invoiceReminder.test 4 + pytest]
-❌ Y-02-T22 — Quotes read-only list/detail with status (Draft/Sent/Accepted/Declined/Expired consistent with web)
+✅ Y-02-T22 — Quotes read-only list/detail with status (Draft/Sent/Accepted/Declined/Expired consistent with web)   [quotes read-only list/detail in the Sales tab with the web statuses (Expired / Expirée from the web catalogue); quotesCustomers.test]
 ❌ Y-02-T23 — Customer lookup: search, contact card (balance owing, overdue, statement PDF share)
 ✅ Y-02-T24 — Approvals list: bills awaiting approval with supplier, amount, due date, limit indicator, duplicate flag, PO match status   [Approvals tab from GET /api/v1/mobile/approvals: supplier, amount, due, limit chip, duplicate flag, PO match; over-limit Approve disabled with the §3.5 sentence; approvalsTab.test 15 + pytest 8]
 ❌ Y-02-T25 — Bill detail: attachment viewer (image/PDF zoom), lines, tax, PO/GRN match summary, history   [built: bill detail with attachment viewer (image zoom, PDF download + share), lines, tax, PO/GRN match, history; billDetail.test 7 + units.test 7; missing for ✅: attachment opening in ≤ 1.5 s on 4G on a device]
