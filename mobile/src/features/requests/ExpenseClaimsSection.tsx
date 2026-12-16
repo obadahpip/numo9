@@ -1,5 +1,4 @@
-// Y-03-T14 slot: the expense claims section of the Requests tab. The expenses feature replaces
-// this export (same name) with the claims list; until then it renders nothing.
-export function ExpenseClaimsSection() {
-  return null;
-}
+// Y-03-T14: the expense claims section of the Requests tab — implemented by the expenses feature
+// (src/features/expenses/ExpenseClaimsSection.tsx); re-exported here so REQUESTS_SECTIONS keeps
+// its import.
+export { ExpenseClaimsSection } from "@/features/expenses/ExpenseClaimsSection";

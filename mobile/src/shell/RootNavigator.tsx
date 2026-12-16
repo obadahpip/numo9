@@ -36,6 +36,9 @@ const RECORD_SCREENS: readonly [string, string][] = [
   // Y-03: the leave form and balances set their own titles (<Stack.Screen options>).
   ["leave/new", "leaveRequest"],
   ["leave/balances", "leaveRequest"],
+  // Y-03-T14…T18: your expense claims (titles set by the screens).
+  ["claims/new", "mobileEmployee.claims.title"],
+  ["claims/[id]", "mobileEmployee.claims.title"],
 ];
 
 /** Y-02 owner screens with their own title namespace: [route, namespace.key]. */

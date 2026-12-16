@@ -687,6 +687,18 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/o/{org}/expense-claims/categories",
+      "scope": "org",
+      "note": "Y-03-T15 claim form: expense categories, purchase tax codes, G-02 default"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/time-entries/options",
+      "scope": "org",
+      "note": "Y-03-T15/T19/T20 projects and tasks (J-01)"
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/o/{org}/capture/items",
       "scope": "org"
     },

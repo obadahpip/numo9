@@ -1,11 +1,14 @@
 // Y-03-T10 / T13: the Requests tab — composable sections. Leave comes first (balances summary,
 // "Request time off", your requests with a status filter); the expense claims section is a slot
 // the expenses feature fills (ExpenseClaimsSection in ./ExpenseClaimsSection, `null` until then).
-// Add a section by adding it to REQUESTS_SECTIONS.
+// Add a section by adding it to REQUESTS_SECTIONS. Y-03-T25: after the employment ended the
+// sections (and every "new request" action) are replaced by the read-only banner.
 import type { ComponentType } from "react";
 import { RefreshControl, ScrollView } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 
+import { EndedBanner, useEmployeeAccess } from "@/features/employee/access";
+import { claimKeys } from "@/features/expenses/api";
 import { useEmployeeOrg } from "@/features/pay/api";
 import { useTheme } from "@/ui";
 
@@ -32,6 +35,7 @@ export function RequestsTab({
   const theme = useTheme();
   const queryClient = useQueryClient();
   const { orgId } = useEmployeeOrg();
+  const access = useEmployeeAccess();
   return (
     <ScrollView
       testID="requests-tab"
@@ -41,14 +45,18 @@ export function RequestsTab({
         <RefreshControl
           refreshing={false}
           onRefresh={() => {
-            if (orgId) void queryClient.invalidateQueries({ queryKey: leaveKeys.all(orgId) });
+            if (!orgId) return;
+            void queryClient.invalidateQueries({ queryKey: leaveKeys.all(orgId) });
+            void queryClient.invalidateQueries({ queryKey: claimKeys.all(orgId) });
           }}
         />
       }
     >
-      {sections.map(({ key, Component }) => (
-        <Component key={key} />
-      ))}
+      {access.ended ? (
+        <EndedBanner access={access} testID="requests-ended" />
+      ) : access.loading ? null : (
+        sections.map(({ key, Component }) => <Component key={key} />)
+      )}
     </ScrollView>
   );
 }

@@ -289,6 +289,255 @@ export function leaveBody(year = 2026, extra: object = {}) {
   };
 }
 
+// ---- Y-03-T14…T22: claims, timesheets, profile -------------------------------------------------
+
+export const CLAIM_DRAFT = "c1a10000-0000-4000-8000-000000000001";
+export const CLAIM_REJECTED = "c1a10000-0000-4000-8000-000000000002";
+export const CLAIM_PAID = "c1a10000-0000-4000-8000-000000000003";
+export const CLAIM_APPROVED = "c1a10000-0000-4000-8000-000000000004";
+export const OFFICE = "acc00000-0000-4000-8000-000000006080";
+export const MEALS = "acc00000-0000-4000-8000-000000006100";
+export const HST_ON = "7a000000-0000-4000-8000-0000000000aa";
+export const GST = "7a000000-0000-4000-8000-0000000000bb";
+export const PROJECT = "9e000000-0000-4000-8000-000000000001";
+export const TASK = "9e000000-0000-4000-8000-000000000011";
+export const ENTRY_1 = "e0000000-0000-4000-8000-000000000001";
+export const ENTRY_2 = "e0000000-0000-4000-8000-000000000002";
+
+export function claimRow(id: string, status: string, extra: object = {}) {
+  return {
+    id,
+    number: status === "draft" ? "" : `EXP-00${id.slice(-1)}`,
+    title: "Client visit Kingston",
+    status,
+    status_label: status,
+    claimant: { id: "u-1", name: "Ada Birch" },
+    submitted_at: status === "draft" ? null : "2026-12-01T15:00:00Z",
+    currency: "CAD",
+    total: "56.50",
+    url: "",
+    reimbursed_on: null,
+    reimbursement_due: null,
+    ...extra,
+  };
+}
+
+export function claimsBody() {
+  return {
+    counts: { draft: 1, submitted: 0, approved: 1, rejected: 1, paid: 0 },
+    results: [
+      claimRow(CLAIM_DRAFT, "draft"),
+      claimRow(CLAIM_REJECTED, "rejected", { total: "113.00" }),
+      claimRow(CLAIM_PAID, "approved", { total: "86.40", reimbursed_on: "2026-12-11" }),
+      claimRow(CLAIM_APPROVED, "approved", { total: "20.00", reimbursement_due: "2027-01-05" }),
+    ],
+  };
+}
+
+export function receiptLine(extra: object = {}) {
+  return {
+    id: "l-1",
+    kind: "receipt",
+    date: "2026-12-01",
+    description: "",
+    account: { id: OFFICE, code: "6080", name: "Office supplies" },
+    amount: "56.50",
+    tracking: {},
+    project: null,
+    merchant: "Staples",
+    tax_code: { id: HST_ON, code: "purchase.ON.standard" },
+    receipt: { id: "d0c00000-0000-4000-8000-0000000000r1", name: "receipt.jpg" },
+    ...extra,
+  };
+}
+
+export function claimDetail(id: string, status: string, extra: object = {}) {
+  const row = claimsBody().results.find((r) => r.id === id) ?? claimRow(id, status);
+  return {
+    ...row,
+    status,
+    submitted_by: null,
+    decided_by: status === "rejected" ? { id: "u-2", name: "Omar Haddad" } : null,
+    decided_at: status === "rejected" ? "2026-12-03T15:00:00Z" : null,
+    rejection_reason: status === "rejected" ? "Missing the receipt for the lunch." : "",
+    notes: "",
+    lines: [receiptLine()],
+    warnings: [],
+    can_approve: false,
+    blocked: "self",
+    can_edit: status === "draft" || status === "rejected",
+    bill: null,
+    ...extra,
+  };
+}
+
+export function mileageRate(extra: object = {}) {
+  return {
+    date: "2026-12-16",
+    region: "provinces",
+    first_tier_rate: "0.72",
+    second_tier_rate: "0.66",
+    tier_threshold_km: 5000,
+    year_to_date_km: "0",
+    ...extra,
+  };
+}
+
+export function categoriesBody() {
+  return {
+    categories: [
+      { id: OFFICE, code: "6080", name: "Office supplies", used: 2, itc_restriction_pct: null },
+      {
+        id: MEALS,
+        code: "6100",
+        name: "Meals and entertainment",
+        used: 0,
+        itc_restriction_pct: "50",
+      },
+    ],
+    tax_codes: [
+      { id: HST_ON, code: "purchase.ON.standard", name: "HST 13 % (ON)" },
+      { id: GST, code: "purchase.gst", name: "GST 5 %" },
+    ],
+    default_tax_code: HST_ON,
+  };
+}
+
+export function timeOptions() {
+  return {
+    projects: [
+      {
+        id: PROJECT,
+        code: "RENO-24",
+        name: "Kitchen renovation",
+        status: "active",
+        customer: "Lee Family",
+        tasks: [{ id: TASK, name: "Demolition" }],
+      },
+    ],
+    people: [],
+    me: { id: "u-1", name: "Ada Birch" },
+  };
+}
+
+export function timeEntry(
+  id: string,
+  date: string,
+  minutes: number,
+  status = "draft",
+  extra: object = {},
+) {
+  return {
+    id,
+    user: { id: "u-1", name: "Ada Birch" },
+    project: { id: PROJECT, code: "RENO-24", name: "Kitchen renovation" },
+    task: null,
+    date,
+    minutes,
+    duration: `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`,
+    billable: true,
+    notes: "",
+    status,
+    status_label: status,
+    running: false,
+    rejection_reason: "",
+    can_edit: status === "draft" || status === "rejected",
+    ...extra,
+  };
+}
+
+/** The week of Monday `from` with the given entries (totals computed like the server). */
+export function weekBody(from: string, entries: ReturnType<typeof timeEntry>[]) {
+  const days: Record<string, number> = {};
+  const counts: Record<string, number> = {};
+  for (const e of entries) {
+    days[e.date] = (days[e.date] ?? 0) + e.minutes;
+    counts[e.status] = (counts[e.status] ?? 0) + 1;
+  }
+  const to = new Date(`${from}T12:00:00Z`);
+  to.setUTCDate(to.getUTCDate() + 6);
+  return {
+    from,
+    to: to.toISOString().slice(0, 10),
+    minutes: entries.reduce((sum, e) => sum + e.minutes, 0),
+    days,
+    counts,
+    results: entries,
+  };
+}
+
+export function profileBody(extra: object = {}) {
+  return {
+    id: "w-1",
+    name: "Ada Birch",
+    legal_name: "Ada Birch",
+    preferred_name: "",
+    legal_first_name: "Ada",
+    legal_last_name: "Birch",
+    employee_number: "E-104",
+    type: "employee",
+    status: "active",
+    language: "en-ca",
+    hire_date: "2023-03-01",
+    termination_date: null,
+    position: "Site lead",
+    department: "Renovations",
+    manager: "Omar Haddad",
+    email: "ada@birch.ca",
+    phone: "416-555-0100",
+    address: {
+      line1: "1 King St",
+      line2: "",
+      city: "Toronto",
+      province: "ON",
+      postal_code: "M5H 1A1",
+    },
+    emergency_contact: { name: "Sam Birch", relationship: "Spouse", phone: "416-555-0199" },
+    province_of_employment: "ON",
+    pay_method: "direct_deposit",
+    direct_deposit: { account: "•••521", status: "verified", pending: null },
+    td1: {
+      tax_year: 2026,
+      forms: [
+        { id: "td-1", jurisdiction: "FED", tax_year: 2026, total_claim_amount: "16129.00" },
+        { id: "td-2", jurisdiction: "ON", tax_year: 2026, total_claim_amount: "12399.00" },
+      ],
+    },
+    approvals: { bank: true, td1: false },
+    next_effective: null,
+    changes: [],
+    ...extra,
+  };
+}
+
+/** The default handlers of the claims, timesheets and profile endpoints. */
+export function claimsAndTimeEndpoints() {
+  return [
+    http.get(apiUrl("/api/v1/me/employee/claims"), () => HttpResponse.json(claimsBody())),
+    http.get(apiUrl("/api/v1/me/employee/claims/mileage-rate"), () =>
+      HttpResponse.json(mileageRate()),
+    ),
+    http.get(apiUrl("/api/v1/me/employee/claims/:id"), ({ params }) => {
+      const row = claimsBody().results.find((r) => r.id === params.id);
+      return row
+        ? HttpResponse.json(claimDetail(row.id, row.status))
+        : HttpResponse.json(
+            { detail: "This document isn't in your self-service.", code: "self_service.not_found" },
+            { status: 404 },
+          );
+    }),
+    http.get(apiUrl("/api/v1/o/:org/expense-claims/categories"), () =>
+      HttpResponse.json(categoriesBody()),
+    ),
+    http.get(apiUrl("/api/v1/o/:org/time-entries/options"), () => HttpResponse.json(timeOptions())),
+    http.get(apiUrl("/api/v1/me/employee/timesheets"), ({ request }) => {
+      const from = new URL(request.url).searchParams.get("from") ?? "2026-12-14";
+      return HttpResponse.json(weekBody(from, []));
+    }),
+    http.get(apiUrl("/api/v1/me/employee/profile"), () => HttpResponse.json(profileBody())),
+  ];
+}
+
 export interface EmployeeEndpointsOptions {
   me?: object;
   leave?: (year: number) => object;
@@ -362,6 +611,7 @@ export function employeeEndpoints({ me, leave = leaveBody }: EmployeeEndpointsOp
       const year = Number(new URL(request.url).searchParams.get("year") ?? 2026);
       return HttpResponse.json(leave(year));
     }),
+    ...claimsAndTimeEndpoints(),
     ...shellEndpoints({ organisations: [org], employees: { [org.id]: true } }),
   ];
 }
