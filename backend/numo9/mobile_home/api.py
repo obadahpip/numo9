@@ -119,6 +119,7 @@ class MobileLoansView(APIView):
         organisation = _org()
         return Response(loan_cards(organisation, _today(organisation)))
 
+
 class MobileApprovalsView(APIView):
     required_feature = CORE  # every list gates itself
 
