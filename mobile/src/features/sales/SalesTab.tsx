@@ -7,6 +7,7 @@ import { View } from "react-native";
 import { useT } from "@/i18n";
 import { Button, SegmentedFilter, useTheme } from "@/ui";
 
+import { CustomersScreen } from "./customers/CustomersScreen";
 import { InvoicesListScreen } from "./invoices/InvoicesListScreen";
 import { invoiceRoutes } from "./invoices/navigation";
 import { QuotesListScreen } from "./quotes/QuotesListScreen";
@@ -33,6 +34,7 @@ export function SalesTab() {
           options={[
             { value: "invoices", label: t("section", { section: "invoices" }) },
             { value: "quotes", label: t("section", { section: "quotes" }) },
+            { value: "customers", label: t("section", { section: "customers" }) },
           ]}
           value={section}
           onChange={setSection}
@@ -50,6 +52,7 @@ export function SalesTab() {
       <View style={{ flex: 1 }}>
         {section === "invoices" ? <InvoicesListScreen /> : null}
         {section === "quotes" ? <QuotesListScreen /> : null}
+        {section === "customers" ? <CustomersScreen /> : null}
       </View>
     </View>
   );

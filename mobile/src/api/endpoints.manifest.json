@@ -457,6 +457,15 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/o/{org}/contacts/{public_id}/receivables",
+      "scope": "org",
+      "ids": {
+        "public_id": "contact"
+      },
+      "note": "Y-02-T23 contact card: balance owing and overdue (the AR aging row)"
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/o/{org}/invoices",
       "scope": "org"
     },

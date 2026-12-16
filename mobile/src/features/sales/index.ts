@@ -9,3 +9,4 @@ export { InvoiceSendScreen, useInvoiceSendAction } from "./invoices/InvoiceSendS
 export { invoiceRoutes } from "./invoices/navigation";
 export { INVOICE_DRAFT } from "./invoices/invoiceDraft";
 export { QuoteDetailScreen } from "./quotes/QuoteDetailScreen";
+export { CustomerCardScreen } from "./customers/CustomerCardScreen";
