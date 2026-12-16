@@ -58,7 +58,11 @@ export function prepare(request: Request, options: TransportOptions, token: stri
   // wins, so the header is only added when it agrees (or the URL names none).
   const active = options.activeOrg();
   const inPath = orgInPath(request.url);
-  if (active && (inPath === null || inPath === active)) headers.set(ORG_HEADER, active);
+  // Y-02-T33: a caller that names the organisation itself (a queued upload of the organisation
+  // it was captured in, sent after the person switched) keeps it when the URL names none.
+  const explicit = inPath === null ? headers.get(ORG_HEADER) : null;
+  if (explicit) headers.set(ORG_HEADER, explicit);
+  else if (active && (inPath === null || inPath === active)) headers.set(ORG_HEADER, active);
   else headers.delete(ORG_HEADER);
 }
 

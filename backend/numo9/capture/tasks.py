@@ -17,12 +17,15 @@ state is saved as it goes):
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from celery.exceptions import SoftTimeLimitExceeded
 
 from numo9.jobs.queues import IO
 from numo9.jobs.runtime import current_job, org_job, start_job
+
+logger = logging.getLogger("numo9.capture")
 
 MAX_RETRIES = 3
 SOFT_TIME_LIMIT = 300
@@ -56,17 +59,29 @@ def read_document(*, org_id: str, job_id: str) -> dict[str, Any]:
         done = pipeline.run(job, final_try=final)
     except SoftTimeLimitExceeded as exc:
         if final:
-            return {"status": pipeline.fail(job, ProviderTimeout.code).status}
+            return {"status": _finished(pipeline.fail(job, ProviderTimeout.code)).status}
         pipeline.requeue(job, ProviderTimeout.code)
         raise ProviderTimeout() from exc
     except ExtractionError:
         raise  # retryable with tries left: pipeline.run put the item back to queued
     except Exception:
         if final:
-            return {"status": pipeline.fail(job, "capture.read.failed").status}
+            return {"status": _finished(pipeline.fail(job, "capture.read.failed")).status}
         pipeline.requeue(job, "capture.read.failed")
         raise
-    return {"status": done.status, "fields": done.fields.count()}
+    return {"status": _finished(done).status, "fields": done.fields.count()}
+
+
+def _finished(job: Any) -> Any:
+    """Y-02-T33: the app that uploaded the file is told the reading ended (``notify``); a
+    notification problem never fails the reading."""
+    from .notify import notify_reading_finished
+
+    try:
+        notify_reading_finished(job)
+    except Exception:
+        logger.exception("capture.notify.failed", extra={"capture": job.as_log()})
+    return job
 
 
 def start_reading(job: Any, *, user: Any = None) -> Any:

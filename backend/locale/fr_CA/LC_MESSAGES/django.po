@@ -35108,3 +35108,17 @@ msgstr "Notification poussée de test envoyée"
 
 msgid "via %(client)s"
 msgstr "via %(client)s"
+
+msgid "Receipt ready to review"
+msgstr "Reçu prêt à vérifier"
+
+#, python-format
+msgid "%(name)s was read. Check the highlighted fields, then create the bill or expense."
+msgstr "%(name)s a été lu. Vérifiez les champs en surbrillance, puis créez la facture fournisseur ou la dépense."
+
+msgid "Receipt couldn't be read"
+msgstr "Le reçu n’a pas pu être lu"
+
+#, python-format
+msgid "%(name)s couldn't be read. Open it to enter the details yourself or read it again."
+msgstr "%(name)s n’a pas pu être lu. Ouvrez-le pour saisir les détails vous-même ou relancer la lecture."

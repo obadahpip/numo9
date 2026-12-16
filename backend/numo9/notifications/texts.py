@@ -231,3 +231,15 @@ register_text(
         "or post it now."
     ),
 )
+
+# ---- receipt capture from the app (Y-02-T33) — amount-free (lock screen) ------------------------
+register_text(
+    "notifications.capture.ready",
+    _("Receipt ready to review"),
+    _("%(name)s was read. Check the highlighted fields, then create the bill or expense."),
+)
+register_text(
+    "notifications.capture.read_failed",
+    _("Receipt couldn't be read"),
+    _("%(name)s couldn't be read. Open it to enter the details yourself or read it again."),
+)

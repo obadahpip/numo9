@@ -191,3 +191,9 @@ register_event(
 register_event(
     "finance.loan.payment_overdue", C.REMINDERS, title_key="notifications.finance.payment_overdue"
 )
+
+# ---- receipt capture from the app (Y-02-T33): reading finished, to the uploader's phone ---------
+register_event("capture.item.ready", C.REMINDERS, title_key="notifications.capture.ready")
+register_event(
+    "capture.item.read_failed", C.REMINDERS, title_key="notifications.capture.read_failed"
+)
