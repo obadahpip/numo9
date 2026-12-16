@@ -26,6 +26,7 @@ import { I18nProvider, type MobileLocale } from "@/i18n";
 import { PrivacyModeProvider, PrivacyShield } from "@/privacy";
 import { getQueryClient, QueryProvider } from "@/query";
 import { QueueRuntime } from "@/queue";
+import { beginReviewSession } from "@/review";
 import { ThemeProvider } from "@/theme";
 import { SnackbarProvider } from "@/ui";
 
@@ -59,6 +60,8 @@ export function AppProviders({
 }: AppProvidersProps) {
   // Idempotent (app/_layout.tsx already did it at module scope): query-key user, sign-out purge.
   useState(installSessionLayers);
+  // Y-04-T25: count this launch (the review prompt never shows in the first session).
+  useState(() => beginReviewSession());
   const profileLocale = useShellPrefs((s) => s.profileLocale);
   const client = queryClient ?? getQueryClient();
   return (
