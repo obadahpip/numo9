@@ -1,7 +1,7 @@
 // Y-01-T18 / T19: native modules of the auth layer, for every Jest file.
 // - expo-secure-store: an in-memory keychain. Items written with `requireAuthentication` live
 //   apart and behave like the real ones: reading them "shows the prompt" (outcome set with
-//   __setMockAuthOutcome), and __invalidateBiometricItems() drops them the way a new fingerprint
+//   __setAuthOutcome), and __invalidateBiometricItems() drops them the way a new fingerprint
 //   invalidates the keychain item (the read then returns null). Same exports as the data layer's
 //   mock (21-data-layer.ts), so either file can be loaded last.
 // - expo-local-authentication: a phone with Face ID enrolled; tests change it with __setState.
@@ -47,7 +47,7 @@ jest.mock("expo-secure-store", () => {
       authItems.clear();
       outcome = "ok";
     },
-    __setMockAuthOutcome: (next: MockAuthOutcome) => {
+    __setAuthOutcome: (next: MockAuthOutcome) => {
       outcome = next;
     },
     __invalidateBiometricItems: () => authItems.clear(),

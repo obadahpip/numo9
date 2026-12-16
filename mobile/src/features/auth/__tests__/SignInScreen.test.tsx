@@ -44,7 +44,7 @@ test("password autofill hints on the fields", async () => {
   expect(screen.getByLabelText("Password").props.secureTextEntry).toBe(false);
 });
 
-test("success: token endpoint form, then the device is registered, then Home", async () => {
+test("success: token endpoint form, device registered, then 'Use Face ID next time?'", async () => {
   let form: Record<string, string> = {};
   let language: string | null = null;
   let device: unknown = null;
@@ -62,7 +62,8 @@ test("success: token endpoint form, then the device is registered, then Home", a
   );
   const { session, storage } = await setup();
   await signIn(" dana@maple.ca ");
-  expect(await screen.findByTestId("route-home")).toBeTruthy();
+  expect(await screen.findByTestId("enable-biometrics")).toBeTruthy();
+  expect(screen.getByText("Use Face ID next time?")).toBeTruthy();
   expect(form).toEqual({
     grant_type: "password",
     client_id: "numo9-mobile",
@@ -181,7 +182,7 @@ test("unverified email → 'Verify your email' with resend, then continue once v
 
   verified = true;
   await fireEvent.press(screen.getByTestId("verify-email-continue"));
-  expect(await screen.findByTestId("route-home")).toBeTruthy();
+  expect(await screen.findByTestId("enable-biometrics")).toBeTruthy();
 });
 
 test("unverified: 'Use a different account' goes back and forgets the password", async () => {

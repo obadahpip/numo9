@@ -19,7 +19,7 @@ import * as LocalAuthentication from "expo-local-authentication";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 
-export const MARKER_KEY = "numo9.auth.biometricMarker";
+const MARKER_KEY = "numo9.auth.biometricMarker";
 
 export interface BiometricEnvironment {
   hasHardware: boolean;

@@ -125,7 +125,7 @@ const INITIAL: SessionState = {
 export function createSession(options: SessionOptions = {}): Session {
   const storage = options.storage ?? expoSecureStorage;
   const biometrics = options.biometrics ?? expoBiometrics;
-  const now = options.now ?? Date.now;
+  const now = options.now ?? (() => Date.now());
   let locale: MobileLocale = FALLBACK_LOCALE;
   const http =
     options.http ??

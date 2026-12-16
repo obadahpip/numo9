@@ -9,7 +9,7 @@ import type { DeviceRegistration } from "./http";
 import { KEYS, type SecureStorage } from "./storage";
 
 /** The installation id (made once, kept in the keychain, kept at sign-out). */
-export async function installationId(storage: SecureStorage): Promise<string> {
+async function installationId(storage: SecureStorage): Promise<string> {
   const existing = await storage.get(KEYS.installationId);
   if (existing !== null) return existing;
   const id = Crypto.randomUUID();

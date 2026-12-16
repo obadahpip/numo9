@@ -30,6 +30,9 @@ export const BRAND = {
   white: "#FFFFFF",
 };
 
+/** iOS Face ID purpose string (Y-01-T19), shown by the system the first time Face ID is used. */
+export const FACE_ID_PURPOSE = "Numo9 uses Face ID to unlock the app instead of your password.";
+
 export function appVariant(value: string | undefined): AppVariant {
   return value === "development" || value === "preview" ? value : "production";
 }
@@ -85,6 +88,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           dark: { image: "./assets/splash-icon.png", backgroundColor: BRAND.black },
         },
       ],
+      // Y-01-T19: biometric unlock. Face ID needs its purpose string (the system shows it once);
+      // the unlock marker lives in the keychain behind the current biometric set.
+      ["expo-local-authentication", { faceIDPermission: FACE_ID_PURPOSE }],
+      ["expo-secure-store", { faceIDPermission: FACE_ID_PURPOSE }],
       [
         "expo-notifications",
         {

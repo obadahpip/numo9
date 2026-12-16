@@ -5,7 +5,7 @@ export const LOCK_TIMEOUT_OPTIONS = [1, 5, 15] as const;
 export type LockTimeoutMinutes = (typeof LOCK_TIMEOUT_OPTIONS)[number];
 export const DEFAULT_LOCK_TIMEOUT: LockTimeoutMinutes = 5;
 
-export function isLockTimeout(value: unknown): value is LockTimeoutMinutes {
+function isLockTimeout(value: unknown): value is LockTimeoutMinutes {
   return LOCK_TIMEOUT_OPTIONS.includes(value as LockTimeoutMinutes);
 }
 

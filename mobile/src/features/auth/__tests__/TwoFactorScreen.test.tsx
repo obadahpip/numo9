@@ -69,7 +69,7 @@ test("mfa_required → wrong code shows the message → correct code continues",
   expect(screen.getByLabelText("Authentication code").props.value).toBe("");
 
   await fireEvent.changeText(screen.getByLabelText("Authentication code"), "123 456");
-  expect(await screen.findByTestId("route-home")).toBeTruthy();
+  expect(await screen.findByTestId("enable-biometrics")).toBeTruthy();
   expect(otps).toEqual(["111111", GOOD]);
   expect(session.store.getState().status).toBe("signedIn");
 });
@@ -123,7 +123,7 @@ test("recovery code instead of the app", async () => {
 
   await fireEvent.changeText(screen.getByLabelText("Recovery code"), RECOVERY);
   await fireEvent.press(screen.getByTestId("two-factor-submit"));
-  expect(await screen.findByTestId("route-home")).toBeTruthy();
+  expect(await screen.findByTestId("enable-biometrics")).toBeTruthy();
   expect(otps).toEqual(["zzzzz-zzzzz", RECOVERY]);
 });
 

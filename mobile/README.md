@@ -273,3 +273,60 @@ I18n and theme sit outside the boundary so the crash screen is translated and th
 forced-update gate comes before sign-in (the config needs no auth); `PrivacyShield` is the last
 visual layer so it covers everything. After sign-in call `setTelemetryUser({ id, name, email })`,
 on sign-out `clearTelemetryUser()`.
+
+## Sign-in, session and app lock (Y-01-T16…T19)
+
+`@/auth` (session, tokens, keychain) and `@/features/auth` (screens); routes in `app/(auth)/`
+(`/sign-in`, `/verify-email`, `/two-factor`, `/unlock`, `/enable-biometrics`). The root layout
+must mount `<SessionProvider>` (inside `I18nProvider`) above them; the shell routes on
+`useSession((s) => s.status)`.
+
+- **Backend contract** (`numo9.mobile`): native sign-in = `POST /oauth/token/` form-encoded,
+  `grant_type=password`, `client_id=numo9-mobile`, `scope=mobile`, `username`, `password`,
+  optional `otp` (TOTP or recovery code). Errors are OAuth errors with Numo9's `code`
+  (`auth.invalid_credentials`, `auth.email_unverified`, `auth.mfa_required`, `auth.mfa_invalid`,
+  `auth.account_locked` → 429 + `Retry-After`, `auth.captcha_required`) → `AuthError.kind`.
+  `Accept-Language` follows the app's language. Refresh = `grant_type=refresh_token` (rotates;
+  reusing an old refresh token revokes the whole sign-in). After a sign-in the app registers the
+  installation (`POST /api/v1/mobile/devices`, binding the device to the sign-in's token family);
+  sign-out = `DELETE /api/v1/mobile/devices/{id}` (revokes every token of that sign-in), or —
+  when no device was registered — RFC 7009 `POST /oauth/revoke/` of the refresh token. These
+  endpoints are not in `schema.d.ts` yet: `src/auth/http.ts` is a small typed fetch wrapper.
+- **No "Sign in with the web" (PKCE)**: the backend allows only the `password` and
+  `refresh_token` grants for `numo9-mobile` (`numo9.mobile.oauth.GRANTS`; the client has no
+  redirect URI), so the authorization-code flow is not available for this client. The native
+  screen is the only sign-in; expo-auth-session is not used. Adding PKCE needs the backend to
+  allow `authorization-code` + a `numo9://` redirect URI for the client first.
+- **Verify your email / resend**: the backend sends a new verification link every time an
+  unverified person signs in, so "Send the link again" and "I've opened the link" repeat the
+  sign-in with the credentials kept in memory (never stored).
+- **Keychain only** (`src/auth/storage.ts`, expo-secure-store,
+  `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`): refresh token, installation id, registered device id,
+  email, app-lock settings. The access token stays in memory. Sign-out deletes all of it but the
+  installation id, then runs the hooks of `registerSignOutHook(fn)` (query cache, org store, send
+  queue purge) — every hook runs even if one throws.
+- **TokenProvider** (`tokenProvider`, or `session.tokens`): refreshes an expired access token
+  before the request (one refresh shared by every caller); the transport's own single-flight
+  401 refresh is reused. A second refresh within 5 s returns the new token (never two rotations
+  in a row). Offline / 5xx during a refresh keeps the session; a refused refresh token signs out
+  (`endedReason: "session_ended"`, explained on the sign-in screen).
+- **Session states** (zustand): `restoring` (start-up), `signedOut`, `needsTwoFactor`, `locked`,
+  `signedIn`.
+- **2FA**: one code field with one-time-code autofill (`textContentType="oneTimeCode"`, Android
+  `autoComplete="sms-otp"`), 6 digits submit by themselves; recovery-code mode. "Attempts left"
+  is shown when the token endpoint sends `remaining_attempts` — the backend does not send it
+  today (the lockout after 5 failures is shown with its wait).
+- **Biometric unlock** (`src/auth/biometrics.ts`): offered once after a full sign-in ("Use Face
+  ID next time?"; "Not now" is remembered). Enrolment writes a random marker into a keychain item
+  with `requireAuthentication` — iOS `biometryCurrentSet`, Android Keystore key invalidated by a
+  new enrolment — so a changed biometric set makes the item unreadable → biometric unlock is
+  switched off and the **Numo9 password** is required (then offered again). Also compared without
+  a prompt: enrolled level and sensor types recorded at enrolment. Not detectable on devices
+  whose Keystore keys survive a new enrolment: adding a finger of the same kind (documented gap).
+  Fallbacks: password (a full sign-in at the token endpoint, 2FA included), the phone's passcode
+  only after the OS locked the sensor out. App lock = biometric unlock on: cold start → locked;
+  background ≥ 1 / 5 / 15 min (default 5, `AppLockSettings`) → locked. Without biometric unlock
+  the app does not lock itself (the phone's own lock applies).
+- Strings: namespace `mobileAuth` plus the web's `auth.*` texts. Tests: `src/test/auth.ts`
+  (`createTestSession`, `fakeBiometrics`, `tokenEndpoint`, `devicesEndpoint`),
+  `src/test/authFlow.tsx`, native mocks in `src/test/setup/25-auth.ts`.

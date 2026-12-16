@@ -29,7 +29,7 @@ export const KEYS = {
 } as const;
 
 /** Everything a sign-out removes (the installation id stays: it names this installation). */
-export const SESSION_KEYS: readonly string[] = [
+const SESSION_KEYS: readonly string[] = [
   KEYS.refreshToken,
   KEYS.deviceId,
   KEYS.email,

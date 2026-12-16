@@ -50,7 +50,7 @@ export function createTokenManager({
   http,
   storage,
   onSessionEnded,
-  now = Date.now,
+  now = () => Date.now(),
 }: TokenManagerOptions): TokenManager {
   let access: AccessToken | null = null;
   let lastIssuedAt = Number.NEGATIVE_INFINITY;
