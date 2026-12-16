@@ -6,11 +6,14 @@
  * Composable: pass `wrappers` (outermost first) for extra providers a test needs, or extend
  * `AppTestProviders` here when a new app-wide provider (query client, auth…) is added.
  */
+import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { render, type RenderOptions } from "@testing-library/react-native";
-import type { ComponentType, ReactElement, ReactNode } from "react";
+import { useState, type ComponentType, type ReactElement, type ReactNode } from "react";
 
 import { I18nProvider, type I18nInstance, type MobileLocale } from "@/i18n";
 import { ThemeProvider, type ColorScheme } from "@/theme";
+
+import { createTestQueryClient } from "./query";
 
 export type TestWrapper = ComponentType<{ children: ReactNode }>;
 
@@ -25,6 +28,8 @@ export interface ProvidersOptions {
   colorScheme?: ColorScheme;
   /** The phone's text size (1 = 100 %, 2 = 200 %); default 1. */
   fontScale?: number;
+  /** TanStack Query client (Y-01-T22); default a fresh createTestQueryClient() per render. */
+  queryClient?: QueryClient;
 }
 
 export type RenderWithProvidersOptions = ProvidersOptions & Omit<RenderOptions, "wrapper">;
@@ -37,7 +42,9 @@ export function AppTestProviders({
   i18n,
   colorScheme = "light",
   fontScale = 1,
+  queryClient,
 }: ProvidersOptions & { children: ReactNode }): ReactElement {
+  const [defaultClient] = useState(createTestQueryClient);
   const inner = wrappers.reduceRight<ReactNode>(
     (acc, Wrapper) => <Wrapper>{acc}</Wrapper>,
     children,
@@ -45,7 +52,7 @@ export function AppTestProviders({
   return (
     <I18nProvider locale={locale} instance={i18n}>
       <ThemeProvider colorScheme={colorScheme} fontScale={fontScale}>
-        {inner}
+        <QueryClientProvider client={queryClient ?? defaultClient}>{inner}</QueryClientProvider>
       </ThemeProvider>
     </I18nProvider>
   );
@@ -66,11 +73,12 @@ export async function renderWithProviders(
     i18n,
     colorScheme,
     fontScale,
+    queryClient,
     ...renderOptions
   }: RenderWithProvidersOptions = {},
 ) {
   return render(ui, {
     ...renderOptions,
-    wrapper: providersWrapper({ locale, wrappers, i18n, colorScheme, fontScale }),
+    wrapper: providersWrapper({ locale, wrappers, i18n, colorScheme, fontScale, queryClient }),
   });
 }

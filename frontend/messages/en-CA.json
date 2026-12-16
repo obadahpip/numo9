@@ -16515,5 +16515,58 @@
       "positive": "plus {amount}",
       "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {US dollar} other {US dollars}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {pound} other {pounds}}} other {{code}}}"
     }
+  },
+  "mobileData": {
+    "cache": {
+      "updated": "Updated {time}"
+    },
+    "online": {
+      "needsConnection": "Needs connection"
+    },
+    "queue": {
+      "added": "Added {time}",
+      "delete": "Delete",
+      "deleteConfirm": {
+        "addedRow": "Added",
+        "confirm": "Delete",
+        "detailsRow": "Details",
+        "itemRow": "Item",
+        "message": "It hasn’t reached Numo9 yet. Deleting it removes it from this phone for good.",
+        "title": "Delete this item?"
+      },
+      "deleteLabel": "Delete {item}",
+      "deleted": "Item deleted",
+      "empty": {
+        "body": "Everything you submitted has reached Numo9.",
+        "title": "Nothing waiting to send"
+      },
+      "intro": "Photos, uploads and drafts you submitted are sent from here, once each, as soon as there is a connection.",
+      "reason": {
+        "generic": "Numo9 couldn’t accept this item.",
+        "unreachable": "Couldn’t reach Numo9 after several tries.",
+        "willRetry": "Not sent yet. Trying again automatically."
+      },
+      "reference": "Ref: {code}",
+      "retry": "Retry",
+      "retryHint": "Sends this item again",
+      "retryLabel": "Retry {item}",
+      "sendNow": "Send now",
+      "status": {
+        "done": "Sent",
+        "failed": "Failed",
+        "pending": "Waiting",
+        "sending": "Sending"
+      },
+      "summary": "{count, plural, =0 {Everything is sent.} one {# item waiting to send} other {# items waiting to send}}",
+      "title": "Waiting to send",
+      "type": {
+        "captureUpload": "Receipt or bill",
+        "expenseDraft": "Expense claim draft",
+        "invoiceDraft": "Invoice draft",
+        "leaveDraft": "Leave request draft",
+        "other": "Item",
+        "timesheetEntry": "Timesheet entry"
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2464   Remaining: 323   Progress: 88.41%
+TOTAL ATOMIC TASKS: 2787   Completed: 2465   Remaining: 322   Progress: 88.45%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3184,7 +3184,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-01-T19 — Biometric enrolment prompt + unlock (expo-local-authentication), PIN/password fallback, background timeout setting (1/5/15 min), invalidate on biometric set change
 ❌ Y-01-T20 — Authenticated shell: role-aware root layout (owner tabs / employee tabs / role switcher), header with org avatar, search, bell
 ❌ Y-01-T21 — Org switcher sheet: list user's orgs (/api/v1/me/organisations) with role, trial/demo/founding labels, search when > 7; persist last org; query cache keyed by org id (no cross-org cache reuse)
-❌ Y-01-T22 — Query layer: TanStack Query with MMKV encrypted persister (key from secure store), stale times per resource, "last updated" timestamp, purge on logout/org removal
+✅ Y-01-T22 — Query layer: TanStack Query with MMKV encrypted persister (key from secure store), stale times per resource, "last updated" timestamp, purge on logout/org removal   [TanStack Query + encrypted MMKV persister (key in secure store), keys scoped by user + org, stale times, "Updated 10:42", purgeAll/purgeOrg; org store; query.test 11 + org.test 4]
 ❌ Y-01-T23 — Offline write queue: MMKV-backed queue of typed jobs (capture upload, expense draft, leave draft, timesheet entry, invoice draft) with idempotency key, retry with exponential backoff, per-item status, flush on NetInfo reconnect and background fetch
 ❌ Y-01-T24 — Upload queue screen (list, retry, delete pending with confirm)
 ❌ Y-01-T25 — Online-only action guard hook useOnlineAction() → disables ledger-affecting buttons offline with explanation

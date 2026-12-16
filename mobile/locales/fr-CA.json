@@ -495,6 +495,59 @@
       "historyLabel": "{kind} du {date}"
     }
   },
+  "mobileData": {
+    "cache": {
+      "updated": "Mis à jour à {time}"
+    },
+    "online": {
+      "needsConnection": "Connexion requise"
+    },
+    "queue": {
+      "added": "Ajouté à {time}",
+      "delete": "Supprimer",
+      "deleteConfirm": {
+        "addedRow": "Ajouté",
+        "confirm": "Supprimer",
+        "detailsRow": "Détails",
+        "itemRow": "Élément",
+        "message": "Il n’est pas encore parvenu à Numo9. Le supprimer le retire définitivement de ce téléphone.",
+        "title": "Supprimer cet élément?"
+      },
+      "deleteLabel": "Supprimer {item}",
+      "deleted": "Élément supprimé",
+      "empty": {
+        "body": "Tout ce que vous avez soumis est parvenu à Numo9.",
+        "title": "Rien en attente d’envoi"
+      },
+      "intro": "Les photos, téléversements et brouillons que vous avez soumis partent d’ici, une seule fois chacun, dès qu’une connexion est disponible.",
+      "reason": {
+        "generic": "Numo9 n’a pas pu accepter cet élément.",
+        "unreachable": "Impossible de joindre Numo9 après plusieurs tentatives.",
+        "willRetry": "Pas encore envoyé. Nouvel essai automatique."
+      },
+      "reference": "Réf. : {code}",
+      "retry": "Réessayer",
+      "retryHint": "Envoie cet élément de nouveau",
+      "retryLabel": "Réessayer : {item}",
+      "sendNow": "Envoyer maintenant",
+      "status": {
+        "done": "Envoyé",
+        "failed": "Échec",
+        "pending": "En attente",
+        "sending": "Envoi en cours"
+      },
+      "summary": "{count, plural, =0 {Tout a été envoyé.} one {# élément en attente d’envoi} other {# éléments en attente d’envoi}}",
+      "title": "En attente d’envoi",
+      "type": {
+        "captureUpload": "Reçu ou facture fournisseur",
+        "expenseDraft": "Brouillon de note de frais",
+        "invoiceDraft": "Brouillon de facture",
+        "leaveDraft": "Brouillon de demande de congé",
+        "other": "Élément",
+        "timesheetEntry": "Saisie de feuille de temps"
+      }
+    }
+  },
   "mobileUi": {
     "amount": {
       "hidden": "Montant masqué",
