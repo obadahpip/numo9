@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2476   Remaining: 311   Progress: 88.84%
+TOTAL ATOMIC TASKS: 2787   Completed: 2477   Remaining: 310   Progress: 88.88%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3263,7 +3263,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 [Y-03]
 ❌ Y-03-T01 — Figma: employee wireframes for all employee screens (iOS/Android), flows 8–10
 ❌ Y-03-T02 — Figma: hi-fi EN/FR + 200 % variants, prototype
-❌ Y-03-T03 — Backend: confirm/extend self-service endpoints under /api/v1/me/employee/* (stubs, slips, leave balances/requests, claims, timesheets) scoped to request.user.employee per org
+✅ Y-03-T03 — Backend: confirm/extend self-service endpoints under /api/v1/me/employee/* (stubs, slips, leave balances/requests, claims, timesheets) scoped to request.user.employee per org   [/api/v1/me/employee/* (stubs, slips by year, leave + preview, claims + mileage rate, timesheets, profile without SIN, bank •••123); 21-route sweep → 404 for another employee; terminated read-only; pytest 10]
 ❌ Y-03-T04 — Employee Home: next pay date, latest stub summary (net pay, hidden by privacy mode), leave balances, pending requests, running timer card
 ❌ Y-03-T05 — Pay stubs list grouped by year with net pay and pay date
 ❌ Y-03-T06 — Pay stub detail: earnings, taxable benefits, deductions (CPP, CPP2, EI or QPP/QPIP, federal/provincial tax), net, YTD columns, employer contributions info
