@@ -94,6 +94,18 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           color: BRAND.darkYellow,
         },
       ],
+      // Y-01-T30: Sentry's Expo plugin (ships in @sentry/react-native) uploads the source maps and
+      // native debug files of EAS builds (SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT in the EAS
+      // environment). Without a token (local / dev builds) the upload step is turned off.
+      [
+        "@sentry/react-native/expo",
+        {
+          disableAutoUpload: !process.env.SENTRY_AUTH_TOKEN,
+          url: process.env.SENTRY_URL ?? "https://sentry.io/",
+          ...(process.env.SENTRY_ORG ? { organization: process.env.SENTRY_ORG } : {}),
+          ...(process.env.SENTRY_PROJECT ? { project: process.env.SENTRY_PROJECT } : {}),
+        },
+      ],
     ],
     experiments: { typedRoutes: true },
     // ADR-0025: one update stream per store release — an OTA update reaches only binaries of the
@@ -109,6 +121,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(easProjectId ? { eas: { projectId: easProjectId } } : {}),
       variant,
       apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? null,
+      // Y-01-T30: the Sentry DSN (public by design; no DSN → telemetry off).
+      sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? process.env.SENTRY_DSN ?? null,
     },
   };
 };

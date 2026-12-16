@@ -171,3 +171,28 @@ params: { path: { org: orgId } }, body: payload, headers })))` — `headers` car
   manager, background task); `setNetworkOnline()` / `goOnline()` (`src/test/net.ts`);
   `renderWithProviders(ui, { queryClient })` wraps a `QueryClientProvider` (fresh
   `createTestQueryClient()` by default).
+
+## Telemetry (Y-01-T30) — `@/telemetry`
+
+Sentry React Native (errors, performance, release health). `initTelemetry()` once at module scope
+of the root layout; without a DSN (`EXPO_PUBLIC_SENTRY_DSN` → `extra.sentryDsn`) it is off and
+every call is a no-op. `release` = `currentReleaseName()` (`ca.numo9.app@<version>+<build>`, the
+SDK default — never override), `environment` = APP_VARIANT, traces 20 % in production, 100 % in
+preview, 0 in development. No screenshots, view hierarchy, replay or default PII.
+
+- **Scrubbing** (`src/telemetry/scrub.ts`, `beforeSend` / `beforeSendTransaction` /
+  `beforeBreadcrumb`): amounts (`$1,017.00`, `1 017,00 $`, `"1250.00"`), emails, phones, SIN
+  (9 digits, grouped or not), bank / card numbers, postal codes, tokens, every URL query string
+  and fragment, values under sensitive keys (`email`, `firstName`, `amount`, `bankAccount`…),
+  device and server names. UUIDs and `mob-…` request ids are kept for support. A typed `ApiError`
+  is sent as `"<Name> <status> <code>"` + tags `api.status`, `api.code`, `request_id` — never its
+  message (user text).
+- **User**: `setTelemetryUser({ id, name, email })` after sign-in sends only SHA-256(`numo9:<id>`)
+  (expo-crypto) and registers the name/email as known values removed from all text (names match no
+  pattern); `clearTelemetryUser()` on sign-out.
+- `reportError(error, context)` → Sentry event id (or null); `wrapRoot` = `Sentry.wrap`.
+- **Source maps**: `metro.config.js` uses `getSentryExpoConfig` (Debug IDs); the
+  `@sentry/react-native/expo` plugin in `app.config.ts` uploads during EAS Build when
+  `SENTRY_AUTH_TOKEN` (+ `SENTRY_ORG`, `SENTRY_PROJECT`, optional `SENTRY_URL`) is set, and is
+  turned off without a token. OTA updates: `sentry-expo-upload-sourcemaps dist`
+  (docs/mobile/release-runbook.md).
