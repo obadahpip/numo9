@@ -391,6 +391,7 @@ BillHistoryEvent = _obj(
 BillApproval = _obj(
     "MobileBillApproval",
     id=S.UUIDField(),
-    approval=_obj("MobileBillApprovalRow", allow_null=True, **copy.deepcopy(BILL_ROW)),
+    # Same component as the list rows (one class, so the schema has one MobileBillApprovalRow).
+    approval=type(BillApprovalRow)(allow_null=True),
     history=_many(BillHistoryEvent),
 )
