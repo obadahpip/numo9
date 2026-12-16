@@ -29,6 +29,10 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["inventory/insights", "mobileMore.titles.insights"],
   ["inventory/reorder", "mobileMore.titles.reorder"],
   ["invoices/[id]", "invoice"],
+  // Y-02-T13: the invoice screens' targets (create / edit / send are placeholders, Y-02-T16…T18)
+  ["invoices/new", "invoice"],
+  ["invoices/[id]/edit", "invoice"],
+  ["invoices/[id]/send", "invoice"],
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],
   ["slips/[id]", "slip"],

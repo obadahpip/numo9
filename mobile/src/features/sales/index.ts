@@ -1,2 +1,5 @@
-// Y-01-T20: the sales feature's screens (placeholders until the feature lands).
-export { SalesTab, InvoiceDetailScreen } from "./placeholders";
+// Y-01-T20: the sales feature's screens; Y-02-T12…T21: invoices list and detail.
+export { InvoiceDetailScreen } from "./placeholders";
+export { InvoicesListScreen as SalesTab } from "./invoices/InvoicesListScreen";
+export { InvoiceCreateScreen, InvoiceEditScreen, InvoiceSendScreen } from "./invoices/placeholders";
+export { invoiceRoutes, useInvoiceSendAction } from "./invoices/navigation";
