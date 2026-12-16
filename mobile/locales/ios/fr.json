@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Numo9 utilise l’appareil photo pour photographier les reçus et les factures fournisseurs de votre organisation.",
+    "NSFaceIDUsageDescription": "Numo9 utilise Face ID pour déverrouiller l’application au lieu de votre mot de passe.",
+    "NSPhotoLibraryUsageDescription": "Numo9 ouvre vos photos lorsque vous choisissez l’image d’un reçu ou d’une facture fournisseur à téléverser."
+  }
+}

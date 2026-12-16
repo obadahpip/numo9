@@ -250,6 +250,17 @@ refresh }`; `compareVersions` (semver, missing parts = 0, pre-release < release)
 - `useScreenCaptureBlock(enabled?)` on SIN / bank / pay stub / T4 screens (expo-screen-capture,
   per-screen key; Android FLAG_SECURE also blanks the recents preview).
 
+## Store privacy declarations (Y-04-T07)
+
+- `docs/mobile/privacy-declarations.md` — the data inventory and the App Privacy / Data safety
+  answers. A change that sends a new kind of data, adds a native module or a permission updates it
+  (and `PRIVACY_MANIFEST` in `app.config.ts`) in the same pull request; never through OTA.
+- iOS permission texts: `locales/ios/{en,fr}.json` (`{ "ios": { "<Info.plist key>": "…" } }`,
+  hand-written — not exported from the web catalogues); English is also the plugins' text.
+- `pnpm privacy:check` (`scripts/privacy-scan.mjs`) — required-reason APIs of every linked native
+  module vs the app's privacy manifest; run after an SDK upgrade. `src/__tests__/privacy.test.ts`
+  runs it.
+
 ## Errors and refusal screens (Y-01-T32) — `@/errors`
 
 - `QueryErrorView({ error, onRetry, compact, org, canManage, onOpenWeb, onBack })` /
