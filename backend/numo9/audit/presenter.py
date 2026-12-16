@@ -44,6 +44,8 @@ ACTION_LABELS: dict[str, Promise] = {
     "auth.recovery_codes.created": _("Recovery codes created"),
     "auth.recovery_codes.regenerated": _("Recovery codes replaced"),
     "auth.recovery_codes.removed": _("Recovery codes removed"),
+    "mobile.device.registered": _("Mobile device signed in"),  # Y-01-T14
+    "mobile.device.revoked": _("Mobile device signed out"),
     "tenancy.invitation.created": _("Invitation sent"),
     "tenancy.invitation.resent": _("Invitation sent again"),
     "tenancy.invitation.revoked": _("Invitation cancelled"),

@@ -10,7 +10,10 @@ Mounted in ``numo9/accounts/urls.py`` at the same paths as allauth's own views, 
 - login answers with the status the error means (A-02-T03): ``401`` for a wrong email or
   password (allauth says ``400``), ``429`` with ``Retry-After`` when the account is locked or the
   IP is rate limited; malformed input stays ``400``;
-- the session list (A-02-T07) adds a readable ``device`` to each of allauth's sessions.
+- the session list (A-02-T07) adds a readable ``device`` to each of allauth's sessions, and lists
+  the devices signed in to the native app (Y-01-T14) as rows with **negative** ids ("iPhone 15 ·
+  Numo9 1.0.0", ``kind = "mobile"``); ending such a row signs that device out
+  (``numo9.mobile.devices``) — allauth's own sessions keep their ids and behaviour.
 """
 
 from __future__ import annotations
@@ -88,12 +91,46 @@ class ManageTOTPView(headless_mfa.ManageTOTPView):  # type: ignore[misc]  # alla
 
 
 class SessionsView(headless_sessions.SessionsView):  # type: ignore[misc]  # allauth is untyped
-    """Session registry (A-02-T07): allauth's list, plus a readable ``device`` per session."""
+    """Session registry (A-02-T07): allauth's list, plus a readable ``device`` per session and
+    the person's app devices (Y-01-T14)."""
+
+    _device_rows: list[int] = []
+
+    def handle_input(self, data: Any) -> HttpResponse | None:
+        from numo9.mobile.devices import is_device_row
+
+        self._device_rows = []
+        if self.request.method == "DELETE" and isinstance(data, dict):
+            ids = data.get("sessions")
+            if isinstance(ids, list) and any(is_device_row(value) for value in ids):
+                self._device_rows = [value for value in ids if is_device_row(value)]
+                rest = [value for value in ids if not is_device_row(value)]
+                if not rest:  # only app devices: nothing for allauth to validate
+                    self.input = None
+                    return None
+                data = {**data, "sessions": rest}
+        result: HttpResponse | None = super().handle_input(data)
+        return result
+
+    def delete(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        from numo9.mobile.devices import revoke_rows
+
+        if self._device_rows:
+            revoke_rows(request.user, self._device_rows)
+        if self.input is None:
+            return self._respond_session_list()
+        response: HttpResponse = super().delete(request, *args, **kwargs)
+        return response
 
     def _respond_session_list(self) -> HttpResponse:
+        from numo9.mobile.devices import session_rows
+
         response: HttpResponse = super()._respond_session_list()
         payload = json.loads(response.content)
         for row in payload.get("data", []):
             row["device"] = device_name(row.get("user_agent", ""))
+            row["kind"] = "browser"
+        if self.request.user.is_authenticated:
+            payload.setdefault("data", []).extend(session_rows(self.request.user))
         response.content = json.dumps(payload).encode()
         return response

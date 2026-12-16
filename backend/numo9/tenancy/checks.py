@@ -249,6 +249,9 @@ PLATFORM_MODELS: frozenset[str] = frozenset(
         "support.DataAccessGrant",
         "support.IntegrityRun",
         "support.WarrantyAdjustment",
+        # Native app (Y-01-T14): the devices a person signed in on — platform records about the
+        # person (one app for all their organisations), no organisation's data.
+        "mobile.MobileDevice",
     }
 )
 

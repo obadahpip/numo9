@@ -118,6 +118,7 @@ INSTALLED_APPS = [
     "numo9.portal",  # O-05 client portal (the free Client portal set)
     "numo9.companion_apps",  # W-02 companion-app registry, Numo9-owned apps only (ADR-0022)
     "numo9.support",  # T-05H hypercare & warranty: Report a problem, SLA, integrity, data fixes
+    "numo9.mobile",  # Y-01 native mobile app: devices, first-party OAuth client, config, push
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -167,6 +168,10 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     # Session registry: records each session's IP, user agent and last-seen time (A-02-T07).
     "allauth.usersessions.middleware.UserSessionsMiddleware",
+    # Native app (Y-01-T14, T33): a first-party OAuth access token signs the request in on the
+    # internal API (/api/v1/), and "X-Client: numo9-mobile/<version> (<platform>)" is noted for
+    # the audit log; before the 2FA policy, which then applies to app requests too.
+    "numo9.mobile.middleware.MobileClientMiddleware",
     # 2FA policy: platform owners and (when their practice requires it) practice admins can't
     # use the API until they enrol (A-02-T06).
     "numo9.accounts.twofactor_policy.TwoFactorEnforcementMiddleware",
@@ -241,6 +246,13 @@ AUTH_USER_MODEL = "accounts.User"
 # (A-03-T05; system check rbac.E001-E004). Organisation-scoped endpoints add
 # IsOrgMemberOrAssigned first (404 on foreign data).
 REST_FRAMEWORK = {
+    # Bearer access tokens of the first-party mobile app (Y-01-T14) first, then the web app's
+    # session (CSRF enforced as before) — DRF's defaults otherwise.
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "numo9.mobile.auth.MobileTokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": [
         "numo9.rbac.drf.RequiresPermission",
         # Read-only organisation: unsafe methods 402 except billing/exports (U-03-T08).
@@ -495,6 +507,12 @@ OAUTH2_PROVIDER = {
     ],
     "OAUTH2_VALIDATOR_CLASS": "numo9.public_api.oauth.Numo9OAuth2Validator",
 }
+
+# ---- native mobile app (Y-01) --------------------------------------------------------------------
+# The app's first-party OAuth client (Y-01-T14): a public client (no secret) created by the data
+# migration numo9/mobile/migrations/0002; it signs in with email + password (+ TOTP) at
+# /oauth/token/ and its access tokens work on the internal API (/api/v1/) only.
+NUMO9_MOBILE_OAUTH_CLIENT_ID = env_str("NUMO9_MOBILE_OAUTH_CLIENT_ID", "numo9-mobile")
 
 # Overridden per environment.
 DATABASES: dict[str, Any] = {}

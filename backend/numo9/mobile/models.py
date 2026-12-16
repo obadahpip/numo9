@@ -1,0 +1,93 @@
+"""Models of the native app (Y-01).
+
+``MobileDevice`` (Y-01-T14) — one installation of the Numo9 app that a person signed in on. It is
+**not** an organisation's record (a person uses one app for all their organisations, ADR-005):
+a platform model, on the tenancy allow-list, read only through ``numo9.mobile.devices`` for the
+signed-in person (or by platform jobs).
+
+- ``device_id`` is the installation's own id, made by the app (stable until it is reinstalled);
+  registering again with the same id updates the row (idempotent, one row per person and id);
+- ``token_family`` is the django-oauth-toolkit refresh-token family the app signed in with: it
+  survives every refresh-token rotation, so revoking the device revokes exactly that sign-in's
+  tokens (``RefreshToken.revoke_family``) and an access token finds its device;
+- ``revoked_at`` — signed out from the app, from the device list or from the web app's session
+  list (A-02-T07): the tokens are revoked and the device gets no more pushes;
+- ``push_token`` — the Expo push token (Y-01-T26); ``push_token_revoked_at`` is set when Expo says
+  the token is no longer valid (DeviceNotRegistered) — the device stays signed in.
+"""
+
+from __future__ import annotations
+
+import uuid
+from typing import ClassVar
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+IOS = "ios"
+ANDROID = "android"
+PLATFORMS: tuple[str, ...] = (IOS, ANDROID)
+#: How the platform reads in a device's name ("iPhone 15 · Numo9 1.0.0" uses the model instead).
+PLATFORM_NAMES: dict[str, str] = {IOS: "iOS", ANDROID: "Android"}
+
+
+class MobileDevice(models.Model):
+    """A phone or tablet signed in to the Numo9 app (Y-01-T14): platform, model, OS and app
+    versions, Expo push token, last seen; revoked when signed out from anywhere."""
+
+    public_id = models.UUIDField(_("public ID"), default=uuid.uuid4, unique=True, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="mobile_devices",
+        verbose_name=_("person"),
+    )
+    device_id = models.CharField(_("installation ID"), max_length=128)
+    # ios | android — a check constraint, no choices: the names read the same in both languages.
+    platform = models.CharField(_("platform"), max_length=10)
+    device_model = models.CharField(_("model"), max_length=100, blank=True, default="")
+    os_version = models.CharField(_("system version"), max_length=32, blank=True, default="")
+    app_version = models.CharField(_("app version"), max_length=32)
+    push_token = models.CharField(_("push token"), max_length=255, blank=True, default="")
+    push_token_revoked_at = models.DateTimeField(_("push token rejected"), null=True, blank=True)
+    token_family = models.UUIDField(_("sign-in token family"), null=True, blank=True)
+    last_seen_at = models.DateTimeField(_("last seen"), default=timezone.now)
+    last_ip = models.GenericIPAddressField(_("last IP address"), null=True, blank=True)
+    revoked_at = models.DateTimeField(_("signed out"), null=True, blank=True)
+    created_at = models.DateTimeField(_("created"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("updated"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("mobile device")
+        verbose_name_plural = _("mobile devices")
+        ordering = ("-last_seen_at",)
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(
+                fields=("user", "device_id"), name="mobile_device_unique_user_device_id"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(platform__in=PLATFORMS), name="mobile_device_platform_valid"
+            ),
+        ]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=("token_family",), name="mobile_device_token_family"),
+            models.Index(fields=("push_token",), name="mobile_device_push_token"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user_id} · {self.name}"
+
+    @property
+    def name(self) -> str:
+        """As the session lists show it: "iPhone 15 · Numo9 1.0.0"."""
+        model = self.device_model.strip() or PLATFORM_NAMES.get(self.platform, self.platform)
+        return f"{model} · Numo9 {self.app_version}"
+
+    @property
+    def is_active(self) -> bool:
+        return self.revoked_at is None
+
+    def audit_label(self) -> str:
+        return self.name

@@ -803,6 +803,46 @@ AUTH_TWO_FACTOR_REQUIRED = define(
     ),
     status.HTTP_403_FORBIDDEN,
 )
+# The native app's sign-in at the token endpoint and its bearer tokens (Y-01-T14).
+AUTH_TOKEN_INVALID = define(
+    "auth.token_invalid",
+    _("Your session in the app has ended. Sign in again to continue."),
+    status.HTTP_401_UNAUTHORIZED,
+)
+AUTH_INVALID_CREDENTIALS = define(
+    "auth.invalid_credentials",
+    _("The email address or password isn't right. Check them and try again."),
+)
+AUTH_EMAIL_UNVERIFIED = define(
+    "auth.email_unverified",
+    _("Verify your email address first. We've sent you a link: open it, then sign in again."),
+)
+AUTH_ACCOUNT_LOCKED = define(
+    "auth.account_locked",
+    _(
+        "This account is locked after too many failed sign-in attempts. Try again in "
+        "%(minutes)s minutes, or reset your password to unlock it now."
+    ),
+    status.HTTP_429_TOO_MANY_REQUESTS,
+)
+AUTH_CAPTCHA_REQUIRED = define(
+    "auth.captcha_required",
+    _(
+        "Several sign-in attempts failed for this account. Complete the security check, then "
+        "sign in again."
+    ),
+)
+AUTH_MFA_REQUIRED = define(
+    "auth.mfa_required",
+    _("Enter the 6-digit code from your authenticator app, or one of your recovery codes."),
+)
+AUTH_MFA_INVALID = define(
+    "auth.mfa_invalid",
+    _(
+        "That code didn't work. Enter the current code from your authenticator app, or an "
+        "unused recovery code."
+    ),
+)
 
 # ---- credit limits (B-01-T13, gap-20) -----------------------------------------------------------
 CREDIT_LIMIT_WARNING = _(
