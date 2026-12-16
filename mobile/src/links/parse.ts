@@ -32,6 +32,12 @@ export interface RecordLink {
   orgId: string;
   kind: LinkKind;
   id: string;
+  /**
+   * Y-02-T15: an invoice link that names a revision (`?revision=1` — the web's revision links,
+   * emails and pushes sent while that revision was current). The invoice screen opens the
+   * CURRENT revision and says it was updated ("Updated to 101-2") when they differ.
+   */
+  revision?: number;
 }
 
 /** Web domains whose links open in the app (Associated Domains / App Links, app.config.ts). */
@@ -127,11 +133,30 @@ export function linkPathOf(input: string): string | null {
   }
 }
 
+/** `?revision=n` of an invoice link (a whole number), else undefined. */
+function revisionOf(path: string): number | undefined {
+  const query = path.split("#")[0]?.split("?")[1];
+  if (!query) return undefined;
+  const raw = new URLSearchParams(query).get("revision");
+  return raw !== null && /^\d{1,4}$/.test(raw) ? Number(raw) : undefined;
+}
+
+function withRevision(link: RecordLink, path: string): RecordLink {
+  if (link.kind !== "invoices") return link;
+  const revision = revisionOf(path);
+  return revision === undefined ? link : { ...link, revision };
+}
+
 /** A record link from any supported form, else null. */
 export function parseRecordLink(input: string | null | undefined): RecordLink | null {
   if (!input) return null;
   const path = linkPathOf(input);
   if (path === null) return null;
+  const link = parseRecordPath(path);
+  return link ? withRevision(link, path) : null;
+}
+
+function parseRecordPath(path: string): RecordLink | null {
   const clean = path.split(/[?#]/)[0]?.replace(/\/+$/, "") ?? "";
   const app = /^\/org\/([^/]+)\/([^/]+)\/([^/]+)$/.exec(clean);
   if (app) {
@@ -157,14 +182,16 @@ export function parseRecordLink(input: string | null | undefined): RecordLink | 
   return null;
 }
 
-/** The app route that resolves a record link: "/org/<org>/<kind>/<id>". */
-export function linkRoute({ orgId, kind, id }: RecordLink): string {
-  return `/org/${orgId}/${kind}/${id}`;
+/** The app route that resolves a record link: "/org/<org>/<kind>/<id>[?revision=n]". */
+export function linkRoute({ orgId, kind, id, revision }: RecordLink): string {
+  const route = `/org/${orgId}/${kind}/${id}`;
+  return revision === undefined ? route : `${route}?revision=${revision}`;
 }
 
-/** The screen of the record ("/bills/<id>"…). */
-export function recordRoute(kind: LinkKind, id: string): string {
-  return RECORD_ROUTES[kind](id);
+/** The screen of the record ("/bills/<id>"…; an invoice keeps the revision its link named). */
+export function recordRoute(kind: LinkKind, id: string, revision?: number): string {
+  const route = RECORD_ROUTES[kind](id);
+  return kind === "invoices" && revision !== undefined ? `${route}?revision=${revision}` : route;
 }
 
 /** The experience a record belongs to (pay stubs, slips, leave → employee). */

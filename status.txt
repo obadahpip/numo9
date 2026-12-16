@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2527   Remaining: 260   Progress: 90.67%
+TOTAL ATOMIC TASKS: 2787   Completed: 2528   Remaining: 259   Progress: 90.71%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3219,7 +3219,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T12 — Invoices list: segmented filters (All, Draft, Awaiting payment, Overdue, Paid, Revised), search, revision badge, amounts with currency code when foreign, infinite scroll, offline cache   [Sales tab invoices list: filters All/Draft/Awaiting payment/Overdue/Paid/Revised with counts equal to the web list tabs (same grouped query, pytest 5), revision badge, foreign currency code, search, infinite scroll; invoicesList.test 8]
 ✅ Y-02-T13 — Invoice detail: current revision header ("Invoice 101-1"), status chip, contact, lines, tax breakdown, totals, payments, activity timeline, sticky action bar (Send, Share pay link, Edit, More) per permissions   [invoice detail at the current revision ("Invoice 101-1" + Revised badge), lines, tax per component, totals, payments, activity, permission-aware action bar, long-press copy; invoiceDetail.test 9]
 ✅ Y-02-T14 — Revision history sheet with diff rows (old/new qty, price, tax, total) from A-04 diffs; tap a superseded revision opens read-only view with "Superseded" banner   [revision history sheet with diff rows (10 → 9, $1,130.00 → $1,017.00, −$113.00), superseded revision read-only with banner; invoiceRevisions.test 5]
-❌ Y-02-T15 — Superseded-link handling: opening an old revision id (push/email) redirects visibly to current with banner "Updated to 101-2"
+✅ Y-02-T15 — Superseded-link handling: opening an old revision id (push/email) redirects visibly to current with banner "Updated to 101-2"   [old revision links open the current revision with "Updated to 101-2", never stale cached data; invoiceLinks + links tests 38]
 ❌ Y-02-T16 — Invoice create: contact picker with create-new (name, email, province), line editor sheet (item search, qty, price, discount), tax preview from G-02 rules via POST /api/v1/invoices/preview, due date chips from terms, save draft (offline-capable via queue)
 ❌ Y-02-T17 — Invoice approve & send: confirm sheet (total, contact email, language), online-only, push/email result
 ❌ Y-02-T18 — Invoice edit → revision: edit form pre-filled from current revision, required reason, confirm sheet explaining revision and payment re-allocation, filed-period late-adjustment message, 409 conflict reload

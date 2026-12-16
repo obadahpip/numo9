@@ -4,6 +4,10 @@
 // sticky action bar (Send · Share pay link · Edit · More) — each action only when the person's
 // permissions (GET my-permissions) and the invoice's status allow it.
 //
+// Y-02-T15: a link that named a revision (`?revision=n` — an email, a push or a web link sent while
+// that revision was current) waits for a FRESH answer (never the speed cache), then shows the
+// current revision with the banner "Updated to 101-2" and "View 101-1" (its read-only view).
+//
 // Navigation targets for the screens built next (Y-02-T16…T18) are in ./navigation.ts.
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState, type ReactNode } from "react";
@@ -51,12 +55,19 @@ const POSTED = new Set(["approved", "sent", "partially_paid", "paid"]);
 export function InvoiceDetailScreen() {
   const theme = useTheme();
   const t = useT("mobileInvoices.detail");
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<{ id?: string; revision?: string }>();
   const id = typeof params.id === "string" ? params.id : null;
+  const linked =
+    typeof params.revision === "string" && /^\d{1,4}$/.test(params.revision)
+      ? Number(params.revision)
+      : null;
   const { activeOrg } = useShell();
   const orgId = activeOrg?.id ?? null;
-  const invoice = useInvoice(orgId, id);
-  const data = invoice.data;
+  const [openedAt] = useState(() => Date.now());
+  const invoice = useInvoice(orgId, id, { alwaysRefetch: linked !== null });
+  // Linked to a revision: only data fetched since the screen opened (never stale data).
+  const fresh = linked === null || invoice.dataUpdatedAt >= openedAt;
+  const data = fresh ? invoice.data : undefined;
   const revised = (data?.revision ?? 0) > 0;
   const revisions = useRevisions(orgId, id, !!data && data.revision !== null);
   const reminders = useInvoiceReminders(orgId, id, !!data && POSTED.has(data.status));
@@ -66,7 +77,7 @@ export function InvoiceDetailScreen() {
   const [history, setHistory] = useState(false);
 
   let content: ReactNode;
-  if (invoice.isPending) {
+  if (invoice.isPending || (!data && invoice.isFetching)) {
     content = (
       <View testID="invoice-loading" style={{ padding: theme.space["4"] }}>
         <SkeletonList rows={6} />
@@ -103,6 +114,14 @@ export function InvoiceDetailScreen() {
             <Text variant="caption" tone="muted" testID="invoice-updated">
               {updated.label}
             </Text>
+          ) : null}
+          {linked !== null && data.revision !== null && linked !== data.revision ? (
+            <UpdatedBanner
+              invoice={data}
+              linked={linked}
+              revisions={revisions.data}
+              onViewOld={() => router.push(invoiceRoutes.revision(data.id, linked))}
+            />
           ) : null}
           <InvoiceHeader invoice={data} />
           <LinesCard invoice={data} />
@@ -149,6 +168,50 @@ export function InvoiceDetailScreen() {
       <Stack.Screen options={{ title }} />
       {content}
     </View>
+  );
+}
+
+// ---- "Updated to 101-2" (a link to an older revision) -----------------------------------------
+
+function UpdatedBanner({
+  invoice,
+  linked,
+  revisions,
+  onViewOld,
+}: {
+  invoice: InvoiceDetail;
+  linked: number;
+  revisions: RevisionList | undefined;
+  onViewOld: () => void;
+}) {
+  const theme = useTheme();
+  const t = useT("mobileInvoices.detail");
+  const listed = revisions?.revisions.find((r) => r.revision === linked);
+  // The number the link was sent with (ADR-0006: "<number>-<n>", 0 = the number itself).
+  const old =
+    listed?.number_display ?? (linked === 0 ? invoice.number : `${invoice.number}-${linked}`);
+  const exists = !revisions || !!listed;
+  return (
+    <Card testID="invoice-updated-banner" tone="accent">
+      <View
+        accessible
+        accessibilityRole="alert"
+        accessibilityLiveRegion="polite"
+        style={{ gap: theme.space["1"] }}
+      >
+        <Text variant="subheading">{t("updatedTitle", { number: invoice.number_display })}</Text>
+        <Text>{t("updatedBody", { old })}</Text>
+      </View>
+      {exists && linked < (invoice.revision ?? 0) ? (
+        <Button
+          testID="invoice-view-old"
+          variant="ghost"
+          label={t("viewOld", { old })}
+          onPress={onViewOld}
+          style={{ marginTop: theme.space["2"] }}
+        />
+      ) : null}
+    </Card>
   );
 }
 

@@ -23,8 +23,18 @@ export function LinkScreen() {
   const t = useT("mobileShell.links");
   const router = useRouter();
   const shell = useShell();
-  const params = useLocalSearchParams<{ orgId?: string; kind?: string; id?: string }>();
+  const params = useLocalSearchParams<{
+    orgId?: string;
+    kind?: string;
+    id?: string;
+    revision?: string;
+  }>();
   const { orgId, kind, id } = params;
+  // Y-02-T15: an invoice link naming a revision keeps it (the screen shows "Updated to 101-2").
+  const revision =
+    typeof params.revision === "string" && /^\d{1,4}$/.test(params.revision)
+      ? Number(params.revision)
+      : undefined;
   const [declined, setDeclined] = useState(false);
 
   useEffect(() => clearPendingLink(), []);
@@ -60,7 +70,7 @@ export function LinkScreen() {
     );
   }
 
-  const route = recordRoute(kind, id);
+  const route = recordRoute(kind, id, revision);
   const wanted = linkExperience(kind);
 
   if (sameOrg) return switchExperience ? null : <Redirect href={route} />;
