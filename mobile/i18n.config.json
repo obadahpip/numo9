@@ -15,6 +15,7 @@
     "mobileData",
     "mobilePlatform",
     "mobileUi",
-    "mobileShell"
+    "mobileShell",
+    "mobileEmployee"
   ]
 }

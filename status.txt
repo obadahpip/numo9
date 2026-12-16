@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2486   Remaining: 301   Progress: 89.20%
+TOTAL ATOMIC TASKS: 2787   Completed: 2490   Remaining: 297   Progress: 89.34%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3265,11 +3265,11 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-03-T02 — Figma: hi-fi EN/FR + 200 % variants, prototype
 ✅ Y-03-T03 — Backend: confirm/extend self-service endpoints under /api/v1/me/employee/* (stubs, slips, leave balances/requests, claims, timesheets) scoped to request.user.employee per org   [/api/v1/me/employee/* (stubs, slips by year, leave + preview, claims + mileage rate, timesheets, profile without SIN, bank •••123); 21-route sweep → 404 for another employee; terminated read-only; pytest 10]
 ❌ Y-03-T04 — Employee Home: next pay date, latest stub summary (net pay, hidden by privacy mode), leave balances, pending requests, running timer card
-❌ Y-03-T05 — Pay stubs list grouped by year with net pay and pay date
-❌ Y-03-T06 — Pay stub detail: earnings, taxable benefits, deductions (CPP, CPP2, EI or QPP/QPIP, federal/provincial tax), net, YTD columns, employer contributions info
-❌ Y-03-T07 — Pay stub PDF download (offline), share, password-protected PDF option
-❌ Y-03-T08 — Slips list (T4, T4A [v2.1]) by tax year, "Amended" label, availability message before issue ("Available by Feb 28")
-❌ Y-03-T09 — Slip detail (box summary) + PDF view/download/share
+✅ Y-03-T05 — Pay stubs list grouped by year with net pay and pay date   [pay stubs grouped by year with pay date and net pay, equal to the API list; pay.test]
+✅ Y-03-T06 — Pay stub detail: earnings, taxable benefits, deductions (CPP, CPP2, EI or QPP/QPIP, federal/provincial tax), net, YTD columns, employer contributions info   [stub detail: earnings, benefits, deductions, net, YTD, employer contributions — tie-out to the API/register line (Jest + pytest), screen capture blocked]
+❌ Y-03-T07 — Pay stub PDF download (offline), share, password-protected PDF option   [built: PdfActions saves the stub PDF on the device (expo-file-system), open/share without a connection; Jest covered; missing for ✅: a device check, and the password-protected PDF option (needs a runtime PDF encryption library — none in the backend runtime dependencies)]
+✅ Y-03-T08 — Slips list (T4, T4A [v2.1]) by tax year, "Amended" label, availability message before issue ("Available by Feb 28")   [slips by tax year, Amended label, "Your 2026 tax slips will be here by February 28, 2027." before issue; pay.test]
+✅ Y-03-T09 — Slip detail (box summary) + PDF view/download/share   [slip detail boxes equal the API, PDF save/share; pay.test]
 ❌ Y-03-T10 — Leave balances screen: by type (vacation, sick, personal, statutory holiday info), accrual explanation, year selector
 ❌ Y-03-T11 — Leave request form: type, date range with partial-day option, working-days calculation preview (excludes weekends and provincial statutory holidays), notes, attachment
 ❌ Y-03-T12 — Leave request validation: insufficient balance warning, overlapping request, past-dated rules; offline draft via queue

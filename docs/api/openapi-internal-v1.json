@@ -110603,6 +110603,12 @@
                     "year_to_date": {
                         "$ref": "#/components/schemas/MobilePayStubYtd"
                     },
+                    "employer_contributions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobilePayStubItem"
+                        }
+                    },
                     "deposit": {
                         "type": "string",
                         "description": "Masked: •••123, or empty (cheque)."
@@ -110616,6 +110622,7 @@
                     "deductions",
                     "deposit",
                     "earnings",
+                    "employer_contributions",
                     "gross",
                     "hours",
                     "id",
@@ -110739,9 +110746,22 @@
                             "description": "Decimal string, 2 places."
                         },
                         "description": "CPP, CPP2, EI, QPP, QPIP, taxes…"
+                    },
+                    "by_code": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "Decimal string, 2 places."
+                            }
+                        },
+                        "description": "Item kind → code → year-to-date amount (the YTD column)."
                     }
                 },
                 "required": [
+                    "by_code",
                     "deductions",
                     "gross",
                     "net",

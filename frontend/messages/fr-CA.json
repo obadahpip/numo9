@@ -16820,5 +16820,45 @@
       "sales": "Ventes",
       "time": "Temps"
     }
+  },
+  "mobileEmployee": {
+    "pay": {
+      "rowHint": "Ouvre le talon de paie",
+      "rowLabel": "Paie du {date}, {period}"
+    },
+    "pdf": {
+      "failed": "Le PDF n’a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
+      "open": "Ouvrir le PDF",
+      "save": "Enregistrer le PDF sur ce téléphone",
+      "saveAgain": "Télécharger de nouveau",
+      "saved": "Enregistré sur ce téléphone — il s’ouvre sans connexion.",
+      "savedToast": "PDF enregistré sur ce téléphone.",
+      "share": "Partager le PDF"
+    },
+    "slips": {
+      "notYet": "Vos feuillets fiscaux de {year} seront ici au plus tard le {date}.",
+      "pdfUnavailable": "Il n’y a pas encore de PDF de ce feuillet ici. Les cases affichées sont celles que votre employeur a produites.",
+      "rowHint": "Ouvre le feuillet",
+      "slipTitle": "{type, select, t4 {Feuillet T4} t4a {Feuillet T4A} rl1 {Relevé 1} t5 {Feuillet T5} other {Feuillet {type}}}"
+    },
+    "stub": {
+      "columns": "Cette paie · Cumul annuel",
+      "employerCode": {
+        "cpp2_employer": "RPC2 (part de l’employeur)",
+        "cpp_employer": "RPC (part de l’employeur)",
+        "eht": "Impôt-santé des employeurs",
+        "ei_employer": "AE (part de l’employeur)",
+        "hsf": "Fonds des services de santé (Québec)",
+        "qpip_employer": "RQAP (part de l’employeur)",
+        "qpp2_employer": "RRQ2 (part de l’employeur)",
+        "qpp_employer": "RRQ (part de l’employeur)",
+        "rrsp_match": "REER collectif (cotisation de l’employeur)",
+        "vacation_accrual": "Indemnité de vacances mise de côté",
+        "workers_comp": "Indemnisation des accidents du travail"
+      },
+      "employerNote": "Votre employeur paie ces montants en plus de votre paie. Rien ici n’est retenu sur votre paie.",
+      "employerTitle": "Payé par votre employeur",
+      "ytdShort": "Cumul"
+    }
   }
 }

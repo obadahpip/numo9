@@ -16820,5 +16820,45 @@
       "sales": "Sales",
       "time": "Time"
     }
+  },
+  "mobileEmployee": {
+    "pay": {
+      "rowHint": "Opens the pay stub",
+      "rowLabel": "Pay of {date}, {period}"
+    },
+    "pdf": {
+      "failed": "The PDF couldn’t be saved. Check your connection and try again.",
+      "open": "Open PDF",
+      "save": "Save PDF on this phone",
+      "saveAgain": "Download again",
+      "saved": "Saved on this phone — it opens without a connection.",
+      "savedToast": "PDF saved on this phone.",
+      "share": "Share PDF"
+    },
+    "slips": {
+      "notYet": "Your {year} tax slips will be here by {date}.",
+      "pdfUnavailable": "There’s no PDF of this slip here yet. The boxes on screen are the ones your employer filed.",
+      "rowHint": "Opens the slip",
+      "slipTitle": "{type, select, t4 {T4 slip} t4a {T4A slip} rl1 {RL-1 slip} t5 {T5 slip} other {{type} slip}}"
+    },
+    "stub": {
+      "columns": "This pay · Year to date",
+      "employerCode": {
+        "cpp2_employer": "CPP2 (employer share)",
+        "cpp_employer": "CPP (employer share)",
+        "eht": "Employer health tax",
+        "ei_employer": "EI (employer share)",
+        "hsf": "Health Services Fund (Québec)",
+        "qpip_employer": "QPIP (employer share)",
+        "qpp2_employer": "QPP2 (employer share)",
+        "qpp_employer": "QPP (employer share)",
+        "rrsp_match": "Group RRSP (employer contribution)",
+        "vacation_accrual": "Vacation pay set aside",
+        "workers_comp": "Workers’ compensation"
+      },
+      "employerNote": "Your employer pays these on top of your pay. Nothing here is taken from your pay.",
+      "employerTitle": "Paid by your employer",
+      "ytdShort": "YTD"
+    }
   }
 }

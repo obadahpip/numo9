@@ -176,7 +176,12 @@ StubDetail = _obj(
             net=_money(),
             deductions=_money(),
             statutory=S.DictField(child=_money(), help_text="CPP, CPP2, EI, QPP, QPIP, taxes…"),
+            by_code=S.DictField(
+                child=S.DictField(child=_money()),
+                help_text="Item kind → code → year-to-date amount (the YTD column).",
+            ),
         ),
+        "employer_contributions": _many(StubItem),
         "deposit": S.CharField(help_text="Masked: •••123, or empty (cheque)."),
         "pay_method": S.CharField(),
     },
@@ -328,6 +333,42 @@ TimesheetSubmit = _mobile(web.TimesheetSubmitView, post=_schema("timesheets_subm
 # ---- views with the app's additions --------------------------------------------------------------
 
 
+def employer_items(line: Any) -> list[dict[str, Any]]:
+    """The employer's contributions on this pay (CPP / EI employer share, EHT…): information only,
+    never part of the employee's pay (Y-03-T06)."""
+    from numo9.payroll.run_models import PayItemKind, PayRunItem
+
+    rows = (
+        PayRunItem.objects.filter(line=line, kind=PayItemKind.EMPLOYER)
+        .select_related("item_type")
+        .order_by("sort", "id")
+    )
+    return [web._item_body(item) for item in rows]
+
+
+def ytd_by_code(line: Any) -> dict[str, dict[str, str | None]]:
+    """Year to date per item kind and code — the stub's YTD column (posted lines of the calendar
+    year up to this pay date, the same lines as ``year_to_date``)."""
+    from django.db.models import Sum
+
+    from numo9.payroll.run_models import PayRunItem
+
+    run = line.run
+    year_lines = web._stub_lines(line.worker).filter(
+        run__pay_date__year=run.pay_date.year, run__pay_date__lte=run.pay_date
+    )
+    totals = (
+        PayRunItem.objects.filter(line__in=year_lines.values("pk"))
+        .values("kind", "code")
+        .annotate(total=Sum("amount"))
+        .order_by("kind", "code")
+    )
+    found: dict[str, dict[str, str | None]] = {}
+    for row in totals:
+        found.setdefault(row["kind"], {})[row["code"]] = web._money(row["total"])
+    return found
+
+
 class PayStubDetail(web.PayStubDetailView):
     @requires_permission(web.MEMBER)
     @requires_feature(web.PAY_READ)
@@ -335,6 +376,9 @@ class PayStubDetail(web.PayStubDetailView):
     def get(self, request: Request, org: Any = None, public_id: Any = None) -> Response:
         body = super().get(request, org, public_id).data
         body["deposit"] = last3(body.get("deposit"))
+        line = self.own(request, web._stub_lines(self.self_worker(request)), public_id)
+        body["employer_contributions"] = employer_items(line)
+        body["year_to_date"] = {**body["year_to_date"], "by_code": ytd_by_code(line)}
         return Response(body)
 
 

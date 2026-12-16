@@ -25965,6 +25965,7 @@ export interface components {
             reimbursements: components["schemas"]["MobilePayStubItem"][];
             totals: components["schemas"]["MobilePayStubTotals"];
             year_to_date: components["schemas"]["MobilePayStubYtd"];
+            employer_contributions: components["schemas"]["MobilePayStubItem"][];
             /** @description Masked: •••123, or empty (cheque). */
             deposit: string;
             pay_method: string;
@@ -26000,6 +26001,12 @@ export interface components {
             /** @description CPP, CPP2, EI, QPP, QPIP, taxes… */
             statutory: {
                 [key: string]: string | null;
+            };
+            /** @description Item kind → code → year-to-date amount (the YTD column). */
+            by_code: {
+                [key: string]: {
+                    [key: string]: string | null;
+                };
             };
         };
         MobilePeriod: {
