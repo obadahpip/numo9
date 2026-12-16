@@ -596,6 +596,12 @@ function ActionBar({
     status === "draft" ? can(PERMISSIONS.write) : POSTED.has(status) && can(PERMISSIONS.approve);
 
   const moreItems: { key: string; label: string; icon: IconName; onPress: () => void }[] = [];
+  moreItems.push({
+    key: "pdf",
+    label: t("pdf"),
+    icon: "document",
+    onPress: () => router.push(invoiceRoutes.pdf(invoice.id)),
+  });
   if ((invoice.revision ?? 0) > 0) {
     moreItems.push({ key: "history", label: t("revisions"), icon: "clock", onPress: onHistory });
   }

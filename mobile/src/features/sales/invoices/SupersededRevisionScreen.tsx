@@ -107,6 +107,13 @@ export function SupersededRevisionScreen() {
           </Text>
         </View>
       </Card>
+      <Button
+        testID="superseded-pdf"
+        variant="secondary"
+        icon="document"
+        label={t("pdf", { number: row.number_display })}
+        onPress={() => router.push(invoiceRoutes.pdf(id, row.revision))}
+      />
       {next !== null ? (
         <RevisionDiffRows orgId={orgId} invoiceId={id} revision={next} currency={currency} />
       ) : null}

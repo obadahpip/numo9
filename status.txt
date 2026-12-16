@@ -3223,7 +3223,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T16 — Invoice create: contact picker with create-new (name, email, province), line editor sheet (item search, qty, price, discount), tax preview from G-02 rules via POST /api/v1/invoices/preview, due date chips from terms, save draft (offline-capable via queue)
 ❌ Y-02-T17 — Invoice approve & send: confirm sheet (total, contact email, language), online-only, push/email result
 ❌ Y-02-T18 — Invoice edit → revision: edit form pre-filled from current revision, required reason, confirm sheet explaining revision and payment re-allocation, filed-period late-adjustment message, 409 conflict reload
-❌ Y-02-T19 — Invoice PDF viewer (current revision PDF with stamp), download for offline, share
+❌ Y-02-T19 — Invoice PDF viewer (current revision PDF with stamp), download for offline, share   [built: InvoicePdfScreen downloads the revision PDF, saves it on the phone, opens offline, shares; invoicePdf.test 4 (device module mocked); missing for ✅: real PDF rendering and revision stamp on a device]
 ❌ Y-02-T20 — Pay link: share sheet with copy/QR; link resolves to current revision (P-02); "Stripe not connected" state
 ✅ Y-02-T21 — Send reminder action (D-07) with preview; hidden for paid/disputed   [send reminder with preview (new POST reminders/send, dry_run), hidden for paid/disputed, paused reason shown; invoiceReminder.test 4 + pytest]
 ❌ Y-02-T22 — Quotes read-only list/detail with status (Draft/Sent/Accepted/Declined/Expired consistent with web)

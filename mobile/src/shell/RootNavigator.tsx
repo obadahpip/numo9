@@ -34,6 +34,7 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["invoices/[id]/edit", "invoice"],
   ["invoices/[id]/send", "invoice"],
   ["invoices/[id]/revisions/[revision]", "invoice"], // Y-02-T14: a superseded revision
+  ["invoices/[id]/pdf", "invoice"], // Y-02-T19: the PDF, saved on the phone
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],
   ["slips/[id]", "slip"],
