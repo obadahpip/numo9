@@ -1972,6 +1972,8 @@
     },
     "menu": {
       "accountTitle": "Votre compte Numo9",
+      "banking": "Banque",
+      "bankingHint": "Soldes bancaires, opérations, dépenses et encaissements",
       "insights": "Meilleurs vendeurs",
       "insightsHint": "Articles en tête par quantité, revenus ou marge",
       "loans": "Prêts",

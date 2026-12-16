@@ -17202,6 +17202,8 @@
     },
     "menu": {
       "accountTitle": "Your Numo9 account",
+      "banking": "Banking",
+      "bankingHint": "Bank balances, transactions, spend and receive money",
       "insights": "Best sellers",
       "insightsHint": "Top items by quantity, revenue or margin",
       "loans": "Loans",
