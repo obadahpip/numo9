@@ -164,4 +164,5 @@ def test_the_app_fixture_is_the_api_answer() -> None:
     text = json.dumps(body, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     if os.environ.get("NUMO9_WRITE_MOBILE_FIXTURES") == "1":
         FIXTURE.write_text(text, encoding="utf-8")
-    assert FIXTURE.read_text(encoding="utf-8") == text
+    # The data must be the same; the layout is the mobile repo's (Prettier may reflow the file).
+    assert json.loads(FIXTURE.read_text(encoding="utf-8")) == json.loads(text)
