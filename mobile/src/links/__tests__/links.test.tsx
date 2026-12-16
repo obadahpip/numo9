@@ -16,6 +16,7 @@ import {
 import { useShellPrefs } from "@/shell";
 import { useOrgStore } from "@/state";
 import { createTestSession } from "@/test/auth";
+import { approvalsEndpoints } from "@/test/approvals";
 import { resetMockMMKV } from "@/test/mmkv";
 import { server } from "@/test/msw";
 import { ORG_IDS, organisation, renderApp, shellEndpoints, signedInSession } from "@/test/shell";
@@ -25,6 +26,9 @@ import buildConfig, { LINK_HOSTS } from "../../../app.config";
 const BILL = "7c1d9a52-aaaa-4aaa-8aaa-000000000042";
 const birch = organisation();
 const alder = organisation({ id: ORG_IDS.alder, name: "Alder Bakery" });
+
+// Y-02-T25: the bill screen these links open loads its record (MSW answers, no real network).
+beforeEach(() => server.use(...approvalsEndpoints().handlers));
 
 beforeEach(() => {
   resetMockMMKV();
@@ -128,7 +132,8 @@ describe("opening links", () => {
     const app = await renderApp({ session, initialUrl: url });
 
     await waitFor(() => expect(app.getPathname()).toBe(`/bills/${BILL}`));
-    expect(screen.getByTestId("placeholder-bill")).toBeTruthy();
+    // Y-02-T25: the bill detail screen (placeholder until then).
+    expect(await screen.findByTestId(/^bill-(loading|error|detail)$/)).toBeTruthy();
     expect(screen.queryByTestId("link-switch-confirm")).toBeNull();
   });
 

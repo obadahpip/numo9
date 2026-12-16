@@ -18,12 +18,16 @@ import { useOrgStore } from "@/state";
 import { createTestApiClient } from "@/test/api";
 import { devicesEndpoint } from "@/test/auth";
 import { memoryStorage } from "@/auth";
+import { approvalsEndpoints } from "@/test/approvals";
 import { resetMockMMKV } from "@/test/mmkv";
 import { apiUrl, http, HttpResponse, server } from "@/test/msw";
 import { notificationsMock, receivePush, tapPush } from "@/test/push";
 import { ORG_IDS, organisation, renderApp, shellEndpoints, signedInSession } from "@/test/shell";
 
 const BILL = "7c1d9a52-aaaa-4aaa-8aaa-000000000042";
+
+// Y-02-T25: the bill screen these links open loads its record (MSW answers, no real network).
+beforeEach(() => server.use(...approvalsEndpoints().handlers));
 
 beforeEach(() => {
   resetMockMMKV();
@@ -138,7 +142,8 @@ describe("open from a notification", () => {
       },
     });
     await waitFor(() => expect(app.getPathname()).toBe(`/bills/${BILL}`));
-    expect(screen.getByTestId("placeholder-bill")).toBeTruthy();
+    // Y-02-T25: the bill detail screen (placeholder until then).
+    expect(await screen.findByTestId(/^bill-(loading|error|detail)$/)).toBeTruthy();
   });
 
   test("cold start from a notification opens its record", async () => {

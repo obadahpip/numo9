@@ -3229,7 +3229,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T22 — Quotes read-only list/detail with status (Draft/Sent/Accepted/Declined/Expired consistent with web)
 ❌ Y-02-T23 — Customer lookup: search, contact card (balance owing, overdue, statement PDF share)
 ✅ Y-02-T24 — Approvals list: bills awaiting approval with supplier, amount, due date, limit indicator, duplicate flag, PO match status   [Approvals tab from GET /api/v1/mobile/approvals: supplier, amount, due, limit chip, duplicate flag, PO match; over-limit Approve disabled with the §3.5 sentence; approvalsTab.test 15 + pytest 8]
-❌ Y-02-T25 — Bill detail: attachment viewer (image/PDF zoom), lines, tax, PO/GRN match summary, history
+❌ Y-02-T25 — Bill detail: attachment viewer (image/PDF zoom), lines, tax, PO/GRN match summary, history   [built: bill detail with attachment viewer (image zoom, PDF download + share), lines, tax, PO/GRN match, history; billDetail.test 7 + units.test 7; missing for ✅: attachment opening in ≤ 1.5 s on 4G on a device]
 ✅ Y-02-T26 — Approve / reject sheet with reason templates, approver ≠ creator, $5,000 limit enforcement message, 409 already-decided handling   [approve/reject sheet with reason templates, online-only, server codes mapped (limit $5,000 → $5,001 refused, own bill), 409/already decided → reload; new POST bills/{id}/reject; Jest + pytest]
 ✅ Y-02-T27 — Expense-claim approvals (for roles with permission) — list, detail with receipt, approve/reject   [expense-claim approvals for permitted roles: list, detail with receipt, approve/reject; submitter cannot approve own claim; Jest + pytest]
 ❌ Y-02-T28 — Capture tab hub: Photo, Import PDF/image, Spend money, Receive money
