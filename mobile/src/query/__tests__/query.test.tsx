@@ -28,6 +28,7 @@ import {
   useOrgKey,
 } from "@/query";
 import { getActivePersister, setActivePersister } from "@/query/persister";
+import { createSendQueue, getSendQueue, registerJobHandler, setSendQueueForTests } from "@/queue";
 import { useOrgStore } from "@/state";
 import { openEncryptedStorage, resetStorageForTests, STORAGE_KEY_NAME } from "@/storage";
 import { createTestApiClient } from "@/test/api";
@@ -47,6 +48,7 @@ beforeEach(() => {
   resetMockMMKV();
   setActivePersister(null);
   setCurrentUserGetter(() => USER);
+  setSendQueueForTests(null);
   setNetworkOnline(true);
 });
 
@@ -60,6 +62,7 @@ function appClient() {
 afterEach(() => {
   // 24 h gcTime timers would keep Jest alive.
   clients.splice(0).forEach((client) => client.clear());
+  setSendQueueForTests(null);
   useOrgStore.getState().clear();
   jest.restoreAllMocks();
 });
@@ -263,11 +266,16 @@ function resetHandles() {
 }
 
 describe("purge", () => {
-  test("purgeOrg removes the organisation's cache, keeps other organisations", async () => {
+  test("purgeOrg removes the organisation's cache and jobs, keeps other organisations", async () => {
+    const queue = createSendQueue();
+    setSendQueueForTests(queue);
+    setNetworkOnline(false);
     const client = createTestQueryClient();
     client.setQueryData(orgKey(ORG_A, "invoices"), ["a"]);
     client.setQueryData(orgKey(ORG_B, "invoices"), ["b"]);
     client.setQueryData(userKey("organisations"), [ORG_A, ORG_B]);
+    await queue.enqueue({ type: "expense-draft", orgId: ORG_A, payload: { n: 1 } });
+    await queue.enqueue({ type: "expense-draft", orgId: ORG_B, payload: { n: 2 } });
     useOrgStore.getState().setActiveOrg(ORG_A, "owner");
 
     await purgeOrg(ORG_A, client);
@@ -275,20 +283,25 @@ describe("purge", () => {
     expect(client.getQueryData(orgKey(ORG_A, "invoices"))).toBeUndefined();
     expect(client.getQueryData(orgKey(ORG_B, "invoices"))).toEqual(["b"]);
     expect(client.getQueryData(userKey("organisations"))).toBeDefined();
+    expect(queue.getJobs().map((job) => job.orgId)).toEqual([ORG_B]);
     expect(useOrgStore.getState().activeOrgId).toBeNull();
   });
 
-  test("purgeAll (sign out) clears memory, disk and the active organisation", async () => {
+  test("purgeAll (sign out) clears memory, disk, the send queue and the active organisation", async () => {
+    registerJobHandler("expense-draft", async () => undefined);
+    setNetworkOnline(false);
     const client = createTestQueryClient();
     const storage = await openEncryptedStorage(QUERY_CACHE_STORAGE_ID);
     storage.set(PERSISTED_CLIENT_KEY, "{}");
     client.setQueryData(orgKey(ORG_A, "invoices"), ["a"]);
+    await getSendQueue().enqueue({ type: "expense-draft", orgId: ORG_A, payload: {} });
     useOrgStore.getState().setActiveOrg(ORG_A, "owner");
 
     await purgeAll(client);
 
     expect(client.getQueryCache().getAll()).toHaveLength(0);
     expect(mmkvEntries(QUERY_CACHE_STORAGE_ID).size).toBe(0);
+    expect(getSendQueue().getJobs()).toHaveLength(0);
     expect(useOrgStore.getState().activeOrgId).toBeNull();
   });
 });

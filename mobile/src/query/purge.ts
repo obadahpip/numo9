@@ -1,9 +1,10 @@
 // Y-01-T22: forget data when the user signs out or loses access to an organisation.
 //
-//   await purgeAll();         // sign out: query cache (memory + disk), active org
-//   await purgeOrg(orgId);    // organisation removed: its cached data
+//   await purgeAll();         // sign out: query cache (memory + disk), send queue, active org
+//   await purgeOrg(orgId);    // organisation removed: its cached data and queued jobs
 import type { QueryClient } from "@tanstack/react-query";
 
+import { clearQueue, removeOrgJobs } from "@/queue";
 import { useOrgStore } from "@/state/org";
 
 import { getQueryClient } from "./client";
@@ -19,6 +20,7 @@ export async function purgeAll(client: QueryClient = getQueryClient()): Promise<
   } catch {
     // The secure store is unavailable: nothing could have been persisted with its key.
   }
+  await clearQueue().catch(() => undefined);
   useOrgStore.getState().clear();
 }
 
@@ -31,5 +33,6 @@ export async function purgeOrg(
   await client.cancelQueries({ predicate });
   client.removeQueries({ predicate });
   getActivePersister()?.flush();
+  await removeOrgJobs(orgId).catch(() => undefined);
   if (useOrgStore.getState().activeOrgId === orgId) useOrgStore.getState().clear();
 }
