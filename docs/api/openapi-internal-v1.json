@@ -2785,6 +2785,49 @@
                 }
             }
         },
+        "/api/v1/mobile/loans": {
+            "get": {
+                "operationId": "mobile_loans",
+                "summary": "Loan cards: GL balance, rate, next payment, interest this financial year",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "X-Numo9-Org",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Public id (UUID) of the active organisation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MobileLoans"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/mobile/needs-you": {
             "get": {
                 "operationId": "mobile_needs_you",
@@ -34245,6 +34288,13 @@
                         "schema": {
                             "type": "string",
                             "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "trend",
+                        "schema": {
+                            "type": "boolean"
                         }
                     }
                 ],
@@ -103519,14 +103569,6 @@
                 "type": "string",
                 "description": "* `count` - Count\n* `mass` - Mass\n* `volume` - Volume\n* `length` - Length\n* `time` - Time"
             },
-            "DirectionEnum": {
-                "enum": [
-                    "borrowed",
-                    "lent"
-                ],
-                "type": "string",
-                "description": "* `borrowed` - Borrowed\n* `lent` - Lent"
-            },
             "DirectoryFacets": {
                 "type": "object",
                 "properties": {
@@ -108684,6 +108726,14 @@
                     }
                 }
             },
+            "LoanWriteDirectionEnum": {
+                "enum": [
+                    "borrowed",
+                    "lent"
+                ],
+                "type": "string",
+                "description": "* `borrowed` - Borrowed\n* `lent` - Lent"
+            },
             "LoanWriteRateTypeEnum": {
                 "enum": [
                     "fixed",
@@ -108699,7 +108749,7 @@
                         "$ref": "#/components/schemas/LoanWriteTypeEnum"
                     },
                     "direction": {
-                        "$ref": "#/components/schemas/DirectionEnum"
+                        "$ref": "#/components/schemas/LoanWriteDirectionEnum"
                     },
                     "contact": {
                         "type": "string",
@@ -110104,6 +110154,110 @@
                     "nominal_annual_rate"
                 ]
             },
+            "MobileLoanCard": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "lender": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/MobileLoanCardDirectionEnum"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "is_revolving": {
+                        "type": "boolean"
+                    },
+                    "principal": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "balance": {
+                        "type": "string",
+                        "description": "Decimal string: FN-01 balance = the loan account's GL balance (FN-03 postings)."
+                    },
+                    "nominal_annual_rate": {
+                        "type": "string",
+                        "description": "Percentage points, 4 places (\"6.9900\")."
+                    },
+                    "next_payment_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "next_payment": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "maturity": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "interest_ytd": {
+                        "type": "string",
+                        "description": "Decimal string: FN-05 interest report, accrued, financial year to date."
+                    },
+                    "principal_repaid": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "progress": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Share of the principal repaid, 0.0000-1.0000."
+                    },
+                    "href": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "balance",
+                    "currency",
+                    "direction",
+                    "href",
+                    "id",
+                    "interest_ytd",
+                    "is_revolving",
+                    "label",
+                    "lender",
+                    "maturity",
+                    "next_payment",
+                    "next_payment_date",
+                    "nominal_annual_rate",
+                    "principal",
+                    "principal_repaid",
+                    "progress",
+                    "status",
+                    "type"
+                ]
+            },
+            "MobileLoanCardDirectionEnum": {
+                "enum": [
+                    "borrowed",
+                    "lent"
+                ],
+                "type": "string",
+                "description": "* `borrowed` - borrowed\n* `lent` - lent"
+            },
             "MobileLoanPayment": {
                 "type": "object",
                 "properties": {
@@ -110170,6 +110324,34 @@
                 "required": [
                     "id",
                     "label"
+                ]
+            },
+            "MobileLoans": {
+                "type": "object",
+                "properties": {
+                    "as_of": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "year_start": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "count": {
+                        "type": "integer"
+                    },
+                    "loans": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobileLoanCard"
+                        }
+                    }
+                },
+                "required": [
+                    "as_of",
+                    "count",
+                    "loans",
+                    "year_start"
                 ]
             },
             "MobileLoansData": {
@@ -114489,7 +114671,7 @@
                         "$ref": "#/components/schemas/LoanWriteTypeEnum"
                     },
                     "direction": {
-                        "$ref": "#/components/schemas/DirectionEnum"
+                        "$ref": "#/components/schemas/LoanWriteDirectionEnum"
                     },
                     "contact": {
                         "type": "string",

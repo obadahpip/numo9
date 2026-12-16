@@ -7,7 +7,9 @@ answer for all three, A-01-T06).
 
 - ``GET mobile/home`` — the home cards (``home.home``); ``?sections=bank_accounts,tax_due`` asks
   for some cards only (a card's retry);
-- ``GET mobile/needs-you`` — the Needs-you list of the signed-in person (``needs_you``).
+- ``GET mobile/needs-you`` — the Needs-you list of the signed-in person (``needs_you``);
+- ``GET mobile/loans`` — the loan cards (Y-02-T38, ``loans.loan_cards``): ``finance.loans.view``
+  and the Finance product (``finance.loans.read`` — a 402 naming Finance without it).
 
 Both need ``organisation.profile.view`` (every member) and are part of every package: each card
 and each Needs-you source gates itself (``gated`` in place, never a 402 for the whole answer).
@@ -23,13 +25,14 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from numo9.catalogue.drf import CORE
+from numo9.catalogue.drf import CORE, requires_feature
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.context import current_org
 from numo9.tenancy.middleware import ORG_HEADER
 
 from . import schema
 from .home import NAMES, home
+from .loans import loan_cards
 from .needs_you import needs_you
 
 VIEW = "organisation.profile.view"
@@ -93,3 +96,17 @@ class MobileNeedsYouView(APIView):
     def get(self, request: Request) -> Response:
         organisation = _org()
         return Response(needs_you(request.user, organisation, _today(organisation)))
+
+
+class MobileLoansView(APIView):
+    @requires_permission("finance.loans.view")
+    @requires_feature("finance.loans.read")
+    @extend_schema(
+        operation_id="mobile_loans",
+        summary="Loan cards: GL balance, rate, next payment, interest this financial year",
+        parameters=[ORG_PARAMETER],
+        responses={200: schema.MobileLoans},
+    )
+    def get(self, request: Request) -> Response:
+        organisation = _org()
+        return Response(loan_cards(organisation, _today(organisation)))
