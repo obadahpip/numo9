@@ -18148,6 +18148,15 @@
       "notInPackage": "Non compris dans votre forfait ({product})",
       "readOnly": "Cette organisation est en lecture seule. Vous pouvez encore tout consulter."
     },
+    "notifications": {
+      "openHint": "La marque comme lue et l’ouvre",
+      "prefsIntro": "Notifications poussées de {organisation} sur ce téléphone, par type.",
+      "pushTitle": "Sur ce téléphone",
+      "readHint": "La marque comme lue",
+      "unread": "{count, plural, =0 {Aucune notification non lue} one {# non lue} other {# non lues}}",
+      "unreadLabel": "Non lue",
+      "webChoices": "Les choix pour l’application Web et les courriels se trouvent sur le site Web de Numo9, dans Paramètres des notifications."
+    },
     "orgState": {
       "demo": {
         "body": "Des données fictives pour essayer Numo9. Rien n’y est réel.",
@@ -18170,6 +18179,17 @@
         "title": "Cette organisation est en lecture seule",
         "titleSince": "En lecture seule depuis le {date}"
       }
+    },
+    "settings": {
+      "loading": "Chargement…",
+      "notSaved": "Votre choix n’a pas pu être enregistré. Réessayez.",
+      "offline": "Connexion requise",
+      "showAmounts": "Afficher les montants sur l’écran verrouillé",
+      "showAmountsHint": "Désactivé, les notifications affichent ••• au lieu des montants quand le téléphone est verrouillé.",
+      "showAmountsUnavailable": "Votre choix n’a pas pu être chargé."
+    },
+    "titles": {
+      "notifications": "Paramètres des notifications"
     }
   }
 }

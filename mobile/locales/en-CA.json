@@ -2012,6 +2012,15 @@
       "notInPackage": "Not included in your package ({product})",
       "readOnly": "This organisation is read-only. You can still view everything."
     },
+    "notifications": {
+      "openHint": "Marks it as read and opens it",
+      "prefsIntro": "Push notifications from {organisation} on this phone, by type.",
+      "pushTitle": "On this phone",
+      "readHint": "Marks it as read",
+      "unread": "{count, plural, =0 {No unread notifications} one {# unread} other {# unread}}",
+      "unreadLabel": "Unread",
+      "webChoices": "In-app and email choices are on the Numo9 website, in Notification settings."
+    },
     "orgState": {
       "demo": {
         "body": "Sample data to try Numo9. Nothing here is real.",
@@ -2034,6 +2043,17 @@
         "title": "This organisation is read-only",
         "titleSince": "Read-only since {date}"
       }
+    },
+    "settings": {
+      "loading": "Loading…",
+      "notSaved": "Your choice couldn't be saved. Try again.",
+      "offline": "Needs connection",
+      "showAmounts": "Show amounts on the lock screen",
+      "showAmountsHint": "When off, notifications on a locked phone show ••• instead of amounts.",
+      "showAmountsUnavailable": "Your choice couldn't be loaded."
+    },
+    "titles": {
+      "notifications": "Notification settings"
     }
   },
   "mobileShell": {

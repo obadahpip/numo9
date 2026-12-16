@@ -28,6 +28,8 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["loans/[id]", "mobileMore.titles.loan"],
   ["inventory/insights", "mobileMore.titles.insights"],
   ["inventory/reorder", "mobileMore.titles.reorder"],
+  // Y-02-T42: notification preferences.
+  ["settings/notifications", "mobileSettings.titles.notifications"],
   ["invoices/[id]", "invoice"],
   // Y-02-T13: the invoice screens' targets (create / edit / send are placeholders, Y-02-T16…T18)
   ["invoices/new", "invoice"],
