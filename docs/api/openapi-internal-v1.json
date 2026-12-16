@@ -44622,6 +44622,7 @@
                                 "draft",
                                 "overdue",
                                 "paid",
+                                "revised",
                                 "void"
                             ]
                         }
@@ -46178,6 +46179,88 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/o/{org}/invoices/{public_id}/reminders/send": {
+            "post": {
+                "operationId": "invoices_reminders_send",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "org",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "public_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualReminderRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualReminderRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualReminderRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -109435,6 +109518,26 @@
                 "required": [
                     "manifest"
                 ]
+            },
+            "ManualReminderRequest": {
+                "type": "object",
+                "properties": {
+                    "language": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/LanguageD90Enum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "dry_run": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
             },
             "MappingBulkRequest": {
                 "type": "object",

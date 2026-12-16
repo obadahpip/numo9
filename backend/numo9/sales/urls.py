@@ -63,6 +63,11 @@ urlpatterns = [
         reminders_api.InvoiceReminderPauseView.as_view(),
         name="invoice-reminders-pause",
     ),
+    path(
+        f"{INVOICE}/reminders/send",
+        reminders_api.InvoiceReminderSendView.as_view(),
+        name="invoice-reminders-send",
+    ),
     path(f"{INVOICE}/dispute", reminders_api.InvoiceDisputeView.as_view(), name="invoice-dispute"),
     path(
         f"{ORG}reminders/schedules",

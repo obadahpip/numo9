@@ -139,6 +139,8 @@ def invoice_row(invoice: Invoice) -> dict[str, Any]:
         "total": _money(invoice.total),
         "amount_paid": _money(invoice.amount_paid),
         "amount_due": _money(invoice.total - invoice.amount_paid),
+        # Y-02-T12 (R-02): the document currency — foreign amounts are shown with their code.
+        "currency": invoice.currency,
         "url": invoice_url(invoice),
         **revision_fields(invoice),
     }
@@ -199,7 +201,68 @@ def invoice_detail(invoice: Invoice) -> dict[str, Any]:
         "pdf": f"/api/v1/o/{organisation.public_id}/invoices/{invoice.public_id}/pdf",
         "attachments": _attachments(invoice),
         "lines": [line_row(line) for line in lines],
+        # Y-02-T13: the tax per component (as printed), what settled the invoice, the dispute.
+        "taxes": invoice_taxes(invoice),
+        "payments": invoice_payments(invoice),
+        "disputed": invoice.disputed,
     }
+
+
+def invoice_taxes(invoice: Invoice) -> list[dict[str, Any]]:
+    """The tax per component of the current revision, as the PDF prints it:
+    ``[{key, name, amount}]`` (``HST (ON) 13 %`` …), components with no tax left out."""
+    from .posting import invoice_preview
+
+    names: dict[str, str] = {}
+    for line in invoice.lines.select_related("tax_code"):
+        if line.tax_code is not None:
+            for link in line.tax_code.components.select_related("component"):
+                names[link.component.key] = link.component.name
+    result = invoice_preview(invoice).result
+    return [
+        {"key": key, "name": names.get(key, key.upper()), "amount": _money(amount)}
+        for key, amount in result.tax_by_component.items()
+        if amount
+    ]
+
+
+def invoice_payments(invoice: Invoice) -> list[dict[str, Any]]:
+    """What settled the invoice, oldest first: payments and customer credits allocated
+    (``kind`` ``payment`` / ``credit``) and credit notes applied (``credit_note``); removed
+    allocations are left out. ``{kind, id, date, reference, amount, discount}``."""
+    from .models import CreditApplication, PaymentAllocation
+
+    rows: list[dict[str, Any]] = []
+    allocations = PaymentAllocation.objects.filter(
+        invoice=invoice, reversed_at__isnull=True
+    ).select_related("payment", "credit")
+    for row in allocations:
+        source: Any = row.payment if row.payment_id else row.credit
+        rows.append(
+            {
+                "kind": "payment" if row.payment_id else "credit",
+                "id": str(source.public_id),
+                "date": row.date.isoformat(),
+                "reference": getattr(row.payment, "reference", "") if row.payment_id else "",
+                "amount": _money(row.amount),
+                "discount": _money(row.discount),
+            }
+        )
+    applied = CreditApplication.objects.filter(
+        invoice=invoice, reversed_at__isnull=True
+    ).select_related("credit_note")
+    for note in applied:
+        rows.append(
+            {
+                "kind": "credit_note",
+                "id": str(note.credit_note.public_id),
+                "date": note.date.isoformat(),
+                "reference": note.credit_note.number or "",
+                "amount": _money(note.amount),
+                "discount": "0.00",
+            }
+        )
+    return sorted(rows, key=lambda r: r["date"])
 
 
 def _attachments(invoice: Invoice) -> list[dict[str, Any]]:

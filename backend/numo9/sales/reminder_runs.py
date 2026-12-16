@@ -329,3 +329,117 @@ def run_all(now: dt.datetime | None = None) -> dict[str, int]:
             logger.exception("reminder.run_failed", extra={"organisation": organisation.pk})
             totals["failed_organisations"] += 1
     return dict(totals)
+
+
+# ---- a reminder sent by hand (Y-02-T21, the app's "Send reminder") -----------------------------
+
+
+@dataclass(frozen=True)
+class ManualReminder:
+    """A reminder someone sends now: the eligibility, the template of the invoice's day (before
+    due, due, overdue — ``template_for`` the days from the due date) and the rendered email."""
+
+    found: Eligibility
+    offset_days: int
+    template: str
+    language: str
+    recipients: tuple[str, ...]
+    subject: str
+    text: str
+    html: str
+
+
+def _local_today(invoice: Invoice) -> dt.date:
+    from numo9.orgsettings.locks import local_date
+
+    return local_date(invoice.organisation, timezone.now())
+
+
+def manual_reminder(invoice: Invoice, language: str | None = None) -> ManualReminder:
+    """What "Send reminder" would send now (the preview) — nothing is sent or logged."""
+    from numo9.i18n.documents import email_locale
+    from numo9.notifications.templating import render_email
+
+    from .reminder_channels import email_recipients
+    from .reminder_templates import template_for
+
+    found = eligibility(invoice)
+    today = _local_today(invoice)
+    offset = (today - invoice.due_date).days if invoice.due_date else 0
+    template = template_for(offset)
+    picked = email_locale(invoice.contact, invoice.organisation, override=language or None)
+    context = reminder_context(
+        invoice, offset, amount_due=found.amount_due, link=view_link(invoice), language=picked
+    )
+    email = render_email(template, context, language=picked, organisation=invoice.organisation)
+    return ManualReminder(
+        found=found,
+        offset_days=offset,
+        template=template,
+        language=email.language,
+        recipients=tuple(email_recipients(invoice.contact)),
+        subject=email.subject,
+        text=email.text,
+        html=email.html,
+    )
+
+
+def send_manual_reminder(invoice: Invoice, language: str | None = None) -> ReminderLog:
+    """Send the reminder now by email and log it (a log row with no step: the schedule's steps
+    still run on their days). The eligibility rules of the daily run apply — paid, void,
+    disputed, opted out, paused… refuse with ``sales.reminder.<reason>``; a customer with no
+    email address refuses with ``sales.reminder.no_email``."""
+    from django.utils.translation import gettext as _
+
+    from .reminders import ReminderRefused
+
+    with org_context(invoice.organisation), transaction.atomic():
+        locked = (
+            Invoice._base_manager.select_for_update(of=("self",))
+            .select_related("contact", "organisation", "current_revision")
+            .get(pk=invoice.pk)
+        )
+        planned = manual_reminder(locked, language)
+        if not planned.found.eligible:
+            raise ReminderRefused(
+                _("This invoice can't be reminded now (%(reason)s).")
+                % {"reason": planned.found.reason},
+                code=f"sales.reminder.{planned.found.reason}",
+            )
+        if not planned.recipients:
+            raise ReminderRefused(
+                _("The customer has no email address to send the reminder to."),
+                code="sales.reminder.no_email",
+            )
+        message = ReminderMessage(
+            invoice=locked,
+            contact=locked.contact,
+            template=planned.template,
+            language=planned.language,
+            context=reminder_context(
+                locked,
+                planned.offset_days,
+                amount_due=planned.found.amount_due,
+                link=view_link(locked),
+                language=planned.language,
+            ),
+        )
+        result = reminder_channel("email").send(message)
+        log = ReminderLog(
+            organisation=locked.organisation,
+            invoice=locked,
+            step=None,
+            contact=locked.contact,
+            offset_days=planned.offset_days,
+            channel="email",
+            template=planned.template,
+            scheduled_for=_local_today(locked),
+            status=ReminderLogStatus.SENT if result.status == "sent" else ReminderLogStatus.SKIPPED,
+            reason=result.reason if result.status != "sent" else "",
+            number=planned.found.number,
+            amount_due=planned.found.amount_due,
+            recipients=list(result.recipients),
+            message_ids=list(result.message_ids),
+        )
+        log.save()
+        return log

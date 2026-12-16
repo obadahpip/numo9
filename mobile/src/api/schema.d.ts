@@ -9738,6 +9738,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/o/{org}/invoices/{public_id}/reminders/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["invoices_reminders_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/o/{org}/invoices/{public_id}/revisions": {
         parameters: {
             query?: never;
@@ -25529,6 +25545,12 @@ export interface components {
         };
         ManifestInRequest: {
             manifest: unknown;
+        };
+        ManualReminderRequest: {
+            /** @default  */
+            language: components["schemas"]["LanguageD90Enum"] | components["schemas"]["BlankEnum"];
+            /** @default false */
+            dry_run: boolean;
         };
         MappingBulkRequest: {
             /** Format: date */
@@ -52646,7 +52668,7 @@ export interface operations {
                 /** @description e.g. -amount_due,customer */
                 sort?: string;
                 status?: string;
-                tab?: "all" | "awaiting_approval" | "awaiting_payment" | "credit_notes" | "draft" | "overdue" | "paid" | "void";
+                tab?: "all" | "awaiting_approval" | "awaiting_payment" | "credit_notes" | "draft" | "overdue" | "paid" | "revised" | "void";
             };
             header?: never;
             path: {
@@ -53330,6 +53352,46 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    invoices_reminders_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ManualReminderRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManualReminderRequest"];
+                "multipart/form-data": components["schemas"]["ManualReminderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
