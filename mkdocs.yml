@@ -300,6 +300,7 @@ nav:
       - "Localisation guide (en-CA / fr-CA)": dev/localisation-guide.md
       - "French terminology sources": i18n/sources.md
   - Mobile:
+      - "Accessibility walkthrough (VoiceOver / TalkBack)": mobile/a11y-walkthrough.md
       - "Store listing copy (EN / FR)": mobile/store-listing.md
       - "Store-review pre-flight checklist": mobile/store-checklist.md
       - "Versioning policy": mobile/versioning.md

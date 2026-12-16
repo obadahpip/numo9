@@ -50,4 +50,6 @@ export {
 } from "./Snackbar";
 export { ConfirmSheet, type ConfirmSheetProps, type ConfirmSummaryRow } from "./ConfirmSheet";
 export { GatedCard, type GatedCardProps } from "./GatedCard";
+export { useReducedMotion } from "./motion";
+export { ScreenReaderHeading } from "./ScreenReaderHeading";
 export { Text, useTheme, type TextProps, type TextTone, type TextVariant } from "@/theme";

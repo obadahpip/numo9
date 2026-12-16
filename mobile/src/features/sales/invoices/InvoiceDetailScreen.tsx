@@ -76,7 +76,13 @@ export function InvoiceDetailScreen() {
   const revisions = useRevisions(orgId, id, !!data && data.revision !== null);
   const reminders = useInvoiceReminders(orgId, id, !!data && POSTED.has(data.status));
   const updated = useLastUpdated(orgId && id ? invoiceKeys.detail(orgId, id) : null);
-  const title = data ? t("title", { number: data.number_display || data.number }) : "";
+  const tSales = useT("sales.invoice");
+  // Y-02-T48: a draft has no number yet — "Draft invoice", not "Invoice " (title and heading).
+  const title = data
+    ? data.number_display || data.number
+      ? t("title", { number: data.number_display || data.number })
+      : tSales("draftTitle")
+    : "";
   const router = useRouter();
   const [history, setHistory] = useState(false);
 
@@ -110,7 +116,7 @@ export function InvoiceDetailScreen() {
             <RefreshControl
               refreshing={invoice.isRefetching}
               onRefresh={() => void invoice.refetch()}
-              accessibilityLabel={t("title", { number: data.number_display })}
+              accessibilityLabel={title}
             />
           }
         >
@@ -233,7 +239,9 @@ function InvoiceHeader({ invoice }: { invoice: InvoiceDetail }) {
   const f = useFormat();
   const snackbar = useSnackbar();
   const status = useInvoiceStatus()(invoice.status, isOverdue(invoice, f.timeZone));
+  const tSales = useT("sales.invoice");
   const number = invoice.number_display || invoice.number;
+  const heading = number ? t("title", { number }) : tSales("draftTitle");
   const revised = (invoice.revision ?? 0) > 0;
   const copy = () => {
     if (!number) return;
@@ -245,16 +253,16 @@ function InvoiceHeader({ invoice }: { invoice: InvoiceDetail }) {
         <Pressable
           testID="invoice-number"
           accessibilityRole="header"
-          accessibilityLabel={t("title", { number })}
-          accessibilityHint={t("numberHint")}
-          accessibilityActions={[{ name: "longpress", label: t("numberHint") }]}
+          accessibilityLabel={heading}
+          accessibilityHint={number ? t("numberHint") : undefined}
+          accessibilityActions={number ? [{ name: "longpress", label: t("numberHint") }] : []}
           onAccessibilityAction={(event) => {
             if (event.nativeEvent.actionName === "longpress") copy();
           }}
           onLongPress={copy}
           style={{ minHeight: 44, justifyContent: "center" }}
         >
-          <Text variant="title">{t("title", { number })}</Text>
+          <Text variant="title">{heading}</Text>
         </Pressable>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: theme.space["2"] }}>
           <StatusChip testID="invoice-status" label={status.label} tone={status.tone} />

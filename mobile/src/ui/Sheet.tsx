@@ -12,6 +12,7 @@ import { useT } from "@/i18n";
 import { Text, useTheme } from "@/theme";
 
 import { IconButton } from "./IconButton";
+import { useReducedMotion } from "./motion";
 
 export interface SheetProps {
   visible: boolean;
@@ -41,11 +42,12 @@ export function Sheet({
   const t = useT("mobileUi.sheet");
   // Context (not the hook): works without a SafeAreaProvider (tests, previews).
   const insets = useContext(SafeAreaInsetsContext) ?? { bottom: 0 };
+  const reduceMotion = useReducedMotion();
   return (
     <Modal
       visible={visible}
       transparent
-      animationType="slide"
+      animationType={reduceMotion ? "none" : "slide"}
       onRequestClose={onClose}
       statusBarTranslucent
       testID={testID}

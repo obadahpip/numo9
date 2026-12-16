@@ -18,7 +18,7 @@ import {
 
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { AmountText, Icon, ListRow, StatusChip, Text, useTheme } from "@/ui";
+import { AmountText, Icon, ListRow, StatusChip, Text, useReducedMotion, useTheme } from "@/ui";
 
 import { useSpokenAmount } from "../HomeCards";
 import { APPROVABLE, itemRoute, type NeedsYouItem } from "./needsYouData";
@@ -56,6 +56,12 @@ export function NeedsYouRow({ item, compact = false, onApprove, onSnooze }: Need
   const left = () => onSnooze?.(item);
 
   const [offset] = useState(() => new Animated.Value(0));
+  // Y-02-T48: with Reduce motion the row jumps back instead of springing.
+  const reduceMotion = useReducedMotion();
+  const settle = () =>
+    reduceMotion
+      ? offset.setValue(0)
+      : Animated.spring(offset, { toValue: 0, useNativeDriver: true }).start();
   const responder = useMemo(
     () =>
       PanResponder.create({
@@ -64,15 +70,14 @@ export function NeedsYouRow({ item, compact = false, onApprove, onSnooze }: Need
         onPanResponderMove: (_e, g) => offset.setValue(g.dx),
         onPanResponderRelease: (_e, g) => {
           const outcome = swipeOutcome(g.dx, g.dy);
-          Animated.spring(offset, { toValue: 0, useNativeDriver: true }).start();
+          settle();
           if (outcome === "right") right();
           if (outcome === "left") left();
         },
-        onPanResponderTerminate: () =>
-          Animated.spring(offset, { toValue: 0, useNativeDriver: true }).start(),
+        onPanResponderTerminate: settle,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- handlers read the latest item
-    [compact, item, onApprove, onSnooze],
+    [compact, item, onApprove, onSnooze, reduceMotion],
   );
 
   const typeLabel = t(`type.${item.type}`);
