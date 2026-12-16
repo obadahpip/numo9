@@ -18315,7 +18315,7 @@
       "emailFailed": "the email server didn't answer.",
       "failed": "The invoice couldn't be sent. Check your connection and try again.",
       "language": "Language of the email and PDF",
-      "languageName": "{code, select, en-ca {English} fr-ca {French} other {{code}}}",
+      "languageName": "{code, select, en {English} fr {French} other {{code}}}",
       "loading": "Loading…",
       "noEmail": "No email on file",
       "noRecipient": "Add the customer's email on the web to send it.",

@@ -18315,7 +18315,7 @@
       "emailFailed": "le serveur de courriel n’a pas répondu.",
       "failed": "La facture n’a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
       "language": "Langue du courriel et du PDF",
-      "languageName": "{code, select, en-ca {Anglais} fr-ca {Français} other {{code}}}",
+      "languageName": "{code, select, en {Anglais} fr {Français} other {{code}}}",
       "loading": "Chargement…",
       "noEmail": "Aucun courriel au dossier",
       "noRecipient": "Ajoutez le courriel du client sur le Web pour l’envoyer.",

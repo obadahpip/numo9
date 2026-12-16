@@ -170,7 +170,10 @@ export function InvoiceSendSheet({
         <SegmentedFilter
           testID="invoice-send-language"
           accessibilityLabel={t("language")}
-          options={languages.map((code) => ({ value: code, label: t("languageName", { code }) }))}
+          options={languages.map((code) => ({
+            value: code,
+            label: t("languageName", { code: code.slice(0, 2) }),
+          }))}
           value={chosen ?? languages[0] ?? "en-ca"}
           onChange={setLanguage}
         />
