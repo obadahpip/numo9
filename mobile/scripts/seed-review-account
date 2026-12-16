@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# seed-review-account (Y-04-T09) — create or refresh the App Review demo organisation (U-07 demo)
+# with an owner and an employee reviewer. Idempotent: run it before EVERY store submission.
+#
+#   mobile/scripts/seed-review-account              # this checkout's backend (local / staging shell)
+#   mobile/scripts/seed-review-account --compose    # on a server: docker compose exec backend …
+#   mobile/scripts/seed-review-account --print      # show the command, run nothing
+#
+# The reviewers' credentials are read from the environment — load them from the encrypted
+# secrets (SOPS, `infra/secrets/secrets.sh set prod NUMO9_REVIEW_OWNER_PASSWORD` reads a value
+# from stdin; docs/security/secrets-runbook.md), never type them on the command line or commit
+# them:
+#   NUMO9_REVIEW_OWNER_EMAIL     NUMO9_REVIEW_OWNER_PASSWORD
+#   NUMO9_REVIEW_EMPLOYEE_EMAIL  NUMO9_REVIEW_EMPLOYEE_PASSWORD
+# They go to the backend container by NAME (docker compose exec -e NAME), so the values never
+# appear in the process list or the shell history. The same values go into App Store Connect ›
+# App Review Information and Play Console › App access (review notes: mobile/store/review-notes.md).
+set -euo pipefail
+
+VARS=(NUMO9_REVIEW_OWNER_EMAIL NUMO9_REVIEW_OWNER_PASSWORD NUMO9_REVIEW_EMPLOYEE_EMAIL NUMO9_REVIEW_EMPLOYEE_PASSWORD)
+MODE=local
+PRINT=0
+for arg in "$@"; do
+  case "$arg" in
+    --compose) MODE=compose ;;
+    --print) PRINT=1 ;;
+    -h | --help)
+      sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *)
+      echo "seed-review-account: unknown option $arg (see --help)" >&2
+      exit 2
+      ;;
+  esac
+done
+
+missing=()
+for name in "${VARS[@]}"; do
+  [[ -n "${!name:-}" ]] || missing+=("$name")
+done
+if ((${#missing[@]})); then
+  echo "seed-review-account: set ${missing[*]} from the secret store first." >&2
+  exit 1
+fi
+
+if [[ "$MODE" == compose ]]; then
+  cmd=(docker compose exec -T)
+  for name in "${VARS[@]}"; do cmd+=(-e "$name"); done
+  cmd+=(backend python manage.py seed_review_account)
+  workdir="$PWD"
+else
+  cmd=("${NUMO9_PYTHON:-python}" manage.py seed_review_account)
+  workdir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../backend" && pwd)"
+fi
+
+if ((PRINT)); then
+  printf '(cd %q &&' "$workdir"
+  printf ' %q' "${cmd[@]}"
+  printf ')\n'
+  exit 0
+fi
+cd "$workdir"
+exec "${cmd[@]}"
