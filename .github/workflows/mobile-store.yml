@@ -1,0 +1,83 @@
+# Store assets and listings as code (Y-04-T06, Y-04-T12): the generated icons, splash and
+# notification icon match their script and the store rules; the EN/FR listing respects every
+# store limit and the French glossary; the release workflow files are valid.
+name: Mobile store checks
+
+on:
+  pull_request:
+    paths:
+      - "mobile/store/**"
+      - "mobile/assets/**"
+      - "mobile/scripts/gen_brand_assets.py"
+      - "mobile/eas.json"
+      - "mobile/scripts/changelog*.mjs"
+      - ".github/workflows/mobile-*.yml"
+      - "i18n/glossary_forbidden_fr-CA.toml"
+  push:
+    branches: [main]
+    paths:
+      - "mobile/store/**"
+      - "mobile/assets/**"
+      - "mobile/scripts/gen_brand_assets.py"
+      - ".github/workflows/mobile-*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-store-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  store:
+    name: store assets + listing (Y-04-T06, T10, T12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Pillow (backend pin), pytest, PyYAML
+        run: |
+          pip install "$(grep -E '^pillow==' backend/requirements/base.txt)" \
+            "$(grep -E '^pytest==' backend/requirements/dev.txt)" \
+            "$(grep -E '^PyYAML==' backend/requirements/dev.txt)"
+
+      - name: Brand assets up to date and within store rules
+        run: python mobile/scripts/gen_brand_assets.py --check
+
+      - name: Store metadata generated and within limits
+        run: python mobile/store/build_metadata.py --check --report
+
+      - name: Store metadata builder tests
+        run: python -m pytest -q -p no:cacheprovider mobile/store/tests
+
+      - name: Changelog script tests (Node test runner, standard library only)
+        run: node --test mobile/scripts/changelog.nodetest.mjs
+
+      - name: French and English glossary on the listing copy (standard library only)
+        run: |
+          python scripts/i18n/glossary_lint.py --locale fr-CA --json mobile/store/listing/fr-CA.json
+          python scripts/i18n/glossary_lint.py --locale en-CA --json mobile/store/listing/en-CA.json
+
+      - name: Release workflow and EAS config are valid
+        run: |
+          python - <<'PY'
+          import json, yaml
+          for path in (".github/workflows/mobile-release.yml", ".github/workflows/mobile-store.yml"):
+              yaml.safe_load(open(path, encoding="utf-8"))
+          json.load(open("mobile/eas.json", encoding="utf-8"))
+          print("mobile workflows and eas.json parse")
+          PY
+
+      - name: actionlint
+        run: |
+          docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color \
+            .github/workflows/mobile-release.yml .github/workflows/mobile-store.yml

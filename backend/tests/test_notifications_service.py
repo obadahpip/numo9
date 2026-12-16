@@ -196,6 +196,7 @@ def test_preferences_api(org: Organisation, dana: User) -> None:
         "category_label": "Background jobs",
         "in_app": True,
         "email": False,
+        "push": False,  # Y-01-T26: background jobs don't buzz phones by default
         "locked": False,
         "is_default": True,
     }

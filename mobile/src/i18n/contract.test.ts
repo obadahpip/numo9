@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { apiLocale, i18nextResources, resolveMobileLocale } from "./contract.ts";
 
@@ -19,7 +20,12 @@ test("profile first, then the device's languages in order, then en-CA", () => {
 
 test("the exported catalogues have the same keys in both locales and load as resources", () => {
   const load = (locale: string) =>
-    JSON.parse(readFileSync(new URL(`../../locales/${locale}.json`, import.meta.url), "utf8"));
+    JSON.parse(
+      readFileSync(
+        fileURLToPath(new URL(`../../locales/${locale}.json`, import.meta.url).href),
+        "utf8",
+      ),
+    );
   const en = load("en-CA");
   const fr = load("fr-CA");
   const keys = (tree: Record<string, unknown>, prefix = ""): string[] =>

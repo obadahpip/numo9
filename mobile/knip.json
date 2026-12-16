@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "app/**/*.{ts,tsx}",
+    "scripts/*.{mjs,js,ts}",
+    "src/**/*.test.{ts,tsx}",
+    "src/**/__tests__/**/*.{ts,tsx}",
+    "src/test/setup/*.{ts,tsx}"
+  ],
+  "project": ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}", "scripts/**/*.{mjs,js,ts}"],
+  "ignore": ["src/api/schema.d.ts", "src/theme/tokens.ts"],
+  "ignoreDependencies": ["globals", "@commitlint/cli", "lint-staged"]
+}

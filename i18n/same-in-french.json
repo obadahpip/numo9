@@ -21,7 +21,11 @@
     "portalChat.body": "« Message » — same word in French",
     "portalDocs.title": "« Documents » — same word in French",
     "portalSign.facts": "values joined by « · » with « version » (same word in French)",
-    "portalDocs.letterMeta": "values joined by « · » with « version » (same word in French)"
+    "portalDocs.letterMeta": "values joined by « · » with « version » (same word in French)",
+    "mobileUi.language.enCA": "language names are written in their own language (endonym)",
+    "mobileUi.language.frCA": "language names are written in their own language (endonym)",
+    "mobileUi.spokenMoney.cents": "« cent / cents » (Canadian French) and « penny / pence » are the same words in French",
+    "mobileUi.spokenMoney.positive": "« plus {amount} » — same word in French"
   },
   "backend": {
     "message": "« message » — same word in French",

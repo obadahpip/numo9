@@ -11,3 +11,7 @@ Makefile        text eol=lf
 # CPA 005 fixture files (E-06-T04): exact bytes, CR LF record ends.
 backend/tests/fixtures/cpa005/*.txt -text
 backend/tests/fixtures/eft/*.txt -text
+
+# Generated OpenAPI document and types of the mobile client (Y-01-T12): collapsed in reviews.
+docs/api/openapi-internal-v1.json linguist-generated=true
+mobile/src/api/schema.d.ts        linguist-generated=true

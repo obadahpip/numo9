@@ -1,0 +1,17 @@
+# Mobile release health from Sentry (Y-04-T24). Install: copy both units to /etc/systemd/system/,
+# put SENTRY_ORG, SENTRY_PROJECT_ID, SENTRY_AUTH_TOKEN_FILE (and SENTRY_URL if not sentry.io) in
+# /opt/numo9/.env.mobile-health, then `systemctl daemon-reload &&
+# systemctl enable --now numo9-mobile-health.timer`.
+[Unit]
+Description=Numo9 mobile release health (Sentry crash-free, ANR, app start, adoption)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/numo9
+EnvironmentFile=/opt/numo9/.env.mobile-health
+ExecStart=/usr/bin/python3 /opt/numo9/infra/monitoring/mobile/sentry_release_health.py
+# A failed Sentry query is a metric (numo9_mobile_release_health_up 0), not a unit to restart.
+SuccessExitStatus=0 1 2
+TimeoutStartSec=120

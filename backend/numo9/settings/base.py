@@ -118,6 +118,7 @@ INSTALLED_APPS = [
     "numo9.portal",  # O-05 client portal (the free Client portal set)
     "numo9.companion_apps",  # W-02 companion-app registry, Numo9-owned apps only (ADR-0022)
     "numo9.support",  # T-05H hypercare & warranty: Report a problem, SLA, integrity, data fixes
+    "numo9.mobile",  # Y-01 native mobile app: devices, first-party OAuth client, config, push
     # Feature flags (U-06-T12): django-waffle with Numo9's flag model (organisations, practices).
     "waffle",
     # Database triggers declared on models, installed by migrations (H-04-T02: append-only stock
@@ -167,6 +168,10 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     # Session registry: records each session's IP, user agent and last-seen time (A-02-T07).
     "allauth.usersessions.middleware.UserSessionsMiddleware",
+    # Native app (Y-01-T14, T33): a first-party OAuth access token signs the request in on the
+    # internal API (/api/v1/), and "X-Client: numo9-mobile/<version> (<platform>)" is noted for
+    # the audit log; before the 2FA policy, which then applies to app requests too.
+    "numo9.mobile.middleware.MobileClientMiddleware",
     # 2FA policy: platform owners and (when their practice requires it) practice admins can't
     # use the API until they enrol (A-02-T06).
     "numo9.accounts.twofactor_policy.TwoFactorEnforcementMiddleware",
@@ -241,6 +246,13 @@ AUTH_USER_MODEL = "accounts.User"
 # (A-03-T05; system check rbac.E001-E004). Organisation-scoped endpoints add
 # IsOrgMemberOrAssigned first (404 on foreign data).
 REST_FRAMEWORK = {
+    # Bearer access tokens of the first-party mobile app (Y-01-T14) first, then the web app's
+    # session (CSRF enforced as before) — DRF's defaults otherwise.
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "numo9.mobile.auth.MobileTokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": [
         "numo9.rbac.drf.RequiresPermission",
         # Read-only organisation: unsafe methods 402 except billing/exports (U-03-T08).
@@ -442,6 +454,16 @@ TENANT_SWEEP_EXEMPT = [
     r"^api/v1/training/",
 ]
 
+# Mobile app support endpoints (Phase 7): no organisation in the URL — the X-Numo9-Org header
+# names the active organisation (TenantContextMiddleware), checked like a URL one (404 when the
+# person may not open it). Isolation is proven by tests/test_mobile_home.py and
+# tests/test_mobile_needs_you.py, tests/test_upload_sessions.py (another organisation's header,
+# another person's session → 404).
+TENANT_SWEEP_EXEMPT += [
+    r"^api/v1/mobile/(home|needs-you)$",  # Y-02-T03, Y-02-T04
+    r"^api/v1/documents/upload-sessions",  # Y-02-T32
+]
+
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
 # Business routes that must declare a feature key per method (U-01-T07 check_feature_keys): the
 # organisation and practice routes, and the public API (W-01-T07).
@@ -495,6 +517,35 @@ OAUTH2_PROVIDER = {
     ],
     "OAUTH2_VALIDATOR_CLASS": "numo9.public_api.oauth.Numo9OAuth2Validator",
 }
+
+# ---- native mobile app (Y-01) --------------------------------------------------------------------
+# The app's first-party OAuth client (Y-01-T14): a public client (no secret) created by the data
+# migration numo9/mobile/migrations/0002; it signs in with email + password (+ TOTP) at
+# /oauth/token/ and its access tokens work on the internal API (/api/v1/) only.
+NUMO9_MOBILE_OAUTH_CLIENT_ID = env_str("NUMO9_MOBILE_OAUTH_CLIENT_ID", "numo9-mobile")
+# Versions older than these must update before signing in (GET /api/v1/mobile/config, Y-01-T15):
+# the defaults until the platform console saves its own (MobileReleasePolicy, no deploy needed).
+NUMO9_MOBILE_MIN_VERSION_IOS = env_str("NUMO9_MOBILE_MIN_VERSION_IOS", "1.0.0")
+NUMO9_MOBILE_MIN_VERSION_ANDROID = env_str("NUMO9_MOBILE_MIN_VERSION_ANDROID", "1.0.0")
+NUMO9_MOBILE_STORE_URL_IOS = env_str(
+    "NUMO9_MOBILE_STORE_URL_IOS", "https://apps.apple.com/ca/app/numo9/id0000000000"
+)
+NUMO9_MOBILE_STORE_URL_ANDROID = env_str(
+    "NUMO9_MOBILE_STORE_URL_ANDROID", "https://play.google.com/store/apps/details?id=ca.numo9.app"
+)
+# Links the app opens (Y-01-T15).
+NUMO9_SUPPORT_URL = env_str("NUMO9_SUPPORT_URL", "https://numo9.ca/support")
+NUMO9_PRIVACY_URL = env_str("NUMO9_PRIVACY_URL", "https://numo9.ca/privacy")
+NUMO9_TERMS_URL = env_str("NUMO9_TERMS_URL", "https://numo9.ca/terms")
+NUMO9_STATUS_URL = env_str("NUMO9_STATUS_URL", "https://status.numo9.ca")
+# Expo Push API (Y-01-T26): sending and receipts; the access token is optional (Expo's "enhanced
+# push security"); empty = no Authorization header.
+NUMO9_EXPO_PUSH_URL = env_str("NUMO9_EXPO_PUSH_URL", "https://exp.host/--/api/v2/push/send")
+NUMO9_EXPO_RECEIPTS_URL = env_str(
+    "NUMO9_EXPO_RECEIPTS_URL", "https://exp.host/--/api/v2/push/getReceipts"
+)
+NUMO9_EXPO_ACCESS_TOKEN = env_str("NUMO9_EXPO_ACCESS_TOKEN", "")
+NUMO9_EXPO_TIMEOUT = float(env_int("NUMO9_EXPO_TIMEOUT", 10))  # seconds per request
 
 # Overridden per environment.
 DATABASES: dict[str, Any] = {}
@@ -804,6 +855,12 @@ CELERY_BEAT_SCHEDULE = {
     "numo9.workspace.rebuild_directory": {
         "task": "numo9.workspace.rebuild_directory",
         "schedule": crontab(minute=41, hour=8),  # 08:41 UTC = 03:41 / 04:41 Toronto
+    },
+    # Push receipts (Y-01-T26): Expo's receipts of pushes sent 15+ minutes ago; a device that is
+    # no longer registered loses its push token.
+    "numo9.notifications.check_push_receipts": {
+        "task": "numo9.notifications.check_push_receipts",
+        "schedule": crontab(minute="11,26,41,56"),
     },
     # Sending-domain DNS checks (A-07-T06): new domains until verified, verified ones daily.
     "numo9.notifications.check_sending_domains": {

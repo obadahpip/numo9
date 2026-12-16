@@ -130,6 +130,12 @@ urlpatterns = [
     path("api/v1/", include("numo9.portal.urls")),  # client portal (O-05)
     path("api/v1/", include("numo9.companion_apps.urls")),  # Numo9 apps (W-02, ADR-0022)
     path("api/v1/", include("numo9.support.urls")),  # Report a problem, support queue (T-05H)
+    path("api/v1/", include("numo9.mobile.urls")),  # native app: devices, config (Y-01)
+
+    # Mobile app support (Phase 7, Y-02/Y-03): organisation from the X-Numo9-Org header.
+    path("api/v1/", include("numo9.mobile_home.urls")),  # home, needs-you (Y-02-T03, T04)
+    path("api/v1/", include("numo9.files.upload_session_urls")),  # resumable uploads (Y-02-T32)
+    path("api/v1/", include("numo9.people.mobile_me_urls")),  # me/employee/* (Y-03-T03)
     # Sign-up, email verification, login, logout, password reset (A-02): django-allauth headless,
     # browser client only (/_allauth/browser/v1/…). OpenAPI: /_allauth/openapi.html in dev.
     path("_allauth/", include("numo9.accounts.urls")),

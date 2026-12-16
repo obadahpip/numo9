@@ -1,0 +1,77 @@
+# Store-review pre-flight checklist
+
+Y-04-T14 · Deliverable Y-04. Run before **every** submission to App Review and Google Play
+(first release, updates, and any metadata-only change). Each row names the rule, what we do and
+the evidence in the repository or the console. A row is ticked only when its evidence exists for
+the build being submitted; the release cannot be submitted (Y-04-T22) with an unticked row
+unless the project lead accepts the risk in writing in the release log.
+
+Legend: ✅ evidence in the repository today · ⏳ waiting for the task named · ⚠️ finding to fix
+before submission.
+
+Last reviewed: 2026-12-16 (initial checklist, before the first beta). Guideline numbers are those
+of the App Review Guidelines and Google Play Developer Program Policies in force on that date;
+re-check the numbering against the [store policy watch](release-runbook.md#store-policy-watch)
+before each submission.
+
+## Apple App Review
+
+| # | Guideline | What we do | Evidence | Status |
+|---|---|---|---|---|
+| A1 | 2.1 App completeness — a reviewer can sign in and use every feature | Demo organisation with owner + employee reviewers, refreshed before each submission; no 2FA for the reviewer account (or the code given in the notes); review notes explain roles and the role switcher | `mobile/scripts/seed-review-account` (Y-04-T09); review notes in App Store Connect › App Review Information | ⏳ Y-04-T09 |
+| A2 | 2.1 — no crashes, no placeholder content, backend live | Beta crash-free ≥ 99 %; staging and production reachable during review; no "lorem" or test data in the build | Release-health dashboard and alert `NUMO9MobileCrashFreeLow` ([alerts RB-28](../operations/alerts.md#rb-28)); Play pre-launch report (Y-04-T19) | ⏳ Y-04-T19, T24 live |
+| A3 | 2.3.1 Accurate metadata — no hidden or undocumented features | Every listing claim maps to a delivered task | [Store listing copy — claims table](store-listing.md#every-claim-and-the-task-that-delivers-it) | ✅ (re-check per build) |
+| A4 | 2.3.3 Screenshots show the app in use | Maestro/snapshot capture on Canadian demo data, EN + FR sets | Y-04-T11 output in `mobile/store/screenshots/` | ⏳ Y-04-T11 |
+| A5 | 2.3.7 Name, subtitle, keywords — no stuffing, no other apps' names, keywords ≤ 100 | Builder refuses repeats, the app's own name and over-limit text | `python3 mobile/store/build_metadata.py --check` · `mobile/store/tests/test_build_metadata.py` | ✅ |
+| A6 | 2.3.10 No other platforms in metadata | Platform phrases filled per store; builder refuses "Android / Google Play" in App Store text | `mobile/store/build_metadata.py` (`NOT_ON_APP_STORE`) · test `test_other_platform_names_are_refused` | ✅ |
+| A7 | 2.5.2 Downloaded code — OTA never changes purpose or native behaviour | JS/asset-only updates, runtime version = app version | [ADR-0025](../adr/0025-mobile-ota-update-policy.md) · `mobile/app.config.ts` `runtimeVersion` · [OTA checklist](release-runbook.md#ota-updates) | ✅ policy · ⏳ Y-04-T18 drill |
+| A8 | 3.1.1 / 3.1.3 No in-app sale of subscriptions; no button, link or call to action to buy elsewhere | Subscription screen is read-only status (package, renewal, trial days); **no link to the web billing page in the store builds**; listing says "nothing to buy in the app"; Numo9 is sold to organisations for their people (3.1.3(c) enterprise services) | `mobile/store/listing/*.json` (`GOOD TO KNOW`); Y-02-T36 screen test must assert no billing link | ⚠️ plan §3.3 "Manage on web" on the subscription screen must not ship as a link — Y-02-T36 |
+| A9 | 4.2 Minimum functionality — more than a website | Native screens (Expo Router), camera capture with on-device crop and compression, biometric unlock, push, send queue; one role-aware app | [ADR-0023](../adr/0023-one-role-aware-mobile-app.md); Y-01 / Y-02 / Y-03 tests | ⏳ Y-02, Y-03 |
+| A10 | 4.8 Login services | Numo9's own accounts only (no third-party social login), so Sign in with Apple is not required | Y-01-T16 login | ✅ by design |
+| A11 | 5.1.1(i) Privacy policy linked in App Store Connect and in the app | `privacy_url.txt` EN/FR; Settings › Privacy policy | `mobile/store/metadata/*/privacy_url.txt`; Y-02-T44 | ✅ metadata · ⏳ Y-02-T44 · client confirms URL |
+| A12 | 5.1.1(ii) Permission purpose strings explain the use, EN and FR | Camera ("photograph receipts and bills"), photos (import a receipt), Face ID (unlock), notifications asked at a meaningful moment | Y-04-T07 (`expo-camera`, `expo-image-picker`, `expo-local-authentication` plugin strings + `InfoPlist.strings` fr) | ⚠️ prebuild today shows the libraries' generic strings ("Allow Numo9 to access your camera") and an unused **microphone** string — Y-04-T07 sets purpose strings and `microphonePermission: false` |
+| A13 | 5.1.1(v) Account deletion from inside the app | Settings › Delete my account request flow; same flow on the web | Y-02-T44, Y-04-T08 | ⏳ Y-04-T08 |
+| A14 | 5.1.1 Data minimisation — no unrelated personal data required to use the app | Sign in with an existing Numo9 account only; no contacts, location or tracking permissions | `mobile/app.config.ts`; prebuild Info.plist review | ✅ (re-check per build) |
+| A15 | 5.1.2 Data use and sharing — no tracking, labels match reality | No advertising or cross-app tracking (no ATT prompt); App Privacy answers match the telemetry inventory; Sentry scrubs PII | Y-01-T30 telemetry inventory; Y-04-T07 privacy labels and `PrivacyInfo.xcprivacy` (required-reason APIs) | ⏳ Y-04-T07 |
+| A16 | Export compliance | Standard HTTPS / OS cryptography only → `ITSAppUsesNonExemptEncryption = false` | Y-04-T07 (`ios.config.usesNonExemptEncryption: false` in `app.config.ts`) | ⏳ Y-04-T07 |
+| A17 | Production submission authorised | Project lead approves the `store-production` environment gate | `.github/workflows/mobile-release.yml` (`promote` job, environment `store-production`) | ✅ pipeline · ⏳ first approval |
+
+## Google Play
+
+| # | Policy | What we do | Evidence | Status |
+|---|---|---|---|---|
+| G1 | Permissions — only what a feature needs | Camera, internet, biometric, vibrate, notifications; legacy storage only up to API 32; **no microphone, no draw-over-other-apps** | `mobile/app.config.ts` `android.blockedPermissions` · `src/__tests__/app-config.test.ts` · prebuild manifest (2026-12-16: RECORD_AUDIO and SYSTEM_ALERT_WINDOW marked `tools:node="remove"`) | ✅ |
+| G2 | Photo and video permissions policy | Receipts imported through the system photo picker (`expo-image-picker`); no `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` | prebuild manifest has neither; re-check after Y-02-T29…T31 | ✅ today · ⏳ re-check |
+| G3 | Data safety form matches the app | Data collected: account info, financial info (the user's own organisation records), photos (receipts), app activity / diagnostics (Sentry, no PII); encrypted in transit; deletion request available | Y-04-T07 data inventory; Y-04-T08 | ⏳ Y-04-T07 |
+| G4 | Account deletion URL in the listing and in-app request | Web page to request deletion + in-app flow | Y-04-T08 | ⏳ Y-04-T08 |
+| G5 | Target API level | `targetSdk` 36 (Expo SDK 58 / React Native 0.88 defaults); Play requires new apps and updates to target the level set by its yearly deadline (31 August) — confirm the current level in the Play Console before submitting | `mobile/node_modules/react-native/gradle/libs.versions.toml` (targetSdk 36); [yearly target-API update](release-runbook.md#yearly-target-api-update) | ✅ (verify each submission) |
+| G6 | Financial features declaration (Play Console › App content) | Numo9 is business accounting and payroll software for an organisation's own records; it does **not** offer personal loans, credit, trading, crypto or money transmission. Loan screens show the organisation's own loans (read-only) | Declaration answers recorded in the release log; client confirms | ⏳ client confirmation, Y-04-T13 |
+| G7 | Payments policy — no digital-goods sale outside Play Billing, no steering | Same as A8: no purchase, upgrade or billing link in the app | Y-02-T36 | ⚠️ same as A8 |
+| G8 | App access — reviewer credentials | Demo owner + employee logins in Play Console › App content › App access | Y-04-T09 | ⏳ Y-04-T09 |
+| G9 | Content rating (IARC), target audience 18+, ads declaration "no ads" | Questionnaire answered for a business finance app; not designed for children | Y-04-T13 | ⏳ Y-04-T13 |
+| G10 | Metadata policy — no other platforms, no misleading claims, short description ≤ 80 | Builder refuses iPhone / iPad / iOS / Face ID / Touch ID / Apple in Play text | `mobile/store/build_metadata.py` (`NOT_ON_PLAY`) and tests | ✅ |
+| G11 | Device and Network Abuse — self-updates | OTA limited to JavaScript run by Hermes and assets | [ADR-0025](../adr/0025-mobile-ota-update-policy.md) | ✅ policy |
+| G12 | Pre-launch report clean; Android App Bundle | No crash / ANR on the device matrix; production profile builds an `.aab` | Y-04-T19 · `mobile/eas.json` (`production.android.buildType = app-bundle`) | ⏳ Y-04-T19 · ✅ AAB |
+| G13 | Staged production rollout authorised | 20 % → 100 % after the project lead's approval | `.github/workflows/mobile-release.yml` (`promote` job) · [release runbook](release-runbook.md) | ✅ pipeline |
+
+## Both stores — listing and release hygiene
+
+| # | Check | Evidence | Status |
+|---|---|---|---|
+| B1 | Listing copy EN/FR approved in writing by the client; French signed off by the glossary reviewer | [Store listing copy — approvals](store-listing.md#approvals) | ⏳ client |
+| B2 | Listing generated and within limits | `make mobile-metadata DRY_RUN=local` | ✅ |
+| B3 | App icon, adaptive icon (incl. monochrome), splash and notification icon generated and valid (1024 px, no alpha on iOS, safe zone on Android, white-on-transparent notification icon) | `python3 mobile/scripts/gen_brand_assets.py --check` · `src/__tests__/app-config.test.ts` | ✅ · ⏳ visual check on Pixel / Samsung launchers |
+| B4 | Version and build number bumped; changelog generated from Y-task commits | [Versioning policy](versioning.md) · `mobile/scripts/changelog.mjs` | ✅ |
+| B5 | Sentry release `ca.numo9.app@<version>+<build>` with source maps | `mobile-release.yml` (`sentry` job; `ota` job uploads update source maps) | ✅ pipeline · ⏳ first symbolicated crash (Y-04-T17) |
+| B6 | Rejection playbook ready | [Rejection playbook](rejection-playbook.md) | ✅ |
+
+## Findings to fix before the first submission
+
+1. **Subscription screen link (A8, G7)** — the plan's subscription screen has "Manage on web".
+   In the store builds it must be plain text ("Your organisation's owner manages the
+   subscription on the Numo9 website" without a link or button), or both reviews can reject the
+   app under Apple 3.1.1 / 3.1.3 and Play's payments policy. Owner: Y-02-T36.
+2. **Purpose strings (A12)** — the generated Info.plist uses the libraries' generic strings and
+   declares the microphone. Owner: Y-04-T07 (camera / photo / Face ID strings in EN and FR,
+   `microphonePermission: false` on `expo-camera`).
+3. **Privacy manifest (A15)** — `PrivacyInfo.xcprivacy` is not configured yet. Owner: Y-04-T07.

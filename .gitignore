@@ -91,6 +91,9 @@ To_delete/
 
 # ---- CI reports ----
 junit.xml
+# Y-01-T36: mobile tenant-sweep report (written by the test run, uploaded by CI)
+backend/reports/
+mobile/reports/
 
 # ---- Security scan caches ----
 .trivy-cache/
@@ -103,3 +106,11 @@ backend/locale/**/*.mo
 
 # Microsoft Office lock files (an open .xlsx/.docx creates ~$name next to it)
 ~$*
+
+# Expo (Y-01-T02)
+mobile/.expo/
+mobile/dist/
+mobile/ios/
+mobile/android/
+# Store credentials written by the release workflow (Y-04-T16); never committed.
+mobile/.secrets/

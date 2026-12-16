@@ -1,0 +1,28 @@
+{
+  "appStore": {
+    "name": "Numo9 : comptabilité et paie",
+    "subtitle": "Factures, reçus et paie",
+    "keywords": "tenue de livres,facture,reçu,numériser,TPS,TVH,TVQ,talon de paie,T4,dépenses,feuille de temps,PME",
+    "promotionalText": "Approuvez les factures fournisseurs, envoyez vos factures, photographiez vos reçus. Vos employés consultent talons de paie, feuillets T4 et congés. Pensé pour le Canada.",
+    "description": "{intro}\n\n{body}",
+    "releaseNotes": "Première version de Numo9 pour {device}. Les propriétaires et leur équipe suivent leur trésorerie, envoient et révisent leurs factures, approuvent les factures fournisseurs et saisissent leurs reçus. Les employés consultent leurs talons de paie et feuillets T4, demandent des congés, soumettent leurs demandes de remboursement de dépenses et remplissent leurs feuilles de temps. En français et en anglais."
+  },
+  "play": {
+    "title": "Numo9 : comptabilité et paie",
+    "shortDescription": "Factures, approbations, reçus, talons de paie et feuillets T4, pour le Canada.",
+    "fullDescription": "{intro}\n\n{body}",
+    "changelog": "Première version de Numo9 pour Android. Les propriétaires et leur équipe suivent leur trésorerie, envoient et révisent leurs factures, approuvent les factures fournisseurs et saisissent leurs reçus. Les employés consultent leurs talons de paie et feuillets T4, demandent des congés et remplissent leurs feuilles de temps. En français et en anglais."
+  },
+  "shared": {
+    "intro": "Numo9 met la comptabilité de votre organisation dans votre poche : pour les propriétaires qui gèrent la trésorerie et les approbations, et pour les employés qui veulent consulter leur paie sans ordinateur.",
+    "body": "POUR LES PROPRIÉTAIRES ET LEUR ÉQUIPE\n• Accueil : soldes bancaires et de caisse en premier, entrées et sorties d’argent, ce qui attend votre action et les taxes à payer bientôt.\n• Factures : créez, envoyez et corrigez vos factures. Modifier une facture envoyée crée une révision (101 → 101-1) avec tout son historique, et le lien de paiement suit toujours la révision courante.\n• Approbation des factures fournisseurs : approuvez ou refusez les factures fournisseurs dans les limites de votre approbation, avec la pièce jointe, le fournisseur et les montants sous les yeux.\n• Saisie de pièces : photographiez un reçu ou une facture fournisseur, ou importez un PDF. Numo9 lit les champs et signale ceux dont il n’est pas certain, pour que vous les confirmiez avant tout enregistrement.\n• Dépenses et encaissements à partir de n’importe quel compte bancaire ou de caisse, petite caisse comprise, avec un avertissement avant qu’un solde devienne négatif.\n• Paiements de taxes, dont la TPS/TVH : montants dus, échéances et état.\n• Prêts : solde, prochain versement et intérêts payés depuis le début de l’année.\n• Analyse des stocks : meilleurs vendeurs, marges et alertes de stock bas.\n\nPOUR LES EMPLOYÉS\n• Talons de paie avec gains, retenues, indemnité de vacances et cumuls depuis le début de l’année; enregistrez ou partagez le PDF.\n• Feuillets T4 et T4A par année.\n• Soldes de congés et demandes de congé.\n• Demandes de remboursement de dépenses avec la photo du reçu, ou kilométrage avec le taux par kilomètre affiché.\n• Feuilles de temps et minuterie.\n\nSi vous êtes à la fois propriétaire et employé, vous passez d’une vue à l’autre dans la même application.\n\nCONFIDENTIALITÉ PAR DÉFAUT\n• Déverrouillage avec {biometric}.\n• Vous choisissez si les notifications affichent les montants à l’écran verrouillé.\n• L’application est floutée dans le sélecteur d’applications.\n• Les données sont chiffrées sur l’appareil et pendant leur transmission, et retirées de l’appareil à la déconnexion.\n\nCANADIENNE, EN FRANÇAIS ET EN ANGLAIS\nTermes canadiens partout (TPS/TVH, TVQ, chèque, indemnité de vacances, feuillet T4), montants en dollars canadiens et version française complète. Choisissez votre langue dans l’application, quelle que soit celle de votre téléphone.\n\nBON À SAVOIR\n• Il vous faut un compte Numo9 et une connexion Internet.\n• Le forfait de votre organisation et votre rôle déterminent les fonctions que vous pouvez utiliser. Une fonction qui ne fait pas partie de votre forfait est indiquée comme telle, jamais cachée.\n• Les employés ne voient que leurs propres dossiers.\n• Il n’y a rien à acheter dans l’application.\n• Comptables : les outils du cabinet restent sur le Web; vous pouvez tout de même vous connecter aux organisations dont vous faites partie.",
+    "biometricAppStore": "Face ID ou Touch ID",
+    "biometricPlay": "votre empreinte digitale ou la reconnaissance faciale",
+    "deviceAppStore": "iPhone et iPad"
+  },
+  "urls": {
+    "marketing": "https://www.numo9.ca/fr",
+    "support": "https://www.numo9.ca/fr/contact",
+    "privacy": "https://www.numo9.ca/fr/juridique/confidentialite"
+  }
+}

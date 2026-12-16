@@ -16414,5 +16414,411 @@
       "stepCurrent": "{step} (current)",
       "stepDone": "{step} (done)"
     }
+  },
+  "mobileUi": {
+    "amount": {
+      "hidden": "Amount hidden",
+      "masked": "••••••"
+    },
+    "amountKeypad": {
+      "decimal": "Decimal separator",
+      "delete": "Delete last digit",
+      "done": "Done",
+      "enterAmount": "Enter amount",
+      "keypad": "Amount keypad"
+    },
+    "button": {
+      "working": "{label}, in progress"
+    },
+    "confirm": {
+      "cancel": "Cancel"
+    },
+    "dateChips": {
+      "change": "Change date",
+      "pick": "Pick a date",
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "datePicker": {
+      "cancel": "Cancel",
+      "nextMonth": "Next month",
+      "outOfRange": "Not available",
+      "previousMonth": "Previous month",
+      "title": "Choose a date"
+    },
+    "error": {
+      "defaultBody": "Check your connection, then try again. If it keeps happening, contact support with the reference below.",
+      "defaultTitle": "This didn't load",
+      "reference": "Ref: {code}",
+      "referenceSpoken": "Reference code {code}",
+      "retry": "Try again"
+    },
+    "field": {
+      "error": "Error: {message}",
+      "optional": "Optional"
+    },
+    "gated": {
+      "askOwner": "Ask your organisation's owner to add it.",
+      "body": "{feature} is part of the {product} product. Your package doesn't include it yet.",
+      "bodyNoFeature": "This is part of the {product} product. Your package doesn't include it yet.",
+      "opensBrowser": "Opens in your browser",
+      "seePackages": "See packages on the web",
+      "title": "Included in {product}"
+    },
+    "language": {
+      "changed": "Language changed to {language}.",
+      "enCA": "English",
+      "frCA": "Français",
+      "label": "Language"
+    },
+    "loading": "Loading…",
+    "offline": {
+      "banner": "You're offline. {count, plural, =0 {Showing saved data.} one {# item waiting to send.} other {# items waiting to send.}}",
+      "body": "Numo9 needs a connection to show your organisation's latest numbers. Nothing you entered is lost.",
+      "queue": "{count, plural, =0 {Nothing is waiting to send.} one {# item is waiting to send. It goes out as soon as you're back online.} other {# items are waiting to send. They go out as soon as you're back online.}}",
+      "retry": "Try again",
+      "retrying": "Checking the connection…",
+      "title": "You're offline",
+      "updated": "Updated {time}"
+    },
+    "picker": {
+      "choose": "Choose…",
+      "noResults": "No match for “{query}”. Check the spelling or try fewer letters.",
+      "search": "Search"
+    },
+    "relative": {
+      "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+      "hoursAgo": "{count, plural, one {# h ago} other {# h ago}}",
+      "inDays": "{count, plural, one {in # day} other {in # days}}",
+      "justNow": "Just now",
+      "minutesAgo": "{count, plural, one {# min ago} other {# min ago}}",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "yesterdayAt": "Yesterday at {time}"
+    },
+    "search": {
+      "clear": "Clear search",
+      "placeholder": "Search"
+    },
+    "sheet": {
+      "close": "Close"
+    },
+    "snackbar": {
+      "dismiss": "Dismiss",
+      "undo": "Undo"
+    },
+    "spokenMoney": {
+      "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
+      "join": "{whole} and {cents}",
+      "negative": "minus {amount}",
+      "positive": "plus {amount}",
+      "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {US dollar} other {US dollars}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {pound} other {pounds}}} other {{code}}}"
+    }
+  },
+  "mobileData": {
+    "cache": {
+      "updated": "Updated {time}"
+    },
+    "online": {
+      "needsConnection": "Needs connection"
+    },
+    "queue": {
+      "added": "Added {time}",
+      "delete": "Delete",
+      "deleteConfirm": {
+        "addedRow": "Added",
+        "confirm": "Delete",
+        "detailsRow": "Details",
+        "itemRow": "Item",
+        "message": "It hasn’t reached Numo9 yet. Deleting it removes it from this phone for good.",
+        "title": "Delete this item?"
+      },
+      "deleteLabel": "Delete {item}",
+      "deleted": "Item deleted",
+      "empty": {
+        "body": "Everything you submitted has reached Numo9.",
+        "title": "Nothing waiting to send"
+      },
+      "intro": "Photos, uploads and drafts you submitted are sent from here, once each, as soon as there is a connection.",
+      "reason": {
+        "generic": "Numo9 couldn’t accept this item.",
+        "unreachable": "Couldn’t reach Numo9 after several tries.",
+        "willRetry": "Not sent yet. Trying again automatically."
+      },
+      "reference": "Ref: {code}",
+      "retry": "Retry",
+      "retryHint": "Sends this item again",
+      "retryLabel": "Retry {item}",
+      "sendNow": "Send now",
+      "status": {
+        "done": "Sent",
+        "failed": "Failed",
+        "pending": "Waiting",
+        "sending": "Sending"
+      },
+      "summary": "{count, plural, =0 {Everything is sent.} one {# item waiting to send} other {# items waiting to send}}",
+      "title": "Waiting to send",
+      "type": {
+        "captureUpload": "Receipt or bill",
+        "expenseDraft": "Expense claim draft",
+        "invoiceDraft": "Invoice draft",
+        "leaveDraft": "Leave request draft",
+        "other": "Item",
+        "timesheetEntry": "Timesheet entry"
+      }
+    }
+  },
+  "mobilePlatform": {
+    "errors": {
+      "conflict": {
+        "body": "Someone changed this a moment ago. Try again to load the latest version, then check your change.",
+        "title": "This was changed by someone else"
+      },
+      "crash": {
+        "body": "Try again. If it keeps happening, contact support with the reference below — nothing you saved is lost.",
+        "title": "This screen hit a problem"
+      },
+      "gated": {
+        "unknownProduct": "another product"
+      },
+      "network": {
+        "body": "Numo9 couldn't reach the server. Check your connection, then try again.",
+        "title": "No connection"
+      },
+      "notFound": {
+        "back": "Go back",
+        "body": "It may have been deleted, or it belongs to another organisation. Check that you're in the right organisation.",
+        "title": "Not found in this organisation"
+      },
+      "permission": {
+        "ask": "Ask an owner or admin if you need it.",
+        "back": "Go back",
+        "body": "Your role doesn't include this. Ask an owner or admin if you need it.",
+        "title": "You don't have access to this"
+      },
+      "rateLimited": {
+        "body": "Numo9 received many requests in a short time. Wait {seconds, plural, one {# second} other {# seconds}}, then try again.",
+        "title": "Too many requests"
+      },
+      "readOnly": {
+        "action": "See the subscription on the web",
+        "bodyMember": "You can still view everything. Ask your organisation's owner to update the subscription.",
+        "bodyOwner": "You can still view everything. Update the subscription on the web to make changes again.",
+        "title": "This organisation is read-only"
+      },
+      "route": {
+        "body": "The link may be out of date. Go to Home and find it from there.",
+        "home": "Go to Home",
+        "title": "We can't find this page"
+      },
+      "server": {
+        "body": "The problem is on our side, not yours. Try again in a moment; if it keeps happening, contact support with the reference below.",
+        "title": "Numo9 couldn't finish this"
+      },
+      "session": {
+        "body": "For your security you were signed out. Sign in again to continue.",
+        "title": "Your session ended"
+      },
+      "validation": {
+        "body": "Check the highlighted information, then try again.",
+        "title": "Some information needs a fix"
+      }
+    },
+    "featureOff": {
+      "body": "{feature} is switched off for a moment while we fix a problem. Your data is safe and the rest of Numo9 works as usual.",
+      "bodyNoFeature": "This part of Numo9 is switched off for a moment while we fix a problem. Your data is safe and the rest of the app works as usual.",
+      "status": "Check service status",
+      "title": "Temporarily unavailable"
+    },
+    "forcedUpdate": {
+      "body": "This version of Numo9 is no longer supported. Update the app to keep working with your organisation's data. Nothing you entered is lost.",
+      "checkAgain": "Check again",
+      "support": "Contact support",
+      "title": "Update Numo9 to continue",
+      "update": "{platform, select, ios {Update in the App Store} android {Update on Google Play} other {Update the app}}",
+      "updateHint": "{platform, select, ios {Opens the App Store} android {Opens Google Play} other {Opens the app store}}",
+      "versions": "You have version {current}. Version {required} or later is needed."
+    },
+    "privacy": {
+      "coverTitle": "Numo9",
+      "modeDescription": "Hide amounts on every screen. Touch and hold an amount to show it for a few seconds.",
+      "modeLabel": "Privacy mode",
+      "reveal": "Show amount",
+      "revealHint": "Touch and hold to show the amount for a few seconds"
+    }
+  },
+  "mobileAuth": {
+    "biometric": {
+      "cancel": "Cancel",
+      "confirmPrompt": "Confirm it's you to turn on {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}}",
+      "enable": "Use {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}}",
+      "enableFailed": "{method, select, faceId {Face ID wasn't} touchId {Touch ID wasn't} face {Face unlock wasn't} fingerprint {Your fingerprint wasn't} other {Biometrics weren't}} confirmed, so it's still off. You can turn it on later in Settings.",
+      "method": "{method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}}",
+      "notNow": "Not now",
+      "offerBody": "Unlock Numo9 with {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}} instead of typing your password. Numo9 asks again after a few minutes in the background. You can turn it off in Settings.",
+      "offerTitle": "{method, select, faceId {Use Face ID next time?} touchId {Use Touch ID next time?} face {Use face unlock next time?} fingerprint {Use your fingerprint next time?} other {Unlock with biometrics next time?}}",
+      "unavailable": "This phone has no fingerprint or face set up. Add one in your phone's settings, then turn this on in Settings."
+    },
+    "lock": {
+      "after": "Ask to unlock after",
+      "afterHint": "How long Numo9 can stay in the background before it asks for {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}} again.",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "switch": "Unlock with {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}}",
+      "switchOffHint": "Off: Numo9 stays unlocked while you're signed in. Your phone's own lock still applies."
+    },
+    "signIn": {
+      "attemptsLeft": "{count, plural, one {# attempt left before the account is locked.} other {# attempts left before the account is locked.}}",
+      "captchaRequired": "Several sign-in attempts failed for this account. For your security, sign in once on numo9.ca (it asks for a quick check), or reset your password.",
+      "emailRequired": "Enter your email address.",
+      "forgotHint": "Opens numo9.ca in your browser",
+      "lead": "Use the email and password you use on numo9.ca.",
+      "sessionEnded": "Your session in the app has ended — you were signed out on the web or on another device. Sign in again to continue."
+    },
+    "twoFactor": {
+      "cancel": "Cancel sign-in",
+      "locked": "Too many wrong codes. For your security, this account is locked for {minutes, plural, one {# minute} other {# minutes}}. Then sign in again."
+    },
+    "unlock": {
+      "failed": "That didn't unlock Numo9. Try again, or use your password.",
+      "invalidated": "The fingerprints or faces on this phone changed. For your security, enter your Numo9 password. You can turn biometric unlock on again afterwards.",
+      "lead": "Signed in as {email}.",
+      "lockout": "Too many tries. Unlock with your phone's passcode or your Numo9 password.",
+      "passwordLead": "Enter the Numo9 password for {email}.",
+      "prompt": "Unlock Numo9",
+      "signOut": "Not you? Sign out",
+      "submit": "Unlock",
+      "title": "Numo9 is locked",
+      "unlockWith": "Unlock with {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}}",
+      "useBiometric": "Use {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}} instead",
+      "useDevicePasscode": "Use your phone's passcode",
+      "usePassword": "Use your password"
+    },
+    "verifyEmail": {
+      "back": "Use a different account",
+      "continue": "I've opened the link — continue",
+      "lead": "Verify your email address first. We've sent a link to {email} — open it on this phone or any computer, then continue.",
+      "notYet": "{email} isn't verified yet. We've sent another link — it can take a few minutes, and it may be in your spam or junk folder.",
+      "resend": "Send the link again",
+      "resent": "We've sent another link to {email}. It can take a few minutes — look in your spam or junk folder too.",
+      "title": "Verify your email"
+    }
+  },
+  "mobileShell": {
+    "gate": {
+      "checkAgain": "Check again",
+      "checking": "Checking…",
+      "chooseBody": "You can switch at any time from the organisation name at the top of the screen.",
+      "chooseTitle": "Choose an organisation",
+      "loading": "Loading your organisations…",
+      "noOrganisationsBody": "When an organisation adds {email}, it appears here. If your employer or accountant invited you, ask them to finish setting up your access, then check again.",
+      "noOrganisationsTitle": "Your account isn’t in an organisation yet",
+      "signOut": "Sign out"
+    },
+    "header": {
+      "organisation": "Organisation: {name}",
+      "organisationHint": "Opens the list of your organisations",
+      "search": "Search"
+    },
+    "home": {
+      "bank": {
+        "empty": "Add a bank account on the web to see its balance here.",
+        "negative": "Negative",
+        "negativeCount": "{count, plural, one {# account below zero} other {# accounts below zero}}",
+        "title": "Bank balances",
+        "totalCaption": "{count, plural, =0 {No bank account yet} one {Total of # account} other {Total of # accounts}}",
+        "totalLabel": "Total cash, {amount}",
+        "type": {
+          "cash": "Cash",
+          "chequing": "Chequing",
+          "credit_card": "Credit card",
+          "line_of_credit": "Line of credit",
+          "loan": "Loan",
+          "savings": "Savings"
+        }
+      },
+      "employee": {
+        "greeting": "Hi {name}",
+        "latestPay": "Last pay: {date}",
+        "nextPayTitle": "Next pay date",
+        "noNextPay": "Not scheduled yet",
+        "notLinkedBody": "{org} hasn’t linked your account to your employee record. Ask your employer to send you the self-service invitation.",
+        "notLinkedTitle": "Your employee profile isn’t linked yet"
+      },
+      "refresh": "Refresh"
+    },
+    "links": {
+      "fromRow": "Now",
+      "none": "No organisation",
+      "switchConfirm": "Switch to {org}",
+      "switchMessage": "{hasCurrent, select, yes {This link is for {org}. You’re working in {current} now — switching shows {org}’s data instead.} other {This link is for {org}.}}",
+      "switchTitle": "Switch to {org}?",
+      "toRow": "Switch to"
+    },
+    "orgSwitcher": {
+      "current": "Current organisation",
+      "labels": {
+        "cancelled": "Cancelled",
+        "demo": "Demo",
+        "founding": "Founding",
+        "grace": "Payment due",
+        "readOnly": "Read-only",
+        "trial": "Trial"
+      },
+      "noResults": "No organisation matches. Try another spelling.",
+      "search": "Search organisations",
+      "signOut": "Sign out",
+      "switchHint": "Opens this organisation",
+      "title": "Switch organisation",
+      "viaPractice": "Through {practice}"
+    },
+    "placeholder": {
+      "body": "This screen is coming in the next update of Numo9.",
+      "bodyWithReference": "This screen is coming in the next update of Numo9. Reference: {id}",
+      "titles": {
+        "approvals": "Approvals",
+        "bill": "Bill",
+        "capture": "Capture",
+        "captureReview": "Receipt to review",
+        "expenseClaim": "Expense claim",
+        "home": "Home",
+        "invoice": "Invoice",
+        "leaveRequest": "Leave request",
+        "more": "More",
+        "notifications": "Notifications",
+        "pay": "Pay",
+        "payStub": "Pay stub",
+        "requests": "Requests",
+        "sales": "Sales",
+        "search": "Search",
+        "slip": "Tax slip",
+        "taxPayment": "Tax payment",
+        "time": "Time"
+      }
+    },
+    "push": {
+      "channel": "Numo9 notifications",
+      "fallback": "New notification",
+      "open": "Open"
+    },
+    "roleSwitcher": {
+      "current": "{current, select, employee {Employee} other {Owner}}",
+      "hint": "{next, select, employee {Shows your pay, requests and time as an employee} other {Shows the organisation’s sales, approvals and banking}}",
+      "label": "{current, select, employee {Employee view} other {Owner view}}, switch view"
+    },
+    "screens": {
+      "notifications": "Notifications",
+      "search": "Search"
+    },
+    "tabs": {
+      "approvals": "Approvals",
+      "capture": "Capture",
+      "home": "Home",
+      "more": "More",
+      "pay": "Pay",
+      "requests": "Requests",
+      "sales": "Sales",
+      "time": "Time"
+    }
   }
 }

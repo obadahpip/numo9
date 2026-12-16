@@ -1,0 +1,31 @@
+// Y-01-T30: telemetry (Sentry) with PII scrubbing — import from "@/telemetry".
+export {
+  addTelemetryBreadcrumb,
+  beforeBreadcrumb,
+  beforeSend,
+  beforeSendTransaction,
+  clearTelemetryUser,
+  hashUserId,
+  initTelemetry,
+  reportError,
+  resetTelemetryForTests,
+  resolveEnvironment,
+  resolveSentryDsn,
+  setTelemetryUser,
+  telemetryOptions,
+  TRACES_SAMPLE_RATES,
+  wrapRoot,
+  type TelemetryEnvironment,
+  type TelemetryOptions,
+  type TelemetryUser,
+} from "./sentry";
+export {
+  FILTERED,
+  isSensitiveKey,
+  scrubBreadcrumb,
+  scrubEvent,
+  scrubString,
+  scrubValue,
+  setKnownPii,
+  stripUrl,
+} from "./scrub";

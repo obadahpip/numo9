@@ -138,6 +138,9 @@ nav:
       - "ADR-0020 — Stripe Connect topology": adr/0020-stripe-connect-topology.md
       - "ADR-0021 — i18n architecture": adr/0021-i18n-architecture.md
       - "ADR-0022 — Companion apps": adr/0022-companion-apps.md
+      - "ADR-0023 — One role-aware mobile app": adr/0023-one-role-aware-mobile-app.md
+      - "ADR-0024 — Mobile app needs a connection": adr/0024-mobile-online-only-policy.md
+      - "ADR-0025 — Mobile OTA update policy": adr/0025-mobile-ota-update-policy.md
       - ADR template: adr/template.md
   - Architecture:
       - "Tenancy model": architecture/tenancy.md
@@ -296,6 +299,12 @@ nav:
       - "Feature keys": dev/feature-keys.md
       - "Localisation guide (en-CA / fr-CA)": dev/localisation-guide.md
       - "French terminology sources": i18n/sources.md
+  - Mobile:
+      - "Store listing copy (EN / FR)": mobile/store-listing.md
+      - "Store-review pre-flight checklist": mobile/store-checklist.md
+      - "Versioning policy": mobile/versioning.md
+      - "Store rejection playbook": mobile/rejection-playbook.md
+      - "Release and maintenance runbook": mobile/release-runbook.md
   - Reference:
       - "Permission catalogue (generated)": reference/permission-catalogue.md
       - "Data dictionary": reference/data-dictionary.md
@@ -339,6 +348,7 @@ nav:
           - "Go-live (golive)": reference/schema/golive.md
           - "General ledger (ledger)": reference/schema/ledger.md
           - "Usage metering (metering)": reference/schema/metering.md
+          - "Mobile app (mobile)": reference/schema/mobile.md
           - "Notifications (notifications)": reference/schema/notifications.md
           - "Operations (ops)": reference/schema/ops.md
           - "Organisation settings (orgsettings)": reference/schema/orgsettings.md

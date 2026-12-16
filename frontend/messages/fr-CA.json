@@ -16414,5 +16414,411 @@
       "stepCurrent": "{step} (étape actuelle)",
       "stepDone": "{step} (terminé)"
     }
+  },
+  "mobileUi": {
+    "amount": {
+      "hidden": "Montant masqué",
+      "masked": "••••••"
+    },
+    "amountKeypad": {
+      "decimal": "Séparateur décimal",
+      "delete": "Effacer le dernier chiffre",
+      "done": "Terminé",
+      "enterAmount": "Saisir le montant",
+      "keypad": "Clavier de montant"
+    },
+    "button": {
+      "working": "{label}, en cours"
+    },
+    "confirm": {
+      "cancel": "Annuler"
+    },
+    "dateChips": {
+      "change": "Changer la date",
+      "pick": "Choisir une date",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier"
+    },
+    "datePicker": {
+      "cancel": "Annuler",
+      "nextMonth": "Mois suivant",
+      "outOfRange": "Non disponible",
+      "previousMonth": "Mois précédent",
+      "title": "Choisir une date"
+    },
+    "error": {
+      "defaultBody": "Vérifiez votre connexion, puis réessayez. Si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous.",
+      "defaultTitle": "Le chargement n’a pas fonctionné",
+      "reference": "Réf. : {code}",
+      "referenceSpoken": "Code de référence {code}",
+      "retry": "Réessayer"
+    },
+    "field": {
+      "error": "Erreur : {message}",
+      "optional": "Facultatif"
+    },
+    "gated": {
+      "askOwner": "Demandez au propriétaire de votre organisation de l’ajouter.",
+      "body": "{feature} fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
+      "bodyNoFeature": "Cela fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
+      "opensBrowser": "S’ouvre dans votre navigateur",
+      "seePackages": "Voir les forfaits sur le Web",
+      "title": "Inclus dans {product}"
+    },
+    "language": {
+      "changed": "La langue est maintenant : {language}.",
+      "enCA": "English",
+      "frCA": "Français",
+      "label": "Langue"
+    },
+    "loading": "Chargement…",
+    "offline": {
+      "banner": "Vous êtes hors ligne. {count, plural, =0 {Données enregistrées affichées.} one {# élément en attente d’envoi.} other {# éléments en attente d’envoi.}}",
+      "body": "Numo9 a besoin d’une connexion pour afficher les derniers chiffres de votre organisation. Rien de ce que vous avez saisi n’est perdu.",
+      "queue": "{count, plural, =0 {Rien n’est en attente d’envoi.} one {# élément est en attente d’envoi. Il partira dès que vous serez de nouveau en ligne.} other {# éléments sont en attente d’envoi. Ils partiront dès que vous serez de nouveau en ligne.}}",
+      "retry": "Réessayer",
+      "retrying": "Vérification de la connexion…",
+      "title": "Vous êtes hors ligne",
+      "updated": "Mis à jour à {time}"
+    },
+    "picker": {
+      "choose": "Choisir…",
+      "noResults": "Aucun résultat pour « {query} ». Vérifiez l’orthographe ou tapez moins de lettres.",
+      "search": "Rechercher"
+    },
+    "relative": {
+      "daysAgo": "{count, plural, one {il y a # jour} other {il y a # jours}}",
+      "hoursAgo": "{count, plural, one {il y a # h} other {il y a # h}}",
+      "inDays": "{count, plural, one {dans # jour} other {dans # jours}}",
+      "justNow": "À l’instant",
+      "minutesAgo": "{count, plural, one {il y a # min} other {il y a # min}}",
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "yesterday": "Hier",
+      "yesterdayAt": "Hier à {time}"
+    },
+    "search": {
+      "clear": "Effacer la recherche",
+      "placeholder": "Rechercher"
+    },
+    "sheet": {
+      "close": "Fermer"
+    },
+    "snackbar": {
+      "dismiss": "Fermer",
+      "undo": "Annuler"
+    },
+    "spokenMoney": {
+      "cents": "{words} {currency, select, GBP {{count, plural, one {penny} other {pence}}} other {{count, plural, one {cent} other {cents}}}}",
+      "join": "{whole} et {cents}",
+      "negative": "moins {amount}",
+      "positive": "plus {amount}",
+      "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {dollar américain} other {dollars américains}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {livre sterling} other {livres sterling}}} other {{code}}}"
+    }
+  },
+  "mobileData": {
+    "cache": {
+      "updated": "Mis à jour à {time}"
+    },
+    "online": {
+      "needsConnection": "Connexion requise"
+    },
+    "queue": {
+      "added": "Ajouté à {time}",
+      "delete": "Supprimer",
+      "deleteConfirm": {
+        "addedRow": "Ajouté",
+        "confirm": "Supprimer",
+        "detailsRow": "Détails",
+        "itemRow": "Élément",
+        "message": "Il n’est pas encore parvenu à Numo9. Le supprimer le retire définitivement de ce téléphone.",
+        "title": "Supprimer cet élément?"
+      },
+      "deleteLabel": "Supprimer {item}",
+      "deleted": "Élément supprimé",
+      "empty": {
+        "body": "Tout ce que vous avez soumis est parvenu à Numo9.",
+        "title": "Rien en attente d’envoi"
+      },
+      "intro": "Les photos, téléversements et brouillons que vous avez soumis partent d’ici, une seule fois chacun, dès qu’une connexion est disponible.",
+      "reason": {
+        "generic": "Numo9 n’a pas pu accepter cet élément.",
+        "unreachable": "Impossible de joindre Numo9 après plusieurs tentatives.",
+        "willRetry": "Pas encore envoyé. Nouvel essai automatique."
+      },
+      "reference": "Réf. : {code}",
+      "retry": "Réessayer",
+      "retryHint": "Envoie cet élément de nouveau",
+      "retryLabel": "Réessayer : {item}",
+      "sendNow": "Envoyer maintenant",
+      "status": {
+        "done": "Envoyé",
+        "failed": "Échec",
+        "pending": "En attente",
+        "sending": "Envoi en cours"
+      },
+      "summary": "{count, plural, =0 {Tout a été envoyé.} one {# élément en attente d’envoi} other {# éléments en attente d’envoi}}",
+      "title": "En attente d’envoi",
+      "type": {
+        "captureUpload": "Reçu ou facture fournisseur",
+        "expenseDraft": "Brouillon de note de frais",
+        "invoiceDraft": "Brouillon de facture",
+        "leaveDraft": "Brouillon de demande de congé",
+        "other": "Élément",
+        "timesheetEntry": "Saisie de feuille de temps"
+      }
+    }
+  },
+  "mobilePlatform": {
+    "errors": {
+      "conflict": {
+        "body": "Quelqu’un vient de modifier cet élément. Réessayez pour charger la dernière version, puis vérifiez votre modification.",
+        "title": "Quelqu’un d’autre a modifié cet élément"
+      },
+      "crash": {
+        "body": "Réessayez. Si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous — rien de ce que vous avez enregistré n’est perdu.",
+        "title": "Cet écran a rencontré un problème"
+      },
+      "gated": {
+        "unknownProduct": "un autre produit"
+      },
+      "network": {
+        "body": "Numo9 n’a pas pu joindre le serveur. Vérifiez votre connexion, puis réessayez.",
+        "title": "Aucune connexion"
+      },
+      "notFound": {
+        "back": "Retour",
+        "body": "L’élément a peut-être été supprimé ou il appartient à une autre organisation. Vérifiez que vous êtes dans la bonne organisation.",
+        "title": "Introuvable dans cette organisation"
+      },
+      "permission": {
+        "ask": "Demandez-le à un propriétaire ou à un administrateur au besoin.",
+        "back": "Retour",
+        "body": "Votre rôle ne comprend pas cette action. Demandez-la à un propriétaire ou à un administrateur au besoin.",
+        "title": "Vous n’avez pas accès à cet élément"
+      },
+      "rateLimited": {
+        "body": "Numo9 a reçu beaucoup de demandes en peu de temps. Attendez {seconds, plural, one {# seconde} other {# secondes}}, puis réessayez.",
+        "title": "Trop de demandes"
+      },
+      "readOnly": {
+        "action": "Voir l’abonnement sur le Web",
+        "bodyMember": "Vous pouvez encore tout consulter. Demandez au propriétaire de votre organisation de mettre l’abonnement à jour.",
+        "bodyOwner": "Vous pouvez encore tout consulter. Mettez l’abonnement à jour sur le Web pour pouvoir apporter des modifications.",
+        "title": "Cette organisation est en lecture seule"
+      },
+      "route": {
+        "body": "Le lien est peut-être périmé. Allez à l’accueil et retrouvez la page à partir de là.",
+        "home": "Aller à l’accueil",
+        "title": "Nous ne trouvons pas cette page"
+      },
+      "server": {
+        "body": "Le problème vient de notre côté, pas du vôtre. Réessayez dans un moment; si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous.",
+        "title": "Numo9 n’a pas pu terminer cette action"
+      },
+      "session": {
+        "body": "Pour votre sécurité, vous avez été déconnecté. Connectez-vous de nouveau pour continuer.",
+        "title": "Votre session a pris fin"
+      },
+      "validation": {
+        "body": "Vérifiez les renseignements en surbrillance, puis réessayez.",
+        "title": "Certains renseignements doivent être corrigés"
+      }
+    },
+    "featureOff": {
+      "body": "{feature} est désactivé pour un moment, le temps de corriger un problème. Vos données sont en sécurité et le reste de Numo9 fonctionne normalement.",
+      "bodyNoFeature": "Cette partie de Numo9 est désactivée pour un moment, le temps de corriger un problème. Vos données sont en sécurité et le reste de l’application fonctionne normalement.",
+      "status": "Consulter l’état du service",
+      "title": "Temporairement non disponible"
+    },
+    "forcedUpdate": {
+      "body": "Cette version de Numo9 n’est plus prise en charge. Mettez l’application à jour pour continuer à travailler avec les données de votre organisation. Rien de ce que vous avez saisi n’est perdu.",
+      "checkAgain": "Vérifier de nouveau",
+      "support": "Communiquer avec le soutien",
+      "title": "Mettez Numo9 à jour pour continuer",
+      "update": "{platform, select, ios {Mettre à jour dans l’App Store} android {Mettre à jour sur Google Play} other {Mettre l’application à jour}}",
+      "updateHint": "{platform, select, ios {Ouvre l’App Store} android {Ouvre Google Play} other {Ouvre la boutique d’applications}}",
+      "versions": "Vous avez la version {current}. La version {required} ou une version ultérieure est requise."
+    },
+    "privacy": {
+      "coverTitle": "Numo9",
+      "modeDescription": "Masquer les montants sur tous les écrans. Maintenez le doigt sur un montant pour l’afficher quelques secondes.",
+      "modeLabel": "Mode confidentialité",
+      "reveal": "Afficher le montant",
+      "revealHint": "Maintenez le doigt pour afficher le montant quelques secondes"
+    }
+  },
+  "mobileAuth": {
+    "biometric": {
+      "cancel": "Annuler",
+      "confirmPrompt": "Confirmez votre identité pour activer {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}",
+      "enable": "Utiliser {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "enableFailed": "{method, select, faceId {Face ID n’a pas été confirmé} touchId {Touch ID n’a pas été confirmé} face {La reconnaissance faciale n’a pas été confirmée} fingerprint {Votre empreinte digitale n’a pas été confirmée} other {La biométrie n’a pas été confirmée}}; l’option reste désactivée. Vous pourrez l’activer plus tard dans les Paramètres.",
+      "method": "{method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}",
+      "notNow": "Plus tard",
+      "offerBody": "Déverrouillez Numo9 avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}} au lieu de taper votre mot de passe. Numo9 le redemande après quelques minutes en arrière-plan. Vous pouvez désactiver cette option dans les Paramètres.",
+      "offerTitle": "{method, select, faceId {Utiliser Face ID la prochaine fois?} touchId {Utiliser Touch ID la prochaine fois?} face {Utiliser la reconnaissance faciale la prochaine fois?} fingerprint {Utiliser votre empreinte digitale la prochaine fois?} other {Déverrouiller avec la biométrie la prochaine fois?}}",
+      "unavailable": "Aucune empreinte ni aucun visage n’est configuré sur ce téléphone. Ajoutez-en un dans les réglages du téléphone, puis activez cette option dans les Paramètres."
+    },
+    "lock": {
+      "after": "Demander le déverrouillage après",
+      "afterHint": "Durée pendant laquelle Numo9 peut rester en arrière-plan avant de redemander {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}.",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "switch": "Déverrouiller avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "switchOffHint": "Désactivé : Numo9 reste déverrouillé tant que vous êtes connecté. Le verrouillage de votre téléphone s’applique toujours."
+    },
+    "signIn": {
+      "attemptsLeft": "{count, plural, one {Il reste # tentative avant le verrouillage du compte.} other {Il reste # tentatives avant le verrouillage du compte.}}",
+      "captchaRequired": "Plusieurs tentatives de connexion ont échoué pour ce compte. Pour votre sécurité, connectez-vous une fois sur numo9.ca (une vérification rapide vous sera demandée), ou réinitialisez votre mot de passe.",
+      "emailRequired": "Entrez votre adresse courriel.",
+      "forgotHint": "Ouvre numo9.ca dans votre navigateur",
+      "lead": "Utilisez le courriel et le mot de passe que vous utilisez sur numo9.ca.",
+      "sessionEnded": "Votre session dans l’application a pris fin — vous avez été déconnecté sur le Web ou sur un autre appareil. Connectez-vous de nouveau pour continuer."
+    },
+    "twoFactor": {
+      "cancel": "Annuler la connexion",
+      "locked": "Trop de codes erronés. Pour votre sécurité, ce compte est verrouillé pendant {minutes, plural, one {# minute} other {# minutes}}. Connectez-vous ensuite de nouveau."
+    },
+    "unlock": {
+      "failed": "Numo9 n’a pas été déverrouillé. Réessayez, ou utilisez votre mot de passe.",
+      "invalidated": "Les empreintes ou les visages enregistrés sur ce téléphone ont changé. Pour votre sécurité, entrez votre mot de passe Numo9. Vous pourrez ensuite réactiver le déverrouillage biométrique.",
+      "lead": "Connecté en tant que {email}.",
+      "lockout": "Trop de tentatives. Déverrouillez avec le code de votre téléphone ou votre mot de passe Numo9.",
+      "passwordLead": "Entrez le mot de passe Numo9 de {email}.",
+      "prompt": "Déverrouiller Numo9",
+      "signOut": "Ce n’est pas vous? Se déconnecter",
+      "submit": "Déverrouiller",
+      "title": "Numo9 est verrouillé",
+      "unlockWith": "Déverrouiller avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "useBiometric": "Utiliser plutôt {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "useDevicePasscode": "Utiliser le code de votre téléphone",
+      "usePassword": "Utiliser votre mot de passe"
+    },
+    "verifyEmail": {
+      "back": "Utiliser un autre compte",
+      "continue": "J’ai ouvert le lien — continuer",
+      "lead": "Vérifiez d’abord votre adresse courriel. Nous avons envoyé un lien à {email} — ouvrez-le sur ce téléphone ou sur un ordinateur, puis continuez.",
+      "notYet": "L’adresse {email} n’est pas encore vérifiée. Nous avons envoyé un autre lien — il peut prendre quelques minutes à arriver et se trouver dans vos courriels indésirables.",
+      "resend": "Renvoyer le lien",
+      "resent": "Nous avons envoyé un autre lien à {email}. Il peut prendre quelques minutes à arriver — vérifiez aussi vos courriels indésirables.",
+      "title": "Vérifiez votre courriel"
+    }
+  },
+  "mobileShell": {
+    "gate": {
+      "checkAgain": "Vérifier de nouveau",
+      "checking": "Vérification…",
+      "chooseBody": "Vous pouvez en changer en tout temps en touchant le nom de l’organisation en haut de l’écran.",
+      "chooseTitle": "Choisissez une organisation",
+      "loading": "Chargement de vos organisations…",
+      "noOrganisationsBody": "Quand une organisation ajoutera {email}, elle apparaîtra ici. Si votre employeur ou votre comptable vous a invité, demandez-lui de terminer la configuration de votre accès, puis vérifiez de nouveau.",
+      "noOrganisationsTitle": "Votre compte n’est pas encore lié à une organisation",
+      "signOut": "Se déconnecter"
+    },
+    "header": {
+      "organisation": "Organisation : {name}",
+      "organisationHint": "Ouvre la liste de vos organisations",
+      "search": "Rechercher"
+    },
+    "home": {
+      "bank": {
+        "empty": "Ajoutez un compte bancaire sur le Web pour voir son solde ici.",
+        "negative": "Négatif",
+        "negativeCount": "{count, plural, one {# compte sous zéro} other {# comptes sous zéro}}",
+        "title": "Soldes bancaires",
+        "totalCaption": "{count, plural, =0 {Aucun compte bancaire pour l’instant} one {Total de # compte} other {Total de # comptes}}",
+        "totalLabel": "Encaisse totale, {amount}",
+        "type": {
+          "cash": "Encaisse",
+          "chequing": "Chèques",
+          "credit_card": "Carte de crédit",
+          "line_of_credit": "Marge de crédit",
+          "loan": "Prêt",
+          "savings": "Épargne"
+        }
+      },
+      "employee": {
+        "greeting": "Bonjour {name}",
+        "latestPay": "Dernière paie : {date}",
+        "nextPayTitle": "Prochaine date de paie",
+        "noNextPay": "Pas encore prévue",
+        "notLinkedBody": "{org} n’a pas encore lié votre compte à votre dossier d’employé. Demandez à votre employeur de vous envoyer l’invitation au libre-service.",
+        "notLinkedTitle": "Votre profil d’employé n’est pas encore lié"
+      },
+      "refresh": "Actualiser"
+    },
+    "links": {
+      "fromRow": "Actuellement",
+      "none": "Aucune organisation",
+      "switchConfirm": "Passer à {org}",
+      "switchMessage": "{hasCurrent, select, yes {Ce lien concerne {org}. Vous travaillez actuellement dans {current}; changer d’organisation affichera plutôt les données de {org}.} other {Ce lien concerne {org}.}}",
+      "switchTitle": "Passer à {org}?",
+      "toRow": "Passer à"
+    },
+    "orgSwitcher": {
+      "current": "Organisation actuelle",
+      "labels": {
+        "cancelled": "Annulée",
+        "demo": "Démo",
+        "founding": "Fondatrice",
+        "grace": "Paiement en retard",
+        "readOnly": "Lecture seule",
+        "trial": "Essai"
+      },
+      "noResults": "Aucune organisation ne correspond. Essayez une autre orthographe.",
+      "search": "Rechercher une organisation",
+      "signOut": "Se déconnecter",
+      "switchHint": "Ouvre cette organisation",
+      "title": "Changer d’organisation",
+      "viaPractice": "Par l’entremise de {practice}"
+    },
+    "placeholder": {
+      "body": "Cet écran arrive dans la prochaine mise à jour de Numo9.",
+      "bodyWithReference": "Cet écran arrive dans la prochaine mise à jour de Numo9. Référence : {id}",
+      "titles": {
+        "approvals": "Approbations",
+        "bill": "Facture fournisseur",
+        "capture": "Saisie",
+        "captureReview": "Reçu à vérifier",
+        "expenseClaim": "Note de frais",
+        "home": "Accueil",
+        "invoice": "Facture",
+        "leaveRequest": "Demande de congé",
+        "more": "Plus",
+        "notifications": "Notifications",
+        "pay": "Paie",
+        "payStub": "Relevé de paie",
+        "requests": "Demandes",
+        "sales": "Ventes",
+        "search": "Recherche",
+        "slip": "Feuillet fiscal",
+        "taxPayment": "Paiement d’impôt",
+        "time": "Temps"
+      }
+    },
+    "push": {
+      "channel": "Notifications Numo9",
+      "fallback": "Nouvelle notification",
+      "open": "Ouvrir"
+    },
+    "roleSwitcher": {
+      "current": "{current, select, employee {Employé} other {Propriétaire}}",
+      "hint": "{next, select, employee {Affiche votre paie, vos demandes et votre temps comme employé} other {Affiche les ventes, les approbations et la banque de l’organisation}}",
+      "label": "{current, select, employee {Vue employé} other {Vue propriétaire}}, changer de vue"
+    },
+    "screens": {
+      "notifications": "Notifications",
+      "search": "Recherche"
+    },
+    "tabs": {
+      "approvals": "Approbations",
+      "capture": "Saisie",
+      "home": "Accueil",
+      "more": "Plus",
+      "pay": "Paie",
+      "requests": "Demandes",
+      "sales": "Ventes",
+      "time": "Temps"
+    }
   }
 }

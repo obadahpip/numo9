@@ -1,0 +1,11 @@
+# Every 5 minutes (Y-04-T24), like the synthetic monitor.
+[Unit]
+Description=Numo9 mobile release health every 5 minutes
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=30s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

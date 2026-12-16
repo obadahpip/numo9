@@ -17,7 +17,8 @@ called with an event key, never with free text:
 **Defaults per category** (a person who never opened the preferences page): every category in the
 app; by email only what needs attention outside the app — security, approvals, billing and the
 account itself. Security is *locked*: both channels, always (the preferences page shows it
-greyed out).
+greyed out). **Push** (Y-01-T26) goes with every event that goes in the app, to people with a
+signed-in phone: on by default except background jobs and documents; a locked category always.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ from .models import NotificationCategory, NotificationChannel
 C = NotificationCategory
 IN_APP = NotificationChannel.IN_APP.value
 EMAIL = NotificationChannel.EMAIL.value
+PUSH = NotificationChannel.PUSH.value
 
 
 @dataclass(frozen=True)
@@ -36,13 +38,14 @@ class CategoryDefault:
     in_app: bool = True
     email: bool = False
     locked: bool = False  # preferences cannot change it
+    push: bool = True  # to the person's phones, when they use the app (Y-01-T26)
 
 
 DEFAULTS: dict[str, CategoryDefault] = {
     C.SYSTEM: CategoryDefault(in_app=True, email=True),
     C.SECURITY: CategoryDefault(in_app=True, email=True, locked=True),
-    C.JOBS: CategoryDefault(in_app=True, email=False),
-    C.DOCUMENTS: CategoryDefault(in_app=True, email=False),
+    C.JOBS: CategoryDefault(in_app=True, email=False, push=False),
+    C.DOCUMENTS: CategoryDefault(in_app=True, email=False, push=False),
     C.APPROVALS: CategoryDefault(in_app=True, email=True),
     C.REMINDERS: CategoryDefault(in_app=True, email=False),
     C.BILLING: CategoryDefault(in_app=True, email=True),

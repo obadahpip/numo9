@@ -1,0 +1,110 @@
+{
+  "$description": "Mobile dark theme (Y-01-T04): overrides of the semantic tokens of packages/ui/tokens/tokens.json, as aliases of its primitive palette, so a palette change on the web side flows into both mobile themes. Only semantic tokens may be overridden (gen-tokens.mjs fails otherwise). Every pair of packages/ui/tokens/contrast-pairs.json is checked in dark too (src/theme/__tests__/tokens.test.ts).",
+  "semantic": {
+    "surface": {
+      "default": {
+        "$value": "{color.neutral.950}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.900}"
+      },
+      "muted": {
+        "$value": "{color.neutral.800}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      },
+      "inverseHover": {
+        "$value": "{color.neutral.100}"
+      },
+      "accent": {
+        "$value": "{color.brand.yellow}"
+      },
+      "accentHover": {
+        "$value": "{color.yellow.300}"
+      },
+      "accentSubtle": {
+        "$value": "{color.yellow.900}"
+      },
+      "dangerSubtle": {
+        "$value": "{color.red.700}"
+      },
+      "successSubtle": {
+        "$value": "{color.green.800}"
+      },
+      "warningSubtle": {
+        "$value": "{color.amber.800}"
+      },
+      "infoSubtle": {
+        "$value": "{color.blue.800}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.50}"
+      },
+      "muted": {
+        "$value": "{color.neutral.300}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.300}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}"
+      },
+      "inverseMuted": {
+        "$value": "{color.neutral.700}"
+      },
+      "inverseAccent": {
+        "$value": "{color.yellow.800}"
+      },
+      "onAccent": {
+        "$value": "{color.brand.black}"
+      },
+      "accentStrong": {
+        "$value": "{color.yellow.300}"
+      },
+      "link": {
+        "$value": "{color.blue.100}"
+      },
+      "danger": {
+        "$value": "{color.red.100}"
+      },
+      "success": {
+        "$value": "{color.green.100}"
+      },
+      "warning": {
+        "$value": "{color.amber.100}"
+      },
+      "info": {
+        "$value": "{color.blue.100}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.800}"
+      },
+      "strong": {
+        "$value": "{color.neutral.500}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.200}"
+      },
+      "accent": {
+        "$value": "{color.brand.yellow}"
+      },
+      "focus": {
+        "$value": "{color.brand.yellow}"
+      },
+      "focusInverse": {
+        "$value": "{color.brand.black}"
+      },
+      "danger": {
+        "$value": "{color.red.100}"
+      }
+    }
+  }
+}

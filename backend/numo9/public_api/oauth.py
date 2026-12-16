@@ -4,7 +4,10 @@
   authorisation code (public client: PKCE S256 required, no secret) or client credentials
   (confidential: the secret is returned once; DOT stores only its hash).
 - ``Numo9OAuth2Validator`` caps every requested scope at the client's scopes (and defaults to
-  them), and refuses tokens for disabled clients.
+  them), and refuses tokens for disabled clients. The native app's first-party client
+  (``numo9-mobile``, Y-01-T14) is the one exception, handled by ``numo9.mobile.oauth``: scope
+  ``mobile``, the password grant (the app's own sign-in screen, with Numo9's lockout, email
+  verification and TOTP rules) and refresh tokens; its tokens work on the internal API only.
 - ``AuthorizeView`` — the consent screen: the person must be signed in (otherwise the web app's
   login page, then back) and able to open the client's organisation; it lists what the app may
   do **by product**, with the person's own permissions as the limit.
@@ -117,6 +120,11 @@ def disable(client: OAuthClient) -> None:
 
 class Numo9OAuth2Validator(OAuth2Validator):  # type: ignore[misc]  # untyped library
     def _client_scopes(self, client: Any) -> set[str]:
+        from numo9.mobile.oauth import client_scopes
+
+        first_party = client_scopes(client)
+        if first_party is not None:
+            return first_party
         found = client_for(client)
         return set(found.scopes) if found is not None else set()
 
@@ -140,11 +148,28 @@ class Numo9OAuth2Validator(OAuth2Validator):  # type: ignore[misc]  # untyped li
     def validate_grant_type(
         self, client_id: str, grant_type: str, client: Any, request: Any, *args: Any, **kwargs: Any
     ) -> bool:
+        from numo9.mobile.oauth import grant_allowed
+
+        first_party = grant_allowed(client, grant_type)
+        if first_party is not None:
+            return first_party
         if client_for(client) is None:
             return False
         return bool(
             super().validate_grant_type(client_id, grant_type, client, request, *args, **kwargs)
         )
+
+    def validate_user(
+        self, username: str, password: str, client: Any, request: Any, *args: Any, **kwargs: Any
+    ) -> bool:
+        """The password grant exists for the first-party app only (``numo9.mobile.oauth``);
+        for any other client the credentials are not even checked."""
+        from numo9.mobile.auth import is_first_party
+        from numo9.mobile.oauth import validate_user
+
+        if not is_first_party(client):
+            return False
+        return validate_user(username, password, request, self.build_http_request(request))
 
 
 class AuthorizeView(AuthorizationView):  # type: ignore[misc]  # untyped library

@@ -1,0 +1,19 @@
+{
+ "data": [
+  {
+   "release": "ca.numo9.app@1.2.0+42",
+   "p75(measurements.app_start_cold)": 2410.0,
+   "p75(measurements.app_start_warm)": 640.0
+  },
+  {
+   "release": "ca.numo9.app@1.2.0+57",
+   "p75(measurements.app_start_cold)": 2410.0,
+   "p75(measurements.app_start_warm)": 640.0
+  },
+  {
+   "release": "ca.numo9.app@1.1.0+40",
+   "p75(measurements.app_start_cold)": 2410.0,
+   "p75(measurements.app_start_warm)": 640.0
+  }
+ ]
+}

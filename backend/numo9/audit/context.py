@@ -139,6 +139,14 @@ def _authenticated(user: Any) -> Any:
 
 
 def _from_request(request: HttpRequest) -> Actor:
+    actor = _actor_of_request(request)
+    client = getattr(request, "audit_client", None)
+    if isinstance(client, dict) and client:
+        return replace(actor, meta={**actor.meta, "client": dict(client)})
+    return actor
+
+
+def _actor_of_request(request: HttpRequest) -> Actor:
     facts: dict[str, Any] = {
         "ip": client_ip(request),
         "user_agent": user_agent_of(request),

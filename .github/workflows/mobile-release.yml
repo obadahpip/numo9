@@ -1,0 +1,369 @@
+# Mobile release pipeline (Y-04-T16, Y-04-T17). Written for the client's accounts; it needs the
+# secrets below before its first run.
+#
+#   git tag mobile-v1.2.0 && git push origin mobile-v1.2.0
+#     → verify   tag = mobile/package.json version, typecheck + tests, changelog from Y-task commits
+#     → build    EAS Build production, iOS + Android, in Expo's cloud (no local machine);
+#                build numbers are incremented by EAS (remote app versions)
+#     → submit   EAS Submit: iOS to TestFlight, Android to the Play internal track
+#     → sentry   checks the Sentry releases ca.numo9.app@<version>+<build> exist
+#     → promote  waits for the project lead's approval (GitHub Environment "store-production"),
+#                then sends the iOS build to App Review (phased release) and promotes Android
+#                from internal to production at 20 % (Plan §5.4: nothing reaches production
+#                without the project lead).
+#
+# Manual runs (workflow_dispatch): `ota` publishes an EAS Update (ADR-0025) to a channel at a
+# rollout percentage and uploads its source maps to Sentry.
+#
+# Secrets (repository or environment secrets; names only here):
+#   EXPO_TOKEN                 robot token of the client's Expo account (EAS Build / Submit / Update)
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8     App Store Connect API key (App Manager)
+#   PLAY_SERVICE_ACCOUNT_JSON  Google Play service account (Release manager)
+#   SENTRY_AUTH_TOKEN          Sentry token with project:releases (source maps, release checks)
+# Variables: EAS_PROJECT_ID (the client's EAS project; enables EAS Update in app.config.ts),
+#   SENTRY_URL (default https://sentry.io), SENTRY_ORG, SENTRY_PROJECT, EAS_CLI_VERSION (default
+#   latest), FASTLANE_VERSION.
+# Environment "store-production": required reviewer = the project lead; deployment branches/tags
+# limited to mobile-v* tags.
+name: Mobile release
+
+on:
+  push:
+    tags: ["mobile-v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "ota = publish an EAS Update (JS/assets only, ADR-0025)"
+        type: choice
+        options: [ota]
+        default: ota
+      channel:
+        description: "EAS Update channel"
+        type: choice
+        options: [preview, production]
+        default: preview
+      rollout:
+        description: "Rollout percentage for production (ADR-0025: start at 10)"
+        type: number
+        default: 10
+      message:
+        description: "Update message (what it fixes, with the Y-task id)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10.30.0"
+  RUBY_VERSION: "3.3"
+  APP_ID: ca.numo9.app
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: verify tag, typecheck, tests, changelog
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the changelog reads the commits since the previous mobile tag
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Tag matches mobile/package.json (semantic version, Y-04-T17)
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p "require('./mobile/package.json').version")"
+          if [[ "$TAG" != "mobile-v$version" ]]; then
+            echo "::error::tag $TAG does not match mobile/package.json version $version (bump the version first)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck and tests
+        run: |
+          pnpm --filter @numo9/mobile run typecheck
+          pnpm --filter @numo9/mobile run test
+
+      - name: Store assets and listing are generated and valid
+        run: |
+          python3 -m pip install --quiet "$(grep -E '^pillow==' backend/requirements/base.txt)"
+          python3 mobile/scripts/gen_brand_assets.py --check
+          python3 mobile/store/build_metadata.py --check
+
+      - name: Changelog from Y-task commits since the previous mobile tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node mobile/scripts/changelog.mjs --to "$TAG" > mobile-changelog.md
+          cat mobile-changelog.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mobile-changelog
+          path: mobile-changelog.md
+
+  build:
+    name: EAS Build production (iOS + Android)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      ios_build_id: ${{ steps.build.outputs.ios_build_id }}
+      android_build_id: ${{ steps.build.outputs.android_build_id }}
+      ios_build_number: ${{ steps.build.outputs.ios_build_number }}
+      android_version_code: ${{ steps.build.outputs.android_version_code }}
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
+          token: ${{ secrets.EXPO_TOKEN }}
+          packager: pnpm
+
+      - name: Build (waits for both platforms)
+        id: build
+        env:
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        run: |
+          eas build --platform all --profile production --non-interactive --wait --json > builds.json
+          node -e '
+            const builds = require("./builds.json");
+            const out = [];
+            for (const b of builds) {
+              if (b.status !== "FINISHED") { console.error(`${b.platform} build ${b.id}: ${b.status}`); process.exit(1); }
+              const p = b.platform.toLowerCase();
+              out.push(`${p}_build_id=${b.id}`);
+              out.push(p === "ios" ? `ios_build_number=${b.appBuildVersion}` : `android_version_code=${b.appBuildVersion}`);
+            }
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, out.join("\n") + "\n");
+          '
+          {
+            echo "### EAS builds"
+            node -e 'for (const b of require("./builds.json")) console.log(`- ${b.platform}: ${b.appVersion} (${b.appBuildVersion}) — Sentry release ${process.env.APP_ID}@${b.appVersion}+${b.appBuildVersion}`)'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  submit:
+    name: EAS Submit — TestFlight + Play internal
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Write store credentials (runner only, git-ignored)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          umask 077
+          mkdir -p .secrets
+          printf '%s' "$ASC_KEY_P8" > .secrets/asc-api-key.p8
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > .secrets/play-service-account.json
+
+      - name: Submit iOS build to App Store Connect (TestFlight)
+        env:
+          EXPO_ASC_API_KEY_PATH: .secrets/asc-api-key.p8
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: eas submit --platform ios --profile production --id "${{ needs.build.outputs.ios_build_id }}" --non-interactive --wait
+
+      - name: Submit Android build to the Play internal track
+        run: eas submit --platform android --profile production --id "${{ needs.build.outputs.android_build_id }}" --non-interactive --wait
+
+      - name: Remove credentials
+        if: always()
+        run: rm -rf .secrets
+
+  sentry:
+    name: Sentry releases exist (Y-04-T17)
+    needs: [verify, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check ca.numo9.app@<version>+<build> on both platforms
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_URL: ${{ vars.SENTRY_URL || 'https://sentry.io' }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          IOS_BUILD: ${{ needs.build.outputs.ios_build_number }}
+          ANDROID_BUILD: ${{ needs.build.outputs.android_version_code }}
+        run: |
+          # Source maps are uploaded during EAS Build by the Sentry Expo plugin's Xcode / Gradle
+          # steps (SENTRY_AUTH_TOKEN in the EAS "production" environment). This job fails the
+          # release when a platform's Sentry release is missing; that symbolication works is
+          # proven once per version by the test crash of the versioning policy.
+          for build in "$IOS_BUILD" "$ANDROID_BUILD"; do
+            release="$APP_ID@$VERSION+$build"
+            url="$SENTRY_URL/api/0/organizations/$SENTRY_ORG/releases/$(jq -rn --arg r "$release" '$r|@uri')/"
+            if ! curl -sSf -o /dev/null -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" "$url"; then
+              echo "::error::Sentry release $release not found (source maps not uploaded by EAS Build)"
+              exit 1
+            fi
+            echo "- Sentry release $release found" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+  promote:
+    name: Promote to production (project lead approval)
+    needs: [build, submit, sentry]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: store-production
+    defaults:
+      run:
+        working-directory: mobile/store
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ env.RUBY_VERSION }}
+
+      - name: Install Fastlane
+        run: gem install fastlane --no-document ${{ vars.FASTLANE_VERSION && format('--version {0}', vars.FASTLANE_VERSION) || '' }}
+
+      - name: iOS — submit the TestFlight build for App Review (phased release, manual release)
+        env:
+          DRY_RUN: "0"
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUILD_NUMBER: ${{ needs.build.outputs.ios_build_number }}
+        run: fastlane ios submit_review
+
+      - name: Android — promote internal → production at 20 %
+        env:
+          DRY_RUN: "0"
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          VERSION_CODE: ${{ needs.build.outputs.android_version_code }}
+          ROLLOUT: "0.2"
+        run: fastlane android promote
+
+  ota:
+    name: EAS Update (ADR-0025) + Sentry source maps
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'ota'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Production updates need the project lead's approval, like store releases.
+    environment:
+      name: ${{ inputs.channel == 'production' && 'store-production' || 'mobile-preview' }}
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release tag is compared with the fix
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
+          token: ${{ secrets.EXPO_TOKEN }}
+          packager: pnpm
+
+      - name: Native fingerprint unchanged since the release tag (ADR-0025, JS/assets only)
+        if: inputs.channel == 'production'
+        working-directory: .
+        run: |
+          version="$(node -p "require('./mobile/package.json').version")"
+          tag="mobile-v$version"
+          git worktree add --detach /tmp/release "$tag"
+          (cd /tmp/release && pnpm install --frozen-lockfile --silent)
+          fingerprint() { (cd "$1/mobile" && pnpm exec fingerprint fingerprint:generate | jq -r .hash); }
+          released="$(fingerprint /tmp/release)"
+          current="$(fingerprint "$PWD")"
+          echo "native fingerprint: $tag $released · this commit $current" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$released" != "$current" ]]; then
+            echo "::error::native code or config changed since $tag: ship a new store version, not an OTA update"
+            exit 1
+          fi
+
+      - name: Publish the update (production starts at the rollout percentage)
+        env:
+          EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+          CHANNEL: ${{ inputs.channel }}
+          ROLLOUT: ${{ inputs.rollout }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          args=(--channel "$CHANNEL" --environment "$CHANNEL" --message "$MESSAGE" --non-interactive)
+          if [[ "$CHANNEL" == "production" ]]; then
+            args+=(--rollout-percentage "$ROLLOUT")
+          fi
+          eas update "${args[@]}"
+
+      - name: Upload the update's source maps to Sentry
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_URL: ${{ vars.SENTRY_URL || 'https://sentry.io' }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+        run: pnpm exec sentry-expo-upload-sourcemaps dist

@@ -1,0 +1,66 @@
+// Y-01-T20 (wiring): the root stack. "/" (ShellGate) and the sign-in routes are always reachable;
+// every signed-in route is behind <Stack.Protected guard={session}> — without a session (or while
+// it is restored at start-up) Expo Router sends them back to "/", which routes to sign-in.
+// The splash screen stays up until the keychain has been read.
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
+
+import { useSession } from "@/auth";
+import { useT } from "@/i18n";
+import { PushRuntime } from "@/push";
+
+import { SessionRouter } from "./SessionRouter";
+
+/** Record screens opened by links (app/<name>.tsx) and their header titles. */
+const RECORD_SCREENS: readonly [string, string][] = [
+  ["bills/[id]", "bill"],
+  ["expense-claims/[id]", "expenseClaim"],
+  ["tax-payments/[id]", "taxPayment"],
+  ["invoices/[id]", "invoice"],
+  ["captures/[id]", "captureReview"],
+  ["pay-stubs/[id]", "payStub"],
+  ["slips/[id]", "slip"],
+  ["leave/[id]", "leaveRequest"],
+];
+
+export function RootNavigator() {
+  const status = useSession((s) => s.status);
+  const t = useT("mobileShell.screens");
+  const tTitles = useT("mobileShell.placeholder.titles");
+  const hasSession = status === "signedIn" || status === "locked";
+
+  useEffect(() => {
+    if (status !== "restoring") void SplashScreen.hideAsync().catch(() => undefined);
+  }, [status]);
+
+  return (
+    <>
+      <SessionRouter />
+      <PushRuntime />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Protected guard={hasSession}>
+          <Stack.Screen name="(owner)" />
+          <Stack.Screen name="(employee)" />
+          <Stack.Screen name="queue" />
+          <Stack.Screen name="search" options={{ headerShown: true, title: t("search") }} />
+          <Stack.Screen
+            name="notifications"
+            options={{ headerShown: true, title: t("notifications") }}
+          />
+          {/* Y-01-T28: record links, then the record screens they open. */}
+          <Stack.Screen name="org/[orgId]/[kind]/[id]" />
+          {RECORD_SCREENS.map(([name, titleKey]) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              options={{ headerShown: true, title: tTitles(titleKey) }}
+            />
+          ))}
+        </Stack.Protected>
+      </Stack>
+    </>
+  );
+}

@@ -9,7 +9,8 @@ Who **must** use two-factor authentication:
 ``two_factor_required(user)`` names why (``platform_owner`` / ``practice_admin``) or answers
 ``None``. ``TwoFactorEnforcementMiddleware`` enforces it: a signed-in user who must use 2FA and
 has no TOTP authenticator yet can only reach what enrolling needs — the session, sign-out,
-password confirmation, the authenticator endpoints, the CSRF token and their own profile; every
+password confirmation, the authenticator endpoints, the CSRF token, their own profile and the
+native app's start-up configuration and device list (Y-01, to sign the app out); every
 other API call answers ``403 auth.two_factor_required`` (the web app sends them to Security
 settings). Enrolling lifts it at once; nothing to skip.
 """
@@ -32,7 +33,7 @@ PRACTICE_ADMIN = "practice_admin"
 ALLOWED = re.compile(
     r"^/(_allauth/browser/v1/(auth/session|auth/reauthenticate|auth/sessions|config|"
     r"account/authenticators(/.*)?|auth/2fa/.*)"
-    r"|api/v1/auth/csrf|api/v1/me(/.*)?|healthz)$"
+    r"|api/v1/auth/csrf|api/v1/me(/.*)?|api/v1/mobile/(config|devices(/.*)?)|healthz)$"
 )
 
 

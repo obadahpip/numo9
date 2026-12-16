@@ -34979,3 +34979,132 @@ msgstr "ajustement sous garantie"
 
 msgid "warranty adjustments"
 msgstr "ajustements sous garantie"
+
+msgid "Mobile app"
+msgstr "Application mobile"
+
+msgid "installation ID"
+msgstr "identifiant d’installation"
+
+msgid "model"
+msgstr "modèle"
+
+msgid "system version"
+msgstr "version du système"
+
+msgid "push token"
+msgstr "jeton de notification poussée"
+
+msgid "push token rejected"
+msgstr "jeton de notification poussée refusé"
+
+msgid "sign-in token family"
+msgstr "famille de jetons de connexion"
+
+msgid "last IP address"
+msgstr "dernière adresse IP"
+
+msgid "signed out"
+msgstr "déconnecté"
+
+msgid "mobile device"
+msgstr "appareil mobile"
+
+msgid "mobile devices"
+msgstr "appareils mobiles"
+
+msgid "Your session in the app has ended. Sign in again to continue."
+msgstr "Votre session dans l’application a pris fin. Reconnectez-vous pour continuer."
+
+msgid "The email address or password isn't right. Check them and try again."
+msgstr "L’adresse courriel ou le mot de passe est incorrect. Vérifiez-les, puis réessayez."
+
+msgid "Verify your email address first. We've sent you a link: open it, then sign in again."
+msgstr "Vérifiez d’abord votre adresse courriel. Nous vous avons envoyé un lien : ouvrez-le, puis reconnectez-vous."
+
+msgid "This account is locked after too many failed sign-in attempts. Try again in %(minutes)s minutes, or reset your password to unlock it now."
+msgstr "Ce compte est verrouillé après trop de tentatives de connexion échouées. Réessayez dans %(minutes)s minutes, ou réinitialisez votre mot de passe pour le déverrouiller maintenant."
+
+msgid "Enter the 6-digit code from your authenticator app, or one of your recovery codes."
+msgstr "Entrez le code à 6 chiffres de votre application d’authentification, ou un de vos codes de récupération."
+
+msgid "That code didn't work. Enter the current code from your authenticator app, or an unused recovery code."
+msgstr "Ce code n’a pas fonctionné. Entrez le code actuel de votre application d’authentification, ou un code de récupération inutilisé."
+
+msgid "Mobile device signed in"
+msgstr "Appareil mobile connecté"
+
+msgid "Mobile device signed out"
+msgstr "Appareil mobile déconnecté"
+
+msgid "Use 8 to 128 letters, digits, dots, colons, dashes or underscores."
+msgstr "Utilisez de 8 à 128 lettres, chiffres, points, deux-points, traits d’union ou traits de soulignement."
+
+msgid "Enter a version number such as 1.0.0."
+msgstr "Entrez un numéro de version comme 1.0.0."
+
+msgid "This isn't an Expo push token (ExponentPushToken[…])."
+msgstr "Ce n’est pas un jeton de notification poussée Expo (ExponentPushToken[…])."
+
+msgid "oldest supported iOS version"
+msgstr "plus ancienne version iOS prise en charge"
+
+msgid "oldest supported Android version"
+msgstr "plus ancienne version Android prise en charge"
+
+msgid "latest iOS version"
+msgstr "dernière version iOS"
+
+msgid "latest Android version"
+msgstr "dernière version Android"
+
+msgid "mobile app release policy"
+msgstr "politique de versions de l’application mobile"
+
+msgid "mobile app release policies"
+msgstr "politiques de versions de l’application mobile"
+
+msgid "Supported app versions changed"
+msgstr "Versions prises en charge de l’application modifiées"
+
+msgid "Push notification on the phone"
+msgstr "Notification poussée sur le téléphone"
+
+msgid "on the phone"
+msgstr "sur le téléphone"
+
+msgid "show amounts in push notifications"
+msgstr "afficher les montants dans les notifications poussées"
+
+msgid "mobile app preferences"
+msgstr "préférences de l’application mobile"
+
+msgid "Expo ticket"
+msgstr "billet Expo"
+
+msgid "receipt checked"
+msgstr "accusé de réception vérifié"
+
+msgid "push message"
+msgstr "notification poussée"
+
+msgid "push messages"
+msgstr "notifications poussées"
+
+msgid "Check push notification receipts"
+msgstr "Vérifier les accusés de réception des notifications poussées"
+
+msgid "Test notification from Numo9"
+msgstr "Notification de test de Numo9"
+
+msgid "Push notifications work on this device."
+msgstr "Les notifications poussées fonctionnent sur cet appareil."
+
+msgid "This device can't receive push notifications: it's signed out, or the app has no valid push token. Open the app on the device and allow notifications."
+msgstr "Cet appareil ne peut pas recevoir de notifications poussées : il est déconnecté, ou l’application n’a pas de jeton valide. Ouvrez l’application sur l’appareil et autorisez les notifications."
+
+msgid "Test push notification sent"
+msgstr "Notification poussée de test envoyée"
+
+msgid "via %(client)s"
+msgstr "via %(client)s"

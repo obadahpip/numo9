@@ -297,6 +297,56 @@ jobs:
       - name: Playwright (@numo9/ui on the built Storybook — A-10-T10 DataGrid 10k rows at 60 fps, A-10-T19 axe + gap-60 on every story)
         run: pnpm --filter @numo9/ui run test:e2e
 
+  mobile:
+    # Y-01-T03: the Expo app (mobile/). The OpenAPI drift check (Y-01-T12) regenerates the
+    # internal schema with `manage.py spectacular` (no database needed) and the typed client.
+    name: mobile (eslint, tsc, jest, tokens, api, i18n)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DJANGO_SETTINGS_MODULE: numo9.settings.test
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements/*.txt
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pip install -r backend/requirements/dev.txt
+
+      - name: eslint (expo + react-native-a11y)
+        run: pnpm --filter @numo9/mobile run lint
+
+      - name: tsc
+        run: pnpm --filter @numo9/mobile run typecheck
+
+      - name: jest (jest-expo, RNTL, MSW) + i18n contract test
+        run: pnpm --filter @numo9/mobile run test
+
+      - name: design tokens up to date (Y-01-T04)
+        run: pnpm --filter @numo9/mobile run tokens:check
+
+      - name: OpenAPI schema and typed client up to date (Y-01-T12)
+        run: pnpm --filter @numo9/mobile run api:check
+
+      - name: mobile catalogues (Y-01 i18n check)
+        run: pnpm --filter @numo9/mobile run check-i18n
+
   website-seo:
     # Q-04-T11: the public website's SEO gate — Lighthouse SEO ≥ 90 on every main page (both
     # languages), no broken link (lychee) and valid hreflang / canonical (Q-04-T06) on a production
@@ -641,6 +691,18 @@ jobs:
         run: python manage.py tenant_sweep
       - name: Tenant isolation tests (marker tenant_isolation)
         run: bash tools/ci/pytest_marker.sh tenant_isolation -v
+
+      # Y-01-T36: the mobile sweep (tests/test_mobile_tenant_sweep.py, in the marker run above)
+      # writes its report here — attach it to the PR description.
+      - name: Upload the mobile tenant-sweep report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mobile-tenant-sweep-report
+          path: |
+            backend/reports/mobile-tenant-sweep.md
+            backend/reports/mobile-tenant-sweep.json
+          if-no-files-found: ignore
 
   gap-tests:
     # Placeholder (S-01-T11): runs tests marked @pytest.mark.gap("gap-NN") and passes while none

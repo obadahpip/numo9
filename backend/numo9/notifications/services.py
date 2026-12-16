@@ -30,7 +30,7 @@ from numo9.tenancy.context import current_org, org_context
 from numo9.tenancy.models import Organisation
 
 from .channels import Delivery, get_channel
-from .events import DEFAULTS, EMAIL, IN_APP, CategoryDefault, get_event
+from .events import DEFAULTS, EMAIL, IN_APP, PUSH, CategoryDefault, get_event
 from .models import Notification, NotificationCategory, NotificationPreference
 
 
@@ -70,12 +70,15 @@ class CategoryPreference:
     email: bool
     locked: bool
     is_default: bool
+    push: bool = True
 
     def allows(self, channel: str) -> bool:
         if channel == IN_APP:
             return self.in_app
         if channel == EMAIL:
             return self.email
+        if channel == PUSH:
+            return self.push
         return True  # channels without a per-category switch (SMS/WhatsApp, A-07-T12) opt in
 
 
@@ -91,10 +94,12 @@ def preferences_for(user: Any) -> dict[str, CategoryPreference]:
         row = rows.get(category)
         if default.locked or row is None:
             result[category] = CategoryPreference(
-                category, default.in_app, default.email, default.locked, True
+                category, default.in_app, default.email, default.locked, True, default.push
             )
         else:
-            result[category] = CategoryPreference(category, row.in_app, row.email, False, False)
+            result[category] = CategoryPreference(
+                category, row.in_app, row.email, False, False, row.push
+            )
     return result
 
 
@@ -103,7 +108,12 @@ class LockedCategory(ValueError):
 
 
 def set_preference(
-    user: Any, category: str, *, in_app: bool | None = None, email: bool | None = None
+    user: Any,
+    category: str,
+    *,
+    in_app: bool | None = None,
+    email: bool | None = None,
+    push: bool | None = None,
 ) -> CategoryPreference:
     """Change one category for ``user`` in the active organisation (a locked one: refused)."""
     if category not in NotificationCategory.values:
@@ -116,12 +126,19 @@ def set_preference(
         user=user,
         category=category,
         deleted_at__isnull=True,
-        defaults={"organisation": organisation, "in_app": current.in_app, "email": current.email},
+        defaults={
+            "organisation": organisation,
+            "in_app": current.in_app,
+            "email": current.email,
+            "push": current.push,
+        },
     )
     if in_app is not None:
         row.in_app = in_app
     if email is not None:
         row.email = email
+    if push is not None:
+        row.push = push
     row.save()
     return preferences_for(user)[category]
 
@@ -156,10 +173,21 @@ def event_allows(user: Any, event_key: str, channel: str, organisation: Any = No
     )
 
 
+def _with_push(user: Any, channels: tuple[str, ...]) -> list[str]:
+    """An event that goes in the app also goes to the person's phones (Y-01-T26) — when they
+    have a signed-in device that can receive pushes."""
+    if IN_APP not in channels or PUSH in channels:
+        return list(channels)
+    from .push import has_push_device
+
+    return [*channels, PUSH] if has_push_device(user) else list(channels)
+
+
 def channels_for(user: Any, event_key: str, requested: Iterable[str] | None = None) -> list[str]:
     """The channels ``event_key`` reaches ``user`` on, in the active organisation."""
     event = get_event(event_key)
-    channels = [c for c in event.channels if requested is None or c in set(requested)]
+    wanted = set(requested) if requested is not None else None
+    channels = [c for c in _with_push(user, event.channels) if wanted is None or c in wanted]
     if event.mandatory:
         return channels
     preference = preferences_for(user)[event.category]

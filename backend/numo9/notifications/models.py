@@ -132,6 +132,7 @@ class NotificationChannel(models.TextChoices):
 
     IN_APP = "in_app", _("In the app")
     EMAIL = "email", _("Email")
+    PUSH = "push", _("Push notification on the phone")  # the Numo9 app (Y-01-T26)
 
 
 class NotificationPreference(OrgOwnedModel):
@@ -150,6 +151,8 @@ class NotificationPreference(OrgOwnedModel):
     category = models.CharField(_("category"), max_length=20, choices=NotificationCategory.choices)
     in_app = models.BooleanField(_("in the app"), default=True)
     email = models.BooleanField(_("by email"), default=True)
+    # Push notifications to the person's phones (Y-01-T26).
+    push = models.BooleanField(_("on the phone"), default=True, db_default=True)
 
     class Meta:
         verbose_name = _("notification preference")

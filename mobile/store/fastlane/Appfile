@@ -1,0 +1,4 @@
+# Y-04-T12: one role-aware app per store (ADR-0023). Credentials come from the environment
+# (see Fastfile); nothing account-specific is committed.
+app_identifier(ENV.fetch("NUMO9_APP_ID", "ca.numo9.app"))
+package_name(ENV.fetch("NUMO9_APP_ID", "ca.numo9.app"))

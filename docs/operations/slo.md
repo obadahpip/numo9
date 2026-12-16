@@ -47,7 +47,7 @@ rule). Grouping by `alertname` + `service`, and inhibition (a `critical` silence
 
 ## 3. Alert catalogue
 
-`RB-nn` is the runbook entry in the [alert runbook](alerts.md#rb-01) (anchors `rb-01` … `rb-26`).
+`RB-nn` is the runbook entry in the [alert runbook](alerts.md#rb-01) (anchors `rb-01` … `rb-28`).
 
 | Runbook | Alert | Severity | Signal | Threshold | For |
 |---|---|---|---|---|---|
@@ -78,6 +78,7 @@ rule). Grouping by `alertname` + `service`, and inhibition (a `critical` silence
 | RB-25 | NUMO9SyntheticGoldenPathFailing | critical | `numo9_synthetic_success` of the golden path | = 0, or no result for 15 min | 10m |
 | RB-26 | NUMO9TestAlert | info | `numo9_test_alert_active` (drill switch) | > 0 | 0m |
 | RB-27 | NUMO9IntegrityCheckFailed | critical | `numo9_integrity_failures` (nightly integrity run, T-05H-T13) | > 0 | 0m |
+| RB-28 | NUMO9MobileCrashFreeLow | warning | `numo9_mobile_crash_free_sessions_ratio` (Sentry release health of the mobile app, Y-04-T24) per release and overall, 1 h and 24 h windows | < 99 % with ≥ 50 sessions, or exporter down / no result for 30 min | 15m |
 
 Thresholds are reviewed after the first 30 days of production traffic and after every incident
 post-mortem; a change edits this table, the rule file and the runbook entry in one commit.

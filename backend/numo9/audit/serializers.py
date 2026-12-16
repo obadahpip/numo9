@@ -25,6 +25,11 @@ class AuditActorSerializer(serializers.Serializer[Any]):
     label = serializers.CharField(help_text="As shown in the log, e.g. 'System: Reprice invoices'")  # type: ignore[assignment]
     user = AuditPersonSerializer(allow_null=True)
     impersonator = AuditPersonSerializer(allow_null=True)
+    via = serializers.CharField(
+        allow_null=True,
+        required=False,
+        help_text='The app the change was made from, e.g. "via Numo9 iOS 1.0.0" (Y-01-T33)',
+    )
     on_behalf_of = AuditPracticeSerializer(
         allow_null=True,
         required=False,

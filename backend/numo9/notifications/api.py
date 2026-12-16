@@ -12,9 +12,9 @@ organisation (``CORE``, never gated).
 - ``notifications/<id>/read`` — POST mark one read (idempotent: the first read time is kept);
 - ``notifications/read-all`` — POST mark every unread one read (``{"category": …}`` limits it to a
   category) → ``{"marked": n, "unread_count": remaining}``;
-- ``notifications/preferences`` — GET my choice per category (in the app, by email; locked =
-  security, always on); PATCH ``{"category", "in_app", "email"}`` changes one category (a locked
-  one: ``409 notifications.category_locked``) (A-07-T02).
+- ``notifications/preferences`` — GET my choice per category (in the app, by email, push to my
+  phones — Y-01-T26; locked = security, always on); PATCH ``{"category", "in_app", "email",
+  "push"}`` changes one category (a locked one: ``409 notifications.category_locked``) (A-07-T02).
 """
 
 from __future__ import annotations
@@ -182,7 +182,7 @@ class PreferencesView(APIView):
     @requires_permission(EVERYONE_HERE)
     @extend_schema(
         operation_id="notifications_preference_update",
-        summary="Change one category: in the app and/or by email",
+        summary="Change one category: in the app, by email and/or push to my phones",
         request=PreferenceUpdateSerializer,
         responses=PreferenceSerializer,
     )
