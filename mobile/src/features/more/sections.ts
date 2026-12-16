@@ -1,0 +1,38 @@
+// Y-02: the More tab's menu — a list of sections, each a list of entries (route + texts). Feature
+// agents add their section (or entries) here; MoreTab renders them in this order. Texts are full
+// i18n keys (each feature's own namespace).
+import type { IconName } from "@/ui";
+
+export interface MoreEntry {
+  key: string;
+  /** i18n key of the row title and of its one-line hint. */
+  title: string;
+  hint: string;
+  icon: IconName;
+  /** Expo Router path the row opens. */
+  href: string;
+}
+
+export interface MoreSection {
+  key: string;
+  /** i18n key of the section heading. */
+  title: string;
+  entries: readonly MoreEntry[];
+}
+
+/** Y-02-T35…T41: taxes, loans and inventory insights. */
+export const MONEY_SECTION: MoreSection = {
+  key: "money",
+  title: "mobileMore.menu.title",
+  entries: [
+    {
+      key: "tax-payments",
+      title: "mobileMore.menu.taxPayments",
+      hint: "mobileMore.menu.taxPaymentsHint",
+      icon: "calendar",
+      href: "/tax-payments",
+    },
+  ],
+};
+
+export const MORE_SECTIONS: readonly MoreSection[] = [MONEY_SECTION];

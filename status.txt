@@ -3239,7 +3239,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T32 — Backend: resumable upload session POST /api/v1/documents/upload-sessions → S3 presigned parts, finalise triggers virus scan + E-05 extraction job   [resumable upload sessions (S3 multipart presigned parts, resume, complete → inbox + virus scan + E-05), 20 MB resume, >25 MB → 413, idempotent; pytest 5]
 ❌ Y-02-T33 — Upload via offline queue with progress, push "Receipt ready to review" when extraction completes
 ❌ Y-02-T34 — Capture review screen: extracted supplier/date/total/tax with confidence chips, low-confidence fields must be confirmed, choose Create bill / Create expense / Attach to existing
-❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff
+❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff   [built: tax payments list/detail (owing by registration, countdown, web status names, confirmation number, Pay on web, gated); taxPayments.test 11; missing for ✅: the staging run (and the web hand-off is an in-app browser, no SSO for the mobile client)]
 ❌ Y-02-T36 — Subscription screen: package, products, renewal date, trial days left, grace/read-only state, founding badge, "Manage on web" (no in-app purchase)
 ❌ Y-02-T37 — Feature matrix screen ("What's in my package") from U-01 export
 ❌ Y-02-T38 — Loans list [v2.1]: loan cards with balance, rate, next payment date/amount, progress bar, YTD interest; gated without Finance
