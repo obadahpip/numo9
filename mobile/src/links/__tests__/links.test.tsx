@@ -21,7 +21,7 @@ import { resetMockMMKV } from "@/test/mmkv";
 import { server } from "@/test/msw";
 import { ORG_IDS, organisation, renderApp, shellEndpoints, signedInSession } from "@/test/shell";
 
-import buildConfig, { LINK_HOSTS } from "../../../app.config";
+import buildConfig, { LINK_HOSTS, OPEN_WITH_INTENT_FILTER } from "../../../app.config";
 
 const BILL = "7c1d9a52-aaaa-4aaa-8aaa-000000000042";
 const birch = organisation();
@@ -111,6 +111,7 @@ describe("app config", () => {
         ],
         category: ["BROWSABLE", "DEFAULT"],
       },
+      OPEN_WITH_INTENT_FILTER, // Y-02-T31: "Open with Numo9" for PDFs and images
     ]);
     expect((cfg.extra as { linkHost: string }).linkHost).toBe("app.numo9.ca");
   });
@@ -118,7 +119,7 @@ describe("app config", () => {
   test("preview uses staging; development has no verified domain", () => {
     expect(config("preview").ios?.associatedDomains).toEqual(["applinks:staging.numo9.ca"]);
     expect(config("development").ios?.associatedDomains).toBeUndefined();
-    expect(config("development").android?.intentFilters).toBeUndefined();
+    expect(config("development").android?.intentFilters).toEqual([OPEN_WITH_INTENT_FILTER]);
     expect(LINK_HOSTS.development).toBeNull();
   });
 });

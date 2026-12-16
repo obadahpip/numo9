@@ -9,8 +9,24 @@
 import { linkPathOf, linkRoute, parseRecordLink } from "./parse";
 import { rememberLink } from "./pending";
 
+/**
+ * Y-02-T31: a file another app hands to Numo9 ("Open in Numo9" from Files / Mail on iOS — a
+ * file:// URL in the app's Inbox; "Open with" on Android — a content:// URI) → the capture import
+ * screen, opened like a record link once the shell is ready.
+ */
+export function sharedFileRoute(url: string): string | null {
+  return /^(file|content):\/\//i.test(url.trim())
+    ? `/capture-import?uri=${encodeURIComponent(url.trim())}`
+    : null;
+}
+
 export function redirectLink(path: string): string {
   try {
+    const shared = sharedFileRoute(path);
+    if (shared) {
+      rememberLink(shared);
+      return "/";
+    }
     const record = parseRecordLink(path);
     if (record) {
       rememberLink(linkRoute(record));
