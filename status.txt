@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2496   Remaining: 291   Progress: 89.56%
+TOTAL ATOMIC TASKS: 2787   Completed: 2497   Remaining: 290   Progress: 89.59%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3241,7 +3241,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T34 — Capture review screen: extracted supplier/date/total/tax with confidence chips, low-confidence fields must be confirmed, choose Create bill / Create expense / Attach to existing
 ❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff   [built: tax payments list/detail (owing by registration, countdown, web status names, confirmation number, Pay on web, gated); taxPayments.test 11; missing for ✅: the staging run (and the web hand-off is an in-app browser, no SSO for the mobile client)]
 ✅ Y-02-T36 — Subscription screen: package, products, renewal date, trial days left, grace/read-only state, founding badge, "Manage on web" (no in-app purchase)   [read-only subscription screen (trial days, founding badge, renewal, grace/read-only), no purchase link on either store build per store-checklist; subscription.test 8]
-❌ Y-02-T37 — Feature matrix screen ("What's in my package") from U-01 export
+✅ Y-02-T37 — Feature matrix screen ("What's in my package") from U-01 export   [What's in my package matrix from /package-features equal to the web matrix; packageMatrix.test 5]
 ❌ Y-02-T38 — Loans list [v2.1]: loan cards with balance, rate, next payment date/amount, progress bar, YTD interest; gated without Finance
 ❌ Y-02-T39 — Loan detail [v2.1]: amortisation schedule list (principal/interest split), past payments, total interest over term
 ❌ Y-02-T40 — Inventory insights [v2.1]: best-selling SKUs by quantity / revenue / margin toggle, period picker, sparkline, margin %
