@@ -16462,12 +16462,12 @@
     "error": {
       "defaultBody": "Vérifiez votre connexion, puis réessayez. Si le problème persiste, communiquez avec le soutien en donnant la référence ci-dessous.",
       "defaultTitle": "Le chargement n’a pas fonctionné",
-      "reference": "Réf. : {code}",
+      "reference": "Réf. : {code}",
       "referenceSpoken": "Code de référence {code}",
       "retry": "Réessayer"
     },
     "field": {
-      "error": "Erreur : {message}",
+      "error": "Erreur : {message}",
       "optional": "Facultatif"
     },
     "gated": {
@@ -16477,7 +16477,7 @@
       "title": "Inclus dans {product}"
     },
     "language": {
-      "changed": "La langue est maintenant : {language}.",
+      "changed": "La langue est maintenant : {language}.",
       "enCA": "English",
       "frCA": "Français",
       "label": "Langue"
@@ -16494,7 +16494,7 @@
     },
     "picker": {
       "choose": "Choisir…",
-      "noResults": "Aucun résultat pour « {query} ». Vérifiez l’orthographe ou tapez moins de lettres.",
+      "noResults": "Aucun résultat pour « {query} ». Vérifiez l’orthographe ou tapez moins de lettres.",
       "search": "Rechercher"
     },
     "relative": {
@@ -16557,10 +16557,10 @@
         "unreachable": "Impossible de joindre Numo9 après plusieurs tentatives.",
         "willRetry": "Pas encore envoyé. Nouvel essai automatique."
       },
-      "reference": "Réf. : {code}",
+      "reference": "Réf. : {code}",
       "retry": "Réessayer",
       "retryHint": "Envoie cet élément de nouveau",
-      "retryLabel": "Réessayer : {item}",
+      "retryLabel": "Réessayer : {item}",
       "sendNow": "Envoyer maintenant",
       "status": {
         "done": "Envoyé",
@@ -16572,7 +16572,7 @@
       "title": "En attente d’envoi",
       "type": {
         "captureUpload": "Reçu ou facture fournisseur",
-        "expenseDraft": "Brouillon de note de frais",
+        "expenseDraft": "Brouillon de demande de remboursement",
         "invoiceDraft": "Brouillon de facture",
         "leaveDraft": "Brouillon de demande de congé",
         "other": "Élément",
@@ -16674,7 +16674,7 @@
       "afterHint": "Durée pendant laquelle Numo9 peut rester en arrière-plan avant de redemander {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}.",
       "minutes": "{count, plural, one {# minute} other {# minutes}}",
       "switch": "Déverrouiller avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
-      "switchOffHint": "Désactivé : Numo9 reste déverrouillé tant que vous êtes connecté. Le verrouillage de votre téléphone s’applique toujours."
+      "switchOffHint": "Désactivé : Numo9 reste déverrouillé tant que vous êtes connecté. Le verrouillage de votre téléphone s’applique toujours."
     },
     "signIn": {
       "attemptsLeft": "{count, plural, one {Il reste # tentative avant le verrouillage du compte.} other {Il reste # tentatives avant le verrouillage du compte.}}",
@@ -16789,7 +16789,7 @@
         "bill": "Facture fournisseur",
         "capture": "Saisie",
         "captureReview": "Reçu à vérifier",
-        "expenseClaim": "Note de frais",
+        "expenseClaim": "Demande de remboursement",
         "home": "Accueil",
         "invoice": "Facture",
         "leaveRequest": "Demande de congé",
@@ -16832,13 +16832,13 @@
   },
   "mobileEmployee": {
     "balances": {
-      "accrual": "{method, select, per_period_pct {Vous accumulez une indemnité de vacances de {pct} % de vos gains à chaque période de paie.} per_hour {Vous accumulez {rate} h pour chaque heure travaillée.} annual_grant {Vous recevez {days} jours au début de chaque année.} other {Ce congé ne s’accumule pas avec le temps.}}",
+      "accrual": "{method, select, per_period_pct {Vous accumulez une indemnité de vacances de {pct} % de vos gains à chaque période de paie.} per_hour {Vous accumulez {rate} h pour chaque heure travaillée.} annual_grant {Vous recevez {days} jours au début de chaque année.} other {Ce congé ne s’accumule pas avec le temps.}}",
       "asOf": "Soldes au {date}",
       "available": "Disponible",
       "balance": "Solde",
       "days": "{days, plural, one {# jour} other {# jours}}",
       "entitlement": "{weeks, plural, one {# semaine} other {# semaines}} de vacances par année après {years, plural, one {# année} other {# années}} de service",
-      "nextStep": "À partir du {date} : {weeks, plural, one {# semaine} other {# semaines}} par année",
+      "nextStep": "À partir du {date} : {weeks, plural, one {# semaine} other {# semaines}} par année",
       "noBalance": "Les demandes pour ce congé n’utilisent pas de solde.",
       "pending": "En attente d’approbation",
       "statutoryInfo": "Les jours fériés sont des congés payés. Les jours fériés de votre province ne sont jamais comptés dans les jours qu’une demande utilise.",
@@ -16851,7 +16851,7 @@
         "edit": "Modifier",
         "editResubmit": "Modifier et soumettre de nouveau",
         "lines": "Reçus et déplacements",
-        "reason": "Motif : {reason}",
+        "reason": "Motif : {reason}",
         "receipt": "Reçu",
         "rejected": "Refusée",
         "rejectedBy": "Refusée par {name} le {date}",
@@ -16879,7 +16879,7 @@
         "defaultTitle": "Dépenses du {date}",
         "description": "Description",
         "distance": "Distance (km)",
-        "estimate": "Une estimation : le montant est confirmé à l’enregistrement de la demande.",
+        "estimate": "Une estimation : le montant est confirmé à l’enregistrement de la demande.",
         "estimated": "Montant estimé",
         "from": "Départ",
         "km": "Kilomètres parcourus",
@@ -16893,11 +16893,11 @@
         "notes": "Notes pour votre approbateur",
         "project": "Projet",
         "purpose": "Raison du déplacement",
-        "queueDescription": "Demande de remboursement : {title}",
-        "queued": "Aucune connexion : votre demande est enregistrée sur ce téléphone et partira dès votre retour en ligne.",
-        "rate": "Taux de l’ARC : {first} par km pour les {threshold} premiers km de l’année, puis {second}",
+        "queueDescription": "Demande de remboursement : {title}",
+        "queued": "Aucune connexion : votre demande est enregistrée sur ce téléphone et partira dès votre retour en ligne.",
+        "rate": "Taux de l’ARC : {first} par km pour les {threshold} premiers km de l’année, puis {second}",
         "rateUnavailable": "Le taux de kilométrage n’a pas pu être chargé. Le montant est calculé à l’enregistrement de la demande.",
-        "rejectedReason": "Refusée : {reason}",
+        "rejectedReason": "Refusée : {reason}",
         "removeLine": "Retirer",
         "resubmit": "Soumettre de nouveau",
         "resubmitted": "Demande soumise de nouveau pour approbation.",
@@ -16956,7 +16956,7 @@
       "overlapAny": "Ces dates chevauchent une autre de vos demandes. Changez les dates.",
       "pastDated": "Ce congé commence dans le passé. Vous pouvez quand même l’envoyer; votre approbateur verra les dates.",
       "queueDescription": "{policy}, du {start} au {end}",
-      "queued": "Aucune connexion : votre demande est enregistrée sur ce téléphone et partira dès votre retour en ligne.",
+      "queued": "Aucune connexion : votre demande est enregistrée sur ce téléphone et partira dès votre retour en ligne.",
       "removeAttachment": "Retirer",
       "send": "Envoyer la demande",
       "sendFailed": "La demande n’a pas pu être envoyée. Réessayez.",
@@ -17008,7 +17008,7 @@
     },
     "profile": {
       "bankLabel": "Compte bancaire se terminant par {digits}",
-      "bankPending": "Modification en attente des RH : {account}",
+      "bankPending": "Modification en attente des RH : {account}",
       "changeOnWeb": "Pour modifier vos renseignements, utilisez le libre-service sur le Web.",
       "department": "Service",
       "email": "Courriel",
@@ -17023,7 +17023,7 @@
       "sinNote": "Votre numéro d’assurance sociale (NAS) n’est jamais affiché dans l’application.",
       "td1": "Formulaires TD1",
       "td1Federal": "TD1 fédéral au dossier pour {year}",
-      "td1None": "Aucun TD1 au dossier pour {year} : les montants personnels de base s’appliquent.",
+      "td1None": "Aucun TD1 au dossier pour {year} : les montants personnels de base s’appliquent.",
       "td1Provincial": "TD1 provincial ({province}) au dossier pour {year}",
       "title": "Profil"
     },
@@ -17054,7 +17054,7 @@
     },
     "time": {
       "addEntry": "Ajouter du temps",
-      "approvedLocked": "Cette semaine est approuvée : son temps ne peut plus être modifié.",
+      "approvedLocked": "Cette semaine est approuvée : son temps ne peut plus être modifié.",
       "confirmEntries": "Saisies",
       "confirmMessage": "Votre approbateur examine la semaine. Le temps soumis ne peut pas être modifié à moins d’être renvoyé.",
       "confirmTitle": "Soumettre cette semaine?",
@@ -17074,10 +17074,10 @@
         "noTask": "Aucune tâche",
         "notes": "Notes",
         "project": "Projet",
-        "queueDeleteDescription": "Supprimer du temps : {project}, {date}",
-        "queueDescription": "Temps : {project}, {date}",
-        "queued": "Aucune connexion : enregistré sur ce téléphone, envoyé dès votre retour en ligne.",
-        "readOnly": "Cette saisie est soumise ou approuvée : elle ne peut pas être modifiée.",
+        "queueDeleteDescription": "Supprimer du temps : {project}, {date}",
+        "queueDescription": "Temps : {project}, {date}",
+        "queued": "Aucune connexion : enregistré sur ce téléphone, envoyé dès votre retour en ligne.",
+        "readOnly": "Cette saisie est soumise ou approuvée : elle ne peut pas être modifiée.",
         "save": "Enregistrer",
         "saved": "Temps enregistré.",
         "task": "Tâche",
@@ -17104,8 +17104,8 @@
       "notificationBody": "{project} depuis {time}",
       "notificationTitle": "Chronomètre en marche",
       "project": "Projet",
-      "queueDescription": "Chronomètre : {project}, {duration}",
-      "queued": "Aucune connexion : le temps est enregistré sur ce téléphone et partira dès votre retour en ligne.",
+      "queueDescription": "Chronomètre : {project}, {duration}",
+      "queued": "Aucune connexion : le temps est enregistré sur ce téléphone et partira dès votre retour en ligne.",
       "recorded": "{duration} enregistré sur {project}.",
       "since": "Démarré à {time}",
       "start": "Démarrer le chronomètre",
@@ -17146,7 +17146,7 @@
       "qty": "{qty} vendus",
       "rank": "no {rank}",
       "reorderFeature": "Suggestions de réapprovisionnement",
-      "rowLabel": "Rang {rank} : {name}, {value}",
+      "rowLabel": "Rang {rank} : {name}, {value}",
       "trendLabel": "{metric} des 12 derniers mois"
     },
     "loans": {
@@ -17176,7 +17176,7 @@
       "remaining": "{count, plural, =0 {Aucun paiement restant} one {# paiement restant} other {# paiements restants}}",
       "revolving": "Une marge de crédit n’a pas de tableau d’amortissement. Les retraits et les remboursements sont sur le Web.",
       "row": "Paiement {n} · {date}",
-      "rowLabel": "Paiement {n}, {date} : paiement {payment}, capital {principal}, intérêts {interest}, solde après {closing}",
+      "rowLabel": "Paiement {n}, {date} : paiement {payment}, capital {principal}, intérêts {interest}, solde après {closing}",
       "scheduleTitle": "Tableau d’amortissement",
       "scheduled": "Prévu",
       "showAll": "{count, plural, one {Afficher # autre paiement} other {Afficher # autres paiements}}",
@@ -17195,9 +17195,9 @@
       "notIncluded": "Non inclus dans {package}",
       "packagesLabel": "Forfaits",
       "readKept": "Conservé après un changement de forfait inférieur",
-      "results": "{count, plural, =0 {Aucune fonctionnalité ne correspond à « {query} ».} one {# fonctionnalité correspond à « {query} ».} other {# fonctionnalités correspondent à « {query} ».}}",
+      "results": "{count, plural, =0 {Aucune fonctionnalité ne correspond à « {query} ».} one {# fonctionnalité correspond à « {query} ».} other {# fonctionnalités correspondent à « {query} ».}}",
       "search": "Rechercher des fonctionnalités",
-      "searchHint": "Par exemple : rappel, approuver, paie",
+      "searchHint": "Par exemple : rappel, approuver, paie",
       "youAreHere": "Vous êtes ici"
     },
     "menu": {
@@ -17234,7 +17234,7 @@
       "empty": "Rien à commander. Les articles s’affichent ici lorsque le stock descend à leur point de commande.",
       "emptyTitle": "Le stock est suffisant",
       "eoq": "QEC {qty}",
-      "eoqPending": "QEC non disponible : la quantité à commander est utilisée",
+      "eoqPending": "QEC non disponible : la quantité à commander est utilisée",
       "intro": "Les articles à leur point de commande ou en dessous, avec la quantité suggérée par Numo9 (la QEC lorsqu’elle est disponible).",
       "noPermission": "Votre rôle ne permet pas de créer des bons de commande.",
       "noSupplier": "Aucun fournisseur privilégié",
@@ -17309,7 +17309,7 @@
       "paidOn": "Payé le {date}",
       "payOnWeb": "Payer sur le Web",
       "payOnWebHint": "Ouvre la révision du paiement sur le site Web de Numo9. Les paiements y sont confirmés.",
-      "payrollHidden": "{count, plural, one {# montant de paie n’est pas affiché} other {# montants de paie ne sont pas affichés}} : {product} n’est pas inclus dans votre forfait.",
+      "payrollHidden": "{count, plural, one {# montant de paie n’est pas affiché} other {# montants de paie ne sont pas affichés}} : {product} n’est pas inclus dans votre forfait.",
       "period": "Du {from} au {to}",
       "periodEnd": "Période se terminant le {date}",
       "rowHint": "Ouvre le statut du paiement",
@@ -17340,8 +17340,8 @@
       "insights": "Meilleurs vendeurs",
       "loan": "Prêt",
       "loans": "Prêts",
-      "package": "Ce que comprend mon forfait",
-      "reorder": "Suggestions de réapprovisionnement",
+      "package": "Contenu de mon forfait",
+      "reorder": "Réapprovisionnement",
       "subscription": "Abonnement",
       "taxPayment": "Paiement fiscal",
       "taxPayments": "Paiements fiscaux"
@@ -17370,7 +17370,7 @@
       "zoomIn": "Zoomer",
       "zoomOut": "Dézoomer",
       "zoomReset": "Revenir à la taille normale",
-      "zoomValue": "Zoom {percent, number} %"
+      "zoomValue": "Zoom {percent, number} %"
     },
     "bill": {
       "account": "{count, plural, one {Compte} other {Comptes}}",
@@ -17378,13 +17378,13 @@
       "approvalTitle": "Approbation",
       "approvedBy": "Approuvée par {name} le {date}",
       "attachments": "Pièces jointes",
-      "dates": "Datée du {date} · Échéance : {due}",
+      "dates": "Datée du {date} · Échéance : {due}",
       "discount": "Remise",
       "history": {
         "by": "{name} · {date}",
         "empty": "Aucun historique pour l’instant.",
         "numo9": "Numo9",
-        "reason": "Motif : {reason}",
+        "reason": "Motif : {reason}",
         "title": "Historique",
         "verbs": {
           "approved": "Approuvée",
@@ -17401,7 +17401,7 @@
       "lines": "{count, plural, one {# ligne} other {# lignes}}",
       "match": {
         "figures": "Commandé {ordered, number} · Reçu {received, number} · Facturé {billed, number}",
-        "none": "Aucun bon de commande : rien à rapprocher.",
+        "none": "Aucun bon de commande : rien à rapprocher.",
         "po": "Bon de commande {po}",
         "status": {
           "amber": "Écart",
@@ -17427,30 +17427,30 @@
     "blocked": {
       "limit": {
         "bill": "Vous pouvez approuver les factures fournisseurs jusqu’à {limit}. Celle-ci est de {amount} — demandez à un propriétaire ou à un administrateur de l’approuver.",
-        "claim": "Vous pouvez approuver les notes de frais jusqu’à {limit}. Celle-ci est de {amount} — demandez à un propriétaire ou à un administrateur de l’approuver."
+        "claim": "Vous pouvez approuver les demandes de remboursement jusqu’à {limit}. Celle-ci est de {amount} — demandez à un propriétaire ou à un administrateur de l’approuver."
       },
       "noLimit": {
-        "bill": "Vous n’avez pas de limite d’approbation pour les factures fournisseurs : vous ne pouvez donc pas approuver celle-ci ({amount}). Demandez à un propriétaire ou à un administrateur de l’approuver.",
-        "claim": "Vous n’avez pas de limite d’approbation pour les notes de frais : vous ne pouvez donc pas approuver celle-ci ({amount}). Demandez à un propriétaire ou à un administrateur de l’approuver."
+        "bill": "Vous n’avez pas de limite d’approbation pour les factures fournisseurs : vous ne pouvez donc pas approuver celle-ci ({amount}). Demandez à un propriétaire ou à un administrateur de l’approuver.",
+        "claim": "Vous n’avez pas de limite d’approbation pour les demandes de remboursement : vous ne pouvez donc pas approuver celle-ci ({amount}). Demandez à un propriétaire ou à un administrateur de l’approuver."
       },
-      "notRouted": "{routing} : vous n’en faites pas partie.",
+      "notRouted": "{routing} : vous n’en faites pas partie.",
       "notRoutedPlain": "Cette facture fournisseur est acheminée vers d’autres approbateurs.",
       "reasonRequired": "Indiquez pourquoi vous la refusez.",
       "self": {
-        "bill": "Vous avez saisi ou soumis cette facture fournisseur : quelqu’un d’autre doit l’approuver.",
-        "claim": "Il s’agit de votre propre note de frais : quelqu’un d’autre doit l’approuver."
+        "bill": "Vous avez saisi ou soumis cette facture fournisseur : quelqu’un d’autre doit l’approuver.",
+        "claim": "Il s’agit de votre propre demande de remboursement : quelqu’un d’autre doit l’approuver."
       },
       "variance": "La facture fournisseur ne concorde pas avec son bon de commande et ses réceptions. Vérifiez le rapprochement, puis approuvez de nouveau pour accepter l’écart."
     },
     "chips": {
       "duplicate": "{count, plural, one {Doublon possible} other {# doublons possibles}}",
       "match": {
-        "amber": "BC {po} : écart",
-        "green": "BC {po} : concorde",
-        "red": "BC {po} : ne concorde pas"
+        "amber": "BC {po} : écart",
+        "green": "BC {po} : concorde",
+        "red": "BC {po} : ne concorde pas"
       },
       "mine": "Vous l’avez créée",
-      "mineClaim": "Votre note de frais",
+      "mineClaim": "Votre demande",
       "noLimit": "Aucune limite d’approbation",
       "overLimit": "Au-delà de votre limite de {limit}",
       "receipts": "{count, plural, one {# reçu} other {# reçus}}",
@@ -17461,36 +17461,36 @@
       "approvedBy": "Approuvée par {name} le {date}",
       "distance": "{km, number} km",
       "lines": "{count, plural, one {# dépense} other {# dépenses}}",
-      "noPermission": "Votre rôle ne comprend pas l’approbation des notes de frais.",
+      "noPermission": "Votre rôle ne comprend pas l’approbation des demandes de remboursement.",
       "noReceipt": "Aucun reçu joint",
-      "number": "Note de frais",
-      "offline": "L’approbation exige une connexion pour que tout le monde voie les mêmes chiffres. Nous gardons cette note de frais ouverte pour vous.",
+      "number": "Demande de remboursement",
+      "offline": "L’approbation exige une connexion pour que tout le monde voie les mêmes chiffres. Nous gardons cette demande de remboursement ouverte pour vous.",
       "receiptLine": "Reçu",
-      "refresh": "Actualiser la note de frais",
-      "rejectedBy": "Refusée par {name} le {date} : {reason}",
+      "refresh": "Actualiser la demande de remboursement",
+      "rejectedBy": "Refusée par {name} le {date} : {reason}",
       "submitted": "Soumise par {name} le {date}",
       "titleLabel": "Objet",
-      "trip": "Déplacement : {from} → {to}"
+      "trip": "Déplacement : {from} → {to}"
     },
     "decision": {
       "alreadyDecided": {
         "bill": "Quelqu’un a déjà approuvé ou refusé cette facture fournisseur. Nous avons chargé la version la plus récente.",
-        "claim": "Quelqu’un a déjà approuvé ou refusé cette note de frais. Nous avons chargé la version la plus récente."
+        "claim": "Quelqu’un a déjà approuvé ou refusé cette demande de remboursement. Nous avons chargé la version la plus récente."
       },
       "amount": "Montant",
       "approve": "Approuver",
       "approveAmount": "Approuver {amount}",
       "approveMessage": {
-        "bill": "L’approbation comptabilise la facture fournisseur, qui passe à « En attente de paiement ».",
+        "bill": "L’approbation comptabilise la facture fournisseur, qui passe à « En attente de paiement ».",
         "claim": "L’approbation crée le remboursement dû à l’employé."
       },
       "approveTitle": {
         "bill": "Approuver cette facture fournisseur?",
-        "claim": "Approuver cette note de frais?"
+        "claim": "Approuver cette demande de remboursement?"
       },
       "approved": {
         "bill": "Facture fournisseur approuvée.",
-        "claim": "Note de frais approuvée."
+        "claim": "Demande de remboursement approuvée."
       },
       "party": {
         "bill": "Fournisseur",
@@ -17500,15 +17500,15 @@
       "reject": "Refuser",
       "rejectMessage": {
         "bill": "La facture fournisseur retourne en brouillon à la personne qui l’a saisie, avec votre motif.",
-        "claim": "L’employé verra votre motif et pourra corriger et soumettre de nouveau sa note de frais."
+        "claim": "L’employé verra votre motif et pourra corriger et soumettre de nouveau sa demande de remboursement."
       },
       "rejectTitle": {
         "bill": "Refuser cette facture fournisseur?",
-        "claim": "Refuser cette note de frais?"
+        "claim": "Refuser cette demande de remboursement?"
       },
       "rejected": {
         "bill": "Facture fournisseur refusée et renvoyée en brouillon.",
-        "claim": "Note de frais refusée."
+        "claim": "Demande de remboursement refusée."
       },
       "varianceMessage": "Cette facture fournisseur ne concorde pas entièrement avec son bon de commande et ses réceptions. L’approuver accepte l’écart."
     },
@@ -17526,22 +17526,22 @@
       "useHint": "Utilise ce motif"
     },
     "row": {
-      "due": "Échéance : {date}",
+      "due": "Échéance : {date}",
       "noDueDate": "Aucune date d’échéance",
       "openBill": "Ouvre la facture fournisseur et sa pièce jointe",
-      "openClaim": "Ouvre la note de frais et ses reçus",
+      "openClaim": "Ouvre la demande de remboursement et ses reçus",
       "overdue": "En retard depuis le {date}"
     },
     "tab": {
       "bills": "Factures fournisseurs",
-      "claims": "Notes de frais",
+      "claims": "Demandes de remboursement",
       "empty": {
         "bills": "Aucune facture fournisseur n’attend d’approbation.",
-        "claims": "Aucune note de frais n’attend d’approbation.",
+        "claims": "Aucune demande de remboursement n’attend d’approbation.",
         "title": "Vous êtes à jour"
       },
       "noneForRole": {
-        "body": "Votre rôle ne comprend pas l’approbation des factures fournisseurs ni des notes de frais dans cette organisation.",
+        "body": "Votre rôle ne comprend pas l’approbation des factures fournisseurs ni des demandes de remboursement dans cette organisation.",
         "title": "Rien à approuver"
       },
       "refresh": "Actualiser les approbations",
@@ -17565,7 +17565,7 @@
       "error": "Cette photo n’a pas pu être enregistrée. Réessayez.",
       "flash": {
         "auto": "Flash automatique",
-        "hint": "Change le flash : désactivé, activé, automatique",
+        "hint": "Change le flash : désactivé, activé, automatique",
         "off": "Flash désactivé",
         "on": "Flash activé"
       },
@@ -17626,7 +17626,7 @@
           "pending": "En attente d’envoi",
           "retrying": "En attente — nouvel essai prévu",
           "sending": "Téléversement en cours",
-          "sendingPercent": "Téléversement : {percent} %"
+          "sendingPercent": "Téléversement : {percent} %"
         },
         "title": "Téléversements"
       }
@@ -17634,7 +17634,7 @@
     "review": {
       "action": {
         "attach": "Joindre à une existante",
-        "bill": "Créer une facture",
+        "bill": "Créer une facture fournisseur",
         "expense": "Créer une dépense",
         "title": "Que faire de ce reçu"
       },
@@ -17654,7 +17654,7 @@
       },
       "blocked": {
         "lowConfidence": "{count, plural, one {Vérifiez d’abord le champ en surbrillance} other {Vérifiez d’abord les # champs en surbrillance}}",
-        "missing": "Saisissez d’abord : {field}"
+        "missing": "Saisissez d’abord : {field}"
       },
       "checked": "Vérifié",
       "chooseDate": "Choisir la date",
@@ -17662,16 +17662,16 @@
         "message": "Le brouillon garde ce reçu en pièce jointe. Vous pourrez encore le modifier avant son approbation.",
         "title": {
           "bill": "Créer cette facture fournisseur en brouillon?",
-          "expense": "Créer cette note de frais en brouillon?"
+          "expense": "Créer cette demande de remboursement en brouillon?"
         }
       },
-      "dateLabel": "Date : {date}. Touchez deux fois pour la changer",
+      "dateLabel": "Date : {date}. Touchez deux fois pour la changer",
       "done": {
         "attach": "Reçu joint à la facture fournisseur {number}.",
         "bill": "Facture fournisseur en brouillon créée.",
-        "expense": "Note de frais en brouillon créée."
+        "expense": "Demande de remboursement en brouillon créée."
       },
-      "draftRule": "Rien n’est comptabilisé : Numo9 crée un brouillon avec ce reçu joint.",
+      "draftRule": "Rien n’est comptabilisé : Numo9 crée un brouillon avec ce reçu joint.",
       "duplicate": {
         "existing": "La facture fournisseur {number} porte déjà le n° de facture du fournisseur {invoice}.",
         "title": "Doublon possible"
@@ -17690,7 +17690,7 @@
         "created": {
           "asset": "Une immobilisation en brouillon a été créée à partir de celui-ci.",
           "bill": "Une facture fournisseur en brouillon a été créée à partir de celui-ci.",
-          "expense": "Une note de frais en brouillon a été créée à partir de celui-ci."
+          "expense": "Une demande de remboursement en brouillon a été créée à partir de celui-ci."
         },
         "dismissed": "Ce reçu a été retiré de la boîte de capture",
         "open": "Ouvrir le brouillon"
@@ -17705,18 +17705,18 @@
         "body": "Cela prend quelques secondes. Nous vous aviserons quand il sera prêt à vérifier.",
         "title": "Lecture du reçu…"
       },
-      "reference": "Réf. : {code}",
+      "reference": "Réf. : {code}",
       "similar": {
-        "confirm": "C’est une autre facture — la créer",
-        "message": "Numo9 a trouvé des factures fournisseurs semblables :",
-        "title": "Ressemble à une facture déjà saisie"
+        "confirm": "C’est une autre facture fournisseur — la créer",
+        "message": "Numo9 a trouvé des factures fournisseurs semblables :",
+        "title": "Ressemble à une facture fournisseur déjà saisie"
       },
       "submit": {
         "bill": "Créer la facture fournisseur en brouillon",
-        "expense": "Créer la note de frais en brouillon"
+        "expense": "Créer la demande de remboursement en brouillon"
       },
       "supplier": {
-        "create": "Créer le fournisseur « {name} »",
+        "create": "Créer le fournisseur « {name} »",
         "label": "Fournisseur",
         "matched": "Associé",
         "placeholder": "Choisir un fournisseur",
@@ -17787,22 +17787,22 @@
       "title": "Prêts"
     },
     "money": {
-      "detailLabel": "{month} : entrées {in}, sorties {out}, net {net}",
+      "detailLabel": "{month} : entrées {in}, sorties {out}, net {net}",
       "detailTitle": "{month} {year}",
       "in": "Entrées",
       "monthHint": "Affiche le détail de ce mois",
-      "monthSummary": "{month} : entrées {in}, sorties {out}",
+      "monthSummary": "{month} : entrées {in}, sorties {out}",
       "net": "Net",
       "out": "Sorties",
       "title": "Entrées et sorties d’argent",
       "totalIn": "Entrées, {count, plural, one {dernier mois} other {# derniers mois}}",
       "totalOut": "Sorties, {count, plural, one {dernier mois} other {# derniers mois}}",
-      "totalsLabel": "{count, plural, one {Dernier mois} other {# derniers mois}} : entrées {in}, sorties {out}"
+      "totalsLabel": "{count, plural, one {Dernier mois} other {# derniers mois}} : entrées {in}, sorties {out}"
     },
     "needsYou": {
       "approve": "Approuver",
       "caughtUp": "Vous êtes à jour",
-      "caughtUpBody": "Rien à traiter pour le moment. Les nouvelles factures fournisseurs, notes de frais et échéances fiscales s’afficheront ici.",
+      "caughtUpBody": "Rien à traiter pour le moment. Les nouvelles factures fournisseurs, demandes de remboursement et échéances fiscales s’afficheront ici.",
       "confirm": {
         "amount": "Montant",
         "due": "Échéance",
@@ -17811,7 +17811,7 @@
         "review": "Vérifier et approuver",
         "title": {
           "bill_approval": "Approuver cette facture fournisseur?",
-          "expense_claim_approval": "Approuver cette note de frais?"
+          "expense_claim_approval": "Approuver cette demande de remboursement?"
         },
         "what": "Élément"
       },
@@ -17820,7 +17820,7 @@
       "group": {
         "bill_approval": "Factures fournisseurs à approuver",
         "capture_review": "Reçus à vérifier",
-        "expense_claim_approval": "Notes de frais à approuver",
+        "expense_claim_approval": "Demandes de remboursement à approuver",
         "invoice_revised": "Factures révisées",
         "tax_due": "Taxes bientôt dues"
       },
@@ -17830,13 +17830,13 @@
       "refresh": "Actualiser",
       "seeAll": "Voir les {count}",
       "snooze": "Reporter d’un jour",
-      "snoozed": "Reporté à demain : {title}",
+      "snoozed": "Reporté à demain : {title}",
       "swipeHint": "Balayez vers la droite pour {action}, vers la gauche pour reporter d’un jour",
       "title": "À traiter",
       "type": {
         "bill_approval": "Facture fournisseur à approuver",
         "capture_review": "Reçu à vérifier",
-        "expense_claim_approval": "Note de frais à approuver",
+        "expense_claim_approval": "Demande de remboursement à approuver",
         "invoice_revised": "Facture révisée",
         "tax_due": "Taxes à payer"
       }
@@ -17867,7 +17867,7 @@
       "negative": "Négatif",
       "negativeBank": "Les livres indiquent plus de sorties que d’entrées. Si le compte bancaire n’est pas à découvert, il manque probablement un dépôt dans Numo9 — inscrivez-le avec Recevoir de l’argent.",
       "negativeCash": "L’encaisse ne peut pas être négative. Inscrivez qui a financé la dépense (par exemple un apport du propriétaire), ou corrigez un paiement qui provenait d’un autre compte.",
-      "negativeTitle": "{name} est sous zéro : {amount}",
+      "negativeTitle": "{name} est sous zéro : {amount}",
       "openHint": "Ouvre les opérations du compte",
       "owed": "Dû",
       "receive": "Recevoir de l’argent",
@@ -17880,9 +17880,9 @@
       "contact": "Contact",
       "date": "Date",
       "journal": "Écriture",
-      "lineTax": "{code} : taxes {amount}",
+      "lineTax": "{code} : taxes {amount}",
       "lines": "Lignes",
-      "overrideBody": "{by} l’a inscrite même si le compte passait sous zéro : « {reason} »",
+      "overrideBody": "{by} l’a inscrite même si le compte passait sous zéro : « {reason} »",
       "overrideTitle": "Inscrite sous zéro",
       "posted": "Comptabilisée",
       "receive": "Argent reçu",
@@ -17931,7 +17931,7 @@
       },
       "errors": {
         "account": "Choisissez le compte visé.",
-        "amount": "Entrez un montant supérieur à 0,00 $.",
+        "amount": "Entrez un montant supérieur à 0,00 $.",
         "bankAccount": "Choisissez le compte bancaire ou d’encaisse."
       },
       "negative": {
@@ -17943,7 +17943,7 @@
         "chip": "Sous zéro",
         "preview": "Ce paiement fait passer {name} à {amount}.",
         "reason": "Raison",
-        "reasonHint": "Pourquoi il est justifié de passer sous zéro, p. ex. « Dépôt encaissé vendredi ». Elle est conservée avec l’opération.",
+        "reasonHint": "Pourquoi il est justifié de passer sous zéro, p. ex. « Dépôt encaissé vendredi ». Elle est conservée avec l’opération.",
         "reasonNeeded": "Entrez d’abord une raison",
         "warnChip": "Raison requise"
       },
@@ -18022,12 +18022,12 @@
       "name": "Nom du client",
       "nameRequired": "Entrez le nom du client.",
       "newTitle": "Nouveau client",
-      "noResults": "Aucun client ne correspond à « {query} »",
+      "noResults": "Aucun client ne correspond à « {query} »",
       "pickHint": "Utilise ce client sur la facture",
       "province": "Province",
-      "provinceHint": "Le lieu de fourniture : il détermine la TPS/TVH de la facture.",
+      "provinceHint": "Le lieu de fourniture : il détermine la TPS/TVH de la facture.",
       "provincePlaceholder": "Choisissez une province",
-      "provinceRequired": "Choisissez la province du client : elle détermine la TPS/TVH.",
+      "provinceRequired": "Choisissez la province du client : elle détermine la TPS/TVH.",
       "save": "Ajouter le client",
       "search": "Rechercher des clients",
       "title": "Choisir un client"
@@ -18036,12 +18036,12 @@
       "address": "Adresse de facturation",
       "asOf": "Au {date} · {count, plural, =0 {rien d’ouvert} one {# document ouvert} other {# documents ouverts}}",
       "balanceTitle": "Solde",
-      "creditHold": "Crédit suspendu : les nouvelles factures demandent une dérogation sur le Web.",
+      "creditHold": "Crédit suspendu : les nouvelles factures demandent une dérogation sur le Web.",
       "email": "Courriel",
       "emptyBody": "Les clients ajoutés sur le Web ou sur une facture s’affichent ici.",
       "emptyTitle": "Aucun client pour l’instant",
       "newInvoice": "Nouvelle facture",
-      "noResults": "Aucun client ne correspond à « {query} »",
+      "noResults": "Aucun client ne correspond à « {query} »",
       "noResultsBody": "Cherchez par nom, numéro, courriel ou numéro d’entreprise.",
       "overdue": "En retard",
       "owing": "Solde dû",
@@ -18061,11 +18061,11 @@
       "customer": "Client",
       "date": "Date de la facture",
       "discount": "Remise",
-      "disputed": "Le client conteste cette facture : aucun rappel n’est envoyé.",
+      "disputed": "Le client conteste cette facture : aucun rappel n’est envoyé.",
       "dueDate": "Date d’échéance",
       "edit": "Modifier",
-      "event": "{event, select, submitted {Soumise pour approbation} approved {Approuvée{name, select, none {} other { par {name}}}} sent {Envoyée au client} voided {Annulée} revised {Révisée en {number}{name, select, none {} other { par {name}}}} payment {{kind, select, credit_note {Note de crédit appliquée} credit {Crédit client appliqué} other {Paiement reçu}} : {amount}} reminder {Rappel {status, select, sent {envoyé} skipped {non envoyé} failed {en échec} other {consigné}}} other {Mise à jour}}",
-      "eventReason": "Motif : {reason}",
+      "event": "{event, select, submitted {Soumise pour approbation} approved {Approuvée{name, select, none {} other { par {name}}}} sent {Envoyée au client} voided {Annulée} revised {Révisée en {number}{name, select, none {} other { par {name}}}} payment {{kind, select, credit_note {Note de crédit appliquée} credit {Crédit client appliqué} other {Paiement reçu}} : {amount}} reminder {Rappel {status, select, sent {envoyé} skipped {non envoyé} failed {en échec} other {consigné}}} other {Mise à jour}}",
+      "eventReason": "Motif : {reason}",
       "history": "{count, plural, one {Historique des révisions} other {Historique des révisions (# révisions)}}",
       "historyHint": "Affiche chaque révision et ce qui a changé",
       "lineDetail": "{quantity} × {price}",
@@ -18091,7 +18091,7 @@
       "title": "Facture {number}",
       "total": "Total",
       "updatedBody": "Le lien ouvert visait {old}. Voici la révision en vigueur.",
-      "updatedTitle": "Mise à jour : {number}",
+      "updatedTitle": "Mise à jour : {number}",
       "viewOld": "Voir {old}",
       "voided": "Cette facture est annulée. Elle reste dans l’historique et n’est plus comptée."
     },
@@ -18103,7 +18103,7 @@
       "customerRequired": "Choisissez d’abord le client.",
       "date": "Date de la facture",
       "draft": "brouillon",
-      "draftQueued": "Aucune connexion : le brouillon est gardé sur ce téléphone et sera envoyé dès le retour de la connexion.",
+      "draftQueued": "Aucune connexion : le brouillon est gardé sur ce téléphone et sera envoyé dès le retour de la connexion.",
       "draftSaved": "Brouillon enregistré.",
       "dueDate": "Date d’échéance",
       "dueDefault": "Modalités du client",
@@ -18140,7 +18140,7 @@
       "discountValue": "{type, select, percent {Remise en %} other {Montant de la remise}}",
       "editTitle": "Modifier la ligne",
       "itemCancel": "Annuler la recherche",
-      "itemHint": "Cherchez vos articles : le prix et le compte se remplissent.",
+      "itemHint": "Cherchez vos articles : le prix et le compte se remplissent.",
       "itemSearch": "Rechercher des articles",
       "itemsEmpty": "Aucun article ne correspond. Entrez plutôt une description.",
       "itemsFailed": "Les articles n’ont pas pu être chargés. Entrez plutôt une description.",
@@ -18160,11 +18160,11 @@
       "create": "Nouvelle facture",
       "due": "Échéance le {date}",
       "dueAmount": "{amount} à payer",
-      "emptyBody": "{tab, select, all {Créez votre première facture : elle s’affichera ici.} draft {Les brouillons que vous enregistrez s’affichent ici.} awaiting_payment {Les factures approuvées encore dues s’affichent ici.} overdue {Rien n’est en retard.} paid {Les factures payées s’affichent ici.} revised {Les factures modifiées après approbation (101-1, 101-2…) s’affichent ici.} other {Les factures s’affichent ici.}}",
+      "emptyBody": "{tab, select, all {Créez votre première facture : elle s’affichera ici.} draft {Les brouillons que vous enregistrez s’affichent ici.} awaiting_payment {Les factures approuvées encore dues s’affichent ici.} overdue {Rien n’est en retard.} paid {Les factures payées s’affichent ici.} revised {Les factures modifiées après approbation (101-1, 101-2…) s’affichent ici.} other {Les factures s’affichent ici.}}",
       "emptyTitle": "Aucune facture ici",
       "filters": "Statut des factures",
       "loadingMore": "Chargement d’autres factures",
-      "noResults": "Aucune facture ne correspond à « {query} »",
+      "noResults": "Aucune facture ne correspond à « {query} »",
       "noResultsBody": "Cherchez par numéro (101 ou 101-1), client, référence ou montant.",
       "refresh": "Actualiser les factures",
       "revisedBadge": "Révisée · {number}",
@@ -18180,16 +18180,16 @@
       "create": "Créer un lien de paiement",
       "failed": "Le lien de paiement n’a pas pu être chargé.",
       "intro": "Le lien ouvre toujours la révision en vigueur de la facture {number}, même après une modification.",
-      "none": "Approuvez d’abord la facture : un brouillon n’a pas de lien de paiement.",
+      "none": "Approuvez d’abord la facture : un brouillon n’a pas de lien de paiement.",
       "notConnectedBody": "Connectez Stripe sur le Web pour que vos clients paient par carte ou par virement. Partagez ensuite le lien de paiement d’ici.",
       "notConnectedTitle": "Les paiements en ligne ne sont pas configurés",
       "notIncluded": "Le lien de paiement est désactivé pour cette facture sur le Web.",
       "openWeb": "Configurer sur le Web",
-      "paid": "Rien n’est dû sur cette facture : il n’y a pas de lien de paiement à partager.",
+      "paid": "Rien n’est dû sur cette facture : il n’y a pas de lien de paiement à partager.",
       "qr": "Code QR pour payer la facture {number}",
       "revoked": "Le lien de paiement a été révoqué. Créez-en un nouveau pour le partager.",
       "share": "Partager le lien",
-      "shareMessage": "Payez la facture {number} en ligne : {url}",
+      "shareMessage": "Payez la facture {number} en ligne : {url}",
       "title": "Lien de paiement",
       "views": "{count, plural, =0 {Pas encore ouvert} one {Ouvert une fois} other {Ouvert # fois}}"
     },
@@ -18204,8 +18204,8 @@
       "saved": "Enregistré sur ce téléphone {when}",
       "savedNow": "Enregistré sur ce téléphone",
       "share": "Partager le PDF",
-      "stamp": "{revision, plural, =0 {Facture {number} telle qu’émise} other {Révision {revision} de la facture {base} : le PDF porte cette mention}}",
-      "superseded": "Révision remplacée : le PDF porte le filigrane « Remplacée ».",
+      "stamp": "{revision, plural, =0 {Facture {number} telle qu’émise} other {Révision {revision} de la facture {base} : le PDF porte cette mention}}",
+      "superseded": "Révision remplacée : le PDF porte le filigrane « Remplacée ».",
       "title": "PDF de {number}"
     },
     "province": {
@@ -18215,7 +18215,7 @@
       "acceptedBy": "Acceptée par {name} le {date}",
       "customer": "Client",
       "date": "Date de la soumission",
-      "declined": "Refusée{reason, select, none {} other { : {reason}}}",
+      "declined": "Refusée{reason, select, none {} other { : {reason}}}",
       "discount": "Remise",
       "emptyBody": "Les soumissions créées sur le Web s’affichent ici.",
       "emptyTitle": "Aucune soumission ici",
@@ -18225,7 +18225,7 @@
       "filters": "Statut des soumissions",
       "lineDetail": "{quantity} × {price}",
       "lines": "Lignes",
-      "noResults": "Aucune soumission ne correspond à « {query} »",
+      "noResults": "Aucune soumission ne correspond à « {query} »",
       "noResultsBody": "Cherchez par numéro, client, titre ou montant.",
       "notCounted": "exclue du total",
       "openInvoice": "Ouvrir la facture {number}",
@@ -18245,7 +18245,7 @@
     },
     "reminder": {
       "amount": "Montant dû",
-      "cannot": "Aucun rappel ne peut être envoyé : {reason}",
+      "cannot": "Aucun rappel ne peut être envoyé : {reason}",
       "lastSent": "Dernier rappel {when}",
       "message": "Message",
       "previewFailed": "L’aperçu du rappel n’a pas pu être chargé.",
@@ -18265,7 +18265,7 @@
       "creditReleased": "Passe au crédit du client",
       "filedPeriod": "Cette facture est datée dans une période de TPS/TVH déjà produite ({start} – {end}). L’écart de taxe sera ajusté dans la prochaine période ouverte.",
       "filedPeriodUnknown": "Cette facture est datée dans une période de TPS/TVH déjà produite. L’écart de taxe sera ajusté dans la prochaine période ouverte.",
-      "intro": "La facture {number} est approuvée : l’enregistrement de vos changements crée la révision {next}.",
+      "intro": "La facture {number} est approuvée : l’enregistrement de vos changements crée la révision {next}.",
       "lateAdjustment": "Enregistrer comme redressement tardif",
       "lateAdjustmentNote": "L’écart de taxe figurera dans la prochaine déclaration de TPS/TVH ouverte.",
       "paymentsCredit": "Les paiements restent répartis; {amount} de plus que le nouveau total devient un crédit du client.",
@@ -18285,21 +18285,21 @@
       "by": "par {name}",
       "changes": "Ce qui a changé de {before} à {after}",
       "current": "En vigueur",
-      "diffRow": "{field} : {before} → {after}",
+      "diffRow": "{field} : {before} → {after}",
       "empty": "(vide)",
       "field": "{field, select, quantity {Quantité} unit {Prix unitaire} tax_code {Taxe} amount {Total} description {Description} other {{field}}}",
       "intro": "Chaque modification après approbation garde le numéro de facture et ajoute une révision. L’originale reste consultable.",
       "line": "Ligne {line} · {change, select, added {ajoutée} removed {retirée} other {modifiée}}",
       "noChanges": "Rien de ce qui est imprimé sur la facture n’a changé.",
       "open": "Ouvre {number} en lecture seule",
-      "reason": "Motif : {reason}",
+      "reason": "Motif : {reason}",
       "row": "{number} · {date}",
       "single": "Cette facture n’a pas été révisée.",
       "superseded": "Remplacée",
-      "taxTotals": "Taxes : {before} → {after} ({delta})",
+      "taxTotals": "Taxes : {before} → {after} ({delta})",
       "title": "Historique des révisions",
       "total": "Total {total} · taxes {tax}",
-      "totals": "Total : {before} → {after} ({delta})"
+      "totals": "Total : {before} → {after} ({delta})"
     },
     "sales": {
       "newInvoice": "Nouvelle facture",
@@ -18309,8 +18309,8 @@
     "send": {
       "approveMessage": "L’approbation comptabilise la facture au grand livre (comptes clients, revenus, TPS/TVH) et lui attribue son numéro. Elle est ensuite envoyée par courriel avec son PDF.",
       "approvedAndSent": "Facture {number} approuvée et envoyée à {to}. Elle est maintenant en attente de paiement.",
-      "approvedNotSent": "La facture {number} est approuvée et en attente de paiement, mais le courriel n’a pas été envoyé : {reason}",
-      "awaitingApproval": "La facture doit être approuvée par un approbateur : elle est en attente d’approbation et sera envoyée une fois approuvée.",
+      "approvedNotSent": "La facture {number} est approuvée et en attente de paiement, mais le courriel n’a pas été envoyé : {reason}",
+      "awaitingApproval": "La facture doit être approuvée par un approbateur : elle est en attente d’approbation et sera envoyée une fois approuvée.",
       "confirm": "Envoyer",
       "confirmDraft": "Approuver et envoyer {total}",
       "customer": "Client",
@@ -18339,7 +18339,7 @@
       "notFound": "Cette facture n’a pas de révision {revision}.",
       "openCurrent": "Ouvrir {current}",
       "pdf": "PDF de {number}",
-      "readOnly": "Lecture seule : une révision remplacée ne peut être ni modifiée, ni envoyée, ni payée.",
+      "readOnly": "Lecture seule : une révision remplacée ne peut être ni modifiée, ni envoyée, ni payée.",
       "title": "Facture {number}"
     },
     "titles": {
@@ -18354,7 +18354,7 @@
       "confirmTitle": "Supprimer votre compte?",
       "intro": "Vous pouvez demander à Numo9 de supprimer votre compte ({email}).",
       "kept": "Les dossiers qu’une organisation doit conserver selon la loi (par exemple ses dossiers comptables et de paie) restent à cette organisation.",
-      "notNow": "Rien n’est supprimé tout de suite : vous pouvez continuer d’utiliser Numo9 jusqu’à ce que le soutien communique avec vous.",
+      "notNow": "Rien n’est supprimé tout de suite : vous pouvez continuer d’utiliser Numo9 jusqu’à ce que le soutien communique avec vous.",
       "openTitle": "La demande no {number} est en cours de traitement",
       "reason": "Pourquoi partez-vous?",
       "request": "Demander la suppression du compte",
@@ -18417,7 +18417,7 @@
       },
       "label": "Rechercher",
       "locked": "Non compris dans votre forfait",
-      "noResults": "Rien dans cette organisation ne correspond à « {query} ».",
+      "noResults": "Rien dans cette organisation ne correspond à « {query} ».",
       "noResultsTitle": "Aucun résultat",
       "offline": "La recherche nécessite une connexion.",
       "opensInApp": "L’ouvre",
@@ -18456,14 +18456,14 @@
       "signOutAllFailed": "Certains appareils n’ont pas pu être déconnectés. Vérifiez votre connexion, puis réessayez.",
       "signOutAllHint": "Met fin à vos sessions de l’application Numo9 sur tous les téléphones et tablettes",
       "signOutAllTitle": "Se déconnecter de tous les appareils?",
-      "signOutBody": "Numo9 retire vos données de ce téléphone : les écrans enregistrés, ce qui attend d’être envoyé et vos recherches récentes.",
+      "signOutBody": "Numo9 retire vos données de ce téléphone : les écrans enregistrés, ce qui attend d’être envoyé et vos recherches récentes.",
       "signOutTitle": "Se déconnecter de Numo9?",
       "support": "Joindre le soutien",
       "supportHint": "Questions, problèmes, commentaires"
     },
     "titles": {
       "deleteAccount": "Supprimer mon compte",
-      "notifications": "Paramètres des notifications",
+      "notifications": "Notifications",
       "settings": "Paramètres"
     }
   },

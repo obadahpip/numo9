@@ -71,7 +71,9 @@ def test_missing_key_gate_covers_mobile(sources: Path, monkeypatch: pytest.Monke
     )
     monkeypatch.setattr(i18n_report, "MOBILE_DIR", out)
     report = i18n_report.build_report(["mobile"])[0]
-    assert (report.total, report.missing) == (2, 2)  # "Sign in" untranslated; "Numo9" identical
+    # "Sign in" is untranslated; "Numo9" (common.brand) is identical by design — reviewed in
+    # i18n/same-in-french.json, the same rule as the frontend surface.
+    assert (report.total, report.missing) == (2, 1)
     assert i18n_report.main(["--surface", "mobile", "--fail-on-missing"]) == 1
 
 

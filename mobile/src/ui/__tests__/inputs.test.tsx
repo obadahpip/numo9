@@ -50,7 +50,7 @@ describe("TextField", () => {
       { locale: "fr-CA" },
     );
     expect(screen.getByLabelText("Courriel").props.accessibilityHint).toBe(
-      "Erreur : Entrez une adresse valide.",
+      "Erreur\u00a0: Entrez une adresse valide.",
     );
     expect(screen.getByTestId("f-error")).toHaveTextContent("Entrez une adresse valide.");
     expect(screen.getByText("(Facultatif)")).toBeTruthy();

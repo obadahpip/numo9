@@ -194,7 +194,13 @@ def mobile_surface(locales_dir: Path = MOBILE_DIR) -> SurfaceReport:
     french = load_json_catalogue(french_file) if french_file.exists() else {}
     for key, source in sorted(english.items()):
         target = french.get(key, "")
-        report.add(key, "missing" if not target.strip() or target == source else "translated")
+        # The mobile catalogue is an export of the web one: a French text identical to the English
+        # counts as translated when the frontend surface accepts it (same_by_design: reviewed in
+        # i18n/same-in-french.json, or only placeholders / numbers).
+        same = target == source and not i18n_sync.same_by_design(
+            i18n_sync.Entry(key=key, source=source, target=target)
+        )
+        report.add(key, "missing" if not target.strip() or same else "translated")
     return report
 
 
