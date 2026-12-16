@@ -3,6 +3,7 @@
 // driven through the real sign-in screen and routes (RNTL + MSW).
 import { fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 
+import { HOME_SECTIONS } from "@/features/home";
 import { useShellPrefs } from "@/shell";
 import { useOrgStore } from "@/state";
 import {
@@ -137,7 +138,7 @@ test("login → choose organisation → dashboard balances → switch → the ot
 
   const chooser = await screen.findByTestId("org-chooser", {}, { timeout: 5000 });
   await fireEvent.press(within(chooser).getByTestId(`org-row-${birch.id}`));
-  await waitFor(() => expect(app.getPathname()).toBe("/home"));
+  await waitFor(() => expect(app.getPathname()).toBe("/home"), { timeout: 5000 });
 
   const card = await screen.findByTestId("bank-card");
   expect(within(card).getByText("RBC Chequing")).toBeTruthy();
@@ -146,7 +147,8 @@ test("login → choose organisation → dashboard balances → switch → the ot
   expect(within(card).getByTestId("bank-negative-a2")).toBeTruthy();
   expect(within(card).getByText("1 account below zero")).toBeTruthy();
   expect(screen.getByTestId("home-updated").props.children).toMatch(/^Updated \d/);
-  expect(requests).toEqual([`${birch.id} bank_accounts`]);
+  // Y-02-T05: one request for every card (bank balances first).
+  expect(requests).toEqual([`${birch.id} ${HOME_SECTIONS}`]);
 
   // Switch organisation: Birch's balances go, Alder's load.
   await fireEvent.press(screen.getByTestId("org-switcher-button"));
@@ -155,7 +157,7 @@ test("login → choose organisation → dashboard balances → switch → the ot
   await waitFor(() => expect(screen.queryByText("RBC Chequing")).toBeNull());
   expect(await screen.findByText("Desjardins")).toBeTruthy();
   expect(screen.getAllByText("$1,017.00").length).toBeGreaterThan(0);
-  expect(requests).toEqual([`${birch.id} bank_accounts`, `${alder.id} bank_accounts`]);
+  expect(requests).toEqual([`${birch.id} ${HOME_SECTIONS}`, `${alder.id} ${HOME_SECTIONS}`]);
 }, 20_000);
 
 test("no bank account: $0.00, never a dash", async () => {

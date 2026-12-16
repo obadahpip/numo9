@@ -17569,5 +17569,108 @@
       "fileMissing": "The file is no longer on this phone. Capture or import it again.",
       "incomplete": "Some parts didn't arrive yet. Numo9 will try again."
     }
+  },
+  "mobileHome": {
+    "aged": {
+      "noneOverdue": "Nothing overdue",
+      "open": "{count, plural, =0 {Nothing open} one {# open} other {# open}}",
+      "overdue": "{count, plural, one {# overdue} other {# overdue}}",
+      "overdueLabel": "{count, plural, =0 {Nothing overdue} one {# overdue, {amount}} other {# overdue, {amount}}}",
+      "totalLabel": "Total {amount}, {count, plural, =0 {nothing open} one {# open} other {# open}}"
+    },
+    "bank": {
+      "seeAll": "All accounts",
+      "seeAllHint": "Opens the bank accounts list"
+    },
+    "billsToPay": {
+      "title": "Bills to pay"
+    },
+    "card": {
+      "error": "This card couldn’t be loaded. Try again.",
+      "forbidden": "Your role doesn’t include what this card shows."
+    },
+    "invoicesOwed": {
+      "title": "Invoices owed to you"
+    },
+    "loans": {
+      "active": "{count, plural, one {# active loan} other {# active loans}}",
+      "dueThisWeek": "{count, plural, one {# payment due this week} other {# payments due this week}}",
+      "nextPayment": "Next payment {date}",
+      "overdue": "{count, plural, one {# payment overdue} other {# payments overdue}}",
+      "title": "Loans"
+    },
+    "money": {
+      "detailLabel": "{month}: money in {in}, money out {out}, net {net}",
+      "detailTitle": "{month} {year}",
+      "in": "Money in",
+      "monthHint": "Shows this month’s details",
+      "monthSummary": "{month}: in {in}, out {out}",
+      "net": "Net",
+      "out": "Money out",
+      "title": "Money in and out",
+      "totalIn": "In, last {count, plural, one {month} other {# months}}",
+      "totalOut": "Out, last {count, plural, one {month} other {# months}}",
+      "totalsLabel": "Last {count, plural, one {month} other {# months}}: in {in}, out {out}"
+    },
+    "needsYou": {
+      "approve": "Approve",
+      "caughtUp": "You’re all caught up",
+      "caughtUpBody": "Nothing needs you right now. New bills, claims and tax dates will show up here.",
+      "confirm": {
+        "amount": "Amount",
+        "due": "Due",
+        "from": "From",
+        "message": "You’ll see the details and attachments, then confirm the approval there. Nothing is approved yet.",
+        "review": "Review and approve",
+        "title": {
+          "bill_approval": "Approve this bill?",
+          "expense_claim_approval": "Approve this expense claim?"
+        },
+        "what": "Item"
+      },
+      "count": "{count, plural, one {# item needs you} other {# items need you}}",
+      "due": "Due {date}",
+      "group": {
+        "bill_approval": "Bills to approve",
+        "capture_review": "Receipts to review",
+        "expense_claim_approval": "Expense claims to approve",
+        "invoice_revised": "Revised invoices",
+        "tax_due": "Tax due soon"
+      },
+      "open": "Open",
+      "overdueSince": "Overdue since {date}",
+      "partial": "{count, plural, one {One kind of item couldn’t be loaded. Pull down to try again.} other {# kinds of items couldn’t be loaded. Pull down to try again.}}",
+      "refresh": "Refresh",
+      "seeAll": "See all {count}",
+      "snooze": "Snooze 1 day",
+      "snoozed": "Snoozed until tomorrow: {title}",
+      "swipeHint": "Swipe right to {action}, left to snooze for a day",
+      "title": "Needs you",
+      "type": {
+        "bill_approval": "Bill to approve",
+        "capture_review": "Receipt to review",
+        "expense_claim_approval": "Expense claim to approve",
+        "invoice_revised": "Invoice revised",
+        "tax_due": "Tax due"
+      }
+    },
+    "sku": {
+      "lowStock": "{count, plural, one {# item low on stock} other {# items low on stock}}",
+      "period": "{from} to {to}",
+      "rank": "{rank}. {name}",
+      "title": "Top items by margin"
+    },
+    "taxDue": {
+      "dueIn": "{count, plural, one {Due in # day} other {Due in # days}}",
+      "dueToday": "Due today",
+      "more": "{count, plural, one {# more payment due} other {# more payments due}}",
+      "nextLabel": "{label}, {amount}, {when}, {date}",
+      "none": "No tax payment due",
+      "overdueBy": "{count, plural, one {Overdue by # day} other {Overdue by # days}}",
+      "title": "Tax due"
+    },
+    "titles": {
+      "needsYou": "Needs you"
+    }
   }
 }

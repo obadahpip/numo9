@@ -38,6 +38,11 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["leave/balances", "leaveRequest"],
 ];
 
+/** Y-02 owner screens with their own title namespace: [route, namespace.key]. */
+const OWNER_SCREENS: readonly [string, string][] = [
+  ["needs-you", "mobileHome.titles.needsYou"],
+];
+
 export function RootNavigator() {
   const status = useSession((s) => s.status);
   const t = useT("mobileShell.screens");
@@ -46,6 +51,8 @@ export function RootNavigator() {
   const title = (key: string) => (key.includes(".") ? tAll(key) : tTitles(key));
 
   const tCapture = useT("mobileCapture.share");
+
+  const tScreens = useT();
   const hasSession = status === "signedIn" || status === "locked";
 
   useEffect(() => {
@@ -84,6 +91,13 @@ export function RootNavigator() {
               key={name}
               name={name}
               options={{ headerShown: true, title: title(titleKey) }}
+            />
+          ))}
+          {OWNER_SCREENS.map(([name, titleKey]) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              options={{ headerShown: true, title: tScreens(titleKey) }}
             />
           ))}
         </Stack.Protected>

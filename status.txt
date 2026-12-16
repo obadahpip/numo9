@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2506   Remaining: 281   Progress: 89.92%
+TOTAL ATOMIC TASKS: 2787   Completed: 2509   Remaining: 278   Progress: 90.03%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3209,9 +3209,9 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T02 — Figma: hi-fi owner screens EN + FR with 200 % font variants; prototype for usability test
 ✅ Y-02-T03 — Backend: GET /api/v1/mobile/home aggregate (bank balances, money in/out 6 months, owed/to pay, tax due, loans summary, SKU highlights, needs-you count) respecting entitlements per section   [GET /api/v1/mobile/home: per-section ok/gated/forbidden/error, cards tie out to the K-05 widgets on the fixture org; pytest 8]
 ✅ Y-02-T04 — Backend: GET /api/v1/mobile/needs-you prioritised list (bills within user's limit, revised invoices, tax due ≤ 7 days, low-confidence captures, expense claims to approve)   [GET /api/v1/mobile/needs-you: deterministic order, only items the user may act on (limits, approver ≠ creator); pytest 5]
-❌ Y-02-T05 — Home screen: cards (Bank balances first, Needs-you preview, Money in/out chart, Invoices owed / Bills to pay, Tax due countdown), each with skeleton/error/retry, pull-to-refresh, cached timestamp
-❌ Y-02-T06 — Money in/out chart with accessible summary text and tap-to-detail
-❌ Y-02-T07 — Needs-you full screen with grouped list and swipe actions (approve → confirm sheet; snooze 1 day)
+✅ Y-02-T05 — Home screen: cards (Bank balances first, Needs-you preview, Money in/out chart, Invoices owed / Bills to pay, Tax due countdown), each with skeleton/error/retry, pull-to-refresh, cached timestamp   [owner Home cards in order (bank balances first, needs-you, money in/out, owed/to pay, tax countdown, loans/SKU), per-card skeleton/gated/error/retry, pull-to-refresh, Updated time; gap-04 $0.00 and gap-05 isolation; homeCards.test 7]
+✅ Y-02-T06 — Money in/out chart with accessible summary text and tap-to-detail   [money in/out chart (react-native-svg), each month read as "October: in $12,400.00, out $9,100.00", tap-to-detail; homeCards.test]
+✅ Y-02-T07 — Needs-you full screen with grouped list and swipe actions (approve → confirm sheet; snooze 1 day)   [Needs-you screen grouped by priority, swipe right opens a ConfirmSheet that never approves directly (spy), swipe left snoozes 1 day with Undo; needsYou.test 7]
 ❌ Y-02-T08 — Bank accounts screen: all ledger bank/cash/credit-card/LOC accounts with balances, negative badge, "no bank account" set-up prompt linking to web
 ❌ Y-02-T09 — Bank account transactions list (FlashList, filters: date range, money in/out, unreconciled), detail view
 ❌ Y-02-T10 — Spend / Receive money form: amount keypad, contact picker, bank account picker, account picker filtered to expense/revenue, tax code defaulted by G-02 and effective on date, attachment strip

@@ -5,7 +5,13 @@
  * The row is one element for screen readers: "title, subtitle, value, detail".
  */
 import type { ReactNode } from "react";
-import { Pressable, View, type ViewStyle } from "react-native";
+import {
+  Pressable,
+  View,
+  type AccessibilityActionEvent,
+  type AccessibilityActionInfo,
+  type ViewStyle,
+} from "react-native";
 
 import { Text, TOUCH_TARGET, useTheme } from "@/theme";
 
@@ -29,6 +35,9 @@ export interface ListRowProps {
   disabled?: boolean;
   testID?: string;
   style?: ViewStyle;
+  /** Screen-reader actions of the row (e.g. the swipe actions of a list: "Approve", "Snooze"). */
+  accessibilityActions?: readonly AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
 }
 
 export function ListRow({
@@ -45,6 +54,8 @@ export function ListRow({
   disabled = false,
   testID,
   style,
+  accessibilityActions,
+  onAccessibilityAction,
 }: ListRowProps) {
   const theme = useTheme();
   const stacked = theme.largeText;
@@ -118,7 +129,14 @@ export function ListRow({
   };
   if (!onPress) {
     return (
-      <View testID={testID} accessible accessibilityLabel={label} style={[rowStyle, style]}>
+      <View
+        testID={testID}
+        accessible
+        accessibilityLabel={label}
+        accessibilityActions={accessibilityActions}
+        onAccessibilityAction={onAccessibilityAction}
+        style={[rowStyle, style]}
+      >
         {content}
       </View>
     );
@@ -130,6 +148,8 @@ export function ListRow({
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
+      accessibilityActions={accessibilityActions}
+      onAccessibilityAction={onAccessibilityAction}
       disabled={disabled}
       onPress={disabled ? undefined : onPress}
       style={({ pressed }) => [rowStyle, { opacity: pressed ? 0.7 : 1 }, style]}

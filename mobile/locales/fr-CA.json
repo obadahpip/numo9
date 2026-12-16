@@ -1119,6 +1119,109 @@
       "ytdShort": "Cumul"
     }
   },
+  "mobileHome": {
+    "aged": {
+      "noneOverdue": "Aucun retard",
+      "open": "{count, plural, =0 {Aucune en cours} one {# en cours} other {# en cours}}",
+      "overdue": "{count, plural, one {# en retard} other {# en retard}}",
+      "overdueLabel": "{count, plural, =0 {Aucun retard} one {# en retard, {amount}} other {# en retard, {amount}}}",
+      "totalLabel": "Total {amount}, {count, plural, =0 {aucune en cours} one {# en cours} other {# en cours}}"
+    },
+    "bank": {
+      "seeAll": "Tous les comptes",
+      "seeAllHint": "Ouvre la liste des comptes bancaires"
+    },
+    "billsToPay": {
+      "title": "Factures fournisseurs à payer"
+    },
+    "card": {
+      "error": "Cette carte n’a pas pu être chargée. Réessayez.",
+      "forbidden": "Votre rôle ne comprend pas ce que cette carte affiche."
+    },
+    "invoicesOwed": {
+      "title": "Factures à recevoir"
+    },
+    "loans": {
+      "active": "{count, plural, one {# prêt actif} other {# prêts actifs}}",
+      "dueThisWeek": "{count, plural, one {# versement dû cette semaine} other {# versements dus cette semaine}}",
+      "nextPayment": "Prochain versement le {date}",
+      "overdue": "{count, plural, one {# versement en retard} other {# versements en retard}}",
+      "title": "Prêts"
+    },
+    "money": {
+      "detailLabel": "{month} : entrées {in}, sorties {out}, net {net}",
+      "detailTitle": "{month} {year}",
+      "in": "Entrées",
+      "monthHint": "Affiche le détail de ce mois",
+      "monthSummary": "{month} : entrées {in}, sorties {out}",
+      "net": "Net",
+      "out": "Sorties",
+      "title": "Entrées et sorties d’argent",
+      "totalIn": "Entrées, {count, plural, one {dernier mois} other {# derniers mois}}",
+      "totalOut": "Sorties, {count, plural, one {dernier mois} other {# derniers mois}}",
+      "totalsLabel": "{count, plural, one {Dernier mois} other {# derniers mois}} : entrées {in}, sorties {out}"
+    },
+    "needsYou": {
+      "approve": "Approuver",
+      "caughtUp": "Vous êtes à jour",
+      "caughtUpBody": "Rien à traiter pour le moment. Les nouvelles factures fournisseurs, notes de frais et échéances fiscales s’afficheront ici.",
+      "confirm": {
+        "amount": "Montant",
+        "due": "Échéance",
+        "from": "De",
+        "message": "Vous verrez le détail et les pièces jointes, puis vous confirmerez l’approbation à cet endroit. Rien n’est encore approuvé.",
+        "review": "Vérifier et approuver",
+        "title": {
+          "bill_approval": "Approuver cette facture fournisseur?",
+          "expense_claim_approval": "Approuver cette note de frais?"
+        },
+        "what": "Élément"
+      },
+      "count": "{count, plural, one {# élément à traiter} other {# éléments à traiter}}",
+      "due": "Échéance le {date}",
+      "group": {
+        "bill_approval": "Factures fournisseurs à approuver",
+        "capture_review": "Reçus à vérifier",
+        "expense_claim_approval": "Notes de frais à approuver",
+        "invoice_revised": "Factures révisées",
+        "tax_due": "Taxes bientôt dues"
+      },
+      "open": "Ouvrir",
+      "overdueSince": "En retard depuis le {date}",
+      "partial": "{count, plural, one {Un type d’élément n’a pas pu être chargé. Tirez vers le bas pour réessayer.} other {# types d’éléments n’ont pas pu être chargés. Tirez vers le bas pour réessayer.}}",
+      "refresh": "Actualiser",
+      "seeAll": "Voir les {count}",
+      "snooze": "Reporter d’un jour",
+      "snoozed": "Reporté à demain : {title}",
+      "swipeHint": "Balayez vers la droite pour {action}, vers la gauche pour reporter d’un jour",
+      "title": "À traiter",
+      "type": {
+        "bill_approval": "Facture fournisseur à approuver",
+        "capture_review": "Reçu à vérifier",
+        "expense_claim_approval": "Note de frais à approuver",
+        "invoice_revised": "Facture révisée",
+        "tax_due": "Taxes à payer"
+      }
+    },
+    "sku": {
+      "lowStock": "{count, plural, one {# article en rupture imminente} other {# articles en rupture imminente}}",
+      "period": "Du {from} au {to}",
+      "rank": "{rank}. {name}",
+      "title": "Meilleurs articles par marge"
+    },
+    "taxDue": {
+      "dueIn": "{count, plural, one {Échéance dans # jour} other {Échéance dans # jours}}",
+      "dueToday": "Échéance aujourd’hui",
+      "more": "{count, plural, one {# autre paiement à faire} other {# autres paiements à faire}}",
+      "nextLabel": "{label}, {amount}, {when}, {date}",
+      "none": "Aucun paiement de taxes à faire",
+      "overdueBy": "{count, plural, one {En retard de # jour} other {En retard de # jours}}",
+      "title": "Taxes à payer"
+    },
+    "titles": {
+      "needsYou": "À traiter"
+    }
+  },
   "mobileMore": {
     "inventory": {
       "asOf": "Données au {when}",
