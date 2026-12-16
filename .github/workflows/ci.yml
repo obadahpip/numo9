@@ -693,7 +693,8 @@ jobs:
         run: bash tools/ci/pytest_marker.sh tenant_isolation -v
 
       # Y-01-T36: the mobile sweep (tests/test_mobile_tenant_sweep.py, in the marker run above)
-      # writes its report here — attach it to the PR description.
+      # writes its report here — attach it to the PR description. Y-03-T26 adds the
+      # employee-vs-employee sweep (mobile-employee-sweep.*) from the same test module.
       - name: Upload the mobile tenant-sweep report
         if: always()
         uses: actions/upload-artifact@v7
@@ -702,6 +703,8 @@ jobs:
           path: |
             backend/reports/mobile-tenant-sweep.md
             backend/reports/mobile-tenant-sweep.json
+            backend/reports/mobile-employee-sweep.md
+            backend/reports/mobile-employee-sweep.json
           if-no-files-found: ignore
 
   gap-tests:

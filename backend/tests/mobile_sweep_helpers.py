@@ -500,3 +500,71 @@ def control_order(entries: list[Entry]) -> Iterator[Entry]:
         return {"GET": 0, "DELETE": 2}.get(entry.method, 1)
 
     yield from sorted(entries, key=rank)
+
+
+# ---- the employee-vs-employee sweep (Y-03-T26) -------------------------------------------------
+
+#: The kinds of record that belong to ONE employee (self-service): another employee of the same
+#: organisation must get exactly what a missing record gets.
+#: (Upload sessions — /documents/upload-sessions — need ``documents.file.upload``, which the
+#: employee role doesn't have: an employee's files go through ``/o/{org}/me/uploads``.)
+EMPLOYEE_KINDS = frozenset(
+    {"pay_stub", "slip", "leave_request", "my_claim", "time_entry", "my_upload"}
+)
+#: Keys of an error body that differ per request (support reference), not per record.
+VOLATILE_KEYS = frozenset({"request_id", "reference", "trace_id"})
+
+
+def employee_entries() -> list[Entry]:
+    """Every manifest entry whose ids are all employee-owned kinds (stubs, slips, leave, claims,
+    time, uploads) — the self-service surface, on every verb the app uses."""
+    return [e for e in manifest() if e.kinds and e.kinds <= EMPLOYEE_KINDS]
+
+
+def employee_sweep_world(w: dict[str, Any]) -> dict[str, Any]:
+    """Employee A (Omar, an ``employee`` member of Org 2 linked to his own worker) signed in on
+    the app; employee B is Org 2's employee of ``sweep_world`` (Maya) with her records in
+    ``w["ids"]``. Both workers get a (test) SIN on file."""
+    from numo9.people.models import Worker
+    from tests.people_helpers import SIN_B, SIN_C
+
+    t = w["t"]
+    employee_a = can_sign_in(t["u_omar"])
+    ids = dict(w["ids"])
+    sins: list[str] = []
+    with org_context(w["org2"]):
+        for row, fallback in ((t["maya"], SIN_B), (t["omar"], SIN_C)):
+            worker = Worker.objects.get(pk=row.pk)
+            if not worker.sin:
+                worker.sin = fallback
+                worker.sin_last3 = fallback[-3:]
+                worker.save()
+            sins.append(worker.sin)
+    return {
+        "employee_a": employee_a,
+        "app_a": MobileApp(employee_a, active_org=w["org2"]),
+        "app_b": w["app_employee2"],
+        "ids_b": {k: v for k, v in ids.items() if k in EMPLOYEE_KINDS},
+        "sins": sins,
+    }
+
+
+def normalised_body(answer: Any, ids: list[str]) -> Any:
+    """The answer's body with the requested ids replaced by ``<id>`` and per-request keys
+    dropped — two refusals are "the same body" when these are equal."""
+    text = answer.content.decode(errors="replace")
+    for value in ids:
+        text = text.replace(value, "<id>")
+    try:
+        body = json.loads(text or "null")
+    except ValueError:
+        return text
+    if isinstance(body, dict):
+        return {k: v for k, v in body.items() if k not in VOLATILE_KEYS}
+    return body
+
+
+def sin_patterns(sin: str) -> list[str]:
+    """A SIN as it could be written: 046454286, 046 454 286, 046-454-286."""
+    groups = (sin[:3], sin[3:6], sin[6:])
+    return [sin, " ".join(groups), "-".join(groups)]

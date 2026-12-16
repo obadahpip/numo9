@@ -59,6 +59,26 @@ exist, so it never tells that Org 2's record exists; 405 (verb not supported) al
 `NUMO9_MOBILE_SWEEP_REPORT_DIR`). CI uploads them as the `mobile-tenant-sweep-report` artifact —
 attach the Markdown to the PR description.
 
+## Employee isolation in the same organisation (Y-03-T26)
+
+`test_mobile_employee_isolation_sweep_same_organisation` (same module and marker, so the same CI
+job runs it) signs in **two employees of Org 2** like the app. Employee A (linked to his own
+worker) requests employee B's records — pay stub, T4 slip, leave request, expense claim, time
+entry and upload (`/o/{org}/me/uploads/…`; employees cannot open upload sessions) — on **every manifest entry whose ids
+are all of these kinds** (`EMPLOYEE_KINDS` / `employee_entries()` in
+`backend/tests/mobile_sweep_helpers.py`), on the entry's verb:
+
+| Check | Request | Expected |
+|---|---|---|
+| `employee-b-id` | employee A, `X-Numo9-Org: Org 2`, employee B's id | 404 (or 405) with the **same status and body** as the same request for a random id (ids masked as `<id>`, `request_id` / `reference` dropped) |
+| control | employee B, same URLs | differs from a missing record |
+| `SIN never in a response` | every response body of the sweep, plus every `/me/employee` read of both employees | neither worker's SIN on file (`046454286`, `046 454 286`, `046-454-286`) |
+
+A new self-service endpoint is covered as soon as it is in the manifest with one of these kinds;
+a new employee-owned kind goes into `EMPLOYEE_KINDS` and gets a row of employee B in
+`employee_sweep_world()`. **Report:** `backend/reports/mobile-employee-sweep.md` / `.json`, uploaded
+with the tenant-sweep report.
+
 ## Staging: `mobile/scripts/tenant-sweep.ts`
 
 The same checks through the app's **own** modules (`createAuthHttp` from `src/auth/http.ts` for

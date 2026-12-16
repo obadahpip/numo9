@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2535   Remaining: 252   Progress: 90.96%
+TOTAL ATOMIC TASKS: 2787   Completed: 2536   Remaining: 251   Progress: 90.99%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3286,7 +3286,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-03-T23 — Employee notifications: stub ready, slip issued, leave decision, claim decision/reimbursed, timesheet reminder   [built: backend events pay_stub_ready, slip_issued, claim approved/rejected/reimbursed, timesheet reminder, leave decision link; each link opens the right screen (Jest) + pytest 7; missing for ✅: real push delivery on a device]
 ✅ Y-03-T24 — Multi-org employee switching and dual-role (owner + employee) switcher integration   [multi-org employee switching and owner ↔ employee switch without re-login; employee.test]
 ✅ Y-03-T25 — Terminated employee state: read-only access to stubs/slips, no new requests   [terminated employee: ended banner, no request/claim/time actions, stubs/slips readable, 403 self_service.ended mapped; employee.test]
-❌ Y-03-T26 — Employee isolation sweep through mobile: employee A requests employee B's stub/slip/leave/claim ids → 404
+✅ Y-03-T26 — Employee isolation sweep through mobile: employee A requests employee B's stub/slip/leave/claim ids → 404   [employee-vs-employee sweep in the same org through the app's sign-in: 14 manifest entries (stub, slip, leave, claim, time entry, upload) → 404 with the missing-record body; no SIN pattern in any response; report backend/reports/mobile-employee-sweep.md; pytest 4/4 (tenant_isolation)]
 ❌ Y-03-T27 — i18n pass employee screens (vacation pay / indemnité de vacances, T4 / T4 — état de la rémunération payée) incl. glossary terms
 ❌ Y-03-T28 — Accessibility pass employee screens (VoiceOver/TalkBack, 200 % font, contrast)
 ❌ Y-03-T29 — Detox suite employee flows (login → home → stub → PDF → slip → leave request → expense with photo → mileage → timer → submit week) both platforms

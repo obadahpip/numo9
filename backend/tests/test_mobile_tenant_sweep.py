@@ -18,6 +18,10 @@ and, as the control that proves the ids and URLs are real, Org 2's own owner / e
 something else than 404 on the same URLs. The run writes the sweep report (Markdown + JSON) to
 ``backend/reports/mobile-tenant-sweep.{md,json}`` (``NUMO9_MOBILE_SWEEP_REPORT_DIR``) — CI's
 tenant-sweep job uploads it; attach it to the PR description.
+
+Y-03-T26 adds the employee-vs-employee sweep in the SAME organisation
+(``test_mobile_employee_isolation_sweep_same_organisation``, report
+``backend/reports/mobile-employee-sweep.{md,json}``) and the SIN scan of every response body.
 """
 
 from __future__ import annotations
@@ -29,6 +33,7 @@ import pytest
 from django.urls import Resolver404, resolve
 
 from tests.mobile_sweep_helpers import (
+    EMPLOYEE_KINDS,
     MANIFEST,
     PARAM_RE,
     SAFE,
@@ -39,9 +44,13 @@ from tests.mobile_sweep_helpers import (
     Row,
     code_of,
     control_order,
+    employee_entries,
+    employee_sweep_world,
     fill,
     leaked,
     manifest,
+    normalised_body,
+    sin_patterns,
     sweep_world,
 )
 
@@ -331,6 +340,156 @@ def test_mobile_tenant_sweep_through_the_app_client() -> None:
     assert not report.failures, f"{len(report.failures)} failing (report: {md})\n{failures}"
     isolation = [r for r in report.rows if r.expected == "404"]
     assert len(isolation) >= 150 and all(r.status in SAFE for r in isolation)
+
+
+# ---- Y-03-T26: employee A vs employee B of the same organisation -------------------------------
+
+
+def _employee_b_refused(
+    report: Report, app: MobileApp, e: Entry, org2: str, ids: dict[str, str], bodies: list[Any]
+) -> None:
+    """Employee A on employee B's record: 404 (or 405) with the SAME status and body as the same
+    request for a record that does not exist (ids masked, per-request keys dropped)."""
+    path_org = org2 if e.scope == "org" else None
+    ghost = {kind: str(uuid.uuid4()) for kind in ids}
+    url = fill(e, path_org, ids)
+    answer = app.send(e.method, url, e.body, org=org2)
+    missing = app.send(e.method, fill(e, path_org, ghost), e.body, org=org2)
+    bodies += [answer, missing]
+    same = (answer.status_code, normalised_body(answer, list(ids.values()))) == (
+        missing.status_code,
+        normalised_body(missing, list(ghost.values())),
+    )
+    ok = answer.status_code in SAFE and same
+    note = "" if ok else f"{answer.content[:160]!r} vs missing {missing.content[:160]!r}"
+    report.add(
+        Row(
+            "employee A",
+            "employee-b-id",
+            e.method,
+            e.path,
+            url,
+            answer.status_code,
+            "404",
+            ok,
+            note,
+        )
+    )
+
+
+@pytest.mark.usefixtures("s3")
+def test_mobile_employee_isolation_sweep_same_organisation() -> None:
+    """Y-03-T26 — two employees of Org 2, both signed in exactly as the app signs in. Employee A
+    requests employee B's pay stub, T4 slip, leave request, expense claim, time entry and uploads on
+    EVERY manifest verb of the self-service surface → 404, same body as a record
+    that does not exist; B's own requests on the same URLs prove the ids are real. Every response
+    body of the sweep — and every ``/me/employee`` read of both employees — is scanned: the SIN
+    never appears (``046454286``, ``046 454 286``, ``046-454-286``). Report:
+    ``backend/reports/mobile-employee-sweep.{md,json}``."""
+    w = sweep_world()
+    e_world = employee_sweep_world(w)
+    org2 = str(w["org2"].public_id)
+    app_a: MobileApp = e_world["app_a"]
+    app_b: MobileApp = e_world["app_b"]
+    ids: dict[str, str] = e_world["ids_b"]
+    entries = employee_entries()
+    kinds = {k for e in entries for k in e.kinds}
+    assert kinds == set(EMPLOYEE_KINDS), f"self-service kinds in the manifest: {sorted(kinds)}"
+    assert set(ids) == set(EMPLOYEE_KINDS), sorted(set(EMPLOYEE_KINDS) - set(ids))
+
+    report = Report("mobile-employee-sweep")
+    bodies: list[Any] = []
+    me = app_a.send("GET", "/api/v1/me/employee")
+    bodies.append(me)
+    report.add(
+        Row(
+            "employee A",
+            "signed in, own self-service",
+            "GET",
+            "/api/v1/me/employee",
+            "/api/v1/me/employee",
+            me.status_code,
+            "200",
+            me.status_code == 200,
+        )
+    )
+    for e in control_order(entries):
+        _employee_b_refused(report, app_a, e, org2, ids, bodies)
+
+    # Controls: employee B on the same URLs gets something else than "missing".
+    for e in control_order(entries):
+        path_org = org2 if e.scope == "org" else None
+        url = fill(e, path_org, ids)
+        answer = app_b.send(e.method, url, e.body, org=org2)
+        missing = app_b.send(
+            e.method, fill(e, path_org, {k: str(uuid.uuid4()) for k in ids}), e.body, org=org2
+        )
+        bodies += [answer, missing]
+        found = (answer.status_code, code_of(answer)) != (missing.status_code, code_of(missing))
+        report.add(
+            Row(
+                "employee B",
+                "control (own ids)",
+                e.method,
+                e.path,
+                url,
+                answer.status_code,
+                "differs from a missing record",
+                found,
+                code_of(answer),
+            )
+        )
+
+    # Every /me/employee read of both employees (their own data: profile, stubs, slips…).
+    reads = [
+        e for e in manifest() if e.method == "GET" and e.path.startswith("/api/v1/me/employee")
+    ]
+    for app in (app_a, app_b):
+        for e in reads:
+            if e.kinds - EMPLOYEE_KINDS:
+                continue
+            answer = app.send("GET", fill(e, None, ids), org=org2)
+            bodies.append(answer)
+
+    patterns = [p for sin in e_world["sins"] for p in sin_patterns(sin)]
+    assert len(e_world["sins"]) == 2 and all(len(s) == 9 for s in e_world["sins"])
+    shown = []
+    for answer in bodies:
+        text = answer.content.decode(errors="replace")
+        found_sin = [p for p in patterns if p in text]
+        if found_sin:
+            shown.append(f"{answer.request['REQUEST_METHOD']} {answer.request['PATH_INFO']}")
+    report.add(
+        Row(
+            "employees A and B",
+            "SIN never in a response",
+            "*",
+            "/api/v1/me/employee/* and every sweep request",
+            f"{len(bodies)} response bodies",
+            0,
+            "no SIN",
+            not shown,
+            "; ".join(shown),
+        )
+    )
+
+    md, _json = report.write(
+        "Mobile employee isolation sweep (Y-03-T26)",
+        "Two employees of the same organisation (Org 2), each signed in exactly as the app does — "
+        "OAuth bearer token of `numo9-mobile`, `X-Client`, `X-Numo9-Org`. Employee A requests "
+        "employee B's pay stub, T4 slip, leave request, expense claim, time entry and upload "
+        "on every verb of the app's manifest: each answer must be 404 (or 405) "
+        "with the same status and body as a record that does not exist. Controls: employee B on "
+        "the same URLs. Last row: the SIN on file for both employees appears in none of the "
+        "response bodies of the sweep.",
+    )
+    failures = "\n".join(
+        f"{r.who} {r.check} {r.method} {r.url} → {r.status} (expected {r.expected}) {r.note}"
+        for r in report.failures
+    )
+    assert not report.failures, f"{len(report.failures)} failing (report: {md})\n{failures}"
+    isolation = [r for r in report.rows if r.expected == "404"]
+    assert len(isolation) == len(entries) and all(r.status in SAFE for r in isolation)
 
 
 def test_report_names_every_manifest_entry(tmp_path: Any, monkeypatch: Any) -> None:
