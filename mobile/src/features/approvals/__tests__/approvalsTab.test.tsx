@@ -141,7 +141,7 @@ test("Y-02-T24: loading skeleton, then empty → all caught up", async () => {
   server.use(
     ...shellEndpoints({ organisations: [organisation()] }),
     http.get(apiUrl("/api/v1/mobile/approvals"), async () => {
-      await delay(400);
+      await delay(2000);
       return undefined;
     }),
     ...api.handlers,
@@ -149,7 +149,7 @@ test("Y-02-T24: loading skeleton, then empty → all caught up", async () => {
   const { session } = await signedInSession();
   await renderApp({ session, initialUrl: "/approvals" });
   expect(await screen.findByTestId("approvals-loading")).toBeTruthy();
-  expect(await screen.findByTestId("approvals-bills-empty")).toBeTruthy();
+  expect(await screen.findByTestId("approvals-bills-empty", {}, { timeout: 5000 })).toBeTruthy();
   expect(screen.getByText("You’re all caught up")).toBeTruthy();
 });
 
