@@ -41,9 +41,7 @@ export interface SourceImage {
 }
 
 export type ImageAction =
-  | { crop: Rect }
-  | { rotate: number }
-  | { resize: { width?: number; height?: number } };
+  { crop: Rect } | { rotate: number } | { resize: { width?: number; height?: number } };
 
 export interface RenderOptions {
   format: "jpeg" | "png";
@@ -60,7 +58,11 @@ export interface RenderedImage {
 }
 
 export interface ImageOps {
-  render(uri: string, actions: readonly ImageAction[], options: RenderOptions): Promise<RenderedImage>;
+  render(
+    uri: string,
+    actions: readonly ImageAction[],
+    options: RenderOptions,
+  ): Promise<RenderedImage>;
   /** Bytes of a local file. */
   sizeOf(uri: string): Promise<number>;
   /** Delete a temporary file (best effort). */
@@ -151,14 +153,32 @@ export async function compressToLimit(
   options: CompressOptions = {},
 ): Promise<CompressedImage> {
   const o = { ...DEFAULTS, ...options };
+  let attempts = 0;
+  let last: CompressedImage | null = null;
+  if (base.width <= 0 || base.height <= 0) {
+    // Size unknown (e.g. a scanner page): the first render measures it, and may already fit.
+    const first = await ops.render(source.uri, base.actions, {
+      format: "jpeg",
+      quality: o.qualities[0] ?? 0.82,
+    });
+    attempts += 1;
+    const size = await ops.sizeOf(first.uri);
+    last = {
+      ...first,
+      size,
+      quality: o.qualities[0] ?? 0.82,
+      attempts,
+      withinLimit: size <= o.maxBytes,
+    };
+    if (last.withinLimit) return last;
+    base = { actions: base.actions, width: first.width, height: first.height };
+  }
   const longest = Math.max(base.width, base.height);
   const edges: number[] = [];
   for (let edge = Math.min(longest, o.maxLongEdge); ; edge = Math.round(edge * o.scaleStep)) {
     edges.push(edge);
     if (edge * o.scaleStep < o.minLongEdge || edge <= o.minLongEdge) break;
   }
-  let attempts = 0;
-  let last: CompressedImage | null = null;
   for (const edge of edges) {
     const resize = resizeFor(base.width, base.height, edge);
     const actions = resize ? [...base.actions, resize] : [...base.actions];

@@ -44,6 +44,8 @@ export function RootNavigator() {
   const tTitles = useT("mobileShell.placeholder.titles");
   const tAll = useT();
   const title = (key: string) => (key.includes(".") ? tAll(key) : tTitles(key));
+
+  const tCapture = useT("mobileCapture.share");
   const hasSession = status === "signedIn" || status === "locked";
 
   useEffect(() => {
@@ -65,6 +67,15 @@ export function RootNavigator() {
           <Stack.Screen
             name="notifications"
             options={{ headerShown: true, title: t("notifications") }}
+          />
+          {/* Y-02-T29 / T31: the receipt camera (full screen) and files handed over by other apps. */}
+          <Stack.Screen
+            name="capture-camera"
+            options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }}
+          />
+          <Stack.Screen
+            name="capture-import"
+            options={{ headerShown: true, title: tCapture("title") }}
           />
           {/* Y-01-T28: record links, then the record screens they open. */}
           <Stack.Screen name="org/[orgId]/[kind]/[id]" />

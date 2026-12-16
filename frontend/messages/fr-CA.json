@@ -17360,5 +17360,214 @@
       "refresh": "Actualiser les approbations",
       "segments": "Ce qu’il faut approuver"
     }
+  },
+  "mobileCapture": {
+    "camera": {
+      "ask": {
+        "allow": "Autoriser l’appareil photo",
+        "body": "Numo9 utilise l’appareil photo pour photographier les reçus et les factures fournisseurs. Rien n’est enregistré avant que vous appuyiez sur le déclencheur.",
+        "title": "Autoriser l’appareil photo"
+      },
+      "close": "Fermer l’appareil photo",
+      "denied": {
+        "body": "Numo9 a besoin de l’appareil photo pour photographier les reçus. Activez-le dans Réglages › Numo9 › Appareil photo.",
+        "openSettings": "Ouvrir les réglages",
+        "title": "L’accès à l’appareil photo est désactivé"
+      },
+      "detectEdges": "Détecter les bords",
+      "error": "Cette photo n’a pas pu être enregistrée. Réessayez.",
+      "flash": {
+        "auto": "Flash automatique",
+        "hint": "Change le flash : désactivé, activé, automatique",
+        "off": "Flash désactivé",
+        "on": "Flash activé"
+      },
+      "hint": "Placez le reçu dans le cadre",
+      "review": {
+        "addPage": "Ajouter une page",
+        "cropToGuide": "Rogner au cadre",
+        "imageLabel": "Page {page} du reçu",
+        "pages": "{count, plural, one {# page} other {# pages}}",
+        "retake": "Reprendre",
+        "rotate": "Faire pivoter",
+        "use": "{count, plural, one {Utiliser la photo} other {Utiliser les # pages}}",
+        "wholePhoto": "Utiliser toute la photo"
+      },
+      "shutter": "Prendre la photo",
+      "useFiles": "Importer un fichier plutôt"
+    },
+    "hub": {
+      "actions": {
+        "import": {
+          "hint": "Depuis Fichiers, une pièce jointe de courriel ou vos photos",
+          "title": "Importer un PDF ou une image"
+        },
+        "photo": {
+          "hint": "Photographier un reçu ou une facture fournisseur",
+          "title": "Photo"
+        },
+        "receive": {
+          "hint": "Inscrire une somme reçue dans un compte",
+          "title": "Recevoir de l’argent"
+        },
+        "spend": {
+          "hint": "Inscrire un paiement depuis un compte bancaire ou de caisse",
+          "title": "Dépenser de l’argent"
+        }
+      },
+      "import": {
+        "body": "PDF et images de 25 Mo ou moins.",
+        "failed": "Les fichiers n’ont pas pu être ouverts. Réessayez.",
+        "files": "Depuis Fichiers",
+        "photos": "Depuis les photos",
+        "preparing": "Préparation des fichiers…",
+        "refused": "{count, plural, one {{name} n’est ni un PDF ni une image et n’a pas été importé.} other {# fichiers ne sont ni des PDF ni des images et n’ont pas été importés.}}",
+        "title": "Importer un reçu ou une facture fournisseur"
+      },
+      "intro": "Photographiez un reçu ou une facture fournisseur, ou importez un PDF. Numo9 le lit et vous confirmez.",
+      "title": "Capturer",
+      "uploads": {
+        "all": "Tout voir",
+        "empty": "Rien en attente. Les reçus capturés s’affichent ici jusqu’à leur téléversement.",
+        "progressLabel": "Téléversement de {name}",
+        "retry": "Réessayer",
+        "status": {
+          "done": "Téléversé — lecture en cours",
+          "duplicate": "Déjà dans vos documents",
+          "failed": "Téléversement impossible",
+          "failedGeneric": "Numo9 n’a pas pu accepter ce fichier.",
+          "pending": "En attente d’envoi",
+          "retrying": "En attente — nouvel essai prévu",
+          "sending": "Téléversement en cours",
+          "sendingPercent": "Téléversement : {percent} %"
+        },
+        "title": "Téléversements"
+      }
+    },
+    "review": {
+      "action": {
+        "attach": "Joindre à une existante",
+        "bill": "Créer une facture",
+        "expense": "Créer une dépense",
+        "title": "Que faire de ce reçu"
+      },
+      "attach": {
+        "chooseHint": "Joint le reçu à cette facture fournisseur",
+        "confirm": "Joindre le reçu",
+        "confirmMessage": "Le reçu est joint à la facture fournisseur et quitte la boîte de capture. La facture elle-même ne change pas.",
+        "confirmTitle": "Joindre à la facture fournisseur {number}?",
+        "empty": "Aucune facture trouvée. Cherchez par numéro, fournisseur ou n° de facture du fournisseur.",
+        "intro": "Choisissez la facture fournisseur à laquelle ce reçu appartient.",
+        "search": "Rechercher des factures fournisseurs"
+      },
+      "band": {
+        "high": "Confiance élevée",
+        "low": "Confiance faible",
+        "medium": "Confiance moyenne"
+      },
+      "blocked": {
+        "lowConfidence": "{count, plural, one {Vérifiez d’abord le champ en surbrillance} other {Vérifiez d’abord les # champs en surbrillance}}",
+        "missing": "Saisissez d’abord : {field}"
+      },
+      "checked": "Vérifié",
+      "chooseDate": "Choisir la date",
+      "confirm": {
+        "message": "Le brouillon garde ce reçu en pièce jointe. Vous pourrez encore le modifier avant son approbation.",
+        "title": {
+          "bill": "Créer cette facture fournisseur en brouillon?",
+          "expense": "Créer cette note de frais en brouillon?"
+        }
+      },
+      "dateLabel": "Date : {date}. Touchez deux fois pour la changer",
+      "done": {
+        "attach": "Reçu joint à la facture fournisseur {number}.",
+        "bill": "Facture fournisseur en brouillon créée.",
+        "expense": "Note de frais en brouillon créée."
+      },
+      "draftRule": "Rien n’est comptabilisé : Numo9 crée un brouillon avec ce reçu joint.",
+      "duplicate": {
+        "existing": "La facture fournisseur {number} porte déjà le n° de facture du fournisseur {invoice}.",
+        "title": "Doublon possible"
+      },
+      "empty": "Non saisi",
+      "errors": {
+        "generic": "Cela n’a pas fonctionné. Vérifiez la connexion, puis réessayez."
+      },
+      "failed": {
+        "body": "Le reçu n’a pas pu être lu. Remplissez les champs vous-même ou relancez la lecture.",
+        "retry": "Relire",
+        "title": "Lecture échouée — saisissez à la main"
+      },
+      "handled": {
+        "confirmed": "Ce reçu a déjà été confirmé",
+        "created": {
+          "asset": "Une immobilisation en brouillon a été créée à partir de celui-ci.",
+          "bill": "Une facture fournisseur en brouillon a été créée à partir de celui-ci.",
+          "expense": "Une note de frais en brouillon a été créée à partir de celui-ci."
+        },
+        "dismissed": "Ce reçu a été retiré de la boîte de capture",
+        "open": "Ouvrir le brouillon"
+      },
+      "invalidAmount": "Saisissez un montant comme 45,20",
+      "looksRight": "C’est exact",
+      "looksRightHint": "Confirme {field} tel que lu",
+      "lowDone": "Tous les champs en surbrillance sont vérifiés.",
+      "lowHint": "Comparez avec le reçu, puis corrigez ou confirmez.",
+      "lowSummary": "{count, plural, one {# champ à vérifier avant de créer quoi que ce soit} other {# champs à vérifier avant de créer quoi que ce soit}}",
+      "reading": {
+        "body": "Cela prend quelques secondes. Nous vous aviserons quand il sera prêt à vérifier.",
+        "title": "Lecture du reçu…"
+      },
+      "reference": "Réf. : {code}",
+      "similar": {
+        "confirm": "C’est une autre facture — la créer",
+        "message": "Numo9 a trouvé des factures fournisseurs semblables :",
+        "title": "Ressemble à une facture déjà saisie"
+      },
+      "submit": {
+        "bill": "Créer la facture fournisseur en brouillon",
+        "expense": "Créer la note de frais en brouillon"
+      },
+      "supplier": {
+        "create": "Créer le fournisseur « {name} »",
+        "label": "Fournisseur",
+        "matched": "Associé",
+        "placeholder": "Choisir un fournisseur",
+        "suggested": "Suggéré"
+      }
+    },
+    "share": {
+      "body": "Il va dans la boîte de documents de {org}, où il est lu comme un reçu capturé.",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "failed": "Ce fichier n’a pas pu être ouvert. Réessayez ou importez-le depuis l’onglet Capturer.",
+      "kind": {
+        "image": "Image",
+        "pdf": "Document PDF"
+      },
+      "title": "Téléverser dans Numo9",
+      "unsupported": {
+        "body": "Partagez un PDF ou une image d’un reçu ou d’une facture fournisseur.",
+        "title": "Numo9 ne peut pas lire ce fichier"
+      },
+      "upload": "Téléverser pour {org}"
+    },
+    "submit": {
+      "duplicate": {
+        "capturedRow": "Reçu semblable capturé",
+        "discarded": "Non téléversé.",
+        "message": "Vous avez capturé un reçu qui semble identique dans cette organisation. Téléversez-le de nouveau seulement s’il s’agit d’un autre reçu.",
+        "title": "Ce reçu semble déjà connu",
+        "uploadAnyway": "Téléverser quand même"
+      },
+      "failed": "{name} n’a pas pu être préparé pour le téléversement. Réessayez.",
+      "queued": "{count, plural, one {Reçu mis en attente d’envoi pour {org}. Nous vous aviserons quand il sera prêt à vérifier.} other {# fichiers mis en attente d’envoi pour {org}. Nous vous aviserons quand ils seront prêts à vérifier.}}",
+      "tooLarge": "{name} dépasse 25 Mo. Les fichiers de 25 Mo ou moins peuvent être téléversés."
+    },
+    "upload": {
+      "expired": "Ce téléversement a expiré. Capturez ou importez le reçu de nouveau.",
+      "fileMissing": "Le fichier n’est plus sur ce téléphone. Capturez-le ou importez-le de nouveau.",
+      "incomplete": "Certaines parties ne sont pas encore arrivées. Numo9 réessaiera."
+    }
   }
 }

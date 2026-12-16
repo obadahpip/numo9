@@ -748,6 +748,215 @@
       "title": "Verify your email"
     }
   },
+  "mobileCapture": {
+    "camera": {
+      "ask": {
+        "allow": "Allow camera",
+        "body": "Numo9 uses the camera to photograph receipts and bills. Nothing is recorded until you press the shutter.",
+        "title": "Allow the camera"
+      },
+      "close": "Close the camera",
+      "denied": {
+        "body": "Numo9 needs camera access to photograph receipts. Turn it on in Settings › Numo9 › Camera.",
+        "openSettings": "Open Settings",
+        "title": "Camera access is off"
+      },
+      "detectEdges": "Detect edges",
+      "error": "That photo couldn't be saved. Try again.",
+      "flash": {
+        "auto": "Flash auto",
+        "hint": "Changes the flash: off, on, auto",
+        "off": "Flash off",
+        "on": "Flash on"
+      },
+      "hint": "Fit the receipt inside the frame",
+      "review": {
+        "addPage": "Add page",
+        "cropToGuide": "Crop to frame",
+        "imageLabel": "Page {page} of the receipt",
+        "pages": "{count, plural, one {# page} other {# pages}}",
+        "retake": "Retake",
+        "rotate": "Rotate",
+        "use": "{count, plural, one {Use photo} other {Use # pages}}",
+        "wholePhoto": "Use whole photo"
+      },
+      "shutter": "Take photo",
+      "useFiles": "Import a file instead"
+    },
+    "hub": {
+      "actions": {
+        "import": {
+          "hint": "From Files, email attachments or your photos",
+          "title": "Import PDF or image"
+        },
+        "photo": {
+          "hint": "Photograph a receipt or bill",
+          "title": "Photo"
+        },
+        "receive": {
+          "hint": "Record money received into an account",
+          "title": "Receive money"
+        },
+        "spend": {
+          "hint": "Record a payment from a bank or cash account",
+          "title": "Spend money"
+        }
+      },
+      "import": {
+        "body": "PDFs and images up to 25 MB.",
+        "failed": "The files couldn't be opened. Try again.",
+        "files": "From Files",
+        "photos": "From photos",
+        "preparing": "Preparing the files…",
+        "refused": "{count, plural, one {{name} isn't a PDF or an image and wasn't imported.} other {# files aren't PDFs or images and weren't imported.}}",
+        "title": "Import a receipt or bill"
+      },
+      "intro": "Snap a receipt or bill, or import a PDF. Numo9 reads it and you confirm.",
+      "title": "Capture",
+      "uploads": {
+        "all": "See all",
+        "empty": "Nothing waiting. Captured receipts show here until they're uploaded.",
+        "progressLabel": "Upload of {name}",
+        "retry": "Try again",
+        "status": {
+          "done": "Uploaded — reading",
+          "duplicate": "Already in your documents",
+          "failed": "Couldn't upload",
+          "failedGeneric": "Numo9 couldn't accept this file.",
+          "pending": "Waiting to send",
+          "retrying": "Waiting — will try again",
+          "sending": "Uploading",
+          "sendingPercent": "Uploading {percent} %"
+        },
+        "title": "Uploads"
+      }
+    },
+    "review": {
+      "action": {
+        "attach": "Attach to existing",
+        "bill": "Create bill",
+        "expense": "Create expense",
+        "title": "What to do with it"
+      },
+      "attach": {
+        "chooseHint": "Attaches the receipt to this bill",
+        "confirm": "Attach receipt",
+        "confirmMessage": "The receipt is attached to the bill and leaves the capture inbox. The bill itself doesn't change.",
+        "confirmTitle": "Attach to bill {number}?",
+        "empty": "No bill found. Search by number, supplier or supplier invoice no.",
+        "intro": "Choose the bill this receipt belongs to.",
+        "search": "Search bills"
+      },
+      "band": {
+        "high": "High confidence",
+        "low": "Low confidence",
+        "medium": "Medium confidence"
+      },
+      "blocked": {
+        "lowConfidence": "{count, plural, one {Check the highlighted field first} other {Check the # highlighted fields first}}",
+        "missing": "Enter the {field} first"
+      },
+      "checked": "Checked",
+      "chooseDate": "Choose the date",
+      "confirm": {
+        "message": "The draft keeps this receipt attached. You can still change it before it's approved.",
+        "title": {
+          "bill": "Create this draft bill?",
+          "expense": "Create this draft expense claim?"
+        }
+      },
+      "dateLabel": "Date: {date}. Double-tap to change",
+      "done": {
+        "attach": "Receipt attached to bill {number}.",
+        "bill": "Draft bill created.",
+        "expense": "Draft expense claim created."
+      },
+      "draftRule": "Nothing is posted: Numo9 makes a draft with this receipt attached.",
+      "duplicate": {
+        "existing": "Bill {number} already has supplier invoice no. {invoice}.",
+        "title": "Possible duplicate"
+      },
+      "empty": "Not entered",
+      "errors": {
+        "generic": "That didn't work. Check the connection, then try again."
+      },
+      "failed": {
+        "body": "The receipt couldn't be read. Fill in the fields yourself, or read it again.",
+        "retry": "Read again",
+        "title": "Read failed — enter manually"
+      },
+      "handled": {
+        "confirmed": "This receipt was already confirmed",
+        "created": {
+          "asset": "A draft fixed asset was made from it.",
+          "bill": "A draft bill was made from it.",
+          "expense": "A draft expense claim was made from it."
+        },
+        "dismissed": "This receipt was taken out of the inbox",
+        "open": "Open the draft"
+      },
+      "invalidAmount": "Enter an amount such as 45.20",
+      "looksRight": "Looks right",
+      "looksRightHint": "Confirms {field} as read",
+      "lowDone": "Every highlighted field is checked.",
+      "lowHint": "Check this against the receipt, then correct it or confirm it.",
+      "lowSummary": "{count, plural, one {# field to check before you create anything} other {# fields to check before you create anything}}",
+      "reading": {
+        "body": "This takes a few seconds. We'll notify you when it's ready to review.",
+        "title": "Reading the receipt…"
+      },
+      "reference": "Ref: {code}",
+      "similar": {
+        "confirm": "It's a different bill — create it",
+        "message": "Numo9 found bills like this one:",
+        "title": "Looks like a bill already entered"
+      },
+      "submit": {
+        "bill": "Create draft bill",
+        "expense": "Create draft expense claim"
+      },
+      "supplier": {
+        "create": "Create supplier “{name}”",
+        "label": "Supplier",
+        "matched": "Matched",
+        "placeholder": "Choose a supplier",
+        "suggested": "Suggested"
+      }
+    },
+    "share": {
+      "body": "It goes to the documents inbox of {org}, where it's read like a captured receipt.",
+      "cancel": "Cancel",
+      "close": "Close",
+      "failed": "This file couldn't be opened. Try again, or import it from the Capture tab.",
+      "kind": {
+        "image": "Image",
+        "pdf": "PDF document"
+      },
+      "title": "Upload to Numo9",
+      "unsupported": {
+        "body": "Share a PDF or an image of a receipt or bill.",
+        "title": "Numo9 can't read this file"
+      },
+      "upload": "Upload to {org}"
+    },
+    "submit": {
+      "duplicate": {
+        "capturedRow": "Similar receipt captured",
+        "discarded": "Not uploaded.",
+        "message": "You captured a receipt that looks the same in this organisation. Upload it again only if it's a different receipt.",
+        "title": "This receipt looks familiar",
+        "uploadAnyway": "Upload anyway"
+      },
+      "failed": "{name} couldn't be prepared for upload. Try again.",
+      "queued": "{count, plural, one {Receipt queued for {org}. We'll tell you when it's ready to review.} other {# files queued for {org}. We'll tell you when they're ready to review.}}",
+      "tooLarge": "{name} is larger than 25 MB. Files up to 25 MB can be uploaded."
+    },
+    "upload": {
+      "expired": "This upload expired. Capture or import the receipt again.",
+      "fileMissing": "The file is no longer on this phone. Capture or import it again.",
+      "incomplete": "Some parts didn't arrive yet. Numo9 will try again."
+    }
+  },
   "mobileData": {
     "cache": {
       "updated": "Updated {time}"
