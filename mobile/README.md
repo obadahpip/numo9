@@ -457,7 +457,7 @@ channel `default`. Foreground → in-app Snackbar banner with "Open"; tap (warm 
 Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `receivePush`,
 `tapPush`).
 
-### Home, Needs-you and banking (Y-02-T05…T11)
+### Home, Needs-you and banking (Y-01-T34, Y-02-T05…T11, Y-03-T04)
 
 - `OwnerHomeScreen` (`src/features/home`): one `GET /api/v1/mobile/home?sections=<all>` (key
   `ownerHomeKey(org)`); each card's gated / forbidden / error state is drawn by `SectionCard`, whose
@@ -471,15 +471,11 @@ Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `
 offset=`), `/bank-transactions/<id>`, `/spend-money` and `/receive-money` (`SpendReceiveScreen
 mode="spend" | "receive"`, `?account=<bank account id>`). Submit sends one `Idempotency-Key` per
   request body (the backend replays it); F-07 refusals: `negativeCashOf(error)`.
+- `EmployeeHomeScreen` (`src/features/home`): `GET /api/v1/me/employee` (+ `…/leave` when the
+  package has leave) → next pay date (`cards.next_pay`, from the employee's pay schedule; none →
+  "Not scheduled yet"), latest pay stub, the running-timer slot, leave balances and pending
+  requests; a person not linked to an employee record sees why.
 - Test data: `src/test/fixtures/home.ts`, `src/test/fixtures/banking.ts`.
-
-### Home (Y-01-T34)
-
-`OwnerHomeScreen`: `GET /api/v1/mobile/home?sections=bank_accounts` (key
-`orgKey(org, "mobile", "home", "bank_accounts")`) → `BankBalancesCard` (accounts, total, "Negative"
-chips, `$0.00` with no account, "Updated 10:42", gated → GatedCard). `EmployeeHomeScreen`:
-`GET /api/v1/me/employee` → next pay date (`cards.next_pay.pay_date` — **not sent by the backend
-yet**, Y-03) else "Not scheduled yet" + last pay date; not linked → explanation.
 
 ### Invoices (Y-02-T12…T15, T19…T21) — `src/features/sales/invoices/`
 
