@@ -94,7 +94,7 @@ def test_leave_balances_of_a_past_year_and_the_year_list(t: dict[str, Any]) -> N
     if this_year == 2026:
         assert last["balances"][0]["days"] == "0" and now["balances"][0]["days"] == "10"
     future = call(t["m_maya"], "get", "/leave", year=str(this_year + 1))
-    assert future.status_code == 400 and "year" in future.json()["errors"][0]["attr"]
+    assert future.status_code == 400 and "year" in future.json()
 
 
 def test_preview_checks_overlap_and_past_dated(t: dict[str, Any]) -> None:
@@ -141,9 +141,8 @@ def test_one_idempotency_key_makes_one_request(t: dict[str, Any]) -> None:
         content_type="application/json",
         HTTP_IDEMPOTENCY_KEY="k-2",
     )
-    assert refused.status_code == 400 and refused.json()["errors"][0]["code"] == (
-        "leave.request.overlap"
-    )
+    assert refused.status_code == 400
+    assert "overlaps another request" in refused.json()["start_date"][0]
     fixed = c.post(
         f"{BASE}/leave/requests",
         leave_body(t, "2027-02-03", "2027-02-03"),
