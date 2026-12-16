@@ -2008,9 +2008,29 @@
     }
   },
   "mobileSettings": {
+    "deletion": {
+      "confirm": "Send the request",
+      "confirmBody": "Numo9 support will delete your account and your personal information within 30 days.",
+      "confirmTitle": "Delete your account?",
+      "intro": "You can ask Numo9 to delete your account ({email}).",
+      "kept": "Records an organisation must keep by law (for example its accounting and payroll records) stay with that organisation.",
+      "notNow": "Nothing is deleted right away: you can keep using Numo9 until support contacts you.",
+      "openTitle": "Request #{number} is being handled",
+      "reason": "Why are you leaving?",
+      "request": "Request account deletion",
+      "sentBody": "You asked on {date} to delete your account. We sent a confirmation to {email}; support will contact you there.",
+      "sentTitle": "Request #{number} sent",
+      "title": "Delete your Numo9 account",
+      "what": "Our support team confirms the request is really yours, then deletes your account and your personal information within 30 days. You get an email now and when it's done."
+    },
     "guard": {
       "notInPackage": "Not included in your package ({product})",
       "readOnly": "This organisation is read-only. You can still view everything."
+    },
+    "menu": {
+      "settings": "Settings",
+      "settingsHint": "Language, app lock, privacy, notifications, sign out",
+      "title": "App"
     },
     "notifications": {
       "openHint": "Marks it as read and opens it",
@@ -2045,15 +2065,42 @@
       }
     },
     "settings": {
+      "accountTitle": "Account",
+      "deleteAccount": "Delete my account",
+      "deleteAccountHint": "Ask Numo9 to delete your account",
+      "helpTitle": "Help",
+      "language": "Language of the app",
+      "languageHint": "Also used for your emails and on the Numo9 website.",
+      "languageNotSaved": "The app changed language, but your profile couldn't be updated. Try again later.",
+      "languageTitle": "Language",
       "loading": "Loading…",
       "notSaved": "Your choice couldn't be saved. Try again.",
+      "notifications": "Notification types",
+      "notificationsHint": "What this phone is notified about",
+      "notificationsTitle": "Notifications",
       "offline": "Needs connection",
+      "opensBrowser": "Opens the Numo9 website in a browser window",
+      "privacyPolicy": "Privacy policy",
+      "privacyTitle": "Privacy",
+      "securityTitle": "App lock",
       "showAmounts": "Show amounts on the lock screen",
       "showAmountsHint": "When off, notifications on a locked phone show ••• instead of amounts.",
-      "showAmountsUnavailable": "Your choice couldn't be loaded."
+      "showAmountsUnavailable": "Your choice couldn't be loaded.",
+      "signOut": "Sign out",
+      "signOutAll": "Sign out of all devices",
+      "signOutAllBody": "Every phone and tablet signed in to the Numo9 app with your account is signed out, this one too. To end sessions in web browsers, use Security on the Numo9 website.",
+      "signOutAllFailed": "Not every device could be signed out. Verify your connection, then try again.",
+      "signOutAllHint": "Ends your sessions of the Numo9 app on every phone and tablet",
+      "signOutAllTitle": "Sign out of all devices?",
+      "signOutBody": "Numo9 removes your data from this phone: the saved screens, anything waiting to send and your recent searches.",
+      "signOutTitle": "Sign out of Numo9?",
+      "support": "Contact support",
+      "supportHint": "Questions, problems, feedback"
     },
     "titles": {
-      "notifications": "Notification settings"
+      "deleteAccount": "Delete my account",
+      "notifications": "Notification settings",
+      "settings": "Settings"
     }
   },
   "mobileShell": {

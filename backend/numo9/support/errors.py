@@ -24,3 +24,8 @@ UNKNOWN_ORG = define(
     "support.request.unknown_org",
     _("The organisation of this request can't be found."),
 )
+NO_DELETION_REQUEST = define(
+    "support.account_deletion.none",
+    _("You haven't asked to delete your account."),
+    status.HTTP_404_NOT_FOUND,
+)

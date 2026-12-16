@@ -899,6 +899,18 @@
       "ids": {
         "public_id": "capture_item"
       }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/account-deletion",
+      "scope": "user",
+      "note": "Y-02-T44: the caller's open account-deletion request (404 none)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/account-deletion",
+      "scope": "user",
+      "note": "Y-02-T44 / Y-04-T08: request the deletion of the caller's account (support ticket + email)"
     }
   ]
 }

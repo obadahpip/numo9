@@ -20,8 +20,11 @@ from collections.abc import Mapping
 from datetime import timedelta
 from typing import Any
 
+from django.conf import settings
+from django.core.mail import send_mail
 from django.db import transaction
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.translation import gettext as _
 
 from numo9.files.filetypes import detect
 from numo9.files.storage import put_bytes
@@ -30,7 +33,7 @@ from numo9.tenancy.access import can_access
 from numo9.tenancy.models import Organisation
 
 from . import errors, labels
-from .models import IMPACT_PROPOSAL, Source, SupportRequest, SyncState
+from .models import IMPACT_PROPOSAL, Kind, Severity, Source, Status, SupportRequest, SyncState
 from .redaction import scrub_context, scrub_request_text
 from .tracker import TrackerError, tracker
 
@@ -141,6 +144,84 @@ def create_request(
         )
     push(item)
     return item
+
+
+def open_deletion_request(user: Any) -> SupportRequest | None:
+    """The person's account-deletion request still being handled, if any."""
+    return (
+        SupportRequest.objects.filter(reporter=user, kind=Kind.ACCOUNT_DELETION)
+        .exclude(status=Status.CLOSED)
+        .order_by("-reported_at")
+        .first()
+    )
+
+
+def request_account_deletion(
+    user: Any,
+    *,
+    reason: str = "",
+    context: Mapping[str, Any] | None = None,
+    org_id: Any = None,
+) -> tuple[SupportRequest, bool]:
+    """Ask Numo9 to delete ``user``'s account (Y-02-T44; App Store 5.1.1(v), Google Play).
+
+    One open request per person: asking again returns the open one (``created`` False) and sends
+    no second email. A new request is a support ticket of kind ``account_deletion`` (audited, sent
+    to GitHub like every ticket, without the person's name or email), then the person gets a
+    confirmation email in their language with the request number. Support verifies and deletes
+    the account (or explains what must be kept by law) — nothing is deleted automatically.
+    """
+    existing = open_deletion_request(user)
+    if existing is not None:
+        return existing, False
+    organisation = resolve_org(user, org_id)
+    given = {k: str(v)[:500] for k, v in (context or {}).items() if k in CONTEXT_KEYS and v}
+    cleaned = scrub_context(given)
+    cleaned["role"] = role_keys(user, organisation)
+    with transaction.atomic():
+        item = SupportRequest.objects.create(
+            source=Source.IN_APP,
+            reporter=user,
+            organisation=organisation,
+            kind=Kind.ACCOUNT_DELETION,
+            severity=Severity.SEV_3,
+            module="account",
+            title="Account deletion request",
+            description=scrub_request_text(reason.strip())[:10_000],
+            context=cleaned,
+            reported_at=timezone.now(),
+        )
+        _log("support.account_deletion.requested", item, user)
+        transaction.on_commit(lambda: send_deletion_confirmation(item))
+    push(item)
+    return item, True
+
+
+def send_deletion_confirmation(item: SupportRequest) -> None:
+    """Email the person that their deletion request was received (their language)."""
+    user = item.reporter
+    if user is None or not user.email:
+        return
+    with translation.override(getattr(user, "locale", None) or "en-ca"):
+        subject = _(
+            "We received your request to delete your Numo9 account (request #%(number)s)"
+        ) % {"number": item.pk}
+        body = _(
+            "Hello,\n\n"
+            "We received your request to delete your Numo9 account (%(email)s) on %(date)s. "
+            "Your request number is #%(number)s.\n\n"
+            "Our support team will confirm it is really you, then delete your account and your "
+            "personal information within 30 days. Records an organisation must keep by law "
+            "(for example its accounting and payroll records) stay with that organisation.\n\n"
+            "If you didn't ask for this, reply to this email or contact support at %(support)s "
+            "right away."
+        ) % {
+            "email": user.email,
+            "date": timezone.localdate(item.reported_at).isoformat(),
+            "number": item.pk,
+            "support": settings.NUMO9_SUPPORT_URL,
+        }
+    send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
 
 
 def issue_labels(item: SupportRequest) -> list[str]:

@@ -18,6 +18,7 @@ labels:
   - {name: warranty-adjustment, color: 5319e7, description: "Warranty feature adjustment (Agreement 12.3) — goes to the register"}
   - {name: change-request, color: 7057ff, description: "Outside warranty: change request under Agreement §11"}
   - {name: statutory-update, color: 006b75, description: "Quarterly or ad-hoc statutory data update (Agreement 15.1)"}
+  - {name: account-deletion, color: b60205, description: "A person asked to delete their Numo9 account (in-app or web request; App Store 5.1.1(v), Play)"}
   - {name: third-party, color: bfdadc, description: "Caused by a third-party service (Agreement 12.4)"}
   - {name: not-a-defect, color: e4e669, description: "Reporter data or usage question — guidance given (Agreement 12.4)"}
   - {name: hypercare, color: 1d76db, description: "Raised during a hypercare window"}

@@ -13,6 +13,7 @@ KIND = {
     "warranty_adjustment": "warranty-adjustment",
     "change_request": "change-request",
     "statutory_update": "statutory-update",
+    "account_deletion": "account-deletion",
 }
 SOURCE_IN_APP = "source/in-app"
 #: Reporter-facing status from labels; a closed issue is "closed" whatever its labels.

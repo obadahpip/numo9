@@ -35169,3 +35169,31 @@ msgstr "Soumettez votre feuille de temps de la semaine du %(week)s"
 #, python-format
 msgid "%(hours)s h are still to submit."
 msgstr "%(hours)s h restent à soumettre."
+
+msgid "Account deletion request"
+msgstr "Demande de suppression de compte"
+
+msgid "You haven't asked to delete your account."
+msgstr "Vous n’avez pas demandé la suppression de votre compte."
+
+#, python-format
+msgid "We received your request to delete your Numo9 account (request #%(number)s)"
+msgstr "Nous avons reçu votre demande de suppression de votre compte Numo9 (demande no %(number)s)"
+
+#, python-format
+msgid ""
+"Hello,\n"
+"\n"
+"We received your request to delete your Numo9 account (%(email)s) on %(date)s. Your request number is #%(number)s.\n"
+"\n"
+"Our support team will confirm it is really you, then delete your account and your personal information within 30 days. Records an organisation must keep by law (for example its accounting and payroll records) stay with that organisation.\n"
+"\n"
+"If you didn't ask for this, reply to this email or contact support at %(support)s right away."
+msgstr ""
+"Bonjour,\n"
+"\n"
+"Nous avons reçu le %(date)s votre demande de suppression de votre compte Numo9 (%(email)s). Le numéro de votre demande est %(number)s.\n"
+"\n"
+"Notre équipe de soutien confirmera que la demande vient bien de vous, puis supprimera votre compte et vos renseignements personnels dans un délai de 30 jours. Les dossiers qu’une organisation doit conserver selon la loi (par exemple ses dossiers comptables et de paie) restent à cette organisation.\n"
+"\n"
+"Si vous n’avez pas fait cette demande, répondez à ce courriel ou communiquez sans tarder avec le soutien à %(support)s."

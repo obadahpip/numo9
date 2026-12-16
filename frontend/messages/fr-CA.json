@@ -18144,9 +18144,29 @@
     }
   },
   "mobileSettings": {
+    "deletion": {
+      "confirm": "Envoyer la demande",
+      "confirmBody": "Le soutien de Numo9 supprimera votre compte et vos renseignements personnels dans un délai de 30 jours.",
+      "confirmTitle": "Supprimer votre compte?",
+      "intro": "Vous pouvez demander à Numo9 de supprimer votre compte ({email}).",
+      "kept": "Les dossiers qu’une organisation doit conserver selon la loi (par exemple ses dossiers comptables et de paie) restent à cette organisation.",
+      "notNow": "Rien n’est supprimé tout de suite : vous pouvez continuer d’utiliser Numo9 jusqu’à ce que le soutien communique avec vous.",
+      "openTitle": "La demande no {number} est en cours de traitement",
+      "reason": "Pourquoi partez-vous?",
+      "request": "Demander la suppression du compte",
+      "sentBody": "Vous avez demandé le {date} la suppression de votre compte. Nous avons envoyé une confirmation à {email}; le soutien communiquera avec vous à cette adresse.",
+      "sentTitle": "Demande no {number} envoyée",
+      "title": "Supprimer votre compte Numo9",
+      "what": "Notre équipe de soutien confirme que la demande vient bien de vous, puis supprime votre compte et vos renseignements personnels dans un délai de 30 jours. Vous recevez un courriel maintenant et une fois la suppression faite."
+    },
     "guard": {
       "notInPackage": "Non compris dans votre forfait ({product})",
       "readOnly": "Cette organisation est en lecture seule. Vous pouvez encore tout consulter."
+    },
+    "menu": {
+      "settings": "Paramètres",
+      "settingsHint": "Langue, verrouillage, confidentialité, notifications, déconnexion",
+      "title": "Application"
     },
     "notifications": {
       "openHint": "La marque comme lue et l’ouvre",
@@ -18181,15 +18201,42 @@
       }
     },
     "settings": {
+      "accountTitle": "Compte",
+      "deleteAccount": "Supprimer mon compte",
+      "deleteAccountHint": "Demander à Numo9 de supprimer votre compte",
+      "helpTitle": "Aide",
+      "language": "Langue de l’application",
+      "languageHint": "Elle s’applique aussi à vos courriels et au site Web de Numo9.",
+      "languageNotSaved": "L’application a changé de langue, mais votre profil n’a pas pu être mis à jour. Réessayez plus tard.",
+      "languageTitle": "Langue",
       "loading": "Chargement…",
       "notSaved": "Votre choix n’a pas pu être enregistré. Réessayez.",
+      "notifications": "Types de notifications",
+      "notificationsHint": "Ce dont ce téléphone vous avise",
+      "notificationsTitle": "Notifications",
       "offline": "Connexion requise",
+      "opensBrowser": "Ouvre le site Web de Numo9 dans une fenêtre de navigateur",
+      "privacyPolicy": "Politique de confidentialité",
+      "privacyTitle": "Confidentialité",
+      "securityTitle": "Verrouillage de l’application",
       "showAmounts": "Afficher les montants sur l’écran verrouillé",
       "showAmountsHint": "Désactivé, les notifications affichent ••• au lieu des montants quand le téléphone est verrouillé.",
-      "showAmountsUnavailable": "Votre choix n’a pas pu être chargé."
+      "showAmountsUnavailable": "Votre choix n’a pas pu être chargé.",
+      "signOut": "Se déconnecter",
+      "signOutAll": "Se déconnecter de tous les appareils",
+      "signOutAllBody": "Tous les téléphones et tablettes connectés à l’application Numo9 avec votre compte sont déconnectés, celui-ci aussi. Pour mettre fin aux sessions des navigateurs Web, utilisez Sécurité sur le site Web de Numo9.",
+      "signOutAllFailed": "Certains appareils n’ont pas pu être déconnectés. Vérifiez votre connexion, puis réessayez.",
+      "signOutAllHint": "Met fin à vos sessions de l’application Numo9 sur tous les téléphones et tablettes",
+      "signOutAllTitle": "Se déconnecter de tous les appareils?",
+      "signOutBody": "Numo9 retire vos données de ce téléphone : les écrans enregistrés, ce qui attend d’être envoyé et vos recherches récentes.",
+      "signOutTitle": "Se déconnecter de Numo9?",
+      "support": "Joindre le soutien",
+      "supportHint": "Questions, problèmes, commentaires"
     },
     "titles": {
-      "notifications": "Paramètres des notifications"
+      "deleteAccount": "Supprimer mon compte",
+      "notifications": "Paramètres des notifications",
+      "settings": "Paramètres"
     }
   }
 }
