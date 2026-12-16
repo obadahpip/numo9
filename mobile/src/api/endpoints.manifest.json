@@ -283,6 +283,19 @@
       }
     },
     {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/me/uploads",
+      "scope": "org"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/me/uploads/{public_id}/finalize",
+      "scope": "org",
+      "ids": {
+        "public_id": "document"
+      }
+    },
+    {
       "method": "GET",
       "path": "/api/v1/o/{org}/entitlements",
       "scope": "org"

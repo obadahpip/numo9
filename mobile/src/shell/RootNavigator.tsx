@@ -22,6 +22,9 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["pay-stubs/[id]", "payStub"],
   ["slips/[id]", "slip"],
   ["leave/[id]", "leaveRequest"],
+  // Y-03: the leave form and balances set their own titles (<Stack.Screen options>).
+  ["leave/new", "leaveRequest"],
+  ["leave/balances", "leaveRequest"],
 ];
 
 export function RootNavigator() {

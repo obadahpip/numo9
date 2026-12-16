@@ -1279,7 +1279,7 @@
             "get": {
                 "operationId": "mobile_me_leave",
                 "description": "Mixin for self-service API views (module docstring).",
-                "summary": "Your balances, leave types, requests",
+                "summary": "Your balances (at the end of ?year=), leave types, requests",
                 "parameters": [
                     {
                         "in": "header",
@@ -1289,6 +1289,13 @@
                         },
                         "description": "Public id (UUID) of the active organisation.",
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "year",
+                        "schema": {
+                            "type": "integer"
+                        }
                     }
                 ],
                 "tags": [
@@ -1324,7 +1331,7 @@
             "get": {
                 "operationId": "mobile_me_leave_preview",
                 "description": "Mixin for self-service API views (module docstring).",
-                "summary": "Working days (no weekends, no stat holidays), balance",
+                "summary": "Working days (no weekends, no stat holidays), balance, overlap / past checks",
                 "parameters": [
                     {
                         "in": "header",
@@ -1475,7 +1482,8 @@
             },
             "post": {
                 "operationId": "mobile_me_leave_request_create",
-                "description": "Mixin for self-service API views (module docstring).",
+                "description": "``Idempotency-Key`` (the app's send queue sends one per draft, on every retry): the\nrequest made with that key is answered again instead of a second one.",
+                "summary": "Ask for time off; the same Idempotency-Key never makes a second request",
                 "parameters": [
                     {
                         "in": "header",
@@ -1494,17 +1502,17 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/LeaveInputRequest"
+                                "$ref": "#/components/schemas/LeaveCreateInputRequest"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/LeaveInputRequest"
+                                "$ref": "#/components/schemas/LeaveCreateInputRequest"
                             }
                         },
                         "multipart/form-data": {
                             "schema": {
-                                "$ref": "#/components/schemas/LeaveInputRequest"
+                                "$ref": "#/components/schemas/LeaveCreateInputRequest"
                             }
                         }
                     },
@@ -108270,6 +108278,59 @@
                 ],
                 "type": "string",
                 "description": "* `contact` - Contact\n* `demo` - Guided demo\n* `partner` - Accountant partnership\n* `newsletter` - Newsletter"
+            },
+            "LeaveCreateInputRequest": {
+                "type": "object",
+                "properties": {
+                    "policy": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "end_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "starts_afternoon": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "ends_morning": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "hours": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,4}(?:\\.\\d{0,2})?$",
+                        "nullable": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 500
+                    },
+                    "submit": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "attachments": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 5
+                    }
+                },
+                "required": [
+                    "end_date",
+                    "policy",
+                    "start_date"
+                ]
             },
             "LeaveInputRequest": {
                 "type": "object",

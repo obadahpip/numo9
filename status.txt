@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2490   Remaining: 297   Progress: 89.34%
+TOTAL ATOMIC TASKS: 2787   Completed: 2494   Remaining: 293   Progress: 89.49%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3270,10 +3270,10 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-03-T07 — Pay stub PDF download (offline), share, password-protected PDF option   [built: PdfActions saves the stub PDF on the device (expo-file-system), open/share without a connection; Jest covered; missing for ✅: a device check, and the password-protected PDF option (needs a runtime PDF encryption library — none in the backend runtime dependencies)]
 ✅ Y-03-T08 — Slips list (T4, T4A [v2.1]) by tax year, "Amended" label, availability message before issue ("Available by Feb 28")   [slips by tax year, Amended label, "Your 2026 tax slips will be here by February 28, 2027." before issue; pay.test]
 ✅ Y-03-T09 — Slip detail (box summary) + PDF view/download/share   [slip detail boxes equal the API, PDF save/share; pay.test]
-❌ Y-03-T10 — Leave balances screen: by type (vacation, sick, personal, statutory holiday info), accrual explanation, year selector
-❌ Y-03-T11 — Leave request form: type, date range with partial-day option, working-days calculation preview (excludes weekends and provincial statutory holidays), notes, attachment
-❌ Y-03-T12 — Leave request validation: insufficient balance warning, overlapping request, past-dated rules; offline draft via queue
-❌ Y-03-T13 — Leave requests list with status (Pending/Approved/Rejected/Cancelled), cancel pending request with Undo
+✅ Y-03-T10 — Leave balances screen: by type (vacation, sick, personal, statutory holiday info), accrual explanation, year selector   [leave balances by type, accrual explanation, statutory holiday info, year selector (backend ?year=); leave.test + pytest]
+✅ Y-03-T11 — Leave request form: type, date range with partial-day option, working-days calculation preview (excludes weekends and provincial statutory holidays), notes, attachment   [leave form: type, dates, half days, server working-days preview ("Uses 3 of 10 days"), notes, attachment upload; leave.test + pytest]
+✅ Y-03-T12 — Leave request validation: insufficient balance warning, overlapping request, past-dated rules; offline draft via queue   [server verdicts: insufficient balance and overlap block, past-dated warns; leave-draft send queue with one Idempotency-Key, server dedupes; leave.test + pytest]
+✅ Y-03-T13 — Leave requests list with status (Pending/Approved/Rejected/Cancelled), cancel pending request with Undo   [requests list with status chips; cancel with 5 s Undo, sent once; leave.test (fake timers)]
 ❌ Y-03-T14 — Expense claims list with status and reimbursement date
 ❌ Y-03-T15 — New expense claim: camera capture (reuses Y-02 capture components), amount, date, category, tax (G-02 default), project (J-01) optional, notes
 ❌ Y-03-T16 — Mileage claim: km entry or from/to with distance, CRA per-km rate from org settings, total preview, purpose

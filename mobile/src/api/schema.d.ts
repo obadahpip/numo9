@@ -446,7 +446,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Your balances, leave types, requests
+         * Your balances (at the end of ?year=), leave types, requests
          * @description Mixin for self-service API views (module docstring).
          */
         get: operations["mobile_me_leave"];
@@ -466,7 +466,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Working days (no weekends, no stat holidays), balance
+         * Working days (no weekends, no stat holidays), balance, overlap / past checks
          * @description Mixin for self-service API views (module docstring).
          */
         get: operations["mobile_me_leave_preview"];
@@ -488,7 +488,11 @@ export interface paths {
         /** @description Mixin for self-service API views (module docstring). */
         get: operations["mobile_me_leave_requests_list"];
         put?: never;
-        /** @description Mixin for self-service API views (module docstring). */
+        /**
+         * Ask for time off; the same Idempotency-Key never makes a second request
+         * @description ``Idempotency-Key`` (the app's send queue sends one per draft, on every retry): the
+         *     request made with that key is answered again instead of a second one.
+         */
         post: operations["mobile_me_leave_request_create"];
         delete?: never;
         options?: never;
@@ -25171,6 +25175,25 @@ export interface components {
          * @enum {string}
          */
         LeadRowTypeEnum: "contact" | "demo" | "partner" | "newsletter";
+        LeaveCreateInputRequest: {
+            /** Format: uuid */
+            policy: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** @default false */
+            starts_afternoon: boolean;
+            /** @default false */
+            ends_morning: boolean;
+            /** Format: decimal */
+            hours?: string | null;
+            /** @default  */
+            note: string;
+            /** @default true */
+            submit: boolean;
+            attachments?: string[];
+        };
         LeaveInputRequest: {
             /** Format: uuid */
             policy: string;
@@ -32811,7 +32834,9 @@ export interface operations {
     };
     mobile_me_leave: {
         parameters: {
-            query?: never;
+            query?: {
+                year?: number;
+            };
             header: {
                 /** @description Public id (UUID) of the active organisation. */
                 "X-Numo9-Org": string;
@@ -32905,9 +32930,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["LeaveInputRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["LeaveInputRequest"];
-                "multipart/form-data": components["schemas"]["LeaveInputRequest"];
+                "application/json": components["schemas"]["LeaveCreateInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeaveCreateInputRequest"];
+                "multipart/form-data": components["schemas"]["LeaveCreateInputRequest"];
             };
         };
         responses: {
