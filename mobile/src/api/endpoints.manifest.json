@@ -596,12 +596,6 @@
       }
     },
     {
-      "method": "GET",
-      "path": "/api/v1/o/{org}/my-permissions",
-      "scope": "org",
-      "note": "which invoice actions to show (Y-02-T13)"
-    },
-    {
       "method": "POST",
       "path": "/api/v1/o/{org}/invoices/{public_id}/online-payments/links/chain",
       "scope": "org",
