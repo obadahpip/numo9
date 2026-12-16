@@ -159,7 +159,13 @@ export async function renderApp({
   // and the session run on real timers (fake ones captured by a module in one test leave the
   // requests of the next test waiting on a clock nobody advances).
   process.env.EXPO_ROUTER_IMPORT_MODE = "sync";
-  const context = getMockContext({ appDir: APP_DIR, overrides: { _layout: TestRootLayout } });
+  const full = getMockContext({ appDir: APP_DIR, overrides: { _layout: TestRootLayout } });
+  // app/+native-intent.tsx is not a route (Metro's router context leaves it out; Expo Router
+  // calls it for system URLs — tests pass the rewritten URL, redirectLink(), as initialUrl).
+  const context = Object.assign((id: string) => full(id), {
+    ...full,
+    keys: () => full.keys().filter((key) => !key.includes("+native-intent")),
+  });
   const result = await render(<ExpoRoot context={context} location={initialUrl} />);
   return Object.assign(result, {
     queryClient,

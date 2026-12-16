@@ -16720,6 +16720,14 @@
       "organisationHint": "Ouvre la liste de vos organisations",
       "search": "Rechercher"
     },
+    "links": {
+      "fromRow": "Actuellement",
+      "none": "Aucune organisation",
+      "switchConfirm": "Passer à {org}",
+      "switchMessage": "{hasCurrent, select, yes {Ce lien concerne {org}. Vous travaillez actuellement dans {current}; changer d’organisation affichera plutôt les données de {org}.} other {Ce lien concerne {org}.}}",
+      "switchTitle": "Passer à {org}?",
+      "toRow": "Passer à"
+    },
     "orgSwitcher": {
       "current": "Organisation actuelle",
       "labels": {

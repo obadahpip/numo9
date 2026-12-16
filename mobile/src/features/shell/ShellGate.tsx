@@ -9,6 +9,7 @@ import { ScrollView, View } from "react-native";
 import { useSession } from "@/auth";
 import { QueryErrorView } from "@/errors";
 import { useT } from "@/i18n";
+import { usePendingLink } from "@/links/pending";
 import { EmptyState, SkeletonList, Text, useTheme } from "@/ui";
 
 import { OrgList } from "./OrgSwitcherSheet";
@@ -17,6 +18,7 @@ import { useShell } from "./ShellProvider";
 export function ShellGate() {
   const status = useSession((s) => s.status);
   const shell = useShell();
+  const pendingLink = usePendingLink((s) => s.path);
 
   if (status === "restoring") return null;
   if (status === "signedOut") return <Redirect href="/sign-in" />;
@@ -40,6 +42,8 @@ export function ShellGate() {
     case "chooseOrganisation":
       return <OrgChooserScreen />;
     case "ready":
+      // A record link that arrived before the app could open it (signed out, locked, starting).
+      if (pendingLink) return <Redirect href={pendingLink} />;
       return shell.homeRoute ? <Redirect href={shell.homeRoute} /> : <ShellLoading />;
   }
 }

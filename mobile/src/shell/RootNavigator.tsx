@@ -11,9 +11,22 @@ import { useT } from "@/i18n";
 
 import { SessionRouter } from "./SessionRouter";
 
+/** Record screens opened by links (app/<name>.tsx) and their header titles. */
+const RECORD_SCREENS: readonly [string, string][] = [
+  ["bills/[id]", "bill"],
+  ["expense-claims/[id]", "expenseClaim"],
+  ["tax-payments/[id]", "taxPayment"],
+  ["invoices/[id]", "invoice"],
+  ["captures/[id]", "captureReview"],
+  ["pay-stubs/[id]", "payStub"],
+  ["slips/[id]", "slip"],
+  ["leave/[id]", "leaveRequest"],
+];
+
 export function RootNavigator() {
   const status = useSession((s) => s.status);
   const t = useT("mobileShell.screens");
+  const tTitles = useT("mobileShell.placeholder.titles");
   const hasSession = status === "signedIn" || status === "locked";
 
   useEffect(() => {
@@ -35,6 +48,15 @@ export function RootNavigator() {
             name="notifications"
             options={{ headerShown: true, title: t("notifications") }}
           />
+          {/* Y-01-T28: record links, then the record screens they open. */}
+          <Stack.Screen name="org/[orgId]/[kind]/[id]" />
+          {RECORD_SCREENS.map(([name, titleKey]) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              options={{ headerShown: true, title: tTitles(titleKey) }}
+            />
+          ))}
         </Stack.Protected>
       </Stack>
     </>

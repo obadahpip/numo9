@@ -16720,6 +16720,14 @@
       "organisationHint": "Opens the list of your organisations",
       "search": "Search"
     },
+    "links": {
+      "fromRow": "Now",
+      "none": "No organisation",
+      "switchConfirm": "Switch to {org}",
+      "switchMessage": "{hasCurrent, select, yes {This link is for {org}. You’re working in {current} now — switching shows {org}’s data instead.} other {This link is for {org}.}}",
+      "switchTitle": "Switch to {org}?",
+      "toRow": "Switch to"
+    },
     "orgSwitcher": {
       "current": "Current organisation",
       "labels": {

@@ -33,6 +33,36 @@ export const BRAND = {
 /** iOS Face ID purpose string (Y-01-T19), shown by the system the first time Face ID is used. */
 export const FACE_ID_PURPOSE = "Numo9 uses Face ID to unlock the app instead of your password.";
 
+/**
+ * Y-01-T28: the web host whose links open in this build (iOS Associated Domains, Android App
+ * Links with autoVerify). The host serves /.well-known/apple-app-site-association and
+ * /.well-known/assetlinks.json (frontend, Q-04 web host). Development builds have none.
+ */
+export const LINK_HOSTS: Record<AppVariant, string | null> = {
+  development: null,
+  preview: "staging.numo9.ca",
+  production: "app.numo9.ca",
+};
+
+/** Paths that open in the app: record links (/org/…) and the web app's record pages (/o/…). */
+export const LINK_PATH_PREFIXES = ["/org/", "/o/"] as const;
+
+export function linkConfig(variant: AppVariant) {
+  const host = LINK_HOSTS[variant];
+  if (!host) return { associatedDomains: [], intentFilters: [] };
+  return {
+    associatedDomains: [`applinks:${host}`],
+    intentFilters: [
+      {
+        action: "VIEW",
+        autoVerify: true,
+        data: LINK_PATH_PREFIXES.map((pathPrefix) => ({ scheme: "https", host, pathPrefix })),
+        category: ["BROWSABLE", "DEFAULT"],
+      },
+    ],
+  };
+}
+
 export function appVariant(value: string | undefined): AppVariant {
   return value === "development" || value === "preview" ? value : "production";
 }
@@ -42,6 +72,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const bundleId = BUNDLE_IDS[variant];
   // The client's EAS project (Y-04-T03); absent locally, so updates stay off in dev builds.
   const easProjectId = process.env.EAS_PROJECT_ID;
+  const links = linkConfig(variant);
   return {
     ...config,
     name: NAMES[variant],
@@ -54,6 +85,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ios: {
       bundleIdentifier: bundleId,
       supportsTablet: true,
+      ...(links.associatedDomains.length > 0 ? { associatedDomains: links.associatedDomains } : {}),
       // One 1024 px master per appearance; Xcode derives every size (Y-04-T06).
       icon: {
         light: "./assets/icon.png",
@@ -63,6 +95,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       package: bundleId,
+      ...(links.intentFilters.length > 0 ? { intentFilters: links.intentFilters } : {}),
       // Store pre-flight (Y-04-T14): receipts are photos (no microphone) and nothing draws over
       // other apps; the library defaults would otherwise declare these permissions.
       blockedPermissions: [
@@ -128,6 +161,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(easProjectId ? { eas: { projectId: easProjectId } } : {}),
       variant,
       apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? null,
+      linkHost: LINK_HOSTS[variant],
       // Y-01-T30: the Sentry DSN (public by design; no DSN → telemetry off).
       sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? process.env.SENTRY_DSN ?? null,
     },
