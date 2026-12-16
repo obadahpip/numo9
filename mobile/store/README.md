@@ -27,14 +27,14 @@ tests/test_build_metadata.py             pytest: limits, platform rules, generat
 
 Rules the builder enforces:
 
-| Store | Field | Limit |
-|---|---|---|
-| App Store | name / subtitle | 30 / 30 |
-| App Store | keywords (commas count; no spaces after commas, no repeats, not the app name) | 100 |
-| App Store | promotional text | 170 |
-| App Store | description / what's new | 4,000 / 4,000 |
-| Google Play | title / short description | 30 / 80 |
-| Google Play | full description / what's new | 4,000 / 500 |
+| Store       | Field                                                                         | Limit         |
+| ----------- | ----------------------------------------------------------------------------- | ------------- |
+| App Store   | name / subtitle                                                               | 30 / 30       |
+| App Store   | keywords (commas count; no spaces after commas, no repeats, not the app name) | 100           |
+| App Store   | promotional text                                                              | 170           |
+| App Store   | description / what's new                                                      | 4,000 / 4,000 |
+| Google Play | title / short description                                                     | 30 / 80       |
+| Google Play | full description / what's new                                                 | 4,000 / 500   |
 
 Also: no empty field, no unresolved `{placeholder}`, `https://` URLs, and no other platform's
 names (no Android / Google Play on the App Store; no iPhone / iPad / iOS / Face ID / Touch ID /
@@ -55,11 +55,11 @@ Needs Fastlane (`gem install fastlane` or `brew install fastlane`; not a reposit
 and these environment variables — the GitHub secrets of the same names for the workflow; never
 commit them:
 
-| Variable | What it is | Who issues it |
-|---|---|---|
-| `ASC_KEY_ID`, `ASC_ISSUER_ID` | App Store Connect API key id and issuer id | Client's App Store Connect, Users and Access › Integrations (role App Manager) |
-| `ASC_KEY_P8` | Content of the `.p8` private key | same — downloadable once; keep in the client vault |
-| `PLAY_SERVICE_ACCOUNT_JSON` | Google Cloud service-account key (JSON) with Play Console access to the app (Release manager) | Client's Play Console, Users and permissions |
+| Variable                      | What it is                                                                                    | Who issues it                                                                  |
+| ----------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID` | App Store Connect API key id and issuer id                                                    | Client's App Store Connect, Users and Access › Integrations (role App Manager) |
+| `ASC_KEY_P8`                  | Content of the `.p8` private key                                                              | same — downloadable once; keep in the client vault                             |
+| `PLAY_SERVICE_ACCOUNT_JSON`   | Google Cloud service-account key (JSON) with Play Console access to the app (Release manager) | Client's Play Console, Users and permissions                                   |
 
 `DRY_RUN=1` maps to deliver `verify_only` and supply `validate_only`: the consoles check the text
 and nothing changes. Production metadata changes follow Plan §5.4 like releases: the project lead
