@@ -39,6 +39,8 @@ const RECORD_SCREENS: readonly [string, string][] = [
   // Y-03-T14…T18: your expense claims (titles set by the screens).
   ["claims/new", "mobileEmployee.claims.title"],
   ["claims/[id]", "mobileEmployee.claims.title"],
+  // Y-03-T21: add / edit a time entry.
+  ["time-entry", "mobileEmployee.time.title"],
 ];
 
 /** Y-02 owner screens with their own title namespace: [route, namespace.key]. */
