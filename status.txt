@@ -3245,7 +3245,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T38 — Loans list [v2.1]: loan cards with balance, rate, next payment date/amount, progress bar, YTD interest; gated without Finance   [loan cards from GET /api/v1/mobile/loans, balance = FN-03 GL liability (pytest tie-out), gated without Finance; loans.test]
 ✅ Y-02-T39 — Loan detail [v2.1]: amortisation schedule list (principal/interest split), past payments, total interest over term   [loan detail schedule: all 60 lines and total interest tie out to the cent against the API fixture; loans.test 7 + pytest]
 ✅ Y-02-T40 — Inventory insights [v2.1]: best-selling SKUs by quantity / revenue / margin toggle, period picker, sparkline, margin %   [best sellers by qty/revenue/margin, period picker, sparkline (?trend=1), equal to the H-09 report; insights.test 5 + pytest]
-❌ Y-02-T41 — Low-stock & reorder suggestions [v2.1] list with EOQ quantity; "Create PO draft" → API creates draft PO, opens web/mobile confirmation
+❌ Y-02-T41 — Low-stock & reorder suggestions [v2.1] list with EOQ quantity; "Create PO draft" → API creates draft PO, opens web/mobile confirmation   [built: reorder suggestions with EOQ → ConfirmSheet → POST inventory/reorder/purchase-orders draft POs → web link; reorder.test 3; missing for ✅: the staging run]
 ❌ Y-02-T42 — Notifications centre: list, unread, mark read, tap → deep link; notification preferences per type
 ❌ Y-02-T43 — Global search screen using A-09 (journals, accounts, contacts, invoices, bills, settings), grouped results, recents; offline disabled state
 ❌ Y-02-T44 — Settings: language, biometric timeout, privacy mode, notification types, lock-screen amounts toggle, sign out, sign out all devices, account-deletion request flow (store requirement)
