@@ -204,7 +204,9 @@ describe("timer (Y-03-T20)", () => {
     jest.setSystemTime(new Date("2026-12-16T15:30:00Z"));
     reloadTimers();
     await renderEmployeeApp("/me");
-    expect(await screen.findByTestId("home-timer-elapsed")).toHaveTextContent(/^1:(29:5\d|30:0\d)$/);
+    expect(await screen.findByTestId("home-timer-elapsed")).toHaveTextContent(
+      /^1:(29:5\d|30:0\d)$/,
+    );
     expect(screen.getByTestId("home-timer-project")).toHaveTextContent(
       "RENO-24 · Kitchen renovation",
     );
