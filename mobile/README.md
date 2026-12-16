@@ -117,3 +117,57 @@ language) and `reference` (the `X-Request-ID`, shown as the support reference):
 | 409                     | `ConflictError` — `latest` (body without detail/code, e.g. `version`), `etag`                                     |
 | 429                     | retried after `Retry-After` (or 1 s, 2 s) up to 2 times, ≤ 30 s each; then `RateLimitedError` (`retryAfterMs`)    |
 | 5xx, network (status 0) | `RetryableError` — not retried by the client (the caller or write queue decides)                                  |
+
+## Data layer: organisation state, query cache, send queue, connectivity (Y-01-T22…T25)
+
+ADR-0024: the app needs a connection. The query cache only speeds up start; the send queue only
+protects work already submitted; ledger actions are online-only.
+
+- **`@/state`** — `useOrgStore` (zustand, persisted in plain MMKV `numo9.state`):
+  `{ activeOrgId, role, setActiveOrg(orgId, role), clear() }`; `getActiveOrgId` is the API
+  client's `ActiveOrgGetter` (`createApiClient({ tokens, activeOrg: getActiveOrgId })`);
+  `useActiveOrgId()`. The role comes from `/api/v1/me/organisations` (`OrgRole`).
+- **`@/storage`** — `openEncryptedStorage(id)`: MMKV AES-256 with a random key created once and
+  kept in the secure store (`numo9.storage-key.v1`, `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY` so the
+  background flush can open it). The key store is the `SecureKeyProvider` interface; the default
+  is `expoSecureKeyProvider` (expo-secure-store), `setSecureKeyProvider()` replaces it.
+- **`@/query`** — `QueryProvider` (app root) restores the encrypted persisted cache
+  (`numo9.query-cache`, max age 24 h, discarded on a new app version) before queries run, then
+  saves it; `meta: { persist: false }` keeps a query off disk.
+  - Keys: **always** `orgKey(orgId, …)` → `["u", user, "o", org, …]` or `userKey(…)` →
+    `["u", user, …]`; `useOrgKey(…)` for the active organisation. The auth layer registers the
+    user with `setCurrentUserGetter(() => userId)` (unset → `"anon"`). No cross-org reuse.
+  - Stale times: `STALE_TIMES` / `staleTimeFor(kind)` — `live` 30 s, `list` 60 s, `detail` 30 s,
+    `reference` 15 min, `profile` 5 min, `document` 1 h; `orgQueryOptions({ orgId, kind, key,
+queryFn })`. Queries retry network / 5xx twice, never 4xx; mutations never retry.
+  - `useLastUpdated(queryKey)` → `{ updatedAt, label }`, label "Updated 10:42" /
+    "Mis à jour à 10 h 42" (phone's time zone).
+  - `purgeAll()` (sign out: cache in memory and on disk, send queue, active organisation),
+    `purgeOrg(orgId)` (organisation access removed: its cache and jobs).
+- **`@/queue`** — the persistent send queue (encrypted MMKV `numo9.send-queue`):
+  - Feature modules register a sender at import:
+    `registerJobHandler("expense-draft", ({ payload, orgId, headers }) => unwrap(api.POST(…, {
+params: { path: { org: orgId } }, body: payload, headers })))` — `headers` carries the job's
+    `Idempotency-Key`, created once at `enqueue()` and reused on every retry.
+  - `enqueue({ type, orgId, payload, description })`; types `capture-upload`, `expense-draft`,
+    `leave-draft`, `timesheet-entry`, `invoice-draft` (typed payloads by augmenting
+    `JobPayloads` in `@/queue/types`).
+  - Status `pending` → `sending` → `done`, or `failed` with `lastError` (server message, code,
+    reference). Network / 5xx / 429 / 401 retry with exponential backoff + jitter (2 s … 5 min,
+    8 attempts, then failed); other 4xx fail at once; `JobFailure(message, { retryable })` from a
+    handler decides itself. A job cut by an app kill restarts with the same key.
+  - Flush: on enqueue, on start / foreground and NetInfo reconnect (`QueueRuntime` in
+    `app/_layout.tsx`), on the next retry timer, and from the background task
+    `numo9.send-queue.flush` (expo-background-task, best effort ≥ 15 min).
+  - `useQueue()` → `{ items, counts }`, `useQueueCounts()`, `retryJob`, `removeJob`,
+    `flushQueue`, `clearQueue`, `removeOrgJobs`. Screen: `app/queue.tsx` (`QueueScreen`).
+- **`@/net`** — `useOnline()`, `isOnline()`, `onReconnect()`, `checkConnection()`;
+  `useOnlineAction()` → `{ online, disabledReason, guard }`: pass `disabledReason` to the
+  ledger action's `Button` / `ConfirmSheet` ("Needs connection") and wrap the handler in
+  `guard()`; nothing is queued. `<ConnectivityGate>` around each tab's content shows
+  `OfflineScreen` (items waiting + Retry) while offline.
+- Tests: `src/test/setup/20-mmkv.ts` (in-memory MMKV shared per id — `resetMockMMKV()`,
+  `mmkvEntries(id)` in `src/test/mmkv.ts`), `21-data-layer.ts` (NetInfo, secure store, task
+  manager, background task); `setNetworkOnline()` / `goOnline()` (`src/test/net.ts`);
+  `renderWithProviders(ui, { queryClient })` wraps a `QueryClientProvider` (fresh
+  `createTestQueryClient()` by default).

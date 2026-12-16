@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2467   Remaining: 320   Progress: 88.52%
+TOTAL ATOMIC TASKS: 2787   Completed: 2468   Remaining: 319   Progress: 88.55%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3187,7 +3187,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-01-T22 — Query layer: TanStack Query with MMKV encrypted persister (key from secure store), stale times per resource, "last updated" timestamp, purge on logout/org removal   [TanStack Query + encrypted MMKV persister (key in secure store), keys scoped by user + org, stale times, "Updated 10:42", purgeAll/purgeOrg; org store; query.test 11 + org.test 4]
 ✅ Y-01-T23 — Offline write queue: MMKV-backed queue of typed jobs (capture upload, expense draft, leave draft, timesheet entry, invoice draft) with idempotency key, retry with exponential backoff, per-item status, flush on NetInfo reconnect and background fetch   [persistent send queue (ADR-0024: durability while sending), idempotency key per job, backoff with jitter, flush on reconnect + background task; queue.test 10 — 3 offline jobs → 3 records, 0 duplicates]
 ✅ Y-01-T24 — Upload queue screen (list, retry, delete pending with confirm)   [QueueScreen + app/queue.tsx: status, failed reason, retry on tap, delete with ConfirmSheet; 5 RNTL tests]
-❌ Y-01-T25 — Online-only action guard hook useOnlineAction() → disables ledger-affecting buttons offline with explanation
+✅ Y-01-T25 — Online-only action guard hook useOnlineAction() → disables ledger-affecting buttons offline with explanation   [useOnline/useOnlineAction ("Needs connection"), ConnectivityGate full-screen offline state (ADR-0024); net.test 7]
 ❌ Y-01-T26 — Backend: push channel in A-07 notification service — PushChannel sending via Expo Push API (exponent_server_sdk), receipts check job (A-08), invalid-token cleanup, per-user per-type preferences, lock-screen privacy (amount-free default)
 ❌ Y-01-T28 — Deep links & universal links: numo9:// scheme + Associated Domains / App Links (files hosted by Q-04), router mapping, cross-org link → "Switch to Org X?" confirmation
 ❌ Y-01-T27 — Client push: permission prompt at a meaningful moment (after first approval or capture, not at launch), token registration, foreground handling, tap → deep link
