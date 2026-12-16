@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from django.core.management import call_command
 from django.test import Client
+from django.urls import get_resolver
 from freezegun import freeze_time
 
 from numo9.banking.services import create_bank_account
@@ -42,6 +43,9 @@ def _client(user: Any) -> Client:
 
 @pytest.fixture
 def listed() -> dict[str, Any]:
+    # Load the URLconf before the clock is frozen: a module it imports builds pydantic models,
+    # which can't be built under freezegun (FakeDate) — and a failed import breaks later tests.
+    get_resolver().url_patterns  # noqa: B018
     with freeze_time(NOW):
         books = sales_list_books()
     books["client"] = _client(books["owner"])
