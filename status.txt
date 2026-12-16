@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2505   Remaining: 282   Progress: 89.88%
+TOTAL ATOMIC TASKS: 2787   Completed: 2506   Remaining: 281   Progress: 89.92%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3238,7 +3238,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T31 — Share-sheet / Files import (iOS share extension via config plugin, Android intent filter) for PDFs and images   [built: Files/photos import, Open in Numo9 (iOS document types, Android VIEW intent) queued to the active org; shareImport.test 4; missing for ✅: device test from Mail/Files; iOS share extension and Android SEND need native modules not in the app]
 ✅ Y-02-T32 — Backend: resumable upload session POST /api/v1/documents/upload-sessions → S3 presigned parts, finalise triggers virus scan + E-05 extraction job   [resumable upload sessions (S3 multipart presigned parts, resume, complete → inbox + virus scan + E-05), 20 MB resume, >25 MB → 413, idempotent; pytest 5]
 ❌ Y-02-T33 — Upload via offline queue with progress, push "Receipt ready to review" when extraction completes   [built: capture-upload send-queue job (resumable session, part progress, resume after drop/app kill, 3 offline captures → 3 sessions, 0 duplicates), backend push "Receipt ready to review"; upload.test 10 + pytest 4; missing for ✅: the push arriving on a device]
-❌ Y-02-T34 — Capture review screen: extracted supplier/date/total/tax with confidence chips, low-confidence fields must be confirmed, choose Create bill / Create expense / Attach to existing
+✅ Y-02-T34 — Capture review screen: extracted supplier/date/total/tax with confidence chips, low-confidence fields must be confirmed, choose Create bill / Create expense / Attach to existing   [capture review: confidence chips, low-confidence field blocks Create until confirmed (gap-32), duplicate warning, create bill/expense/attach via E-05 endpoints; review.test 9]
 ❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff   [built: tax payments list/detail (owing by registration, countdown, web status names, confirmation number, Pay on web, gated); taxPayments.test 11; missing for ✅: the staging run (and the web hand-off is an in-app browser, no SSO for the mobile client)]
 ✅ Y-02-T36 — Subscription screen: package, products, renewal date, trial days left, grace/read-only state, founding badge, "Manage on web" (no in-app purchase)   [read-only subscription screen (trial days, founding badge, renewal, grace/read-only), no purchase link on either store build per store-checklist; subscription.test 8]
 ✅ Y-02-T37 — Feature matrix screen ("What's in my package") from U-01 export   [What's in my package matrix from /package-features equal to the web matrix; packageMatrix.test 5]

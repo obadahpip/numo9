@@ -841,6 +841,20 @@
         "record_type": "=purchases.Bill",
         "record_id": "bill"
       }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/files/attachments",
+      "scope": "org",
+      "note": "capture review: attach the receipt to an existing bill"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/capture/items/{public_id}/retry",
+      "scope": "org",
+      "ids": {
+        "public_id": "capture_item"
+      }
     }
   ]
 }
