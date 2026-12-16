@@ -16,7 +16,7 @@ import { createUpdateChecker, type UpdateChecker, type UpdatesApi } from "./upda
 /** How long the "ready" snackbar stays (it is not urgent; the update also applies at next start). */
 export const READY_SNACKBAR_MS = 15_000;
 
-export const expoUpdatesApi: UpdatesApi = {
+const expoUpdatesApi: UpdatesApi = {
   isEnabled: Updates.isEnabled,
   checkForUpdateAsync: () => Updates.checkForUpdateAsync(),
   fetchUpdateAsync: () => Updates.fetchUpdateAsync(),
