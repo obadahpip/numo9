@@ -198,6 +198,20 @@ def changes_data(event: AuditEvent, *, full: bool) -> list[dict[str, Any]]:
     return rows
 
 
+#: How the app's platforms read in "via Numo9 iOS 1.0.0" (Y-01-T33).
+CLIENT_PLATFORMS = {"ios": "iOS", "android": "Android"}
+
+
+def via_label(meta: Any) -> str | None:
+    """ "via Numo9 iOS 1.0.0" for an event made from the Numo9 app (``meta.client``), else None."""
+    client = (meta or {}).get("client") if isinstance(meta, dict) else None
+    if not isinstance(client, dict) or client.get("channel") != "mobile":
+        return None
+    platform = CLIENT_PLATFORMS.get(str(client.get("platform", "")), "")
+    name = " ".join(p for p in ("Numo9", platform, str(client.get("app_version") or "")) if p)
+    return str(_("via %(client)s")) % {"client": name}
+
+
 def _person(user: Any) -> dict[str, str] | None:
     if user is None:
         return None
@@ -217,6 +231,8 @@ def event_data(event: AuditEvent, *, full: bool = False) -> dict[str, Any]:
             "label": event.actor_label,
             "user": _person(event.actor_user) if event.actor_user_id else None,
             "impersonator": _person(event.impersonator) if event.impersonator_id else None,
+            # Y-01-T33: "via Numo9 iOS 1.0.0" when made from the app; null otherwise.
+            "via": via_label(event.meta),
             # N-10-T04: practice staff acting in the organisation, on behalf of their practice.
             "on_behalf_of": (event.meta or {}).get("on_behalf_of")
             if event.organisation_id is not None

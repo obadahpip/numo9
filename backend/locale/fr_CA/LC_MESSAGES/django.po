@@ -35105,3 +35105,6 @@ msgstr "Cet appareil ne peut pas recevoir de notifications poussées : il est d�
 
 msgid "Test push notification sent"
 msgstr "Notification poussée de test envoyée"
+
+msgid "via %(client)s"
+msgstr "via %(client)s"

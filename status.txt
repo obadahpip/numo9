@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2472   Remaining: 315   Progress: 88.70%
+TOTAL ATOMIC TASKS: 2787   Completed: 2473   Remaining: 314   Progress: 88.73%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3195,7 +3195,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-01-T30 — Telemetry: Sentry RN (errors, performance, release health), EAS source-map upload, PII scrubbing (amounts, names, emails, SIN patterns), user id hashed   [built: src/telemetry (Sentry init, PII scrubbing of amounts/names/emails/SIN/accounts/tokens, hashed user id), Sentry Expo plugin + Metro config; scrub.test 50 + sentry.test 8; missing for ✅: a test crash from a real EAS build seen symbolicated in Sentry]
 ✅ Y-01-T31 — Remote config + forced update screen + feature kill-switch HOC withFeature(flag)   [remote config from /api/v1/mobile/config, ForcedUpdateScreen, withFeature/useFeature kill-switch; remoteConfig.test 26 (raising min version shows the forced-update screen)]
 ✅ Y-01-T32 — Global error boundary + gated/permission/not-found screens; 402 renders GatedCard with product from response   [AppErrorBoundary (Try again + ref), GatedScreen (402 → "Included in Payroll", no redirect), PermissionScreen, NotFoundScreen, app/+not-found.tsx; errors.test 13 with MSW]
-❌ Y-01-T33 — Audit attribution: backend middleware records channel=mobile, device id, app version on A-04 entries for requests with X-Client mobile
+✅ Y-01-T33 — Audit attribution: backend middleware records channel=mobile, device id, app version on A-04 entries for requests with X-Client mobile   [X-Client middleware: channel=mobile, platform, app version, device id on A-04 entries; audit shows "via Numo9 iOS 1.0.0"; pytest 4]
 ❌ Y-01-T34 — Owner/employee dashboard minimal (Home placeholder with bank balances call) to satisfy foundation acceptance
 ❌ Y-01-T35 — Detox setup (iOS sim + Android emulator), staging-only fixture loader endpoint POST /api/v1/test/fixtures (disabled in prod by setting + IP allowlist), MSW for unit layer
 ❌ Y-01-T36 — Mobile tenant-isolation sweep: e2e script using the app's API client with user from Org 1 requesting every Org 2 resource id the app uses (invoices, bills, stubs, slips, documents, loans, items) → all 404; removed practice member → 404
