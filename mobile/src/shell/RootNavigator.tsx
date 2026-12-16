@@ -8,6 +8,7 @@ import { useEffect } from "react";
 
 import { useSession } from "@/auth";
 import { useT } from "@/i18n";
+import { PushRuntime } from "@/push";
 
 import { SessionRouter } from "./SessionRouter";
 
@@ -36,6 +37,7 @@ export function RootNavigator() {
   return (
     <>
       <SessionRouter />
+      <PushRuntime />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(auth)" />

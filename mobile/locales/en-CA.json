@@ -748,6 +748,11 @@
         "time": "Time"
       }
     },
+    "push": {
+      "channel": "Numo9 notifications",
+      "fallback": "New notification",
+      "open": "Open"
+    },
     "roleSwitcher": {
       "current": "{current, select, employee {Employee} other {Owner}}",
       "hint": "{next, select, employee {Shows your pay, requests and time as an employee} other {Shows the organisation’s sales, approvals and banking}}",

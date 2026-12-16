@@ -27,6 +27,8 @@ export interface SnackbarMessage {
   message: string;
   /** Shows "Undo"; called when tapped (before the timeout). */
   onUndo?: () => void;
+  /** Another action instead of "Undo" (e.g. "Open" on a push banner, Y-01-T27); uses onUndo. */
+  actionLabel?: string;
   /** Called when the snackbar goes away without Undo (commit the action then). */
   onTimeout?: () => void;
   durationMs?: number;
@@ -39,12 +41,13 @@ interface Shown extends SnackbarMessage {
 export interface SnackbarProps {
   message: string;
   onUndo?: () => void;
+  actionLabel?: string;
   onDismiss: () => void;
   testID?: string;
 }
 
 /** The bar itself (presentational). */
-export function Snackbar({ message, onUndo, onDismiss, testID }: SnackbarProps) {
+export function Snackbar({ message, onUndo, actionLabel, onDismiss, testID }: SnackbarProps) {
   const theme = useTheme();
   const t = useT("mobileUi.snackbar");
   return (
@@ -70,11 +73,11 @@ export function Snackbar({ message, onUndo, onDismiss, testID }: SnackbarProps) 
       </View>
       {onUndo ? (
         <Button
-          label={t("undo")}
+          label={actionLabel ?? t("undo")}
           variant="primary"
           fullWidth={false}
           onPress={onUndo}
-          icon="undo"
+          icon={actionLabel ? undefined : "undo"}
         />
       ) : null}
       <IconButton
@@ -153,6 +156,7 @@ export function SnackbarProvider({ children }: { children: ReactNode }) {
             message={current.message}
             onDismiss={() => finish(current, false)}
             onUndo={current.onUndo ? () => finish(current, true) : undefined}
+            actionLabel={current.actionLabel}
           />
         </View>
       ) : null}
