@@ -48,6 +48,7 @@ urlpatterns = [
     path(f"{BILL}/preview", api.BillPreviewView.as_view(), name="bill-preview"),
     path(f"{BILL}/submit", api.BillSubmitView.as_view(), name="bill-submit"),
     path(f"{BILL}/approve", api.BillApproveView.as_view(), name="bill-approve"),
+    path(f"{BILL}/reject", api.BillRejectView.as_view(), name="bill-reject"),
     path(f"{BILL}/void", api.BillVoidView.as_view(), name="bill-void"),
     path(f"{BILL}/release-holdback", api.BillReleaseHoldbackView.as_view(), name="bill-release"),
     path(

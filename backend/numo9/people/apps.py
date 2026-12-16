@@ -60,6 +60,16 @@ class PeopleConfig(AppConfig):
         # Accepting a self-service invitation links the worker it was sent for (M-06-T11).
         invitation_accepted.connect(on_invitation_accepted, dispatch_uid="people.self_service")
 
+        from django.db.models.signals import post_save
+
+        from numo9.purchases.models import Bill
+
+        from .self_service_notices import on_bill_saved
+
+        # Y-03-T23: self-service notifications (events registered on import); a paid
+        # reimbursement bill tells the claimant.
+        post_save.connect(on_bill_saved, sender=Bill, dispatch_uid="people.claim_reimbursed")
+
         # The workers' history in the audit viewer: ``?scope=people``.
         register_scope("people", PEOPLE_AUDIT_TYPES)
         SWEEP_FACTORIES["people.Worker"] = _sweep_worker

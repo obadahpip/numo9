@@ -9,6 +9,11 @@ whose bill approval limit covers it may approve (A-03).
 ``may_approve(bill, user)`` — whether ``user`` holds the routed role (always true when no rule
 matches); ``approve`` (E-02-T05) refuses anyone else with ``purchases.bill.not_routed_to_you``.
 ``submit(bill, user)`` — send a draft to Awaiting approval (who, when), with its routing.
+``reject(bill, user, reason)`` (Y-02-T26) — the approver's "Reject": a bill awaiting approval goes
+back to **Draft** for its writer to correct, with a required reason (audited
+``purchases.bill.rejected``, the reason in its meta). The approve rules on *who* apply — never
+the bill's writer or submitter (``purchases.bill.self_approval``), only the routed role's holders
+(``purchases.bill.not_routed_to_you``); the amount limit doesn't (sending back posts nothing).
 """
 
 from __future__ import annotations
@@ -128,6 +133,56 @@ def submit(bill: Bill, user: Any) -> Bill:
             obj=locked,
             changes={"status": [BillStatus.DRAFT, BillStatus.AWAITING_APPROVAL]},
             meta={"routing": routing.explanation, "total": f"{locked.total:.2f}"},
+            actor=person,
+        )
+        return locked
+
+
+#: Longest rejection reason kept (the audit meta).
+REASON_MAX = 2000
+
+
+def reject(bill: Bill, user: Any, reason: str) -> Bill:
+    """Send a bill awaiting approval back to Draft with a reason (module docstring)."""
+    from numo9.audit import service as audit
+
+    from .bill_posting import BillRefused
+
+    person = user if getattr(user, "is_authenticated", False) else None
+    reason = (reason or "").strip()
+    if not reason:
+        raise BillRefused(_("Say why the bill is rejected."), code="purchases.bill.reason_required")
+    with org_context(bill.organisation), transaction.atomic():
+        locked = Bill._base_manager.select_for_update().get(pk=bill.pk)
+        if locked.status != BillStatus.AWAITING_APPROVAL:
+            raise BillRefused(
+                _("%(bill)s isn't waiting for approval any more."),
+                code="purchases.bill.not_awaiting_approval",
+                params={"bill": str(locked)},
+            )
+        authors = {locked.created_by_id, locked.submitted_by_id} - {None}
+        if getattr(person, "pk", None) in authors:
+            raise BillRefused(
+                _("You wrote or submitted this bill: someone else must approve or reject it."),
+                code="purchases.bill.self_approval",
+            )
+        routing = route(locked)
+        if not may_approve(locked, person, routing):
+            raise BillRefused(
+                _("%(why)s: you aren't one of them."),
+                code="purchases.bill.not_routed_to_you",
+                params={"why": routing.explanation},
+            )
+        locked.status = BillStatus.DRAFT
+        locked.submitted_by = None
+        locked.submitted_at = None
+        locked.version += 1
+        locked.save()
+        audit.record(
+            "purchases.bill.rejected",
+            obj=locked,
+            changes={"status": [BillStatus.AWAITING_APPROVAL, BillStatus.DRAFT]},
+            meta={"reason": reason[:REASON_MAX], "total": f"{locked.total:.2f}"},
             actor=person,
         )
         return locked

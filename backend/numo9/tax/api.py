@@ -33,7 +33,8 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Count, Q
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
@@ -351,7 +352,17 @@ class TaxCodeListView(APIView):
 
     @requires_permission(TAX_VIEW.key)
     @requires_feature(CORE)
-    @extend_schema(operation_id="tax_codes_list", responses={200: dict})
+    @extend_schema(
+        operation_id="tax_codes_list",
+        parameters=[
+            OpenApiParameter("side", str, enum=list(TaxSide.values)),
+            OpenApiParameter("date", OpenApiTypes.DATE, description="Codes in effect that day."),
+            OpenApiParameter("q", str),
+            OpenApiParameter("archived", str, enum=["1"]),
+            OpenApiParameter("expired", str, enum=["1"]),
+        ],
+        responses={200: dict},
+    )
     def get(self, request: Request, org: Any) -> Response:
         ensure_tax_table(current_org())
         params = request.query_params

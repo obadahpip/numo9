@@ -9,12 +9,15 @@ receive money, transfers, journals, payments: anything that moved the account �
   credits, the same sign as ``ledger_balance``);
 - the journal (id, number, type, status), the contact, the description (the line's, else the
   journal's narration) and the reference (the bank transaction's, when it came from one), the
-  bank transaction id and whether it was voided.
+  bank transaction id and whether it was voided;
+- ``reconciled`` — the line is in an active reconciliation match (F-05), or dated on or before
+  the account's opening reconciled date (Y-02-T09: the mobile "unreconciled" filter).
 
 The running balance is computed over the **whole history** before filters apply, so a filtered
 list still shows true balances; with no filter the last row's balance equals the account's ledger
 balance. Filters: ``date_from`` / ``date_to``, ``contact`` (public id), ``amount_min`` /
-``amount_max`` (on the amount that moved, either side), ``status`` (``posted`` / ``reversed``).
+``amount_max`` (on the amount that moved, either side), ``status`` (``posted`` / ``reversed``),
+``direction`` (``in`` = received, ``out`` = spent) and ``reconciled`` (true / false) — Y-02-T09.
 
 ``export_register(bank, rows, fmt)`` writes the rows as CSV (UTF-8 with BOM, for Excel) or XLSX.
 """
@@ -49,6 +52,8 @@ class RegisterFilters:
     amount_min: Decimal | None = None
     amount_max: Decimal | None = None
     status: str | None = None
+    direction: str | None = None
+    reconciled: bool | None = None
 
     def match(self, row: dict[str, Any]) -> bool:
         amount = row["received"] or row["spent"]
@@ -59,6 +64,9 @@ class RegisterFilters:
             or (self.amount_min is not None and amount < self.amount_min)
             or (self.amount_max is not None and amount > self.amount_max)
             or (self.status and row["status"] != self.status)
+            or (self.direction == "in" and not row["received"])
+            or (self.direction == "out" and not row["spent"])
+            or (self.reconciled is not None and row["reconciled"] != self.reconciled)
         )
 
 
@@ -81,6 +89,8 @@ def register(bank: BankAccount, filters: RegisterFilters | None = None) -> list[
             if line.entry.source_type == SOURCE_TYPE and line.entry.source_id
         }
         txns = {str(t.public_id): t for t in BankTransaction.objects.filter(public_id__in=sources)}
+        matched = _reconciled_line_ids(bank, [line.id for line in lines])
+    opening = bank.reconciliation_opening_date
     rows: list[dict[str, Any]] = []
     balance = ZERO
     for line in lines:
@@ -109,11 +119,25 @@ def register(bank: BankAccount, filters: RegisterFilters | None = None) -> list[
                 "received": line.debit,
                 "spent": line.credit,
                 "balance": balance,
+                "reconciled": line.id in matched or (opening is not None and entry.date <= opening),
             }
         )
     if filters is not None:
         rows = [row for row in rows if filters.match(row)]
     return rows
+
+
+def _reconciled_line_ids(bank: BankAccount, ids: list[int]) -> set[int]:
+    """The ids among ``ids`` of journal lines in an active reconciliation match (F-05)."""
+    from .models import ReconciliationLedgerItem
+
+    if not ids:
+        return set()
+    return set(
+        ReconciliationLedgerItem.objects.filter(
+            organisation=bank.organisation, active=True, line_id__in=ids
+        ).values_list("line_id", flat=True)
+    )
 
 
 def _headers() -> list[str]:

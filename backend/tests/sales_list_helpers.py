@@ -56,6 +56,7 @@ EXPECTED_TABS = {
     "paid": (1, "113.00"),
     "credit_notes": (2, "169.50"),
     "void": (1, "226.00"),
+    "revised": (1, "1017.00"),  # p5, revised to 101-1 (Y-02-T12)
 }
 
 

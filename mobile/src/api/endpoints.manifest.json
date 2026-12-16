@@ -591,6 +591,32 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/o/{org}/my-permissions",
+      "scope": "org",
+      "note": "which invoice actions to show (Y-02-T13)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/online-payments/links/chain",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/invoices/{public_id}/reminders/send",
+      "scope": "org",
+      "ids": {
+        "public_id": "invoice"
+      },
+      "body": {
+        "language": "",
+        "dry_run": true
+      }
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/o/{org}/quotes",
       "scope": "org"
     },
@@ -641,15 +667,6 @@
     },
     {
       "method": "GET",
-      "path": "/api/v1/o/{org}/files/attachments",
-      "scope": "org",
-      "query": {
-        "record_type": "=bill",
-        "record_id": "bill"
-      }
-    },
-    {
-      "method": "GET",
       "path": "/api/v1/o/{org}/files/{public_id}/url",
       "scope": "org",
       "ids": {
@@ -693,6 +710,18 @@
       "body": {
         "reason": "Tenant sweep"
       }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/expense-claims/categories",
+      "scope": "org",
+      "note": "Y-03-T15 claim form: expense categories, purchase tax codes, G-02 default"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/time-entries/options",
+      "scope": "org",
+      "note": "Y-03-T15/T19/T20 projects and tasks (J-01)"
     },
     {
       "method": "GET",
@@ -816,6 +845,53 @@
       "scope": "org",
       "ids": {
         "public_id": "item"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/approvals",
+      "scope": "header"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mobile/approvals/bills/{public_id}",
+      "scope": "header",
+      "ids": {
+        "public_id": "bill"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/bills/{public_id}/reject",
+      "scope": "org",
+      "ids": {
+        "public_id": "bill"
+      },
+      "body": {
+        "reason": "Tenant sweep"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/files/attachments",
+      "scope": "org",
+      "query": {
+        "record_type": "=purchases.Bill",
+        "record_id": "bill"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/files/attachments",
+      "scope": "org",
+      "note": "capture review: attach the receipt to an existing bill"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/capture/items/{public_id}/retry",
+      "scope": "org",
+      "ids": {
+        "public_id": "capture_item"
       }
     }
   ]

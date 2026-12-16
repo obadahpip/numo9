@@ -24,7 +24,14 @@ customers), ``sales.invoices.write`` to pause an invoice's reminders or flag a d
   with their days (``sent`` / ``skipped`` / … from the log, ``due`` or ``upcoming``);
 - ``POST invoices/<id>/reminders/pause`` ``{paused}`` — pause or resume (``reminders``);
 - ``POST invoices/<id>/dispute`` ``{disputed, reason}`` — flag or resolve a dispute
-  (``disputes``, D-07-T07).
+  (``disputes``, D-07-T07);
+- ``POST invoices/<id>/reminders/send`` ``{language?, dry_run?}`` — a reminder sent by hand now
+  (Y-02-T21, ``reminder_runs.send_manual_reminder``): the template of the invoice's day, by email,
+  logged without a step. ``dry_run`` answers the preview only ``{eligible, reason, template,
+  offset_days, language, to, subject, text, html, amount_due, number}`` (200); a send answers
+  ``{"log": row, "reminders": the invoice's reminder state}`` (201). The eligibility rules
+  refuse with 400 ``sales.reminder.<reason>`` (paid, disputed, paused…) or
+  ``sales.reminder.no_email``. ``sales.invoices.send``.
 
 Refusals: ``400 {code, detail}`` with the ``sales.reminder.*`` / ``sales.dispute.*`` code.
 """
@@ -639,3 +646,55 @@ class InvoiceDisputeView(APIView):
         except LedgerError as error:
             return _refused(error)
         return Response(invoice_reminders(_invoice(public_id)))
+
+
+class ManualReminderSerializer(serializers.Serializer[Any]):
+    language = serializers.ChoiceField(
+        choices=["en-ca", "fr-ca"], required=False, allow_blank=True, default=""
+    )
+    dry_run = serializers.BooleanField(required=False, default=False)
+
+
+class InvoiceReminderSendView(APIView):
+    queryset = Invoice._base_manager.none()
+
+    @requires_permission(INVOICES_SEND.key)
+    @requires_feature(WRITE)
+    @extend_schema(
+        operation_id="invoices_reminders_send",
+        request=ManualReminderSerializer,
+        responses={200: OpenApiTypes.OBJECT, 201: OpenApiTypes.OBJECT},
+    )
+    def post(self, request: Request, org: Any, public_id: Any) -> Response:
+        from .reminder_runs import manual_reminder, send_manual_reminder
+
+        incoming = ManualReminderSerializer(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        data = incoming.validated_data
+        invoice = _invoice(public_id)
+        language = data["language"] or None
+        if data["dry_run"]:
+            planned = manual_reminder(invoice, language)
+            return Response(
+                {
+                    "eligible": planned.found.eligible and bool(planned.recipients),
+                    "reason": planned.found.reason or ("" if planned.recipients else "no_email"),
+                    "number": planned.found.number or invoice.number,
+                    "amount_due": _money(planned.found.amount_due),
+                    "template": planned.template,
+                    "offset_days": planned.offset_days,
+                    "language": planned.language,
+                    "to": list(planned.recipients),
+                    "subject": planned.subject,
+                    "text": planned.text,
+                    "html": planned.html,
+                }
+            )
+        try:
+            log = send_manual_reminder(invoice, language)
+        except LedgerError as error:
+            return _refused(error)
+        return Response(
+            {"log": log_row(log), "reminders": invoice_reminders(_invoice(public_id))},
+            status=status.HTTP_201_CREATED,
+        )

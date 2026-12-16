@@ -1,6 +1,6 @@
 // Y-01-T28: deep links and universal links — import from "@/links".
 export { LinkScreen } from "./LinkScreen";
-export { redirectLink } from "./nativeIntent";
+export { redirectLink, sharedFileRoute } from "./nativeIntent";
 export {
   LINK_HOSTS,
   LINK_KINDS,

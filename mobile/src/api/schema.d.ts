@@ -355,7 +355,10 @@ export interface paths {
         /** @description Mixin for self-service API views (module docstring). */
         get: operations["mobile_me_claims_list"];
         put?: never;
-        /** @description Mixin for self-service API views (module docstring). */
+        /**
+         * Create a claim; the same Idempotency-Key never makes a second one
+         * @description Mixin for self-service API views (module docstring).
+         */
         post: operations["mobile_me_claims_create"];
         delete?: never;
         options?: never;
@@ -676,7 +679,10 @@ export interface paths {
          */
         get: operations["mobile_me_timesheets_list"];
         put?: never;
-        /** @description Mixin for self-service API views (module docstring). */
+        /**
+         * Add a time entry; the same Idempotency-Key never makes a second one
+         * @description Mixin for self-service API views (module docstring).
+         */
         post: operations["mobile_me_timesheets_create"];
         delete?: never;
         options?: never;
@@ -767,6 +773,40 @@ export interface paths {
         };
         /** Organisations whose client portal I may open */
         get: operations["me_portal_organisations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bills and expense claims awaiting approval, and whether I may approve each */
+        get: operations["mobile_approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/approvals/bills/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One bill's approval state for me, and its history */
+        get: operations["mobile_bill_approval"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3076,6 +3116,23 @@ export interface paths {
         get: operations["bills_preview"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/o/{org}/bills/{public_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Send a bill awaiting approval back to Draft with a reason (Y-02-T26, ``routing.reject``). */
+        post: operations["bills_reject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9675,6 +9732,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["invoices_reminders_pause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/o/{org}/invoices/{public_id}/reminders/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["invoices_reminders_send"];
         delete?: never;
         options?: never;
         head?: never;
@@ -21934,6 +22007,11 @@ export interface components {
          * @enum {string}
          */
         BetterEnum: "higher" | "lower";
+        /** @description The approve options (documentation: the view reads them leniently). */
+        BillApproveRequest: {
+            with_variance?: boolean;
+            late_adjustment?: boolean;
+        };
         BillLineRequest: {
             /** Format: uuid */
             item?: string | null;
@@ -21975,6 +22053,9 @@ export interface components {
             billable_customer?: string | null;
             /** @default false */
             interest_included: boolean;
+        };
+        BillRejectRequest: {
+            reason: string;
         };
         BillRequest: {
             /** Format: uuid */
@@ -25465,6 +25546,12 @@ export interface components {
         ManifestInRequest: {
             manifest: unknown;
         };
+        ManualReminderRequest: {
+            /** @default  */
+            language: components["schemas"]["LanguageD90Enum"] | components["schemas"]["BlankEnum"];
+            /** @default false */
+            dry_run: boolean;
+        };
         MappingBulkRequest: {
             /** Format: date */
             effective_from?: string | null;
@@ -25478,15 +25565,6 @@ export interface components {
         MarkdownRequest: {
             items: components["schemas"]["PickRequest"][];
         };
-        /**
-         * @description * `code` - code
-         *     * `code_prefix` - code_prefix
-         *     * `amount` - amount
-         *     * `text` - text
-         *     * `similar` - similar
-         * @enum {string}
-         */
-        MatchEnum: "code" | "code_prefix" | "amount" | "text" | "similar";
         MatchInputRequest: {
             ledger_lines?: string[];
             invoices?: components["schemas"]["InvoiceTargetRequest"][];
@@ -25615,6 +25693,27 @@ export interface components {
             amount: string;
             count: number;
         };
+        MobileApprovalPerson: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        MobileApprovalPurchaseOrder: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+        };
+        MobileApprovalSupplier: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        MobileApprovals: {
+            /** Format: date */
+            as_of: string;
+            bills: components["schemas"]["MobileBillApprovals"];
+            expense_claims: components["schemas"]["MobileClaimApprovals"];
+        };
         MobileBankAccount: {
             /** Format: uuid */
             id: string;
@@ -25656,6 +25755,124 @@ export interface components {
             computed_at: string;
             /** @description Web path of the report the figure comes from. */
             href: string;
+        };
+        MobileBillApproval: {
+            /** Format: uuid */
+            id: string;
+            approval: components["schemas"]["MobileBillApprovalRow"] | null;
+            history: components["schemas"]["MobileBillHistoryEvent"][];
+        };
+        MobileBillApprovalRow: {
+            /** Format: uuid */
+            id: string;
+            /** @description Numo9's number; empty until approved. */
+            number: string;
+            supplier: components["schemas"]["MobileApprovalSupplier"];
+            supplier_invoice_no: string;
+            /** Format: date */
+            date: string;
+            /** Format: date */
+            due_date: string | null;
+            overdue: boolean;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            currency: string;
+            /** Format: date-time */
+            submitted_at: string | null;
+            submitted_by: components["schemas"]["MobileApprovalPerson"] | null;
+            created_by: components["schemas"]["MobileApprovalPerson"] | null;
+            /** @description I wrote or submitted it. */
+            mine: boolean;
+            can_approve: boolean;
+            blocked: (components["schemas"]["MobileBillApprovalRowBlockedEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            /** @description The routing explanation (E-02-T07); empty without a rule. */
+            routing: string;
+            /** @description Duplicate suspects (E-02-T03). */
+            duplicates: number;
+            duplicate_message: string | null;
+            match: components["schemas"]["MobileBillApprovalRowMatchEnum"];
+            purchase_order: components["schemas"]["MobileApprovalPurchaseOrder"] | null;
+            deep_link: string;
+            web_href: string;
+        };
+        /**
+         * @description * `self` - self
+         *     * `not_routed` - not_routed
+         *     * `no_limit` - no_limit
+         *     * `limit` - limit
+         * @enum {string}
+         */
+        MobileBillApprovalRowBlockedEnum: "self" | "not_routed" | "no_limit" | "limit";
+        /**
+         * @description * `none` - none
+         *     * `green` - green
+         *     * `amber` - amber
+         *     * `red` - red
+         * @enum {string}
+         */
+        MobileBillApprovalRowMatchEnum: "none" | "green" | "amber" | "red";
+        MobileBillApprovals: {
+            state: components["schemas"]["State0a6Enum"];
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            count: number;
+            results: components["schemas"]["MobileBillApprovalRow"][];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileBillHistoryEvent: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            at: string;
+            action: string;
+            /** @description created, updated, submitted, approved, rejected, voided… */
+            verb: string;
+            label: string;
+            /** @description Empty for Numo9 itself. */
+            actor: string;
+            reason: string | null;
+        };
+        MobileClaimApprovalRow: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            title: string;
+            claimant: components["schemas"]["MobileApprovalPerson"] | null;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            currency: string;
+            /** Format: date-time */
+            submitted_at: string | null;
+            receipts: number;
+            /** @description My own claim (claimant, writer or submitter). */
+            mine: boolean;
+            can_approve: boolean;
+            blocked: (components["schemas"]["MobileClaimApprovalRowBlockedEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            deep_link: string;
+            web_href: string;
+        };
+        /**
+         * @description * `self` - self
+         *     * `no_limit` - no_limit
+         *     * `limit` - limit
+         * @enum {string}
+         */
+        MobileClaimApprovalRowBlockedEnum: "self" | "no_limit" | "limit";
+        MobileClaimApprovals: {
+            state: components["schemas"]["State0a6Enum"];
+            /** @description Decimal string, 2 places (never a float). */
+            limit: string | null;
+            count: number;
+            results: components["schemas"]["MobileClaimApprovalRow"][];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
         };
         MobileConfig: {
             versions: components["schemas"]["Versions"];
@@ -25702,6 +25919,11 @@ export interface components {
             hire_date: string | null;
             /** Format: date */
             termination_date: string | null;
+            /** @description Title of your primary position today. */
+            position: string | null;
+            department: string | null;
+            /** @description Your manager's name (no other detail). */
+            manager: string | null;
             email: string;
             phone: string;
             address: {
@@ -29978,10 +30200,19 @@ export interface components {
             /** Format: date */
             date: string | null;
             url: string;
-            match: components["schemas"]["MatchEnum"];
+            match: components["schemas"]["RecordResultMatchEnum"];
             locked: boolean;
             reason: string;
         };
+        /**
+         * @description * `code` - code
+         *     * `code_prefix` - code_prefix
+         *     * `amount` - amount
+         *     * `text` - text
+         *     * `similar` - similar
+         * @enum {string}
+         */
+        RecordResultMatchEnum: "code" | "code_prefix" | "amount" | "text" | "similar";
         /**
          * @description * `unchecked` - Not checked yet
          *     * `ok` - Found and correct
@@ -33506,6 +33737,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MyPortalOrganisation"][];
+                };
+            };
+        };
+    };
+    mobile_approvals: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated lists (default all): bills, expense_claims. */
+                sections?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileApprovals"];
+                };
+            };
+        };
+    };
+    mobile_bill_approval: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileBillApproval"];
                 };
             };
         };
@@ -37302,10 +37582,23 @@ export interface operations {
                 date_from?: string;
                 date_to?: string;
                 /**
+                 * @description * `in` - in
+                 *     * `out` - out
+                 */
+                direction?: "in" | "out";
+                /**
                  * @description * `csv` - csv
                  *     * `xlsx` - xlsx
                  */
                 export?: "csv" | "xlsx";
+                limit?: number;
+                offset?: number;
+                /**
+                 * @description * `oldest` - oldest
+                 *     * `newest` - newest
+                 */
+                order?: "oldest" | "newest";
+                reconciled?: boolean | null;
                 /**
                  * @description * `posted` - posted
                  *     * `reversed` - reversed
@@ -37697,7 +37990,13 @@ export interface operations {
     };
     bank_transactions_list: {
         parameters: {
-            query?: never;
+            query?: {
+                bank_account?: string;
+                from?: string;
+                kind?: "receive" | "spend";
+                status?: "draft" | "posted" | "voided";
+                to?: string;
+            };
             header?: never;
             path: {
                 org: string;
@@ -37721,7 +38020,10 @@ export interface operations {
     bank_transactions_create: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Same key + same body within 24 h → the first response again. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 org: string;
             };
@@ -37803,7 +38105,23 @@ export interface operations {
     };
     bank_transactions_tax_default: {
         parameters: {
-            query?: never;
+            query: {
+                account?: string | null;
+                amount?: string | null;
+                contact?: string | null;
+                date: string;
+                /**
+                 * @description * `spend` - Spend money
+                 *     * `receive` - Receive money
+                 */
+                kind: "spend" | "receive";
+                /**
+                 * @description * `exclusive` - Tax exclusive
+                 *     * `inclusive` - Tax inclusive
+                 *     * `no_tax` - No tax
+                 */
+                tax_mode?: "exclusive" | "inclusive" | "no_tax";
+            };
             header?: never;
             path: {
                 org: string;
@@ -38318,7 +38636,13 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BillApproveRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BillApproveRequest"];
+                "multipart/form-data": components["schemas"]["BillApproveRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -38343,6 +38667,36 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    bills_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillRejectRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BillRejectRequest"];
+                "multipart/form-data": components["schemas"]["BillRejectRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -52314,7 +52668,7 @@ export interface operations {
                 /** @description e.g. -amount_due,customer */
                 sort?: string;
                 status?: string;
-                tab?: "all" | "awaiting_approval" | "awaiting_payment" | "credit_notes" | "draft" | "overdue" | "paid" | "void";
+                tab?: "all" | "awaiting_approval" | "awaiting_payment" | "credit_notes" | "draft" | "overdue" | "paid" | "revised" | "void";
             };
             header?: never;
             path: {
@@ -52998,6 +53352,46 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    invoices_reminders_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ManualReminderRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManualReminderRequest"];
+                "multipart/form-data": components["schemas"]["ManualReminderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -68717,7 +69111,14 @@ export interface operations {
     };
     tax_codes_list: {
         parameters: {
-            query?: never;
+            query?: {
+                archived?: "1";
+                /** @description Codes in effect that day. */
+                date?: string;
+                expired?: "1";
+                q?: string;
+                side?: "purchase" | "sales";
+            };
             header?: never;
             path: {
                 org: string;

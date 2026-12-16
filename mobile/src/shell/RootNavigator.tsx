@@ -29,6 +29,12 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["inventory/insights", "mobileMore.titles.insights"],
   ["inventory/reorder", "mobileMore.titles.reorder"],
   ["invoices/[id]", "invoice"],
+  // Y-02-T13: the invoice screens' targets (create / edit / send are placeholders, Y-02-T16…T18)
+  ["invoices/new", "invoice"],
+  ["invoices/[id]/edit", "invoice"],
+  ["invoices/[id]/send", "invoice"],
+  ["invoices/[id]/revisions/[revision]", "invoice"], // Y-02-T14: a superseded revision
+  ["invoices/[id]/pdf", "invoice"], // Y-02-T19: the PDF, saved on the phone
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],
   ["slips/[id]", "slip"],
@@ -36,6 +42,21 @@ const RECORD_SCREENS: readonly [string, string][] = [
   // Y-03: the leave form and balances set their own titles (<Stack.Screen options>).
   ["leave/new", "leaveRequest"],
   ["leave/balances", "leaveRequest"],
+  // Y-03-T14…T22: your expense claims, a time entry, your profile (titles set by the screens).
+  ["claims/new", "mobileEmployee.claims.title"],
+  ["claims/[id]", "mobileEmployee.claims.title"],
+  ["time-entry", "mobileEmployee.time.title"],
+  ["profile", "mobileEmployee.profile.title"],
+];
+
+/** Y-02 owner screens with their own title namespace: [route, namespace.key]. */
+const OWNER_SCREENS: readonly [string, string][] = [
+  ["needs-you", "mobileHome.titles.needsYou"],
+  ["banking/index", "mobileBanking.titles.accounts"],
+  ["banking/[id]", "mobileBanking.titles.transactions"],
+  ["bank-transactions/[id]", "mobileBanking.titles.transaction"],
+  ["spend-money", "mobileBanking.titles.spend"],
+  ["receive-money", "mobileBanking.titles.receive"],
 ];
 
 export function RootNavigator() {
@@ -44,6 +65,10 @@ export function RootNavigator() {
   const tTitles = useT("mobileShell.placeholder.titles");
   const tAll = useT();
   const title = (key: string) => (key.includes(".") ? tAll(key) : tTitles(key));
+
+  const tCapture = useT("mobileCapture.share");
+
+  const tScreens = useT();
   const hasSession = status === "signedIn" || status === "locked";
 
   useEffect(() => {
@@ -66,6 +91,15 @@ export function RootNavigator() {
             name="notifications"
             options={{ headerShown: true, title: t("notifications") }}
           />
+          {/* Y-02-T29 / T31: the receipt camera (full screen) and files handed over by other apps. */}
+          <Stack.Screen
+            name="capture-camera"
+            options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }}
+          />
+          <Stack.Screen
+            name="capture-import"
+            options={{ headerShown: true, title: tCapture("title") }}
+          />
           {/* Y-01-T28: record links, then the record screens they open. */}
           <Stack.Screen name="org/[orgId]/[kind]/[id]" />
           {RECORD_SCREENS.map(([name, titleKey]) => (
@@ -73,6 +107,13 @@ export function RootNavigator() {
               key={name}
               name={name}
               options={{ headerShown: true, title: title(titleKey) }}
+            />
+          ))}
+          {OWNER_SCREENS.map(([name, titleKey]) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              options={{ headerShown: true, title: tScreens(titleKey) }}
             />
           ))}
         </Stack.Protected>

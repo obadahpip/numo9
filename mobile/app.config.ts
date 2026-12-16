@@ -63,6 +63,41 @@ export function linkConfig(variant: AppVariant) {
   };
 }
 
+/**
+ * Y-02-T29 / T31: receipts — the camera and photo-library purpose strings, and the files other
+ * apps may hand to Numo9.
+ *
+ * - iOS: "Open in Numo9" / share-sheet "Copy to Numo9" from Files, Mail… for PDFs and images
+ *   (CFBundleDocumentTypes; LSSupportsOpeningDocumentsInPlace false, so iOS copies the file into
+ *   the app's Inbox and opens the app with its file:// URL). A share-extension target (the share
+ *   sheet's "Numo9" row with a compose UI) needs a native config plugin the app doesn't have —
+ *   the in-app Import (Files / photos) is that path.
+ * - Android: "Open with Numo9" (ACTION_VIEW, content:// URI) for PDFs and images. The share
+ *   sheet's ACTION_SEND puts the file in EXTRA_STREAM, which React Native's Linking can't read
+ *   without a native module — so SEND is not declared (Numo9 would appear in the sheet and receive
+ *   nothing).
+ */
+export const CAMERA_PURPOSE =
+  "Numo9 uses the camera to photograph receipts and bills for your organisation.";
+export const PHOTOS_PURPOSE =
+  "Numo9 opens your photos when you choose a picture of a receipt or bill to upload.";
+export const IMPORT_MIME_TYPES = ["application/pdf", "image/*"] as const;
+
+export const DOCUMENT_TYPES = [
+  {
+    CFBundleTypeName: "PDF document",
+    LSHandlerRank: "Alternate",
+    LSItemContentTypes: ["com.adobe.pdf"],
+  },
+  { CFBundleTypeName: "Image", LSHandlerRank: "Alternate", LSItemContentTypes: ["public.image"] },
+];
+
+export const OPEN_WITH_INTENT_FILTER = {
+  action: "VIEW",
+  data: IMPORT_MIME_TYPES.map((mimeType) => ({ scheme: "content", mimeType })),
+  category: ["DEFAULT"],
+};
+
 export function appVariant(value: string | undefined): AppVariant {
   return value === "development" || value === "preview" ? value : "production";
 }
@@ -86,6 +121,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       bundleIdentifier: bundleId,
       supportsTablet: true,
       ...(links.associatedDomains.length > 0 ? { associatedDomains: links.associatedDomains } : {}),
+      infoPlist: {
+        CFBundleDocumentTypes: DOCUMENT_TYPES,
+        LSSupportsOpeningDocumentsInPlace: false,
+      },
       // One 1024 px master per appearance; Xcode derives every size (Y-04-T06).
       icon: {
         light: "./assets/icon.png",
@@ -95,7 +134,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       package: bundleId,
-      ...(links.intentFilters.length > 0 ? { intentFilters: links.intentFilters } : {}),
+      intentFilters: [...links.intentFilters, OPEN_WITH_INTENT_FILTER],
       // Store pre-flight (Y-04-T14): receipts are photos (no microphone) and nothing draws over
       // other apps; the library defaults would otherwise declare these permissions.
       blockedPermissions: [
@@ -125,6 +164,24 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // the unlock marker lives in the keychain behind the current biometric set.
       ["expo-local-authentication", { faceIDPermission: FACE_ID_PURPOSE }],
       ["expo-secure-store", { faceIDPermission: FACE_ID_PURPOSE }],
+      // Y-02-T29: photos only — no microphone, no barcode scanner.
+      [
+        "expo-camera",
+        {
+          cameraPermission: CAMERA_PURPOSE,
+          microphonePermission: false,
+          recordAudioAndroid: false,
+          barcodeScannerEnabled: false,
+        },
+      ],
+      [
+        "expo-image-picker",
+        {
+          photosPermission: PHOTOS_PURPOSE,
+          cameraPermission: CAMERA_PURPOSE,
+          microphonePermission: false,
+        },
+      ],
       [
         "expo-notifications",
         {

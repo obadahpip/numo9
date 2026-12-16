@@ -1,2 +1,2 @@
-// Y-01-T28: invoice detail (placeholder until Y-02 replaces the screen in src/features/sales).
+// Y-01-T28, Y-02-T13: invoice detail (src/features/sales/invoices/InvoiceDetailScreen.tsx).
 export { InvoiceDetailScreen as default } from "@/features/sales";

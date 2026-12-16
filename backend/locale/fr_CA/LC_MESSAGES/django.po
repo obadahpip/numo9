@@ -35108,3 +35108,64 @@ msgstr "Notification poussée de test envoyée"
 
 msgid "via %(client)s"
 msgstr "via %(client)s"
+
+msgid "Receipt ready to review"
+msgstr "Reçu prêt à vérifier"
+
+#, python-format
+msgid "%(name)s was read. Check the highlighted fields, then create the bill or expense."
+msgstr "%(name)s a été lu. Vérifiez les champs en surbrillance, puis créez la facture fournisseur ou la dépense."
+
+msgid "Receipt couldn't be read"
+msgstr "Le reçu n’a pas pu être lu"
+
+#, python-format
+msgid "%(name)s couldn't be read. Open it to enter the details yourself or read it again."
+msgstr "%(name)s n’a pas pu être lu. Ouvrez-le pour saisir les détails vous-même ou relancer la lecture."
+
+msgid "Your pay stub is ready"
+msgstr "Votre talon de paie est prêt"
+
+#, python-format
+msgid "Pay date %(pay_date)s. Open it to see your pay and deductions."
+msgstr "Date de paie : %(pay_date)s. Ouvrez-le pour voir votre paie et vos retenues."
+
+#, python-format
+msgid "Your %(tax_year)s tax slips are ready"
+msgstr "Vos feuillets fiscaux %(tax_year)s sont prêts"
+
+#, python-format
+msgid "%(slips)s issued by %(organisation)s."
+msgstr "%(slips)s émis par %(organisation)s."
+
+#, python-format
+msgid "Your expense claim %(number)s was approved"
+msgstr "Votre demande de remboursement %(number)s a été approuvée"
+
+#, python-format
+msgid "%(person)s approved it. The reimbursement is on its way."
+msgstr "%(person)s l’a approuvée. Le remboursement suivra."
+
+#, python-format
+msgid "Your expense claim %(number)s was rejected"
+msgstr "Votre demande de remboursement %(number)s a été refusée"
+
+#, python-format
+msgid "%(person)s rejected it: %(reason)s"
+msgstr "%(person)s l’a refusée : %(reason)s"
+
+#, python-format
+msgid "Your expense claim %(number)s was reimbursed"
+msgstr "Votre demande de remboursement %(number)s a été remboursée"
+
+#, python-format
+msgid "Paid on %(date)s."
+msgstr "Payée le %(date)s."
+
+#, python-format
+msgid "Submit your timesheet for the week of %(week)s"
+msgstr "Soumettez votre feuille de temps de la semaine du %(week)s"
+
+#, python-format
+msgid "%(hours)s h are still to submit."
+msgstr "%(hours)s h restent à soumettre."

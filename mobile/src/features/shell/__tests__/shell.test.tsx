@@ -5,6 +5,7 @@ import { act, fireEvent, screen, waitFor } from "expo-router/testing-library";
 import { EMPLOYEE_TABS, OWNER_TABS, experiencesFor, tabsForRole } from "@/features/shell";
 import { useShellPrefs } from "@/shell";
 import { useOrgStore } from "@/state";
+import { invoiceListEndpoint } from "@/test/invoices";
 import { resetMockMMKV } from "@/test/mmkv";
 import { server } from "@/test/msw";
 import { goOnline } from "@/test/net";
@@ -53,7 +54,7 @@ describe("tabsForRole / experiencesFor", () => {
 
 describe("signed-in shell", () => {
   test("an owner sees the 5 owner tabs, Capture raised, and the header", async () => {
-    server.use(...shellEndpoints({ organisations: [organisation()] }));
+    server.use(...shellEndpoints({ organisations: [organisation()] }), invoiceListEndpoint());
     const { session } = await signedInSession();
     const app = await renderApp({ session });
 
@@ -69,8 +70,9 @@ describe("signed-in shell", () => {
 
     await fireEvent.press(screen.getByTestId("tab-sales"));
     await waitFor(() => expect(app.getPathname()).toBe("/sales"));
-    expect(screen.getByTestId("placeholder-sales")).toBeTruthy();
-  });
+    // Y-02-T12: the Sales tab is the invoices list.
+    expect(await screen.findByTestId("invoices-list")).toBeTruthy();
+  }, 20_000);
 
   test("an employee sees the 4 employee tabs", async () => {
     server.use(

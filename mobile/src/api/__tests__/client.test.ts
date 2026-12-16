@@ -65,6 +65,17 @@ test("X-Numo9-Org agrees with an organisation in the URL, or is left out", async
   expect(seen.map((r) => r.headers.get("x-numo9-org"))).toEqual([ORG, null]);
 });
 
+test("Y-02-T33: an organisation the caller names on a header-scoped URL is kept", async () => {
+  const seen = capture("get", "/api/v1/me/employee", {});
+  const api = createTestApiClient({ activeOrg: () => ORG });
+
+  // The active organisation is ORG; a queued upload of OTHER_ORG names its own.
+  await api.GET("/api/v1/me/employee", { params: { header: { "X-Numo9-Org": OTHER_ORG } } });
+  await api.GET("/api/v1/me/employee", { params: { header: { "X-Numo9-Org": ORG } } });
+
+  expect(seen.map((r) => r.headers.get("x-numo9-org"))).toEqual([OTHER_ORG, ORG]);
+});
+
 test("signed out: no Authorization header and no organisation", async () => {
   const seen = capture("get", "/api/v1/me", ME);
   const api = createTestApiClient({ tokens: fakeTokens(null, null) });

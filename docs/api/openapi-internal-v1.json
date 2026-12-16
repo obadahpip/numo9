@@ -926,6 +926,7 @@
             "post": {
                 "operationId": "mobile_me_claims_create",
                 "description": "Mixin for self-service API views (module docstring).",
+                "summary": "Create a claim; the same Idempotency-Key never makes a second one",
                 "parameters": [
                     {
                         "in": "header",
@@ -2182,6 +2183,7 @@
             "post": {
                 "operationId": "mobile_me_timesheets_create",
                 "description": "Mixin for self-service API views (module docstring).",
+                "summary": "Add a time entry; the same Idempotency-Key never makes a second one",
                 "parameters": [
                     {
                         "in": "header",
@@ -2565,6 +2567,109 @@
                                     "items": {
                                         "$ref": "#/components/schemas/MyPortalOrganisation"
                                     }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/mobile/approvals": {
+            "get": {
+                "operationId": "mobile_approvals",
+                "summary": "Bills and expense claims awaiting approval, and whether I may approve each",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "X-Numo9-Org",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Public id (UUID) of the active organisation.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "sections",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Comma-separated lists (default all): bills, expense_claims."
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MobileApprovals"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/mobile/approvals/bills/{public_id}": {
+            "get": {
+                "operationId": "mobile_bill_approval",
+                "summary": "One bill's approval state for me, and its history",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "X-Numo9-Org",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Public id (UUID) of the active organisation.",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "public_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MobileBillApproval"
                                 }
                             }
                         },
@@ -10705,6 +10810,19 @@
                     },
                     {
                         "in": "query",
+                        "name": "direction",
+                        "schema": {
+                            "enum": [
+                                "in",
+                                "out"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `in` - in\n* `out` - out"
+                    },
+                    {
+                        "in": "query",
                         "name": "export",
                         "schema": {
                             "enum": [
@@ -10715,6 +10833,38 @@
                             "minLength": 1
                         },
                         "description": "* `csv` - csv\n* `xlsx` - xlsx"
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 500,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "order",
+                        "schema": {
+                            "enum": [
+                                "oldest",
+                                "newest"
+                            ],
+                            "type": "string",
+                            "default": "oldest",
+                            "minLength": 1
+                        },
+                        "description": "* `oldest` - oldest\n* `newest` - newest"
                     },
                     {
                         "in": "path",
@@ -10733,6 +10883,14 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "reconciled",
+                        "schema": {
+                            "type": "boolean",
+                            "nullable": true
+                        }
                     },
                     {
                         "in": "query",
@@ -11551,6 +11709,32 @@
                 "operationId": "bank_transactions_list",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "bank_account",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "from",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "receive",
+                                "spend"
+                            ]
+                        }
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -11558,6 +11742,26 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "draft",
+                                "posted",
+                                "voided"
+                            ]
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "to",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
                     }
                 ],
                 "tags": [
@@ -11591,6 +11795,14 @@
             "post": {
                 "operationId": "bank_transactions_create",
                 "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Idempotency-Key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Same key + same body within 24 h → the first response again."
+                    },
                     {
                         "in": "path",
                         "name": "org",
@@ -11779,6 +11991,57 @@
                 "description": "``GET bank-transactions/tax-default`` (G-02-T09) ``?kind=&date=&account=&contact=\n&amount=&tax_mode=`` — the default code of a spend / receive line with why (explanation key\nand parameters, flags, warnings) and, with an amount, its tax portions.",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "account",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "amount",
+                        "schema": {
+                            "type": "string",
+                            "format": "decimal",
+                            "pattern": "^-?\\d{0,16}(?:\\.\\d{0,2})?$",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "contact",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "enum": [
+                                "spend",
+                                "receive"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `spend` - Spend money\n* `receive` - Receive money",
+                        "required": true
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -11786,6 +12049,21 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "tax_mode",
+                        "schema": {
+                            "enum": [
+                                "exclusive",
+                                "inclusive",
+                                "no_tax"
+                            ],
+                            "type": "string",
+                            "default": "exclusive",
+                            "minLength": 1
+                        },
+                        "description": "* `exclusive` - Tax exclusive\n* `inclusive` - Tax inclusive\n* `no_tax` - No tax"
                     }
                 ],
                 "tags": [
@@ -12916,6 +13194,25 @@
                 "tags": [
                     "v1"
                 ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BillApproveRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BillApproveRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BillApproveRequest"
+                            }
+                        }
+                    }
+                },
                 "security": [
                     {
                         "numo9MobileToken": []
@@ -12968,6 +13265,79 @@
                 "tags": [
                     "v1"
                 ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/o/{org}/bills/{public_id}/reject": {
+            "post": {
+                "operationId": "bills_reject",
+                "description": "Send a bill awaiting approval back to Draft with a reason (Y-02-T26, ``routing.reject``).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "org",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "public_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BillRejectRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BillRejectRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BillRejectRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
                 "security": [
                     {
                         "numo9MobileToken": []
@@ -44252,6 +44622,7 @@
                                 "draft",
                                 "overdue",
                                 "paid",
+                                "revised",
                                 "void"
                             ]
                         }
@@ -45808,6 +46179,88 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/o/{org}/invoices/{public_id}/reminders/send": {
+            "post": {
+                "operationId": "invoices_reminders_send",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "org",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "public_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualReminderRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualReminderRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualReminderRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -79598,6 +80051,35 @@
                 "operationId": "tax_codes_list",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "archived",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "1"
+                            ]
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "Codes in effect that day."
+                    },
+                    {
+                        "in": "query",
+                        "name": "expired",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "1"
+                            ]
+                        }
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -79605,6 +80087,24 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "side",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "purchase",
+                                "sales"
+                            ]
+                        }
                     }
                 ],
                 "tags": [
@@ -99282,6 +99782,18 @@
                 "type": "string",
                 "description": "* `higher` - higher\n* `lower` - lower"
             },
+            "BillApproveRequest": {
+                "type": "object",
+                "description": "The approve options (documentation: the view reads them leniently).",
+                "properties": {
+                    "with_variance": {
+                        "type": "boolean"
+                    },
+                    "late_adjustment": {
+                        "type": "boolean"
+                    }
+                }
+            },
             "BillLineRequest": {
                 "type": "object",
                 "properties": {
@@ -99366,6 +99878,18 @@
                         "default": false
                     }
                 }
+            },
+            "BillRejectRequest": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string",
+                        "maxLength": 2000
+                    }
+                },
+                "required": [
+                    "reason"
+                ]
             },
             "BillRequest": {
                 "type": "object",
@@ -108995,6 +109519,26 @@
                     "manifest"
                 ]
             },
+            "ManualReminderRequest": {
+                "type": "object",
+                "properties": {
+                    "language": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/LanguageD90Enum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "dry_run": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            },
             "MappingBulkRequest": {
                 "type": "object",
                 "properties": {
@@ -109046,17 +109590,6 @@
                 "required": [
                     "items"
                 ]
-            },
-            "MatchEnum": {
-                "enum": [
-                    "code",
-                    "code_prefix",
-                    "amount",
-                    "text",
-                    "similar"
-                ],
-                "type": "string",
-                "description": "* `code` - code\n* `code_prefix` - code_prefix\n* `amount` - amount\n* `text` - text\n* `similar` - similar"
             },
             "MatchInputRequest": {
                 "type": "object",
@@ -109450,6 +109983,74 @@
                     "label"
                 ]
             },
+            "MobileApprovalPerson": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name"
+                ]
+            },
+            "MobileApprovalPurchaseOrder": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "number": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "number"
+                ]
+            },
+            "MobileApprovalSupplier": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name"
+                ]
+            },
+            "MobileApprovals": {
+                "type": "object",
+                "properties": {
+                    "as_of": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "bills": {
+                        "$ref": "#/components/schemas/MobileBillApprovals"
+                    },
+                    "expense_claims": {
+                        "$ref": "#/components/schemas/MobileClaimApprovals"
+                    }
+                },
+                "required": [
+                    "as_of",
+                    "bills",
+                    "expense_claims"
+                ]
+            },
             "MobileBankAccount": {
                 "type": "object",
                 "properties": {
@@ -109571,6 +110172,402 @@
                     "negative",
                     "total",
                     "widget"
+                ]
+            },
+            "MobileBillApproval": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "approval": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileBillApprovalRow"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "history": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobileBillHistoryEvent"
+                        }
+                    }
+                },
+                "required": [
+                    "approval",
+                    "history",
+                    "id"
+                ]
+            },
+            "MobileBillApprovalRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "number": {
+                        "type": "string",
+                        "description": "Numo9's number; empty until approved."
+                    },
+                    "supplier": {
+                        "$ref": "#/components/schemas/MobileApprovalSupplier"
+                    },
+                    "supplier_invoice_no": {
+                        "type": "string"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "due_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "overdue": {
+                        "type": "boolean"
+                    },
+                    "amount": {
+                        "type": "string",
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "submitted_by": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileApprovalPerson"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "created_by": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileApprovalPerson"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "mine": {
+                        "type": "boolean",
+                        "description": "I wrote or submitted it."
+                    },
+                    "can_approve": {
+                        "type": "boolean"
+                    },
+                    "blocked": {
+                        "nullable": true,
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileBillApprovalRowBlockedEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/NullEnum"
+                            }
+                        ]
+                    },
+                    "limit": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "routing": {
+                        "type": "string",
+                        "description": "The routing explanation (E-02-T07); empty without a rule."
+                    },
+                    "duplicates": {
+                        "type": "integer",
+                        "description": "Duplicate suspects (E-02-T03)."
+                    },
+                    "duplicate_message": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "match": {
+                        "$ref": "#/components/schemas/MobileBillApprovalRowMatchEnum"
+                    },
+                    "purchase_order": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileApprovalPurchaseOrder"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "deep_link": {
+                        "type": "string"
+                    },
+                    "web_href": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "amount",
+                    "blocked",
+                    "can_approve",
+                    "created_by",
+                    "currency",
+                    "date",
+                    "deep_link",
+                    "due_date",
+                    "duplicate_message",
+                    "duplicates",
+                    "id",
+                    "limit",
+                    "match",
+                    "mine",
+                    "number",
+                    "overdue",
+                    "purchase_order",
+                    "routing",
+                    "submitted_at",
+                    "submitted_by",
+                    "supplier",
+                    "supplier_invoice_no",
+                    "web_href"
+                ]
+            },
+            "MobileBillApprovalRowBlockedEnum": {
+                "enum": [
+                    "self",
+                    "not_routed",
+                    "no_limit",
+                    "limit"
+                ],
+                "type": "string",
+                "description": "* `self` - self\n* `not_routed` - not_routed\n* `no_limit` - no_limit\n* `limit` - limit"
+            },
+            "MobileBillApprovalRowMatchEnum": {
+                "enum": [
+                    "none",
+                    "green",
+                    "amber",
+                    "red"
+                ],
+                "type": "string",
+                "description": "* `none` - none\n* `green` - green\n* `amber` - amber\n* `red` - red"
+            },
+            "MobileBillApprovals": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "$ref": "#/components/schemas/State0a6Enum"
+                    },
+                    "limit": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "count": {
+                        "type": "integer"
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobileBillApprovalRow"
+                        }
+                    },
+                    "gated": {
+                        "$ref": "#/components/schemas/MobileGate"
+                    },
+                    "forbidden": {
+                        "$ref": "#/components/schemas/MobileForbidden"
+                    },
+                    "error": {
+                        "$ref": "#/components/schemas/MobileSectionError"
+                    }
+                },
+                "required": [
+                    "count",
+                    "error",
+                    "forbidden",
+                    "gated",
+                    "limit",
+                    "results",
+                    "state"
+                ]
+            },
+            "MobileBillHistoryEvent": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "verb": {
+                        "type": "string",
+                        "description": "created, updated, submitted, approved, rejected, voided…"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "actor": {
+                        "type": "string",
+                        "description": "Empty for Numo9 itself."
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "action",
+                    "actor",
+                    "at",
+                    "id",
+                    "label",
+                    "reason",
+                    "verb"
+                ]
+            },
+            "MobileClaimApprovalRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "number": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "claimant": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileApprovalPerson"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "amount": {
+                        "type": "string",
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "receipts": {
+                        "type": "integer"
+                    },
+                    "mine": {
+                        "type": "boolean",
+                        "description": "My own claim (claimant, writer or submitter)."
+                    },
+                    "can_approve": {
+                        "type": "boolean"
+                    },
+                    "blocked": {
+                        "nullable": true,
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/MobileClaimApprovalRowBlockedEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/NullEnum"
+                            }
+                        ]
+                    },
+                    "limit": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "deep_link": {
+                        "type": "string"
+                    },
+                    "web_href": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "amount",
+                    "blocked",
+                    "can_approve",
+                    "claimant",
+                    "currency",
+                    "deep_link",
+                    "id",
+                    "limit",
+                    "mine",
+                    "number",
+                    "receipts",
+                    "submitted_at",
+                    "title",
+                    "web_href"
+                ]
+            },
+            "MobileClaimApprovalRowBlockedEnum": {
+                "enum": [
+                    "self",
+                    "no_limit",
+                    "limit"
+                ],
+                "type": "string",
+                "description": "* `self` - self\n* `no_limit` - no_limit\n* `limit` - limit"
+            },
+            "MobileClaimApprovals": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "$ref": "#/components/schemas/State0a6Enum"
+                    },
+                    "limit": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "count": {
+                        "type": "integer"
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobileClaimApprovalRow"
+                        }
+                    },
+                    "gated": {
+                        "$ref": "#/components/schemas/MobileGate"
+                    },
+                    "forbidden": {
+                        "$ref": "#/components/schemas/MobileForbidden"
+                    },
+                    "error": {
+                        "$ref": "#/components/schemas/MobileSectionError"
+                    }
+                },
+                "required": [
+                    "count",
+                    "error",
+                    "forbidden",
+                    "gated",
+                    "limit",
+                    "results",
+                    "state"
                 ]
             },
             "MobileConfig": {
@@ -109698,6 +110695,20 @@
                         "format": "date",
                         "nullable": true
                     },
+                    "position": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Title of your primary position today."
+                    },
+                    "department": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "manager": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Your manager's name (no other detail)."
+                    },
                     "email": {
                         "type": "string"
                     },
@@ -109748,6 +110759,7 @@
                     "address",
                     "approvals",
                     "changes",
+                    "department",
                     "direct_deposit",
                     "email",
                     "emergency_contact",
@@ -109758,10 +110770,12 @@
                     "legal_first_name",
                     "legal_last_name",
                     "legal_name",
+                    "manager",
                     "name",
                     "next_effective",
                     "pay_method",
                     "phone",
+                    "position",
                     "preferred_name",
                     "province_of_employment",
                     "status",
@@ -122039,7 +123053,7 @@
                         "type": "string"
                     },
                     "match": {
-                        "$ref": "#/components/schemas/MatchEnum"
+                        "$ref": "#/components/schemas/RecordResultMatchEnum"
                     },
                     "locked": {
                         "type": "boolean"
@@ -122061,6 +123075,17 @@
                     "type",
                     "url"
                 ]
+            },
+            "RecordResultMatchEnum": {
+                "enum": [
+                    "code",
+                    "code_prefix",
+                    "amount",
+                    "text",
+                    "similar"
+                ],
+                "type": "string",
+                "description": "* `code` - code\n* `code_prefix` - code_prefix\n* `amount` - amount\n* `text` - text\n* `similar` - similar"
             },
             "RecordStatusEnum": {
                 "enum": [

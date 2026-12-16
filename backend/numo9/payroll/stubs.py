@@ -354,7 +354,23 @@ def finish(batch: PayStubBatch) -> PayStubBatch:
             status=status,
         )
     _email(batch)
+    _notify(batch)
     return batch
+
+
+def _notify(batch: PayStubBatch) -> None:
+    """Y-03-T23: each employee told in the app / on their phone that the stub is ready (once).
+    Never fails the generation."""
+    import logging
+
+    from numo9.people.self_service_notices import stubs_ready
+
+    try:
+        stubs_ready(batch)
+    except Exception:  # noqa: BLE001 — logged; the stubs stay available in self-service
+        logging.getLogger("numo9.payroll.stubs").exception(
+            "payroll.stubs.notify_failed", extra={"batch": str(batch.public_id)}
+        )
 
 
 def _email(batch: PayStubBatch) -> None:

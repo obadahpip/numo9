@@ -19,7 +19,9 @@ open invoices (approved, sent, partially paid) owe anything.
 - ``awaiting_payment`` — posted and still open: approved, sent or partially paid;
 - ``overdue`` — open, due date **before today in the organisation's time zone** and an amount due
   above zero (the D-09 rule);
-- ``credit_notes`` — the credit notes (not deleted), listed in their own rows.
+- ``credit_notes`` — the credit notes (not deleted), listed in their own rows;
+- ``revised`` — invoices whose current revision is 1 or later (101-1…, the "Revised" badge),
+  voided ones only with "Show voided" (Y-02-T12: the mobile list's Revised filter).
 
 Each tab has a count and an amount: what is still owed for ``awaiting_payment`` and ``overdue``,
 the documents' totals for the others. Tab counts are the whole organisation's — the search and
@@ -71,6 +73,7 @@ TABS: tuple[str, ...] = (
     "paid",
     "credit_notes",
     "void",
+    "revised",
 )
 #: The overview's status tiles, in order (a subset of the tabs: the same numbers).
 TILES: tuple[str, ...] = ("draft", "awaiting_approval", "awaiting_payment", "overdue")
@@ -83,6 +86,7 @@ TAB_LABELS = {
     "paid": _("Paid"),
     "credit_notes": _("Credit notes"),
     "void": _("Void"),
+    "revised": _("Revised"),
 }
 #: Posted invoices that can still be owed money.
 OPEN_STATUSES = (InvoiceStatus.APPROVED, InvoiceStatus.SENT, InvoiceStatus.PARTIALLY_PAID)
@@ -237,6 +241,9 @@ class SalesListQuery:
             return Q(status__in=OPEN_STATUSES, due_date__lt=self.today, due__gt=0)
         if tab in ("draft", "awaiting_approval", "paid", "void"):
             return Q(status=tab)
+        if tab == "revised":
+            revised = Q(current_revision__revision__gte=1)
+            return revised if show_voided else revised & ~Q(status=InvoiceStatus.VOID)
         raise ListQueryError(
             _("There's no %(tab)s tab on the invoices list.") % {"tab": str(tab)[:40]},
             code="sales.list.bad_tab",
@@ -276,18 +283,19 @@ class SalesListQuery:
             "paid": summed(where(InvoiceStatus.PAID), "total"),
             "credit_notes": self._note_counts(),
             "void": summed(where(InvoiceStatus.VOID), "total"),
+            "revised": summed([r for r in shown if r["revised"]], "total"),
         }
 
     def _groups(self) -> list[dict[str, Any]]:
-        """Invoices (not deleted) counted and summed by status and whether overdue — the
-        ``tab_filter`` conditions in one pass. The credit notes applied are joined once,
-        aggregated per invoice (a hash join), not re-queried per row: on 10,000 invoices the
+        """Invoices (not deleted) counted and summed by status, whether overdue and whether
+        revised — the ``tab_filter`` conditions in one pass. The credit notes applied are joined
+        once, aggregated per invoice (a hash join), not re-queried per row: on 10,000 invoices the
         correlated sub-select of ``invoices()`` would cost 10,000 lookups (D-09-T11)."""
         from django.db import connection
 
         sql = """
             WITH inv AS (
-                SELECT i.status, i.due_date, i.total,
+                SELECT i.status, i.due_date, i.total, COALESCE(r.revision, 0) > 0 AS revised,
                     CASE WHEN i.status = ANY(%(open)s)
                         THEN GREATEST(i.total - i.amount_paid - COALESCE(c.credited, 0), 0)
                         ELSE 0 END AS due
@@ -296,12 +304,13 @@ class SalesListQuery:
                     SELECT invoice_id, SUM(amount) AS credited FROM sales_creditapplication
                     WHERE organisation_id = %(org)s AND reversed_at IS NULL GROUP BY invoice_id
                 ) c ON c.invoice_id = i.id
+                LEFT JOIN sales_invoicerevision r ON r.id = i.current_revision_id
                 WHERE i.organisation_id = %(org)s AND i.deleted_at IS NULL
             )
             SELECT status,
                 (status = ANY(%(open)s) AND due_date < %(today)s AND due > 0) AS late,
-                COUNT(*), COALESCE(SUM(total), 0), COALESCE(SUM(due), 0)
-            FROM inv GROUP BY 1, 2
+                revised, COUNT(*), COALESCE(SUM(total), 0), COALESCE(SUM(due), 0)
+            FROM inv GROUP BY 1, 2, 3
         """
         params = {
             "org": self.organisation.pk,
@@ -311,8 +320,15 @@ class SalesListQuery:
         with connection.cursor() as cursor:
             cursor.execute(sql, params)
             return [
-                {"status": status, "late": bool(late), "n": n, "total": total, "owed": owed}
-                for status, late, n, total, owed in cursor.fetchall()
+                {
+                    "status": status,
+                    "late": bool(late),
+                    "revised": bool(revised),
+                    "n": n,
+                    "total": total,
+                    "owed": owed,
+                }
+                for status, late, revised, n, total, owed in cursor.fetchall()
             ]
 
     def _note_counts(self) -> dict[str, Any]:

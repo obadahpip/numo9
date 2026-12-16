@@ -16836,6 +16836,99 @@
       "vacationPay": "Vacation pay held",
       "year": "Year"
     },
+    "claims": {
+      "detail": {
+        "approvedBy": "Approved by {name} on {date}",
+        "edit": "Edit",
+        "editResubmit": "Edit and resubmit",
+        "lines": "Receipts and trips",
+        "reason": "Reason: {reason}",
+        "receipt": "Receipt",
+        "rejected": "Rejected",
+        "rejectedBy": "Rejected by {name} on {date}",
+        "submittedOn": "Submitted on {date}",
+        "title": "Expense claim",
+        "trip": "Trip of {km} km"
+      },
+      "empty": "No expense claims yet. Add a receipt or a trip to start one.",
+      "filterAll": "All",
+      "filterLabel": "Show claims",
+      "form": {
+        "addReceipt": "Add a receipt",
+        "addTrip": "Add a trip",
+        "amount": "Amount (tax included)",
+        "category": "Category",
+        "chooseCategory": "Choose a category",
+        "chooseTax": "Choose a tax code",
+        "claimTitle": "What is this claim for?",
+        "confirmLines": "Receipts and trips",
+        "confirmMessage": "Your approver reviews the claim. You can't change it while it waits for approval.",
+        "confirmResubmitTitle": "Send this claim again?",
+        "confirmTitle": "Submit this claim?",
+        "confirmTitleRow": "Claim",
+        "date": "Date",
+        "defaultTitle": "Expenses of {date}",
+        "description": "Description",
+        "distance": "Distance (km)",
+        "estimate": "An estimate: the amount is confirmed when the claim is saved.",
+        "estimated": "Estimated amount",
+        "from": "From",
+        "km": "Kilometres driven",
+        "lineMileage": "Trip {number}",
+        "lineReceipt": "Receipt {number}",
+        "merchant": "Merchant",
+        "needsAmount": "Enter the amount of every receipt.",
+        "needsKm": "Enter the kilometres of every trip.",
+        "needsLine": "Add at least one receipt or trip.",
+        "noProject": "No project",
+        "notes": "Notes for your approver",
+        "project": "Project",
+        "purpose": "Purpose of the trip",
+        "queueDescription": "Expense claim: {title}",
+        "queued": "No connection: your claim is saved on this phone and sends when you’re back online.",
+        "rate": "CRA rate: {first} per km for the first {threshold} km of the year, then {second}",
+        "rateUnavailable": "The mileage rate couldn’t be loaded. The amount is worked out when the claim is saved.",
+        "rejectedReason": "Rejected: {reason}",
+        "removeLine": "Remove",
+        "resubmit": "Resubmit",
+        "resubmitted": "Claim sent again for approval.",
+        "route": "Enter where you drove from and to",
+        "saveDraft": "Save draft",
+        "saveFailed": "The claim couldn’t be saved. Try again.",
+        "saved": "Draft saved.",
+        "submit": "Submit",
+        "submitted": "Claim submitted for approval.",
+        "taxCode": "Tax",
+        "titleEdit": "Edit claim",
+        "titleNew": "New claim",
+        "to": "To",
+        "total": "Total",
+        "yearToDate": "{km, plural, one {# km} other {# km}} already claimed this year"
+      },
+      "newClaim": "New claim",
+      "newMileage": "Mileage claim",
+      "noneWithStatus": "No claim with this status",
+      "receipt": {
+        "camera": "Take photo",
+        "failed": "The photo couldn’t be added. Try again.",
+        "label": "Receipt photo",
+        "library": "Choose photo",
+        "permission": "Allow access to the camera or your photos in Settings to add a receipt.",
+        "preview": "Receipt photo",
+        "remove": "Remove"
+      },
+      "reimbursedOn": "Reimbursed on {date}",
+      "reimbursementDue": "Reimbursement expected by {date}",
+      "rowHint": "Opens the claim",
+      "status": "{status, select, draft {Draft} submitted {Submitted} approved {Approved} rejected {Rejected} paid {Reimbursed} other {{status}}}",
+      "title": "Expense claims",
+      "untitled": "Untitled claim",
+      "waiting": "{count, plural, one {# claim is waiting to send} other {# claims are waiting to send}}"
+    },
+    "ended": {
+      "readOnly": "You can still read your pay stubs and tax slips. New requests, claims and time entries aren’t available.",
+      "title": "Your employment here has ended."
+    },
     "form": {
       "after": "{after, plural, one {# day left after this request} other {# days left after this request}}",
       "attach": "Attach a document",
@@ -16904,6 +16997,27 @@
       "savedToast": "PDF saved on this phone.",
       "share": "Share PDF"
     },
+    "profile": {
+      "bankLabel": "Bank account ending in {digits}",
+      "bankPending": "Change waiting for HR: {account}",
+      "changeOnWeb": "To change your details, use self-service on the web.",
+      "department": "Department",
+      "email": "Email",
+      "emergencyNone": "No emergency contact on file.",
+      "employeeNumber": "Employee no. {number}",
+      "hired": "Hired",
+      "manager": "Manager",
+      "notSet": "Not set",
+      "open": "Your profile",
+      "phone": "Telephone",
+      "position": "Position",
+      "sinNote": "Your social insurance number (SIN) is never shown in the app.",
+      "td1": "TD1 forms",
+      "td1Federal": "Federal TD1 on file for {year}",
+      "td1None": "No TD1 on file for {year}: the basic personal amounts apply.",
+      "td1Provincial": "Provincial TD1 ({province}) on file for {year}",
+      "title": "Profile"
+    },
     "slips": {
       "notYet": "Your {year} tax slips will be here by {date}.",
       "pdfUnavailable": "There’s no PDF of this slip here yet. The boxes on screen are the ones your employer filed.",
@@ -16928,6 +17042,68 @@
       "employerNote": "Your employer pays these on top of your pay. Nothing here is taken from your pay.",
       "employerTitle": "Paid by your employer",
       "ytdShort": "YTD"
+    },
+    "time": {
+      "addEntry": "Add time",
+      "approvedLocked": "This week is approved: its time can’t be changed.",
+      "confirmEntries": "Entries",
+      "confirmMessage": "Your approver reviews the week. Submitted time can’t be changed unless it’s sent back.",
+      "confirmTitle": "Submit this week?",
+      "confirmWeek": "Week of",
+      "editHint": "Opens the entry to edit or delete it",
+      "empty": "No time logged this week.",
+      "entry": {
+        "chooseProject": "Choose a project",
+        "date": "Day",
+        "delete": "Delete",
+        "deleted": "Time entry deleted.",
+        "duration": "Hours",
+        "durationHint": "7.5, 7:30 or 7h30",
+        "durationInvalid": "Enter the time as 7.5, 7:30 or 7h30.",
+        "failed": "The time couldn’t be saved. Try again.",
+        "needsProject": "Choose a project.",
+        "noTask": "No task",
+        "notes": "Notes",
+        "project": "Project",
+        "queueDeleteDescription": "Delete time: {project}, {date}",
+        "queueDescription": "Time: {project}, {date}",
+        "queued": "No connection: saved on this phone, sends when you’re back online.",
+        "readOnly": "This entry is submitted or approved: it can’t be changed.",
+        "save": "Save",
+        "saved": "Time saved.",
+        "task": "Task",
+        "titleEdit": "Edit time",
+        "titleNew": "Add time"
+      },
+      "hoursLabel": "{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}",
+      "nextWeek": "Next week",
+      "previousWeek": "Previous week",
+      "submitFailed": "The week couldn’t be submitted. Try again.",
+      "submitWeek": "Submit week",
+      "submitted": "Week submitted for approval.",
+      "submittedLocked": "This week is submitted and waiting for approval.",
+      "title": "Timesheet",
+      "waiting": "{count, plural, one {# entry is waiting to send} other {# entries are waiting to send}}",
+      "week": "Week of {date}",
+      "weekStatus": "{status, select, draft {Draft} submitted {Submitted} approved {Approved} other {No time yet}}",
+      "weekTotal": "Week total"
+    },
+    "timer": {
+      "chooseProject": "Choose a project",
+      "elapsedLabel": "{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}} so far",
+      "noTask": "No task",
+      "notificationBody": "{project} since {time}",
+      "notificationTitle": "Timer running",
+      "project": "Project",
+      "queueDescription": "Timer: {project}, {duration}",
+      "queued": "No connection: the time is saved on this phone and sends when you’re back online.",
+      "recorded": "{duration} recorded on {project}.",
+      "since": "Started at {time}",
+      "start": "Start timer",
+      "stop": "Stop",
+      "stopFailed": "The time couldn’t be recorded. Add it from the Time tab.",
+      "task": "Task",
+      "title": "Timer"
     }
   },
   "mobileMore": {
@@ -17162,6 +17338,813 @@
     "web": {
       "openOnWeb": "Open on the web",
       "opensBrowser": "Opens the Numo9 website in a browser window"
+    }
+  },
+  "mobileApprovals": {
+    "attachments": {
+      "close": "Close",
+      "file": "File — download to open or share",
+      "image": "Photo — tap to view and zoom",
+      "none": "No document is attached.",
+      "openFailed": "{name} couldn’t be opened. Check your connection and try again.",
+      "openHint": "Downloads the file and opens the share sheet",
+      "openLabel": "Open {name}",
+      "opening": "Opening…",
+      "pdf": "PDF — download to open or share",
+      "shareUnavailable": "This phone can’t open or share files from Numo9.",
+      "viewHint": "Opens the photo full screen",
+      "viewLabel": "View {name}",
+      "zoomDouble": "Zoom in",
+      "zoomHint": "Pinch or double-tap to zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomReset": "Back to full size",
+      "zoomValue": "Zoom {percent, number}%"
+    },
+    "bill": {
+      "account": "{count, plural, one {Account} other {Accounts}}",
+      "accounts": "{count, plural, one {# account} other {# accounts}}",
+      "approvalTitle": "Approval",
+      "approvedBy": "Approved by {name} on {date}",
+      "attachments": "Attachments",
+      "dates": "Dated {date} · Due {due}",
+      "discount": "Discount",
+      "history": {
+        "by": "{name} · {date}",
+        "empty": "No history yet.",
+        "numo9": "Numo9",
+        "reason": "Reason: {reason}",
+        "title": "History",
+        "verbs": {
+          "approved": "Approved",
+          "created": "Created",
+          "deleted": "Deleted",
+          "rejected": "Rejected — sent back to draft",
+          "submitted": "Submitted for approval",
+          "updated": "Edited",
+          "voided": "Voided"
+        }
+      },
+      "holdback": "Holdback",
+      "lineNoDescription": "Line without a description",
+      "lines": "{count, plural, one {# line} other {# lines}}",
+      "match": {
+        "figures": "Ordered {ordered, number} · Received {received, number} · Billed {billed, number}",
+        "none": "No purchase order: nothing to match.",
+        "po": "Purchase order {po}",
+        "status": {
+          "amber": "Variance",
+          "green": "Matches",
+          "red": "Doesn’t match"
+        },
+        "title": "Purchase order and receipts"
+      },
+      "noAccount": "No account",
+      "noDue": "no due date",
+      "noNumber": "Numbered when approved",
+      "offline": "Approving needs a connection so everyone sees the same numbers. We’ll keep this bill open for you.",
+      "quantityPrice": "{quantity, number} × {price}",
+      "refresh": "Refresh the bill",
+      "someone": "someone",
+      "subtotal": "Subtotal",
+      "supplierInvoice": "Supplier invoice no.",
+      "supplierInvoiceNo": "Supplier invoice {number}",
+      "tax": "Tax",
+      "total": "Total",
+      "totals": "Totals"
+    },
+    "blocked": {
+      "limit": {
+        "bill": "You can approve bills up to {limit}. This bill is {amount} — ask an owner or admin to approve it.",
+        "claim": "You can approve expense claims up to {limit}. This claim is {amount} — ask an owner or admin to approve it."
+      },
+      "noLimit": {
+        "bill": "You don’t have an approval limit for bills, so you can’t approve this one ({amount}) — ask an owner or admin to approve it.",
+        "claim": "You don’t have an approval limit for expense claims, so you can’t approve this one ({amount}) — ask an owner or admin to approve it."
+      },
+      "notRouted": "{routing}: you aren’t one of them.",
+      "notRoutedPlain": "This bill is routed to other approvers.",
+      "reasonRequired": "Say why you’re rejecting it.",
+      "self": {
+        "bill": "You wrote or submitted this bill, so someone else has to approve it.",
+        "claim": "This is your own expense claim, so someone else has to approve it."
+      },
+      "variance": "The bill doesn’t match its purchase order and receipts. Review the match, then approve again to accept the variance."
+    },
+    "chips": {
+      "duplicate": "{count, plural, one {Possible duplicate} other {# possible duplicates}}",
+      "match": {
+        "amber": "PO {po}: variance",
+        "green": "PO {po}: matches",
+        "red": "PO {po}: doesn’t match"
+      },
+      "mine": "You created this",
+      "mineClaim": "Your claim",
+      "noLimit": "No approval limit",
+      "overLimit": "Over your limit of {limit}",
+      "receipts": "{count, plural, one {# receipt} other {# receipts}}",
+      "withinLimit": "Within your limit of {limit}"
+    },
+    "claim": {
+      "approvalTitle": "Approval",
+      "approvedBy": "Approved by {name} on {date}",
+      "distance": "{km, number} km",
+      "lines": "{count, plural, one {# expense} other {# expenses}}",
+      "noPermission": "Your role doesn’t include approving expense claims.",
+      "noReceipt": "No receipt attached",
+      "number": "Claim",
+      "offline": "Approving needs a connection so everyone sees the same numbers. We’ll keep this claim open for you.",
+      "receiptLine": "Receipt",
+      "refresh": "Refresh the claim",
+      "rejectedBy": "Rejected by {name} on {date}: {reason}",
+      "submitted": "Submitted by {name} on {date}",
+      "titleLabel": "Purpose",
+      "trip": "Trip: {from} → {to}"
+    },
+    "decision": {
+      "alreadyDecided": {
+        "bill": "Someone already approved or rejected this bill. We’ve loaded the latest.",
+        "claim": "Someone already approved or rejected this claim. We’ve loaded the latest."
+      },
+      "amount": "Amount",
+      "approve": "Approve",
+      "approveAmount": "Approve {amount}",
+      "approveMessage": {
+        "bill": "Approving posts the bill to your books and it becomes awaiting payment.",
+        "claim": "Approving creates the reimbursement owed to the employee."
+      },
+      "approveTitle": {
+        "bill": "Approve this bill?",
+        "claim": "Approve this expense claim?"
+      },
+      "approved": {
+        "bill": "Bill approved.",
+        "claim": "Expense claim approved."
+      },
+      "party": {
+        "bill": "Supplier",
+        "claim": "Employee"
+      },
+      "reasonNeeded": "Add a reason first",
+      "reject": "Reject",
+      "rejectMessage": {
+        "bill": "The bill goes back to draft for whoever entered it, with your reason.",
+        "claim": "The employee sees your reason and can correct and resubmit the claim."
+      },
+      "rejectTitle": {
+        "bill": "Reject this bill?",
+        "claim": "Reject this expense claim?"
+      },
+      "rejected": {
+        "bill": "Bill rejected and sent back to draft.",
+        "claim": "Expense claim rejected."
+      },
+      "varianceMessage": "This bill doesn’t fully match its purchase order and receipts. Approving accepts the variance."
+    },
+    "reasons": {
+      "hint": "Whoever entered it will see this.",
+      "label": "Reason",
+      "presets": {
+        "amountMismatch": "The amount doesn’t match the quote or purchase order",
+        "duplicate": "Duplicate — already entered",
+        "missingReceipt": "Missing receipt or invoice",
+        "notOurs": "Not our expense",
+        "wrongSupplier": "Wrong supplier"
+      },
+      "quickReplies": "Quick replies",
+      "useHint": "Uses this reason"
+    },
+    "row": {
+      "due": "Due {date}",
+      "noDueDate": "No due date",
+      "openBill": "Opens the bill with its attachment",
+      "openClaim": "Opens the claim with its receipts",
+      "overdue": "Overdue since {date}"
+    },
+    "tab": {
+      "bills": "Bills",
+      "claims": "Expense claims",
+      "empty": {
+        "bills": "No bills are waiting for approval.",
+        "claims": "No expense claims are waiting for approval.",
+        "title": "You’re all caught up"
+      },
+      "noneForRole": {
+        "body": "Your role doesn’t include approving bills or expense claims in this organisation.",
+        "title": "Nothing to approve"
+      },
+      "refresh": "Refresh approvals",
+      "segments": "What to approve"
+    }
+  },
+  "mobileCapture": {
+    "camera": {
+      "ask": {
+        "allow": "Allow camera",
+        "body": "Numo9 uses the camera to photograph receipts and bills. Nothing is recorded until you press the shutter.",
+        "title": "Allow the camera"
+      },
+      "close": "Close the camera",
+      "denied": {
+        "body": "Numo9 needs camera access to photograph receipts. Turn it on in Settings › Numo9 › Camera.",
+        "openSettings": "Open Settings",
+        "title": "Camera access is off"
+      },
+      "detectEdges": "Detect edges",
+      "error": "That photo couldn't be saved. Try again.",
+      "flash": {
+        "auto": "Flash auto",
+        "hint": "Changes the flash: off, on, auto",
+        "off": "Flash off",
+        "on": "Flash on"
+      },
+      "hint": "Fit the receipt inside the frame",
+      "review": {
+        "addPage": "Add page",
+        "cropToGuide": "Crop to frame",
+        "imageLabel": "Page {page} of the receipt",
+        "pages": "{count, plural, one {# page} other {# pages}}",
+        "retake": "Retake",
+        "rotate": "Rotate",
+        "use": "{count, plural, one {Use photo} other {Use # pages}}",
+        "wholePhoto": "Use whole photo"
+      },
+      "shutter": "Take photo",
+      "useFiles": "Import a file instead"
+    },
+    "hub": {
+      "actions": {
+        "import": {
+          "hint": "From Files, email attachments or your photos",
+          "title": "Import PDF or image"
+        },
+        "photo": {
+          "hint": "Photograph a receipt or bill",
+          "title": "Photo"
+        },
+        "receive": {
+          "hint": "Record money received into an account",
+          "title": "Receive money"
+        },
+        "spend": {
+          "hint": "Record a payment from a bank or cash account",
+          "title": "Spend money"
+        }
+      },
+      "import": {
+        "body": "PDFs and images up to 25 MB.",
+        "failed": "The files couldn't be opened. Try again.",
+        "files": "From Files",
+        "photos": "From photos",
+        "preparing": "Preparing the files…",
+        "refused": "{count, plural, one {{name} isn't a PDF or an image and wasn't imported.} other {# files aren't PDFs or images and weren't imported.}}",
+        "title": "Import a receipt or bill"
+      },
+      "intro": "Snap a receipt or bill, or import a PDF. Numo9 reads it and you confirm.",
+      "title": "Capture",
+      "uploads": {
+        "all": "See all",
+        "empty": "Nothing waiting. Captured receipts show here until they're uploaded.",
+        "progressLabel": "Upload of {name}",
+        "retry": "Try again",
+        "status": {
+          "done": "Uploaded — reading",
+          "duplicate": "Already in your documents",
+          "failed": "Couldn't upload",
+          "failedGeneric": "Numo9 couldn't accept this file.",
+          "pending": "Waiting to send",
+          "retrying": "Waiting — will try again",
+          "sending": "Uploading",
+          "sendingPercent": "Uploading {percent} %"
+        },
+        "title": "Uploads"
+      }
+    },
+    "review": {
+      "action": {
+        "attach": "Attach to existing",
+        "bill": "Create bill",
+        "expense": "Create expense",
+        "title": "What to do with it"
+      },
+      "attach": {
+        "chooseHint": "Attaches the receipt to this bill",
+        "confirm": "Attach receipt",
+        "confirmMessage": "The receipt is attached to the bill and leaves the capture inbox. The bill itself doesn't change.",
+        "confirmTitle": "Attach to bill {number}?",
+        "empty": "No bill found. Search by number, supplier or supplier invoice no.",
+        "intro": "Choose the bill this receipt belongs to.",
+        "search": "Search bills"
+      },
+      "band": {
+        "high": "High confidence",
+        "low": "Low confidence",
+        "medium": "Medium confidence"
+      },
+      "blocked": {
+        "lowConfidence": "{count, plural, one {Check the highlighted field first} other {Check the # highlighted fields first}}",
+        "missing": "Enter the {field} first"
+      },
+      "checked": "Checked",
+      "chooseDate": "Choose the date",
+      "confirm": {
+        "message": "The draft keeps this receipt attached. You can still change it before it's approved.",
+        "title": {
+          "bill": "Create this draft bill?",
+          "expense": "Create this draft expense claim?"
+        }
+      },
+      "dateLabel": "Date: {date}. Double-tap to change",
+      "done": {
+        "attach": "Receipt attached to bill {number}.",
+        "bill": "Draft bill created.",
+        "expense": "Draft expense claim created."
+      },
+      "draftRule": "Nothing is posted: Numo9 makes a draft with this receipt attached.",
+      "duplicate": {
+        "existing": "Bill {number} already has supplier invoice no. {invoice}.",
+        "title": "Possible duplicate"
+      },
+      "empty": "Not entered",
+      "errors": {
+        "generic": "That didn't work. Check the connection, then try again."
+      },
+      "failed": {
+        "body": "The receipt couldn't be read. Fill in the fields yourself, or read it again.",
+        "retry": "Read again",
+        "title": "Read failed — enter manually"
+      },
+      "handled": {
+        "confirmed": "This receipt was already confirmed",
+        "created": {
+          "asset": "A draft fixed asset was made from it.",
+          "bill": "A draft bill was made from it.",
+          "expense": "A draft expense claim was made from it."
+        },
+        "dismissed": "This receipt was taken out of the inbox",
+        "open": "Open the draft"
+      },
+      "invalidAmount": "Enter an amount such as 45.20",
+      "looksRight": "Looks right",
+      "looksRightHint": "Confirms {field} as read",
+      "lowDone": "Every highlighted field is checked.",
+      "lowHint": "Check this against the receipt, then correct it or confirm it.",
+      "lowSummary": "{count, plural, one {# field to check before you create anything} other {# fields to check before you create anything}}",
+      "reading": {
+        "body": "This takes a few seconds. We'll notify you when it's ready to review.",
+        "title": "Reading the receipt…"
+      },
+      "reference": "Ref: {code}",
+      "similar": {
+        "confirm": "It's a different bill — create it",
+        "message": "Numo9 found bills like this one:",
+        "title": "Looks like a bill already entered"
+      },
+      "submit": {
+        "bill": "Create draft bill",
+        "expense": "Create draft expense claim"
+      },
+      "supplier": {
+        "create": "Create supplier “{name}”",
+        "label": "Supplier",
+        "matched": "Matched",
+        "placeholder": "Choose a supplier",
+        "suggested": "Suggested"
+      }
+    },
+    "share": {
+      "body": "It goes to the documents inbox of {org}, where it's read like a captured receipt.",
+      "cancel": "Cancel",
+      "close": "Close",
+      "failed": "This file couldn't be opened. Try again, or import it from the Capture tab.",
+      "kind": {
+        "image": "Image",
+        "pdf": "PDF document"
+      },
+      "title": "Upload to Numo9",
+      "unsupported": {
+        "body": "Share a PDF or an image of a receipt or bill.",
+        "title": "Numo9 can't read this file"
+      },
+      "upload": "Upload to {org}"
+    },
+    "submit": {
+      "duplicate": {
+        "capturedRow": "Similar receipt captured",
+        "discarded": "Not uploaded.",
+        "message": "You captured a receipt that looks the same in this organisation. Upload it again only if it's a different receipt.",
+        "title": "This receipt looks familiar",
+        "uploadAnyway": "Upload anyway"
+      },
+      "failed": "{name} couldn't be prepared for upload. Try again.",
+      "queued": "{count, plural, one {Receipt queued for {org}. We'll tell you when it's ready to review.} other {# files queued for {org}. We'll tell you when they're ready to review.}}",
+      "tooLarge": "{name} is larger than 25 MB. Files up to 25 MB can be uploaded."
+    },
+    "upload": {
+      "expired": "This upload expired. Capture or import the receipt again.",
+      "fileMissing": "The file is no longer on this phone. Capture or import it again.",
+      "incomplete": "Some parts didn't arrive yet. Numo9 will try again."
+    }
+  },
+  "mobileHome": {
+    "aged": {
+      "noneOverdue": "Nothing overdue",
+      "open": "{count, plural, =0 {Nothing open} one {# open} other {# open}}",
+      "overdue": "{count, plural, one {# overdue} other {# overdue}}",
+      "overdueLabel": "{count, plural, =0 {Nothing overdue} one {# overdue, {amount}} other {# overdue, {amount}}}",
+      "totalLabel": "Total {amount}, {count, plural, =0 {nothing open} one {# open} other {# open}}"
+    },
+    "bank": {
+      "seeAll": "All accounts",
+      "seeAllHint": "Opens the bank accounts list"
+    },
+    "billsToPay": {
+      "title": "Bills to pay"
+    },
+    "card": {
+      "error": "This card couldn’t be loaded. Try again.",
+      "forbidden": "Your role doesn’t include what this card shows."
+    },
+    "invoicesOwed": {
+      "title": "Invoices owed to you"
+    },
+    "loans": {
+      "active": "{count, plural, one {# active loan} other {# active loans}}",
+      "dueThisWeek": "{count, plural, one {# payment due this week} other {# payments due this week}}",
+      "nextPayment": "Next payment {date}",
+      "overdue": "{count, plural, one {# payment overdue} other {# payments overdue}}",
+      "title": "Loans"
+    },
+    "money": {
+      "detailLabel": "{month}: money in {in}, money out {out}, net {net}",
+      "detailTitle": "{month} {year}",
+      "in": "Money in",
+      "monthHint": "Shows this month’s details",
+      "monthSummary": "{month}: in {in}, out {out}",
+      "net": "Net",
+      "out": "Money out",
+      "title": "Money in and out",
+      "totalIn": "In, last {count, plural, one {month} other {# months}}",
+      "totalOut": "Out, last {count, plural, one {month} other {# months}}",
+      "totalsLabel": "Last {count, plural, one {month} other {# months}}: in {in}, out {out}"
+    },
+    "needsYou": {
+      "approve": "Approve",
+      "caughtUp": "You’re all caught up",
+      "caughtUpBody": "Nothing needs you right now. New bills, claims and tax dates will show up here.",
+      "confirm": {
+        "amount": "Amount",
+        "due": "Due",
+        "from": "From",
+        "message": "You’ll see the details and attachments, then confirm the approval there. Nothing is approved yet.",
+        "review": "Review and approve",
+        "title": {
+          "bill_approval": "Approve this bill?",
+          "expense_claim_approval": "Approve this expense claim?"
+        },
+        "what": "Item"
+      },
+      "count": "{count, plural, one {# item needs you} other {# items need you}}",
+      "due": "Due {date}",
+      "group": {
+        "bill_approval": "Bills to approve",
+        "capture_review": "Receipts to review",
+        "expense_claim_approval": "Expense claims to approve",
+        "invoice_revised": "Revised invoices",
+        "tax_due": "Tax due soon"
+      },
+      "open": "Open",
+      "overdueSince": "Overdue since {date}",
+      "partial": "{count, plural, one {One kind of item couldn’t be loaded. Pull down to try again.} other {# kinds of items couldn’t be loaded. Pull down to try again.}}",
+      "refresh": "Refresh",
+      "seeAll": "See all {count}",
+      "snooze": "Snooze 1 day",
+      "snoozed": "Snoozed until tomorrow: {title}",
+      "swipeHint": "Swipe right to {action}, left to snooze for a day",
+      "title": "Needs you",
+      "type": {
+        "bill_approval": "Bill to approve",
+        "capture_review": "Receipt to review",
+        "expense_claim_approval": "Expense claim to approve",
+        "invoice_revised": "Invoice revised",
+        "tax_due": "Tax due"
+      }
+    },
+    "sku": {
+      "lowStock": "{count, plural, one {# item low on stock} other {# items low on stock}}",
+      "period": "{from} to {to}",
+      "rank": "{rank}. {name}",
+      "title": "Top items by margin"
+    },
+    "taxDue": {
+      "dueIn": "{count, plural, one {Due in # day} other {Due in # days}}",
+      "dueToday": "Due today",
+      "more": "{count, plural, one {# more payment due} other {# more payments due}}",
+      "nextLabel": "{label}, {amount}, {when}, {date}",
+      "none": "No tax payment due",
+      "overdueBy": "{count, plural, one {Overdue by # day} other {Overdue by # days}}",
+      "title": "Tax due"
+    },
+    "titles": {
+      "needsYou": "Needs you"
+    }
+  },
+  "mobileBanking": {
+    "accounts": {
+      "emptyBody": "Add your bank, cash, credit card or line of credit accounts on the web. You can record spend and receive money here as soon as one exists — no bank feed needed.",
+      "emptyTitle": "No bank account yet",
+      "negative": "Negative",
+      "negativeBank": "The books show more money out than in. If the bank account isn’t overdrawn, a deposit is probably missing in Numo9 — record it with Receive money.",
+      "negativeCash": "Cash on hand can’t be negative. Record who funded the spending (for example an owner’s contribution), or correct a payment that came from another account.",
+      "negativeTitle": "{name} is below zero: {amount}",
+      "openHint": "Opens the account’s transactions",
+      "owed": "Owed",
+      "receive": "Receive money",
+      "refresh": "Refresh",
+      "setUpOnWeb": "Set up on the web",
+      "spend": "Spend money"
+    },
+    "detail": {
+      "bankAccount": "Bank account",
+      "contact": "Contact",
+      "date": "Date",
+      "journal": "Journal",
+      "lineTax": "{code}: tax {amount}",
+      "lines": "Lines",
+      "overrideBody": "{by} recorded it although the account went below zero: “{reason}”",
+      "overrideTitle": "Recorded below zero",
+      "posted": "Posted",
+      "receive": "Receive money",
+      "reference": "Reference",
+      "spend": "Spend money",
+      "subtotal": "Subtotal",
+      "tax": "Tax",
+      "total": "Total",
+      "voided": "Voided"
+    },
+    "form": {
+      "account": "Account",
+      "amount": "Amount",
+      "amountHint": "The total that left or reached the account, tax included",
+      "attach": {
+        "camera": "Take photo",
+        "cameraDenied": "Numo9 needs camera access to photograph receipts. Turn it on in Settings.",
+        "library": "Choose photo",
+        "libraryDenied": "Numo9 needs access to your photos to attach a receipt. Turn it on in Settings.",
+        "remove": "Remove {name}",
+        "retry": "Upload {name} again",
+        "settings": "Settings",
+        "status": {
+          "done": "Attached",
+          "failed": "Failed",
+          "uploading": "Uploading"
+        },
+        "title": "Receipts",
+        "waiting": "Wait for the receipts to finish uploading"
+      },
+      "chooseBank": "Choose a bank or cash account",
+      "chooseExpense": "Choose an expense account",
+      "chooseRevenue": "Choose a revenue account",
+      "confirm": {
+        "message": "It posts to the books at once. You can void it later from the web.",
+        "receiveTitle": "Record this money received?",
+        "record": "Record",
+        "recordAnyway": "Record with this reason",
+        "spendTitle": "Record this payment?"
+      },
+      "date": "Date",
+      "description": "Description",
+      "done": {
+        "receive": "Receive money recorded",
+        "spend": "Spend money recorded"
+      },
+      "errors": {
+        "account": "Choose the account this is for.",
+        "amount": "Enter an amount above $0.00.",
+        "bankAccount": "Choose the bank or cash account."
+      },
+      "negative": {
+        "bankHint": "You may be asked for a reason when you record it.",
+        "blockChip": "Can’t be recorded",
+        "blockedBody": "Your role can’t take this account below zero. Choose another account, or record the money that funded it first (an adviser can record it with a reason).",
+        "blockedReason": "This account can’t go below zero",
+        "cashHint": "Cash on hand can’t be negative — record who funded it, or choose another account.",
+        "chip": "Below zero",
+        "preview": "This payment takes {name} to {amount}.",
+        "reason": "Reason",
+        "reasonHint": "Why it’s right to go below zero, e.g. “Deposit clears Friday”. It’s kept with the transaction.",
+        "reasonNeeded": "Enter a reason first",
+        "warnChip": "Reason needed"
+      },
+      "noBankBody": "Spend and receive money need an account to record against. Add your bank or petty cash account on the web — no bank feed needed.",
+      "noBankTitle": "Add a bank or cash account first",
+      "noTax": "No tax",
+      "optional": "Optional",
+      "paidFrom": "Paid from",
+      "paidInto": "Paid into",
+      "paidTo": "Paid to",
+      "receivedFrom": "Received from",
+      "reference": "Reference",
+      "review": "Review",
+      "setUpOnWeb": "Set up on the web",
+      "tax": "Tax",
+      "taxDefault": "{rate} · suggested",
+      "taxDefaultHint": "{code} suggested for this account and contact. Change it if it doesn’t apply.",
+      "taxIncluded": "Tax included"
+    },
+    "titles": {
+      "accounts": "Banking",
+      "receive": "Receive money",
+      "spend": "Spend money",
+      "transaction": "Transaction",
+      "transactions": "Transactions"
+    },
+    "transactions": {
+      "balanceAfter": "balance after {amount}",
+      "count": "{count, plural, =0 {No transactions} one {# transaction} other {# transactions}}",
+      "detail": {
+        "balance": "Balance after",
+        "contact": "Contact",
+        "date": "Date",
+        "description": "Description",
+        "journal": "Journal",
+        "reconciliation": "Reconciliation",
+        "reference": "Reference"
+      },
+      "emptyBody": "Nothing has moved this account yet.",
+      "emptyFiltered": "No transaction matches these filters.",
+      "emptyTitle": "No transactions",
+      "filters": {
+        "all": "All dates",
+        "allMoney": "In and out",
+        "custom": "Custom",
+        "days": "Last {count} days",
+        "direction": "Money in or out",
+        "from": "From {date}",
+        "in": "Money in",
+        "out": "Money out",
+        "pickFrom": "Start date",
+        "pickTo": "End date",
+        "range": "Date range",
+        "to": "To {date}",
+        "unreconciled": "Unreconciled only",
+        "year": "This year"
+      },
+      "in": "Money in",
+      "lineTitle": "Transaction line",
+      "out": "Money out",
+      "reconciled": "Reconciled",
+      "refresh": "Refresh",
+      "unreconciled": "Unreconciled",
+      "voided": "Voided"
+    }
+  },
+  "mobileInvoices": {
+    "detail": {
+      "actions": "Invoice actions",
+      "activity": "Activity",
+      "amountDue": "Amount due",
+      "copied": "Invoice number {number} copied",
+      "customer": "Customer",
+      "date": "Invoice date",
+      "discount": "Discount",
+      "disputed": "The customer disputes this invoice: reminders are not sent.",
+      "dueDate": "Due date",
+      "edit": "Edit",
+      "event": "{event, select, submitted {Submitted for approval} approved {Approved{name, select, none {} other { by {name}}}} sent {Sent to the customer} voided {Voided} revised {Revised to {number}{name, select, none {} other { by {name}}}} payment {{kind, select, credit_note {Credit note applied} credit {Customer credit applied} other {Payment received}}: {amount}} reminder {Reminder {status, select, sent {sent} skipped {skipped} failed {failed} other {recorded}}} other {Updated}}",
+      "eventReason": "Reason: {reason}",
+      "history": "{count, plural, one {Revision history} other {Revision history (# revisions)}}",
+      "historyHint": "Shows each revision and what changed",
+      "lineDetail": "{quantity} × {price}",
+      "lineTax": "Tax {code}",
+      "lines": "Lines",
+      "loadFailed": "The invoice couldn't be loaded.",
+      "more": "More",
+      "moreTitle": "More actions",
+      "noPayments": "No payments yet.",
+      "numberHint": "Long press to copy the invoice number",
+      "paid": "Paid",
+      "paymentKind": "{kind, select, payment {Payment} credit {Customer credit applied} credit_note {Credit note} other {Payment}}",
+      "paymentRow": "{date}{reference, select, none {} other { · {reference}}}",
+      "payments": "Payments",
+      "pdf": "View PDF",
+      "reference": "Reference",
+      "remind": "Send reminder",
+      "revisions": "Revision history",
+      "send": "Send",
+      "shareLink": "Share pay link",
+      "subtotal": "Subtotal",
+      "taxes": "Tax",
+      "title": "Invoice {number}",
+      "total": "Total",
+      "updatedBody": "The link you opened was for {old}. This is the current revision.",
+      "updatedTitle": "Updated to {number}",
+      "viewOld": "View {old}",
+      "voided": "This invoice is void. It stays in the history and no longer counts."
+    },
+    "list": {
+      "clearSearch": "Clear search",
+      "count": "{count, plural, one {# invoice} other {# invoices}}",
+      "create": "New invoice",
+      "due": "Due {date}",
+      "dueAmount": "{amount} due",
+      "emptyBody": "{tab, select, all {Create your first invoice and it shows here.} draft {Drafts you save show here.} awaiting_payment {Approved invoices still owed show here.} overdue {Nothing is overdue.} paid {Paid invoices show here.} revised {Invoices edited after approval (101-1, 101-2…) show here.} other {Invoices show here.}}",
+      "emptyTitle": "No invoices here",
+      "filters": "Invoice status",
+      "loadingMore": "Loading more invoices",
+      "noResults": "No invoice matches “{query}”",
+      "noResultsBody": "Search by number (101 or 101-1), customer, reference or amount.",
+      "refresh": "Refresh invoices",
+      "revisedBadge": "Revised · {number}",
+      "rowHint": "Opens the invoice",
+      "rowLabel": "Invoice {number}, {customer}, {status}{revised, select, yes {, revised} other {}}, total {amount}",
+      "search": "Search number, customer or amount",
+      "showMore": "Show more invoices",
+      "tab": "{tab, select, all {All} draft {Draft} awaiting_payment {Awaiting payment} overdue {Overdue} paid {Paid} revised {Revised} other {Other}}"
+    },
+    "payLink": {
+      "copied": "Pay link copied",
+      "copy": "Copy link",
+      "create": "Create pay link",
+      "failed": "The pay link couldn't be loaded.",
+      "intro": "The link always opens the current revision of invoice {number}, even after an edit.",
+      "none": "Approve the invoice first: a draft has no pay link.",
+      "notConnectedBody": "Connect Stripe on the web to let customers pay by card or bank. Then share the pay link from here.",
+      "notConnectedTitle": "Online payments aren't set up",
+      "notIncluded": "The pay link is turned off for this invoice on the web.",
+      "openWeb": "Set up on the web",
+      "paid": "Nothing is owing on this invoice: there's no pay link to share.",
+      "qr": "QR code to pay invoice {number}",
+      "revoked": "The pay link was revoked. Create a new one to share it.",
+      "share": "Share link",
+      "shareMessage": "Pay invoice {number} online: {url}",
+      "title": "Pay link",
+      "views": "{count, plural, =0 {Not opened yet} one {Opened once} other {Opened # times}}"
+    },
+    "pdf": {
+      "download": "Save to this phone",
+      "downloading": "Saving…",
+      "failed": "The PDF couldn't be saved. Check your connection and try again.",
+      "offlineHint": "A saved PDF opens without a connection.",
+      "open": "Open PDF",
+      "openFailed": "This phone has no app to open PDFs. Share it instead.",
+      "replace": "Save again",
+      "saved": "Saved on this phone {when}",
+      "savedNow": "Saved on this phone",
+      "share": "Share PDF",
+      "stamp": "{revision, plural, =0 {Invoice {number} as issued} other {Revision {revision} of invoice {base}: the PDF is stamped with it}}",
+      "superseded": "Superseded revision: the PDF is watermarked “Superseded”.",
+      "title": "PDF of {number}"
+    },
+    "placeholder": {
+      "body": "This screen is coming in the next update of Numo9.",
+      "title": "{screen, select, create {New invoice} edit {Edit invoice} send {Send invoice} other {Invoice}}"
+    },
+    "reminder": {
+      "amount": "Owing",
+      "cannot": "No reminder can go out: {reason}",
+      "lastSent": "Last reminder {when}",
+      "message": "Message",
+      "previewFailed": "The reminder preview couldn't be loaded.",
+      "send": "Send reminder",
+      "sent": "Reminder sent to {to}",
+      "subject": "Subject",
+      "template": "{template, select, invoice_reminder_before_due {Due soon} invoice_reminder_due {Due today} invoice_reminder_overdue {Overdue} invoice_reminder_final {Final reminder} other {Reminder}}",
+      "title": "Send reminder",
+      "to": "To"
+    },
+    "revisions": {
+      "by": "by {name}",
+      "changes": "What changed from {before} to {after}",
+      "current": "Current",
+      "diffRow": "{field}: {before} → {after}",
+      "empty": "(empty)",
+      "field": "{field, select, quantity {Quantity} unit {Unit price} tax_code {Tax} amount {Total} description {Description} other {{field}}}",
+      "intro": "Every edit after approval keeps the invoice number and adds a revision. The original stays viewable.",
+      "line": "Line {line} · {change, select, added {added} removed {removed} other {changed}}",
+      "noChanges": "Nothing printed on the invoice changed.",
+      "open": "Opens {number}, read-only",
+      "reason": "Reason: {reason}",
+      "row": "{number} · {date}",
+      "single": "This invoice hasn't been revised.",
+      "superseded": "Superseded",
+      "taxTotals": "Tax: {before} → {after} ({delta})",
+      "title": "Revision history",
+      "total": "Total {total} · tax {tax}",
+      "totals": "Total: {before} → {after} ({delta})"
+    },
+    "status": {
+      "overdue": "Overdue"
+    },
+    "superseded": {
+      "banner": "Superseded",
+      "bannerBody": "This is {number} as issued on {date}. {current} replaces it.",
+      "isCurrent": "{number} is the current revision.",
+      "notFound": "This invoice has no revision {revision}.",
+      "openCurrent": "Open {current}",
+      "pdf": "PDF of {number}",
+      "readOnly": "Read-only: a superseded revision can't be edited, sent or paid.",
+      "title": "Invoice {number}"
     }
   }
 }

@@ -34872,3 +34872,50 @@ msgstr ""
 
 msgid "Keys of the Numo9 apps the organisation has installed (W-02-T24)."
 msgstr ""
+
+msgid "Your pay stub is ready"
+msgstr ""
+
+#, python-format
+msgid "Pay date %(pay_date)s. Open it to see your pay and deductions."
+msgstr ""
+
+#, python-format
+msgid "Your %(tax_year)s tax slips are ready"
+msgstr ""
+
+#, python-format
+msgid "%(slips)s issued by %(organisation)s."
+msgstr ""
+
+#, python-format
+msgid "Your expense claim %(number)s was approved"
+msgstr ""
+
+#, python-format
+msgid "%(person)s approved it. The reimbursement is on its way."
+msgstr ""
+
+#, python-format
+msgid "Your expense claim %(number)s was rejected"
+msgstr ""
+
+#, python-format
+msgid "%(person)s rejected it: %(reason)s"
+msgstr ""
+
+#, python-format
+msgid "Your expense claim %(number)s was reimbursed"
+msgstr ""
+
+#, python-format
+msgid "Paid on %(date)s."
+msgstr ""
+
+#, python-format
+msgid "Submit your timesheet for the week of %(week)s"
+msgstr ""
+
+#, python-format
+msgid "%(hours)s h are still to submit."
+msgstr ""

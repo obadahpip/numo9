@@ -158,6 +158,7 @@ def approve(claim: ExpenseClaim, user: Any) -> ExpenseClaim:
             meta={"number": locked.number, "total": f"{locked.total:.2f}", "bill": bill.number},
             actor=person,
         )
+        _tell_claimant(locked)
         return locked
 
 
@@ -185,4 +186,12 @@ def reject(claim: ExpenseClaim, user: Any, reason: str) -> ExpenseClaim:
             meta={"number": locked.number, "reason": locked.rejection_reason},
             actor=person,
         )
+        _tell_claimant(locked)
         return locked
+
+
+def _tell_claimant(claim: ExpenseClaim) -> None:
+    """Y-03-T23: the claimant is told the decision in the app / on their phone (on commit)."""
+    from numo9.people.self_service_notices import claim_decided
+
+    claim_decided(claim)

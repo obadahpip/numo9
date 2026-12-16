@@ -385,20 +385,22 @@ experiences, experience, setExperience, tabs, homeRoute, switchOrg, openOrgSwitc
 
 ### Route map
 
-| Route                                            | File                                                | Screen (replace the export in `src/features/<area>/`)                         |
-| ------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `/`                                              | `app/index.tsx`                                     | `ShellGate`                                                                   |
-| `/home` `/sales` `/capture` `/approvals` `/more` | `app/(owner)/*.tsx` (tabs, `ExperienceTabs`)        | `OwnerHomeScreen` (home), `SalesTab`, `CaptureTab`, `ApprovalsTab`, `MoreTab` |
-| `/me` `/pay` `/requests` `/time`                 | `app/(employee)/*.tsx`                              | `EmployeeHomeScreen`, `PayTab`, `RequestsTab`, `TimeTab`                      |
-| `/search`, `/notifications`                      | `app/search.tsx`, `app/notifications.tsx`           | `SearchScreen`, `NotificationsScreen`                                         |
-| `/org/:orgId/:kind/:id`                          | `app/org/[orgId]/[kind]/[id].tsx`                   | `LinkScreen` (`@/links`)                                                      |
-| `/bills/:id` `/expense-claims/:id`               | `app/bills/[id].tsx`, `app/expense-claims/[id].tsx` | `BillDetailScreen`, `ExpenseClaimDetailScreen` (approvals)                    |
-| `/tax-payments/:id`                              | `app/tax-payments/[id].tsx`                         | `TaxPaymentDetailScreen` (more)                                               |
-| `/invoices/:id`                                  | `app/invoices/[id].tsx`                             | `InvoiceDetailScreen` (sales)                                                 |
-| `/captures/:id`                                  | `app/captures/[id].tsx`                             | `CaptureReviewScreen` (capture)                                               |
-| `/pay-stubs/:id` `/slips/:id`                    | `app/pay-stubs/[id].tsx`, `app/slips/[id].tsx`      | `PayStubDetailScreen`, `SlipDetailScreen` (pay)                               |
-| `/leave/:id`                                     | `app/leave/[id].tsx`                                | `LeaveRequestDetailScreen` (requests)                                         |
-| `/queue`, `(auth)/*`                             | unchanged                                           | `QueueScreen`, sign-in screens                                                |
+| Route                                            | File                                                      | Screen (replace the export in `src/features/<area>/`)                          |
+| ------------------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `/`                                              | `app/index.tsx`                                           | `ShellGate`                                                                    |
+| `/home` `/sales` `/capture` `/approvals` `/more` | `app/(owner)/*.tsx` (tabs, `ExperienceTabs`)              | `OwnerHomeScreen` (home), `SalesTab`, `CaptureTab`, `ApprovalsTab`, `MoreTab`  |
+| `/me` `/pay` `/requests` `/time`                 | `app/(employee)/*.tsx`                                    | `EmployeeHomeScreen`, `PayTab`, `RequestsTab`, `TimeTab`                       |
+| `/search`, `/notifications`                      | `app/search.tsx`, `app/notifications.tsx`                 | `SearchScreen`, `NotificationsScreen`                                          |
+| `/org/:orgId/:kind/:id`                          | `app/org/[orgId]/[kind]/[id].tsx`                         | `LinkScreen` (`@/links`)                                                       |
+| `/bills/:id` `/expense-claims/:id`               | `app/bills/[id].tsx`, `app/expense-claims/[id].tsx`       | `BillDetailScreen`, `ExpenseClaimDetailScreen` (approvals)                     |
+| `/tax-payments/:id`                              | `app/tax-payments/[id].tsx`                               | `TaxPaymentDetailScreen` (more)                                                |
+| `/invoices/:id`                                  | `app/invoices/[id].tsx`                                   | `InvoiceDetailScreen` (sales)                                                  |
+| `/invoices/new` `/invoices/:id/edit` `…/send`    | `app/invoices/new.tsx`, `app/invoices/[id]/*.tsx`         | `InvoiceCreateScreen`, `InvoiceEditScreen`, `InvoiceSendScreen` (placeholders) |
+| `/invoices/:id/pdf` `…/revisions/:n`             | `app/invoices/[id]/pdf.tsx`, `…/revisions/[revision].tsx` | `InvoicePdfScreen`, `SupersededRevisionScreen` (sales)                         |
+| `/captures/:id`                                  | `app/captures/[id].tsx`                                   | `CaptureReviewScreen` (capture)                                                |
+| `/pay-stubs/:id` `/slips/:id`                    | `app/pay-stubs/[id].tsx`, `app/slips/[id].tsx`            | `PayStubDetailScreen`, `SlipDetailScreen` (pay)                                |
+| `/leave/:id`                                     | `app/leave/[id].tsx`                                      | `LeaveRequestDetailScreen` (requests)                                          |
+| `/queue`, `(auth)/*`                             | unchanged                                                 | `QueueScreen`, sign-in screens                                                 |
 
 Feature agents: implement the screen in `src/features/<area>/` under the same exported name (the
 placeholders live in `placeholders.tsx`); the route files stay one line. Tab content is already
@@ -434,6 +436,22 @@ channel `default`. Foreground → in-app Snackbar banner with "Open"; tap (warm 
 Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `receivePush`,
 `tapPush`).
 
+### Home, Needs-you and banking (Y-02-T05…T11)
+
+- `OwnerHomeScreen` (`src/features/home`): one `GET /api/v1/mobile/home?sections=<all>` (key
+  `ownerHomeKey(org)`); each card's gated / forbidden / error state is drawn by `SectionCard`, whose
+  "Try again" asks `?sections=<card>` and merges it into the cache (`useRetrySection`). Money in /
+  out chart: `MoneyInOutChart` (react-native-svg, month buttons read "October: in $12,400.00, out
+  $9,100.00"). Needs-you: `useNeedsYou(org)` (`GET /api/v1/mobile/needs-you`), `/needs-you`
+  (`NeedsYouScreen`), swipe right on a bill / claim → ConfirmSheet that only opens the record; swipe
+  left → local one-day snooze (`useSnoozeStore`, plain MMKV `numo9.state`, per user + org).
+- Banking (`src/features/banking`): `/banking` (`BankAccountsScreen`, export `BANKING_ROUTE` for the
+  More tab), `/banking/<id>` (register, FlashList, `?direction=&reconciled=&order=newest&limit=&
+offset=`), `/bank-transactions/<id>`, `/spend-money` and `/receive-money` (`SpendReceiveScreen
+mode="spend" | "receive"`, `?account=<bank account id>`). Submit sends one `Idempotency-Key` per
+  request body (the backend replays it); F-07 refusals: `negativeCashOf(error)`.
+- Test data: `src/test/fixtures/home.ts`, `src/test/fixtures/banking.ts`.
+
 ### Home (Y-01-T34)
 
 `OwnerHomeScreen`: `GET /api/v1/mobile/home?sections=bank_accounts` (key
@@ -441,3 +459,17 @@ Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `
 chips, `$0.00` with no account, "Updated 10:42", gated → GatedCard). `EmployeeHomeScreen`:
 `GET /api/v1/me/employee` → next pay date (`cards.next_pay.pay_date` — **not sent by the backend
 yet**, Y-03) else "Not scheduled yet" + last pay date; not linked → explanation.
+
+### Invoices (Y-02-T12…T15, T19…T21) — `src/features/sales/invoices/`
+
+- Sales tab = `InvoicesListScreen`: filters All / Draft / Awaiting payment / Overdue / Paid / Revised
+  (`tab` of `GET /o/{org}/invoices`; counts = the response's `tabs`, the web list's numbers — the
+  backend added the `revised` tab), server search, 50 a page (FlashList + "Show more invoices").
+- `InvoiceDetailScreen` (current revision; `?revision=n` from a link → fresh fetch + "Updated to
+  101-2"), `RevisionHistorySheet` (diffs from `…/revisions/{n}/diff`), `SupersededRevisionScreen`,
+  `InvoicePdfScreen` (saved under the document directory, `device.ts`), `PayLinkSheet` (chain pay
+  link), `ReminderSheet` (`POST …/reminders/send`, `dry_run` = preview).
+- Navigation targets for create / edit / send: `invoiceRoutes` and `useInvoiceSendAction` in
+  `navigation.ts` (placeholders until Y-02-T16…T18). Strings: `mobileInvoices` + the web's `sales`.
+- Tests mock `@/features/sales/invoices/device` (clipboard, share, file system); fixtures and MSW
+  handlers in `src/test/invoices.ts`.
