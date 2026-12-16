@@ -307,6 +307,12 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/o/{org}/my-permissions",
+      "scope": "org",
+      "note": "Y-02-T46: the member's permission keys (limited roles' tabs, useCan)"
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/o/{org}/billing",
       "scope": "org"
     },

@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2530   Remaining: 257   Progress: 90.78%
+TOTAL ATOMIC TASKS: 2787   Completed: 2531   Remaining: 256   Progress: 90.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3250,7 +3250,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T43 — Global search screen using A-09 (journals, accounts, contacts, invoices, bills, settings), grouped results, recents; offline disabled state
 ❌ Y-02-T44 — Settings: language, biometric timeout, privacy mode, notification types, lock-screen amounts toggle, sign out, sign out all devices, account-deletion request flow (store requirement)
 ✅ Y-02-T45 — Read-only / grace / demo states across owner screens (banner + disabled writes with reason, demo watermark)   [read-only / grace / demo banner + watermark, useWriteGuard (online + read-only + product) disables every write with the reason, also after a read-only 402; orgState.test 13]
-❌ Y-02-T46 — Limited roles (Sales, Purchasing) tab/action visibility from permission catalogue
+✅ Y-02-T46 — Limited roles (Sales, Purchasing) tab/action visibility from permission catalogue   [tabs and actions from the member's permissions (/o/{org}/my-permissions): Sales clerk sees Home, Sales, Capture, More — no Approvals; Purchasing sees Capture + Approvals; roles.test 9]
 ❌ Y-02-T47 — i18n pass: all owner strings in catalogue, FR translations filled from glossary, +30 % layout check, FR money/date formats
 ❌ Y-02-T48 — Accessibility pass: labels, roles, hints, focus order, 200 % font, contrast, reduce motion on every owner screen
 ❌ Y-02-T49 — Detox suite: owner flows (login → home → invoice create → approve → revise → share pay link → capture → review → approve bill → spend money → tax status → loans → SKU) on both platforms

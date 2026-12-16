@@ -35,7 +35,9 @@ describe("tabsForRole / experiencesFor", () => {
       "approvals",
       "more",
     ]);
-    expect(tabsForRole("owner", "sales")).toBe(OWNER_TABS);
+    expect(tabsForRole("owner", "admin")).toEqual(OWNER_TABS);
+    // Y-02-T46: limited roles — tests in roles.test.tsx.
+    expect(tabsForRole("owner", "sales").map((t) => t.name)).not.toContain("approvals");
     expect(tabsForRole("employee", "employee")).toBe(EMPLOYEE_TABS);
     expect(OWNER_TABS.filter((t) => t.raised).map((t) => t.name)).toEqual(["capture"]);
   });

@@ -7,8 +7,10 @@
 // - A member with an owner-side role who is also an employee of the organisation (GET
 //   /api/v1/me/employee answers 200) → both, with the role switcher in the header.
 //
-// The role always comes from the server (`/api/v1/me/organisations` membership); the app never
-// derives permissions from it — the API refuses what a role may not do (403 → PermissionScreen).
+// The role always comes from the server (`/api/v1/me/organisations` membership). Y-02-T46: the
+// limited roles' tabs come from the member's permissions (`GET /api/v1/o/{org}/my-permissions`,
+// the A-03 catalogue keys); while they load (or if they fail) the system role's defaults apply.
+// The API still refuses what a role may not do (403 → PermissionScreen).
 import type { IconName } from "@/ui";
 import type { Experience } from "@/shell/prefs";
 import type { OrgRole } from "@/state";
@@ -54,13 +56,56 @@ export const EXPERIENCE_HOME: Record<Experience, "/home" | "/me"> = {
 };
 
 /**
- * The tabs a role sees in an experience. Today every owner-side role sees the five owner tabs and
- * every employee the four employee tabs. Y-02-T46 refines the limited roles here (e.g. Sales
- * without Approvals) — the tab layouts hide every tab this function leaves out (`href: null`),
- * so this is the one place to change.
+ * Permission keys (A-03 catalogue, backend numo9.rbac) that open each owner tab — any one of them.
+ * Home and More are everyone's. Sales: invoices; Capture: receipts / own expenses; Approvals: an
+ * approve permission of a kind the approvals inbox lists (bills, expense claims, purchase orders,
+ * journals, pay runs, leave, time, tax payments) — not `sales.invoices.approve` (a sales clerk's
+ * own invoice approval happens on the invoice, not in the inbox).
  */
-export function tabsForRole(experience: Experience, _role: OrgRole | null): readonly TabSpec[] {
-  return experience === "owner" ? OWNER_TABS : EMPLOYEE_TABS;
+export const TAB_PERMISSIONS: Readonly<Partial<Record<OwnerTab, readonly string[]>>> = {
+  sales: ["sales.invoices.view", "sales.quotes.view"],
+  capture: ["documents.capture.view", "purchases.expenses.own"],
+  approvals: [
+    "purchases.bills.approve",
+    "purchases.expenses.approve",
+    "purchases.orders.approve",
+    "accounting.journals.approve",
+    "payroll.runs.approve",
+    "hr.leave.approve",
+    "accounting.time.approve",
+    "tax.payments.approve",
+  ],
+};
+
+/**
+ * The system roles' tabs while the permissions are unknown (backend numo9.rbac.system_roles):
+ * Sales → Sales + Capture (no Approvals); Purchasing → Capture + Approvals (no Sales).
+ */
+const ROLE_HIDES: Readonly<Partial<Record<OrgRole, readonly OwnerTab[]>>> = {
+  sales: ["approvals"],
+  purchasing: ["sales"],
+};
+
+/**
+ * The tabs a role sees in an experience — the one place limited roles hide tabs (the tab layouts
+ * hide every tab left out with `href: null`). Employee: the four employee tabs. Owner side: with
+ * the member's `permissions`, each tab of TAB_PERMISSIONS needs one of its keys (Home and More
+ * always); without them, the system role's defaults (ROLE_HIDES).
+ */
+export function tabsForRole(
+  experience: Experience,
+  role: OrgRole | null,
+  permissions?: ReadonlySet<string> | null,
+): readonly TabSpec[] {
+  if (experience === "employee") return EMPLOYEE_TABS;
+  if (permissions) {
+    return OWNER_TABS.filter((tab) => {
+      const needed = TAB_PERMISSIONS[tab.name as OwnerTab];
+      return !needed || needed.some((key) => permissions.has(key));
+    });
+  }
+  const hidden = (role && ROLE_HIDES[role]) ?? [];
+  return OWNER_TABS.filter((tab) => !hidden.includes(tab.name as OwnerTab));
 }
 
 /**
