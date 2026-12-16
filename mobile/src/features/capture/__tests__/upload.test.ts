@@ -26,6 +26,12 @@ import { captureServices } from "../services";
 import { createCaptureUploadHandler, type CaptureUploadPayload } from "../upload/captureUpload";
 import { useUploadProgressStore } from "../upload/progress";
 
+const mockPositiveMoment = jest.fn(async () => "notYet" as const);
+jest.mock("@/review", () => ({
+  ...jest.requireActual<object>("@/review"),
+  recordPositiveMoment: (...args: unknown[]) => mockPositiveMoment(...(args as [])),
+}));
+
 const PART = 1000;
 const queues: SendQueue[] = [];
 
@@ -305,6 +311,8 @@ test("queueCapture: keeps a copy, refuses > 25 MB, remembers the hash, asks for 
   ]);
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(n.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  // Y-04-T25: a saved capture is a positive moment for the store review prompt.
+  expect(mockPositiveMoment).toHaveBeenCalledWith("capture");
 
   await expect(capture(25 * 1024 * 1024 + 1, "Huge.jpg")).rejects.toBeInstanceOf(
     CaptureTooLargeError,

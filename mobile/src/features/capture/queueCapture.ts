@@ -10,6 +10,7 @@
 // when "Receipt ready to review" means something.
 import { requestPushPermissionAfter } from "@/push";
 import { enqueue, type QueueJob } from "@/queue";
+import { recordPositiveMoment } from "@/review";
 
 import { findDuplicate, recordCapture, type DuplicateMatch } from "./history";
 import { captureServices } from "./services";
@@ -80,6 +81,8 @@ export async function queueCapture({
   });
   if (hash) recordCapture({ orgId, hash, capturedAt }, capturedAt);
   void requestPushPermissionAfter("capture");
+  // Y-04-T25: a capture saved for sending is a positive moment (the review prompt after the 3rd).
+  void recordPositiveMoment("capture");
   return job;
 }
 
