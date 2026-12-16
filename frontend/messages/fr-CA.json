@@ -15689,27 +15689,40 @@
     "guide": "Lire le guide : comment exporter chaque fichier de Xero et à quoi sert chaque étape"
   },
   "profile": {
+    "deleteAccount": {
+      "failed": "Votre demande n’a pas pu être envoyée. Vérifiez votre connexion, puis réessayez.",
+      "kept": "Les dossiers qu’une organisation doit conserver selon la loi (par exemple ses dossiers comptables et de paie) restent à cette organisation.",
+      "loadFailed": "Cette page n’a pas pu être chargée.",
+      "loading": "Chargement",
+      "reason": "Pourquoi partez-vous? (facultatif)",
+      "request": "Demander la suppression du compte",
+      "retry": "Réessayer",
+      "sending": "Envoi…",
+      "sent": "Demande no {number} reçue le {date}. Nous avons envoyé une confirmation à {email}; le soutien communiquera avec vous à cette adresse.",
+      "title": "Supprimer votre compte Numo9",
+      "what": "Notre équipe de soutien confirme que la demande vient bien de vous, puis supprime votre compte et vos renseignements personnels dans un délai de 30 jours. Vous recevez un courriel maintenant et une fois la suppression faite."
+    },
     "language": {
-      "title": "Langue et région",
-      "intro": "Choisissez la langue de Numo9 et l’affichage des heures. Votre choix vous suit sur tous vos appareils. Les documents que vous envoyez utilisent la langue de chaque client ou fournisseur.",
-      "language": "Langue",
-      "timeFormat": "Format de l’heure",
+      "failed": "Votre choix n’a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
       "h12": "12 heures (4 h 33 p.m.)",
       "h24": "24 heures (16 h 33)",
+      "intro": "Choisissez la langue de Numo9 et l’affichage des heures. Votre choix vous suit sur tous vos appareils. Les documents que vous envoyez utilisent la langue de chaque client ou fournisseur.",
+      "language": "Langue",
+      "loadFailed": "Vos paramètres de langue n’ont pas pu être chargés.",
+      "loading": "Chargement de vos paramètres de langue",
       "preview": "Aperçu",
       "previewAmount": "Montant",
-      "previewNegative": "Montant négatif dans les rapports",
       "previewDate": "Date",
       "previewLongDate": "Date dans les lettres et les courriels",
-      "previewTime": "Heure",
+      "previewNegative": "Montant négatif dans les rapports",
       "previewPercent": "Taux",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…",
-      "saved": "Enregistré. Numo9 utilise maintenant votre choix partout où vous vous connectez.",
-      "failed": "Votre choix n’a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
-      "loadFailed": "Vos paramètres de langue n’ont pas pu être chargés.",
+      "previewTime": "Heure",
       "retry": "Réessayer",
-      "loading": "Chargement de vos paramètres de langue"
+      "save": "Enregistrer",
+      "saved": "Enregistré. Numo9 utilise maintenant votre choix partout où vous vous connectez.",
+      "saving": "Enregistrement…",
+      "timeFormat": "Format de l’heure",
+      "title": "Langue et région"
     }
   },
   "help": {

@@ -15689,27 +15689,40 @@
     "guide": "Read the guide: how to export each file from Xero and what each step does"
   },
   "profile": {
+    "deleteAccount": {
+      "failed": "Your request couldn't be sent. Verify your connection and try again.",
+      "kept": "Records an organisation must keep by law (for example its accounting and payroll records) stay with that organisation.",
+      "loadFailed": "This page couldn't be loaded.",
+      "loading": "Loading",
+      "reason": "Why are you leaving? (optional)",
+      "request": "Request account deletion",
+      "retry": "Try again",
+      "sending": "Sending…",
+      "sent": "Request #{number} received on {date}. We sent a confirmation to {email}; support will contact you there.",
+      "title": "Delete your Numo9 account",
+      "what": "Our support team confirms the request is really yours, then deletes your account and your personal information within 30 days. You get an email now and when it's done."
+    },
     "language": {
-      "title": "Language and region",
-      "intro": "Choose the language of Numo9 and how times are shown. Your choice follows you on every device. Documents you send use each customer's or supplier's own language.",
-      "language": "Language",
-      "timeFormat": "Time format",
+      "failed": "Your choice couldn't be saved. Verify your connection and try again.",
       "h12": "12-hour (4:33 p.m.)",
       "h24": "24-hour (16:33)",
+      "intro": "Choose the language of Numo9 and how times are shown. Your choice follows you on every device. Documents you send use each customer's or supplier's own language.",
+      "language": "Language",
+      "loadFailed": "Your language settings couldn't be loaded.",
+      "loading": "Loading your language settings",
       "preview": "Preview",
       "previewAmount": "Amount",
-      "previewNegative": "Negative amount on reports",
       "previewDate": "Date",
       "previewLongDate": "Date in letters and emails",
-      "previewTime": "Time",
+      "previewNegative": "Negative amount on reports",
       "previewPercent": "Rate",
-      "save": "Save",
-      "saving": "Saving…",
-      "saved": "Saved. Numo9 now uses your choice everywhere you sign in.",
-      "failed": "Your choice couldn't be saved. Verify your connection and try again.",
-      "loadFailed": "Your language settings couldn't be loaded.",
+      "previewTime": "Time",
       "retry": "Try again",
-      "loading": "Loading your language settings"
+      "save": "Save",
+      "saved": "Saved. Numo9 now uses your choice everywhere you sign in.",
+      "saving": "Saving…",
+      "timeFormat": "Time format",
+      "title": "Language and region"
     }
   },
   "help": {

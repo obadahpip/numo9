@@ -153,3 +153,22 @@ def test_french_uses_canadian_typography() -> None:
     assert "'" not in text  # typographic apostrophe only
     for term in ("talons de paie", "feuillets T4", "indemnité de vacances", "TPS/TVH"):
         assert term.lower() in text.lower()
+
+
+def test_play_account_deletion_url(listing: Path) -> None:
+    """Y-04-T08: the Play listing's account-deletion URL is the web page of the same request as
+    the app's Settings › Delete my account (frontend /account/delete, POST
+    /api/v1/support/account-deletion); https and present in both languages."""
+    files, errors = bm.render()
+    assert errors == []
+    for locale in ("en-CA", "fr-CA"):
+        assert files[f"android/{locale}/account_deletion_url.txt"] == (
+            "https://app.numo9.ca/account/delete"
+        )
+    assert (STORE.parents[1] / "frontend/src/app/account/delete/page.tsx").exists()
+    path = listing / "fr-CA.json"
+    data = json.loads(path.read_text("utf-8"))
+    del data["urls"]["accountDeletion"]
+    path.write_text(json.dumps(data), "utf-8")
+    _, errors = bm.render(listing)
+    assert any(e.startswith("fr-CA urls.accountDeletion: must be an https URL") for e in errors)
