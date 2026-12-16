@@ -292,7 +292,7 @@
       "path": "/api/v1/o/{org}/me/uploads/{public_id}/finalize",
       "scope": "org",
       "ids": {
-        "public_id": "document"
+        "public_id": "my_upload"
       }
     },
     {

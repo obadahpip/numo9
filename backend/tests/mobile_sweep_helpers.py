@@ -356,6 +356,10 @@ def sweep_world() -> dict[str, Any]:
 
     ids: dict[str, str] = {"pay_stub": stub_id(t), "slip": str(t["issue_maya"].public_id)}
     ids.update(employee_records(w["app_employee2"], t))
+    # Y-03-T11: the Org 2 employee's own upload (leave attachment, /o/{org}/me/uploads/…)
+    from tests.request_helpers import document
+
+    ids["my_upload"] = str(document(org2, "leave-note.pdf", by=t["u_maya"]).public_id)
     customer = contact(org2, "Org Two Secret Customer")
     supplier = contact(org2, "Org Two Secret Supplier", roles=["supplier"])
     ids["contact"] = str(customer.public_id)
