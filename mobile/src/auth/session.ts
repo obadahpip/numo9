@@ -17,12 +17,14 @@ import { clientHeaderValue, resolveApiBaseUrl } from "@/api";
 import { FALLBACK_LOCALE, type MobileLocale } from "@/i18n";
 
 import {
+  biometricMethod,
   biometricSetChanged,
   canOfferBiometrics,
   decideBiometricUnlock,
   expoBiometrics,
   parseSnapshot,
   type BiometricFailure,
+  type BiometricMethod,
   type Biometrics,
   type BiometricSnapshot,
   type UnlockDecision,
@@ -51,6 +53,8 @@ export interface SessionState {
   biometricEnabled: boolean;
   /** The phone has a sensor with an enrolled face / finger. */
   biometricAvailable: boolean;
+  /** Face ID, Touch ID, fingerprint… (for the texts). */
+  biometricMethod: BiometricMethod;
   lockTimeout: LockTimeoutMinutes;
   /** Locked and biometric unlock is no longer valid (biometric set changed): password only. */
   passwordRequired: boolean;
@@ -111,6 +115,7 @@ const INITIAL: SessionState = {
   offerBiometrics: false,
   biometricEnabled: false,
   biometricAvailable: false,
+  biometricMethod: "other",
   lockTimeout: 5,
   passwordRequired: false,
   biometricLockedOut: false,
@@ -184,6 +189,7 @@ export function createSession(options: SessionOptions = {}): Session {
       email,
       verifyEmail: null,
       biometricAvailable: available,
+      biometricMethod: biometricMethod(env),
       offerBiometrics: available && !biometricEnabled && declined === null,
       passwordRequired: false,
       biometricLockedOut: false,
@@ -240,7 +246,12 @@ export function createSession(options: SessionOptions = {}): Session {
       ]);
       const available = env !== null && canOfferBiometrics(env);
       if (refresh === null) {
-        set({ ...INITIAL, status: "signedOut", biometricAvailable: available });
+        set({
+          ...INITIAL,
+          status: "signedOut",
+          biometricAvailable: available,
+          biometricMethod: biometricMethod(env),
+        });
         return;
       }
       set({
@@ -248,6 +259,7 @@ export function createSession(options: SessionOptions = {}): Session {
         email,
         biometricEnabled: bio !== null,
         biometricAvailable: available,
+        biometricMethod: biometricMethod(env),
         lockTimeout: parseLockTimeout(timeout),
         passwordRequired: bio !== null && (env === null || biometricSetChanged(bio, env)),
       });
@@ -304,6 +316,7 @@ export function createSession(options: SessionOptions = {}): Session {
         ...INITIAL,
         status: "signedOut",
         biometricAvailable: get().biometricAvailable,
+        biometricMethod: get().biometricMethod,
         endedReason: reason === "user" ? null : reason,
       });
       await runSignOutHooks(reason);
@@ -323,6 +336,7 @@ export function createSession(options: SessionOptions = {}): Session {
       set({
         biometricEnabled: true,
         biometricAvailable: true,
+        biometricMethod: biometricMethod(env),
         offerBiometrics: false,
         passwordRequired: false,
       });

@@ -16647,5 +16647,61 @@
       "reveal": "Show amount",
       "revealHint": "Touch and hold to show the amount for a few seconds"
     }
+  },
+  "mobileAuth": {
+    "biometric": {
+      "cancel": "Cancel",
+      "confirmPrompt": "Confirm it's you to turn on {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}}",
+      "enable": "Use {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}}",
+      "enableFailed": "{method, select, faceId {Face ID wasn't} touchId {Touch ID wasn't} face {Face unlock wasn't} fingerprint {Your fingerprint wasn't} other {Biometrics weren't}} confirmed, so it's still off. You can turn it on later in Settings.",
+      "method": "{method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}}",
+      "notNow": "Not now",
+      "offerBody": "Unlock Numo9 with {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}} instead of typing your password. Numo9 asks again after a few minutes in the background. You can turn it off in Settings.",
+      "offerTitle": "{method, select, faceId {Use Face ID next time?} touchId {Use Touch ID next time?} face {Use face unlock next time?} fingerprint {Use your fingerprint next time?} other {Unlock with biometrics next time?}}",
+      "unavailable": "This phone has no fingerprint or face set up. Add one in your phone's settings, then turn this on in Settings."
+    },
+    "lock": {
+      "after": "Ask to unlock after",
+      "afterHint": "How long Numo9 can stay in the background before it asks for {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {your fingerprint} other {biometrics}} again.",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "switch": "Unlock with {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}}",
+      "switchOffHint": "Off: Numo9 stays unlocked while you're signed in. Your phone's own lock still applies."
+    },
+    "signIn": {
+      "attemptsLeft": "{count, plural, one {# attempt left before the account is locked.} other {# attempts left before the account is locked.}}",
+      "captchaRequired": "Several sign-in attempts failed for this account. For your security, sign in once on numo9.ca (it asks for a quick check), or reset your password.",
+      "emailRequired": "Enter your email address.",
+      "forgotHint": "Opens numo9.ca in your browser",
+      "lead": "Use the email and password you use on numo9.ca.",
+      "sessionEnded": "Your session in the app has ended — you were signed out on the web or on another device. Sign in again to continue."
+    },
+    "twoFactor": {
+      "cancel": "Cancel sign-in",
+      "locked": "Too many wrong codes. For your security, this account is locked for {minutes, plural, one {# minute} other {# minutes}}. Then sign in again."
+    },
+    "unlock": {
+      "failed": "That didn't unlock Numo9. Try again, or use your password.",
+      "invalidated": "The fingerprints or faces on this phone changed. For your security, enter your Numo9 password. You can turn biometric unlock on again afterwards.",
+      "lead": "Signed in as {email}.",
+      "lockout": "Too many tries. Unlock with your phone's passcode or your Numo9 password.",
+      "passwordLead": "Enter the Numo9 password for {email}.",
+      "prompt": "Unlock Numo9",
+      "signOut": "Not you? Sign out",
+      "submit": "Unlock",
+      "title": "Numo9 is locked",
+      "unlockWith": "Unlock with {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}}",
+      "useBiometric": "Use {method, select, faceId {Face ID} touchId {Touch ID} face {face unlock} fingerprint {fingerprint} other {biometrics}} instead",
+      "useDevicePasscode": "Use your phone's passcode",
+      "usePassword": "Use your password"
+    },
+    "verifyEmail": {
+      "back": "Use a different account",
+      "continue": "I've opened the link — continue",
+      "lead": "Verify your email address first. We've sent a link to {email} — open it on this phone or any computer, then continue.",
+      "notYet": "{email} isn't verified yet. We've sent another link — it can take a few minutes, and it may be in your spam or junk folder.",
+      "resend": "Send the link again",
+      "resent": "We've sent another link to {email}. It can take a few minutes — look in your spam or junk folder too.",
+      "title": "Verify your email"
+    }
   }
 }

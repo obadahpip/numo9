@@ -64,6 +64,21 @@ export interface Biometrics {
   ): Promise<{ ok: true } | { ok: false; error: BiometricFailure }>;
 }
 
+/** How the phone's biometric is called in the texts (`mobileAuth.biometric.method`). */
+export type BiometricMethod = "faceId" | "touchId" | "face" | "fingerprint" | "other";
+
+export function biometricMethod(
+  env: Pick<BiometricEnvironment, "types"> | null,
+  os: string = Platform.OS,
+): BiometricMethod {
+  const types = env?.types ?? [];
+  const face = types.includes(LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION);
+  const finger = types.includes(LocalAuthentication.AuthenticationType.FINGERPRINT);
+  if (os === "ios") return face ? "faceId" : finger ? "touchId" : "other";
+  // Android phones often have both: the fingerprint is the strong (class 3) one.
+  return finger ? "fingerprint" : face ? "face" : "other";
+}
+
 /** Biometric unlock can be offered: a sensor with at least one enrolled face / finger. */
 export function canOfferBiometrics(env: BiometricEnvironment): boolean {
   return (

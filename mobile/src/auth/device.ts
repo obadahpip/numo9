@@ -17,14 +17,21 @@ export async function installationId(storage: SecureStorage): Promise<string> {
   return id;
 }
 
+/** The backend's version format (numo9.mobile.client.VERSION_RE). */
+const VERSION = /^\d{1,4}(\.\d{1,4}){0,3}([-+][0-9A-Za-z.-]{1,32})?$/;
+
+function appVersion(): string {
+  const candidates = [Application.nativeApplicationVersion, Constants.expoConfig?.version];
+  return candidates.find((v): v is string => typeof v === "string" && VERSION.test(v)) ?? "0.0.0";
+}
+
 /** The registration body for this phone (push token: set later by the push layer). */
 export async function deviceRegistration(storage: SecureStorage): Promise<DeviceRegistration> {
-  const version = Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? "1.0.0";
   return {
     device_id: await installationId(storage),
     platform: Platform.OS === "android" ? "android" : "ios",
     model: (Device.modelName ?? "").slice(0, 100),
     os_version: (Device.osVersion ?? String(Platform.Version)).slice(0, 32),
-    app_version: version,
+    app_version: appVersion(),
   };
 }

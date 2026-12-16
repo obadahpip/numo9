@@ -16647,5 +16647,61 @@
       "reveal": "Afficher le montant",
       "revealHint": "Maintenez le doigt pour afficher le montant quelques secondes"
     }
+  },
+  "mobileAuth": {
+    "biometric": {
+      "cancel": "Annuler",
+      "confirmPrompt": "Confirmez votre identité pour activer {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}",
+      "enable": "Utiliser {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "enableFailed": "{method, select, faceId {Face ID n’a pas été confirmé} touchId {Touch ID n’a pas été confirmé} face {La reconnaissance faciale n’a pas été confirmée} fingerprint {Votre empreinte digitale n’a pas été confirmée} other {La biométrie n’a pas été confirmée}}; l’option reste désactivée. Vous pourrez l’activer plus tard dans les Paramètres.",
+      "method": "{method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}",
+      "notNow": "Plus tard",
+      "offerBody": "Déverrouillez Numo9 avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}} au lieu de taper votre mot de passe. Numo9 le redemande après quelques minutes en arrière-plan. Vous pouvez désactiver cette option dans les Paramètres.",
+      "offerTitle": "{method, select, faceId {Utiliser Face ID la prochaine fois?} touchId {Utiliser Touch ID la prochaine fois?} face {Utiliser la reconnaissance faciale la prochaine fois?} fingerprint {Utiliser votre empreinte digitale la prochaine fois?} other {Déverrouiller avec la biométrie la prochaine fois?}}",
+      "unavailable": "Aucune empreinte ni aucun visage n’est configuré sur ce téléphone. Ajoutez-en un dans les réglages du téléphone, puis activez cette option dans les Paramètres."
+    },
+    "lock": {
+      "after": "Demander le déverrouillage après",
+      "afterHint": "Durée pendant laquelle Numo9 peut rester en arrière-plan avant de redemander {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {votre empreinte digitale} other {la biométrie}}.",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "switch": "Déverrouiller avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "switchOffHint": "Désactivé : Numo9 reste déverrouillé tant que vous êtes connecté. Le verrouillage de votre téléphone s’applique toujours."
+    },
+    "signIn": {
+      "attemptsLeft": "{count, plural, one {Il reste # tentative avant le verrouillage du compte.} other {Il reste # tentatives avant le verrouillage du compte.}}",
+      "captchaRequired": "Plusieurs tentatives de connexion ont échoué pour ce compte. Pour votre sécurité, connectez-vous une fois sur numo9.ca (une vérification rapide vous sera demandée), ou réinitialisez votre mot de passe.",
+      "emailRequired": "Entrez votre adresse courriel.",
+      "forgotHint": "Ouvre numo9.ca dans votre navigateur",
+      "lead": "Utilisez le courriel et le mot de passe que vous utilisez sur numo9.ca.",
+      "sessionEnded": "Votre session dans l’application a pris fin — vous avez été déconnecté sur le Web ou sur un autre appareil. Connectez-vous de nouveau pour continuer."
+    },
+    "twoFactor": {
+      "cancel": "Annuler la connexion",
+      "locked": "Trop de codes erronés. Pour votre sécurité, ce compte est verrouillé pendant {minutes, plural, one {# minute} other {# minutes}}. Connectez-vous ensuite de nouveau."
+    },
+    "unlock": {
+      "failed": "Numo9 n’a pas été déverrouillé. Réessayez, ou utilisez votre mot de passe.",
+      "invalidated": "Les empreintes ou les visages enregistrés sur ce téléphone ont changé. Pour votre sécurité, entrez votre mot de passe Numo9. Vous pourrez ensuite réactiver le déverrouillage biométrique.",
+      "lead": "Connecté en tant que {email}.",
+      "lockout": "Trop de tentatives. Déverrouillez avec le code de votre téléphone ou votre mot de passe Numo9.",
+      "passwordLead": "Entrez le mot de passe Numo9 de {email}.",
+      "prompt": "Déverrouiller Numo9",
+      "signOut": "Ce n’est pas vous? Se déconnecter",
+      "submit": "Déverrouiller",
+      "title": "Numo9 est verrouillé",
+      "unlockWith": "Déverrouiller avec {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "useBiometric": "Utiliser plutôt {method, select, faceId {Face ID} touchId {Touch ID} face {la reconnaissance faciale} fingerprint {l’empreinte digitale} other {la biométrie}}",
+      "useDevicePasscode": "Utiliser le code de votre téléphone",
+      "usePassword": "Utiliser votre mot de passe"
+    },
+    "verifyEmail": {
+      "back": "Utiliser un autre compte",
+      "continue": "J’ai ouvert le lien — continuer",
+      "lead": "Vérifiez d’abord votre adresse courriel. Nous avons envoyé un lien à {email} — ouvrez-le sur ce téléphone ou sur un ordinateur, puis continuez.",
+      "notYet": "L’adresse {email} n’est pas encore vérifiée. Nous avons envoyé un autre lien — il peut prendre quelques minutes à arriver et se trouver dans vos courriels indésirables.",
+      "resend": "Renvoyer le lien",
+      "resent": "Nous avons envoyé un autre lien à {email}. Il peut prendre quelques minutes à arriver — vérifiez aussi vos courriels indésirables.",
+      "title": "Vérifiez votre courriel"
+    }
   }
 }

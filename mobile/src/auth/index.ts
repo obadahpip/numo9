@@ -33,12 +33,14 @@ export {
 } from "./http";
 export { expoSecureStorage, memoryStorage, type SecureStorage } from "./storage";
 export {
+  biometricMethod,
   canOfferBiometrics,
   biometricSetChanged,
   decideBiometricUnlock,
   expoBiometrics,
   type BiometricEnvironment,
   type BiometricFailure,
+  type BiometricMethod,
   type Biometrics,
   type BiometricSnapshot,
   type UnlockDecision,
