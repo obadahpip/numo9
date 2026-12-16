@@ -3288,7 +3288,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-03-T25 — Terminated employee state: read-only access to stubs/slips, no new requests   [terminated employee: ended banner, no request/claim/time actions, stubs/slips readable, 403 self_service.ended mapped; employee.test]
 ✅ Y-03-T26 — Employee isolation sweep through mobile: employee A requests employee B's stub/slip/leave/claim ids → 404   [employee-vs-employee sweep in the same org through the app's sign-in: 14 manifest entries (stub, slip, leave, claim, time entry, upload) → 404 with the missing-record body; no SIN pattern in any response; report backend/reports/mobile-employee-sweep.md; pytest 4/4 (tenant_isolation)]
 ✅ Y-03-T27 — i18n pass employee screens (vacation pay / indemnité de vacances, T4 / T4 — état de la rémunération payée) incl. glossary terms   [employee i18n pass: indemnité de vacances, Feuillet T4 / État de la rémunération payée, localized hours × rate; employeeFrFormats.test 7; 0 missing fr-CA keys]
-❌ Y-03-T28 — Accessibility pass employee screens (VoiceOver/TalkBack, 200 % font, contrast)
+❌ Y-03-T28 — Accessibility pass employee screens (VoiceOver/TalkBack, 200 % font, contrast)   [built: a11y-employee.test.tsx 38/38 — 19 employee screen states with the same audit; missing for ✅: the device walkthrough (E1–E15 in docs/mobile/a11y-walkthrough.md)]
 ❌ Y-03-T29 — Detox suite employee flows (login → home → stub → PDF → slip → leave request → expense with photo → mileage → timer → submit week) both platforms
 ❌ Y-03-T30 — Performance pass (stub PDF open ≤ 1.5 s cached, home ≤ 300 ms from cache)
 ❌ Y-03-T31 — Usability round with 5 employees

@@ -82,4 +82,31 @@ reachable. A failure blocks the release unless the project lead accepts it in wr
 
 ## Employee script (Y-03-T28)
 
-See the section added with Y-03-T28 below.
+Sign in with the employee account (and, for E12, the account that is both owner and employee).
+
+| # | Step | Expected |
+|---|---|---|
+| E1 | Home (`/me`): swipe from the header to the tab bar | Heading "Home", then **Latest pay stub** (reads "Latest pay stub, paid <date>", take-home pay in words), next pay date and pay period, vacation balance, **Pending requests**, the timer card; tab bar "Home, Pay, Requests, Time" |
+| E2 | Pay tab: **Pay stubs** / **Tax slips** switch; a year group; a stub row | The switch reads "Pay stubs, tab, selected"; each row reads "Pay of <date>, <pay period>" and the net pay in words; a corrected stub says "Corrected" |
+| E3 | A pay stub: earnings, taxable benefits, deductions, year to date, **Paid by your employer**, **Save PDF on this phone**, open / share | Section titles are headings; every line reads its name and amount in words; the screen can't be captured (screenshot shows a blank screen) |
+| E4 | **Tax slips**: a T4 slip, an amended slip, a year not issued yet | Slip titles read "T4 slip" / "Feuillet T4"; each box reads "Box 14, Employment income" and its amount; an amended slip says it replaces the earlier one; the missing year says by when slips arrive |
+| E5 | Requests tab: **Time off** (balances, requests, filter chips), **Expense claims** (filter chips, **New claim**, **Mileage claim**) | Filter chips read their status and count; each request reads type, dates, working days and status; "Waiting for <approver>" is read |
+| E6 | **Request time off**: type, start and end dates (date picker), half days, attachment, **Send request** | The date picker's days read the full date and whether they are selected; statutory holidays not counted are listed; the balance after the request is read; errors are announced next to their field |
+| E7 | A pending request → **Cancel request** → **Undo** within 5 s | The cancellation and its **Undo** are announced (snackbar) and reachable before they disappear |
+| E8 | **New claim**: title, a receipt (photo or file), category, tax, amount; **Submit** → confirm sheet | Every field has a label; the receipt photo has a description and **Remove**; the confirm sheet repeats the total |
+| E9 | **Mileage claim**: a trip (from, to, kilometres) | The CRA rate and the amount are read; the trip reads "Trip of <km> km" |
+| E10 | A rejected claim → **Edit and resubmit** | The rejection reason is read before the actions |
+| E11 | Time tab: week navigation (**Previous week** / **Next week**), day totals, an entry, **Add time**, **Submit week**; the timer (**Start timer** / **Stop**) | The week status reads Draft / Submitted / Approved; each entry reads project, task, duration in hours and minutes; a locked week says why it can't be changed |
+| E12 | Both roles: the role switcher in the header | Reads "Owner view, switch view" / "Employee view, switch view"; after the switch the tab bar has the other experience's tabs |
+| E13 | Profile (from Home): personal details, emergency contact, direct deposit, TD1 | Labels and values are read together; the SIN note says the SIN is never shown; the bank account reads "Bank account ending in <digits>" |
+| E14 | Notifications: a pay stub / slip / leave decision notification | Opens the right screen; unread items say "Unread" |
+| E15 | Repeat E1, E3, E6 and E11 at the largest text size, then in French | Nothing cut off: amounts and dates wrap; the pay stub's lines stack; French labels are whole ("Demandes de remboursement", "Feuille de temps") |
+
+## Results record
+
+Copy this table into the release ticket for each device and language.
+
+| Device / OS / screen reader | Language | Owner O1–O20 | Employee E1–E15 | Failures (step, what happened) | Tester, date |
+|---|---|---|---|---|---|
+| | en-CA | | | | |
+| | fr-CA | | | | |
