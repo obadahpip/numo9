@@ -1279,7 +1279,7 @@
             "get": {
                 "operationId": "mobile_me_leave",
                 "description": "Mixin for self-service API views (module docstring).",
-                "summary": "Your balances, leave types, requests",
+                "summary": "Your balances (at the end of ?year=), leave types, requests",
                 "parameters": [
                     {
                         "in": "header",
@@ -1289,6 +1289,13 @@
                         },
                         "description": "Public id (UUID) of the active organisation.",
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "year",
+                        "schema": {
+                            "type": "integer"
+                        }
                     }
                 ],
                 "tags": [
@@ -1324,7 +1331,7 @@
             "get": {
                 "operationId": "mobile_me_leave_preview",
                 "description": "Mixin for self-service API views (module docstring).",
-                "summary": "Working days (no weekends, no stat holidays), balance",
+                "summary": "Working days (no weekends, no stat holidays), balance, overlap / past checks",
                 "parameters": [
                     {
                         "in": "header",
@@ -1475,7 +1482,8 @@
             },
             "post": {
                 "operationId": "mobile_me_leave_request_create",
-                "description": "Mixin for self-service API views (module docstring).",
+                "description": "``Idempotency-Key`` (the app's send queue sends one per draft, on every retry): the\nrequest made with that key is answered again instead of a second one.",
+                "summary": "Ask for time off; the same Idempotency-Key never makes a second request",
                 "parameters": [
                     {
                         "in": "header",
@@ -1494,17 +1502,17 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/LeaveInputRequest"
+                                "$ref": "#/components/schemas/LeaveCreateInputRequest"
                             }
                         },
                         "application/x-www-form-urlencoded": {
                             "schema": {
-                                "$ref": "#/components/schemas/LeaveInputRequest"
+                                "$ref": "#/components/schemas/LeaveCreateInputRequest"
                             }
                         },
                         "multipart/form-data": {
                             "schema": {
-                                "$ref": "#/components/schemas/LeaveInputRequest"
+                                "$ref": "#/components/schemas/LeaveCreateInputRequest"
                             }
                         }
                     },
@@ -2769,6 +2777,49 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/MobileHome"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/mobile/loans": {
+            "get": {
+                "operationId": "mobile_loans",
+                "summary": "Loan cards: GL balance, rate, next payment, interest this financial year",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "X-Numo9-Org",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Public id (UUID) of the active organisation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MobileLoans"
                                 }
                             }
                         },
@@ -34237,6 +34288,13 @@
                         "schema": {
                             "type": "string",
                             "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "trend",
+                        "schema": {
+                            "type": "boolean"
                         }
                     }
                 ],
@@ -103511,14 +103569,6 @@
                 "type": "string",
                 "description": "* `count` - Count\n* `mass` - Mass\n* `volume` - Volume\n* `length` - Length\n* `time` - Time"
             },
-            "DirectionEnum": {
-                "enum": [
-                    "borrowed",
-                    "lent"
-                ],
-                "type": "string",
-                "description": "* `borrowed` - Borrowed\n* `lent` - Lent"
-            },
             "DirectoryFacets": {
                 "type": "object",
                 "properties": {
@@ -108271,6 +108321,59 @@
                 "type": "string",
                 "description": "* `contact` - Contact\n* `demo` - Guided demo\n* `partner` - Accountant partnership\n* `newsletter` - Newsletter"
             },
+            "LeaveCreateInputRequest": {
+                "type": "object",
+                "properties": {
+                    "policy": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "end_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "starts_afternoon": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "ends_morning": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "hours": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,4}(?:\\.\\d{0,2})?$",
+                        "nullable": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 500
+                    },
+                    "submit": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "attachments": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 5
+                    }
+                },
+                "required": [
+                    "end_date",
+                    "policy",
+                    "start_date"
+                ]
+            },
             "LeaveInputRequest": {
                 "type": "object",
                 "properties": {
@@ -108623,6 +108726,14 @@
                     }
                 }
             },
+            "LoanWriteDirectionEnum": {
+                "enum": [
+                    "borrowed",
+                    "lent"
+                ],
+                "type": "string",
+                "description": "* `borrowed` - Borrowed\n* `lent` - Lent"
+            },
             "LoanWriteRateTypeEnum": {
                 "enum": [
                     "fixed",
@@ -108638,7 +108749,7 @@
                         "$ref": "#/components/schemas/LoanWriteTypeEnum"
                     },
                     "direction": {
-                        "$ref": "#/components/schemas/DirectionEnum"
+                        "$ref": "#/components/schemas/LoanWriteDirectionEnum"
                     },
                     "contact": {
                         "type": "string",
@@ -110043,6 +110154,110 @@
                     "nominal_annual_rate"
                 ]
             },
+            "MobileLoanCard": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "lender": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/MobileLoanCardDirectionEnum"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "is_revolving": {
+                        "type": "boolean"
+                    },
+                    "principal": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "balance": {
+                        "type": "string",
+                        "description": "Decimal string: FN-01 balance = the loan account's GL balance (FN-03 postings)."
+                    },
+                    "nominal_annual_rate": {
+                        "type": "string",
+                        "description": "Percentage points, 4 places (\"6.9900\")."
+                    },
+                    "next_payment_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "next_payment": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "maturity": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "interest_ytd": {
+                        "type": "string",
+                        "description": "Decimal string: FN-05 interest report, accrued, financial year to date."
+                    },
+                    "principal_repaid": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Decimal string, 2 places (never a float)."
+                    },
+                    "progress": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Share of the principal repaid, 0.0000-1.0000."
+                    },
+                    "href": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "balance",
+                    "currency",
+                    "direction",
+                    "href",
+                    "id",
+                    "interest_ytd",
+                    "is_revolving",
+                    "label",
+                    "lender",
+                    "maturity",
+                    "next_payment",
+                    "next_payment_date",
+                    "nominal_annual_rate",
+                    "principal",
+                    "principal_repaid",
+                    "progress",
+                    "status",
+                    "type"
+                ]
+            },
+            "MobileLoanCardDirectionEnum": {
+                "enum": [
+                    "borrowed",
+                    "lent"
+                ],
+                "type": "string",
+                "description": "* `borrowed` - borrowed\n* `lent` - lent"
+            },
             "MobileLoanPayment": {
                 "type": "object",
                 "properties": {
@@ -110109,6 +110324,34 @@
                 "required": [
                     "id",
                     "label"
+                ]
+            },
+            "MobileLoans": {
+                "type": "object",
+                "properties": {
+                    "as_of": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "year_start": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "count": {
+                        "type": "integer"
+                    },
+                    "loans": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobileLoanCard"
+                        }
+                    }
+                },
+                "required": [
+                    "as_of",
+                    "count",
+                    "loans",
+                    "year_start"
                 ]
             },
             "MobileLoansData": {
@@ -110603,6 +110846,12 @@
                     "year_to_date": {
                         "$ref": "#/components/schemas/MobilePayStubYtd"
                     },
+                    "employer_contributions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MobilePayStubItem"
+                        }
+                    },
                     "deposit": {
                         "type": "string",
                         "description": "Masked: •••123, or empty (cheque)."
@@ -110616,6 +110865,7 @@
                     "deductions",
                     "deposit",
                     "earnings",
+                    "employer_contributions",
                     "gross",
                     "hours",
                     "id",
@@ -110739,9 +110989,22 @@
                             "description": "Decimal string, 2 places."
                         },
                         "description": "CPP, CPP2, EI, QPP, QPIP, taxes…"
+                    },
+                    "by_code": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "Decimal string, 2 places."
+                            }
+                        },
+                        "description": "Item kind → code → year-to-date amount (the YTD column)."
                     }
                 },
                 "required": [
+                    "by_code",
                     "deductions",
                     "gross",
                     "net",
@@ -114408,7 +114671,7 @@
                         "$ref": "#/components/schemas/LoanWriteTypeEnum"
                     },
                     "direction": {
-                        "$ref": "#/components/schemas/DirectionEnum"
+                        "$ref": "#/components/schemas/LoanWriteDirectionEnum"
                     },
                     "contact": {
                         "type": "string",

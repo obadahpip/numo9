@@ -49,7 +49,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import requires_feature
-from numo9.i18n.errors import define
+from numo9.i18n.errors import api_error, define
 from numo9.purchases.expense_api import MileageRateView
 from numo9.rbac.drf import requires_permission
 from numo9.tenancy.middleware import ORG_HEADER
@@ -176,7 +176,12 @@ StubDetail = _obj(
             net=_money(),
             deductions=_money(),
             statutory=S.DictField(child=_money(), help_text="CPP, CPP2, EI, QPP, QPIP, taxes…"),
+            by_code=S.DictField(
+                child=S.DictField(child=_money()),
+                help_text="Item kind → code → year-to-date amount (the YTD column).",
+            ),
         ),
+        "employer_contributions": _many(StubItem),
         "deposit": S.CharField(help_text="Masked: •••123, or empty (cheque)."),
         "pay_method": S.CharField(),
     },
@@ -303,12 +308,6 @@ PayStubPdf = _mobile(
     web.PayStubPdfView, get=_schema("pay_stub_pdf", responses={200: SignedLink, 404: LIST})
 )
 SlipPdf = _mobile(web.SlipPdfView, get=_schema("slip_pdf", responses={200: SignedLink, 404: LIST}))
-Leave = _mobile(web.LeaveView, get=_schema("leave", summary="Your balances, leave types, requests"))
-LeavePreview = _mobile(
-    web.LeavePreviewView,
-    get=_schema("leave_preview", summary="Working days (no weekends, no stat holidays), balance"),
-)
-LeaveRequest = _mobile(web.LeaveRequestDetailView, get=_schema("leave_request_get"))
 LeaveRequestCancel = _mobile(web.LeaveRequestCancelView, post=_schema("leave_request_cancel"))
 ClaimSubmit = _mobile(web.ClaimSubmitView, post=_schema("claim_submit"))
 Timesheets = _mobile(
@@ -328,6 +327,42 @@ TimesheetSubmit = _mobile(web.TimesheetSubmitView, post=_schema("timesheets_subm
 # ---- views with the app's additions --------------------------------------------------------------
 
 
+def employer_items(line: Any) -> list[dict[str, Any]]:
+    """The employer's contributions on this pay (CPP / EI employer share, EHT…): information only,
+    never part of the employee's pay (Y-03-T06)."""
+    from numo9.payroll.run_models import PayItemKind, PayRunItem
+
+    rows = (
+        PayRunItem.objects.filter(line=line, kind=PayItemKind.EMPLOYER)
+        .select_related("item_type")
+        .order_by("sort", "id")
+    )
+    return [web._item_body(item) for item in rows]
+
+
+def ytd_by_code(line: Any) -> dict[str, dict[str, str | None]]:
+    """Year to date per item kind and code — the stub's YTD column (posted lines of the calendar
+    year up to this pay date, the same lines as ``year_to_date``)."""
+    from django.db.models import Sum
+
+    from numo9.payroll.run_models import PayRunItem
+
+    run = line.run
+    year_lines = web._stub_lines(line.worker).filter(
+        run__pay_date__year=run.pay_date.year, run__pay_date__lte=run.pay_date
+    )
+    totals = (
+        PayRunItem.objects.filter(line__in=year_lines.values("pk"))
+        .values("kind", "code")
+        .annotate(total=Sum("amount"))
+        .order_by("kind", "code")
+    )
+    found: dict[str, dict[str, str | None]] = {}
+    for row in totals:
+        found.setdefault(row["kind"], {})[row["code"]] = web._money(row["total"])
+    return found
+
+
 class PayStubDetail(web.PayStubDetailView):
     @requires_permission(web.MEMBER)
     @requires_feature(web.PAY_READ)
@@ -335,6 +370,9 @@ class PayStubDetail(web.PayStubDetailView):
     def get(self, request: Request, org: Any = None, public_id: Any = None) -> Response:
         body = super().get(request, org, public_id).data
         body["deposit"] = last3(body.get("deposit"))
+        line = self.own(request, web._stub_lines(self.self_worker(request)), public_id)
+        body["employer_contributions"] = employer_items(line)
+        body["year_to_date"] = {**body["year_to_date"], "by_code": ytd_by_code(line)}
         return Response(body)
 
 
@@ -403,6 +441,179 @@ class SlipDetailView(web.SlipDetailView):
         return Response(body)
 
 
+# ---- leave ---------------------------------------------------------------------------------------
+
+LEAVE_DOCUMENT = define(
+    "self_service.leave_document",
+    _("This attachment isn't one of your uploaded files. Upload it again."),
+    status.HTTP_400_BAD_REQUEST,
+)
+LEAVE_IN_PROGRESS = define(
+    "self_service.leave_in_progress",
+    _("This request is still being sent. Try again in a few seconds."),
+    status.HTTP_409_CONFLICT,
+)
+#: How long a leave request's ``Idempotency-Key`` is remembered (the send queue's retry window).
+IDEMPOTENCY_TTL = 24 * 3600
+LEAVE_RECORD = "leave.LeaveRequest"
+
+
+def leave_year(raw: Any, today: dt.date) -> dt.date:
+    """The balance date of ``?year=``: 31 December of a past year, today for this year (a future
+    year is refused — balances are never forecast)."""
+    text = str(raw or "")
+    if not text:
+        return today
+    if not text.isdigit() or not 2000 <= int(text) <= today.year:
+        raise serializers.ValidationError({"year": [_("Choose this year or an earlier one.")]})
+    year = int(text)
+    return today if year == today.year else dt.date(year, 12, 31)
+
+
+class Leave(web.LeaveView):
+    @requires_permission(web.MEMBER)
+    @requires_feature(web.LEAVE_READ)
+    @_schema(
+        "leave",
+        summary="Your balances (at the end of ?year=), leave types, requests",
+        parameters=[OpenApiParameter("year", OpenApiTypes.INT)],
+    )
+    def get(self, request: Request, org: Any = None) -> Response:
+        from numo9.leave import accrual
+        from numo9.leave.api import balance_row, policy_body, request_body
+        from numo9.leave.models import NO_BALANCE_TYPES
+
+        today = web._today()
+        day = leave_year(request.query_params.get("year"), today)
+        worker = self.self_worker(request)
+        policies = accrual.policies_for(worker, day)
+        balances = [
+            balance_row(worker, p, day, detail=True)
+            for p in policies
+            if p.leave_type not in NO_BALANCE_TYPES
+        ]
+        rows = web._own_requests(self, request).order_by("-start_date", "-id")[: web.REQUEST_LIMIT]
+        hired = worker.hire_date.year if worker.hire_date else today.year
+        return Response(
+            {
+                "as_of": day,
+                "year": day.year,
+                "years": list(range(today.year, max(hired, today.year - 6) - 1, -1)),
+                "policies": [policy_body(p) for p in policies],
+                "balances": balances,
+                "requests": [request_body(r, request.user) for r in rows],
+            }
+        )
+
+
+def leave_checks(
+    view: SelfServiceScope, request: Request, start: dt.date, end: dt.date, exclude: Any = None
+) -> list[dict[str, Any]]:
+    """What the app checks before sending (Y-03-T12), beside the balance ``verdict``:
+    ``leave.request.overlap`` (``fix``: submit refuses it) with the overlapping requests, and
+    ``leave.request.past_dated`` (``check``: allowed, the approver sees the dates)."""
+    from numo9.leave.models import RequestStatus
+
+    checks: list[dict[str, Any]] = []
+    overlapping = (
+        web._own_requests(view, request)
+        .filter(
+            status__in=[RequestStatus.SUBMITTED, RequestStatus.APPROVED],
+            start_date__lte=end,
+            end_date__gte=start,
+        )
+        .order_by("start_date", "id")
+    )
+    if exclude is not None:
+        overlapping = overlapping.exclude(pk=exclude.pk)
+    rows = list(overlapping[:5])
+    if rows:
+        checks.append(
+            {
+                "code": "leave.request.overlap",
+                "verdict": "fix",
+                "requests": [
+                    {
+                        "id": str(r.public_id),
+                        "start_date": r.start_date,
+                        "end_date": r.end_date,
+                        "status": r.status,
+                        "policy": r.policy.name,
+                    }
+                    for r in rows
+                ],
+            }
+        )
+    if start < web._today():
+        checks.append({"code": "leave.request.past_dated", "verdict": "check"})
+    return checks
+
+
+class LeavePreview(web.LeavePreviewView):
+    @requires_permission(web.MEMBER)
+    @requires_feature(web.LEAVE_READ)
+    @_schema(
+        "leave_preview",
+        summary="Working days (no weekends, no stat holidays), balance, overlap / past checks",
+        parameters=[
+            OpenApiParameter("policy", OpenApiTypes.UUID, required=True),
+            OpenApiParameter("start_date", OpenApiTypes.DATE, required=True),
+            OpenApiParameter("end_date", OpenApiTypes.DATE, required=True),
+            OpenApiParameter("starts_afternoon", OpenApiTypes.BOOL),
+            OpenApiParameter("ends_morning", OpenApiTypes.BOOL),
+            OpenApiParameter("hours", OpenApiTypes.NUMBER),
+            OpenApiParameter("exclude", OpenApiTypes.UUID, description="Your request being edited"),
+        ],
+    )
+    def get(self, request: Request, org: Any = None) -> Response:
+        body = dict(super().get(request, org).data)
+        exclude = None
+        if request.query_params.get("exclude"):
+            exclude = self.own(
+                request, web._own_requests(self, request), request.query_params["exclude"]
+            )
+        body["checks"] = leave_checks(self, request, body["start_date"], body["end_date"], exclude)
+        return Response(body)
+
+
+def _attachments(row: Any) -> list[dict[str, Any]]:
+    from numo9.files.attachments import attachments_of
+
+    return [
+        {"id": str(a.document.public_id), "name": a.document.name}
+        for a in attachments_of(LEAVE_RECORD, row.public_id)
+    ]
+
+
+def _attach(request: Request, row: Any, ids: list[Any]) -> None:
+    """Attach your own uploaded documents (``me/uploads``) to your request."""
+    from numo9.files.attachments import attach
+    from numo9.files.models import Document
+
+    for public_id in ids:
+        document = Document.objects.filter(
+            public_id=public_id, created_by=request.user, deleted_at__isnull=True
+        ).first()
+        if document is None:
+            raise api_error(LEAVE_DOCUMENT)
+        attach(document, LEAVE_RECORD, row.public_id, user=request.user)
+
+
+class LeaveCreateInput(web.LeaveInput):
+    attachments = S.ListField(child=S.UUIDField(), required=False, default=list, max_length=5)
+
+
+class LeaveRequest(web.LeaveRequestDetailView):
+    @requires_permission(web.MEMBER)
+    @requires_feature(web.LEAVE_READ)
+    @_schema("leave_request_get")
+    def get(self, request: Request, org: Any = None, public_id: Any = None) -> Response:
+        body = dict(super().get(request, org, public_id).data)
+        row = self.own(request, web._own_requests(self, request), public_id)
+        body["attachments"] = _attachments(row)
+        return Response(body)
+
+
 class LeaveRequests(web.LeaveRequestListView):
     @requires_permission(web.MEMBER)
     @requires_feature(web.LEAVE_READ)
@@ -422,9 +633,49 @@ class LeaveRequests(web.LeaveRequestListView):
 
     @requires_permission(web.MEMBER)
     @requires_feature(web.LEAVE_WRITE)
-    @_schema("leave_request_create", request=web.LeaveInput, responses={201: LIST})
+    @_schema(
+        "leave_request_create",
+        request=LeaveCreateInput,
+        responses={201: LIST},
+        summary="Ask for time off; the same Idempotency-Key never makes a second request",
+    )
     def post(self, request: Request, org: Any = None) -> Response:
-        return super().post(request, org)
+        """``Idempotency-Key`` (the app's send queue sends one per draft, on every retry): the
+        request made with that key is answered again instead of a second one."""
+        from django.core.cache import cache
+
+        from numo9.leave.api import request_body
+
+        self.self_worker(request)
+        incoming = LeaveCreateInput(data=request.data)
+        incoming.is_valid(raise_exception=True)
+        documents = list(incoming.validated_data.get("attachments") or [])
+        key = (request.headers.get("Idempotency-Key") or "").strip()[:255]
+        slot = f"mobile-leave-request:{request.user.pk}:{key}" if key else ""
+        if slot and not cache.add(slot, "", IDEMPOTENCY_TTL):
+            made = cache.get(slot)
+            if not made:
+                raise api_error(LEAVE_IN_PROGRESS)
+            row = self.own(request, web._own_requests(self, request), made)
+            body = request_body(row, request.user)
+            body["attachments"] = _attachments(row)
+            return Response(
+                body, status=status.HTTP_201_CREATED, headers={"Idempotent-Replayed": "true"}
+            )
+        try:
+            with transaction.atomic():
+                response = super().post(request, org)
+                row = self.own(request, web._own_requests(self, request), response.data["id"])
+                _attach(request, row, documents)
+        except BaseException:
+            if slot:
+                cache.delete(slot)
+            raise
+        if slot:
+            cache.set(slot, str(row.public_id), IDEMPOTENCY_TTL)
+        body = dict(response.data)
+        body["attachments"] = _attachments(row)
+        return Response(body, status=status.HTTP_201_CREATED)
 
 
 class Claims(web.ClaimListView):

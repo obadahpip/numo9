@@ -446,7 +446,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Your balances, leave types, requests
+         * Your balances (at the end of ?year=), leave types, requests
          * @description Mixin for self-service API views (module docstring).
          */
         get: operations["mobile_me_leave"];
@@ -466,7 +466,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Working days (no weekends, no stat holidays), balance
+         * Working days (no weekends, no stat holidays), balance, overlap / past checks
          * @description Mixin for self-service API views (module docstring).
          */
         get: operations["mobile_me_leave_preview"];
@@ -488,7 +488,11 @@ export interface paths {
         /** @description Mixin for self-service API views (module docstring). */
         get: operations["mobile_me_leave_requests_list"];
         put?: never;
-        /** @description Mixin for self-service API views (module docstring). */
+        /**
+         * Ask for time off; the same Idempotency-Key never makes a second request
+         * @description ``Idempotency-Key`` (the app's send queue sends one per draft, on every retry): the
+         *     request made with that key is answered again instead of a second one.
+         */
         post: operations["mobile_me_leave_request_create"];
         delete?: never;
         options?: never;
@@ -832,6 +836,23 @@ export interface paths {
         };
         /** Mobile home: every card's figures, or its gate */
         get: operations["mobile_home"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/loans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Loan cards: GL balance, rate, next payment, interest this financial year */
+        get: operations["mobile_loans"];
         put?: never;
         post?: never;
         delete?: never;
@@ -23447,12 +23468,6 @@ export interface components {
          * @enum {string}
          */
         DimensionEnum: "count" | "mass" | "volume" | "length" | "time";
-        /**
-         * @description * `borrowed` - Borrowed
-         *     * `lent` - Lent
-         * @enum {string}
-         */
-        DirectionEnum: "borrowed" | "lent";
         DirectoryFacets: {
             package: components["schemas"]["FacetValue"][];
             status: components["schemas"]["FacetValue"][];
@@ -25171,6 +25186,25 @@ export interface components {
          * @enum {string}
          */
         LeadRowTypeEnum: "contact" | "demo" | "partner" | "newsletter";
+        LeaveCreateInputRequest: {
+            /** Format: uuid */
+            policy: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** @default false */
+            starts_afternoon: boolean;
+            /** @default false */
+            ends_morning: boolean;
+            /** Format: decimal */
+            hours?: string | null;
+            /** @default  */
+            note: string;
+            /** @default true */
+            submit: boolean;
+            attachments?: string[];
+        };
         LeaveInputRequest: {
             /** Format: uuid */
             policy: string;
@@ -25326,6 +25360,12 @@ export interface components {
             allow_partial: boolean;
         };
         /**
+         * @description * `borrowed` - Borrowed
+         *     * `lent` - Lent
+         * @enum {string}
+         */
+        LoanWriteDirectionEnum: "borrowed" | "lent";
+        /**
          * @description * `fixed` - Fixed
          *     * `variable` - Variable
          * @enum {string}
@@ -25333,7 +25373,7 @@ export interface components {
         LoanWriteRateTypeEnum: "fixed" | "variable";
         LoanWriteRequest: {
             type?: components["schemas"]["LoanWriteTypeEnum"];
-            direction?: components["schemas"]["DirectionEnum"];
+            direction?: components["schemas"]["LoanWriteDirectionEnum"];
             /** Format: uuid */
             contact?: string | null;
             reference?: string;
@@ -25784,6 +25824,42 @@ export interface components {
             next_payment_date: string | null;
             href: string;
         };
+        MobileLoanCard: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            lender: string | null;
+            type: string;
+            direction: components["schemas"]["MobileLoanCardDirectionEnum"];
+            currency: string;
+            status: string;
+            is_revolving: boolean;
+            /** @description Decimal string, 2 places (never a float). */
+            principal: string | null;
+            /** @description Decimal string: FN-01 balance = the loan account's GL balance (FN-03 postings). */
+            balance: string;
+            /** @description Percentage points, 4 places ("6.9900"). */
+            nominal_annual_rate: string;
+            /** Format: date */
+            next_payment_date: string | null;
+            /** @description Decimal string, 2 places (never a float). */
+            next_payment: string | null;
+            /** Format: date */
+            maturity: string | null;
+            /** @description Decimal string: FN-05 interest report, accrued, financial year to date. */
+            interest_ytd: string;
+            /** @description Decimal string, 2 places (never a float). */
+            principal_repaid: string | null;
+            /** @description Share of the principal repaid, 0.0000-1.0000. */
+            progress: string | null;
+            href: string;
+        };
+        /**
+         * @description * `borrowed` - borrowed
+         *     * `lent` - lent
+         * @enum {string}
+         */
+        MobileLoanCardDirectionEnum: "borrowed" | "lent";
         MobileLoanPayment: {
             loan: components["schemas"]["MobileLoanRef"];
             n: number;
@@ -25803,6 +25879,14 @@ export interface components {
             /** Format: uuid */
             id: string;
             label: string;
+        };
+        MobileLoans: {
+            /** Format: date */
+            as_of: string;
+            /** Format: date */
+            year_start: string;
+            count: number;
+            loans: components["schemas"]["MobileLoanCard"][];
         };
         MobileLoansData: {
             /** Due this week */
@@ -25965,6 +26049,7 @@ export interface components {
             reimbursements: components["schemas"]["MobilePayStubItem"][];
             totals: components["schemas"]["MobilePayStubTotals"];
             year_to_date: components["schemas"]["MobilePayStubYtd"];
+            employer_contributions: components["schemas"]["MobilePayStubItem"][];
             /** @description Masked: •••123, or empty (cheque). */
             deposit: string;
             pay_method: string;
@@ -26000,6 +26085,12 @@ export interface components {
             /** @description CPP, CPP2, EI, QPP, QPIP, taxes… */
             statutory: {
                 [key: string]: string | null;
+            };
+            /** @description Item kind → code → year-to-date amount (the YTD column). */
+            by_code: {
+                [key: string]: {
+                    [key: string]: string | null;
+                };
             };
         };
         MobilePeriod: {
@@ -27296,7 +27387,7 @@ export interface components {
         };
         PatchedLoanWriteRequest: {
             type?: components["schemas"]["LoanWriteTypeEnum"];
-            direction?: components["schemas"]["DirectionEnum"];
+            direction?: components["schemas"]["LoanWriteDirectionEnum"];
             /** Format: uuid */
             contact?: string | null;
             reference?: string;
@@ -32804,7 +32895,9 @@ export interface operations {
     };
     mobile_me_leave: {
         parameters: {
-            query?: never;
+            query?: {
+                year?: number;
+            };
             header: {
                 /** @description Public id (UUID) of the active organisation. */
                 "X-Numo9-Org": string;
@@ -32898,9 +32991,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["LeaveInputRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["LeaveInputRequest"];
-                "multipart/form-data": components["schemas"]["LeaveInputRequest"];
+                "application/json": components["schemas"]["LeaveCreateInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeaveCreateInputRequest"];
+                "multipart/form-data": components["schemas"]["LeaveCreateInputRequest"];
             };
         };
         responses: {
@@ -33529,6 +33622,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MobileHome"];
+                };
+            };
+        };
+    };
+    mobile_loans: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileLoans"];
                 };
             };
         };
@@ -47674,6 +47789,7 @@ export interface operations {
                 preset?: "last_12_months" | "last_90_days" | "last_month" | "last_quarter" | "this_month" | "this_quarter" | "ytd";
                 price_list?: string;
                 to?: string;
+                trend?: boolean;
             };
             header?: never;
             path: {

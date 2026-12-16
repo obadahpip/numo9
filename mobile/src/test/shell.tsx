@@ -123,6 +123,8 @@ export interface RenderAppOptions {
   queryClient?: QueryClient;
   /** Default: the built-in config (no minimum version, every feature on). */
   fetchConfig?: () => Promise<RemoteConfig>;
+  /** The app's language (default en-CA). */
+  locale?: "en-CA" | "fr-CA";
 }
 
 export type RenderedApp = Awaited<ReturnType<typeof render>> & {
@@ -139,6 +141,7 @@ export async function renderApp({
   api = createTestApiClient({ activeOrg: getActiveOrgId }),
   queryClient = createTestQueryClient(),
   fetchConfig = NO_REMOTE_CONFIG,
+  locale = "en-CA",
 }: RenderAppOptions): Promise<RenderedApp> {
   function TestRootLayout() {
     return (
@@ -147,7 +150,7 @@ export async function renderApp({
         apiClient={api}
         queryClient={queryClient}
         persist={false}
-        locale="en-CA"
+        locale={locale}
         queueRuntime={false}
         remoteConfig={{ fetchConfig, appVersion: "1.0.0", platform: "ios" }}
       >

@@ -1,2 +1,2 @@
-// Y-01-T28: pay stub detail (placeholder until Y-03 replaces the screen in src/features/pay).
+// Y-03-T06: pay stub detail.
 export { PayStubDetailScreen as default } from "@/features/pay";

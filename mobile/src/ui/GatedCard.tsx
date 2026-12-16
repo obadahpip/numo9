@@ -18,8 +18,12 @@ export interface GatedCardProps {
   product: string;
   /** The feature being opened ("Loans"); optional. */
   feature?: string;
-  /** The web page with the packages (opens in the browser). */
-  webUrl: string;
+  /**
+   * The web page with the packages (opens in the browser). Omit it for no link at all — store
+   * builds must not steer to a purchase outside the app (docs/mobile/store-checklist.md A8 / G7);
+   * the card then only names the product and says who can add it.
+   */
+  webUrl?: string;
   /** The person can change the subscription (owner/admin); otherwise "ask your owner". */
   canManage?: boolean;
   /** Override how the link opens (tests, in-app browser). Default Linking.openURL. */
@@ -39,7 +43,7 @@ export function GatedCard({
   const t = useT("mobileUi.gated");
   const title = t("title", { product });
   const body = feature ? t("body", { feature, product }) : t("bodyNoFeature", { product });
-  const open = () => (onOpenWeb ? onOpenWeb(webUrl) : void Linking.openURL(webUrl));
+  const open = (url: string) => (onOpenWeb ? onOpenWeb(url) : void Linking.openURL(url));
   return (
     <View
       testID={testID}
@@ -67,13 +71,15 @@ export function GatedCard({
         <Text>{body}</Text>
         {canManage ? null : <Text tone="muted">{t("askOwner")}</Text>}
       </View>
-      <Button
-        label={t("seePackages")}
-        icon="external"
-        variant={canManage ? "primary" : "secondary"}
-        accessibilityHint={t("opensBrowser")}
-        onPress={open}
-      />
+      {webUrl ? (
+        <Button
+          label={t("seePackages")}
+          icon="external"
+          variant={canManage ? "primary" : "secondary"}
+          accessibilityHint={t("opensBrowser")}
+          onPress={() => open(webUrl)}
+        />
+      ) : null}
     </View>
   );
 }

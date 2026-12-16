@@ -258,3 +258,22 @@ def test_openapi_and_tenant_sweep(ctx: dict[str, Any]) -> None:
     ]
     assert len(mine) == len(routes)
     assert [(r.route, r.problems) for r in mine if r.problems] == []
+
+
+@pytest.mark.urls(__name__)
+def test_rankings_trend_for_the_mobile_sparkline(ctx: dict[str, Any]) -> None:
+    """Y-02-T40: ``trend=1`` adds 12 monthly points per row ending with the period's month; the
+    period's month (a whole month, no filter) equals the row's own figures."""
+    plain = ok(get(ctx, "analytics/rankings"))
+    assert all("trend" not in row for row in plain["rows"])
+    body = ok(get(ctx, "analytics/rankings", trend="1"))
+    assert [r["item"]["code"] for r in body["rows"]] == [r["item"]["code"] for r in plain["rows"]]
+    for row in body["rows"]:
+        trend = row["trend"]
+        assert [p["month"] for p in trend][-1] == "2026-11" and len(trend) == 12
+        assert trend[0]["month"] == "2025-12"
+        assert trend[-1]["revenue"] == row["revenue"]
+        assert trend[-1]["qty"] == row["qty"]
+        if row["margin"] is not None and trend[-1]["margin"] is not None:
+            assert trend[-1]["margin"] == row["margin"]
+    assert any(p["margin"] is not None for r in body["rows"] for p in r["trend"])

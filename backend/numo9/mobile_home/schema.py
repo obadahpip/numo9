@@ -269,3 +269,38 @@ NeedsYou = _obj(
     ),
     results=_many(NeedsYouItem),
 )
+
+LoanCard = _obj(
+    "MobileLoanCard",
+    id=S.UUIDField(),
+    label=S.CharField(),
+    lender=S.CharField(allow_null=True),
+    type=S.CharField(),
+    direction=S.ChoiceField(choices=("borrowed", "lent")),
+    currency=S.CharField(),
+    status=S.CharField(),
+    is_revolving=S.BooleanField(),
+    principal=_money(allow_null=True),
+    balance=S.CharField(
+        help_text="Decimal string: FN-01 balance = the loan account's GL balance (FN-03 postings)."
+    ),
+    nominal_annual_rate=S.CharField(help_text='Percentage points, 4 places ("6.9900").'),
+    next_payment_date=S.DateField(allow_null=True),
+    next_payment=_money(allow_null=True),
+    maturity=S.DateField(allow_null=True),
+    interest_ytd=S.CharField(
+        help_text="Decimal string: FN-05 interest report, accrued, financial year to date."
+    ),
+    principal_repaid=_money(allow_null=True),
+    progress=S.CharField(
+        allow_null=True, help_text="Share of the principal repaid, 0.0000-1.0000."
+    ),
+    href=S.CharField(),
+)
+MobileLoans = _obj(
+    "MobileLoans",
+    as_of=S.DateField(),
+    year_start=S.DateField(),
+    count=S.IntegerField(),
+    loans=_many(LoanCard),
+)

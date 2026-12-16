@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2486   Remaining: 301   Progress: 89.20%
+TOTAL ATOMIC TASKS: 2787   Completed: 2500   Remaining: 287   Progress: 89.70%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3239,13 +3239,13 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-02-T32 — Backend: resumable upload session POST /api/v1/documents/upload-sessions → S3 presigned parts, finalise triggers virus scan + E-05 extraction job   [resumable upload sessions (S3 multipart presigned parts, resume, complete → inbox + virus scan + E-05), 20 MB resume, >25 MB → 413, idempotent; pytest 5]
 ❌ Y-02-T33 — Upload via offline queue with progress, push "Receipt ready to review" when extraction completes
 ❌ Y-02-T34 — Capture review screen: extracted supplier/date/total/tax with confidence chips, low-confidence fields must be confirmed, choose Create bill / Create expense / Attach to existing
-❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff
-❌ Y-02-T36 — Subscription screen: package, products, renewal date, trial days left, grace/read-only state, founding badge, "Manage on web" (no in-app purchase)
-❌ Y-02-T37 — Feature matrix screen ("What's in my package") from U-01 export
-❌ Y-02-T38 — Loans list [v2.1]: loan cards with balance, rate, next payment date/amount, progress bar, YTD interest; gated without Finance
-❌ Y-02-T39 — Loan detail [v2.1]: amortisation schedule list (principal/interest split), past payments, total interest over term
-❌ Y-02-T40 — Inventory insights [v2.1]: best-selling SKUs by quantity / revenue / margin toggle, period picker, sparkline, margin %
-❌ Y-02-T41 — Low-stock & reorder suggestions [v2.1] list with EOQ quantity; "Create PO draft" → API creates draft PO, opens web/mobile confirmation
+❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff   [built: tax payments list/detail (owing by registration, countdown, web status names, confirmation number, Pay on web, gated); taxPayments.test 11; missing for ✅: the staging run (and the web hand-off is an in-app browser, no SSO for the mobile client)]
+✅ Y-02-T36 — Subscription screen: package, products, renewal date, trial days left, grace/read-only state, founding badge, "Manage on web" (no in-app purchase)   [read-only subscription screen (trial days, founding badge, renewal, grace/read-only), no purchase link on either store build per store-checklist; subscription.test 8]
+✅ Y-02-T37 — Feature matrix screen ("What's in my package") from U-01 export   [What's in my package matrix from /package-features equal to the web matrix; packageMatrix.test 5]
+✅ Y-02-T38 — Loans list [v2.1]: loan cards with balance, rate, next payment date/amount, progress bar, YTD interest; gated without Finance   [loan cards from GET /api/v1/mobile/loans, balance = FN-03 GL liability (pytest tie-out), gated without Finance; loans.test]
+✅ Y-02-T39 — Loan detail [v2.1]: amortisation schedule list (principal/interest split), past payments, total interest over term   [loan detail schedule: all 60 lines and total interest tie out to the cent against the API fixture; loans.test 7 + pytest]
+✅ Y-02-T40 — Inventory insights [v2.1]: best-selling SKUs by quantity / revenue / margin toggle, period picker, sparkline, margin %   [best sellers by qty/revenue/margin, period picker, sparkline (?trend=1), equal to the H-09 report; insights.test 5 + pytest]
+❌ Y-02-T41 — Low-stock & reorder suggestions [v2.1] list with EOQ quantity; "Create PO draft" → API creates draft PO, opens web/mobile confirmation   [built: reorder suggestions with EOQ → ConfirmSheet → POST inventory/reorder/purchase-orders draft POs → web link; reorder.test 3; missing for ✅: the staging run]
 ❌ Y-02-T42 — Notifications centre: list, unread, mark read, tap → deep link; notification preferences per type
 ❌ Y-02-T43 — Global search screen using A-09 (journals, accounts, contacts, invoices, bills, settings), grouped results, recents; offline disabled state
 ❌ Y-02-T44 — Settings: language, biometric timeout, privacy mode, notification types, lock-screen amounts toggle, sign out, sign out all devices, account-deletion request flow (store requirement)
@@ -3264,16 +3264,16 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-03-T01 — Figma: employee wireframes for all employee screens (iOS/Android), flows 8–10
 ❌ Y-03-T02 — Figma: hi-fi EN/FR + 200 % variants, prototype
 ✅ Y-03-T03 — Backend: confirm/extend self-service endpoints under /api/v1/me/employee/* (stubs, slips, leave balances/requests, claims, timesheets) scoped to request.user.employee per org   [/api/v1/me/employee/* (stubs, slips by year, leave + preview, claims + mileage rate, timesheets, profile without SIN, bank •••123); 21-route sweep → 404 for another employee; terminated read-only; pytest 10]
-❌ Y-03-T04 — Employee Home: next pay date, latest stub summary (net pay, hidden by privacy mode), leave balances, pending requests, running timer card
-❌ Y-03-T05 — Pay stubs list grouped by year with net pay and pay date
-❌ Y-03-T06 — Pay stub detail: earnings, taxable benefits, deductions (CPP, CPP2, EI or QPP/QPIP, federal/provincial tax), net, YTD columns, employer contributions info
-❌ Y-03-T07 — Pay stub PDF download (offline), share, password-protected PDF option
-❌ Y-03-T08 — Slips list (T4, T4A [v2.1]) by tax year, "Amended" label, availability message before issue ("Available by Feb 28")
-❌ Y-03-T09 — Slip detail (box summary) + PDF view/download/share
-❌ Y-03-T10 — Leave balances screen: by type (vacation, sick, personal, statutory holiday info), accrual explanation, year selector
-❌ Y-03-T11 — Leave request form: type, date range with partial-day option, working-days calculation preview (excludes weekends and provincial statutory holidays), notes, attachment
-❌ Y-03-T12 — Leave request validation: insufficient balance warning, overlapping request, past-dated rules; offline draft via queue
-❌ Y-03-T13 — Leave requests list with status (Pending/Approved/Rejected/Cancelled), cancel pending request with Undo
+✅ Y-03-T04 — Employee Home: next pay date, latest stub summary (net pay, hidden by privacy mode), leave balances, pending requests, running timer card   [employee Home: next pay date (backend cards.next_pay from the pay schedule), latest stub net pay (Privacy mode), leave balances, pending requests, timer slot; employeeHome.test 6 + pytest 2]
+✅ Y-03-T05 — Pay stubs list grouped by year with net pay and pay date   [pay stubs grouped by year with pay date and net pay, equal to the API list; pay.test]
+✅ Y-03-T06 — Pay stub detail: earnings, taxable benefits, deductions (CPP, CPP2, EI or QPP/QPIP, federal/provincial tax), net, YTD columns, employer contributions info   [stub detail: earnings, benefits, deductions, net, YTD, employer contributions — tie-out to the API/register line (Jest + pytest), screen capture blocked]
+❌ Y-03-T07 — Pay stub PDF download (offline), share, password-protected PDF option   [built: PdfActions saves the stub PDF on the device (expo-file-system), open/share without a connection; Jest covered; missing for ✅: a device check, and the password-protected PDF option (needs a runtime PDF encryption library — none in the backend runtime dependencies)]
+✅ Y-03-T08 — Slips list (T4, T4A [v2.1]) by tax year, "Amended" label, availability message before issue ("Available by Feb 28")   [slips by tax year, Amended label, "Your 2026 tax slips will be here by February 28, 2027." before issue; pay.test]
+✅ Y-03-T09 — Slip detail (box summary) + PDF view/download/share   [slip detail boxes equal the API, PDF save/share; pay.test]
+✅ Y-03-T10 — Leave balances screen: by type (vacation, sick, personal, statutory holiday info), accrual explanation, year selector   [leave balances by type, accrual explanation, statutory holiday info, year selector (backend ?year=); leave.test + pytest]
+✅ Y-03-T11 — Leave request form: type, date range with partial-day option, working-days calculation preview (excludes weekends and provincial statutory holidays), notes, attachment   [leave form: type, dates, half days, server working-days preview ("Uses 3 of 10 days"), notes, attachment upload; leave.test + pytest]
+✅ Y-03-T12 — Leave request validation: insufficient balance warning, overlapping request, past-dated rules; offline draft via queue   [server verdicts: insufficient balance and overlap block, past-dated warns; leave-draft send queue with one Idempotency-Key, server dedupes; leave.test + pytest]
+✅ Y-03-T13 — Leave requests list with status (Pending/Approved/Rejected/Cancelled), cancel pending request with Undo   [requests list with status chips; cancel with 5 s Undo, sent once; leave.test (fake timers)]
 ❌ Y-03-T14 — Expense claims list with status and reimbursement date
 ❌ Y-03-T15 — New expense claim: camera capture (reuses Y-02 capture components), amount, date, category, tax (G-02 default), project (J-01) optional, notes
 ❌ Y-03-T16 — Mileage claim: km entry or from/to with distance, CRA per-km rate from org settings, total preview, purpose

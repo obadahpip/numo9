@@ -243,7 +243,10 @@ def _controls(w: dict[str, Any], report: Report) -> None:
     org2, ids = str(w["org2"].public_id), w["ids"]
     entries = [e for e in manifest() if e.ids and e.scope != "public"]
     for e in control_order(entries):
-        employee = e.path.startswith("/api/v1/me/employee/")
+        # employee self-service: /me/employee/* and the organisation's /o/{org}/me/* (uploads)
+        employee = e.path.startswith("/api/v1/me/employee/") or e.path.startswith(
+            "/api/v1/o/{org}/me/"
+        )
         who = "org2-employee" if employee else "org2-owner"
         app: MobileApp = w["app_employee2"] if employee else w["app_owner2"]
         path_org = org2 if e.scope == "org" else None

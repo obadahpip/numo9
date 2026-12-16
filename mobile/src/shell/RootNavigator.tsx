@@ -12,22 +12,38 @@ import { PushRuntime } from "@/push";
 
 import { SessionRouter } from "./SessionRouter";
 
-/** Record screens opened by links (app/<name>.tsx) and their header titles. */
+/**
+ * Record screens opened by links (app/<name>.tsx) and their header titles: a key of
+ * mobileShell.placeholder.titles, or a full key (with a dot) of the feature's own namespace.
+ */
 const RECORD_SCREENS: readonly [string, string][] = [
   ["bills/[id]", "bill"],
   ["expense-claims/[id]", "expenseClaim"],
-  ["tax-payments/[id]", "taxPayment"],
+  ["tax-payments/[id]", "mobileMore.titles.taxPayment"],
+  // Y-02-T35…T41: More ▸ tax payments, subscription, loans, inventory insights.
+  ["tax-payments/index", "mobileMore.titles.taxPayments"],
+  ["subscription/index", "mobileMore.titles.subscription"],
+  ["subscription/features", "mobileMore.titles.package"],
+  ["loans/index", "mobileMore.titles.loans"],
+  ["loans/[id]", "mobileMore.titles.loan"],
+  ["inventory/insights", "mobileMore.titles.insights"],
+  ["inventory/reorder", "mobileMore.titles.reorder"],
   ["invoices/[id]", "invoice"],
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],
   ["slips/[id]", "slip"],
   ["leave/[id]", "leaveRequest"],
+  // Y-03: the leave form and balances set their own titles (<Stack.Screen options>).
+  ["leave/new", "leaveRequest"],
+  ["leave/balances", "leaveRequest"],
 ];
 
 export function RootNavigator() {
   const status = useSession((s) => s.status);
   const t = useT("mobileShell.screens");
   const tTitles = useT("mobileShell.placeholder.titles");
+  const tAll = useT();
+  const title = (key: string) => (key.includes(".") ? tAll(key) : tTitles(key));
   const hasSession = status === "signedIn" || status === "locked";
 
   useEffect(() => {
@@ -56,7 +72,7 @@ export function RootNavigator() {
             <Stack.Screen
               key={name}
               name={name}
-              options={{ headerShown: true, title: tTitles(titleKey) }}
+              options={{ headerShown: true, title: title(titleKey) }}
             />
           ))}
         </Stack.Protected>
