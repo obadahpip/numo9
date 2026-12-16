@@ -12,11 +12,11 @@ import { useCallback, useState, type ReactNode } from "react";
 import { View } from "react-native";
 
 import { ApiError } from "@/api";
+import { useWriteGuard } from "@/entitlements";
 import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import { useApi } from "@/shell/api";
 import { ConfirmSheet, SegmentedFilter, SkeletonList, Text, useSnackbar, useTheme } from "@/ui";
 
@@ -75,13 +75,16 @@ export function InvoiceSendSheet({
   const api = useApi();
   const client = useQueryClient();
   const snackbar = useSnackbar();
-  const online = useOnlineAction();
   const f = useFormat();
   const [language, setLanguage] = useState<string | null>(null);
   const defaults = useEmailDefaults(orgId, invoice.id, language, visible);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const draft = invoice.status === "draft";
+  // Y-02-T45: a draft is approved (posted) first, then sent.
+  const online = useWriteGuard(
+    draft ? "accounting.sales_invoices.approve" : "accounting.sales_invoices.write",
+  );
   const number = invoice.number_display || invoice.number;
   const email = defaults.data;
   const chosen = language ?? email?.language ?? null;

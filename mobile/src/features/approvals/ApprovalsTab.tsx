@@ -8,11 +8,11 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, RefreshControl, View } from "react-native";
 
+import { useWriteGuard } from "@/entitlements";
 import { packagesWebUrl, QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import { useLastUpdated } from "@/query";
 import {
   AmountText,
@@ -30,11 +30,13 @@ import {
 
 import { BillChips, ClaimChips } from "./ApprovalChips";
 import {
+  APPROVE_FEATURE,
   approvalsKey,
   useApprovals,
   type ApprovalSection,
   type BillApprovalRow,
   type ClaimApprovalRow,
+  type DecisionKind,
 } from "./api";
 import { DecisionSheet, type DecisionAction } from "./DecisionSheet";
 import { useBlockedText } from "./reasons";
@@ -236,12 +238,14 @@ function SectionState({
 
 /** The two decision buttons of a row: disabled with the reason when the person can't. */
 function DecisionButtons({
+  kind,
   id,
   canApprove,
   approveReason,
   rejectReason,
   onDecide,
 }: {
+  kind: DecisionKind;
   id: string;
   canApprove: boolean;
   approveReason?: string;
@@ -250,7 +254,7 @@ function DecisionButtons({
 }) {
   const theme = useTheme();
   const t = useT("mobileApprovals.decision");
-  const online = useOnlineAction();
+  const online = useWriteGuard(APPROVE_FEATURE[kind]);
   return (
     <View style={{ flexDirection: theme.largeText ? "column" : "row", gap: theme.space["2"] }}>
       <Button
@@ -319,6 +323,7 @@ function BillItem({
       <View style={{ padding: theme.space["4"], paddingTop: 0, gap: theme.space["3"] }}>
         <BillChips row={row} />
         <DecisionButtons
+          kind="bill"
           id={row.id}
           canApprove={row.can_approve}
           approveReason={reason}
@@ -362,6 +367,7 @@ function ClaimItem({
       <View style={{ padding: theme.space["4"], paddingTop: 0, gap: theme.space["3"] }}>
         <ClaimChips row={row} />
         <DecisionButtons
+          kind="claim"
           id={row.id}
           canApprove={row.can_approve}
           approveReason={reason}

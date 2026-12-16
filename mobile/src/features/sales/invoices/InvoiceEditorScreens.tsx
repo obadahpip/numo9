@@ -16,11 +16,11 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ApiError, ConflictError } from "@/api";
+import { useWriteGuard } from "@/entitlements";
 import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import { useApi } from "@/shell/api";
 import {
   Button,
@@ -260,7 +260,8 @@ export function InvoiceEditScreen() {
   const client = useQueryClient();
   const snackbar = useSnackbar();
   const f = useFormat();
-  const online = useOnlineAction();
+  // Y-02-T45: online + not read-only + sales invoices in the package.
+  const online = useWriteGuard("accounting.sales_invoices.write");
   const params = useLocalSearchParams<{ id?: string }>();
   const id = typeof params.id === "string" ? params.id : null;
   const { activeOrg } = useShell();

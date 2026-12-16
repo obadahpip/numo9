@@ -299,6 +299,11 @@ export function useClaim(orgId: string | null, id: string) {
 // ---- decisions (online-only; never queued) -----------------------------------------------------
 
 export type DecisionKind = "bill" | "claim";
+/** The package feature each decision needs (useWriteGuard, Y-02-T45). */
+export const APPROVE_FEATURE: Record<DecisionKind, string> = {
+  bill: "accounting.bills.approve",
+  claim: "accounting.expense_claims.approve",
+};
 export type Decision =
   { action: "approve"; withVariance?: boolean } | { action: "reject"; reason: string };
 

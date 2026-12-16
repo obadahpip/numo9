@@ -6,11 +6,11 @@ import { useLocalSearchParams } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 
+import { useWriteGuard } from "@/entitlements";
 import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useFormat } from "@/format";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import {
   AmountText,
   Button,
@@ -26,6 +26,7 @@ import {
 
 import { BillChips } from "./ApprovalChips";
 import {
+  APPROVE_FEATURE,
   useBill,
   useBillApproval,
   useBillAttachments,
@@ -281,7 +282,7 @@ function ApprovalBlock({
   const theme = useTheme();
   const t = useT("mobileApprovals.bill");
   const tDecision = useT("mobileApprovals.decision");
-  const online = useOnlineAction();
+  const online = useWriteGuard(APPROVE_FEATURE.bill);
   const blockedText = useBlockedText();
   const reason = row.blocked
     ? blockedText("bill", row.blocked, {
@@ -300,7 +301,7 @@ function ApprovalBlock({
         </Text>
         <BillChips row={row} />
         {row.routing ? <Text tone="muted">{row.routing}</Text> : null}
-        {!online.online ? (
+        {online.blockedBy === "offline" ? (
           <Text tone="warning" testID="bill-offline" accessibilityRole="alert">
             {t("offline")}
           </Text>
