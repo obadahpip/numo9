@@ -112,6 +112,16 @@ feature calls a new endpoint, add it to the manifest in the same change (and, if
 kind, an Org 2 row for that kind in `backend/tests/mobile_sweep_helpers.py`). Details:
 `docs/mobile/tenant-sweep.md`.
 
+## Entitlements on screens (Y-01-T37)
+
+`useEntitlement("payroll.hr_leave.write")` from `@/entitlements` says whether the active
+organisation may use a feature (`state`: `allowed` / `gated` / `loading`, plus `productName` and
+`packages` for the GatedCard). It reads `GET /api/v1/o/{org}/entitlements` (mount
+`<EntitlementsProvider api={api}>` once) and the 402s of the session: call
+`useReportGated()(error)` in a mutation's `onError` and the product's write buttons disappear at
+once (a downgrade mid-session), then the bootstrap is refetched. Hide or disable write buttons
+when `state === "gated"`; show `GatedScreen` (`@/errors`) for the refused call.
+
 ## API errors (Y-01-T13)
 
 `unwrap(api.GET(…))` returns the data or throws one of these (`@/api`, `src/api/errors.ts`), all
