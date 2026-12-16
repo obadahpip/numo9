@@ -699,6 +699,33 @@
       "organisationHint": "Ouvre la liste de vos organisations",
       "search": "Rechercher"
     },
+    "home": {
+      "bank": {
+        "empty": "Ajoutez un compte bancaire sur le Web pour voir son solde ici.",
+        "negative": "Négatif",
+        "negativeCount": "{count, plural, one {# compte sous zéro} other {# comptes sous zéro}}",
+        "title": "Soldes bancaires",
+        "totalCaption": "{count, plural, =0 {Aucun compte bancaire pour l’instant} one {Total de # compte} other {Total de # comptes}}",
+        "totalLabel": "Encaisse totale, {amount}",
+        "type": {
+          "cash": "Encaisse",
+          "chequing": "Chèques",
+          "credit_card": "Carte de crédit",
+          "line_of_credit": "Marge de crédit",
+          "loan": "Prêt",
+          "savings": "Épargne"
+        }
+      },
+      "employee": {
+        "greeting": "Bonjour {name}",
+        "latestPay": "Dernière paie : {date}",
+        "nextPayTitle": "Prochaine date de paie",
+        "noNextPay": "Pas encore prévue",
+        "notLinkedBody": "{org} n’a pas encore lié votre compte à votre dossier d’employé. Demandez à votre employeur de vous envoyer l’invitation au libre-service.",
+        "notLinkedTitle": "Votre profil d’employé n’est pas encore lié"
+      },
+      "refresh": "Actualiser"
+    },
     "links": {
       "fromRow": "Actuellement",
       "none": "Aucune organisation",

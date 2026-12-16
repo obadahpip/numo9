@@ -16720,6 +16720,33 @@
       "organisationHint": "Opens the list of your organisations",
       "search": "Search"
     },
+    "home": {
+      "bank": {
+        "empty": "Add a bank account on the web to see its balance here.",
+        "negative": "Negative",
+        "negativeCount": "{count, plural, one {# account below zero} other {# accounts below zero}}",
+        "title": "Bank balances",
+        "totalCaption": "{count, plural, =0 {No bank account yet} one {Total of # account} other {Total of # accounts}}",
+        "totalLabel": "Total cash, {amount}",
+        "type": {
+          "cash": "Cash",
+          "chequing": "Chequing",
+          "credit_card": "Credit card",
+          "line_of_credit": "Line of credit",
+          "loan": "Loan",
+          "savings": "Savings"
+        }
+      },
+      "employee": {
+        "greeting": "Hi {name}",
+        "latestPay": "Last pay: {date}",
+        "nextPayTitle": "Next pay date",
+        "noNextPay": "Not scheduled yet",
+        "notLinkedBody": "{org} hasn’t linked your account to your employee record. Ask your employer to send you the self-service invitation.",
+        "notLinkedTitle": "Your employee profile isn’t linked yet"
+      },
+      "refresh": "Refresh"
+    },
     "links": {
       "fromRow": "Now",
       "none": "No organisation",

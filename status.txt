@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2485   Remaining: 302   Progress: 89.16%
+TOTAL ATOMIC TASKS: 2787   Completed: 2486   Remaining: 301   Progress: 89.20%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3196,7 +3196,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-01-T31 — Remote config + forced update screen + feature kill-switch HOC withFeature(flag)   [remote config from /api/v1/mobile/config, ForcedUpdateScreen, withFeature/useFeature kill-switch; remoteConfig.test 26 (raising min version shows the forced-update screen)]
 ✅ Y-01-T32 — Global error boundary + gated/permission/not-found screens; 402 renders GatedCard with product from response   [AppErrorBoundary (Try again + ref), GatedScreen (402 → "Included in Payroll", no redirect), PermissionScreen, NotFoundScreen, app/+not-found.tsx; errors.test 13 with MSW]
 ✅ Y-01-T33 — Audit attribution: backend middleware records channel=mobile, device id, app version on A-04 entries for requests with X-Client mobile   [X-Client middleware: channel=mobile, platform, app version, device id on A-04 entries; audit shows "via Numo9 iOS 1.0.0"; pytest 4]
-❌ Y-01-T34 — Owner/employee dashboard minimal (Home placeholder with bank balances call) to satisfy foundation acceptance
+✅ Y-01-T34 — Owner/employee dashboard minimal (Home placeholder with bank balances call) to satisfy foundation acceptance   [owner Home with bank balances (negative chip, total, $0.00, Updated time) from /api/v1/mobile/home, employee Home; home.test 6 — sign-in → org switch → balances]
 ❌ Y-01-T35 — Detox setup (iOS sim + Android emulator), staging-only fixture loader endpoint POST /api/v1/test/fixtures (disabled in prod by setting + IP allowlist), MSW for unit layer
 ✅ Y-01-T36 — Mobile tenant-isolation sweep: e2e script using the app's API client with user from Org 1 requesting every Org 2 resource id the app uses (invoices, bills, stubs, slips, documents, loans, items) → all 404; removed practice member → 404   [backend/tests/test_mobile_tenant_sweep.py (tenant_isolation marker): app sign-in + bearer + X-Numo9-Org, 247/247 cross-org checks → 404 (100 %), removed practice member → 404; report backend/reports/mobile-tenant-sweep.md (CI artifact); endpoints.manifest.json gate (Jest 6) + staging script scripts/tenant-sweep.ts (Jest 6)]
 ✅ Y-01-T37 — Entitlement leak test from mobile: org without Payroll hitting payroll endpoints → 402 and GatedCard; downgrade mid-session removes write buttons   [test_mobile_entitlement_leak.py 3 passed (org without Payroll → 402 naming Payroll on every payroll endpoint the app uses; downgrade mid-session → next write 402); @/entitlements useEntitlement — GatedCard shown, write buttons removed after downgrade (Jest 7)]

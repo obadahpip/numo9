@@ -351,3 +351,93 @@ must mount `<SessionProvider>` (inside `I18nProvider`) above them; the shell rou
 - Strings: namespace `mobileAuth` plus the web's `auth.*` texts. Tests: `src/test/auth.ts`
   (`createTestSession`, `fakeBiometrics`, `tokenEndpoint`, `devicesEndpoint`),
   `src/test/authFlow.tsx`, native mocks in `src/test/setup/25-auth.ts`.
+
+## Shell and navigation (Y-01-T20, T21, T27, T28, T34)
+
+`app/_layout.tsx` = `initTelemetry()` + `installSessionLayers()` at module scope, then
+`<AppProviders><RootNavigator /></AppProviders>` (`src/shell/`). `AppProviders` mounts the platform
+layers in the order above, then `SessionProvider` → `QueryProvider` (+ `QueueRuntime`) →
+`ApiProvider` (+ `SessionBridge`) → `SnackbarProvider` → `ShellProvider`. Tests render the real
+routes with `renderApp({ session, initialUrl })` from `src/test/shell.tsx` (MSW handlers:
+`shellEndpoints({ organisations, employees, unread, me })`, `organisation()`,
+`signedInSession()`).
+
+- **Session wiring** (`src/shell/SessionBridge.tsx`): query keys carry the person
+  (`setCurrentUserGetter(signedInUserKey)`; the id is `userKeyForEmail(email)` — an FNV-1a digest
+  of the keychain email, readable before any request so the speed cache works at start; `/me` has no
+  user id). Sign-out hook: `purgeAll()`, `clearTelemetryUser()`, shell preferences.
+  `GET /api/v1/me` → `setTelemetryUser` and the profile language (`useShellPrefs.profileLocale`).
+- **Routing** (`RootNavigator`, `SessionRouter`): `/` (`ShellGate`) sends to sign-in / 2FA /
+  unlock / organisation chooser / "not set up yet" / the experience's Home. Everything signed-in is
+  behind `Stack.Protected guard={signedIn || locked}`; the app lock pushes `/unlock` over the open
+  screen; a sign-out clears the stack to `/sign-in`.
+- **API client for screens**: `useApi()` (`@/shell`) — the app client (session tokens, active org
+  header); tests inject one with `renderApp({ api })` / `<ApiProvider client>`.
+- **Experiences** (`@/features/shell`): `useShell()` → `{ status, organisations, activeOrg,
+experiences, experience, setExperience, tabs, homeRoute, switchOrg, openOrgSwitcher }`.
+  Roles come from `/api/v1/me/organisations` (`membership.role`; `founding` added for the badge);
+  `employee` role → employee tabs; other roles + `GET /api/v1/me/employee` 200 → both, with the
+  header role switcher (choice kept per organisation). **`tabsForRole(experience, role)`** in
+  `src/features/shell/roles.ts` is the one place limited roles hide tabs (Y-02-T46).
+- **Organisation switcher**: header avatar → sheet (role, Demo / Trial / Founding / Read-only
+  labels, search above 7, Sign out). Switching sets `@/state` (persisted) and goes to `/`; query keys
+  carry the organisation id, so no data of the previous organisation is shown.
+
+### Route map
+
+| Route                                            | File                                                | Screen (replace the export in `src/features/<area>/`)                         |
+| ------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `/`                                              | `app/index.tsx`                                     | `ShellGate`                                                                   |
+| `/home` `/sales` `/capture` `/approvals` `/more` | `app/(owner)/*.tsx` (tabs, `ExperienceTabs`)        | `OwnerHomeScreen` (home), `SalesTab`, `CaptureTab`, `ApprovalsTab`, `MoreTab` |
+| `/me` `/pay` `/requests` `/time`                 | `app/(employee)/*.tsx`                              | `EmployeeHomeScreen`, `PayTab`, `RequestsTab`, `TimeTab`                      |
+| `/search`, `/notifications`                      | `app/search.tsx`, `app/notifications.tsx`           | `SearchScreen`, `NotificationsScreen`                                         |
+| `/org/:orgId/:kind/:id`                          | `app/org/[orgId]/[kind]/[id].tsx`                   | `LinkScreen` (`@/links`)                                                      |
+| `/bills/:id` `/expense-claims/:id`               | `app/bills/[id].tsx`, `app/expense-claims/[id].tsx` | `BillDetailScreen`, `ExpenseClaimDetailScreen` (approvals)                    |
+| `/tax-payments/:id`                              | `app/tax-payments/[id].tsx`                         | `TaxPaymentDetailScreen` (more)                                               |
+| `/invoices/:id`                                  | `app/invoices/[id].tsx`                             | `InvoiceDetailScreen` (sales)                                                 |
+| `/captures/:id`                                  | `app/captures/[id].tsx`                             | `CaptureReviewScreen` (capture)                                               |
+| `/pay-stubs/:id` `/slips/:id`                    | `app/pay-stubs/[id].tsx`, `app/slips/[id].tsx`      | `PayStubDetailScreen`, `SlipDetailScreen` (pay)                               |
+| `/leave/:id`                                     | `app/leave/[id].tsx`                                | `LeaveRequestDetailScreen` (requests)                                         |
+| `/queue`, `(auth)/*`                             | unchanged                                           | `QueueScreen`, sign-in screens                                                |
+
+Feature agents: implement the screen in `src/features/<area>/` under the same exported name (the
+placeholders live in `placeholders.tsx`); the route files stay one line. Tab content is already
+inside `ConnectivityGate`; record screens read `useLocalSearchParams<{ id: string }>()`. A new
+record route must be added to `RECORD_SCREENS` in `src/shell/RootNavigator.tsx` (protected + title)
+and, if links point at it, to `src/links/parse.ts`.
+
+### Deep links (`@/links`)
+
+`parseRecordLink(url)` accepts `numo9://org/<org>/<kind>/<id>`, `https://app.numo9.ca/org/…`
+(and `staging.numo9.ca`), and the web app's record pages (`/o/<org>/purchases/bills/<id>`,
+`…/purchases/expense-claims/<id>`, `…/purchases/capture/<id>`, `…/tax/payments/<id>`,
+`…/sales/invoices/<id>`). Kinds: `bills`, `expense-claims`, `tax-payments`, `invoices`,
+`capture`, `pay-stubs`, `slips`, `leave` (`recordRoute(kind, id)`). System URLs go through
+`app/+native-intent.tsx` (`redirectLink`): a record link is remembered and the app opens `/`, which
+opens `/org/…` once the session and organisations are ready (also after sign-in / unlock).
+`LinkScreen` asks "Switch to <Org>?" (ConfirmSheet) before switching; an organisation the person
+can't open → "Not found in this organisation". `app.config.ts`: `associatedDomains`
+`applinks:<host>` and Android `intentFilters` (`autoVerify`, `/org/`, `/o/`) for `app.numo9.ca`
+(production) / `staging.numo9.ca` (preview). The web host serves
+`/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
+(`frontend/src/mobile/appLinks.ts`; env `NUMO9_APPLE_TEAM_ID`, `NUMO9_IOS_BUNDLE_IDS`,
+`NUMO9_ANDROID_PACKAGES`, `NUMO9_ANDROID_CERT_SHA256`).
+
+### Push (`@/push`)
+
+`requestPushPermissionAfter("approval" | "capture")` — call it after the person's first approval
+or capture (never at launch; asked once per installation). With the permission, the Expo push
+token is registered through `POST /api/v1/mobile/devices` (`push_token`, same installation id as the
+sign-in registration) at every signed-in start (`PushRuntime`, only when it changed). Android
+channel `default`. Foreground → in-app Snackbar banner with "Open"; tap (warm or cold start) →
+`openNotification(data)` → the link router above (payload `{ link, tag, event, organisation }`).
+Jest: `src/test/setup/40-push.ts` + `src/test/push.ts` (`notificationsMock()`, `receivePush`,
+`tapPush`).
+
+### Home (Y-01-T34)
+
+`OwnerHomeScreen`: `GET /api/v1/mobile/home?sections=bank_accounts` (key
+`orgKey(org, "mobile", "home", "bank_accounts")`) → `BankBalancesCard` (accounts, total, "Negative"
+chips, `$0.00` with no account, "Updated 10:42", gated → GatedCard). `EmployeeHomeScreen`:
+`GET /api/v1/me/employee` → next pay date (`cards.next_pay.pay_date` — **not sent by the backend
+yet**, Y-03) else "Not scheduled yet" + last pay date; not linked → explanation.
