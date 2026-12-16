@@ -8,7 +8,9 @@
   ``top`` / ``bottom`` and ``limit`` (1–50, default 10). Answers the period and the comparison
   period, ``as_of`` (the freshness stamp), the totals of every ranked item, the ABC thresholds and
   summary, and the rows: rank, previous rank, movement, the item, quantity, revenue, COGS, margin,
-  margin % (null = n/a), the metric's value and the ABC class.
+  margin % (null = n/a), the metric's value and the ABC class. ``trend=1`` adds each row's
+  ``trend``: quantity, revenue and margin per month over the 12 months ending with the period
+  (the item's Analytics tab figures — the mobile sparkline, Y-02-T40).
 - ``rankings/export`` — ``GET`` the same parameters + ``type=csv|xlsx`` (``format`` is DRF's
   renderer switch): the fact lines behind the rows shown (EXTRA X11) — their sums per item equal
   the rows, so the export sums to the widget.
@@ -241,6 +243,50 @@ def _public_ids(item_ids: list[int]) -> dict[int, str]:
     }
 
 
+def monthly_trends(
+    organisation: Any, shown: list[RankRow], end: dt.date
+) -> dict[int, list[dict[str, Any]]]:
+    """Y-02-T40 (``?trend=1``): each shown item's quantity, revenue and margin per month over the
+    12 months ending with the period's last month — the figures of the item's Analytics tab
+    (H-09-T10, same facts, unfiltered), in one query for every row. Margin is null for an item
+    without cost (not a tracked item)."""
+    first = _month_start(end, 11)
+    found: dict[tuple[int, dt.date], dict[str, Any]] = {}
+    facts: Any = (
+        SalesItemFact._base_manager.filter(
+            organisation_id=organisation.pk,
+            item_id__in=[r.item_id for r in shown],
+            date__gte=first,
+            date__lte=end,
+        )
+        .annotate(month=TruncMonth("date"))
+        .values("item_id", "month")
+        .annotate(qty=Sum("qty_base"), revenue=Sum("revenue_base"), cogs=Sum("cogs_base"))
+    )
+    for row in facts:
+        month = row["month"].date() if isinstance(row["month"], dt.datetime) else row["month"]
+        found[(row["item_id"], month)] = row
+    trends: dict[int, list[dict[str, Any]]] = {}
+    for item in shown:
+        costed = item.item_type == COSTED_TYPE
+        points = []
+        for back in range(11, -1, -1):
+            month = _month_start(end, back)
+            fact = found.get((item.item_id, month))
+            revenue = Decimal(fact["revenue"]) if fact else Decimal(0)
+            cogs = Decimal(fact["cogs"]) if fact else Decimal(0)
+            points.append(
+                {
+                    "month": month.strftime("%Y-%m"),
+                    "qty": num(fact["qty"] if fact else 0),
+                    "revenue": money(revenue),
+                    "margin": money(revenue - cogs) if costed else None,
+                }
+            )
+        trends[item.item_id] = points
+    return trends
+
+
 def ranking_body(organisation: Any, params: Any) -> tuple[dict[str, Any], list[RankRow]]:
     query, preset = parse_query(params, organisation)
     direction, limit = _view(params)
@@ -248,10 +294,17 @@ def ranking_body(organisation: Any, params: Any) -> tuple[dict[str, Any], list[R
     ranked = apply(result, organisation)
     shown = ranked[:limit] if direction == "top" else list(reversed(ranked[-limit:]))
     ids = _public_ids([r.item_id for r in shown])
+    trends = (
+        monthly_trends(organisation, shown, query.date_to)
+        if str(params.get("trend") or "").lower() in ("1", "true")
+        else None
+    )
     rows = []
     for row in shown:
         body = row_body(row, query.metric)
         body["item"]["id"] = ids.get(row.item_id)
+        if trends is not None:
+            body["trend"] = trends[row.item_id]
         rows.append(body)
     a, b = thresholds(organisation)
     previous = query.previous
@@ -332,7 +385,7 @@ class RankingsView(APIView):
     @extend_schema(
         operation_id="inventory_analytics_rankings",
         summary="Best-selling items by quantity, revenue or margin, with movement and ABC",
-        parameters=RANKING_PARAMETERS,
+        parameters=[*RANKING_PARAMETERS, OpenApiParameter("trend", OpenApiTypes.BOOL)],
         responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any) -> Response:

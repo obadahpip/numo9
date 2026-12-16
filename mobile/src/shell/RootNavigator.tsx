@@ -26,6 +26,7 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["subscription/features", "mobileMore.titles.package"],
   ["loans/index", "mobileMore.titles.loans"],
   ["loans/[id]", "mobileMore.titles.loan"],
+  ["inventory/insights", "mobileMore.titles.insights"],
   ["invoices/[id]", "invoice"],
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],

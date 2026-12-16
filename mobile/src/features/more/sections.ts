@@ -39,6 +39,13 @@ export const MONEY_SECTION: MoreSection = {
       icon: "wallet",
       href: "/loans",
     },
+    {
+      key: "insights",
+      title: "mobileMore.menu.insights",
+      hint: "mobileMore.menu.insightsHint",
+      icon: "sales",
+      href: "/inventory/insights",
+    },
   ],
 };
 
