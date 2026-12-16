@@ -30,3 +30,4 @@ export {
 } from "./roles";
 export { RoleSwitcher, ShellHeader, unreadCountKey, useUnreadCount } from "./ShellHeader";
 export { ShellProvider, useShell, type ShellStatus, type ShellValue } from "./ShellProvider";
+export { DemoWatermark, OrgStateBanner } from "./OrgStateBanner";

@@ -16461,8 +16461,6 @@
       "askOwner": "Ask your organisation's owner to add it.",
       "body": "{feature} is part of the {product} product. Your package doesn't include it yet.",
       "bodyNoFeature": "This is part of the {product} product. Your package doesn't include it yet.",
-      "opensBrowser": "Opens in your browser",
-      "seePackages": "See packages on the web",
       "title": "Included in {product}"
     },
     "language": {
@@ -16602,9 +16600,7 @@
         "title": "Too many requests"
       },
       "readOnly": {
-        "action": "See the subscription on the web",
         "bodyMember": "You can still view everything. Ask your organisation's owner to update the subscription.",
-        "bodyOwner": "You can still view everything. Update the subscription on the web to make changes again.",
         "title": "This organisation is read-only"
       },
       "route": {
@@ -18145,6 +18141,35 @@
       "pdf": "PDF of {number}",
       "readOnly": "Read-only: a superseded revision can't be edited, sent or paid.",
       "title": "Invoice {number}"
+    }
+  },
+  "mobileSettings": {
+    "guard": {
+      "notInPackage": "Not included in your package ({product})",
+      "readOnly": "This organisation is read-only. You can still view everything."
+    },
+    "orgState": {
+      "demo": {
+        "body": "Sample data to try Numo9. Nothing here is real.",
+        "title": "Demo organisation",
+        "watermark": "DEMO"
+      },
+      "grace": {
+        "body": "The last payment failed. On {date} this organisation becomes read-only unless the payment goes through. Ask your organisation's owner.",
+        "title": "{count, plural, =0 {Read-only from today} one {# day left before read-only} other {# days left before read-only}}"
+      },
+      "readOnly": {
+        "body": "You can still view everything. Ask your organisation's owner about the subscription.",
+        "reason": {
+          "cancelled": "The subscription was cancelled.",
+          "other": "Changes can't be saved right now.",
+          "payment_failed": "The payment failed and the grace period ended.",
+          "platform": "Numo9 set it read-only.",
+          "trial_ended": "The free trial ended."
+        },
+        "title": "This organisation is read-only",
+        "titleSince": "Read-only since {date}"
+      }
     }
   }
 }

@@ -8,11 +8,13 @@
 // - Not the shown experience (role switcher, organisation switch) → its Home; no organisation
 //   chosen → "/" (the chooser).
 import { Redirect, Tabs, useRouter } from "expo-router";
+import { View } from "react-native";
 
 import { useT } from "@/i18n";
 import { ConnectivityGate } from "@/net";
 import { Icon, useTheme } from "@/ui";
 
+import { DemoWatermark } from "./OrgStateBanner";
 import { OrgSwitcherSheet } from "./OrgSwitcherSheet";
 import { RaisedTabButton } from "./RaisedTabButton";
 import { EMPLOYEE_TABS, OWNER_TABS, type Experience } from "./roles";
@@ -53,7 +55,14 @@ export function ExperienceTabs({ experience }: { experience: Experience }) {
           tabBarLabelStyle: { fontSize: theme.typeScale.xs.fontSize },
           tabBarAllowFontScaling: true,
         }}
-        screenLayout={({ children }) => <ConnectivityGate>{children}</ConnectivityGate>}
+        screenLayout={({ children }) => (
+          <ConnectivityGate>
+            <View style={{ flex: 1 }}>
+              {children}
+              <DemoWatermark />
+            </View>
+          </ConnectivityGate>
+        )}
       >
         {all.map((tab) => (
           <Tabs.Screen

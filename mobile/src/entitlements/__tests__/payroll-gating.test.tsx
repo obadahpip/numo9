@@ -105,7 +105,9 @@ test("a payroll endpoint's 402 renders the GatedCard naming Payroll", async () =
   expect(await screen.findByTestId("gated-card")).toBeOnTheScreen();
   expect(screen.getByText("Included in Payroll")).toBeOnTheScreen();
   expect(screen.getByText(/part of the Payroll product/)).toBeOnTheScreen();
-  expect(screen.getByText("See packages on the web")).toBeOnTheScreen();
+  // No web packages link on either platform (store-checklist A8 / G7).
+  expect(screen.queryByText("See packages on the web")).toBeNull();
+  expect(screen.getByText("Ask your organisation's owner to add it.")).toBeOnTheScreen();
   expect(sentOrg).toBe(ORG);
 });
 

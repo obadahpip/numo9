@@ -291,7 +291,7 @@ describe("ConfirmSheet", () => {
 });
 
 describe("GatedCard", () => {
-  test("names the product, text from i18n, opens the packages page on the web", async () => {
+  test("names the product, text from i18n, asks the owner — no web link (store A8 / G7)", async () => {
     const open = jest.fn();
     await renderWithProviders(
       <GatedCard
@@ -308,13 +308,13 @@ describe("GatedCard", () => {
       ),
     ).toBeTruthy();
     expect(screen.getByText("Ask your organisation's owner to add it.")).toBeTruthy();
-    const link = screen.getByRole("button", { name: "See packages on the web" });
-    expect(link.props.accessibilityHint).toBe("Opens in your browser");
-    await fireEvent.press(link);
-    expect(open).toHaveBeenCalledWith("https://app.numo9.ca/settings/packages");
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByText(/packages|web/i)).toBeNull();
+    expect(open).not.toHaveBeenCalled();
   });
 
-  test("fr-CA; owners are not told to ask the owner; default opens with Linking", async () => {
+  test("fr-CA; owners get the same text and no link either", async () => {
     const { Linking } = jest.requireActual<typeof import("react-native")>("react-native");
     const spy = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
     await renderWithProviders(
@@ -332,9 +332,11 @@ describe("GatedCard", () => {
         "Les prêts fait partie du produit Finances. Votre forfait ne le comprend pas encore.",
       ),
     ).toBeTruthy();
-    expect(screen.queryByText(/Demandez au propriétaire/)).toBeNull();
-    await fireEvent.press(screen.getByRole("button", { name: "Voir les forfaits sur le Web" }));
-    expect(spy).toHaveBeenCalledWith("https://app.numo9.ca/fr/forfaits");
+    expect(
+      screen.getByText("Demandez au propriétaire de votre organisation de l’ajouter."),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
   });
 });

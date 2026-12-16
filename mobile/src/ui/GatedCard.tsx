@@ -1,16 +1,16 @@
 /**
  * GatedCard (Y-01-T08, gap-14): a feature outside the organisation's package is shown, never
  * hidden or silently redirected — the card names the product ("Included in Payroll"), says the
- * package doesn't include it yet, and links to the packages page on the web (subscriptions are
- * never sold in the app). People who can't manage the subscription are told to ask the owner.
- * All text comes from i18n (mobileUi.gated).
+ * package doesn't include it yet and to ask the organisation's owner. Subscriptions are never sold
+ * in the app and the card links nowhere — no web packages page, button or call to action, on
+ * either platform (App Store 3.1.1 / 3.1.3, Play payments policy: docs/mobile/store-checklist.md
+ * A8 / G7, finding 4 closed by Y-02-T45). All text comes from i18n (mobileUi.gated).
  */
-import { Linking, View } from "react-native";
+import { View } from "react-native";
 
 import { useT } from "@/i18n";
 import { Text, useTheme } from "@/theme";
 
-import { Button } from "./Button";
 import { Icon } from "./icons/Icon";
 
 export interface GatedCardProps {
@@ -19,31 +19,22 @@ export interface GatedCardProps {
   /** The feature being opened ("Loans"); optional. */
   feature?: string;
   /**
-   * The web page with the packages (opens in the browser). Omit it for no link at all — store
-   * builds must not steer to a purchase outside the app (docs/mobile/store-checklist.md A8 / G7);
-   * the card then only names the product and says who can add it.
+   * @deprecated Ignored: the card never links to the web packages page (store rules, A8 / G7).
+   * Kept so existing callers compile.
    */
   webUrl?: string;
-  /** The person can change the subscription (owner/admin); otherwise "ask your owner". */
+  /** @deprecated Ignored: everyone is told to ask the organisation's owner. */
   canManage?: boolean;
-  /** Override how the link opens (tests, in-app browser). Default Linking.openURL. */
+  /** @deprecated Ignored (no link). */
   onOpenWeb?: (url: string) => void;
   testID?: string;
 }
 
-export function GatedCard({
-  product,
-  feature,
-  webUrl,
-  canManage = false,
-  onOpenWeb,
-  testID,
-}: GatedCardProps) {
+export function GatedCard({ product, feature, testID }: GatedCardProps) {
   const theme = useTheme();
   const t = useT("mobileUi.gated");
   const title = t("title", { product });
   const body = feature ? t("body", { feature, product }) : t("bodyNoFeature", { product });
-  const open = (url: string) => (onOpenWeb ? onOpenWeb(url) : void Linking.openURL(url));
   return (
     <View
       testID={testID}
@@ -59,7 +50,7 @@ export function GatedCard({
       <View
         accessible
         accessibilityRole="text"
-        accessibilityLabel={`${title}. ${body}${canManage ? "" : ` ${t("askOwner")}`}`}
+        accessibilityLabel={`${title}. ${body} ${t("askOwner")}`}
         style={{ gap: theme.space["2"] }}
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: theme.space["2"] }}>
@@ -69,17 +60,8 @@ export function GatedCard({
           </View>
         </View>
         <Text>{body}</Text>
-        {canManage ? null : <Text tone="muted">{t("askOwner")}</Text>}
+        <Text tone="muted">{t("askOwner")}</Text>
       </View>
-      {webUrl ? (
-        <Button
-          label={t("seePackages")}
-          icon="external"
-          variant={canManage ? "primary" : "secondary"}
-          accessibilityHint={t("opensBrowser")}
-          onPress={() => open(webUrl)}
-        />
-      ) : null}
     </View>
   );
 }

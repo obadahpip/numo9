@@ -37,8 +37,12 @@ export function fetchEntitlements(api: ApiClient, orgId: string): Promise<Entitl
   return unwrap(api.GET("/api/v1/o/{org}/entitlements", { params: { path: { org: orgId } } }));
 }
 
-/** The organisation's entitlements (bootstrap); disabled without an organisation or provider. */
-export function useEntitlements(orgId?: string | null) {
+/**
+ * The organisation's entitlements (bootstrap); disabled without an organisation or provider.
+ * `passive` (Y-02-T45, the read-only banner): never retries a failed bootstrap on mount — the
+ * screen's own error state and its "Try again" stay in charge.
+ */
+export function useEntitlements(orgId?: string | null, options: { passive?: boolean } = {}) {
   const api = useContext(ApiContext);
   const active = useActiveOrgId();
   const org = orgId === undefined ? active : orgId;
@@ -47,6 +51,7 @@ export function useEntitlements(orgId?: string | null) {
     queryFn: () => fetchEntitlements(api as ApiClient, org as string),
     enabled: Boolean(api && org),
     staleTime: staleTimeFor("profile"),
+    ...(options.passive ? { retryOnMount: false } : {}),
   });
 }
 

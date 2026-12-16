@@ -14,6 +14,7 @@ import { TOUCH_TARGET } from "@/theme";
 import { Icon, IconButton, Text, useTheme } from "@/ui";
 
 import { OrgAvatar } from "./OrgAvatar";
+import { OrgStateBanner } from "./OrgStateBanner";
 import { useShell } from "./ShellProvider";
 
 export const unreadCountKey = (orgId: string) => orgKey(orgId, "notifications", "unread-count");
@@ -106,6 +107,10 @@ export function ShellHeader({
           />
           {unread > 0 ? <Badge count={unread} /> : null}
         </View>
+      </View>
+      {/* Y-02-T45: read-only / grace / demo (nothing in the normal state). */}
+      <View style={{ marginHorizontal: -theme.space["2"] }}>
+        <OrgStateBanner />
       </View>
     </View>
   );

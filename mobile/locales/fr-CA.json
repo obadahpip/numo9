@@ -1963,9 +1963,7 @@
         "title": "Trop de demandes"
       },
       "readOnly": {
-        "action": "Voir l’abonnement sur le Web",
         "bodyMember": "Vous pouvez encore tout consulter. Demandez au propriétaire de votre organisation de mettre l’abonnement à jour.",
-        "bodyOwner": "Vous pouvez encore tout consulter. Mettez l’abonnement à jour sur le Web pour pouvoir apporter des modifications.",
         "title": "Cette organisation est en lecture seule"
       },
       "route": {
@@ -2007,6 +2005,35 @@
       "modeLabel": "Mode confidentialité",
       "reveal": "Afficher le montant",
       "revealHint": "Maintenez le doigt pour afficher le montant quelques secondes"
+    }
+  },
+  "mobileSettings": {
+    "guard": {
+      "notInPackage": "Non compris dans votre forfait ({product})",
+      "readOnly": "Cette organisation est en lecture seule. Vous pouvez encore tout consulter."
+    },
+    "orgState": {
+      "demo": {
+        "body": "Des données fictives pour essayer Numo9. Rien n’y est réel.",
+        "title": "Organisation de démonstration",
+        "watermark": "DÉMO"
+      },
+      "grace": {
+        "body": "Le dernier paiement a échoué. Le {date}, cette organisation passera en lecture seule si le paiement n’est pas réglé. Adressez-vous au propriétaire de votre organisation.",
+        "title": "{count, plural, =0 {Lecture seule à partir d’aujourd’hui} one {# jour avant la lecture seule} other {# jours avant la lecture seule}}"
+      },
+      "readOnly": {
+        "body": "Vous pouvez encore tout consulter. Adressez-vous au propriétaire de votre organisation au sujet de l’abonnement.",
+        "reason": {
+          "cancelled": "L’abonnement a été annulé.",
+          "other": "Les modifications ne peuvent pas être enregistrées pour le moment.",
+          "payment_failed": "Le paiement a échoué et la période de grâce est terminée.",
+          "platform": "Numo9 l’a mise en lecture seule.",
+          "trial_ended": "L’essai gratuit est terminé."
+        },
+        "title": "Cette organisation est en lecture seule",
+        "titleSince": "En lecture seule depuis le {date}"
+      }
     }
   },
   "mobileShell": {
@@ -2172,8 +2199,6 @@
       "askOwner": "Demandez au propriétaire de votre organisation de l’ajouter.",
       "body": "{feature} fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
       "bodyNoFeature": "Cela fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
-      "opensBrowser": "S’ouvre dans votre navigateur",
-      "seePackages": "Voir les forfaits sur le Web",
       "title": "Inclus dans {product}"
     },
     "language": {

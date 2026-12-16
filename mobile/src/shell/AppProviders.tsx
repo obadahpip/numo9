@@ -8,7 +8,9 @@
 //   PrivacyModeProvider → PrivacyShield         — the shield covers everything below
 //   SessionProvider (keychain restore, app lock on AppState)
 //   QueryProvider (encrypted speed cache)       — QueueRuntime (send queue) + SessionBridge
-//   ApiProvider → SnackbarProvider → ShellProvider (organisations, experience)
+//   ApiProvider → EntitlementsProvider          — once for every screen (useEntitlement,
+//                                                  useWriteGuard; Y-02-T45)
+//   SnackbarProvider → ShellProvider (organisations, experience)
 //
 // Tests pass their own session / API client / query client and switch off persistence.
 import type { QueryClient } from "@tanstack/react-query";
@@ -17,6 +19,7 @@ import { useState, type ReactNode } from "react";
 import type { ApiClient } from "@/api";
 import { SessionProvider, type Session } from "@/auth";
 import { ForcedUpdateGate, RemoteConfigProvider, type RemoteConfigProviderProps } from "@/config";
+import { EntitlementsProvider } from "@/entitlements";
 import { AppErrorBoundary } from "@/errors";
 import { ShellProvider } from "@/features/shell/ShellProvider";
 import { I18nProvider, type MobileLocale } from "@/i18n";
@@ -26,7 +29,7 @@ import { QueueRuntime } from "@/queue";
 import { ThemeProvider } from "@/theme";
 import { SnackbarProvider } from "@/ui";
 
-import { ApiProvider } from "./api";
+import { ApiProvider, useApi } from "./api";
 import { useShellPrefs } from "./prefs";
 import { installSessionLayers, SessionBridge } from "./SessionBridge";
 
@@ -71,9 +74,11 @@ export function AppProviders({
                       {queueRuntime ? <QueueRuntime /> : null}
                       <ApiProvider client={apiClient}>
                         <SessionBridge />
-                        <SnackbarProvider>
-                          <ShellProvider>{children}</ShellProvider>
-                        </SnackbarProvider>
+                        <ShellEntitlements>
+                          <SnackbarProvider>
+                            <ShellProvider>{children}</ShellProvider>
+                          </SnackbarProvider>
+                        </ShellEntitlements>
                       </ApiProvider>
                     </QueryProvider>
                   </SessionProvider>
@@ -85,4 +90,10 @@ export function AppProviders({
       </ThemeProvider>
     </I18nProvider>
   );
+}
+
+/** The entitlements bootstrap for every screen, with the app's API client (Y-02-T45). */
+function ShellEntitlements({ children }: { children: ReactNode }) {
+  const api = useApi();
+  return <EntitlementsProvider api={api}>{children}</EntitlementsProvider>;
 }

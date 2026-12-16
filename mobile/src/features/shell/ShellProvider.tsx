@@ -175,6 +175,11 @@ export function ShellProvider({ children }: { children: ReactNode }) {
   return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>;
 }
 
+/** The shell, or null outside a <ShellProvider> (components that also render alone). */
+export function useOptionalShell(): ShellValue | null {
+  return useContext(ShellContext);
+}
+
 export function useShell(): ShellValue {
   const value = useContext(ShellContext);
   if (!value) throw new Error("useShell() needs a <ShellProvider> above it");
