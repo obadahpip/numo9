@@ -77,6 +77,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/upload-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start (or resume, same idempotency key) a resumable upload of one file ≤ 25 MB */
+        post: operations["upload_sessions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/upload-sessions/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** An upload session: parts done and fresh URLs for the others (resume) */
+        get: operations["upload_sessions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/upload-sessions/{public_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish the upload: the document in the inbox, virus scan, then E-05 reading */
+        post: operations["upload_sessions_complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/i18n/missing-key": {
         parameters: {
             query?: never;
@@ -274,6 +325,397 @@ export interface paths {
         patch: operations["me_partial_update"];
         trace?: never;
     };
+    "/api/v1/me/employee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who you are here, your access and home cards
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_claims_list"];
+        put?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        post: operations["mobile_me_claims_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/claims/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_claim_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit your draft or rejected claim
+         * @description Mixin for self-service API views (module docstring).
+         */
+        patch: operations["mobile_me_claim_update"];
+        trace?: never;
+    };
+    "/api/v1/me/employee/claims/{public_id}/resubmit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a rejected claim again
+         * @description Mixin for self-service API views (module docstring).
+         */
+        post: operations["mobile_me_claim_resubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/claims/{public_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        post: operations["mobile_me_claim_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/claims/mileage-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The E-04 mileage rate (CRA per-km table) for your own claims. */
+        get: operations["mobile_me_claims_mileage_rate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your balances, leave types, requests
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_leave"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/leave/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Working days (no weekends, no stat holidays), balance
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_leave_preview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/leave/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_leave_requests_list"];
+        put?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        post: operations["mobile_me_leave_request_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/leave/requests/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_leave_request_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/leave/requests/{public_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        post: operations["mobile_me_leave_request_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/pay-stubs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_pay_stubs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/pay-stubs/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_pay_stub_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/pay-stubs/{public_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A 5-minute signed URL of your pay stub's PDF
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_pay_stub_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_profile_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Address, telephone, emergency contact, preferred name and language: saved at once. */
+        patch: operations["mobile_me_profile_update"];
+        trace?: never;
+    };
+    "/api/v1/me/employee/slips": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your T4 / T4A / RL-1 slips by tax year, with when each year's are due
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_slips_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/slips/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_slip_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/slips/{public_id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A 5-minute signed URL of your slip's PDF (employee copy)
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_slip_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/timesheets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your entries of a week, with totals
+         * @description Mixin for self-service API views (module docstring).
+         */
+        get: operations["mobile_me_timesheets_list"];
+        put?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        post: operations["mobile_me_timesheets_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/employee/timesheets/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Mixin for self-service API views (module docstring). */
+        get: operations["mobile_me_timesheet_get"];
+        put?: never;
+        post?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        delete: operations["mobile_me_timesheet_delete"];
+        options?: never;
+        head?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        patch: operations["mobile_me_timesheet_update"];
+        trace?: never;
+    };
+    "/api/v1/me/employee/timesheets/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Mixin for self-service API views (module docstring). */
+        post: operations["mobile_me_timesheets_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/flags": {
         parameters: {
             query?: never;
@@ -327,6 +769,110 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The app's start-up configuration: supported versions, feature flags, links */
+        get: operations["mobile_config"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The signed-in person's devices in the Numo9 app */
+        get: operations["mobile_devices_list"];
+        put?: never;
+        /** Register or update this installation of the app (idempotent per device_id) */
+        post: operations["mobile_devices_register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/devices/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Sign a device out of the app (its tokens are revoked at once) */
+        delete: operations["mobile_devices_revoke"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mobile home: every card's figures, or its gate */
+        get: operations["mobile_home"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/needs-you": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the signed-in person may act on now, most urgent first */
+        get: operations["mobile_needs_you"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mobile/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My app-wide choices (amounts in push notifications) */
+        get: operations["mobile_preferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change my app-wide choices */
+        patch: operations["mobile_preferences_update"];
         trace?: never;
     };
     "/api/v1/o/{org}/access-requests": {
@@ -10277,7 +10823,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Change one category: in the app and/or by email */
+        /** Change one category: in the app, by email and/or push to my phones */
         patch: operations["notifications_preference_update"];
         trace?: never;
     };
@@ -18130,6 +18676,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/platform/mobile/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A person's app devices, by email (for the test push) */
+        get: operations["platform_mobile_devices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/mobile/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Supported app versions (empty = the deployment's default) */
+        get: operations["platform_mobile_release_get"];
+        /** Change the supported app versions — effective on the app's next start */
+        put: operations["platform_mobile_release_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/mobile/test-push": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a test push notification to one device (no amounts, no personal data) */
+        post: operations["platform_mobile_test_push"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/platform/ops/backups": {
         parameters: {
             query?: never;
@@ -21088,6 +21686,8 @@ export interface components {
             label: string;
             user: components["schemas"]["AuditPerson"] | null;
             impersonator: components["schemas"]["AuditPerson"] | null;
+            /** @description The app the change was made from, e.g. "via Numo9 iOS 1.0.0" (Y-01-T33) */
+            via?: string | null;
             /** @description The practice a practice staff member acted for in the organisation (N-10) */
             on_behalf_of?: components["schemas"]["AuditPractice"] | null;
         };
@@ -22009,6 +22609,12 @@ export interface components {
             claimant?: string | null;
             lines: components["schemas"]["ClaimLineRequest"][];
         };
+        ClientStatus: {
+            platform: components["schemas"]["PlatformEnum"];
+            app_version: string;
+            update_required: boolean;
+            update_available: boolean;
+        };
         Clients: {
             clients: {
                 [key: string]: unknown;
@@ -22231,6 +22837,30 @@ export interface components {
         };
         ConsentInRequest: {
             consent: string[];
+        };
+        ConsoleDevice: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly device_id: string;
+            /** @description "iPhone 15 · Numo9 1.0.0" */
+            readonly name: string;
+            readonly platform: components["schemas"]["PlatformEnum"];
+            readonly model: string;
+            readonly os_version: string;
+            readonly app_version: string;
+            /** @description A push token is registered and Expo still accepts it */
+            readonly push_enabled: boolean;
+            /** @description The device making this request */
+            readonly is_current: boolean;
+            /** Format: date-time */
+            readonly last_seen_at: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly revoked_at: string;
+        };
+        ConsoleDeviceList: {
+            results: components["schemas"]["ConsoleDevice"][];
         };
         ConsoleJob: {
             /** Format: uuid */
@@ -22775,6 +23405,38 @@ export interface components {
             /** Format: date */
             effective_from: string;
             reason: string;
+        };
+        Device: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly device_id: string;
+            /** @description "iPhone 15 · Numo9 1.0.0" */
+            readonly name: string;
+            readonly platform: components["schemas"]["PlatformEnum"];
+            readonly model: string;
+            readonly os_version: string;
+            readonly app_version: string;
+            /** @description A push token is registered and Expo still accepts it */
+            readonly push_enabled: boolean;
+            /** @description The device making this request */
+            readonly is_current: boolean;
+            /** Format: date-time */
+            readonly last_seen_at: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        DeviceList: {
+            results: components["schemas"]["Device"][];
+        };
+        DeviceRegisterRequest: {
+            /** @description The installation's own id (stable until reinstalled) */
+            device_id: string;
+            platform: components["schemas"]["PlatformEnum"];
+            model?: string;
+            os_version?: string;
+            app_version: string;
+            /** @description Expo push token; empty or null removes it, absent keeps the current one */
+            push_token?: string | null;
         };
         /**
          * @description * `count` - Count
@@ -24885,6 +25547,609 @@ export interface components {
             route: string;
             locale: components["schemas"]["MissingKeyLocaleEnum"];
         };
+        MobileActiveLoans: {
+            count: number;
+            items: components["schemas"]["MobileLoan"][];
+        };
+        MobileAgedData: {
+            /** @description Decimal string, 2 places (never a float). */
+            total: string;
+            /** @description Decimal string, 2 places (never a float). */
+            overdue: string;
+            open_count: number;
+            overdue_count: number;
+            buckets: components["schemas"]["MobileAgingBucket"][];
+            basis: string;
+            widget: string;
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            /** @description Web path of the report the figure comes from. */
+            href: string;
+        };
+        MobileAgingBucket: {
+            key: string;
+            label: string;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            count: number;
+        };
+        MobileBankAccount: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            code: string;
+            type: components["schemas"]["MobileBankAccountTypeEnum"];
+            currency: string;
+            /** @description Decimal string, 2 places (never a float). */
+            balance: string;
+            /** @description Decimal string, 2 places (never a float). */
+            statement_balance: string | null;
+            /** Format: date */
+            statement_date: string | null;
+            in_cash: boolean;
+            negative: boolean;
+            href: string;
+            exception_href: string | null;
+        };
+        /**
+         * @description * `chequing` - chequing
+         *     * `savings` - savings
+         *     * `cash` - cash
+         *     * `credit_card` - credit_card
+         *     * `line_of_credit` - line_of_credit
+         *     * `loan` - loan
+         * @enum {string}
+         */
+        MobileBankAccountTypeEnum: "chequing" | "savings" | "cash" | "credit_card" | "line_of_credit" | "loan";
+        MobileBankAccountsData: {
+            accounts: components["schemas"]["MobileBankAccount"][];
+            /** @description Decimal string, 2 places (never a float). */
+            total: string;
+            cash_definition: string[];
+            negative: number;
+            widget: string;
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            /** @description Web path of the report the figure comes from. */
+            href: string;
+        };
+        MobileConfig: {
+            versions: components["schemas"]["Versions"];
+            /** @description This app (from the X-Client header); null without it */
+            client: components["schemas"]["ClientStatus"] | null;
+            flags: {
+                [key: string]: boolean;
+            };
+            /**
+             * Format: uuid
+             * @description The organisation the flags were evaluated for (X-Numo9-Org)
+             */
+            organisation: string | null;
+            urls: components["schemas"]["Urls"];
+        };
+        MobileCountAmount: {
+            count: number;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+        };
+        MobileDirectDeposit: {
+            /** @description •••123, or empty. */
+            account: string;
+            status: string;
+            pending: string | null;
+        };
+        MobileEmployeeProfile: {
+            /** @description See the web self-service API (same body). */
+            td1: {
+                [key: string]: unknown;
+            };
+            /** Format: uuid */
+            id: string;
+            name: string;
+            legal_name: string;
+            preferred_name: string;
+            legal_first_name: string;
+            legal_last_name: string;
+            employee_number: string;
+            type: string;
+            status: string;
+            language: string;
+            /** Format: date */
+            hire_date: string | null;
+            /** Format: date */
+            termination_date: string | null;
+            email: string;
+            phone: string;
+            address: {
+                [key: string]: string;
+            };
+            emergency_contact: {
+                [key: string]: string;
+            };
+            province_of_employment: string;
+            pay_method: string;
+            direct_deposit: components["schemas"]["MobileDirectDeposit"];
+            approvals: {
+                [key: string]: boolean;
+            };
+            /** Format: date */
+            next_effective: string | null;
+            changes: {
+                [key: string]: unknown;
+            }[];
+        };
+        MobileForbidden: {
+            permission: string;
+            detail: string;
+        };
+        MobileGate: {
+            feature: string;
+            product: string;
+            product_name: string;
+            packages: components["schemas"]["MobileGatePackage"][];
+            detail: string;
+        };
+        MobileGatePackage: {
+            code: string;
+            name: string;
+        };
+        MobileHome: {
+            organisation: components["schemas"]["MobileOrganisation"];
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            sections: components["schemas"]["MobileHomeSections"];
+        };
+        MobileHomeBankAccountsSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileBankAccountsData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeBillsToPaySection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileAgedData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeInvoicesOwedSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileAgedData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeLoansSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileLoansData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeMoneyInOutSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileMoneyInOutData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeNeedsYouSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileNeedsYouCount"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeSections: {
+            bank_accounts: components["schemas"]["MobileHomeBankAccountsSection"];
+            money_in_out: components["schemas"]["MobileHomeMoneyInOutSection"];
+            invoices_owed: components["schemas"]["MobileHomeInvoicesOwedSection"];
+            bills_to_pay: components["schemas"]["MobileHomeBillsToPaySection"];
+            tax_due: components["schemas"]["MobileHomeTaxDueSection"];
+            loans: components["schemas"]["MobileHomeLoansSection"];
+            sku_highlights: components["schemas"]["MobileHomeSkuHighlightsSection"];
+            needs_you: components["schemas"]["MobileHomeNeedsYouSection"];
+        };
+        MobileHomeSkuHighlightsSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileSkuHighlightsData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileHomeTaxDueSection: {
+            state: components["schemas"]["State0a6Enum"];
+            data: components["schemas"]["MobileTaxDueData"];
+            gated: components["schemas"]["MobileGate"];
+            forbidden: components["schemas"]["MobileForbidden"];
+            error: components["schemas"]["MobileSectionError"];
+        };
+        MobileLoan: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            direction: string;
+            currency: string;
+            /** @description Decimal string, 2 places (never a float). */
+            balance: string | null;
+            nominal_annual_rate: string;
+            /** Format: date */
+            next_payment_date: string | null;
+            href: string;
+        };
+        MobileLoanPayment: {
+            loan: components["schemas"]["MobileLoanRef"];
+            n: number;
+            /** Format: date */
+            date: string;
+            /** @description Decimal string, 2 places (never a float). */
+            payment: string;
+            href: string;
+        };
+        MobileLoanPayments: {
+            count: number;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            items: components["schemas"]["MobileLoanPayment"][];
+        };
+        MobileLoanRef: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+        };
+        MobileLoansData: {
+            /** Due this week */
+            overdue: components["schemas"]["MobileLoanPayments"];
+            active: components["schemas"]["MobileActiveLoans"];
+            widget: string;
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            /** @description Web path of the report the figure comes from. */
+            href: string;
+        };
+        MobileLowStock: {
+            open: number;
+            href: string;
+        };
+        MobileMileageRate: {
+            /** Format: date */
+            date: string;
+            region: string;
+            /** @description $ per km up to the threshold (CRA). */
+            first_tier_rate: string;
+            second_tier_rate: string;
+            tier_threshold_km: number;
+            year_to_date_km: string;
+        };
+        MobileMoneyInOutData: {
+            months: components["schemas"]["MobileMoneyMonth"][];
+            /** @description Decimal string, 2 places (never a float). */
+            total_in: string;
+            /** @description Decimal string, 2 places (never a float). */
+            total_out: string;
+            widget: string;
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            /** @description Web path of the report the figure comes from. */
+            href: string;
+        };
+        MobileMoneyMonth: {
+            /** @description YYYY-MM */
+            month: string;
+            /** Format: date */
+            start: string;
+            /** Format: date */
+            end: string;
+            /** @description Decimal string, 2 places (never a float). */
+            in: string;
+            /** @description Decimal string, 2 places (never a float). */
+            out: string;
+            /** @description Decimal string, 2 places (never a float). */
+            net: string;
+        };
+        MobileNeedsYou: {
+            /** Format: date */
+            as_of: string;
+            count: number;
+            counts: {
+                [key: string]: number;
+            };
+            /** @description Per item type: ok, gated, forbidden, error. */
+            sources: {
+                [key: string]: "ok" | "gated" | "forbidden" | "error";
+            };
+            results: components["schemas"]["MobileNeedsYouItem"][];
+        };
+        MobileNeedsYouCount: {
+            count: number;
+            /** @description Per item type: tax_due, bill_approval, expense_claim_approval, invoice_revised, capture_review. */
+            counts: {
+                [key: string]: number;
+            };
+        };
+        MobileNeedsYouItem: {
+            type: components["schemas"]["MobileNeedsYouItemTypeEnum"];
+            /** @description 1 = most urgent (the type's rank). */
+            priority: number;
+            /** Format: uuid */
+            id: string;
+            title: string;
+            subtitle: string;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string | null;
+            currency: string;
+            /** Format: date */
+            due_date: string | null;
+            overdue: boolean;
+            /** @description App route: /org/<org id>/<kind>/<id>. */
+            deep_link: string;
+            web_href: string;
+            /** @description Type-specific details (limit, revision, days_left…). */
+            meta: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * @description * `tax_due` - tax_due
+         *     * `bill_approval` - bill_approval
+         *     * `expense_claim_approval` - expense_claim_approval
+         *     * `invoice_revised` - invoice_revised
+         *     * `capture_review` - capture_review
+         * @enum {string}
+         */
+        MobileNeedsYouItemTypeEnum: "tax_due" | "bill_approval" | "expense_claim_approval" | "invoice_revised" | "capture_review";
+        MobileOrganisation: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        MobilePayStub: {
+            stub: components["schemas"]["MobileStubRef"] | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            pay_date: string;
+            /** Format: date */
+            period_start: string | null;
+            /** Format: date */
+            period_end: string | null;
+            run_type: string;
+            run_type_label: string;
+            run_number: string;
+            /** @description Decimal string, 2 places. */
+            gross: string | null;
+            /** @description Decimal string, 2 places. */
+            benefits: string | null;
+            /** @description Decimal string, 2 places. */
+            deductions: string | null;
+            /** @description Decimal string, 2 places. */
+            net: string | null;
+            /** @description Decimal string, 2 places. */
+            hours: string | null;
+            pdf_available: boolean;
+        };
+        MobilePayStubDetail: {
+            stub: components["schemas"]["MobileStubRef"] | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            pay_date: string;
+            /** Format: date */
+            period_start: string | null;
+            /** Format: date */
+            period_end: string | null;
+            run_type: string;
+            run_type_label: string;
+            run_number: string;
+            /** @description Decimal string, 2 places. */
+            gross: string | null;
+            /** @description Decimal string, 2 places. */
+            net: string | null;
+            /** @description Decimal string, 2 places. */
+            hours: string | null;
+            pdf_available: boolean;
+            earnings: components["schemas"]["MobilePayStubItem"][];
+            benefits: components["schemas"]["MobilePayStubItem"][];
+            deductions: components["schemas"]["MobilePayStubItem"][];
+            reimbursements: components["schemas"]["MobilePayStubItem"][];
+            totals: components["schemas"]["MobilePayStubTotals"];
+            year_to_date: components["schemas"]["MobilePayStubYtd"];
+            /** @description Masked: •••123, or empty (cheque). */
+            deposit: string;
+            pay_method: string;
+        };
+        MobilePayStubItem: {
+            code: string;
+            kind: string;
+            label: string;
+            /** @description Decimal string, 2 places. */
+            quantity: string | null;
+            rate: string | null;
+            /** @description Decimal string, 2 places. */
+            amount: string | null;
+        };
+        MobilePayStubList: {
+            years: number[];
+            results: components["schemas"]["MobilePayStub"][];
+        };
+        MobilePayStubTotals: {
+            /** @description Decimal string, 2 places. */
+            benefits: string | null;
+            /** @description Decimal string, 2 places. */
+            deductions: string | null;
+        };
+        MobilePayStubYtd: {
+            year: number;
+            /** @description Decimal string, 2 places. */
+            gross: string | null;
+            /** @description Decimal string, 2 places. */
+            net: string | null;
+            /** @description Decimal string, 2 places. */
+            deductions: string | null;
+            /** @description CPP, CPP2, EI, QPP, QPIP, taxes… */
+            statutory: {
+                [key: string]: string | null;
+            };
+        };
+        MobilePeriod: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+        };
+        MobilePreferences: {
+            /** @description Show amounts in push notifications (off: amount-free text on the lock screen) */
+            show_amounts: boolean;
+        };
+        MobileSectionError: {
+            code: string;
+            detail: string;
+        };
+        MobileSignedPdf: {
+            /** Format: uri */
+            url: string;
+            /** Format: date-time */
+            expires_at: string;
+            name: string;
+            version?: number;
+        };
+        MobileSkuHighlightsData: {
+            period: components["schemas"]["MobilePeriod"];
+            items: components["schemas"]["MobileSkuRow"][];
+            count: number;
+            /** @description Decimal string, 2 places (never a float). */
+            total_margin: string;
+            freshness: string | null;
+            low_stock: components["schemas"]["MobileLowStock"];
+            widget: string;
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            /** @description Web path of the report the figure comes from. */
+            href: string;
+        };
+        MobileSkuItem: {
+            code: string;
+            name: string;
+        };
+        MobileSkuRow: {
+            rank: number;
+            movement: number | null;
+            item: components["schemas"]["MobileSkuItem"];
+            /** @description Decimal string, 2 places (never a float). */
+            margin: string | null;
+            margin_pct: string | null;
+        };
+        MobileSlip: {
+            /** Format: uuid */
+            id: string;
+            tax_year: number;
+            /** @description t4, t4a, rl1 */
+            slip_type: string;
+            report_type: components["schemas"]["ReportTypeEnum"];
+            amended: boolean;
+            province: string;
+            /** Format: date-time */
+            issued_at: string | null;
+            /** Format: date */
+            available_by: string;
+            pdf_available: boolean;
+        };
+        MobileSlipDetail: {
+            /** Format: uuid */
+            id: string;
+            tax_year: number;
+            /** @description t4, t4a, rl1 */
+            slip_type: string;
+            report_type: components["schemas"]["ReportTypeEnum"];
+            amended: boolean;
+            province: string;
+            /** Format: date-time */
+            issued_at: string | null;
+            /** Format: date */
+            available_by: string;
+            pdf_available: boolean;
+            /** @description Box number → value as issued. */
+            boxes: {
+                [key: string]: unknown;
+            };
+            box_labels: {
+                [key: string]: string;
+            };
+        };
+        MobileSlipList: {
+            years: components["schemas"]["MobileSlipYear"][];
+            results: components["schemas"]["MobileSlip"][];
+        };
+        MobileSlipYear: {
+            tax_year: number;
+            /** Format: date */
+            available_by: string;
+            issued: boolean;
+            slips: components["schemas"]["MobileSlip"][];
+        };
+        MobileStubRef: {
+            /** Format: uuid */
+            id: string;
+            version: number;
+            reissued: boolean;
+            reason: string;
+            /** Format: date-time */
+            generated_at: string | null;
+            language: string;
+        };
+        MobileTaxDueData: {
+            /** Overdue */
+            refunds_expected: components["schemas"]["MobileCountAmount"];
+            count: number;
+            /** @description Decimal string, 2 places (never a float). */
+            amount: string;
+            items: components["schemas"]["MobileTaxDueItem"][];
+            next_due: components["schemas"]["MobileTaxNextDue"] | null;
+            widget: string;
+            /** Format: date */
+            as_of: string;
+            /** Format: date-time */
+            computed_at: string;
+            /** @description Web path of the report the figure comes from. */
+            href: string;
+        };
+        MobileTaxDueItem: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            kind: string;
+            /** Format: date */
+            due_date: string;
+            /** @description Decimal string, 2 places (never a float). */
+            balance: string;
+            overdue: boolean;
+            href: string;
+        };
+        MobileTaxNextDue: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            kind: string;
+            /** Format: date */
+            due_date: string;
+            /** @description Decimal string, 2 places (never a float). */
+            balance: string;
+            overdue: boolean;
+            href: string;
+        };
         Module: {
             key: string;
             label: string;
@@ -26105,6 +27370,10 @@ export interface components {
         PatchedMethodsRequest: {
             methods?: components["schemas"]["MethodsMethodsEnum"][];
         };
+        PatchedMobilePreferencesRequest: {
+            /** @description Show amounts in push notifications (off: amount-free text on the lock screen) */
+            show_amounts?: boolean;
+        };
         PatchedNumberingChangeRequest: {
             doc_type?: components["schemas"]["NumberingDocTypeEnum"];
             prefix?: string;
@@ -26489,6 +27758,7 @@ export interface components {
             category?: components["schemas"]["CategoryDd3Enum"];
             in_app?: boolean;
             email?: boolean;
+            push?: boolean;
         };
         PatchedPriceListRequest: {
             name?: string;
@@ -27246,6 +28516,12 @@ export interface components {
             end: string | null;
             continuous: boolean;
         };
+        /**
+         * @description * `ios` - ios
+         *     * `android` - android
+         * @enum {string}
+         */
+        PlatformEnum: "ios" | "android";
         /** @description Trial funnel of the window (U-05-T13): each step counted once per organisation. */
         PlatformFunnel: {
             window_days: number;
@@ -27363,6 +28639,14 @@ export interface components {
             page_size: number;
             pages: number;
             results: components["schemas"]["PlatformPractice"][];
+        };
+        PlatformVersions: {
+            /** @description Older versions must update before anything else */
+            minimum: string;
+            /** @description Newest version in the store */
+            latest: string | null;
+            /** Format: uri */
+            store_url: string;
         };
         /**
          * @description * `warn` - Warn
@@ -27954,6 +29238,8 @@ export interface components {
             readonly category_label: string;
             in_app: boolean;
             email: boolean;
+            /** @description On the person's phones (the Numo9 app) */
+            push: boolean;
             /** @description Cannot be turned off (security) */
             readonly locked: boolean;
             /** @description Nobody changed it yet */
@@ -28844,6 +30130,18 @@ export interface components {
         RejectRequest: {
             reason: string;
         };
+        ReleasePolicy: {
+            min_version_ios?: string;
+            min_version_android?: string;
+            latest_version_ios?: string;
+            latest_version_android?: string;
+        };
+        ReleasePolicyRequest: {
+            min_version_ios?: string;
+            min_version_android?: string;
+            latest_version_ios?: string;
+            latest_version_android?: string;
+        };
         ReleaseRequest: {
             reason: string;
         };
@@ -28907,6 +30205,13 @@ export interface components {
          * @enum {string}
          */
         ReportRowStatusEnum: "match" | "explained" | "difference";
+        /**
+         * @description * `original` - original
+         *     * `amended` - amended
+         *     * `cancelled` - cancelled
+         * @enum {string}
+         */
+        ReportTypeEnum: "original" | "amended" | "cancelled";
         RequestInputRequest: {
             /** Format: uuid */
             worker: string;
@@ -29644,6 +30949,14 @@ export interface components {
             conversion_date: string;
         };
         /**
+         * @description * `ok` - ok
+         *     * `gated` - gated
+         *     * `forbidden` - forbidden
+         *     * `error` - error
+         * @enum {string}
+         */
+        State0a6Enum: "ok" | "gated" | "forbidden" | "error";
+        /**
          * @description * `installed` - installed
          *     * `included` - included
          *     * `addon` - addon
@@ -30288,6 +31601,19 @@ export interface components {
             /** @default 15 */
             minutes: number;
         };
+        TestPushRequestRequest: {
+            /**
+             * Format: uuid
+             * @description The device's id
+             */
+            device: string;
+        };
+        TestPushResult: {
+            /** @description The queued push message */
+            message: number;
+            /** Format: uuid */
+            device: string;
+        };
         TestRequest: {
             inputs: {
                 [key: string]: string;
@@ -30558,6 +31884,72 @@ export interface components {
             upload: components["schemas"]["UploadForm"];
             max_size: number;
         };
+        UploadSession: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["UploadSessionStatusEnum"];
+            filename: string;
+            content_type: string;
+            size: number;
+            sha256: string;
+            idempotency_key: string;
+            part_size: number;
+            part_count: number;
+            parts: components["schemas"]["UploadSessionPart"][];
+            parts_done: number;
+            /** Format: date-time */
+            urls_expire_at: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            max_size: number;
+            error_code: string | null;
+            document: components["schemas"]["UploadSessionDocument"] | null;
+        };
+        UploadSessionDocument: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            status: string;
+            duplicate: boolean;
+        };
+        UploadSessionPart: {
+            number: number;
+            size: number;
+            done: boolean;
+            /**
+             * Format: uri
+             * @description Presigned PUT URL; null once the part is done.
+             */
+            url: string | null;
+        };
+        UploadSessionRequestRequest: {
+            filename: string;
+            /** @default  */
+            content_type: string;
+            size: number;
+            /** @description Hex SHA-256 of the whole file. */
+            sha256: string;
+            /** @description The client's job key (one per file). */
+            idempotency_key: string;
+        };
+        /**
+         * @description * `open` - open
+         *     * `completed` - completed
+         *     * `failed` - failed
+         *     * `expired` - expired
+         * @enum {string}
+         */
+        UploadSessionStatusEnum: "open" | "completed" | "failed" | "expired";
+        Urls: {
+            /** Format: uri */
+            support: string;
+            /** Format: uri */
+            privacy: string;
+            /** Format: uri */
+            terms: string;
+            /** Format: uri */
+            status: string;
+        };
         UserRef: {
             /** Format: uuid */
             id: string;
@@ -30583,6 +31975,10 @@ export interface components {
             effective_from: string;
             name?: string;
             components: components["schemas"]["CodeComponentRequest"][];
+        };
+        Versions: {
+            ios: components["schemas"]["PlatformVersions"];
+            android: components["schemas"]["PlatformVersions"];
         };
         /** @description A practice through which the user reaches the organisation. */
         ViaPractice: {
@@ -30799,6 +32195,90 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DemoOpened"];
+                };
+            };
+        };
+    };
+    upload_sessions_create: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadSessionRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadSessionRequestRequest"];
+                "multipart/form-data": components["schemas"]["UploadSessionRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSession"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSession"];
+                };
+            };
+        };
+    };
+    upload_sessions_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSession"];
+                };
+            };
+        };
+    };
+    upload_sessions_complete: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSession"];
                 };
             };
         };
@@ -31105,6 +32585,779 @@ export interface operations {
             };
         };
     };
+    mobile_me_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claims_list: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claims_create: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClaimRequest"];
+                "multipart/form-data": components["schemas"]["ClaimRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claim_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claim_update: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedClaimRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedClaimRequest"];
+                "multipart/form-data": components["schemas"]["PatchedClaimRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claim_resubmit: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claim_submit: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_claims_mileage_rate: {
+        parameters: {
+            query?: {
+                claim?: string;
+                date?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileMileageRate"];
+                };
+            };
+        };
+    };
+    mobile_me_leave: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_leave_preview: {
+        parameters: {
+            query: {
+                end_date: string;
+                ends_morning?: boolean;
+                /** @description Your request being edited */
+                exclude?: string;
+                hours?: number;
+                policy: string;
+                start_date: string;
+                starts_afternoon?: boolean;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_leave_requests_list: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated statuses */
+                status?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_leave_request_create: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeaveInputRequest"];
+                "multipart/form-data": components["schemas"]["LeaveInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_leave_request_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_leave_request_cancel: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CancelInputRequest"];
+                "multipart/form-data": components["schemas"]["CancelInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_pay_stubs_list: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobilePayStubList"];
+                };
+            };
+        };
+    };
+    mobile_me_pay_stub_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobilePayStubDetail"];
+                };
+            };
+        };
+    };
+    mobile_me_pay_stub_pdf: {
+        parameters: {
+            query?: {
+                download?: boolean;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileSignedPdf"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_profile_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileEmployeeProfile"];
+                };
+            };
+        };
+    };
+    mobile_me_profile_update: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProfileInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedProfileInputRequest"];
+                "multipart/form-data": components["schemas"]["PatchedProfileInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileEmployeeProfile"];
+                };
+            };
+        };
+    };
+    mobile_me_slips_list: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileSlipList"];
+                };
+            };
+        };
+    };
+    mobile_me_slip_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileSlipDetail"];
+                };
+            };
+        };
+    };
+    mobile_me_slip_pdf: {
+        parameters: {
+            query?: {
+                download?: boolean;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileSignedPdf"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_timesheets_list: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_timesheets_create: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["EntryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EntryRequest"];
+                "multipart/form-data": components["schemas"]["EntryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_timesheet_get: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_timesheet_delete: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    mobile_me_timesheet_update: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEntryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEntryRequest"];
+                "multipart/form-data": components["schemas"]["PatchedEntryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    mobile_me_timesheets_submit: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SubmitInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubmitInputRequest"];
+                "multipart/form-data": components["schemas"]["SubmitInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     me_flags: {
         parameters: {
             query?: never;
@@ -31158,6 +33411,188 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MyPortalOrganisation"][];
+                };
+            };
+        };
+    };
+    mobile_config: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileConfig"];
+                };
+            };
+        };
+    };
+    mobile_devices_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceList"];
+                };
+            };
+        };
+    };
+    mobile_devices_register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceRegisterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DeviceRegisterRequest"];
+                "multipart/form-data": components["schemas"]["DeviceRegisterRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Device"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Device"];
+                };
+            };
+        };
+    };
+    mobile_devices_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    mobile_home: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated cards to return (default all): bank_accounts, money_in_out, invoices_owed, bills_to_pay, tax_due, loans, sku_highlights, needs_you. */
+                sections?: string;
+            };
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileHome"];
+                };
+            };
+        };
+    };
+    mobile_needs_you: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Public id (UUID) of the active organisation. */
+                "X-Numo9-Org": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileNeedsYou"];
+                };
+            };
+        };
+    };
+    mobile_preferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobilePreferences"];
+                };
+            };
+        };
+    };
+    mobile_preferences_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMobilePreferencesRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMobilePreferencesRequest"];
+                "multipart/form-data": components["schemas"]["PatchedMobilePreferencesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobilePreferences"];
                 };
             };
         };
@@ -69773,6 +72208,97 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlatformOrganisationPage"];
+                };
+            };
+        };
+    };
+    platform_mobile_devices: {
+        parameters: {
+            query: {
+                /** @description The person's email */
+                email: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsoleDeviceList"];
+                };
+            };
+        };
+    };
+    platform_mobile_release_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReleasePolicy"];
+                };
+            };
+        };
+    };
+    platform_mobile_release_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReleasePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReleasePolicyRequest"];
+                "multipart/form-data": components["schemas"]["ReleasePolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReleasePolicy"];
+                };
+            };
+        };
+    };
+    platform_mobile_test_push: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestPushRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TestPushRequestRequest"];
+                "multipart/form-data": components["schemas"]["TestPushRequestRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestPushResult"];
                 };
             };
         };
