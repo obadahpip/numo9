@@ -33,6 +33,7 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["invoices/new", "invoice"],
   ["invoices/[id]/edit", "invoice"],
   ["invoices/[id]/send", "invoice"],
+  ["invoices/[id]/revisions/[revision]", "invoice"], // Y-02-T14: a superseded revision
   ["captures/[id]", "captureReview"],
   ["pay-stubs/[id]", "payStub"],
   ["slips/[id]", "slip"],

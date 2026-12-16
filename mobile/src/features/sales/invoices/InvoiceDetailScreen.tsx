@@ -43,6 +43,7 @@ import {
 } from "./api";
 import { copyText } from "./device";
 import { invoiceRoutes, useInvoiceSendAction } from "./navigation";
+import { RevisionHistorySheet } from "./RevisionHistorySheet";
 import { OPEN_STATUSES, useInvoiceStatus } from "./status";
 
 const POSTED = new Set(["approved", "sent", "partially_paid", "paid"]);
@@ -61,6 +62,8 @@ export function InvoiceDetailScreen() {
   const reminders = useInvoiceReminders(orgId, id, !!data && POSTED.has(data.status));
   const updated = useLastUpdated(orgId && id ? invoiceKeys.detail(orgId, id) : null);
   const title = data ? t("title", { number: data.number_display || data.number }) : "";
+  const router = useRouter();
+  const [history, setHistory] = useState(false);
 
   let content: ReactNode;
   if (invoice.isPending) {
@@ -105,13 +108,38 @@ export function InvoiceDetailScreen() {
           <LinesCard invoice={data} />
           <TotalsCard invoice={data} />
           {POSTED.has(data.status) ? <PaymentsCard invoice={data} /> : null}
+          {revised ? (
+            <Button
+              testID="invoice-history"
+              variant="secondary"
+              icon="clock"
+              label={t("history", { count: revisions.data?.revisions.length ?? 2 })}
+              accessibilityHint={t("historyHint")}
+              onPress={() => setHistory(true)}
+            />
+          ) : null}
           <ActivityCard
             invoice={data}
             revisions={revised ? revisions.data : undefined}
             reminders={reminders.data}
           />
         </ScrollView>
-        <ActionBar invoice={data} orgId={orgId} />
+        <ActionBar invoice={data} orgId={orgId} onHistory={() => setHistory(true)} />
+        <RevisionHistorySheet
+          visible={history}
+          onClose={() => setHistory(false)}
+          orgId={orgId}
+          invoiceId={data.id}
+          currency={data.currency}
+          revisions={revisions.data}
+          loading={revisions.isPending}
+          error={revisions.data ? null : revisions.error}
+          onRetry={() => void revisions.refetch()}
+          onOpenRevision={(n) => {
+            setHistory(false);
+            router.push(invoiceRoutes.revision(data.id, n));
+          }}
+        />
       </>
     );
   }
@@ -479,7 +507,15 @@ function ActivityCard(props: {
 
 // ---- the sticky action bar --------------------------------------------------------------------
 
-function ActionBar({ invoice, orgId }: { invoice: InvoiceDetail; orgId: string | null }) {
+function ActionBar({
+  invoice,
+  orgId,
+  onHistory,
+}: {
+  invoice: InvoiceDetail;
+  orgId: string | null;
+  onHistory: () => void;
+}) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const t = useT("mobileInvoices.detail");
@@ -497,6 +533,9 @@ function ActionBar({ invoice, orgId }: { invoice: InvoiceDetail; orgId: string |
     status === "draft" ? can(PERMISSIONS.write) : POSTED.has(status) && can(PERMISSIONS.approve);
 
   const moreItems: { key: string; label: string; icon: IconName; onPress: () => void }[] = [];
+  if ((invoice.revision ?? 0) > 0) {
+    moreItems.push({ key: "history", label: t("revisions"), icon: "clock", onPress: onHistory });
+  }
 
   return (
     <View
