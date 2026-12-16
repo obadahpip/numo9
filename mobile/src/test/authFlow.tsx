@@ -6,6 +6,7 @@ import { SessionProvider, type Session, type SignInOutcome } from "@/auth";
 import { Text } from "@/ui";
 
 import { SignInScreen } from "@/features/auth/SignInScreen";
+import { TwoFactorScreen } from "@/features/auth/TwoFactorScreen";
 import { VerifyEmailScreen } from "@/features/auth/VerifyEmailScreen";
 
 export type Route = "signIn" | "verifyEmail" | "twoFactor" | "home";
@@ -46,6 +47,13 @@ export function AuthFlow({
         <VerifyEmailScreen
           onOutcome={(o) => setRoute(routeFor(o))}
           onBack={() => setRoute("signIn")}
+        />
+      );
+    case "twoFactor":
+      return (
+        <TwoFactorScreen
+          onOutcome={(o) => setRoute(routeFor(o))}
+          onCancel={() => setRoute("signIn")}
         />
       );
     default:

@@ -2,3 +2,4 @@
 export { SignInScreen, type SignInScreenProps } from "./SignInScreen";
 export { VerifyEmailScreen, type VerifyEmailScreenProps } from "./VerifyEmailScreen";
 export { AUTH_ROUTES, useAuthNavigation } from "./useAuthNavigation";
+export { TwoFactorScreen, type TwoFactorScreenProps } from "./TwoFactorScreen";

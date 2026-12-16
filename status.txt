@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2479   Remaining: 308   Progress: 88.95%
+TOTAL ATOMIC TASKS: 2787   Completed: 2480   Remaining: 307   Progress: 88.98%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3179,7 +3179,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ✅ Y-01-T14 — Backend: mobile device model MobileDevice (user, org-agnostic, platform, model, app_version, push_token, last_seen, revoked_at) + endpoints POST/DELETE /api/v1/mobile/devices   [backend/numo9/mobile: MobileDevice, POST/GET/DELETE /api/v1/mobile/devices, first-party OAuth client numo9-mobile (password + refresh grants, same A-02 rules), bearer auth on /api/v1; device shown in the session list as "iPhone 15 · Numo9 1.0.0", web revoke signs the app out; pytest 23]
 ✅ Y-01-T15 — Backend: GET /api/v1/mobile/config (min supported version, feature flags from U-06, support URLs)   [GET /api/v1/mobile/config: versions per platform from the console release policy (no deploy), U-06 flags per org, links; pytest 10]
 ✅ Y-01-T16 — OAuth2 PKCE login with expo-auth-session against W-01 (django-oauth-toolkit), email/password native screen posting to token endpoint, unverified-user and locked-account errors   [native sign-in at /oauth/token/ (password grant, first-party client), verify-email with resend, locked/captcha/offline/5xx states, device registration; SignInScreen.test 13 (MSW); PKCE web handoff not offered by the backend client (documented)]
-❌ Y-01-T17 — TOTP 2FA screen with one-time-code autofill, rate-limit message
+✅ Y-01-T17 — TOTP 2FA screen with one-time-code autofill, rate-limit message   [TOTP screen with one-time-code autofill, recovery code, wrong-code message, lockout wait; TwoFactorScreen.test 8]
 ✅ Y-01-T18 — Secure token storage (expo-secure-store), refresh-token rotation with single-flight refresh lock, logout clears secure store   [refresh token in expo-secure-store only, rotating single-flight refresh (10 parallel expired requests → exactly 1 refresh), sign-out clears keychain + hooks + device revoke; tokens.test 11]
 ❌ Y-01-T19 — Biometric enrolment prompt + unlock (expo-local-authentication), PIN/password fallback, background timeout setting (1/5/15 min), invalidate on biometric set change
 ❌ Y-01-T20 — Authenticated shell: role-aware root layout (owner tabs / employee tabs / role switcher), header with org avatar, search, bell
