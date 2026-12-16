@@ -45,6 +45,9 @@ class Kind(models.TextChoices):
     WARRANTY_ADJUSTMENT = "warranty_adjustment", _("Warranty adjustment")
     CHANGE_REQUEST = "change_request", _("Change request")
     STATUTORY_UPDATE = "statutory_update", _("Statutory update")
+    #: A person asks Numo9 to delete their account (Y-02-T44, store requirement: App Store
+    #: 5.1.1(v), Google Play account deletion) — handled by support, confirmed by email.
+    ACCOUNT_DELETION = "account_deletion", _("Account deletion request")
 
 
 class Source(models.TextChoices):

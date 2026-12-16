@@ -35,10 +35,13 @@ export interface ApiErrorViewOptions {
   retrying?: boolean;
   /** Inside a dashboard card instead of a whole screen. */
   compact?: boolean;
-  /** For the 402 web link. */
+  /** @deprecated Ignored: a 402 shows no web link (store rules, A8 / G7). */
   org?: string | null;
+  /** @deprecated Ignored. */
   packagesUrl?: string;
+  /** @deprecated Ignored. */
   canManage?: boolean;
+  /** @deprecated Ignored. */
   onOpenWeb?: (url: string) => void;
   onBack?: () => void;
 }
@@ -110,16 +113,7 @@ export function QueryErrorView(props: QueryErrorViewProps) {
   }, [error]);
 
   if (error instanceof GatedError) {
-    return (
-      <GatedScreen
-        error={error}
-        org={props.org}
-        packagesUrl={props.packagesUrl}
-        canManage={props.canManage}
-        onOpenWeb={props.onOpenWeb}
-        compact={props.compact}
-      />
-    );
+    return <GatedScreen error={error} compact={props.compact} />;
   }
   if (error instanceof PermissionError) {
     return <PermissionScreen error={error} onBack={props.onBack} compact={props.compact} />;

@@ -91,6 +91,11 @@ for days.
   `src/__tests__/app-config.test.ts` asserts it.
 - `mobile/eas.json` declares one channel per profile; the release workflow builds production
   with the `production` channel.
+- Y-04-T18: `mobile/scripts/ota.mjs` (publish / rollout / rollback, dry run by default, refuses a
+  production publish whose native fingerprint differs from the release tag or that starts above
+  10 %) and the in-app foreground check with the "Update ready — Restart" snackbar
+  (`mobile/src/updates`), tested by `scripts/__tests__/ota.test.ts` and
+  `src/updates/__tests__/updateCheck.test.tsx`.
 - Y-04-T18 staging drill: publish to 10 %, raise to 100 %, roll back — recorded in the release log.
 
 ## Pros and cons of the options

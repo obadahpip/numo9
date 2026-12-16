@@ -8,7 +8,8 @@
 // that revision was current) waits for a FRESH answer (never the speed cache), then shows the
 // current revision with the banner "Updated to 101-2" and "View 101-1" (its read-only view).
 //
-// Navigation targets for the screens built next (Y-02-T16…T18) are in ./navigation.ts.
+// Navigation targets (create / edit / send, Y-02-T16…T18) are in ./navigation.ts; Send opens the
+// approve-and-send sheet (./InvoiceSendSheet).
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState, type ReactNode } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
@@ -46,7 +47,8 @@ import {
   type RevisionList,
 } from "./api";
 import { copyText } from "./device";
-import { invoiceRoutes, useInvoiceSendAction } from "./navigation";
+import { invoiceRoutes } from "./navigation";
+import { useInvoiceSendAction } from "./InvoiceSendSheet";
 import { PayLinkSheet } from "./PayLinkSheet";
 import { reminderActionVisible, ReminderSheet } from "./ReminderSheet";
 import { RevisionHistorySheet } from "./RevisionHistorySheet";
@@ -594,7 +596,7 @@ function ActionBar({
   const router = useRouter();
   const permissions = useMyPermissions(orgId);
   const can = (permission: string) => permissions.data?.has(permission) ?? false;
-  const send = useInvoiceSendAction(invoice);
+  const send = useInvoiceSendAction(invoice, orgId);
   const [more, setMore] = useState(false);
   const [payLink, setPayLink] = useState(false);
   const [remind, setRemind] = useState(false);
@@ -672,6 +674,7 @@ function ActionBar({
           onPress={() => setMore(true)}
         />
       ) : null}
+      {send.sheet}
       <PayLinkSheet
         visible={payLink}
         onClose={() => setPayLink(false)}

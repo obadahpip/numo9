@@ -1549,6 +1549,48 @@
     }
   },
   "mobileInvoices": {
+    "customerPicker": {
+      "back": "Retour à la liste",
+      "create": "Nouveau client",
+      "email": "Courriel",
+      "emailHint": "Les factures sont envoyées à cette adresse.",
+      "emailInvalid": "Entrez un courriel comme cp@exemple.ca.",
+      "empty": "Aucun client pour l’instant. Ajoutez-en un avec Nouveau client.",
+      "failed": "Les clients n’ont pas pu être chargés. Vérifiez votre connexion et réessayez.",
+      "name": "Nom du client",
+      "nameRequired": "Entrez le nom du client.",
+      "newTitle": "Nouveau client",
+      "noResults": "Aucun client ne correspond à « {query} »",
+      "pickHint": "Utilise ce client sur la facture",
+      "province": "Province",
+      "provinceHint": "Le lieu de fourniture : il détermine la TPS/TVH de la facture.",
+      "provincePlaceholder": "Choisissez une province",
+      "provinceRequired": "Choisissez la province du client : elle détermine la TPS/TVH.",
+      "save": "Ajouter le client",
+      "search": "Rechercher des clients",
+      "title": "Choisir un client"
+    },
+    "customers": {
+      "address": "Adresse de facturation",
+      "asOf": "Au {date} · {count, plural, =0 {rien d’ouvert} one {# document ouvert} other {# documents ouverts}}",
+      "balanceTitle": "Solde",
+      "creditHold": "Crédit suspendu : les nouvelles factures demandent une dérogation sur le Web.",
+      "email": "Courriel",
+      "emptyBody": "Les clients ajoutés sur le Web ou sur une facture s’affichent ici.",
+      "emptyTitle": "Aucun client pour l’instant",
+      "newInvoice": "Nouvelle facture",
+      "noResults": "Aucun client ne correspond à « {query} »",
+      "noResultsBody": "Cherchez par nom, numéro, courriel ou numéro d’entreprise.",
+      "overdue": "En retard",
+      "owing": "Solde dû",
+      "phone": "Téléphone",
+      "refresh": "Actualiser le client",
+      "rowHint": "Ouvre la fiche du contact",
+      "search": "Rechercher des clients",
+      "shareStatement": "Partager le relevé",
+      "statementFailed": "Le relevé n’a pas pu être enregistré. Vérifiez votre connexion et réessayez.",
+      "statementTitle": "Relevé"
+    },
     "detail": {
       "actions": "Actions sur la facture",
       "activity": "Activité",
@@ -1590,6 +1632,65 @@
       "updatedTitle": "Mise à jour : {number}",
       "viewOld": "Voir {old}",
       "voided": "Cette facture est annulée. Elle reste dans l’historique et n’est plus comptée."
+    },
+    "editor": {
+      "addLine": "Ajouter une ligne",
+      "chooseCustomer": "Choisir un client",
+      "customer": "Client",
+      "customerHint": "Cherchez parmi vos clients ou ajoutez-en un",
+      "customerRequired": "Choisissez d’abord le client.",
+      "date": "Date de la facture",
+      "draft": "brouillon",
+      "draftQueued": "Aucune connexion : le brouillon est gardé sur ce téléphone et sera envoyé dès le retour de la connexion.",
+      "draftSaved": "Brouillon enregistré.",
+      "dueDate": "Date d’échéance",
+      "dueDefault": "Modalités du client",
+      "dueDefaultHint": "L’échéance suit les modalités de paiement du client.",
+      "dueOn": "Échéance le {date}",
+      "editTitle": "Modifier la facture {number}",
+      "lineDetail": "{quantity} × {price}",
+      "lineHint": "Ouvre la ligne pour la modifier ou la supprimer",
+      "lineTax": "Taxe {code}",
+      "lineUntitled": "Ligne sans description",
+      "lines": "Lignes",
+      "linesRequired": "Ajoutez au moins une ligne.",
+      "newTitle": "Nouvelle facture",
+      "noLines": "Aucune ligne pour l’instant. Ajoutez ce que vous facturez.",
+      "previewFailed": "Les totaux n’ont pas pu être mis à jour. Vérifiez votre connexion.",
+      "previewTitle": "Totaux",
+      "previewUpdating": "Mise à jour des totaux…",
+      "queueDescription": "Brouillon de facture pour {customer}",
+      "reference": "Référence",
+      "saveDraft": "Enregistrer le brouillon",
+      "saveFailed": "La facture n’a pas pu être enregistrée. Vérifiez-la et réessayez.",
+      "subtotal": "Sous-total",
+      "total": "Total",
+      "waitForTotals": "Les totaux se mettent encore à jour. Réessayez dans un instant."
+    },
+    "line": {
+      "add": "Ajouter la ligne",
+      "addTitle": "Nouvelle ligne",
+      "description": "Description",
+      "descriptionRequired": "Entrez une description ou choisissez un article.",
+      "discount": "Remise",
+      "discountInvalid": "Entrez la remise en chiffres.",
+      "discountType": "{type, select, percent {%} amount {$} other {Aucune}}",
+      "discountValue": "{type, select, percent {Remise en %} other {Montant de la remise}}",
+      "editTitle": "Modifier la ligne",
+      "itemCancel": "Annuler la recherche",
+      "itemHint": "Cherchez vos articles : le prix et le compte se remplissent.",
+      "itemSearch": "Rechercher des articles",
+      "itemsEmpty": "Aucun article ne correspond. Entrez plutôt une description.",
+      "itemsFailed": "Les articles n’ont pas pu être chargés. Entrez plutôt une description.",
+      "itemsGated": "Les articles font partie du produit Stocks. Entrez plutôt une description.",
+      "itemsLoading": "Chargement des articles…",
+      "noItem": "Aucun article",
+      "priceInvalid": "Entrez le prix unitaire, comme 100,00.",
+      "quantity": "Quantité",
+      "quantityInvalid": "Entrez une quantité supérieure à 0.",
+      "remove": "Supprimer la ligne",
+      "save": "Enregistrer la ligne",
+      "unitPrice": "Prix unitaire ({currency})"
     },
     "list": {
       "clearSearch": "Effacer la recherche",
@@ -1645,9 +1746,40 @@
       "superseded": "Révision remplacée : le PDF porte le filigrane « Remplacée ».",
       "title": "PDF de {number}"
     },
-    "placeholder": {
-      "body": "Cet écran arrive dans la prochaine mise à jour de Numo9.",
-      "title": "{screen, select, create {Nouvelle facture} edit {Modifier la facture} send {Envoyer la facture} other {Facture}}"
+    "province": {
+      "name": "{code, select, AB {Alberta} BC {Colombie-Britannique} MB {Manitoba} NB {Nouveau-Brunswick} NL {Terre-Neuve-et-Labrador} NS {Nouvelle-Écosse} NT {Territoires du Nord-Ouest} NU {Nunavut} ON {Ontario} PE {Île-du-Prince-Édouard} QC {Québec} SK {Saskatchewan} YT {Yukon} other {{code}}}"
+    },
+    "quotes": {
+      "acceptedBy": "Acceptée par {name} le {date}",
+      "customer": "Client",
+      "date": "Date de la soumission",
+      "declined": "Refusée{reason, select, none {} other { : {reason}}}",
+      "discount": "Remise",
+      "emptyBody": "Les soumissions créées sur le Web s’affichent ici.",
+      "emptyTitle": "Aucune soumission ici",
+      "expiredOn": "Expirée à la fin du {date}",
+      "expires": "Expire le {date}",
+      "expiry": "Date d’expiration",
+      "filters": "Statut des soumissions",
+      "lineDetail": "{quantity} × {price}",
+      "lines": "Lignes",
+      "noResults": "Aucune soumission ne correspond à « {query} »",
+      "noResultsBody": "Cherchez par numéro, client, titre ou montant.",
+      "notCounted": "exclue du total",
+      "openInvoice": "Ouvrir la facture {number}",
+      "optional": "Facultative",
+      "readOnly": "Les soumissions se modifient et s’envoient sur le Web.",
+      "reference": "Référence",
+      "refresh": "Actualiser les soumissions",
+      "rowHint": "Ouvre la soumission",
+      "rowLabel": "Soumission {number}, {customer}, {status}, total {amount}",
+      "search": "Rechercher un numéro, un client ou un montant",
+      "showMore": "Afficher plus de soumissions",
+      "subtotal": "Sous-total",
+      "supersededBy": "Remplacée par {number}.",
+      "tax": "Taxes",
+      "title": "Soumission {number}",
+      "total": "Total"
     },
     "reminder": {
       "amount": "Montant dû",
@@ -1661,6 +1793,31 @@
       "template": "{template, select, invoice_reminder_before_due {Échéance proche} invoice_reminder_due {Échéance aujourd’hui} invoice_reminder_overdue {En retard} invoice_reminder_final {Dernier rappel} other {Rappel}}",
       "title": "Envoyer un rappel",
       "to": "À"
+    },
+    "revise": {
+      "arChange": "Comptes clients ({customer})",
+      "confirm": "Enregistrer {number}",
+      "confirmMessage": "L’enregistrement crée la révision {number}. L’original reste consultable et est marqué comme remplacé.",
+      "confirmTitle": "Enregistrer la révision {number}?",
+      "conflict": "Quelqu’un vient de modifier cette facture. Nous avons chargé la version la plus récente — vérifiez votre modification.",
+      "creditReleased": "Passe au crédit du client",
+      "filedPeriod": "Cette facture est datée dans une période de TPS/TVH déjà produite ({start} – {end}). L’écart de taxe sera ajusté dans la prochaine période ouverte.",
+      "filedPeriodUnknown": "Cette facture est datée dans une période de TPS/TVH déjà produite. L’écart de taxe sera ajusté dans la prochaine période ouverte.",
+      "intro": "La facture {number} est approuvée : l’enregistrement de vos changements crée la révision {next}.",
+      "lateAdjustment": "Enregistrer comme redressement tardif",
+      "lateAdjustmentNote": "L’écart de taxe figurera dans la prochaine déclaration de TPS/TVH ouverte.",
+      "paymentsCredit": "Les paiements restent répartis; {amount} de plus que le nouveau total devient un crédit du client.",
+      "paymentsStay": "Les paiements déjà reçus restent répartis sur la facture.",
+      "reason": "Motif du changement",
+      "reasonHint": "Affiché dans l’historique des révisions, p. ex. Correction de prix.",
+      "reasonRequired": "Indiquez pourquoi la facture change.",
+      "reposted": "Le grand livre et les comptes clients sont comptabilisés de nouveau.",
+      "review": "Vérifier la révision {number}",
+      "saved": "Enregistrée sous {number}.",
+      "taxChange": "{name}",
+      "title": "Réviser la facture {number}",
+      "totalAfter": "Nouveau total",
+      "totalBefore": "Total avant"
     },
     "revisions": {
       "by": "par {name}",
@@ -1682,6 +1839,34 @@
       "total": "Total {total} · taxes {tax}",
       "totals": "Total : {before} → {after} ({delta})"
     },
+    "sales": {
+      "newInvoice": "Nouvelle facture",
+      "section": "{section, select, invoices {Factures} quotes {Soumissions} customers {Clients} other {Ventes}}",
+      "sections": "Ventes"
+    },
+    "send": {
+      "approveMessage": "L’approbation comptabilise la facture au grand livre (comptes clients, revenus, TPS/TVH) et lui attribue son numéro. Elle est ensuite envoyée par courriel avec son PDF.",
+      "approvedAndSent": "Facture {number} approuvée et envoyée à {to}. Elle est maintenant en attente de paiement.",
+      "approvedNotSent": "La facture {number} est approuvée et en attente de paiement, mais le courriel n’a pas été envoyé : {reason}",
+      "awaitingApproval": "La facture doit être approuvée par un approbateur : elle est en attente d’approbation et sera envoyée une fois approuvée.",
+      "confirm": "Envoyer",
+      "confirmDraft": "Approuver et envoyer {total}",
+      "customer": "Client",
+      "emailFailed": "le serveur de courriel n’a pas répondu.",
+      "failed": "La facture n’a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
+      "language": "Langue du courriel et du PDF",
+      "languageName": "{code, select, en {Anglais} fr {Français} other {{code}}}",
+      "loading": "Chargement…",
+      "noEmail": "Aucun courriel au dossier",
+      "noRecipient": "Ajoutez le courriel du client sur le Web pour l’envoyer.",
+      "screenTitle": "Envoyer la facture",
+      "sendMessage": "Le client reçoit le PDF de la révision en vigueur et un lien pour la consulter et la payer.",
+      "sent": "Facture {number} envoyée à {to}.",
+      "title": "Envoyer la facture {number}",
+      "titleDraft": "Approuver et envoyer la facture",
+      "to": "À",
+      "total": "Total"
+    },
     "status": {
       "overdue": "En retard"
     },
@@ -1694,6 +1879,10 @@
       "pdf": "PDF de {number}",
       "readOnly": "Lecture seule : une révision remplacée ne peut être ni modifiée, ni envoyée, ni payée.",
       "title": "Facture {number}"
+    },
+    "titles": {
+      "customer": "Client",
+      "quote": "Soumission"
     }
   },
   "mobileMore": {
@@ -1963,9 +2152,7 @@
         "title": "Trop de demandes"
       },
       "readOnly": {
-        "action": "Voir l’abonnement sur le Web",
         "bodyMember": "Vous pouvez encore tout consulter. Demandez au propriétaire de votre organisation de mettre l’abonnement à jour.",
-        "bodyOwner": "Vous pouvez encore tout consulter. Mettez l’abonnement à jour sur le Web pour pouvoir apporter des modifications.",
         "title": "Cette organisation est en lecture seule"
       },
       "route": {
@@ -2007,6 +2194,126 @@
       "modeLabel": "Mode confidentialité",
       "reveal": "Afficher le montant",
       "revealHint": "Maintenez le doigt pour afficher le montant quelques secondes"
+    }
+  },
+  "mobileSettings": {
+    "deletion": {
+      "confirm": "Envoyer la demande",
+      "confirmBody": "Le soutien de Numo9 supprimera votre compte et vos renseignements personnels dans un délai de 30 jours.",
+      "confirmTitle": "Supprimer votre compte?",
+      "intro": "Vous pouvez demander à Numo9 de supprimer votre compte ({email}).",
+      "kept": "Les dossiers qu’une organisation doit conserver selon la loi (par exemple ses dossiers comptables et de paie) restent à cette organisation.",
+      "notNow": "Rien n’est supprimé tout de suite : vous pouvez continuer d’utiliser Numo9 jusqu’à ce que le soutien communique avec vous.",
+      "openTitle": "La demande no {number} est en cours de traitement",
+      "reason": "Pourquoi partez-vous?",
+      "request": "Demander la suppression du compte",
+      "sentBody": "Vous avez demandé le {date} la suppression de votre compte. Nous avons envoyé une confirmation à {email}; le soutien communiquera avec vous à cette adresse.",
+      "sentTitle": "Demande no {number} envoyée",
+      "title": "Supprimer votre compte Numo9",
+      "what": "Notre équipe de soutien confirme que la demande vient bien de vous, puis supprime votre compte et vos renseignements personnels dans un délai de 30 jours. Vous recevez un courriel maintenant et une fois la suppression faite."
+    },
+    "guard": {
+      "notInPackage": "Non compris dans votre forfait ({product})",
+      "readOnly": "Cette organisation est en lecture seule. Vous pouvez encore tout consulter."
+    },
+    "menu": {
+      "settings": "Paramètres",
+      "settingsHint": "Langue, verrouillage, confidentialité, notifications, déconnexion",
+      "title": "Application"
+    },
+    "notifications": {
+      "openHint": "La marque comme lue et l’ouvre",
+      "prefsIntro": "Notifications poussées de {organisation} sur ce téléphone, par type.",
+      "pushTitle": "Sur ce téléphone",
+      "readHint": "La marque comme lue",
+      "unread": "{count, plural, =0 {Aucune notification non lue} one {# non lue} other {# non lues}}",
+      "unreadLabel": "Non lue",
+      "webChoices": "Les choix pour l’application Web et les courriels se trouvent sur le site Web de Numo9, dans Paramètres des notifications."
+    },
+    "orgState": {
+      "demo": {
+        "body": "Des données fictives pour essayer Numo9. Rien n’y est réel.",
+        "title": "Organisation de démonstration",
+        "watermark": "DÉMO"
+      },
+      "grace": {
+        "body": "Le dernier paiement a échoué. Le {date}, cette organisation passera en lecture seule si le paiement n’est pas réglé. Adressez-vous au propriétaire de votre organisation.",
+        "title": "{count, plural, =0 {Lecture seule à partir d’aujourd’hui} one {# jour avant la lecture seule} other {# jours avant la lecture seule}}"
+      },
+      "readOnly": {
+        "body": "Vous pouvez encore tout consulter. Adressez-vous au propriétaire de votre organisation au sujet de l’abonnement.",
+        "reason": {
+          "cancelled": "L’abonnement a été annulé.",
+          "other": "Les modifications ne peuvent pas être enregistrées pour le moment.",
+          "payment_failed": "Le paiement a échoué et la période de grâce est terminée.",
+          "platform": "Numo9 l’a mise en lecture seule.",
+          "trial_ended": "L’essai gratuit est terminé."
+        },
+        "title": "Cette organisation est en lecture seule",
+        "titleSince": "En lecture seule depuis le {date}"
+      }
+    },
+    "search": {
+      "clearRecents": "Effacer",
+      "groups": {
+        "accounts": "Comptes",
+        "bills": "Factures fournisseurs",
+        "contacts": "Contacts",
+        "invoices": "Factures",
+        "journals": "Écritures",
+        "other": "Autres dossiers",
+        "settings": "Paramètres"
+      },
+      "label": "Rechercher",
+      "locked": "Non compris dans votre forfait",
+      "noResults": "Rien dans cette organisation ne correspond à « {query} ».",
+      "noResultsTitle": "Aucun résultat",
+      "offline": "La recherche nécessite une connexion.",
+      "opensInApp": "L’ouvre",
+      "opensOnWeb": "L’ouvre sur le site Web de Numo9",
+      "placeholder": "Écritures, comptes, contacts, factures…",
+      "recentHint": "Relance la recherche",
+      "recents": "Recherches récentes",
+      "start": "Trouvez une écriture par son libellé, un compte par son code, un contact, une facture ou une facture fournisseur par son numéro ou son montant.",
+      "startTitle": "Rechercher dans cette organisation"
+    },
+    "settings": {
+      "accountTitle": "Compte",
+      "deleteAccount": "Supprimer mon compte",
+      "deleteAccountHint": "Demander à Numo9 de supprimer votre compte",
+      "helpTitle": "Aide",
+      "language": "Langue de l’application",
+      "languageHint": "Elle s’applique aussi à vos courriels et au site Web de Numo9.",
+      "languageNotSaved": "L’application a changé de langue, mais votre profil n’a pas pu être mis à jour. Réessayez plus tard.",
+      "languageTitle": "Langue",
+      "loading": "Chargement…",
+      "notSaved": "Votre choix n’a pas pu être enregistré. Réessayez.",
+      "notifications": "Types de notifications",
+      "notificationsHint": "Ce dont ce téléphone vous avise",
+      "notificationsTitle": "Notifications",
+      "offline": "Connexion requise",
+      "opensBrowser": "Ouvre le site Web de Numo9 dans une fenêtre de navigateur",
+      "privacyPolicy": "Politique de confidentialité",
+      "privacyTitle": "Confidentialité",
+      "securityTitle": "Verrouillage de l’application",
+      "showAmounts": "Afficher les montants sur l’écran verrouillé",
+      "showAmountsHint": "Désactivé, les notifications affichent ••• au lieu des montants quand le téléphone est verrouillé.",
+      "showAmountsUnavailable": "Votre choix n’a pas pu être chargé.",
+      "signOut": "Se déconnecter",
+      "signOutAll": "Se déconnecter de tous les appareils",
+      "signOutAllBody": "Tous les téléphones et tablettes connectés à l’application Numo9 avec votre compte sont déconnectés, celui-ci aussi. Pour mettre fin aux sessions des navigateurs Web, utilisez Sécurité sur le site Web de Numo9.",
+      "signOutAllFailed": "Certains appareils n’ont pas pu être déconnectés. Vérifiez votre connexion, puis réessayez.",
+      "signOutAllHint": "Met fin à vos sessions de l’application Numo9 sur tous les téléphones et tablettes",
+      "signOutAllTitle": "Se déconnecter de tous les appareils?",
+      "signOutBody": "Numo9 retire vos données de ce téléphone : les écrans enregistrés, ce qui attend d’être envoyé et vos recherches récentes.",
+      "signOutTitle": "Se déconnecter de Numo9?",
+      "support": "Joindre le soutien",
+      "supportHint": "Questions, problèmes, commentaires"
+    },
+    "titles": {
+      "deleteAccount": "Supprimer mon compte",
+      "notifications": "Paramètres des notifications",
+      "settings": "Paramètres"
     }
   },
   "mobileShell": {
@@ -2172,8 +2479,6 @@
       "askOwner": "Demandez au propriétaire de votre organisation de l’ajouter.",
       "body": "{feature} fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
       "bodyNoFeature": "Cela fait partie du produit {product}. Votre forfait ne le comprend pas encore.",
-      "opensBrowser": "S’ouvre dans votre navigateur",
-      "seePackages": "Voir les forfaits sur le Web",
       "title": "Inclus dans {product}"
     },
     "language": {
@@ -2226,6 +2531,10 @@
       "positive": "plus {amount}",
       "whole": "{words} {currency, select, CAD {{count, plural, one {dollar} other {dollars}}} USD {{count, plural, one {dollar américain} other {dollars américains}}} EUR {{count, plural, one {euro} other {euros}}} GBP {{count, plural, one {livre sterling} other {livres sterling}}} other {{code}}}"
     }
+  },
+  "mobileUpdates": {
+    "ready": "Une nouvelle version de Numo9 est prête.",
+    "restart": "Redémarrer"
   },
   "notifications": {
     "announce": "{count, plural, one {Vous avez # notification non lue.} other {Vous avez # notifications non lues.}}",

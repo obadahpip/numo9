@@ -3,7 +3,7 @@ terms master (FN-04-T13)."""
 
 from django.urls import path
 
-from . import activity_api, api, statement_runs_api, terms_api
+from . import activity_api, api, receivables_api, statement_runs_api, terms_api
 
 ORG = "o/<uuid:org>/"
 C = f"{ORG}contacts/<uuid:public_id>"
@@ -33,6 +33,12 @@ urlpatterns = [
     # Activity, statements and supplier reconciliation (B-02-T09)
     path(f"{C}/activity", activity_api.ActivityView.as_view(), name="contact-activity"),
     path(f"{C}/statement", activity_api.StatementView.as_view(), name="contact-statement"),
+    # Y-02-T23: the mobile contact card's balance owing and overdue (the AR aging row)
+    path(
+        f"{C}/receivables",
+        receivables_api.ContactReceivablesView.as_view(),
+        name="contact-receivables",
+    ),
     path(
         f"{C}/statement.pdf", activity_api.StatementPdfView.as_view(), name="contact-statement-pdf"
     ),

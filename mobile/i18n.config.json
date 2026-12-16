@@ -25,7 +25,9 @@
     "mobileInvoices",
     "mobileMore",
     "mobilePlatform",
+    "mobileSettings",
     "mobileShell",
-    "mobileUi"
+    "mobileUi",
+    "mobileUpdates"
   ]
 }

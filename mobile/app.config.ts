@@ -7,6 +7,9 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
 // Y-04-T17: the semantic app version lives in mobile/package.json only; build numbers are set by
 // EAS (remote app versions, autoIncrement) and never committed.
 import { version as APP_VERSION } from "./package.json";
+// Y-04-T07: the system permission texts, one file per language (iOS InfoPlist.strings via
+// `locales`). English here is also the Info.plist default.
+import NATIVE_EN from "./locales/ios/en.json";
 
 export type AppVariant = "development" | "preview" | "production";
 
@@ -31,7 +34,7 @@ export const BRAND = {
 };
 
 /** iOS Face ID purpose string (Y-01-T19), shown by the system the first time Face ID is used. */
-export const FACE_ID_PURPOSE = "Numo9 uses Face ID to unlock the app instead of your password.";
+export const FACE_ID_PURPOSE = NATIVE_EN.ios.NSFaceIDUsageDescription;
 
 /**
  * Y-01-T28: the web host whose links open in this build (iOS Associated Domains, Android App
@@ -77,10 +80,79 @@ export function linkConfig(variant: AppVariant) {
  *   without a native module — so SEND is not declared (Numo9 would appear in the sheet and receive
  *   nothing).
  */
-export const CAMERA_PURPOSE =
-  "Numo9 uses the camera to photograph receipts and bills for your organisation.";
-export const PHOTOS_PURPOSE =
-  "Numo9 opens your photos when you choose a picture of a receipt or bill to upload.";
+export const CAMERA_PURPOSE = NATIVE_EN.ios.NSCameraUsageDescription;
+export const PHOTOS_PURPOSE = NATIVE_EN.ios.NSPhotoLibraryUsageDescription;
+
+/**
+ * Y-04-T07: translated system texts. Each file holds `{ "ios": { "<Info.plist key>": "…" } }`;
+ * prebuild writes `<lang>.lproj/InfoPlist.strings`. Android has no permission purpose strings (the
+ * system dialog is fixed; the app explains each permission on its own screen before asking).
+ */
+export const NATIVE_LOCALES = {
+  en: "./locales/ios/en.json",
+  fr: "./locales/ios/fr.json",
+} as const;
+
+const ACCESSED = "NSPrivacyAccessedAPICategory";
+const COLLECTED = "NSPrivacyCollectedDataType";
+const APP_FUNCTIONALITY = "NSPrivacyCollectedDataTypePurposeAppFunctionality";
+
+/**
+ * Y-04-T07: the app's PrivacyInfo.xcprivacy (docs/mobile/privacy-declarations.md).
+ *
+ * - Required-reason APIs: the union of what the native code linked into the app uses — found by
+ *   `node scripts/privacy-scan.mjs` (each module's own PrivacyInfo.xcprivacy and a source scan).
+ *   CocoaPods aggregation (React Native's privacy_manifest_utils) appends the manifests of pods
+ *   outside node_modules (Sentry Cocoa, MMKVCore) at `pod install`.
+ * - Collected data: the inventory in privacy-declarations.md — all linked to the person's
+ *   account, none used for tracking, all for app functionality (crash and performance
+ *   diagnostics included). No tracking domains.
+ */
+export const PRIVACY_MANIFEST = {
+  NSPrivacyTracking: false,
+  NSPrivacyTrackingDomains: [] as string[],
+  NSPrivacyAccessedAPITypes: [
+    // React Native, expo-constants, -localization, -notifications, -system-ui, -task-manager,
+    // -eas-client, -updates: settings in the app's own defaults.
+    {
+      NSPrivacyAccessedAPIType: `${ACCESSED}UserDefaults`,
+      NSPrivacyAccessedAPITypeReasons: ["CA92.1"],
+    },
+    // React Native, expo-application (app container), expo-file-system (0A2A.1, 3B52.1),
+    // expo-document-picker (files the person picked: 3B52.1).
+    {
+      NSPrivacyAccessedAPIType: `${ACCESSED}FileTimestamp`,
+      NSPrivacyAccessedAPITypeReasons: ["0A2A.1", "3B52.1", "C617.1"],
+    },
+    // React Native and expo-device: elapsed time between events (timers, animations).
+    {
+      NSPrivacyAccessedAPIType: `${ACCESSED}SystemBootTime`,
+      NSPrivacyAccessedAPITypeReasons: ["35F9.1"],
+    },
+    // expo-file-system: free space before writing a file (E174.1) and its storage-info API (85F4.1).
+    {
+      NSPrivacyAccessedAPIType: `${ACCESSED}DiskSpace`,
+      NSPrivacyAccessedAPITypeReasons: ["85F4.1", "E174.1"],
+    },
+  ],
+  NSPrivacyCollectedDataTypes: [
+    "EmailAddress",
+    "OtherFinancialInfo",
+    "PhotosorVideos",
+    "OtherUserContent",
+    "UserID",
+    "DeviceID",
+    "ProductInteraction",
+    "CrashData",
+    "PerformanceData",
+    "OtherDiagnosticData",
+  ].map((type) => ({
+    NSPrivacyCollectedDataType: `${COLLECTED}${type}`,
+    NSPrivacyCollectedDataTypeLinked: true,
+    NSPrivacyCollectedDataTypeTracking: false,
+    NSPrivacyCollectedDataTypePurposes: [APP_FUNCTIONALITY],
+  })),
+};
 export const IMPORT_MIME_TYPES = ["application/pdf", "image/*"] as const;
 
 export const DOCUMENT_TYPES = [
@@ -124,7 +196,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       infoPlist: {
         CFBundleDocumentTypes: DOCUMENT_TYPES,
         LSSupportsOpeningDocumentsInPlace: false,
+        // Y-04-T07: the languages iOS may pick the InfoPlist.strings of (`locales` below).
+        CFBundleDevelopmentRegion: "en",
+        CFBundleLocalizations: Object.keys(NATIVE_LOCALES),
       },
+      // Y-04-T07: HTTPS and the OS / standard algorithms only (export compliance, checklist A16).
+      config: { usesNonExemptEncryption: false },
+      privacyManifests: PRIVACY_MANIFEST,
       // One 1024 px master per appearance; Xcode derives every size (Y-04-T06).
       icon: {
         light: "./assets/icon.png",
@@ -204,6 +282,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         },
       ],
     ],
+    locales: { ...NATIVE_LOCALES },
     experiments: { typedRoutes: true },
     // ADR-0025: one update stream per store release — an OTA update reaches only binaries of the
     // same app version; checked at cold start, applied on the next one, start never waits.

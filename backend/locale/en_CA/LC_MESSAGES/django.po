@@ -34918,4 +34918,24 @@ msgstr ""
 
 #, python-format
 msgid "%(hours)s h are still to submit."
+
+msgid "Account deletion request"
+msgstr ""
+
+msgid "You haven't asked to delete your account."
+msgstr ""
+
+#, python-format
+msgid "We received your request to delete your Numo9 account (request #%(number)s)"
+msgstr ""
+
+#, python-format
+msgid ""
+"Hello,\n"
+"\n"
+"We received your request to delete your Numo9 account (%(email)s) on %(date)s. Your request number is #%(number)s.\n"
+"\n"
+"Our support team will confirm it is really you, then delete your account and your personal information within 30 days. Records an organisation must keep by law (for example its accounting and payroll records) stay with that organisation.\n"
+"\n"
+"If you didn't ask for this, reply to this email or contact support at %(support)s right away."
 msgstr ""

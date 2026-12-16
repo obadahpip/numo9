@@ -78,4 +78,19 @@ export const ACCOUNT_SECTION: MoreSection = {
   ],
 };
 
-export const MORE_SECTIONS: readonly MoreSection[] = [MONEY_SECTION, ACCOUNT_SECTION];
+/** Y-02-T44: the app's settings (language, app lock, privacy, notifications, sign out…). */
+export const APP_SECTION: MoreSection = {
+  key: "app",
+  title: "mobileSettings.menu.title",
+  entries: [
+    {
+      key: "settings",
+      title: "mobileSettings.menu.settings",
+      hint: "mobileSettings.menu.settingsHint",
+      icon: "more",
+      href: "/settings",
+    },
+  ],
+};
+
+export const MORE_SECTIONS: readonly MoreSection[] = [MONEY_SECTION, ACCOUNT_SECTION, APP_SECTION];

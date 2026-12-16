@@ -2,20 +2,25 @@
  * Y-01-T32: full-screen (or in-card) states for refused requests — never a redirect, never data.
  *
  *   GatedScreen      402: GatedCard naming the product the backend sent ("Included in Payroll");
- *                    read-only organisation (unpaid / trial ended): why, and the web link.
+ *                    read-only organisation (unpaid / trial ended): why, and to ask the
+ *                    organisation's owner. No web packages / subscription link on either
+ *                    platform (store-checklist A8 / G7, finding 4).
  *   PermissionScreen 403: the backend's reason in the user's language ("Your approval limit…").
  *   NotFoundScreen   404: "Not found in this organisation" — also for another organisation's
  *                    record (the backend does not say which, neither do we).
  *   RouteNotFoundScreen: an app link / route that doesn't exist (app/+not-found.tsx).
  */
 import type { ReactNode } from "react";
-import { Linking, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 import { resolveApiBaseUrl, type GatedError, type PermissionError } from "@/api";
 import { useT } from "@/i18n";
 import { EmptyState, GatedCard, shortReference, Text, useTheme } from "@/ui";
 
-/** The web page with the organisation's packages (subscriptions are never sold in the app). */
+/**
+ * The web page with the organisation's packages. Not linked from any refusal screen (store rules,
+ * A8 / G7); kept for callers that still pass it (ignored by GatedCard).
+ */
 export function packagesWebUrl(org?: string | null, baseUrl: string = resolveApiBaseUrl()): string {
   return org ? `${baseUrl}/o/${encodeURIComponent(org)}/settings/subscription` : `${baseUrl}/`;
 }
@@ -51,28 +56,20 @@ function Reference({ reference }: { reference: string | null | undefined }) {
 
 export interface GatedScreenProps {
   error: GatedError;
-  /** The organisation (for the web link); default the web app's home. */
+  /** @deprecated Ignored: no web link (store rules, A8 / G7). */
   org?: string | null;
-  /** Override the packages page URL. */
+  /** @deprecated Ignored: no web link. */
   packagesUrl?: string;
-  /** Owner/admin: may change the subscription (otherwise "ask your owner"). */
+  /** @deprecated Ignored: everyone is told to ask the organisation's owner. */
   canManage?: boolean;
+  /** @deprecated Ignored: no web link. */
   onOpenWeb?: (url: string) => void;
   /** Inside a card instead of a whole screen. */
   compact?: boolean;
 }
 
-export function GatedScreen({
-  error,
-  org,
-  packagesUrl,
-  canManage = false,
-  onOpenWeb,
-  compact = false,
-}: GatedScreenProps) {
+export function GatedScreen({ error, compact = false }: GatedScreenProps) {
   const t = useT("mobilePlatform.errors");
-  const url = packagesUrl ?? packagesWebUrl(org);
-  const open = (target: string) => (onOpenWeb ? onOpenWeb(target) : void Linking.openURL(target));
   const body =
     error.kind === "read_only" ? (
       <EmptyState
@@ -80,17 +77,13 @@ export function GatedScreen({
         icon="lock"
         title={t("readOnly.title")}
         body={`${error.message && !/^HTTP \d+$/.test(error.message) ? `${error.message} ` : ""}${t(
-          canManage ? "readOnly.bodyOwner" : "readOnly.bodyMember",
+          "readOnly.bodyMember",
         )}`}
-        action={{ label: t("readOnly.action"), onPress: () => open(url) }}
       />
     ) : (
       <GatedCard
         testID="gated-card"
         product={error.productName ?? error.product ?? t("gated.unknownProduct")}
-        webUrl={url}
-        canManage={canManage}
-        onOpenWeb={onOpenWeb}
       />
     );
   return compact ? body : <Screen testID="gated-screen">{body}</Screen>;

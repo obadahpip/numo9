@@ -1,4 +1,4 @@
-"""Report a problem API (T-05H-T05, T06), under ``/api/v1/support/``.
+"""Report a problem (T-05H-T05, T06) and account deletion (Y-02-T44), under ``/api/v1/support/``.
 
 - ``POST support/requests`` — any signed-in user: ``impact`` (``cant_work`` / ``wrong`` /
   ``question``), ``title``, ``description``, ``module``, ``context`` (``org`` — the organisation's
@@ -9,7 +9,11 @@
   when GitHub is down). The organisation must be one the user can access (else ``400``
   ``support.request.unknown_org``);
 - ``GET support/requests`` — the caller's own requests, newest first (*My requests*);
-- ``GET support/requests/<id>`` — one of them (anyone else's answers ``404``).
+- ``GET support/requests/<id>`` — one of them (anyone else's answers ``404``);
+- ``POST support/account-deletion`` — ask Numo9 to delete the caller's account (the app's
+  Settings › Delete my account and the web page of the store listings): a support ticket of kind
+  ``account_deletion`` + a confirmation email; one open request per person (``GET`` answers it,
+  ``404`` ``support.account_deletion.none`` without one).
 """
 
 from __future__ import annotations
@@ -26,9 +30,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.catalogue.drf import CORE
+from numo9.i18n.errors import api_error
 from numo9.rbac.drf import AUTHENTICATED, requires_permission
 
-from . import services
+from . import errors, services
 from .models import Impact, SupportRequest
 
 
@@ -170,3 +175,66 @@ class RequestDetailView(APIView):
             reporter=me(request),
         )
         return Response(SupportRequestSerializer(item).data)
+
+
+# ---- account deletion (Y-02-T44, Y-04-T08: App Store 5.1.1(v), Google Play) ----------------------
+
+
+class AccountDeletionRequestSerializer(serializers.Serializer[Any]):
+    reason = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        max_length=2_000,
+        help_text="Optional: why, in a few words",
+    )
+    context = JsonContextField(required=False)  # type: ignore[assignment]
+
+
+class AccountDeletionSerializer(serializers.Serializer[Any]):
+    id = serializers.UUIDField(source="public_id")
+    number = serializers.IntegerField(source="pk")
+    status = serializers.CharField()
+    reported_at = serializers.DateTimeField()
+    email = serializers.EmailField(source="reporter.email", help_text="Where the confirmation went")
+
+
+class AccountDeletionView(APIView):
+    """``GET`` — the caller's open account-deletion request (404: none); ``POST`` — ask Numo9 to
+    delete the caller's account: a support ticket + a confirmation email (``201``); asking again
+    while one is open answers that one (``200``, no second email)."""
+
+    required_feature = CORE  # every person, whatever the package — even a read-only organisation
+    queryset = SupportRequest.objects.none()
+
+    @requires_permission(AUTHENTICATED)
+    @extend_schema(
+        operation_id="support_account_deletion_detail",
+        summary="The caller's open account-deletion request",
+        responses={200: AccountDeletionSerializer},
+    )
+    def get(self, request: Request) -> Response:
+        item = services.open_deletion_request(me(request))
+        if item is None:
+            raise api_error(errors.NO_DELETION_REQUEST)
+        return Response(AccountDeletionSerializer(item).data)
+
+    @requires_permission(AUTHENTICATED)
+    @extend_schema(
+        operation_id="support_account_deletion_create",
+        summary="Request the deletion of the caller's account (support ticket + email)",
+        request=AccountDeletionRequestSerializer,
+        responses={200: AccountDeletionSerializer, 201: AccountDeletionSerializer},
+    )
+    def post(self, request: Request) -> Response:
+        data = AccountDeletionRequestSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        values = data.validated_data
+        context = dict(values.get("context") or {})
+        org_id = context.pop("org", None)
+        item, created = services.request_account_deletion(
+            me(request), reason=values.get("reason", ""), context=context, org_id=org_id
+        )
+        return Response(
+            AccountDeletionSerializer(item).data,
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )

@@ -18,7 +18,6 @@ import NotFoundRoute from "../../../app/+not-found";
 import {
   AppErrorBoundary,
   isUnexpectedError,
-  packagesWebUrl,
   QueryErrorView,
   renderApiError,
   RouteErrorBoundary,
@@ -77,7 +76,7 @@ describe("gated endpoint (acceptance)", () => {
     ["en-CA", "Payroll", "Included in Payroll"],
     ["fr-CA", "Paie", "Inclus dans Paie"],
   ])(
-    "%s: 402 shows the GatedCard naming the product, never redirects",
+    "%s: 402 shows the GatedCard naming the product, no web link (store A8 / G7), never redirects",
     async (locale, name, title) => {
       serve402(name, `Pay registers are part of ${name}.`);
       const opened: string[] = [];
@@ -88,13 +87,21 @@ describe("gated endpoint (acceptance)", () => {
       expect(screen.getByTestId("gated-card")).toBeTruthy();
       expect(screen.queryByText("Register")).toBeNull();
       for (const fn of Object.values(mockRouter)) expect(fn).not.toHaveBeenCalled();
-      await fireEvent.press(screen.getByRole("button"));
-      expect(opened).toEqual([packagesWebUrl(ORG)]);
-      expect(opened[0]).toMatch(new RegExp(`/o/${ORG}/settings/subscription$`));
+      // Store rules (App Store 3.1.1 / 3.1.3, Play payments): no button, link or web page.
+      expect(screen.queryByRole("button")).toBeNull();
+      expect(screen.queryByRole("link")).toBeNull();
+      expect(
+        screen.getByText(
+          locale === "en-CA"
+            ? "Ask your organisation's owner to add it."
+            : "Demandez au propriétaire de votre organisation de l’ajouter.",
+        ),
+      ).toBeTruthy();
+      expect(opened).toEqual([]);
     },
   );
 
-  test("read-only organisation: the reason and the web link, still no redirect", async () => {
+  test("read-only organisation: the reason, ask the owner, no web link, no redirect", async () => {
     server.use(
       http.get(apiUrl(`/api/v1/o/${ORG}/payroll/reports/register`), () =>
         HttpResponse.json(
@@ -110,8 +117,11 @@ describe("gated endpoint (acceptance)", () => {
     await renderWithProviders(<PayrollRegister />);
     expect(await screen.findByText("This organisation is read-only")).toBeTruthy();
     expect(
-      screen.getByText(/^The last payment failed\. You can still view everything/),
+      screen.getByText(
+        /^The last payment failed\. You can still view everything\. Ask your organisation's owner/,
+      ),
     ).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
     expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 });

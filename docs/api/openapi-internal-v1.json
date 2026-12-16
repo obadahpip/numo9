@@ -16762,6 +16762,67 @@
                 }
             }
         },
+        "/api/v1/o/{org}/contacts/{public_id}/receivables": {
+            "get": {
+                "operationId": "contacts_receivables",
+                "summary": "A customer's balance owing and overdue (the AR aging row)",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "as_of",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "org",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "public_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/o/{org}/contacts/{public_id}/restore": {
             "post": {
                 "operationId": "contacts_restore",
@@ -44660,6 +44721,14 @@
                 "operationId": "invoices_create",
                 "parameters": [
                     {
+                        "in": "header",
+                        "name": "Idempotency-Key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Same key + same body within 24 h → the first response again."
+                    },
+                    {
                         "in": "path",
                         "name": "org",
                         "schema": {
@@ -45536,6 +45605,17 @@
             "get": {
                 "operationId": "invoice_email_defaults",
                 "parameters": [
+                    {
+                        "in": "query",
+                        "name": "language",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en-ca",
+                                "fr-ca"
+                            ]
+                        }
+                    },
                     {
                         "in": "path",
                         "name": "org",
@@ -97409,6 +97489,99 @@
                 }
             }
         },
+        "/api/v1/support/account-deletion": {
+            "get": {
+                "operationId": "support_account_deletion_detail",
+                "description": "``GET`` — the caller's open account-deletion request (404: none); ``POST`` — ask Numo9 to\ndelete the caller's account: a support ticket + a confirmation email (``201``); asking again\nwhile one is open answers that one (``200``, no second email).",
+                "summary": "The caller's open account-deletion request",
+                "tags": [
+                    "v1"
+                ],
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountDeletion"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "support_account_deletion_create",
+                "description": "``GET`` — the caller's open account-deletion request (404: none); ``POST`` — ask Numo9 to\ndelete the caller's account: a support ticket + a confirmation email (``201``); asking again\nwhile one is open answers that one (``200``, no second email).",
+                "summary": "Request the deletion of the caller's account (support ticket + email)",
+                "tags": [
+                    "v1"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AccountDeletionRequestRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AccountDeletionRequestRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AccountDeletionRequestRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "numo9MobileToken": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountDeletion"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountDeletion"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/support/requests": {
             "get": {
                 "operationId": "support_requests_list",
@@ -97861,6 +98034,50 @@
                 "required": [
                     "permission"
                 ]
+            },
+            "AccountDeletion": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "number": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "reported_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Where the confirmation went"
+                    }
+                },
+                "required": [
+                    "email",
+                    "id",
+                    "number",
+                    "reported_at",
+                    "status"
+                ]
+            },
+            "AccountDeletionRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string",
+                        "description": "Optional: why, in a few words",
+                        "maxLength": 2000
+                    },
+                    "context": {
+                        "$ref": "#/components/schemas/SupportContextRequest"
+                    }
+                }
             },
             "AccountInputRequest": {
                 "type": "object",

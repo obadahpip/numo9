@@ -138,15 +138,18 @@ republishing the previous update, JavaScript and assets only.
 
 **Publish** — preferred: GitHub › Actions › *Mobile release* › Run workflow (`action = ota`,
 channel, rollout, message with the Y-task id). It publishes, then uploads the update's source maps
-to Sentry. By hand, from `mobile/` with `EXPO_TOKEN` and `EAS_PROJECT_ID` set:
+to Sentry. By hand, from `mobile/` with `EXPO_TOKEN` and `EAS_PROJECT_ID` set, use
+`scripts/ota.mjs` (Y-04-T18) — it wraps eas-cli with the ADR-0025 guards and is a **dry run
+unless `--execute`** is given (it prints the eas-cli commands it would run):
 
 ```bash
 # preview channel (preview builds), straight to 100 %
-eas update --channel preview --environment preview --message "Y-02-T12: fix Overdue filter"
+pnpm ota publish --channel preview --message "Y-02-T12: fix Overdue filter" --execute
 
-# production: start at 10 % (runtime = the app version in mobile/package.json)
-eas update --channel production --environment production \
-  --message "Y-02-T12: fix Overdue filter" --rollout-percentage 10
+# production: starts at 10 % (runtime = the app version in mobile/package.json). Refused when the
+# native fingerprint differs from the release tag mobile-v<version> (computed in a temporary
+# worktree, or --released-fingerprint <hash>), or when asked for more than 10 %.
+pnpm ota publish --channel production --message "Y-02-T12: fix Overdue filter" --execute
 pnpm exec sentry-expo-upload-sourcemaps dist        # SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT
 ```
 
@@ -155,19 +158,28 @@ new Sentry issue group (release-health dashboard, panel "Adoption by version"):
 
 ```bash
 eas update:list --branch production                  # note the update group id
-eas update:edit <group-id> --rollout-percentage 100
+pnpm ota rollout --group <group-id> --percent 100 --execute
 ```
 
 **Roll back** (crash-free rate drops, alert `NUMO9MobileCrashFreeLow`, or a wrong change):
 
 ```bash
 eas update:list --branch production                  # find the group BEFORE the faulty one
-eas update:republish --group <previous-group-id> \
-  --message "Rollback of <faulty-group-id>: <reason>"
+pnpm ota rollback --channel production --group <previous-group-id> \
+  --message "Rollback of <faulty-group-id>: <reason>" --execute
 # No earlier update for this runtime: send devices back to the bundle embedded in the binary
-eas update:roll-back-to-embedded --branch production --runtime-version <X.Y.Z> \
-  --message "Rollback to embedded: <reason>"
+pnpm ota rollback --channel production --to-embedded --message "Rollback to embedded: <reason>" --execute
 ```
+
+The script runs `eas update …`, `eas update:edit <group> --rollout-percentage N`,
+`eas update:republish --group …` and `eas update:roll-back-to-embedded --branch … --runtime-version …`
+(`$EAS_BIN`, default `eas`); `mobile/scripts/__tests__/ota.test.ts` checks its guards.
+
+**In the app** (Y-04-T18): besides expo-updates' own check at cold start, the app checks again
+whenever it comes back to the foreground (at most every 30 minutes), downloads in the background
+and shows a non-blocking snackbar "A new version of Numo9 is ready. · Restart"; ignored, the update
+applies at the next cold start (`src/updates`). A rollback to the embedded bundle is offered the
+same way.
 
 Devices pick up the republished update at their next cold start. Record publish, raise and
 rollback (group ids, times, who approved) in the release log. Flags change between EAS CLI

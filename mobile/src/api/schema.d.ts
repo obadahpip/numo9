@@ -3859,6 +3859,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/o/{org}/contacts/{public_id}/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A customer's balance owing and overdue (the AR aging row) */
+        get: operations["contacts_receivables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/o/{org}/contacts/{public_id}/restore": {
         parameters: {
             query?: never;
@@ -21223,6 +21240,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/support/account-deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The caller's open account-deletion request
+         * @description ``GET`` — the caller's open account-deletion request (404: none); ``POST`` — ask Numo9 to
+         *     delete the caller's account: a support ticket + a confirmation email (``201``); asking again
+         *     while one is open answers that one (``200``, no second email).
+         */
+        get: operations["support_account_deletion_detail"];
+        put?: never;
+        /**
+         * Request the deletion of the caller's account (support ticket + email)
+         * @description ``GET`` — the caller's open account-deletion request (404: none); ``POST`` — ask Numo9 to
+         *     delete the caller's account: a support ticket + a confirmation email (``201``); asking again
+         *     while one is open answers that one (``200``, no second email).
+         */
+        post: operations["support_account_deletion_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/support/requests": {
         parameters: {
             query?: never;
@@ -21372,6 +21417,24 @@ export interface components {
             permission: string;
             /** @default  */
             note: string;
+        };
+        AccountDeletion: {
+            /** Format: uuid */
+            id: string;
+            number: number;
+            status: string;
+            /** Format: date-time */
+            reported_at: string;
+            /**
+             * Format: email
+             * @description Where the confirmation went
+             */
+            email: string;
+        };
+        AccountDeletionRequestRequest: {
+            /** @description Optional: why, in a few words */
+            reason?: string;
+            context?: components["schemas"]["SupportContextRequest"];
         };
         AccountInputRequest: {
             type: components["schemas"]["AccountInputTypeEnum"];
@@ -40197,6 +40260,32 @@ export interface operations {
             };
         };
     };
+    contacts_receivables: {
+        parameters: {
+            query?: {
+                as_of?: string;
+            };
+            header?: never;
+            path: {
+                org: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     contacts_restore: {
         parameters: {
             query?: never;
@@ -52693,7 +52782,10 @@ export interface operations {
     invoices_create: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Same key + same body within 24 h → the first response again. */
+                "Idempotency-Key"?: string;
+            };
             path: {
                 org: string;
             };
@@ -53077,7 +53169,9 @@ export interface operations {
     };
     invoice_email_defaults: {
         parameters: {
-            query?: never;
+            query?: {
+                language?: "en-ca" | "fr-ca";
+            };
             header?: never;
             path: {
                 org: string;
@@ -77500,6 +77594,58 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    support_account_deletion_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountDeletion"];
+                };
+            };
+        };
+    };
+    support_account_deletion_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AccountDeletionRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AccountDeletionRequestRequest"];
+                "multipart/form-data": components["schemas"]["AccountDeletionRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountDeletion"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountDeletion"];
                 };
             };
         };

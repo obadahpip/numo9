@@ -307,6 +307,12 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/o/{org}/my-permissions",
+      "scope": "org",
+      "note": "Y-02-T46: the member's permission keys (limited roles' tabs, useCan)"
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/o/{org}/billing",
       "scope": "org"
     },
@@ -451,6 +457,15 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/o/{org}/contacts/{public_id}/receivables",
+      "scope": "org",
+      "ids": {
+        "public_id": "contact"
+      },
+      "note": "Y-02-T23 contact card: balance owing and overdue (the AR aging row)"
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/o/{org}/invoices",
       "scope": "org"
     },
@@ -464,6 +479,39 @@
       "path": "/api/v1/o/{org}/documents/sales/calculate",
       "scope": "org",
       "note": "tax and totals preview of the invoice form"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/o/{org}/tax/resolve",
+      "scope": "org",
+      "body": {
+        "side": "sales",
+        "date": "2026-06-15",
+        "lines": []
+      },
+      "note": "Y-02-T16 invoice form: each line's tax code (G-02 place of supply)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/payment-terms",
+      "scope": "org",
+      "note": "Y-02-T16 due date chips"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/items",
+      "scope": "org",
+      "note": "Y-02-T16 line editor item search"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/o/{org}/inventory/prices/resolve",
+      "scope": "org",
+      "query": {
+        "item": "item",
+        "side": "=sales"
+      },
+      "note": "Y-02-T16 the picked item's description, account and price"
     },
     {
       "method": "GET",
@@ -588,12 +636,6 @@
       "body": {
         "paused": true
       }
-    },
-    {
-      "method": "GET",
-      "path": "/api/v1/o/{org}/my-permissions",
-      "scope": "org",
-      "note": "which invoice actions to show (Y-02-T13)"
     },
     {
       "method": "POST",
@@ -893,6 +935,18 @@
       "ids": {
         "public_id": "capture_item"
       }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/account-deletion",
+      "scope": "user",
+      "note": "Y-02-T44: the caller's open account-deletion request (404 none)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/account-deletion",
+      "scope": "user",
+      "note": "Y-02-T44 / Y-04-T08: request the deletion of the caller's account (support ticket + email)"
     }
   ]
 }

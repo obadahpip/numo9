@@ -7,11 +7,10 @@
 import { useMemo, useState } from "react";
 import { View } from "react-native";
 
-import { useEntitlement, useReportGated } from "@/entitlements";
+import { useEntitlement, useReportGated, useWriteGuard } from "@/entitlements";
 import { QueryErrorView } from "@/errors";
 import { useShell } from "@/features/shell/ShellProvider";
 import { useT } from "@/i18n";
-import { useOnlineAction } from "@/net";
 import { useLastUpdated } from "@/query";
 import {
   AmountText,
@@ -53,7 +52,8 @@ export function ReorderScreen() {
   const updated = useLastUpdated(org ? suggestionsKey(org) : null);
   const create = useCreateDrafts(org);
   const reportGated = useReportGated();
-  const online = useOnlineAction();
+  // Y-02-T45: online + not read-only + Purchase orders in the package.
+  const online = useWriteGuard("accounting.purchase_orders.write");
   const [unpicked, setUnpicked] = useState<Set<string>>(new Set());
   const [confirming, setConfirming] = useState(false);
   const [created, setCreated] = useState<DraftOrder[] | null>(null);

@@ -28,8 +28,12 @@ const RECORD_SCREENS: readonly [string, string][] = [
   ["loans/[id]", "mobileMore.titles.loan"],
   ["inventory/insights", "mobileMore.titles.insights"],
   ["inventory/reorder", "mobileMore.titles.reorder"],
+  // Y-02-T42, Y-02-T44: Settings, notification preferences, account deletion.
+  ["settings/index", "mobileSettings.titles.settings"],
+  ["settings/notifications", "mobileSettings.titles.notifications"],
+  ["settings/delete-account", "mobileSettings.titles.deleteAccount"],
   ["invoices/[id]", "invoice"],
-  // Y-02-T13: the invoice screens' targets (create / edit / send are placeholders, Y-02-T16…T18)
+  // Y-02-T13: the invoice screens' targets (create / edit / send: Y-02-T16…T18)
   ["invoices/new", "invoice"],
   ["invoices/[id]/edit", "invoice"],
   ["invoices/[id]/send", "invoice"],
@@ -57,6 +61,9 @@ const OWNER_SCREENS: readonly [string, string][] = [
   ["bank-transactions/[id]", "mobileBanking.titles.transaction"],
   ["spend-money", "mobileBanking.titles.spend"],
   ["receive-money", "mobileBanking.titles.receive"],
+  // Y-02-T22/T23: a quote (read-only) and a customer's contact card (titles set by the screens).
+  ["quotes/[id]", "mobileInvoices.titles.quote"],
+  ["customers/[id]", "mobileInvoices.titles.customer"],
 ];
 
 export function RootNavigator() {

@@ -76,3 +76,18 @@ export async function sharePdf(saved: SavedPdf, title: string): Promise<void> {
     dialogTitle: title,
   });
 }
+
+/** Y-02-T23: a customer's statement PDF, saved under `statements/` to share it. */
+export async function saveStatementPdf(
+  contactId: string,
+  asOf: string,
+  bytes: ArrayBuffer,
+): Promise<SavedPdf> {
+  const directory = new Directory(Paths.document, "statements");
+  if (!directory.exists) directory.create({ intermediates: true, idempotent: true });
+  const name = `statement-${contactId}-${asOf}.pdf`;
+  const file = new File(directory, name);
+  if (!file.exists) file.create({ overwrite: true });
+  await file.write(new Uint8Array(bytes));
+  return { uri: file.uri, name, savedAt: Date.now() };
+}

@@ -15689,27 +15689,40 @@
     "guide": "Read the guide: how to export each file from Xero and what each step does"
   },
   "profile": {
+    "deleteAccount": {
+      "failed": "Your request couldn't be sent. Verify your connection and try again.",
+      "kept": "Records an organisation must keep by law (for example its accounting and payroll records) stay with that organisation.",
+      "loadFailed": "This page couldn't be loaded.",
+      "loading": "Loading",
+      "reason": "Why are you leaving? (optional)",
+      "request": "Request account deletion",
+      "retry": "Try again",
+      "sending": "Sending…",
+      "sent": "Request #{number} received on {date}. We sent a confirmation to {email}; support will contact you there.",
+      "title": "Delete your Numo9 account",
+      "what": "Our support team confirms the request is really yours, then deletes your account and your personal information within 30 days. You get an email now and when it's done."
+    },
     "language": {
-      "title": "Language and region",
-      "intro": "Choose the language of Numo9 and how times are shown. Your choice follows you on every device. Documents you send use each customer's or supplier's own language.",
-      "language": "Language",
-      "timeFormat": "Time format",
+      "failed": "Your choice couldn't be saved. Verify your connection and try again.",
       "h12": "12-hour (4:33 p.m.)",
       "h24": "24-hour (16:33)",
+      "intro": "Choose the language of Numo9 and how times are shown. Your choice follows you on every device. Documents you send use each customer's or supplier's own language.",
+      "language": "Language",
+      "loadFailed": "Your language settings couldn't be loaded.",
+      "loading": "Loading your language settings",
       "preview": "Preview",
       "previewAmount": "Amount",
-      "previewNegative": "Negative amount on reports",
       "previewDate": "Date",
       "previewLongDate": "Date in letters and emails",
-      "previewTime": "Time",
+      "previewNegative": "Negative amount on reports",
       "previewPercent": "Rate",
-      "save": "Save",
-      "saving": "Saving…",
-      "saved": "Saved. Numo9 now uses your choice everywhere you sign in.",
-      "failed": "Your choice couldn't be saved. Verify your connection and try again.",
-      "loadFailed": "Your language settings couldn't be loaded.",
+      "previewTime": "Time",
       "retry": "Try again",
-      "loading": "Loading your language settings"
+      "save": "Save",
+      "saved": "Saved. Numo9 now uses your choice everywhere you sign in.",
+      "saving": "Saving…",
+      "timeFormat": "Time format",
+      "title": "Language and region"
     }
   },
   "help": {
@@ -16461,8 +16474,6 @@
       "askOwner": "Ask your organisation's owner to add it.",
       "body": "{feature} is part of the {product} product. Your package doesn't include it yet.",
       "bodyNoFeature": "This is part of the {product} product. Your package doesn't include it yet.",
-      "opensBrowser": "Opens in your browser",
-      "seePackages": "See packages on the web",
       "title": "Included in {product}"
     },
     "language": {
@@ -16602,9 +16613,7 @@
         "title": "Too many requests"
       },
       "readOnly": {
-        "action": "See the subscription on the web",
         "bodyMember": "You can still view everything. Ask your organisation's owner to update the subscription.",
-        "bodyOwner": "You can still view everything. Update the subscription on the web to make changes again.",
         "title": "This organisation is read-only"
       },
       "route": {
@@ -18000,6 +18009,48 @@
     }
   },
   "mobileInvoices": {
+    "customerPicker": {
+      "back": "Back to the list",
+      "create": "New customer",
+      "email": "Email",
+      "emailHint": "Invoices are sent to this address.",
+      "emailInvalid": "Enter an email like ap@example.ca.",
+      "empty": "No customers yet. Add one with New customer.",
+      "failed": "Customers couldn't be loaded. Check your connection and try again.",
+      "name": "Customer name",
+      "nameRequired": "Enter the customer's name.",
+      "newTitle": "New customer",
+      "noResults": "No customer matches “{query}”",
+      "pickHint": "Uses this customer on the invoice",
+      "province": "Province",
+      "provinceHint": "Where you supply them: it sets the GST/HST on the invoice.",
+      "provincePlaceholder": "Choose a province",
+      "provinceRequired": "Choose the customer's province: it sets the GST/HST.",
+      "save": "Add customer",
+      "search": "Search customers",
+      "title": "Choose a customer"
+    },
+    "customers": {
+      "address": "Billing address",
+      "asOf": "As of {date} · {count, plural, =0 {nothing open} one {# open document} other {# open documents}}",
+      "balanceTitle": "Balance",
+      "creditHold": "On credit hold: new invoices need an override on the web.",
+      "email": "Email",
+      "emptyBody": "Customers you add on the web or on an invoice show here.",
+      "emptyTitle": "No customers yet",
+      "newInvoice": "New invoice",
+      "noResults": "No customer matches “{query}”",
+      "noResultsBody": "Search by name, number, email or business number.",
+      "overdue": "Overdue",
+      "owing": "Balance owing",
+      "phone": "Phone",
+      "refresh": "Refresh the customer",
+      "rowHint": "Opens the contact card",
+      "search": "Search customers",
+      "shareStatement": "Share statement",
+      "statementFailed": "The statement couldn't be saved. Check your connection and try again.",
+      "statementTitle": "Statement"
+    },
     "detail": {
       "actions": "Invoice actions",
       "activity": "Activity",
@@ -18041,6 +18092,65 @@
       "updatedTitle": "Updated to {number}",
       "viewOld": "View {old}",
       "voided": "This invoice is void. It stays in the history and no longer counts."
+    },
+    "editor": {
+      "addLine": "Add line",
+      "chooseCustomer": "Choose a customer",
+      "customer": "Customer",
+      "customerHint": "Search your customers or add a new one",
+      "customerRequired": "Choose the customer first.",
+      "date": "Invoice date",
+      "draft": "draft",
+      "draftQueued": "No connection: the draft is saved on this phone and is sent when you're back online.",
+      "draftSaved": "Draft saved.",
+      "dueDate": "Due date",
+      "dueDefault": "Customer's terms",
+      "dueDefaultHint": "The due date follows the customer's payment terms.",
+      "dueOn": "Due {date}",
+      "editTitle": "Edit invoice {number}",
+      "lineDetail": "{quantity} × {price}",
+      "lineHint": "Opens the line to change or remove it",
+      "lineTax": "Tax {code}",
+      "lineUntitled": "Line without description",
+      "lines": "Lines",
+      "linesRequired": "Add at least one line.",
+      "newTitle": "New invoice",
+      "noLines": "No lines yet. Add what you're billing.",
+      "previewFailed": "The totals couldn't be updated. Check your connection.",
+      "previewTitle": "Totals",
+      "previewUpdating": "Updating the totals…",
+      "queueDescription": "Invoice draft for {customer}",
+      "reference": "Reference",
+      "saveDraft": "Save draft",
+      "saveFailed": "The invoice couldn't be saved. Review it and try again.",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "waitForTotals": "The totals are still updating. Try again in a moment."
+    },
+    "line": {
+      "add": "Add line",
+      "addTitle": "New line",
+      "description": "Description",
+      "descriptionRequired": "Enter a description or choose an item.",
+      "discount": "Discount",
+      "discountInvalid": "Enter the discount as a number.",
+      "discountType": "{type, select, percent {%} amount {$} other {None}}",
+      "discountValue": "{type, select, percent {Discount %} other {Discount amount}}",
+      "editTitle": "Edit line",
+      "itemCancel": "Cancel search",
+      "itemHint": "Search your items: the price and account fill in.",
+      "itemSearch": "Search items",
+      "itemsEmpty": "No item matches. Type a description instead.",
+      "itemsFailed": "Items couldn't be loaded. Type a description instead.",
+      "itemsGated": "Items are part of the Inventory product. Type a description instead.",
+      "itemsLoading": "Loading items…",
+      "noItem": "No item",
+      "priceInvalid": "Enter the unit price, like 100.00.",
+      "quantity": "Quantity",
+      "quantityInvalid": "Enter a quantity above 0.",
+      "remove": "Remove line",
+      "save": "Save line",
+      "unitPrice": "Unit price ({currency})"
     },
     "list": {
       "clearSearch": "Clear search",
@@ -18096,9 +18206,40 @@
       "superseded": "Superseded revision: the PDF is watermarked “Superseded”.",
       "title": "PDF of {number}"
     },
-    "placeholder": {
-      "body": "This screen is coming in the next update of Numo9.",
-      "title": "{screen, select, create {New invoice} edit {Edit invoice} send {Send invoice} other {Invoice}}"
+    "province": {
+      "name": "{code, select, AB {Alberta} BC {British Columbia} MB {Manitoba} NB {New Brunswick} NL {Newfoundland and Labrador} NS {Nova Scotia} NT {Northwest Territories} NU {Nunavut} ON {Ontario} PE {Prince Edward Island} QC {Quebec} SK {Saskatchewan} YT {Yukon} other {{code}}}"
+    },
+    "quotes": {
+      "acceptedBy": "Accepted by {name} on {date}",
+      "customer": "Customer",
+      "date": "Quote date",
+      "declined": "Declined{reason, select, none {} other {: {reason}}}",
+      "discount": "Discount",
+      "emptyBody": "Quotes you create on the web show here.",
+      "emptyTitle": "No quotes here",
+      "expiredOn": "Expired at the end of {date}",
+      "expires": "Expires {date}",
+      "expiry": "Expiry date",
+      "filters": "Quote status",
+      "lineDetail": "{quantity} × {price}",
+      "lines": "Lines",
+      "noResults": "No quote matches “{query}”",
+      "noResultsBody": "Search by number, customer, title or amount.",
+      "notCounted": "not in the total",
+      "openInvoice": "Open invoice {number}",
+      "optional": "Optional",
+      "readOnly": "Quotes are changed and sent on the web.",
+      "reference": "Reference",
+      "refresh": "Refresh quotes",
+      "rowHint": "Opens the quote",
+      "rowLabel": "Quote {number}, {customer}, {status}, total {amount}",
+      "search": "Search number, customer or amount",
+      "showMore": "Show more quotes",
+      "subtotal": "Subtotal",
+      "supersededBy": "Superseded by {number}.",
+      "tax": "Tax",
+      "title": "Quote {number}",
+      "total": "Total"
     },
     "reminder": {
       "amount": "Owing",
@@ -18112,6 +18253,31 @@
       "template": "{template, select, invoice_reminder_before_due {Due soon} invoice_reminder_due {Due today} invoice_reminder_overdue {Overdue} invoice_reminder_final {Final reminder} other {Reminder}}",
       "title": "Send reminder",
       "to": "To"
+    },
+    "revise": {
+      "arChange": "Accounts receivable ({customer})",
+      "confirm": "Save {number}",
+      "confirmMessage": "Saving creates revision {number}. The original stays viewable and is marked superseded.",
+      "confirmTitle": "Save revision {number}?",
+      "conflict": "Someone changed this invoice a moment ago. We've loaded the latest version — please review your edit.",
+      "creditReleased": "Moves to customer credit",
+      "filedPeriod": "This invoice is dated in a GST/HST period you already filed ({start} – {end}). The tax difference will be adjusted in the next open period.",
+      "filedPeriodUnknown": "This invoice is dated in a GST/HST period you already filed. The tax difference will be adjusted in the next open period.",
+      "intro": "Invoice {number} is approved: saving your changes creates revision {next}.",
+      "lateAdjustment": "Save as a late adjustment",
+      "lateAdjustmentNote": "The tax difference goes on the next open GST/HST return.",
+      "paymentsCredit": "Payments stay allocated; {amount} more than the new total becomes customer credit.",
+      "paymentsStay": "Payments already received stay allocated to the invoice.",
+      "reason": "Reason for the change",
+      "reasonHint": "Shown in the revision history, e.g. Price correction.",
+      "reasonRequired": "Enter why the invoice changes.",
+      "reposted": "The ledger and accounts receivable are re-posted.",
+      "review": "Review revision {number}",
+      "saved": "Saved as {number}.",
+      "taxChange": "{name}",
+      "title": "Revise invoice {number}",
+      "totalAfter": "New total",
+      "totalBefore": "Total before"
     },
     "revisions": {
       "by": "by {name}",
@@ -18133,6 +18299,34 @@
       "total": "Total {total} · tax {tax}",
       "totals": "Total: {before} → {after} ({delta})"
     },
+    "sales": {
+      "newInvoice": "New invoice",
+      "section": "{section, select, invoices {Invoices} quotes {Quotes} customers {Customers} other {Sales}}",
+      "sections": "Sales"
+    },
+    "send": {
+      "approveMessage": "Approving posts the invoice to the ledger (accounts receivable, revenue, GST/HST) and gives it its number. Then it's emailed with its PDF.",
+      "approvedAndSent": "Invoice {number} approved and sent to {to}. It's now awaiting payment.",
+      "approvedNotSent": "Invoice {number} is approved and awaiting payment, but the email wasn't sent: {reason}",
+      "awaitingApproval": "The invoice needs an approver: it's now awaiting approval and is emailed once approved.",
+      "confirm": "Send",
+      "confirmDraft": "Approve and send {total}",
+      "customer": "Customer",
+      "emailFailed": "the email server didn't answer.",
+      "failed": "The invoice couldn't be sent. Check your connection and try again.",
+      "language": "Language of the email and PDF",
+      "languageName": "{code, select, en {English} fr {French} other {{code}}}",
+      "loading": "Loading…",
+      "noEmail": "No email on file",
+      "noRecipient": "Add the customer's email on the web to send it.",
+      "screenTitle": "Send invoice",
+      "sendMessage": "The customer gets the current revision's PDF and a link to view and pay it.",
+      "sent": "Invoice {number} sent to {to}.",
+      "title": "Send invoice {number}",
+      "titleDraft": "Approve and send invoice",
+      "to": "To",
+      "total": "Total"
+    },
     "status": {
       "overdue": "Overdue"
     },
@@ -18145,6 +18339,134 @@
       "pdf": "PDF of {number}",
       "readOnly": "Read-only: a superseded revision can't be edited, sent or paid.",
       "title": "Invoice {number}"
+    },
+    "titles": {
+      "customer": "Customer",
+      "quote": "Quote"
     }
+  },
+  "mobileSettings": {
+    "deletion": {
+      "confirm": "Send the request",
+      "confirmBody": "Numo9 support will delete your account and your personal information within 30 days.",
+      "confirmTitle": "Delete your account?",
+      "intro": "You can ask Numo9 to delete your account ({email}).",
+      "kept": "Records an organisation must keep by law (for example its accounting and payroll records) stay with that organisation.",
+      "notNow": "Nothing is deleted right away: you can keep using Numo9 until support contacts you.",
+      "openTitle": "Request #{number} is being handled",
+      "reason": "Why are you leaving?",
+      "request": "Request account deletion",
+      "sentBody": "You asked on {date} to delete your account. We sent a confirmation to {email}; support will contact you there.",
+      "sentTitle": "Request #{number} sent",
+      "title": "Delete your Numo9 account",
+      "what": "Our support team confirms the request is really yours, then deletes your account and your personal information within 30 days. You get an email now and when it's done."
+    },
+    "guard": {
+      "notInPackage": "Not included in your package ({product})",
+      "readOnly": "This organisation is read-only. You can still view everything."
+    },
+    "menu": {
+      "settings": "Settings",
+      "settingsHint": "Language, app lock, privacy, notifications, sign out",
+      "title": "App"
+    },
+    "notifications": {
+      "openHint": "Marks it as read and opens it",
+      "prefsIntro": "Push notifications from {organisation} on this phone, by type.",
+      "pushTitle": "On this phone",
+      "readHint": "Marks it as read",
+      "unread": "{count, plural, =0 {No unread notifications} one {# unread} other {# unread}}",
+      "unreadLabel": "Unread",
+      "webChoices": "In-app and email choices are on the Numo9 website, in Notification settings."
+    },
+    "orgState": {
+      "demo": {
+        "body": "Sample data to try Numo9. Nothing here is real.",
+        "title": "Demo organisation",
+        "watermark": "DEMO"
+      },
+      "grace": {
+        "body": "The last payment failed. On {date} this organisation becomes read-only unless the payment goes through. Ask your organisation's owner.",
+        "title": "{count, plural, =0 {Read-only from today} one {# day left before read-only} other {# days left before read-only}}"
+      },
+      "readOnly": {
+        "body": "You can still view everything. Ask your organisation's owner about the subscription.",
+        "reason": {
+          "cancelled": "The subscription was cancelled.",
+          "other": "Changes can't be saved right now.",
+          "payment_failed": "The payment failed and the grace period ended.",
+          "platform": "Numo9 set it read-only.",
+          "trial_ended": "The free trial ended."
+        },
+        "title": "This organisation is read-only",
+        "titleSince": "Read-only since {date}"
+      }
+    },
+    "search": {
+      "clearRecents": "Clear",
+      "groups": {
+        "accounts": "Accounts",
+        "bills": "Bills",
+        "contacts": "Contacts",
+        "invoices": "Invoices",
+        "journals": "Journals",
+        "other": "Other records",
+        "settings": "Settings"
+      },
+      "label": "Search",
+      "locked": "Not included in your package",
+      "noResults": "Nothing in this organisation matches “{query}”.",
+      "noResultsTitle": "No results",
+      "offline": "Search needs a connection.",
+      "opensInApp": "Opens it",
+      "opensOnWeb": "Opens it on the Numo9 website",
+      "placeholder": "Journals, accounts, contacts, invoices…",
+      "recentHint": "Searches again",
+      "recents": "Recent searches",
+      "start": "Find a journal by its narration, an account by its code, a contact, an invoice or a bill by its number or amount.",
+      "startTitle": "Search this organisation"
+    },
+    "settings": {
+      "accountTitle": "Account",
+      "deleteAccount": "Delete my account",
+      "deleteAccountHint": "Ask Numo9 to delete your account",
+      "helpTitle": "Help",
+      "language": "Language of the app",
+      "languageHint": "Also used for your emails and on the Numo9 website.",
+      "languageNotSaved": "The app changed language, but your profile couldn't be updated. Try again later.",
+      "languageTitle": "Language",
+      "loading": "Loading…",
+      "notSaved": "Your choice couldn't be saved. Try again.",
+      "notifications": "Notification types",
+      "notificationsHint": "What this phone is notified about",
+      "notificationsTitle": "Notifications",
+      "offline": "Needs connection",
+      "opensBrowser": "Opens the Numo9 website in a browser window",
+      "privacyPolicy": "Privacy policy",
+      "privacyTitle": "Privacy",
+      "securityTitle": "App lock",
+      "showAmounts": "Show amounts on the lock screen",
+      "showAmountsHint": "When off, notifications on a locked phone show ••• instead of amounts.",
+      "showAmountsUnavailable": "Your choice couldn't be loaded.",
+      "signOut": "Sign out",
+      "signOutAll": "Sign out of all devices",
+      "signOutAllBody": "Every phone and tablet signed in to the Numo9 app with your account is signed out, this one too. To end sessions in web browsers, use Security on the Numo9 website.",
+      "signOutAllFailed": "Not every device could be signed out. Verify your connection, then try again.",
+      "signOutAllHint": "Ends your sessions of the Numo9 app on every phone and tablet",
+      "signOutAllTitle": "Sign out of all devices?",
+      "signOutBody": "Numo9 removes your data from this phone: the saved screens, anything waiting to send and your recent searches.",
+      "signOutTitle": "Sign out of Numo9?",
+      "support": "Contact support",
+      "supportHint": "Questions, problems, feedback"
+    },
+    "titles": {
+      "deleteAccount": "Delete my account",
+      "notifications": "Notification settings",
+      "settings": "Settings"
+    }
+  },
+  "mobileUpdates": {
+    "ready": "A new version of Numo9 is ready.",
+    "restart": "Restart"
   }
 }

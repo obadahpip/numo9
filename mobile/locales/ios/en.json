@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Numo9 uses the camera to photograph receipts and bills for your organisation.",
+    "NSFaceIDUsageDescription": "Numo9 uses Face ID to unlock the app instead of your password.",
+    "NSPhotoLibraryUsageDescription": "Numo9 opens your photos when you choose a picture of a receipt or bill to upload."
+  }
+}

@@ -11,6 +11,11 @@ urlpatterns = [
         api.RequestDetailView.as_view(),
         name="support-request",
     ),
+    path(
+        "support/account-deletion",
+        api.AccountDeletionView.as_view(),
+        name="support-account-deletion",
+    ),
     path("platform/support/requests", console_api.QueueView.as_view(), name="support-queue"),
     path(
         "platform/support/requests/<uuid:public_id>/acknowledge",

@@ -26,7 +26,9 @@
     "i18n:export": "python3 ../scripts/i18n/export_mobile.py",
     "assets": "python3 scripts/gen_brand_assets.py",
     "assets:check": "python3 scripts/gen_brand_assets.py --check",
-    "changelog": "node scripts/changelog.mjs"
+    "changelog": "node scripts/changelog.mjs",
+    "privacy:check": "node scripts/privacy-scan.mjs",
+    "ota": "node scripts/ota.mjs"
   },
   "dependencies": {
     "@numo9/i18n-format": "workspace:*",

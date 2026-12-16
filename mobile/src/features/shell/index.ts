@@ -19,6 +19,7 @@ export {
   EMPLOYEE_TABS,
   EXPERIENCE_HOME,
   OWNER_TABS,
+  TAB_PERMISSIONS,
   experiencesFor,
   needsEmployeeCheck,
   tabsForRole,
@@ -30,3 +31,5 @@ export {
 } from "./roles";
 export { RoleSwitcher, ShellHeader, unreadCountKey, useUnreadCount } from "./ShellHeader";
 export { ShellProvider, useShell, type ShellStatus, type ShellValue } from "./ShellProvider";
+export { myPermissionsKey, useCan, useMyPermissions } from "./permissions";
+export { DemoWatermark, OrgStateBanner } from "./OrgStateBanner";

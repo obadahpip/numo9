@@ -8,7 +8,9 @@ kept in the repository and uploaded with Fastlane. Binaries are not handled here
 listing/en-CA.json, listing/fr-CA.json   the copy (Y-04-T10) — the only files you edit
 build_metadata.py                        builds metadata/ from listing/, checks every store limit
 metadata/<locale>/*.txt                  App Store Connect (Fastlane deliver) — generated
-metadata/android/<locale>/*.txt          Google Play (Fastlane supply) — generated
+metadata/android/<locale>/*.txt          Google Play (Fastlane supply) — generated; also
+                                         account_deletion_url.txt (Y-04-T08: Play Console › App
+                                         content › Data deletion — entered by hand, not uploaded)
 fastlane/Fastfile, fastlane/Appfile      upload lanes (ios metadata, android metadata,
                                          android release_notes)
 tests/test_build_metadata.py             pytest: limits, platform rules, generated folders

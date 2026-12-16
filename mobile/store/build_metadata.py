@@ -66,6 +66,12 @@ URL_FILES = {
     "marketing": "marketing_url.txt",
     "privacy": "privacy_url.txt",
 }
+# Google Play only (Y-04-T08): the web page to request account deletion — entered in Play Console
+# › App content › Data deletion (not uploaded by supply; kept here so the listing and the app agree:
+# the app's Settings › Delete my account sends the same request).
+PLAY_URL_FILES = {
+    "accountDeletion": "account_deletion_url.txt",
+}
 # Each store refuses the other platform's names in its listing (Apple 2.3.10; Play metadata policy).
 NOT_ON_APP_STORE = re.compile(r"\b(?:Android|Google Play|Play Store)\b", re.IGNORECASE)
 NOT_ON_PLAY = re.compile(r"\b(?:iPhone|iPad|iOS|App Store|Face ID|Touch ID|Apple)\b", re.IGNORECASE)
@@ -141,7 +147,7 @@ def validate(locale: str, fields: dict[str, dict[str, str]]) -> list[str]:
         errors.append(f"{locale} appStore.keywords: a keyword repeats")
     if any(w.lower() == "numo9" for w in words):
         errors.append(f"{locale} appStore.keywords: the app name is indexed already")
-    for key in URL_FILES:
+    for key in (*URL_FILES, *PLAY_URL_FILES):
         url = fields.get("urls", {}).get(key, "")
         if not url.startswith("https://"):
             errors.append(f"{locale} urls.{key}: must be an https URL (got {url!r})")
@@ -163,6 +169,8 @@ def render(listing: Path = LISTING) -> tuple[dict[str, str], list[str]]:
             files[f"{locale}/{name}"] = fields["urls"].get(key, "")
         for key, name in PLAY_FILES.items():
             files[f"android/{locale}/{name}"] = fields["play"].get(key, "")
+        for key, name in PLAY_URL_FILES.items():
+            files[f"android/{locale}/{name}"] = fields["urls"].get(key, "")
     return files, errors
 
 

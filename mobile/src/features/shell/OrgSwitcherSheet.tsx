@@ -151,6 +151,7 @@ export function OrgList({ organisations, activeOrgId, onSelect }: OrgListProps) 
 export function OrgSwitcherSheet() {
   const theme = useTheme();
   const t = useT("mobileShell.orgSwitcher");
+  const tSettings = useT("mobileSettings.menu");
   const router = useRouter();
   const signOut = useSession((s) => s.signOut);
   const { organisations, activeOrg, switchOrg, orgSwitcherVisible, closeOrgSwitcher, experience } =
@@ -186,6 +187,17 @@ export function OrgSwitcherSheet() {
               }}
             />
           ) : null}
+
+          {/* Y-02-T44: Settings for both experiences (employees have no More tab). */}
+          <Button
+            testID="open-settings"
+            label={tSettings("settings")}
+            variant="ghost"
+            onPress={() => {
+              closeOrgSwitcher();
+              router.push("/settings");
+            }}
+          />
           <Button
             testID="sign-out"
             label={t("signOut")}

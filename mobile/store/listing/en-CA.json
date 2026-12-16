@@ -23,6 +23,7 @@
   "urls": {
     "marketing": "https://www.numo9.ca/en",
     "support": "https://www.numo9.ca/en/contact",
-    "privacy": "https://www.numo9.ca/en/legal/privacy"
+    "privacy": "https://www.numo9.ca/en/legal/privacy",
+    "accountDeletion": "https://app.numo9.ca/account/delete"
   }
 }

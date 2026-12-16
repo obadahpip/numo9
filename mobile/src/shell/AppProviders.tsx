@@ -8,7 +8,9 @@
 //   PrivacyModeProvider → PrivacyShield         — the shield covers everything below
 //   SessionProvider (keychain restore, app lock on AppState)
 //   QueryProvider (encrypted speed cache)       — QueueRuntime (send queue) + SessionBridge
-//   ApiProvider → SnackbarProvider → ShellProvider (organisations, experience)
+//   ApiProvider → EntitlementsProvider          — once for every screen (useEntitlement,
+//                                                  useWriteGuard; Y-02-T45)
+//   SnackbarProvider (+ UpdateRuntime, Y-04-T18) → ShellProvider (organisations, experience)
 //
 // Tests pass their own session / API client / query client and switch off persistence.
 import type { QueryClient } from "@tanstack/react-query";
@@ -17,16 +19,19 @@ import { useState, type ReactNode } from "react";
 import type { ApiClient } from "@/api";
 import { SessionProvider, type Session } from "@/auth";
 import { ForcedUpdateGate, RemoteConfigProvider, type RemoteConfigProviderProps } from "@/config";
+import { EntitlementsProvider } from "@/entitlements";
 import { AppErrorBoundary } from "@/errors";
 import { ShellProvider } from "@/features/shell/ShellProvider";
 import { I18nProvider, type MobileLocale } from "@/i18n";
 import { PrivacyModeProvider, PrivacyShield } from "@/privacy";
 import { getQueryClient, QueryProvider } from "@/query";
 import { QueueRuntime } from "@/queue";
+import { beginReviewSession } from "@/review";
 import { ThemeProvider } from "@/theme";
 import { SnackbarProvider } from "@/ui";
+import { UpdateRuntime } from "@/updates";
 
-import { ApiProvider } from "./api";
+import { ApiProvider, useApi } from "./api";
 import { useShellPrefs } from "./prefs";
 import { installSessionLayers, SessionBridge } from "./SessionBridge";
 
@@ -42,6 +47,8 @@ export interface AppProvidersProps {
   remoteConfig?: Omit<RemoteConfigProviderProps, "children">;
   /** The send queue runtime (default on). */
   queueRuntime?: boolean;
+  /** The foreground OTA update check (default on; a no-op when updates are off). */
+  updateRuntime?: boolean;
 }
 
 export function AppProviders({
@@ -53,9 +60,12 @@ export function AppProviders({
   locale,
   remoteConfig,
   queueRuntime = true,
+  updateRuntime = true,
 }: AppProvidersProps) {
   // Idempotent (app/_layout.tsx already did it at module scope): query-key user, sign-out purge.
   useState(installSessionLayers);
+  // Y-04-T25: count this launch (the review prompt never shows in the first session).
+  useState(() => beginReviewSession());
   const profileLocale = useShellPrefs((s) => s.profileLocale);
   const client = queryClient ?? getQueryClient();
   return (
@@ -71,9 +81,12 @@ export function AppProviders({
                       {queueRuntime ? <QueueRuntime /> : null}
                       <ApiProvider client={apiClient}>
                         <SessionBridge />
-                        <SnackbarProvider>
-                          <ShellProvider>{children}</ShellProvider>
-                        </SnackbarProvider>
+                        <ShellEntitlements>
+                          <SnackbarProvider>
+                            {updateRuntime ? <UpdateRuntime /> : null}
+                            <ShellProvider>{children}</ShellProvider>
+                          </SnackbarProvider>
+                        </ShellEntitlements>
                       </ApiProvider>
                     </QueryProvider>
                   </SessionProvider>
@@ -85,4 +98,10 @@ export function AppProviders({
       </ThemeProvider>
     </I18nProvider>
   );
+}
+
+/** The entitlements bootstrap for every screen, with the app's API client (Y-02-T45). */
+function ShellEntitlements({ children }: { children: ReactNode }) {
+  const api = useApi();
+  return <EntitlementsProvider api={api}>{children}</EntitlementsProvider>;
 }

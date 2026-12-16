@@ -12,6 +12,7 @@
 //   GET  /o/{org}/invoices/{id}/reminders        eligibility + log (D-07)
 //   POST /o/{org}/invoices/{id}/reminders/send   preview (dry_run) / send a reminder now
 //   GET  /o/{org}/my-permissions                 which actions to show
+import { useMyPermissions as useShellPermissions } from "@/features/shell/permissions";
 import {
   useInfiniteQuery,
   useMutation,
@@ -89,6 +90,9 @@ export interface InvoiceLine {
   discount_type: string;
   discount_value: string;
   tax_code: { id: string; code: string } | null;
+  /** The line's revenue account (Y-02-T18: the edit form sends it back). */
+  account?: { id: string; code: string; name: string } | null;
+  tax_overridden?: boolean;
   net: string;
   tax_amount: string;
   amount: string;
@@ -400,19 +404,13 @@ export function useSendReminder(org: string | null, id: string | null) {
   });
 }
 
-/** The signed-in person's permissions here (A-03-T11): the action bar shows only what works. */
-export function useMyPermissions(org: string | null) {
-  const api = useApi();
-  return useQuery({
-    queryKey: org ? invoiceKeys.permissions(org) : none("permissions"),
-    queryFn: () =>
-      unwrap(
-        api.GET("/api/v1/o/{org}/my-permissions", { params: { path: { org: org as string } } }),
-      ),
-    enabled: !!org,
-    staleTime: STALE_TIMES.profile,
-    select: (body) => new Set(body.permissions),
-  });
+/**
+ * The signed-in person's permissions here (A-03-T11): the action bar shows only what works.
+ * One cache entry for the whole app — the shell's `useMyPermissions` (same query key).
+ */
+export function useMyPermissions(org: string | null): { data: ReadonlySet<string> | undefined } {
+  const permissions = useShellPermissions(org);
+  return { data: permissions ?? undefined };
 }
 
 export const PERMISSIONS = {

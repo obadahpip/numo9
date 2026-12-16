@@ -250,6 +250,27 @@ refresh }`; `compareVersions` (semver, missing parts = 0, pre-release < release)
 - `useScreenCaptureBlock(enabled?)` on SIN / bank / pay stub / T4 screens (expo-screen-capture,
   per-screen key; Android FLAG_SECURE also blanks the recents preview).
 
+## Store privacy declarations (Y-04-T07)
+
+- `docs/mobile/privacy-declarations.md` — the data inventory and the App Privacy / Data safety
+  answers. A change that sends a new kind of data, adds a native module or a permission updates it
+  (and `PRIVACY_MANIFEST` in `app.config.ts`) in the same pull request; never through OTA.
+- iOS permission texts: `locales/ios/{en,fr}.json` (`{ "ios": { "<Info.plist key>": "…" } }`,
+  hand-written — not exported from the web catalogues); English is also the plugins' text.
+- `pnpm privacy:check` (`scripts/privacy-scan.mjs`) — required-reason APIs of every linked native
+  module vs the app's privacy manifest; run after an SDK upgrade. `src/__tests__/privacy.test.ts`
+  runs it.
+
+## Over-the-air updates (Y-04-T18, ADR-0025) — `@/updates`
+
+- `UpdateRuntime` (mounted by `AppProviders` inside the snackbar provider; `updateRuntime={false}`
+  turns it off): on every return to the foreground, `createUpdateChecker` (over expo-updates) checks
+  (≤ 1 per 30 min, never two at once, errors swallowed), downloads, and shows "A new version of
+  Numo9 is ready. · Restart" once per update (`mobileUpdates` strings). Cold start stays
+  expo-updates' own `ON_LOAD` check; nothing runs when updates are off (dev, no `EAS_PROJECT_ID`).
+- `pnpm ota publish|rollout|rollback …` (`scripts/ota.mjs`) — dry run unless `--execute`;
+  commands and guards in docs/mobile/release-runbook.md#ota-updates.
+
 ## Errors and refusal screens (Y-01-T32) — `@/errors`
 
 - `QueryErrorView({ error, onRetry, compact, org, canManage, onOpenWeb, onBack })` /
@@ -473,3 +494,46 @@ yet**, Y-03) else "Not scheduled yet" + last pay date; not linked → explanatio
   `navigation.ts` (placeholders until Y-02-T16…T18). Strings: `mobileInvoices` + the web's `sales`.
 - Tests mock `@/features/sales/invoices/device` (clipboard, share, file system); fixtures and MSW
   handlers in `src/test/invoices.ts`.
+
+### Notifications, search, settings, organisation state, roles (Y-02-T42…T46, T51; Y-04-T08, T25)
+
+- **Notifications centre** (`@/features/notifications`, `/notifications`): `GET /o/{org}/notifications`
+  (pages via `before`), unread dots, tap → `POST …/{id}/read` + `openLink(link, router)` (an app record
+  through the link router, else the web page in the in-app browser), "Mark all as read", "Show older".
+  Preferences `/settings/notifications`: push on / off per type (`PATCH …/notifications/preferences
+{category, push}`, security locked) + `LockScreenAmounts` (`/api/v1/mobile/preferences {show_amounts}`).
+  Keys `orgKey(org, "notifications", "list" | "preferences" | "unread-count")`; the list seeds the bell.
+- **Search** (`@/features/search`, `/search`): `GET /o/{org}/search?q=` debounced 250 ms (≥ 2 characters),
+  groups journals / accounts / contacts / invoices / bills / other / settings (`groupResults`), locked
+  results never open, recent searches per person + organisation (encrypted MMKV `numo9.search-recents`,
+  purged at sign-out), offline → field disabled with "Search needs a connection".
+- **Settings** (`@/features/settings`, `/settings` from More and from the organisation sheet): language
+  (`setLanguage` + `PATCH /api/v1/me {locale}`), `AppLockSettings`, `PrivacyModeSwitch`, lock-screen
+  amounts, notification types, support / privacy links (remote config `urls`), sign out (confirm;
+  the sign-out hooks purge the cache, queue, organisation and recents), sign out of all devices
+  (`signOutOtherDevices`: `DELETE /api/v1/mobile/devices/{id}` for every other device, then this one;
+  web browser sessions are ended on the web), **Delete my account** (`/settings/delete-account`,
+  `POST /api/v1/support/account-deletion` → support ticket + confirmation email; web page
+  `/account/delete` for the Play listing).
+- **Organisation state** (`@/entitlements`): `useOrgState()` → `normal | read_only | grace | demo` from
+  the entitlements bootstrap (+ a read-only 402); `OrgStateBanner` under the tab header and above every
+  `moreScreen`, `DemoWatermark` over the tab content. **`useWriteGuard(feature?)`** →
+  `{ allowed, blockedBy, disabledReason, guard }` combines online + not read-only + the product in the
+  package: use it instead of `useOnlineAction()` for every owner write button.
+  `EntitlementsProvider` is mounted once in `AppProviders` (Y-02-T45).
+- **402 UI**: `GatedCard` / `GatedScreen` / `QueryErrorView` never link to the web packages page (store
+  rules A8 / G7) — the product's name and "Ask your organisation's owner to add it.".
+- **Limited roles** (`@/features/shell`): `tabsForRole(experience, role, permissions)` — with
+  `GET /o/{org}/my-permissions` each tab of `TAB_PERMISSIONS` needs one of its keys (Sales clerk: Home,
+  Sales, Capture, More; Purchasing: Home, Capture, Approvals, More); unknown → the role's defaults.
+  `useCan()(key)` for action visibility (true while unknown).
+- **Push → cache** (`@/push`, `usePushCacheSync` in `PushRuntime`): `PUSH_INVALIDATIONS` — `invoice.revised`
+  → `invoices`, `sales`, `mobile/home`, `mobile/needs-you`; `payment.received` → + `payments`;
+  `bill.approved` → `bills`, `approvals`, …; leave decisions → `me/employee/leave`. Applied on receive,
+  tap, and the tray when the app returns to the foreground. **Feature screens: key your queries with
+  these first parts** (`orgKey(org, "invoices", id)`…).
+- **Review prompt** (`@/review`): `recordPositiveMoment("capture" | "approval")` — the OS prompt after the
+  3rd capture or an approval, never in the first session, at most once per 90 days.
+- Jest: `src/test/setup/60-shell-defaults.ts` answers `/o/{org}/entitlements` and `/o/{org}/my-permissions`
+  with 404 unless a test adds its own handler, and adds the notification tray
+  (`setPresentedNotifications()` in `src/test/push-tray.ts`).

@@ -35,6 +35,7 @@ import {
   type TabSpec,
 } from "./roles";
 import { useEmployeeCheck, useOrganisations, type MyOrganisation } from "./organisations";
+import { useMyPermissions } from "./permissions";
 
 export type ShellStatus =
   /** No session, or the organisations are loading for the first time. */
@@ -137,6 +138,11 @@ export function ShellProvider({ children }: { children: ReactNode }) {
   } else shellStatus = "ready";
 
   const role = activeOrg?.membership?.role ?? null;
+  // Y-02-T46: the limited roles' tabs from the member's permissions (role defaults meanwhile).
+  const permissions = useMyPermissions(
+    activeOrg?.id ?? null,
+    signedIn && experiences.includes("owner"),
+  );
   const value = useMemo<ShellValue>(
     () => ({
       status: shellStatus,
@@ -148,7 +154,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
       experiences,
       experience,
       setExperience,
-      tabs: experience ? tabsForRole(experience, role) : [],
+      tabs: experience ? tabsForRole(experience, role, permissions) : [],
       homeRoute: experience ? EXPERIENCE_HOME[experience] : null,
       switchOrg,
       orgSwitcherVisible,
@@ -166,6 +172,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
       experience,
       setExperience,
       role,
+      permissions,
       switchOrg,
       orgSwitcherVisible,
       openOrgSwitcher,
@@ -173,6 +180,11 @@ export function ShellProvider({ children }: { children: ReactNode }) {
     ],
   );
   return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>;
+}
+
+/** The shell, or null outside a <ShellProvider> (components that also render alone). */
+export function useOptionalShell(): ShellValue | null {
+  return useContext(ShellContext);
 }
 
 export function useShell(): ShellValue {
