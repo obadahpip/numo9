@@ -410,3 +410,9 @@ class InboundAddress(AuditedModel, OrgOwnedModel):
         from django.conf import settings
 
         return f"docs+{self.token}@{settings.NUMO9_INBOUND_DOMAIN}"
+
+
+from .upload_session_models import (  # noqa: E402, F401  (resumable uploads, Y-02-T32)
+    UploadSession,
+    UploadSessionStatus,
+)

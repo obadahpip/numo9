@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2475   Remaining: 312   Progress: 88.81%
+TOTAL ATOMIC TASKS: 2787   Completed: 2476   Remaining: 311   Progress: 88.84%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3236,7 +3236,7 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 ❌ Y-02-T29 — Camera capture screen: expo-camera with edge detection overlay, auto-crop, flash, multi-page, volume-button shutter, permission-denied state
 ❌ Y-02-T30 — Image processing: rotate/crop adjust, compress to ≤ 2 MB JPEG, perceptual hash, duplicate-on-device check (90 days)
 ❌ Y-02-T31 — Share-sheet / Files import (iOS share extension via config plugin, Android intent filter) for PDFs and images
-❌ Y-02-T32 — Backend: resumable upload session POST /api/v1/documents/upload-sessions → S3 presigned parts, finalise triggers virus scan + E-05 extraction job
+✅ Y-02-T32 — Backend: resumable upload session POST /api/v1/documents/upload-sessions → S3 presigned parts, finalise triggers virus scan + E-05 extraction job   [resumable upload sessions (S3 multipart presigned parts, resume, complete → inbox + virus scan + E-05), 20 MB resume, >25 MB → 413, idempotent; pytest 5]
 ❌ Y-02-T33 — Upload via offline queue with progress, push "Receipt ready to review" when extraction completes
 ❌ Y-02-T34 — Capture review screen: extracted supplier/date/total/tax with confidence chips, low-confidence fields must be confirmed, choose Create bill / Create expense / Attach to existing
 ❌ Y-02-T35 — Tax payments status screen: amounts owing by registration/period (GST/HST, QST, payroll, instalments), due-date countdown, status chips (initiated/submitted/confirmed/failed), confirmation number, "Pay on web" SSO handoff

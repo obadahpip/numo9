@@ -457,9 +457,11 @@ TENANT_SWEEP_EXEMPT = [
 # Mobile app support endpoints (Phase 7): no organisation in the URL — the X-Numo9-Org header
 # names the active organisation (TenantContextMiddleware), checked like a URL one (404 when the
 # person may not open it). Isolation is proven by tests/test_mobile_home.py and
-# tests/test_mobile_needs_you.py (another organisation's header → 404).
+# tests/test_mobile_needs_you.py, tests/test_upload_sessions.py (another organisation's header,
+# another person's session → 404).
 TENANT_SWEEP_EXEMPT += [
     r"^api/v1/mobile/(home|needs-you)$",  # Y-02-T03, Y-02-T04
+    r"^api/v1/documents/upload-sessions",  # Y-02-T32
 ]
 
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
