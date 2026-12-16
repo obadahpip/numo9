@@ -2,7 +2,7 @@ NUMO9 — ATOMIC TASK STATUS
 Legend: ✅ = completed (acceptance criteria verified) · ❌ = not completed
 Source: docs/phase_plans (Phases 0–8 + Hypercare)
 
-TOTAL ATOMIC TASKS: 2787   Completed: 2473   Remaining: 314   Progress: 88.73%
+TOTAL ATOMIC TASKS: 2787   Completed: 2475   Remaining: 312   Progress: 88.81%
 
 ORDER: tasks are listed in the order to work them — dependencies first (the Depends column of
 docs/phase_plans), then each phase plan's execution order; [ID] headers repeat when the order
@@ -3207,8 +3207,8 @@ Phase 7 Native Mobile Apps  (153 atomic tasks)
 [Y-02]
 ❌ Y-02-T01 — Figma: owner wireframes for all §3.3 owner screens (iOS + Android variants), FigJam flows for §3.4 flows 1–7
 ❌ Y-02-T02 — Figma: hi-fi owner screens EN + FR with 200 % font variants; prototype for usability test
-❌ Y-02-T03 — Backend: GET /api/v1/mobile/home aggregate (bank balances, money in/out 6 months, owed/to pay, tax due, loans summary, SKU highlights, needs-you count) respecting entitlements per section
-❌ Y-02-T04 — Backend: GET /api/v1/mobile/needs-you prioritised list (bills within user's limit, revised invoices, tax due ≤ 7 days, low-confidence captures, expense claims to approve)
+✅ Y-02-T03 — Backend: GET /api/v1/mobile/home aggregate (bank balances, money in/out 6 months, owed/to pay, tax due, loans summary, SKU highlights, needs-you count) respecting entitlements per section   [GET /api/v1/mobile/home: per-section ok/gated/forbidden/error, cards tie out to the K-05 widgets on the fixture org; pytest 8]
+✅ Y-02-T04 — Backend: GET /api/v1/mobile/needs-you prioritised list (bills within user's limit, revised invoices, tax due ≤ 7 days, low-confidence captures, expense claims to approve)   [GET /api/v1/mobile/needs-you: deterministic order, only items the user may act on (limits, approver ≠ creator); pytest 5]
 ❌ Y-02-T05 — Home screen: cards (Bank balances first, Needs-you preview, Money in/out chart, Invoices owed / Bills to pay, Tax due countdown), each with skeleton/error/retry, pull-to-refresh, cached timestamp
 ❌ Y-02-T06 — Money in/out chart with accessible summary text and tap-to-detail
 ❌ Y-02-T07 — Needs-you full screen with grouped list and swipe actions (approve → confirm sheet; snooze 1 day)

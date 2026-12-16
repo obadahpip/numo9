@@ -39,7 +39,11 @@ def _payroll_allowed(organisation: Any) -> bool:
     return bool(get_resolver().allows(organisation, PAYROLL_READ))
 
 
-def taxes_due(organisation: Any, user: Any, today: dt.date) -> dict[str, Any]:
+def taxes_due(
+    organisation: Any, user: Any, today: dt.date, *, shown: int | None = SHOWN
+) -> dict[str, Any]:
+    """The tile's figures (module docstring); ``shown`` caps ``items`` (``None``: every owing
+    obligation — the mobile Needs-you list, Y-02-T04)."""
     from .api import PAYROLL_KINDS, tab_of
 
     base = f"/o/{organisation.public_id}/tax/payments"
@@ -82,7 +86,7 @@ def taxes_due(organisation: Any, user: Any, today: dt.date) -> dict[str, Any]:
                 "overdue": row.due_date < today,
                 "href": f"{base}?obligation={row.public_id}",
             }
-            for row in owing[:SHOWN]
+            for row in (owing if shown is None else owing[:shown])
         ],
         "refunds_expected": {
             "count": len(refunds),

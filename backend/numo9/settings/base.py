@@ -454,6 +454,14 @@ TENANT_SWEEP_EXEMPT = [
     r"^api/v1/training/",
 ]
 
+# Mobile app support endpoints (Phase 7): no organisation in the URL — the X-Numo9-Org header
+# names the active organisation (TenantContextMiddleware), checked like a URL one (404 when the
+# person may not open it). Isolation is proven by tests/test_mobile_home.py and
+# tests/test_mobile_needs_you.py (another organisation's header → 404).
+TENANT_SWEEP_EXEMPT += [
+    r"^api/v1/mobile/(home|needs-you)$",  # Y-02-T03, Y-02-T04
+]
+
 # ---- Public API v1 (W-01, ADR-0019) ----------------------------------------------------------
 # Business routes that must declare a feature key per method (U-01-T07 check_feature_keys): the
 # organisation and practice routes, and the public API (W-01-T07).
