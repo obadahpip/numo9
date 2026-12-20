@@ -159,7 +159,7 @@ jobs:
         working-directory: .
         run: pnpm install --frozen-lockfile
 
-      - uses: expo/expo-github-action@v8
+      - uses: expo/expo-github-action@v9
         with:
           eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
           token: ${{ secrets.EXPO_TOKEN }}
@@ -199,7 +199,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: expo/expo-github-action@v8
+      - uses: expo/expo-github-action@v9
         with:
           eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
           token: ${{ secrets.EXPO_TOKEN }}
@@ -324,7 +324,7 @@ jobs:
         working-directory: .
         run: pnpm install --frozen-lockfile
 
-      - uses: expo/expo-github-action@v8
+      - uses: expo/expo-github-action@v9
         with:
           eas-version: ${{ vars.EAS_CLI_VERSION || 'latest' }}
           token: ${{ secrets.EXPO_TOKEN }}
