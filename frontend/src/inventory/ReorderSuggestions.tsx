@@ -300,144 +300,150 @@ export function ReorderSuggestions({
               </Button>
             ) : null}
           </div>
-          <table className="w-full min-w-[60rem] text-sm">
-            <thead>
-              <tr className="border-b border-border text-xs text-fg-muted">
-                <th className={cell} />
-                <th className={`${cell} text-start`}>{fm(rsm.item)}</th>
-                <th className={`${cell} text-start`}>{fm(rm.location)}</th>
-                <th className={`${cell} text-end`}>{fm(rsm.onHand)}</th>
-                <th className={`${cell} text-end`}>{fm(rsm.point)}</th>
-                <th className={`${cell} text-end`}>{fm(rsm.onOrder)}</th>
-                <th className={`${cell} text-end`}>{fm(rsm.reorderQty)}</th>
-                <th className={`${cell} text-end`} title={fm(esm.colSafetyFull)}>
-                  {fm(esm.colSafety)}
-                </th>
-                <th className={`${cell} text-end`} title={fm(esm.colRopFull)}>
-                  {fm(esm.colRop)}
-                </th>
-                <th className={`${cell} text-end`}>{fm(rsm.suggested)}</th>
-                <th className={`${cell} text-end`}>{fm(rsm.unitCost)}</th>
-                {group.supplier ? null : (
-                  <th className={`${cell} text-start`}>{fm(rsm.supplier)}</th>
-                )}
-                <th className={cell} />
-              </tr>
-            </thead>
-            <tbody>
-              {group.rows.map((row) => {
-                const choice = choices[row.rule] ?? { selected: false, qty: row.qty, supplier: "" };
-                const names = {
-                  item: fm(rm.codeName, { code: row.item.code, name: row.item.name }),
-                  location: row.location.name,
-                };
-                const noSupplier = !row.supplier && !choice.supplier;
-                return (
-                  <tr
-                    key={row.rule}
-                    data-rule={row.rule}
-                    tabIndex={0}
-                    aria-selected={choice.selected}
-                    className="border-b border-border focus:outline focus:outline-2"
-                  >
-                    <td className={cell}>
-                      <Checkbox
-                        aria-label={fm(rsm.select, names)}
-                        checked={choice.selected}
-                        disabled={noSupplier}
-                        onCheckedChange={(value) => set(row.rule, { selected: value === true })}
-                      />
-                    </td>
-                    <td className={`${cell} font-semibold text-fg`}>{names.item}</td>
-                    <td className={cell}>{row.location.code}</td>
-                    <td className={`${cell} text-end`} data-on-hand="">
-                      {row.on_hand}
-                    </td>
-                    <td className={`${cell} text-end`}>{row.reorder_point}</td>
-                    <td className={`${cell} text-end`}>{row.on_order}</td>
-                    <td className={`${cell} text-end`}>
-                      <span>{row.reorder_qty}</span>
-                      {row.eoq_status === "unavailable" ? (
-                        <span className="block text-xs text-fg-warning">
-                          {fm(rsm.eoqUnavailable)}
-                        </span>
-                      ) : row.eoq_status === "used" ? (
-                        <span className="block text-xs text-fg-muted">
-                          {fm(rsm.eoqUsed, { eoq: row.eoq ?? "" })}
-                        </span>
-                      ) : row.eoq_status === "withheld" ? (
-                        <span className="block text-xs text-fg-warning" title={row.eoq_message}>
-                          {fm(esm.withheld)}
-                        </span>
-                      ) : null}
-                      {row.explanation ? (
-                        <Button
-                          variant="link"
-                          size="sm"
-                          aria-label={fm(esm.explain, { item: names.item })}
-                          onClick={() => setExplained(row)}
-                        >
-                          {fm(esm.info)}
-                        </Button>
-                      ) : null}
-                    </td>
-                    <td className={`${cell} text-end`} data-safety-stock="">
-                      {row.safety_stock ?? ""}
-                    </td>
-                    <td className={`${cell} text-end`} data-eoq-rop="">
-                      {row.eoq_reorder_point ?? ""}
-                    </td>
-                    <td className={`${cell} text-end`}>
-                      {row.covered ? (
-                        <span className="text-xs text-fg-muted">{fm(rsm.covered)}</span>
-                      ) : (
-                        <div className="flex flex-col items-end gap-1">
-                          <Input
-                            numeric
-                            inputMode="decimal"
-                            className="w-24"
-                            aria-label={fm(rsm.qtyLabel, names)}
-                            value={choice.qty}
-                            onChange={(e) => set(row.rule, { qty: e.target.value })}
-                          />
-                          {row.moq && row.base_qty !== row.qty ? (
-                            <span className="text-xs text-fg-muted">
-                              {fm(rsm.moq, { base: row.base_qty, qty: row.qty, moq: row.moq })}
-                            </span>
-                          ) : null}
-                        </div>
-                      )}
-                    </td>
-                    <td className={`${cell} text-end`}>{row.unit_cost ?? ""}</td>
-                    {group.supplier ? null : (
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full min-w-[60rem] text-sm">
+              <thead>
+                <tr className="border-b border-border text-xs text-fg-muted">
+                  <th className={cell} />
+                  <th className={`${cell} text-start`}>{fm(rsm.item)}</th>
+                  <th className={`${cell} text-start`}>{fm(rm.location)}</th>
+                  <th className={`${cell} text-end`}>{fm(rsm.onHand)}</th>
+                  <th className={`${cell} text-end`}>{fm(rsm.point)}</th>
+                  <th className={`${cell} text-end`}>{fm(rsm.onOrder)}</th>
+                  <th className={`${cell} text-end`}>{fm(rsm.reorderQty)}</th>
+                  <th className={`${cell} text-end`} title={fm(esm.colSafetyFull)}>
+                    {fm(esm.colSafety)}
+                  </th>
+                  <th className={`${cell} text-end`} title={fm(esm.colRopFull)}>
+                    {fm(esm.colRop)}
+                  </th>
+                  <th className={`${cell} text-end`}>{fm(rsm.suggested)}</th>
+                  <th className={`${cell} text-end`}>{fm(rsm.unitCost)}</th>
+                  {group.supplier ? null : (
+                    <th className={`${cell} text-start`}>{fm(rsm.supplier)}</th>
+                  )}
+                  <th className={cell} />
+                </tr>
+              </thead>
+              <tbody>
+                {group.rows.map((row) => {
+                  const choice = choices[row.rule] ?? {
+                    selected: false,
+                    qty: row.qty,
+                    supplier: "",
+                  };
+                  const names = {
+                    item: fm(rm.codeName, { code: row.item.code, name: row.item.name }),
+                    location: row.location.name,
+                  };
+                  const noSupplier = !row.supplier && !choice.supplier;
+                  return (
+                    <tr
+                      key={row.rule}
+                      data-rule={row.rule}
+                      tabIndex={0}
+                      aria-selected={choice.selected}
+                      className="border-b border-border focus:outline focus:outline-2"
+                    >
                       <td className={cell}>
-                        <Select
-                          aria-label={fm(rsm.chooseSupplier)}
-                          placeholder={fm(rsm.chooseSupplier)}
-                          value={choice.supplier || undefined}
-                          onValueChange={(value) =>
-                            set(row.rule, { supplier: value, selected: Number(choice.qty) > 0 })
-                          }
-                          options={supplierOptions}
+                        <Checkbox
+                          aria-label={fm(rsm.select, names)}
+                          checked={choice.selected}
+                          disabled={noSupplier}
+                          onCheckedChange={(value) => set(row.rule, { selected: value === true })}
                         />
                       </td>
-                    )}
-                    <td className={cell}>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        aria-label={fm(esm.createOneLabel, { item: names.item })}
-                        disabled={busy || noSupplier || row.covered || !Number(choice.qty)}
-                        onClick={() => void create([pickOf(row)], true)}
-                      >
-                        {fm(esm.createOne)}
-                      </Button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      <td className={`${cell} font-semibold text-fg`}>{names.item}</td>
+                      <td className={cell}>{row.location.code}</td>
+                      <td className={`${cell} text-end`} data-on-hand="">
+                        {row.on_hand}
+                      </td>
+                      <td className={`${cell} text-end`}>{row.reorder_point}</td>
+                      <td className={`${cell} text-end`}>{row.on_order}</td>
+                      <td className={`${cell} text-end`}>
+                        <span>{row.reorder_qty}</span>
+                        {row.eoq_status === "unavailable" ? (
+                          <span className="block text-xs text-fg-warning">
+                            {fm(rsm.eoqUnavailable)}
+                          </span>
+                        ) : row.eoq_status === "used" ? (
+                          <span className="block text-xs text-fg-muted">
+                            {fm(rsm.eoqUsed, { eoq: row.eoq ?? "" })}
+                          </span>
+                        ) : row.eoq_status === "withheld" ? (
+                          <span className="block text-xs text-fg-warning" title={row.eoq_message}>
+                            {fm(esm.withheld)}
+                          </span>
+                        ) : null}
+                        {row.explanation ? (
+                          <Button
+                            variant="link"
+                            size="sm"
+                            aria-label={fm(esm.explain, { item: names.item })}
+                            onClick={() => setExplained(row)}
+                          >
+                            {fm(esm.info)}
+                          </Button>
+                        ) : null}
+                      </td>
+                      <td className={`${cell} text-end`} data-safety-stock="">
+                        {row.safety_stock ?? ""}
+                      </td>
+                      <td className={`${cell} text-end`} data-eoq-rop="">
+                        {row.eoq_reorder_point ?? ""}
+                      </td>
+                      <td className={`${cell} text-end`}>
+                        {row.covered ? (
+                          <span className="text-xs text-fg-muted">{fm(rsm.covered)}</span>
+                        ) : (
+                          <div className="flex flex-col items-end gap-1">
+                            <Input
+                              numeric
+                              inputMode="decimal"
+                              className="w-24"
+                              aria-label={fm(rsm.qtyLabel, names)}
+                              value={choice.qty}
+                              onChange={(e) => set(row.rule, { qty: e.target.value })}
+                            />
+                            {row.moq && row.base_qty !== row.qty ? (
+                              <span className="text-xs text-fg-muted">
+                                {fm(rsm.moq, { base: row.base_qty, qty: row.qty, moq: row.moq })}
+                              </span>
+                            ) : null}
+                          </div>
+                        )}
+                      </td>
+                      <td className={`${cell} text-end`}>{row.unit_cost ?? ""}</td>
+                      {group.supplier ? null : (
+                        <td className={cell}>
+                          <Select
+                            aria-label={fm(rsm.chooseSupplier)}
+                            placeholder={fm(rsm.chooseSupplier)}
+                            value={choice.supplier || undefined}
+                            onValueChange={(value) =>
+                              set(row.rule, { supplier: value, selected: Number(choice.qty) > 0 })
+                            }
+                            options={supplierOptions}
+                          />
+                        </td>
+                      )}
+                      <td className={cell}>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          aria-label={fm(esm.createOneLabel, { item: names.item })}
+                          disabled={busy || noSupplier || row.covered || !Number(choice.qty)}
+                          onClick={() => void create([pickOf(row)], true)}
+                        >
+                          {fm(esm.createOne)}
+                        </Button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </section>
       ))}
       <Dialog

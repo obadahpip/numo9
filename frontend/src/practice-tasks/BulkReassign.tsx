@@ -43,33 +43,35 @@ function lineDetail(t: FormatMessage, line: BulkLine): string {
 function Lines({ lines }: { lines: BulkLine[] }) {
   const t = useFormatMessage();
   return (
-    <table className="w-full text-sm">
-      <caption className="sr-only">{t(m.bulkLinesCaption)}</caption>
-      <thead className="sr-only">
-        <tr>
-          <th scope="col">{t(m.colTask)}</th>
-          <th scope="col">{t(m.colAssignee)}</th>
-          <th scope="col">{t(m.colStatus)}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {lines.map((line) => (
-          <tr key={line.task} className="border-t border-border" data-line={line.outcome}>
-            <td className="py-1.5 pe-2 font-semibold text-fg">
-              {line.title || t(m.bulkUnknownTask)}
-            </td>
-            <td className="py-1.5 pe-2 text-fg">{lineDetail(t, line)}</td>
-            <td className="py-1.5 text-end">
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs font-bold ${OUTCOME_TONES[line.outcome]}`}
-              >
-                {t(OUTCOME_LABELS[line.outcome])}
-              </span>
-            </td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm">
+        <caption className="sr-only">{t(m.bulkLinesCaption)}</caption>
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">{t(m.colTask)}</th>
+            <th scope="col">{t(m.colAssignee)}</th>
+            <th scope="col">{t(m.colStatus)}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {lines.map((line) => (
+            <tr key={line.task} className="border-t border-border" data-line={line.outcome}>
+              <td className="py-1.5 pe-2 font-semibold text-fg">
+                {line.title || t(m.bulkUnknownTask)}
+              </td>
+              <td className="py-1.5 pe-2 text-fg">{lineDetail(t, line)}</td>
+              <td className="py-1.5 text-end">
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-bold ${OUTCOME_TONES[line.outcome]}`}
+                >
+                  {t(OUTCOME_LABELS[line.outcome])}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

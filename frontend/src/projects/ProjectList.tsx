@@ -214,60 +214,62 @@ export function ProjectList({ org }: { org: string }) {
           ))}
         </ul>
       ) : (
-        <table className="w-full text-sm" data-view="table">
-          <thead>
-            <tr className="border-b border-border text-start text-xs text-fg-muted">
-              <th scope="col" className="p-2 text-start">
-                {fm(pm.code)}
-              </th>
-              <th scope="col" className="p-2 text-start">
-                {fm(pm.name)}
-              </th>
-              <th scope="col" className="p-2 text-start">
-                {fm(pm.customer)}
-              </th>
-              <th scope="col" className="p-2 text-start">
-                {fm(pm.status)}
-              </th>
-              <th scope="col" className="p-2 text-end">
-                {fm(pm.revenue)}
-              </th>
-              <th scope="col" className="p-2 text-end">
-                {fm(pm.costs)}
-              </th>
-              <th scope="col" className="p-2 text-end">
-                {fm(pm.margin)}
-              </th>
-              <th scope="col" className="p-2 text-end">
-                {fm(pm.targetMargin)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((project) => (
-              <tr key={project.id} className="border-b border-border">
-                <td className="p-2">
-                  <Link href={url(project.id)} className="font-semibold text-fg-link underline">
-                    {project.code}
-                  </Link>
-                </td>
-                <td className="p-2">{project.name}</td>
-                <td className="p-2">{project.customer?.name ?? fm(pm.internal)}</td>
-                <td className="p-2">{project.status_label}</td>
-                <td className="p-2 text-end tabular-nums">{money(project.actual.revenue)}</td>
-                <td className="p-2 text-end tabular-nums">{money(project.actual.cost)}</td>
-                <td className="p-2 text-end">
-                  <HealthChip figures={project.actual} />
-                </td>
-                <td className="p-2 text-end tabular-nums">
-                  {project.target_margin_pct === null
-                    ? fm(pm.none)
-                    : fm(pm.marginPct, { pct: String(Number(project.target_margin_pct)) })}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-view="table">
+            <thead>
+              <tr className="border-b border-border text-start text-xs text-fg-muted">
+                <th scope="col" className="p-2 text-start">
+                  {fm(pm.code)}
+                </th>
+                <th scope="col" className="p-2 text-start">
+                  {fm(pm.name)}
+                </th>
+                <th scope="col" className="p-2 text-start">
+                  {fm(pm.customer)}
+                </th>
+                <th scope="col" className="p-2 text-start">
+                  {fm(pm.status)}
+                </th>
+                <th scope="col" className="p-2 text-end">
+                  {fm(pm.revenue)}
+                </th>
+                <th scope="col" className="p-2 text-end">
+                  {fm(pm.costs)}
+                </th>
+                <th scope="col" className="p-2 text-end">
+                  {fm(pm.margin)}
+                </th>
+                <th scope="col" className="p-2 text-end">
+                  {fm(pm.targetMargin)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((project) => (
+                <tr key={project.id} className="border-b border-border">
+                  <td className="p-2">
+                    <Link href={url(project.id)} className="font-semibold text-fg-link underline">
+                      {project.code}
+                    </Link>
+                  </td>
+                  <td className="p-2">{project.name}</td>
+                  <td className="p-2">{project.customer?.name ?? fm(pm.internal)}</td>
+                  <td className="p-2">{project.status_label}</td>
+                  <td className="p-2 text-end tabular-nums">{money(project.actual.revenue)}</td>
+                  <td className="p-2 text-end tabular-nums">{money(project.actual.cost)}</td>
+                  <td className="p-2 text-end">
+                    <HealthChip figures={project.actual} />
+                  </td>
+                  <td className="p-2 text-end tabular-nums">
+                    {project.target_margin_pct === null
+                      ? fm(pm.none)
+                      : fm(pm.marginPct, { pct: String(Number(project.target_margin_pct)) })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <NewProjectDialog
         org={org}

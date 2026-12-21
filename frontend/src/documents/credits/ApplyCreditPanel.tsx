@@ -124,55 +124,57 @@ export function ApplyCreditPanel({
         <p className="text-sm text-fg-muted">{labels.none}</p>
       ) : (
         <>
-          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {labels.document}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {labels.due}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {labels.owed}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {labels.amount}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id} className="border-t border-border" data-open-document={row.id}>
-                  <td className="py-2">
-                    <Link href={row.url} className="text-fg-link underline">
-                      {row.number}
-                    </Link>
-                    {row.secondary ? (
-                      <span className="ms-2 text-xs text-fg-muted">{row.secondary}</span>
-                    ) : null}
-                  </td>
-                  <td className="py-2 tabular-nums">
-                    {row.due_date ? formatDate(row.due_date, { locale }) : ""}
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {formatMoney(row.amount_due, { locale })}
-                  </td>
-                  <td className="py-2 text-end">
-                    <Input
-                      inputMode="decimal"
-                      className="ms-auto w-32 text-end"
-                      aria-label={labels.amountFor(row.number)}
-                      value={amounts[row.id] ?? ""}
-                      onChange={(e) =>
-                        setAmounts((current) => ({ ...current, [row.id]: e.target.value }))
-                      }
-                    />
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {labels.document}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {labels.due}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {labels.owed}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {labels.amount}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id} className="border-t border-border" data-open-document={row.id}>
+                    <td className="py-2">
+                      <Link href={row.url} className="text-fg-link underline">
+                        {row.number}
+                      </Link>
+                      {row.secondary ? (
+                        <span className="ms-2 text-xs text-fg-muted">{row.secondary}</span>
+                      ) : null}
+                    </td>
+                    <td className="py-2 tabular-nums">
+                      {row.due_date ? formatDate(row.due_date, { locale }) : ""}
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {formatMoney(row.amount_due, { locale })}
+                    </td>
+                    <td className="py-2 text-end">
+                      <Input
+                        inputMode="decimal"
+                        className="ms-auto w-32 text-end"
+                        aria-label={labels.amountFor(row.number)}
+                        value={amounts[row.id] ?? ""}
+                        onChange={(e) =>
+                          setAmounts((current) => ({ ...current, [row.id]: e.target.value }))
+                        }
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="text-sm text-fg tabular-nums" data-apply-total="">
             {labels.total(formatMoney(money(total), { locale }))}
           </p>

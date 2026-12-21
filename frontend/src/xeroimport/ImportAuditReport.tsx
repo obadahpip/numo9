@@ -67,28 +67,30 @@ export function ImportAuditReport({ org, batch }: { org: string; batch: Batch })
             ))}
           </div>
           <div className="max-h-96 overflow-y-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col">{fm(am.colWhen)}</th>
-                  <th scope="col">{fm(am.colAction)}</th>
-                  <th scope="col">{fm(am.colRecord)}</th>
-                  <th scope="col">{fm(am.colSource)}</th>
-                  <th scope="col">{fm(am.colChanges)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row, i) => (
-                  <tr key={`${row.when}:${row.action}:${row.record}:${i}`}>
-                    <td>{row.when}</td>
-                    <td>{row.action}</td>
-                    <td>{row.record}</td>
-                    <td>{row.file ? fm(am.source, { file: row.file, row: row.row }) : null}</td>
-                    <td>{row.changes}</td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col">{fm(am.colWhen)}</th>
+                    <th scope="col">{fm(am.colAction)}</th>
+                    <th scope="col">{fm(am.colRecord)}</th>
+                    <th scope="col">{fm(am.colSource)}</th>
+                    <th scope="col">{fm(am.colChanges)}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {rows.map((row, i) => (
+                    <tr key={`${row.when}:${row.action}:${row.record}:${i}`}>
+                      <td>{row.when}</td>
+                      <td>{row.action}</td>
+                      <td>{row.record}</td>
+                      <td>{row.file ? fm(am.source, { file: row.file, row: row.row }) : null}</td>
+                      <td>{row.changes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </>
       )}

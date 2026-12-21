@@ -85,55 +85,57 @@ export function BatchList({ org }: Readonly<{ org: string }>) {
       ) : page.results.length === 0 ? (
         <EmptyState title={fm(pbm.emptyTitle)} body={fm(pbm.emptyBody)} />
       ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.paymentDate)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.methodLabel)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.bankAccount)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.reference)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(pbm.total)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.statusColumn)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((item) => (
-              <tr key={item.id} className="border-t border-border" data-batch={item.id}>
-                <td className="py-2">
-                  <Link
-                    href={batchUrl(org, item.id)}
-                    className="font-medium text-fg-link underline"
-                  >
-                    {formatDate(item.payment_date, { locale })}
-                  </Link>
-                </td>
-                <td className="py-2">{fm(pbm.method, { method: item.method })}</td>
-                <td className="py-2">{item.bank_account.name}</td>
-                <td className="py-2">{item.reference}</td>
-                <td className="py-2 text-end tabular-nums">
-                  {formatMoney(item.total, { locale })}
-                </td>
-                <td className="py-2">
-                  <Badge tone={BATCH_TONES[item.status]}>
-                    {fm(pbm.status, { status: item.status })}
-                  </Badge>
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.paymentDate)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.methodLabel)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.bankAccount)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.reference)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(pbm.total)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.statusColumn)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {page.results.map((item) => (
+                <tr key={item.id} className="border-t border-border" data-batch={item.id}>
+                  <td className="py-2">
+                    <Link
+                      href={batchUrl(org, item.id)}
+                      className="font-medium text-fg-link underline"
+                    >
+                      {formatDate(item.payment_date, { locale })}
+                    </Link>
+                  </td>
+                  <td className="py-2">{fm(pbm.method, { method: item.method })}</td>
+                  <td className="py-2">{item.bank_account.name}</td>
+                  <td className="py-2">{item.reference}</td>
+                  <td className="py-2 text-end tabular-nums">
+                    {formatMoney(item.total, { locale })}
+                  </td>
+                  <td className="py-2">
+                    <Badge tone={BATCH_TONES[item.status]}>
+                      {fm(pbm.status, { status: item.status })}
+                    </Badge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

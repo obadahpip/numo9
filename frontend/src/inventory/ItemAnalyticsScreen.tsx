@@ -70,7 +70,7 @@ export function ItemAnalyticsBody({
   };
   return (
     <div className="flex flex-col gap-4" data-item-analytics="">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3">
         <RankTile label={fm(aim.rankRevenue)} info={data.ranks.revenue} fm={fm} />
         <RankTile label={fm(aim.rankQty)} info={data.ranks.qty} fm={fm} />
         <RankTile
@@ -100,38 +100,42 @@ export function ItemAnalyticsBody({
         {!sold ? (
           <p className="mt-2 text-sm text-fg-muted">{fm(aim.noSales)}</p>
         ) : table ? (
-          <table className="mt-2 w-full text-sm" data-testid="trend-table">
-            <thead>
-              <tr className="text-fg-muted">
-                <th scope="col" className="py-1 text-start font-medium">
-                  {fm(aim.month)}
-                </th>
-                <th scope="col" className="py-1 text-end font-medium">
-                  {fm(am.qty)}
-                </th>
-                <th scope="col" className="py-1 text-end font-medium">
-                  {fm(am.revenue)}
-                </th>
-                <th scope="col" className="py-1 text-end font-medium">
-                  {fm(am.margin)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.trend.map((m) => (
-                <tr key={m.month} className="border-t border-border">
-                  <td className="py-1">{month(m.month)}</td>
-                  <td className="py-1 text-end tabular-nums">{formatNumber(m.qty, { locale })}</td>
-                  <td className="py-1 text-end tabular-nums">
-                    {formatMoney(m.revenue, { locale })}
-                  </td>
-                  <td className="py-1 text-end tabular-nums">
-                    {m.margin === null ? fm(am.notApplicable) : formatMoney(m.margin, { locale })}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="mt-2 w-full text-sm" data-testid="trend-table">
+              <thead>
+                <tr className="text-fg-muted">
+                  <th scope="col" className="py-1 text-start font-medium">
+                    {fm(aim.month)}
+                  </th>
+                  <th scope="col" className="py-1 text-end font-medium">
+                    {fm(am.qty)}
+                  </th>
+                  <th scope="col" className="py-1 text-end font-medium">
+                    {fm(am.revenue)}
+                  </th>
+                  <th scope="col" className="py-1 text-end font-medium">
+                    {fm(am.margin)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.trend.map((m) => (
+                  <tr key={m.month} className="border-t border-border">
+                    <td className="py-1">{month(m.month)}</td>
+                    <td className="py-1 text-end tabular-nums">
+                      {formatNumber(m.qty, { locale })}
+                    </td>
+                    <td className="py-1 text-end tabular-nums">
+                      {formatMoney(m.revenue, { locale })}
+                    </td>
+                    <td className="py-1 text-end tabular-nums">
+                      {m.margin === null ? fm(am.notApplicable) : formatMoney(m.margin, { locale })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <div
             role="img"

@@ -222,92 +222,94 @@ export function CaptureInbox({ org }: { org: string }) {
       ) : rows.length === 0 ? (
         <EmptyState title={fm(cm.emptyTitle)} compact />
       ) : (
-        <table className="w-full text-sm" data-testid="capture-list">
-          <thead>
-            <tr className="border-b border-border-strong text-xs text-fg-muted">
-              <th scope="col" className="w-8 py-2">
-                <span className="sr-only">{fm(cm.colSelect, { name: "" })}</span>
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(cm.colFile)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(cm.colSupplier)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(cm.colDate)}
-              </th>
-              <th scope="col" className="py-2 text-end">
-                {fm(cm.colTotal)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(cm.colConfidence)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(cm.colStatus)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, index) => {
-              const notHigh = row.counts.low + row.counts.medium;
-              return (
-                <tr
-                  key={row.id}
-                  data-item={row.id}
-                  data-current={index === current ? "" : undefined}
-                  aria-current={index === current ? "true" : undefined}
-                  className={
-                    index === current
-                      ? "border-b border-border bg-surface-accent-subtle outline outline-2 outline-border-accent"
-                      : "border-b border-border"
-                  }
-                >
-                  <td className="py-2">
-                    <input
-                      type="checkbox"
-                      aria-label={fm(cm.colSelect, { name: row.document.name })}
-                      checked={selected.has(row.id)}
-                      onChange={() => toggle(row.id)}
-                      tabIndex={-1}
-                    />
-                  </td>
-                  <td className="py-2">
-                    <Link href={captureUrl(org, row.id)} className="underline" tabIndex={-1}>
-                      {row.document.name}
-                    </Link>
-                  </td>
-                  <td className="py-2">{row.supplier?.name ?? row.summary.supplier_name}</td>
-                  <td className="py-2">{row.summary.date}</td>
-                  <td className="py-2 text-end tabular-nums">
-                    {row.summary.total
-                      ? formatMoney(row.summary.total, {
-                          locale,
-                          currency: row.summary.currency || "CAD",
-                        })
-                      : ""}
-                  </td>
-                  <td className="py-2">
-                    <ConfidenceDot
-                      band={row.band}
-                      score={row.min_confidence}
-                      missing={row.status === "failed"}
-                    />
-                  </td>
-                  <td className="py-2 font-semibold" data-status={row.status}>
-                    {row.status === "failed"
-                      ? row.status_label
-                      : row.review_status !== "pending" || row.status !== "done"
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-testid="capture-list">
+            <thead>
+              <tr className="border-b border-border-strong text-xs text-fg-muted">
+                <th scope="col" className="w-8 py-2">
+                  <span className="sr-only">{fm(cm.colSelect, { name: "" })}</span>
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(cm.colFile)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(cm.colSupplier)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(cm.colDate)}
+                </th>
+                <th scope="col" className="py-2 text-end">
+                  {fm(cm.colTotal)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(cm.colConfidence)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(cm.colStatus)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => {
+                const notHigh = row.counts.low + row.counts.medium;
+                return (
+                  <tr
+                    key={row.id}
+                    data-item={row.id}
+                    data-current={index === current ? "" : undefined}
+                    aria-current={index === current ? "true" : undefined}
+                    className={
+                      index === current
+                        ? "border-b border-border bg-surface-accent-subtle outline outline-2 outline-border-accent"
+                        : "border-b border-border"
+                    }
+                  >
+                    <td className="py-2">
+                      <input
+                        type="checkbox"
+                        aria-label={fm(cm.colSelect, { name: row.document.name })}
+                        checked={selected.has(row.id)}
+                        onChange={() => toggle(row.id)}
+                        tabIndex={-1}
+                      />
+                    </td>
+                    <td className="py-2">
+                      <Link href={captureUrl(org, row.id)} className="underline" tabIndex={-1}>
+                        {row.document.name}
+                      </Link>
+                    </td>
+                    <td className="py-2">{row.supplier?.name ?? row.summary.supplier_name}</td>
+                    <td className="py-2">{row.summary.date}</td>
+                    <td className="py-2 text-end tabular-nums">
+                      {row.summary.total
+                        ? formatMoney(row.summary.total, {
+                            locale,
+                            currency: row.summary.currency || "CAD",
+                          })
+                        : ""}
+                    </td>
+                    <td className="py-2">
+                      <ConfidenceDot
+                        band={row.band}
+                        score={row.min_confidence}
+                        missing={row.status === "failed"}
+                      />
+                    </td>
+                    <td className="py-2 font-semibold" data-status={row.status}>
+                      {row.status === "failed"
                         ? row.status_label
-                        : notHigh
-                          ? fm(cm.statusCheck, { count: notHigh })
-                          : fm(cm.statusReady)}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                        : row.review_status !== "pending" || row.status !== "done"
+                          ? row.status_label
+                          : notHigh
+                            ? fm(cm.statusCheck, { count: notHigh })
+                            : fm(cm.statusReady)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
 
       <div className="rounded-lg bg-surface-inverse p-3 text-sm text-fg-inverse">

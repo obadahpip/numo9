@@ -135,51 +135,53 @@ export function MappingGrid({ org, batchId, file, onConfirmed, onCancel }: Mappi
           ))}
         </select>
       </label>
-      <table ref={table} className="text-sm" onKeyDown={onKeyDown}>
-        <caption className="text-left">{fm(xm.mapCaption)}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{fm(xm.mapColumn)}</th>
-            <th scope="col">{fm(xm.mapSamples)}</th>
-            <th scope="col">{fm(xm.mapField)}</th>
-            <th scope="col">{fm(xm.mapSource)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {proposal.columns.map((column: ColumnSuggestion) => (
-            <tr key={column.header}>
-              <th scope="row">{column.header}</th>
-              <td>{column.samples.join(" · ")}</td>
-              <td>
-                <select
-                  aria-label={fm(xm.mapFieldFor, { column: column.header })}
-                  className="rounded border border-border p-1"
-                  value={columns[column.header] ?? ""}
-                  onChange={(event) =>
-                    setColumns({ ...columns, [column.header]: event.target.value })
-                  }
-                >
-                  <option value="">{fm(xm.dontImport)}</option>
-                  {proposal.fields.map((f) => (
-                    <option
-                      key={f.key}
-                      value={f.key}
-                      disabled={used.has(f.key) && columns[column.header] !== f.key}
-                    >
-                      {f.required ? fm(xm.requiredField, { label: f.label }) : f.label}
-                    </option>
-                  ))}
-                </select>
-              </td>
-              <td>
-                <Badge tone={column.confidence === "none" ? "warning" : "neutral"}>
-                  {fm(CONFIDENCE[column.confidence])}
-                </Badge>
-              </td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table ref={table} className="text-sm" onKeyDown={onKeyDown}>
+          <caption className="text-left">{fm(xm.mapCaption)}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{fm(xm.mapColumn)}</th>
+              <th scope="col">{fm(xm.mapSamples)}</th>
+              <th scope="col">{fm(xm.mapField)}</th>
+              <th scope="col">{fm(xm.mapSource)}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {proposal.columns.map((column: ColumnSuggestion) => (
+              <tr key={column.header}>
+                <th scope="row">{column.header}</th>
+                <td>{column.samples.join(" · ")}</td>
+                <td>
+                  <select
+                    aria-label={fm(xm.mapFieldFor, { column: column.header })}
+                    className="rounded border border-border p-1"
+                    value={columns[column.header] ?? ""}
+                    onChange={(event) =>
+                      setColumns({ ...columns, [column.header]: event.target.value })
+                    }
+                  >
+                    <option value="">{fm(xm.dontImport)}</option>
+                    {proposal.fields.map((f) => (
+                      <option
+                        key={f.key}
+                        value={f.key}
+                        disabled={used.has(f.key) && columns[column.header] !== f.key}
+                      >
+                        {f.required ? fm(xm.requiredField, { label: f.label }) : f.label}
+                      </option>
+                    ))}
+                  </select>
+                </td>
+                <td>
+                  <Badge tone={column.confidence === "none" ? "warning" : "neutral"}>
+                    {fm(CONFIDENCE[column.confidence])}
+                  </Badge>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p aria-live="polite">
         {missing.length
           ? fm(xm.requiredMissing, { fields: missing.map((f) => f.label).join(", ") })

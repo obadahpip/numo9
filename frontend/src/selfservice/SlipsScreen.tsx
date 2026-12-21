@@ -79,30 +79,32 @@ export function SlipView({
           {fm(ssm.amendedNote)}
         </p>
       ) : null}
-      <table className="w-full text-sm" data-slip-boxes="">
-        <thead>
-          <tr className="text-left text-xs text-fg-muted">
-            <th scope="col" className="py-1 pe-2">
-              {fm(ssm.box)}
-            </th>
-            <th scope="col" className="py-1 pe-2">
-              {fm(ssm.boxName)}
-            </th>
-            <th scope="col" className="py-1 text-right">
-              {fm(ssm.amount)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {Object.entries(slip.boxes).map(([box, amount]) => (
-            <tr key={box} className="border-t border-border" data-box={box}>
-              <td className="py-2 pe-2 font-semibold">{box}</td>
-              <td className="py-2 pe-2">{slip.box_labels?.[box] ?? ""}</td>
-              <td className="py-2 text-right tabular-nums">{money(amount)}</td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" data-slip-boxes="">
+          <thead>
+            <tr className="text-left text-xs text-fg-muted">
+              <th scope="col" className="py-1 pe-2">
+                {fm(ssm.box)}
+              </th>
+              <th scope="col" className="py-1 pe-2">
+                {fm(ssm.boxName)}
+              </th>
+              <th scope="col" className="py-1 text-right">
+                {fm(ssm.amount)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {Object.entries(slip.boxes).map(([box, amount]) => (
+              <tr key={box} className="border-t border-border" data-box={box}>
+                <td className="py-2 pe-2 font-semibold">{box}</td>
+                <td className="py-2 pe-2">{slip.box_labels?.[box] ?? ""}</td>
+                <td className="py-2 text-right tabular-nums">{money(amount)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {slip.slip_type === "rl1" ? <p className="text-xs text-fg-muted">{fm(ssm.rl1Note)}</p> : null}
       {slip.pdf_available ? (
         <Button variant="primary" className="min-h-12 self-start" onClick={() => void download()}>
@@ -272,7 +274,7 @@ function SlipList({ org, initialSlip }: Readonly<{ org: string; initialSlip?: st
 
 export function SlipsScreen({ org, initialSlip }: Readonly<{ org: string; initialSlip?: string }>) {
   return (
-    <SelfServiceFrame org={org} tab="home">
+    <SelfServiceFrame org={org} tab={null}>
       {() => (
         <>
           <PaySwitch org={org} current="slips" />

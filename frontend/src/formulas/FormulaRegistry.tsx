@@ -336,7 +336,7 @@ function FormulaEditor({
             {fm(fm9.addInput)}
           </Button>
         </fieldset>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-3">
           <label className={field}>
             {fm(fm9.outputUnit)}
             <Input
@@ -392,7 +392,7 @@ function TestConsole({ org, formula }: Readonly<{ org: string; formula: Formula 
     <section aria-label={fm(fm9.console)} className="flex flex-col gap-2" data-test-console="">
       <h3 className="text-sm font-semibold text-fg">{fm(fm9.console)}</h3>
       <p className="text-xs text-fg-muted">{fm(fm9.consoleIntro)}</p>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 md:grid-cols-3">
         {formula.inputs.map((row) => (
           <label key={row.name} className="flex flex-col gap-1 text-xs font-semibold text-fg">
             {fm(fm9.consoleInput, { label: row.label, name: row.name, unit: row.unit || "—" })}
@@ -700,32 +700,34 @@ export function FormulaRegistry({ org }: Readonly<{ org: string }>) {
             inputs={detail.inputs.map((r) => r.name)}
             label={fm(fm9.highlighted)}
           />
-          <table className="text-sm" aria-label={fm(fm9.inputs)}>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th className="px-2 text-start">{fm(fm9.inputName)}</th>
-                <th className="px-2 text-start">{fm(fm9.inputLabel)}</th>
-                <th className="px-2 text-start">{fm(fm9.inputUnit)}</th>
-                <th className="px-2 text-start">{fm(fm9.inputMin)}</th>
-                <th className="px-2 text-start">{fm(fm9.inputSample)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {detail.inputs.map((row) => (
-                <tr key={row.name}>
-                  <td className="px-2 font-mono">{row.name}</td>
-                  <td className="px-2">{row.label}</td>
-                  <td className="px-2">{row.unit}</td>
-                  <td className="px-2">
-                    {row.min === null
-                      ? fm(fm9.none)
-                      : fm(fm9.minValue, { exclusive: String(row.exclusive_min), min: row.min })}
-                  </td>
-                  <td className="px-2">{row.sample ?? fm(fm9.none)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="text-sm" aria-label={fm(fm9.inputs)}>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th className="px-2 text-start">{fm(fm9.inputName)}</th>
+                  <th className="px-2 text-start">{fm(fm9.inputLabel)}</th>
+                  <th className="px-2 text-start">{fm(fm9.inputUnit)}</th>
+                  <th className="px-2 text-start">{fm(fm9.inputMin)}</th>
+                  <th className="px-2 text-start">{fm(fm9.inputSample)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {detail.inputs.map((row) => (
+                  <tr key={row.name}>
+                    <td className="px-2 font-mono">{row.name}</td>
+                    <td className="px-2">{row.label}</td>
+                    <td className="px-2">{row.unit}</td>
+                    <td className="px-2">
+                      {row.min === null
+                        ? fm(fm9.none)
+                        : fm(fm9.minValue, { exclusive: String(row.exclusive_min), min: row.min })}
+                    </td>
+                    <td className="px-2">{row.sample ?? fm(fm9.none)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="flex flex-wrap gap-x-3 text-xs text-fg-muted" data-formula-meta="">
             <span>
               {fm(fm9.meta, {

@@ -291,46 +291,15 @@ export function PrincipalInterestChart({ lines, currency }: PrincipalInterestCha
         </div>
       ) : (
         <div className="mt-3 flex flex-col gap-3">
-          <table className="w-full text-sm" aria-label={fm(cm.byYear)}>
-            <thead>
-              <tr>
-                <th scope="col" className="text-start">
-                  {fm(cm.year)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(cm.payments)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(cm.interest)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(cm.principal)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {years.map((row) => (
-                <tr key={row.year}>
-                  <th scope="row" className="text-start font-normal">
-                    {row.year}
-                  </th>
-                  <td className="text-end tabular-nums">{row.payments}</td>
-                  <td className="text-end tabular-nums">{money(row.interest)}</td>
-                  <td className="text-end tabular-nums">{money(row.principal)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <details>
-            <summary className="cursor-pointer text-sm underline">{fm(cm.byPayment)}</summary>
-            <table className="mt-2 w-full text-sm" aria-label={fm(cm.byPaymentTable)}>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-label={fm(cm.byYear)}>
               <thead>
                 <tr>
-                  <th scope="col" className="text-end">
-                    {fm(cm.number)}
-                  </th>
                   <th scope="col" className="text-start">
-                    {fm(cm.date)}
+                    {fm(cm.year)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(cm.payments)}
                   </th>
                   <th scope="col" className="text-end">
                     {fm(cm.interest)}
@@ -338,23 +307,58 @@ export function PrincipalInterestChart({ lines, currency }: PrincipalInterestCha
                   <th scope="col" className="text-end">
                     {fm(cm.principal)}
                   </th>
-                  <th scope="col" className="text-end">
-                    {fm(cm.balance)}
-                  </th>
                 </tr>
               </thead>
               <tbody>
-                {lines.map((line) => (
-                  <tr key={line.n}>
-                    <td className="text-end tabular-nums">{line.n}</td>
-                    <td>{formatDate(line.date, { locale })}</td>
-                    <td className="text-end tabular-nums">{money(line.interest)}</td>
-                    <td className="text-end tabular-nums">{money(line.principal)}</td>
-                    <td className="text-end tabular-nums">{money(line.closing)}</td>
+                {years.map((row) => (
+                  <tr key={row.year}>
+                    <th scope="row" className="text-start font-normal">
+                      {row.year}
+                    </th>
+                    <td className="text-end tabular-nums">{row.payments}</td>
+                    <td className="text-end tabular-nums">{money(row.interest)}</td>
+                    <td className="text-end tabular-nums">{money(row.principal)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+          <details>
+            <summary className="cursor-pointer text-sm underline">{fm(cm.byPayment)}</summary>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="mt-2 w-full text-sm" aria-label={fm(cm.byPaymentTable)}>
+                <thead>
+                  <tr>
+                    <th scope="col" className="text-end">
+                      {fm(cm.number)}
+                    </th>
+                    <th scope="col" className="text-start">
+                      {fm(cm.date)}
+                    </th>
+                    <th scope="col" className="text-end">
+                      {fm(cm.interest)}
+                    </th>
+                    <th scope="col" className="text-end">
+                      {fm(cm.principal)}
+                    </th>
+                    <th scope="col" className="text-end">
+                      {fm(cm.balance)}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lines.map((line) => (
+                    <tr key={line.n}>
+                      <td className="text-end tabular-nums">{line.n}</td>
+                      <td>{formatDate(line.date, { locale })}</td>
+                      <td className="text-end tabular-nums">{money(line.interest)}</td>
+                      <td className="text-end tabular-nums">{money(line.principal)}</td>
+                      <td className="text-end tabular-nums">{money(line.closing)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </details>
         </div>
       )}

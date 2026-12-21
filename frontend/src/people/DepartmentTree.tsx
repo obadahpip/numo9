@@ -509,40 +509,45 @@ function Positions({
       {rows.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(dtm.noPositions)}</p>
       ) : (
-        <table className="text-sm">
-          <thead>
-            <tr>
-              <th scope="col" className="text-start">
-                {fm(dtm.positionTitle)}
-              </th>
-              <th scope="col" className="text-start">
-                {fm(dtm.fte)}
-              </th>
-              <th scope="col" className="text-start">
-                {fm(dtm.payGrade)}
-              </th>
-              <th scope="col" className="text-start">
-                {fm(dtm.people)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((p) => (
-              <tr key={p.id} className="border-t border-border">
-                {cell(p.title)}
-                {cell(p.fte)}
-                {cell(
-                  p.pay_grade_min || p.pay_grade_max
-                    ? fm(dtm.gradeRange, { min: p.pay_grade_min ?? "", max: p.pay_grade_max ?? "" })
-                    : null,
-                )}
-                {cell(p.people)}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="text-sm">
+            <thead>
+              <tr>
+                <th scope="col" className="text-start">
+                  {fm(dtm.positionTitle)}
+                </th>
+                <th scope="col" className="text-start">
+                  {fm(dtm.fte)}
+                </th>
+                <th scope="col" className="text-start">
+                  {fm(dtm.payGrade)}
+                </th>
+                <th scope="col" className="text-start">
+                  {fm(dtm.people)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.id} className="border-t border-border">
+                  {cell(p.title)}
+                  {cell(p.fte)}
+                  {cell(
+                    p.pay_grade_min || p.pay_grade_max
+                      ? fm(dtm.gradeRange, {
+                          min: p.pay_grade_min ?? "",
+                          max: p.pay_grade_max ?? "",
+                        })
+                      : null,
+                  )}
+                  {cell(p.people)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
-      <div className="grid gap-2 sm:grid-cols-4">
+      <div className="grid gap-2 md:grid-cols-4">
         <Text
           name="position_title"
           label={fm(dtm.positionTitle)}

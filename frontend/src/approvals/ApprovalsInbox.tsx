@@ -219,39 +219,41 @@ export function ApprovalsInbox({ org }: Readonly<{ org: string }>) {
                     .join(" · ")}
                 </p>
                 {preview ? (
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="text-xs text-fg-muted">
-                        <th scope="col" className="text-start">
-                          {fm(im.account)}
-                        </th>
-                        <th scope="col" className="text-end">
-                          {fm(im.debit)}
-                        </th>
-                        <th scope="col" className="text-end">
-                          {fm(im.credit)}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {preview.lines.map((line) => (
-                        <tr key={line.line} className="border-t border-border">
-                          <td className="py-1">
-                            {fm(im.accountName, {
-                              code: line.account.code,
-                              name: line.account.name,
-                            })}
-                          </td>
-                          <td className="py-1 text-end tabular-nums">
-                            {Number(line.debit) ? money(line.debit) : ""}
-                          </td>
-                          <td className="py-1 text-end tabular-nums">
-                            {Number(line.credit) ? money(line.credit) : ""}
-                          </td>
+                  <div className="relative overflow-x-auto" data-table-scroll="">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-xs text-fg-muted">
+                          <th scope="col" className="text-start">
+                            {fm(im.account)}
+                          </th>
+                          <th scope="col" className="text-end">
+                            {fm(im.debit)}
+                          </th>
+                          <th scope="col" className="text-end">
+                            {fm(im.credit)}
+                          </th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {preview.lines.map((line) => (
+                          <tr key={line.line} className="border-t border-border">
+                            <td className="py-1">
+                              {fm(im.accountName, {
+                                code: line.account.code,
+                                name: line.account.name,
+                              })}
+                            </td>
+                            <td className="py-1 text-end tabular-nums">
+                              {Number(line.debit) ? money(line.debit) : ""}
+                            </td>
+                            <td className="py-1 text-end tabular-nums">
+                              {Number(line.credit) ? money(line.credit) : ""}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : null}
                 <div className="flex flex-wrap items-center gap-3">
                   {current.can_approve ? (

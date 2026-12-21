@@ -66,39 +66,44 @@ export function MigrationsBoard({ practice }: { practice: string }) {
           {board.results.length === 0 ? (
             <EmptyState title={fm(mm.empty)} />
           ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col">{fm(mm.colOrganisation)}</th>
-                  <th scope="col">{fm(mm.colStage)}</th>
-                  <th scope="col">{fm(mm.colConversion)}</th>
-                  <th scope="col">{fm(mm.colDifference)}</th>
-                  <th scope="col">{fm(mm.colReadiness)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {board.results.map((row) => (
-                  <tr key={row.batch}>
-                    <td>
-                      <a href={row.link} aria-label={fm(mm.open, { name: row.organisation.name })}>
-                        {row.organisation.name}
-                      </a>
-                    </td>
-                    <td>{fm(STAGE_LABELS[row.stage])}</td>
-                    <td>{row.conversion_date}</td>
-                    <td>{row.difference ?? fm(mm.noDifference)}</td>
-                    <td className="flex items-center gap-1">
-                      <progress
-                        max={100}
-                        value={row.readiness}
-                        aria-label={fm(mm.readiness, { percent: row.readiness })}
-                      />
-                      <span>{fm(mm.readiness, { percent: row.readiness })}</span>
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col">{fm(mm.colOrganisation)}</th>
+                    <th scope="col">{fm(mm.colStage)}</th>
+                    <th scope="col">{fm(mm.colConversion)}</th>
+                    <th scope="col">{fm(mm.colDifference)}</th>
+                    <th scope="col">{fm(mm.colReadiness)}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {board.results.map((row) => (
+                    <tr key={row.batch}>
+                      <td>
+                        <a
+                          href={row.link}
+                          aria-label={fm(mm.open, { name: row.organisation.name })}
+                        >
+                          {row.organisation.name}
+                        </a>
+                      </td>
+                      <td>{fm(STAGE_LABELS[row.stage])}</td>
+                      <td>{row.conversion_date}</td>
+                      <td>{row.difference ?? fm(mm.noDifference)}</td>
+                      <td className="flex items-center gap-1">
+                        <progress
+                          max={100}
+                          value={row.readiness}
+                          aria-label={fm(mm.readiness, { percent: row.readiness })}
+                        />
+                        <span>{fm(mm.readiness, { percent: row.readiness })}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       ) : null}

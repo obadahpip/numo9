@@ -142,57 +142,59 @@ export function PortalInvoices() {
           headingLevel={3}
         />
       ) : (
-        <table className="w-full text-sm">
-          <thead className="sr-only md:not-sr-only">
-            <tr className="text-left text-fg-muted">
-              <th scope="col" className="py-2">
-                {fm(pm.colNumber)}
-              </th>
-              <th scope="col">{fm(pm.colCustomer)}</th>
-              <th scope="col">{fm(pm.colDue)}</th>
-              <th scope="col" className="text-right">
-                {fm(pm.colTotal)}
-              </th>
-              <th scope="col" className="text-right">
-                {fm(pm.colOwing)}
-              </th>
-              <th scope="col">{fm(pm.colStatus)}</th>
-              <td />
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr
-                key={row.id}
-                data-invoice={row.id}
-                className="flex flex-col gap-1 border-t border-border py-3 md:table-row"
-              >
-                <td className="md:py-3">
-                  <InvoiceNumber org={org} row={row} />
-                </td>
-                <td>{row.customer}</td>
-                <td>{date(row.due_date)}</td>
-                <td className="tabular-nums md:text-right">{money(row.total, row.currency)}</td>
-                <td className="tabular-nums md:text-right">
-                  {money(row.amount_due, row.currency)}
-                </td>
-                <td>{row.status_label}</td>
-                <td className="md:text-right">
-                  {row.can_share_link ? (
-                    <button
-                      type="button"
-                      disabled={busy === row.id}
-                      onClick={() => void share(row)}
-                      className={`${BUTTON_BASE} min-h-touch-target border border-border-strong px-3 text-sm`}
-                    >
-                      {fm(pm.copyLink)}
-                    </button>
-                  ) : null}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead className="sr-only md:not-sr-only">
+              <tr className="text-left text-fg-muted">
+                <th scope="col" className="py-2">
+                  {fm(pm.colNumber)}
+                </th>
+                <th scope="col">{fm(pm.colCustomer)}</th>
+                <th scope="col">{fm(pm.colDue)}</th>
+                <th scope="col" className="text-right">
+                  {fm(pm.colTotal)}
+                </th>
+                <th scope="col" className="text-right">
+                  {fm(pm.colOwing)}
+                </th>
+                <th scope="col">{fm(pm.colStatus)}</th>
+                <td />
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr
+                  key={row.id}
+                  data-invoice={row.id}
+                  className="flex flex-col gap-1 border-t border-border py-3 md:table-row"
+                >
+                  <td className="md:py-3">
+                    <InvoiceNumber org={org} row={row} />
+                  </td>
+                  <td>{row.customer}</td>
+                  <td>{date(row.due_date)}</td>
+                  <td className="tabular-nums md:text-right">{money(row.total, row.currency)}</td>
+                  <td className="tabular-nums md:text-right">
+                    {money(row.amount_due, row.currency)}
+                  </td>
+                  <td>{row.status_label}</td>
+                  <td className="md:text-right">
+                    {row.can_share_link ? (
+                      <button
+                        type="button"
+                        disabled={busy === row.id}
+                        onClick={() => void share(row)}
+                        className={`${BUTTON_BASE} min-h-touch-target border border-border-strong px-3 text-sm`}
+                      >
+                        {fm(pm.copyLink)}
+                      </button>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

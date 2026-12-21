@@ -118,37 +118,39 @@ export function ImportXlsx({ org }: { org: string }) {
             <p className="mb-2 text-sm">
               {fm(xm.unsupportedIntro, { count: done.report.unsupported.length })}
             </p>
-            <table className="w-full text-sm" data-import-report="">
-              <thead>
-                <tr className="border-b border-border-strong text-xs text-fg-muted">
-                  <th scope="col" className="py-1 text-start">
-                    {fm(xm.cell)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(xm.formula)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(xm.why)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {done.report.unsupported.map((item) => (
-                  <tr key={`${item.tab}!${item.cell}`} className="border-b border-border">
-                    <td className="py-1 pe-3 whitespace-nowrap">
-                      {fm(xm.where, { tab: item.tab, cell: item.cell })}
-                    </td>
-                    <td className="py-1 pe-3 font-mono text-xs break-all">{item.formula}</td>
-                    <td className="py-1">
-                      {fm(xm.reason, {
-                        reason: item.reason,
-                        functions: item.functions.join(", "),
-                      })}
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" data-import-report="">
+                <thead>
+                  <tr className="border-b border-border-strong text-xs text-fg-muted">
+                    <th scope="col" className="py-1 text-start">
+                      {fm(xm.cell)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(xm.formula)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(xm.why)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {done.report.unsupported.map((item) => (
+                    <tr key={`${item.tab}!${item.cell}`} className="border-b border-border">
+                      <td className="py-1 pe-3 whitespace-nowrap">
+                        {fm(xm.where, { tab: item.tab, cell: item.cell })}
+                      </td>
+                      <td className="py-1 pe-3 font-mono text-xs break-all">{item.formula}</td>
+                      <td className="py-1">
+                        {fm(xm.reason, {
+                          reason: item.reason,
+                          functions: item.functions.join(", "),
+                        })}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </>
         ) : null}
         {done?.report.truncated.length ? (

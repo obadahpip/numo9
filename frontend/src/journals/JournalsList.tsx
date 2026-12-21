@@ -115,54 +115,56 @@ export function JournalsList({
       {loaded && loaded.rows.length > 0 ? (
         <>
           <p className="text-sm text-fg-muted">{fm(jl.count, { count: loaded.count })}</p>
-          <table className="w-full text-sm" data-journals-table={tab}>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(jl.number)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(jl.date)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(jl.narration)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(jl.type)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(jl.status)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(jl.total)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {loaded.rows.map((row) => (
-                <tr key={row.id} className="border-t border-border" data-journal-row={row.id}>
-                  <td className="py-2 pe-2">
-                    <Link href={href(row)} className="font-semibold text-fg underline">
-                      {row.number || fm(jl.draftNumber)}
-                    </Link>
-                  </td>
-                  <td className="py-2 pe-2 whitespace-nowrap">
-                    {formatDate(row.date, { locale })}
-                  </td>
-                  <td className="py-2 pe-2">{row.narration}</td>
-                  <td className="py-2 pe-2">{row.journal_type_label}</td>
-                  <td className="py-2 pe-2">
-                    <Badge tone={TONES[row.status]} dot>
-                      {fm(jl.statusName, { status: row.status })}
-                    </Badge>
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {formatMoney(row.total, { locale })}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-journals-table={tab}>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(jl.number)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(jl.date)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(jl.narration)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(jl.type)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(jl.status)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(jl.total)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {loaded.rows.map((row) => (
+                  <tr key={row.id} className="border-t border-border" data-journal-row={row.id}>
+                    <td className="py-2 pe-2">
+                      <Link href={href(row)} className="font-semibold text-fg underline">
+                        {row.number || fm(jl.draftNumber)}
+                      </Link>
+                    </td>
+                    <td className="py-2 pe-2 whitespace-nowrap">
+                      {formatDate(row.date, { locale })}
+                    </td>
+                    <td className="py-2 pe-2">{row.narration}</td>
+                    <td className="py-2 pe-2">{row.journal_type_label}</td>
+                    <td className="py-2 pe-2">
+                      <Badge tone={TONES[row.status]} dot>
+                        {fm(jl.statusName, { status: row.status })}
+                      </Badge>
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {formatMoney(row.total, { locale })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {loaded.next !== null ? (
             <div>
               <Button size="sm" variant="secondary" onClick={() => void more()}>

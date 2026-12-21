@@ -73,7 +73,7 @@ export function BookReconciliationPanel({ org, body }: { org: string; body: Repo
         <h2 id="books-summary-title" className="text-base font-semibold text-fg">
           {fm(bm.summary)}
         </h2>
-        <dl className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-4">
           {tiles.map(([label, amount]) => (
             <div key={label} className="flex flex-col">
               <dt className="text-xs text-fg-muted">{label}</dt>
@@ -100,36 +100,38 @@ export function BookReconciliationPanel({ org, body }: { org: string; body: Repo
         <h2 id="books-schedule-title" className="text-base font-semibold text-fg">
           {fm(bm.schedule)}
         </h2>
-        <table className="w-full max-w-2xl text-sm" data-schedule1="">
-          <tbody>
-            <tr className="border-b border-border">
-              <th scope="row" className="py-1 text-start font-semibold">
-                {fm(bm.accountingNi)}
-              </th>
-              <td className="py-1 text-end tabular-nums">
-                {money(schedule1.accounting_net_income)}
-              </td>
-            </tr>
-            {scheduleRows(
-              "additions",
-              fm(bm.additions),
-              schedule1.additions,
-              schedule1.total_additions,
-            )}
-            {scheduleRows(
-              "deductions",
-              fm(bm.deductions),
-              schedule1.deductions,
-              schedule1.total_deductions,
-            )}
-            <tr className="border-t border-border-strong font-semibold">
-              <th scope="row" className="py-1 text-start">
-                {fm(bm.taxNi)}
-              </th>
-              <td className="py-1 text-end tabular-nums">{money(schedule1.tax_net_income)}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full max-w-2xl text-sm" data-schedule1="">
+            <tbody>
+              <tr className="border-b border-border">
+                <th scope="row" className="py-1 text-start font-semibold">
+                  {fm(bm.accountingNi)}
+                </th>
+                <td className="py-1 text-end tabular-nums">
+                  {money(schedule1.accounting_net_income)}
+                </td>
+              </tr>
+              {scheduleRows(
+                "additions",
+                fm(bm.additions),
+                schedule1.additions,
+                schedule1.total_additions,
+              )}
+              {scheduleRows(
+                "deductions",
+                fm(bm.deductions),
+                schedule1.deductions,
+                schedule1.total_deductions,
+              )}
+              <tr className="border-t border-border-strong font-semibold">
+                <th scope="row" className="py-1 text-start">
+                  {fm(bm.taxNi)}
+                </th>
+                <td className="py-1 text-end tabular-nums">{money(schedule1.tax_net_income)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section aria-labelledby="books-accounts-title" className="flex flex-col gap-2">
@@ -204,46 +206,51 @@ export function BookReconciliationPanel({ org, body }: { org: string; body: Repo
               })}
             </span>
           </summary>
-          <table className="w-full text-sm">
-            <caption className="sr-only">{fm(bm.journals)}</caption>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="px-3 py-1 text-start">
-                  {fm(bm.colJournal)}
-                </th>
-                <th scope="col" className="px-3 py-1 text-start">
-                  {fm(bm.colDate)}
-                </th>
-                <th scope="col" className="px-3 py-1 text-start">
-                  {fm(bm.colBook)}
-                </th>
-                <th scope="col" className="px-3 py-1 text-start">
-                  {fm(bm.colCategory)}
-                </th>
-                <th scope="col" className="px-3 py-1 text-end">
-                  {fm(bm.colAmount)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {row.causes.map((cause) => (
-                <tr key={`${cause.entry}-${cause.book}-${cause.category?.key ?? ""}`}>
-                  <td className="px-3 py-1">
-                    <Link href={journalHref(org, cause.entry)} className="text-fg-accent underline">
-                      {cause.number ?? fm(bm.draftJournal)}
-                    </Link>
-                    {cause.narration ? (
-                      <span className="ms-2 text-fg-muted">{cause.narration}</span>
-                    ) : null}
-                  </td>
-                  <td className="px-3 py-1">{formatDate(cause.date as IsoDate, { locale })}</td>
-                  <td className="px-3 py-1">{fm(bm.bookName, { book: cause.book })}</td>
-                  <td className="px-3 py-1">{cause.category?.name ?? ""}</td>
-                  <td className="px-3 py-1 text-end tabular-nums">{money(cause.amount)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <caption className="sr-only">{fm(bm.journals)}</caption>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="px-3 py-1 text-start">
+                    {fm(bm.colJournal)}
+                  </th>
+                  <th scope="col" className="px-3 py-1 text-start">
+                    {fm(bm.colDate)}
+                  </th>
+                  <th scope="col" className="px-3 py-1 text-start">
+                    {fm(bm.colBook)}
+                  </th>
+                  <th scope="col" className="px-3 py-1 text-start">
+                    {fm(bm.colCategory)}
+                  </th>
+                  <th scope="col" className="px-3 py-1 text-end">
+                    {fm(bm.colAmount)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {row.causes.map((cause) => (
+                  <tr key={`${cause.entry}-${cause.book}-${cause.category?.key ?? ""}`}>
+                    <td className="px-3 py-1">
+                      <Link
+                        href={journalHref(org, cause.entry)}
+                        className="text-fg-accent underline"
+                      >
+                        {cause.number ?? fm(bm.draftJournal)}
+                      </Link>
+                      {cause.narration ? (
+                        <span className="ms-2 text-fg-muted">{cause.narration}</span>
+                      ) : null}
+                    </td>
+                    <td className="px-3 py-1">{formatDate(cause.date as IsoDate, { locale })}</td>
+                    <td className="px-3 py-1">{fm(bm.bookName, { book: cause.book })}</td>
+                    <td className="px-3 py-1">{cause.category?.name ?? ""}</td>
+                    <td className="px-3 py-1 text-end tabular-nums">{money(cause.amount)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
       </li>
     );

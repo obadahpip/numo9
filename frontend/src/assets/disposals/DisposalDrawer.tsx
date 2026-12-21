@@ -401,40 +401,42 @@ function Preview({
         <h3 id="disposal-journal" className="mb-2 text-base font-semibold">
           {fm(dm.journal)}
         </h3>
-        <table className="w-full text-sm" data-disposal-journal="">
-          <thead>
-            <tr className="text-start text-fg-muted">
-              <th scope="col" className="text-start font-semibold">
-                {fm(dm.account)}
-              </th>
-              <th scope="col" className="text-end font-semibold">
-                {fm(dm.debit)}
-              </th>
-              <th scope="col" className="text-end font-semibold">
-                {fm(dm.credit)}
-              </th>
-              <th scope="col" className="text-start font-semibold">
-                {fm(dm.book)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {journal.lines.map((line, index) => (
-              <tr key={index} className="border-b border-border">
-                <td>
-                  {line.account.code} {line.account.name}
-                </td>
-                <td className="text-end tabular-nums">
-                  {Number(line.debit) ? money(line.debit) : ""}
-                </td>
-                <td className="text-end tabular-nums">
-                  {Number(line.credit) ? money(line.credit) : ""}
-                </td>
-                <td>{fm(dm.bookName, { book: line.book })}</td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-disposal-journal="">
+            <thead>
+              <tr className="text-start text-fg-muted">
+                <th scope="col" className="text-start font-semibold">
+                  {fm(dm.account)}
+                </th>
+                <th scope="col" className="text-end font-semibold">
+                  {fm(dm.debit)}
+                </th>
+                <th scope="col" className="text-end font-semibold">
+                  {fm(dm.credit)}
+                </th>
+                <th scope="col" className="text-start font-semibold">
+                  {fm(dm.book)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {journal.lines.map((line, index) => (
+                <tr key={index} className="border-b border-border">
+                  <td>
+                    {line.account.code} {line.account.name}
+                  </td>
+                  <td className="text-end tabular-nums">
+                    {Number(line.debit) ? money(line.debit) : ""}
+                  </td>
+                  <td className="text-end tabular-nums">
+                    {Number(line.credit) ? money(line.credit) : ""}
+                  </td>
+                  <td>{fm(dm.bookName, { book: line.book })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   );

@@ -262,63 +262,65 @@ export function PriceListsScreen({ org }: Readonly<{ org: string }>) {
                   </Button>
                 ) : null}
               </div>
-              <table className="w-full text-sm" data-price-grid="">
-                <thead>
-                  <tr className="border-b border-border text-start text-fg-muted">
-                    <th scope="col" className="py-2 text-start">
-                      {fm(plm.item)}
-                    </th>
-                    <th scope="col" className="py-2 text-end">
-                      {fm(plm.minQty)}
-                    </th>
-                    <th scope="col" className="py-2 text-end">
-                      {fm(plm.price)}
-                    </th>
-                    <th scope="col" className="py-2 text-start">
-                      {fm(plm.validFrom)}
-                    </th>
-                    <th scope="col" className="py-2 text-start">
-                      {fm(plm.validTo)}
-                    </th>
-                    <th scope="col" className="py-2">
-                      <span className="sr-only">{fm(plm.actions)}</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {entries.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="py-3 text-fg-muted">
-                        {fm(plm.noPrices)}
-                      </td>
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full text-sm" data-price-grid="">
+                  <thead>
+                    <tr className="border-b border-border text-start text-fg-muted">
+                      <th scope="col" className="py-2 text-start">
+                        {fm(plm.item)}
+                      </th>
+                      <th scope="col" className="py-2 text-end">
+                        {fm(plm.minQty)}
+                      </th>
+                      <th scope="col" className="py-2 text-end">
+                        {fm(plm.price)}
+                      </th>
+                      <th scope="col" className="py-2 text-start">
+                        {fm(plm.validFrom)}
+                      </th>
+                      <th scope="col" className="py-2 text-start">
+                        {fm(plm.validTo)}
+                      </th>
+                      <th scope="col" className="py-2">
+                        <span className="sr-only">{fm(plm.actions)}</span>
+                      </th>
                     </tr>
-                  ) : (
-                    entries.map((entry) => (
-                      <tr key={entry.id} className="border-b border-border">
-                        <td className="py-2">
-                          {entry.item.code} {entry.item.name}
-                        </td>
-                        <td className="py-2 text-end tabular-nums">{entry.min_qty}</td>
-                        <td className="py-2 text-end tabular-nums">
-                          {money(entry.price, list.currency)}
-                        </td>
-                        <td className="py-2">{day(entry.valid_from)}</td>
-                        <td className="py-2">{day(entry.valid_to)}</td>
-                        <td className="py-2 text-end">
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            aria-label={fm(plm.remove, { item: entry.item.code })}
-                            onClick={() => void removePrice(entry)}
-                          >
-                            {fm(plm.removeShort)}
-                          </Button>
+                  </thead>
+                  <tbody>
+                    {entries.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="py-3 text-fg-muted">
+                          {fm(plm.noPrices)}
                         </td>
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+                    ) : (
+                      entries.map((entry) => (
+                        <tr key={entry.id} className="border-b border-border">
+                          <td className="py-2">
+                            {entry.item.code} {entry.item.name}
+                          </td>
+                          <td className="py-2 text-end tabular-nums">{entry.min_qty}</td>
+                          <td className="py-2 text-end tabular-nums">
+                            {money(entry.price, list.currency)}
+                          </td>
+                          <td className="py-2">{day(entry.valid_from)}</td>
+                          <td className="py-2">{day(entry.valid_to)}</td>
+                          <td className="py-2 text-end">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              aria-label={fm(plm.remove, { item: entry.item.code })}
+                              onClick={() => void removePrice(entry)}
+                            >
+                              {fm(plm.removeShort)}
+                            </Button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
               <form
                 className="grid gap-2 rounded-md border border-border p-3 md:grid-cols-6"
                 onSubmit={(e) => {
@@ -409,40 +411,42 @@ export function PriceListsScreen({ org }: Readonly<{ org: string }>) {
                 </p>
                 {preview ? (
                   <>
-                    <table className="w-full text-sm" data-bulk-preview="">
-                      <thead>
-                        <tr className="border-b border-border text-fg-muted">
-                          <th scope="col" className="py-2 text-start">
-                            {fm(plm.item)}
-                          </th>
-                          <th scope="col" className="py-2 text-end">
-                            {fm(plm.minQty)}
-                          </th>
-                          <th scope="col" className="py-2 text-end">
-                            {fm(plm.old)}
-                          </th>
-                          <th scope="col" className="py-2 text-end">
-                            {fm(plm.new)}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {preview.results.map((row) => (
-                          <tr key={row.id} className="border-b border-border">
-                            <td className="py-2">
-                              {row.item.code} {row.item.name}
-                            </td>
-                            <td className="py-2 text-end tabular-nums">{row.min_qty}</td>
-                            <td className="py-2 text-end tabular-nums">
-                              {money(row.old_price, list.currency)}
-                            </td>
-                            <td className="py-2 text-end font-semibold tabular-nums">
-                              {money(row.new_price, list.currency)}
-                            </td>
+                    <div className="relative overflow-x-auto" data-table-scroll="">
+                      <table className="w-full text-sm" data-bulk-preview="">
+                        <thead>
+                          <tr className="border-b border-border text-fg-muted">
+                            <th scope="col" className="py-2 text-start">
+                              {fm(plm.item)}
+                            </th>
+                            <th scope="col" className="py-2 text-end">
+                              {fm(plm.minQty)}
+                            </th>
+                            <th scope="col" className="py-2 text-end">
+                              {fm(plm.old)}
+                            </th>
+                            <th scope="col" className="py-2 text-end">
+                              {fm(plm.new)}
+                            </th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {preview.results.map((row) => (
+                            <tr key={row.id} className="border-b border-border">
+                              <td className="py-2">
+                                {row.item.code} {row.item.name}
+                              </td>
+                              <td className="py-2 text-end tabular-nums">{row.min_qty}</td>
+                              <td className="py-2 text-end tabular-nums">
+                                {money(row.old_price, list.currency)}
+                              </td>
+                              <td className="py-2 text-end font-semibold tabular-nums">
+                                {money(row.new_price, list.currency)}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                     <div className="flex gap-2">
                       <Button variant="primary" onClick={() => void runBulk(true)}>
                         {fm(plm.apply, { count: preview.count })}

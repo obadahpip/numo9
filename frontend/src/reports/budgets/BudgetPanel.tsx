@@ -156,33 +156,35 @@ export function BudgetLinesDrawer({
         />
       ) : result ? (
         <div className="flex flex-col gap-3">
-          <table className="w-full text-sm" data-budget-lines="">
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(bvm.month)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(bvm.project)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(bvm.amount)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.lines.map((line) => (
-                <tr
-                  key={`${line.month}-${line.project?.code ?? ""}`}
-                  className="border-t border-border"
-                >
-                  <td className="py-1">{month(line.month)}</td>
-                  <td className="py-1">{line.project?.code ?? fm(bvm.noProject)}</td>
-                  <td className="py-1 text-end tabular-nums">{money(line.amount)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-budget-lines="">
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(bvm.month)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(bvm.project)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(bvm.amount)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {result.lines.map((line) => (
+                  <tr
+                    key={`${line.month}-${line.project?.code ?? ""}`}
+                    className="border-t border-border"
+                  >
+                    <td className="py-1">{month(line.month)}</td>
+                    <td className="py-1">{line.project?.code ?? fm(bvm.noProject)}</td>
+                    <td className="py-1 text-end tabular-nums">{money(line.amount)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Link className="text-sm font-semibold underline" href={result.grid_url}>
             {fm(bvm.openGrid)}
           </Link>

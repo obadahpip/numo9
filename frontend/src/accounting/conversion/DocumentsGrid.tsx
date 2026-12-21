@@ -247,66 +247,68 @@ export function DocumentsGrid({
 
       {readOnly ? null : (
         <div className="flex flex-col gap-2">
-          <table className="w-full text-sm" aria-label={fm(dm.grid, { kind })} data-grid={kind}>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                {COLUMNS.map((column) => (
-                  <th key={column} scope="col" className="py-1 text-start">
-                    {headers[column]}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-label={fm(dm.grid, { kind })} data-grid={kind}>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  {COLUMNS.map((column) => (
+                    <th key={column} scope="col" className="py-1 text-start">
+                      {headers[column]}
+                    </th>
+                  ))}
+                  <th scope="col" className="w-10">
+                    <span className="sr-only">{fm(dm.removeRow, { row: "" })}</span>
                   </th>
-                ))}
-                <th scope="col" className="w-10">
-                  <span className="sr-only">{fm(dm.removeRow, { row: "" })}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, index) => {
-                const problems = problemsOf(index);
-                const bad = new Set(problems.map((p) => FIELD_COLUMN[p.field] ?? "contact"));
-                return (
-                  <tr
-                    key={row.key}
-                    data-row={index + 1}
-                    data-invalid={problems.length ? "" : undefined}
-                    className="border-t border-border align-top"
-                  >
-                    {COLUMNS.map((column) => (
-                      <td
-                        key={column}
-                        className="py-1 pe-1"
-                        data-invalid={bad.has(column) || undefined}
-                      >
-                        <Input
-                          aria-label={fm(dm.cell, { column: headers[column], row: index + 1 })}
-                          aria-invalid={bad.has(column) || undefined}
-                          value={row[column]}
-                          numeric={column === "total" || column === "outstanding"}
-                          inputMode={
-                            column === "total" || column === "outstanding" ? "decimal" : undefined
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, index) => {
+                  const problems = problemsOf(index);
+                  const bad = new Set(problems.map((p) => FIELD_COLUMN[p.field] ?? "contact"));
+                  return (
+                    <tr
+                      key={row.key}
+                      data-row={index + 1}
+                      data-invalid={problems.length ? "" : undefined}
+                      className="border-t border-border align-top"
+                    >
+                      {COLUMNS.map((column) => (
+                        <td
+                          key={column}
+                          className="py-1 pe-1"
+                          data-invalid={bad.has(column) || undefined}
+                        >
+                          <Input
+                            aria-label={fm(dm.cell, { column: headers[column], row: index + 1 })}
+                            aria-invalid={bad.has(column) || undefined}
+                            value={row[column]}
+                            numeric={column === "total" || column === "outstanding"}
+                            inputMode={
+                              column === "total" || column === "outstanding" ? "decimal" : undefined
+                            }
+                            onChange={(e) => set(index, column, e.target.value)}
+                            onPaste={(e) => onPaste(e, index, column)}
+                          />
+                        </td>
+                      ))}
+                      <td className="py-1">
+                        <IconButton
+                          label={fm(dm.removeRow, { row: index + 1 })}
+                          icon={<CloseIcon />}
+                          variant="ghost"
+                          onClick={() =>
+                            setRows((all) =>
+                              all.length > 1 ? all.filter((_, i) => i !== index) : [emptyRow()],
+                            )
                           }
-                          onChange={(e) => set(index, column, e.target.value)}
-                          onPaste={(e) => onPaste(e, index, column)}
                         />
                       </td>
-                    ))}
-                    <td className="py-1">
-                      <IconButton
-                        label={fm(dm.removeRow, { row: index + 1 })}
-                        icon={<CloseIcon />}
-                        variant="ghost"
-                        onClick={() =>
-                          setRows((all) =>
-                            all.length > 1 ? all.filter((_, i) => i !== index) : [emptyRow()],
-                          )
-                        }
-                      />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           <ul className="text-xs text-fg-danger" data-problems="">
             {results.flatMap((result) =>
               result.errors.map((problem) => (
@@ -337,75 +339,77 @@ export function DocumentsGrid({
         </div>
       )}
 
-      <table className="w-full text-sm" data-saved={kind}>
-        <caption className="pb-1 text-start font-semibold text-fg">
-          {fm(dm.saved, { kind })}
-        </caption>
-        <thead>
-          <tr className="text-xs text-fg-muted">
-            <th scope="col" className="py-1 text-start">
-              {headers.contact}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {headers.number}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {headers.date}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {headers.total}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {headers.outstanding}
-            </th>
-            <th scope="col" className="w-24">
-              <span className="sr-only">{fm(dm.remove)}</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {documents.length === 0 ? (
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" data-saved={kind}>
+          <caption className="pb-1 text-start font-semibold text-fg">
+            {fm(dm.saved, { kind })}
+          </caption>
+          <thead>
+            <tr className="text-xs text-fg-muted">
+              <th scope="col" className="py-1 text-start">
+                {headers.contact}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {headers.number}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {headers.date}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {headers.total}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {headers.outstanding}
+              </th>
+              <th scope="col" className="w-24">
+                <span className="sr-only">{fm(dm.remove)}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {documents.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="py-2 text-fg-muted">
+                  {fm(dm.none)}
+                </td>
+              </tr>
+            ) : (
+              documents.map((doc) => {
+                const number = kind === "invoice" ? doc.number : doc.supplier_invoice_no;
+                return (
+                  <tr key={doc.id} className="border-t border-border" data-document={doc.id}>
+                    <td className="py-1">{doc.contact?.name}</td>
+                    <td className="py-1">{number}</td>
+                    <td className="py-1">{formatDate(doc.date, { locale })}</td>
+                    <td className="py-1 text-end tabular-nums">{money(doc.total)}</td>
+                    <td className="py-1 text-end tabular-nums">{money(doc.outstanding)}</td>
+                    <td className="py-1 text-end">
+                      {readOnly ? null : (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={busy}
+                          aria-label={fm(dm.removeNamed, { number })}
+                          onClick={() => remove(doc.id)}
+                        >
+                          {fm(dm.remove)}
+                        </Button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+          <tfoot>
             <tr>
-              <td colSpan={6} className="py-2 text-fg-muted">
-                {fm(dm.none)}
+              <td colSpan={6} className="pt-2 text-xs text-fg-muted" data-owed={owed}>
+                {fm(dm.totalOwed, { count: documents.length, amount: money(owed) })}
               </td>
             </tr>
-          ) : (
-            documents.map((doc) => {
-              const number = kind === "invoice" ? doc.number : doc.supplier_invoice_no;
-              return (
-                <tr key={doc.id} className="border-t border-border" data-document={doc.id}>
-                  <td className="py-1">{doc.contact?.name}</td>
-                  <td className="py-1">{number}</td>
-                  <td className="py-1">{formatDate(doc.date, { locale })}</td>
-                  <td className="py-1 text-end tabular-nums">{money(doc.total)}</td>
-                  <td className="py-1 text-end tabular-nums">{money(doc.outstanding)}</td>
-                  <td className="py-1 text-end">
-                    {readOnly ? null : (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        disabled={busy}
-                        aria-label={fm(dm.removeNamed, { number })}
-                        onClick={() => remove(doc.id)}
-                      >
-                        {fm(dm.remove)}
-                      </Button>
-                    )}
-                  </td>
-                </tr>
-              );
-            })
-          )}
-        </tbody>
-        <tfoot>
-          <tr>
-            <td colSpan={6} className="pt-2 text-xs text-fg-muted" data-owed={owed}>
-              {fm(dm.totalOwed, { count: documents.length, amount: money(owed) })}
-            </td>
-          </tr>
-        </tfoot>
-      </table>
+          </tfoot>
+        </table>
+      </div>
     </div>
   );
 }

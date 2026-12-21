@@ -315,72 +315,76 @@ export function PayRunList({ org }: Readonly<{ org: string }>) {
               <p role="status" className="text-sm text-fg-muted">
                 {fm(lsm.results, { shown: rows.length, total: page.count })}
               </p>
-              <table className="w-full text-left text-sm" data-pay-runs="">
-                <caption className="sr-only">{fm(lsm.caption)}</caption>
-                <thead>
-                  <tr className="border-b border-border text-fg-muted">
-                    {[
-                      lsm.colNumber,
-                      lsm.colType,
-                      lsm.colSchedule,
-                      lsm.colPeriod,
-                      lsm.colPayDate,
-                      lsm.colEmployees,
-                      lsm.colGross,
-                      lsm.colNet,
-                      lsm.colStatus,
-                    ].map((header, index) => (
-                      <th
-                        key={header.id}
-                        scope="col"
-                        className={`py-2 pr-3 font-medium ${index >= 5 && index <= 7 ? "text-right" : ""}`}
-                      >
-                        {fm(header)}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={row.id} className="border-b border-border" data-run-row={row.number}>
-                      <th scope="row" className="py-2 pr-3">
-                        <Link
-                          href={`/o/${org}/payroll/runs/${row.id}`}
-                          className="font-semibold text-fg underline"
-                          aria-label={fm(lsm.openRun, { number: row.number })}
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full text-left text-sm" data-pay-runs="">
+                  <caption className="sr-only">{fm(lsm.caption)}</caption>
+                  <thead>
+                    <tr className="border-b border-border text-fg-muted">
+                      {[
+                        lsm.colNumber,
+                        lsm.colType,
+                        lsm.colSchedule,
+                        lsm.colPeriod,
+                        lsm.colPayDate,
+                        lsm.colEmployees,
+                        lsm.colGross,
+                        lsm.colNet,
+                        lsm.colStatus,
+                      ].map((header, index) => (
+                        <th
+                          key={header.id}
+                          scope="col"
+                          className={`py-2 pr-3 font-medium ${index >= 5 && index <= 7 ? "text-right" : ""}`}
                         >
-                          {row.number}
-                        </Link>
-                      </th>
-                      <td className="py-2 pr-3 text-fg">{fm(lsm.type, { type: row.run_type })}</td>
-                      <td className="py-2 pr-3 text-fg">{row.schedule?.name ?? ""}</td>
-                      <td className="py-2 pr-3 text-fg">
-                        {formatPeriod(locale, row.period_start, row.period_end)}
-                      </td>
-                      <td className="py-2 pr-3 text-fg">{formatDay(locale, row.pay_date)}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-fg">
-                        {row.employees ?? 0}
-                      </td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-fg">
-                        {formatMoney(locale, row.gross)}
-                      </td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-fg">
-                        {formatMoney(locale, row.net)}
-                      </td>
-                      <td className="py-2">
-                        <span className="flex flex-wrap items-center gap-2">
-                          <PayRunStatusChip status={row.status} />
-                          {row.stale ? (
-                            <span className="text-xs font-medium text-fg-warning">
-                              {fm(lsm.stale)}
-                            </span>
-                          ) : null}
-                        </span>
-                      </td>
+                          {fm(header)}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr key={row.id} className="border-b border-border" data-run-row={row.number}>
+                        <th scope="row" className="py-2 pr-3">
+                          <Link
+                            href={`/o/${org}/payroll/runs/${row.id}`}
+                            className="font-semibold text-fg underline"
+                            aria-label={fm(lsm.openRun, { number: row.number })}
+                          >
+                            {row.number}
+                          </Link>
+                        </th>
+                        <td className="py-2 pr-3 text-fg">
+                          {fm(lsm.type, { type: row.run_type })}
+                        </td>
+                        <td className="py-2 pr-3 text-fg">{row.schedule?.name ?? ""}</td>
+                        <td className="py-2 pr-3 text-fg">
+                          {formatPeriod(locale, row.period_start, row.period_end)}
+                        </td>
+                        <td className="py-2 pr-3 text-fg">{formatDay(locale, row.pay_date)}</td>
+                        <td className="py-2 pr-3 text-right tabular-nums text-fg">
+                          {row.employees ?? 0}
+                        </td>
+                        <td className="py-2 pr-3 text-right tabular-nums text-fg">
+                          {formatMoney(locale, row.gross)}
+                        </td>
+                        <td className="py-2 pr-3 text-right tabular-nums text-fg">
+                          {formatMoney(locale, row.net)}
+                        </td>
+                        <td className="py-2">
+                          <span className="flex flex-wrap items-center gap-2">
+                            <PayRunStatusChip status={row.status} />
+                            {row.stale ? (
+                              <span className="text-xs font-medium text-fg-warning">
+                                {fm(lsm.stale)}
+                              </span>
+                            ) : null}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </>
           ) : null}
         </>

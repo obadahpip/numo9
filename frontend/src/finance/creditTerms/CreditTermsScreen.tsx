@@ -74,7 +74,7 @@ function DiscountsTab({
   }
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3">
         <div className="rounded-md border border-border p-3" data-tile="captured">
           <p className="text-sm text-fg-muted">{fm(sc.tileCaptured)}</p>
           <p className="text-xl font-semibold tabular-nums">{money(data.captured)}</p>
@@ -93,56 +93,58 @@ function DiscountsTab({
           <p className="text-sm text-fg-muted">{fm(sc.tileShareNote)}</p>
         </div>
       </div>
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-border">
-            <th scope="col" className="py-2 pr-4">
-              {data.group_by === "month" ? fm(sc.colMonth) : fm(sc.colContact)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {fm(sc.colCapturedCount)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {fm(sc.colCaptured)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {fm(sc.colMissedCount)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {fm(sc.colMissed)}
-            </th>
-            <th scope="col" className="py-2 text-right">
-              {fm(sc.colShare)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {groups.map((g) => (
-            <tr key={g.key} className="border-b border-border" data-group={g.key}>
-              <th scope="row" className="py-2 pr-4 font-normal">
-                {g.label}
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-border">
+              <th scope="col" className="py-2 pr-4">
+                {data.group_by === "month" ? fm(sc.colMonth) : fm(sc.colContact)}
               </th>
-              <td className="py-2 pr-4 text-right tabular-nums">{g.captured_count}</td>
-              <td className="py-2 pr-4 text-right tabular-nums">{money(g.captured)}</td>
-              <td className="py-2 pr-4 text-right tabular-nums">{g.missed_count}</td>
-              <td className="py-2 pr-4 text-right tabular-nums">{money(g.missed)}</td>
-              <td className="py-2 text-right tabular-nums">{share(g.share)}</td>
+              <th scope="col" className="py-2 pr-4 text-right">
+                {fm(sc.colCapturedCount)}
+              </th>
+              <th scope="col" className="py-2 pr-4 text-right">
+                {fm(sc.colCaptured)}
+              </th>
+              <th scope="col" className="py-2 pr-4 text-right">
+                {fm(sc.colMissedCount)}
+              </th>
+              <th scope="col" className="py-2 pr-4 text-right">
+                {fm(sc.colMissed)}
+              </th>
+              <th scope="col" className="py-2 text-right">
+                {fm(sc.colShare)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="font-semibold" data-total="">
-            <th scope="row" className="py-2 pr-4">
-              {fm(sc.total)}
-            </th>
-            <td className="py-2 pr-4 text-right tabular-nums">{data.captured_count}</td>
-            <td className="py-2 pr-4 text-right tabular-nums">{money(data.captured)}</td>
-            <td className="py-2 pr-4 text-right tabular-nums">{data.missed_count}</td>
-            <td className="py-2 pr-4 text-right tabular-nums">{money(data.missed)}</td>
-            <td className="py-2 text-right tabular-nums">{share(data.share)}</td>
-          </tr>
-        </tfoot>
-      </table>
+          </thead>
+          <tbody>
+            {groups.map((g) => (
+              <tr key={g.key} className="border-b border-border" data-group={g.key}>
+                <th scope="row" className="py-2 pr-4 font-normal">
+                  {g.label}
+                </th>
+                <td className="py-2 pr-4 text-right tabular-nums">{g.captured_count}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{money(g.captured)}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{g.missed_count}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{money(g.missed)}</td>
+                <td className="py-2 text-right tabular-nums">{share(g.share)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="font-semibold" data-total="">
+              <th scope="row" className="py-2 pr-4">
+                {fm(sc.total)}
+              </th>
+              <td className="py-2 pr-4 text-right tabular-nums">{data.captured_count}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{money(data.captured)}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{data.missed_count}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{money(data.missed)}</td>
+              <td className="py-2 text-right tabular-nums">{share(data.share)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
       <TieOut
         difference={data.tieout.difference}
         text={fm(sc.tieoutDiscount, {
@@ -172,57 +174,59 @@ function InterestTab({ data }: Readonly<{ data: InterestAnalytics }>) {
   const accounts = data.tieout.accounts.map((a) => `${a.code} ${a.name}`).join(", ");
   return (
     <div className="flex flex-col gap-4">
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-border">
-            <th scope="col" className="py-2 pr-4">
-              {received ? fm(sc.colSupplier) : fm(sc.colCustomer)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {received ? fm(sc.colBills) : fm(sc.colInvoices)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {received ? fm(sc.colRecords) : fm(sc.colCharged)}
-            </th>
-            <th scope="col" className="py-2 pr-4 text-right">
-              {fm(sc.colAmount)}
-            </th>
-            {received ? (
-              <th scope="col" className="py-2 text-right">
-                {fm(sc.colNonDeductible)}
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-border">
+              <th scope="col" className="py-2 pr-4">
+                {received ? fm(sc.colSupplier) : fm(sc.colCustomer)}
               </th>
-            ) : null}
-          </tr>
-        </thead>
-        <tbody>
-          {data.groups.map((g) => (
-            <tr key={g.key} className="border-b border-border" data-group={g.key}>
-              <th scope="row" className="py-2 pr-4 font-normal">
-                {g.label}
+              <th scope="col" className="py-2 pr-4 text-right">
+                {received ? fm(sc.colBills) : fm(sc.colInvoices)}
               </th>
-              <td className="py-2 pr-4 text-right tabular-nums">{g.documents}</td>
-              <td className="py-2 pr-4 text-right tabular-nums">{g.items}</td>
-              <td className="py-2 pr-4 text-right tabular-nums">{money(g.amount)}</td>
+              <th scope="col" className="py-2 pr-4 text-right">
+                {received ? fm(sc.colRecords) : fm(sc.colCharged)}
+              </th>
+              <th scope="col" className="py-2 pr-4 text-right">
+                {fm(sc.colAmount)}
+              </th>
               {received ? (
-                <td className="py-2 text-right tabular-nums">{money(g.non_deductible)}</td>
+                <th scope="col" className="py-2 text-right">
+                  {fm(sc.colNonDeductible)}
+                </th>
               ) : null}
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="font-semibold" data-total="">
-            <th scope="row" className="py-2 pr-4">
-              {fm(sc.total)}
-            </th>
-            <td className="py-2 pr-4 text-right tabular-nums">{data.documents}</td>
-            <td className="py-2 pr-4 text-right tabular-nums">{data.items}</td>
-            <td className="py-2 pr-4 text-right tabular-nums">{money(data.total)}</td>
-            {received ? (
-              <td className="py-2 text-right tabular-nums">{money(data.non_deductible)}</td>
-            ) : null}
-          </tr>
-        </tfoot>
-      </table>
+          </thead>
+          <tbody>
+            {data.groups.map((g) => (
+              <tr key={g.key} className="border-b border-border" data-group={g.key}>
+                <th scope="row" className="py-2 pr-4 font-normal">
+                  {g.label}
+                </th>
+                <td className="py-2 pr-4 text-right tabular-nums">{g.documents}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{g.items}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{money(g.amount)}</td>
+                {received ? (
+                  <td className="py-2 text-right tabular-nums">{money(g.non_deductible)}</td>
+                ) : null}
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="font-semibold" data-total="">
+              <th scope="row" className="py-2 pr-4">
+                {fm(sc.total)}
+              </th>
+              <td className="py-2 pr-4 text-right tabular-nums">{data.documents}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{data.items}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{money(data.total)}</td>
+              {received ? (
+                <td className="py-2 text-right tabular-nums">{money(data.non_deductible)}</td>
+              ) : null}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
       <TieOut
         difference={data.tieout.difference}
         text={fm(sc.tieoutInterest, {

@@ -27,54 +27,56 @@ export function JournalPreview({ preview }: { preview: Preview }) {
   }
   const total = preview.amount.startsWith("-") ? preview.amount.slice(1) : preview.amount;
   return (
-    <table className="w-full text-sm" data-testid="corporate-journal-preview">
-      <caption className="text-start font-semibold">
-        {fm(m.journalHeading, { date: day(preview.date) })}
-      </caption>
-      <thead>
-        <tr className="text-fg-muted">
-          <th scope="col" className="text-start">
-            {fm(m.colAccount)}
-          </th>
-          <th scope="col" className="text-start">
-            {fm(m.colCategory)}
-          </th>
-          <th scope="col" className="text-end">
-            {fm(m.colDebit)}
-          </th>
-          <th scope="col" className="text-end">
-            {fm(m.colCredit)}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {preview.lines.map((line, index) => (
-          <tr key={index} className="border-t border-border" data-account={line.account?.code}>
-            <td>
-              {line.account
-                ? fm(m.accountLine, { code: line.account.code, name: line.account.name })
-                : fm(m.none)}
-            </td>
-            <td>{line.category ? fm(m.categoryProvision) : fm(m.none)}</td>
-            <td className="text-end tabular-nums">
-              {line.debit === "0.00" ? "" : money(line.debit)}
-            </td>
-            <td className="text-end tabular-nums">
-              {line.credit === "0.00" ? "" : money(line.credit)}
-            </td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm" data-testid="corporate-journal-preview">
+        <caption className="text-start font-semibold">
+          {fm(m.journalHeading, { date: day(preview.date) })}
+        </caption>
+        <thead>
+          <tr className="text-fg-muted">
+            <th scope="col" className="text-start">
+              {fm(m.colAccount)}
+            </th>
+            <th scope="col" className="text-start">
+              {fm(m.colCategory)}
+            </th>
+            <th scope="col" className="text-end">
+              {fm(m.colDebit)}
+            </th>
+            <th scope="col" className="text-end">
+              {fm(m.colCredit)}
+            </th>
           </tr>
-        ))}
-      </tbody>
-      <tfoot>
-        <tr className="border-t-2 border-border font-bold">
-          <th scope="row" className="text-start" colSpan={2}>
-            {fm(m.totals)}
-          </th>
-          <td className="text-end tabular-nums">{money(total)}</td>
-          <td className="text-end tabular-nums">{money(total)}</td>
-        </tr>
-      </tfoot>
-    </table>
+        </thead>
+        <tbody>
+          {preview.lines.map((line, index) => (
+            <tr key={index} className="border-t border-border" data-account={line.account?.code}>
+              <td>
+                {line.account
+                  ? fm(m.accountLine, { code: line.account.code, name: line.account.name })
+                  : fm(m.none)}
+              </td>
+              <td>{line.category ? fm(m.categoryProvision) : fm(m.none)}</td>
+              <td className="text-end tabular-nums">
+                {line.debit === "0.00" ? "" : money(line.debit)}
+              </td>
+              <td className="text-end tabular-nums">
+                {line.credit === "0.00" ? "" : money(line.credit)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="border-t-2 border-border font-bold">
+            <th scope="row" className="text-start" colSpan={2}>
+              {fm(m.totals)}
+            </th>
+            <td className="text-end tabular-nums">{money(total)}</td>
+            <td className="text-end tabular-nums">{money(total)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   );
 }
 

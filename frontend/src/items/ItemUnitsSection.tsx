@@ -245,53 +245,55 @@ export function ItemUnitsSection({
             {fm(um.catalogueLink)}
           </Link>
         </div>
-        <table className="w-full text-sm" data-conversions="">
-          <thead>
-            <tr className="border-b border-border text-fg-muted">
-              <th scope="col" className="py-2 text-start">
-                {fm(um.conversions)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(um.scope)}
-              </th>
-              <th scope="col" className="py-2 text-end">
-                <span className="sr-only">{fm(um.actions)}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {conversions.length === 0 ? (
-              <tr>
-                <td colSpan={3} className="py-2 text-fg-muted">
-                  {fm(um.noConversions)}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-conversions="">
+            <thead>
+              <tr className="border-b border-border text-fg-muted">
+                <th scope="col" className="py-2 text-start">
+                  {fm(um.conversions)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(um.scope)}
+                </th>
+                <th scope="col" className="py-2 text-end">
+                  <span className="sr-only">{fm(um.actions)}</span>
+                </th>
               </tr>
-            ) : (
-              conversions.map((c) => (
-                <tr key={c.id} className="border-b border-border">
-                  <td className="py-2 tabular-nums" translate="no">
-                    {c.label}
-                  </td>
-                  <td className="py-2">
-                    {c.scope === "item" ? fm(um.scopeItem) : fm(um.scopeGlobal)}
-                  </td>
-                  <td className="py-2 text-end">
-                    {c.scope === "item" ? (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        aria-label={fm(um.removeConversion, { conversion: c.label })}
-                        onClick={() => void removeConversion(c)}
-                      >
-                        {fm(um.remove)}
-                      </Button>
-                    ) : null}
+            </thead>
+            <tbody>
+              {conversions.length === 0 ? (
+                <tr>
+                  <td colSpan={3} className="py-2 text-fg-muted">
+                    {fm(um.noConversions)}
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                conversions.map((c) => (
+                  <tr key={c.id} className="border-b border-border">
+                    <td className="py-2 tabular-nums" translate="no">
+                      {c.label}
+                    </td>
+                    <td className="py-2">
+                      {c.scope === "item" ? fm(um.scopeItem) : fm(um.scopeGlobal)}
+                    </td>
+                    <td className="py-2 text-end">
+                      {c.scope === "item" ? (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          aria-label={fm(um.removeConversion, { conversion: c.label })}
+                          onClick={() => void removeConversion(c)}
+                        >
+                          {fm(um.remove)}
+                        </Button>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
         {itemId ? (
           <div className="grid items-end gap-2 md:grid-cols-5" data-add-conversion="">
             <div className="flex flex-col gap-1">

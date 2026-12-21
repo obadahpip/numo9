@@ -139,49 +139,53 @@ export function RunStubsScreen({ org, runId, initialStub, renderActions }: Reado
           {data.run.posted && data.stubs.length === 0 ? (
             <p className="text-sm text-fg-muted">{fm(sm.none)}</p>
           ) : (
-            <table className="w-full text-sm" aria-labelledby={`${id}-title`}>
-              <thead>
-                <tr className="text-left text-xs text-fg-muted">
-                  <th scope="col">{fm(sm.colEmployee)}</th>
-                  <th scope="col" className="text-right">
-                    {fm(sm.colNet)}
-                  </th>
-                  <th scope="col">{fm(sm.colVersion)}</th>
-                  <th scope="col">{fm(sm.colLanguage)}</th>
-                  <th scope="col">{fm(sm.colStatus)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((row) => (
-                  <tr
-                    key={row.id}
-                    className={`border-t border-border ${row.id === selected ? "bg-surface-raised" : ""}`}
-                    aria-selected={row.id === selected}
-                  >
-                    <th scope="row" className="py-2 text-left">
-                      <button
-                        type="button"
-                        className="min-h-11 text-left font-semibold text-fg-link underline"
-                        aria-label={fm(sm.open, { name: row.worker.name })}
-                        onClick={() => setSelected(row.id)}
-                      >
-                        {row.worker.name}
-                      </button>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" aria-labelledby={`${id}-title`}>
+                <thead>
+                  <tr className="text-left text-xs text-fg-muted">
+                    <th scope="col">{fm(sm.colEmployee)}</th>
+                    <th scope="col" className="text-right">
+                      {fm(sm.colNet)}
                     </th>
-                    <td className="py-2 text-right tabular-nums">{formatMoney(locale, row.net)}</td>
-                    <td className="py-2">
-                      {row.version > 1
-                        ? fm(sm.reissued, { version: row.version })
-                        : fm(sm.version, { version: row.version })}
-                    </td>
-                    <td className="py-2 uppercase">{row.language.slice(0, 2)}</td>
-                    <td className="py-2" title={row.error || undefined}>
-                      {row.status_label}
-                    </td>
+                    <th scope="col">{fm(sm.colVersion)}</th>
+                    <th scope="col">{fm(sm.colLanguage)}</th>
+                    <th scope="col">{fm(sm.colStatus)}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {shown.map((row) => (
+                    <tr
+                      key={row.id}
+                      className={`border-t border-border ${row.id === selected ? "bg-surface-raised" : ""}`}
+                      aria-selected={row.id === selected}
+                    >
+                      <th scope="row" className="py-2 text-left">
+                        <button
+                          type="button"
+                          className="min-h-11 text-left font-semibold text-fg-link underline"
+                          aria-label={fm(sm.open, { name: row.worker.name })}
+                          onClick={() => setSelected(row.id)}
+                        >
+                          {row.worker.name}
+                        </button>
+                      </th>
+                      <td className="py-2 text-right tabular-nums">
+                        {formatMoney(locale, row.net)}
+                      </td>
+                      <td className="py-2">
+                        {row.version > 1
+                          ? fm(sm.reissued, { version: row.version })
+                          : fm(sm.version, { version: row.version })}
+                      </td>
+                      <td className="py-2 uppercase">{row.language.slice(0, 2)}</td>
+                      <td className="py-2" title={row.error || undefined}>
+                        {row.status_label}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
         <div>

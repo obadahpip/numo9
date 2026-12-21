@@ -152,27 +152,29 @@ export function ActivityHeatmap({ org, locale }: { org: string; locale: AppLocal
       </div>
       {table ? (
         data.days.length ? (
-          <table id={`${ids}-table`} className="w-full max-w-md text-sm" data-heatmap-table="">
-            <caption className="pb-1 text-start text-sm text-fg-muted">{summary}</caption>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(am.dayColumn)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(am.actionsColumn)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.days.map((d) => (
-                <tr key={d.date} className="border-t border-border">
-                  <td className="py-1">{day(d.date)}</td>
-                  <td className="py-1 text-end tabular-nums">{d.count}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table id={`${ids}-table`} className="w-full max-w-md text-sm" data-heatmap-table="">
+              <caption className="pb-1 text-start text-sm text-fg-muted">{summary}</caption>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(am.dayColumn)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(am.actionsColumn)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.days.map((d) => (
+                  <tr key={d.date} className="border-t border-border">
+                    <td className="py-1">{day(d.date)}</td>
+                    <td className="py-1 text-end tabular-nums">{d.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <div id={`${ids}-table`}>
             <EmptyState title={fm(am.noActivity)} compact />
@@ -185,34 +187,36 @@ export function ActivityHeatmap({ org, locale }: { org: string; locale: AppLocal
           {fm(am.peopleTitle)}
         </h3>
         {data.people.length ? (
-          <table className="w-full max-w-xl text-sm" data-heatmap-people="">
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(am.person)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(am.actionsColumn)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(am.lastColumn)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.people.map((p) => (
-                <tr key={p.id} className="border-t border-border" data-person={p.id}>
-                  <td className="py-1">{p.name}</td>
-                  <td className="py-1 text-end tabular-nums">{p.count}</td>
-                  <td className="py-1 text-end">
-                    {p.last
-                      ? formatDate(new Date(p.last), { locale, timeZone: data.time_zone })
-                      : ""}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full max-w-xl text-sm" data-heatmap-people="">
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(am.person)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(am.actionsColumn)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(am.lastColumn)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.people.map((p) => (
+                  <tr key={p.id} className="border-t border-border" data-person={p.id}>
+                    <td className="py-1">{p.name}</td>
+                    <td className="py-1 text-end tabular-nums">{p.count}</td>
+                    <td className="py-1 text-end">
+                      {p.last
+                        ? formatDate(new Date(p.last), { locale, timeZone: data.time_zone })
+                        : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <p className="text-sm text-fg-muted">{fm(am.noActivity)}</p>
         )}

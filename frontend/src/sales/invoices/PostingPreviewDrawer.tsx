@@ -62,37 +62,39 @@ export function PostingPreviewDrawer({ org, id, open, onOpenChange }: PostingPre
           {journal.problem ?? fm(im.postingIncomplete)}
         </p>
       ) : (
-        <table className="w-full text-sm" data-posting-preview="">
-          <thead>
-            <tr className="text-fg-muted">
-              <th className="py-1 text-start font-medium">{fm(im.account)}</th>
-              <th className="py-1 text-end font-medium">{fm(im.debit)}</th>
-              <th className="py-1 text-end font-medium">{fm(im.credit)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {journal.lines.map((row, index) => (
-              <tr key={`${row.account}-${index}`} className="border-t border-border" data-row="">
-                <td className="py-1">
-                  {fm(im.accountName, { code: row.account, name: row.name })}
-                </td>
-                <td className="py-1 text-end tabular-nums">
-                  {cents(row.debit) ? money(cents(row.debit)) : ""}
-                </td>
-                <td className="py-1 text-end tabular-nums">
-                  {cents(row.credit) ? money(cents(row.credit)) : ""}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-posting-preview="">
+            <thead>
+              <tr className="text-fg-muted">
+                <th className="py-1 text-start font-medium">{fm(im.account)}</th>
+                <th className="py-1 text-end font-medium">{fm(im.debit)}</th>
+                <th className="py-1 text-end font-medium">{fm(im.credit)}</th>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="border-t-2 border-border font-semibold">
-              <td className="py-1">{fm(im.totalRow)}</td>
-              <td className="py-1 text-end tabular-nums">{money(debit)}</td>
-              <td className="py-1 text-end tabular-nums">{money(credit)}</td>
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {journal.lines.map((row, index) => (
+                <tr key={`${row.account}-${index}`} className="border-t border-border" data-row="">
+                  <td className="py-1">
+                    {fm(im.accountName, { code: row.account, name: row.name })}
+                  </td>
+                  <td className="py-1 text-end tabular-nums">
+                    {cents(row.debit) ? money(cents(row.debit)) : ""}
+                  </td>
+                  <td className="py-1 text-end tabular-nums">
+                    {cents(row.credit) ? money(cents(row.credit)) : ""}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="border-t-2 border-border font-semibold">
+                <td className="py-1">{fm(im.totalRow)}</td>
+                <td className="py-1 text-end tabular-nums">{money(debit)}</td>
+                <td className="py-1 text-end tabular-nums">{money(credit)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       )}
     </Drawer>
   );

@@ -177,36 +177,42 @@ export function RemittanceDetailScreen({ org, id }: Readonly<{ org: string; id: 
             <dt className="text-fg">{fm(rmm.employees)}</dt>
             <dd className="text-end font-semibold text-fg">{item.employee_count}</dd>
           </dl>
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="text-fg-muted">
-                <th scope="col" className="p-1 text-start">
-                  {fm(rmm.colComponent)}
-                </th>
-                <th scope="col" className="p-1 text-end">
-                  {fm(rmm.colEmployee)}
-                </th>
-                <th scope="col" className="p-1 text-end">
-                  {fm(rmm.colEmployer)}
-                </th>
-                <th scope="col" className="p-1 text-end">
-                  {fm(rmm.colTotal)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {item.components.map((c) => (
-                <tr key={c.key} className="border-t border-border">
-                  <th scope="row" className="p-1 text-start font-normal text-fg">
-                    {c.label}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="text-fg-muted">
+                  <th scope="col" className="p-1 text-start">
+                    {fm(rmm.colComponent)}
                   </th>
-                  <td className="p-1 text-end">{c.employee === null ? DASH : money(c.employee)}</td>
-                  <td className="p-1 text-end">{c.employer === null ? DASH : money(c.employer)}</td>
-                  <td className="p-1 text-end font-semibold">{money(c.total)}</td>
+                  <th scope="col" className="p-1 text-end">
+                    {fm(rmm.colEmployee)}
+                  </th>
+                  <th scope="col" className="p-1 text-end">
+                    {fm(rmm.colEmployer)}
+                  </th>
+                  <th scope="col" className="p-1 text-end">
+                    {fm(rmm.colTotal)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {item.components.map((c) => (
+                  <tr key={c.key} className="border-t border-border">
+                    <th scope="row" className="p-1 text-start font-normal text-fg">
+                      {c.label}
+                    </th>
+                    <td className="p-1 text-end">
+                      {c.employee === null ? DASH : money(c.employee)}
+                    </td>
+                    <td className="p-1 text-end">
+                      {c.employer === null ? DASH : money(c.employer)}
+                    </td>
+                    <td className="p-1 text-end font-semibold">{money(c.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
             <dt className="font-semibold text-fg">{fm(rmm.amount)}</dt>
             <dd data-amount className="text-end font-semibold text-fg">

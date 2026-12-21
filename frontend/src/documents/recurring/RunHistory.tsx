@@ -100,60 +100,62 @@ export function RunHistory<R extends HistoryRun>({
       {page.results.length === 0 ? (
         <p className="text-sm text-fg-muted">{labels.empty}</p>
       ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {labels.date}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {labels.outcome}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {labels.document}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {labels.total}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((run) => {
-              const made = documentOf(run);
-              return (
-                <tr
-                  key={run.date}
-                  className="border-t border-border align-top"
-                  data-run={run.status}
-                >
-                  <td className="py-2 tabular-nums">{formatDate(run.date, { locale })}</td>
-                  <td className="py-2">
-                    <Badge tone={run.status === "created" ? "success" : "warning"}>
-                      {labels.runStatus(run.status)}
-                    </Badge>
-                    {run.message ? (
-                      <p className="mt-1 text-xs text-fg-muted" data-run-reason="">
-                        {run.message}
-                      </p>
-                    ) : null}
-                  </td>
-                  <td className="py-2">
-                    {made ? (
-                      <Link href={made.url} className="text-fg-link underline">
-                        {made.number || labels.draft}
-                      </Link>
-                    ) : (
-                      NONE
-                    )}
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {made ? formatMoney(made.total, { locale }) : ""}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {labels.date}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {labels.outcome}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {labels.document}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {labels.total}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.results.map((run) => {
+                const made = documentOf(run);
+                return (
+                  <tr
+                    key={run.date}
+                    className="border-t border-border align-top"
+                    data-run={run.status}
+                  >
+                    <td className="py-2 tabular-nums">{formatDate(run.date, { locale })}</td>
+                    <td className="py-2">
+                      <Badge tone={run.status === "created" ? "success" : "warning"}>
+                        {labels.runStatus(run.status)}
+                      </Badge>
+                      {run.message ? (
+                        <p className="mt-1 text-xs text-fg-muted" data-run-reason="">
+                          {run.message}
+                        </p>
+                      ) : null}
+                    </td>
+                    <td className="py-2">
+                      {made ? (
+                        <Link href={made.url} className="text-fg-link underline">
+                          {made.number || labels.draft}
+                        </Link>
+                      ) : (
+                        NONE
+                      )}
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {made ? formatMoney(made.total, { locale }) : ""}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       {page.pages > 1 ? (
         <div className="flex gap-2">

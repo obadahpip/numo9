@@ -137,42 +137,47 @@ export function OrganisationsScreen() {
           <p className="text-sm text-fg-muted" role="status">
             {fm(m.summary, { count: page.count })}
           </p>
-          <table className="w-full text-sm" aria-label={fm(m.title)}>
-            <thead>
-              <tr className="border-b border-border text-start text-xs text-fg-muted">
-                <th className="py-2 text-start">{fm(m.name)}</th>
-                <th className="py-2 text-start">{fm(m.status)}</th>
-                <th className="py-2 text-start">{fm(m.package)}</th>
-                <th className="py-2 text-start">{fm(m.province)}</th>
-                <th className="py-2 text-start">{fm(m.created)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {page.results.map((row) => (
-                <tr key={row.id} className="border-b border-border" data-org={row.id}>
-                  <td className="py-2">
-                    <Link
-                      href={`/console/organisations/${row.id}`}
-                      className="font-semibold text-fg underline"
-                    >
-                      {row.name}
-                    </Link>
-                    {row.is_demo ? (
-                      <span className="ms-2 rounded-full border border-border px-2 text-xs">
-                        {fm(m.demo)}
-                      </span>
-                    ) : null}
-                  </td>
-                  <td className="py-2">{row.status}</td>
-                  <td className="py-2">{row.package || fm(m.none)}</td>
-                  <td className="py-2">{row.province || fm(m.none)}</td>
-                  <td className="py-2">
-                    {formatDate(new Date(row.created_at), { locale, timeZone: "America/Toronto" })}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-label={fm(m.title)}>
+              <thead>
+                <tr className="border-b border-border text-start text-xs text-fg-muted">
+                  <th className="py-2 text-start">{fm(m.name)}</th>
+                  <th className="py-2 text-start">{fm(m.status)}</th>
+                  <th className="py-2 text-start">{fm(m.package)}</th>
+                  <th className="py-2 text-start">{fm(m.province)}</th>
+                  <th className="py-2 text-start">{fm(m.created)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {page.results.map((row) => (
+                  <tr key={row.id} className="border-b border-border" data-org={row.id}>
+                    <td className="py-2">
+                      <Link
+                        href={`/console/organisations/${row.id}`}
+                        className="font-semibold text-fg underline"
+                      >
+                        {row.name}
+                      </Link>
+                      {row.is_demo ? (
+                        <span className="ms-2 rounded-full border border-border px-2 text-xs">
+                          {fm(m.demo)}
+                        </span>
+                      ) : null}
+                    </td>
+                    <td className="py-2">{row.status}</td>
+                    <td className="py-2">{row.package || fm(m.none)}</td>
+                    <td className="py-2">{row.province || fm(m.none)}</td>
+                    <td className="py-2">
+                      {formatDate(new Date(row.created_at), {
+                        locale,
+                        timeZone: "America/Toronto",
+                      })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className="flex items-center gap-2">
             <Button
               size="sm"

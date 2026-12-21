@@ -231,95 +231,102 @@ export function ApprovalInbox({ org }: { org: string }) {
   else if (!rows.length) body = <p className="text-sm text-fg-muted">{fm(lim.empty, { tab })}</p>;
   else
     body = (
-      <table className="w-full border-collapse text-sm" aria-label={fm(lim.grid)} data-inbox="">
-        <thead>
-          <tr className="border-b border-border-strong text-start">
-            {deciding ? (
-              <th scope="col" className="w-10 p-2">
-                <input
-                  type="checkbox"
-                  aria-label={fm(lim.selectAll)}
-                  checked={allChosen}
-                  onChange={(event) =>
-                    setSelected(event.target.checked ? new Set(rows.map((r) => r.id)) : new Set())
-                  }
-                  className="h-5 w-5"
-                />
-              </th>
-            ) : null}
-            {[lim.employee, lim.type, lim.dates, lim.workingDays, lim.balanceAfter, lim.flags].map(
-              (label) => (
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full border-collapse text-sm" aria-label={fm(lim.grid)} data-inbox="">
+          <thead>
+            <tr className="border-b border-border-strong text-start">
+              {deciding ? (
+                <th scope="col" className="w-10 p-2">
+                  <input
+                    type="checkbox"
+                    aria-label={fm(lim.selectAll)}
+                    checked={allChosen}
+                    onChange={(event) =>
+                      setSelected(event.target.checked ? new Set(rows.map((r) => r.id)) : new Set())
+                    }
+                    className="h-5 w-5"
+                  />
+                </th>
+              ) : null}
+              {[
+                lim.employee,
+                lim.type,
+                lim.dates,
+                lim.workingDays,
+                lim.balanceAfter,
+                lim.flags,
+              ].map((label) => (
                 <th key={label.id} scope="col" className="p-2 text-start font-medium">
                   {fm(label)}
                 </th>
-              ),
-            )}
-            <th scope="col" className="p-2 text-start font-medium">
-              {fm(deciding ? lim.submitted : lim.decision)}
-            </th>
-          </tr>
-        </thead>
-        <tbody onKeyDown={onRowsKey}>
-          {rows.map((r, n) => {
-            const isChosen = selected.has(r.id);
-            const negative = r.flags.after !== null && Number(r.flags.after) < 0;
-            return (
-              <tr
-                key={r.id}
-                ref={(node) => {
-                  rowRefs.current[n] = node;
-                }}
-                tabIndex={n === focusRow ? 0 : -1}
-                aria-selected={deciding ? isChosen : undefined}
-                onFocus={() => setFocusRow(n)}
-                data-request={r.id}
-                className={`border-b border-border outline-offset-[-2px] ${isChosen ? "bg-surface-accent-subtle" : ""}`}
-              >
-                {deciding ? (
+              ))}
+              <th scope="col" className="p-2 text-start font-medium">
+                {fm(deciding ? lim.submitted : lim.decision)}
+              </th>
+            </tr>
+          </thead>
+          <tbody onKeyDown={onRowsKey}>
+            {rows.map((r, n) => {
+              const isChosen = selected.has(r.id);
+              const negative = r.flags.after !== null && Number(r.flags.after) < 0;
+              return (
+                <tr
+                  key={r.id}
+                  ref={(node) => {
+                    rowRefs.current[n] = node;
+                  }}
+                  tabIndex={n === focusRow ? 0 : -1}
+                  aria-selected={deciding ? isChosen : undefined}
+                  onFocus={() => setFocusRow(n)}
+                  data-request={r.id}
+                  className={`border-b border-border outline-offset-[-2px] ${isChosen ? "bg-surface-accent-subtle" : ""}`}
+                >
+                  {deciding ? (
+                    <td className="p-2">
+                      <input
+                        type="checkbox"
+                        tabIndex={-1}
+                        aria-label={fm(lim.selectRow, { name: r.worker.name, dates: range(r) })}
+                        checked={isChosen}
+                        onChange={() => toggle(r.id)}
+                        className="h-5 w-5"
+                      />
+                    </td>
+                  ) : null}
+                  <td className="p-2 font-medium">{r.worker.name}</td>
                   <td className="p-2">
-                    <input
-                      type="checkbox"
-                      tabIndex={-1}
-                      aria-label={fm(lim.selectRow, { name: r.worker.name, dates: range(r) })}
-                      checked={isChosen}
-                      onChange={() => toggle(r.id)}
-                      className="h-5 w-5"
-                    />
+                    <span aria-hidden="true">{TYPE_ICON[r.policy.leave_type]} </span>
+                    {fm(lm.type, { type: r.policy.leave_type })}
                   </td>
-                ) : null}
-                <td className="p-2 font-medium">{r.worker.name}</td>
-                <td className="p-2">
-                  <span aria-hidden="true">{TYPE_ICON[r.policy.leave_type]} </span>
-                  {fm(lm.type, { type: r.policy.leave_type })}
-                </td>
-                <td className="p-2">{range(r)}</td>
-                <td className="p-2">{r.days}</td>
-                <td className={`p-2 ${negative ? "font-semibold text-fg-danger" : ""}`}>
-                  {days(r.flags.after)}
-                </td>
-                <td className="p-2 text-fg-warning" data-flags="">
-                  {flags(r).map((text, k) => (
-                    <span key={k} className="block">
-                      <span aria-hidden="true">{GLYPH.warning}</span>
-                      {text}
-                    </span>
-                  ))}
-                </td>
-                <td className="p-2">
-                  {deciding
-                    ? r.submitted_at
-                      ? shortDate(r.submitted_at.slice(0, 10), locale)
-                      : ""
-                    : fm(lim.decided, {
-                        status: fm(lm.status, { status: r.status }),
-                        reason: r.decision_reason || "none",
-                      })}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                  <td className="p-2">{range(r)}</td>
+                  <td className="p-2">{r.days}</td>
+                  <td className={`p-2 ${negative ? "font-semibold text-fg-danger" : ""}`}>
+                    {days(r.flags.after)}
+                  </td>
+                  <td className="p-2 text-fg-warning" data-flags="">
+                    {flags(r).map((text, k) => (
+                      <span key={k} className="block">
+                        <span aria-hidden="true">{GLYPH.warning}</span>
+                        {text}
+                      </span>
+                    ))}
+                  </td>
+                  <td className="p-2">
+                    {deciding
+                      ? r.submitted_at
+                        ? shortDate(r.submitted_at.slice(0, 10), locale)
+                        : ""
+                      : fm(lim.decided, {
+                          status: fm(lm.status, { status: r.status }),
+                          reason: r.decision_reason || "none",
+                        })}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     );
 
   const names = chosen.slice(0, 3).map((r) => r.worker.name);

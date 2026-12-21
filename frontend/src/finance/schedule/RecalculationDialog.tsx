@@ -323,103 +323,107 @@ function Diff({
       <p className="text-sm" data-testid="diff-kept">
         {fm(dm.kept, { count: preview.kept, from: preview.from_n })}
       </p>
-      <table className="w-full text-sm" data-testid="diff-totals">
-        <thead>
-          <tr>
-            <th scope="col" className="text-start">
-              {fm(dm.colWhat)}
-            </th>
-            <th scope="col" className="text-end">
-              {fm(dm.colBefore)}
-            </th>
-            <th scope="col" className="text-end">
-              {fm(dm.colAfter)}
-            </th>
-            <th scope="col" className="text-end">
-              {fm(dm.colDifference)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row" className="text-start font-normal">
-              {fm(dm.totalsPayment)}
-            </th>
-            <td className="text-end tabular-nums">{diff.before.count}</td>
-            <td className="text-end tabular-nums">{diff.after.count}</td>
-            <td className="text-end tabular-nums">{diff.delta.count}</td>
-          </tr>
-          <tr>
-            <th scope="row" className="text-start font-normal">
-              {fm(dm.totalsInterest)}
-            </th>
-            <td className="text-end tabular-nums">{money(diff.before.total_interest)}</td>
-            <td className="text-end tabular-nums">{money(diff.after.total_interest)}</td>
-            <td className="text-end tabular-nums">{money(diff.delta.total_interest)}</td>
-          </tr>
-          <tr>
-            <th scope="row" className="text-start font-normal">
-              {fm(dm.totalsPayoff)}
-            </th>
-            <td className="text-end tabular-nums">{date(diff.before.payoff_date)}</td>
-            <td className="text-end tabular-nums">{date(diff.after.payoff_date)}</td>
-            <td className="text-end tabular-nums">
-              {days === null
-                ? fm(dm.none)
-                : days < 0
-                  ? fm(dm.payoffSooner, { days: -days })
-                  : fm(dm.payoffDays, { days })}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" data-testid="diff-totals">
+          <thead>
+            <tr>
+              <th scope="col" className="text-start">
+                {fm(dm.colWhat)}
+              </th>
+              <th scope="col" className="text-end">
+                {fm(dm.colBefore)}
+              </th>
+              <th scope="col" className="text-end">
+                {fm(dm.colAfter)}
+              </th>
+              <th scope="col" className="text-end">
+                {fm(dm.colDifference)}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" className="text-start font-normal">
+                {fm(dm.totalsPayment)}
+              </th>
+              <td className="text-end tabular-nums">{diff.before.count}</td>
+              <td className="text-end tabular-nums">{diff.after.count}</td>
+              <td className="text-end tabular-nums">{diff.delta.count}</td>
+            </tr>
+            <tr>
+              <th scope="row" className="text-start font-normal">
+                {fm(dm.totalsInterest)}
+              </th>
+              <td className="text-end tabular-nums">{money(diff.before.total_interest)}</td>
+              <td className="text-end tabular-nums">{money(diff.after.total_interest)}</td>
+              <td className="text-end tabular-nums">{money(diff.delta.total_interest)}</td>
+            </tr>
+            <tr>
+              <th scope="row" className="text-start font-normal">
+                {fm(dm.totalsPayoff)}
+              </th>
+              <td className="text-end tabular-nums">{date(diff.before.payoff_date)}</td>
+              <td className="text-end tabular-nums">{date(diff.after.payoff_date)}</td>
+              <td className="text-end tabular-nums">
+                {days === null
+                  ? fm(dm.none)
+                  : days < 0
+                    ? fm(dm.payoffSooner, { days: -days })
+                    : fm(dm.payoffDays, { days })}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p className="text-sm font-semibold" data-testid="diff-interest">
         {saved >= 0
           ? fm(dm.interestSaved, { amount: money(diff.interest_saved) })
           : fm(dm.interestAdded, { amount: money(String(-saved)) })}
       </p>
-      <table className="w-full text-sm" aria-label={fm(dm.changedRows)}>
-        <thead>
-          <tr>
-            <th scope="col" className="text-end">
-              {fm(dm.colNumber)}
-            </th>
-            <th scope="col" className="text-start">
-              {fm(dm.colDate)}
-            </th>
-            <th scope="col" className="text-end">
-              {fm(dm.colPayment)}
-            </th>
-            <th scope="col" className="text-end">
-              {fm(dm.colInterest)}
-            </th>
-            <th scope="col" className="text-start">
-              {fm(dm.colChange)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map((change) => {
-            const line = change.after ?? change.before!;
-            const pair = (field: "payment" | "interest") =>
-              change.before && change.after
-                ? fm(dm.beforeAfter, {
-                    before: money(change.before[field]),
-                    after: money(change.after[field]),
-                  })
-                : money(line[field]);
-            return (
-              <tr key={change.n} className="border-s-4 border-border-strong">
-                <td className="ps-2 text-end tabular-nums">{change.n}</td>
-                <td>{date(line.date)}</td>
-                <td className="text-end tabular-nums">{pair("payment")}</td>
-                <td className="text-end tabular-nums">{pair("interest")}</td>
-                <td>{fm(dm.changeKind, { kind: change.kind })}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" aria-label={fm(dm.changedRows)}>
+          <thead>
+            <tr>
+              <th scope="col" className="text-end">
+                {fm(dm.colNumber)}
+              </th>
+              <th scope="col" className="text-start">
+                {fm(dm.colDate)}
+              </th>
+              <th scope="col" className="text-end">
+                {fm(dm.colPayment)}
+              </th>
+              <th scope="col" className="text-end">
+                {fm(dm.colInterest)}
+              </th>
+              <th scope="col" className="text-start">
+                {fm(dm.colChange)}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((change) => {
+              const line = change.after ?? change.before!;
+              const pair = (field: "payment" | "interest") =>
+                change.before && change.after
+                  ? fm(dm.beforeAfter, {
+                      before: money(change.before[field]),
+                      after: money(change.after[field]),
+                    })
+                  : money(line[field]);
+              return (
+                <tr key={change.n} className="border-s-4 border-border-strong">
+                  <td className="ps-2 text-end tabular-nums">{change.n}</td>
+                  <td>{date(line.date)}</td>
+                  <td className="text-end tabular-nums">{pair("payment")}</td>
+                  <td className="text-end tabular-nums">{pair("interest")}</td>
+                  <td>{fm(dm.changeKind, { kind: change.kind })}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       {diff.changes.length > SHOWN_CHANGES ? (
         <p className="text-xs text-fg-muted">
           {fm(dm.moreChanges, { count: diff.changes.length - SHOWN_CHANGES })}

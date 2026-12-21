@@ -116,7 +116,7 @@ export function BulkProgressDrawer({ job: initial, onClose, onFinished }: BulkPr
         <p className="text-xs text-fg-muted">
           {fm(m.progressLabel, { done: job.done, total: job.total })}
         </p>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {counters.map(([key, label, value]) => (
             <div key={key} className="rounded-md border border-border p-2" data-counter={key}>
               <dt className="text-xs text-fg-muted">{fm(label)}</dt>
@@ -156,28 +156,30 @@ export function BulkProgressDrawer({ job: initial, onClose, onFinished }: BulkPr
               ))}
             </div>
             {rows && rows.results.length ? (
-              <table className="w-full text-sm" data-bulk-results="">
-                <thead>
-                  <tr className="border-b border-border text-xs text-fg-muted">
-                    <th className="py-1 text-start">{fm(m.colOrganisation)}</th>
-                    <th className="py-1 text-start">{fm(m.colOutcome)}</th>
-                    <th className="py-1 text-start">{fm(m.colWhy)}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.results.map((row) => (
-                    <tr
-                      key={row.organisation.id}
-                      className="border-b border-border"
-                      data-outcome={row.outcome}
-                    >
-                      <td className="py-1">{row.organisation.name}</td>
-                      <td className="py-1">{fm(outcomeLabel[row.outcome])}</td>
-                      <td className="py-1 text-fg-muted">{row.message}</td>
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full text-sm" data-bulk-results="">
+                  <thead>
+                    <tr className="border-b border-border text-xs text-fg-muted">
+                      <th className="py-1 text-start">{fm(m.colOrganisation)}</th>
+                      <th className="py-1 text-start">{fm(m.colOutcome)}</th>
+                      <th className="py-1 text-start">{fm(m.colWhy)}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {rows.results.map((row) => (
+                      <tr
+                        key={row.organisation.id}
+                        className="border-b border-border"
+                        data-outcome={row.outcome}
+                      >
+                        <td className="py-1">{row.organisation.name}</td>
+                        <td className="py-1">{fm(outcomeLabel[row.outcome])}</td>
+                        <td className="py-1 text-fg-muted">{row.message}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             ) : rows ? (
               <p className="text-sm text-fg-muted">{fm(m.noResults)}</p>
             ) : null}

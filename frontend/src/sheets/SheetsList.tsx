@@ -183,63 +183,67 @@ export function SheetsList({ org }: { org: string }) {
         )
       ) : (
         <>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border-strong text-xs text-fg-muted">
-                <th scope="col" className="py-2 text-start">
-                  {fm(sm.name)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(sm.period)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(sm.tags)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(sm.template)}
-                </th>
-                <th scope="col" className="py-2 text-end">
-                  {fm(sm.tabsCount)}
-                </th>
-                <th scope="col" className="py-2 text-start ps-4">
-                  {fm(sm.updated)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {(rows ?? []).map((row) => (
-                <tr key={row.id} className="border-b border-border" data-sheet-row={row.id}>
-                  <td className="py-2">
-                    <Link
-                      className="font-semibold text-fg-link underline"
-                      href={`/o/${org}/accounting/sheets/${row.id}`}
-                    >
-                      {row.name}
-                    </Link>
-                  </td>
-                  <td className="py-2">
-                    {row.period_start || row.period_end
-                      ? fm(sm.periodRange, {
-                          start: date(row.period_start),
-                          end: date(row.period_end),
-                        })
-                      : null}
-                  </td>
-                  <td className="py-2">{row.tags.join(", ")}</td>
-                  <td className="py-2">{row.template_origin || fm(sm.blankSheet)}</td>
-                  <td className="py-2 text-end tabular-nums">{row.tab_count ?? row.tabs.length}</td>
-                  <td className="py-2 ps-4">
-                    {row.updated_by
-                      ? fm(sm.updatedBy, {
-                          when: formatDateTime(row.updated_at, { locale }),
-                          name: row.updated_by,
-                        })
-                      : formatDateTime(row.updated_at, { locale })}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border-strong text-xs text-fg-muted">
+                  <th scope="col" className="py-2 text-start">
+                    {fm(sm.name)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(sm.period)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(sm.tags)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(sm.template)}
+                  </th>
+                  <th scope="col" className="py-2 text-end">
+                    {fm(sm.tabsCount)}
+                  </th>
+                  <th scope="col" className="py-2 text-start ps-4">
+                    {fm(sm.updated)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(rows ?? []).map((row) => (
+                  <tr key={row.id} className="border-b border-border" data-sheet-row={row.id}>
+                    <td className="py-2">
+                      <Link
+                        className="font-semibold text-fg-link underline"
+                        href={`/o/${org}/accounting/sheets/${row.id}`}
+                      >
+                        {row.name}
+                      </Link>
+                    </td>
+                    <td className="py-2">
+                      {row.period_start || row.period_end
+                        ? fm(sm.periodRange, {
+                            start: date(row.period_start),
+                            end: date(row.period_end),
+                          })
+                        : null}
+                    </td>
+                    <td className="py-2">{row.tags.join(", ")}</td>
+                    <td className="py-2">{row.template_origin || fm(sm.blankSheet)}</td>
+                    <td className="py-2 text-end tabular-nums">
+                      {row.tab_count ?? row.tabs.length}
+                    </td>
+                    <td className="py-2 ps-4">
+                      {row.updated_by
+                        ? fm(sm.updatedBy, {
+                            when: formatDateTime(row.updated_at, { locale }),
+                            name: row.updated_by,
+                          })
+                        : formatDateTime(row.updated_at, { locale })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p role="status" className="text-xs text-fg-muted">
             {fm(sm.listCount, { shown: rows?.length ?? 0 })}
           </p>

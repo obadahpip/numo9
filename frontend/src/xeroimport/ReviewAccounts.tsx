@@ -161,120 +161,128 @@ export function ReviewAccounts({ org, batchId, onChanged }: ReviewAccountsProps)
       </div>
       <p aria-live="polite">{notice}</p>
       <p className="text-sm text-muted">{fm(xm.keyboard)}</p>
-      <table className="text-sm">
-        <caption className="text-left">{fm(xm.accountsCaption)}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{fm(xm.colAccount)}</th>
-            <th scope="col">{fm(xm.colSuggestions)}</th>
-            <th scope="col">{fm(xm.colDecision)}</th>
-          </tr>
-        </thead>
-        <tbody ref={body}>
-          {accounts.map((decision) => {
-            const suggestion = decision.suggestion;
-            const proposals = (suggestion.proposals as Proposal[] | undefined) ?? [];
-            const code = gifi[decision.source_key];
-            return (
-              <tr
-                key={decision.id}
-                data-row
-                tabIndex={0}
-                aria-label={fm(xm.accountRow, {
-                  code: decision.source_key,
-                  name: String(suggestion.name ?? fm(xm.split820)),
-                })}
-                onKeyDown={(event) => onRowKey(event, decision)}
-              >
-                <th scope="row">
-                  {decision.source_key} {String(suggestion.name ?? "")}
-                </th>
-                <td className="flex flex-wrap gap-1">
-                  {proposals.map((p, index) => (
-                    <Chip
-                      key={`${p.kind}-${index}`}
-                      id={`${ids}-${decision.id}-${index}`}
-                      label={fm(
-                        p.kind === "retype"
-                          ? xm.chipRetype
-                          : p.kind === "renumber"
-                            ? xm.chipRenumber
-                            : xm.chipPair,
-                        { to: String(p.to) },
-                      )}
-                      reason={p.reason}
-                    />
-                  ))}
-                  {suggestion.split ? (
-                    <Chip
-                      id={`${ids}-${decision.id}-split`}
-                      label={fm(xm.chipSplit)}
-                      reason={decision.reason}
-                    />
-                  ) : null}
-                  {code ? (
-                    <Chip
-                      id={`${ids}-${decision.id}-gifi`}
-                      label={fm(xm.chipGifi, {
-                        code: String(code.suggestion.gifi),
-                        confidence: Math.round(Number(code.suggestion.confidence) * 100),
-                      })}
-                      reason={code.reason}
-                    />
-                  ) : null}
-                  {!proposals.length && !suggestion.split ? <span>{decision.reason}</span> : null}
-                </td>
-                <td>
-                  {editing === decision.id ? (
-                    <div className="flex flex-wrap items-end gap-2">
-                      <label className="grid">
-                        {fm(xm.editCode)}
-                        <Input
-                          value={draft.code}
-                          onChange={(event) => setDraft({ ...draft, code: event.target.value })}
-                        />
-                      </label>
-                      <label className="grid">
-                        {fm(xm.editSubtype)}
-                        <Input
-                          value={draft.subtype}
-                          onChange={(event) => setDraft({ ...draft, subtype: event.target.value })}
-                        />
-                      </label>
-                      <Button
-                        onClick={() => {
-                          setEditing(null);
-                          void send({ action: "changed", ids: [decision.id], final: draft });
-                        }}
-                      >
-                        {fm(xm.save)}
-                      </Button>
-                    </div>
-                  ) : decision.decision !== "pending" ? (
-                    <Badge tone="success">{fm(STATE_LABELS[decision.decision])}</Badge>
-                  ) : (
-                    <div className="flex gap-1">
-                      <Button size="sm" onClick={() => decide(decision, "accepted")}>
-                        {fm(xm.accept)}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => decide(decision, "changed")}
-                      >
-                        {fm(xm.change)}
-                      </Button>
-                      <Button size="sm" variant="ghost" onClick={() => decide(decision, "skipped")}>
-                        {fm(xm.skip)}
-                      </Button>
-                    </div>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="text-sm">
+          <caption className="text-left">{fm(xm.accountsCaption)}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{fm(xm.colAccount)}</th>
+              <th scope="col">{fm(xm.colSuggestions)}</th>
+              <th scope="col">{fm(xm.colDecision)}</th>
+            </tr>
+          </thead>
+          <tbody ref={body}>
+            {accounts.map((decision) => {
+              const suggestion = decision.suggestion;
+              const proposals = (suggestion.proposals as Proposal[] | undefined) ?? [];
+              const code = gifi[decision.source_key];
+              return (
+                <tr
+                  key={decision.id}
+                  data-row
+                  tabIndex={0}
+                  aria-label={fm(xm.accountRow, {
+                    code: decision.source_key,
+                    name: String(suggestion.name ?? fm(xm.split820)),
+                  })}
+                  onKeyDown={(event) => onRowKey(event, decision)}
+                >
+                  <th scope="row">
+                    {decision.source_key} {String(suggestion.name ?? "")}
+                  </th>
+                  <td className="flex flex-wrap gap-1">
+                    {proposals.map((p, index) => (
+                      <Chip
+                        key={`${p.kind}-${index}`}
+                        id={`${ids}-${decision.id}-${index}`}
+                        label={fm(
+                          p.kind === "retype"
+                            ? xm.chipRetype
+                            : p.kind === "renumber"
+                              ? xm.chipRenumber
+                              : xm.chipPair,
+                          { to: String(p.to) },
+                        )}
+                        reason={p.reason}
+                      />
+                    ))}
+                    {suggestion.split ? (
+                      <Chip
+                        id={`${ids}-${decision.id}-split`}
+                        label={fm(xm.chipSplit)}
+                        reason={decision.reason}
+                      />
+                    ) : null}
+                    {code ? (
+                      <Chip
+                        id={`${ids}-${decision.id}-gifi`}
+                        label={fm(xm.chipGifi, {
+                          code: String(code.suggestion.gifi),
+                          confidence: Math.round(Number(code.suggestion.confidence) * 100),
+                        })}
+                        reason={code.reason}
+                      />
+                    ) : null}
+                    {!proposals.length && !suggestion.split ? <span>{decision.reason}</span> : null}
+                  </td>
+                  <td>
+                    {editing === decision.id ? (
+                      <div className="flex flex-wrap items-end gap-2">
+                        <label className="grid">
+                          {fm(xm.editCode)}
+                          <Input
+                            value={draft.code}
+                            onChange={(event) => setDraft({ ...draft, code: event.target.value })}
+                          />
+                        </label>
+                        <label className="grid">
+                          {fm(xm.editSubtype)}
+                          <Input
+                            value={draft.subtype}
+                            onChange={(event) =>
+                              setDraft({ ...draft, subtype: event.target.value })
+                            }
+                          />
+                        </label>
+                        <Button
+                          onClick={() => {
+                            setEditing(null);
+                            void send({ action: "changed", ids: [decision.id], final: draft });
+                          }}
+                        >
+                          {fm(xm.save)}
+                        </Button>
+                      </div>
+                    ) : decision.decision !== "pending" ? (
+                      <Badge tone="success">{fm(STATE_LABELS[decision.decision])}</Badge>
+                    ) : (
+                      <div className="flex gap-1">
+                        <Button size="sm" onClick={() => decide(decision, "accepted")}>
+                          {fm(xm.accept)}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => decide(decision, "changed")}
+                        >
+                          {fm(xm.change)}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => decide(decision, "skipped")}
+                        >
+                          {fm(xm.skip)}
+                        </Button>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

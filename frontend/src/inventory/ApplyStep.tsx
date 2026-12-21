@@ -222,62 +222,68 @@ export function ApplyStep({
           </p>
         ) : null}
         {rows.length ? (
-          <table className="w-full text-sm" data-testid="apply-preview">
-            <caption className="sr-only">{fm(pa.title)}</caption>
-            <thead>
-              <tr className="text-fg-muted">
-                <th scope="col" className="px-2 py-1 text-start">
-                  {fm(pa.colItem)}
-                </th>
-                <th scope="col" className="px-2 py-1 text-end">
-                  {fm(pa.colOld)}
-                </th>
-                <th scope="col" className="px-2 py-1 text-end">
-                  {fm(pa.colNew)}
-                </th>
-                <th scope="col" className="px-2 py-1 text-start">
-                  {fm(pa.colFrom)}
-                </th>
-                <th scope="col" className="px-2 py-1 text-start">
-                  {fm(pa.colOldEnds)}
-                </th>
-                <th scope="col" className="px-2 py-1 text-start">
-                  {fm(pa.colResult)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.item.id} className="border-t border-border" data-apply={row.item.code}>
-                  <th scope="row" className="px-2 py-1 text-start font-normal">
-                    {row.item.code} {row.item.name}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-testid="apply-preview">
+              <caption className="sr-only">{fm(pa.title)}</caption>
+              <thead>
+                <tr className="text-fg-muted">
+                  <th scope="col" className="px-2 py-1 text-start">
+                    {fm(pa.colItem)}
                   </th>
-                  <td className="px-2 py-1 text-end tabular-nums">
-                    {row.old_price === null ? fm(pa.noPrice) : money(row.old_price)}
-                  </td>
-                  <td className="px-2 py-1 text-end font-semibold tabular-nums">
-                    {money(row.new_price)}
-                  </td>
-                  <td className="px-2 py-1">{row.from}</td>
-                  <td className="px-2 py-1">{row.old_ends ?? fm(pm.notDefined)}</td>
-                  <td className="px-2 py-1">
-                    <Badge
-                      tone={
-                        row.outcome === "failed"
-                          ? "danger"
-                          : row.outcome === "skipped"
-                            ? "neutral"
-                            : "info"
-                      }
-                    >
-                      {fm(OUTCOMES[row.outcome])}
-                    </Badge>
-                    {row.reason ? <span className="ms-2 text-xs">{row.reason}</span> : null}
-                  </td>
+                  <th scope="col" className="px-2 py-1 text-end">
+                    {fm(pa.colOld)}
+                  </th>
+                  <th scope="col" className="px-2 py-1 text-end">
+                    {fm(pa.colNew)}
+                  </th>
+                  <th scope="col" className="px-2 py-1 text-start">
+                    {fm(pa.colFrom)}
+                  </th>
+                  <th scope="col" className="px-2 py-1 text-start">
+                    {fm(pa.colOldEnds)}
+                  </th>
+                  <th scope="col" className="px-2 py-1 text-start">
+                    {fm(pa.colResult)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr
+                    key={row.item.id}
+                    className="border-t border-border"
+                    data-apply={row.item.code}
+                  >
+                    <th scope="row" className="px-2 py-1 text-start font-normal">
+                      {row.item.code} {row.item.name}
+                    </th>
+                    <td className="px-2 py-1 text-end tabular-nums">
+                      {row.old_price === null ? fm(pa.noPrice) : money(row.old_price)}
+                    </td>
+                    <td className="px-2 py-1 text-end font-semibold tabular-nums">
+                      {money(row.new_price)}
+                    </td>
+                    <td className="px-2 py-1">{row.from}</td>
+                    <td className="px-2 py-1">{row.old_ends ?? fm(pm.notDefined)}</td>
+                    <td className="px-2 py-1">
+                      <Badge
+                        tone={
+                          row.outcome === "failed"
+                            ? "danger"
+                            : row.outcome === "skipped"
+                              ? "neutral"
+                              : "info"
+                        }
+                      >
+                        {fm(OUTCOMES[row.outcome])}
+                      </Badge>
+                      {row.reason ? <span className="ms-2 text-xs">{row.reason}</span> : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : null}
         {warned && !result ? (
           <p className="rounded-md border border-warning bg-surface-subtle p-2 text-sm" role="note">

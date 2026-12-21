@@ -114,31 +114,33 @@ export function RecurringPreview({
               })}
             </Badge>
           )}
-          <table className="w-full text-sm" data-preview-lines="">
-            <caption className="sr-only">{fm(rim.previewLines)}</caption>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(rim.previewDescription)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(rim.previewQuantity)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(rim.previewAmount)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {invoice.lines.map((line) => (
-                <tr key={line.position} className="border-t border-border">
-                  <td className="py-1">{line.description}</td>
-                  <td className="py-1 text-end tabular-nums">{Number(line.quantity)}</td>
-                  <td className="py-1 text-end tabular-nums">{money(line.net)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-preview-lines="">
+              <caption className="sr-only">{fm(rim.previewLines)}</caption>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(rim.previewDescription)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(rim.previewQuantity)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(rim.previewAmount)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {invoice.lines.map((line) => (
+                  <tr key={line.position} className="border-t border-border">
+                    <td className="py-1">{line.description}</td>
+                    <td className="py-1 text-end tabular-nums">{Number(line.quantity)}</td>
+                    <td className="py-1 text-end tabular-nums">{money(line.net)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm tabular-nums">
             <dt className="text-fg-muted">{fm(rim.previewSubtotal)}</dt>
             <dd className="text-end">{money(invoice.subtotal)}</dd>

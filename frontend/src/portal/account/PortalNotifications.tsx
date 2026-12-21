@@ -74,44 +74,46 @@ export function PortalNotifications() {
         {fm(pa.notificationsTitle)}
       </h2>
       <p className="text-sm text-fg-muted">{fm(pa.notificationsIntro)}</p>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-fg-muted">
-            <th scope="col" className="py-2">
-              {fm(pa.colEvent)}
-            </th>
-            <th scope="col">{fm(pa.colInApp)}</th>
-            <th scope="col">{fm(pa.colEmail)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr
-              key={row.event_type}
-              className="border-t border-border"
-              data-preference={row.event_type}
-            >
-              <th scope="row" className="py-3 pr-2 text-left font-medium">
-                {row.label}
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-fg-muted">
+              <th scope="col" className="py-2">
+                {fm(pa.colEvent)}
               </th>
-              <td>
-                <Switch
-                  checked={row.in_app}
-                  aria-label={fm(pa.inAppFor, { event: row.label })}
-                  onCheckedChange={(value) => void change(row, "in_app", value)}
-                />
-              </td>
-              <td>
-                <Switch
-                  checked={row.email}
-                  aria-label={fm(pa.emailFor, { event: row.label })}
-                  onCheckedChange={(value) => void change(row, "email", value)}
-                />
-              </td>
+              <th scope="col">{fm(pa.colInApp)}</th>
+              <th scope="col">{fm(pa.colEmail)}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr
+                key={row.event_type}
+                className="border-t border-border"
+                data-preference={row.event_type}
+              >
+                <th scope="row" className="py-3 pr-2 text-left font-medium">
+                  {row.label}
+                </th>
+                <td>
+                  <Switch
+                    checked={row.in_app}
+                    aria-label={fm(pa.inAppFor, { event: row.label })}
+                    onCheckedChange={(value) => void change(row, "in_app", value)}
+                  />
+                </td>
+                <td>
+                  <Switch
+                    checked={row.email}
+                    aria-label={fm(pa.emailFor, { event: row.label })}
+                    onCheckedChange={(value) => void change(row, "email", value)}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p role="status" className="text-sm text-fg-muted">
         {status}
       </p>

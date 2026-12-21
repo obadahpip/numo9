@@ -248,110 +248,112 @@ function StatementTable({ body, org }: { body: TaxStatementBody; org: string }) 
   const taxColumn = body.columns.findIndex((column) => column.key === "tax");
   return (
     <div className="flex flex-col gap-3">
-      <table className="w-full border-collapse text-sm" data-testid="tax-statement">
-        <caption className="sr-only">{body.header.title}</caption>
-        <thead>
-          <tr className="border-b border-border">
-            <th scope="col" className="px-3 py-2 text-start">
-              {fm(m.account)}
-            </th>
-            {body.columns.map((column, index) => (
-              <th
-                key={column.key}
-                scope="col"
-                className={`px-3 py-2 text-end ${index === taxColumn && width > 1 ? TAX_BOOK_ROW : ""}`}
-              >
-                {column.label}
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full border-collapse text-sm" data-testid="tax-statement">
+          <caption className="sr-only">{body.header.title}</caption>
+          <thead>
+            <tr className="border-b border-border">
+              <th scope="col" className="px-3 py-2 text-start">
+                {fm(m.account)}
               </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {body.rows.map((row) => {
-            if (row.kind === "section") {
-              return (
-                <tr key={row.key}>
-                  <th
-                    scope="rowgroup"
-                    colSpan={width + 1}
-                    className="px-3 pb-1 pt-4 text-start font-bold"
-                    style={{ paddingInlineStart: `${0.75 + row.level}rem` }}
-                  >
-                    {row.label}
-                  </th>
-                </tr>
-              );
-            }
-            const entries = body.explanations[row.key] ?? [];
-            const expandable = entries.length > 0 && row.key !== "income_tax";
-            const isOpen = open.has(row.key);
-            const strong = row.kind === "total";
-            return (
-              <Fragment key={row.key}>
-                <tr
-                  data-testid={`row-${row.key}`}
-                  className={`border-b border-border ${row.key === "income_tax" ? "bg-surface-warning" : ""}`}
+              {body.columns.map((column, index) => (
+                <th
+                  key={column.key}
+                  scope="col"
+                  className={`px-3 py-2 text-end ${index === taxColumn && width > 1 ? TAX_BOOK_ROW : ""}`}
                 >
-                  <th
-                    scope="row"
-                    className={`px-3 py-1.5 text-start ${strong ? "font-bold" : "font-normal"}`}
-                    style={{ paddingInlineStart: `${0.75 + row.level}rem` }}
-                  >
-                    <span className="flex items-center gap-2">
-                      {expandable ? (
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          aria-label={fm(m.expand, { line: row.label })}
-                          onClick={() => toggle(row.key)}
-                          className="rounded px-1 hover:bg-surface-muted"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`inline-block transition-transform ${isOpen ? "" : "-rotate-90"}`}
-                          >
-                            <ChevronDownIcon />
-                          </span>
-                        </button>
-                      ) : null}
-                      <span>{row.label}</span>
-                      {row.key === "income_tax" ? (
-                        <button
-                          type="button"
-                          aria-label={fm(m.taxInfo)}
-                          aria-expanded={popover}
-                          aria-controls="tax-popover"
-                          onClick={() => setPopover((value) => !value)}
-                          className="rounded-full px-1 hover:bg-surface-muted"
-                        >
-                          <span aria-hidden="true">{fm(m.infoMark)}</span>
-                        </button>
-                      ) : null}
-                    </span>
-                  </th>
-                  {row.values.map((value, index) => (
-                    <td
-                      key={index}
-                      className={`px-3 py-1.5 text-end tabular-nums ${strong ? "font-bold" : ""} ${index === taxColumn && width > 1 ? TAX_BOOK_ROW : ""}`}
+                  {column.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {body.rows.map((row) => {
+              if (row.kind === "section") {
+                return (
+                  <tr key={row.key}>
+                    <th
+                      scope="rowgroup"
+                      colSpan={width + 1}
+                      className="px-3 pb-1 pt-4 text-start font-bold"
+                      style={{ paddingInlineStart: `${0.75 + row.level}rem` }}
                     >
-                      {value === null ? "" : money(value)}
-                    </td>
-                  ))}
-                </tr>
-                {expandable && isOpen ? (
-                  <ExplanationRows
-                    entries={entries}
-                    body={body}
-                    org={org}
-                    width={width}
-                    rowKey={row.key}
-                  />
-                ) : null}
-              </Fragment>
-            );
-          })}
-        </tbody>
-      </table>
+                      {row.label}
+                    </th>
+                  </tr>
+                );
+              }
+              const entries = body.explanations[row.key] ?? [];
+              const expandable = entries.length > 0 && row.key !== "income_tax";
+              const isOpen = open.has(row.key);
+              const strong = row.kind === "total";
+              return (
+                <Fragment key={row.key}>
+                  <tr
+                    data-testid={`row-${row.key}`}
+                    className={`border-b border-border ${row.key === "income_tax" ? "bg-surface-warning" : ""}`}
+                  >
+                    <th
+                      scope="row"
+                      className={`px-3 py-1.5 text-start ${strong ? "font-bold" : "font-normal"}`}
+                      style={{ paddingInlineStart: `${0.75 + row.level}rem` }}
+                    >
+                      <span className="flex items-center gap-2">
+                        {expandable ? (
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-label={fm(m.expand, { line: row.label })}
+                            onClick={() => toggle(row.key)}
+                            className="rounded px-1 hover:bg-surface-muted"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`inline-block transition-transform ${isOpen ? "" : "-rotate-90"}`}
+                            >
+                              <ChevronDownIcon />
+                            </span>
+                          </button>
+                        ) : null}
+                        <span>{row.label}</span>
+                        {row.key === "income_tax" ? (
+                          <button
+                            type="button"
+                            aria-label={fm(m.taxInfo)}
+                            aria-expanded={popover}
+                            aria-controls="tax-popover"
+                            onClick={() => setPopover((value) => !value)}
+                            className="rounded-full px-1 hover:bg-surface-muted"
+                          >
+                            <span aria-hidden="true">{fm(m.infoMark)}</span>
+                          </button>
+                        ) : null}
+                      </span>
+                    </th>
+                    {row.values.map((value, index) => (
+                      <td
+                        key={index}
+                        className={`px-3 py-1.5 text-end tabular-nums ${strong ? "font-bold" : ""} ${index === taxColumn && width > 1 ? TAX_BOOK_ROW : ""}`}
+                      >
+                        {value === null ? "" : money(value)}
+                      </td>
+                    ))}
+                  </tr>
+                  {expandable && isOpen ? (
+                    <ExplanationRows
+                      entries={entries}
+                      body={body}
+                      org={org}
+                      width={width}
+                      rowKey={row.key}
+                    />
+                  ) : null}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       {popover ? (
         <TaxPopover
           line={body.tax_line}
@@ -415,51 +417,53 @@ function LossBlock({ body }: { body: TaxStatementBody }) {
       {block.rows.length === 0 ? (
         <p className="text-sm">{fm(m.lossNone)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className="py-1 text-start">
-                {fm(m.lossYear)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(m.lossCreated)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(m.lossApplied2)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(m.lossRemaining)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(m.lossExpires)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {block.rows.map((row) => (
-              <tr key={row.loss_year} className="border-b border-border">
-                <th scope="row" className="py-1 text-start font-normal">
-                  {row.pending ? fm(m.lossPending, { year: row.loss_year }) : row.loss_year}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-1 text-start">
+                  {fm(m.lossYear)}
                 </th>
-                <td className="py-1 text-end tabular-nums">{money(row.created)}</td>
-                <td className="py-1 text-end tabular-nums">{money(row.applied)}</td>
-                <td className="py-1 text-end tabular-nums">{money(row.remaining)}</td>
-                <td className="py-1 text-end">{row.expires}</td>
+                <th scope="col" className="py-1 text-end">
+                  {fm(m.lossCreated)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(m.lossApplied2)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(m.lossRemaining)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(m.lossExpires)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="font-bold">
-              <th scope="row" colSpan={3} className="py-1 text-start">
-                {fm(m.lossAvailable, { date: day(body.tax_year.end) })}
-              </th>
-              <td className="py-1 text-end tabular-nums" data-testid="loss-available">
-                {money(block.available)}
-              </td>
-              <td />
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row.loss_year} className="border-b border-border">
+                  <th scope="row" className="py-1 text-start font-normal">
+                    {row.pending ? fm(m.lossPending, { year: row.loss_year }) : row.loss_year}
+                  </th>
+                  <td className="py-1 text-end tabular-nums">{money(row.created)}</td>
+                  <td className="py-1 text-end tabular-nums">{money(row.applied)}</td>
+                  <td className="py-1 text-end tabular-nums">{money(row.remaining)}</td>
+                  <td className="py-1 text-end">{row.expires}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="font-bold">
+                <th scope="row" colSpan={3} className="py-1 text-start">
+                  {fm(m.lossAvailable, { date: day(body.tax_year.end) })}
+                </th>
+                <td className="py-1 text-end tabular-nums" data-testid="loss-available">
+                  {money(block.available)}
+                </td>
+                <td />
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       )}
     </section>
   );

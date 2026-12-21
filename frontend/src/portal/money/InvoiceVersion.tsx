@@ -114,54 +114,56 @@ export function InvoiceVersion({ id, revision }: { id: string; revision?: number
             {fm(pm.watermark)}
           </span>
         ) : null}
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-fg-muted">
-              <th scope="col" className="py-1">
-                {fm(pm.lineDescription)}
-              </th>
-              <th scope="col" className="text-right">
-                {fm(pm.lineQuantity)}
-              </th>
-              <th scope="col" className="text-right">
-                {fm(pm.lineAmount)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.lines.map((line, index) => (
-              <tr key={index} className="border-t border-border">
-                <td className="py-1">{line.description}</td>
-                <td className="text-right tabular-nums">{line.quantity}</td>
-                <td className="text-right tabular-nums">{money(line.amount)}</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            {data.subtotal !== null ? (
-              <tr className="border-t border-border">
-                <th scope="row" colSpan={2} className="py-1 text-right font-normal">
-                  {fm(pm.subtotal)}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-fg-muted">
+                <th scope="col" className="py-1">
+                  {fm(pm.lineDescription)}
                 </th>
-                <td className="text-right tabular-nums">{money(data.subtotal)}</td>
-              </tr>
-            ) : null}
-            {data.taxes.map((tax) => (
-              <tr key={tax.name}>
-                <th scope="row" colSpan={2} className="py-1 text-right font-normal">
-                  {tax.name}
+                <th scope="col" className="text-right">
+                  {fm(pm.lineQuantity)}
                 </th>
-                <td className="text-right tabular-nums">{money(tax.amount)}</td>
+                <th scope="col" className="text-right">
+                  {fm(pm.lineAmount)}
+                </th>
               </tr>
-            ))}
-            <tr className="border-t border-border-strong font-semibold">
-              <th scope="row" colSpan={2} className="py-1 text-right">
-                {fm(pm.total)}
-              </th>
-              <td className="text-right tabular-nums">{money(data.total)}</td>
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {data.lines.map((line, index) => (
+                <tr key={index} className="border-t border-border">
+                  <td className="py-1">{line.description}</td>
+                  <td className="text-right tabular-nums">{line.quantity}</td>
+                  <td className="text-right tabular-nums">{money(line.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              {data.subtotal !== null ? (
+                <tr className="border-t border-border">
+                  <th scope="row" colSpan={2} className="py-1 text-right font-normal">
+                    {fm(pm.subtotal)}
+                  </th>
+                  <td className="text-right tabular-nums">{money(data.subtotal)}</td>
+                </tr>
+              ) : null}
+              {data.taxes.map((tax) => (
+                <tr key={tax.name}>
+                  <th scope="row" colSpan={2} className="py-1 text-right font-normal">
+                    {tax.name}
+                  </th>
+                  <td className="text-right tabular-nums">{money(tax.amount)}</td>
+                </tr>
+              ))}
+              <tr className="border-t border-border-strong font-semibold">
+                <th scope="row" colSpan={2} className="py-1 text-right">
+                  {fm(pm.total)}
+                </th>
+                <td className="text-right tabular-nums">{money(data.total)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </article>
       {data.revisions.length > 1 ? (
         <section aria-labelledby="invoice-versions" className="flex flex-col gap-2">

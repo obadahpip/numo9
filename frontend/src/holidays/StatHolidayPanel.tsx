@@ -199,100 +199,102 @@ export function StatHolidayPanel({
         </p>
       ))}
       {panel.rows.length ? (
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">{fm(hm.panelCaption)}</caption>
-          <thead>
-            <tr className="border-b border-border text-fg-muted">
-              <th scope="col" className="p-2">
-                {fm(hm.colEmployee)}
-              </th>
-              <th scope="col" className="p-2">
-                {fm(hm.colProvince)}
-              </th>
-              <th scope="col" className="p-2">
-                {fm(hm.colEligible)}
-              </th>
-              <th scope="col" className="p-2">
-                {fm(hm.colFormula)}
-              </th>
-              <th scope="col" className="p-2 text-right">
-                {fm(hm.colHolidayPay)}
-              </th>
-              <th scope="col" className="p-2">
-                {fm(hm.colWorked)}
-              </th>
-              <th scope="col" className="p-2 text-right">
-                {fm(hm.colPremium)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {panel.rows.map((row) => (
-              <tr
-                key={`${row.worker.id}-${row.holiday}`}
-                data-panel-row={row.status}
-                className="border-b border-border align-top"
-              >
-                <th scope="row" className="p-2 font-medium text-fg">
-                  {row.worker.name}
-                  <span className="block font-normal text-fg-muted">{row.holiday_name}</span>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">{fm(hm.panelCaption)}</caption>
+            <thead>
+              <tr className="border-b border-border text-fg-muted">
+                <th scope="col" className="p-2">
+                  {fm(hm.colEmployee)}
                 </th>
-                <td className="p-2">{row.province}</td>
-                <td className="p-2">
-                  <span
-                    className={
-                      row.status === "eligible"
-                        ? "text-fg-success"
-                        : row.status === "pending"
-                          ? "text-fg-muted"
-                          : "text-fg-danger"
-                    }
-                  >
-                    {fm(hm.status, { status: row.status })}
-                  </span>
-                  {row.reasons.map((r) => (
-                    <span key={r.code} className="block text-fg-muted">
-                      {r.message}
+                <th scope="col" className="p-2">
+                  {fm(hm.colProvince)}
+                </th>
+                <th scope="col" className="p-2">
+                  {fm(hm.colEligible)}
+                </th>
+                <th scope="col" className="p-2">
+                  {fm(hm.colFormula)}
+                </th>
+                <th scope="col" className="p-2 text-right">
+                  {fm(hm.colHolidayPay)}
+                </th>
+                <th scope="col" className="p-2">
+                  {fm(hm.colWorked)}
+                </th>
+                <th scope="col" className="p-2 text-right">
+                  {fm(hm.colPremium)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {panel.rows.map((row) => (
+                <tr
+                  key={`${row.worker.id}-${row.holiday}`}
+                  data-panel-row={row.status}
+                  className="border-b border-border align-top"
+                >
+                  <th scope="row" className="p-2 font-medium text-fg">
+                    {row.worker.name}
+                    <span className="block font-normal text-fg-muted">{row.holiday_name}</span>
+                  </th>
+                  <td className="p-2">{row.province}</td>
+                  <td className="p-2">
+                    <span
+                      className={
+                        row.status === "eligible"
+                          ? "text-fg-success"
+                          : row.status === "pending"
+                            ? "text-fg-muted"
+                            : "text-fg-danger"
+                      }
+                    >
+                      {fm(hm.status, { status: row.status })}
                     </span>
-                  ))}
+                    {row.reasons.map((r) => (
+                      <span key={r.code} className="block text-fg-muted">
+                        {r.message}
+                      </span>
+                    ))}
+                  </td>
+                  <td className="p-2 font-mono text-xs">{row.formula}</td>
+                  <td className="p-2 text-right">
+                    {row.in_salary
+                      ? fm(hm.inSalary, { amount: money(row.computed ?? "0") })
+                      : money(row.holiday_pay)}
+                  </td>
+                  <td className="p-2">
+                    {editable ? (
+                      <AttendanceEditor org={org} run={runId} row={row} onSaved={saved} />
+                    ) : (
+                      row.hours_worked
+                    )}
+                  </td>
+                  <td className="p-2 text-right">
+                    {money(row.premium)}
+                    {row.premium_formula ? (
+                      <span className="block text-xs text-fg-muted">{row.premium_formula}</span>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="font-semibold text-fg">
+                <th scope="row" colSpan={4} className="p-2">
+                  {fm(hm.total)}
+                </th>
+                <td className="p-2 text-right" data-total-holiday-pay="">
+                  {money(panel.totals.holiday_pay)}
                 </td>
-                <td className="p-2 font-mono text-xs">{row.formula}</td>
-                <td className="p-2 text-right">
-                  {row.in_salary
-                    ? fm(hm.inSalary, { amount: money(row.computed ?? "0") })
-                    : money(row.holiday_pay)}
-                </td>
-                <td className="p-2">
-                  {editable ? (
-                    <AttendanceEditor org={org} run={runId} row={row} onSaved={saved} />
-                  ) : (
-                    row.hours_worked
-                  )}
-                </td>
-                <td className="p-2 text-right">
-                  {money(row.premium)}
-                  {row.premium_formula ? (
-                    <span className="block text-xs text-fg-muted">{row.premium_formula}</span>
-                  ) : null}
+                <td />
+                <td className="p-2 text-right" data-total-premium="">
+                  {money(panel.totals.premium)}
                 </td>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="font-semibold text-fg">
-              <th scope="row" colSpan={4} className="p-2">
-                {fm(hm.total)}
-              </th>
-              <td className="p-2 text-right" data-total-holiday-pay="">
-                {money(panel.totals.holiday_pay)}
-              </td>
-              <td />
-              <td className="p-2 text-right" data-total-premium="">
-                {money(panel.totals.premium)}
-              </td>
-            </tr>
-          </tfoot>
-        </table>
+            </tfoot>
+          </table>
+        </div>
       ) : null}
       {panel.unconfirmed.length ? (
         <p

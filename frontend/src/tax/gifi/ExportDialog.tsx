@@ -55,44 +55,46 @@ export function TieOutSummary({ preview }: { preview: ExportPreview }) {
           </Badge>
         </span>
       </div>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-border-strong">
-            <th scope="col" className="py-1 text-start">
-              {fm(m.colLine)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(m.colTaxBook)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(m.colExport)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(m.colDifference)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {preview.tie_out.map((row) => (
-            <tr
-              key={row.key}
-              className="border-b border-border"
-              data-testid={`gifi-tie-${row.key}`}
-            >
-              <th scope="row" className="py-1 text-start font-normal">
-                {row.label}
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-border-strong">
+              <th scope="col" className="py-1 text-start">
+                {fm(m.colLine)}
               </th>
-              <td className="py-1 text-end tabular-nums">{money(row.tax_book)}</td>
-              <td className="py-1 text-end tabular-nums">{money(row.export)}</td>
-              <td
-                className={`py-1 text-end font-semibold tabular-nums ${row.difference === "0.00" ? "" : "text-fg-danger"}`}
-              >
-                {money(row.difference)}
-              </td>
+              <th scope="col" className="py-1 text-end">
+                {fm(m.colTaxBook)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(m.colExport)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(m.colDifference)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {preview.tie_out.map((row) => (
+              <tr
+                key={row.key}
+                className="border-b border-border"
+                data-testid={`gifi-tie-${row.key}`}
+              >
+                <th scope="row" className="py-1 text-start font-normal">
+                  {row.label}
+                </th>
+                <td className="py-1 text-end tabular-nums">{money(row.tax_book)}</td>
+                <td className="py-1 text-end tabular-nums">{money(row.export)}</td>
+                <td
+                  className={`py-1 text-end font-semibold tabular-nums ${row.difference === "0.00" ? "" : "text-fg-danger"}`}
+                >
+                  {money(row.difference)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p
         className={balanced ? "" : "font-semibold text-fg-danger"}
         data-testid="gifi-balance-check"

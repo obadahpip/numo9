@@ -164,50 +164,52 @@ function PreviewTable({ preview }: { preview: BulkPreview }) {
           {fm(m.skipped, { count: preview.counts.skipped })}
         </li>
       </ul>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-border text-xs text-fg-muted">
-            <th className="py-2 text-start">{fm(m.colOrganisation)}</th>
-            <th className="py-2 text-start">{fm(m.colChange)}</th>
-            <th className="py-2 text-start">{fm(m.colCurrent)}</th>
-            <th className="py-2 text-start">{fm(m.colNew)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {preview.lines.map((line) => {
-            const fields = diffText(line.before, line.after);
-            return (
-              <tr
-                key={line.organisation.id}
-                className="border-b border-border align-top"
-                data-line={line.status}
-              >
-                <td className="py-2 font-semibold">{line.organisation.name}</td>
-                <td className="py-2">
-                  {fm(status[line.status])}
-                  {line.message ? (
-                    <span className="block text-xs text-fg-muted">{line.message}</span>
-                  ) : null}
-                </td>
-                <td className="py-2">
-                  {fields.map((field) => (
-                    <span key={field.field} className="block">
-                      {field.before}
-                    </span>
-                  ))}
-                </td>
-                <td className="py-2">
-                  {fields.map((field) => (
-                    <span key={field.field} className="block font-semibold">
-                      {field.after}
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-border text-xs text-fg-muted">
+              <th className="py-2 text-start">{fm(m.colOrganisation)}</th>
+              <th className="py-2 text-start">{fm(m.colChange)}</th>
+              <th className="py-2 text-start">{fm(m.colCurrent)}</th>
+              <th className="py-2 text-start">{fm(m.colNew)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {preview.lines.map((line) => {
+              const fields = diffText(line.before, line.after);
+              return (
+                <tr
+                  key={line.organisation.id}
+                  className="border-b border-border align-top"
+                  data-line={line.status}
+                >
+                  <td className="py-2 font-semibold">{line.organisation.name}</td>
+                  <td className="py-2">
+                    {fm(status[line.status])}
+                    {line.message ? (
+                      <span className="block text-xs text-fg-muted">{line.message}</span>
+                    ) : null}
+                  </td>
+                  <td className="py-2">
+                    {fields.map((field) => (
+                      <span key={field.field} className="block">
+                        {field.before}
+                      </span>
+                    ))}
+                  </td>
+                  <td className="py-2">
+                    {fields.map((field) => (
+                      <span key={field.field} className="block font-semibold">
+                        {field.after}
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <p className="text-xs text-fg-muted">
         {fm(m.showing, { shown: preview.lines.length, total: preview.total })}
       </p>

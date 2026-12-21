@@ -219,50 +219,54 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
       <p role="status" className="text-sm text-fg-success">
         {notice}
       </p>
-      <table className="w-full text-sm" data-payments="">
-        <caption className="text-start font-semibold text-fg">
-          {fm(pbm.paymentsCaption, { count: live.length })}
-        </caption>
-        <thead>
-          <tr className="text-xs text-fg-muted">
-            <th scope="col" className="py-1 text-start">
-              {fm(pbm.bill)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(pbm.supplier)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(pbm.paymentStatus)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(pbm.discountColumn)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(pbm.payAmount)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {batch.payments.map((p) => (
-            <tr key={p.id} className="border-t border-border" data-payment={p.id}>
-              <td className="py-2">
-                <Link href={p.bill.url} className="text-fg-link underline">
-                  {p.bill.number || p.bill.supplier_invoice_no}
-                </Link>
-                {p.cheque ? (
-                  <span className="ms-2 text-xs text-fg-muted">
-                    {fm(pbm.chequeNumber, { number: p.cheque })}
-                  </span>
-                ) : null}
-              </td>
-              <td className="py-2">{p.supplier.name}</td>
-              <td className="py-2">{fm(pbm.paymentState, { status: p.status })}</td>
-              <td className="py-2 text-end tabular-nums">{formatMoney(p.discount, { locale })}</td>
-              <td className="py-2 text-end tabular-nums">{formatMoney(p.amount, { locale })}</td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" data-payments="">
+          <caption className="text-start font-semibold text-fg">
+            {fm(pbm.paymentsCaption, { count: live.length })}
+          </caption>
+          <thead>
+            <tr className="text-xs text-fg-muted">
+              <th scope="col" className="py-1 text-start">
+                {fm(pbm.bill)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(pbm.supplier)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(pbm.paymentStatus)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(pbm.discountColumn)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(pbm.payAmount)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {batch.payments.map((p) => (
+              <tr key={p.id} className="border-t border-border" data-payment={p.id}>
+                <td className="py-2">
+                  <Link href={p.bill.url} className="text-fg-link underline">
+                    {p.bill.number || p.bill.supplier_invoice_no}
+                  </Link>
+                  {p.cheque ? (
+                    <span className="ms-2 text-xs text-fg-muted">
+                      {fm(pbm.chequeNumber, { number: p.cheque })}
+                    </span>
+                  ) : null}
+                </td>
+                <td className="py-2">{p.supplier.name}</td>
+                <td className="py-2">{fm(pbm.paymentState, { status: p.status })}</td>
+                <td className="py-2 text-end tabular-nums">
+                  {formatMoney(p.discount, { locale })}
+                </td>
+                <td className="py-2 text-end tabular-nums">{formatMoney(p.amount, { locale })}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -493,101 +493,103 @@ function BatchDialog({
             </Button>
           </div>
         ) : null}
-        <table className="w-full text-sm text-fg">
-          <thead>
-            <tr>
-              <th className={header}>{fm(tm.batchNumber)}</th>
-              {incoming ? (
-                <>
-                  <th className={header}>{fm(tm.mfgDate)}</th>
-                  <th className={header}>{fm(tm.expiryDate)}</th>
-                </>
-              ) : (
-                <>
-                  <th className={header}>{fm(tm.expiryDate)}</th>
-                  <th className={header}>{fm(tm.available)}</th>
-                </>
-              )}
-              <th className={header}>{fm(tm.batchQty)}</th>
-              <th className={header}>
-                <span className="sr-only">{fm(tm.remove, { number: "" })}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, index) => (
-              <tr key={index} className="border-t border-border" data-batch-row="">
-                <td className="px-2 py-1">
-                  <Input
-                    aria-label={fm(tm.cellLabel, { column: fm(tm.batchNumber), row: index + 1 })}
-                    value={row.number}
-                    disabled={readOnly}
-                    onChange={(e) => set(index, { number: e.target.value })}
-                  />
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm text-fg">
+            <thead>
+              <tr>
+                <th className={header}>{fm(tm.batchNumber)}</th>
                 {incoming ? (
                   <>
-                    <td className="px-2 py-1">
-                      <Input
-                        type="date"
-                        aria-label={fm(tm.cellLabel, { column: fm(tm.mfgDate), row: index + 1 })}
-                        value={row.mfg_date ?? ""}
-                        disabled={readOnly}
-                        onChange={(e) => set(index, { mfg_date: e.target.value })}
-                      />
-                    </td>
-                    <td className="px-2 py-1">
-                      <Input
-                        type="date"
-                        aria-label={fm(tm.cellLabel, {
-                          column: fm(tm.expiryDate),
-                          row: index + 1,
-                        })}
-                        value={row.expiry_date ?? ""}
-                        disabled={readOnly}
-                        onChange={(e) => set(index, { expiry_date: e.target.value })}
-                      />
-                    </td>
+                    <th className={header}>{fm(tm.mfgDate)}</th>
+                    <th className={header}>{fm(tm.expiryDate)}</th>
                   </>
                 ) : (
                   <>
-                    <td className="px-2 py-1">
-                      {row.state ? (
-                        <ExpiryChip date={row.expiry ?? null} state={row.state} today={date} />
-                      ) : null}
-                    </td>
-                    <td className="px-2 py-1">{row.available ?? ""}</td>
+                    <th className={header}>{fm(tm.expiryDate)}</th>
+                    <th className={header}>{fm(tm.available)}</th>
                   </>
                 )}
-                <td className="px-2 py-1">
-                  <Input
-                    inputMode="decimal"
-                    aria-label={fm(tm.cellLabel, { column: fm(tm.batchQty), row: index + 1 })}
-                    value={row.qty}
-                    disabled={readOnly}
-                    onChange={(e) => set(index, { qty: e.target.value })}
-                  />
-                </td>
-                <td className="px-2 py-1">
-                  {readOnly ? null : (
-                    <button
-                      type="button"
-                      className="inline-flex size-6 items-center"
-                      aria-label={fm(tm.removeBatch, { row: index + 1 })}
-                      onClick={() =>
-                        setRows((all) =>
-                          all.length > 1 ? all.filter((_, i) => i !== index) : [blank()],
-                        )
-                      }
-                    >
-                      <CloseIcon />
-                    </button>
-                  )}
-                </td>
+                <th className={header}>{fm(tm.batchQty)}</th>
+                <th className={header}>
+                  <span className="sr-only">{fm(tm.remove, { number: "" })}</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={index} className="border-t border-border" data-batch-row="">
+                  <td className="px-2 py-1">
+                    <Input
+                      aria-label={fm(tm.cellLabel, { column: fm(tm.batchNumber), row: index + 1 })}
+                      value={row.number}
+                      disabled={readOnly}
+                      onChange={(e) => set(index, { number: e.target.value })}
+                    />
+                  </td>
+                  {incoming ? (
+                    <>
+                      <td className="px-2 py-1">
+                        <Input
+                          type="date"
+                          aria-label={fm(tm.cellLabel, { column: fm(tm.mfgDate), row: index + 1 })}
+                          value={row.mfg_date ?? ""}
+                          disabled={readOnly}
+                          onChange={(e) => set(index, { mfg_date: e.target.value })}
+                        />
+                      </td>
+                      <td className="px-2 py-1">
+                        <Input
+                          type="date"
+                          aria-label={fm(tm.cellLabel, {
+                            column: fm(tm.expiryDate),
+                            row: index + 1,
+                          })}
+                          value={row.expiry_date ?? ""}
+                          disabled={readOnly}
+                          onChange={(e) => set(index, { expiry_date: e.target.value })}
+                        />
+                      </td>
+                    </>
+                  ) : (
+                    <>
+                      <td className="px-2 py-1">
+                        {row.state ? (
+                          <ExpiryChip date={row.expiry ?? null} state={row.state} today={date} />
+                        ) : null}
+                      </td>
+                      <td className="px-2 py-1">{row.available ?? ""}</td>
+                    </>
+                  )}
+                  <td className="px-2 py-1">
+                    <Input
+                      inputMode="decimal"
+                      aria-label={fm(tm.cellLabel, { column: fm(tm.batchQty), row: index + 1 })}
+                      value={row.qty}
+                      disabled={readOnly}
+                      onChange={(e) => set(index, { qty: e.target.value })}
+                    />
+                  </td>
+                  <td className="px-2 py-1">
+                    {readOnly ? null : (
+                      <button
+                        type="button"
+                        className="inline-flex size-6 items-center"
+                        aria-label={fm(tm.removeBatch, { row: index + 1 })}
+                        onClick={() =>
+                          setRows((all) =>
+                            all.length > 1 ? all.filter((_, i) => i !== index) : [blank()],
+                          )
+                        }
+                      >
+                        <CloseIcon />
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {readOnly ? null : (
           <div>
             <Button onClick={() => setRows((all) => [...all, blank()])}>{fm(tm.addBatch)}</Button>

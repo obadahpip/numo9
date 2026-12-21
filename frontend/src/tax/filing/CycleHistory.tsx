@@ -27,63 +27,65 @@ export function CycleHistory({ cycles, today }: { cycles: FilingCycle[]; today: 
       {ordered.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(fmsg.historyNone)}</p>
       ) : (
-        <table aria-label={fm(fmsg.historyTable)} className="w-full text-left text-sm text-fg">
-          <thead className="text-xs text-fg-muted">
-            <tr>
-              <th scope="col" className="py-1 pr-3 font-medium">
-                {fm(fmsg.historyFrom)}
-              </th>
-              <th scope="col" className="py-1 pr-3 font-medium">
-                {fm(fmsg.historyFrequency)}
-              </th>
-              <th scope="col" className="py-1 pr-3 font-medium">
-                {fm(fmsg.historyApproval)}
-              </th>
-              <th scope="col" className="py-1 pr-3 font-medium">
-                {fm(fmsg.historyBy)}
-              </th>
-              <th scope="col" className="py-1 font-medium">
-                {fm(fmsg.historyWhen)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {ordered.map((cycle) => (
-              <tr
-                key={cycle.id}
-                data-cycle={cycle.effective_from}
-                className="border-t border-border"
-              >
-                <td className="py-1.5 pr-3 whitespace-nowrap">
-                  {formatDate(cycle.effective_from, { locale })}
-                </td>
-                <td className="py-1.5 pr-3">
-                  <span className="flex flex-wrap items-center gap-2">
-                    {fm(frequencyLabels[cycle.frequency])}
-                    {cycle === current ? (
-                      <Badge tone="info">{fm(fmsg.historyCurrent)}</Badge>
-                    ) : null}
-                  </span>
-                </td>
-                <td className="py-1.5 pr-3">
-                  {cycle.approval_ref
-                    ? cycle.approval_date
-                      ? fm(fmsg.historyApprovalOn, {
-                          ref: cycle.approval_ref,
-                          date: formatDate(cycle.approval_date, { locale }),
-                        })
-                      : cycle.approval_ref
-                    : NONE}
-                  {cycle.note ? <span className="block text-fg-muted">{cycle.note}</span> : null}
-                </td>
-                <td className="py-1.5 pr-3">{cycle.created_by || fm(fmsg.historySystem)}</td>
-                <td className="py-1.5 whitespace-nowrap">
-                  {formatDateTime(cycle.created_at, { locale, timeZone: TIME_ZONE })}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table aria-label={fm(fmsg.historyTable)} className="w-full text-left text-sm text-fg">
+            <thead className="text-xs text-fg-muted">
+              <tr>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  {fm(fmsg.historyFrom)}
+                </th>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  {fm(fmsg.historyFrequency)}
+                </th>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  {fm(fmsg.historyApproval)}
+                </th>
+                <th scope="col" className="py-1 pr-3 font-medium">
+                  {fm(fmsg.historyBy)}
+                </th>
+                <th scope="col" className="py-1 font-medium">
+                  {fm(fmsg.historyWhen)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ordered.map((cycle) => (
+                <tr
+                  key={cycle.id}
+                  data-cycle={cycle.effective_from}
+                  className="border-t border-border"
+                >
+                  <td className="py-1.5 pr-3 whitespace-nowrap">
+                    {formatDate(cycle.effective_from, { locale })}
+                  </td>
+                  <td className="py-1.5 pr-3">
+                    <span className="flex flex-wrap items-center gap-2">
+                      {fm(frequencyLabels[cycle.frequency])}
+                      {cycle === current ? (
+                        <Badge tone="info">{fm(fmsg.historyCurrent)}</Badge>
+                      ) : null}
+                    </span>
+                  </td>
+                  <td className="py-1.5 pr-3">
+                    {cycle.approval_ref
+                      ? cycle.approval_date
+                        ? fm(fmsg.historyApprovalOn, {
+                            ref: cycle.approval_ref,
+                            date: formatDate(cycle.approval_date, { locale }),
+                          })
+                        : cycle.approval_ref
+                      : NONE}
+                    {cycle.note ? <span className="block text-fg-muted">{cycle.note}</span> : null}
+                  </td>
+                  <td className="py-1.5 pr-3">{cycle.created_by || fm(fmsg.historySystem)}</td>
+                  <td className="py-1.5 whitespace-nowrap">
+                    {formatDateTime(cycle.created_at, { locale, timeZone: TIME_ZONE })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

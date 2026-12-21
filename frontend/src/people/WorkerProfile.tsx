@@ -544,39 +544,41 @@ export function WorkerProfile({
       <section className="flex flex-col gap-3" aria-label={fm(prm.provinceOfEmployment)}>
         <h2 className="text-base font-semibold text-fg">{fm(prm.provinceOfEmployment)}</h2>
         <p className="text-xs text-fg-muted">{fm(prm.provinceHint)}</p>
-        <table className="w-full max-w-xl text-sm" data-province-history="">
-          <thead>
-            <tr className="text-start text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(prm.historyFrom)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(prm.historyTo)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(prm.historyProvince)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {worker.province_history.map((row) => (
-              <tr key={row.effective_from} className="border-t border-border">
-                <td className="py-1">{formatDate(row.effective_from, { locale })}</td>
-                <td className="py-1">
-                  {row.effective_to ? formatDate(row.effective_to, { locale }) : fm(prm.present)}
-                </td>
-                <td className="py-1">
-                  {fm(pm.province, { code: row.province })}
-                  {row.province === worker.province_of_employment && !row.effective_to ? (
-                    <Badge tone="info" className="ms-2">
-                      {fm(prm.current)}
-                    </Badge>
-                  ) : null}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full max-w-xl text-sm" data-province-history="">
+            <thead>
+              <tr className="text-start text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(prm.historyFrom)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(prm.historyTo)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(prm.historyProvince)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {worker.province_history.map((row) => (
+                <tr key={row.effective_from} className="border-t border-border">
+                  <td className="py-1">{formatDate(row.effective_from, { locale })}</td>
+                  <td className="py-1">
+                    {row.effective_to ? formatDate(row.effective_to, { locale }) : fm(prm.present)}
+                  </td>
+                  <td className="py-1">
+                    {fm(pm.province, { code: row.province })}
+                    {row.province === worker.province_of_employment && !row.effective_to ? (
+                      <Badge tone="info" className="ms-2">
+                        {fm(prm.current)}
+                      </Badge>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {canEdit ? (
           <fieldset className="flex flex-wrap items-end gap-3" data-province-move="">
             <legend className="mb-2 text-sm font-semibold text-fg">{fm(prm.moveTitle)}</legend>
@@ -639,7 +641,7 @@ export function WorkerProfile({
         )}
       </div>
       {canEdit ? (
-        <fieldset className="grid gap-3 sm:grid-cols-3">
+        <fieldset className="grid gap-3 md:grid-cols-3">
           <legend className="mb-2 text-sm text-fg-muted">{fm(prm.bankReplace)}</legend>
           <TextInput
             name="bank_institution"

@@ -169,54 +169,56 @@ export function TranslationsScreen() {
           {rows.length === 0 && data ? (
             <EmptyState title={fm(m.empty)} headingLevel={3} />
           ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-start text-fg-muted">
-                  <th scope="col" className="p-2 text-start">
-                    {fm(m.colKey)}
-                  </th>
-                  <th scope="col" className="p-2 text-start">
-                    {fm(m.colEnglish)}
-                  </th>
-                  <th scope="col" className="p-2 text-start">
-                    {fm(m.colFrench)}
-                  </th>
-                  <th scope="col" className="p-2 text-start">
-                    {fm(m.colStatus)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row, index) => (
-                  <tr
-                    key={row.key}
-                    aria-current={index === selected ? "true" : undefined}
-                    className={
-                      index === selected ? "bg-surface-accent-subtle" : "hover:bg-surface-subtle"
-                    }
-                  >
-                    <td className="p-2 font-mono text-xs break-all">
-                      <button
-                        type="button"
-                        className="text-start underline-offset-2 hover:underline"
-                        onClick={() => setSelected(index)}
-                      >
-                        {row.key}
-                      </button>
-                    </td>
-                    <td className="p-2" lang="en-CA">
-                      {row.source}
-                    </td>
-                    <td className="p-2" lang="fr-CA">
-                      {row.target}
-                    </td>
-                    <td className="p-2">
-                      <Badge tone={STATUS_TONE[row.status]}>{fm(STATUS_LABEL[row.status])}</Badge>
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-start text-fg-muted">
+                    <th scope="col" className="p-2 text-start">
+                      {fm(m.colKey)}
+                    </th>
+                    <th scope="col" className="p-2 text-start">
+                      {fm(m.colEnglish)}
+                    </th>
+                    <th scope="col" className="p-2 text-start">
+                      {fm(m.colFrench)}
+                    </th>
+                    <th scope="col" className="p-2 text-start">
+                      {fm(m.colStatus)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {rows.map((row, index) => (
+                    <tr
+                      key={row.key}
+                      aria-current={index === selected ? "true" : undefined}
+                      className={
+                        index === selected ? "bg-surface-accent-subtle" : "hover:bg-surface-subtle"
+                      }
+                    >
+                      <td className="p-2 font-mono text-xs break-all">
+                        <button
+                          type="button"
+                          className="text-start underline-offset-2 hover:underline"
+                          onClick={() => setSelected(index)}
+                        >
+                          {row.key}
+                        </button>
+                      </td>
+                      <td className="p-2" lang="en-CA">
+                        {row.source}
+                      </td>
+                      <td className="p-2" lang="fr-CA">
+                        {row.target}
+                      </td>
+                      <td className="p-2">
+                        <Badge tone={STATUS_TONE[row.status]}>{fm(STATUS_LABEL[row.status])}</Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           {data ? (
             <div className="flex items-center gap-3 text-sm text-fg-muted">

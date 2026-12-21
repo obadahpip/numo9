@@ -303,111 +303,113 @@ export function AdjustmentDrawer({
             onChange={(e) => setInput({ ...input, description: e.target.value })}
           />
         </div>
-        <table className="w-full text-sm" data-aje-lines="">
-          <thead>
-            <tr className="text-start text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(adj.account)}
-              </th>
-              <th scope="col" className="w-28 py-1 text-end">
-                {fm(adj.adjDebit)}
-              </th>
-              <th scope="col" className="w-28 py-1 text-end">
-                {fm(adj.adjCredit)}
-              </th>
-              <th scope="col" className="py-1 ps-2 text-start">
-                {fm(m.description)}
-              </th>
-              <th scope="col" className="py-1">
-                <span className="sr-only">{fm(m.removeLine, { line: "" })}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {input.lines.map((line, index) => {
-              const n = index + 1;
-              return (
-                <tr key={index} className="border-t border-border align-top" data-line={n}>
-                  <td className="py-2 pe-2">
-                    <AccountPicker
-                      aria-label={fm(m.accountOfLine, { line: n })}
-                      accounts={accounts}
-                      context="journal"
-                      value={line.account || null}
-                      disabled={!editable}
-                      onChange={(value) => setLine(index, { account: value ?? "" })}
-                      typeLabels={accountTypes}
-                      emptyMessage={noAccounts}
-                      placeholder={fm(m.chooseAccount)}
-                    />
-                    {taxBook ? (
-                      <div className="mt-1">
-                        <Select
-                          aria-label={fm(m.categoryOfLine, { line: n })}
-                          disabled={!editable}
-                          value={line.tax_category ?? "none"}
-                          options={[
-                            { value: "none", label: fm(m.noCategory) },
-                            ...categories.map((c) => ({
-                              value: c.key,
-                              label: `${c.schedule1_line} · ${c.name}`,
-                            })),
-                          ]}
-                          onValueChange={(value) =>
-                            setLine(index, { tax_category: value === "none" ? null : value })
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-aje-lines="">
+            <thead>
+              <tr className="text-start text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(adj.account)}
+                </th>
+                <th scope="col" className="w-28 py-1 text-end">
+                  {fm(adj.adjDebit)}
+                </th>
+                <th scope="col" className="w-28 py-1 text-end">
+                  {fm(adj.adjCredit)}
+                </th>
+                <th scope="col" className="py-1 ps-2 text-start">
+                  {fm(m.description)}
+                </th>
+                <th scope="col" className="py-1">
+                  <span className="sr-only">{fm(m.removeLine, { line: "" })}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {input.lines.map((line, index) => {
+                const n = index + 1;
+                return (
+                  <tr key={index} className="border-t border-border align-top" data-line={n}>
+                    <td className="py-2 pe-2">
+                      <AccountPicker
+                        aria-label={fm(m.accountOfLine, { line: n })}
+                        accounts={accounts}
+                        context="journal"
+                        value={line.account || null}
+                        disabled={!editable}
+                        onChange={(value) => setLine(index, { account: value ?? "" })}
+                        typeLabels={accountTypes}
+                        emptyMessage={noAccounts}
+                        placeholder={fm(m.chooseAccount)}
+                      />
+                      {taxBook ? (
+                        <div className="mt-1">
+                          <Select
+                            aria-label={fm(m.categoryOfLine, { line: n })}
+                            disabled={!editable}
+                            value={line.tax_category ?? "none"}
+                            options={[
+                              { value: "none", label: fm(m.noCategory) },
+                              ...categories.map((c) => ({
+                                value: c.key,
+                                label: `${c.schedule1_line} · ${c.name}`,
+                              })),
+                            ]}
+                            onValueChange={(value) =>
+                              setLine(index, { tax_category: value === "none" ? null : value })
+                            }
+                          />
+                        </div>
+                      ) : null}
+                    </td>
+                    <td className="py-2 pe-2">
+                      <Input
+                        numeric
+                        inputMode="decimal"
+                        aria-label={fm(m.debitOfLine, { line: n })}
+                        value={line.debit}
+                        disabled={!editable}
+                        onChange={(e) => setLine(index, { debit: e.target.value, credit: "" })}
+                      />
+                    </td>
+                    <td className="py-2 pe-2">
+                      <Input
+                        numeric
+                        inputMode="decimal"
+                        aria-label={fm(m.creditOfLine, { line: n })}
+                        value={line.credit}
+                        disabled={!editable}
+                        onChange={(e) => setLine(index, { credit: e.target.value, debit: "" })}
+                      />
+                    </td>
+                    <td className="py-2 ps-2">
+                      <Input
+                        aria-label={fm(m.noteOfLine, { line: n })}
+                        value={line.description}
+                        disabled={!editable}
+                        maxLength={500}
+                        onChange={(e) => setLine(index, { description: e.target.value })}
+                      />
+                    </td>
+                    <td className="py-2 ps-1">
+                      {editable && input.lines.length > 2 ? (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={fm(m.removeLine, { line: n })}
+                          onClick={() =>
+                            setInput({ ...input, lines: input.lines.filter((_, i) => i !== index) })
                           }
-                        />
-                      </div>
-                    ) : null}
-                  </td>
-                  <td className="py-2 pe-2">
-                    <Input
-                      numeric
-                      inputMode="decimal"
-                      aria-label={fm(m.debitOfLine, { line: n })}
-                      value={line.debit}
-                      disabled={!editable}
-                      onChange={(e) => setLine(index, { debit: e.target.value, credit: "" })}
-                    />
-                  </td>
-                  <td className="py-2 pe-2">
-                    <Input
-                      numeric
-                      inputMode="decimal"
-                      aria-label={fm(m.creditOfLine, { line: n })}
-                      value={line.credit}
-                      disabled={!editable}
-                      onChange={(e) => setLine(index, { credit: e.target.value, debit: "" })}
-                    />
-                  </td>
-                  <td className="py-2 ps-2">
-                    <Input
-                      aria-label={fm(m.noteOfLine, { line: n })}
-                      value={line.description}
-                      disabled={!editable}
-                      maxLength={500}
-                      onChange={(e) => setLine(index, { description: e.target.value })}
-                    />
-                  </td>
-                  <td className="py-2 ps-1">
-                    {editable && input.lines.length > 2 ? (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={fm(m.removeLine, { line: n })}
-                        onClick={() =>
-                          setInput({ ...input, lines: input.lines.filter((_, i) => i !== index) })
-                        }
-                      >
-                        <CloseIcon />
-                      </Button>
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                        >
+                          <CloseIcon />
+                        </Button>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
         {editable ? (
           <div>
             <Button

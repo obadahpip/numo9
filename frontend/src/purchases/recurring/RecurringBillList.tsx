@@ -118,72 +118,74 @@ export function RecurringBillList({ org }: Readonly<{ org: string }>) {
       ) : page.results.length === 0 ? (
         <EmptyState title={fm(rbm.emptyTitle)} body={fm(rbm.emptyBody)} />
       ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.name)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.supplier)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.schedule)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.mode)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.nextRun)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.lastRun)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rbm.statusColumn)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(rbm.generatedColumn)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((item) => {
-              const rule = readRule(item.rrule);
-              return (
-                <tr key={item.id} className="border-t border-border" data-template={item.id}>
-                  <td className="py-2">
-                    <Link
-                      href={recurringBillUrl(org, item.id)}
-                      className="font-medium text-fg-link underline"
-                    >
-                      {item.name}
-                    </Link>
-                  </td>
-                  <td className="py-2">{item.supplier.name}</td>
-                  <td className="py-2">
-                    {fm(rbm.every, { frequency: rule.frequency, n: rule.every })}
-                  </td>
-                  <td className="py-2">{fm(rbm.modeName, { mode: item.mode })}</td>
-                  <td className="py-2 tabular-nums" data-next-run="">
-                    {day(item.next_run)}
-                  </td>
-                  <td className="py-2 tabular-nums" data-last-run="">
-                    {day(item.last_run)}
-                  </td>
-                  <td className="py-2">
-                    <Badge tone={item.status === "active" ? "success" : "neutral"}>
-                      {fm(rbm.status, { status: item.status })}
-                    </Badge>
-                  </td>
-                  <td className="py-2 text-end tabular-nums" data-generated="">
-                    {fm(rbm.generatedCount, { created: item.generated, skipped: item.skipped })}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.name)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.supplier)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.schedule)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.mode)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.nextRun)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.lastRun)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rbm.statusColumn)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(rbm.generatedColumn)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.results.map((item) => {
+                const rule = readRule(item.rrule);
+                return (
+                  <tr key={item.id} className="border-t border-border" data-template={item.id}>
+                    <td className="py-2">
+                      <Link
+                        href={recurringBillUrl(org, item.id)}
+                        className="font-medium text-fg-link underline"
+                      >
+                        {item.name}
+                      </Link>
+                    </td>
+                    <td className="py-2">{item.supplier.name}</td>
+                    <td className="py-2">
+                      {fm(rbm.every, { frequency: rule.frequency, n: rule.every })}
+                    </td>
+                    <td className="py-2">{fm(rbm.modeName, { mode: item.mode })}</td>
+                    <td className="py-2 tabular-nums" data-next-run="">
+                      {day(item.next_run)}
+                    </td>
+                    <td className="py-2 tabular-nums" data-last-run="">
+                      {day(item.last_run)}
+                    </td>
+                    <td className="py-2">
+                      <Badge tone={item.status === "active" ? "success" : "neutral"}>
+                        {fm(rbm.status, { status: item.status })}
+                      </Badge>
+                    </td>
+                    <td className="py-2 text-end tabular-nums" data-generated="">
+                      {fm(rbm.generatedCount, { created: item.generated, skipped: item.skipped })}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

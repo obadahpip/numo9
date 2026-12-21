@@ -101,74 +101,76 @@ export function RoeListScreen({ org }: Readonly<{ org: string }>) {
         <p className="text-sm text-fg-muted">{fm(roem.empty)}</p>
       ) : (
         <>
-          <table className="w-full text-start text-sm">
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="w-10">
-                  <span className="sr-only">{fm(roem.colSelect)}</span>
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(roem.worker)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(roem.colStatus)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(roem.colFinal)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(roem.colDue)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(roem.colSerial)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(roem.colProblems)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.roes.map((roe) => (
-                <tr key={roe.id} className="border-t border-border">
-                  <td>
-                    {data.can.export && roe.errors === 0 ? (
-                      <input
-                        type="checkbox"
-                        className="size-5"
-                        checked={selected.includes(roe.id)}
-                        onChange={() => toggle(roe.id)}
-                        aria-label={fm(roem.select, { name: roe.worker.name })}
-                      />
-                    ) : null}
-                  </td>
-                  <td className="py-2">
-                    <Link className="font-bold underline" href={roeScreenUrl(org, roe.id)}>
-                      {roe.worker.name}
-                    </Link>
-                  </td>
-                  <td>
-                    <StatusChip status={roe.status} />
-                  </td>
-                  <td>{formatDay(locale, roe.final_pay_period_end)}</td>
-                  <td>{formatDay(locale, roe.due_on)}</td>
-                  <td>{roe.serial_number || DASH}</td>
-                  <td>
-                    {roe.errors > 0 ? (
-                      <span className="text-fg-danger">
-                        {fm(roem.problems, { count: roe.errors })}
-                      </span>
-                    ) : roe.warnings > 0 ? (
-                      <span className="text-fg-warning">
-                        {fm(roem.checks, { count: roe.warnings })}
-                      </span>
-                    ) : (
-                      <span className="text-fg-success">{fm(roem.allGood)}</span>
-                    )}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-start text-sm">
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="w-10">
+                    <span className="sr-only">{fm(roem.colSelect)}</span>
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(roem.worker)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(roem.colStatus)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(roem.colFinal)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(roem.colDue)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(roem.colSerial)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(roem.colProblems)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.roes.map((roe) => (
+                  <tr key={roe.id} className="border-t border-border">
+                    <td>
+                      {data.can.export && roe.errors === 0 ? (
+                        <input
+                          type="checkbox"
+                          className="size-5"
+                          checked={selected.includes(roe.id)}
+                          onChange={() => toggle(roe.id)}
+                          aria-label={fm(roem.select, { name: roe.worker.name })}
+                        />
+                      ) : null}
+                    </td>
+                    <td className="py-2">
+                      <Link className="font-bold underline" href={roeScreenUrl(org, roe.id)}>
+                        {roe.worker.name}
+                      </Link>
+                    </td>
+                    <td>
+                      <StatusChip status={roe.status} />
+                    </td>
+                    <td>{formatDay(locale, roe.final_pay_period_end)}</td>
+                    <td>{formatDay(locale, roe.due_on)}</td>
+                    <td>{roe.serial_number || DASH}</td>
+                    <td>
+                      {roe.errors > 0 ? (
+                        <span className="text-fg-danger">
+                          {fm(roem.problems, { count: roe.errors })}
+                        </span>
+                      ) : roe.warnings > 0 ? (
+                        <span className="text-fg-warning">
+                          {fm(roem.checks, { count: roe.warnings })}
+                        </span>
+                      ) : (
+                        <span className="text-fg-success">{fm(roem.allGood)}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {selected.length > 0 ? (
             <a className={LINK} href={roeApi.bulkExportUrl(org, selected)} download>
               {fm(roem.exportSelected)}

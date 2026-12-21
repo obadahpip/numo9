@@ -208,33 +208,35 @@ export function AppEditorScreen({ appKey }: Readonly<{ appKey: string }>) {
         {installs.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(c.noInstallations)}</p>
         ) : (
-          <table className="w-full text-sm" data-installations="">
-            <thead>
-              <tr className="text-fg-muted">
-                <th scope="col" className="py-1 text-start font-medium">
-                  {fm(c.organisation)}
-                </th>
-                <th scope="col" className="py-1 text-start font-medium">
-                  {fm(c.status)}
-                </th>
-                <th scope="col" className="py-1 text-start font-medium">
-                  {fm(c.version)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {installs.map((row) => (
-                <tr key={row.id} className="border-t border-border">
-                  <td className="py-1">
-                    <span className="me-2">{row.organisation.name}</span>
-                    {row.sandbox ? <Badge>{fm(c.sandbox)}</Badge> : null}
-                  </td>
-                  <td className="py-1">{row.status}</td>
-                  <td className="py-1 font-mono text-xs">{row.version}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-installations="">
+              <thead>
+                <tr className="text-fg-muted">
+                  <th scope="col" className="py-1 text-start font-medium">
+                    {fm(c.organisation)}
+                  </th>
+                  <th scope="col" className="py-1 text-start font-medium">
+                    {fm(c.status)}
+                  </th>
+                  <th scope="col" className="py-1 text-start font-medium">
+                    {fm(c.version)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {installs.map((row) => (
+                  <tr key={row.id} className="border-t border-border">
+                    <td className="py-1">
+                      <span className="me-2">{row.organisation.name}</span>
+                      {row.sandbox ? <Badge>{fm(c.sandbox)}</Badge> : null}
+                    </td>
+                    <td className="py-1">{row.status}</td>
+                    <td className="py-1 font-mono text-xs">{row.version}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

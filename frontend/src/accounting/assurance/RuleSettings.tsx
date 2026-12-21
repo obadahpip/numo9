@@ -214,107 +214,111 @@ export function RuleSettings({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-3" data-rule-settings="">
       <p className="text-sm text-fg-muted">{fm(am.rulesIntro)}</p>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-xs text-fg-muted">
-            <th scope="col" className="py-1 text-start">
-              {fm(am.ruleColumn)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(am.onColumn)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(am.severityColumn)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(am.paramsColumn)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rules.map((rule) => {
-            const draft = drafts[rule.code] ?? draftOf(rule);
-            const base = `${ids}-${rule.code}`;
-            const changed = changesOf(rule, draft) !== null;
-            const refusal = refusals[rule.code] ?? {};
-            return (
-              <tr
-                key={rule.code}
-                className="border-t border-border align-top"
-                data-rule={rule.code}
-                data-enabled={draft.enabled ? "true" : "false"}
-              >
-                <td className="max-w-md py-3 pe-3">
-                  <p className="flex flex-wrap items-center gap-2 font-medium text-fg">
-                    <span>{rule.name}</span>
-                    {changed ? <Badge tone="info">{fm(am.changed)}</Badge> : null}
-                  </p>
-                  <p className="text-xs text-fg-muted">{rule.description}</p>
-                  {rule.incremental ? (
-                    <p className="text-xs text-fg-muted">{fm(am.onPosting)}</p>
-                  ) : null}
-                  {refusal[""] ? (
-                    <p className="text-xs font-medium text-fg-danger">{refusal[""]}</p>
-                  ) : null}
-                </td>
-                <td className="py-3 pe-3">
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    className="size-5"
-                    aria-label={fm(am.ruleOn, { rule: rule.name })}
-                    aria-checked={draft.enabled}
-                    checked={draft.enabled}
-                    onChange={(event) => edit(rule.code, { enabled: event.target.checked })}
-                  />
-                </td>
-                <td className="py-3 pe-3">
-                  <select
-                    aria-label={fm(am.severityOf, { rule: rule.name })}
-                    className={`${INPUT_BASE} border-border`}
-                    value={draft.severity}
-                    onChange={(event) =>
-                      edit(rule.code, { severity: event.target.value as Severity })
-                    }
-                  >
-                    {SEVERITIES.map((severity) => (
-                      <option key={severity} value={severity}>
-                        {fm(am.severity, { severity })}
-                      </option>
-                    ))}
-                  </select>
-                </td>
-                <td className="py-3">
-                  {rule.params.length === 0 ? (
-                    <span className="text-xs text-fg-muted">{fm(am.noParams)}</span>
-                  ) : (
-                    <div className="flex flex-wrap gap-3">
-                      {rule.params.map((param) => (
-                        <div key={param.name} className="flex flex-col gap-1">
-                          <ParamField
-                            id={`${base}-${param.name}`}
-                            param={param}
-                            value={draft.values[param.name] ?? ""}
-                            problem={problems[rule.code]?.[param.name]}
-                            onChange={(value) =>
-                              edit(rule.code, { values: { ...draft.values, [param.name]: value } })
-                            }
-                          />
-                          {refusal[param.name] ? (
-                            <p className="text-xs font-medium text-fg-danger">
-                              {refusal[param.name]}
-                            </p>
-                          ) : null}
-                        </div>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-xs text-fg-muted">
+              <th scope="col" className="py-1 text-start">
+                {fm(am.ruleColumn)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(am.onColumn)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(am.severityColumn)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(am.paramsColumn)}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rules.map((rule) => {
+              const draft = drafts[rule.code] ?? draftOf(rule);
+              const base = `${ids}-${rule.code}`;
+              const changed = changesOf(rule, draft) !== null;
+              const refusal = refusals[rule.code] ?? {};
+              return (
+                <tr
+                  key={rule.code}
+                  className="border-t border-border align-top"
+                  data-rule={rule.code}
+                  data-enabled={draft.enabled ? "true" : "false"}
+                >
+                  <td className="max-w-md py-3 pe-3">
+                    <p className="flex flex-wrap items-center gap-2 font-medium text-fg">
+                      <span>{rule.name}</span>
+                      {changed ? <Badge tone="info">{fm(am.changed)}</Badge> : null}
+                    </p>
+                    <p className="text-xs text-fg-muted">{rule.description}</p>
+                    {rule.incremental ? (
+                      <p className="text-xs text-fg-muted">{fm(am.onPosting)}</p>
+                    ) : null}
+                    {refusal[""] ? (
+                      <p className="text-xs font-medium text-fg-danger">{refusal[""]}</p>
+                    ) : null}
+                  </td>
+                  <td className="py-3 pe-3">
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      className="size-5"
+                      aria-label={fm(am.ruleOn, { rule: rule.name })}
+                      aria-checked={draft.enabled}
+                      checked={draft.enabled}
+                      onChange={(event) => edit(rule.code, { enabled: event.target.checked })}
+                    />
+                  </td>
+                  <td className="py-3 pe-3">
+                    <select
+                      aria-label={fm(am.severityOf, { rule: rule.name })}
+                      className={`${INPUT_BASE} border-border`}
+                      value={draft.severity}
+                      onChange={(event) =>
+                        edit(rule.code, { severity: event.target.value as Severity })
+                      }
+                    >
+                      {SEVERITIES.map((severity) => (
+                        <option key={severity} value={severity}>
+                          {fm(am.severity, { severity })}
+                        </option>
                       ))}
-                    </div>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                    </select>
+                  </td>
+                  <td className="py-3">
+                    {rule.params.length === 0 ? (
+                      <span className="text-xs text-fg-muted">{fm(am.noParams)}</span>
+                    ) : (
+                      <div className="flex flex-wrap gap-3">
+                        {rule.params.map((param) => (
+                          <div key={param.name} className="flex flex-col gap-1">
+                            <ParamField
+                              id={`${base}-${param.name}`}
+                              param={param}
+                              value={draft.values[param.name] ?? ""}
+                              problem={problems[rule.code]?.[param.name]}
+                              onChange={(value) =>
+                                edit(rule.code, {
+                                  values: { ...draft.values, [param.name]: value },
+                                })
+                              }
+                            />
+                            {refusal[param.name] ? (
+                              <p className="text-xs font-medium text-fg-danger">
+                                {refusal[param.name]}
+                              </p>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       {error ? (
         <p role="alert" className="text-sm text-fg-danger">
           {error}

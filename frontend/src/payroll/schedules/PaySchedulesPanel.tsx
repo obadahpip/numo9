@@ -473,69 +473,73 @@ export function PaySchedulesPanel({
       ) : schedules.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(sm.empty)}</p>
       ) : (
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-border text-fg-muted">
-              <th scope="col" className="py-2 pr-3 font-medium">
-                {fm(sm.colName)}
-              </th>
-              <th scope="col" className="py-2 pr-3 font-medium">
-                {fm(sm.colFrequency)}
-              </th>
-              <th scope="col" className="py-2 pr-3 font-medium">
-                {fm(sm.colNext)}
-              </th>
-              <th scope="col" className="py-2 pr-3 text-right font-medium">
-                {fm(sm.colEmployees)}
-              </th>
-              <th scope="col" className="py-2">
-                <span className="sr-only">{fm(sm.edit, { name: "" })}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {schedules.map((s) => {
-              const next = s.upcoming[0];
-              return (
-                <tr key={s.id} className="border-b border-border" data-schedule-row={s.id}>
-                  <th scope="row" className="py-2 pr-3 font-semibold text-fg">
-                    {s.name}
-                    {!s.active ? (
-                      <span className="ml-2 rounded-full border border-border px-2 text-xs font-normal">
-                        {fm(sm.inactive)}
-                      </span>
-                    ) : null}
-                  </th>
-                  <td className="py-2 pr-3 text-fg">
-                    {fm(sm.frequencyCell, {
-                      frequency: s.frequency_label,
-                      periods: s.periods_per_year,
-                    })}
-                  </td>
-                  <td className="py-2 pr-3 text-fg">
-                    {next ? (
-                      <span title={formatPeriod(locale, next.start, next.end)}>
-                        {formatDay(locale, next.pay_date)}
-                      </span>
-                    ) : null}
-                  </td>
-                  <td className="py-2 pr-3 text-right tabular-nums text-fg">{s.employees ?? 0}</td>
-                  <td className="py-2 text-right">
-                    {canManage ? (
-                      <button
-                        type="button"
-                        onClick={() => setEditing(s)}
-                        className="min-h-11 rounded-md px-3 text-sm text-fg-link underline"
-                      >
-                        {fm(sm.edit, { name: s.name })}
-                      </button>
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-border text-fg-muted">
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  {fm(sm.colName)}
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  {fm(sm.colFrequency)}
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  {fm(sm.colNext)}
+                </th>
+                <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  {fm(sm.colEmployees)}
+                </th>
+                <th scope="col" className="py-2">
+                  <span className="sr-only">{fm(sm.edit, { name: "" })}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {schedules.map((s) => {
+                const next = s.upcoming[0];
+                return (
+                  <tr key={s.id} className="border-b border-border" data-schedule-row={s.id}>
+                    <th scope="row" className="py-2 pr-3 font-semibold text-fg">
+                      {s.name}
+                      {!s.active ? (
+                        <span className="ml-2 rounded-full border border-border px-2 text-xs font-normal">
+                          {fm(sm.inactive)}
+                        </span>
+                      ) : null}
+                    </th>
+                    <td className="py-2 pr-3 text-fg">
+                      {fm(sm.frequencyCell, {
+                        frequency: s.frequency_label,
+                        periods: s.periods_per_year,
+                      })}
+                    </td>
+                    <td className="py-2 pr-3 text-fg">
+                      {next ? (
+                        <span title={formatPeriod(locale, next.start, next.end)}>
+                          {formatDay(locale, next.pay_date)}
+                        </span>
+                      ) : null}
+                    </td>
+                    <td className="py-2 pr-3 text-right tabular-nums text-fg">
+                      {s.employees ?? 0}
+                    </td>
+                    <td className="py-2 text-right">
+                      {canManage ? (
+                        <button
+                          type="button"
+                          onClick={() => setEditing(s)}
+                          className="min-h-11 rounded-md px-3 text-sm text-fg-link underline"
+                        >
+                          {fm(sm.edit, { name: s.name })}
+                        </button>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       {editing !== null ? (
         <ScheduleForm

@@ -157,36 +157,38 @@ export function RefundDialog({
             <h3 id="refund-preview" className="text-sm font-bold">
               {t(m.previewTitle, { date: data.preview.date })}
             </h3>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-fg-muted">
-                  <th scope="col">{t(m.account)}</th>
-                  <th scope="col" className="text-right">
-                    {t(m.debit)}
-                  </th>
-                  <th scope="col" className="text-right">
-                    {t(m.credit)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.preview.lines.map((line) => (
-                  <tr key={line.account} data-preview-line="">
-                    <td>
-                      {line.contact
-                        ? t(m.lineWithContact, { account: line.account, contact: line.contact })
-                        : line.account}
-                    </td>
-                    <td className="text-right tabular-nums">
-                      {line.debit === "0.00" ? "" : money(line.debit)}
-                    </td>
-                    <td className="text-right tabular-nums">
-                      {line.credit === "0.00" ? "" : money(line.credit)}
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-fg-muted">
+                    <th scope="col">{t(m.account)}</th>
+                    <th scope="col" className="text-right">
+                      {t(m.debit)}
+                    </th>
+                    <th scope="col" className="text-right">
+                      {t(m.credit)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.preview.lines.map((line) => (
+                    <tr key={line.account} data-preview-line="">
+                      <td>
+                        {line.contact
+                          ? t(m.lineWithContact, { account: line.account, contact: line.contact })
+                          : line.account}
+                      </td>
+                      <td className="text-right tabular-nums">
+                        {line.debit === "0.00" ? "" : money(line.debit)}
+                      </td>
+                      <td className="text-right tabular-nums">
+                        {line.credit === "0.00" ? "" : money(line.credit)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="text-xs text-fg-muted">
               {t(m.balanceAfter, { amount: money(data.preview.invoice_balance_after) })}
             </p>
