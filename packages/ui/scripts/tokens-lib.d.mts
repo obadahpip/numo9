@@ -14,3 +14,5 @@ export function renderTokensCss(tokens: Token[]): string;
 export function themeVar(path: string[]): string | null;
 export function renderThemeCss(tokens: Token[]): string;
 export function renderWebCss(all: Token[], web: Token[]): string;
+export function applyTheme(base: Token[], overrides: Token[]): Token[];
+export function renderAppearanceCss(base: Token[], dark: Token[]): string;

@@ -29,17 +29,17 @@ function contrast(a: string, b: string): number {
 }
 
 test("generated values resolve the A-10 aliases to literals and dimensions to numbers", () => {
-  expect(colors.light.text.default).toBe("#111111");
-  expect(colors.light.surface.accent).toBe("#ffd100");
-  expect(colors.dark.surface.default).toBe("#111111");
-  expect(colors.dark.text.default).toBe("#f5f6f8");
+  expect(colors.light.text.default).toBe("#17212e");
+  expect(colors.light.surface.accent).toBe("#f5c518");
+  expect(colors.dark.surface.default).toBe("#15171c");
+  expect(colors.dark.text.default).toBe("#e6e8ec");
   expect(fontSize.base).toBe(16);
   expect(typeScale["2xl"]).toEqual({ fontSize: 24, lineHeight: 32 });
   expect(space["4"]).toBe(16);
   expect(space["0-5"]).toBe(2);
   expect(radius.full).toBe(9999);
   expect(size.touchTarget).toBe(44);
-  expect(elevation["1"].boxShadow).toMatch(/^0px 1px 2px 0px #1118270f/);
+  expect(elevation["1"].boxShadow).toMatch(/^0px 1px 2px 0px #0f172a0d/);
 });
 
 test("light and dark have the same semantic tokens", () => {
@@ -79,7 +79,7 @@ test("--check passes on the committed file", () => {
 test("changing a web token makes --check fail and regenerating updates the mobile token", () => {
   const dir = mkdtempSync(join(tmpdir(), "gen-tokens-"));
   const tokens = JSON.parse(readFileSync(tokensJson, "utf8"));
-  tokens.color.neutral["950"].$value = "#101010";
+  tokens.color.neutral["900"].$value = "#101010";
   const changed = join(dir, "tokens.json");
   writeFileSync(changed, JSON.stringify(tokens));
   const out = join(dir, "tokens.ts");
@@ -91,7 +91,7 @@ test("changing a web token makes --check fail and regenerating updates the mobil
 
   expect(run("--tokens", changed, "--out", out).code).toBe(0);
   const text = readFileSync(out, "utf8");
-  expect(text).toContain('default: "#101010"'); // light text.default and dark surface.default
+  expect(text).toContain('default: "#101010"'); // light text.default (neutral.900)
   expect(run("--check", "--tokens", changed, "--out", out).code).toBe(0);
 });
 

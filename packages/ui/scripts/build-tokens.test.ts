@@ -1,11 +1,20 @@
 import { readFileSync } from "node:fs";
 
-import { build, loadTokens, THEME_CSS, TOKENS_CSS } from "./build-tokens.mjs";
 import {
+  APPEARANCE_CSS,
+  build,
+  DARK_TOKENS_FILE,
+  loadTokens,
+  THEME_CSS,
+  TOKENS_CSS,
+} from "./build-tokens.mjs";
+import {
+  applyTheme,
   cssValue,
   cssVar,
   flatten,
   kebab,
+  renderAppearanceCss,
   renderThemeCss,
   renderTokensCss,
   resolveAlias,
@@ -115,5 +124,38 @@ describe("tokens.json", () => {
     expect(readFileSync(TOKENS_CSS, "utf8")).toBe(renderTokensCss(tokens));
     expect(readFileSync(THEME_CSS, "utf8")).toBe(renderThemeCss(tokens));
     expect(build({ check: true }).stale).toEqual([]);
+  });
+});
+
+describe("appearance themes (Z-02-T01)", () => {
+  const tokens = loadTokens();
+  const dark = loadTokens(DARK_TOKENS_FILE);
+
+  it("applyTheme replaces values and rejects paths the base does not define", () => {
+    const base = flatten({ a: { $type: "color", $value: "#FFFFFF" }, b: { $value: "#000000" } });
+    const themed = applyTheme(base, flatten({ a: { $type: "color", $value: "#111111" } }));
+    expect(themed.map((t) => t.value)).toEqual(["#111111", "#000000"]);
+    expect(() => applyTheme(base, flatten({ c: { $value: "#000000" } }))).toThrow(
+      /unknown token "c"/,
+    );
+  });
+
+  it("dark overrides only existing tokens and every themed alias resolves", () => {
+    const themed = applyTheme(tokens, dark);
+    for (const token of themed) {
+      expect(String(resolveAlias(themed, token.value))).not.toMatch(/^\{/);
+    }
+  });
+
+  it("writes light default, forced dark and system-following dark", () => {
+    const css = renderAppearanceCss(tokens, dark);
+    expect(css).toContain(":root {\n  color-scheme: light;\n}");
+    expect(css).toContain(':root[data-theme="dark"] {\n  color-scheme: dark;');
+    expect(css).toContain('@media (prefers-color-scheme: dark) {\n  :root[data-theme="system"]');
+    expect(css).toContain("--n9-surface: var(--n9-color-ink-900);");
+  });
+
+  it("committed appearance.css matches the theme files", () => {
+    expect(readFileSync(APPEARANCE_CSS, "utf8")).toBe(renderAppearanceCss(tokens, dark));
   });
 });
