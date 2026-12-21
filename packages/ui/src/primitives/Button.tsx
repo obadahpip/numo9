@@ -32,8 +32,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  // 44 px touch target on the default size (WCAG 2.5.5, Phase 0 UX principle 11).
-  md: "min-h-touch-target px-4 text-sm",
+  // 44 px touch target on the default size (WCAG 2.5.5, Phase 0 UX principle 11); 36 px on wide
+  // screens driven by a mouse or trackpad (Z-02-T03 density), where 44 px buttons look heavy.
+  md: "min-h-touch-target px-4 text-sm lg:pointer-fine:min-h-control-md",
   sm: "min-h-8 px-3 text-xs",
 };
 

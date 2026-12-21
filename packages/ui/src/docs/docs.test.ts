@@ -30,6 +30,7 @@ describe("Storybook usage docs (A-10-T20)", () => {
       "Microcopy.mdx",
       "Primitives.mdx",
       "States.mdx",
+      "Templates.mdx",
     ]);
   });
 

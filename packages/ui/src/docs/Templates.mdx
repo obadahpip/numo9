@@ -1,0 +1,69 @@
+import { Canvas, Meta } from "@storybook/blocks";
+
+import * as Page from "../page/Page.stories";
+import { Do, DoDont, Dont } from "./DoDont";
+
+<Meta title="Guidelines/Page templates" />
+
+# Page templates
+
+Every working page sits in the AppShell and uses one of these frames (Z-02-T03). The frame decides
+where things go; the page passes the content (DataGrid, Form, ReportTable, states). One header
+style, one spacing rhythm, one place for the primary action — so every module reads the same way.
+
+| Template                   | Use for                                                        | Regions                                                                           |
+| -------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `ListPage`                 | invoices, bills, employees, items, journals, loans             | header · summary · toolbar / bulk bar · grid · filter drawer                      |
+| `RecordPage`               | one invoice, bill, employee, asset                             | header (back, identity, status, actions) · key figures · main · side column       |
+| `FormPage` + `FormSection` | settings forms, create / edit screens                          | header · sections (title + guidance beside the fields) · summary · sticky actions |
+| `ReportWorkspace`          | balance sheet, P&L, trial balance, aged reports                | header · controls · **book notice** · report · footnote                           |
+| `SettingsLayout`           | Settings sections                                              | grouped section navigation · header · content                                     |
+| `WizardPage` + `Stepper`   | pay runs, onboarding, tax preparation, period close, migration | stepper · step · Back / Next footer                                               |
+
+`PageHeader` is the one page header: a 24 px semibold `h1`, status, one-line description, meta
+facts, secondary actions then the primary action. `PageSection` titles a block — `plain` by
+default, `panel` only when the content is one object. `SegmentedControl` chooses between 2–5 short
+options (period, book, view).
+
+## List
+
+<Canvas of={Page.List} />
+
+## Record details
+
+<Canvas of={Page.Record} />
+
+## Form
+
+<Canvas of={Page.Form} />
+
+## Report workspace
+
+<Canvas of={Page.Report} />
+
+## Settings
+
+<Canvas of={Page.Settings} />
+
+## Wizard
+
+<Canvas of={Page.Wizard} />
+
+<DoDont>
+  <Do>
+    <p>One primary (yellow) action per page header; everything else is secondary or ghost.</p>
+    <p>
+      Keep the book notice above every report that can show the tax book: people must always know
+      which book the figures come from.
+    </p>
+    <p>Give every amount tabular figures and keep the caller's currency formatting.</p>
+  </Do>
+  <Dont>
+    <p>
+      Put every section in a card. Separate with spacing and rules; use `panel` only for one object
+      such as a table or a summary.
+    </p>
+    <p>Repeat the breadcrumbs in the page — they are in the shell's top bar.</p>
+    <p>Lose entered values when the person goes back a wizard step.</p>
+  </Dont>
+</DoDont>

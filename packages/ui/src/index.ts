@@ -50,6 +50,7 @@ export * from "./entitlements";
 export * from "./charts";
 export * from "./report-table";
 export * from "./overview";
+export * from "./page";
 export * from "./cash";
 export * from "./units";
 export * from "./sheet-grid";
