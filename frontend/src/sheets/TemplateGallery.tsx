@@ -131,7 +131,7 @@ export function TemplateGallery({ org, today }: { org: string; today?: Date }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="templates-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="templates-title" className="text-2xl font-bold">
+        <h1 id="templates-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(tm.galleryTitle)}
         </h1>
         <Link className="text-sm text-fg-link underline" href={`/o/${org}/accounting/sheets`}>

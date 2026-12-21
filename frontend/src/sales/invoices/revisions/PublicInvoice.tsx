@@ -100,7 +100,7 @@ export function PublicInvoice({ token }: Readonly<{ token: string }>) {
       ) : null}
       <header className="flex flex-col gap-1">
         <p className="text-sm text-fg-muted">{invoice.organisation}</p>
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(pim.title, { number: invoice.number })}
         </h1>
         <p className="text-sm text-fg">

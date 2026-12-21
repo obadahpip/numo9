@@ -174,7 +174,7 @@ function KpiTile({
         <span className="text-sm font-semibold text-fg">{row.name}</span>
         <span className="flex items-end justify-between gap-3">
           <span
-            className={`text-2xl font-bold tabular-nums ${row.value === null ? "text-fg-muted" : "text-fg"}`}
+            className={`text-2xl font-semibold tracking-tight tabular-nums ${row.value === null ? "text-fg-muted" : "text-fg"}`}
             data-kpi-value=""
           >
             {formatKpiValue(row, row.value, locale, fm)}
@@ -522,7 +522,7 @@ export function KpiDashboard({
   return (
     <div className="flex flex-col gap-5" data-kpi-dashboard="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-fg">{fm(km.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(km.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(km.intro)}</p>
       </div>
       <div className="flex flex-wrap items-end gap-3">

@@ -83,7 +83,7 @@ export function TraceScreen({
   return (
     <div className="flex max-w-6xl flex-col gap-5" data-trace-screen="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-fg">{fm(tm.traceTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.traceTitle)}</h1>
         <p className="text-sm text-fg-muted">{fm(tm.traceIntro)}</p>
       </div>
       <form

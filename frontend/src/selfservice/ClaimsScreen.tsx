@@ -74,7 +74,7 @@ export function MyClaims({ org }: Readonly<{ org: string }>) {
     );
   return (
     <div data-me-claims="">
-      <h1 className="text-2xl font-bold">{fm(scm.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(scm.title)}</h1>
       <Link href={`/o/${org}/me/claims/new`} className={`${PRIMARY} mt-3`} data-snap="">
         {CAMERA_GLYPH} {fm(scm.snap)}
       </Link>

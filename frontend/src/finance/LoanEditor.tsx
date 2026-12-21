@@ -622,7 +622,7 @@ export function LoanEditor({
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {loan ? loan.label : fm(isExisting ? lem.newExistingTitle : lem.newTitle)}
         </h1>
         <Link href={`/o/${org}/finance/loans`} className="text-sm text-fg-link underline">

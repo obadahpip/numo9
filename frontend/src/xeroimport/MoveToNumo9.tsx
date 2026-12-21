@@ -247,7 +247,7 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
       </nav>
 
       <section className="grid gap-4">
-        <h1 className="text-2xl font-semibold">{fm(xm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(xm.title)}</h1>
         <p>{fm(xm.intro)}</p>
         <p className="text-sm">
           <a className="underline" href={MOVE_GUIDE_URL} target="_blank" rel="noreferrer">

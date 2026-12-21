@@ -192,7 +192,7 @@ function Segmented<T extends string>({
           onClick={() => onChange(option.value)}
           className={
             option.value === value
-              ? "bg-fg px-3 py-1.5 text-sm font-semibold text-bg first:rounded-s-md last:rounded-e-md"
+              ? "bg-fg px-3 py-1.5 text-sm font-semibold text-fg-inverse first:rounded-s-md last:rounded-e-md"
               : "px-3 py-1.5 text-sm hover:bg-surface-muted first:rounded-s-md last:rounded-e-md"
           }
         >
@@ -342,7 +342,7 @@ export function BestSellers({ org }: Readonly<{ org: string }>) {
     <main className="flex flex-col gap-4 p-6" data-best-sellers="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{fm(am.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(am.title)}</h1>
           <p className="text-sm text-fg-muted">{fm(am.lead)}</p>
         </div>
         <div className="flex items-center gap-3">

@@ -40,7 +40,10 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
   const [error, setError] = useState("");
   const key = ids.join(",");
 
+  const enough = ids.length >= 2;
+
   const load = useCallback(async () => {
+    if (key.split(",").filter(Boolean).length < 2) return;
     setError("");
     const result = await pricingApi.compare(org, key.split(",").filter(Boolean));
     if (result.status === 200) setBody(result.body as Comparison);
@@ -51,6 +54,21 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
     void load();
   }, [load]);
 
+  if (!enough)
+    return (
+      <main className="p-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pc.title)}</h1>
+        <p className="mt-2 text-fg-muted" role="status">
+          {fm(pc.pickTwo)}
+        </p>
+        <Link
+          href={`/o/${org}/inventory/pricing/scenarios`}
+          className="mt-4 inline-block text-link"
+        >
+          {fm(pc.backToList)}
+        </Link>
+      </main>
+    );
   if (error)
     return (
       <main className="p-6">
@@ -98,7 +116,7 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
         {fm(pl.title)}
       </Link>
       <header className="flex flex-wrap items-center gap-2">
-        <h1 className="text-2xl font-bold">{fm(pc.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pc.title)}</h1>
         <Badge tone="warning">{fm(pe.estimate)}</Badge>
       </header>
       <p className="text-sm text-fg-muted">{fm(pc.lead)}</p>

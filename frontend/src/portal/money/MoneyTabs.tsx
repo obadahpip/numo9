@@ -24,7 +24,7 @@ export function MoneySection({ tab, children }: { tab: MoneyTab; children: React
   const { org } = usePortal();
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{fm(pm.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
       <nav aria-label={fm(pm.tabs)}>
         <ul className="flex flex-wrap gap-2">
           {TABS.map((item) => (

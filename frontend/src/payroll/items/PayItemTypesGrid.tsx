@@ -293,7 +293,7 @@ export function PayItemTypesGrid({ org, canManage = true }: Readonly<Props>) {
   return (
     <section className="flex flex-col gap-4" data-pay-item-types="">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-fg">{fm(im.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(im.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(im.intro)}</p>
       </header>
       <div className="flex flex-wrap items-end justify-between gap-3">

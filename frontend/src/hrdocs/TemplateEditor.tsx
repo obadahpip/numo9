@@ -178,7 +178,7 @@ export function TemplateEditor({ org }: { org: string }) {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold">{fm(tem.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tem.title)}</h1>
         {current ? (
           <span className="rounded-full border px-3 py-1 text-xs font-semibold" data-version="">
             {fm(tem.status, { version: current.version, state: stateWord })}

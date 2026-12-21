@@ -98,7 +98,7 @@ export function RunStubsScreen({ org, runId, initialStub, renderActions }: Reado
         <Link href={`/o/${org}/payroll/runs/${runId}`} className="text-sm text-fg-link underline">
           {fm(sm.backToRun, { number: data.run.number })}
         </Link>
-        <h1 id={`${id}-title`} className="text-2xl font-bold text-fg">
+        <h1 id={`${id}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(sm.title, { number: data.run.number })}
         </h1>
         {batch && (

@@ -441,7 +441,7 @@ export function PaymentTermsScreen({ org }: Readonly<{ org: string }>) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
             {fm(tm.title)}
           </h1>
           <p className="text-sm text-fg-muted">{fm(tm.intro)}</p>

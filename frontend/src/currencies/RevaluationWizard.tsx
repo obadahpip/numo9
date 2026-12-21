@@ -294,7 +294,7 @@ export function RevaluationWizard({ org, canPost }: Readonly<{ org: string; canP
         >
           {fm(m.back)}
         </Link>
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-fg-muted">{fm(m.intro)}</p>
       </header>
 

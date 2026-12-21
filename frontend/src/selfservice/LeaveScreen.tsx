@@ -109,7 +109,7 @@ export function MyLeave({ org, me }: Readonly<{ org: string; me: Me }>) {
     return <ErrorState title={fm(slm.failed)} retryLabel={fm(snm.retry)} onRetry={reload} />;
   return (
     <div data-me-leave="">
-      <h1 className="text-2xl font-bold">{fm(slm.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(slm.title)}</h1>
       <p role="status" aria-live="polite" className="min-h-5 text-sm">
         {notice}
       </p>

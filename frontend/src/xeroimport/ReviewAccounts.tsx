@@ -288,7 +288,7 @@ function Chip({ id, label, reason }: { id: string; label: string; reason: string
       <span
         id={id}
         role="tooltip"
-        className="invisible absolute z-10 w-64 rounded bg-black p-2 text-white group-hover:visible group-focus-within:visible"
+        className="invisible absolute z-10 w-64 rounded bg-surface-inverse p-2 text-fg-inverse shadow-elevation-2 group-hover:visible group-focus-within:visible"
       >
         {reason}
       </span>

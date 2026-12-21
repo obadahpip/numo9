@@ -571,7 +571,7 @@ export function DepreciationRuns({ org }: { org: string }) {
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{fm(m.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
           <p className="text-fg-muted">{fm(m.intro)}</p>
         </div>
         <span className="flex items-center gap-4">

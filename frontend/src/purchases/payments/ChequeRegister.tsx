@@ -221,7 +221,7 @@ export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: s
 
   return (
     <div className="flex flex-col gap-5" data-cheque-register="">
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(pbm.registerTitle)}
       </h1>
       <div role="group" aria-label={fm(pbm.statusFilter)} className="flex flex-wrap gap-2">

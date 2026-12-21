@@ -266,7 +266,7 @@ export function WeekGrid({
   return (
     <section className="flex flex-col gap-4" aria-labelledby="timesheet-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="timesheet-title" className="text-2xl font-bold">
+        <h1 id="timesheet-title" className="text-2xl font-semibold tracking-tight text-fg">
           {heading}
         </h1>
         <nav aria-label={fm(tm.weekNav)} className="flex items-center gap-2">

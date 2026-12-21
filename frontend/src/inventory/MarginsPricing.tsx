@@ -321,7 +321,7 @@ export function MarginsPricing({ org }: Readonly<{ org: string }>) {
     <main className="flex flex-col gap-4 p-6" data-margins-pricing="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{fm(pm.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
           <p className="text-sm text-fg-muted">{fm(pm.lead)}</p>
         </div>
         <div className="flex gap-2">

@@ -83,7 +83,7 @@ export function SheetsList({ org }: { org: string }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="sheets-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="sheets-title" className="text-2xl font-bold">
+        <h1 id="sheets-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(sm.listTitle)}
         </h1>
         <div className="flex flex-wrap items-center gap-3">

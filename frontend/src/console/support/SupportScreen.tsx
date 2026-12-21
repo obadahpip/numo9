@@ -251,7 +251,7 @@ export function SupportScreen() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold text-fg">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(m.intro, { time: when(loadedAt) })}</p>
       </div>
       <p role="status" className="sr-only">

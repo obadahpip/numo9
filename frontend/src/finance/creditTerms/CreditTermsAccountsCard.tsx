@@ -178,5 +178,5 @@ export function CreditTermsAccountsCard({ org }: Readonly<{ org: string }>) {
 
 export function FinanceSettingsHeading() {
   const fm = useFormatMessage();
-  return <h1 className="text-2xl font-semibold text-fg">{fm(am.pageTitle)}</h1>;
+  return <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(am.pageTitle)}</h1>;
 }

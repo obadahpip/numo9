@@ -127,7 +127,7 @@ export function ImportWizard({ org }: { org: string }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-6" data-import-wizard="">
-      <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
       <ImportSteps
         names={names}
         step={step}

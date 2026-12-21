@@ -271,7 +271,7 @@ export function SecurityScreen() {
   return (
     <div className="flex max-w-4xl flex-col gap-10">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-security-status>

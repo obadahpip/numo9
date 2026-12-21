@@ -33,7 +33,7 @@ export function PortalPicker() {
 
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-4 p-4 md:p-6">
-      <h1 className="text-2xl font-bold">{fm(ps.pickerTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(ps.pickerTitle)}</h1>
       {failed ? (
         <ErrorState title={fm(ps.loadFailed)} retryLabel={fm(ps.retry)} onRetry={load} />
       ) : orgs === null ? (

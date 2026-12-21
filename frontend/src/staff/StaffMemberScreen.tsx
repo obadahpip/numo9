@@ -58,7 +58,9 @@ export function StaffMemberScreen({ practice, member }: { practice: string; memb
         {fm(m.backToStaff)}
       </a>
       <div>
-        <h1 className="text-2xl font-bold text-fg">{person.name || person.email}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {person.name || person.email}
+        </h1>
         <p className="text-sm text-fg-muted">
           {fm(m.personLine, { role: person.role_label, email: person.email })}
         </p>

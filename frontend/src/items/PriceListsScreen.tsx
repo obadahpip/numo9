@@ -179,7 +179,7 @@ export function PriceListsScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-5" data-price-lists-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(plm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(plm.title)}</h1>
         <Link href={`/o/${org}/inventory/items`} className="text-sm text-fg-link underline">
           {fm(plm.itemsLink)}
         </Link>

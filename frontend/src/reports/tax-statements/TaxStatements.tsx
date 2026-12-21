@@ -522,7 +522,7 @@ export function TaxStatements({
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-bold">{title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
             {data ? (
               <>
                 <p className="text-sm">

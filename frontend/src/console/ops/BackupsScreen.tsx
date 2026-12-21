@@ -102,7 +102,7 @@ export function BackupsScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-backups="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(b.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(b.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(b.intro, { time: when(data.generated_at) })}</p>
       </div>
 

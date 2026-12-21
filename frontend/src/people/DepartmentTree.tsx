@@ -224,7 +224,7 @@ function DepartmentTreeInner({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-5" data-department-tree="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(dtm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(dtm.title)}</h1>
         <div className="flex gap-2">
           <Link
             href={`/o/${org}/people/org-chart`}

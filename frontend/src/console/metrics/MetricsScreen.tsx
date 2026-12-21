@@ -124,7 +124,7 @@ export function MetricsScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-metrics="">
       <div>
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(m.demoNote)}</p>
       </div>
       {current ? (
@@ -144,7 +144,7 @@ export function MetricsScreen() {
                 onClick={() => setSelected(metric)}
               >
                 <span className="text-xs font-semibold text-fg-muted">{fm(LABELS[metric])}</span>
-                <span className="text-2xl font-bold text-fg" data-tile-value="">
+                <span className="text-2xl font-semibold tracking-tight text-fg" data-tile-value="">
                   {show(metric, valueOf(current, metric))}
                 </span>
               </button>

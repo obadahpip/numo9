@@ -48,7 +48,7 @@ export function PaymentsList({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-5" data-payments-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(pm.listTitle)}
         </h1>
         <div className="flex gap-2">

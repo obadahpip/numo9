@@ -178,7 +178,7 @@ export function JournalsList({
   return (
     <div className="flex flex-col gap-4" data-journals-list="">
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(jl.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(jl.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={orgModuleUrl(org, "accounting/journals/recurring")}

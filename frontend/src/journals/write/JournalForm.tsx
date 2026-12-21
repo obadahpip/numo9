@@ -367,7 +367,7 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
       className="flex max-w-5xl flex-col gap-6 p-4"
       noValidate
     >
-      <h1 id={headingId} className="text-2xl font-semibold text-fg">
+      <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(wm.title)}
       </h1>
       <div className="grid gap-4 sm:grid-cols-3">

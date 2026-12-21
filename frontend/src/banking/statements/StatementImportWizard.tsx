@@ -259,7 +259,7 @@ export function StatementImportWizard({
         </Link>
       </nav>
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(imp.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(imp.title)}</h1>
         {account ? <p className="text-sm font-semibold text-fg">{account.display_name}</p> : null}
         <p className="text-sm text-fg-muted">{fm(imp.intro)}</p>
       </header>

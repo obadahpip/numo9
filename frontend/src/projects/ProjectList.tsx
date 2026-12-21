@@ -99,7 +99,7 @@ export function ProjectList({ org }: { org: string }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="projects-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="projects-title" className="text-2xl font-bold">
+        <h1 id="projects-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(pm.title)}
         </h1>
         <div className="flex items-center gap-2">

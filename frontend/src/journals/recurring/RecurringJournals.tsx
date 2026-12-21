@@ -159,7 +159,7 @@ export function RecurringJournals({ org, initial }: Readonly<{ org: string; init
   return (
     <div className="flex flex-col gap-6 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(rm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rm.title)}</h1>
         <Button onClick={() => setEditing("new")}>{fm(rm.add)}</Button>
       </div>
       {items && items.length === 0 && editing === null ? (

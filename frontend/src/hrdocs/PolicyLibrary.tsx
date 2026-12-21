@@ -182,7 +182,7 @@ export function PolicyLibrary({ org, initial }: { org: string; initial?: string 
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="grid gap-1">
-          <h1 className="text-2xl font-bold">{fm(pol.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pol.title)}</h1>
           <p className="text-sm text-fg-muted">{fm(pol.intro)}</p>
         </div>
         <div className="ms-auto">

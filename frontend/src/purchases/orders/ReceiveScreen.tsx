@@ -131,7 +131,7 @@ export function ReceiveScreen({ org, id }: { org: string; id: string }) {
     <section aria-labelledby={`${ids}-title`} className="flex flex-col gap-5" data-receive="">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
             {fm(m.title, { number: order.number })}
           </h1>
           <p className="text-sm text-fg-muted">

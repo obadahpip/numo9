@@ -204,7 +204,7 @@ export function PurchaseOrderList({ org, navigate }: Readonly<PurchaseOrderListP
   return (
     <section aria-labelledby={`${ids}-title`} className="flex flex-col gap-4" data-po-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(m.title)}
         </h1>
         <div className="flex flex-wrap gap-3">

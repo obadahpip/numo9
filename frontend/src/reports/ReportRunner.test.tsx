@@ -67,16 +67,17 @@ it("the book switch runs the other book at once and remembers it (K-07-T15)", as
   );
   renderWithIntl(<ReportRunner org={ORG} slug="account-activity" />);
   await screen.findByRole("table");
-  const book = screen.getByRole("group", { name: "Book" });
-  expect(within(book).queryByRole("button", { name: "Side by side" })).toBeNull();
-  await userEvent.click(within(book).getByRole("button", { name: "Tax" }));
+  // Z-02-T05: the book switch is a segmented control (a radio group).
+  const book = screen.getByRole("radiogroup", { name: "Book" });
+  expect(within(book).queryByRole("radio", { name: "Side by side" })).toBeNull();
+  await userEvent.click(within(book).getByRole("radio", { name: "Tax" }));
   const saved = calls.find((c) => c.url.endsWith("/reports/account-activity/book"));
   expect(saved).toMatchObject({ method: "PUT" });
   expect(JSON.parse(saved!.body)).toEqual({ book: "tax" });
   await vi.waitFor(() =>
     expect(calls.some((c) => c.url.includes("/run?") && c.url.includes("book=tax"))).toBe(true),
   );
-  expect(within(book).getByRole("button", { name: "Tax" })).toHaveAttribute("aria-pressed", "true");
+  expect(within(book).getByRole("radio", { name: "Tax" })).toHaveAttribute("aria-checked", "true");
 });
 
 it("opens on the book the person chose last time; a link's book wins", () => {

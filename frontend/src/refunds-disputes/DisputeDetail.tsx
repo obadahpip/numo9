@@ -66,7 +66,7 @@ export function DisputeDetail({ org, dispute }: Readonly<{ org: string; dispute:
       <Link className="text-sm underline" href={refundsDisputesHref(org)}>
         {t(m.back)}
       </Link>
-      <h1 className="text-2xl font-extrabold">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {t(m.disputeTitle, { invoice: data.invoice.number, amount: money(data.amount) })}
       </h1>
       <p className="text-sm">

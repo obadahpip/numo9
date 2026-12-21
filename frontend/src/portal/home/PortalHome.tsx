@@ -201,7 +201,9 @@ export function PortalHome() {
   return (
     <div className="flex flex-col gap-6" data-portal-home="">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold">{fm(ph.title, { name: first })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(ph.title, { name: first })}
+        </h1>
         {data ? <p className="text-fg-muted">{fm(ph.needs, { count: data.feed.count })}</p> : null}
       </header>
       {failed ? (

@@ -64,7 +64,7 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
   const urgent = disputes.filter((d) => d.needs_response);
   return (
     <div className="flex flex-col gap-6" data-refunds-disputes="">
-      <h1 className="text-2xl font-extrabold">{t(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
       {urgent.length ? (
         <section aria-labelledby="needs-response" className="flex flex-col gap-3">
           <h2 id="needs-response" className="text-lg font-bold">

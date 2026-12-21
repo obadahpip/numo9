@@ -255,7 +255,7 @@ export function RoleEditor({
           {fm(rm.back)}
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold">{title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
           {role && !role.is_system ? (
             <RecordHistory org={org} type="rbac.Role" id={role.id} label={role.name} />
           ) : null}

@@ -81,7 +81,7 @@ export function ItemTrackingScreen({
 
   return (
     <div className="flex max-w-6xl flex-col gap-4" data-item-tracking="">
-      <h1 className="text-2xl font-semibold text-fg">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
       <ItemTabs org={org} item={id} current="tracking" tracking analytics={analytics} />

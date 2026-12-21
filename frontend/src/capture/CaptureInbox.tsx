@@ -162,7 +162,7 @@ export function CaptureInbox({ org }: { org: string }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="capture-title">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 id="capture-title" className="me-2 text-2xl font-bold">
+        <h1 id="capture-title" className="me-2 text-2xl font-semibold tracking-tight text-fg">
           {fm(cm.title)}
         </h1>
         <nav className="flex flex-wrap gap-2" aria-label={fm(cm.title)}>

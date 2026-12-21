@@ -151,7 +151,7 @@ export function TaxCodeEditor({
           {fm(ed.back)}
         </Link>
       </nav>
-      <h1 className="text-2xl font-bold text-fg">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {editing ? fm(ed.editTitle, { name: code.name }) : fm(ed.newTitle)}
       </h1>
       <p role="status" className="text-sm text-fg">

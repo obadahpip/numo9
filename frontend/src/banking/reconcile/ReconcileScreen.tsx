@@ -464,7 +464,7 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
     <div className="flex flex-col gap-5" data-reconcile="">
       {back}
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(rc.title, { name: ready.bank.display_name })}
         </h1>
         <Link

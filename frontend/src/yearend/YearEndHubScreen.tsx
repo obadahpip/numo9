@@ -213,7 +213,9 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold">{fm(hubm.title, { year })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
+            {fm(hubm.title, { year })}
+          </h1>
           <Chip icon="●" className="text-fg" text={fm(STATUS_LABEL[overview.status])} />
           <label className="ms-auto flex items-center gap-2 text-sm" htmlFor={`${ids}-year`}>
             {fm(hubm.taxYear)}

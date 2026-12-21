@@ -165,7 +165,7 @@ export function PayRunList({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-5 p-6" data-pay-runs-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(lsm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lsm.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/o/${org}/payroll/settings`}

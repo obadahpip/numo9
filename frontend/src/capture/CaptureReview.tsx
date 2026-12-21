@@ -311,7 +311,7 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
           </Link>
           <h1
             id="capture-review-title"
-            className="flex flex-wrap items-baseline gap-2 text-2xl font-bold"
+            className="flex flex-wrap items-baseline gap-2 text-2xl font-semibold tracking-tight text-fg"
           >
             {fm(cm.reviewTitle)}
             <span className="text-sm font-normal text-fg-muted">{item.document.name}</span>

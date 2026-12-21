@@ -115,7 +115,7 @@ export function ConsolePromoCodesScreen() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold">{fm(om.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(om.title)}</h1>
           <p className="text-fg-muted">{fm(om.intro)}</p>
         </div>
         <Button onClick={() => setCreating(true)}>{fm(om.newCode)}</Button>

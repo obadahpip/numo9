@@ -238,7 +238,7 @@ export function RegistrationsScreen({
         {embedded ? (
           <h2 className="text-lg font-semibold">{fm(fm2.sectionTitle)}</h2>
         ) : (
-          <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         )}
         <p className="text-fg-muted">{fm(m.intro)}</p>
       </header>

@@ -395,7 +395,7 @@ export function StockDocumentEditor({
   return (
     <div className="flex flex-col gap-5" data-stock-document={kind}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
         <Badge tone={status === "posted" ? "success" : status === "reversed" ? "neutral" : "info"}>
           {statusLabel}
         </Badge>
@@ -644,7 +644,7 @@ export function StockDocumentList({ org, kind }: Readonly<{ org: string; kind: D
   return (
     <div className="flex flex-col gap-4" data-stock-documents={kind}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(adjustment ? dm.adjustmentsTitle : dm.transfersTitle)}
         </h1>
         <Link

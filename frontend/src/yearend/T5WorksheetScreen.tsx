@@ -226,7 +226,9 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
     <div className="flex flex-col gap-6 p-6" data-t5-worksheet="">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold text-fg">{fm(t5m.title, { year })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
+            {fm(t5m.title, { year })}
+          </h1>
           <p className="text-sm text-fg-muted">{fm(t5m.intro)}</p>
         </div>
         <div className="flex items-end gap-3">

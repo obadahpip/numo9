@@ -199,7 +199,7 @@ export function RecodeResults({ result, selected, onSelectedChange, onPage }: Re
   return (
     <section className="flex flex-col gap-2">
       <p
-        className="sticky top-0 z-10 bg-surface py-1 text-sm font-medium text-fg"
+        className="sticky top-[calc(var(--n9-size-top-nav)+0.5rem)] z-10 bg-surface py-1 text-sm font-medium text-fg"
         data-recode-summary=""
       >
         {fm(rm.summary, {

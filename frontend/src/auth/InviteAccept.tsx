@@ -334,7 +334,7 @@ export function InviteAccept({ token }: { token: string }) {
   if (state.kind === "loading")
     return (
       <div aria-busy="true">
-        <h1 className="text-2xl font-semibold">{fm(messages.loading)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.loading)}</h1>
         <Skeleton width="75%" className="mt-4" />
         <Skeleton width="50%" className="mt-2" />
       </div>
@@ -343,7 +343,9 @@ export function InviteAccept({ token }: { token: string }) {
   if (state.kind === "failed")
     return (
       <>
-        <h1 className="text-2xl font-semibold">{fm(messages.invalidTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(messages.invalidTitle)}
+        </h1>
         <Notice tone="danger">{state.message}</Notice>
         <Button variant="primary" className="w-full" onClick={() => void load()}>
           {fm(authMessages.retry)}
@@ -360,7 +362,9 @@ export function InviteAccept({ token }: { token: string }) {
     };
     return (
       <div data-invite-state={state.reason}>
-        <h1 className="text-2xl font-semibold">{fm(titles[state.reason])}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(titles[state.reason])}
+        </h1>
         {state.detail ? <p className="mt-2 text-sm text-fg-muted">{state.detail}</p> : null}
         <div className="mt-6 grid gap-3">
           <Link href={state.reason === "used" ? "/login" : "/"} className={PRIMARY_LINK}>
@@ -377,7 +381,9 @@ export function InviteAccept({ token }: { token: string }) {
   if (state.kind === "done")
     return (
       <div data-invite-state="accepted">
-        <h1 className="text-2xl font-semibold">{fm(messages.doneTitle, { target })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(messages.doneTitle, { target })}
+        </h1>
         <Notice tone="success">
           {fm(messages.doneBody, {
             inviter: invitation.inviter_name,
@@ -410,7 +416,9 @@ export function InviteAccept({ token }: { token: string }) {
   if (state.account === null)
     return (
       <div data-invite-state="signed-out">
-        <h1 className="text-2xl font-semibold">{fm(messages.title, { target })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(messages.title, { target })}
+        </h1>
         {details}
         <div className="mt-6 grid gap-3">
           <Link href={`/login?next=${encodeURIComponent(next)}`} className={PRIMARY_LINK}>
@@ -429,7 +437,7 @@ export function InviteAccept({ token }: { token: string }) {
   if (!sameEmail(state.account, invitation.email))
     return (
       <div data-invite-state="wrong-account">
-        <h1 className="text-2xl font-semibold">{fm(messages.wrongTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.wrongTitle)}</h1>
         <Notice tone="warning">
           {fm(messages.wrongBody, { invited: invitation.email, current: state.account })}
         </Notice>
@@ -452,7 +460,9 @@ export function InviteAccept({ token }: { token: string }) {
 
   return (
     <div data-invite-state="ready">
-      <h1 className="text-2xl font-semibold">{fm(messages.title, { target })}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
+        {fm(messages.title, { target })}
+      </h1>
       {details}
       <p className="mt-4 text-sm">{fm(messages.signedInAs, { email: state.account })}</p>
       <div className="mt-4">

@@ -225,7 +225,7 @@ export function HolidayCalendarEditor({
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4" data-holiday-editor="">
       <div className="flex flex-col gap-1">
-        <h1 id={`${id}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${id}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(hm.title)}
         </h1>
         <p className="text-sm text-fg-muted">{fm(hm.intro)}</p>

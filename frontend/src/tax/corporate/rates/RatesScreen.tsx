@@ -417,7 +417,7 @@ export function RatesScreen({ mode, org }: { mode: Mode; org?: string }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(mode === "platform" ? m.platformTitle : m.orgTitle)}
         </h1>
         <p className="text-fg-muted">{fm(m.intro)}</p>

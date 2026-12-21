@@ -539,7 +539,7 @@ export function RoeFormScreen({ org, id }: Readonly<{ org: string; id: string }>
         {fm(roem.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(roem.formTitle, { name: roe.worker.name })}
         </h1>
         <StatusChip status={roe.status} />

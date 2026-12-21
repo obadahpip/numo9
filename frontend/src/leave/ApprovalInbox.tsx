@@ -327,7 +327,7 @@ export function ApprovalInbox({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-4" data-approval-inbox="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={ids.heading} className="text-2xl font-semibold text-fg">
+        <h1 id={ids.heading} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(lim.title)}
         </h1>
         <Link href={`/o/${org}/people/leave`} className="text-sm text-fg underline">

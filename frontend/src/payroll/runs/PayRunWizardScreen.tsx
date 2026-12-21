@@ -89,7 +89,7 @@ export function PayRunWizardScreen({
   };
   return (
     <div className="flex flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold text-fg">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {fm(rm.title, {
           number: run.number,
           period: formatPeriod(locale, run.period_start, run.period_end),

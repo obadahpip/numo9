@@ -154,7 +154,7 @@ export function LockDatesScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex max-w-3xl flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-locks-status>

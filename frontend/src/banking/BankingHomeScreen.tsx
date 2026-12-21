@@ -9,6 +9,7 @@
  * needed; archived accounts under "Archived" (hidden from pickers, kept in reports) with Restore.
  */
 import {
+  PageHeader,
   Badge,
   Button,
   EmptyState,
@@ -91,21 +92,27 @@ export function BankingHomeScreen({
   );
 
   const header = (
-    <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="flex max-w-3xl flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Link href={`/o/${org}/banking/settings`} className="text-sm text-fg-link underline">
-          {fm(cash.settingsLink)}
-        </Link>
-        {actions}
+    <PageHeader
+      className="mb-0"
+      title={fm(m.title)}
+      description={fm(m.intro)}
+      actions={
+        <>
+          <Link
+            href={`/o/${org}/banking/settings`}
+            className="inline-flex min-h-touch-target items-center rounded-md px-2 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg lg:pointer-fine:min-h-control-md"
+          >
+            {fm(cash.settingsLink)}
+          </Link>
+          {actions}
+        </>
+      }
+      primaryAction={
         <Button variant="primary" onClick={onAddAccount}>
           {fm(m.addAccount)}
         </Button>
-      </div>
-    </div>
+      }
+    />
   );
 
   if (failed) {
@@ -280,7 +287,7 @@ function AccountCard({ org, account }: { org: string; account: BankAccount }) {
       <div>
         <p className="text-xs text-fg-muted">{fm(m.ledgerBalance)}</p>
         <p
-          className={`text-2xl font-bold tabular-nums ${negative ? "text-fg-danger" : "text-fg"}`}
+          className={`text-2xl font-semibold tracking-tight tabular-nums ${negative ? "text-fg-danger" : "text-fg"}`}
           data-ledger-balance=""
         >
           {balanceLabel(account, locale, (amount) => fm(m.owed, { amount }))}

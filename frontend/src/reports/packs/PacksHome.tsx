@@ -76,7 +76,7 @@ export function PacksHome({ org }: { org: string }) {
     <div className="flex flex-col gap-6 p-6" data-packs-home="">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-fg">{fm(pm.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
           <p className="text-sm text-fg-muted">{fm(pm.intro)}</p>
         </div>
         <Link className="text-sm underline" href={`/o/${org}/reports/engagement-templates`}>

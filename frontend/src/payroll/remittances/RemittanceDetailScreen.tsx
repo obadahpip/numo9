@@ -142,7 +142,9 @@ export function RemittanceDetailScreen({ org, id }: Readonly<{ org: string; id: 
         {fm(rmm.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(rmm.detailTitle, { period })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(rmm.detailTitle, { period })}
+        </h1>
         <StatusChip status={item.status} />
         <p className="text-sm text-fg-muted">
           {fm(rmm.dueLine, {

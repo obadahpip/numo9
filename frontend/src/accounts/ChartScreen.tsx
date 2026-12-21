@@ -366,7 +366,7 @@ export function ChartScreen({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-4" data-chart-screen="">
       <div>
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="max-w-prose text-sm text-fg-muted">{fm(m.intro)}</p>
       </div>
       <p role="status" className="min-h-5 text-sm text-fg-muted">

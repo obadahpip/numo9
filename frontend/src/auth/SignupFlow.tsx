@@ -264,7 +264,11 @@ function ChoosePath({
   ];
   return (
     <>
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-semibold tracking-tight text-fg outline-none"
+      >
         {fm(messages.chooseTitle)}
       </h1>
       <p className="mt-2 text-sm text-fg-muted">{fm(messages.chooseLead)}</p>
@@ -362,7 +366,11 @@ function SignupForm({
     path === "accountant" ? messages.formTitleAccountant : messages.formTitleOrganisation;
   return (
     <>
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-semibold tracking-tight text-fg outline-none"
+      >
         {fm(title)}
       </h1>
       <Button variant="link" className="mt-1 text-sm" onClick={onBack}>
@@ -453,7 +461,11 @@ function SentStep({
   const fm = useFormatMessage();
   return (
     <>
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-semibold tracking-tight text-fg outline-none"
+      >
         {fm(messages.sentTitle)}
       </h1>
       <Notice tone="success">

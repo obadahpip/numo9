@@ -71,7 +71,7 @@ export function PaymentScreen({ org, id }: Readonly<{ org: string; id: string }>
   return (
     <div className="flex min-w-0 max-w-4xl flex-col gap-5" data-payment-screen={payment.id}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(pm.title, { customer: payment.customer.name })}
         </h1>
         <Badge tone={payment.status === "void" ? "neutral" : "success"}>

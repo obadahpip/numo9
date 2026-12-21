@@ -95,7 +95,7 @@ export function TrainingPlayer({ session, start = 0 }: { session: string; start?
       <Link href="/help/training" className="text-sm underline">
         {fm(m.back)}
       </Link>
-      <h1 className="text-2xl font-bold">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {fm(m.sessionName, { id: detail.id, title: detail.title })}
       </h1>
       <p className="text-sm text-fg-muted">{detail.audience}</p>

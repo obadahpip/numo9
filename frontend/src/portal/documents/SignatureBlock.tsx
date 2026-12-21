@@ -124,7 +124,9 @@ export function SignatureBlock({ id }: { id: string }) {
     <div className="flex max-w-3xl flex-col gap-4" data-signature={letter.status}>
       {back}
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold">{fm(signed ? pg.signedTitle : pg.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(signed ? pg.signedTitle : pg.title)}
+        </h1>
         <p className="font-semibold">{letter.engagement.title}</p>
         <p className="text-sm text-fg-muted">
           {fm(pg.facts, {

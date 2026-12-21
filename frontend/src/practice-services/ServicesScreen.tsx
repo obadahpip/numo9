@@ -294,7 +294,7 @@ function Services({ practice }: { practice: string }) {
     <div ref={root} className="flex flex-col gap-4" data-services-screen="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
           <p className="max-w-prose text-sm text-fg-muted">{t(m.intro)}</p>
           <p className="text-xs text-fg-muted">{t(m.shortcuts)}</p>
         </div>

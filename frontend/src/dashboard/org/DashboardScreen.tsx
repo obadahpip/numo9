@@ -36,6 +36,7 @@ import {
   ErrorState,
   ExplainPanel,
   IconButton,
+  PageHeader,
   Skeleton,
   formatTime,
   type AppLocale,
@@ -114,9 +115,9 @@ function WidgetCard({
       aria-labelledby={titleId}
       data-widget={widget.key}
       data-widget-state={load.status}
-      className={`flex min-h-48 flex-col gap-3 rounded-lg border border-border bg-surface p-4 md:col-span-1 xl:col-span-6 ${
-        isDragging ? "shadow-elevation-2" : ""
-      }`}
+      className={`flex min-h-48 flex-col gap-4 rounded-lg border bg-surface p-5 transition-[border-color,box-shadow] duration-[var(--n9-motion-duration-fast)] md:col-span-1 xl:col-span-6 ${
+        editing ? "border-dashed border-border-strong" : "border-border"
+      } ${isDragging ? "shadow-elevation-3" : ""}`}
     >
       <header className="flex items-center gap-2">
         {editing ? (
@@ -137,7 +138,7 @@ function WidgetCard({
             </svg>
           </button>
         ) : null}
-        <h2 id={titleId} className="flex-1 text-base font-semibold text-fg">
+        <h2 id={titleId} className="flex-1 text-sm font-semibold tracking-tight text-fg">
           {widget.name}
         </h2>
         {editing ? (
@@ -229,8 +230,8 @@ export function DashboardScreen({ org }: { org: string }) {
   // The page heading is there from the first paint: loading and failure sit under it.
   if (failed || !body) {
     return (
-      <div className="flex flex-col gap-4" data-org-dashboard="" aria-busy={!failed}>
-        <h1 className="text-2xl font-bold text-fg">{fm(dm.title)}</h1>
+      <div className="flex flex-col" data-org-dashboard="" aria-busy={!failed}>
+        <PageHeader title={fm(dm.title)} />
         {failed ? (
           <ErrorState
             title={fm(dm.layoutFailed)}
@@ -240,9 +241,11 @@ export function DashboardScreen({ org }: { org: string }) {
             headingLevel={2}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Skeleton className="h-48 w-full" />
-            <Skeleton className="h-48 w-full" />
+          // The skeleton keeps the final grid, so nothing jumps when the widgets arrive.
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-48 w-full rounded-lg xl:col-span-6" />
+            ))}
           </div>
         )}
       </div>
@@ -304,35 +307,38 @@ export function DashboardScreen({ org }: { org: string }) {
 
   return (
     <div className="flex flex-col gap-4" data-org-dashboard="">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-fg">
-            {editing ? fm(dm.customising) : fm(dm.title)}
-          </h1>
-          {loadedAt ? (
-            <p className="text-sm text-fg-muted" data-as-of="">
-              {fm(dm.asOf, { time: formatTime(loadedAt, { locale }) })}
-            </p>
-          ) : null}
-        </div>
-        {editing ? (
-          <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" onClick={() => setDrawer(true)}>
-              {fm(dm.addWidget)}
-            </Button>
-            <Button variant="secondary" onClick={() => void reset()}>
-              {fm(dm.reset)}
-            </Button>
+      <PageHeader
+        className="mb-2"
+        title={editing ? fm(dm.customising) : fm(dm.title)}
+        meta={
+          loadedAt ? (
+            <span data-as-of="">{fm(dm.asOf, { time: formatTime(loadedAt, { locale }) })}</span>
+          ) : undefined
+        }
+        actions={
+          editing ? (
+            <>
+              <Button variant="secondary" onClick={() => setDrawer(true)}>
+                {fm(dm.addWidget)}
+              </Button>
+              <Button variant="secondary" onClick={() => void reset()}>
+                {fm(dm.reset)}
+              </Button>
+            </>
+          ) : undefined
+        }
+        primaryAction={
+          editing ? (
             <Button variant="primary" onClick={() => void save()}>
               {fm(dm.done)}
             </Button>
-          </div>
-        ) : (
-          <Button variant="secondary" onClick={start}>
-            {fm(dm.customise)}
-          </Button>
-        )}
-      </div>
+          ) : (
+            <Button variant="secondary" onClick={start}>
+              {fm(dm.customise)}
+            </Button>
+          )
+        }
+      />
       {error ? (
         <p role="alert" className="text-sm text-fg-danger">
           {error}

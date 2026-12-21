@@ -273,7 +273,7 @@ export function TemplateImportScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex max-w-5xl flex-col gap-6" data-template-import="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <Link href={templatesUrl(org)} className="text-sm text-fg-link underline">
           {fm(m.back)}
         </Link>

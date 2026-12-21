@@ -88,7 +88,7 @@ export function TaxCodesScreen({ org, canManage = false, editUrl }: TaxCodesScre
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="flex max-w-3xl flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
         <Link
           href={taxSettingsUrl(org, "default-codes")}

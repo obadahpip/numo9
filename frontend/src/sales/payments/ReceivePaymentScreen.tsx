@@ -187,7 +187,7 @@ export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<Receiv
         void submit();
       }}
     >
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(pm.receive)}
       </h1>
       {from ? (

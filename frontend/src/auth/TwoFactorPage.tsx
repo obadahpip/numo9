@@ -65,13 +65,13 @@ export function TwoFactorPage({ next }: { next?: string }) {
   if (state === "checking")
     return (
       <div aria-busy="true">
-        <h1 className="text-2xl font-semibold">{fm(messages.checking)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.checking)}</h1>
         <Skeleton width="75%" className="mt-4" />
       </div>
     );
   return (
     <>
-      <h1 className="text-2xl font-semibold">{fm(messages.noPending)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.noPending)}</h1>
       <p className="mt-2 text-sm text-fg-muted">{fm(messages.noPendingBody)}</p>
       <Link
         href={next ? `/login?next=${encodeURIComponent(destination)}` : "/login"}

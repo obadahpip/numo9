@@ -285,7 +285,7 @@ export function ScenarioEditor({
                 className="text-xl font-bold"
               />
             ) : (
-              <h1 className="text-2xl font-bold">{scenario.name}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight text-fg">{scenario.name}</h1>
             )}
             <Badge tone={statusTone} data-status={scenario.status}>
               {fm(statusLabel)}

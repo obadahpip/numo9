@@ -157,7 +157,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
   const header = (
     <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(adj.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(adj.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {body && body !== "failed" ? (
             <WorkingPaperActions org={org} body={body} params={params} />

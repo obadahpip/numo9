@@ -74,7 +74,7 @@ export function MonitoringScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-monitoring="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <p className="text-sm text-fg-muted">{fm(m.intro, { time: when(data.generated_at) })}</p>
       </div>
 
@@ -101,7 +101,7 @@ export function MonitoringScreen() {
               className={`flex flex-col gap-1 rounded-lg border-2 p-4 ${STATE_CLASS[tile.state]}`}
             >
               <span className="text-xs font-semibold text-fg-muted">{fm(m[tile.key])}</span>
-              <span className="text-2xl font-bold text-fg" data-tile-value="">
+              <span className="text-2xl font-semibold tracking-tight text-fg" data-tile-value="">
                 {tile.value === null ? fm(m.none) : amount(tile, tile.value)}
               </span>
               <span className="text-sm font-semibold text-fg" data-tile-state="">

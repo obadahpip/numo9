@@ -87,7 +87,7 @@ export function AppEditorScreen({ appKey }: Readonly<{ appKey: string }>) {
         {fm(c.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-fg">{app.name.en}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{app.name.en}</h1>
         <Badge tone={STATUS_TONE[app.status] ?? "neutral"}>{statusName(app.status)}</Badge>
         {app.disabled ? <Badge tone="danger">{fm(c.switchedOff)}</Badge> : null}
       </div>

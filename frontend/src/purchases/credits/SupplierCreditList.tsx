@@ -39,12 +39,12 @@ export function SupplierCreditList({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-5" data-supplier-credit-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(scm.listTitle)}
         </h1>
         <Link
           href={`${supplierCreditUrl(org)}/new`}
-          className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
+          className="inline-flex min-h-touch-target items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold whitespace-nowrap transition-colors lg:pointer-fine:min-h-control-md border-transparent bg-surface-accent text-fg-on-accent hover:bg-surface-accent-hover"
         >
           {fm(scm.add)}
         </Link>

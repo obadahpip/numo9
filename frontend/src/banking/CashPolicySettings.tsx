@@ -99,7 +99,7 @@ export function CashPolicySettings({ org }: { org: string }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-6 p-4">
-      <h1 className="text-2xl font-bold text-fg">{fm(cash.settingsTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(cash.settingsTitle)}</h1>
       <section aria-labelledby={`${ids}-policy`} className="flex flex-col gap-3">
         <h2 id={`${ids}-policy`} className="text-lg font-semibold text-fg">
           {fm(cash.policyHeading)}

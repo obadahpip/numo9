@@ -524,7 +524,7 @@ export function BillEditor({
         noValidate
       >
         <div className="flex flex-wrap items-center gap-3">
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
             {bill?.number
               ? fm(m.title, { number: bill.number })
               : bill

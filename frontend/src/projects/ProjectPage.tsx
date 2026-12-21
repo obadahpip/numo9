@@ -146,7 +146,7 @@ export function ProjectPage({
           <Link href={`/o/${org}/projects`} className="text-sm text-fg-link underline">
             {fm(pm.back)}
           </Link>
-          <h1 id="project-title" className="text-2xl font-bold">
+          <h1 id="project-title" className="text-2xl font-semibold tracking-tight text-fg">
             {fm(pm.heading, { code: project.code, name: project.name })}
           </h1>
           <p className="text-sm text-fg-muted">
@@ -186,28 +186,30 @@ export function ProjectPage({
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-header-figures="">
         <div className={`${card} border-border`}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.budget)}</span>
-          <span className="text-2xl font-bold tabular-nums">{money(project.budget_revenue)}</span>
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">
+            {money(project.budget_revenue)}
+          </span>
           <span className="text-xs text-fg-muted">
             {fm(pm.budgetSub, { cost: money(project.budget_cost) })}
           </span>
         </div>
         <div className={`${card} border-border`}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.actual)}</span>
-          <span className="text-2xl font-bold">
+          <span className="text-2xl font-semibold tracking-tight">
             {figure("cost", fm(pm.costs), life.cost, { from: "", to: "" })}
           </span>
           <span className="text-xs text-fg-muted">{fm(pm.actualSub)}</span>
         </div>
         <div className={`${card} border-border`}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.remaining)}</span>
-          <span className="text-2xl font-bold tabular-nums">
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">
             {money(pnl?.budget.remaining_cost ?? project.budget_cost)}
           </span>
           <span className="text-xs text-fg-muted">{fm(pm.remainingSub)}</span>
         </div>
         <div className={`${card} ${HEALTH_CARD[life.health]}`} data-health={life.health}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.marginTitle)}</span>
-          <span className="text-2xl font-bold tabular-nums">
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">
             {life.margin_pct === null ? fm(pm.none) : fm(pm.marginPct, { pct: life.margin_pct })}
           </span>
           <span className="text-xs">{healthLabel(life.health)}</span>

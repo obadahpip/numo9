@@ -196,7 +196,7 @@ export function ItemAnalyticsScreen({ org, id }: Readonly<{ org: string; id: str
   }, [org, id]);
   return (
     <div className="flex max-w-6xl flex-col gap-4" data-item-analytics-screen="">
-      <h1 className="text-2xl font-semibold text-fg">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
       <ItemTabs

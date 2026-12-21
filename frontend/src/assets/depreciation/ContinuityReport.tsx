@@ -154,7 +154,7 @@ export function ContinuityReport({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
-        <h1 className="text-2xl font-bold">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         <Link className="underline" href={depreciationRunsUrl(org)}>
           {fm(m.runs)}
         </Link>

@@ -804,7 +804,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
     <section className="flex flex-col gap-3" aria-labelledby="sheet-title" data-sheet={workbook.id}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 id="sheet-title" className="text-2xl font-bold">
+          <h1 id="sheet-title" className="text-2xl font-semibold tracking-tight text-fg">
             {workbook.name}
           </h1>
           {workbook.tags.map((tag) => (

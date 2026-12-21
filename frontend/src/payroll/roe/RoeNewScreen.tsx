@@ -138,7 +138,7 @@ export function RoeNewScreen({ org, worker }: Readonly<{ org: string; worker: st
       <Link className="text-sm underline" href={roeScreenUrl(org)}>
         {fm(roem.back)}
       </Link>
-      <h1 className="text-2xl font-bold text-fg">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {fm(roem.newTitle, { name: prefill.worker.name })}
       </h1>
       {prefill.payroll_history ? null : (

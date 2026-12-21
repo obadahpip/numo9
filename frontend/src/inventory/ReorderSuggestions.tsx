@@ -191,7 +191,7 @@ export function ReorderSuggestions({
   return (
     <div className="flex flex-col gap-4" data-reorder-suggestions="" onKeyDown={onKey}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(rsm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rsm.title)}</h1>
         {body ? (
           <Badge tone={body.count ? "inverse" : "neutral"} data-count={body.count}>
             {fm(rsm.countBadge, { count: body.count })}

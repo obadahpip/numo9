@@ -102,7 +102,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
     <div className="flex flex-col gap-5" data-batch-screen="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold text-fg">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
             {fm(pbm.batchTitle, {
               method: batch.method,
               date: formatDate(batch.payment_date, { locale }),
@@ -174,7 +174,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
         {batch.method === "cheque" && batch.cheques.length > 0 ? (
           <Link
             href={`${chequesUrl(org)}?batch=${batch.id}`}
-            className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
+            className="inline-flex min-h-touch-target items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold whitespace-nowrap transition-colors lg:pointer-fine:min-h-control-md border-border-strong bg-surface text-fg hover:bg-surface-muted"
           >
             {fm(pbm.printCheques)}
           </Link>

@@ -103,7 +103,7 @@ export function ReconciliationReportScreen({ org, account }: { org: string; acco
       </nav>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-fg">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
             {fm(rp.title, { name: report.bank_account.name })}
           </h1>
           <p className="text-sm text-fg-muted">

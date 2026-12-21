@@ -154,14 +154,14 @@ export function ResetPassword({ resetKey }: { resetKey: string }) {
   if (state.kind === "checking")
     return (
       <div aria-busy="true">
-        <h1 className="text-2xl font-semibold">{fm(messages.checking)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.checking)}</h1>
         <Skeleton width="75%" className="mt-4" />
       </div>
     );
   if (state.kind === "dead" || state.kind === "failed")
     return (
       <>
-        <h1 className="text-2xl font-semibold">{fm(messages.deadTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.deadTitle)}</h1>
         {state.kind === "failed" ? (
           <Notice tone="danger">{state.message}</Notice>
         ) : (
@@ -177,7 +177,7 @@ export function ResetPassword({ resetKey }: { resetKey: string }) {
     );
   return (
     <>
-      <h1 className="text-2xl font-semibold">{fm(messages.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
       <p className="mt-2 text-sm text-fg-muted">{fm(messages.lead, { email: state.email })}</p>
       <div className="mt-6">
         {problem ? <Notice tone="danger">{problem}</Notice> : null}

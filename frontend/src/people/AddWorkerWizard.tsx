@@ -249,7 +249,7 @@ export function AddWorkerWizard({
       onSubmit={(event) => void next(event)}
       noValidate
     >
-      <h1 className="text-2xl font-semibold text-fg">{fm(wzm.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(wzm.title)}</h1>
       <ol aria-label={fm(wzm.steps)} className="grid gap-2 sm:grid-cols-4">
         {STEPS.map((key, position) => (
           <li

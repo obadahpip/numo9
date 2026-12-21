@@ -352,7 +352,7 @@ export function OrgChart({
   return (
     <div className="flex flex-col gap-4" data-org-chart-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(ocm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(ocm.title)}</h1>
         <Link href={`/o/${org}/people/departments`} className="text-sm text-fg underline">
           {fm(ocm.departments)}
         </Link>

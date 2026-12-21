@@ -45,7 +45,11 @@ const money = (value: unknown, locale: AppLocale) =>
 
 function ReportLink({ href, fm }: { href?: string; fm: Fm }) {
   return href ? (
-    <Link href={href} className="text-sm text-fg-accent underline" data-widget-report="">
+    <Link
+      href={href}
+      className="mt-auto self-start text-sm font-medium text-fg-link hover:underline"
+      data-widget-report=""
+    >
       {fm(dm.open)}
     </Link>
   ) : null;
@@ -54,16 +58,19 @@ function ReportLink({ href, fm }: { href?: string; fm: Fm }) {
 function Figure({ label, value, href }: { label: string; value: string; href?: string }) {
   const body = (
     <>
-      <span className="text-fg-muted">{label}</span>
-      <span className="font-semibold tabular-nums text-fg">{value}</span>
+      <span className="text-sm text-fg-muted">{label}</span>
+      <span className="text-sm font-semibold tabular-nums text-fg">{value}</span>
     </>
   );
   return href ? (
-    <Link href={href} className="flex justify-between gap-3 hover:underline">
+    <Link
+      href={href}
+      className="-mx-2 flex items-baseline justify-between gap-3 rounded-md px-2 py-1 hover:bg-surface-muted"
+    >
       {body}
     </Link>
   ) : (
-    <div className="flex justify-between gap-3">{body}</div>
+    <div className="flex items-baseline justify-between gap-3 py-1">{body}</div>
   );
 }
 

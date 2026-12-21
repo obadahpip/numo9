@@ -118,7 +118,7 @@ export function RemittancesScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4 p-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(rmm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rmm.title)}</h1>
         {profile && (
           <>
             <span className="rounded-full border border-border px-2 py-0.5 text-xs font-semibold text-fg">

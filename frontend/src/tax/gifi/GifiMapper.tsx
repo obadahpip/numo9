@@ -325,7 +325,7 @@ export function GifiMapper({
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
           <p className="text-fg-muted">{fm(m.intro)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

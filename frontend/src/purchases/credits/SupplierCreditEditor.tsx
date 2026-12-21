@@ -294,7 +294,7 @@ export function SupplierCreditEditor({
         noValidate
       >
         <div className="flex flex-wrap items-center gap-3">
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
             {heading}
           </h1>
           {credit ? (

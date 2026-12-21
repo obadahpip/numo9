@@ -66,7 +66,7 @@ export function RoeListScreen({ org }: Readonly<{ org: string }>) {
 
   return (
     <div className="flex flex-col gap-4 p-6">
-      <h1 className="text-2xl font-bold text-fg">{fm(roem.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(roem.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(roem.intro)}</p>
 
       {data.can.manage ? (

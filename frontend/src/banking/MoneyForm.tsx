@@ -293,7 +293,7 @@ export function MoneyForm({ org, kind, account: initial, navigate }: Readonly<Mo
       data-money-form={kind}
       noValidate
     >
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(kind === "spend" ? mm.spendTitle : mm.receiveTitle)}
       </h1>
       <div className="grid gap-4 sm:grid-cols-3">

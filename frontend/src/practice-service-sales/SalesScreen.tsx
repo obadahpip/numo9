@@ -64,7 +64,7 @@ export function SalesScreen({ practice }: Readonly<{ practice: string }>) {
 
   return (
     <div className="flex flex-col gap-4" data-service-sales="">
-      <h1 className="text-2xl font-extrabold">{t(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
       <p className="text-sm text-fg-muted">{t(m.intro)}</p>
       <label className="flex max-w-xs flex-col gap-1 text-sm">
         {t(m.statusFilter)}

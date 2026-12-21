@@ -328,112 +328,123 @@ function ScheduleGrid({
     fm(m.colMax),
   ];
   return (
-    <table className="w-full text-sm" data-testid="cca-grid">
-      <caption className="text-start font-semibold">{fm(m.gridCaption)}</caption>
-      <thead>
-        <tr className="text-fg-muted">
-          <th scope="col" className="text-start">
-            {fm(m.colClass)}
-          </th>
-          {headers.map((header) => (
-            <th key={header} scope="col" className="text-end">
-              {header}
+    <div className="overflow-x-auto">
+      <table
+        className="w-full min-w-[60rem] text-sm [&_td]:whitespace-nowrap [&_td]:px-3 [&_th]:px-3 [&_th]:py-1"
+        data-testid="cca-grid"
+      >
+        <caption className="text-start font-semibold">{fm(m.gridCaption)}</caption>
+        <thead>
+          <tr className="text-fg-muted">
+            <th scope="col" className="text-start">
+              {fm(m.colClass)}
             </th>
-          ))}
-          <th scope="col" className="text-end">
-            {fm(m.colClaim)}
-          </th>
-          <th scope="col" className="ps-2 text-start">
-            {fm(m.colQuick)}
-          </th>
-          <th scope="col" className="text-end">
-            {fm(m.colClosing)}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.rows.map((row) => (
-          <tr key={row.class_no} className="border-t border-border" data-class={row.class_no}>
-            <th scope="row" className="py-2 text-start align-top">
-              <span className="font-semibold">{row.class_no}</span>
-              <span className="block text-xs font-normal text-fg-muted">{row.description}</span>
+            {headers.map((header) => (
+              <th key={header} scope="col" className="text-end">
+                {header}
+              </th>
+            ))}
+            <th scope="col" className="text-end">
+              {fm(m.colClaim)}
             </th>
-            <td className="text-end align-top">{money(row.opening_ucc)}</td>
-            <td className="text-end align-top">{money(row.additions)}</td>
-            <td className="text-end align-top">{money(row.dispositions)}</td>
-            <td className="text-end align-top">{money(row.adjustments)}</td>
-            <td className="text-end align-top">
-              {row.rate ? fm(m.rate, { rate: row.rate }) : fm(m.noRate)}
-            </td>
-            <td className="text-end align-top">{money(row.max_cca)}</td>
-            <td className="py-1 text-end align-top">
-              <ClaimCell
-                row={row}
-                text={drafts[row.class_no] ?? number(row.claim)}
-                editable={editable}
-                onChange={(text) => onClaim(row.class_no, text)}
-              />
-            </td>
-            <td className="ps-2 align-top">
-              {editable ? (
-                <span className="inline-flex gap-1">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label={fm(m.quickZeroLabel, { class_no: row.class_no })}
-                    onClick={() => onClaim(row.class_no, "0.00")}
-                  >
-                    {fm(m.quickZero)}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label={fm(m.quickOptimalLabel, { class_no: row.class_no })}
-                    onClick={() =>
-                      onClaim(
-                        row.class_no,
-                        optimalForRow(live.niBefore, data.rows, row.class_no, claims),
-                      )
-                    }
-                  >
-                    {fm(m.quickOptimal)}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label={fm(m.quickMaxLabel, { class_no: row.class_no })}
-                    onClick={() => onClaim(row.class_no, row.max_cca)}
-                  >
-                    {fm(m.quickMax)}
-                  </Button>
-                </span>
-              ) : null}
-            </td>
-            <td className="text-end align-top">{money(row.closing_ucc)}</td>
+            <th scope="col" className="ps-2 text-start">
+              {fm(m.colQuick)}
+            </th>
+            <th scope="col" className="text-end">
+              {fm(m.colClosing)}
+            </th>
           </tr>
-        ))}
-      </tbody>
-      <tfoot>
-        <tr className="border-t-2 border-border font-bold">
-          <th scope="row" className="text-start">
-            {fm(m.total)}
-          </th>
-          <td className="text-end">{money(data.totals.opening_ucc ?? "0")}</td>
-          <td className="text-end">{money(data.totals.additions ?? "0")}</td>
-          <td className="text-end">{money(data.totals.dispositions ?? "0")}</td>
-          <td className="text-end">{money(data.totals.adjustments ?? "0")}</td>
-          <td />
-          <td className="text-end" data-testid="cca-total-max">
-            {money(live.maxCca)}
-          </td>
-          <td className="text-end" data-testid="cca-total-claim">
-            {money(live.claim)}
-          </td>
-          <td />
-          <td className="text-end">{money(data.totals.closing_ucc ?? "0")}</td>
-        </tr>
-      </tfoot>
-    </table>
+        </thead>
+        <tbody>
+          {data.rows.map((row) => (
+            <tr key={row.class_no} className="border-t border-border" data-class={row.class_no}>
+              <th scope="row" className="py-2 text-start align-top">
+                <span className="font-semibold">{row.class_no}</span>
+                <span className="block text-xs font-normal text-fg-muted">{row.description}</span>
+              </th>
+              <td className="text-end align-top">{money(row.opening_ucc)}</td>
+              <td className="text-end align-top">{money(row.additions)}</td>
+              <td className="text-end align-top">{money(row.dispositions)}</td>
+              <td className="text-end align-top">{money(row.adjustments)}</td>
+              <td className="text-end align-top">
+                {row.rate ? fm(m.rate, { rate: row.rate }) : fm(m.noRate)}
+              </td>
+              <td className="text-end align-top">{money(row.max_cca)}</td>
+              <td className="py-1 text-end align-top">
+                <ClaimCell
+                  row={row}
+                  text={drafts[row.class_no] ?? number(row.claim)}
+                  editable={editable}
+                  onChange={(text) => onClaim(row.class_no, text)}
+                />
+              </td>
+              <td className="ps-2 align-top">
+                {editable ? (
+                  <span className="inline-flex gap-1">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-label={fm(m.quickZeroLabel, {
+                        class_no: row.class_no,
+                      })}
+                      onClick={() => onClaim(row.class_no, "0.00")}
+                    >
+                      {fm(m.quickZero)}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-label={fm(m.quickOptimalLabel, {
+                        class_no: row.class_no,
+                      })}
+                      onClick={() =>
+                        onClaim(
+                          row.class_no,
+                          optimalForRow(live.niBefore, data.rows, row.class_no, claims),
+                        )
+                      }
+                    >
+                      {fm(m.quickOptimal)}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-label={fm(m.quickMaxLabel, {
+                        class_no: row.class_no,
+                      })}
+                      onClick={() => onClaim(row.class_no, row.max_cca)}
+                    >
+                      {fm(m.quickMax)}
+                    </Button>
+                  </span>
+                ) : null}
+              </td>
+              <td className="text-end align-top">{money(row.closing_ucc)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="border-t-2 border-border font-bold">
+            <th scope="row" className="text-start">
+              {fm(m.total)}
+            </th>
+            <td className="text-end">{money(data.totals.opening_ucc ?? "0")}</td>
+            <td className="text-end">{money(data.totals.additions ?? "0")}</td>
+            <td className="text-end">{money(data.totals.dispositions ?? "0")}</td>
+            <td className="text-end">{money(data.totals.adjustments ?? "0")}</td>
+            <td />
+            <td className="text-end" data-testid="cca-total-max">
+              {money(live.maxCca)}
+            </td>
+            <td className="text-end" data-testid="cca-total-claim">
+              {money(live.claim)}
+            </td>
+            <td />
+            <td className="text-end">{money(data.totals.closing_ucc ?? "0")}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   );
 }
 
@@ -473,7 +484,12 @@ function PostDialog({
       }
     >
       <TaxBookFrame active>
-        <p>{fm(m.postBody, { date: day(data.year.end), amount: money(live.claim) })}</p>
+        <p>
+          {fm(m.postBody, {
+            date: day(data.year.end),
+            amount: money(live.claim),
+          })}
+        </p>
         <p className="text-fg-success" data-testid="cca-accounting-unchanged">
           {fm(m.accountingUnchanged)}
         </p>
@@ -564,7 +580,10 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
   const [beforeMax, setBeforeMax] = useState<Drafts>({});
   const [error, setError] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
-  const [notice, setNotice] = useState<{ text: string; journal?: string } | null>(null);
+  const [notice, setNotice] = useState<{
+    text: string;
+    journal?: string;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
   const [dialog, setDialog] = useState<"post" | "reopen" | null>(null);
   const [dialogBusy, setDialogBusy] = useState(false);
@@ -727,7 +746,9 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
       <div className="flex flex-col gap-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-bold">{fm(m.title, { date: day(data.year.end) })}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">
+              {fm(m.title, { date: day(data.year.end) })}
+            </h1>
             <p className="text-fg-muted">{fm(m.intro)}</p>
             <p className="text-sm">
               {fm(m.year, {
@@ -789,7 +810,10 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
         {data.status === "posted" && data.journal ? (
           <p className="flex flex-wrap gap-2 text-sm">
             <span>
-              {fm(m.postedInfo, { journal: data.journal.number, date: day(data.journal.date) })}
+              {fm(m.postedInfo, {
+                journal: data.journal.number,
+                date: day(data.journal.date),
+              })}
             </span>
             <Link className="underline" href={journalUrl(org, data.journal.id)}>
               {fm(m.viewJournal)}

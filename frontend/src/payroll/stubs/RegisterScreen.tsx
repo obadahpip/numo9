@@ -81,7 +81,7 @@ export function RegisterScreen({ org, initial }: Readonly<Props>) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 id={`${id}-title`} className="text-2xl font-bold text-fg">
+      <h1 id={`${id}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(gm.title)}
       </h1>
       <form

@@ -219,7 +219,7 @@ export function BudgetGrid({ org, id }: { org: string; id: string }) {
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 id="budget-title" className="text-2xl font-bold">
+          <h1 id="budget-title" className="text-2xl font-semibold tracking-tight text-fg">
             {budget.name}
           </h1>
           <span className="text-sm text-fg-muted">

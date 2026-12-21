@@ -86,7 +86,7 @@ export function EngagementDetail({
     <div className="flex flex-col gap-4" data-engagement-detail="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-fg">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
             {t(m.heading, { number: engagement.number, title: engagement.title })}
           </h1>
           <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">

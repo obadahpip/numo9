@@ -294,7 +294,7 @@ export function JournalViewer({ org, id }: Readonly<{ org: string; id: string }>
     <article className="flex flex-col gap-6" aria-labelledby="journal-title">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 id="journal-title" className="text-2xl font-semibold">
+          <h1 id="journal-title" className="text-2xl font-semibold tracking-tight text-fg">
             {journal.number ? fm(m.title, { number: journal.number }) : fm(m.draftTitle)}
           </h1>
           <Badge tone={STATUS_TONES[journal.status]} dot>

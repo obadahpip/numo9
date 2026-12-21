@@ -1,7 +1,7 @@
 import { screen, within } from "@testing-library/react";
 
 import { SettingsLayout } from "./SettingsLayout";
-import { SettingsNav } from "./SettingsNav";
+import { groupedSettingsSections, SettingsNav } from "./SettingsNav";
 import { ORG_MODULES, findOrgModule, settingsSections } from "@/routing/routes";
 import { renderWithIntl } from "@/test/intl";
 
@@ -30,11 +30,31 @@ const SECTIONS = [
 ];
 
 describe("SettingsNav (A-05-T10)", () => {
-  it("deep-links every settings section in the wireframe's order", () => {
+  it("deep-links every settings section once, grouped (Z-02-T05)", () => {
     renderWithIntl(<SettingsNav org="acme" current="settings/general" />);
     const nav = screen.getByRole("navigation", { name: "Settings sections" });
     const links = within(nav).getAllByRole("link");
-    expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual(SECTIONS);
+    const pairs = links.map((link) => [link.textContent, link.getAttribute("href")]);
+    // Every section exactly once (grouping changes the order, never the set).
+    expect([...pairs].sort()).toEqual([...SECTIONS].sort());
+    expect(
+      [...nav.querySelectorAll("[data-settings-group]")].map((g) =>
+        g.getAttribute("data-settings-group"),
+      ),
+    ).toEqual(["organisation", "accounting", "tax", "connections", "data"]);
+    const tax = nav.querySelector('[data-settings-group="tax"]') as HTMLElement;
+    expect(
+      within(tax)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["Tax registrations", "Tax codes", "Tax payment route"]);
+  });
+
+  it("puts a section without a group under More instead of dropping it", () => {
+    const grouped = groupedSettingsSections();
+    const total = grouped.reduce((n, group) => n + group.sections.length, 0);
+    expect(total).toBe(settingsSections().length);
+    expect(grouped.some((group) => group.id === "other")).toBe(false); // all grouped today
   });
 
   it.each(SECTIONS)("marks %s as the current page on its own URL", (name, href) => {

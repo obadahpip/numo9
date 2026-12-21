@@ -289,7 +289,7 @@ export function RevisionView({
   return (
     <div className="flex min-w-0 max-w-6xl flex-col gap-5" data-revision-view={shown.revision}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(rm.viewingTitle, { number: shown.number_display })}
         </h1>
         <Badge tone="neutral">{fm(rm.statusSuperseded)}</Badge>

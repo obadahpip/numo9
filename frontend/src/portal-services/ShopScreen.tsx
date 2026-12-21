@@ -111,7 +111,7 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
   if (!shop) return <p role="alert">{t(m.loadError)}</p>;
   return (
     <div className="flex flex-col gap-6" data-portal-shop="">
-      <h1 className="text-2xl font-extrabold">{t(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
       {shop.practices.length === 0 ? <p>{t(m.empty)}</p> : null}
       {shop.practices.map((practice) => (
         <section

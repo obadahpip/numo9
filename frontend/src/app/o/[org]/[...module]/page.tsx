@@ -40,7 +40,7 @@ export default async function OrganisationModulePage({ params }: { params: Promi
           <NoBankPrompt org={org} />
         </div>
       ) : null}
-      <h1 className="text-2xl font-semibold">{fm(entry.label)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(entry.label)}</h1>
       <p className="mt-2 text-sm text-fg-muted">{fm(messages.placeholder)}</p>
     </>
   );

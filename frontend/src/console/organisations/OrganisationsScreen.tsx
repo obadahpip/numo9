@@ -55,7 +55,7 @@ export function OrganisationsScreen() {
 
   return (
     <div className="flex flex-col gap-4" data-console-organisations="">
-      <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
       <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => e.preventDefault()}>
         <div className="grid gap-1">
           <label htmlFor={ids.q} className={label}>

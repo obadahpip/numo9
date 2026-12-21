@@ -582,7 +582,7 @@ export function FormulaRegistry({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-formula-registry="">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(fm9.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(fm9.title)}</h1>
         <Button variant="primary" className="ms-auto" onClick={startNew}>
           {fm(fm9.newFormula)}
         </Button>
