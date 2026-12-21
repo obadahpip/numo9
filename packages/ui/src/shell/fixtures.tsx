@@ -42,3 +42,104 @@ export const sampleShell: Omit<AppShellProps, "children"> = {
     ],
   },
 };
+
+/** Grouped sidebar sample (Z-02-T02) for the stories: a few modules with their pages. */
+export const sampleSections: NonNullable<AppShellProps["navSections"]> = [
+  {
+    id: "home",
+    label: "Home",
+    icon: "home",
+    items: [
+      { id: "home", label: "Dashboard", href: "/o/maple-leaf/home" },
+      { id: "approvals", label: "Approvals", href: "/o/maple-leaf/approvals" },
+    ],
+  },
+  {
+    id: "sales",
+    label: "Sales",
+    icon: "sales",
+    items: [
+      { id: "sales-overview", label: "Overview", href: "/o/maple-leaf/sales" },
+      {
+        id: "sales-invoices",
+        label: "Invoices",
+        href: "/o/maple-leaf/sales/invoices",
+        current: true,
+      },
+      { id: "sales-quotes", label: "Quotes", href: "/o/maple-leaf/sales/quotes" },
+      { id: "sales-payments", label: "Customer payments", href: "/o/maple-leaf/sales/payments" },
+    ],
+  },
+  {
+    id: "purchases",
+    label: "Purchases",
+    icon: "purchases",
+    items: [
+      { id: "purchases-bills", label: "Bills", href: "/o/maple-leaf/purchases/bills" },
+      { id: "purchases-orders", label: "Purchase orders", href: "/o/maple-leaf/purchases/orders" },
+    ],
+  },
+  {
+    id: "banking",
+    label: "Banking",
+    icon: "banking",
+    items: [
+      { id: "banking-accounts", label: "Bank accounts", href: "/o/maple-leaf/banking" },
+      { id: "banking-rules", label: "Bank rules", href: "/o/maple-leaf/banking/rules" },
+    ],
+  },
+  {
+    id: "contacts",
+    label: "Contacts",
+    icon: "contacts",
+    items: [{ id: "contacts", label: "Contacts", href: "/o/maple-leaf/contacts" }],
+  },
+  {
+    id: "accounting",
+    label: "Accounting",
+    icon: "accounting",
+    items: [
+      { id: "coa", label: "Chart of accounts", href: "/o/maple-leaf/accounting/chart-of-accounts" },
+      { id: "journals", label: "Journals", href: "/o/maple-leaf/accounting/journals" },
+      {
+        id: "assurance",
+        label: "Assurance",
+        href: "/o/maple-leaf/accounting/assurance",
+        badge: { count: 3, label: "3 assurance findings need attention" },
+      },
+    ],
+  },
+  {
+    id: "payroll",
+    label: "Payroll",
+    icon: "payroll",
+    items: [
+      {
+        id: "payroll-runs",
+        label: "Pay runs",
+        href: "/o/maple-leaf/payroll/runs",
+        locked: { label: "Payroll isn't in this organisation's package" },
+      },
+    ],
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    icon: "reports",
+    items: [{ id: "reports", label: "All reports", href: "/o/maple-leaf/reports" }],
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    icon: "settings",
+    items: [{ id: "settings", label: "Settings", href: "/o/maple-leaf/settings/general" }],
+  },
+];
+
+export const sampleShellLabels: AppShellProps["labels"] = {
+  ...sampleShell.labels,
+  collapseSidebar: "Collapse sidebar",
+  expandSidebar: "Expand sidebar",
+  favourites: "Favourites",
+  recent: "Recently visited",
+};

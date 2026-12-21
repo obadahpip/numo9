@@ -6,8 +6,10 @@ export {
   type ShellCrumb,
   type ShellLabels,
   type ShellLinkComponent,
+  type ShellAppearance,
   type ShellNavGroup,
   type ShellNavItem,
+  type ShellNavSection,
   type ShellUserMenuItem,
 } from "./shell/AppShell";
 export {
@@ -28,7 +30,15 @@ export {
   type LanguageSwitcherProps,
 } from "./shell/LanguageSwitcher";
 /** Small line icons (V-01: chip remove, menu buttons). */
-export { ChevronDownIcon, CloseIcon, LockIcon, PlusIcon, SearchIcon } from "./shell/icons";
+export {
+  ChevronDownIcon,
+  CloseIcon,
+  LockIcon,
+  NAV_ICONS,
+  PlusIcon,
+  SearchIcon,
+  type NavIconName,
+} from "./shell/icons";
 export * from "./primitives";
 export * from "./forms";
 export * from "./format";

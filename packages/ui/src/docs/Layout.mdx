@@ -11,16 +11,31 @@ import { Do, DoDont, Dont } from "./DoDont";
 
 ## AppShell
 
-Top navigation by job (Home · Sales · Purchases · Banking · Accounting · Tax · Payroll ·
-Inventory · Reports · Contacts), the org switcher slot, practice navigation for accountants,
-breadcrumbs, user menu, notification bell and job tray (A-10-T05). Responsive 360–1440 px: below
-1024 px the navigation moves into a drawer.
+A dark vertical sidebar beside a light workspace (A-10-T05, rebuilt in Z-02-T02):
+
+- **Sidebar** — brand mark, org switcher, the modules as sections (Home · Sales · Purchases ·
+  Banking · Contacts · Accounting · Tax · Inventory · Payroll · People · My workspace · Projects ·
+  Finance · Reports · Documents · Settings) with their pages, **Favourites** and **Recently
+  visited** (per organisation), and practice navigation for accountants. The section holding the
+  current page opens by itself; the current page has the yellow indicator. A gated module keeps
+  its pages with a lock glyph — never hidden.
+- **Icon rail** — from 1024 px the sidebar folds to 64 px icons; picking a module unfolds it.
+- **Top bar** — breadcrumbs, the page's favourite star, page context (help, timer, trial),
+  search (Ctrl/⌘ + K), quick create (the one yellow button), job tray, language, notifications
+  and the account menu (with the light / dark / system appearance).
+- **Below 1024 px** the same sidebar opens as a drawer from the menu button.
 
 <Canvas of={Shell.Organisation} />
 
+<Canvas of={Shell.CollapsedSidebar} />
+
 <DoDont>
   <Do>
-    <p>Put the page's title in an `h1` at the top of `main`, right under the breadcrumbs.</p>
+    <p>Put the page's title in an `h1` at the top of `main`; the breadcrumbs are in the top bar.</p>
+    <p>
+      Add a new page to the sidebar in `frontend/src/routing/navigation.ts` (`SIDEBAR`), in the
+      section of its module, with both catalogue entries.
+    </p>
     <p>
       Send system notices (maintenance, finished jobs, trial reminders) to the notification centre
       behind the bell; background jobs show progress in the job tray.

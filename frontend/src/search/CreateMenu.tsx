@@ -93,7 +93,7 @@ export function CreateMenu({ org }: { org: string }) {
             setFocus(0);
           }
         }}
-        className="flex min-h-touch-target min-w-touch-target items-center justify-center rounded-md border border-border-inverse bg-surface-inverse-hover px-3 text-lg font-semibold text-fg-inverse"
+        className="flex size-9 items-center justify-center rounded-md bg-surface-accent text-fg-on-accent transition-colors duration-[var(--n9-motion-duration-fast)] hover:bg-surface-accent-hover"
       >
         <PlusIcon />
       </button>
