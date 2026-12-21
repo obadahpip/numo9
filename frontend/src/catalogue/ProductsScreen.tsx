@@ -149,7 +149,7 @@ export function ProductsScreen() {
           <h1 className="text-2xl font-semibold tracking-tight text-fg">
             {fm(productMessages.title)}
           </h1>
-          <p className="text-fg-muted">{fm(productMessages.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(productMessages.intro)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a className={LINK_BUTTON} href={matrixExportUrl("csv")} download>

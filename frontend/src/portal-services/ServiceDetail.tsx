@@ -109,7 +109,7 @@ export function ServiceDetail({
       ) : null}
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{detail.name}</h1>
-        <p className="text-sm text-fg-muted">{detail.practice.name}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{detail.practice.name}</p>
       </div>
       {detail.description ? <p>{detail.description}</p> : null}
       {detail.deliverables.length ? (

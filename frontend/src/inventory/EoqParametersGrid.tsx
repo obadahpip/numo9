@@ -177,7 +177,7 @@ export function EoqParametersGrid({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-eoq-grid="">
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(eqm.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(eqm.intro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(eqm.intro)}</p>
       {settings ? (
         <p className="text-xs text-fg-muted" data-eoq-defaults="">
           {fm(eqm.defaults, {

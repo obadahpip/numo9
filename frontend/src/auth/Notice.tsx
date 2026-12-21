@@ -4,9 +4,9 @@ export type NoticeTone = "danger" | "info" | "success" | "warning";
 
 const TONES: Record<NoticeTone, string> = {
   danger: "border-border-danger bg-surface-danger-subtle text-fg",
-  info: "border-border bg-surface-info-subtle text-fg",
-  success: "border-border bg-surface-success-subtle text-fg",
-  warning: "border-border bg-surface-warning-subtle text-fg",
+  info: "border-border-subtle bg-surface-info-subtle text-fg",
+  success: "border-border-subtle bg-surface-success-subtle text-fg",
+  warning: "border-border-subtle bg-surface-warning-subtle text-fg",
 };
 
 /**
@@ -27,7 +27,7 @@ export function Notice({
     <div
       id={id}
       role={tone === "danger" ? "alert" : "status"}
-      className={`mb-4 rounded-md border-2 px-4 py-3 text-sm ${TONES[tone]}`}
+      className={`mb-4 rounded-md border px-4 py-3 text-sm ${TONES[tone]}`}
     >
       {children}
     </div>

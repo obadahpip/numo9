@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { appearanceScript } from "@/components/appearanceScript";
 import { RateLimitToast } from "@/components/RateLimitToast";
+import { StyleNonce } from "@/csp/StyleNonce";
 import { defineMessages } from "@/i18n";
 import { localeDirection, pseudoLocaleEnabled } from "@/i18n/locales";
 import { getFormatMessage } from "@/i18n/server";
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         />
       </head>
       <body className="min-h-screen antialiased">
+        <StyleNonce nonce={headerList.get("x-nonce") ?? undefined} />
         <NextIntlClientProvider locale={locale} messages={catalogue} timeZone="America/Toronto">
           {children}
           <RateLimitToast />

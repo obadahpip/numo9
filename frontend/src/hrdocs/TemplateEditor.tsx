@@ -17,6 +17,7 @@
 import { Button } from "@numo9/ui";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { withStyleNonce } from "@/csp/StyleNonce";
 import { useFormatMessage } from "@/i18n";
 
 import {
@@ -330,7 +331,7 @@ export function TemplateEditor({ org }: { org: string }) {
           <iframe
             title={fm(tem.previewFrame)}
             sandbox=""
-            srcDoc={preview?.html ?? ""}
+            srcDoc={withStyleNonce(preview?.html ?? "")}
             data-preview=""
             className="h-[42rem] w-full rounded-sm border bg-white"
           />

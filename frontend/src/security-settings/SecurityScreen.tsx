@@ -272,7 +272,7 @@ export function SecurityScreen() {
     <div className="flex max-w-4xl flex-col gap-10">
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-security-status>
         {status}
@@ -331,53 +331,55 @@ export function SecurityScreen() {
             {fm(m.signOutOthers)}
           </Button>
         </div>
-        <table className="w-full text-start">
-          <thead>
-            <tr className="border-b border-border text-sm text-fg-muted">
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(m.device)}
-              </th>
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(m.ip)}
-              </th>
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(m.lastActive)}
-              </th>
-              <th scope="col" className="py-2">
-                <span className="sr-only">{fm(m.actions)}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {sessions.map((session) => (
-              <tr key={session.id} className="border-b border-border" data-session={session.id}>
-                <th scope="row" className="py-3 text-start font-normal">
-                  <span className="flex flex-wrap items-center gap-2">
-                    {session.device}
-                    {session.is_current ? <Badge tone="info">{fm(m.thisDevice)}</Badge> : null}
-                  </span>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-start">
+            <thead>
+              <tr className="border-b border-border text-sm text-fg-muted">
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(m.device)}
                 </th>
-                <td className="py-3">{session.ip}</td>
-                <td className="py-3">
-                  {formatDateTime(new Date(1000 * (session.last_seen_at ?? session.created_at)), {
-                    locale,
-                  })}
-                </td>
-                <td className="py-3 text-end">
-                  {session.is_current ? null : (
-                    <Button
-                      size="sm"
-                      onClick={() => void signOut([session.id])}
-                      aria-label={fm(m.signOutWhich, { device: session.device, ip: session.ip })}
-                    >
-                      {fm(m.signOut)}
-                    </Button>
-                  )}
-                </td>
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(m.ip)}
+                </th>
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(m.lastActive)}
+                </th>
+                <th scope="col" className="py-2">
+                  <span className="sr-only">{fm(m.actions)}</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {sessions.map((session) => (
+                <tr key={session.id} className="border-b border-border" data-session={session.id}>
+                  <th scope="row" className="py-3 text-start font-normal">
+                    <span className="flex flex-wrap items-center gap-2">
+                      {session.device}
+                      {session.is_current ? <Badge tone="info">{fm(m.thisDevice)}</Badge> : null}
+                    </span>
+                  </th>
+                  <td className="py-3">{session.ip}</td>
+                  <td className="py-3">
+                    {formatDateTime(new Date(1000 * (session.last_seen_at ?? session.created_at)), {
+                      locale,
+                    })}
+                  </td>
+                  <td className="py-3 text-end">
+                    {session.is_current ? null : (
+                      <Button
+                        size="sm"
+                        onClick={() => void signOut([session.id])}
+                        aria-label={fm(m.signOutWhich, { device: session.device, ip: session.ip })}
+                      >
+                        {fm(m.signOut)}
+                      </Button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <Dialog

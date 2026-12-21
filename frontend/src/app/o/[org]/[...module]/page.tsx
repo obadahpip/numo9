@@ -41,7 +41,7 @@ export default async function OrganisationModulePage({ params }: { params: Promi
         </div>
       ) : null}
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(entry.label)}</h1>
-      <p className="mt-2 text-sm text-fg-muted">{fm(messages.placeholder)}</p>
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.placeholder)}</p>
     </>
   );
   return (

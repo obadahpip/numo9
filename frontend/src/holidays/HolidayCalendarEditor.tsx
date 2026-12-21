@@ -228,7 +228,7 @@ export function HolidayCalendarEditor({
         <h1 id={`${id}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(hm.title)}
         </h1>
-        <p className="text-sm text-fg-muted">{fm(hm.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(hm.intro)}</p>
       </div>
       <div className="flex flex-wrap items-end gap-4">
         <div className="flex flex-col gap-1 text-sm text-fg">
@@ -321,83 +321,85 @@ export function HolidayCalendarEditor({
         </p>
       ) : (
         <>
-          <table className="w-full text-left text-sm">
-            <caption className="sr-only">
-              {fm(hm.caption, { jurisdiction: calendar.jurisdiction_label, year: calendar.year })}
-            </caption>
-            <thead>
-              <tr className="border-b border-border text-fg-muted">
-                <th scope="col" className="p-2">
-                  {fm(hm.colHoliday)}
-                </th>
-                <th scope="col" className="p-2">
-                  {fm(hm.colDate)}
-                </th>
-                <th scope="col" className="p-2">
-                  {fm(hm.colDayOff)}
-                </th>
-                <th scope="col" className="p-2">
-                  {fm(hm.colOrigin)}
-                </th>
-                <th scope="col" className="p-2">
-                  {fm(hm.colActions)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {calendar.holidays.map((h) => (
-                <tr
-                  key={`${h.code}-${h.date}`}
-                  data-holiday={h.code}
-                  className={`border-b border-border ${h.origin === "organisation" ? "bg-surface-muted" : ""}`}
-                >
-                  <th scope="row" className="p-2 font-medium text-fg">
-                    {h.name}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">
+                {fm(hm.caption, { jurisdiction: calendar.jurisdiction_label, year: calendar.year })}
+              </caption>
+              <thead>
+                <tr className="border-b border-border text-fg-muted">
+                  <th scope="col" className="p-2">
+                    {fm(hm.colHoliday)}
                   </th>
-                  <td className="p-2">{day(h.date)}</td>
-                  <td className="p-2">
-                    <span className={h.moved ? "font-semibold" : ""}>{day(h.observed_on)}</span>
-                    {h.moved ? <span className="block text-fg-muted">{fm(hm.moved)}</span> : null}
-                  </td>
-                  <td className="p-2">
-                    {h.origin === "organisation" ? fm(hm.organisation) : fm(hm.statutory)}
-                    {h.reason ? <span className="block text-fg-muted">{h.reason}</span> : null}
-                  </td>
-                  <td className="p-2">
-                    {!canManage ? null : h.origin === "organisation" && h.change ? (
-                      <span className="flex flex-wrap gap-2">
+                  <th scope="col" className="p-2">
+                    {fm(hm.colDate)}
+                  </th>
+                  <th scope="col" className="p-2">
+                    {fm(hm.colDayOff)}
+                  </th>
+                  <th scope="col" className="p-2">
+                    {fm(hm.colOrigin)}
+                  </th>
+                  <th scope="col" className="p-2">
+                    {fm(hm.colActions)}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {calendar.holidays.map((h) => (
+                  <tr
+                    key={`${h.code}-${h.date}`}
+                    data-holiday={h.code}
+                    className={`border-b border-border ${h.origin === "organisation" ? "bg-surface-muted" : ""}`}
+                  >
+                    <th scope="row" className="p-2 font-medium text-fg">
+                      {h.name}
+                    </th>
+                    <td className="p-2">{day(h.date)}</td>
+                    <td className="p-2">
+                      <span className={h.moved ? "font-semibold" : ""}>{day(h.observed_on)}</span>
+                      {h.moved ? <span className="block text-fg-muted">{fm(hm.moved)}</span> : null}
+                    </td>
+                    <td className="p-2">
+                      {h.origin === "organisation" ? fm(hm.organisation) : fm(hm.statutory)}
+                      {h.reason ? <span className="block text-fg-muted">{h.reason}</span> : null}
+                    </td>
+                    <td className="p-2">
+                      {!canManage ? null : h.origin === "organisation" && h.change ? (
+                        <span className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            className={BUTTON}
+                            aria-label={fm(hm.editFor, { name: h.name })}
+                            onClick={() => setEditing({ mode: "edit", holiday: h })}
+                          >
+                            {fm(hm.edit)}
+                          </button>
+                          <button
+                            type="button"
+                            className={`${BUTTON} text-fg-danger`}
+                            aria-label={fm(hm.removeFor, { name: h.name })}
+                            onClick={() => void remove(h.change ?? "")}
+                          >
+                            {fm(hm.remove)}
+                          </button>
+                        </span>
+                      ) : (
                         <button
                           type="button"
                           className={BUTTON}
-                          aria-label={fm(hm.editFor, { name: h.name })}
-                          onClick={() => setEditing({ mode: "edit", holiday: h })}
+                          aria-label={fm(hm.hideFor, { name: h.name })}
+                          onClick={() => setEditing({ mode: "hide", holiday: h })}
                         >
-                          {fm(hm.edit)}
+                          {fm(hm.hide)}
                         </button>
-                        <button
-                          type="button"
-                          className={`${BUTTON} text-fg-danger`}
-                          aria-label={fm(hm.removeFor, { name: h.name })}
-                          onClick={() => void remove(h.change ?? "")}
-                        >
-                          {fm(hm.remove)}
-                        </button>
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        className={BUTTON}
-                        aria-label={fm(hm.hideFor, { name: h.name })}
-                        onClick={() => setEditing({ mode: "hide", holiday: h })}
-                      >
-                        {fm(hm.hide)}
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="text-sm text-fg-muted">{fm(hm.count, { statutory, own })}</p>
           {calendar.hidden.length ? (
             <section aria-labelledby={`${id}-hidden`} className="flex flex-col gap-2">

@@ -195,7 +195,7 @@ export function StaffListScreen({ practice }: { practice: string }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.listTitle)}</h1>
-          <p className="text-sm text-fg-muted">{fm(m.listIntro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.listIntro)}</p>
         </div>
         <InviteStaffDialog
           practice={practice}

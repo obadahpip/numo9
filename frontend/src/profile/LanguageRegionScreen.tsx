@@ -199,7 +199,7 @@ export function LanguageRegionScreen() {
         <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(m.title)}
         </h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
 
       {state === "loading" ? (

@@ -118,7 +118,7 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
           <h1 className="text-xl font-semibold">
             {fm(kind === "qst" ? retm.listTitleQst : retm.listTitle)}
           </h1>
-          <p className="text-sm text-fg-muted">
+          <p className="max-w-3xl text-sm text-fg-muted">
             {fm(kind === "qst" ? retm.listIntroQst : retm.listIntro)}
           </p>
         </div>
@@ -168,70 +168,72 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
           ) : periods.length === 0 ? (
             <EmptyState title={fm(retm.noPeriods)} compact />
           ) : (
-            <table className="w-full max-w-4xl text-sm" data-testid="returns-periods">
-              <thead>
-                <tr className="text-fg-muted">
-                  <th className="py-1 text-start font-medium">{fm(retm.period)}</th>
-                  <th className="py-1 text-start font-medium">{fm(retm.due)}</th>
-                  <th className="py-1 text-start font-medium">{fm(retm.statusHeading)}</th>
-                  <th className="py-1 text-end font-medium">
-                    <span className="sr-only">{fm(retm.actionsHeading)}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {periods.map((period) => {
-                  const made = latest(period.id);
-                  const locked = period.status === "filed" || period.status === "paid";
-                  return (
-                    <tr
-                      key={period.id}
-                      className="border-t border-border"
-                      data-period={period.start}
-                    >
-                      <td className="py-2">
-                        <span className="inline-flex items-center gap-1">
-                          {locked ? (
-                            <span
-                              role="img"
-                              aria-label={fm(retm.locked)}
-                              data-testid="period-lock"
-                              className="inline-flex"
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full max-w-4xl text-sm" data-testid="returns-periods">
+                <thead>
+                  <tr className="text-fg-muted">
+                    <th className="py-1 text-start font-medium">{fm(retm.period)}</th>
+                    <th className="py-1 text-start font-medium">{fm(retm.due)}</th>
+                    <th className="py-1 text-start font-medium">{fm(retm.statusHeading)}</th>
+                    <th className="py-1 text-end font-medium">
+                      <span className="sr-only">{fm(retm.actionsHeading)}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {periods.map((period) => {
+                    const made = latest(period.id);
+                    const locked = period.status === "filed" || period.status === "paid";
+                    return (
+                      <tr
+                        key={period.id}
+                        className="border-t border-border"
+                        data-period={period.start}
+                      >
+                        <td className="py-2">
+                          <span className="inline-flex items-center gap-1">
+                            {locked ? (
+                              <span
+                                role="img"
+                                aria-label={fm(retm.locked)}
+                                data-testid="period-lock"
+                                className="inline-flex"
+                              >
+                                <LockIcon />
+                              </span>
+                            ) : null}
+                            {fm(retm.range, {
+                              start: formatDate(period.start, { locale }),
+                              end: formatDate(period.end, { locale }),
+                            })}
+                          </span>
+                        </td>
+                        <td className="py-2">{formatDate(period.due_date, { locale })}</td>
+                        <td className="py-2">
+                          {made && made.version > 1
+                            ? fm(retm.statusVersion, { status: made.status, version: made.version })
+                            : fm(retm.status, { status: made?.status ?? "none" })}
+                        </td>
+                        <td className="py-2 text-end">
+                          {made ? (
+                            <Link href={returnUrl(org, made.id)}>{fm(retm.open)}</Link>
+                          ) : (
+                            <Button
+                              size="sm"
+                              loading={busy === period.id}
+                              disabled={busy !== ""}
+                              onClick={() => void prepare(period.id)}
                             >
-                              <LockIcon />
-                            </span>
-                          ) : null}
-                          {fm(retm.range, {
-                            start: formatDate(period.start, { locale }),
-                            end: formatDate(period.end, { locale }),
-                          })}
-                        </span>
-                      </td>
-                      <td className="py-2">{formatDate(period.due_date, { locale })}</td>
-                      <td className="py-2">
-                        {made && made.version > 1
-                          ? fm(retm.statusVersion, { status: made.status, version: made.version })
-                          : fm(retm.status, { status: made?.status ?? "none" })}
-                      </td>
-                      <td className="py-2 text-end">
-                        {made ? (
-                          <Link href={returnUrl(org, made.id)}>{fm(retm.open)}</Link>
-                        ) : (
-                          <Button
-                            size="sm"
-                            loading={busy === period.id}
-                            disabled={busy !== ""}
-                            onClick={() => void prepare(period.id)}
-                          >
-                            {fm(retm.prepare)}
-                          </Button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                              {fm(retm.prepare)}
+                            </Button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}

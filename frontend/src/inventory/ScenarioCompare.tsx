@@ -58,7 +58,7 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
     return (
       <main className="p-6">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pc.title)}</h1>
-        <p className="mt-2 text-fg-muted" role="status">
+        <p className="mt-2 max-w-3xl text-sm text-fg-muted" role="status">
           {fm(pc.pickTwo)}
         </p>
         <Link

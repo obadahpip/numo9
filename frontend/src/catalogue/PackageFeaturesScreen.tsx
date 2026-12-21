@@ -179,7 +179,7 @@ export function PackageFeaturesScreen({ org }: { org: string }) {
         <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(matrixMessages.title)}
         </h1>
-        <p className="max-w-3xl text-fg-muted">{fm(matrixMessages.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(matrixMessages.intro)}</p>
       </header>
       <div className="flex max-w-md flex-col gap-1">
         <label htmlFor={searchId} className="text-sm font-medium">

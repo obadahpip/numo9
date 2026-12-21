@@ -126,7 +126,7 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
           <h1 className="text-xl font-semibold">
             {fm(kind === "qst" ? retm.worksheetTitleQst : retm.worksheetTitle, { period })}
           </h1>
-          <p className="text-sm text-fg-muted">
+          <p className="max-w-3xl text-sm text-fg-muted">
             {fm(retm.meta, { version: data.version, method: data.method, status: data.status })}
           </p>
           <Link
@@ -216,49 +216,51 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
         </p>
       ) : null}
 
-      <table className="w-full max-w-3xl text-sm" data-testid="return-lines">
-        <thead>
-          <tr className="text-fg-muted">
-            <th className="w-16 py-1 text-start font-medium">{fm(retm.line)}</th>
-            <th className="py-1 text-start font-medium">{fm(retm.description)}</th>
-            <th className="w-44 py-1 text-end font-medium">{fm(retm.amount)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.lines.map((line) => (
-            <tr
-              key={line.line}
-              data-line={line.line}
-              className={isTotal(line) ? "border-t border-border font-semibold" : ""}
-            >
-              <td className="py-1 tabular-nums">{line.line}</td>
-              <td className="py-1">{line.label}</td>
-              <td className="py-1 text-end tabular-nums">
-                {draft && line.entry ? (
-                  <input
-                    className={`${INPUT_BASE} w-36 text-end`}
-                    inputMode="decimal"
-                    aria-label={fm(retm.entryLabel, { line: line.line })}
-                    value={entries[line.line] ?? ""}
-                    onChange={(e) => setEntries({ ...entries, [line.line]: e.target.value })}
-                  />
-                ) : line.drill ? (
-                  <button
-                    type="button"
-                    className="tabular-nums text-fg-link underline"
-                    aria-label={fm(retm.showDocuments, { line: line.line })}
-                    onClick={() => setDrill(line)}
-                  >
-                    {money(line.amount)}
-                  </button>
-                ) : (
-                  money(line.amount)
-                )}
-              </td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full max-w-3xl text-sm" data-testid="return-lines">
+          <thead>
+            <tr className="text-fg-muted">
+              <th className="w-16 py-1 text-start font-medium">{fm(retm.line)}</th>
+              <th className="py-1 text-start font-medium">{fm(retm.description)}</th>
+              <th className="w-44 py-1 text-end font-medium">{fm(retm.amount)}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.lines.map((line) => (
+              <tr
+                key={line.line}
+                data-line={line.line}
+                className={isTotal(line) ? "border-t border-border font-semibold" : ""}
+              >
+                <td className="py-1 tabular-nums">{line.line}</td>
+                <td className="py-1">{line.label}</td>
+                <td className="py-1 text-end tabular-nums">
+                  {draft && line.entry ? (
+                    <input
+                      className={`${INPUT_BASE} w-36 text-end`}
+                      inputMode="decimal"
+                      aria-label={fm(retm.entryLabel, { line: line.line })}
+                      value={entries[line.line] ?? ""}
+                      onChange={(e) => setEntries({ ...entries, [line.line]: e.target.value })}
+                    />
+                  ) : line.drill ? (
+                    <button
+                      type="button"
+                      className="tabular-nums text-fg-link underline"
+                      aria-label={fm(retm.showDocuments, { line: line.line })}
+                      onClick={() => setDrill(line)}
+                    >
+                      {money(line.amount)}
+                    </button>
+                  ) : (
+                    money(line.amount)
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {data.is_current && (data.status === "draft" || data.status === "reviewed") ? (
         <ReturnChecklist

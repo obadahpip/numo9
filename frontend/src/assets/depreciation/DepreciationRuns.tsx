@@ -224,67 +224,69 @@ function PreviewStep({
         <p role="status">{fm(m.nothing, { date: day(preview.period_end) })}</p>
       ) : (
         <>
-          <table className="w-full text-sm" data-testid="dep-by-type">
-            <caption className="text-start font-semibold">{fm(m.byType)}</caption>
-            <thead>
-              <tr className="text-fg-muted">
-                <th scope="col" className="text-start">
-                  {fm(m.colType)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(m.colAssets)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(m.colOpening)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(m.colCharge)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(m.colClosing)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(m.colNbv)}
-                </th>
-                <th scope="col" className="ps-4 text-start">
-                  {fm(m.colAccounts)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {preview.by_type.map((total) => (
-                <tr key={total.asset_type_id} className="border-t border-border">
-                  <th scope="row" className="text-start font-semibold">
-                    {total.asset_type}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-testid="dep-by-type">
+              <caption className="text-start font-semibold">{fm(m.byType)}</caption>
+              <thead>
+                <tr className="text-fg-muted">
+                  <th scope="col" className="text-start">
+                    {fm(m.colType)}
                   </th>
-                  <td className="text-end">{total.assets}</td>
-                  <td className="text-end">{money(total.opening_accumulated)}</td>
-                  <td className="text-end font-semibold">{money(total.amount)}</td>
-                  <td className="text-end">{money(total.closing_accumulated)}</td>
-                  <td className="text-end">{money(total.closing_nbv)}</td>
-                  <td className="ps-4 text-fg-muted">
-                    {fm(m.accountPair, {
-                      expense: total.expense_account.code,
-                      accum: total.accum_account.code,
-                    })}
-                  </td>
+                  <th scope="col" className="text-end">
+                    {fm(m.colAssets)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(m.colOpening)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(m.colCharge)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(m.colClosing)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(m.colNbv)}
+                  </th>
+                  <th scope="col" className="ps-4 text-start">
+                    {fm(m.colAccounts)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t-2 border-border font-bold">
-                <th scope="row" className="text-start">
-                  {fm(m.total)}
-                </th>
-                <td className="text-end">{preview.asset_count}</td>
-                <td />
-                <td className="text-end" data-testid="dep-total">
-                  {money(preview.total)}
-                </td>
-                <td colSpan={3} />
-              </tr>
-            </tfoot>
-          </table>
+              </thead>
+              <tbody>
+                {preview.by_type.map((total) => (
+                  <tr key={total.asset_type_id} className="border-t border-border">
+                    <th scope="row" className="text-start font-semibold">
+                      {total.asset_type}
+                    </th>
+                    <td className="text-end">{total.assets}</td>
+                    <td className="text-end">{money(total.opening_accumulated)}</td>
+                    <td className="text-end font-semibold">{money(total.amount)}</td>
+                    <td className="text-end">{money(total.closing_accumulated)}</td>
+                    <td className="text-end">{money(total.closing_nbv)}</td>
+                    <td className="ps-4 text-fg-muted">
+                      {fm(m.accountPair, {
+                        expense: total.expense_account.code,
+                        accum: total.accum_account.code,
+                      })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t-2 border-border font-bold">
+                  <th scope="row" className="text-start">
+                    {fm(m.total)}
+                  </th>
+                  <td className="text-end">{preview.asset_count}</td>
+                  <td />
+                  <td className="text-end" data-testid="dep-total">
+                    {money(preview.total)}
+                  </td>
+                  <td colSpan={3} />
+                </tr>
+              </tfoot>
+            </table>
+          </div>
           <DataGrid<PreviewLine>
             data={preview.lines}
             columns={columns}
@@ -404,73 +406,75 @@ function History({
   const day = useDay();
   if (runs.length === 0) return <p className="text-fg-muted">{fm(m.historyEmpty)}</p>;
   return (
-    <table className="w-full text-sm" data-testid="dep-history">
-      <thead>
-        <tr className="text-fg-muted">
-          <th scope="col" className="text-start">
-            {fm(m.colPeriod)}
-          </th>
-          <th scope="col" className="text-start">
-            {fm(m.colStatus)}
-          </th>
-          <th scope="col" className="text-start">
-            {fm(m.colJournal)}
-          </th>
-          <th scope="col" className="text-end">
-            {fm(m.colCharge)}
-          </th>
-          <th scope="col" className="ps-4 text-start">
-            {fm(m.colPosted)}
-          </th>
-          <th scope="col">
-            <span className="sr-only">{fm(m.rollback)}</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {runs.map((run) => (
-          <tr key={run.id} className="border-t border-border" data-run={run.id}>
-            <td>{day(run.period_end)}</td>
-            <td>
-              <Badge tone={run.status === "posted" ? "success" : "neutral"}>
-                {fm(m.status, { status: run.status })}
-              </Badge>
-            </td>
-            <td>
-              {run.journal ? (
-                <Link className="underline" href={journalUrl(org, run.journal.id)}>
-                  {run.journal.number}
-                </Link>
-              ) : null}
-              {run.reversal_journal ? (
-                <>
-                  {fm(m.reversedBy)}
-                  <Link className="underline" href={journalUrl(org, run.reversal_journal.id)}>
-                    {run.reversal_journal.number}
-                  </Link>
-                </>
-              ) : null}
-            </td>
-            <td className="text-end">{money(run.total)}</td>
-            <td className="ps-4 text-fg-muted">
-              {run.posted_at
-                ? fm(m.postedBy, {
-                    date: day(run.posted_at),
-                    name: run.posted_by?.name ?? fm(m.scheduler),
-                  })
-                : null}
-            </td>
-            <td className="text-end">
-              {run.can_roll_back ? (
-                <Button variant="link" onClick={() => onRollback(run)}>
-                  {fm(m.rollback)}
-                </Button>
-              ) : null}
-            </td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm" data-testid="dep-history">
+        <thead>
+          <tr className="text-fg-muted">
+            <th scope="col" className="text-start">
+              {fm(m.colPeriod)}
+            </th>
+            <th scope="col" className="text-start">
+              {fm(m.colStatus)}
+            </th>
+            <th scope="col" className="text-start">
+              {fm(m.colJournal)}
+            </th>
+            <th scope="col" className="text-end">
+              {fm(m.colCharge)}
+            </th>
+            <th scope="col" className="ps-4 text-start">
+              {fm(m.colPosted)}
+            </th>
+            <th scope="col">
+              <span className="sr-only">{fm(m.rollback)}</span>
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {runs.map((run) => (
+            <tr key={run.id} className="border-t border-border" data-run={run.id}>
+              <td>{day(run.period_end)}</td>
+              <td>
+                <Badge tone={run.status === "posted" ? "success" : "neutral"}>
+                  {fm(m.status, { status: run.status })}
+                </Badge>
+              </td>
+              <td>
+                {run.journal ? (
+                  <Link className="underline" href={journalUrl(org, run.journal.id)}>
+                    {run.journal.number}
+                  </Link>
+                ) : null}
+                {run.reversal_journal ? (
+                  <>
+                    {fm(m.reversedBy)}
+                    <Link className="underline" href={journalUrl(org, run.reversal_journal.id)}>
+                      {run.reversal_journal.number}
+                    </Link>
+                  </>
+                ) : null}
+              </td>
+              <td className="text-end">{money(run.total)}</td>
+              <td className="ps-4 text-fg-muted">
+                {run.posted_at
+                  ? fm(m.postedBy, {
+                      date: day(run.posted_at),
+                      name: run.posted_by?.name ?? fm(m.scheduler),
+                    })
+                  : null}
+              </td>
+              <td className="text-end">
+                {run.can_roll_back ? (
+                  <Button variant="link" onClick={() => onRollback(run)}>
+                    {fm(m.rollback)}
+                  </Button>
+                ) : null}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -572,7 +576,7 @@ export function DepreciationRuns({ org }: { org: string }) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-          <p className="text-fg-muted">{fm(m.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <span className="flex items-center gap-4">
           <Badge tone={list.last_run ? "success" : "neutral"} data-testid="dep-last-run">

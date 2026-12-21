@@ -160,7 +160,7 @@ export function UatScreen() {
     <div className="flex flex-col gap-6" data-console-uat="">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </div>
       <p role="status" className="sr-only">
         {status}
@@ -393,67 +393,69 @@ function RowGroup({ name, rows, run, locked, onRow }: RowGroupProps) {
       <h2 id={headingId} className="mb-2 text-lg font-semibold text-fg">
         {name === "GAP" ? fm(m.gapRows) : fm(m.componentName, { component: name })}
       </h2>
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-border text-start">
-            <th scope="col" className="w-28 py-2 text-start">
-              {fm(m.colRef)}
-            </th>
-            <th scope="col" className="py-2 text-start">
-              {fm(m.colCriterion)}
-            </th>
-            <th scope="col" className="w-28 py-2 text-start">
-              {fm(m.colStatus)}
-            </th>
-            <th scope="col" className="w-40 py-2 text-start">
-              {fm(m.colTester)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => {
-            const expanded = open === row.id;
-            return (
-              <Fragment key={row.id}>
-                <tr className="border-b border-border align-top" data-row={row.ref}>
-                  <td className="py-2">
-                    <button
-                      type="button"
-                      className="font-mono font-semibold text-fg-accent-strong underline-offset-2 hover:underline"
-                      aria-expanded={expanded}
-                      aria-label={fm(expanded ? m.close : m.open, { ref: row.ref })}
-                      onClick={() => setOpen(expanded ? null : row.id)}
-                    >
-                      {row.ref}
-                    </button>
-                  </td>
-                  <td className="py-2 pe-3">{row.criterion}</td>
-                  <td className="py-2">
-                    <span className="flex flex-col items-start gap-1">
-                      <Badge tone={STATUS_TONE[row.status]} dot>
-                        {fm(STATUS_LABEL[row.status])}
-                      </Badge>
-                      {row.automated.length ? (
-                        <Badge tone={row.automated_summary.green ? "success" : "danger"}>
-                          {fm(row.automated_summary.green ? m.ciGreen : m.ciRed)}
-                        </Badge>
-                      ) : null}
-                    </span>
-                  </td>
-                  <td className="py-2">{row.tester?.name ?? ""}</td>
-                </tr>
-                {expanded ? (
-                  <tr>
-                    <td colSpan={4} className="bg-surface-muted p-4">
-                      <RowPanel row={row} run={run} locked={locked} onRow={onRow} />
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-border text-start">
+              <th scope="col" className="w-28 py-2 text-start">
+                {fm(m.colRef)}
+              </th>
+              <th scope="col" className="py-2 text-start">
+                {fm(m.colCriterion)}
+              </th>
+              <th scope="col" className="w-28 py-2 text-start">
+                {fm(m.colStatus)}
+              </th>
+              <th scope="col" className="w-40 py-2 text-start">
+                {fm(m.colTester)}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const expanded = open === row.id;
+              return (
+                <Fragment key={row.id}>
+                  <tr className="border-b border-border align-top" data-row={row.ref}>
+                    <td className="py-2">
+                      <button
+                        type="button"
+                        className="font-mono font-semibold text-fg-accent-strong underline-offset-2 hover:underline"
+                        aria-expanded={expanded}
+                        aria-label={fm(expanded ? m.close : m.open, { ref: row.ref })}
+                        onClick={() => setOpen(expanded ? null : row.id)}
+                      >
+                        {row.ref}
+                      </button>
                     </td>
+                    <td className="py-2 pe-3">{row.criterion}</td>
+                    <td className="py-2">
+                      <span className="flex flex-col items-start gap-1">
+                        <Badge tone={STATUS_TONE[row.status]} dot>
+                          {fm(STATUS_LABEL[row.status])}
+                        </Badge>
+                        {row.automated.length ? (
+                          <Badge tone={row.automated_summary.green ? "success" : "danger"}>
+                            {fm(row.automated_summary.green ? m.ciGreen : m.ciRed)}
+                          </Badge>
+                        ) : null}
+                      </span>
+                    </td>
+                    <td className="py-2">{row.tester?.name ?? ""}</td>
                   </tr>
-                ) : null}
-              </Fragment>
-            );
-          })}
-        </tbody>
-      </table>
+                  {expanded ? (
+                    <tr>
+                      <td colSpan={4} className="bg-surface-muted p-4">
+                        <RowPanel row={row} run={run} locked={locked} onRow={onRow} />
+                      </td>
+                    </tr>
+                  ) : null}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

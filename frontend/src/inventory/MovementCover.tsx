@@ -626,7 +626,7 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(mc.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(mc.lead)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(mc.lead)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm text-fg-muted" data-testid="snapshot">

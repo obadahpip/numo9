@@ -210,7 +210,7 @@ export function TwoFactorStep({ onSignedIn }: { onSignedIn: () => void }) {
       >
         {fm(messages.title)}
       </h1>
-      <p className="mt-2 text-sm text-fg-muted">
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">
         {fm(mode === "totp" ? messages.lead : messages.recoveryLead)}
       </p>
       <form

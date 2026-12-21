@@ -242,7 +242,7 @@ const EVENTS = [
 function Code({ children }: Readonly<{ children: string }>) {
   return (
     <pre
-      className="overflow-x-auto rounded-md bg-surface-inverse p-4 text-xs text-fg-on-inverse"
+      className="overflow-x-auto rounded-md bg-surface-inverse p-4 text-xs text-fg-inverse"
       data-code=""
     >
       <code>{children}</code>
@@ -284,7 +284,7 @@ function Overview() {
   return (
     <>
       <h1 className="text-3xl font-semibold">{fm(m.overviewTitle)}</h1>
-      <p className="max-w-3xl text-fg-muted">{fm(m.overviewIntro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(m.overviewIntro)}</p>
       <ol className="flex max-w-3xl flex-col gap-2">
         <li>{fm(m.step1)}</li>
         <li>{fm(m.step2)}</li>
@@ -400,7 +400,7 @@ function Reference() {
   return (
     <>
       <h1 className="text-3xl font-semibold">{fm(m.referenceTitle)}</h1>
-      <p className="max-w-3xl text-fg-muted">{fm(m.referenceIntro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(m.referenceIntro)}</p>
       <a className="self-start underline" href="/api/public/v1/openapi.json" download>
         {fm(m.download)}
       </a>
@@ -427,7 +427,7 @@ function Reference() {
                     className="flex flex-col gap-1 rounded-md border border-border p-3"
                     data-operation={op.operationId}
                   >
-                    <p className="font-mono text-sm">
+                    <p className="font-mono text-sm break-all">
                       <span className="mr-2 rounded bg-surface-muted px-1 font-semibold uppercase">
                         {method}
                       </span>

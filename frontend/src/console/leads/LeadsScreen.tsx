@@ -109,7 +109,7 @@ export function LeadsScreen({ highlight = null }: { highlight?: string | null })
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <div className="flex flex-col items-end gap-1">
           <a

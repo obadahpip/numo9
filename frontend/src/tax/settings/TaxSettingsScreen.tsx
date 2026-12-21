@@ -211,7 +211,7 @@ export function TaxSettingsScreen({ org, canManage = false }: Readonly<TaxSettin
     <header className="flex flex-wrap items-start justify-between gap-3">
       <div className="max-w-3xl">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(sm.title)}</h1>
-        <p className="text-fg-muted">{fm(sm.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(sm.intro)}</p>
       </div>
       <TaxHistory org={org} />
     </header>
@@ -469,60 +469,62 @@ export function TaxSettingsScreen({ org, canManage = false }: Readonly<TaxSettin
         {settings.restricted_itc_accounts.length === 0 ? (
           <p className="text-fg-muted">{fm(sm.itcNone)}</p>
         ) : (
-          <table aria-label={fm(sm.itcTable)} className="w-full max-w-xl text-left">
-            <thead className="text-xs text-fg-muted">
-              <tr>
-                <th scope="col" className="py-1 pr-3 font-medium">
-                  {fm(sm.itcAccount)}
-                </th>
-                <th scope="col" className="py-1 pr-3 font-medium">
-                  {fm(sm.itcPct)}
-                </th>
-                {editing === "restricted-itc" ? <td /> : null}
-              </tr>
-            </thead>
-            <tbody>
-              {settings.restricted_itc_accounts.map((account) => {
-                const name = `${account.code} ${account.name}`;
-                return (
-                  <tr key={account.id} data-itc={account.code} className="border-t border-border">
-                    <td className="py-1.5 pr-3">{name}</td>
-                    <td className="py-1.5 pr-3">
-                      {editing === "restricted-itc" ? (
-                        <Input
-                          className="w-24"
-                          inputMode="decimal"
-                          aria-label={fm(sm.itcPctOf, { account: name })}
-                          value={pct[account.id] ?? account.pct}
-                          onChange={(e) =>
-                            setPct((current) => ({ ...current, [account.id]: e.target.value }))
-                          }
-                          onBlur={() => {
-                            const value = pct[account.id];
-                            if (value && value !== account.pct) void restrict(account.id, value);
-                          }}
-                        />
-                      ) : (
-                        account.pct
-                      )}
-                    </td>
-                    {editing === "restricted-itc" ? (
-                      <td className="py-1.5">
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          aria-label={fm(sm.itcLift, { account: name })}
-                          onClick={() => void restrict(account.id, null)}
-                        >
-                          {fm(sm.itcLiftShort)}
-                        </Button>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table aria-label={fm(sm.itcTable)} className="w-full max-w-xl text-left">
+              <thead className="text-xs text-fg-muted">
+                <tr>
+                  <th scope="col" className="py-1 pr-3 font-medium">
+                    {fm(sm.itcAccount)}
+                  </th>
+                  <th scope="col" className="py-1 pr-3 font-medium">
+                    {fm(sm.itcPct)}
+                  </th>
+                  {editing === "restricted-itc" ? <td /> : null}
+                </tr>
+              </thead>
+              <tbody>
+                {settings.restricted_itc_accounts.map((account) => {
+                  const name = `${account.code} ${account.name}`;
+                  return (
+                    <tr key={account.id} data-itc={account.code} className="border-t border-border">
+                      <td className="py-1.5 pr-3">{name}</td>
+                      <td className="py-1.5 pr-3">
+                        {editing === "restricted-itc" ? (
+                          <Input
+                            className="w-24"
+                            inputMode="decimal"
+                            aria-label={fm(sm.itcPctOf, { account: name })}
+                            value={pct[account.id] ?? account.pct}
+                            onChange={(e) =>
+                              setPct((current) => ({ ...current, [account.id]: e.target.value }))
+                            }
+                            onBlur={() => {
+                              const value = pct[account.id];
+                              if (value && value !== account.pct) void restrict(account.id, value);
+                            }}
+                          />
+                        ) : (
+                          account.pct
+                        )}
                       </td>
-                    ) : null}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      {editing === "restricted-itc" ? (
+                        <td className="py-1.5">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            aria-label={fm(sm.itcLift, { account: name })}
+                            onClick={() => void restrict(account.id, null)}
+                          >
+                            {fm(sm.itcLiftShort)}
+                          </Button>
+                        </td>
+                      ) : null}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
         {editing === "restricted-itc" ? (
           <>

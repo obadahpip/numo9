@@ -93,7 +93,7 @@ export function MovementList({ org }: Readonly<{ org: string }>) {
     <div className="flex flex-col gap-4" data-movement-list="">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(mm.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(mm.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(mm.intro)}</p>
       </div>
       {sourceId || journal ? (
         <p className="flex flex-wrap gap-3 rounded-md bg-surface-muted p-3 text-sm text-fg">

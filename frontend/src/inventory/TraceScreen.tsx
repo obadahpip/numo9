@@ -84,7 +84,7 @@ export function TraceScreen({
     <div className="flex max-w-6xl flex-col gap-5" data-trace-screen="">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.traceTitle)}</h1>
-        <p className="text-sm text-fg-muted">{fm(tm.traceIntro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.traceIntro)}</p>
       </div>
       <form
         role="search"
@@ -226,46 +226,48 @@ function Rows({ org, rows }: Readonly<{ org: string; rows: TraceRow[] }>) {
   if (!rows.length) return <p className="text-sm text-fg-muted">{fm(tm.noneYet)}</p>;
   const cell = "px-2 py-1";
   return (
-    <table className="w-full text-sm text-fg">
-      <thead>
-        <tr className="text-xs text-fg-muted">
-          <th className={`${cell} text-start`}>{fm(tm.colDate)}</th>
-          <th className={`${cell} text-start`}>{fm(tm.colDocument)}</th>
-          <th className={`${cell} text-start`}>{fm(tm.colWho)}</th>
-          <th className={`${cell} text-end`}>{fm(tm.colQty)}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.movement} className="border-t border-border" data-trace-row={row.type}>
-            <td className={cell}>{row.date}</td>
-            <td className={cell}>
-              {row.source?.url ? (
-                <Link
-                  href={row.source.url.replace(/^\/o\/[^/]+\//, `/o/${org}/`)}
-                  className="text-fg-link underline"
-                >
-                  {row.source.label}
-                </Link>
-              ) : (
-                (row.source?.label ?? row.type)
-              )}
-              {row.is_reversal ? <Badge className="ms-1">{fm(tm.reversalTag)}</Badge> : null}
-              {row.reversed ? <Badge className="ms-1">{fm(tm.reversedTag)}</Badge> : null}
-            </td>
-            <td className={cell}>
-              {row.to_location
-                ? fm(tm.transferTo, {
-                    from: row.location?.name ?? "",
-                    to: row.to_location.name,
-                  })
-                : (row.contact?.name ?? row.location?.name ?? "")}
-            </td>
-            <td className={`${cell} text-end`}>{row.qty}</td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm text-fg">
+        <thead>
+          <tr className="text-xs text-fg-muted">
+            <th className={`${cell} text-start`}>{fm(tm.colDate)}</th>
+            <th className={`${cell} text-start`}>{fm(tm.colDocument)}</th>
+            <th className={`${cell} text-start`}>{fm(tm.colWho)}</th>
+            <th className={`${cell} text-end`}>{fm(tm.colQty)}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.movement} className="border-t border-border" data-trace-row={row.type}>
+              <td className={cell}>{row.date}</td>
+              <td className={cell}>
+                {row.source?.url ? (
+                  <Link
+                    href={row.source.url.replace(/^\/o\/[^/]+\//, `/o/${org}/`)}
+                    className="text-fg-link underline"
+                  >
+                    {row.source.label}
+                  </Link>
+                ) : (
+                  (row.source?.label ?? row.type)
+                )}
+                {row.is_reversal ? <Badge className="ms-1">{fm(tm.reversalTag)}</Badge> : null}
+                {row.reversed ? <Badge className="ms-1">{fm(tm.reversedTag)}</Badge> : null}
+              </td>
+              <td className={cell}>
+                {row.to_location
+                  ? fm(tm.transferTo, {
+                      from: row.location?.name ?? "",
+                      to: row.to_location.name,
+                    })
+                  : (row.contact?.name ?? row.location?.name ?? "")}
+              </td>
+              <td className={`${cell} text-end`}>{row.qty}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

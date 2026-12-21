@@ -242,39 +242,41 @@ function LinesDrawer({
     >
       {body ? (
         <>
-          <table className="w-full text-sm" data-testid="lines-table">
-            <thead>
-              <tr className="text-start text-fg-muted">
-                <th className="py-1 text-start font-medium">{fm(am.date)}</th>
-                <th className="py-1 text-start font-medium">{fm(am.document)}</th>
-                <th className="py-1 text-start font-medium">{fm(am.customer)}</th>
-                <th className="py-1 text-end font-medium">{fm(am.qty)}</th>
-                <th className="py-1 text-end font-medium">{fm(am.revenue)}</th>
-                <th className="py-1 text-end font-medium">{fm(am.cogs)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {body.lines.map((line, index) => (
-                <tr key={`${line.document_id}-${index}`} className="border-t border-border">
-                  <td className="py-1">{formatDate(line.date, { locale })}</td>
-                  <td className="py-1">
-                    <span className="flex flex-wrap gap-1">
-                      <Link href={line.href} className="text-fg-accent underline">
-                        {line.document_number || line.kind_label}
-                      </Link>
-                      <span className="text-fg-muted">{line.kind_label}</span>
-                    </span>
-                  </td>
-                  <td className="py-1">{line.customer.name}</td>
-                  <td className="py-1 text-end tabular-nums">
-                    {formatNumber(line.qty, { locale })}
-                  </td>
-                  <td className="py-1 text-end tabular-nums">{money(line.revenue)}</td>
-                  <td className="py-1 text-end tabular-nums">{money(line.cogs)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-testid="lines-table">
+              <thead>
+                <tr className="text-start text-fg-muted">
+                  <th className="py-1 text-start font-medium">{fm(am.date)}</th>
+                  <th className="py-1 text-start font-medium">{fm(am.document)}</th>
+                  <th className="py-1 text-start font-medium">{fm(am.customer)}</th>
+                  <th className="py-1 text-end font-medium">{fm(am.qty)}</th>
+                  <th className="py-1 text-end font-medium">{fm(am.revenue)}</th>
+                  <th className="py-1 text-end font-medium">{fm(am.cogs)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {body.lines.map((line, index) => (
+                  <tr key={`${line.document_id}-${index}`} className="border-t border-border">
+                    <td className="py-1">{formatDate(line.date, { locale })}</td>
+                    <td className="py-1">
+                      <span className="flex flex-wrap gap-1">
+                        <Link href={line.href} className="text-fg-accent underline">
+                          {line.document_number || line.kind_label}
+                        </Link>
+                        <span className="text-fg-muted">{line.kind_label}</span>
+                      </span>
+                    </td>
+                    <td className="py-1">{line.customer.name}</td>
+                    <td className="py-1 text-end tabular-nums">
+                      {formatNumber(line.qty, { locale })}
+                    </td>
+                    <td className="py-1 text-end tabular-nums">{money(line.revenue)}</td>
+                    <td className="py-1 text-end tabular-nums">{money(line.cogs)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="mt-3 text-xs text-fg-muted">{fm(am.drawerNote)}</p>
         </>
       ) : null}
@@ -343,7 +345,7 @@ export function BestSellers({ org }: Readonly<{ org: string }>) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(am.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(am.lead)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(am.lead)}</p>
         </div>
         <div className="flex items-center gap-3">
           <p className="text-sm text-fg-muted" data-testid="as-of">
@@ -538,95 +540,97 @@ export function BestSellers({ org }: Readonly<{ org: string }>) {
                 onSelect={setDrill}
               />
             ) : null}
-            <table
-              className={view === "chart" ? "mt-4 w-full text-sm" : "w-full text-sm"}
-              data-testid="rankings-table"
-            >
-              <caption className="sr-only">
-                {fm(am.chartTitle, { metric: metricLabel, direction: shownLabel })}
-              </caption>
-              <thead>
-                <tr className="text-fg-muted">
-                  <th scope="col" className="py-1 text-start font-medium">
-                    {fm(am.rank)}
-                  </th>
-                  <th scope="col" className="py-1 text-start font-medium">
-                    {fm(am.change)}
-                  </th>
-                  <th scope="col" className="py-1 text-start font-medium">
-                    {fm(am.item)}
-                  </th>
-                  <th scope="col" className="py-1 text-end font-medium">
-                    {fm(am.qty)}
-                  </th>
-                  <th scope="col" className="py-1 text-end font-medium">
-                    {fm(am.revenue)}
-                  </th>
-                  <th scope="col" className="py-1 text-end font-medium">
-                    {fm(am.cogs)}
-                  </th>
-                  <th scope="col" className="py-1 text-end font-medium">
-                    {fm(am.margin)}
-                  </th>
-                  <th scope="col" className="py-1 text-end font-medium">
-                    {fm(am.marginPct)}
-                  </th>
-                  <th scope="col" className="py-1 text-center font-medium">
-                    {fm(am.abc)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {body.rows.map((row) => (
-                  <tr
-                    key={row.item.id ?? row.item.code}
-                    className="border-t border-border"
-                    data-rank={row.rank}
-                  >
-                    <td className="py-1.5 font-semibold tabular-nums">{row.rank}</td>
-                    <td className="py-1.5">
-                      <Movement movement={row.movement} fm={fm} />
-                    </td>
-                    <td className="py-1.5">
-                      <button
-                        type="button"
-                        className="text-start text-fg-accent underline"
-                        aria-label={fm(am.drill, { item: `${row.item.code} ${row.item.name}` })}
-                        onClick={() => setDrill(row)}
-                      >
-                        {row.item.code} {row.item.name}
-                      </button>
-                    </td>
-                    <td className="py-1.5 text-end tabular-nums">
-                      {formatNumber(row.qty, { locale })}
-                    </td>
-                    <td className="py-1.5 text-end tabular-nums">{money(row.revenue)}</td>
-                    <td className="py-1.5 text-end tabular-nums">{money(row.cogs)}</td>
-                    <td className="py-1.5 text-end tabular-nums">{money(row.margin)}</td>
-                    <td className="py-1.5 text-end tabular-nums">
-                      {row.margin_pct === null
-                        ? fm(am.notApplicable)
-                        : fm(am.percent, { value: formatNumber(row.margin_pct, { locale }) })}
-                    </td>
-                    <td className="py-1.5 text-center">
-                      <AbcChip letter={row.abc} fm={fm} />
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table
+                className={view === "chart" ? "mt-4 w-full text-sm" : "w-full text-sm"}
+                data-testid="rankings-table"
+              >
+                <caption className="sr-only">
+                  {fm(am.chartTitle, { metric: metricLabel, direction: shownLabel })}
+                </caption>
+                <thead>
+                  <tr className="text-fg-muted">
+                    <th scope="col" className="py-1 text-start font-medium">
+                      {fm(am.rank)}
+                    </th>
+                    <th scope="col" className="py-1 text-start font-medium">
+                      {fm(am.change)}
+                    </th>
+                    <th scope="col" className="py-1 text-start font-medium">
+                      {fm(am.item)}
+                    </th>
+                    <th scope="col" className="py-1 text-end font-medium">
+                      {fm(am.qty)}
+                    </th>
+                    <th scope="col" className="py-1 text-end font-medium">
+                      {fm(am.revenue)}
+                    </th>
+                    <th scope="col" className="py-1 text-end font-medium">
+                      {fm(am.cogs)}
+                    </th>
+                    <th scope="col" className="py-1 text-end font-medium">
+                      {fm(am.margin)}
+                    </th>
+                    <th scope="col" className="py-1 text-end font-medium">
+                      {fm(am.marginPct)}
+                    </th>
+                    <th scope="col" className="py-1 text-center font-medium">
+                      {fm(am.abc)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-t-2 border-border font-semibold">
-                  <td colSpan={3} className="py-1.5">
-                    {fm(am.total, { count: body.totals.items })}
-                  </td>
-                  <td className="py-1.5 text-end tabular-nums">
-                    {formatNumber(body.totals.qty, { locale })}
-                  </td>
-                  <td className="py-1.5 text-end tabular-nums">{money(body.totals.revenue)}</td>
-                  <td colSpan={4} />
-                </tr>
-              </tfoot>
-            </table>
+                </thead>
+                <tbody>
+                  {body.rows.map((row) => (
+                    <tr
+                      key={row.item.id ?? row.item.code}
+                      className="border-t border-border"
+                      data-rank={row.rank}
+                    >
+                      <td className="py-1.5 font-semibold tabular-nums">{row.rank}</td>
+                      <td className="py-1.5">
+                        <Movement movement={row.movement} fm={fm} />
+                      </td>
+                      <td className="py-1.5">
+                        <button
+                          type="button"
+                          className="text-start text-fg-accent underline"
+                          aria-label={fm(am.drill, { item: `${row.item.code} ${row.item.name}` })}
+                          onClick={() => setDrill(row)}
+                        >
+                          {row.item.code} {row.item.name}
+                        </button>
+                      </td>
+                      <td className="py-1.5 text-end tabular-nums">
+                        {formatNumber(row.qty, { locale })}
+                      </td>
+                      <td className="py-1.5 text-end tabular-nums">{money(row.revenue)}</td>
+                      <td className="py-1.5 text-end tabular-nums">{money(row.cogs)}</td>
+                      <td className="py-1.5 text-end tabular-nums">{money(row.margin)}</td>
+                      <td className="py-1.5 text-end tabular-nums">
+                        {row.margin_pct === null
+                          ? fm(am.notApplicable)
+                          : fm(am.percent, { value: formatNumber(row.margin_pct, { locale }) })}
+                      </td>
+                      <td className="py-1.5 text-center">
+                        <AbcChip letter={row.abc} fm={fm} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="border-t-2 border-border font-semibold">
+                    <td colSpan={3} className="py-1.5">
+                      {fm(am.total, { count: body.totals.items })}
+                    </td>
+                    <td className="py-1.5 text-end tabular-nums">
+                      {formatNumber(body.totals.qty, { locale })}
+                    </td>
+                    <td className="py-1.5 text-end tabular-nums">{money(body.totals.revenue)}</td>
+                    <td colSpan={4} />
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-fg-muted">{fm(am.notApplicableHelp)}</p>
               <div className="flex gap-2">

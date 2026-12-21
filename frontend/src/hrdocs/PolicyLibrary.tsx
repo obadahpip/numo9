@@ -183,7 +183,7 @@ export function PolicyLibrary({ org, initial }: { org: string; initial?: string 
       <div className="flex flex-wrap items-center gap-3">
         <div className="grid gap-1">
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pol.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(pol.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(pol.intro)}</p>
         </div>
         <div className="ms-auto">
           <Button variant="primary" onClick={() => setCreating(true)}>
@@ -200,87 +200,92 @@ export function PolicyLibrary({ org, initial }: { org: string; initial?: string 
           {rows.length === 0 ? (
             <p>{fm(pol.empty)}</p>
           ) : (
-            <table className="w-full border-collapse text-sm">
-              <caption className="sr-only">{fm(pol.title)}</caption>
-              <thead>
-                <tr className="border-b text-start">
-                  <th scope="col" className="py-2 text-start">
-                    {fm(pol.colPolicy)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(pol.colVersion)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(pol.colPublished)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(pol.colAcknowledged)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(pol.colActions)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((p) => (
-                  <tr
-                    key={p.id}
-                    data-policy={p.id}
-                    aria-current={p.id === selected ? "true" : undefined}
-                    className={`border-b ${p.id === selected ? "bg-surface-subtle" : ""}`}
-                  >
-                    <th scope="row" className="py-2 text-start font-medium">
-                      <button
-                        type="button"
-                        onClick={() => setSelected(p.id)}
-                        className="text-start text-fg-link underline-offset-2 hover:underline"
-                      >
-                        {p.title}
-                      </button>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full border-collapse text-sm">
+                <caption className="sr-only">{fm(pol.title)}</caption>
+                <thead>
+                  <tr className="border-b text-start">
+                    <th scope="col" className="py-2 text-start">
+                      {fm(pol.colPolicy)}
                     </th>
-                    <td className="py-2">
-                      {fm(pol.versionCell, {
-                        current: p.current ? String(p.current.version) : "none",
-                        draft: p.draft ? String(p.draft.version) : "none",
-                      })}
-                    </td>
-                    <td className="py-2">
-                      {p.current ? day(p.current.published_at) : fm(pol.notPublished)}
-                    </td>
-                    <td className="py-2">{p.current ? <Acknowledged policy={p} /> : null}</td>
-                    <td className="py-2">
-                      <div className="flex flex-wrap gap-2">
-                        {p.current && p.outstanding > 0 ? (
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            disabled={busy}
-                            onClick={() => void remind(p)}
-                            aria-label={fm(pol.remindFor, { count: p.outstanding, title: p.title })}
-                          >
-                            {fm(pol.remind, { count: p.outstanding })}
-                          </Button>
-                        ) : null}
-                        {p.draft ? (
-                          <Button
-                            size="sm"
-                            variant="primary"
-                            disabled={busy}
-                            onClick={() => void openPublish(p)}
-                            aria-label={fm(pol.publishFor, {
-                              version: p.draft.version,
-                              title: p.title,
-                            })}
-                          >
-                            {fm(pol.publishDraft, { version: p.draft.version })}
-                          </Button>
-                        ) : null}
-                      </div>
-                    </td>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(pol.colVersion)}
+                    </th>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(pol.colPublished)}
+                    </th>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(pol.colAcknowledged)}
+                    </th>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(pol.colActions)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {rows.map((p) => (
+                    <tr
+                      key={p.id}
+                      data-policy={p.id}
+                      aria-current={p.id === selected ? "true" : undefined}
+                      className={`border-b ${p.id === selected ? "bg-surface-subtle" : ""}`}
+                    >
+                      <th scope="row" className="py-2 text-start font-medium">
+                        <button
+                          type="button"
+                          onClick={() => setSelected(p.id)}
+                          className="text-start text-fg-link underline-offset-2 hover:underline"
+                        >
+                          {p.title}
+                        </button>
+                      </th>
+                      <td className="py-2">
+                        {fm(pol.versionCell, {
+                          current: p.current ? String(p.current.version) : "none",
+                          draft: p.draft ? String(p.draft.version) : "none",
+                        })}
+                      </td>
+                      <td className="py-2">
+                        {p.current ? day(p.current.published_at) : fm(pol.notPublished)}
+                      </td>
+                      <td className="py-2">{p.current ? <Acknowledged policy={p} /> : null}</td>
+                      <td className="py-2">
+                        <div className="flex flex-wrap gap-2">
+                          {p.current && p.outstanding > 0 ? (
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              disabled={busy}
+                              onClick={() => void remind(p)}
+                              aria-label={fm(pol.remindFor, {
+                                count: p.outstanding,
+                                title: p.title,
+                              })}
+                            >
+                              {fm(pol.remind, { count: p.outstanding })}
+                            </Button>
+                          ) : null}
+                          {p.draft ? (
+                            <Button
+                              size="sm"
+                              variant="primary"
+                              disabled={busy}
+                              onClick={() => void openPublish(p)}
+                              aria-label={fm(pol.publishFor, {
+                                version: p.draft.version,
+                                title: p.title,
+                              })}
+                            >
+                              {fm(pol.publishDraft, { version: p.draft.version })}
+                            </Button>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           <p className="text-xs text-fg-muted">{fm(pol.footnote)}</p>
         </section>

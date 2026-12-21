@@ -90,7 +90,7 @@ export function ResetRequest() {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
-      <p className="mt-2 text-sm text-fg-muted">{fm(messages.lead)}</p>
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.lead)}</p>
       <div className="mt-6">
         {problem ? <Notice tone="danger">{problem}</Notice> : null}
         <Form<z.ZodType<{ email: string }, { email: string }>>

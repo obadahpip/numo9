@@ -65,7 +65,7 @@ export function SalesScreen({ practice }: Readonly<{ practice: string }>) {
   return (
     <div className="flex flex-col gap-4" data-service-sales="">
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
-      <p className="text-sm text-fg-muted">{t(m.intro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
       <label className="flex max-w-xs flex-col gap-1 text-sm">
         {t(m.statusFilter)}
         <select
@@ -85,50 +85,52 @@ export function SalesScreen({ practice }: Readonly<{ practice: string }>) {
       {code !== 0 && !data ? <p role="alert">{t(m.loadError)}</p> : null}
       {data && data.count === 0 ? <p>{t(m.empty)}</p> : null}
       {data && data.count > 0 ? (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-fg-muted">
-              <th scope="col">{t(m.colDate)}</th>
-              <th scope="col">{t(m.colClient)}</th>
-              <th scope="col">{t(m.colService)}</th>
-              <th scope="col" className="text-right">
-                {t(m.colTotal)}
-              </th>
-              <th scope="col">{t(m.colStatus)}</th>
-              <th scope="col">{t(m.colInvoice)}</th>
-              <th scope="col">{t(m.colEngagement)}</th>
-              <th scope="col">{t(m.colBill)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.sales.map((sale) => (
-              <tr key={sale.id} className="border-t border-border" data-sale={sale.id}>
-                <td>{sale.created_at.slice(0, 10)}</td>
-                <td>{sale.organisation.name}</td>
-                <td>{sale.service.name}</td>
-                <td className="text-right tabular-nums">
-                  {formatMoney(sale.total, { locale, currency: sale.currency })}
-                </td>
-                <td>{sale.status_label}</td>
-                <td>
-                  {sale.invoice ? (
-                    <Linked text={sale.invoice.number} href={sale.invoice.href} />
-                  ) : (
-                    t(m.none)
-                  )}
-                </td>
-                <td>
-                  {sale.engagement ? (
-                    <Linked text={sale.engagement.number} href={sale.engagement.href} />
-                  ) : (
-                    t(m.none)
-                  )}
-                </td>
-                <td>{bill(sale)}</td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-fg-muted">
+                <th scope="col">{t(m.colDate)}</th>
+                <th scope="col">{t(m.colClient)}</th>
+                <th scope="col">{t(m.colService)}</th>
+                <th scope="col" className="text-right">
+                  {t(m.colTotal)}
+                </th>
+                <th scope="col">{t(m.colStatus)}</th>
+                <th scope="col">{t(m.colInvoice)}</th>
+                <th scope="col">{t(m.colEngagement)}</th>
+                <th scope="col">{t(m.colBill)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.sales.map((sale) => (
+                <tr key={sale.id} className="border-t border-border" data-sale={sale.id}>
+                  <td>{sale.created_at.slice(0, 10)}</td>
+                  <td>{sale.organisation.name}</td>
+                  <td>{sale.service.name}</td>
+                  <td className="text-right tabular-nums">
+                    {formatMoney(sale.total, { locale, currency: sale.currency })}
+                  </td>
+                  <td>{sale.status_label}</td>
+                  <td>
+                    {sale.invoice ? (
+                      <Linked text={sale.invoice.number} href={sale.invoice.href} />
+                    ) : (
+                      t(m.none)
+                    )}
+                  </td>
+                  <td>
+                    {sale.engagement ? (
+                      <Linked text={sale.engagement.number} href={sale.engagement.href} />
+                    ) : (
+                      t(m.none)
+                    )}
+                  </td>
+                  <td>{bill(sale)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );

@@ -61,7 +61,7 @@ export function StaffMemberScreen({ practice, member }: { practice: string; memb
         <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {person.name || person.email}
         </h1>
-        <p className="text-sm text-fg-muted">
+        <p className="max-w-3xl text-sm text-fg-muted">
           {fm(m.personLine, { role: person.role_label, email: person.email })}
         </p>
       </div>

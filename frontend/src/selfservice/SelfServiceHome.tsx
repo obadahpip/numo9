@@ -71,7 +71,7 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
   return (
     <div data-me-home="">
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(shm.title, { name })}</h1>
-      <p className="mt-1 text-sm text-fg-muted">{fm(shm.intro)}</p>
+      <p className="mt-1 max-w-3xl text-sm text-fg-muted">{fm(shm.intro)}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {sections.pay ? (
           <Card

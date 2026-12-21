@@ -80,7 +80,7 @@ export function MyRequests() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.requestsTitle)}</h1>
-          <p className="text-sm text-fg-muted">{fm(m.requestsIntro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.requestsIntro)}</p>
         </div>
         <Button onClick={() => void load()}>{fm(m.refresh)}</Button>
       </div>

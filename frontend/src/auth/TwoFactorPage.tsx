@@ -72,7 +72,7 @@ export function TwoFactorPage({ next }: { next?: string }) {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.noPending)}</h1>
-      <p className="mt-2 text-sm text-fg-muted">{fm(messages.noPendingBody)}</p>
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.noPendingBody)}</p>
       <Link
         href={next ? `/login?next=${encodeURIComponent(destination)}` : "/login"}
         className={`${BUTTON_BASE} mt-6 min-h-touch-target w-full bg-surface-accent px-4 text-sm text-fg-on-accent hover:bg-surface-accent-hover`}

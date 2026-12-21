@@ -207,7 +207,7 @@ export function RequestBuilder({ practice }: { practice: string }) {
       <div className="flex flex-col gap-5" data-request-builder="">
         <div className="flex max-w-3xl flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.newTitle)}</h1>
-          <p className="text-sm text-fg-muted">{t(m.newIntro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{t(m.newIntro)}</p>
         </div>
         <p role="status" className="sr-only">
           {status}

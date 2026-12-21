@@ -114,39 +114,41 @@ function IntegritySection({
           <p role="alert" className="text-sm font-semibold text-fg-danger">
             {fm(m.integrityFailing, { count: data.failures, time: when(data.started_at) })}
           </p>
-          <table className="w-full text-sm">
-            <thead>
-              <tr>
-                <th scope="col" className="text-start">
-                  {fm(m.colOrg)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(m.integrityCheck)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(m.integrityResult)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(m.integrityDifference)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.failing.map((row) => (
-                <tr
-                  key={`${row.org}-${row.check}`}
-                  className="border-t border-border bg-surface-danger-subtle"
-                >
-                  <td className="py-1 pe-2">{row.org_name}</td>
-                  <td className="py-1 pe-2">{label(row.check)}</td>
-                  <td className="py-1 pe-2 font-semibold text-fg-danger">
-                    {fm(row.status === "error" ? m.integrity_error : m.integrity_failed)}
-                  </td>
-                  <td className="py-1 text-end tabular-nums">{row.difference}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <th scope="col" className="text-start">
+                    {fm(m.colOrg)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(m.integrityCheck)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(m.integrityResult)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(m.integrityDifference)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.failing.map((row) => (
+                  <tr
+                    key={`${row.org}-${row.check}`}
+                    className="border-t border-border bg-surface-danger-subtle"
+                  >
+                    <td className="py-1 pe-2">{row.org_name}</td>
+                    <td className="py-1 pe-2">{label(row.check)}</td>
+                    <td className="py-1 pe-2 font-semibold text-fg-danger">
+                      {fm(row.status === "error" ? m.integrity_error : m.integrity_failed)}
+                    </td>
+                    <td className="py-1 text-end tabular-nums">{row.difference}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </section>
@@ -252,7 +254,7 @@ export function SupportScreen() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(m.intro, { time: when(loadedAt) })}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro, { time: when(loadedAt) })}</p>
       </div>
       <p role="status" className="sr-only">
         {notice}

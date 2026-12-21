@@ -83,7 +83,7 @@ export function OrganisationDetailScreen({ id, extra }: { id: string; extra?: Re
       </Link>
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{data.name}</h1>
-        <p className="text-sm text-fg-muted">
+        <p className="max-w-3xl text-sm text-fg-muted">
           {fm(m.headline, {
             status: data.status,
             province: data.province || fm(m.none),

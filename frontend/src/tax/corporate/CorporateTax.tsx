@@ -157,7 +157,7 @@ export function CorporateTaxScreen({ org, year }: { org: string; year: number })
             <h1 className="text-2xl font-semibold tracking-tight text-fg">
               {fm(m.title, { date: day(yearEnd) })}
             </h1>
-            <p className="text-fg-muted">{fm(m.intro)}</p>
+            <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
             {steps ? (
               <p className="text-sm">
                 {fm(m.year, {

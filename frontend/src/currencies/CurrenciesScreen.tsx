@@ -425,7 +425,7 @@ export function CurrenciesScreen({
     <div className="flex flex-col gap-8" data-currencies-screen="">
       <header className="flex max-w-3xl flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-currencies-status>
         {status}
@@ -577,62 +577,64 @@ function CurrencyTable({
     if (answer.status === 200 || answer.status === 201) onChanged(answer.body as OrgCurrency);
   };
   return (
-    <table className="w-full text-start" aria-label={fm(m.tableLabel)}>
-      <thead>
-        <tr className="border-b border-border text-sm text-fg-muted">
-          <th scope="col" className="py-2 text-start font-medium">
-            {fm(m.colCurrency)}
-          </th>
-          <th scope="col" className="py-2 text-start font-medium">
-            {fm(m.colRate)}
-          </th>
-          <th scope="col" className="py-2 text-start font-medium">
-            {fm(m.colOn)}
-          </th>
-          <th scope="col" className="py-2">
-            <span className="sr-only">{fm(m.viewRates)}</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr
-            key={row.code}
-            className="border-b border-border"
-            data-currency={row.code}
-            aria-current={row.code === selected ? "true" : undefined}
-          >
-            <th scope="row" className="py-3 text-start font-normal">
-              <span className="inline-flex gap-2">
-                <span className="font-medium">{row.code}</span>
-                <span className="text-fg-muted">{row.name}</span>
-              </span>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-start" aria-label={fm(m.tableLabel)}>
+        <thead>
+          <tr className="border-b border-border text-sm text-fg-muted">
+            <th scope="col" className="py-2 text-start font-medium">
+              {fm(m.colCurrency)}
             </th>
-            <td className="py-3 text-sm tabular-nums">
-              {row.latest_rate ? row.latest_rate.label : fm(m.noRate)}
-            </td>
-            <td className="py-3">
-              <Switch
-                aria-label={fm(m.toggle, { code: row.code })}
-                checked={row.is_enabled}
-                disabled={!canManage || busy === row.code}
-                onCheckedChange={(on) => void toggle(row, on)}
-              />
-            </td>
-            <td className="py-3 text-end">
-              <Button
-                size="sm"
-                variant="ghost"
-                aria-label={fm(m.viewRatesLabel, { code: row.code })}
-                onClick={() => onSelect(row.code)}
-              >
-                {fm(m.viewRates)}
-              </Button>
-            </td>
+            <th scope="col" className="py-2 text-start font-medium">
+              {fm(m.colRate)}
+            </th>
+            <th scope="col" className="py-2 text-start font-medium">
+              {fm(m.colOn)}
+            </th>
+            <th scope="col" className="py-2">
+              <span className="sr-only">{fm(m.viewRates)}</span>
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr
+              key={row.code}
+              className="border-b border-border"
+              data-currency={row.code}
+              aria-current={row.code === selected ? "true" : undefined}
+            >
+              <th scope="row" className="py-3 text-start font-normal">
+                <span className="inline-flex gap-2">
+                  <span className="font-medium">{row.code}</span>
+                  <span className="text-fg-muted">{row.name}</span>
+                </span>
+              </th>
+              <td className="py-3 text-sm tabular-nums">
+                {row.latest_rate ? row.latest_rate.label : fm(m.noRate)}
+              </td>
+              <td className="py-3">
+                <Switch
+                  aria-label={fm(m.toggle, { code: row.code })}
+                  checked={row.is_enabled}
+                  disabled={!canManage || busy === row.code}
+                  onCheckedChange={(on) => void toggle(row, on)}
+                />
+              </td>
+              <td className="py-3 text-end">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  aria-label={fm(m.viewRatesLabel, { code: row.code })}
+                  onClick={() => onSelect(row.code)}
+                >
+                  {fm(m.viewRates)}
+                </Button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

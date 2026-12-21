@@ -116,7 +116,7 @@ export function ConsolePromoCodesScreen() {
       <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(om.title)}</h1>
-          <p className="text-fg-muted">{fm(om.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(om.intro)}</p>
         </div>
         <Button onClick={() => setCreating(true)}>{fm(om.newCode)}</Button>
       </header>
@@ -394,7 +394,7 @@ function CreateDialog({
             ]}
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {form.kind === "percent" ? (
             <Field label={fm(om.percent)} error={errors.percent_off}>
               {(props) => (

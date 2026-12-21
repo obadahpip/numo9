@@ -178,7 +178,9 @@ export function ResetPassword({ resetKey }: { resetKey: string }) {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
-      <p className="mt-2 text-sm text-fg-muted">{fm(messages.lead, { email: state.email })}</p>
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">
+        {fm(messages.lead, { email: state.email })}
+      </p>
       <div className="mt-6">
         {problem ? <Notice tone="danger">{problem}</Notice> : null}
         <Form<z.ZodType<ResetValues, ResetValues>>

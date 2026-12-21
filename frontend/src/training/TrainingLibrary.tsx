@@ -77,7 +77,7 @@ export function TrainingLibrary() {
   return (
     <section className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       <div className="flex flex-wrap items-end gap-4">
         <div className="flex min-w-64 flex-1 flex-col gap-1">
           <label htmlFor={searchId} className="text-sm font-semibold">

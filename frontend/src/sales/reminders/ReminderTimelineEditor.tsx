@@ -154,7 +154,7 @@ export function ReminderTimelineEditor({ org }: Readonly<{ org: string }>) {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex max-w-prose flex-col gap-1">
           <h1 className="text-xl font-semibold text-fg">{fm(rem.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(rem.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(rem.intro)}</p>
         </div>
         <div className="flex items-center gap-2">
           {dirty ? <Badge tone="warning">{fm(rem.unsaved)}</Badge> : null}

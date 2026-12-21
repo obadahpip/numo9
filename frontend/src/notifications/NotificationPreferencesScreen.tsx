@@ -111,7 +111,7 @@ export function NotificationPreferencesScreen({ org }: Readonly<{ org: string }>
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
-        <p className="text-fg-muted">{fm(messages.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(messages.intro)}</p>
       </header>
       <p
         role="status"
@@ -133,53 +133,55 @@ export function NotificationPreferencesScreen({ org }: Readonly<{ org: string }>
           <SkeletonTable rows={7} columns={3} />
         </LoadingRegion>
       ) : (
-        <table className="w-full max-w-2xl text-start">
-          <thead>
-            <tr className="border-b border-border text-sm text-fg-muted">
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(messages.category)}
-              </th>
-              <th scope="col" className="w-28 py-2 text-center font-medium">
-                {fm(messages.inApp)}
-              </th>
-              <th scope="col" className="w-28 py-2 text-center font-medium">
-                {fm(messages.email)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr
-                key={row.category}
-                className="border-b border-border"
-                data-category={row.category}
-              >
-                <th scope="row" className="py-3 text-start font-normal">
-                  <span className="block">{row.category_label}</span>
-                  {row.locked ? (
-                    <span className="block text-sm text-fg-muted">{fm(messages.locked)}</span>
-                  ) : null}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full max-w-2xl text-start">
+            <thead>
+              <tr className="border-b border-border text-sm text-fg-muted">
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(messages.category)}
                 </th>
-                <td className="py-3 text-center">
-                  <Switch
-                    aria-label={fm(messages.inAppFor, { category: row.category_label })}
-                    checked={row.in_app}
-                    disabled={row.locked}
-                    onCheckedChange={(value) => void change(row, "in_app", value)}
-                  />
-                </td>
-                <td className="py-3 text-center">
-                  <Switch
-                    aria-label={fm(messages.emailFor, { category: row.category_label })}
-                    checked={row.email}
-                    disabled={row.locked}
-                    onCheckedChange={(value) => void change(row, "email", value)}
-                  />
-                </td>
+                <th scope="col" className="w-28 py-2 text-center font-medium">
+                  {fm(messages.inApp)}
+                </th>
+                <th scope="col" className="w-28 py-2 text-center font-medium">
+                  {fm(messages.email)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr
+                  key={row.category}
+                  className="border-b border-border"
+                  data-category={row.category}
+                >
+                  <th scope="row" className="py-3 text-start font-normal">
+                    <span className="block">{row.category_label}</span>
+                    {row.locked ? (
+                      <span className="block text-sm text-fg-muted">{fm(messages.locked)}</span>
+                    ) : null}
+                  </th>
+                  <td className="py-3 text-center">
+                    <Switch
+                      aria-label={fm(messages.inAppFor, { category: row.category_label })}
+                      checked={row.in_app}
+                      disabled={row.locked}
+                      onCheckedChange={(value) => void change(row, "in_app", value)}
+                    />
+                  </td>
+                  <td className="py-3 text-center">
+                    <Switch
+                      aria-label={fm(messages.emailFor, { category: row.category_label })}
+                      checked={row.email}
+                      disabled={row.locked}
+                      onCheckedChange={(value) => void change(row, "email", value)}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
