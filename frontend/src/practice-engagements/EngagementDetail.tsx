@@ -120,7 +120,7 @@ export function EngagementDetail({
             label: t(m.tabOverview),
             content: (
               <div className="flex flex-col gap-3">
-                <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+                <dl className="grid grid-cols-2 gap-2 text-sm md:grid-cols-4">
                   <div>
                     <dt className="text-fg-muted">{t(m.client)}</dt>
                     <dd>{engagement.organisation.name}</dd>

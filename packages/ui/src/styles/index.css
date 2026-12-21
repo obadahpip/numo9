@@ -35,6 +35,39 @@
     outline-offset: 2px;
   }
 
+  /* Z-02-T06 (phones): form groups and native selects never push the page wider than the screen.
+     A fieldset's default minimum is its content's width; a select in a flex column keeps its longest
+     option's width. */
+  fieldset {
+    min-inline-size: 0;
+  }
+
+  select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  :where(form, fieldset) :where(label) {
+    min-inline-size: 0;
+  }
+
+  /* Grid cells and wrapping flex items shrink to their track instead of holding it open at their
+     content's width (a long select option, a fixed input). */
+  :where(.grid) > * {
+    min-inline-size: 0;
+  }
+
+  /* A horizontal scroller is the containing block for what it holds, so an absolutely placed
+     descendant (an sr-only header, an input adornment) scrolls with it instead of widening the page. */
+  :where(.overflow-x-auto, .overflow-auto, .overflow-x-scroll) {
+    position: relative;
+  }
+
+  :where(.flex-wrap) > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
   /* Amounts and other figures align in columns (tabular, lining figures). */
   .tabular-nums,
   [data-numeric] {

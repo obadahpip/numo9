@@ -400,7 +400,7 @@ export function CaptureReview({ org, id }: { org: string; id: string }) {
           </fieldset>
 
           {/* DOM (keyboard) order = lowest confidence first; CSS order keeps the form's layout. */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-6" data-testid="capture-fields">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-6" data-testid="capture-fields">
             {ordered.map((row) => {
               const field = row.field;
               const missing = !field?.value;

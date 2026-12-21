@@ -133,7 +133,7 @@ export function WhatIfSlider({ org, id, currency, onPlan }: WhatIfSliderProps) {
         </div>
       </div>
       <dl
-        className="mt-3 grid gap-3 sm:grid-cols-3"
+        className="mt-3 grid gap-3 md:grid-cols-3"
         aria-live="polite"
         data-testid="what-if-results"
       >

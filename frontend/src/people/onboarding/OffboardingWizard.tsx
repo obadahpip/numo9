@@ -305,7 +305,7 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
       noValidate
     >
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(obm.title, { name })}</h1>
-      <ol aria-label={fm(obm.steps)} className="grid gap-2 sm:grid-cols-5">
+      <ol aria-label={fm(obm.steps)} className="grid gap-2 md:grid-cols-5">
         {OFFBOARDING_STEPS.map((key, position) => (
           <li
             key={key}
@@ -430,7 +430,7 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
                 </li>
                 <li className="text-fg-muted">{fm(obm.deductions)}</li>
               </ul>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-3">
                 <Labelled
                   name="pay_date"
                   label={fm(obm.payDate)}

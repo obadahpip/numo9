@@ -15,20 +15,33 @@ export interface SkeletonProps {
  * no spinner longer than 300 ms without a skeleton). Decorative — wrap loading areas in
  * `LoadingRegion` so screen readers hear one "Loading…" message.
  */
-export function Skeleton({ width = "100%", height, shape = "line", className }: SkeletonProps) {
+/** The caller's classes already size this axis (`h-48`, `md:size-8` …): no default for it. */
+const sizes = (className: string | undefined, axis: "w" | "h") =>
+  Boolean(className) &&
+  new RegExp(`(^|\\s|:)(${axis}-|size-${axis === "h" ? "|aspect-" : ""})`).test(className!);
+
+export function Skeleton({ width, height, shape = "line", className }: SkeletonProps) {
+  // Z-02-T06: defaults are classes, not an inline style. Inline styles in server-rendered HTML are
+  // blocked by the nonce CSP, and a default inline height used to override the caller's `h-*`
+  // class. Only an explicit `width` / `height` prop is written inline (set by React on the client).
+  const style: CSSProperties = {};
+  if (width !== undefined) style.width = width;
+  if (height !== undefined) style.height = height;
+  else if (shape === "circle" && width !== undefined) style.height = width;
   return (
     <span
       aria-hidden="true"
       data-skeleton=""
       className={cn(
         "block animate-pulse bg-surface-muted",
+        width === undefined && !sizes(className, "w") && "w-full",
+        height === undefined &&
+          !sizes(className, "h") &&
+          (shape === "line" ? "h-3" : shape === "circle" ? "aspect-square" : "h-24"),
         shape === "circle" ? "rounded-full" : shape === "block" ? "rounded-lg" : "rounded",
         className,
       )}
-      style={{
-        width,
-        height: height ?? (shape === "line" ? "0.75rem" : shape === "circle" ? width : "6rem"),
-      }}
+      style={Object.keys(style).length ? style : undefined}
     />
   );
 }

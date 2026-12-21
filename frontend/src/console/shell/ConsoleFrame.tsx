@@ -250,7 +250,7 @@ export function ConsoleFrame({ current, children }: ConsoleFrameProps) {
       <div className="flex flex-col gap-4" data-console="">
         <nav
           aria-label={fm(messages.nav)}
-          className="-mx-4 -mt-4 flex flex-wrap items-center gap-1 border-b-4 border-[#7CC4FF] bg-[#0B2540] px-4 py-2 md:-mx-6 md:px-6"
+          className="-mx-4 -mt-6 flex flex-wrap items-center gap-1 border-b-4 border-[#7CC4FF] bg-[#0B2540] px-4 py-2 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8"
         >
           <span className="me-3 text-sm font-bold text-white">{fm(messages.nav)}</span>
           {CONSOLE_AREAS.filter((area) => allowed.has(area.permission)).map((area) => {

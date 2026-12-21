@@ -296,7 +296,7 @@ export function MoneyForm({ org, kind, account: initial, navigate }: Readonly<Mo
       <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(kind === "spend" ? mm.spendTitle : mm.receiveTitle)}
       </h1>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm font-medium text-fg">
           {fm(mm.bankAccount)}
           <select

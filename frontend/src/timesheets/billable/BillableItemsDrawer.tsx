@@ -251,7 +251,7 @@ export function BillableItemsDrawer({
       footer={footer}
     >
       <div className="flex flex-col gap-4" data-billable-picker="">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-3">
           <label className="flex flex-col gap-1 text-sm font-medium">
             {fm(bm.project)}
             <select className={select} value={project} onChange={(e) => setProject(e.target.value)}>

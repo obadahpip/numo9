@@ -411,15 +411,23 @@ export function LineGrid({
           onChange={setHidden}
         />
       </div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table
           ref={table}
           role="grid"
           aria-label={labels.grid}
           data-stacked={stacked || undefined}
+          // Fixed columns plus 240px for each flexible one (Description), so a wide grid scrolls
+          // instead of squeezing the flexible column to nothing under its neighbours.
+          style={{
+            minWidth:
+              44 +
+              52 +
+              visible.reduce((sum, column) => sum + (column.width ?? 240), 0),
+          }}
           className={cn(
             "w-full min-w-[40rem] table-fixed border-separate border-spacing-0 text-sm",
-            stacked && "max-[1025px]:block max-[1025px]:min-w-0",
+            stacked && "max-[1025px]:block max-[1025px]:!min-w-0",
           )}
         >
           <colgroup className={cn(stacked && "max-[1025px]:hidden")}>

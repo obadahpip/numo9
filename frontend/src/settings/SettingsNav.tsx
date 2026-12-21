@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 import { cn } from "@numo9/ui";
 
@@ -126,28 +127,38 @@ interface SettingsNavProps {
 /**
  * Settings navigation (A-05-T10, grouped in Z-02-T05): every settings section as a deep link
  * `/o/:org/settings/<section>`, grouped, the current one marked. A sticky left column from
- * 768 px; above the content as compact chips under the same group headings on phones.
+ * 768 px; above the content as one horizontally scrolling row of chips on phones, scrolled to the
+ * current section.
  */
 export function SettingsNav({ org, current }: Readonly<SettingsNavProps>) {
   const fm = useFormatMessage();
+  const currentLink = useRef<HTMLAnchorElement>(null);
+  // Phones: one scrolling row — bring the current section into view (no-op on wide screens).
+  useEffect(() => {
+    currentLink.current?.scrollIntoView?.({ block: "nearest", inline: "center" });
+  }, [current]);
   return (
     <nav
       aria-label={fm(messages.navLabel)}
       data-settings-nav=""
       className="md:sticky md:top-[calc(var(--n9-size-top-nav)+1.5rem)] md:max-h-[calc(100vh-var(--n9-size-top-nav)-3rem)] md:overflow-y-auto md:pe-1"
     >
-      <div className="flex flex-col gap-4 md:gap-5">
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-col md:gap-5 md:overflow-visible md:px-0 md:pb-0">
         {groupedSettingsSections().map((group) => (
           <div key={group.id} data-settings-group={group.id}>
-            <p className="mb-1 text-xs font-medium text-fg-subtle md:px-3" aria-hidden>
+            <p
+              className="mb-1 hidden text-xs font-medium text-fg-subtle md:block md:px-3"
+              aria-hidden
+            >
               {fm(group.label)}
             </p>
-            <ul className="flex flex-wrap gap-1.5 md:flex-col md:gap-0.5">
+            <ul className="flex gap-1.5 md:flex-col md:gap-0.5">
               {group.sections.map((section) => {
                 const isCurrent = section.path === current;
                 return (
                   <li key={section.path}>
                     <Link
+                      ref={isCurrent ? currentLink : undefined}
                       href={orgModuleUrl(org, section.path)}
                       aria-current={isCurrent ? "page" : undefined}
                       className={cn(

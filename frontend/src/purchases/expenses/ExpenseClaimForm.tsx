@@ -389,7 +389,7 @@ function ReceiptCard({
       <legend className="text-sm font-semibold text-fg">
         {fm(fmm.receiptLegend, { n: index + 1 })}
       </legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <Labelled id={`${ids}-date`} label={fm(fmm.date)}>
           <Input
             id={`${ids}-date`}

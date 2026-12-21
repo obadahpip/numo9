@@ -78,7 +78,7 @@ export function PaymentScreen({ org, id }: Readonly<{ org: string; id: string }>
           {fm(pm.status, { status: payment.status })}
         </Badge>
       </div>
-      <dl className="grid gap-3 text-sm sm:grid-cols-3">
+      <dl className="grid gap-3 text-sm md:grid-cols-3">
         <div>
           <dt className="text-fg-muted">{fm(pm.date)}</dt>
           <dd className="tabular-nums">{formatDate(payment.date, { locale })}</dd>

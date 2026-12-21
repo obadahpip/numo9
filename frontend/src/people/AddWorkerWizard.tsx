@@ -250,7 +250,7 @@ export function AddWorkerWizard({
       noValidate
     >
       <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(wzm.title)}</h1>
-      <ol aria-label={fm(wzm.steps)} className="grid gap-2 sm:grid-cols-4">
+      <ol aria-label={fm(wzm.steps)} className="grid gap-2 md:grid-cols-4">
         {STEPS.map((key, position) => (
           <li
             key={key}
@@ -281,7 +281,7 @@ export function AddWorkerWizard({
       {step === "essentials" ? (
         <section className="flex flex-col gap-4" aria-label={fm(wzm.step, { step })}>
           <p className="text-sm text-fg-muted">{fm(wzm.intro)}</p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             <Input
               name="legal_first_name"
               label={fm(prm.legalFirst)}
@@ -399,7 +399,7 @@ export function AddWorkerWizard({
       {step === "bank" ? (
         <section className="flex flex-col gap-4" aria-label={fm(wzm.step, { step })}>
           <p className="max-w-2xl text-sm text-fg-muted">{fm(wzm.bankBody)}</p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             <Input
               name="bank_institution"
               label={fm(prm.bankInstitution)}
