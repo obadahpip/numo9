@@ -10321,7 +10321,8 @@
       "label": "Menu du compte",
       "orgSettings": "Paramètres de l’organisation",
       "systemStatus": "État des services",
-      "languageRegion": "Langue et région"
+      "languageRegion": "Langue et région",
+      "signOut": "Se déconnecter"
     },
     "language": {
       "label": "Langue",

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
 import { useAssuranceAttention } from "@/accounting/assurance/badge";
+import { authRequest, resetCsrfToken } from "@/auth/client";
 import { CORE } from "@/catalogue/features";
 import { Gated } from "@/catalogue/Gated";
 import { OrgSwitcher } from "@/components/OrgSwitcher";
@@ -27,7 +28,7 @@ import {
   UnreadAnnouncer,
 } from "@/notifications/NotificationCentre";
 import { useUnreadCount } from "@/notifications/useUnreadCount";
-import { useOrganisationName } from "@/org/myOrganisations";
+import { resetMyOrganisations, useOrganisationName } from "@/org/myOrganisations";
 import { useAppearance } from "@/components/appearance";
 import { useOrgPages, useSidebarCollapsed } from "@/components/shellPreferences";
 import {
@@ -105,6 +106,11 @@ const messages = defineMessages({
     id: "shell.userMenu.languageRegion",
     defaultMessage: "Language and region",
     description: "User menu item: opens Profile › Language and region (X-01-T12)",
+  },
+  signOut: {
+    id: "shell.userMenu.signOut",
+    defaultMessage: "Sign out",
+    description: "User menu item: ends this session and returns to the sign-in page (Z-02-T08)",
   },
   orgSettings: {
     id: "shell.userMenu.orgSettings",
@@ -211,6 +217,21 @@ interface AppShellProps {
  * modules show a lock glyph; a gated module renders its locked panel at its own URL (never a
  * redirect, gap-14); a read-only organisation gets the read-only notice under the top navigation.
  */
+/**
+ * Z-02-T08: ends this browser's session (allauth headless; 401 means signed out), forgets the
+ * cached CSRF token and organisations, and loads the sign-in page fresh so no screen keeps the
+ * previous user's data in memory.
+ */
+async function signOut(): Promise<void> {
+  try {
+    await authRequest("/auth/session", { method: "DELETE" });
+  } finally {
+    resetCsrfToken();
+    resetMyOrganisations();
+    window.location.assign("/login");
+  }
+}
+
 export function AppShell(props: Readonly<AppShellProps>) {
   if (!props.org) return <ShellFrame {...props} />;
   return (
@@ -386,6 +407,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           // The status page (Q-04-T12): /status redirects to NUMO9_STATUS_URL.
           { id: "system-status", label: fm(messages.systemStatus), href: "/status" },
           { id: "language-region", label: fm(messages.languageRegion), href: "/account/language" },
+          { id: "sign-out", label: fm(messages.signOut), onSelect: () => void signOut() },
         ],
       }}
       linkComponent={NextLink}

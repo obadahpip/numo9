@@ -186,6 +186,49 @@ describe("Numo9 AppShell (A-10-T05)", () => {
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 
+  it("signs out from the account menu and opens the sign-in page (Z-02-T08)", async () => {
+    const user = userEvent.setup();
+    // The CSRF token first, then the session DELETE answers 401: signed out.
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((url) =>
+      Promise.resolve(
+        String(url) === "/api/v1/auth/csrf"
+          ? new Response(JSON.stringify({ csrfToken: "token" }), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            })
+          : new Response(JSON.stringify({ status: 401, meta: { is_authenticated: false } }), {
+              status: 401,
+              headers: { "Content-Type": "application/json" },
+            }),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const assign = vi.fn();
+    const original = window.location;
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: { ...original, assign },
+    });
+    try {
+      renderWithIntl(
+        <AppShell org="acme" modulePath="home">
+          <h1>Home</h1>
+        </AppShell>,
+      );
+      await user.click(screen.getByRole("button", { name: "Account menu" }));
+      await user.click(screen.getByRole("menuitem", { name: "Sign out" }));
+      await vi.waitFor(() => expect(assign).toHaveBeenCalledWith("/login"));
+      expect(
+        fetchMock.mock.calls.some(
+          ([url, init]) =>
+            String(url).endsWith("/_allauth/browser/v1/auth/session") && init?.method === "DELETE",
+        ),
+      ).toBe(true);
+    } finally {
+      Object.defineProperty(window, "location", { configurable: true, value: original });
+    }
+  });
+
   it("builds breadcrumbs from the organisation's name and the module", async () => {
     vi.stubGlobal("fetch", organisationsFetch());
     renderWithIntl(
