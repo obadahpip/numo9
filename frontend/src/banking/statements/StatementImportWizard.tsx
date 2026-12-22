@@ -259,7 +259,7 @@ export function StatementImportWizard({
         </Link>
       </nav>
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(imp.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(imp.title)}</h1>
         {account ? <p className="text-sm font-semibold text-fg">{account.display_name}</p> : null}
         <p className="text-sm text-fg-muted">{fm(imp.intro)}</p>
       </header>
@@ -636,40 +636,42 @@ function LinesTable({
       {lines.length < total ? (
         <p className="text-xs text-fg-muted">{fm(imp.moreLines, { shown: lines.length, total })}</p>
       ) : null}
-      <table className="min-w-full text-sm" data-preview-lines="">
-        <thead>
-          <tr className="text-start text-xs text-fg-muted">
-            <th scope="col" className="p-2 text-start">
-              {fm(imp.colRow)}
-            </th>
-            <th scope="col" className="p-2 text-start">
-              {fm(imp.colDate)}
-            </th>
-            <th scope="col" className="p-2 text-start">
-              {fm(imp.colDescription)}
-            </th>
-            <th scope="col" className="p-2 text-end">
-              {fm(imp.colAmount)}
-            </th>
-            <th scope="col" className="p-2 text-start">
-              {fm(imp.colReason)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {lines.map((line) => (
-            <tr key={line.row} className="border-t border-border" data-line-status={line.status}>
-              <td className="p-2 tabular-nums">{line.row}</td>
-              <td className="p-2">{day(line.date)}</td>
-              <td className="p-2">{line.description}</td>
-              <td className="p-2 text-end tabular-nums">{money(line.amount)}</td>
-              <td className="p-2 text-fg-muted">
-                {line.reasons.map((reason) => reason.message).join(" ")}
-              </td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="min-w-full text-sm" data-preview-lines="">
+          <thead>
+            <tr className="text-start text-xs text-fg-muted">
+              <th scope="col" className="p-2 text-start">
+                {fm(imp.colRow)}
+              </th>
+              <th scope="col" className="p-2 text-start">
+                {fm(imp.colDate)}
+              </th>
+              <th scope="col" className="p-2 text-start">
+                {fm(imp.colDescription)}
+              </th>
+              <th scope="col" className="p-2 text-end">
+                {fm(imp.colAmount)}
+              </th>
+              <th scope="col" className="p-2 text-start">
+                {fm(imp.colReason)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {lines.map((line) => (
+              <tr key={line.row} className="border-t border-border" data-line-status={line.status}>
+                <td className="p-2 tabular-nums">{line.row}</td>
+                <td className="p-2">{day(line.date)}</td>
+                <td className="p-2">{line.description}</td>
+                <td className="p-2 text-end tabular-nums">{money(line.amount)}</td>
+                <td className="p-2 text-fg-muted">
+                  {line.reasons.map((reason) => reason.message).join(" ")}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

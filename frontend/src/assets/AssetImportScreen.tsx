@@ -113,7 +113,7 @@ export function AssetImportScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex max-w-5xl flex-col gap-6" data-assets-import="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(aim.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(aim.title)}</h1>
         <Link href={registerUrl(org)} className="text-sm text-fg-link underline">
           {fm(aim.back)}
         </Link>
@@ -181,67 +181,69 @@ export function AssetImportScreen({ org }: Readonly<{ org: string }>) {
                 error: answer.counts.error ?? 0,
               })}
             </p>
-            <table className="w-full text-sm" aria-labelledby={`${id}-rows`}>
-              <caption id={`${id}-rows`} className="sr-only">
-                {fm(aim.rows)}
-              </caption>
-              <thead>
-                <tr className="border-b border-border text-fg-muted">
-                  <th scope="col" className="py-2 text-start">
-                    {fm(aim.row)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(aim.asset)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(aim.action)}
-                  </th>
-                  <th scope="col" className="py-2 text-start">
-                    {fm(aim.details)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {answer.rows.map((r) => (
-                  <tr
-                    key={r.row}
-                    className="border-b border-border align-top"
-                    data-import-row={r.row}
-                  >
-                    <td className="py-2 tabular-nums">{r.row}</td>
-                    <td className="py-2">{r.label || r.key}</td>
-                    <td className="py-2">
-                      <Badge tone={TONE[r.action]}>
-                        {fm(aim.actionLabel, { action: r.action })}
-                      </Badge>
-                    </td>
-                    <td className="py-2">
-                      <ul>
-                        {r.errors.map((e, i) => (
-                          <li key={`e${i}`} className="text-fg-danger">
-                            {e.field
-                              ? fm(aim.fieldProblem, {
-                                  field: labelOf(e.field),
-                                  message: e.message,
-                                })
-                              : e.message}
-                          </li>
-                        ))}
-                        {Object.entries(r.changes).map(([field, [before, after]]) => (
-                          <li key={field}>
-                            {fm(aim.change, {
-                              field: labelOf(field),
-                              before: text(before),
-                              after: text(after),
-                            })}
-                          </li>
-                        ))}
-                      </ul>
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" aria-labelledby={`${id}-rows`}>
+                <caption id={`${id}-rows`} className="sr-only">
+                  {fm(aim.rows)}
+                </caption>
+                <thead>
+                  <tr className="border-b border-border text-fg-muted">
+                    <th scope="col" className="py-2 text-start">
+                      {fm(aim.row)}
+                    </th>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(aim.asset)}
+                    </th>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(aim.action)}
+                    </th>
+                    <th scope="col" className="py-2 text-start">
+                      {fm(aim.details)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {answer.rows.map((r) => (
+                    <tr
+                      key={r.row}
+                      className="border-b border-border align-top"
+                      data-import-row={r.row}
+                    >
+                      <td className="py-2 tabular-nums">{r.row}</td>
+                      <td className="py-2">{r.label || r.key}</td>
+                      <td className="py-2">
+                        <Badge tone={TONE[r.action]}>
+                          {fm(aim.actionLabel, { action: r.action })}
+                        </Badge>
+                      </td>
+                      <td className="py-2">
+                        <ul>
+                          {r.errors.map((e, i) => (
+                            <li key={`e${i}`} className="text-fg-danger">
+                              {e.field
+                                ? fm(aim.fieldProblem, {
+                                    field: labelOf(e.field),
+                                    message: e.message,
+                                  })
+                                : e.message}
+                            </li>
+                          ))}
+                          {Object.entries(r.changes).map(([field, [before, after]]) => (
+                            <li key={field}>
+                              {fm(aim.change, {
+                                field: labelOf(field),
+                                before: text(before),
+                                after: text(after),
+                              })}
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             {answer.applied ? (
               <p role="status" className="text-sm text-fg-success">
                 {fm(aim.done)}

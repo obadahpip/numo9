@@ -295,7 +295,7 @@ export function GeneralSettingsScreen({ org }: Readonly<{ org: string }>) {
   const header = (
     <header className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         {data?.founding_slot ? (
           <FoundingBadge
             slot={data.founding_slot}

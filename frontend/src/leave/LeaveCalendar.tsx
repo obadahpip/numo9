@@ -231,195 +231,199 @@ export function LeaveCalendar({
   };
 
   const monthView = (
-    <table
-      role="grid"
-      aria-label={fm(lcm.grid, { month: monthLabel(focus, locale) })}
-      className="w-full table-fixed border-collapse text-sm"
-      onKeyDown={onGridKey}
-      data-leave-grid="month"
-    >
-      <thead>
-        <tr>
-          {weekdayNames(locale).map((name, n) => (
-            <th
-              key={name}
-              scope="col"
-              className="border border-border bg-surface-muted px-2 py-1 text-start text-xs font-medium"
-            >
-              <abbr title={weekdayNames(locale, "long")[n]} className="no-underline">
-                {name}
-              </abbr>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {weeks.map((days7) => (
-          <tr key={days7[0]}>
-            {days7.map((day) => {
-              const holiday = off.get(day);
-              const list = answer ? entriesOn(answer, day, { off }) : [];
-              const shaded = isWeekend(day) || holiday !== undefined;
-              return (
-                <td
-                  key={day}
-                  ref={register(day)}
-                  role="gridcell"
-                  tabIndex={day === focus ? 0 : -1}
-                  aria-selected={selected === day}
-                  aria-label={dayLabel(day)}
-                  data-day={day}
-                  data-off={shaded ? "" : undefined}
-                  onClick={() => {
-                    setFocus(day);
-                    setSelected(day);
-                  }}
-                  onFocus={() => {
-                    if (day !== focus) setFocus(day);
-                  }}
-                  className={`h-28 border border-border p-1 align-top outline-offset-[-2px] ${
-                    shaded ? "bg-surface-muted" : "bg-surface"
-                  } ${sameMonth(day, focus) ? "" : "text-fg-subtle"} ${
-                    selected === day ? "ring-2 ring-inset ring-border-focus" : ""
-                  }`}
-                >
-                  <div aria-hidden="true" className="flex flex-col gap-0.5">
-                    <span className="text-xs font-medium">{Number(day.slice(8, 10))}</span>
-                    {holiday ? (
-                      <span className="text-xs text-fg-muted" data-holiday={holiday.code}>
-                        <span className="block">{fm(lcm.holiday)}</span>
-                        <span className="block">
-                          {(locale.startsWith("fr") && holiday.name_fr) || holiday.name}
-                        </span>
-                      </span>
-                    ) : null}
-                    {list.slice(0, SHOWN_PER_DAY).map((entry) =>
-                      bar(
-                        entry,
-                        fm(lcm.entry, {
-                          name: entry.worker_name,
-                          type: typeName(entry),
-                          pending: entry.status === "submitted" ? "yes" : "no",
-                        }),
-                      ),
-                    )}
-                    {list.length > SHOWN_PER_DAY ? (
-                      <span className="text-xs text-fg-muted">
-                        {fm(lcm.more, { count: list.length - SHOWN_PER_DAY })}
-                      </span>
-                    ) : null}
-                  </div>
-                </td>
-              );
-            })}
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table
+        role="grid"
+        aria-label={fm(lcm.grid, { month: monthLabel(focus, locale) })}
+        className="w-full table-fixed border-collapse text-sm"
+        onKeyDown={onGridKey}
+        data-leave-grid="month"
+      >
+        <thead>
+          <tr>
+            {weekdayNames(locale).map((name, n) => (
+              <th
+                key={name}
+                scope="col"
+                className="border border-border bg-surface-muted px-2 py-1 text-start text-xs font-medium"
+              >
+                <abbr title={weekdayNames(locale, "long")[n]} className="no-underline">
+                  {name}
+                </abbr>
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {weeks.map((days7) => (
+            <tr key={days7[0]}>
+              {days7.map((day) => {
+                const holiday = off.get(day);
+                const list = answer ? entriesOn(answer, day, { off }) : [];
+                const shaded = isWeekend(day) || holiday !== undefined;
+                return (
+                  <td
+                    key={day}
+                    ref={register(day)}
+                    role="gridcell"
+                    tabIndex={day === focus ? 0 : -1}
+                    aria-selected={selected === day}
+                    aria-label={dayLabel(day)}
+                    data-day={day}
+                    data-off={shaded ? "" : undefined}
+                    onClick={() => {
+                      setFocus(day);
+                      setSelected(day);
+                    }}
+                    onFocus={() => {
+                      if (day !== focus) setFocus(day);
+                    }}
+                    className={`h-28 border border-border p-1 align-top outline-offset-[-2px] ${
+                      shaded ? "bg-surface-muted" : "bg-surface"
+                    } ${sameMonth(day, focus) ? "" : "text-fg-subtle"} ${
+                      selected === day ? "ring-2 ring-inset ring-border-focus" : ""
+                    }`}
+                  >
+                    <div aria-hidden="true" className="flex flex-col gap-0.5">
+                      <span className="text-xs font-medium">{Number(day.slice(8, 10))}</span>
+                      {holiday ? (
+                        <span className="text-xs text-fg-muted" data-holiday={holiday.code}>
+                          <span className="block">{fm(lcm.holiday)}</span>
+                          <span className="block">
+                            {(locale.startsWith("fr") && holiday.name_fr) || holiday.name}
+                          </span>
+                        </span>
+                      ) : null}
+                      {list.slice(0, SHOWN_PER_DAY).map((entry) =>
+                        bar(
+                          entry,
+                          fm(lcm.entry, {
+                            name: entry.worker_name,
+                            type: typeName(entry),
+                            pending: entry.status === "submitted" ? "yes" : "no",
+                          }),
+                        ),
+                      )}
+                      {list.length > SHOWN_PER_DAY ? (
+                        <span className="text-xs text-fg-muted">
+                          {fm(lcm.more, { count: list.length - SHOWN_PER_DAY })}
+                        </span>
+                      ) : null}
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 
   const teamView = (
-    <table
-      role="grid"
-      aria-label={fm(lcm.teamGrid, { date: shortDate(week[0]!, locale) })}
-      className="w-full table-fixed border-collapse text-sm"
-      onKeyDown={onGridKey}
-      data-leave-grid="team"
-    >
-      <thead>
-        <tr>
-          <th
-            scope="col"
-            className="w-48 border border-border bg-surface-muted px-2 py-1 text-start"
-          >
-            {fm(lcm.employee)}
-          </th>
-          {week.map((day) => {
-            const holiday = off.get(day);
-            return (
-              <th
-                key={day}
-                scope="col"
-                className={`border border-border px-2 py-1 text-start text-xs font-medium ${
-                  isWeekend(day) || holiday ? "bg-surface-muted" : "bg-surface"
-                }`}
-              >
-                {weekdayNames(locale)[weekday(day)]} {shortDate(day, locale)}
-                {holiday ? (
-                  <span className="block font-normal text-fg-muted">
-                    {(locale.startsWith("fr") && holiday.name_fr) || holiday.name}
-                  </span>
-                ) : null}
-              </th>
-            );
-          })}
-        </tr>
-      </thead>
-      <tbody>
-        {workers.map((person, r) => (
-          <tr key={person.id}>
-            <th scope="row" className="border border-border px-2 py-1 text-start font-medium">
-              {person.name}
-              <span className="block text-xs font-normal text-fg-muted">
-                {person.department?.name ?? ""}
-              </span>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table
+        role="grid"
+        aria-label={fm(lcm.teamGrid, { date: shortDate(week[0]!, locale) })}
+        className="w-full table-fixed border-collapse text-sm"
+        onKeyDown={onGridKey}
+        data-leave-grid="team"
+      >
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              className="w-48 border border-border bg-surface-muted px-2 py-1 text-start"
+            >
+              {fm(lcm.employee)}
             </th>
             {week.map((day) => {
-              const list = answer ? entriesOn(answer, day, { worker: person.id, off }) : [];
               const holiday = off.get(day);
-              const what = list.length
-                ? list
-                    .map((e) =>
-                      fm(lcm.entry, {
-                        name: e.worker_name,
-                        type: typeName(e),
-                        pending: e.status === "submitted" ? "yes" : "no",
-                      }),
-                    )
-                    .join("; ")
-                : fm(lcm.atWork);
-              const k = `${r}:${day}`;
               return (
-                <td
+                <th
                   key={day}
-                  ref={register(k)}
-                  role="gridcell"
-                  tabIndex={day === focus && r === safeRow ? 0 : -1}
-                  aria-selected={selected === day && r === safeRow}
-                  aria-label={fm(lcm.teamCell, {
-                    name: person.name,
-                    date: longDate(day, locale),
-                    what,
-                  })}
-                  data-cell={k}
-                  onClick={() => {
-                    setFocus(day);
-                    setRow(r);
-                    setSelected(day);
-                  }}
-                  className={`h-12 border border-border p-1 align-top outline-offset-[-2px] ${
+                  scope="col"
+                  className={`border border-border px-2 py-1 text-start text-xs font-medium ${
                     isWeekend(day) || holiday ? "bg-surface-muted" : "bg-surface"
                   }`}
                 >
-                  <div aria-hidden="true" className="flex flex-col gap-0.5">
-                    {list.map((entry) =>
-                      bar(
-                        entry,
-                        `${typeName(entry)}${
-                          entry.status === "submitted"
-                            ? ` — ${fm(lm.status, { status: "submitted" }).toLowerCase()}`
-                            : ""
-                        }`,
-                      ),
-                    )}
-                  </div>
-                </td>
+                  {weekdayNames(locale)[weekday(day)]} {shortDate(day, locale)}
+                  {holiday ? (
+                    <span className="block font-normal text-fg-muted">
+                      {(locale.startsWith("fr") && holiday.name_fr) || holiday.name}
+                    </span>
+                  ) : null}
+                </th>
               );
             })}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {workers.map((person, r) => (
+            <tr key={person.id}>
+              <th scope="row" className="border border-border px-2 py-1 text-start font-medium">
+                {person.name}
+                <span className="block text-xs font-normal text-fg-muted">
+                  {person.department?.name ?? ""}
+                </span>
+              </th>
+              {week.map((day) => {
+                const list = answer ? entriesOn(answer, day, { worker: person.id, off }) : [];
+                const holiday = off.get(day);
+                const what = list.length
+                  ? list
+                      .map((e) =>
+                        fm(lcm.entry, {
+                          name: e.worker_name,
+                          type: typeName(e),
+                          pending: e.status === "submitted" ? "yes" : "no",
+                        }),
+                      )
+                      .join("; ")
+                  : fm(lcm.atWork);
+                const k = `${r}:${day}`;
+                return (
+                  <td
+                    key={day}
+                    ref={register(k)}
+                    role="gridcell"
+                    tabIndex={day === focus && r === safeRow ? 0 : -1}
+                    aria-selected={selected === day && r === safeRow}
+                    aria-label={fm(lcm.teamCell, {
+                      name: person.name,
+                      date: longDate(day, locale),
+                      what,
+                    })}
+                    data-cell={k}
+                    onClick={() => {
+                      setFocus(day);
+                      setRow(r);
+                      setSelected(day);
+                    }}
+                    className={`h-12 border border-border p-1 align-top outline-offset-[-2px] ${
+                      isWeekend(day) || holiday ? "bg-surface-muted" : "bg-surface"
+                    }`}
+                  >
+                    <div aria-hidden="true" className="flex flex-col gap-0.5">
+                      {list.map((entry) =>
+                        bar(
+                          entry,
+                          `${typeName(entry)}${
+                            entry.status === "submitted"
+                              ? ` — ${fm(lm.status, { status: "submitted" }).toLowerCase()}`
+                              : ""
+                          }`,
+                        ),
+                      )}
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 
   const selectedEntries = selected && answer ? entriesOn(answer, selected, { off }) : [];
@@ -520,7 +524,7 @@ export function LeaveCalendar({
   return (
     <div className="flex flex-col gap-4" data-leave-calendar="" onKeyDown={onPageKey}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(lcm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lcm.title)}</h1>
         <div className="flex flex-wrap gap-2">{actions}</div>
       </div>
       <div className="flex flex-wrap items-end gap-3">

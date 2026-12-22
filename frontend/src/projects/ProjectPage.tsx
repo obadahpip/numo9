@@ -146,10 +146,10 @@ export function ProjectPage({
           <Link href={`/o/${org}/projects`} className="text-sm text-fg-link underline">
             {fm(pm.back)}
           </Link>
-          <h1 id="project-title" className="text-2xl font-bold">
+          <h1 id="project-title" className="text-2xl font-semibold tracking-tight text-fg">
             {fm(pm.heading, { code: project.code, name: project.name })}
           </h1>
-          <p className="text-sm text-fg-muted">
+          <p className="max-w-3xl text-sm text-fg-muted">
             {[
               project.customer?.name ?? fm(pm.internal),
               [project.start_date, project.end_date].filter(Boolean).join(" – "),
@@ -186,28 +186,30 @@ export function ProjectPage({
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-header-figures="">
         <div className={`${card} border-border`}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.budget)}</span>
-          <span className="text-2xl font-bold tabular-nums">{money(project.budget_revenue)}</span>
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">
+            {money(project.budget_revenue)}
+          </span>
           <span className="text-xs text-fg-muted">
             {fm(pm.budgetSub, { cost: money(project.budget_cost) })}
           </span>
         </div>
         <div className={`${card} border-border`}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.actual)}</span>
-          <span className="text-2xl font-bold">
+          <span className="text-2xl font-semibold tracking-tight">
             {figure("cost", fm(pm.costs), life.cost, { from: "", to: "" })}
           </span>
           <span className="text-xs text-fg-muted">{fm(pm.actualSub)}</span>
         </div>
         <div className={`${card} border-border`}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.remaining)}</span>
-          <span className="text-2xl font-bold tabular-nums">
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">
             {money(pnl?.budget.remaining_cost ?? project.budget_cost)}
           </span>
           <span className="text-xs text-fg-muted">{fm(pm.remainingSub)}</span>
         </div>
         <div className={`${card} ${HEALTH_CARD[life.health]}`} data-health={life.health}>
           <span className="text-xs font-bold text-fg-muted">{fm(pm.marginTitle)}</span>
-          <span className="text-2xl font-bold tabular-nums">
+          <span className="text-2xl font-semibold tracking-tight tabular-nums">
             {life.margin_pct === null ? fm(pm.none) : fm(pm.marginPct, { pct: life.margin_pct })}
           </span>
           <span className="text-xs">{healthLabel(life.health)}</span>
@@ -241,68 +243,72 @@ export function ProjectPage({
             </label>
           </div>
           {pnl ? (
-            <table className="w-full text-sm" data-budget-vs-actual="">
-              <thead>
-                <tr className="border-b border-border text-xs text-fg-muted">
-                  <th scope="col" className="p-2 text-start">
-                    {fm(pm.figure)}
-                  </th>
-                  <th scope="col" className="p-2 text-end">
-                    {fm(pm.budget)}
-                  </th>
-                  <th scope="col" className="p-2 text-end">
-                    {fm(pm.actual)}
-                  </th>
-                  <th scope="col" className="p-2 text-end">
-                    {fm(pm.remainingColumn)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-border">
-                  <th scope="row" className="p-2 text-start font-normal">
-                    {fm(pm.revenue)}
-                  </th>
-                  <td className="p-2 text-end tabular-nums">{money(pnl.budget.revenue)}</td>
-                  <td className="p-2 text-end">
-                    {figure("revenue", fm(pm.revenue), pnl.pnl.revenue)}
-                  </td>
-                  <td className="p-2 text-end tabular-nums">
-                    {money(pnl.budget.remaining_revenue)}
-                  </td>
-                </tr>
-                <tr className="border-b border-border">
-                  <th scope="row" className="p-2 text-start font-normal">
-                    {fm(pm.directCosts)}
-                  </th>
-                  <td className="p-2 text-end tabular-nums">{money(pnl.budget.cost)}</td>
-                  <td className="p-2 text-end">
-                    {figure("cost", fm(pm.directCosts), pnl.pnl.direct_cost)}
-                  </td>
-                  <td className="p-2 text-end tabular-nums">{money(pnl.budget.remaining_cost)}</td>
-                </tr>
-                <tr className="border-b border-border">
-                  <th scope="row" className="p-2 text-start font-normal">
-                    {fm(pm.timeCost)}
-                  </th>
-                  <td className="p-2 text-end">{fm(pm.none)}</td>
-                  <td className="p-2 text-end tabular-nums">{money(pnl.pnl.time_cost)}</td>
-                  <td className="p-2 text-end">{fm(pm.none)}</td>
-                </tr>
-                <tr>
-                  <th scope="row" className="p-2 text-start font-bold">
-                    {fm(pm.margin)}
-                  </th>
-                  <td className="p-2 text-end font-bold tabular-nums">
-                    {money(pnl.budget.margin)}
-                  </td>
-                  <td className="p-2 text-end font-bold tabular-nums" data-margin="">
-                    {money(pnl.pnl.margin)} <HealthChip figures={pnl.pnl} />
-                  </td>
-                  <td className="p-2" />
-                </tr>
-              </tbody>
-            </table>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" data-budget-vs-actual="">
+                <thead>
+                  <tr className="border-b border-border text-xs text-fg-muted">
+                    <th scope="col" className="p-2 text-start">
+                      {fm(pm.figure)}
+                    </th>
+                    <th scope="col" className="p-2 text-end">
+                      {fm(pm.budget)}
+                    </th>
+                    <th scope="col" className="p-2 text-end">
+                      {fm(pm.actual)}
+                    </th>
+                    <th scope="col" className="p-2 text-end">
+                      {fm(pm.remainingColumn)}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-border">
+                    <th scope="row" className="p-2 text-start font-normal">
+                      {fm(pm.revenue)}
+                    </th>
+                    <td className="p-2 text-end tabular-nums">{money(pnl.budget.revenue)}</td>
+                    <td className="p-2 text-end">
+                      {figure("revenue", fm(pm.revenue), pnl.pnl.revenue)}
+                    </td>
+                    <td className="p-2 text-end tabular-nums">
+                      {money(pnl.budget.remaining_revenue)}
+                    </td>
+                  </tr>
+                  <tr className="border-b border-border">
+                    <th scope="row" className="p-2 text-start font-normal">
+                      {fm(pm.directCosts)}
+                    </th>
+                    <td className="p-2 text-end tabular-nums">{money(pnl.budget.cost)}</td>
+                    <td className="p-2 text-end">
+                      {figure("cost", fm(pm.directCosts), pnl.pnl.direct_cost)}
+                    </td>
+                    <td className="p-2 text-end tabular-nums">
+                      {money(pnl.budget.remaining_cost)}
+                    </td>
+                  </tr>
+                  <tr className="border-b border-border">
+                    <th scope="row" className="p-2 text-start font-normal">
+                      {fm(pm.timeCost)}
+                    </th>
+                    <td className="p-2 text-end">{fm(pm.none)}</td>
+                    <td className="p-2 text-end tabular-nums">{money(pnl.pnl.time_cost)}</td>
+                    <td className="p-2 text-end">{fm(pm.none)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-2 text-start font-bold">
+                      {fm(pm.margin)}
+                    </th>
+                    <td className="p-2 text-end font-bold tabular-nums">
+                      {money(pnl.budget.margin)}
+                    </td>
+                    <td className="p-2 text-end font-bold tabular-nums" data-margin="">
+                      {money(pnl.pnl.margin)} <HealthChip figures={pnl.pnl} />
+                    </td>
+                    <td className="p-2" />
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           ) : null}
           {pnl && !pnl.time_cost_available ? (
             <p className="text-xs text-fg-muted">{fm(pm.timeCostLater)}</p>
@@ -325,36 +331,38 @@ export function ProjectPage({
             {drill.body.lines.length === 0 ? (
               <p className="text-sm text-fg-muted">{fm(pm.noLines)}</p>
             ) : (
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-xs text-fg-muted">
-                    <th scope="col" className="p-1 text-start">
-                      {fm(pm.date)}
-                    </th>
-                    <th scope="col" className="p-1 text-start">
-                      {fm(pm.source)}
-                    </th>
-                    <th scope="col" className="p-1 text-end">
-                      {fm(pm.amount)}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {drill.body.lines.map((line, index) => (
-                    <tr key={`${line.journal}-${index}`} className="border-t border-border">
-                      <td className="p-1 whitespace-nowrap">{line.date}</td>
-                      <td className="p-1">
-                        <Link href={line.source.url} className="text-fg-link underline">
-                          {[line.journal, line.contact || line.narration || line.description]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </Link>
-                      </td>
-                      <td className="p-1 text-end tabular-nums">{money(line.amount)}</td>
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-xs text-fg-muted">
+                      <th scope="col" className="p-1 text-start">
+                        {fm(pm.date)}
+                      </th>
+                      <th scope="col" className="p-1 text-start">
+                        {fm(pm.source)}
+                      </th>
+                      <th scope="col" className="p-1 text-end">
+                        {fm(pm.amount)}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {drill.body.lines.map((line, index) => (
+                      <tr key={`${line.journal}-${index}`} className="border-t border-border">
+                        <td className="p-1 whitespace-nowrap">{line.date}</td>
+                        <td className="p-1">
+                          <Link href={line.source.url} className="text-fg-link underline">
+                            {[line.journal, line.contact || line.narration || line.description]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </Link>
+                        </td>
+                        <td className="p-1 text-end tabular-nums">{money(line.amount)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </section>
         ) : null}
@@ -365,53 +373,55 @@ export function ProjectPage({
           {fm(pm.tasks)}
         </h2>
         {project.tasks && project.tasks.length ? (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-xs text-fg-muted">
-                <th scope="col" className="p-2 text-start">
-                  {fm(pm.task)}
-                </th>
-                <th scope="col" className="p-2 text-end">
-                  {fm(pm.estimate)}
-                </th>
-                <th scope="col" className="p-2 text-end">
-                  {fm(pm.rate)}
-                </th>
-                <th scope="col" className="p-2 text-end">
-                  {fm(pm.estimateValue)}
-                </th>
-                <th scope="col" className="p-2">
-                  <span className="sr-only">{fm(pm.actions)}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {project.tasks.map((t) => (
-                <tr key={t.id} className="border-b border-border">
-                  <td className="p-2">{t.name}</td>
-                  <td className="p-2 text-end tabular-nums">
-                    {t.estimate_hours === null ? fm(pm.none) : Number(t.estimate_hours)}
-                  </td>
-                  <td className="p-2 text-end tabular-nums">
-                    {t.rate === null ? fm(pm.none) : money(t.rate)}
-                  </td>
-                  <td className="p-2 text-end tabular-nums">
-                    {t.estimate_value === null ? fm(pm.none) : money(t.estimate_value)}
-                  </td>
-                  <td className="p-2 text-end">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      aria-label={fm(pm.removeTask, { task: t.name })}
-                      onClick={() => void removeTask(t.id)}
-                    >
-                      {fm(pm.removeGlyph)}
-                    </Button>
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-xs text-fg-muted">
+                  <th scope="col" className="p-2 text-start">
+                    {fm(pm.task)}
+                  </th>
+                  <th scope="col" className="p-2 text-end">
+                    {fm(pm.estimate)}
+                  </th>
+                  <th scope="col" className="p-2 text-end">
+                    {fm(pm.rate)}
+                  </th>
+                  <th scope="col" className="p-2 text-end">
+                    {fm(pm.estimateValue)}
+                  </th>
+                  <th scope="col" className="p-2">
+                    <span className="sr-only">{fm(pm.actions)}</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {project.tasks.map((t) => (
+                  <tr key={t.id} className="border-b border-border">
+                    <td className="p-2">{t.name}</td>
+                    <td className="p-2 text-end tabular-nums">
+                      {t.estimate_hours === null ? fm(pm.none) : Number(t.estimate_hours)}
+                    </td>
+                    <td className="p-2 text-end tabular-nums">
+                      {t.rate === null ? fm(pm.none) : money(t.rate)}
+                    </td>
+                    <td className="p-2 text-end tabular-nums">
+                      {t.estimate_value === null ? fm(pm.none) : money(t.estimate_value)}
+                    </td>
+                    <td className="p-2 text-end">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        aria-label={fm(pm.removeTask, { task: t.name })}
+                        onClick={() => void removeTask(t.id)}
+                      >
+                        {fm(pm.removeGlyph)}
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <p className="text-sm text-fg-muted">{fm(pm.noTasks)}</p>
         )}

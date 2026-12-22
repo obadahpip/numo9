@@ -61,76 +61,78 @@ export function TransfersList({ org, account, refreshKey = 0 }: Readonly<Transfe
       {rows === null ? null : rows.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(tm.listEmpty)}</p>
       ) : (
-        <table className="w-full text-sm" aria-labelledby={headingId}>
-          <thead>
-            <tr className="border-b border-border text-start text-xs text-fg-muted">
-              <th scope="col" className="py-1.5 text-start font-medium">
-                {fm(tm.colDate)}
-              </th>
-              <th scope="col" className="py-1.5 text-start font-medium">
-                {fm(tm.colDirection)}
-              </th>
-              <th scope="col" className="py-1.5 text-start font-medium">
-                {fm(tm.colReference)}
-              </th>
-              <th scope="col" className="py-1.5 text-end font-medium">
-                {fm(tm.colIn)}
-              </th>
-              <th scope="col" className="py-1.5 text-end font-medium">
-                {fm(tm.colOut)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((transfer) => {
-              const incoming = transfer.to_account?.id === account;
-              const other = incoming ? transfer.from_account : transfer.to_account;
-              const voided = transfer.status === "voided";
-              return (
-                <tr
-                  key={transfer.id}
-                  className="border-b border-border"
-                  data-transfer={transfer.id}
-                  data-direction={incoming ? "in" : "out"}
-                >
-                  <td className="py-1.5">
-                    {formatDate(transfer.date, { locale, timeZone: TIME_ZONE })}
-                  </td>
-                  <td className="py-1.5">
-                    {other ? (
-                      <Link href={`/o/${org}/banking/${other.id}`} className="underline">
-                        {fm(incoming ? tm.fromAccount : tm.toAccount, { name: other.name })}
-                      </Link>
-                    ) : null}
-                    {voided ? (
-                      <Badge tone="warning" className="ms-2">
-                        {fm(tm.voided)}
-                      </Badge>
-                    ) : null}
-                  </td>
-                  <td className="py-1.5">
-                    {transfer.journal ? (
-                      <Link
-                        href={`/o/${org}/accounting/journals/${transfer.journal.id}`}
-                        className="underline"
-                      >
-                        {transfer.reference || transfer.journal.number}
-                      </Link>
-                    ) : (
-                      transfer.reference
-                    )}
-                  </td>
-                  <td className="py-1.5 text-end tabular-nums">
-                    {incoming ? money(transfer) : ""}
-                  </td>
-                  <td className="py-1.5 text-end tabular-nums">
-                    {incoming ? "" : money(transfer)}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={headingId}>
+            <thead>
+              <tr className="border-b border-border text-start text-xs text-fg-muted">
+                <th scope="col" className="py-1.5 text-start font-medium">
+                  {fm(tm.colDate)}
+                </th>
+                <th scope="col" className="py-1.5 text-start font-medium">
+                  {fm(tm.colDirection)}
+                </th>
+                <th scope="col" className="py-1.5 text-start font-medium">
+                  {fm(tm.colReference)}
+                </th>
+                <th scope="col" className="py-1.5 text-end font-medium">
+                  {fm(tm.colIn)}
+                </th>
+                <th scope="col" className="py-1.5 text-end font-medium">
+                  {fm(tm.colOut)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((transfer) => {
+                const incoming = transfer.to_account?.id === account;
+                const other = incoming ? transfer.from_account : transfer.to_account;
+                const voided = transfer.status === "voided";
+                return (
+                  <tr
+                    key={transfer.id}
+                    className="border-b border-border"
+                    data-transfer={transfer.id}
+                    data-direction={incoming ? "in" : "out"}
+                  >
+                    <td className="py-1.5">
+                      {formatDate(transfer.date, { locale, timeZone: TIME_ZONE })}
+                    </td>
+                    <td className="py-1.5">
+                      {other ? (
+                        <Link href={`/o/${org}/banking/${other.id}`} className="underline">
+                          {fm(incoming ? tm.fromAccount : tm.toAccount, { name: other.name })}
+                        </Link>
+                      ) : null}
+                      {voided ? (
+                        <Badge tone="warning" className="ms-2">
+                          {fm(tm.voided)}
+                        </Badge>
+                      ) : null}
+                    </td>
+                    <td className="py-1.5">
+                      {transfer.journal ? (
+                        <Link
+                          href={`/o/${org}/accounting/journals/${transfer.journal.id}`}
+                          className="underline"
+                        >
+                          {transfer.reference || transfer.journal.number}
+                        </Link>
+                      ) : (
+                        transfer.reference
+                      )}
+                    </td>
+                    <td className="py-1.5 text-end tabular-nums">
+                      {incoming ? money(transfer) : ""}
+                    </td>
+                    <td className="py-1.5 text-end tabular-nums">
+                      {incoming ? "" : money(transfer)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

@@ -123,7 +123,9 @@ export function VerifyEmail({ verificationKey }: { verificationKey: string }) {
   if (state.kind === "checking")
     return (
       <div aria-busy="true">
-        <h1 className="text-2xl font-semibold">{fm(messages.checkingTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(messages.checkingTitle)}
+        </h1>
         <Skeleton width="75%" className="mt-4" />
       </div>
     );
@@ -133,7 +135,9 @@ export function VerifyEmail({ verificationKey }: { verificationKey: string }) {
     const subscribe = state.signedIn && pending;
     return (
       <>
-        <h1 className="text-2xl font-semibold">{fm(messages.verifiedTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(messages.verifiedTitle)}
+        </h1>
         <Notice tone="success">
           {state.signedIn ? fm(messages.verifiedSignedIn) : fm(messages.verifiedSignIn)}
         </Notice>
@@ -161,8 +165,10 @@ export function VerifyEmail({ verificationKey }: { verificationKey: string }) {
   if (state.kind === "invalid")
     return (
       <>
-        <h1 className="text-2xl font-semibold">{fm(messages.invalidTitle)}</h1>
-        <p className="mt-2 text-sm text-fg-muted">{fm(messages.invalidBody)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          {fm(messages.invalidTitle)}
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.invalidBody)}</p>
         <Link
           href="/login"
           className={`${BUTTON_BASE} mt-6 min-h-touch-target w-full bg-surface-accent px-4 text-sm text-fg-on-accent hover:bg-surface-accent-hover`}
@@ -173,7 +179,7 @@ export function VerifyEmail({ verificationKey }: { verificationKey: string }) {
     );
   return (
     <>
-      <h1 className="text-2xl font-semibold">{fm(messages.failedTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.failedTitle)}</h1>
       <Notice tone="danger">{state.message}</Notice>
       <Button variant="primary" className="w-full" onClick={() => run(true)}>
         {fm(messages.retry)}

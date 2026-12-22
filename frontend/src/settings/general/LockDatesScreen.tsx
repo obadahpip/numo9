@@ -154,8 +154,8 @@ export function LockDatesScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex max-w-3xl flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-locks-status>
         {status}
@@ -172,46 +172,52 @@ export function LockDatesScreen({ org }: Readonly<{ org: string }>) {
           <SkeletonTable rows={6} columns={3} />
         </LoadingRegion>
       ) : (
-        <table className="w-full max-w-3xl text-start">
-          <thead>
-            <tr className="border-b border-border text-sm text-fg-muted">
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(m.module)}
-              </th>
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(m.advisersOnly)}
-              </th>
-              <th scope="col" className="py-2 text-start font-medium">
-                {fm(m.everyone)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.module} className="border-b border-border" data-lock-module={row.module}>
-                <th scope="row" className="py-3 text-start font-normal">
-                  {row.module_label}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full max-w-3xl text-start">
+            <thead>
+              <tr className="border-b border-border text-sm text-fg-muted">
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(m.module)}
                 </th>
-                {(["advisers_only", "everyone"] as const).map((level) => (
-                  <td key={level} className="py-2" data-lock-level={level}>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => setEditing({ row, level })}
-                      aria-label={fm(m.change, {
-                        value: row[level].date ?? fm(m.notLocked),
-                        module: row.module_label,
-                        level: levelLabel(level),
-                      })}
-                    >
-                      {row[level].date ?? fm(m.notLocked)}
-                    </Button>
-                  </td>
-                ))}
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(m.advisersOnly)}
+                </th>
+                <th scope="col" className="py-2 text-start font-medium">
+                  {fm(m.everyone)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr
+                  key={row.module}
+                  className="border-b border-border"
+                  data-lock-module={row.module}
+                >
+                  <th scope="row" className="py-3 text-start font-normal">
+                    {row.module_label}
+                  </th>
+                  {(["advisers_only", "everyone"] as const).map((level) => (
+                    <td key={level} className="py-2" data-lock-level={level}>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setEditing({ row, level })}
+                        aria-label={fm(m.change, {
+                          value: row[level].date ?? fm(m.notLocked),
+                          module: row.module_label,
+                          level: levelLabel(level),
+                        })}
+                      >
+                        {row[level].date ?? fm(m.notLocked)}
+                      </Button>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {editing ? (
         <LockDialog

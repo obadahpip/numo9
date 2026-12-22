@@ -27,7 +27,16 @@ import {
   UnreadAnnouncer,
 } from "@/notifications/NotificationCentre";
 import { useUnreadCount } from "@/notifications/useUnreadCount";
-import { practiceNav, primaryNav } from "@/routing/navigation";
+import { useOrganisationName } from "@/org/myOrganisations";
+import { useAppearance } from "@/components/appearance";
+import { useOrgPages, useSidebarCollapsed } from "@/components/shellPreferences";
+import {
+  practiceNav,
+  sidebarChrome,
+  sidebarItemFor,
+  sidebarLinksById,
+  sidebarNav,
+} from "@/routing/navigation";
 import {
   findOrgModule,
   isSettingsSection,
@@ -114,6 +123,62 @@ const messages = defineMessages({
   },
 });
 
+/** Pages that borrow another module's navigation item but need their own breadcrumb label. */
+const PAGE_CRUMBS = defineMessages({
+  approvals: {
+    id: "shell.crumb.approvals",
+    defaultMessage: "Approvals",
+    description: "Breadcrumb: approvals inbox",
+  },
+  "accounting/period-close": {
+    id: "shell.crumb.periodClose",
+    defaultMessage: "Period close",
+    description: "Breadcrumb: period close",
+  },
+  "accounting/recode": {
+    id: "shell.crumb.recode",
+    defaultMessage: "Find and recode",
+    description: "Breadcrumb: find and recode",
+  },
+  "accounting/journals/recurring": {
+    id: "shell.crumb.recurringJournals",
+    defaultMessage: "Recurring journals",
+    description: "Breadcrumb: recurring journals",
+  },
+  "payroll/eft/decoder": {
+    id: "shell.crumb.eftDecoder",
+    defaultMessage: "EFT file decoder",
+    description: "Breadcrumb: payroll EFT file decoder",
+  },
+});
+
+/** Module path of the current page below `/o/:org/`, e.g. `sales/invoices/123`. */
+function pagePath(pathname: string | null, org: string | undefined): string {
+  if (!pathname || !org) return "";
+  const prefix = `/o/${org}/`;
+  return pathname.startsWith(prefix) ? pathname.slice(prefix.length).replace(/\/+$/, "") : "";
+}
+
+/** Most specific registry module containing `path` (`sales/invoices/1` → `sales`). */
+function containingModule(path: string) {
+  const parts = path.split("/");
+  for (let n = parts.length; n > 0; n--) {
+    const found = findOrgModule(parts.slice(0, n).join("/"));
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** Breadcrumb label of a page listed in PAGE_CRUMBS (longest matching prefix). */
+function pageCrumb(path: string) {
+  const parts = path.split("/");
+  for (let n = parts.length; n > 0; n--) {
+    const key = parts.slice(0, n).join("/") as keyof typeof PAGE_CRUMBS;
+    if (key in PAGE_CRUMBS) return PAGE_CRUMBS[key];
+  }
+  return undefined;
+}
+
 const NextLink: ShellLinkComponent = ({ href, ...props }) => <Link href={href} {...props} />;
 
 interface AppShellProps {
@@ -136,6 +201,10 @@ interface AppShellProps {
  * signed-in user (A-02) plug into the shell's slots as those deliverables land. A module with its
  * own settings section shows its gear at the end of the breadcrumb bar (A-05-T10, gap-03);
  * settings pages read Organisation / Settings / <section>.
+ *
+ * Z-02-T02: the navigation is a grouped, foldable sidebar (`sidebarNav`) with favourites and
+ * recently visited pages per organisation, a star in the top bar for the current page, and the
+ * light / dark / system appearance in the account menu.
  *
  * Entitlements (U-03-T10…T12): inside an organisation the shell mounts the entitlement store, so
  * every `<Gated>` below decides from the organisation's package; navigation items of gated
@@ -162,17 +231,43 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
   );
   const pathname = usePathname();
   const [centreOpen, setCentreOpen] = useState(false);
-  const entry = modulePath === undefined ? undefined : findOrgModule(modulePath);
+  const here = pagePath(pathname, org);
+  const entry = modulePath === undefined ? containingModule(here) : findOrgModule(modulePath);
+  const crumb = pageCrumb(here);
+
+  // Z-02-T02: grouped sidebar, favourites / recent (per organisation), fold state, appearance.
+  const [appearance, setAppearance] = useAppearance();
+  const [collapsed, setCollapsed] = useSidebarCollapsed();
+  const assuranceBadge = attention
+    ? { count: attention, label: fm(messages.assuranceBadge, { count: attention }) }
+    : undefined;
+  // ~110 links: cheap enough to build on every render, which keeps locks and badges current.
+  const sections = org
+    ? sidebarNav(fm, org, here || modulePath, (key) => decide(entitlements, key), {
+        "accounting-assurance": assuranceBadge,
+      })
+    : [];
+  const linksById = sidebarLinksById(sections);
+  const currentItem = org ? sidebarItemFor(here || modulePath || "") : undefined;
+  const pages = useOrgPages(org, currentItem?.id, (id) => linksById.has(id));
+  const pageLinks = (ids: string[]) =>
+    ids.flatMap((id) => {
+      const link = linksById.get(id);
+      // Favourites and recent pages get their own ids so they never mark aria-current twice.
+      return link ? [{ ...link, id: `${id}~pinned`, current: false }] : [];
+    });
+  const currentLabel = currentItem ? linksById.get(currentItem.id)?.label : undefined;
   const homeHref = org ? orgModuleUrl(org, "home") : practice ? practiceHomeUrl(practice) : "/";
 
   const breadcrumbs: ShellCrumb[] = [];
-  if (org) breadcrumbs.push({ label: org, href: homeHref });
+  const orgName = useOrganisationName(org);
+  if (org) breadcrumbs.push({ label: orgName ?? "…", href: homeHref });
   if (org && entry && isSettingsSection(entry.path)) {
     // Organisation / Settings / Lock dates (wireframe 04-settings).
     breadcrumbs.push({ label: fm(SETTINGS_LABEL), href: orgModuleUrl(org, "settings/general") });
     breadcrumbs.push({ label: fm(entry.sectionLabel ?? entry.label) });
   } else {
-    breadcrumbs.push({ label: section ?? fm(entry?.label ?? messages.home) });
+    breadcrumbs.push({ label: section ?? fm(crumb ?? entry?.label ?? messages.home) });
   }
 
   return (
@@ -184,19 +279,32 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
         openMenu: fm(messages.openMenu),
         closeMenu: fm(messages.closeMenu),
         mobileNav: fm(messages.mobileNav),
+        collapseSidebar: fm(sidebarChrome.collapse),
+        expandSidebar: fm(sidebarChrome.expand),
+        favourites: fm(sidebarChrome.favourites),
+        recent: fm(sidebarChrome.recent),
       }}
       brand={{ label: fm(messages.brandHome), href: homeHref }}
-      nav={
-        org
-          ? primaryNav(fm, org, modulePath, (key) => decide(entitlements, key), {
-              accounting: attention
-                ? { count: attention, label: fm(messages.assuranceBadge, { count: attention }) }
-                : undefined,
-            })
-          : practice
-            ? practiceNav(fm, practice, pathname ?? "")
-            : []
+      nav={org ? [] : practice ? practiceNav(fm, practice, pathname ?? "") : []}
+      navSections={org ? sections : undefined}
+      favourites={pageLinks(pages.favourites)}
+      recent={pageLinks(pages.recent)}
+      pageFavourite={
+        currentItem && currentLabel
+          ? {
+              active: pages.isFavourite(currentItem.id),
+              label: fm(
+                pages.isFavourite(currentItem.id)
+                  ? sidebarChrome.removeFavourite
+                  : sidebarChrome.addFavourite,
+                { page: currentLabel },
+              ),
+              onToggle: () => pages.toggleFavourite(currentItem.id),
+            }
+          : undefined
       }
+      collapsed={collapsed}
+      onCollapsedChange={setCollapsed}
       banner={
         <>
           {/* U-06-T11: the red support-session bar, on every page while impersonating. */}
@@ -255,6 +363,16 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
       }
       user={{
         label: fm(messages.userMenu),
+        appearance: {
+          label: fm(sidebarChrome.appearance),
+          value: appearance,
+          options: [
+            { value: "light", label: fm(sidebarChrome.appearanceLight) },
+            { value: "dark", label: fm(sidebarChrome.appearanceDark) },
+            { value: "system", label: fm(sidebarChrome.appearanceSystem) },
+          ],
+          onChange: setAppearance,
+        },
         items: [
           ...(org
             ? [

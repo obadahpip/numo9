@@ -156,44 +156,46 @@ export function ChangeDialog({
     >
       {preview ? (
         <div className="flex flex-col gap-4" data-change-preview={preview.kind}>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-fg-muted">
-                <td />
-                <th scope="col" className="py-2 text-start">
-                  {fm(m.colNow)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(m.colAfter)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-border">
-                <th scope="row" className="py-2 pe-3 text-start font-normal text-fg-muted">
-                  {fm(m.rowPackage)}
-                </th>
-                <td className="py-2">{current?.package?.name}</td>
-                <td className="py-2 font-semibold">{target.name}</td>
-              </tr>
-              <tr>
-                <th scope="row" className="py-2 pe-3 text-start font-normal text-fg-muted">
-                  {fm(m.rowPrice)}
-                </th>
-                <td className="py-2">
-                  {current
-                    ? fm(m.price, {
-                        amount: money(current.amount_cents, locale),
-                        interval: current.interval,
-                      })
-                    : null}
-                </td>
-                <td className="py-2 font-semibold">
-                  {fm(m.price, { amount: money(preview.amount_cents, locale), interval })}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-fg-muted">
+                  <td />
+                  <th scope="col" className="py-2 text-start">
+                    {fm(m.colNow)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(m.colAfter)}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border">
+                  <th scope="row" className="py-2 pe-3 text-start font-normal text-fg-muted">
+                    {fm(m.rowPackage)}
+                  </th>
+                  <td className="py-2">{current?.package?.name}</td>
+                  <td className="py-2 font-semibold">{target.name}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-2 pe-3 text-start font-normal text-fg-muted">
+                    {fm(m.rowPrice)}
+                  </th>
+                  <td className="py-2">
+                    {current
+                      ? fm(m.price, {
+                          amount: money(current.amount_cents, locale),
+                          interval: current.interval,
+                        })
+                      : null}
+                  </td>
+                  <td className="py-2 font-semibold">
+                    {fm(m.price, { amount: money(preview.amount_cents, locale), interval })}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p data-charge>
             {preview.kind === "upgrade"
               ? fm(m.upgrade, { amount: money(preview.charged_today_cents, locale) })

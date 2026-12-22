@@ -154,8 +154,10 @@ export function CorporateTaxScreen({ org, year }: { org: string; year: number })
       <div className="flex flex-col gap-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-bold">{fm(m.title, { date: day(yearEnd) })}</h1>
-            <p className="text-fg-muted">{fm(m.intro)}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">
+              {fm(m.title, { date: day(yearEnd) })}
+            </h1>
+            <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
             {steps ? (
               <p className="text-sm">
                 {fm(m.year, {

@@ -21,6 +21,8 @@
 import {
   Button,
   Checkbox,
+  ListPage,
+  PageHeader,
   DataGrid,
   EMPTY_VIEW,
   EmptyState,
@@ -433,96 +435,121 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
     );
   }
 
+  // Z-02-T04: the list page template — one primary action (New invoice), Credit note secondary,
+  // the related pages as quiet links; the status tabs as an underlined tab row.
   return (
-    <div className="flex flex-col gap-5" data-invoices-page="">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(ilm.title)}</h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href={orgModuleUrl(org, "sales")}
-            className="inline-flex min-h-touch-target items-center px-2 text-sm font-semibold text-fg underline"
-          >
-            {fm(ilm.overviewLink)}
-          </Link>
-          {/* D-07: the reminder schedule and bulk statements */}
-          <Link
-            href={`/o/${org}/sales/reminders`}
-            className="rounded-md px-3 py-2 text-sm text-fg-link underline"
-          >
-            {fm(rem.invoiceTitle)}
-          </Link>
-          <Link
-            href={`/o/${org}/sales/statement-runs`}
-            className="rounded-md px-3 py-2 text-sm text-fg-link underline"
-          >
-            {fm(rem.statementsLink)}
-          </Link>
-          <Link
-            href={creditNoteUrl(org, "new")}
-            className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
-          >
-            {fm(ilm.addCreditNote)}
-          </Link>
-          <Link
-            href={`/o/${org}/sales/invoices/new`}
-            className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
-          >
-            {fm(ilm.addInvoice)}
-          </Link>
-        </div>
-      </div>
-      <SavedViewChips
-        views={views}
-        activeId={activeView}
-        modified={modified}
-        onApply={applyView}
-        onSave={saveView}
-        onUpdate={() => void updateView()}
-        onDelete={(saved) => void deleteView(saved)}
-      />
-      <div role="tablist" aria-label={fm(ilm.tabs)} className="flex flex-wrap gap-1">
-        {INVOICE_TABS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            role="tab"
-            id={`${ids}-tab-${name}`}
-            aria-selected={tab === name}
-            aria-controls={`${ids}-panel`}
-            data-tab={name}
-            onClick={() => chooseTab(name)}
-            className={`rounded-md px-3 py-1.5 text-sm ${
-              tab === name ? "bg-surface-muted font-semibold text-fg" : "text-fg-muted"
-            } ${name === "overdue" && (tabs.get(name)?.count ?? 0) > 0 ? "text-fg-danger" : ""}`}
-          >
-            {name === "credit_notes" && creditNotesLocked
-              ? fm(ilm.tabGated)
-              : fm(ilm.tab, { tab: name, count: tabs.get(name)?.count ?? 0 })}
-          </button>
-        ))}
-      </div>
-      <div
-        role="tabpanel"
-        id={`${ids}-panel`}
-        aria-labelledby={`${ids}-tab-${tab}`}
-        className="flex flex-col gap-3"
+    <div data-invoices-page="">
+      <ListPage
+        header={
+          <PageHeader
+            title={fm(ilm.title)}
+            actions={
+              <>
+                <nav aria-label={fm(ilm.title)} className="flex flex-wrap items-center gap-1">
+                  <Link
+                    href={orgModuleUrl(org, "sales")}
+                    className="inline-flex min-h-touch-target items-center rounded-md px-2 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg lg:pointer-fine:min-h-control-md"
+                  >
+                    {fm(ilm.overviewLink)}
+                  </Link>
+                  {/* D-07: the reminder schedule and bulk statements */}
+                  <Link
+                    href={`/o/${org}/sales/reminders`}
+                    className="inline-flex min-h-touch-target items-center rounded-md px-2 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg lg:pointer-fine:min-h-control-md"
+                  >
+                    {fm(rem.invoiceTitle)}
+                  </Link>
+                  <Link
+                    href={`/o/${org}/sales/statement-runs`}
+                    className="inline-flex min-h-touch-target items-center rounded-md px-2 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg lg:pointer-fine:min-h-control-md"
+                  >
+                    {fm(rem.statementsLink)}
+                  </Link>
+                </nav>
+                <Button asChild variant="secondary">
+                  <Link href={creditNoteUrl(org, "new")}>{fm(ilm.addCreditNote)}</Link>
+                </Button>
+              </>
+            }
+            primaryAction={
+              <Button asChild variant="primary">
+                <Link href={`/o/${org}/sales/invoices/new`}>{fm(ilm.addInvoice)}</Link>
+              </Button>
+            }
+          />
+        }
       >
-        {body}
-        {tab !== "credit_notes" && pages > 1 ? (
-          <nav
-            className="flex items-center justify-end gap-2"
-            aria-label={fm(ilm.pageOf, { page, pages })}
+        <div className="flex flex-col gap-4">
+          <SavedViewChips
+            views={views}
+            activeId={activeView}
+            modified={modified}
+            onApply={applyView}
+            onSave={saveView}
+            onUpdate={() => void updateView()}
+            onDelete={(saved) => void deleteView(saved)}
+          />
+          <div
+            role="tablist"
+            aria-label={fm(ilm.tabs)}
+            className="-mx-1 flex gap-1 overflow-x-auto border-b border-border px-1"
           >
-            <Button size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-              {fm(ilm.previous)}
-            </Button>
-            <span className="text-sm text-fg-muted">{fm(ilm.pageOf, { page, pages })}</span>
-            <Button size="sm" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>
-              {fm(ilm.next)}
-            </Button>
-          </nav>
-        ) : null}
-      </div>
+            {INVOICE_TABS.map((name) => (
+              <button
+                key={name}
+                type="button"
+                role="tab"
+                id={`${ids}-tab-${name}`}
+                aria-selected={tab === name}
+                aria-controls={`${ids}-panel`}
+                data-tab={name}
+                onClick={() => chooseTab(name)}
+                className={`relative -mb-px min-h-touch-target shrink-0 border-b-2 px-3 text-sm whitespace-nowrap transition-colors lg:pointer-fine:min-h-10 ${
+                  tab === name
+                    ? "border-border-accent font-medium text-fg"
+                    : "border-transparent text-fg-muted hover:text-fg"
+                } ${name === "overdue" && (tabs.get(name)?.count ?? 0) > 0 ? "text-fg-danger" : ""}`}
+              >
+                {name === "credit_notes" && creditNotesLocked
+                  ? fm(ilm.tabGated)
+                  : fm(ilm.tab, { tab: name, count: tabs.get(name)?.count ?? 0 })}
+              </button>
+            ))}
+          </div>
+          <div
+            role="tabpanel"
+            id={`${ids}-panel`}
+            aria-labelledby={`${ids}-tab-${tab}`}
+            className="flex flex-col gap-3"
+          >
+            {body}
+            {tab !== "credit_notes" && pages > 1 ? (
+              <nav
+                className="flex items-center justify-end gap-2"
+                aria-label={fm(ilm.pageOf, { page, pages })}
+              >
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => p - 1)}
+                >
+                  {fm(ilm.previous)}
+                </Button>
+                <span className="text-sm text-fg-muted">{fm(ilm.pageOf, { page, pages })}</span>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={page >= pages}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  {fm(ilm.next)}
+                </Button>
+              </nav>
+            ) : null}
+          </div>
+        </div>
+      </ListPage>
     </div>
   );
 }

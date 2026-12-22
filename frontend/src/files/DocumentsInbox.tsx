@@ -348,8 +348,8 @@ export function DocumentsInbox({ org }: DocumentsInboxProps) {
     >
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">{t(m.title)}</h1>
-          <p className="mt-1 max-w-2xl text-sm text-fg-muted">{t(m.intro)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
+          <p className="mt-1 max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
         </div>
         <div className="flex flex-col items-end gap-1">
           <Button

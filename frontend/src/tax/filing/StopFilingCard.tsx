@@ -85,7 +85,7 @@ export function StopFilingCard({ org, registration, number, onStopped }: StopFil
         {fm(smsg.dangerTitle)}
       </h2>
       <p className="text-sm text-fg">{fm(smsg.dangerIntro)}</p>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${ids}-date`} className="text-sm font-medium text-fg">
             {fm(smsg.lastDay)}

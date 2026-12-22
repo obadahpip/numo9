@@ -252,50 +252,52 @@ export function CandidatePicker({
         />
       </fieldset>
       <div className="max-h-80 overflow-y-auto rounded-md border border-border">
-        <table className="w-full text-sm" aria-label={fm(fd.candidates)}>
-          <thead className="bg-surface-muted text-start text-xs text-fg-muted">
-            <tr>
-              <th className="w-10 px-3 py-2" />
-              <th className="px-3 py-2 text-start">{fm(fd.colDate)}</th>
-              <th className="px-3 py-2 text-start">{fm(fd.colDocument)}</th>
-              <th className="px-3 py-2 text-start">{fm(fd.colContact)}</th>
-              <th className="px-3 py-2 text-end">{fm(fd.colAmount)}</th>
-            </tr>
-          </thead>
-          <tbody onKeyDown={moveFocus}>
-            {shown.map((row) => {
-              const ticked = selected.has(row.key);
-              return (
-                <tr
-                  key={row.key}
-                  className={cn("border-t border-border", ticked && "bg-surface-muted")}
-                  data-candidate={row.key}
-                >
-                  <td className="px-3 py-2">
-                    <Checkbox
-                      aria-label={fm(fd.tick, { document: row.document })}
-                      checked={ticked}
-                      onCheckedChange={(on) => toggle(row, on === true)}
-                    />
-                  </td>
-                  <td className="px-3 py-2">
-                    {formatDate(row.date, { locale, timeZone: TIME_ZONE })}
-                  </td>
-                  <td className="px-3 py-2">
-                    <span className="flex flex-col">
-                      <span>{row.document}</span>
-                      {row.kind === "bill" && !row.payable ? (
-                        <span className="text-xs text-fg-muted">{fm(fd.billUnavailable)}</span>
-                      ) : null}
-                    </span>
-                  </td>
-                  <td className="px-3 py-2">{row.contact}</td>
-                  <td className="px-3 py-2 text-end tabular-nums">{money(row.cents)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-label={fm(fd.candidates)}>
+            <thead className="bg-surface-muted text-start text-xs text-fg-muted">
+              <tr>
+                <th className="w-10 px-3 py-2" />
+                <th className="px-3 py-2 text-start">{fm(fd.colDate)}</th>
+                <th className="px-3 py-2 text-start">{fm(fd.colDocument)}</th>
+                <th className="px-3 py-2 text-start">{fm(fd.colContact)}</th>
+                <th className="px-3 py-2 text-end">{fm(fd.colAmount)}</th>
+              </tr>
+            </thead>
+            <tbody onKeyDown={moveFocus}>
+              {shown.map((row) => {
+                const ticked = selected.has(row.key);
+                return (
+                  <tr
+                    key={row.key}
+                    className={cn("border-t border-border", ticked && "bg-surface-muted")}
+                    data-candidate={row.key}
+                  >
+                    <td className="px-3 py-2">
+                      <Checkbox
+                        aria-label={fm(fd.tick, { document: row.document })}
+                        checked={ticked}
+                        onCheckedChange={(on) => toggle(row, on === true)}
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      {formatDate(row.date, { locale, timeZone: TIME_ZONE })}
+                    </td>
+                    <td className="px-3 py-2">
+                      <span className="flex flex-col">
+                        <span>{row.document}</span>
+                        {row.kind === "bill" && !row.payable ? (
+                          <span className="text-xs text-fg-muted">{fm(fd.billUnavailable)}</span>
+                        ) : null}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2">{row.contact}</td>
+                    <td className="px-3 py-2 text-end tabular-nums">{money(row.cents)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
         {rows === null ? (
           <p className="flex items-center gap-2 p-3 text-sm text-fg-muted" role="status">
             <Spinner /> {fm(fd.loading)}

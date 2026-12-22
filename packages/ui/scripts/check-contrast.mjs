@@ -9,13 +9,16 @@
  *   node scripts/check-contrast.mjs --with tokens/web-tokens.json --pairs tokens/web-contrast-pairs.json
  *                                                       website pairs (Q-01-T02): extra token files
  *                                                       are loaded on top of the core tokens
+ *   node scripts/check-contrast.mjs --theme tokens/themes/dark.json --pairs tokens/contrast-pairs-dark.json
+ *                                                       dark appearance (Z-02-T01): theme overrides
+ *                                                       replace the token values before checking
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { evaluatePairs } from "./contrast.mjs";
-import { flatten } from "./tokens-lib.mjs";
+import { applyTheme, flatten } from "./tokens-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -26,15 +29,19 @@ function arg(name, fallback) {
 
 const tokensFile = arg("--tokens", join(ROOT, "tokens", "tokens.json"));
 const pairsFile = arg("--pairs", join(ROOT, "tokens", "contrast-pairs.json"));
+const themeFile = arg("--theme", null);
 const extraFiles = process.argv.flatMap((value, i) =>
   process.argv[i - 1] === "--with" ? [value] : [],
 );
 
 let results;
 try {
-  const tokens = [tokensFile, ...extraFiles].flatMap((file) =>
+  const base = [tokensFile, ...extraFiles].flatMap((file) =>
     flatten(JSON.parse(readFileSync(file, "utf8"))),
   );
+  const tokens = themeFile
+    ? applyTheme(base, flatten(JSON.parse(readFileSync(themeFile, "utf8"))))
+    : base;
   results = evaluatePairs(tokens, JSON.parse(readFileSync(pairsFile, "utf8")));
 } catch (error) {
   console.error(`check-contrast: ${error.message}`);

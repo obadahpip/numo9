@@ -71,8 +71,8 @@ export function RequestsList({
     <div className="flex flex-col gap-5" data-requests-list={view}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-bold text-fg">{t(m.title)}</h1>
-          <p className="text-sm text-fg-muted">{t(m.intro)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
         </div>
         <Link
           href={requestPages.create(practice)}

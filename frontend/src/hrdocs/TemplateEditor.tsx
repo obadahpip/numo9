@@ -17,6 +17,7 @@
 import { Button } from "@numo9/ui";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { withStyleNonce } from "@/csp/StyleNonce";
 import { useFormatMessage } from "@/i18n";
 
 import {
@@ -178,7 +179,7 @@ export function TemplateEditor({ org }: { org: string }) {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold">{fm(tem.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tem.title)}</h1>
         {current ? (
           <span className="rounded-full border px-3 py-1 text-xs font-semibold" data-version="">
             {fm(tem.status, { version: current.version, state: stateWord })}
@@ -330,7 +331,7 @@ export function TemplateEditor({ org }: { org: string }) {
           <iframe
             title={fm(tem.previewFrame)}
             sandbox=""
-            srcDoc={preview?.html ?? ""}
+            srcDoc={withStyleNonce(preview?.html ?? "")}
             data-preview=""
             className="h-[42rem] w-full rounded-sm border bg-white"
           />

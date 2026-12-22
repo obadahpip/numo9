@@ -490,7 +490,7 @@ export function ItemEditor({
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {item ? fm(iem.title, { code: item.code, name: item.name }) : fm(iem.newTitle)}
         </h1>
         <Link href={`/o/${org}/inventory/items`} className="text-sm text-fg-link underline">

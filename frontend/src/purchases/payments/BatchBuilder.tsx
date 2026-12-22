@@ -180,7 +180,7 @@ export function BatchBuilder({
 
   return (
     <div className="flex flex-col gap-5 pb-24" data-batch-builder="">
-      <h1 className="text-2xl font-semibold text-fg">{fm(pbm.builderTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pbm.builderTitle)}</h1>
       <div className="grid gap-4 md:grid-cols-4">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${ids}-bank`} className="text-sm font-medium text-fg">
@@ -262,102 +262,104 @@ export function BatchBuilder({
       ) : shown.length === 0 ? (
         <EmptyState title={fm(pbm.noBills)} />
       ) : (
-        <table className="w-full text-sm" data-candidates="">
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="w-10 py-1 text-start">
-                <Checkbox
-                  aria-label={fm(pbm.selectAll)}
-                  checked={allShown}
-                  onCheckedChange={(v) => toggleAll(v === true)}
-                />
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.bill)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.supplier)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.dueDate)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(pbm.amountDue)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(pbm.payAmount)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((bill) => {
-              const row = chosen.get(bill.id);
-              const label = bill.number || bill.supplier_invoice_no;
-              const problem = row ? amountProblem(bill, row) : null;
-              return (
-                <tr key={bill.id} className="border-t border-border" data-bill={bill.id}>
-                  <td className="py-2">
-                    <Checkbox
-                      aria-label={fm(pbm.selectBill, { bill: label })}
-                      checked={Boolean(row)}
-                      disabled={Boolean(bill.excluded)}
-                      onCheckedChange={(v) => toggle(bill, v === true)}
-                    />
-                  </td>
-                  <td className="py-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium">{label}</span>
-                      {bill.discount ? (
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-candidates="">
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="w-10 py-1 text-start">
+                  <Checkbox
+                    aria-label={fm(pbm.selectAll)}
+                    checked={allShown}
+                    onCheckedChange={(v) => toggleAll(v === true)}
+                  />
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.bill)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.supplier)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.dueDate)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(pbm.amountDue)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(pbm.payAmount)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((bill) => {
+                const row = chosen.get(bill.id);
+                const label = bill.number || bill.supplier_invoice_no;
+                const problem = row ? amountProblem(bill, row) : null;
+                return (
+                  <tr key={bill.id} className="border-t border-border" data-bill={bill.id}>
+                    <td className="py-2">
+                      <Checkbox
+                        aria-label={fm(pbm.selectBill, { bill: label })}
+                        checked={Boolean(row)}
+                        disabled={Boolean(bill.excluded)}
+                        onCheckedChange={(v) => toggle(bill, v === true)}
+                      />
+                    </td>
+                    <td className="py-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-medium">{label}</span>
+                        {bill.discount ? (
+                          <>
+                            <Badge tone="success" data-discount-badge="">
+                              {fm(pbm.discountBadge, {
+                                amount: formatMoney(bill.discount.amount, { locale }),
+                              })}
+                            </Badge>
+                            <DiscountCountdown days={bill.discount.days_left} />
+                          </>
+                        ) : null}
+                      </div>
+                      {bill.excluded ? (
+                        <p className="text-xs text-fg-muted" data-excluded="">
+                          {fm(pbm.excluded, { reason: bill.excluded })}
+                        </p>
+                      ) : null}
+                    </td>
+                    <td className="py-2">{bill.supplier.name}</td>
+                    <td className="py-2 tabular-nums">
+                      {bill.due_date ? formatDate(bill.due_date, { locale }) : ""}
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {formatMoney(bill.amount_due, { locale })}
+                    </td>
+                    <td className="py-2 text-end">
+                      {row ? (
                         <>
-                          <Badge tone="success" data-discount-badge="">
-                            {fm(pbm.discountBadge, {
-                              amount: formatMoney(bill.discount.amount, { locale }),
-                            })}
-                          </Badge>
-                          <DiscountCountdown days={bill.discount.days_left} />
+                          <Input
+                            numeric
+                            inputMode="decimal"
+                            aria-label={fm(pbm.payAmountFor, { bill: label })}
+                            value={row.amount}
+                            invalid={Boolean(problem)}
+                            onChange={(e) => setAmount(bill, e.target.value)}
+                            className="ms-auto w-32"
+                          />
+                          {problem ? (
+                            <p className="text-xs text-fg-danger" role="alert">
+                              {problem === "over"
+                                ? fm(pbm.overBill, { bill: label })
+                                : fm(pbm.notPositive)}
+                            </p>
+                          ) : null}
                         </>
                       ) : null}
-                    </div>
-                    {bill.excluded ? (
-                      <p className="text-xs text-fg-muted" data-excluded="">
-                        {fm(pbm.excluded, { reason: bill.excluded })}
-                      </p>
-                    ) : null}
-                  </td>
-                  <td className="py-2">{bill.supplier.name}</td>
-                  <td className="py-2 tabular-nums">
-                    {bill.due_date ? formatDate(bill.due_date, { locale }) : ""}
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {formatMoney(bill.amount_due, { locale })}
-                  </td>
-                  <td className="py-2 text-end">
-                    {row ? (
-                      <>
-                        <Input
-                          numeric
-                          inputMode="decimal"
-                          aria-label={fm(pbm.payAmountFor, { bill: label })}
-                          value={row.amount}
-                          invalid={Boolean(problem)}
-                          onChange={(e) => setAmount(bill, e.target.value)}
-                          className="ms-auto w-32"
-                        />
-                        {problem ? (
-                          <p className="text-xs text-fg-danger" role="alert">
-                            {problem === "over"
-                              ? fm(pbm.overBill, { bill: label })
-                              : fm(pbm.notPositive)}
-                          </p>
-                        ) : null}
-                      </>
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       <section
         aria-label={fm(pbm.totalsBar)}

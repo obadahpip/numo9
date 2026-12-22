@@ -52,8 +52,8 @@ export function WorkerImport({ org }: { org: string }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-5" data-worker-import="">
-      <h1 className="text-2xl font-semibold text-fg">{fm(imm.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(imm.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(imm.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(imm.intro)}</p>
       <div className="flex flex-wrap items-end gap-3">
         <div className="grid gap-1">
           <label htmlFor={fileId} className="text-sm font-medium text-fg">
@@ -83,42 +83,44 @@ export function WorkerImport({ org }: { org: string }) {
         <>
           <section className="flex flex-col gap-2" aria-label={fm(imm.mapping)}>
             <h2 className="text-base font-semibold text-fg">{fm(imm.mapping)}</h2>
-            <table className="w-full max-w-2xl text-sm">
-              <thead>
-                <tr>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(imm.column)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(imm.field)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {answer.headers.map((header) => (
-                  <tr key={header} className="border-t border-border">
-                    <td className="py-1">{header}</td>
-                    <td className="py-1">
-                      <select
-                        aria-label={header}
-                        value={columns?.[header] ?? ""}
-                        onChange={(event) =>
-                          setColumns((current) => ({ ...current, [header]: event.target.value }))
-                        }
-                        className="min-h-11 rounded-md border border-border-strong bg-surface px-2"
-                      >
-                        <option value="">{fm(imm.ignore)}</option>
-                        {answer.fields.map((f) => (
-                          <option key={f.key} value={f.key}>
-                            {f.label}
-                          </option>
-                        ))}
-                      </select>
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full max-w-2xl text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(imm.column)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(imm.field)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {answer.headers.map((header) => (
+                    <tr key={header} className="border-t border-border">
+                      <td className="py-1">{header}</td>
+                      <td className="py-1">
+                        <select
+                          aria-label={header}
+                          value={columns?.[header] ?? ""}
+                          onChange={(event) =>
+                            setColumns((current) => ({ ...current, [header]: event.target.value }))
+                          }
+                          className="min-h-11 rounded-md border border-border-strong bg-surface px-2"
+                        >
+                          <option value="">{fm(imm.ignore)}</option>
+                          {answer.fields.map((f) => (
+                            <option key={f.key} value={f.key}>
+                              {f.label}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             {!answer.applied ? (
               <div>
                 <Button size="sm" variant="secondary" onClick={() => void send(false)}>
@@ -134,53 +136,55 @@ export function WorkerImport({ org }: { org: string }) {
             <p className="text-sm text-fg-muted">
               {answer.applied ? fm(imm.appliedNote) : fm(imm.dryRunNote)}
             </p>
-            <table className="w-full text-sm" data-import-report="">
-              <thead>
-                <tr>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(imm.row)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(imm.worker)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(imm.action)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(imm.details)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {answer.rows.map((row) => (
-                  <tr key={row.row} className="border-t border-border" data-action={row.action}>
-                    <td className="py-1 tabular-nums">{row.row}</td>
-                    <td className="py-1">{row.label || row.key}</td>
-                    <td className="py-1">{fm(imm.actionName, { action: row.action })}</td>
-                    <td className="py-1">
-                      {row.errors.length
-                        ? row.errors.map((e) => {
-                            const column = labels[e.field];
-                            return (
-                              <span key={`${e.field}${e.code}`} className="block text-fg-danger">
-                                {column
-                                  ? fm(imm.fieldError, { field: column, message: e.message })
-                                  : e.message}
-                              </span>
-                            );
-                          })
-                        : Object.keys(row.changes).length
-                          ? fm(imm.changed, {
-                              fields: Object.keys(row.changes)
-                                .map((key) => labels[key] ?? key)
-                                .join(", "),
-                            })
-                          : null}
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" data-import-report="">
+                <thead>
+                  <tr>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(imm.row)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(imm.worker)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(imm.action)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(imm.details)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {answer.rows.map((row) => (
+                    <tr key={row.row} className="border-t border-border" data-action={row.action}>
+                      <td className="py-1 tabular-nums">{row.row}</td>
+                      <td className="py-1">{row.label || row.key}</td>
+                      <td className="py-1">{fm(imm.actionName, { action: row.action })}</td>
+                      <td className="py-1">
+                        {row.errors.length
+                          ? row.errors.map((e) => {
+                              const column = labels[e.field];
+                              return (
+                                <span key={`${e.field}${e.code}`} className="block text-fg-danger">
+                                  {column
+                                    ? fm(imm.fieldError, { field: column, message: e.message })
+                                    : e.message}
+                                </span>
+                              );
+                            })
+                          : Object.keys(row.changes).length
+                            ? fm(imm.changed, {
+                                fields: Object.keys(row.changes)
+                                  .map((key) => labels[key] ?? key)
+                                  .join(", "),
+                              })
+                            : null}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             {!answer.applied && changing > 0 ? (
               <div>
                 <Button variant="primary" onClick={() => void send(true)} disabled={busy}>

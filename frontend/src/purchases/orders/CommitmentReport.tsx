@@ -63,7 +63,7 @@ export function CommitmentReport({ org }: { org: string }) {
   return (
     <section aria-labelledby={`${ids}-title`} className="flex flex-col gap-4" data-commitments="">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(m.title)}
         </h1>
         <a href={`/o/${org}/purchases/orders`} className="text-sm text-fg underline">

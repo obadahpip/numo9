@@ -3,11 +3,12 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { OrgSwitcher } from "../org-switcher/OrgSwitcher";
 import { sampleOrganisations, switcherLabels } from "../org-switcher/fixtures";
 import { AppShell } from "./AppShell";
-import { sampleShell } from "./fixtures";
+import { sampleSections, sampleShell, sampleShellLabels } from "./fixtures";
 
 /**
- * Application shell (A-10-T05) with the real org switcher (A-01-T14). Slots shown with stand-ins:
- * search (A-09), job tray (A-08). Use the viewport toolbar to check 360 / 768 / 1024 / 1440 px.
+ * Application shell (A-10-T05, sidebar layout Z-02-T02) with the real org switcher (A-01-T14).
+ * Slots shown with stand-ins: search and quick create (A-09), job tray (A-08). Use the viewport
+ * toolbar to check 360 / 768 / 1024 / 1440 px, and the theme toolbar for dark.
  */
 const ShellOrgSwitcher = () => (
   <OrgSwitcher
@@ -24,7 +25,7 @@ const ShellOrgSwitcher = () => (
 const SearchStandIn = () => (
   <button
     type="button"
-    className="flex h-9 w-60 items-center rounded-md border border-border-inverse bg-surface-inverse-hover px-3 text-sm text-fg-inverse-muted"
+    className="flex h-9 w-64 items-center rounded-md border border-border bg-surface-subtle px-3 text-sm text-fg-subtle"
   >
     Search or jump to… Ctrl+K
   </button>
@@ -34,7 +35,7 @@ const JobTrayStandIn = () => (
   <button
     type="button"
     aria-label="Background jobs, 1 running"
-    className="inline-flex size-touch-target items-center justify-center rounded-md text-fg-inverse hover:bg-surface-inverse-hover"
+    className="inline-flex size-touch-target items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted"
   >
     <span aria-hidden="true">⧗</span>
   </button>
@@ -52,6 +53,17 @@ const meta: Meta<typeof AppShell> = {
   parameters: { layout: "fullscreen" },
   args: {
     ...sampleShell,
+    labels: sampleShellLabels,
+    navSections: sampleSections,
+    favourites: [
+      { id: "fav-journals", label: "Journals", href: "/o/maple-leaf/accounting/journals" },
+    ],
+    recent: [{ id: "recent-bills", label: "Bills", href: "/o/maple-leaf/purchases/bills" }],
+    pageFavourite: {
+      active: false,
+      label: "Add Invoices to favourites",
+      onToggle: () => undefined,
+    },
     orgSwitcher: <ShellOrgSwitcher />,
     search: <SearchStandIn />,
     jobTray: <JobTrayStandIn />,
@@ -70,10 +82,22 @@ type Story = StoryObj<typeof AppShell>;
 
 export const Organisation: Story = {};
 
+/** Z-02-T02: the sidebar folded into the icon rail (≥ 1024 px). */
+export const CollapsedSidebar: Story = {
+  name: "Collapsed sidebar (icon rail)",
+  args: { collapsed: true },
+};
+
+/** Z-02-T02: the flat navigation (practice pages, console) still renders as one list. */
+export const FlatNavigation: Story = {
+  args: { navSections: undefined, favourites: [], recent: [], pageFavourite: undefined },
+};
+
 /** U-03-T11/T12: a gated module keeps its place with a lock glyph; the read-only notice slot. */
 export const LockedModuleAndReadOnly: Story = {
   name: "Locked module + read-only notice",
   args: {
+    navSections: undefined,
     nav: [
       ...sampleShell.nav,
       {

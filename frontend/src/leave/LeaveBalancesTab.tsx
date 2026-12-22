@@ -318,76 +318,78 @@ export function LeaveBalancesTab({ org, worker, years }: Readonly<LeaveBalancesT
             ) : null}
           </div>
         </div>
-        <table className="w-full border-collapse text-sm" data-ledger="">
-          <thead>
-            <tr className="border-b border-border-strong">
-              {[
-                lbm.date,
-                lbm.entry,
-                lbm.source,
-                lbm.days,
-                lbm.hours,
-                lbm.balance,
-                lbm.by,
-                lbm.audit,
-              ].map((label) => (
-                <th key={label.id} scope="col" className="p-2 text-start font-medium">
-                  {fm(label)}
-                </th>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full border-collapse text-sm" data-ledger="">
+            <thead>
+              <tr className="border-b border-border-strong">
+                {[
+                  lbm.date,
+                  lbm.entry,
+                  lbm.source,
+                  lbm.days,
+                  lbm.hours,
+                  lbm.balance,
+                  lbm.by,
+                  lbm.audit,
+                ].map((label) => (
+                  <th key={label.id} scope="col" className="p-2 text-start font-medium">
+                    {fm(label)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {statement && statement.year ? (
+                <tr className="border-b border-border text-fg-muted">
+                  <td className="p-2" />
+                  <td className="p-2" colSpan={4}>
+                    {fm(lbm.broughtForward, { year: statement.year - 1 })}
+                  </td>
+                  <td className="p-2">{statement.brought_forward.days}</td>
+                  <td className="p-2" colSpan={2} />
+                </tr>
+              ) : null}
+              {statement?.results.map((entry) => (
+                <tr key={entry.id} className="border-b border-border" data-entry-kind={entry.kind}>
+                  <td className="p-2">
+                    <time
+                      dateTime={entry.effective_date}
+                      title={longDate(entry.effective_date, locale)}
+                    >
+                      {entry.effective_date}
+                    </time>
+                  </td>
+                  <td className="p-2 font-medium">{fm(lbm.kind, { kind: entry.kind })}</td>
+                  <td className="p-2 text-fg-muted">{source(entry)}</td>
+                  <td className="p-2">{signed(entry.days)}</td>
+                  <td className="p-2">{signed(entry.hours)}</td>
+                  <td className="p-2">{entry.balance_days}</td>
+                  <td className="p-2">{entry.created_by ?? fm(lbm.system)}</td>
+                  <td className="p-2">
+                    {entry.kind === "adjustment" ? (
+                      <RecordHistory
+                        org={org}
+                        type="leave.LeaveEntry"
+                        id={entry.id}
+                        label={fm(lbm.historyLabel, {
+                          kind: fm(lbm.kind, { kind: entry.kind }),
+                          date: entry.effective_date,
+                        })}
+                      />
+                    ) : null}
+                  </td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {statement && statement.year ? (
-              <tr className="border-b border-border text-fg-muted">
-                <td className="p-2" />
-                <td className="p-2" colSpan={4}>
-                  {fm(lbm.broughtForward, { year: statement.year - 1 })}
-                </td>
-                <td className="p-2">{statement.brought_forward.days}</td>
-                <td className="p-2" colSpan={2} />
-              </tr>
-            ) : null}
-            {statement?.results.map((entry) => (
-              <tr key={entry.id} className="border-b border-border" data-entry-kind={entry.kind}>
-                <td className="p-2">
-                  <time
-                    dateTime={entry.effective_date}
-                    title={longDate(entry.effective_date, locale)}
-                  >
-                    {entry.effective_date}
-                  </time>
-                </td>
-                <td className="p-2 font-medium">{fm(lbm.kind, { kind: entry.kind })}</td>
-                <td className="p-2 text-fg-muted">{source(entry)}</td>
-                <td className="p-2">{signed(entry.days)}</td>
-                <td className="p-2">{signed(entry.hours)}</td>
-                <td className="p-2">{entry.balance_days}</td>
-                <td className="p-2">{entry.created_by ?? fm(lbm.system)}</td>
-                <td className="p-2">
-                  {entry.kind === "adjustment" ? (
-                    <RecordHistory
-                      org={org}
-                      type="leave.LeaveEntry"
-                      id={entry.id}
-                      label={fm(lbm.historyLabel, {
-                        kind: fm(lbm.kind, { kind: entry.kind }),
-                        date: entry.effective_date,
-                      })}
-                    />
-                  ) : null}
-                </td>
-              </tr>
-            ))}
-            {statement && !statement.results.length ? (
-              <tr>
-                <td colSpan={8} className="p-2 text-fg-muted">
-                  {fm(lbm.noEntries)}
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
+              {statement && !statement.results.length ? (
+                <tr>
+                  <td colSpan={8} className="p-2 text-fg-muted">
+                    {fm(lbm.noEntries)}
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
         <p className="text-xs text-fg-muted">{fm(lbm.appendOnly)}</p>
         {current ? (
           <p className="text-xs text-fg-muted">

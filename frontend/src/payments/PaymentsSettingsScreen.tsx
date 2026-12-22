@@ -453,7 +453,7 @@ export function PaymentsSettingsScreen({ org }: Readonly<{ org: string }>) {
   if (status === "gated")
     return (
       <section aria-labelledby="payments-title" data-payments-gated="">
-        <h1 id="payments-title" className="text-2xl font-bold">
+        <h1 id="payments-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(m.title)}
         </h1>
         <p className="mt-4">{fm(m.gated)}</p>
@@ -497,10 +497,10 @@ export function PaymentsSettingsScreen({ org }: Readonly<{ org: string }>) {
       data-payments-settings=""
     >
       <header>
-        <h1 id="payments-title" className="text-2xl font-bold">
+        <h1 id="payments-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(m.title)}
         </h1>
-        <p className="mt-1 max-w-3xl text-fg-muted">{fm(m.intro)}</p>
+        <p className="mt-1 max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <StepIndicator current={state.steps.current} done={state.steps.done} />
       <p aria-live="polite" className="sr-only" data-payments-live="">

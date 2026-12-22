@@ -192,8 +192,8 @@ export function TemplateEditor({ org }: { org: string }) {
         <Link className="text-sm underline" href={`/o/${org}/reports/packs`}>
           {fm(tm.back)}
         </Link>
-        <h1 className="text-2xl font-bold text-fg">{fm(tm.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(tm.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.intro)}</p>
         <p className="text-xs text-fg-muted">{fm(tm.frenchLater)}</p>
       </header>
       {message ? (

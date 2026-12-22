@@ -264,10 +264,14 @@ function ChoosePath({
   ];
   return (
     <>
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-semibold tracking-tight text-fg outline-none"
+      >
         {fm(messages.chooseTitle)}
       </h1>
-      <p className="mt-2 text-sm text-fg-muted">{fm(messages.chooseLead)}</p>
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.chooseLead)}</p>
       <ul className="mt-6 grid gap-3">
         {choices.map((choice) => (
           <li key={choice.path}>
@@ -275,7 +279,7 @@ function ChoosePath({
               type="button"
               data-path={choice.path}
               onClick={() => onChoose(choice.path)}
-              className="w-full min-h-touch-target rounded-lg border-2 border-border-strong bg-surface p-4 text-start hover:border-border-accent hover:bg-surface-accent-subtle"
+              className="w-full min-h-touch-target rounded-lg border border-border-strong bg-surface p-4 text-start transition-colors hover:border-border-accent hover:bg-surface-accent-subtle"
             >
               <span className="block text-base font-semibold text-fg">{choice.title}</span>
               <span className="mt-1 block text-sm text-fg-muted">{choice.detail}</span>
@@ -362,7 +366,11 @@ function SignupForm({
     path === "accountant" ? messages.formTitleAccountant : messages.formTitleOrganisation;
   return (
     <>
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-semibold tracking-tight text-fg outline-none"
+      >
         {fm(title)}
       </h1>
       <Button variant="link" className="mt-1 text-sm" onClick={onBack}>
@@ -453,7 +461,11 @@ function SentStep({
   const fm = useFormatMessage();
   return (
     <>
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-semibold tracking-tight text-fg outline-none"
+      >
         {fm(messages.sentTitle)}
       </h1>
       <Notice tone="success">

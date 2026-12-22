@@ -294,7 +294,7 @@ export function JournalViewer({ org, id }: Readonly<{ org: string; id: string }>
     <article className="flex flex-col gap-6" aria-labelledby="journal-title">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 id="journal-title" className="text-2xl font-semibold">
+          <h1 id="journal-title" className="text-2xl font-semibold tracking-tight text-fg">
             {journal.number ? fm(m.title, { number: journal.number }) : fm(m.draftTitle)}
           </h1>
           <Badge tone={STATUS_TONES[journal.status]} dot>
@@ -356,88 +356,92 @@ export function JournalViewer({ org, id }: Readonly<{ org: string; id: string }>
         </h2>
         <div className="overflow-x-auto">
           <TaxBookFrame active={journal.book_scope === "tax"}>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-start text-fg-muted">
-                  <th scope="col" className="py-2 pe-3 text-start">
-                    {fm(m.colLine)}
-                  </th>
-                  <th scope="col" className="py-2 pe-3 text-start">
-                    {fm(m.colAccount)}
-                  </th>
-                  <th scope="col" className="py-2 pe-3 text-start">
-                    {fm(m.colDescription)}
-                  </th>
-                  <th scope="col" className="py-2 pe-3 text-start">
-                    {fm(m.colContact)}
-                  </th>
-                  <th scope="col" className="py-2 pe-3 text-start">
-                    {fm(m.colTax)}
-                  </th>
-                  <th scope="col" className="py-2 pe-3 text-start">
-                    {fm(m.colBook)}
-                  </th>
-                  <th scope="col" className="py-2 pe-3 text-end">
-                    {fm(m.colDebit)}
-                  </th>
-                  <th scope="col" className="py-2 text-end">
-                    {fm(m.colCredit)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {journal.lines.map((line) => (
-                  <tr
-                    key={line.line}
-                    className="border-b border-border"
-                    data-line={line.line}
-                    data-book={line.book}
-                  >
-                    <td className={cn("py-2 pe-3", line.book === "tax" && `${TAX_BOOK_ROW} ps-2`)}>
-                      {line.line}
-                    </td>
-                    <td className="py-2 pe-3">
-                      <span className="font-mono">{line.account.code}</span> {line.account.name}
-                    </td>
-                    <td className="py-2 pe-3">{line.description}</td>
-                    <td className="py-2 pe-3">{line.contact?.name ?? ""}</td>
-                    <td className="py-2 pe-3">{line.tax_code}</td>
-                    <td className="py-2 pe-3">
-                      {bookBadge(line.book)}
-                      {line.tax_category ? (
-                        <span className="mt-1 block text-xs text-fg-muted" data-tax-category="">
-                          {fm(m.taxCategory, {
-                            name: line.tax_category.name,
-                            line: line.tax_category.schedule1_line,
-                          })}
-                        </span>
-                      ) : null}
-                    </td>
-                    <td className="py-2 pe-3 text-end tabular-nums">
-                      {Number(line.debit) ? money(line.debit) : ""}
-                    </td>
-                    <td className="py-2 text-end tabular-nums">
-                      {Number(line.credit) ? money(line.credit) : ""}
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-start text-fg-muted">
+                    <th scope="col" className="py-2 pe-3 text-start">
+                      {fm(m.colLine)}
+                    </th>
+                    <th scope="col" className="py-2 pe-3 text-start">
+                      {fm(m.colAccount)}
+                    </th>
+                    <th scope="col" className="py-2 pe-3 text-start">
+                      {fm(m.colDescription)}
+                    </th>
+                    <th scope="col" className="py-2 pe-3 text-start">
+                      {fm(m.colContact)}
+                    </th>
+                    <th scope="col" className="py-2 pe-3 text-start">
+                      {fm(m.colTax)}
+                    </th>
+                    <th scope="col" className="py-2 pe-3 text-start">
+                      {fm(m.colBook)}
+                    </th>
+                    <th scope="col" className="py-2 pe-3 text-end">
+                      {fm(m.colDebit)}
+                    </th>
+                    <th scope="col" className="py-2 text-end">
+                      {fm(m.colCredit)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                {(["accounting", "tax"] as const).map((book) => {
-                  const totals = journal.books[book];
-                  if (!totals) return null;
-                  return (
-                    <tr key={book} className="font-semibold" data-total={book}>
-                      <th scope="row" colSpan={6} className="py-2 pe-3 text-end">
-                        {fm(m.totalIn, { book: fm(m.bookName, { book }) })}
-                      </th>
-                      <td className="py-2 pe-3 text-end tabular-nums">{money(totals.debit)}</td>
-                      <td className="py-2 text-end tabular-nums">{money(totals.credit)}</td>
+                </thead>
+                <tbody>
+                  {journal.lines.map((line) => (
+                    <tr
+                      key={line.line}
+                      className="border-b border-border"
+                      data-line={line.line}
+                      data-book={line.book}
+                    >
+                      <td
+                        className={cn("py-2 pe-3", line.book === "tax" && `${TAX_BOOK_ROW} ps-2`)}
+                      >
+                        {line.line}
+                      </td>
+                      <td className="py-2 pe-3">
+                        <span className="font-mono">{line.account.code}</span> {line.account.name}
+                      </td>
+                      <td className="py-2 pe-3">{line.description}</td>
+                      <td className="py-2 pe-3">{line.contact?.name ?? ""}</td>
+                      <td className="py-2 pe-3">{line.tax_code}</td>
+                      <td className="py-2 pe-3">
+                        {bookBadge(line.book)}
+                        {line.tax_category ? (
+                          <span className="mt-1 block text-xs text-fg-muted" data-tax-category="">
+                            {fm(m.taxCategory, {
+                              name: line.tax_category.name,
+                              line: line.tax_category.schedule1_line,
+                            })}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="py-2 pe-3 text-end tabular-nums">
+                        {Number(line.debit) ? money(line.debit) : ""}
+                      </td>
+                      <td className="py-2 text-end tabular-nums">
+                        {Number(line.credit) ? money(line.credit) : ""}
+                      </td>
                     </tr>
-                  );
-                })}
-              </tfoot>
-            </table>
+                  ))}
+                </tbody>
+                <tfoot>
+                  {(["accounting", "tax"] as const).map((book) => {
+                    const totals = journal.books[book];
+                    if (!totals) return null;
+                    return (
+                      <tr key={book} className="font-semibold" data-total={book}>
+                        <th scope="row" colSpan={6} className="py-2 pe-3 text-end">
+                          {fm(m.totalIn, { book: fm(m.bookName, { book }) })}
+                        </th>
+                        <td className="py-2 pe-3 text-end tabular-nums">{money(totals.debit)}</td>
+                        <td className="py-2 text-end tabular-nums">{money(totals.credit)}</td>
+                      </tr>
+                    );
+                  })}
+                </tfoot>
+              </table>
+            </div>
           </TaxBookFrame>
         </div>
       </section>

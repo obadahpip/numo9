@@ -60,41 +60,43 @@ export function LineDrillDrawer({ org, returnId, line, onClose }: LineDrillDrawe
       ) : documents.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(retm.drillEmpty)}</p>
       ) : (
-        <table className="w-full text-sm" data-testid="drill-documents">
-          <thead>
-            <tr className="text-start text-fg-muted">
-              <th className="py-1 text-start font-medium">{fm(retm.date)}</th>
-              <th className="py-1 text-start font-medium">{fm(retm.document)}</th>
-              <th className="py-1 text-start font-medium">{fm(retm.contact)}</th>
-              <th className="py-1 text-end font-medium">{fm(retm.amount)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {documents.map((doc) => (
-              <tr key={`${doc.entry}-${doc.number}`} className="border-t border-border">
-                <td className="py-1">{formatDate(doc.date, { locale })}</td>
-                <td className="py-1">
-                  {doc.url ? <Link href={doc.url}>{doc.number}</Link> : doc.number}
-                  {doc.detail?.filed_period ? (
-                    <span className="block text-xs text-fg-muted">
-                      {fm(retm.lateAdjustment, { period: doc.detail.filed_period })}
-                    </span>
-                  ) : null}
-                </td>
-                <td className="py-1">{doc.contact ?? ""}</td>
-                <td className="py-1 text-end tabular-nums">{money(doc.amount)}</td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-testid="drill-documents">
+            <thead>
+              <tr className="text-start text-fg-muted">
+                <th className="py-1 text-start font-medium">{fm(retm.date)}</th>
+                <th className="py-1 text-start font-medium">{fm(retm.document)}</th>
+                <th className="py-1 text-start font-medium">{fm(retm.contact)}</th>
+                <th className="py-1 text-end font-medium">{fm(retm.amount)}</th>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="border-t-2 border-border font-semibold">
-              <td className="py-1" colSpan={3}>
-                {fm(retm.drillTotal)}
-              </td>
-              <td className="py-1 text-end tabular-nums">{money((total / 100).toFixed(2))}</td>
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {documents.map((doc) => (
+                <tr key={`${doc.entry}-${doc.number}`} className="border-t border-border">
+                  <td className="py-1">{formatDate(doc.date, { locale })}</td>
+                  <td className="py-1">
+                    {doc.url ? <Link href={doc.url}>{doc.number}</Link> : doc.number}
+                    {doc.detail?.filed_period ? (
+                      <span className="block text-xs text-fg-muted">
+                        {fm(retm.lateAdjustment, { period: doc.detail.filed_period })}
+                      </span>
+                    ) : null}
+                  </td>
+                  <td className="py-1">{doc.contact ?? ""}</td>
+                  <td className="py-1 text-end tabular-nums">{money(doc.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="border-t-2 border-border font-semibold">
+                <td className="py-1" colSpan={3}>
+                  {fm(retm.drillTotal)}
+                </td>
+                <td className="py-1 text-end tabular-nums">{money((total / 100).toFixed(2))}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       )}
     </Drawer>
   );

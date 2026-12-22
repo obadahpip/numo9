@@ -200,19 +200,21 @@ export function AutomobileCalculator({
         {result && (
           <section aria-live="polite" className="flex flex-col gap-2" data-result="">
             <h3 className="text-sm font-semibold text-fg">{fm(pm.result)}</h3>
-            <table className="w-full text-sm">
-              <tbody>
-                {result.steps.map((step) => (
-                  <tr key={step.key} className="border-b border-border">
-                    <th scope="row" className="p-1 text-left font-medium text-fg">
-                      {step.label}
-                    </th>
-                    <td className="p-1 text-fg-muted">{step.working}</td>
-                    <td className="p-1 text-right tabular-nums text-fg">{step.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <tbody>
+                  {result.steps.map((step) => (
+                    <tr key={step.key} className="border-b border-border">
+                      <th scope="row" className="p-1 text-left font-medium text-fg">
+                        {step.label}
+                      </th>
+                      <td className="p-1 text-fg-muted">{step.working}</td>
+                      <td className="p-1 text-right tabular-nums text-fg">{step.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="text-sm font-semibold text-fg">
               {[
                 fm(pm.total, { amount: money(result.total) }),

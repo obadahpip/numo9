@@ -4,7 +4,8 @@
  * Settings › Document templates (X-02-T45): the invoice or statement template shown side by side
  * in English and French. The server renders the real template with Canadian sample data only:
  * a Toronto ON customer in English (HST) and a Montréal QC customer in French (TPS/TVQ). Each
- * PDF goes in a sandboxed frame from a blob URL, because the API's responses can't be framed.
+ * PDF goes in a frame from a blob URL, because the API's responses can't be framed (no `sandbox`:
+ * Chrome's PDF viewer doesn't open inside a sandboxed frame; a blob of our own PDF runs no script).
  */
 import { RadioGroup } from "@numo9/ui";
 import { useEffect, useId, useState } from "react";
@@ -65,7 +66,6 @@ function Frame({
         <iframe
           title={fm(tpm.frameTitle, { language, kind })}
           src={url}
-          sandbox=""
           className="h-[80vh] w-full rounded-md border border-border"
         />
       ) : (
@@ -84,7 +84,7 @@ export function DocumentTemplatePreview({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-template-preview="">
       <h1 className="text-xl font-semibold text-fg">{fm(tpm.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(tpm.intro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(tpm.intro)}</p>
       <div className="flex flex-col gap-1 text-sm">
         <span id={`${ids}-kind`} className="font-medium">
           {fm(tpm.kind)}

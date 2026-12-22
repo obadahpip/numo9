@@ -41,38 +41,40 @@ export function DiffTable({ diff }: { diff: Diff }) {
       {diff.changes.length === 0 ? (
         <p className="text-sm">{fm(m.noChanges)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-fg-muted">
-              <th scope="col" className="text-start">
-                {fm(m.colStep)}
-              </th>
-              <th scope="col" className="text-end">
-                {fm(m.colOld, { number: diff.from ?? 0 })}
-              </th>
-              <th scope="col" className="text-end">
-                {fm(m.colNew, { number: diff.to })}
-              </th>
-              <th scope="col" className="text-end">
-                {fm(m.colChange)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {diff.changes.map((row) => (
-              <tr key={row.key} className="border-t border-border" data-key={row.key}>
-                <th scope="row" className="py-1 text-start font-normal">
-                  {fm(m.numbered, { number: row.step, label: row.label })}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-fg-muted">
+                <th scope="col" className="text-start">
+                  {fm(m.colStep)}
                 </th>
-                <td className="text-end tabular-nums">{money(row.old)}</td>
-                <td className="text-end tabular-nums">{money(row.new)}</td>
-                <td className="text-end font-semibold tabular-nums text-fg-warning">
-                  {money(row.change)}
-                </td>
+                <th scope="col" className="text-end">
+                  {fm(m.colOld, { number: diff.from ?? 0 })}
+                </th>
+                <th scope="col" className="text-end">
+                  {fm(m.colNew, { number: diff.to })}
+                </th>
+                <th scope="col" className="text-end">
+                  {fm(m.colChange)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {diff.changes.map((row) => (
+                <tr key={row.key} className="border-t border-border" data-key={row.key}>
+                  <th scope="row" className="py-1 text-start font-normal">
+                    {fm(m.numbered, { number: row.step, label: row.label })}
+                  </th>
+                  <td className="text-end tabular-nums">{money(row.old)}</td>
+                  <td className="text-end tabular-nums">{money(row.new)}</td>
+                  <td className="text-end font-semibold tabular-nums text-fg-warning">
+                    {money(row.change)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {names.length > 0 ? (
         <p className="text-sm">{fm(m.inputsChanged, { names: names.join(", ") })}</p>

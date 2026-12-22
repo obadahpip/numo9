@@ -193,8 +193,8 @@ export function PortalApprovals() {
 
   return (
     <div className="flex flex-col gap-4" data-portal-approvals="">
-      <h1 className="text-2xl font-bold">{fm(pv.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(pv.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pv.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(pv.intro)}</p>
       {failed ? (
         <ErrorState title={fm(pv.loadFailed)} retryLabel={fm(pv.retry)} onRetry={load} />
       ) : items === null ? (

@@ -221,44 +221,46 @@ export function InvoiceOnlinePayments({
       {data.payments.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(m.none)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr>
-              <th className="text-start">{fm(m.date)}</th>
-              <th className="text-start">{fm(m.method)}</th>
-              <th className="text-end">{fm(m.amount)}</th>
-              <th className="text-start">{fm(m.status)}</th>
-              <th className="text-start">{fm(m.revision)}</th>
-              <th className="text-end">
-                <span className="sr-only">{fm(refundMessages.refund)}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.payments.map((row) => (
-              <tr key={row.id} data-online-payment={row.status}>
-                <td>{(row.succeeded_at ?? row.created_at).slice(0, 10)}</td>
-                <td>{row.method_detail || row.method}</td>
-                <td className="text-end">{money(row.amount)}</td>
-                <td>
-                  <Badge tone={TONE[row.status] ?? "neutral"} dot>
-                    {LABEL[row.status as keyof typeof LABEL]
-                      ? fm(LABEL[row.status as keyof typeof LABEL])
-                      : row.status}
-                  </Badge>
-                </td>
-                <td>{row.revision}</td>
-                <td className="text-end">
-                  {row.status === "succeeded" ? (
-                    <Button variant="secondary" onClick={() => setRefunding(row.id)}>
-                      {fm(refundMessages.refund)}
-                    </Button>
-                  ) : null}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr>
+                <th className="text-start">{fm(m.date)}</th>
+                <th className="text-start">{fm(m.method)}</th>
+                <th className="text-end">{fm(m.amount)}</th>
+                <th className="text-start">{fm(m.status)}</th>
+                <th className="text-start">{fm(m.revision)}</th>
+                <th className="text-end">
+                  <span className="sr-only">{fm(refundMessages.refund)}</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.payments.map((row) => (
+                <tr key={row.id} data-online-payment={row.status}>
+                  <td>{(row.succeeded_at ?? row.created_at).slice(0, 10)}</td>
+                  <td>{row.method_detail || row.method}</td>
+                  <td className="text-end">{money(row.amount)}</td>
+                  <td>
+                    <Badge tone={TONE[row.status] ?? "neutral"} dot>
+                      {LABEL[row.status as keyof typeof LABEL]
+                        ? fm(LABEL[row.status as keyof typeof LABEL])
+                        : row.status}
+                    </Badge>
+                  </td>
+                  <td>{row.revision}</td>
+                  <td className="text-end">
+                    {row.status === "succeeded" ? (
+                      <Button variant="secondary" onClick={() => setRefunding(row.id)}>
+                        {fm(refundMessages.refund)}
+                      </Button>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {data.pending.count > 0 && (
         <p className="text-sm font-semibold text-fg-warning" data-online-pending="">

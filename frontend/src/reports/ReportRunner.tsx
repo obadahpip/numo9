@@ -333,7 +333,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
           >
             {fm(runner.back)}
           </Link>
-          <h1 className="text-2xl font-bold text-fg">{report.name}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{report.name}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <details className="relative" data-export-menu="">
@@ -378,7 +378,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
       <form
         onSubmit={submit}
         aria-label={fm(runner.parameters)}
-        className="sticky top-0 z-30 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface-subtle p-3"
+        className="sticky top-[calc(var(--n9-size-top-nav)+0.5rem)] z-30 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface-subtle p-3"
         data-param-bar=""
       >
         {periodReport ? (

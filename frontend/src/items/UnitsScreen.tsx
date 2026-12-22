@@ -170,8 +170,8 @@ export function UnitsScreen({ org }: Readonly<{ org: string }>) {
     <div className="flex flex-col gap-5" data-units-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-fg">{fm(um.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(um.intro)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(um.title)}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(um.intro)}</p>
         </div>
         <div className="flex items-center gap-3">
           <Link href={`/o/${org}/inventory/items`} className="text-sm text-fg-link underline">

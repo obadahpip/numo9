@@ -137,40 +137,42 @@ export function LoanSuggestionCard({
           </li>
         ) : null}
       </ul>
-      <table className="w-full text-sm" aria-label={fm(cm.willPost)}>
-        <caption className="text-left text-sm font-semibold text-fg-muted">
-          {fm(cm.willPost)}
-        </caption>
-        <thead>
-          <tr className="border-b border-border text-left text-fg-muted">
-            <th scope="col" className="p-1">
-              {fm(cm.account)}
-            </th>
-            <th scope="col" className="p-1 text-right">
-              {fm(cm.debit)}
-            </th>
-            <th scope="col" className="p-1 text-right">
-              {fm(cm.credit)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {suggestion.preview.map((row) => (
-            <tr
-              key={`${row.account.id}-${row.debit}-${row.credit}`}
-              className="border-b border-border"
-            >
-              <td className="p-1">{accountLabel(row)}</td>
-              <td className="p-1 text-right tabular-nums">
-                {Number(row.debit) ? money(row.debit) : ""}
-              </td>
-              <td className="p-1 text-right tabular-nums">
-                {Number(row.credit) ? money(row.credit) : ""}
-              </td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" aria-label={fm(cm.willPost)}>
+          <caption className="text-left text-sm font-semibold text-fg-muted">
+            {fm(cm.willPost)}
+          </caption>
+          <thead>
+            <tr className="border-b border-border text-left text-fg-muted">
+              <th scope="col" className="p-1">
+                {fm(cm.account)}
+              </th>
+              <th scope="col" className="p-1 text-right">
+                {fm(cm.debit)}
+              </th>
+              <th scope="col" className="p-1 text-right">
+                {fm(cm.credit)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {suggestion.preview.map((row) => (
+              <tr
+                key={`${row.account.id}-${row.debit}-${row.credit}`}
+                className="border-b border-border"
+              >
+                <td className="p-1">{accountLabel(row)}</td>
+                <td className="p-1 text-right tabular-nums">
+                  {Number(row.debit) ? money(row.debit) : ""}
+                </td>
+                <td className="p-1 text-right tabular-nums">
+                  {Number(row.credit) ? money(row.credit) : ""}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="text-sm text-fg-success">
         {fm(cm.balanceAfter, { closing: money(payment.closing), n: payment.n })}
       </p>

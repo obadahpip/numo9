@@ -208,7 +208,9 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-bold text-fg">{account.display_name}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight text-fg">
+                {account.display_name}
+              </h1>
               {/* F-01-T14: created, renamed, statement balance edited, archived — who and when. */}
               <RecordHistory
                 org={org}
@@ -238,7 +240,10 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
           </div>
           <div className="flex flex-col items-end gap-1">
             <p className="text-xs text-fg-muted">{fm(m.ledgerBalance)}</p>
-            <p className="text-2xl font-bold tabular-nums" data-ledger-balance="">
+            <p
+              className="text-2xl font-semibold tracking-tight tabular-nums"
+              data-ledger-balance=""
+            >
               {balanceLabel(account, locale, (amount) => fm(m.owed, { amount }))}
             </p>
             <LedgerEquivalent account={account} />

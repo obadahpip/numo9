@@ -475,26 +475,28 @@ export function PayPage({
                   ? fm(m.statementSummary, { count: invoice.lines.length })
                   : fm(m.summaryLine, { count: invoice.lines.length })}
               </summary>
-              <table className="mt-2 w-full text-sm">
-                <thead>
-                  <tr>
-                    <th className="text-start">{fm(m.item)}</th>
-                    <th className="text-end">{fm(m.qty)}</th>
-                    <th className="text-end">{fm(m.rate)}</th>
-                    <th className="text-end">{fm(m.amount)}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {invoice.lines.map((line, index) => (
-                    <tr key={index}>
-                      <td>{line.description}</td>
-                      <td className="text-end">{line.quantity}</td>
-                      <td className="text-end">{money(line.unit_price, currency)}</td>
-                      <td className="text-end">{money(line.amount, currency)}</td>
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="mt-2 w-full text-sm">
+                  <thead>
+                    <tr>
+                      <th className="text-start">{fm(m.item)}</th>
+                      <th className="text-end">{fm(m.qty)}</th>
+                      <th className="text-end">{fm(m.rate)}</th>
+                      <th className="text-end">{fm(m.amount)}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {invoice.lines.map((line, index) => (
+                      <tr key={index}>
+                        <td>{line.description}</td>
+                        <td className="text-end">{line.quantity}</td>
+                        <td className="text-end">{money(line.unit_price, currency)}</td>
+                        <td className="text-end">{money(line.amount, currency)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <dl className="mt-2 grid grid-cols-2 gap-1 text-sm">
                 <dt>{fm(m.subtotal)}</dt>
                 <dd className="text-end">{money(invoice.subtotal, currency)}</dd>

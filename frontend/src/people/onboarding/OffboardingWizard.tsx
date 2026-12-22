@@ -241,7 +241,11 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
     const result = done.result;
     return (
       <section className="flex max-w-3xl flex-col gap-4" aria-labelledby="offboarding-done">
-        <h1 id="offboarding-done" className="text-2xl font-semibold text-fg" tabIndex={-1}>
+        <h1
+          id="offboarding-done"
+          className="text-2xl font-semibold tracking-tight text-fg"
+          tabIndex={-1}
+        >
           {fm(obm.done, { name })}
         </h1>
         <ul className="flex flex-col gap-2 text-sm text-fg">
@@ -300,8 +304,8 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
       onSubmit={(event) => void next(event)}
       noValidate
     >
-      <h1 className="text-2xl font-semibold text-fg">{fm(obm.title, { name })}</h1>
-      <ol aria-label={fm(obm.steps)} className="grid gap-2 sm:grid-cols-5">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(obm.title, { name })}</h1>
+      <ol aria-label={fm(obm.steps)} className="grid gap-2 md:grid-cols-5">
         {OFFBOARDING_STEPS.map((key, position) => (
           <li
             key={key}
@@ -426,7 +430,7 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
                 </li>
                 <li className="text-fg-muted">{fm(obm.deductions)}</li>
               </ul>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-3">
                 <Labelled
                   name="pay_date"
                   label={fm(obm.payDate)}

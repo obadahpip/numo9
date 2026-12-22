@@ -247,7 +247,7 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
       </nav>
 
       <section className="grid gap-4">
-        <h1 className="text-2xl font-semibold">{fm(xm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(xm.title)}</h1>
         <p>{fm(xm.intro)}</p>
         <p className="text-sm">
           <a className="underline" href={MOVE_GUIDE_URL} target="_blank" rel="noreferrer">
@@ -504,29 +504,31 @@ function Preview({ file, fm }: { file: ImportFile; fm: Fm }) {
       {file.check?.title_rows?.length ? (
         <p className="text-sm">{fm(xm.titlesSkipped, { row: file.check.header_row ?? 1 })}</p>
       ) : null}
-      <table className="text-sm">
-        <caption>{fm(xm.preview, { name: file.name, count: rows.length })}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{fm(xm.rowNumber)}</th>
-            {headers.map((header) => (
-              <th key={header} scope="col">
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.row}>
-              <th scope="row">{row.row}</th>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="text-sm">
+          <caption>{fm(xm.preview, { name: file.name, count: rows.length })}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{fm(xm.rowNumber)}</th>
               {headers.map((header) => (
-                <td key={header}>{row.cells[header]}</td>
+                <th key={header} scope="col">
+                  {header}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.row}>
+                <th scope="row">{row.row}</th>
+                {headers.map((header) => (
+                  <td key={header}>{row.cells[header]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

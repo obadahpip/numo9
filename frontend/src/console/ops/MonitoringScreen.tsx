@@ -74,8 +74,10 @@ export function MonitoringScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-monitoring="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(m.intro, { time: when(data.generated_at) })}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">
+          {fm(m.intro, { time: when(data.generated_at) })}
+        </p>
       </div>
 
       {!data.prometheus.reachable && (
@@ -101,7 +103,7 @@ export function MonitoringScreen() {
               className={`flex flex-col gap-1 rounded-lg border-2 p-4 ${STATE_CLASS[tile.state]}`}
             >
               <span className="text-xs font-semibold text-fg-muted">{fm(m[tile.key])}</span>
-              <span className="text-2xl font-bold text-fg" data-tile-value="">
+              <span className="text-2xl font-semibold tracking-tight text-fg" data-tile-value="">
                 {tile.value === null ? fm(m.none) : amount(tile, tile.value)}
               </span>
               <span className="text-sm font-semibold text-fg" data-tile-state="">
@@ -140,26 +142,30 @@ export function MonitoringScreen() {
           {data.top_errors.length === 0 ? (
             <p className="text-sm text-fg-muted">{fm(m.noErrors)}</p>
           ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col" className="text-start">
-                    {fm(m.view)}
-                  </th>
-                  <th scope="col" className="text-end">
-                    {fm(m.errors)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.top_errors.map((row) => (
-                  <tr key={row.view}>
-                    <td className="font-mono">{row.view}</td>
-                    <td className="text-end">{formatNumber(Math.round(row.count), { locale })}</td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col" className="text-start">
+                      {fm(m.view)}
+                    </th>
+                    <th scope="col" className="text-end">
+                      {fm(m.errors)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.top_errors.map((row) => (
+                    <tr key={row.view}>
+                      <td className="font-mono">{row.view}</td>
+                      <td className="text-end">
+                        {formatNumber(Math.round(row.count), { locale })}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </section>
 
@@ -187,37 +193,39 @@ export function MonitoringScreen() {
         {data.incidents.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(m.noIncidents)}</p>
         ) : (
-          <table className="w-full text-sm" data-incidents="">
-            <thead>
-              <tr>
-                <th scope="col" className="text-start">
-                  {fm(m.alert)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(m.status)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(m.started)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(m.ended)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.incidents.map((incident) => (
-                <tr key={incident.id}>
-                  <td>
-                    <span className="font-semibold">{incident.alertname}</span>
-                    <span className="block text-xs text-fg-muted">{incident.summary}</span>
-                  </td>
-                  <td>{fm(incident.status === "firing" ? m.firing : m.resolved)}</td>
-                  <td>{when(incident.started_at)}</td>
-                  <td>{incident.ended_at ? when(incident.ended_at) : fm(m.none)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-incidents="">
+              <thead>
+                <tr>
+                  <th scope="col" className="text-start">
+                    {fm(m.alert)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(m.status)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(m.started)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(m.ended)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.incidents.map((incident) => (
+                  <tr key={incident.id}>
+                    <td>
+                      <span className="font-semibold">{incident.alertname}</span>
+                      <span className="block text-xs text-fg-muted">{incident.summary}</span>
+                    </td>
+                    <td>{fm(incident.status === "firing" ? m.firing : m.resolved)}</td>
+                    <td>{when(incident.started_at)}</td>
+                    <td>{incident.ended_at ? when(incident.ended_at) : fm(m.none)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

@@ -201,40 +201,44 @@ export function WaterfallTable({ body }: Readonly<{ body: Margins }>) {
   const { money } = useMoney();
   const revenue = Number(body.totals.revenue);
   return (
-    <table className="w-full text-sm" data-testid="waterfall-table">
-      <caption className="sr-only">{fm(pm.waterfallTitle)}</caption>
-      <thead>
-        <tr className="text-fg-muted">
-          <th scope="col" className="px-3 py-2 text-start">
-            {fm(pm.colStep)}
-          </th>
-          <th scope="col" className="px-3 py-2 text-end">
-            {fm(pm.colAmount)}
-          </th>
-          <th scope="col" className="px-3 py-2 text-end">
-            {fm(pm.colShare)}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {body.waterfall.map((step) => {
-          const label = fm(STEP_LABELS[step.step]);
-          const amount = Math.abs(Number(step.amount)).toFixed(2);
-          const share = revenue ? ((Math.abs(Number(step.amount)) / revenue) * 100).toFixed(1) : "";
-          return (
-            <tr key={step.step} className="border-t border-border">
-              <th scope="row" className="px-3 py-2 text-start font-normal">
-                {step.kind === "cost" ? fm(pm.costLabel, { label }) : label}
-              </th>
-              <td className="px-3 py-2 text-end tabular-nums">{money(amount)}</td>
-              <td className="px-3 py-2 text-end tabular-nums">
-                {share ? fm(pm.percent, { value: share }) : fm(pm.notDefined)}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm" data-testid="waterfall-table">
+        <caption className="sr-only">{fm(pm.waterfallTitle)}</caption>
+        <thead>
+          <tr className="text-fg-muted">
+            <th scope="col" className="px-3 py-2 text-start">
+              {fm(pm.colStep)}
+            </th>
+            <th scope="col" className="px-3 py-2 text-end">
+              {fm(pm.colAmount)}
+            </th>
+            <th scope="col" className="px-3 py-2 text-end">
+              {fm(pm.colShare)}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {body.waterfall.map((step) => {
+            const label = fm(STEP_LABELS[step.step]);
+            const amount = Math.abs(Number(step.amount)).toFixed(2);
+            const share = revenue
+              ? ((Math.abs(Number(step.amount)) / revenue) * 100).toFixed(1)
+              : "";
+            return (
+              <tr key={step.step} className="border-t border-border">
+                <th scope="row" className="px-3 py-2 text-start font-normal">
+                  {step.kind === "cost" ? fm(pm.costLabel, { label }) : label}
+                </th>
+                <td className="px-3 py-2 text-end tabular-nums">{money(amount)}</td>
+                <td className="px-3 py-2 text-end tabular-nums">
+                  {share ? fm(pm.percent, { value: share }) : fm(pm.notDefined)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -321,8 +325,8 @@ export function MarginsPricing({ org }: Readonly<{ org: string }>) {
     <main className="flex flex-col gap-4 p-6" data-margins-pricing="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{fm(pm.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(pm.lead)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(pm.lead)}</p>
         </div>
         <div className="flex gap-2">
           <Button variant="secondary" asChild>

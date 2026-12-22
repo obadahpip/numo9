@@ -88,8 +88,8 @@ export function TaxCodesScreen({ org, canManage = false, editUrl }: TaxCodesScre
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="flex max-w-3xl flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         <Link
           href={taxSettingsUrl(org, "default-codes")}
           className="text-sm text-fg underline"
@@ -208,106 +208,114 @@ function CodesTable({
   const today = Date.now();
   const day = (value: string) => formatDate(value, { locale, timeZone: TIME_ZONE });
   return (
-    <table className="w-full border-collapse text-sm">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr className="border-b border-border bg-surface-subtle text-left text-xs text-fg-muted">
-          <th scope="col" className="px-3 py-2">
-            {fm(m.colCode)}
-          </th>
-          <th scope="col" className="px-3 py-2">
-            {fm(m.colName)}
-          </th>
-          <th scope="col" className="px-3 py-2">
-            {fm(m.colType)}
-          </th>
-          <th scope="col" className="px-3 py-2">
-            {fm(m.colComponents)}
-          </th>
-          <th scope="col" className="px-3 py-2">
-            {fm(m.colEffective)}
-          </th>
-          <th scope="col" className="px-3 py-2 text-right">
-            {fm(m.colUsage)}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((code) => {
-          const left = position(code.effective_from, START);
-          const right = position(code.effective_to, END);
-          const muted = code.expired || code.archived_at !== null;
-          return (
-            <tr
-              key={code.id}
-              className={`border-b border-border ${muted ? "text-fg-muted" : ""}`}
-              data-code={code.code}
-              data-expired={code.expired || undefined}
-            >
-              <td className="px-3 py-2 font-mono text-xs">
-                {code.code}
-                {code.version > 1 || code.expired ? (
-                  <span className="ml-1 text-fg-muted">
-                    {fm(m.version, { version: code.version })}
-                  </span>
-                ) : null}
-              </td>
-              <td className="px-3 py-2">
-                <Link
-                  href={editUrl ? editUrl(code) : `/o/${org}/settings/tax-codes/${code.id}`}
-                  aria-label={fm(m.edit, { name: code.name })}
-                  className="hover:underline"
-                >
-                  {code.name}
-                </Link>
-                {code.itc_restriction_pct ? (
-                  <span className="ml-2 text-xs text-fg-muted">
-                    {fm(m.claimable, { pct: code.itc_restriction_pct })}
-                  </span>
-                ) : null}
-              </td>
-              <td className="px-3 py-2">
-                <div className="flex flex-wrap gap-1">
-                  <Badge tone={muted ? "neutral" : TONES[code.type]}>
-                    {fm(typeLabels[code.type])}
-                  </Badge>
-                  {code.expired ? <Badge tone="neutral">{fm(m.expired)}</Badge> : null}
-                  {code.archived_at ? <Badge tone="neutral">{fm(m.archived)}</Badge> : null}
-                </div>
-              </td>
-              <td className="px-3 py-2 text-xs">
-                {code.components.length
-                  ? code.components.map((c) => `${c.name} ${c.rate} %`).join(" · ")
-                  : fm(m.noComponents)}
-              </td>
-              <td className="px-3 py-2">
-                <div
-                  className="relative h-1.5 w-48 rounded bg-surface-muted"
-                  aria-hidden="true"
-                  data-timeline=""
-                >
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full border-collapse text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b border-border bg-surface-subtle text-left text-xs text-fg-muted">
+            <th scope="col" className="px-3 py-2">
+              {fm(m.colCode)}
+            </th>
+            <th scope="col" className="px-3 py-2">
+              {fm(m.colName)}
+            </th>
+            <th scope="col" className="px-3 py-2">
+              {fm(m.colType)}
+            </th>
+            <th scope="col" className="px-3 py-2">
+              {fm(m.colComponents)}
+            </th>
+            <th scope="col" className="px-3 py-2">
+              {fm(m.colEffective)}
+            </th>
+            <th scope="col" className="px-3 py-2 text-right">
+              {fm(m.colUsage)}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((code) => {
+            const left = position(code.effective_from, START);
+            const right = position(code.effective_to, END);
+            const muted = code.expired || code.archived_at !== null;
+            return (
+              <tr
+                key={code.id}
+                className={`border-b border-border ${muted ? "text-fg-muted" : ""}`}
+                data-code={code.code}
+                data-expired={code.expired || undefined}
+              >
+                <td className="px-3 py-2 font-mono text-xs">
+                  {code.code}
+                  {code.version > 1 || code.expired ? (
+                    <span className="ml-1 text-fg-muted">
+                      {fm(m.version, { version: code.version })}
+                    </span>
+                  ) : null}
+                </td>
+                <td className="px-3 py-2">
+                  <Link
+                    href={editUrl ? editUrl(code) : `/o/${org}/settings/tax-codes/${code.id}`}
+                    aria-label={fm(m.edit, { name: code.name })}
+                    className="hover:underline"
+                  >
+                    {code.name}
+                  </Link>
+                  {code.itc_restriction_pct ? (
+                    <span className="ml-2 text-xs text-fg-muted">
+                      {fm(m.claimable, { pct: code.itc_restriction_pct })}
+                    </span>
+                  ) : null}
+                </td>
+                <td className="px-3 py-2">
+                  <div className="flex flex-wrap gap-1">
+                    <Badge tone={muted ? "neutral" : TONES[code.type]}>
+                      {fm(typeLabels[code.type])}
+                    </Badge>
+                    {code.expired ? <Badge tone="neutral">{fm(m.expired)}</Badge> : null}
+                    {code.archived_at ? <Badge tone="neutral">{fm(m.archived)}</Badge> : null}
+                  </div>
+                </td>
+                <td className="px-3 py-2 text-xs">
+                  {code.components.length
+                    ? code.components.map((c) => `${c.name} ${c.rate} %`).join(" · ")
+                    : fm(m.noComponents)}
+                </td>
+                <td className="px-3 py-2">
                   <div
-                    className={`absolute top-0 h-1.5 rounded ${muted ? "bg-fg-muted" : "bg-fg"}`}
-                    style={{ insetInlineStart: `${left}%`, width: `${Math.max(1, right - left)}%` }}
-                  />
-                  <div
-                    className="absolute -top-1 h-3.5 w-px bg-fg-danger"
-                    style={{ insetInlineStart: `${position(null, today)}%` }}
-                  />
-                </div>
-                <span className="text-xs text-fg-muted">
-                  {code.effective_to
-                    ? fm(m.range, { start: day(code.effective_from), end: day(code.effective_to) })
-                    : fm(m.from, { start: day(code.effective_from) })}
-                </span>
-              </td>
-              <td className="px-3 py-2 text-right text-xs text-fg-muted">
-                {fm(m.usage, { count: code.usage_count })}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+                    className="relative h-1.5 w-48 rounded bg-surface-muted"
+                    aria-hidden="true"
+                    data-timeline=""
+                  >
+                    <div
+                      className={`absolute top-0 h-1.5 rounded ${muted ? "bg-fg-muted" : "bg-fg"}`}
+                      style={{
+                        insetInlineStart: `${left}%`,
+                        width: `${Math.max(1, right - left)}%`,
+                      }}
+                    />
+                    <div
+                      className="absolute -top-1 h-3.5 w-px bg-fg-danger"
+                      style={{ insetInlineStart: `${position(null, today)}%` }}
+                    />
+                  </div>
+                  <span className="text-xs text-fg-muted">
+                    {code.effective_to
+                      ? fm(m.range, {
+                          start: day(code.effective_from),
+                          end: day(code.effective_to),
+                        })
+                      : fm(m.from, { start: day(code.effective_from) })}
+                  </span>
+                </td>
+                <td className="px-3 py-2 text-right text-xs text-fg-muted">
+                  {fm(m.usage, { count: code.usage_count })}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }

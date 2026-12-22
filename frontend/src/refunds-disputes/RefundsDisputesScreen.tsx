@@ -64,7 +64,7 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
   const urgent = disputes.filter((d) => d.needs_response);
   return (
     <div className="flex flex-col gap-6" data-refunds-disputes="">
-      <h1 className="text-2xl font-extrabold">{t(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
       {urgent.length ? (
         <section aria-labelledby="needs-response" className="flex flex-col gap-3">
           <h2 id="needs-response" className="text-lg font-bold">
@@ -108,40 +108,42 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
         {disputes.length === 0 ? (
           <p className="text-sm text-fg-muted">{t(m.noDisputes)}</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-fg-muted">
-                <th scope="col">{t(m.colDate)}</th>
-                <th scope="col">{t(m.colCustomer)}</th>
-                <th scope="col">{t(m.colInvoice)}</th>
-                <th scope="col" className="text-right">
-                  {t(m.colAmount)}
-                </th>
-                <th scope="col">{t(m.colStatus)}</th>
-                <th scope="col">{t(m.colDue)}</th>
-                <th scope="col">{t(m.colPosted)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {disputes.map((d) => (
-                <tr key={d.id} className="border-t border-border" data-dispute={d.id}>
-                  <td>{d.created_at.slice(0, 10)}</td>
-                  <td>
-                    <Link className="underline" href={disputeHref(org, d.id)}>
-                      {d.customer}
-                    </Link>
-                  </td>
-                  <td>{d.invoice.number}</td>
-                  <td className="text-right tabular-nums">{money(d.amount, d.currency)}</td>
-                  <td>{d.status_label}</td>
-                  <td>
-                    <Countdown dispute={d} />
-                  </td>
-                  <td>{d.loss_journal || t(m.none)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-fg-muted">
+                  <th scope="col">{t(m.colDate)}</th>
+                  <th scope="col">{t(m.colCustomer)}</th>
+                  <th scope="col">{t(m.colInvoice)}</th>
+                  <th scope="col" className="text-right">
+                    {t(m.colAmount)}
+                  </th>
+                  <th scope="col">{t(m.colStatus)}</th>
+                  <th scope="col">{t(m.colDue)}</th>
+                  <th scope="col">{t(m.colPosted)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {disputes.map((d) => (
+                  <tr key={d.id} className="border-t border-border" data-dispute={d.id}>
+                    <td>{d.created_at.slice(0, 10)}</td>
+                    <td>
+                      <Link className="underline" href={disputeHref(org, d.id)}>
+                        {d.customer}
+                      </Link>
+                    </td>
+                    <td>{d.invoice.number}</td>
+                    <td className="text-right tabular-nums">{money(d.amount, d.currency)}</td>
+                    <td>{d.status_label}</td>
+                    <td>
+                      <Countdown dispute={d} />
+                    </td>
+                    <td>{d.loss_journal || t(m.none)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
       <section aria-labelledby="all-refunds" className="flex flex-col gap-2">
@@ -151,34 +153,36 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
         {refunds.length === 0 ? (
           <p className="text-sm text-fg-muted">{t(m.noRefunds)}</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-fg-muted">
-                <th scope="col">{t(m.colDate)}</th>
-                <th scope="col">{t(m.colCustomer)}</th>
-                <th scope="col">{t(m.colInvoice)}</th>
-                <th scope="col" className="text-right">
-                  {t(m.colAmount)}
-                </th>
-                <th scope="col">{t(m.colStatus)}</th>
-                <th scope="col">{t(m.colMadeIn)}</th>
-                <th scope="col">{t(m.colPosted)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {refunds.map((r) => (
-                <tr key={r.id} className="border-t border-border" data-refund={r.id}>
-                  <td>{r.created_at.slice(0, 10)}</td>
-                  <td>{r.customer}</td>
-                  <td>{r.invoice.number}</td>
-                  <td className="text-right tabular-nums">{money(r.amount, r.currency)}</td>
-                  <td>{r.status_label}</td>
-                  <td>{r.source === "dashboard" ? t(m.madeDashboard) : t(m.madeNumo9)}</td>
-                  <td>{r.journal || t(m.none)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-fg-muted">
+                  <th scope="col">{t(m.colDate)}</th>
+                  <th scope="col">{t(m.colCustomer)}</th>
+                  <th scope="col">{t(m.colInvoice)}</th>
+                  <th scope="col" className="text-right">
+                    {t(m.colAmount)}
+                  </th>
+                  <th scope="col">{t(m.colStatus)}</th>
+                  <th scope="col">{t(m.colMadeIn)}</th>
+                  <th scope="col">{t(m.colPosted)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {refunds.map((r) => (
+                  <tr key={r.id} className="border-t border-border" data-refund={r.id}>
+                    <td>{r.created_at.slice(0, 10)}</td>
+                    <td>{r.customer}</td>
+                    <td>{r.invoice.number}</td>
+                    <td className="text-right tabular-nums">{money(r.amount, r.currency)}</td>
+                    <td>{r.status_label}</td>
+                    <td>{r.source === "dashboard" ? t(m.madeDashboard) : t(m.madeNumo9)}</td>
+                    <td>{r.journal || t(m.none)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

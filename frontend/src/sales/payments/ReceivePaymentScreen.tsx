@@ -187,7 +187,7 @@ export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<Receiv
         void submit();
       }}
     >
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(pm.receive)}
       </h1>
       {from ? (
@@ -309,70 +309,73 @@ export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<Receiv
         ) : rows.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(pm.noOpenInvoices)}</p>
         ) : (
-          <table className="w-full text-sm" aria-labelledby={`${ids}-alloc`}>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(pm.colInvoice)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(pm.colDate)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(pm.colDue)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(pm.colOwed)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(pm.colAllocate)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id} className="border-t border-border" data-open-invoice={row.id}>
-                  <td className="py-2">
-                    <Link href={row.url} className="text-fg-link underline">
-                      {row.number}
-                    </Link>
-                    {row.reference ? (
-                      <span className="ms-2 text-xs text-fg-muted">{row.reference}</span>
-                    ) : null}
-                    {row.discount_available ? (
-                      <span className="ms-2 inline-flex gap-1" data-discount-badge="">
-                        <Badge tone="success">
-                          {fm(pm.discountBadge, {
-                            amount: formatMoney(row.discount_available, { locale }),
-                            pay: formatMoney(row.discount_pay ?? row.amount_due, { locale }),
-                          })}
-                        </Badge>
-                        {row.discount_days_left !== null && row.discount_days_left !== undefined ? (
-                          <DiscountCountdown days={row.discount_days_left} />
-                        ) : null}
-                      </span>
-                    ) : null}
-                  </td>
-                  <td className="py-2 tabular-nums">{formatDate(row.date, { locale })}</td>
-                  <td className="py-2 tabular-nums">
-                    {row.due_date ? formatDate(row.due_date, { locale }) : ""}
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {formatMoney(row.amount_due, { locale })}
-                  </td>
-                  <td className="py-2 text-end">
-                    <Input
-                      inputMode="decimal"
-                      className="ms-auto w-32 text-end"
-                      aria-label={fm(pm.allocateFor, { invoice: row.number })}
-                      value={amounts[row.id] ?? ""}
-                      onChange={(e) => edit(row.id, e.target.value)}
-                    />
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-labelledby={`${ids}-alloc`}>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(pm.colInvoice)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(pm.colDate)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(pm.colDue)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(pm.colOwed)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(pm.colAllocate)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id} className="border-t border-border" data-open-invoice={row.id}>
+                    <td className="py-2">
+                      <Link href={row.url} className="text-fg-link underline">
+                        {row.number}
+                      </Link>
+                      {row.reference ? (
+                        <span className="ms-2 text-xs text-fg-muted">{row.reference}</span>
+                      ) : null}
+                      {row.discount_available ? (
+                        <span className="ms-2 inline-flex gap-1" data-discount-badge="">
+                          <Badge tone="success">
+                            {fm(pm.discountBadge, {
+                              amount: formatMoney(row.discount_available, { locale }),
+                              pay: formatMoney(row.discount_pay ?? row.amount_due, { locale }),
+                            })}
+                          </Badge>
+                          {row.discount_days_left !== null &&
+                          row.discount_days_left !== undefined ? (
+                            <DiscountCountdown days={row.discount_days_left} />
+                          ) : null}
+                        </span>
+                      ) : null}
+                    </td>
+                    <td className="py-2 tabular-nums">{formatDate(row.date, { locale })}</td>
+                    <td className="py-2 tabular-nums">
+                      {row.due_date ? formatDate(row.due_date, { locale }) : ""}
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {formatMoney(row.amount_due, { locale })}
+                    </td>
+                    <td className="py-2 text-end">
+                      <Input
+                        inputMode="decimal"
+                        className="ms-auto w-32 text-end"
+                        aria-label={fm(pm.allocateFor, { invoice: row.number })}
+                        value={amounts[row.id] ?? ""}
+                        onChange={(e) => edit(row.id, e.target.value)}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         <div className="flex flex-wrap justify-end gap-6 text-sm tabular-nums">
           <span data-allocated="">

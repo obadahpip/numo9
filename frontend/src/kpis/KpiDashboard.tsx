@@ -174,7 +174,7 @@ function KpiTile({
         <span className="text-sm font-semibold text-fg">{row.name}</span>
         <span className="flex items-end justify-between gap-3">
           <span
-            className={`text-2xl font-bold tabular-nums ${row.value === null ? "text-fg-muted" : "text-fg"}`}
+            className={`text-2xl font-semibold tracking-tight tabular-nums ${row.value === null ? "text-fg-muted" : "text-fg"}`}
             data-kpi-value=""
           >
             {formatKpiValue(row, row.value, locale, fm)}
@@ -395,59 +395,63 @@ function KpiDetails({
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-fg">{fm(km.trend)}</h3>
         <TrendChart row={shown} fm={fm} />
-        <table className="w-full text-sm">
-          <thead>
-            <tr>
-              <th className="text-start">{fm(km.periodColumn)}</th>
-              <th className="text-end">{fm(km.valueColumn)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.trend.map((point) => (
-              <tr key={point.from}>
-                <td>{range(point)}</td>
-                <td className="text-end tabular-nums">
-                  {formatKpiValue(shown, point.value, locale, fm)}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr>
+                <th className="text-start">{fm(km.periodColumn)}</th>
+                <th className="text-end">{fm(km.valueColumn)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {shown.trend.map((point) => (
+                <tr key={point.from}>
+                  <td>{range(point)}</td>
+                  <td className="text-end tabular-nums">
+                    {formatKpiValue(shown, point.value, locale, fm)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-fg">{fm(km.inputs)}</h3>
-        <table className="w-full text-sm" data-kpi-inputs="">
-          <thead>
-            <tr>
-              <th className="text-start">{fm(km.symbol)}</th>
-              <th className="text-start">{fm(km.source)}</th>
-              <th className="text-end">{fm(km.thisPeriod)}</th>
-              {grid.compare ? <th className="text-end">{fm(km.comparePeriod)}</th> : null}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.inputs.map((input) => (
-              <tr key={input.name}>
-                <td>{input.name}</td>
-                <td>
-                  {input.href ? (
-                    <a href={input.href} className="text-fg-accent underline">
-                      {input.label}
-                    </a>
-                  ) : (
-                    input.label
-                  )}
-                </td>
-                <td className="text-end tabular-nums">{input.value ?? fm(km.na)}</td>
-                {grid.compare ? (
-                  <td className="text-end tabular-nums">
-                    {compareValues.get(input.name) ?? fm(km.na)}
-                  </td>
-                ) : null}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-kpi-inputs="">
+            <thead>
+              <tr>
+                <th className="text-start">{fm(km.symbol)}</th>
+                <th className="text-start">{fm(km.source)}</th>
+                <th className="text-end">{fm(km.thisPeriod)}</th>
+                {grid.compare ? <th className="text-end">{fm(km.comparePeriod)}</th> : null}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {shown.inputs.map((input) => (
+                <tr key={input.name}>
+                  <td>{input.name}</td>
+                  <td>
+                    {input.href ? (
+                      <a href={input.href} className="text-fg-accent underline">
+                        {input.label}
+                      </a>
+                    ) : (
+                      input.label
+                    )}
+                  </td>
+                  <td className="text-end tabular-nums">{input.value ?? fm(km.na)}</td>
+                  {grid.compare ? (
+                    <td className="text-end tabular-nums">
+                      {compareValues.get(input.name) ?? fm(km.na)}
+                    </td>
+                  ) : null}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-fg">{fm(km.threshold)}</h3>
@@ -522,8 +526,8 @@ export function KpiDashboard({
   return (
     <div className="flex flex-col gap-5" data-kpi-dashboard="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-fg">{fm(km.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(km.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(km.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(km.intro)}</p>
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex flex-col gap-1">

@@ -97,7 +97,7 @@ export function PortalDocuments() {
   return (
     <div className="flex flex-col gap-6" data-portal-documents="">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">{fm(pd.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pd.title)}</h1>
         <Link href={`/o/${org}/documents`} className="text-sm underline">
           {fm(pd.allDocuments)}
         </Link>

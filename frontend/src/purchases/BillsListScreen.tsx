@@ -7,6 +7,7 @@
  * a row opens the bill. `?tab=` opens a tab directly (the overview tiles link here).
  */
 import {
+  PageHeader,
   Button,
   DataGrid,
   EmptyState,
@@ -225,23 +226,23 @@ export function BillsListScreen({
 
   return (
     <div className="flex flex-col gap-4" data-bills-list="">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(om.listTitle)}</h1>
-        <div className="flex flex-wrap items-center gap-2">
+      <PageHeader
+        className="mb-0"
+        title={fm(om.listTitle)}
+        actions={
           <Link
             href={orgModuleUrl(org, "purchases")}
-            className="inline-flex min-h-touch-target items-center px-2 text-sm font-semibold text-fg underline"
+            className="inline-flex min-h-touch-target items-center rounded-md px-2 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg lg:pointer-fine:min-h-control-md"
           >
             {fm(om.overviewLink)}
           </Link>
-          <Link
-            href={`${orgModuleUrl(org, "purchases/bills")}/new`}
-            className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
-          >
-            {fm(om.newBill)}
-          </Link>
-        </div>
-      </header>
+        }
+        primaryAction={
+          <Button asChild variant="primary">
+            <Link href={`${orgModuleUrl(org, "purchases/bills")}/new`}>{fm(om.newBill)}</Link>
+          </Button>
+        }
+      />
       <Tabs
         label={fm(om.tabs)}
         value={tab}

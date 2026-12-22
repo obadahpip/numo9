@@ -164,7 +164,7 @@ export function LoginFlow({
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">{fm(messages.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
       <SocialSignIn next={destination} />
       <div className="mt-6">
         {notice === "resetDone" && !problem ? (

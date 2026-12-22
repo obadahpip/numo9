@@ -379,7 +379,7 @@ export function AssetForm({
         <Link href={registerUrl(org)} className="text-sm text-fg-link underline">
           {fm(afm.back)}
         </Link>
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {asset ? fm(afm.title, { number: asset.number, name: asset.name }) : fm(afm.newTitle)}
         </h1>
         {asset ? (

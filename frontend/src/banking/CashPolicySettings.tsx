@@ -99,7 +99,7 @@ export function CashPolicySettings({ org }: { org: string }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-6 p-4">
-      <h1 className="text-2xl font-bold text-fg">{fm(cash.settingsTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(cash.settingsTitle)}</h1>
       <section aria-labelledby={`${ids}-policy`} className="flex flex-col gap-3">
         <h2 id={`${ids}-policy`} className="text-lg font-semibold text-fg">
           {fm(cash.policyHeading)}
@@ -108,61 +108,66 @@ export function CashPolicySettings({ org }: { org: string }) {
         {rows === null ? (
           <Skeleton className="h-40 w-full" />
         ) : (
-          <table className="w-full border-collapse text-sm" data-cash-policies="">
-            <thead>
-              <tr className="border-b border-border text-start">
-                <th scope="col" className="py-2 pe-4 text-start font-semibold">
-                  {fm(cash.colType)}
-                </th>
-                <th scope="col" className="py-2 pe-4 text-start font-semibold">
-                  {fm(cash.colStandard)}
-                </th>
-                <th scope="col" className="py-2 text-start font-semibold">
-                  {fm(cash.colAdviser)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr
-                  key={row.account_type}
-                  className="border-b border-border align-top"
-                  data-policy={row.account_type}
-                >
-                  <th scope="row" className="py-3 pe-4 text-start font-normal">
-                    <span className="font-semibold text-fg">{row.label}</span>
-                    <p className="mt-1 max-w-md text-fg-muted">{row.explanation}</p>
-                    <p className="mt-1 text-xs text-fg-muted">
-                      {fm(cash.defaultIs, {
-                        standard: label(row.default.standard),
-                        adviser: label(row.default.adviser),
-                      })}
-                    </p>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full border-collapse text-sm" data-cash-policies="">
+              <thead>
+                <tr className="border-b border-border text-start">
+                  <th scope="col" className="py-2 pe-4 text-start font-semibold">
+                    {fm(cash.colType)}
                   </th>
-                  {(["standard", "adviser"] as const).map((level) => (
-                    <td key={level} className="py-3 pe-4">
-                      <select
-                        aria-label={fm(level === "standard" ? cash.standardFor : cash.adviserFor, {
-                          type: row.label,
-                        })}
-                        value={row[level]}
-                        onChange={(event) =>
-                          change(row.account_type, level, event.target.value as CashControlAction)
-                        }
-                        className="min-h-touch-target rounded-md border border-border-strong bg-surface px-2 text-sm text-fg"
-                      >
-                        {ACTIONS.map((action) => (
-                          <option key={action} value={action}>
-                            {label(action)}
-                          </option>
-                        ))}
-                      </select>
-                    </td>
-                  ))}
+                  <th scope="col" className="py-2 pe-4 text-start font-semibold">
+                    {fm(cash.colStandard)}
+                  </th>
+                  <th scope="col" className="py-2 text-start font-semibold">
+                    {fm(cash.colAdviser)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr
+                    key={row.account_type}
+                    className="border-b border-border align-top"
+                    data-policy={row.account_type}
+                  >
+                    <th scope="row" className="py-3 pe-4 text-start font-normal">
+                      <span className="font-semibold text-fg">{row.label}</span>
+                      <p className="mt-1 max-w-md text-fg-muted">{row.explanation}</p>
+                      <p className="mt-1 text-xs text-fg-muted">
+                        {fm(cash.defaultIs, {
+                          standard: label(row.default.standard),
+                          adviser: label(row.default.adviser),
+                        })}
+                      </p>
+                    </th>
+                    {(["standard", "adviser"] as const).map((level) => (
+                      <td key={level} className="py-3 pe-4">
+                        <select
+                          aria-label={fm(
+                            level === "standard" ? cash.standardFor : cash.adviserFor,
+                            {
+                              type: row.label,
+                            },
+                          )}
+                          value={row[level]}
+                          onChange={(event) =>
+                            change(row.account_type, level, event.target.value as CashControlAction)
+                          }
+                          className="min-h-touch-target rounded-md border border-border-strong bg-surface px-2 text-sm text-fg"
+                        >
+                          {ACTIONS.map((action) => (
+                            <option key={action} value={action}>
+                              {label(action)}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         <div className="flex flex-wrap items-center gap-3">
           <Button type="button" onClick={() => void save()} disabled={!rows || busy}>

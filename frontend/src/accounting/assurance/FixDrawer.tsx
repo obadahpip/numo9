@@ -213,94 +213,100 @@ export function FixDrawer({ org, locale, finding, onClose, onDrafted }: FixDrawe
                 />
               </label>
             </div>
-            <table className="w-full text-sm" data-fix-lines="">
-              <caption className="pb-1 text-start text-sm font-semibold text-fg">
-                {fm(am.fixLines)}
-              </caption>
-              <thead>
-                <tr className="text-xs text-fg-muted">
-                  <th scope="col" className="w-2/5 py-1 text-start">
-                    {fm(am.account)}
-                  </th>
-                  <th scope="col" className="py-1 text-end">
-                    {fm(am.debit)}
-                  </th>
-                  <th scope="col" className="py-1 text-end">
-                    {fm(am.credit)}
-                  </th>
-                  <th scope="col" className="py-1 text-start">
-                    {fm(am.description)}
-                  </th>
-                  <th scope="col" className="py-1">
-                    <span className="sr-only">{fm(am.lineActions)}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {lines.map((line, index) => {
-                  const n = index + 1;
-                  return (
-                    <tr key={line.key} className="border-t border-border align-top" data-line={n}>
-                      <td className="py-2 pe-2">
-                        <AccountPicker
-                          aria-label={fm(am.accountOfLine, { line: n })}
-                          accounts={pickerAccounts}
-                          context="journal"
-                          value={line.account || null}
-                          disabled={draft !== null}
-                          onChange={(account) => setLine(line.key, { account: account ?? "" })}
-                          typeLabels={accountTypes}
-                          emptyMessage={noAccounts}
-                          placeholder={fm(am.chooseAccount)}
-                        />
-                      </td>
-                      <td className="py-2 pe-2">
-                        <Input
-                          numeric
-                          inputMode="decimal"
-                          aria-label={fm(am.debitOfLine, { line: n })}
-                          value={line.debit}
-                          disabled={draft !== null}
-                          onChange={(e) => setLine(line.key, { debit: e.target.value, credit: "" })}
-                        />
-                      </td>
-                      <td className="py-2 pe-2">
-                        <Input
-                          numeric
-                          inputMode="decimal"
-                          aria-label={fm(am.creditOfLine, { line: n })}
-                          value={line.credit}
-                          disabled={draft !== null}
-                          onChange={(e) => setLine(line.key, { credit: e.target.value, debit: "" })}
-                        />
-                      </td>
-                      <td className="py-2 pe-2">
-                        <Input
-                          aria-label={fm(am.descriptionOfLine, { line: n })}
-                          value={line.description}
-                          maxLength={500}
-                          disabled={draft !== null}
-                          onChange={(e) => setLine(line.key, { description: e.target.value })}
-                        />
-                      </td>
-                      <td className="py-2">
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          aria-label={fm(am.removeLine, { line: n })}
-                          disabled={draft !== null || lines.length <= 2}
-                          onClick={() =>
-                            setLines((current) => current.filter((l) => l.key !== line.key))
-                          }
-                        >
-                          <CloseIcon />
-                        </Button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" data-fix-lines="">
+                <caption className="pb-1 text-start text-sm font-semibold text-fg">
+                  {fm(am.fixLines)}
+                </caption>
+                <thead>
+                  <tr className="text-xs text-fg-muted">
+                    <th scope="col" className="w-2/5 py-1 text-start">
+                      {fm(am.account)}
+                    </th>
+                    <th scope="col" className="py-1 text-end">
+                      {fm(am.debit)}
+                    </th>
+                    <th scope="col" className="py-1 text-end">
+                      {fm(am.credit)}
+                    </th>
+                    <th scope="col" className="py-1 text-start">
+                      {fm(am.description)}
+                    </th>
+                    <th scope="col" className="py-1">
+                      <span className="sr-only">{fm(am.lineActions)}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lines.map((line, index) => {
+                    const n = index + 1;
+                    return (
+                      <tr key={line.key} className="border-t border-border align-top" data-line={n}>
+                        <td className="py-2 pe-2">
+                          <AccountPicker
+                            aria-label={fm(am.accountOfLine, { line: n })}
+                            accounts={pickerAccounts}
+                            context="journal"
+                            value={line.account || null}
+                            disabled={draft !== null}
+                            onChange={(account) => setLine(line.key, { account: account ?? "" })}
+                            typeLabels={accountTypes}
+                            emptyMessage={noAccounts}
+                            placeholder={fm(am.chooseAccount)}
+                          />
+                        </td>
+                        <td className="py-2 pe-2">
+                          <Input
+                            numeric
+                            inputMode="decimal"
+                            aria-label={fm(am.debitOfLine, { line: n })}
+                            value={line.debit}
+                            disabled={draft !== null}
+                            onChange={(e) =>
+                              setLine(line.key, { debit: e.target.value, credit: "" })
+                            }
+                          />
+                        </td>
+                        <td className="py-2 pe-2">
+                          <Input
+                            numeric
+                            inputMode="decimal"
+                            aria-label={fm(am.creditOfLine, { line: n })}
+                            value={line.credit}
+                            disabled={draft !== null}
+                            onChange={(e) =>
+                              setLine(line.key, { credit: e.target.value, debit: "" })
+                            }
+                          />
+                        </td>
+                        <td className="py-2 pe-2">
+                          <Input
+                            aria-label={fm(am.descriptionOfLine, { line: n })}
+                            value={line.description}
+                            maxLength={500}
+                            disabled={draft !== null}
+                            onChange={(e) => setLine(line.key, { description: e.target.value })}
+                          />
+                        </td>
+                        <td className="py-2">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            aria-label={fm(am.removeLine, { line: n })}
+                            disabled={draft !== null || lines.length <= 2}
+                            onClick={() =>
+                              setLines((current) => current.filter((l) => l.key !== line.key))
+                            }
+                          >
+                            <CloseIcon />
+                          </Button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Button
                 size="sm"

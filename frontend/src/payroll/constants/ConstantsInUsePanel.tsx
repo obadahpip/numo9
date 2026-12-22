@@ -222,5 +222,5 @@ export function ConstantsInUsePanel({ org, payDate, province, fixed = false }: R
 
 export function PayrollSettingsHeading() {
   const fm = useFormatMessage();
-  return <h1 className="text-2xl font-semibold text-fg">{fm(cm.settingsTitle)}</h1>;
+  return <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(cm.settingsTitle)}</h1>;
 }

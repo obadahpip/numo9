@@ -102,7 +102,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
     <div className="flex flex-col gap-5" data-batch-screen="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold text-fg">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
             {fm(pbm.batchTitle, {
               method: batch.method,
               date: formatDate(batch.payment_date, { locale }),
@@ -174,7 +174,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
         {batch.method === "cheque" && batch.cheques.length > 0 ? (
           <Link
             href={`${chequesUrl(org)}?batch=${batch.id}`}
-            className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
+            className="inline-flex min-h-touch-target items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold whitespace-nowrap transition-colors lg:pointer-fine:min-h-control-md border-border-strong bg-surface text-fg hover:bg-surface-muted"
           >
             {fm(pbm.printCheques)}
           </Link>
@@ -219,50 +219,54 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
       <p role="status" className="text-sm text-fg-success">
         {notice}
       </p>
-      <table className="w-full text-sm" data-payments="">
-        <caption className="text-start font-semibold text-fg">
-          {fm(pbm.paymentsCaption, { count: live.length })}
-        </caption>
-        <thead>
-          <tr className="text-xs text-fg-muted">
-            <th scope="col" className="py-1 text-start">
-              {fm(pbm.bill)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(pbm.supplier)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(pbm.paymentStatus)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(pbm.discountColumn)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(pbm.payAmount)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {batch.payments.map((p) => (
-            <tr key={p.id} className="border-t border-border" data-payment={p.id}>
-              <td className="py-2">
-                <Link href={p.bill.url} className="text-fg-link underline">
-                  {p.bill.number || p.bill.supplier_invoice_no}
-                </Link>
-                {p.cheque ? (
-                  <span className="ms-2 text-xs text-fg-muted">
-                    {fm(pbm.chequeNumber, { number: p.cheque })}
-                  </span>
-                ) : null}
-              </td>
-              <td className="py-2">{p.supplier.name}</td>
-              <td className="py-2">{fm(pbm.paymentState, { status: p.status })}</td>
-              <td className="py-2 text-end tabular-nums">{formatMoney(p.discount, { locale })}</td>
-              <td className="py-2 text-end tabular-nums">{formatMoney(p.amount, { locale })}</td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" data-payments="">
+          <caption className="text-start font-semibold text-fg">
+            {fm(pbm.paymentsCaption, { count: live.length })}
+          </caption>
+          <thead>
+            <tr className="text-xs text-fg-muted">
+              <th scope="col" className="py-1 text-start">
+                {fm(pbm.bill)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(pbm.supplier)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(pbm.paymentStatus)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(pbm.discountColumn)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(pbm.payAmount)}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {batch.payments.map((p) => (
+              <tr key={p.id} className="border-t border-border" data-payment={p.id}>
+                <td className="py-2">
+                  <Link href={p.bill.url} className="text-fg-link underline">
+                    {p.bill.number || p.bill.supplier_invoice_no}
+                  </Link>
+                  {p.cheque ? (
+                    <span className="ms-2 text-xs text-fg-muted">
+                      {fm(pbm.chequeNumber, { number: p.cheque })}
+                    </span>
+                  ) : null}
+                </td>
+                <td className="py-2">{p.supplier.name}</td>
+                <td className="py-2">{fm(pbm.paymentState, { status: p.status })}</td>
+                <td className="py-2 text-end tabular-nums">
+                  {formatMoney(p.discount, { locale })}
+                </td>
+                <td className="py-2 text-end tabular-nums">{formatMoney(p.amount, { locale })}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

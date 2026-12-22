@@ -15,7 +15,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 export const INPUT_BASE =
-  "min-h-touch-target w-full rounded-md border bg-surface px-3 text-sm text-fg " +
+  // 44 px for touch; 36 px with a mouse on wide screens, matching the buttons (Z-02-T03).
+  "min-h-touch-target w-full rounded-md border bg-surface px-3 text-sm text-fg lg:pointer-fine:min-h-control-md " +
   "placeholder:text-fg-subtle disabled:cursor-not-allowed disabled:bg-surface-muted " +
   "disabled:text-fg-disabled read-only:bg-surface-subtle";
 

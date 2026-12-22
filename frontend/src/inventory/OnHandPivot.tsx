@@ -160,8 +160,8 @@ export function OnHandPivot({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-stock-pivot="">
       <div>
-        <h1 className="text-2xl font-semibold text-fg">{fm(sm.pivotTitle)}</h1>
-        <p className="text-sm text-fg-muted">{fm(sm.pivotIntro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(sm.pivotTitle)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(sm.pivotIntro)}</p>
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <label className={field}>

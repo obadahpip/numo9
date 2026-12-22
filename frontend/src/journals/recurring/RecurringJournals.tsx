@@ -159,53 +159,55 @@ export function RecurringJournals({ org, initial }: Readonly<{ org: string; init
   return (
     <div className="flex flex-col gap-6 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(rm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rm.title)}</h1>
         <Button onClick={() => setEditing("new")}>{fm(rm.add)}</Button>
       </div>
       {items && items.length === 0 && editing === null ? (
         <EmptyState title={fm(rm.emptyTitle)} body={fm(rm.emptyBody)} />
       ) : null}
       {items && items.length > 0 ? (
-        <table className="w-full text-sm" data-recurring-list="">
-          <caption className="sr-only">{fm(rm.title)}</caption>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(rm.name)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rm.schedule)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rm.nextRun)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(rm.mode)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((t) => (
-              <tr key={t.id} className="border-t border-border">
-                <td className="flex flex-wrap items-center gap-2 py-2">
-                  <button
-                    type="button"
-                    className="font-medium text-fg-link underline"
-                    onClick={() => setEditing(t.id)}
-                  >
-                    {t.name}
-                  </button>
-                  {t.paused ? <Badge tone="warning">{fm(rm.paused)}</Badge> : null}
-                </td>
-                <td className="py-2">{schedule(t)}</td>
-                <td className="py-2">
-                  {t.next_run ? formatDate(t.next_run, { locale }) : fm(rm.finished)}
-                </td>
-                <td className="py-2">{fm(rm.modeName, { mode: t.mode })}</td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" data-recurring-list="">
+            <caption className="sr-only">{fm(rm.title)}</caption>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(rm.name)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rm.schedule)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rm.nextRun)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(rm.mode)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.map((t) => (
+                <tr key={t.id} className="border-t border-border">
+                  <td className="flex flex-wrap items-center gap-2 py-2">
+                    <button
+                      type="button"
+                      className="font-medium text-fg-link underline"
+                      onClick={() => setEditing(t.id)}
+                    >
+                      {t.name}
+                    </button>
+                    {t.paused ? <Badge tone="warning">{fm(rm.paused)}</Badge> : null}
+                  </td>
+                  <td className="py-2">{schedule(t)}</td>
+                  <td className="py-2">
+                    {t.next_run ? formatDate(t.next_run, { locale }) : fm(rm.finished)}
+                  </td>
+                  <td className="py-2">{fm(rm.modeName, { mode: t.mode })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
       {editing !== null ? (
         <RecurringEditor
@@ -432,70 +434,74 @@ export function RecurringEditor({
         </section>
       </fieldset>
 
-      <table className="w-full text-sm">
-        <caption className="pb-2 text-start text-sm font-semibold text-fg">{fm(rm.lines)}</caption>
-        <thead>
-          <tr className="text-xs text-fg-muted">
-            <th scope="col" className="w-2/5 py-1 text-start">
-              {fm(rm.account)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(rm.debit)}
-            </th>
-            <th scope="col" className="py-1 text-end">
-              {fm(rm.credit)}
-            </th>
-            <th scope="col" className="py-1 text-start">
-              {fm(rm.description)}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {draft.lines.map((line, index) => {
-            const n = index + 1;
-            return (
-              <tr key={index} className="border-t border-border align-top">
-                <td className="py-2 pe-2">
-                  <AccountPicker
-                    aria-label={fm(rm.accountOfLine, { line: n })}
-                    accounts={pickers}
-                    context="journal"
-                    value={line.account || null}
-                    onChange={(account) => setLine(index, { account: account ?? "" })}
-                    typeLabels={accountTypes}
-                    emptyMessage={noAccounts}
-                  />
-                </td>
-                <td className="py-2 pe-2">
-                  <Input
-                    numeric
-                    inputMode="decimal"
-                    aria-label={fm(rm.debitOfLine, { line: n })}
-                    value={line.debit}
-                    onChange={(e) => setLine(index, { debit: e.target.value, credit: "" })}
-                  />
-                </td>
-                <td className="py-2 pe-2">
-                  <Input
-                    numeric
-                    inputMode="decimal"
-                    aria-label={fm(rm.creditOfLine, { line: n })}
-                    value={line.credit}
-                    onChange={(e) => setLine(index, { credit: e.target.value, debit: "" })}
-                  />
-                </td>
-                <td className="py-2">
-                  <Input
-                    aria-label={fm(rm.descriptionOfLine, { line: n })}
-                    value={line.description ?? ""}
-                    onChange={(e) => setLine(index, { description: e.target.value })}
-                  />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm">
+          <caption className="pb-2 text-start text-sm font-semibold text-fg">
+            {fm(rm.lines)}
+          </caption>
+          <thead>
+            <tr className="text-xs text-fg-muted">
+              <th scope="col" className="w-2/5 py-1 text-start">
+                {fm(rm.account)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(rm.debit)}
+              </th>
+              <th scope="col" className="py-1 text-end">
+                {fm(rm.credit)}
+              </th>
+              <th scope="col" className="py-1 text-start">
+                {fm(rm.description)}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {draft.lines.map((line, index) => {
+              const n = index + 1;
+              return (
+                <tr key={index} className="border-t border-border align-top">
+                  <td className="py-2 pe-2">
+                    <AccountPicker
+                      aria-label={fm(rm.accountOfLine, { line: n })}
+                      accounts={pickers}
+                      context="journal"
+                      value={line.account || null}
+                      onChange={(account) => setLine(index, { account: account ?? "" })}
+                      typeLabels={accountTypes}
+                      emptyMessage={noAccounts}
+                    />
+                  </td>
+                  <td className="py-2 pe-2">
+                    <Input
+                      numeric
+                      inputMode="decimal"
+                      aria-label={fm(rm.debitOfLine, { line: n })}
+                      value={line.debit}
+                      onChange={(e) => setLine(index, { debit: e.target.value, credit: "" })}
+                    />
+                  </td>
+                  <td className="py-2 pe-2">
+                    <Input
+                      numeric
+                      inputMode="decimal"
+                      aria-label={fm(rm.creditOfLine, { line: n })}
+                      value={line.credit}
+                      onChange={(e) => setLine(index, { credit: e.target.value, debit: "" })}
+                    />
+                  </td>
+                  <td className="py-2">
+                    <Input
+                      aria-label={fm(rm.descriptionOfLine, { line: n })}
+                      value={line.description ?? ""}
+                      onChange={(e) => setLine(index, { description: e.target.value })}
+                    />
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button
           variant="secondary"

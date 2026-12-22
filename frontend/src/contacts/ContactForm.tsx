@@ -310,7 +310,7 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
         {fm(fmsg.back)}
       </a>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {contact ? contact.display_name : fm(fmsg.newTitle)}
         </h1>
         {contact ? (

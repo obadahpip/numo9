@@ -325,8 +325,8 @@ export function GifiMapper({
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-          <p className="text-fg-muted">{fm(m.intro)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span aria-live="polite" data-testid="gifi-unmapped">
@@ -370,49 +370,53 @@ export function GifiMapper({
             {shown.length === 0 ? (
               <p className="text-fg-muted">{fm(m.noAccounts)}</p>
             ) : (
-              <table className="w-full text-sm">
-                <caption className="sr-only">{fm(m.accountsCaption)}</caption>
-                <thead>
-                  <tr className="border-b border-border-strong text-start">
-                    <th scope="col" className="w-8 py-2">
-                      <Checkbox
-                        checked={allShownSelected}
-                        onCheckedChange={(value) =>
-                          setSelected(value === true ? new Set(shown.map((a) => a.id)) : new Set())
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full text-sm">
+                  <caption className="sr-only">{fm(m.accountsCaption)}</caption>
+                  <thead>
+                    <tr className="border-b border-border-strong text-start">
+                      <th scope="col" className="w-8 py-2">
+                        <Checkbox
+                          checked={allShownSelected}
+                          onCheckedChange={(value) =>
+                            setSelected(
+                              value === true ? new Set(shown.map((a) => a.id)) : new Set(),
+                            )
+                          }
+                          aria-label={fm(m.selectAll)}
+                        />
+                      </th>
+                      <th scope="col" className="py-2 text-start">
+                        {fm(m.colAccount)}
+                      </th>
+                      <th scope="col" className="py-2 text-start">
+                        {fm(m.colGifi)}
+                      </th>
+                      <th scope="col" className="py-2 text-end">
+                        {fm(m.colBalance)}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {shown.map((account) => (
+                      <AccountRow
+                        key={account.id}
+                        account={account}
+                        checked={selected.has(account.id)}
+                        dragIds={() => [...selected]}
+                        onCheck={(value) =>
+                          setSelected((current) => {
+                            const next = new Set(current);
+                            if (value) next.add(account.id);
+                            else next.delete(account.id);
+                            return next;
+                          })
                         }
-                        aria-label={fm(m.selectAll)}
                       />
-                    </th>
-                    <th scope="col" className="py-2 text-start">
-                      {fm(m.colAccount)}
-                    </th>
-                    <th scope="col" className="py-2 text-start">
-                      {fm(m.colGifi)}
-                    </th>
-                    <th scope="col" className="py-2 text-end">
-                      {fm(m.colBalance)}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {shown.map((account) => (
-                    <AccountRow
-                      key={account.id}
-                      account={account}
-                      checked={selected.has(account.id)}
-                      dragIds={() => [...selected]}
-                      onCheck={(value) =>
-                        setSelected((current) => {
-                          const next = new Set(current);
-                          if (value) next.add(account.id);
-                          else next.delete(account.id);
-                          return next;
-                        })
-                      }
-                    />
-                  ))}
-                </tbody>
-              </table>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </section>
           <section className="flex flex-col gap-3" aria-labelledby="gifi-codes-heading">

@@ -441,10 +441,10 @@ export function PaymentTermsScreen({ org }: Readonly<{ org: string }>) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
             {fm(tm.title)}
           </h1>
-          <p className="text-sm text-fg-muted">{fm(tm.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.intro)}</p>
         </div>
         <Button
           variant="primary"
@@ -480,50 +480,52 @@ export function PaymentTermsScreen({ org }: Readonly<{ org: string }>) {
         />
       ) : null}
       {terms ? (
-        <table aria-labelledby={`${ids}-title`} className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className="py-2 pr-4 font-semibold">
-                {fm(tm.colName)}
-              </th>
-              <th scope="col" className="py-2 pr-4 font-semibold">
-                {fm(tm.colSummary)}
-              </th>
-              <th scope="col" className="py-2 pr-4 font-semibold">
-                {fm(tm.colStatus)}
-              </th>
-              <td />
-            </tr>
-          </thead>
-          <tbody>
-            {terms.map((term) => (
-              <tr key={term.id} className="border-b border-border" data-term-row={term.id}>
-                <th scope="row" className="py-2 pr-4 font-semibold">
-                  {term.name}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table aria-labelledby={`${ids}-title`} className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-2 pr-4 font-semibold">
+                  {fm(tm.colName)}
                 </th>
-                <td className="py-2 pr-4">{term.summary[language] ?? term.summary["en-ca"]}</td>
-                <td className="py-2 pr-4">
-                  {term.status === "active" ? fm(tm.active) : fm(tm.archived)}
-                </td>
-                <td className="flex flex-wrap justify-end gap-2 py-2">
-                  <Button
-                    variant="secondary"
-                    aria-label={fm(tm.edit, { name: term.name })}
-                    onClick={() => {
-                      setStatus("");
-                      setEditing(term);
-                    }}
-                  >
-                    {fm(tm.editButton)}
-                  </Button>
-                  <Button variant="secondary" onClick={() => void toggle(term)}>
-                    {term.status === "active" ? fm(tm.archive) : fm(tm.restore)}
-                  </Button>
-                </td>
+                <th scope="col" className="py-2 pr-4 font-semibold">
+                  {fm(tm.colSummary)}
+                </th>
+                <th scope="col" className="py-2 pr-4 font-semibold">
+                  {fm(tm.colStatus)}
+                </th>
+                <td />
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {terms.map((term) => (
+                <tr key={term.id} className="border-b border-border" data-term-row={term.id}>
+                  <th scope="row" className="py-2 pr-4 font-semibold">
+                    {term.name}
+                  </th>
+                  <td className="py-2 pr-4">{term.summary[language] ?? term.summary["en-ca"]}</td>
+                  <td className="py-2 pr-4">
+                    {term.status === "active" ? fm(tm.active) : fm(tm.archived)}
+                  </td>
+                  <td className="flex flex-wrap justify-end gap-2 py-2">
+                    <Button
+                      variant="secondary"
+                      aria-label={fm(tm.edit, { name: term.name })}
+                      onClick={() => {
+                        setStatus("");
+                        setEditing(term);
+                      }}
+                    >
+                      {fm(tm.editButton)}
+                    </Button>
+                    <Button variant="secondary" onClick={() => void toggle(term)}>
+                      {term.status === "active" ? fm(tm.archive) : fm(tm.restore)}
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );

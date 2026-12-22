@@ -221,7 +221,7 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
   return (
     <div className="flex flex-col gap-6 p-6" data-pack-builder="">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{pack.name}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{pack.name}</h1>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={() => void save()}>
             {fm(pb.save)}
@@ -533,72 +533,78 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
         {runs.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(pb.noRuns)}</p>
         ) : (
-          <table className="w-full text-sm" data-runs="">
-            <thead>
-              <tr className="border-b border-border-strong text-xs text-fg-muted">
-                <th scope="col" className="py-2 text-start">
-                  {fm(pb.colGenerated)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(pb.colPeriod)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(pb.colBook)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(pb.colSnapshot)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(pb.colStatus)}
-                </th>
-                <th scope="col" className="py-2 text-end">
-                  {fm(pb.colPages)}
-                </th>
-                <th scope="col" className="py-2" />
-              </tr>
-            </thead>
-            <tbody>
-              {runs.map((run) => (
-                <tr key={run.id} className="border-t border-border" data-run={run.state}>
-                  <td className="py-2">
-                    {run.created_at ? formatDate(run.created_at.slice(0, 10), { locale }) : ""}
-                  </td>
-                  <td className="py-2">
-                    {fm(pb.period, {
-                      from: formatDate(run.params.date_from, { locale }),
-                      to: formatDate(run.params.date_to, { locale }),
-                    })}
-                  </td>
-                  <td className="py-2">
-                    {fm(run.params.book === "tax" ? pb.bookTax : pb.bookAccounting)}
-                  </td>
-                  <td className="py-2">
-                    {run.snapshot_at
-                      ? new Date(run.snapshot_at).toLocaleString(locale)
-                      : fm(pb.none)}
-                  </td>
-                  <td className="py-2" data-status={run.status}>
-                    {status(run)}
-                  </td>
-                  <td className="py-2 text-end">{run.pages ?? ""}</td>
-                  <td className="py-2 text-end">
-                    {run.status === "succeeded" ? (
-                      <span className="inline-flex gap-2">
-                        <a className="underline" href={packsApi.fileUrl(org, run.id)} download>
-                          {fm(pb.download)}
-                        </a>
-                        {run.state === "draft" ? (
-                          <Button size="sm" variant="secondary" onClick={() => setPublishing(run)}>
-                            {fm(pb.publish)}
-                          </Button>
-                        ) : null}
-                      </span>
-                    ) : null}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-runs="">
+              <thead>
+                <tr className="border-b border-border-strong text-xs text-fg-muted">
+                  <th scope="col" className="py-2 text-start">
+                    {fm(pb.colGenerated)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(pb.colPeriod)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(pb.colBook)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(pb.colSnapshot)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(pb.colStatus)}
+                  </th>
+                  <th scope="col" className="py-2 text-end">
+                    {fm(pb.colPages)}
+                  </th>
+                  <th scope="col" className="py-2" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {runs.map((run) => (
+                  <tr key={run.id} className="border-t border-border" data-run={run.state}>
+                    <td className="py-2">
+                      {run.created_at ? formatDate(run.created_at.slice(0, 10), { locale }) : ""}
+                    </td>
+                    <td className="py-2">
+                      {fm(pb.period, {
+                        from: formatDate(run.params.date_from, { locale }),
+                        to: formatDate(run.params.date_to, { locale }),
+                      })}
+                    </td>
+                    <td className="py-2">
+                      {fm(run.params.book === "tax" ? pb.bookTax : pb.bookAccounting)}
+                    </td>
+                    <td className="py-2">
+                      {run.snapshot_at
+                        ? new Date(run.snapshot_at).toLocaleString(locale)
+                        : fm(pb.none)}
+                    </td>
+                    <td className="py-2" data-status={run.status}>
+                      {status(run)}
+                    </td>
+                    <td className="py-2 text-end">{run.pages ?? ""}</td>
+                    <td className="py-2 text-end">
+                      {run.status === "succeeded" ? (
+                        <span className="inline-flex gap-2">
+                          <a className="underline" href={packsApi.fileUrl(org, run.id)} download>
+                            {fm(pb.download)}
+                          </a>
+                          {run.state === "draft" ? (
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              onClick={() => setPublishing(run)}
+                            >
+                              {fm(pb.publish)}
+                            </Button>
+                          ) : null}
+                        </span>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 

@@ -149,7 +149,7 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="time-approvals-title">
-      <h1 id="time-approvals-title" className="text-2xl font-bold">
+      <h1 id="time-approvals-title" className="text-2xl font-semibold tracking-tight text-fg">
         {fm(am.title)}
       </h1>
       <div className="flex flex-wrap items-center gap-3">

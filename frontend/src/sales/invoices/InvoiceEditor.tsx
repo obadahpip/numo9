@@ -35,7 +35,11 @@ import { contactsApi, type ContactSummary } from "@/contacts/api";
 import { DocumentWarnings } from "@/documents/DocumentWarnings";
 import { useDocumentLinesLabels, useDocumentTotalsLabels } from "@/documents/labels";
 import { TaxNotices } from "@/documents/TaxNotices";
-import { useDocumentCalculation, type MirrorTaxCode } from "@/documents/useDocumentCalculation";
+import {
+  savedCalculation,
+  useDocumentCalculation,
+  type MirrorTaxCode,
+} from "@/documents/useDocumentCalculation";
 import { useTaxDefaults } from "@/documents/useTaxDefaults";
 import { filesApi } from "@/files/api";
 import { uploadFile } from "@/files/upload";
@@ -302,6 +306,12 @@ export function InvoiceEditor({
   });
 
   const editable = !invoice || invoice.status === "draft" || revising;
+  // A posted invoice shows the figures it was saved with (no wait on tax codes, bug: $0 tax).
+  const shown =
+    !editable && invoice && invoice.taxes
+      ? savedCalculation({ ...invoice, taxes: invoice.taxes })
+      : calculation;
+
   const taxDefaults = useTaxDefaults({
     org,
     side: "sales",
@@ -445,7 +455,7 @@ export function InvoiceEditor({
       noValidate
     >
       <div className="flex flex-wrap items-center gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {invoice?.number
             ? fm(im.title, { number: invoice.number_display || invoice.number })
             : invoice
@@ -531,7 +541,7 @@ export function InvoiceEditor({
         date={date}
         accounts={pickerAccounts}
         taxCodes={pickerCodes}
-        amounts={calculation.amounts}
+        amounts={shown.amounts}
         accountDefaults={accountDefaults}
         taxWhy={taxDefaults.taxWhy}
         taxAuto={taxDefaults.taxAuto}
@@ -625,15 +635,15 @@ export function InvoiceEditor({
           </section>
         </div>
         <div className="flex flex-col gap-2 xl:w-96">
-          <DocumentWarnings warnings={calculation.warnings} />
+          <DocumentWarnings warnings={shown.warnings} />
           <TaxNotices notices={taxDefaults.notices} />
           <DocumentTotals
-            value={calculation.totals}
+            value={shown.totals}
             discountType="none"
             discountValue="0"
             noDiscount
             readOnly
-            pending={calculation.pending}
+            pending={shown.pending}
             labels={totalsLabels}
             locale={locale}
           />

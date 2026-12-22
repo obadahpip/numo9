@@ -68,85 +68,87 @@ export function UnitCatalogue({
           <h2 id={`units-${group.dimension}`} className="mb-2 text-base font-semibold text-fg">
             {labels.dimensions[group.dimension]}
           </h2>
-          <table className="w-full text-sm" data-dimension={group.dimension}>
-            <thead>
-              <tr className="border-b border-border text-fg-muted">
-                <th scope="col" className="py-2 text-start">
-                  {labels.code}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {labels.name}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {labels.kind}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {labels.inUse}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {labels.conversions}
-                </th>
-                <th scope="col" className="py-2 text-end">
-                  <span className="sr-only">{labels.actions}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {group.units.map((unit) => {
-                const used = unit.inUse && (unit.inUse.items > 0 || unit.inUse.lines > 0);
-                return (
-                  <tr key={unit.id} className="border-b border-border" data-unit={unit.code}>
-                    <td className="py-2 font-mono" translate="no">
-                      {unit.code}
-                    </td>
-                    <td className="py-2">{unit.name}</td>
-                    <td className="py-2">
-                      <Badge tone={unit.isSystem ? "neutral" : "info"}>
-                        {unit.isSystem ? labels.system : labels.custom}
-                      </Badge>
-                    </td>
-                    <td className="py-2">
-                      {used && unit.inUse ? (
-                        <Badge
-                          tone="accent"
-                          data-in-use=""
-                          title={labels.inUseDetail(unit.inUse.items, unit.inUse.lines)}
-                          aria-label={labels.inUseDetail(unit.inUse.items, unit.inUse.lines)}
-                        >
-                          {labels.items(unit.inUse.items)}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-dimension={group.dimension}>
+              <thead>
+                <tr className="border-b border-border text-fg-muted">
+                  <th scope="col" className="py-2 text-start">
+                    {labels.code}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {labels.name}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {labels.kind}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {labels.inUse}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {labels.conversions}
+                  </th>
+                  <th scope="col" className="py-2 text-end">
+                    <span className="sr-only">{labels.actions}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.units.map((unit) => {
+                  const used = unit.inUse && (unit.inUse.items > 0 || unit.inUse.lines > 0);
+                  return (
+                    <tr key={unit.id} className="border-b border-border" data-unit={unit.code}>
+                      <td className="py-2 font-mono" translate="no">
+                        {unit.code}
+                      </td>
+                      <td className="py-2">{unit.name}</td>
+                      <td className="py-2">
+                        <Badge tone={unit.isSystem ? "neutral" : "info"}>
+                          {unit.isSystem ? labels.system : labels.custom}
                         </Badge>
-                      ) : (
-                        <span className="text-fg-muted">{labels.notInUse}</span>
-                      )}
-                    </td>
-                    <td className="py-2 tabular-nums">{unit.conversions.join(" · ")}</td>
-                    <td className="py-2 text-end whitespace-nowrap">
-                      {!readOnly && onEdit ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          aria-label={labels.editUnit(unit.code)}
-                          onClick={() => onEdit(unit)}
-                        >
-                          {labels.edit}
-                        </Button>
-                      ) : null}
-                      {!readOnly && onDelete ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          aria-label={labels.deleteUnit(unit.code)}
-                          onClick={() => onDelete(unit)}
-                        >
-                          {labels.delete}
-                        </Button>
-                      ) : null}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="py-2">
+                        {used && unit.inUse ? (
+                          <Badge
+                            tone="accent"
+                            data-in-use=""
+                            title={labels.inUseDetail(unit.inUse.items, unit.inUse.lines)}
+                            aria-label={labels.inUseDetail(unit.inUse.items, unit.inUse.lines)}
+                          >
+                            {labels.items(unit.inUse.items)}
+                          </Badge>
+                        ) : (
+                          <span className="text-fg-muted">{labels.notInUse}</span>
+                        )}
+                      </td>
+                      <td className="py-2 tabular-nums">{unit.conversions.join(" · ")}</td>
+                      <td className="py-2 text-end whitespace-nowrap">
+                        {!readOnly && onEdit ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            aria-label={labels.editUnit(unit.code)}
+                            onClick={() => onEdit(unit)}
+                          >
+                            {labels.edit}
+                          </Button>
+                        ) : null}
+                        {!readOnly && onDelete ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            aria-label={labels.deleteUnit(unit.code)}
+                            onClick={() => onDelete(unit)}
+                          >
+                            {labels.delete}
+                          </Button>
+                        ) : null}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </section>
       ))}
     </div>

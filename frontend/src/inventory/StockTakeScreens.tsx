@@ -130,7 +130,7 @@ export function StockTakeList({
   return (
     <div className="flex flex-col gap-4" data-stock-take-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(stm.listTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(stm.listTitle)}</h1>
         <Dialog
           open={open}
           onOpenChange={setOpen}

@@ -100,7 +100,7 @@ export function ClassificationScreen({ org, workerId }: { org: string; workerId:
   return (
     <div className="flex flex-col gap-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(cqm.title, { name })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(cqm.title, { name })}</h1>
         <a className="text-sm text-fg-accent-strong underline" href={workerUrl(org, workerId)}>
           {fm(cqm.back)}
         </a>

@@ -90,7 +90,7 @@ function DemoBarContent({ org }: { org: string }) {
       >
         {fm(dm.tag)}
       </span>
-      <p className="min-w-0 flex-1">{fm(dm.text)}</p>
+      <p className="min-w-0 flex-1 basis-64">{fm(dm.text)}</p>
       <Button size="sm" onClick={() => setDialog("reset")}>
         {fm(dm.reset)}
       </Button>

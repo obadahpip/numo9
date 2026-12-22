@@ -162,78 +162,82 @@ export function InvoiceReminders({
             </p>
           ) : null}
           {state.steps.length ? (
-            <table className="w-full text-sm" data-reminder-steps="">
-              <caption className="text-left font-semibold text-fg">{fm(rem.stepsTitle)}</caption>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm" data-reminder-steps="">
+                <caption className="text-left font-semibold text-fg">{fm(rem.stepsTitle)}</caption>
+                <thead>
+                  <tr className="text-left text-xs text-fg-muted">
+                    <th scope="col">{fm(rem.colStep)}</th>
+                    <th scope="col">{fm(rem.colDay)}</th>
+                    <th scope="col">{fm(rem.colStatus)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {state.steps.map((s) => (
+                    <tr key={s.id ?? s.offset_days} data-step-state={s.state}>
+                      <td>{stepWhen(fm, s.offset_days)}</td>
+                      <td>{day(s.day)}</td>
+                      <td>
+                        {s.state === "skipped" && s.reason
+                          ? fm(rem.skippedBecause, { reason: reasonText(fm, s.reason) })
+                          : stateLabel(fm, s.state)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-reminder-log="">
+              <caption className="text-left font-semibold text-fg">{fm(rem.logTitle)}</caption>
               <thead>
                 <tr className="text-left text-xs text-fg-muted">
                   <th scope="col">{fm(rem.colStep)}</th>
                   <th scope="col">{fm(rem.colDay)}</th>
                   <th scope="col">{fm(rem.colStatus)}</th>
+                  <th scope="col">{fm(rem.colTo)}</th>
+                  <th scope="col" className="text-right">
+                    {fm(rem.colAmount)}
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {state.steps.map((s) => (
-                  <tr key={s.id ?? s.offset_days} data-step-state={s.state}>
-                    <td>{stepWhen(fm, s.offset_days)}</td>
-                    <td>{day(s.day)}</td>
-                    <td>
-                      {s.state === "skipped" && s.reason
-                        ? fm(rem.skippedBecause, { reason: reasonText(fm, s.reason) })
-                        : stateLabel(fm, s.state)}
+                {state.log.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="text-fg-muted">
+                      {fm(rem.logEmpty)}
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  state.log.map((entry) => (
+                    <tr key={entry.id} data-log-status={entry.status}>
+                      <td>{stepWhen(fm, entry.offset_days)}</td>
+                      <td>{day(entry.scheduled_for)}</td>
+                      <td>
+                        <span data-log-outcome="">
+                          {entry.status === "skipped" && entry.reason
+                            ? fm(rem.skippedBecause, { reason: reasonText(fm, entry.reason) })
+                            : stateLabel(fm, entry.status)}
+                        </span>
+                        {entry.escalations.length ? (
+                          <span className="block text-xs text-fg-muted">
+                            {fm(rem.escalated, {
+                              actions: entry.escalations
+                                .map((a) => escalationLabel(fm, a))
+                                .join(", "),
+                            })}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="break-all">{entry.recipients.join(", ")}</td>
+                      <td className="text-right tabular-nums">{money(entry.amount_due)}</td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
-          ) : null}
-          <table className="w-full text-sm" data-reminder-log="">
-            <caption className="text-left font-semibold text-fg">{fm(rem.logTitle)}</caption>
-            <thead>
-              <tr className="text-left text-xs text-fg-muted">
-                <th scope="col">{fm(rem.colStep)}</th>
-                <th scope="col">{fm(rem.colDay)}</th>
-                <th scope="col">{fm(rem.colStatus)}</th>
-                <th scope="col">{fm(rem.colTo)}</th>
-                <th scope="col" className="text-right">
-                  {fm(rem.colAmount)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {state.log.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="text-fg-muted">
-                    {fm(rem.logEmpty)}
-                  </td>
-                </tr>
-              ) : (
-                state.log.map((entry) => (
-                  <tr key={entry.id} data-log-status={entry.status}>
-                    <td>{stepWhen(fm, entry.offset_days)}</td>
-                    <td>{day(entry.scheduled_for)}</td>
-                    <td>
-                      <span data-log-outcome="">
-                        {entry.status === "skipped" && entry.reason
-                          ? fm(rem.skippedBecause, { reason: reasonText(fm, entry.reason) })
-                          : stateLabel(fm, entry.status)}
-                      </span>
-                      {entry.escalations.length ? (
-                        <span className="block text-xs text-fg-muted">
-                          {fm(rem.escalated, {
-                            actions: entry.escalations
-                              .map((a) => escalationLabel(fm, a))
-                              .join(", "),
-                          })}
-                        </span>
-                      ) : null}
-                    </td>
-                    <td className="break-all">{entry.recipients.join(", ")}</td>
-                    <td className="text-right tabular-nums">{money(entry.amount_due)}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+          </div>
         </>
       )}
     </section>

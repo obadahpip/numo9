@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { AppShell, Breadcrumbs } from "./AppShell";
+import { AppShell, Breadcrumbs, type ShellNavSection } from "./AppShell";
 import { sampleShell } from "./fixtures";
 
 function renderShell(overrides: Partial<typeof sampleShell> = {}) {
@@ -158,10 +158,12 @@ describe("mobile navigation drawer", () => {
 
     await user.click(toggle);
     const dialog = screen.getByRole("dialog", { name: "Navigation" });
-    expect(screen.getByRole("button", { name: "Close navigation" })).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    // The top-bar toggle (aria-expanded) and the drawer's own close button share the name.
+    const toggles = screen
+      .getAllByRole("button", { name: "Close navigation" })
+      .filter((button) => button.hasAttribute("aria-expanded"));
+    expect(toggles).toHaveLength(1);
+    expect(toggles[0]).toHaveAttribute("aria-expanded", "true");
     expect(within(dialog).getByRole("link", { name: "Home" })).toHaveFocus();
     expect(within(dialog).getByRole("link", { name: "Directory" })).toBeInTheDocument();
 
@@ -268,7 +270,7 @@ describe("Breadcrumbs", () => {
     expect(screen.queryByRole("link", { name: "Chart of accounts" })).toBeNull();
   });
 
-  it("hides leading crumbs on phones when there are more than two", () => {
+  it("shows only the current page below 768 px (Z-02-T02)", () => {
     render(
       <Breadcrumbs
         label="Breadcrumbs"
@@ -276,8 +278,159 @@ describe("Breadcrumbs", () => {
       />,
     );
     const items = [...document.querySelectorAll("nav ol > li")];
-    expect(items[0]).toHaveClass("md:hidden"); // ellipsis
-    expect(items[1]).toHaveClass("hidden", "md:flex"); // "A"
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveClass("hidden", "md:flex"); // leading crumbs: wide screens only
+    expect(items[1]).toHaveClass("max-md:hidden");
     expect(items[2]).toHaveClass("flex");
+    expect(items[2]).not.toHaveClass("max-md:hidden"); // the current page always shows
+  });
+});
+
+describe("sidebar sections (Z-02-T02)", () => {
+  const sections: ShellNavSection[] = [
+    {
+      id: "home",
+      label: "Home",
+      icon: "home",
+      items: [{ id: "home", label: "Dashboard", href: "/o/maple-leaf/home" }],
+    },
+    {
+      id: "sales",
+      label: "Sales",
+      icon: "sales",
+      items: [
+        { id: "sales-overview", label: "Sales overview", href: "/o/maple-leaf/sales" },
+        {
+          id: "sales-invoices",
+          label: "Invoices",
+          href: "/o/maple-leaf/sales/invoices",
+          current: true,
+        },
+      ],
+    },
+    {
+      id: "accounting",
+      label: "Accounting",
+      icon: "accounting",
+      items: [
+        {
+          id: "coa",
+          label: "Chart of accounts",
+          href: "/o/maple-leaf/accounting/chart-of-accounts",
+        },
+        {
+          id: "assurance",
+          label: "Assurance",
+          href: "/o/maple-leaf/accounting/assurance",
+          badge: { count: 2, label: "2 findings need attention" },
+        },
+      ],
+    },
+  ];
+  const labels = {
+    ...sampleShell.labels,
+    collapseSidebar: "Collapse sidebar",
+    expandSidebar: "Expand sidebar",
+    favourites: "Favourites",
+    recent: "Recent",
+  };
+
+  it("opens the section of the current page and toggles the others", async () => {
+    const user = userEvent.setup();
+    renderShell({ navSections: sections, labels });
+    const main = screen.getByRole("navigation", { name: "Main" });
+    const sales = within(main).getByRole("button", { name: "Sales" });
+    expect(sales).toHaveAttribute("aria-expanded", "true");
+    expect(within(main).getByRole("link", { name: "Invoices" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    const accounting = within(main).getByRole("button", { name: /^Accounting/ });
+    expect(accounting).toHaveAttribute("aria-expanded", "false");
+    // A closed section shows the attention of its pages.
+    expect(accounting.querySelector("[data-nav-badge]")).toHaveTextContent("2");
+    await user.click(accounting);
+    expect(accounting).toHaveAttribute("aria-expanded", "true");
+    expect(within(main).getByRole("link", { name: /Assurance/ })).toBeVisible();
+    // A one-page module is a plain link.
+    expect(within(main).getByRole("link", { name: "Dashboard" })).toBeInTheDocument();
+  });
+
+  it("folds into the icon rail and unfolds into a picked section", async () => {
+    const user = userEvent.setup();
+    const onCollapsedChange = vi.fn();
+    renderShell({ navSections: sections, labels, onCollapsedChange });
+    await user.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
+    expect(document.querySelector('[data-shell="sidebar"]')).toHaveAttribute(
+      "data-collapsed",
+      "true",
+    );
+    const main = screen.getByRole("navigation", { name: "Main" });
+    // Rail: section icons named by their label.
+    await user.click(within(main).getByRole("button", { name: "Accounting" }));
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+    expect(within(main).getByRole("button", { name: /^Accounting/ })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  it("lists favourites and recent pages, and toggles the page favourite", async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
+    renderShell({
+      navSections: sections,
+      labels,
+      favourites: [
+        {
+          id: "fav-coa",
+          label: "Chart of accounts",
+          href: "/o/maple-leaf/accounting/chart-of-accounts",
+        },
+      ],
+      recent: [{ id: "recent-invoices", label: "Invoices", href: "/o/maple-leaf/sales/invoices" }],
+      pageFavourite: { active: false, label: "Add Invoices to favourites", onToggle },
+    });
+    const favourites = screen.getByRole("region", { name: "Favourites" });
+    expect(within(favourites).getByRole("link", { name: "Chart of accounts" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Recent" })).toBeInTheDocument();
+    const star = screen.getByRole("button", { name: "Add Invoices to favourites" });
+    expect(star).toHaveAttribute("aria-pressed", "false");
+    await user.click(star);
+    expect(onToggle).toHaveBeenCalledOnce();
+  });
+});
+
+describe("appearance (Z-02-T02)", () => {
+  it("offers light, dark and system as radio items in the account menu", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    renderShell({
+      user: {
+        ...sampleShell.user,
+        appearance: {
+          label: "Appearance",
+          value: "system",
+          options: [
+            { value: "light", label: "Light" },
+            { value: "dark", label: "Dark" },
+            { value: "system", label: "Match my device" },
+          ],
+          onChange,
+        },
+      },
+    });
+    await user.click(screen.getByRole("button", { name: "Account menu: Dana Lee" }));
+    const group = screen.getByRole("group", { name: "Appearance" });
+    expect(within(group).getByRole("menuitemradio", { name: "Match my device" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    // Arrow keys reach the radios after the regular items.
+    await user.keyboard("{End}");
+    expect(within(group).getByRole("menuitemradio", { name: "Match my device" })).toHaveFocus();
+    await user.click(within(group).getByRole("menuitemradio", { name: "Dark" }));
+    expect(onChange).toHaveBeenCalledWith("dark");
   });
 });

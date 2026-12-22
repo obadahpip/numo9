@@ -76,7 +76,7 @@ export function ResetRequest() {
   if (sentTo)
     return (
       <>
-        <h1 className="text-2xl font-semibold">{fm(messages.sentTitle)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.sentTitle)}</h1>
         <Notice tone="success">{fm(messages.sentBody, { email: sentTo })}</Notice>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button onClick={() => setSentTo(null)}>{fm(messages.again)}</Button>
@@ -89,8 +89,8 @@ export function ResetRequest() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">{fm(messages.title)}</h1>
-      <p className="mt-2 text-sm text-fg-muted">{fm(messages.lead)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
+      <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.lead)}</p>
       <div className="mt-6">
         {problem ? <Notice tone="danger">{problem}</Notice> : null}
         <Form<z.ZodType<{ email: string }, { email: string }>>

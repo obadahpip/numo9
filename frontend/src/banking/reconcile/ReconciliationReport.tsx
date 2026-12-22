@@ -103,10 +103,10 @@ export function ReconciliationReportScreen({ org, account }: { org: string; acco
       </nav>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-fg">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
             {fm(rp.title, { name: report.bank_account.name })}
           </h1>
-          <p className="text-sm text-fg-muted">
+          <p className="max-w-3xl text-sm text-fg-muted">
             {[
               fm(rp.asAt, { date: day(report.as_of) }),
               report.statement_balance_source === "statement"
@@ -274,46 +274,48 @@ function Items({
   return (
     <section className="flex flex-col gap-2">
       <h2 className="text-lg font-semibold">{title}</h2>
-      <table className="w-full max-w-4xl text-sm" aria-label={title} data-items={data}>
-        <thead className="text-xs text-fg-muted">
-          <tr className="border-b border-border">
-            {columns.map((column) => (
-              <th key={column} className="py-2 pe-4 text-start font-medium">
-                {column}
-              </th>
-            ))}
-            <th className="py-2 text-end font-medium">{fm(rp.colAmount)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.length === 0 ? (
-            <tr>
-              <td colSpan={columns.length + 1} className="py-2 text-fg-muted">
-                {fm(rp.none)}
-              </td>
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full max-w-4xl text-sm" aria-label={title} data-items={data}>
+          <thead className="text-xs text-fg-muted">
+            <tr className="border-b border-border">
+              {columns.map((column) => (
+                <th key={column} className="py-2 pe-4 text-start font-medium">
+                  {column}
+                </th>
+              ))}
+              <th className="py-2 text-end font-medium">{fm(rp.colAmount)}</th>
             </tr>
-          ) : (
-            rows.map((row) => (
-              <tr key={row.key} className="border-b border-border">
-                {row.cells.map((cell, i) => (
-                  <td key={i} className="py-2 pe-4">
-                    {cell}
-                  </td>
-                ))}
-                <td className="py-2 text-end tabular-nums">{row.amount}</td>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={columns.length + 1} className="py-2 text-fg-muted">
+                  {fm(rp.none)}
+                </td>
               </tr>
-            ))
-          )}
-        </tbody>
-        <tfoot>
-          <tr className="font-semibold">
-            <td colSpan={columns.length} className="pt-2">
-              {total.label}
-            </td>
-            <td className="pt-2 text-end tabular-nums">{total.amount}</td>
-          </tr>
-        </tfoot>
-      </table>
+            ) : (
+              rows.map((row) => (
+                <tr key={row.key} className="border-b border-border">
+                  {row.cells.map((cell, i) => (
+                    <td key={i} className="py-2 pe-4">
+                      {cell}
+                    </td>
+                  ))}
+                  <td className="py-2 text-end tabular-nums">{row.amount}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+          <tfoot>
+            <tr className="font-semibold">
+              <td colSpan={columns.length} className="pt-2">
+                {total.label}
+              </td>
+              <td className="pt-2 text-end tabular-nums">{total.amount}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </section>
   );
 }

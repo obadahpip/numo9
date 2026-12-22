@@ -84,37 +84,39 @@ function ShortcutTable({
   rows: { keys: string; label: string; note?: string; more?: string[] }[];
 }) {
   return (
-    <table className="w-full text-sm">
-      <caption className="pb-1 text-start font-semibold text-fg">{caption}</caption>
-      <thead className="sr-only">
-        <tr>
-          <th scope="col">{keysHeading}</th>
-          <th scope="col">{actionHeading}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.keys} className="border-t border-border">
-            <td className="w-32 py-1.5">
-              <kbd className="rounded border border-border px-1.5 font-sans text-xs">
-                {row.keys}
-              </kbd>
-              {(row.more ?? []).map((keys) => (
-                <kbd
-                  key={keys}
-                  className="ms-1 rounded border border-border px-1.5 font-sans text-xs"
-                >
-                  {keys}
-                </kbd>
-              ))}
-            </td>
-            <td className="py-1.5 text-fg">
-              {row.label}
-              {row.note ? <span className="ms-2 text-xs text-fg-muted">{row.note}</span> : null}
-            </td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm">
+        <caption className="pb-1 text-start font-semibold text-fg">{caption}</caption>
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">{keysHeading}</th>
+            <th scope="col">{actionHeading}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.keys} className="border-t border-border">
+              <td className="w-32 py-1.5">
+                <kbd className="rounded border border-border px-1.5 font-sans text-xs">
+                  {row.keys}
+                </kbd>
+                {(row.more ?? []).map((keys) => (
+                  <kbd
+                    key={keys}
+                    className="ms-1 rounded border border-border px-1.5 font-sans text-xs"
+                  >
+                    {keys}
+                  </kbd>
+                ))}
+              </td>
+              <td className="py-1.5 text-fg">
+                {row.label}
+                {row.note ? <span className="ms-2 text-xs text-fg-muted">{row.note}</span> : null}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

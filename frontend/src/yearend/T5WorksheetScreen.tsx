@@ -226,8 +226,10 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
     <div className="flex flex-col gap-6 p-6" data-t5-worksheet="">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold text-fg">{fm(t5m.title, { year })}</h1>
-          <p className="text-sm text-fg-muted">{fm(t5m.intro)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
+            {fm(t5m.title, { year })}
+          </h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(t5m.intro)}</p>
         </div>
         <div className="flex items-end gap-3">
           <div className="flex flex-col gap-1">
@@ -288,84 +290,86 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
         {sheet.payments.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(t5m.noPayments)}</p>
         ) : (
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-border text-fg-muted">
-                <th scope="col" className="py-2 pr-3">
-                  {fm(t5m.date)}
-                </th>
-                <th scope="col" className="py-2 pr-3">
-                  {fm(t5m.recipient)}
-                </th>
-                <th scope="col" className="py-2 pr-3">
-                  {fm(t5m.income)}
-                </th>
-                <th scope="col" className="py-2 pr-3 text-right">
-                  {fm(t5m.amount)}
-                </th>
-                <th scope="col" className="py-2 pr-3">
-                  {fm(t5m.source)}
-                </th>
-                <th scope="col" className="py-2">
-                  <span className="sr-only">{fm(t5m.remove)}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {sheet.payments.map((p) => (
-                <tr key={p.id} className="border-b border-border" data-payment={p.id}>
-                  <td className="py-2 pr-3">{day(p.date)}</td>
-                  <td className="py-2 pr-3">
-                    <select
-                      className={FIELD}
-                      aria-label={fm(t5m.recipientFor, {
-                        amount: money(p.amount),
-                        date: day(p.date),
-                      })}
-                      value={p.recipient?.id ?? ""}
-                      onChange={(e) =>
-                        void t5Api
-                          .setRecipient(org, year, p.id, e.target.value || null)
-                          .then((r) => after(r.status === 200, r.body as Refusal | null))
-                      }
-                    >
-                      <option value="">{fm(t5m.chooseRecipient)}</option>
-                      {recipients.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {r.name}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="py-2 pr-3">{fm(KIND_MESSAGE[p.kind])}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{money(p.amount)}</td>
-                  <td className="py-2 pr-3">
-                    {p.source === "ledger"
-                      ? fm(t5m.ledgerSource, { number: p.journal?.number ?? "" })
-                      : fm(t5m.manualSource)}
-                  </td>
-                  <td className="py-2">
-                    {p.source === "manual" ? (
-                      <Button
-                        variant="secondary"
-                        aria-label={fm(t5m.removePayment, {
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-fg-muted">
+                  <th scope="col" className="py-2 pr-3">
+                    {fm(t5m.date)}
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    {fm(t5m.recipient)}
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    {fm(t5m.income)}
+                  </th>
+                  <th scope="col" className="py-2 pr-3 text-right">
+                    {fm(t5m.amount)}
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    {fm(t5m.source)}
+                  </th>
+                  <th scope="col" className="py-2">
+                    <span className="sr-only">{fm(t5m.remove)}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sheet.payments.map((p) => (
+                  <tr key={p.id} className="border-b border-border" data-payment={p.id}>
+                    <td className="py-2 pr-3">{day(p.date)}</td>
+                    <td className="py-2 pr-3">
+                      <select
+                        className={FIELD}
+                        aria-label={fm(t5m.recipientFor, {
                           amount: money(p.amount),
                           date: day(p.date),
                         })}
-                        onClick={() =>
+                        value={p.recipient?.id ?? ""}
+                        onChange={(e) =>
                           void t5Api
-                            .deletePayment(org, year, p.id)
-                            .then((r) => after(r.status === 204, r.body as Refusal | null))
+                            .setRecipient(org, year, p.id, e.target.value || null)
+                            .then((r) => after(r.status === 200, r.body as Refusal | null))
                         }
                       >
-                        {fm(t5m.remove)}
-                      </Button>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                        <option value="">{fm(t5m.chooseRecipient)}</option>
+                        {recipients.map((r) => (
+                          <option key={r.id} value={r.id}>
+                            {r.name}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="py-2 pr-3">{fm(KIND_MESSAGE[p.kind])}</td>
+                    <td className="py-2 pr-3 text-right tabular-nums">{money(p.amount)}</td>
+                    <td className="py-2 pr-3">
+                      {p.source === "ledger"
+                        ? fm(t5m.ledgerSource, { number: p.journal?.number ?? "" })
+                        : fm(t5m.manualSource)}
+                    </td>
+                    <td className="py-2">
+                      {p.source === "manual" ? (
+                        <Button
+                          variant="secondary"
+                          aria-label={fm(t5m.removePayment, {
+                            amount: money(p.amount),
+                            date: day(p.date),
+                          })}
+                          onClick={() =>
+                            void t5Api
+                              .deletePayment(org, year, p.id)
+                              .then((r) => after(r.status === 204, r.body as Refusal | null))
+                          }
+                        >
+                          {fm(t5m.remove)}
+                        </Button>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         <dl className="flex flex-wrap gap-6 text-sm" data-t5-totals="">
           {T5_KINDS.filter((k) => sheet.totals[k]).map((k) => (

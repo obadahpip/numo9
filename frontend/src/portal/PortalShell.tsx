@@ -340,7 +340,7 @@ export function PortalShell({
       <div className="flex min-h-screen flex-col" data-portal-shell="">
         <a
           href="#portal-main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:p-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:p-2"
         >
           {fm(ps.skip)}
         </a>
@@ -361,7 +361,7 @@ export function PortalShell({
             <Switcher org={org} session={session} />
             <button
               type="button"
-              className={`${BUTTON_BASE} ml-auto min-h-touch-target border border-border px-3 text-sm md:hidden`}
+              className={`${BUTTON_BASE} ms-auto min-h-touch-target border border-border px-3 text-sm md:hidden`}
               aria-expanded={menu}
               aria-controls="portal-drawer"
               onClick={() => setMenu((open) => !open)}
@@ -369,7 +369,7 @@ export function PortalShell({
               {fm(menu ? ps.closeMenu : ps.openMenu)}
             </button>
             <LanguageButton org={org} />
-            <p className="hidden text-sm text-fg-muted md:ml-auto md:block">
+            <p className="hidden text-sm text-fg-muted md:ms-auto md:block">
               {role ? fm(ps.person, { name: session.person.name, role }) : session.person.name}
             </p>
             {session.person.role && !session.view_as ? (

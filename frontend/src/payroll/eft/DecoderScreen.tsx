@@ -30,33 +30,35 @@ const quoted = (value: string): string => ["\u00ab", value, "\u00bb"].join("");
 function FieldTable({ fields, caption }: Readonly<{ fields: FieldShown[]; caption: string }>) {
   const fm = useFormatMessage();
   return (
-    <table className="w-full border-collapse text-left text-xs">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col" className="border-b border-border py-1 pr-2">
-            {fm(em.colField)}
-          </th>
-          <th scope="col" className="border-b border-border py-1 pr-2">
-            {fm(em.colPositions)}
-          </th>
-          <th scope="col" className="border-b border-border py-1">
-            {fm(em.colValue)}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {fields.map((f) => (
-          <tr key={`${f.name}-${f.start}`} data-field={f.name}>
-            <th scope="row" className="py-0.5 pr-2 font-normal text-fg-muted">
-              {f.name}
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full border-collapse text-left text-xs">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="border-b border-border py-1 pr-2">
+              {fm(em.colField)}
             </th>
-            <td className="py-0.5 pr-2 tabular-nums text-fg-muted">{positions(f)}</td>
-            <td className="whitespace-pre py-0.5 font-mono text-fg">{quoted(f.value)}</td>
+            <th scope="col" className="border-b border-border py-1 pr-2">
+              {fm(em.colPositions)}
+            </th>
+            <th scope="col" className="border-b border-border py-1">
+              {fm(em.colValue)}
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {fields.map((f) => (
+            <tr key={`${f.name}-${f.start}`} data-field={f.name}>
+              <th scope="row" className="py-0.5 pr-2 font-normal text-fg-muted">
+                {f.name}
+              </th>
+              <td className="py-0.5 pr-2 tabular-nums text-fg-muted">{positions(f)}</td>
+              <td className="whitespace-pre py-0.5 font-mono text-fg">{quoted(f.value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -85,7 +87,7 @@ export function DecoderScreen({ org }: Readonly<Props>) {
       <h1 id={`${id}-title`} className="text-xl font-semibold text-fg">
         {fm(em.decoderTitle)}
       </h1>
-      <p className="text-sm text-fg-muted">{fm(em.decoderIntro)}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(em.decoderIntro)}</p>
       <div className="flex flex-col gap-1">
         <label htmlFor={`${id}-file`} className="text-sm font-medium text-fg">
           {fm(em.decoderFile)}

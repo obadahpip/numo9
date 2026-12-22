@@ -157,7 +157,7 @@ export function LocationsScreen({ org }: Readonly<{ org: string }>) {
     <div className="flex flex-col gap-5" data-locations-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-fg">{fm(lm.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lm.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(lm.intro)}</p>
         </div>
         <Button

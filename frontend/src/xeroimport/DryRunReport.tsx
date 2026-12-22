@@ -140,33 +140,37 @@ export function DryRunReport({ org, batch, onImport }: DryRunReportProps) {
             style={{ maxHeight: VIEWPORT }}
             onScroll={(event: UIEvent<HTMLDivElement>) => setScroll(event.currentTarget.scrollTop)}
           >
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col">{fm(xm.colFile)}</th>
-                  <th scope="col">{fm(xm.colType)}</th>
-                  <th scope="col">{fm(xm.colRecord)}</th>
-                  <th scope="col">{fm(xm.colAction)}</th>
-                  <th scope="col">{fm(xm.colReason)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr aria-hidden="true" style={{ height: first * ROW_HEIGHT }} />
-                {visible.map((row) => (
-                  <tr key={`${row.file}:${row.row}`} style={{ height: ROW_HEIGHT }}>
-                    <td>{fm(xm.fileRow, { file: row.file, row: row.row })}</td>
-                    <td>{fm(TYPE_LABELS[row.export_type] ?? TYPE_LABELS.unknown)}</td>
-                    <td>{row.record}</td>
-                    <td>{fm(ACTION_LABELS[row.action])}</td>
-                    <td>{row.reason}</td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col">{fm(xm.colFile)}</th>
+                    <th scope="col">{fm(xm.colType)}</th>
+                    <th scope="col">{fm(xm.colRecord)}</th>
+                    <th scope="col">{fm(xm.colAction)}</th>
+                    <th scope="col">{fm(xm.colReason)}</th>
                   </tr>
-                ))}
-                <tr
-                  aria-hidden="true"
-                  style={{ height: Math.max(0, rows.length - first - visible.length) * ROW_HEIGHT }}
-                />
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  <tr aria-hidden="true" style={{ height: first * ROW_HEIGHT }} />
+                  {visible.map((row) => (
+                    <tr key={`${row.file}:${row.row}`} style={{ height: ROW_HEIGHT }}>
+                      <td>{fm(xm.fileRow, { file: row.file, row: row.row })}</td>
+                      <td>{fm(TYPE_LABELS[row.export_type] ?? TYPE_LABELS.unknown)}</td>
+                      <td>{row.record}</td>
+                      <td>{fm(ACTION_LABELS[row.action])}</td>
+                      <td>{row.reason}</td>
+                    </tr>
+                  ))}
+                  <tr
+                    aria-hidden="true"
+                    style={{
+                      height: Math.max(0, rows.length - first - visible.length) * ROW_HEIGHT,
+                    }}
+                  />
+                </tbody>
+              </table>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {(["csv", "xlsx", "pdf"] as const).map((fileType) => (

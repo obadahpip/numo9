@@ -48,7 +48,7 @@ export function PaymentsList({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-5" data-payments-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(pm.listTitle)}
         </h1>
         <div className="flex gap-2">
@@ -71,58 +71,60 @@ export function PaymentsList({ org }: Readonly<{ org: string }>) {
       ) : page.results.length === 0 ? (
         <EmptyState title={fm(pm.emptyTitle)} body={fm(pm.emptyBody)} />
       ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(pm.colDate)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pm.colCustomer)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pm.colReference)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pm.colBank)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(pm.colAmount)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(pm.colCredit)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pm.colStatus)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((item) => (
-              <tr key={item.id} className="border-t border-border" data-payment={item.id}>
-                <td className="py-2 tabular-nums">
-                  <Link href={paymentsUrl(org, item.id)} className="text-fg-link underline">
-                    {formatDate(item.date, { locale })}
-                  </Link>
-                </td>
-                <td className="py-2">{item.customer.name}</td>
-                <td className="py-2">{item.reference}</td>
-                <td className="py-2">{item.bank_account.name}</td>
-                <td className="py-2 text-end tabular-nums">
-                  {formatMoney(item.amount, { locale })}
-                </td>
-                <td className="py-2 text-end tabular-nums">
-                  {formatMoney(item.credit, { locale })}
-                </td>
-                <td className="py-2">
-                  <Badge tone={item.status === "void" ? "neutral" : "success"}>
-                    {fm(pm.status, { status: item.status })}
-                  </Badge>
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(pm.colDate)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pm.colCustomer)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pm.colReference)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pm.colBank)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(pm.colAmount)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(pm.colCredit)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pm.colStatus)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {page.results.map((item) => (
+                <tr key={item.id} className="border-t border-border" data-payment={item.id}>
+                  <td className="py-2 tabular-nums">
+                    <Link href={paymentsUrl(org, item.id)} className="text-fg-link underline">
+                      {formatDate(item.date, { locale })}
+                    </Link>
+                  </td>
+                  <td className="py-2">{item.customer.name}</td>
+                  <td className="py-2">{item.reference}</td>
+                  <td className="py-2">{item.bank_account.name}</td>
+                  <td className="py-2 text-end tabular-nums">
+                    {formatMoney(item.amount, { locale })}
+                  </td>
+                  <td className="py-2 text-end tabular-nums">
+                    {formatMoney(item.credit, { locale })}
+                  </td>
+                  <td className="py-2">
+                    <Badge tone={item.status === "void" ? "neutral" : "success"}>
+                      {fm(pm.status, { status: item.status })}
+                    </Badge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

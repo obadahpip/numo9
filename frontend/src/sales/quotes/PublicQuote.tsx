@@ -138,7 +138,7 @@ export function PublicQuote({ token }: { token: string }) {
     <article aria-labelledby={`${ids}-title`} className="flex flex-col gap-5" data-public-quote="">
       <header className="flex flex-col gap-1">
         <p className="text-sm text-fg-muted">{quote.organisation}</p>
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {quote.title
             ? fm(pm.titled, { number: quote.number, title: quote.title })
             : fm(pm.title, { number: quote.number })}

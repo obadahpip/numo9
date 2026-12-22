@@ -191,7 +191,7 @@ export function TransmitterSettingsPanel({ org }: Readonly<{ org: string }>) {
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-2 text-base font-semibold text-fg">{fm(tm.contact)}</legend>
         {input("contact_name", fm(tm.contactName), { maxLength: 35, autoComplete: "name" })}
-        <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
+        <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
           {input("contact_phone", fm(tm.contactPhone), { type: "tel", autoComplete: "tel" })}
           {input("contact_extension", fm(tm.contactExtension), { maxLength: 12 })}
         </div>

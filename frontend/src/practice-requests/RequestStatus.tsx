@@ -114,7 +114,7 @@ export function RequestStatus({ requestId }: { requestId: string }) {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-fg">{request.title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">{request.title}</h1>
             <Badge tone={open ? "warning" : request.status === "completed" ? "success" : "neutral"}>
               {requestStatusText(t, request.status)}
             </Badge>

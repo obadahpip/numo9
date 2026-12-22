@@ -804,7 +804,7 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
     <section className="flex flex-col gap-3" aria-labelledby="sheet-title" data-sheet={workbook.id}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 id="sheet-title" className="text-2xl font-bold">
+          <h1 id="sheet-title" className="text-2xl font-semibold tracking-tight text-fg">
             {workbook.name}
           </h1>
           {workbook.tags.map((tag) => (
@@ -1184,28 +1184,30 @@ export function SheetWorkspace({ org, id }: { org: string; id: string }) {
         closeLabel={fm(sm.close)}
         size="lg"
       >
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border-strong text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(KEYS_MESSAGES.keysColumn)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(KEYS_MESSAGES.actionColumn)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {SHORTCUTS.map(([keys, action]) => (
-              <tr key={keys.id} className="border-b border-border">
-                <th scope="row" className="py-1 pe-4 text-start font-semibold whitespace-nowrap">
-                  {fm(keys)}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border-strong text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(KEYS_MESSAGES.keysColumn)}
                 </th>
-                <td className="py-1">{fm(action)}</td>
+                <th scope="col" className="py-1 text-start">
+                  {fm(KEYS_MESSAGES.actionColumn)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {SHORTCUTS.map(([keys, action]) => (
+                <tr key={keys.id} className="border-b border-border">
+                  <th scope="row" className="py-1 pe-4 text-start font-semibold whitespace-nowrap">
+                    {fm(keys)}
+                  </th>
+                  <td className="py-1">{fm(action)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p className="mt-2 text-xs text-fg-muted">{fm(KEYS_MESSAGES.mac)}</p>
       </Dialog>
       {inserting ? (

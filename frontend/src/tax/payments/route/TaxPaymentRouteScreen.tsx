@@ -115,8 +115,8 @@ export function TaxPaymentRouteScreen({ org }: Readonly<TaxPaymentRouteScreenPro
 
   const header = (
     <header className="max-w-3xl">
-      <h1 className="text-2xl font-semibold">{fm(rm.title)}</h1>
-      <p className="text-fg-muted">{fm(rm.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rm.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(rm.intro)}</p>
     </header>
   );
   if (failed || !settings) {

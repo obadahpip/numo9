@@ -143,10 +143,10 @@ export function PracticePaymentsScreen({ practice }: Readonly<{ practice: string
       data-practice-payments=""
     >
       <header>
-        <h1 id="practice-payments-title" className="text-2xl font-bold">
+        <h1 id="practice-payments-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(m.title)}
         </h1>
-        <p className="mt-1 max-w-3xl text-fg-muted">{fm(m.intro)}</p>
+        <p className="mt-1 max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <StepIndicator current={state.steps.current} done={state.steps.done} />
       {gateway && (

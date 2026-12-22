@@ -468,7 +468,7 @@ export function WorkerList({
   return (
     <div ref={rootRef} className="flex flex-col gap-5" data-workers-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(wlm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(wlm.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {canEdit ? (
             <Link

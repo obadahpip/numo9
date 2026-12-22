@@ -81,7 +81,7 @@ export function ItemTrackingScreen({
 
   return (
     <div className="flex max-w-6xl flex-col gap-4" data-item-tracking="">
-      <h1 className="text-2xl font-semibold text-fg">
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
       <ItemTabs org={org} item={id} current="tracking" tracking analytics={analytics} />
@@ -112,77 +112,81 @@ export function ItemTrackingScreen({
         batches.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(tm.emptyBatches)}</p>
         ) : (
-          <table className="w-full text-sm text-fg" data-batch-table="">
-            <thead className="bg-surface-muted">
-              <tr>
-                <th className={head}>{fm(tm.batchNumber)}</th>
-                <th className={head}>{fm(tm.mfgDate)}</th>
-                <th className={head}>{fm(tm.expiryDate)}</th>
-                <th className={head}>{fm(tm.location)}</th>
-                <th className={`${cell} text-end font-semibold`}>{fm(tm.onHand)}</th>
-                <th className={head}>
-                  <span className="sr-only">{fm(tm.traceTitle)}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {batches.flatMap((batch) =>
-                (batch.levels.length ? batch.levels : [null]).map((level) => (
-                  <tr
-                    key={`${batch.id}-${level?.location.id ?? "none"}`}
-                    className="border-t border-border"
-                  >
-                    <td className={`${cell} font-mono`}>{batch.number}</td>
-                    <td className={cell}>{batch.mfg_date ?? ""}</td>
-                    <td className={cell}>
-                      <ExpiryChip
-                        date={batch.expiry_date}
-                        state={batch.expiry_state}
-                        today={today}
-                      />
-                    </td>
-                    <td className={cell}>{level?.location.name ?? fm(tm.notTracked)}</td>
-                    <td className={`${cell} text-end`}>{level ? level.qty : batch.on_hand}</td>
-                    <td className={cell}>{trace("batch", batch.id, batch.number)}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm text-fg" data-batch-table="">
+              <thead className="bg-surface-muted">
+                <tr>
+                  <th className={head}>{fm(tm.batchNumber)}</th>
+                  <th className={head}>{fm(tm.mfgDate)}</th>
+                  <th className={head}>{fm(tm.expiryDate)}</th>
+                  <th className={head}>{fm(tm.location)}</th>
+                  <th className={`${cell} text-end font-semibold`}>{fm(tm.onHand)}</th>
+                  <th className={head}>
+                    <span className="sr-only">{fm(tm.traceTitle)}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {batches.flatMap((batch) =>
+                  (batch.levels.length ? batch.levels : [null]).map((level) => (
+                    <tr
+                      key={`${batch.id}-${level?.location.id ?? "none"}`}
+                      className="border-t border-border"
+                    >
+                      <td className={`${cell} font-mono`}>{batch.number}</td>
+                      <td className={cell}>{batch.mfg_date ?? ""}</td>
+                      <td className={cell}>
+                        <ExpiryChip
+                          date={batch.expiry_date}
+                          state={batch.expiry_state}
+                          today={today}
+                        />
+                      </td>
+                      <td className={cell}>{level?.location.name ?? fm(tm.notTracked)}</td>
+                      <td className={`${cell} text-end`}>{level ? level.qty : batch.on_hand}</td>
+                      <td className={cell}>{trace("batch", batch.id, batch.number)}</td>
+                    </tr>
+                  )),
+                )}
+              </tbody>
+            </table>
+          </div>
         )
       ) : null}
       {mode === "serial" && serials ? (
         serials.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(tm.emptySerials)}</p>
         ) : (
-          <table className="w-full text-sm text-fg" data-serial-table="">
-            <thead className="bg-surface-muted">
-              <tr>
-                <th className={head}>{fm(tm.serialNumber)}</th>
-                <th className={head}>{fm(tm.status)}</th>
-                <th className={head}>{fm(tm.location)}</th>
-                <th className={head}>{fm(tm.lastMoved)}</th>
-                <th className={head}>
-                  <span className="sr-only">{fm(tm.traceTitle)}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {serials.map((serial) => (
-                <tr key={serial.id} className="border-t border-border">
-                  <td className={`${cell} font-mono`}>{serial.number}</td>
-                  <td className={cell}>
-                    <Badge tone={serial.status === "in_stock" ? "success" : "neutral"}>
-                      {serialStatusLabel(fm, serial.status)}
-                    </Badge>
-                  </td>
-                  <td className={cell}>{serial.location?.name ?? fm(tm.notTracked)}</td>
-                  <td className={cell}>{serial.last_movement?.date ?? ""}</td>
-                  <td className={cell}>{trace("serial", serial.id, serial.number)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm text-fg" data-serial-table="">
+              <thead className="bg-surface-muted">
+                <tr>
+                  <th className={head}>{fm(tm.serialNumber)}</th>
+                  <th className={head}>{fm(tm.status)}</th>
+                  <th className={head}>{fm(tm.location)}</th>
+                  <th className={head}>{fm(tm.lastMoved)}</th>
+                  <th className={head}>
+                    <span className="sr-only">{fm(tm.traceTitle)}</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {serials.map((serial) => (
+                  <tr key={serial.id} className="border-t border-border">
+                    <td className={`${cell} font-mono`}>{serial.number}</td>
+                    <td className={cell}>
+                      <Badge tone={serial.status === "in_stock" ? "success" : "neutral"}>
+                        {serialStatusLabel(fm, serial.status)}
+                      </Badge>
+                    </td>
+                    <td className={cell}>{serial.location?.name ?? fm(tm.notTracked)}</td>
+                    <td className={cell}>{serial.last_movement?.date ?? ""}</td>
+                    <td className={cell}>{trace("serial", serial.id, serial.number)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )
       ) : null}
     </div>

@@ -23,7 +23,7 @@ export function AccountSection({ tab, children }: { tab: AccountTab; children: R
   const { org } = usePortal();
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{fm(pa.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pa.title)}</h1>
       <nav aria-label={fm(pa.tabs)}>
         <ul className="flex flex-wrap gap-2">
           {TABS.map((item) => (

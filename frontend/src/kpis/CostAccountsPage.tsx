@@ -15,7 +15,7 @@ export function CostAccountsPage({ org }: Readonly<{ org: string }>) {
       <Link href={`/o/${org}/reports/kpis`} className="text-sm text-fg-accent underline">
         {fm(cm.back)}
       </Link>
-      <h1 className="text-2xl font-semibold text-fg">{fm(cm.pageTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(cm.pageTitle)}</h1>
       <CostAccountsCard org={org} />
     </div>
   );

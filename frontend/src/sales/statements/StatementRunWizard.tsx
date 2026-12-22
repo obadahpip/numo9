@@ -110,7 +110,7 @@ export function StatementRunWizard({ org }: Readonly<{ org: string }>) {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex max-w-prose flex-col gap-1">
           <h1 className="text-xl font-semibold text-fg">{fm(srm.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(srm.intro)}</p>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(srm.intro)}</p>
         </div>
         <Link href={`/o/${org}/sales/reminders`} className="text-sm text-fg-link underline">
           {fm(srm.remindersLink)}

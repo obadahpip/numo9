@@ -100,54 +100,56 @@ export function CombinedReturns({ org, initialYear }: CombinedReturnsProps) {
               {registration.periods.length === 0 ? (
                 <EmptyState title={fm(retm.combinedEmpty)} compact />
               ) : (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="text-fg-muted">
-                      <th className="py-1 text-start font-medium">{fm(retm.period)}</th>
-                      <th className="py-1 text-start font-medium">{fm(retm.due)}</th>
-                      <th className="py-1 text-start font-medium">{fm(retm.statusHeading)}</th>
-                      <th className="py-1 text-end font-medium">{fm(retm.netTax)}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {registration.periods.map((period) => {
-                      const made = period.return;
-                      const range = fm(retm.range, {
-                        start: formatDate(period.start, { locale }),
-                        end: formatDate(period.end, { locale }),
-                      });
-                      return (
-                        <tr
-                          key={period.id}
-                          className="border-t border-border"
-                          data-period={period.start}
-                        >
-                          <td className="py-2">
-                            <span className="inline-flex items-center gap-1">
-                              {period.locked ? (
-                                <span
-                                  role="img"
-                                  aria-label={fm(retm.locked)}
-                                  className="inline-flex"
-                                >
-                                  <LockIcon />
-                                </span>
-                              ) : null}
-                              {made ? <Link href={returnUrl(org, made.id)}>{range}</Link> : range}
-                            </span>
-                          </td>
-                          <td className="py-2">{formatDate(period.due_date, { locale })}</td>
-                          <td className="py-2">
-                            {fm(retm.status, { status: made?.status ?? "none" })}
-                          </td>
-                          <td className="py-2 text-end tabular-nums">
-                            {made ? money(made.net_tax) : fm(retm.noAmount)}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                <div className="relative overflow-x-auto" data-table-scroll="">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-fg-muted">
+                        <th className="py-1 text-start font-medium">{fm(retm.period)}</th>
+                        <th className="py-1 text-start font-medium">{fm(retm.due)}</th>
+                        <th className="py-1 text-start font-medium">{fm(retm.statusHeading)}</th>
+                        <th className="py-1 text-end font-medium">{fm(retm.netTax)}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {registration.periods.map((period) => {
+                        const made = period.return;
+                        const range = fm(retm.range, {
+                          start: formatDate(period.start, { locale }),
+                          end: formatDate(period.end, { locale }),
+                        });
+                        return (
+                          <tr
+                            key={period.id}
+                            className="border-t border-border"
+                            data-period={period.start}
+                          >
+                            <td className="py-2">
+                              <span className="inline-flex items-center gap-1">
+                                {period.locked ? (
+                                  <span
+                                    role="img"
+                                    aria-label={fm(retm.locked)}
+                                    className="inline-flex"
+                                  >
+                                    <LockIcon />
+                                  </span>
+                                ) : null}
+                                {made ? <Link href={returnUrl(org, made.id)}>{range}</Link> : range}
+                              </span>
+                            </td>
+                            <td className="py-2">{formatDate(period.due_date, { locale })}</td>
+                            <td className="py-2">
+                              {fm(retm.status, { status: made?.status ?? "none" })}
+                            </td>
+                            <td className="py-2 text-end tabular-nums">
+                              {made ? money(made.net_tax) : fm(retm.noAmount)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </section>
           ))}

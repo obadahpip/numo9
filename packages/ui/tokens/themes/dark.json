@@ -1,0 +1,106 @@
+{
+  "$description": "Dark appearance (Z-02-T01). Overrides only: every path here must already exist in tokens.json. Applied by :root[data-theme=\"dark\"], and by :root[data-theme=\"system\"] when the operating system prefers dark. Values alias the primitives in tokens.json.",
+  "semantic": {
+    "surface": {
+      "$type": "color",
+      "default": { "$value": "{color.ink.900}" },
+      "canvas": { "$value": "{color.ink.950}" },
+      "subtle": { "$value": "{color.ink.850}" },
+      "muted": { "$value": "{color.ink.800}" },
+      "inverse": { "$value": "{color.ink.950}" },
+      "inverseHover": { "$value": "{color.ink.850}" },
+      "inverseActive": { "$value": "{color.ink.800}" },
+      "accent": { "$value": "{color.yellow.400}" },
+      "accentHover": { "$value": "{color.yellow.300}" },
+      "accentSubtle": { "$value": "{color.yellow.950}" },
+      "dangerSubtle": { "$value": "{color.red.950}" },
+      "successSubtle": { "$value": "{color.green.950}" },
+      "warningSubtle": { "$value": "{color.amber.950}" },
+      "infoSubtle": { "$value": "{color.blue.950}" },
+      "overlay": { "$value": "#000000A3" }
+    },
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{color.ink.100}" },
+      "muted": { "$value": "{color.ink.300}" },
+      "subtle": { "$value": "{color.ink.400}" },
+      "inverse": { "$value": "{color.ink.50}" },
+      "inverseMuted": { "$value": "{color.ink.300}" },
+      "inverseAccent": { "$value": "{color.yellow.400}" },
+      "onAccent": { "$value": "{color.neutral.950}" },
+      "accentStrong": { "$value": "{color.yellow.300}" },
+      "link": { "$value": "{color.blue.400}" },
+      "danger": { "$value": "{color.red.400}" },
+      "success": { "$value": "{color.green.400}" },
+      "warning": { "$value": "{color.amber.400}" },
+      "info": { "$value": "{color.blue.400}" },
+      "disabled": { "$value": "{color.ink.500}" }
+    },
+    "border": {
+      "$type": "color",
+      "default": { "$value": "{color.ink.700}" },
+      "subtle": { "$value": "{color.ink.800}" },
+      "strong": { "$value": "{color.ink.500}" },
+      "inverse": { "$value": "{color.ink.800}" },
+      "accent": { "$value": "{color.yellow.400}" },
+      "focus": { "$value": "{color.yellow.400}" },
+      "focusInverse": { "$value": "{color.yellow.400}" },
+      "danger": { "$value": "{color.red.400}" }
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "1": {
+      "$value": [
+        { "color": "#00000066", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" }
+      ]
+    },
+    "2": {
+      "$value": [
+        {
+          "color": "#00000080",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "12px",
+          "spread": "-2px"
+        },
+        {
+          "color": "#0000004D",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "4px",
+          "spread": "-2px"
+        }
+      ]
+    },
+    "3": {
+      "$value": [
+        {
+          "color": "#00000099",
+          "offsetX": "0px",
+          "offsetY": "12px",
+          "blur": "24px",
+          "spread": "-6px"
+        },
+        {
+          "color": "#0000004D",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "8px",
+          "spread": "-4px"
+        }
+      ]
+    },
+    "4": {
+      "$value": [
+        {
+          "color": "#000000B3",
+          "offsetX": "0px",
+          "offsetY": "24px",
+          "blur": "48px",
+          "spread": "-12px"
+        }
+      ]
+    }
+  }
+}

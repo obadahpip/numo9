@@ -166,52 +166,54 @@ export function EngagementsList({
       {engagements.length === 0 ? (
         <p className="text-sm text-fg-muted">{t(m.noMatch)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead className="bg-surface-subtle text-start text-fg-muted">
-            <tr>
-              {[m.colNumber, m.colClient, m.colServices, m.colStatus, m.colOwner, m.colDue].map(
-                (column) => (
-                  <th key={column.id} scope="col" className="px-3 py-2 text-start font-semibold">
-                    {t(column)}
-                  </th>
-                ),
-              )}
-              <th scope="col" className="px-3 py-2 text-end font-semibold">
-                {t(m.colAmount)}
-              </th>
-              <th scope="col" className="px-3 py-2 text-start font-semibold">
-                {t(m.colBilled)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {engagements.map((row) => (
-              <tr key={row.id} className="border-t border-border">
-                <td className="px-3 py-2">
-                  <button
-                    type="button"
-                    className="font-semibold text-fg underline"
-                    onClick={() => onOpen(row)}
-                  >
-                    {row.number}
-                  </button>
-                  <span className="block text-xs text-fg-muted">{row.title}</span>
-                </td>
-                <td className="px-3 py-2">{row.organisation.name}</td>
-                <td className="px-3 py-2">{row.services.join(", ")}</td>
-                <td className="px-3 py-2">{statusText(t, row.status)}</td>
-                <td className="px-3 py-2">{row.owner?.name ?? NONE}</td>
-                <td className="px-3 py-2 tabular-nums">{row.due_date ?? NONE}</td>
-                <td className="px-3 py-2 text-end tabular-nums">
-                  {formatMoney(row.total, { locale, currency: "CAD" })}
-                </td>
-                <td className="px-3 py-2">
-                  {row.invoice?.number || (row.invoice ? t(m.status_billed) : NONE)}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead className="bg-surface-subtle text-start text-fg-muted">
+              <tr>
+                {[m.colNumber, m.colClient, m.colServices, m.colStatus, m.colOwner, m.colDue].map(
+                  (column) => (
+                    <th key={column.id} scope="col" className="px-3 py-2 text-start font-semibold">
+                      {t(column)}
+                    </th>
+                  ),
+                )}
+                <th scope="col" className="px-3 py-2 text-end font-semibold">
+                  {t(m.colAmount)}
+                </th>
+                <th scope="col" className="px-3 py-2 text-start font-semibold">
+                  {t(m.colBilled)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {engagements.map((row) => (
+                <tr key={row.id} className="border-t border-border">
+                  <td className="px-3 py-2">
+                    <button
+                      type="button"
+                      className="font-semibold text-fg underline"
+                      onClick={() => onOpen(row)}
+                    >
+                      {row.number}
+                    </button>
+                    <span className="block text-xs text-fg-muted">{row.title}</span>
+                  </td>
+                  <td className="px-3 py-2">{row.organisation.name}</td>
+                  <td className="px-3 py-2">{row.services.join(", ")}</td>
+                  <td className="px-3 py-2">{statusText(t, row.status)}</td>
+                  <td className="px-3 py-2">{row.owner?.name ?? NONE}</td>
+                  <td className="px-3 py-2 tabular-nums">{row.due_date ?? NONE}</td>
+                  <td className="px-3 py-2 text-end tabular-nums">
+                    {formatMoney(row.total, { locale, currency: "CAD" })}
+                  </td>
+                  <td className="px-3 py-2">
+                    {row.invoice?.number || (row.invoice ? t(m.status_billed) : NONE)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

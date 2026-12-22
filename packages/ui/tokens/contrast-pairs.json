@@ -1,5 +1,5 @@
 {
-  "$description": "Foreground/background token pairs that screens are allowed to combine (A-10-T01). A-10-T04 validates every pair against WCAG 2.1 AA: contrast >= minRatio (default 4.5:1). Yellow text on white is deliberately absent: it fails (1.46:1); use text.accentStrong instead.",
+  "$description": "Foreground/background token pairs that screens are allowed to combine (A-10-T01, extended in Z-02-T01). The contrast check validates every pair against WCAG 2.1 AA: contrast >= minRatio (default 4.5:1). Yellow text on white is deliberately absent: it fails; use text.accentStrong. contrast-pairs-dark.json holds the same roles for the dark appearance.",
   "minRatio": 4.5,
   "pairs": [
     {
@@ -191,6 +191,61 @@
       "foreground": "semantic.border.focusInverse",
       "background": "semantic.surface.inverse",
       "use": "Focus ring on the top navigation"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "semantic.surface.canvas",
+      "use": "Body text on the application background"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "semantic.surface.canvas",
+      "use": "Secondary text on the application background"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "semantic.surface.canvas",
+      "use": "Captions on the application background"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "semantic.surface.canvas",
+      "use": "Links on the application background"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "semantic.surface.canvas",
+      "use": "Error text on the application background"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "semantic.surface.muted",
+      "use": "Captions in hovered rows and wells"
+    },
+    {
+      "foreground": "semantic.text.inverse",
+      "background": "semantic.surface.inverseActive",
+      "use": "Selected sidebar item"
+    },
+    {
+      "foreground": "semantic.text.inverseMuted",
+      "background": "semantic.surface.inverseHover",
+      "use": "Secondary text on a hovered sidebar item"
+    },
+    {
+      "foreground": "semantic.text.inverseAccent",
+      "background": "semantic.surface.inverseActive",
+      "use": "Active sidebar icon on the selected item"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "semantic.surface.canvas",
+      "use": "Focus ring on the application background"
+    },
+    {
+      "foreground": "semantic.border.focusInverse",
+      "background": "semantic.surface.inverseActive",
+      "use": "Focus ring on the selected sidebar item"
     }
   ]
 }

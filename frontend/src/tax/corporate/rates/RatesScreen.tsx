@@ -52,70 +52,72 @@ function RatesTable({
   const money = useMoney();
   const day = useDay();
   return (
-    <table className="w-full text-sm" data-testid="rates-table">
-      <thead>
-        <tr className="text-fg-muted">
-          {[
-            m.colJurisdiction,
-            m.colType,
-            m.colRate,
-            m.colLimit,
-            m.colFrom,
-            m.colTo,
-            m.colSource,
-            m.colConfirmed,
-          ].map((header) => (
-            <th key={header.id} scope="col" className="text-start">
-              {fm(header)}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr
-            key={row.id}
-            className="border-t border-border align-top"
-            data-rate={`${row.jurisdiction}-${row.rate_type}-${row.effective_from}`}
-          >
-            <th scope="row" className="py-1 text-start font-semibold">
-              {row.jurisdiction_label}
-            </th>
-            <td>{row.rate_type_label}</td>
-            <td className="tabular-nums">{fm(m.ratePercent, { rate: row.rate })}</td>
-            <td className="tabular-nums">
-              {row.business_limit ? money(row.business_limit) : fm(m.no)}
-            </td>
-            <td>{day(row.effective_from)}</td>
-            <td>{row.effective_to ? day(row.effective_to) : fm(m.open)}</td>
-            <td className="max-w-md text-xs">
-              {row.source}
-              {row.note ? <span className="block text-fg-muted">{row.note}</span> : null}
-            </td>
-            <td>
-              {row.client_confirmed ? (
-                <Badge tone="success">{fm(m.yes)}</Badge>
-              ) : mode === "platform" ? (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  aria-label={fm(m.confirmRateLabel, {
-                    jurisdiction: row.jurisdiction,
-                    type: row.rate_type_label,
-                    date: day(row.effective_from),
-                  })}
-                  onClick={() => onConfirm(row)}
-                >
-                  {fm(m.confirmRate)}
-                </Button>
-              ) : (
-                <Badge tone="warning">{fm(m.no)}</Badge>
-              )}
-            </td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm" data-testid="rates-table">
+        <thead>
+          <tr className="text-fg-muted">
+            {[
+              m.colJurisdiction,
+              m.colType,
+              m.colRate,
+              m.colLimit,
+              m.colFrom,
+              m.colTo,
+              m.colSource,
+              m.colConfirmed,
+            ].map((header) => (
+              <th key={header.id} scope="col" className="text-start">
+                {fm(header)}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr
+              key={row.id}
+              className="border-t border-border align-top"
+              data-rate={`${row.jurisdiction}-${row.rate_type}-${row.effective_from}`}
+            >
+              <th scope="row" className="py-1 text-start font-semibold">
+                {row.jurisdiction_label}
+              </th>
+              <td>{row.rate_type_label}</td>
+              <td className="tabular-nums">{fm(m.ratePercent, { rate: row.rate })}</td>
+              <td className="tabular-nums">
+                {row.business_limit ? money(row.business_limit) : fm(m.no)}
+              </td>
+              <td>{day(row.effective_from)}</td>
+              <td>{row.effective_to ? day(row.effective_to) : fm(m.open)}</td>
+              <td className="max-w-md text-xs">
+                {row.source}
+                {row.note ? <span className="block text-fg-muted">{row.note}</span> : null}
+              </td>
+              <td>
+                {row.client_confirmed ? (
+                  <Badge tone="success">{fm(m.yes)}</Badge>
+                ) : mode === "platform" ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    aria-label={fm(m.confirmRateLabel, {
+                      jurisdiction: row.jurisdiction,
+                      type: row.rate_type_label,
+                      date: day(row.effective_from),
+                    })}
+                    onClick={() => onConfirm(row)}
+                  >
+                    {fm(m.confirmRate)}
+                  </Button>
+                ) : (
+                  <Badge tone="warning">{fm(m.no)}</Badge>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -417,10 +419,10 @@ export function RatesScreen({ mode, org }: { mode: Mode; org?: string }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(mode === "platform" ? m.platformTitle : m.orgTitle)}
         </h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         <p className="text-sm text-fg-warning">{fm(m.clientToConfirm)}</p>
       </header>
       {notice ? (

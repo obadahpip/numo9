@@ -352,33 +352,35 @@ function ExplanationBody({
               <summary className="cursor-pointer px-3 py-2 font-medium">
                 {amount === null ? name : fm(xm.stepWithAmount, { name, amount: money(amount) })}
               </summary>
-              <table className="w-full text-sm">
-                <caption className="sr-only">{fm(xm.stepCaption, { name })}</caption>
-                <thead>
-                  <tr className="text-fg-muted">
-                    <th scope="col" className="px-3 py-1 text-start font-medium">
-                      {fm(xm.colVariable)}
-                    </th>
-                    <th scope="col" className="px-3 py-1 text-end font-medium">
-                      {fm(xm.colValue)}
-                    </th>
-                    <th scope="col" className="px-3 py-1 text-start font-medium">
-                      {fm(xm.colFormula)}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {entries.map((entry, index) => (
-                    <EntryRow
-                      key={`${entry.variable}-${index}`}
-                      entry={entry}
-                      locale={locale}
-                      lineEdition={lineEdition}
-                      province={explanation.province}
-                    />
-                  ))}
-                </tbody>
-              </table>
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full text-sm">
+                  <caption className="sr-only">{fm(xm.stepCaption, { name })}</caption>
+                  <thead>
+                    <tr className="text-fg-muted">
+                      <th scope="col" className="px-3 py-1 text-start font-medium">
+                        {fm(xm.colVariable)}
+                      </th>
+                      <th scope="col" className="px-3 py-1 text-end font-medium">
+                        {fm(xm.colValue)}
+                      </th>
+                      <th scope="col" className="px-3 py-1 text-start font-medium">
+                        {fm(xm.colFormula)}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {entries.map((entry, index) => (
+                      <EntryRow
+                        key={`${entry.variable}-${index}`}
+                        entry={entry}
+                        locale={locale}
+                        lineEdition={lineEdition}
+                        province={explanation.province}
+                      />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </details>
           );
         })}

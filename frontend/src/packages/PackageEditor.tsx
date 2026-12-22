@@ -288,7 +288,9 @@ export function PackageEditor({ code }: { code: string | null }) {
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-semibold">{pkg ? pkg.name : fm(pm.newTitle)}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">
+              {pkg ? pkg.name : fm(pm.newTitle)}
+            </h1>
             {pkg ? <StatusBadge status={pkg.status} label={pkg.status_label} /> : null}
           </div>
           <div className="flex flex-wrap gap-2">

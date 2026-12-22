@@ -121,86 +121,88 @@ export function DisposalList({
       {rows.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(dm.empty)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-fg-muted">
-              {asset ? null : (
-                <th scope="col" className="text-start font-semibold">
-                  {fm(dm.colAsset)}
-                </th>
-              )}
-              <th scope="col" className="text-start font-semibold">
-                {fm(dm.colDate)}
-              </th>
-              <th scope="col" className="text-start font-semibold">
-                {fm(dm.colKind)}
-              </th>
-              <th scope="col" className="text-end font-semibold">
-                {fm(dm.colPart)}
-              </th>
-              <th scope="col" className="text-end font-semibold">
-                {fm(dm.colGain)}
-              </th>
-              <th scope="col" className="text-end font-semibold">
-                {fm(dm.colDisposition)}
-              </th>
-              <th scope="col" className="text-start font-semibold">
-                {fm(dm.colStatus)}
-              </th>
-              <th scope="col" className="text-start font-semibold">
-                {fm(dm.colActions)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id} className="border-b border-border" data-disposal-row={row.id}>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-fg-muted">
                 {asset ? null : (
-                  <td>
-                    <Link
-                      className="text-fg-link underline"
-                      href={`/o/${org}/accounting/fixed-assets/${row.asset.id}`}
-                    >
-                      {row.asset.number} {row.asset.name}
-                    </Link>
-                  </td>
+                  <th scope="col" className="text-start font-semibold">
+                    {fm(dm.colAsset)}
+                  </th>
                 )}
-                <td>{formatDate(row.disposal_date, { locale })}</td>
-                <td>
-                  {row.link
-                    ? fm(dm.kindWithLink, {
-                        kind: fm(dm.kindName, { kind: row.kind }),
-                        link: row.link.label,
-                      })
-                    : fm(dm.kindName, { kind: row.kind })}
-                </td>
-                <td className="text-end tabular-nums">
-                  {fm(dm.percent, { value: formatNumber(row.cost_pct, { locale }) })}
-                </td>
-                <td className="text-end tabular-nums">{money(row.accounting.gain_loss)}</td>
-                <td className="text-end tabular-nums">{money(row.tax.disposition)}</td>
-                <td>{row.status_label}</td>
-                <td>
-                  {row.can_reverse ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => {
-                        setUndoing(row);
-                        setProblem(null);
-                      }}
-                    >
-                      {fm(dm.undo)}
-                    </Button>
-                  ) : (
-                    <span className="text-xs text-fg-muted">{row.reverse_blocked}</span>
-                  )}
-                </td>
+                <th scope="col" className="text-start font-semibold">
+                  {fm(dm.colDate)}
+                </th>
+                <th scope="col" className="text-start font-semibold">
+                  {fm(dm.colKind)}
+                </th>
+                <th scope="col" className="text-end font-semibold">
+                  {fm(dm.colPart)}
+                </th>
+                <th scope="col" className="text-end font-semibold">
+                  {fm(dm.colGain)}
+                </th>
+                <th scope="col" className="text-end font-semibold">
+                  {fm(dm.colDisposition)}
+                </th>
+                <th scope="col" className="text-start font-semibold">
+                  {fm(dm.colStatus)}
+                </th>
+                <th scope="col" className="text-start font-semibold">
+                  {fm(dm.colActions)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.id} className="border-b border-border" data-disposal-row={row.id}>
+                  {asset ? null : (
+                    <td>
+                      <Link
+                        className="text-fg-link underline"
+                        href={`/o/${org}/accounting/fixed-assets/${row.asset.id}`}
+                      >
+                        {row.asset.number} {row.asset.name}
+                      </Link>
+                    </td>
+                  )}
+                  <td>{formatDate(row.disposal_date, { locale })}</td>
+                  <td>
+                    {row.link
+                      ? fm(dm.kindWithLink, {
+                          kind: fm(dm.kindName, { kind: row.kind }),
+                          link: row.link.label,
+                        })
+                      : fm(dm.kindName, { kind: row.kind })}
+                  </td>
+                  <td className="text-end tabular-nums">
+                    {fm(dm.percent, { value: formatNumber(row.cost_pct, { locale }) })}
+                  </td>
+                  <td className="text-end tabular-nums">{money(row.accounting.gain_loss)}</td>
+                  <td className="text-end tabular-nums">{money(row.tax.disposition)}</td>
+                  <td>{row.status_label}</td>
+                  <td>
+                    {row.can_reverse ? (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => {
+                          setUndoing(row);
+                          setProblem(null);
+                        }}
+                      >
+                        {fm(dm.undo)}
+                      </Button>
+                    ) : (
+                      <span className="text-xs text-fg-muted">{row.reverse_blocked}</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <Dialog
         open={undoing !== null}

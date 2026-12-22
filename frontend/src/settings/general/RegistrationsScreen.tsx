@@ -238,7 +238,7 @@ export function RegistrationsScreen({
         {embedded ? (
           <h2 className="text-lg font-semibold">{fm(fm2.sectionTitle)}</h2>
         ) : (
-          <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
         )}
         <p className="text-fg-muted">{fm(m.intro)}</p>
       </header>
@@ -365,7 +365,7 @@ function RegistrationRow({
 
   return (
     <li
-      className="grid gap-3 rounded-lg border border-border p-4 md:grid-cols-[14rem_1fr_9rem_9rem_9rem]"
+      className="grid gap-3 rounded-lg border border-border p-4 md:grid-cols-2 xl:grid-cols-[14rem_1fr_9rem_9rem_9rem]"
       data-registration={row?.id ?? "new"}
       aria-label={name}
     >
@@ -453,7 +453,7 @@ function RegistrationRow({
       ) : null}
       {row?.files_returns ? (
         <p
-          className="flex flex-wrap items-center gap-x-3 text-sm text-fg-muted md:col-span-5"
+          className="flex flex-wrap items-center gap-x-3 text-sm text-fg-muted md:col-span-2 xl:col-span-5"
           data-filing
         >
           <span>{fm(fm2.filing, { frequency: row.filing?.frequency || "none" })}</span>
@@ -472,7 +472,7 @@ function RegistrationRow({
           </Link>
         </p>
       ) : null}
-      <div className="flex flex-wrap items-center gap-2 md:col-span-5">
+      <div className="flex flex-wrap items-center gap-2 md:col-span-2 xl:col-span-5">
         <Button
           size="sm"
           variant="primary"

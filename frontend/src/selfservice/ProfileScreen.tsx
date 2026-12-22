@@ -222,7 +222,7 @@ export function MyProfile({ org }: Readonly<{ org: string }>) {
   const deposit = profile.direct_deposit;
   return (
     <div data-me-profile="" className="grid gap-4">
-      <h1 className="text-2xl font-bold">{fm(spm.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(spm.title)}</h1>
       <p role="status" aria-live="polite" className="min-h-5 text-sm">
         {notice}
       </p>

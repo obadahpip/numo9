@@ -74,7 +74,7 @@ export function EditionsScreen({ canManage }: { canManage?: boolean }) {
   return (
     <div className="flex flex-col gap-6" data-console-payroll-editions="">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold text-fg">{fm(em.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(em.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(em.intro)}</p>
         <p className="flex flex-wrap gap-4 text-sm">
           <a className="font-semibold text-fg-accent underline" href={templateUrl("xlsx")} download>

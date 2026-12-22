@@ -5,17 +5,23 @@
  *   @import "@numo9/ui/styles.css";
  *   @source "<path to>/packages/ui/src";
  *
- * tokens.css and theme.css are generated from tokens/tokens.json (pnpm --filter @numo9/ui run tokens).
+ * tokens.css and theme.css are generated from tokens/tokens.json, appearance.css from
+ * tokens/themes/*.json (pnpm --filter @numo9/ui run tokens).
+ *
+ * Appearance (Z-02-T01): light by default; set data-theme="dark" or data-theme="system" on <html>.
  */
 @import "./tokens.css";
 @import "./theme.css";
+@import "./appearance.css";
+@import "./aliases.css";
 
 @layer base {
   html {
     font-family: var(--n9-font-family-sans);
     color: var(--n9-text);
-    background-color: var(--n9-surface);
+    background-color: var(--n9-surface-canvas);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -29,10 +35,59 @@
     outline-offset: 2px;
   }
 
-  /* Amounts and other figures align in columns. */
+  /* Z-02-T06 (phones): form groups and native selects never push the page wider than the screen.
+     A fieldset's default minimum is its content's width; a select in a flex column keeps its longest
+     option's width. */
+  fieldset {
+    min-inline-size: 0;
+  }
+
+  select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  :where(form, fieldset) :where(label) {
+    min-inline-size: 0;
+  }
+
+  /* Grid cells and wrapping flex items shrink to their track instead of holding it open at their
+     content's width (a long select option, a fixed input). */
+  :where(.grid) > * {
+    min-inline-size: 0;
+  }
+
+  /* A horizontal scroller is the containing block for what it holds, so an absolutely placed
+     descendant (an sr-only header, an input adornment) scrolls with it instead of widening the page. */
+  :where(.overflow-x-auto, .overflow-auto, .overflow-x-scroll) {
+    position: relative;
+  }
+
+  :where(.flex-wrap) > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  /* Amounts and other figures align in columns (tabular, lining figures). */
   .tabular-nums,
   [data-numeric] {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Heading tracking (Z-02-T01): large titles tighten slightly; body text is untouched. */
+  h1,
+  h2 {
+    letter-spacing: var(--n9-font-letter-spacing-tight);
+  }
+
+  h3,
+  h4 {
+    letter-spacing: var(--n9-font-letter-spacing-snug);
+  }
+
+  ::selection {
+    background-color: var(--n9-surface-accent-subtle);
+    color: var(--n9-text);
   }
 
   @media (prefers-reduced-motion: reduce) {

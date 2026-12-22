@@ -300,7 +300,7 @@ export function AgingBar({
       </div>
       {sum > 0 ? null : <p className="text-sm text-fg-muted">{labels.empty}</p>}
       <figcaption>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-5">
           {buckets.map((bucket, i) => {
             const amount = formatMoney(bucket.amount, { locale });
             const body = (

@@ -48,8 +48,8 @@ export function ScenarioList({
     <main className="flex flex-col gap-4 p-6" data-scenario-list="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{fm(pl.title)}</h1>
-          <p className="text-sm text-fg-muted">{fm(pl.lead)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pl.title)}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(pl.lead)}</p>
         </div>
         <Button variant="secondary" asChild>
           <Link href={`/o/${org}/inventory/analytics/margins`}>{fm(pl.margins)}</Link>

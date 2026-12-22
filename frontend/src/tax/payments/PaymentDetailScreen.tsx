@@ -120,7 +120,7 @@ export function PaymentDetailScreen({ org, id }: Readonly<{ org: string; id: str
         {fm(dm.back)}
       </Link>
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(dm.title, {
             amount: formatMoney(locale, payment.amount),
             label: payment.obligation.label,

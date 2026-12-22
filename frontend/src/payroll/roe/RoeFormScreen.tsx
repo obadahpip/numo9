@@ -252,7 +252,7 @@ export function RoeFormScreen({ org, id }: Readonly<{ org: string; id: string }>
 
   const body: Record<SectionKey, React.ReactNode> = {
     identification: (
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3">
         {readOnly(fm(roem.serial), roe.serial_number || fm(roem.notYet))}
         {roe.amends
           ? readOnly(fm(roem.amendsLine, { serial: roe.amends.serial_number }), "")
@@ -327,45 +327,47 @@ export function RoeFormScreen({ org, id }: Readonly<{ org: string; id: string }>
             {fm(roem.periodsHint, { count: rule.earnings_periods })}
           </p>
         ) : null}
-        <table aria-labelledby={`${uid}-15c`} className="w-full max-w-md text-sm">
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="text-start">
-                {fm(roem.period)}
-              </th>
-              <th scope="col" className="text-end">
-                {fm(roem.amount)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {periods.map((p, index) => (
-              <tr key={p.period_number} className="border-t border-border">
-                <td>
-                  {p.period_number === 1
-                    ? fm(roem.periodFinal, { number: p.period_number })
-                    : p.period_number}
-                </td>
-                <td className="text-end">
-                  <input
-                    inputMode="decimal"
-                    className={`${FIELD} w-32 text-end`}
-                    disabled={!editable}
-                    aria-label={fm(roem.amountOf, { number: p.period_number })}
-                    value={p.amount}
-                    onChange={(e) =>
-                      setPeriods((now) =>
-                        now.map((row, i) =>
-                          i === index ? { ...row, amount: e.target.value } : row,
-                        ),
-                      )
-                    }
-                  />
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table aria-labelledby={`${uid}-15c`} className="w-full max-w-md text-sm">
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="text-start">
+                  {fm(roem.period)}
+                </th>
+                <th scope="col" className="text-end">
+                  {fm(roem.amount)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {periods.map((p, index) => (
+                <tr key={p.period_number} className="border-t border-border">
+                  <td>
+                    {p.period_number === 1
+                      ? fm(roem.periodFinal, { number: p.period_number })
+                      : p.period_number}
+                  </td>
+                  <td className="text-end">
+                    <input
+                      inputMode="decimal"
+                      className={`${FIELD} w-32 text-end`}
+                      disabled={!editable}
+                      aria-label={fm(roem.amountOf, { number: p.period_number })}
+                      value={p.amount}
+                      onChange={(e) =>
+                        setPeriods((now) =>
+                          now.map((row, i) =>
+                            i === index ? { ...row, amount: e.target.value } : row,
+                          ),
+                        )
+                      }
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {editable ? (
           <div className="flex gap-2">
             <Button
@@ -539,7 +541,7 @@ export function RoeFormScreen({ org, id }: Readonly<{ org: string; id: string }>
         {fm(roem.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(roem.formTitle, { name: roe.worker.name })}
         </h1>
         <StatusChip status={roe.status} />

@@ -113,52 +113,54 @@ function ApplyPanel({
         <p className="text-sm text-fg-muted">{fm(ccm.applyNone)}</p>
       ) : (
         <>
-          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(ccm.colInvoice)}
-                </th>
-                <th scope="col" className="py-1 text-start">
-                  {fm(ccm.colDue)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(ccm.colOwed)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(ccm.colApply)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id} className="border-t border-border" data-open-invoice={row.id}>
-                  <td className="py-2">
-                    <Link href={row.url} className="text-fg-link underline">
-                      {row.number}
-                    </Link>
-                  </td>
-                  <td className="py-2 tabular-nums">
-                    {row.due_date ? formatDate(row.due_date, { locale }) : ""}
-                  </td>
-                  <td className="py-2 text-end tabular-nums" data-owed="">
-                    {formatMoney(row.amount_due, { locale })}
-                  </td>
-                  <td className="py-2 text-end">
-                    <Input
-                      inputMode="decimal"
-                      className="ms-auto w-32 text-end"
-                      aria-label={fm(ccm.applyFor, { invoice: row.number })}
-                      value={amounts[row.id] ?? ""}
-                      onChange={(e) =>
-                        setAmounts((current) => ({ ...current, [row.id]: e.target.value }))
-                      }
-                    />
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(ccm.colInvoice)}
+                  </th>
+                  <th scope="col" className="py-1 text-start">
+                    {fm(ccm.colDue)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(ccm.colOwed)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(ccm.colApply)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id} className="border-t border-border" data-open-invoice={row.id}>
+                    <td className="py-2">
+                      <Link href={row.url} className="text-fg-link underline">
+                        {row.number}
+                      </Link>
+                    </td>
+                    <td className="py-2 tabular-nums">
+                      {row.due_date ? formatDate(row.due_date, { locale }) : ""}
+                    </td>
+                    <td className="py-2 text-end tabular-nums" data-owed="">
+                      {formatMoney(row.amount_due, { locale })}
+                    </td>
+                    <td className="py-2 text-end">
+                      <Input
+                        inputMode="decimal"
+                        className="ms-auto w-32 text-end"
+                        aria-label={fm(ccm.applyFor, { invoice: row.number })}
+                        value={amounts[row.id] ?? ""}
+                        onChange={(e) =>
+                          setAmounts((current) => ({ ...current, [row.id]: e.target.value }))
+                        }
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="text-sm text-fg tabular-nums" data-apply-total="">
             {fm(ccm.applyTotal, {
               amount: formatMoney(money(total), { locale }),
@@ -323,12 +325,12 @@ export function CustomerCreditsList({
   return (
     <div className="flex flex-col gap-5" data-customer-credits="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
           {fm(ccm.title)}
         </h1>
         <Link
           href={paymentsUrl(org)}
-          className="rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
+          className="inline-flex min-h-touch-target items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold whitespace-nowrap transition-colors lg:pointer-fine:min-h-control-md border-border-strong bg-surface text-fg hover:bg-surface-muted"
         >
           {fm(ccm.payments)}
         </Link>
@@ -358,75 +360,77 @@ export function CustomerCreditsList({
       ) : page.results.length === 0 ? (
         <EmptyState title={fm(ccm.emptyTitle)} body={fm(ccm.emptyBody)} />
       ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="py-1 text-start">
-                {fm(ccm.colCustomer)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(ccm.colSource)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(ccm.colDate)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(ccm.colAmount)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(ccm.colLeft)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(ccm.colActions)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((item) => (
-              <tr key={item.id} className="border-t border-border" data-credit={item.id}>
-                <td className="py-2">{item.customer.name}</td>
-                <td className="py-2">
-                  {item.payment ? (
-                    <Link href={item.payment.url} className="text-fg-link underline">
-                      {fm(ccm.source, { source: item.source })}
-                    </Link>
-                  ) : (
-                    fm(ccm.source, { source: item.source })
-                  )}
-                </td>
-                <td className="py-2 tabular-nums">{formatDate(item.date, { locale })}</td>
-                <td className="py-2 text-end tabular-nums">
-                  {formatMoney(item.amount, { locale })}
-                </td>
-                <td className="py-2 text-end tabular-nums" data-left="">
-                  {formatMoney(item.remaining, { locale })}
-                </td>
-                <td className="py-2">
-                  {cents(item.remaining) > 0 ? (
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        aria-pressed={action?.id === item.id && action.kind === "apply"}
-                        onClick={() => setAction({ id: item.id, kind: "apply" })}
-                      >
-                        {fm(ccm.apply)}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        aria-pressed={action?.id === item.id && action.kind === "refund"}
-                        onClick={() => setAction({ id: item.id, kind: "refund" })}
-                      >
-                        {fm(ccm.refund)}
-                      </Button>
-                    </div>
-                  ) : null}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="py-1 text-start">
+                  {fm(ccm.colCustomer)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(ccm.colSource)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(ccm.colDate)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(ccm.colAmount)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(ccm.colLeft)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(ccm.colActions)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {page.results.map((item) => (
+                <tr key={item.id} className="border-t border-border" data-credit={item.id}>
+                  <td className="py-2">{item.customer.name}</td>
+                  <td className="py-2">
+                    {item.payment ? (
+                      <Link href={item.payment.url} className="text-fg-link underline">
+                        {fm(ccm.source, { source: item.source })}
+                      </Link>
+                    ) : (
+                      fm(ccm.source, { source: item.source })
+                    )}
+                  </td>
+                  <td className="py-2 tabular-nums">{formatDate(item.date, { locale })}</td>
+                  <td className="py-2 text-end tabular-nums">
+                    {formatMoney(item.amount, { locale })}
+                  </td>
+                  <td className="py-2 text-end tabular-nums" data-left="">
+                    {formatMoney(item.remaining, { locale })}
+                  </td>
+                  <td className="py-2">
+                    {cents(item.remaining) > 0 ? (
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          aria-pressed={action?.id === item.id && action.kind === "apply"}
+                          onClick={() => setAction({ id: item.id, kind: "apply" })}
+                        >
+                          {fm(ccm.apply)}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          aria-pressed={action?.id === item.id && action.kind === "refund"}
+                          onClick={() => setAction({ id: item.id, kind: "refund" })}
+                        >
+                          {fm(ccm.refund)}
+                        </Button>
+                      </div>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {action && shown ? (
         <div className="flex flex-col gap-2">

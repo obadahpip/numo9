@@ -255,7 +255,7 @@ export function ContactsScreen({ org, initialTab = "all" }: { org: string; initi
   return (
     <div className="flex flex-col gap-4" data-contacts-screen="">
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`${orgModuleUrl(org, "contacts")}/import`}

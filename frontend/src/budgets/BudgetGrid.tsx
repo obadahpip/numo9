@@ -219,7 +219,7 @@ export function BudgetGrid({ org, id }: { org: string; id: string }) {
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 id="budget-title" className="text-2xl font-bold">
+          <h1 id="budget-title" className="text-2xl font-semibold tracking-tight text-fg">
             {budget.name}
           </h1>
           <span className="text-sm text-fg-muted">
@@ -298,24 +298,26 @@ export function BudgetGrid({ org, id }: { org: string; id: string }) {
         readOnly={!editable}
         constrained
       />
-      <table className="w-full text-sm" aria-label={fm(bm.totals)}>
-        <tbody>
-          <tr data-net="">
-            <th scope="row" className="py-2 text-start font-semibold">
-              {fm(bm.net)}
-            </th>
-            {totals.net.map((value, i) => (
-              <td key={monthKey(i)} className="px-2 py-2 text-end tabular-nums">
-                <span className="sr-only">{monthLabel(months[i] ?? "", locale)} </span>
-                {money(value)}
+      <div className="relative overflow-x-auto" data-table-scroll="">
+        <table className="w-full text-sm" aria-label={fm(bm.totals)}>
+          <tbody>
+            <tr data-net="">
+              <th scope="row" className="py-2 text-start font-semibold">
+                {fm(bm.net)}
+              </th>
+              {totals.net.map((value, i) => (
+                <td key={monthKey(i)} className="px-2 py-2 text-end tabular-nums">
+                  <span className="sr-only">{monthLabel(months[i] ?? "", locale)} </span>
+                  {money(value)}
+                </td>
+              ))}
+              <td className="px-2 py-2 text-end font-semibold tabular-nums" data-net-total="">
+                {money(totals.netTotal)}
               </td>
-            ))}
-            <td className="px-2 py-2 text-end font-semibold tabular-nums" data-net-total="">
-              {money(totals.netTotal)}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p className="text-xs text-fg-muted">{fm(bm.keyboardHint)}</p>
       {problems.length ? (
         <div role="alert" className="rounded-md border border-border-danger p-3 text-sm">

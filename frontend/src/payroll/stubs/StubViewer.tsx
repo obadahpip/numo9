@@ -93,30 +93,32 @@ export function StubViewer({ org, stub, actions }: Readonly<Props>) {
                 </span>
               </span>
             </summary>
-            <table className="mt-2 w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs text-fg-muted">
-                  <th scope="col">{fm(sm.colItem)}</th>
-                  <th scope="col" className="text-right">
-                    {fm(sm.colCurrent)}
-                  </th>
-                  <th scope="col" className="text-right">
-                    {fm(sm.colYtd)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {section.rows.map((row) => (
-                  <tr key={row.key} className="border-t border-border">
-                    <th scope="row" className="py-1 text-left font-normal">
-                      {row.label}
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="mt-2 w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-fg-muted">
+                    <th scope="col">{fm(sm.colItem)}</th>
+                    <th scope="col" className="text-right">
+                      {fm(sm.colCurrent)}
                     </th>
-                    <td className="py-1 text-right tabular-nums">{money(row.current)}</td>
-                    <td className="py-1 text-right tabular-nums">{money(row.ytd)}</td>
+                    <th scope="col" className="text-right">
+                      {fm(sm.colYtd)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {section.rows.map((row) => (
+                    <tr key={row.key} className="border-t border-border">
+                      <th scope="row" className="py-1 text-left font-normal">
+                        {row.label}
+                      </th>
+                      <td className="py-1 text-right tabular-nums">{money(row.current)}</td>
+                      <td className="py-1 text-right tabular-nums">{money(row.ytd)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </details>
         ))}
       </div>

@@ -395,7 +395,7 @@ export function StockDocumentEditor({
   return (
     <div className="flex flex-col gap-5" data-stock-document={kind}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
         <Badge tone={status === "posted" ? "success" : status === "reversed" ? "neutral" : "info"}>
           {statusLabel}
         </Badge>
@@ -644,7 +644,7 @@ export function StockDocumentList({ org, kind }: Readonly<{ org: string; kind: D
   return (
     <div className="flex flex-col gap-4" data-stock-documents={kind}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(adjustment ? dm.adjustmentsTitle : dm.transfersTitle)}
         </h1>
         <Link
@@ -656,47 +656,51 @@ export function StockDocumentList({ org, kind }: Readonly<{ org: string; kind: D
       </div>
       {rows && rows.length === 0 ? <p className="text-sm text-fg-muted">{fm(dm.none)}</p> : null}
       {rows && rows.length > 0 ? (
-        <table className="w-full text-sm text-fg">
-          <thead className="bg-surface-muted">
-            <tr>
-              <th className={`${cell} text-start`}>{fm(dm.number)}</th>
-              <th className={`${cell} text-start`}>{fm(dm.date)}</th>
-              <th className={`${cell} text-start`}>{fm(adjustment ? dm.reason : dm.from)}</th>
-              <th className={`${cell} text-start`}>{fm(adjustment ? dm.location : dm.to)}</th>
-              <th className={`${cell} text-start`}>{fm(dm.status)}</th>
-              <th className={`${cell} text-end`}>{fm(dm.lines)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id} className="border-t border-border">
-                <td className={cell}>
-                  <Link
-                    href={`/o/${org}/inventory/${kind}/${row.id}`}
-                    className="text-fg-link underline"
-                  >
-                    {row.number || fm(dm.draftNumber)}
-                  </Link>
-                </td>
-                <td className={cell}>{row.date}</td>
-                <td className={cell}>
-                  {adjustment ? (row.reason?.label ?? "") : row.from_location?.name}
-                </td>
-                <td className={cell}>{adjustment ? row.location?.name : row.to_location?.name}</td>
-                <td className={cell}>
-                  {fm(
-                    row.status === "posted"
-                      ? dm.statusPosted
-                      : row.status === "reversed"
-                        ? dm.statusReversed
-                        : dm.statusDraft,
-                  )}
-                </td>
-                <td className={`${cell} text-end`}>{row.lines.length}</td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm text-fg">
+            <thead className="bg-surface-muted">
+              <tr>
+                <th className={`${cell} text-start`}>{fm(dm.number)}</th>
+                <th className={`${cell} text-start`}>{fm(dm.date)}</th>
+                <th className={`${cell} text-start`}>{fm(adjustment ? dm.reason : dm.from)}</th>
+                <th className={`${cell} text-start`}>{fm(adjustment ? dm.location : dm.to)}</th>
+                <th className={`${cell} text-start`}>{fm(dm.status)}</th>
+                <th className={`${cell} text-end`}>{fm(dm.lines)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.id} className="border-t border-border">
+                  <td className={cell}>
+                    <Link
+                      href={`/o/${org}/inventory/${kind}/${row.id}`}
+                      className="text-fg-link underline"
+                    >
+                      {row.number || fm(dm.draftNumber)}
+                    </Link>
+                  </td>
+                  <td className={cell}>{row.date}</td>
+                  <td className={cell}>
+                    {adjustment ? (row.reason?.label ?? "") : row.from_location?.name}
+                  </td>
+                  <td className={cell}>
+                    {adjustment ? row.location?.name : row.to_location?.name}
+                  </td>
+                  <td className={cell}>
+                    {fm(
+                      row.status === "posted"
+                        ? dm.statusPosted
+                        : row.status === "reversed"
+                          ? dm.statusReversed
+                          : dm.statusDraft,
+                    )}
+                  </td>
+                  <td className={`${cell} text-end`}>{row.lines.length}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );

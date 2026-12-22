@@ -118,7 +118,7 @@ export function RemittancesScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4 p-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(rmm.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rmm.title)}</h1>
         {profile && (
           <>
             <span className="rounded-full border border-border px-2 py-0.5 text-xs font-semibold text-fg">
@@ -205,74 +205,76 @@ export function RemittancesScreen({ org }: Readonly<{ org: string }>) {
                   <span className="sr-only">{fm(rmm.nextMonth)}</span>
                 </Button>
               </div>
-              <table className="w-full table-fixed border-collapse text-sm">
-                <caption className="sr-only">{monthLabel}</caption>
-                <thead>
-                  <tr>
-                    {days.map((day) => (
-                      <th
-                        key={day}
-                        scope="col"
-                        className="border border-border p-1 text-start text-fg-muted"
-                      >
-                        {day}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {weeks(month).map((week, w) => (
-                    <tr key={w}>
-                      {week.map((day, d) => (
-                        <td
-                          key={day ?? `pad-${w}-${d}`}
-                          data-day={day ?? undefined}
-                          aria-current={day === data.today ? "date" : undefined}
-                          className={`h-20 border border-border p-1 align-top ${
-                            day === data.today ? "outline outline-2 outline-fg" : ""
-                          }`}
+              <div className="relative overflow-x-auto" data-table-scroll="">
+                <table className="w-full table-fixed border-collapse text-sm">
+                  <caption className="sr-only">{monthLabel}</caption>
+                  <thead>
+                    <tr>
+                      {days.map((day) => (
+                        <th
+                          key={day}
+                          scope="col"
+                          className="border border-border p-1 text-start text-fg-muted"
                         >
-                          {day && (
-                            <>
-                              <span className="text-xs font-semibold text-fg">
-                                {Number(day.slice(8))}
-                              </span>
-                              {day === data.today && (
-                                <span className="sr-only"> {fm(rmm.today)}</span>
-                              )}
-                              {(dueOn.get(day) ?? []).map((period) => (
-                                <div
-                                  key={period.start}
-                                  data-due
-                                  className="mt-1 flex flex-col gap-0.5"
-                                >
-                                  <span className="text-xs text-fg">
-                                    {fm(rmm.dueMarker, {
-                                      period: formatPeriod(locale, period.start, period.end),
-                                    })}
-                                  </span>
-                                  {period.status && period.amount !== null ? (
-                                    <>
-                                      <span className="text-xs font-semibold text-fg">
-                                        {money(period.amount)}
-                                      </span>
-                                      <StatusChip status={period.status} />
-                                    </>
-                                  ) : (
-                                    <span className="text-xs text-fg-muted">
-                                      {fm(rmm.noAmountYet)}
-                                    </span>
-                                  )}
-                                </div>
-                              ))}
-                            </>
-                          )}
-                        </td>
+                          {day}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {weeks(month).map((week, w) => (
+                      <tr key={w}>
+                        {week.map((day, d) => (
+                          <td
+                            key={day ?? `pad-${w}-${d}`}
+                            data-day={day ?? undefined}
+                            aria-current={day === data.today ? "date" : undefined}
+                            className={`h-20 border border-border p-1 align-top ${
+                              day === data.today ? "outline outline-2 outline-fg" : ""
+                            }`}
+                          >
+                            {day && (
+                              <>
+                                <span className="text-xs font-semibold text-fg">
+                                  {Number(day.slice(8))}
+                                </span>
+                                {day === data.today && (
+                                  <span className="sr-only"> {fm(rmm.today)}</span>
+                                )}
+                                {(dueOn.get(day) ?? []).map((period) => (
+                                  <div
+                                    key={period.start}
+                                    data-due
+                                    className="mt-1 flex flex-col gap-0.5"
+                                  >
+                                    <span className="text-xs text-fg">
+                                      {fm(rmm.dueMarker, {
+                                        period: formatPeriod(locale, period.start, period.end),
+                                      })}
+                                    </span>
+                                    {period.status && period.amount !== null ? (
+                                      <>
+                                        <span className="text-xs font-semibold text-fg">
+                                          {money(period.amount)}
+                                        </span>
+                                        <StatusChip status={period.status} />
+                                      </>
+                                    ) : (
+                                      <span className="text-xs text-fg-muted">
+                                        {fm(rmm.noAmountYet)}
+                                      </span>
+                                    )}
+                                  </div>
+                                ))}
+                              </>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
                 {fm(rmm.legend)} <StatusChip status="open" /> <StatusChip status="due" />
                 <StatusChip status="overdue" /> <StatusChip status="paid" />
@@ -283,68 +285,70 @@ export function RemittancesScreen({ org }: Readonly<{ org: string }>) {
               {data.remittances.length === 0 ? (
                 <p className="text-sm text-fg-muted">{fm(rmm.emptyList)}</p>
               ) : (
-                <table className="w-full border-collapse text-sm">
-                  <thead>
-                    <tr className="text-start text-fg-muted">
-                      <th scope="col" className="p-2 text-start">
-                        {fm(rmm.colPeriod)}
-                      </th>
-                      <th scope="col" className="p-2 text-start">
-                        {fm(rmm.colDue)}
-                      </th>
-                      <th scope="col" className="p-2 text-end">
-                        {fm(rmm.colAmount)}
-                      </th>
-                      <th scope="col" className="p-2 text-end">
-                        {fm(rmm.colBalance)}
-                      </th>
-                      <th scope="col" className="p-2 text-start">
-                        {fm(rmm.colStatus)}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.remittances.map((row) => (
-                      <tr key={row.id} className="border-t border-border">
-                        <td className="p-2">
-                          <Link
-                            href={`/o/${org}/payroll/remittances/${row.id}`}
-                            className="font-semibold text-fg-link underline"
-                          >
-                            {formatPeriod(locale, row.period_start, row.period_end)}
-                          </Link>
-                        </td>
-                        <td className="p-2">
-                          {formatDay(locale, row.due_date)}
-                          {row.rolled && (
-                            <span className="block text-xs text-fg-muted">
-                              {fm(rmm.rolledFrom, {
-                                date: formatDay(locale, row.nominal_due_date),
-                              })}
-                            </span>
-                          )}
-                          {!row.holidays_checked && (
-                            <span className="block text-xs text-fg-warning">
-                              {fm(rmm.holidaysNotChecked)}
-                            </span>
-                          )}
-                        </td>
-                        <td className="p-2 text-end">{money(row.amount)}</td>
-                        <td className="p-2 text-end">{money(row.balance)}</td>
-                        <td className="p-2">
-                          <StatusChip status={row.status} />
-                          {row.recalculated_after_payment && (
-                            <span className="ms-2 text-xs text-fg-warning">
-                              <span aria-hidden="true">{ICON_CHECK}</span>
-                              {SPACE}
-                              {fm(rmm.recalculated)}
-                            </span>
-                          )}
-                        </td>
+                <div className="relative overflow-x-auto" data-table-scroll="">
+                  <table className="w-full border-collapse text-sm">
+                    <thead>
+                      <tr className="text-start text-fg-muted">
+                        <th scope="col" className="p-2 text-start">
+                          {fm(rmm.colPeriod)}
+                        </th>
+                        <th scope="col" className="p-2 text-start">
+                          {fm(rmm.colDue)}
+                        </th>
+                        <th scope="col" className="p-2 text-end">
+                          {fm(rmm.colAmount)}
+                        </th>
+                        <th scope="col" className="p-2 text-end">
+                          {fm(rmm.colBalance)}
+                        </th>
+                        <th scope="col" className="p-2 text-start">
+                          {fm(rmm.colStatus)}
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {data.remittances.map((row) => (
+                        <tr key={row.id} className="border-t border-border">
+                          <td className="p-2">
+                            <Link
+                              href={`/o/${org}/payroll/remittances/${row.id}`}
+                              className="font-semibold text-fg-link underline"
+                            >
+                              {formatPeriod(locale, row.period_start, row.period_end)}
+                            </Link>
+                          </td>
+                          <td className="p-2">
+                            {formatDay(locale, row.due_date)}
+                            {row.rolled && (
+                              <span className="block text-xs text-fg-muted">
+                                {fm(rmm.rolledFrom, {
+                                  date: formatDay(locale, row.nominal_due_date),
+                                })}
+                              </span>
+                            )}
+                            {!row.holidays_checked && (
+                              <span className="block text-xs text-fg-warning">
+                                {fm(rmm.holidaysNotChecked)}
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-2 text-end">{money(row.amount)}</td>
+                          <td className="p-2 text-end">{money(row.balance)}</td>
+                          <td className="p-2">
+                            <StatusChip status={row.status} />
+                            {row.recalculated_after_payment && (
+                              <span className="ms-2 text-xs text-fg-warning">
+                                <span aria-hidden="true">{ICON_CHECK}</span>
+                                {SPACE}
+                                {fm(rmm.recalculated)}
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </section>
           )}

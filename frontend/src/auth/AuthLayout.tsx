@@ -20,16 +20,22 @@ const messages = defineMessages({
 export function AuthLayout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   const fm = useFormatMessage();
   return (
-    <div className="flex min-h-screen flex-col items-center bg-surface-subtle px-4 py-8 sm:py-16">
-      <header className="mb-6 text-center">
-        <p className="inline-block rounded-md bg-surface-accent px-3 py-1 text-xl font-bold text-fg-on-accent">
+    <div className="flex min-h-screen flex-col items-center bg-surface-canvas px-4 py-10 md:py-20">
+      <header className="mb-8 flex flex-col items-center gap-3 text-center">
+        <p className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight text-fg">
+          {/* The same N9 mark as the app's sidebar; the visible name beside it is the text. */}
+          <span
+            aria-hidden="true"
+            data-mark="N9"
+            className="inline-flex size-9 items-center justify-center rounded-md bg-surface-inverse text-sm font-extrabold text-fg-inverse-accent before:content-[attr(data-mark)]"
+          />
           {fm(messages.brand)}
         </p>
-        <p className="mt-2 text-sm text-fg-muted">{fm(messages.tagline)}</p>
+        <p className="text-sm text-fg-muted">{fm(messages.tagline)}</p>
       </header>
       <main
         id="main"
-        className={`w-full ${wide ? "max-w-xl" : "max-w-md"} rounded-lg border border-border bg-surface p-6 shadow-elevation-1 sm:p-8`}
+        className={`w-full ${wide ? "max-w-xl" : "max-w-md"} rounded-xl border border-border bg-surface p-6 shadow-elevation-1 md:p-8`}
       >
         {children}
       </main>

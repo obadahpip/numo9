@@ -148,44 +148,46 @@ export function Reconciliation({ org, batch }: ReconciliationProps) {
               </Button>
             ))}
           </div>
-          <table className="w-full text-sm">
-            <thead>
-              <tr>
-                <th scope="col">{fm(tm.colCode)}</th>
-                <th scope="col">{fm(tm.colAccount)}</th>
-                <th scope="col">{fm(tm.colOpening)}</th>
-                <th scope="col">{fm(tm.colMovement)}</th>
-                <th scope="col">{fm(tm.colClosing)}</th>
-                <th scope="col">{fm(tm.colNumo9)}</th>
-                <th scope="col">{fm(tm.colDifference)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr
-                  key={row.xero_code || row.numo9_codes.join(",")}
-                  data-difference={row.difference !== ZERO ? "yes" : undefined}
-                >
-                  <td>{row.xero_code || fm(tm.numo9Only)}</td>
-                  <td>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => void openRow(row)}
-                      aria-label={fm(tm.details, { account: row.name })}
-                    >
-                      {row.name}
-                    </Button>
-                  </td>
-                  <td>{row.opening}</td>
-                  <td>{row.movement}</td>
-                  <td>{row.xero}</td>
-                  <td>{row.numo9}</td>
-                  <td>{row.difference}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <th scope="col">{fm(tm.colCode)}</th>
+                  <th scope="col">{fm(tm.colAccount)}</th>
+                  <th scope="col">{fm(tm.colOpening)}</th>
+                  <th scope="col">{fm(tm.colMovement)}</th>
+                  <th scope="col">{fm(tm.colClosing)}</th>
+                  <th scope="col">{fm(tm.colNumo9)}</th>
+                  <th scope="col">{fm(tm.colDifference)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr
+                    key={row.xero_code || row.numo9_codes.join(",")}
+                    data-difference={row.difference !== ZERO ? "yes" : undefined}
+                  >
+                    <td>{row.xero_code || fm(tm.numo9Only)}</td>
+                    <td>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => void openRow(row)}
+                        aria-label={fm(tm.details, { account: row.name })}
+                      >
+                        {row.name}
+                      </Button>
+                    </td>
+                    <td>{row.opening}</td>
+                    <td>{row.movement}</td>
+                    <td>{row.xero}</td>
+                    <td>{row.numo9}</td>
+                    <td>{row.difference}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <a
             className="text-sm underline"
             download={`tieout-${date?.date ?? ""}.csv`}

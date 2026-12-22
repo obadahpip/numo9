@@ -362,7 +362,7 @@ export function PortalRequestsList({
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4" data-portal-requests="">
       <div className="flex flex-col gap-1">
         {headingLevel === 1 ? (
-          <h1 className="text-2xl font-bold text-fg">{t(p.title)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(p.title)}</h1>
         ) : (
           <h2 className="text-xl font-bold text-fg">{t(p.title)}</h2>
         )}

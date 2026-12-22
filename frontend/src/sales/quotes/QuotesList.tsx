@@ -132,7 +132,7 @@ export function QuotesList({ org, initialTab = "all" }: { org: string; initialTa
   return (
     <div className="flex max-w-6xl flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-fg">{fm(lm.heading)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lm.heading)}</h1>
         <Button asChild variant="primary">
           <Link href={`/o/${org}/sales/quotes/new`}>{fm(lm.newQuote)}</Link>
         </Button>

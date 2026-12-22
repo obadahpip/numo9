@@ -112,7 +112,7 @@ export function NewPayRunScreen({
 
   return (
     <div className="flex flex-col gap-4 p-6" data-new-pay-run="">
-      <h1 className="text-2xl font-semibold text-fg">{fm(pfm.newTitle)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pfm.newTitle)}</h1>
       <RunStepper current={1} />
       <form
         onSubmit={(event) => void submit(event)}

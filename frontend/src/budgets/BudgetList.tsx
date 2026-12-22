@@ -81,7 +81,7 @@ export function BudgetList({ org }: { org: string }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="budgets-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="budgets-title" className="text-2xl font-bold">
+        <h1 id="budgets-title" className="text-2xl font-semibold tracking-tight text-fg">
           {fm(bm.title)}
         </h1>
         <div className="flex items-center gap-3">
@@ -113,53 +113,55 @@ export function BudgetList({ org }: { org: string }) {
           ]}
         />
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border-strong text-start text-xs text-fg-muted">
-              <th scope="col" className="py-2 text-start">
-                {fm(bm.name)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(bm.fiscalYear)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(bm.version)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(bm.book)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(bm.status)}
-              </th>
-              <th scope="col" className="py-2 text-end">
-                {fm(bm.total)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {(budgets ?? []).map((budget) => (
-              <tr key={budget.id} className="border-b border-border" data-budget={budget.id}>
-                <td className="py-2">
-                  <Link
-                    className="font-semibold text-fg-link underline"
-                    href={`/o/${org}/accounting/budgets/${budget.id}`}
-                  >
-                    {budget.name}
-                  </Link>
-                </td>
-                <td className="py-2">{fm(bm.fiscalYearValue, { year: budget.fiscal_year })}</td>
-                <td className="py-2">{fm(VERSION_MESSAGES[budget.version])}</td>
-                <td className="py-2">{fm(BOOK_MESSAGES[budget.book])}</td>
-                <td className="py-2">
-                  <StatusChip budget={budget} />
-                </td>
-                <td className="py-2 text-end tabular-nums">
-                  {formatMoney(budget.total, { locale })}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border-strong text-start text-xs text-fg-muted">
+                <th scope="col" className="py-2 text-start">
+                  {fm(bm.name)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(bm.fiscalYear)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(bm.version)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(bm.book)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(bm.status)}
+                </th>
+                <th scope="col" className="py-2 text-end">
+                  {fm(bm.total)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {(budgets ?? []).map((budget) => (
+                <tr key={budget.id} className="border-b border-border" data-budget={budget.id}>
+                  <td className="py-2">
+                    <Link
+                      className="font-semibold text-fg-link underline"
+                      href={`/o/${org}/accounting/budgets/${budget.id}`}
+                    >
+                      {budget.name}
+                    </Link>
+                  </td>
+                  <td className="py-2">{fm(bm.fiscalYearValue, { year: budget.fiscal_year })}</td>
+                  <td className="py-2">{fm(VERSION_MESSAGES[budget.version])}</td>
+                  <td className="py-2">{fm(BOOK_MESSAGES[budget.book])}</td>
+                  <td className="py-2">
+                    <StatusChip budget={budget} />
+                  </td>
+                  <td className="py-2 text-end tabular-nums">
+                    {formatMoney(budget.total, { locale })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <NewBudgetDialog
         org={org}

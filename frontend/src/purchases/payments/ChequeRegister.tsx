@@ -221,7 +221,7 @@ export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: s
 
   return (
     <div className="flex flex-col gap-5" data-cheque-register="">
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
         {fm(pbm.registerTitle)}
       </h1>
       <div role="group" aria-label={fm(pbm.statusFilter)} className="flex flex-wrap gap-2">
@@ -282,84 +282,86 @@ export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: s
       ) : page.results.length === 0 ? (
         <EmptyState title={fm(pbm.noCheques)} />
       ) : (
-        <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
-          <thead>
-            <tr className="text-xs text-fg-muted">
-              <th scope="col" className="w-10 py-1">
-                <span className="sr-only">{fm(pbm.select)}</span>
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.chequeColumn)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.dateColumn)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.payee)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                {fm(pbm.amount)}
-              </th>
-              <th scope="col" className="py-1 text-start">
-                {fm(pbm.statusColumn)}
-              </th>
-              <th scope="col" className="py-1 text-end">
-                <span className="sr-only">{fm(pbm.actions)}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.results.map((row) => {
-              const status = shownStatus(row);
-              const open = row.status !== "void" && row.status !== "cleared";
-              return (
-                <tr key={row.id} className="border-t border-border" data-cheque={row.number}>
-                  <td className="py-2">
-                    <Checkbox
-                      aria-label={fm(pbm.selectCheque, { number: row.number })}
-                      checked={selected.has(row.id)}
-                      disabled={!open}
-                      onCheckedChange={(v) => flag(row.id, v === true)}
-                    />
-                  </td>
-                  <td className="py-2 font-mono">{row.number}</td>
-                  <td className="py-2 tabular-nums">{formatDate(row.date, { locale })}</td>
-                  <td className="py-2">{row.payee.name}</td>
-                  <td className="py-2 text-end tabular-nums">
-                    {formatMoney(row.amount, { locale })}
-                  </td>
-                  <td className="py-2">
-                    <Badge tone={TONES[status]} data-cheque-status="">
-                      {fm(pbm.chequeStatus, { status })}
-                    </Badge>
-                    {row.void_reason ? (
-                      <p className="text-xs text-fg-muted">{row.void_reason}</p>
-                    ) : null}
-                  </td>
-                  <td className="py-2">
-                    <div className="flex justify-end gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => setPreview(row)}>
-                        {fm(pbm.preview)}
-                      </Button>
-                      {open && row.status !== "stale" ? (
-                        <Button size="sm" variant="ghost" onClick={() => void reprint(row)}>
-                          {fm(pbm.reprint)}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
+            <thead>
+              <tr className="text-xs text-fg-muted">
+                <th scope="col" className="w-10 py-1">
+                  <span className="sr-only">{fm(pbm.select)}</span>
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.chequeColumn)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.dateColumn)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.payee)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  {fm(pbm.amount)}
+                </th>
+                <th scope="col" className="py-1 text-start">
+                  {fm(pbm.statusColumn)}
+                </th>
+                <th scope="col" className="py-1 text-end">
+                  <span className="sr-only">{fm(pbm.actions)}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.results.map((row) => {
+                const status = shownStatus(row);
+                const open = row.status !== "void" && row.status !== "cleared";
+                return (
+                  <tr key={row.id} className="border-t border-border" data-cheque={row.number}>
+                    <td className="py-2">
+                      <Checkbox
+                        aria-label={fm(pbm.selectCheque, { number: row.number })}
+                        checked={selected.has(row.id)}
+                        disabled={!open}
+                        onCheckedChange={(v) => flag(row.id, v === true)}
+                      />
+                    </td>
+                    <td className="py-2 font-mono">{row.number}</td>
+                    <td className="py-2 tabular-nums">{formatDate(row.date, { locale })}</td>
+                    <td className="py-2">{row.payee.name}</td>
+                    <td className="py-2 text-end tabular-nums">
+                      {formatMoney(row.amount, { locale })}
+                    </td>
+                    <td className="py-2">
+                      <Badge tone={TONES[status]} data-cheque-status="">
+                        {fm(pbm.chequeStatus, { status })}
+                      </Badge>
+                      {row.void_reason ? (
+                        <p className="text-xs text-fg-muted">{row.void_reason}</p>
+                      ) : null}
+                    </td>
+                    <td className="py-2">
+                      <div className="flex justify-end gap-1">
+                        <Button size="sm" variant="ghost" onClick={() => setPreview(row)}>
+                          {fm(pbm.preview)}
                         </Button>
-                      ) : null}
-                      {open ? (
-                        <VoidDialog
-                          org={org}
-                          cheque={row}
-                          onDone={() => after(fm(pbm.voided, { number: row.number }))}
-                        />
-                      ) : null}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                        {open && row.status !== "stale" ? (
+                          <Button size="sm" variant="ghost" onClick={() => void reprint(row)}>
+                            {fm(pbm.reprint)}
+                          </Button>
+                        ) : null}
+                        {open ? (
+                          <VoidDialog
+                            org={org}
+                            cheque={row}
+                            onDone={() => after(fm(pbm.voided, { number: row.number }))}
+                          />
+                        ) : null}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       <Dialog
         open={preview !== null}

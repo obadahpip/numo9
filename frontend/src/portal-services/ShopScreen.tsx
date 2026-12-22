@@ -46,41 +46,43 @@ export function PurchasesTable({ org, rows }: Readonly<{ org: string; rows: Purc
   const locale = useLocale() as AppLocale;
   if (!rows.length) return <p className="text-sm text-fg-muted">{t(m.noPurchases)}</p>;
   return (
-    <table className="w-full text-sm">
-      <thead>
-        <tr className="text-left text-fg-muted">
-          <th scope="col">{t(m.colDate)}</th>
-          <th scope="col">{t(m.colService)}</th>
-          <th scope="col" className="text-right">
-            {t(m.colTotal)}
-          </th>
-          <th scope="col">{t(m.colStatus)}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.id} className="border-t border-border">
-            <td>{row.created_at.slice(0, 10)}</td>
-            <td>
-              <Link className="underline" href={purchaseHref(org, row.id)}>
-                {row.service.name}
-              </Link>
-            </td>
-            <td className="text-right tabular-nums">
-              {formatMoney(row.total, { locale, currency: row.currency })}
-            </td>
-            <td>
-              {row.engagement
-                ? t(m.statusWithEngagement, {
-                    status: row.status_label,
-                    engagement: row.engagement.number,
-                  })
-                : row.status_label}
-            </td>
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-left text-fg-muted">
+            <th scope="col">{t(m.colDate)}</th>
+            <th scope="col">{t(m.colService)}</th>
+            <th scope="col" className="text-right">
+              {t(m.colTotal)}
+            </th>
+            <th scope="col">{t(m.colStatus)}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.id} className="border-t border-border">
+              <td>{row.created_at.slice(0, 10)}</td>
+              <td>
+                <Link className="underline" href={purchaseHref(org, row.id)}>
+                  {row.service.name}
+                </Link>
+              </td>
+              <td className="text-right tabular-nums">
+                {formatMoney(row.total, { locale, currency: row.currency })}
+              </td>
+              <td>
+                {row.engagement
+                  ? t(m.statusWithEngagement, {
+                      status: row.status_label,
+                      engagement: row.engagement.number,
+                    })
+                  : row.status_label}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -111,7 +113,7 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
   if (!shop) return <p role="alert">{t(m.loadError)}</p>;
   return (
     <div className="flex flex-col gap-6" data-portal-shop="">
-      <h1 className="text-2xl font-extrabold">{t(m.title)}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
       {shop.practices.length === 0 ? <p>{t(m.empty)}</p> : null}
       {shop.practices.map((practice) => (
         <section

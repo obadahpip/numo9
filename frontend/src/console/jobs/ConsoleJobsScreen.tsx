@@ -278,8 +278,8 @@ export function ConsoleJobsScreen() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       {failed ? (
         <p role="alert" className="text-fg-danger">

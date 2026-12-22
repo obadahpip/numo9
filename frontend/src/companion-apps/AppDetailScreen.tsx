@@ -160,8 +160,8 @@ function Detail({
       <div className="flex flex-wrap items-start gap-4">
         <AppIcon icon={app.icon} />
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold text-fg">{app.name}</h1>
-          <p className="text-sm text-fg-muted">{fm(m.byNumo9)}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{app.name}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.byNumo9)}</p>
           {current ? (
             <p className="text-sm text-fg-muted">
               {fm(d.installedSince, {

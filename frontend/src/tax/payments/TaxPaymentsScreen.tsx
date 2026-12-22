@@ -140,8 +140,8 @@ export function TaxPaymentsScreen({
 
   const header = (
     <header className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold text-fg">{fm(tm.title)}</h1>
-      <p className="max-w-3xl text-fg-muted">{fm(tm.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.intro)}</p>
     </header>
   );
   if (failed || !data) {

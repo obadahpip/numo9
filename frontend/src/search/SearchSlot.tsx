@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchIcon } from "@numo9/ui";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -60,10 +61,13 @@ export function SearchSlot({ org }: { org: string }) {
           <button
             type="button"
             aria-keyshortcuts="Control+K Meta+K"
-            className="flex min-h-touch-target w-60 items-center rounded-md border border-border-inverse bg-surface-inverse-hover px-3 text-start text-sm text-fg-inverse-muted"
+            className="flex h-9 items-center gap-2 overflow-hidden rounded-md border border-border bg-surface-subtle px-3 text-start text-sm whitespace-nowrap text-fg-subtle transition-colors duration-[var(--n9-motion-duration-fast)] hover:border-border-strong hover:text-fg-muted w-44 xl:w-64"
           >
-            {t(m.button)}
-            <kbd className="ms-auto font-sans text-xs">{t(m.keys)}</kbd>
+            <SearchIcon />
+            <span className="truncate">{t(m.button)}</span>
+            <kbd className="ms-auto hidden rounded border border-border bg-surface px-1.5 font-sans text-xs text-fg-subtle xl:inline">
+              {t(m.keys)}
+            </kbd>
           </button>
         }
       />

@@ -52,56 +52,58 @@ export function SchedulePreview({ state }: Readonly<{ state: PreviewState }>) {
         </p>
       ) : null}
       {data && data.rows.length ? (
-        <table className="w-full text-sm tabular-nums">
-          <caption className="sr-only">{fm(afm.previewCaption)}</caption>
-          <thead>
-            <tr className="text-start text-xs text-fg-muted">
-              <th scope="col" className="text-start font-normal">
-                {fm(afm.colYear)}
-              </th>
-              <th scope="col" className="text-end font-normal">
-                {fm(afm.colBook)}
-              </th>
-              <th scope="col" className="text-end font-normal">
-                {fm(afm.colNbv)}
-              </th>
-              <th scope="col" className="text-end font-normal">
-                {fm(afm.colCca)}
-              </th>
-              <th scope="col" className="text-end font-normal">
-                {fm(afm.colUcc)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.rows.map((row) => (
-              <tr key={row.end} data-preview-row={row.end}>
-                <th scope="row" className="text-start font-normal">
-                  {formatDate(row.end, { locale })}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm tabular-nums">
+            <caption className="sr-only">{fm(afm.previewCaption)}</caption>
+            <thead>
+              <tr className="text-start text-xs text-fg-muted">
+                <th scope="col" className="text-start font-normal">
+                  {fm(afm.colYear)}
                 </th>
-                <td className="text-end" data-book="">
-                  {money(row.book_charge)}
-                </td>
-                <td className="text-end">{money(row.book_closing_nbv)}</td>
-                <td className="text-end" data-cca="">
-                  {money(row.cca)}
-                </td>
-                <td className="text-end">{money(row.ucc_closing)}</td>
+                <th scope="col" className="text-end font-normal">
+                  {fm(afm.colBook)}
+                </th>
+                <th scope="col" className="text-end font-normal">
+                  {fm(afm.colNbv)}
+                </th>
+                <th scope="col" className="text-end font-normal">
+                  {fm(afm.colCca)}
+                </th>
+                <th scope="col" className="text-end font-normal">
+                  {fm(afm.colUcc)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="font-semibold">
-              <th scope="row" className="text-start">
-                {fm(afm.previewTotal)}
-              </th>
-              <td className="text-end">{money(data.totals.book_charge)}</td>
-              <td />
-              <td className="text-end">{money(data.totals.cca)}</td>
-              <td />
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {data.rows.map((row) => (
+                <tr key={row.end} data-preview-row={row.end}>
+                  <th scope="row" className="text-start font-normal">
+                    {formatDate(row.end, { locale })}
+                  </th>
+                  <td className="text-end" data-book="">
+                    {money(row.book_charge)}
+                  </td>
+                  <td className="text-end">{money(row.book_closing_nbv)}</td>
+                  <td className="text-end" data-cca="">
+                    {money(row.cca)}
+                  </td>
+                  <td className="text-end">{money(row.ucc_closing)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="font-semibold">
+                <th scope="row" className="text-start">
+                  {fm(afm.previewTotal)}
+                </th>
+                <td className="text-end">{money(data.totals.book_charge)}</td>
+                <td />
+                <td className="text-end">{money(data.totals.cca)}</td>
+                <td />
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       ) : null}
     </section>
   );

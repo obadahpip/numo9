@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { contrastRatio, evaluatePairs, luminance } from "./contrast.mjs";
-import { loadTokens } from "./build-tokens.mjs";
-import { flatten } from "./tokens-lib.mjs";
+import { DARK_TOKENS_FILE, loadTokens } from "./build-tokens.mjs";
+import { applyTheme, flatten } from "./tokens-lib.mjs";
 
 const CLI = join(__dirname, "check-contrast.mjs");
 
@@ -78,6 +78,16 @@ describe("Numo9 tokens (A-10-T04 acceptance)", () => {
     expect(has("text.onAccent", "surface.accent")).toBe(true);
     expect(has("text.inverseAccent", "surface.inverse")).toBe(true);
     expect(has("text.inverseAccent", "surface.default")).toBe(false);
+  });
+});
+
+describe("dark appearance (Z-02-T01)", () => {
+  it("every dark pair is at least 4.5:1 with tokens/themes/dark.json applied", async () => {
+    const pairs = (await import("../tokens/contrast-pairs-dark.json")).default;
+    const dark = loadTokens(DARK_TOKENS_FILE);
+    const results = evaluatePairs(applyTheme(loadTokens(), dark), pairs);
+    expect(results.length).toBeGreaterThan(30);
+    expect(results.filter((r) => !r.pass)).toEqual([]);
   });
 });
 

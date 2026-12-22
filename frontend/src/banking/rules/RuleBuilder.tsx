@@ -136,7 +136,7 @@ export function RuleBuilder({ org, rule, initial, navigate }: RuleBuilderProps) 
         <Link href={rulesUrl(org, draft.type)} className="text-sm text-fg-link underline">
           {fm(m.back)}
         </Link>
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {rule ? fm(builder.editTitle, { name: rule.name }) : fm(builder.newTitle)}
         </h1>
       </div>

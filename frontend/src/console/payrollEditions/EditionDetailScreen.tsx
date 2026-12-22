@@ -105,7 +105,7 @@ export function EditionDetailScreen({ id, canManage }: { id: string; canManage?:
           {fm(em.back)}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold text-fg">{edition.name}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{edition.name}</h1>
           <EditionStatusChip edition={edition} />
           {!edition.confirmed ? <Badge tone="warning">{fm(em.unconfirmed)}</Badge> : null}
         </div>

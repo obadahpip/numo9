@@ -882,57 +882,63 @@ function DeliveryLog({
         emptyText={fm(m.noDeliveries)}
         onRetry={() => void reload()}
       >
-        <table className="w-full text-left text-sm" data-delivery-log="">
-          <thead>
-            <tr className="text-fg-muted">
-              <th scope="col">{fm(m.colEvent)}</th>
-              <th scope="col">{fm(m.colAttempt)}</th>
-              <th scope="col">{fm(m.colResult)}</th>
-              <th scope="col">{fm(m.colLatency)}</th>
-              <th scope="col">{fm(m.colWhen)}</th>
-              <th scope="col">
-                <span className="sr-only">{fm(m.details)}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows?.map((row) => (
-              <tr key={row.id} className="border-t border-border" data-delivery-status={row.status}>
-                <td>{row.event_type}</td>
-                <td>{row.attempt}</td>
-                <td>{deliveryStatus(fm, row)}</td>
-                <td>{row.latency_ms === null ? "" : fm(m.latency, { ms: row.latency_ms })}</td>
-                <td>{when(row.attempted_at ?? row.scheduled_at)}</td>
-                <td className="flex gap-1 py-1">
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() =>
-                      void getDelivery(org, endpoint.id, row.id).then((answer) => {
-                        if (answer.status === 200) setDetail(answer.body);
-                      })
-                    }
-                  >
-                    {fm(m.details)}
-                  </Button>
-                  {endpoint.status === "active" ? (
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-left text-sm" data-delivery-log="">
+            <thead>
+              <tr className="text-fg-muted">
+                <th scope="col">{fm(m.colEvent)}</th>
+                <th scope="col">{fm(m.colAttempt)}</th>
+                <th scope="col">{fm(m.colResult)}</th>
+                <th scope="col">{fm(m.colLatency)}</th>
+                <th scope="col">{fm(m.colWhen)}</th>
+                <th scope="col">
+                  <span className="sr-only">{fm(m.details)}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows?.map((row) => (
+                <tr
+                  key={row.id}
+                  className="border-t border-border"
+                  data-delivery-status={row.status}
+                >
+                  <td>{row.event_type}</td>
+                  <td>{row.attempt}</td>
+                  <td>{deliveryStatus(fm, row)}</td>
+                  <td>{row.latency_ms === null ? "" : fm(m.latency, { ms: row.latency_ms })}</td>
+                  <td>{when(row.attempted_at ?? row.scheduled_at)}</td>
+                  <td className="flex gap-1 py-1">
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() =>
-                        void redeliver(org, endpoint.id, row.id).then(() => {
-                          onChanged();
+                        void getDelivery(org, endpoint.id, row.id).then((answer) => {
+                          if (answer.status === 200) setDetail(answer.body);
                         })
                       }
                     >
-                      {fm(m.redeliver)}
+                      {fm(m.details)}
                     </Button>
-                  ) : null}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    {endpoint.status === "active" ? (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() =>
+                          void redeliver(org, endpoint.id, row.id).then(() => {
+                            onChanged();
+                          })
+                        }
+                      >
+                        {fm(m.redeliver)}
+                      </Button>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </ListState>
       <Dialog
         open={detail !== null}
@@ -1283,36 +1289,38 @@ function RequestLogTab({ org }: Readonly<{ org: string }>) {
         emptyText={fm(m.noRequests)}
         onRetry={() => void reload()}
       >
-        <table className="w-full text-left text-sm" data-request-log="">
-          <thead>
-            <tr className="text-fg-muted">
-              <th scope="col">{fm(m.colWhen)}</th>
-              <th scope="col">{fm(m.colCredential)}</th>
-              <th scope="col">{fm(m.colCall)}</th>
-              <th scope="col">{fm(m.colStatus)}</th>
-              <th scope="col">{fm(m.colLatency)}</th>
-              <th scope="col">{fm(m.colRequestId)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows?.map((row) => (
-              <tr key={row.id} className="border-t border-border">
-                <td>{when(row.created_at)}</td>
-                <td>{row.credential_name}</td>
-                <td>
-                  <code>
-                    {row.method} {row.path}
-                  </code>
-                </td>
-                <td>{row.status_code}</td>
-                <td>{fm(m.latency, { ms: row.latency_ms })}</td>
-                <td>
-                  <code className="text-xs">{row.request_id}</code>
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-left text-sm" data-request-log="">
+            <thead>
+              <tr className="text-fg-muted">
+                <th scope="col">{fm(m.colWhen)}</th>
+                <th scope="col">{fm(m.colCredential)}</th>
+                <th scope="col">{fm(m.colCall)}</th>
+                <th scope="col">{fm(m.colStatus)}</th>
+                <th scope="col">{fm(m.colLatency)}</th>
+                <th scope="col">{fm(m.colRequestId)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows?.map((row) => (
+                <tr key={row.id} className="border-t border-border">
+                  <td>{when(row.created_at)}</td>
+                  <td>{row.credential_name}</td>
+                  <td>
+                    <code>
+                      {row.method} {row.path}
+                    </code>
+                  </td>
+                  <td>{row.status_code}</td>
+                  <td>{fm(m.latency, { ms: row.latency_ms })}</td>
+                  <td>
+                    <code className="text-xs">{row.request_id}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </ListState>
     </section>
   );
@@ -1335,8 +1343,8 @@ export function DevelopersScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-        <p className="max-w-3xl text-fg-muted">{fm(m.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         <Link className="self-start text-sm underline" href="/developers">
           {fm(m.portal)}
         </Link>

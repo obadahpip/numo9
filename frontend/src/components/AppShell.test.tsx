@@ -6,7 +6,31 @@ import { vi } from "vitest";
 import { AppShell } from "./AppShell";
 import { appQueryClient } from "@/entitlements/store";
 import { ACCOUNTING_FEATURES, entitlementsBody, entitlementsFetch } from "@/test/entitlements";
+import { MY_ORGANISATIONS_URL, resetMyOrganisations } from "@/org/myOrganisations";
 import { renderWithIntl } from "@/test/intl";
+
+/** `GET /me/organisations` answers with Acme; every other call stays pending. */
+function organisationsFetch() {
+  return vi.fn((url: string) =>
+    String(url) === MY_ORGANISATIONS_URL
+      ? Promise.resolve(
+          new Response(
+            JSON.stringify([
+              {
+                id: "acme",
+                name: "Acme Ltd.",
+                status: "active",
+                time_zone: "America/Toronto",
+                membership: { role: "owner" },
+                via_practices: [],
+              },
+            ]),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          ),
+        )
+      : new Promise(() => undefined),
+  );
+}
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/p/firm/staff",
@@ -23,6 +47,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  resetMyOrganisations();
   appQueryClient().clear();
 });
 
@@ -40,7 +65,10 @@ describe("AppShell entitlements (U-03-T10…T12)", () => {
       name: /^Contacts ?: Accounting isn't in this organisation's package$/,
     });
     expect(contacts).toHaveAttribute("href", "/o/acme/contacts");
-    expect(within(nav).getByRole("link", { name: "Documents" })).not.toHaveAttribute("data-locked");
+    // Z-02-T02: Documents is a closed sidebar section; its pages are in the DOM, hidden.
+    expect(
+      within(nav).getByRole("link", { name: "Document library", hidden: true }),
+    ).not.toHaveAttribute("data-locked");
   });
 
   it("shows the read-only notice under the top navigation", async () => {
@@ -66,29 +94,49 @@ describe("AppShell entitlements (U-03-T10…T12)", () => {
 });
 
 describe("Numo9 AppShell (A-10-T05)", () => {
-  it("shows the organisation's primary navigation with the current module marked", () => {
+  it("shows the organisation's sidebar with the current page marked (Z-02-T02)", () => {
     renderWithIntl(
       <AppShell org="acme" modulePath="accounting/journals">
         <h1>Journals</h1>
       </AppShell>,
     );
     const nav = screen.getByRole("navigation", { name: "Main" });
-    const links = within(nav).getAllByRole("link");
-    expect(links.map((link) => link.textContent)).toEqual([
+    // Module groups are disclosure buttons; one-page modules are plain links.
+    expect(
+      within(nav)
+        .getAllByRole("button")
+        .map((button) => button.textContent),
+    ).toEqual([
       "Home",
-      "Contacts",
-      "Accounting",
+      "Sales",
+      "Purchases",
       "Banking",
-      "Projects",
+      "Accounting",
+      "Tax",
       "Inventory",
+      "Payroll",
+      "People",
+      "My workspace",
+      "Projects",
       "Finance",
       "Reports",
       "Documents",
-      "Settings",
     ]);
-    expect(within(nav).getByRole("link", { name: "Accounting" })).toHaveAttribute(
+    expect(within(nav).getByRole("button", { name: "Accounting" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(within(nav).getByRole("button", { name: "Sales" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(within(nav).getByRole("link", { name: "Journals" })).toHaveAttribute(
       "aria-current",
       "page",
+    );
+    expect(within(nav).getByRole("link", { name: "Contacts" })).toHaveAttribute(
+      "href",
+      "/o/acme/contacts",
     );
     expect(within(nav).getByRole("link", { name: "Settings" })).toHaveAttribute(
       "href",
@@ -96,32 +144,77 @@ describe("Numo9 AppShell (A-10-T05)", () => {
     );
   });
 
-  it("builds breadcrumbs from the organisation and the module", () => {
+  it("stars the current page into the organisation's favourites (Z-02-T02)", async () => {
+    const user = userEvent.setup();
+    window.localStorage.clear();
+    renderWithIntl(
+      <AppShell org="acme" modulePath="accounting/journals">
+        <h1>Journals</h1>
+      </AppShell>,
+    );
+    const star = screen.getByRole("button", { name: "Add Journals to favourites" });
+    await user.click(star);
+    expect(screen.getByRole("button", { name: "Remove Journals from favourites" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const favourites = screen.getByRole("region", { name: "Favourites" });
+    expect(within(favourites).getByRole("link", { name: "Journals" })).toHaveAttribute(
+      "href",
+      "/o/acme/accounting/journals",
+    );
+    // Stored per organisation: another organisation starts empty.
+    expect(
+      JSON.parse(window.localStorage.getItem("numo9.shell.v1.org.acme") ?? "{}"),
+    ).toMatchObject({ favourites: ["accounting-journals"] });
+    expect(window.localStorage.getItem("numo9.shell.v1.org.other")).toBeNull();
+  });
+
+  it("switches the appearance from the account menu (Z-02-T02)", async () => {
+    const user = userEvent.setup();
+    window.localStorage.clear();
+    renderWithIntl(
+      <AppShell org="acme" modulePath="home">
+        <h1>Home</h1>
+      </AppShell>,
+    );
+    await user.click(screen.getByRole("button", { name: "Account menu" }));
+    await user.click(screen.getByRole("menuitemradio", { name: "Dark" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem("numo9.appearance")).toBe("dark");
+    await user.click(screen.getByRole("menuitemradio", { name: "Light" }));
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+  });
+
+  it("builds breadcrumbs from the organisation's name and the module", async () => {
+    vi.stubGlobal("fetch", organisationsFetch());
     renderWithIntl(
       <AppShell org="acme" modulePath="accounting/journals">
         <p>body</p>
       </AppShell>,
     );
     const trail = screen.getByRole("navigation", { name: "Breadcrumbs" });
-    expect(within(trail).getByRole("link", { name: "acme" })).toHaveAttribute(
+    expect(await within(trail).findByRole("link", { name: "Acme Ltd." })).toHaveAttribute(
       "href",
       "/o/acme/home",
     );
     expect(within(trail).getByText("Journals")).toHaveAttribute("aria-current", "page");
   });
 
-  it("reads Organisation / Settings / <section> on a settings page (A-05-T10)", () => {
+  it("reads Organisation / Settings / <section> on a settings page (A-05-T10)", async () => {
+    vi.stubGlobal("fetch", organisationsFetch());
     renderWithIntl(
       <AppShell org="acme" modulePath="settings/lock-dates">
         <p>body</p>
       </AppShell>,
     );
     const trail = screen.getByRole("navigation", { name: "Breadcrumbs" });
+    await within(trail).findByText("Acme Ltd.");
     expect(
       within(trail)
         .getAllByRole("listitem")
         .map((item) => item.textContent),
-    ).toEqual(["acme", "Settings", "Lock dates"]);
+    ).toEqual(["Acme Ltd.", "Settings", "Lock dates"]);
     expect(within(trail).getByRole("link", { name: "Settings" })).toHaveAttribute(
       "href",
       "/o/acme/settings/general",

@@ -175,23 +175,25 @@ export function RecodeResults({ result, selected, onSelectedChange, onPage }: Re
       {result.excluded.length === 0 ? (
         <p className="text-sm text-fg-muted">{fm(rm.noExcluded)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-xs text-fg-muted">{heads(fm(rm.colReason))}</tr>
-          </thead>
-          <tbody>
-            {result.excluded.map((line) => (
-              <tr
-                key={keyOf(line)}
-                className="border-t border-border"
-                data-excluded={line.reason.code}
-              >
-                {cells(line)}
-                <td className="p-1 text-fg-warning">{line.reason.message}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-xs text-fg-muted">{heads(fm(rm.colReason))}</tr>
+            </thead>
+            <tbody>
+              {result.excluded.map((line) => (
+                <tr
+                  key={keyOf(line)}
+                  className="border-t border-border"
+                  data-excluded={line.reason.code}
+                >
+                  {cells(line)}
+                  <td className="p-1 text-fg-warning">{line.reason.message}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
@@ -199,7 +201,7 @@ export function RecodeResults({ result, selected, onSelectedChange, onPage }: Re
   return (
     <section className="flex flex-col gap-2">
       <p
-        className="sticky top-0 z-10 bg-surface py-1 text-sm font-medium text-fg"
+        className="sticky top-[calc(var(--n9-size-top-nav)+0.5rem)] z-10 bg-surface py-1 text-sm font-medium text-fg"
         data-recode-summary=""
       >
         {fm(rm.summary, {

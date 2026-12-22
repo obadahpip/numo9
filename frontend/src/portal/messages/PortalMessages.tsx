@@ -107,8 +107,8 @@ export function PortalMessages() {
 
   return (
     <div className="flex flex-col gap-4" data-portal-messages="">
-      <h1 className="text-2xl font-bold">{fm(pc.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(pc.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pc.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(pc.intro)}</p>
       {session.practices.length === 0 ? (
         <p className="rounded-md bg-surface-info-subtle p-3 text-sm">{fm(ps.noPractice)}</p>
       ) : null}
@@ -224,8 +224,8 @@ export function ThreadView({ id }: { id: string }) {
     <div className="flex flex-col gap-4" data-thread-view={data.id}>
       {back}
       <header>
-        <h1 className="text-2xl font-bold">{data.subject}</h1>
-        <p className="text-sm text-fg-muted">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{data.subject}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">
           {data.practice ? fm(pc.withPractice, { practice: data.practice.name }) : fm(pc.ownNotes)}
         </p>
       </header>

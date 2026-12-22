@@ -210,69 +210,75 @@ export function DiffView({ diff }: Readonly<{ diff: Diff }>) {
       ) : null}
 
       {headers.length ? (
-        <table className="w-full max-w-xl" data-diff-header="">
-          <caption className="pb-1 text-start font-semibold text-fg">{fm(rm.diffDetails)}</caption>
-          <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className={th}>
-                {fm(rm.diffField)}
-              </th>
-              <th scope="col" className={th}>
-                {fm(rm.diffWas)}
-              </th>
-              <th scope="col" className={th}>
-                {fm(rm.diffNow)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {headers.map(([field, value]) => (
-              <tr key={field} className="border-b border-border">
-                <th scope="row" className="p-2 text-start font-medium">
-                  {fm(rm.field, { field })}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full max-w-xl" data-diff-header="">
+            <caption className="pb-1 text-start font-semibold text-fg">
+              {fm(rm.diffDetails)}
+            </caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className={th}>
+                  {fm(rm.diffField)}
                 </th>
-                <td className="p-2 text-fg-muted">{show(field, value.before)}</td>
-                <td className="p-2 font-semibold">{show(field, value.after)}</td>
+                <th scope="col" className={th}>
+                  {fm(rm.diffWas)}
+                </th>
+                <th scope="col" className={th}>
+                  {fm(rm.diffNow)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {headers.map(([field, value]) => (
+                <tr key={field} className="border-b border-border">
+                  <th scope="row" className="p-2 text-start font-medium">
+                    {fm(rm.field, { field })}
+                  </th>
+                  <td className="p-2 text-fg-muted">{show(field, value.before)}</td>
+                  <td className="p-2 font-semibold">{show(field, value.after)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
 
       {taxes.length ? (
-        <table className="w-full max-w-xl" data-diff-taxes="">
-          <caption className="pb-1 text-start font-semibold text-fg">{fm(rm.diffTaxes)}</caption>
-          <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className={th}>
-                {fm(rm.diffTaxCode)}
-              </th>
-              <th scope="col" className={th}>
-                {fm(rm.diffWas)}
-              </th>
-              <th scope="col" className={th}>
-                {fm(rm.diffNow)}
-              </th>
-              <th scope="col" className={`${th} text-end`}>
-                {fm(rm.diffDelta)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {taxes.map(([key, value]) => (
-              <tr key={key} className="border-b border-border">
-                <th scope="row" className="p-2 text-start font-medium">
-                  {value.name ?? key.toUpperCase()}
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full max-w-xl" data-diff-taxes="">
+            <caption className="pb-1 text-start font-semibold text-fg">{fm(rm.diffTaxes)}</caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className={th}>
+                  {fm(rm.diffTaxCode)}
                 </th>
-                <td className="p-2 tabular-nums">{show("amount", value.before ?? "0")}</td>
-                <td className="p-2 tabular-nums">{show("amount", value.after ?? "0")}</td>
-                <td className="p-2 text-end font-semibold tabular-nums">
-                  {signedAmount(difference(value.after, value.before), locale)}
-                </td>
+                <th scope="col" className={th}>
+                  {fm(rm.diffWas)}
+                </th>
+                <th scope="col" className={th}>
+                  {fm(rm.diffNow)}
+                </th>
+                <th scope="col" className={`${th} text-end`}>
+                  {fm(rm.diffDelta)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {taxes.map(([key, value]) => (
+                <tr key={key} className="border-b border-border">
+                  <th scope="row" className="p-2 text-start font-medium">
+                    {value.name ?? key.toUpperCase()}
+                  </th>
+                  <td className="p-2 tabular-nums">{show("amount", value.before ?? "0")}</td>
+                  <td className="p-2 tabular-nums">{show("amount", value.after ?? "0")}</td>
+                  <td className="p-2 text-end font-semibold tabular-nums">
+                    {signedAmount(difference(value.after, value.before), locale)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </section>
   );

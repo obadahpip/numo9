@@ -39,7 +39,7 @@ export function StickySaveBar({
   return (
     <div
       data-save-bar=""
-      className="sticky bottom-0 z-20 -mx-4 mt-6 flex flex-wrap items-center gap-3 border-t border-border bg-surface px-4 py-3 shadow-elevation-2 md:-mx-6 md:px-6"
+      className="sticky bottom-0 z-20 -mx-4 mt-6 flex flex-wrap items-center gap-3 border-t border-border bg-surface px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-elevation-2 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8"
     >
       <p role="status" className="me-auto text-sm text-fg-muted">
         {labels.unsavedChanges}

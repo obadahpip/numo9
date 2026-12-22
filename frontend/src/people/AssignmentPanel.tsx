@@ -190,35 +190,37 @@ export function AssignmentPanel({ org, worker }: { org: string; worker: Worker }
       </form>
       <section aria-label={fm(apm.history)} className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">{fm(apm.history)}</h3>
-        <table className="text-sm" data-assignment-history="">
-          <thead>
-            <tr>
-              {[apm.colFrom, apm.colTo, apm.colPosition, apm.colManager, apm.colKind].map((m) => (
-                <th key={m.id} scope="col" className="pe-3 text-start">
-                  {fm(m)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((a) => (
-              <tr key={a.id} className="border-t border-border">
-                <td className="py-1 pe-3">{date(a.effective_from)}</td>
-                <td className="py-1 pe-3">
-                  {a.effective_to ? date(a.effective_to) : fm(apm.open)}
-                </td>
-                <td className="py-1 pe-3">
-                  {fm(apm.summary, {
-                    position: a.position.title,
-                    department: a.position.department,
-                  })}
-                </td>
-                <td className="py-1 pe-3">{a.manager?.name ?? fm(apm.noManager)}</td>
-                <td className="py-1 pe-3">{fm(apm.kind, { primary: String(a.primary) })}</td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="text-sm" data-assignment-history="">
+            <thead>
+              <tr>
+                {[apm.colFrom, apm.colTo, apm.colPosition, apm.colManager, apm.colKind].map((m) => (
+                  <th key={m.id} scope="col" className="pe-3 text-start">
+                    {fm(m)}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((a) => (
+                <tr key={a.id} className="border-t border-border">
+                  <td className="py-1 pe-3">{date(a.effective_from)}</td>
+                  <td className="py-1 pe-3">
+                    {a.effective_to ? date(a.effective_to) : fm(apm.open)}
+                  </td>
+                  <td className="py-1 pe-3">
+                    {fm(apm.summary, {
+                      position: a.position.title,
+                      department: a.position.department,
+                    })}
+                  </td>
+                  <td className="py-1 pe-3">{a.manager?.name ?? fm(apm.noManager)}</td>
+                  <td className="py-1 pe-3">{fm(apm.kind, { primary: String(a.primary) })}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </section>
   );

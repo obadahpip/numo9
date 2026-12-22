@@ -204,101 +204,103 @@ export function StatementPanel({
             {rows.length < total ? (
               <p className="text-xs text-fg-muted">{fm(msg.more, { shown: rows.length, total })}</p>
             ) : null}
-            <table
-              className="min-w-full text-sm"
-              aria-labelledby={`${ids}-lines`}
-              data-statement-lines=""
-            >
-              <thead>
-                <tr className="text-xs text-fg-muted">
-                  <th scope="col" className="p-2 text-start">
-                    {fm(msg.colDate)}
-                  </th>
-                  <th scope="col" className="p-2 text-start">
-                    {fm(msg.colDescription)}
-                  </th>
-                  <th scope="col" className="p-2 text-start">
-                    {fm(msg.colReference)}
-                  </th>
-                  <th scope="col" className="p-2 text-end">
-                    {fm(msg.colAmount)}
-                  </th>
-                  <th scope="col" className="p-2 text-start">
-                    {fm(msg.colStatus)}
-                  </th>
-                  <th scope="col" className="p-2 text-end">
-                    {fm(msg.colActions)}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((line) => (
-                  <tr
-                    key={line.id}
-                    className="border-t border-border"
-                    data-statement-line={line.status}
-                  >
-                    <td className="p-2 tabular-nums">{day(line.date)}</td>
-                    <td className="p-2">
-                      {line.description}
-                      {line.payee && line.payee !== line.description ? (
-                        <span className="block text-xs text-fg-muted">{line.payee}</span>
-                      ) : null}
-                    </td>
-                    <td className="p-2">{line.reference || line.fitid}</td>
-                    <td
-                      className={[
-                        "p-2 text-end tabular-nums",
-                        line.amount.startsWith("-") ? "" : "text-fg-success",
-                      ].join(" ")}
-                    >
-                      {money(line.amount)}
-                    </td>
-                    <td className="p-2">
-                      <Badge tone={line.status === "uncoded" ? "warning" : "neutral"}>
-                        {line.status_label}
-                      </Badge>
-                    </td>
-                    <td className="relative p-2 text-end" data-line-actions="">
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        aria-expanded={open === line.id}
-                        aria-controls={`${ids}-menu-${line.id}`}
-                        aria-label={fm(msg.actionsFor, {
-                          date: day(line.date),
-                          description: line.description,
-                        })}
-                        onClick={() => setOpen(open === line.id ? null : line.id)}
-                      >
-                        {fm(msg.actions)}
-                      </Button>
-                      {open === line.id ? (
-                        <ul
-                          id={`${ids}-menu-${line.id}`}
-                          className="absolute end-2 z-10 mt-1 flex min-w-56 flex-col rounded-md border border-border bg-surface p-1 text-start shadow-elevation-1"
-                        >
-                          {actions.map((action) => (
-                            <li key={action.id}>
-                              <button
-                                type="button"
-                                className="w-full rounded px-3 py-2 text-start text-sm hover:bg-surface-accent"
-                                onClick={() => {
-                                  setOpen(null);
-                                  action.run(line, panel);
-                                }}
-                              >
-                                {action.label(fm)}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table
+                className="min-w-full text-sm"
+                aria-labelledby={`${ids}-lines`}
+                data-statement-lines=""
+              >
+                <thead>
+                  <tr className="text-xs text-fg-muted">
+                    <th scope="col" className="p-2 text-start">
+                      {fm(msg.colDate)}
+                    </th>
+                    <th scope="col" className="p-2 text-start">
+                      {fm(msg.colDescription)}
+                    </th>
+                    <th scope="col" className="p-2 text-start">
+                      {fm(msg.colReference)}
+                    </th>
+                    <th scope="col" className="p-2 text-end">
+                      {fm(msg.colAmount)}
+                    </th>
+                    <th scope="col" className="p-2 text-start">
+                      {fm(msg.colStatus)}
+                    </th>
+                    <th scope="col" className="p-2 text-end">
+                      {fm(msg.colActions)}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {rows.map((line) => (
+                    <tr
+                      key={line.id}
+                      className="border-t border-border"
+                      data-statement-line={line.status}
+                    >
+                      <td className="p-2 tabular-nums">{day(line.date)}</td>
+                      <td className="p-2">
+                        {line.description}
+                        {line.payee && line.payee !== line.description ? (
+                          <span className="block text-xs text-fg-muted">{line.payee}</span>
+                        ) : null}
+                      </td>
+                      <td className="p-2">{line.reference || line.fitid}</td>
+                      <td
+                        className={[
+                          "p-2 text-end tabular-nums",
+                          line.amount.startsWith("-") ? "" : "text-fg-success",
+                        ].join(" ")}
+                      >
+                        {money(line.amount)}
+                      </td>
+                      <td className="p-2">
+                        <Badge tone={line.status === "uncoded" ? "warning" : "neutral"}>
+                          {line.status_label}
+                        </Badge>
+                      </td>
+                      <td className="relative p-2 text-end" data-line-actions="">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          aria-expanded={open === line.id}
+                          aria-controls={`${ids}-menu-${line.id}`}
+                          aria-label={fm(msg.actionsFor, {
+                            date: day(line.date),
+                            description: line.description,
+                          })}
+                          onClick={() => setOpen(open === line.id ? null : line.id)}
+                        >
+                          {fm(msg.actions)}
+                        </Button>
+                        {open === line.id ? (
+                          <ul
+                            id={`${ids}-menu-${line.id}`}
+                            className="absolute end-2 z-10 mt-1 flex min-w-56 flex-col rounded-md border border-border bg-surface p-1 text-start shadow-elevation-1"
+                          >
+                            {actions.map((action) => (
+                              <li key={action.id}>
+                                <button
+                                  type="button"
+                                  className="w-full rounded px-3 py-2 text-start text-sm hover:bg-surface-accent"
+                                  onClick={() => {
+                                    setOpen(null);
+                                    action.run(line, panel);
+                                  }}
+                                >
+                                  {action.label(fm)}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </section>

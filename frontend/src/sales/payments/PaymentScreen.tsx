@@ -71,14 +71,14 @@ export function PaymentScreen({ org, id }: Readonly<{ org: string; id: string }>
   return (
     <div className="flex min-w-0 max-w-4xl flex-col gap-5" data-payment-screen={payment.id}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-fg">
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
           {fm(pm.title, { customer: payment.customer.name })}
         </h1>
         <Badge tone={payment.status === "void" ? "neutral" : "success"}>
           {fm(pm.status, { status: payment.status })}
         </Badge>
       </div>
-      <dl className="grid gap-3 text-sm sm:grid-cols-3">
+      <dl className="grid gap-3 text-sm md:grid-cols-3">
         <div>
           <dt className="text-fg-muted">{fm(pm.date)}</dt>
           <dd className="tabular-nums">{formatDate(payment.date, { locale })}</dd>

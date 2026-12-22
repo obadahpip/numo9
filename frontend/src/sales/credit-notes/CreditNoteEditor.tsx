@@ -383,7 +383,7 @@ export function CreditNoteEditor({
           <Badge tone="danger" data-credit-note-chip="">
             {fm(cnm.chip)}
           </Badge>
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold text-fg">
+          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
             {heading}
           </h1>
           {note ? <Badge tone="neutral">{fm(cnm.status, { status: note.status })}</Badge> : null}

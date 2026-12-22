@@ -1,7 +1,15 @@
 import { testFormatMessage } from "@/test/intl";
 
 import { findOrgModule } from "./routes";
-import { navEntryFor, practiceNav, PRIMARY_NAV, primaryNav } from "./navigation";
+import {
+  navEntryFor,
+  practiceNav,
+  PRIMARY_NAV,
+  primaryNav,
+  SIDEBAR,
+  sidebarItemFor,
+  sidebarNav,
+} from "./navigation";
 
 describe("primary navigation (A-10-T05)", () => {
   it("lists the modules in task order (Banking from F-01, Reports from K-01)", () => {
@@ -98,5 +106,83 @@ describe("practiceNav (V-04)", () => {
       ["Tasks", "/p/firm/tasks", false], // O-06-T08
     ]);
     expect(practiceNav(fm, "firm", "/p/firm").find((l) => l.current)?.label).toBe("Dashboard");
+  });
+});
+
+describe("sidebar navigation (Z-02-T02)", () => {
+  const fm = testFormatMessage();
+
+  it("groups the modules in the agreed order", () => {
+    expect(SIDEBAR.map((section) => section.id)).toEqual([
+      "home",
+      "sales",
+      "purchases",
+      "banking",
+      "contacts",
+      "accounting",
+      "tax",
+      "inventory",
+      "payroll",
+      "people",
+      "me",
+      "projects",
+      "finance",
+      "reports",
+      "documents",
+      "settings",
+    ]);
+  });
+
+  it("has unique item ids and one link per page", () => {
+    const items = SIDEBAR.flatMap((section) => section.items);
+    expect(new Set(items.map((item) => item.id)).size).toBe(items.length);
+    expect(new Set(items.map((item) => item.modulePath)).size).toBe(items.length);
+  });
+
+  it("keeps every registry module that the flat navigation opened", () => {
+    const paths = new Set(SIDEBAR.flatMap((section) => section.items.map((i) => i.modulePath)));
+    for (const entry of PRIMARY_NAV) expect(paths.has(entry.modulePath), entry.id).toBe(true);
+  });
+
+  it("marks the most specific page, including record pages below it", () => {
+    expect(sidebarItemFor("sales/invoices/42")?.id).toBe("sales-invoices");
+    expect(sidebarItemFor("sales")?.id).toBe("sales-overview");
+    expect(sidebarItemFor("accounting/fixed-assets/depreciation-runs/7")?.id).toBe(
+      "accounting-depreciation",
+    );
+    expect(sidebarItemFor("accounting/fixed-assets/12")?.id).toBe("accounting-assets");
+    expect(sidebarItemFor("settings/lock-dates")?.id).toBe("settings");
+    expect(sidebarItemFor("nowhere")).toBeUndefined();
+
+    const sections = sidebarNav(fm, "acme", "sales/invoices/42");
+    const current = sections.flatMap((s) => s.items).filter((item) => item.current);
+    expect(current.map((item) => item.id)).toEqual(["sales-invoices"]);
+    expect(current[0]?.href).toBe("/o/acme/sales/invoices");
+  });
+
+  it("locks a gated module's pages without hiding them (U-03-T11, gap-14)", () => {
+    const sections = sidebarNav(fm, "acme", "home", (feature) =>
+      feature.startsWith("payroll.")
+        ? { feature, state: "gated", product: "payroll", productName: "Payroll" }
+        : { feature, state: "allowed" },
+    );
+    const payroll = sections.find((s) => s.id === "payroll");
+    expect(payroll?.items.length).toBeGreaterThan(0);
+    for (const item of payroll?.items ?? []) {
+      expect(item.locked?.label, item.id).toBe("Payroll isn't in this organisation's package");
+      expect(item.href).toMatch(/^\/o\/acme\/payroll\//);
+    }
+    expect(sections.find((s) => s.id === "home")?.items.every((i) => !i.locked)).toBe(true);
+  });
+
+  it("shows a badge on the item it belongs to, hidden at zero", () => {
+    const badge = { count: 3, label: "3 findings" };
+    const sections = sidebarNav(fm, "acme", "home", undefined, {
+      "accounting-assurance": badge,
+      "sales-invoices": { count: 0, label: "none" },
+    });
+    const items = sections.flatMap((s) => s.items);
+    expect(items.find((i) => i.id === "accounting-assurance")?.badge).toEqual(badge);
+    expect(items.find((i) => i.id === "sales-invoices")?.badge).toBeUndefined();
   });
 });

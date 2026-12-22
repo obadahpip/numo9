@@ -142,8 +142,8 @@ export function ReportsHome({ org }: { org: string }) {
 
   const header = (
     <div className="flex max-w-3xl flex-col gap-1">
-      <h1 className="text-2xl font-bold text-fg">{fm(home.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(home.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(home.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(home.intro)}</p>
     </div>
   );
 

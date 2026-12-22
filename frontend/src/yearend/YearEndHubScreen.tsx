@@ -213,7 +213,9 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold">{fm(hubm.title, { year })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
+            {fm(hubm.title, { year })}
+          </h1>
           <Chip icon="●" className="text-fg" text={fm(STATUS_LABEL[overview.status])} />
           <label className="ms-auto flex items-center gap-2 text-sm" htmlFor={`${ids}-year`}>
             {fm(hubm.taxYear)}
@@ -601,72 +603,74 @@ function FilingTable({
 }>) {
   const fm = useFormatMessage();
   return (
-    <table className="w-full text-sm">
-      <thead>
-        <tr>
-          <th scope="col" className="text-start">
-            {fm(hubm.filingReturn)}
-          </th>
-          <th scope="col" className="text-start">
-            {fm(hubm.reference)}
-          </th>
-          <th scope="col" className="text-end">
-            {fm(hubm.slipCount)}
-          </th>
-          <th scope="col" className="text-start">
-            {fm(hubm.validation)}
-          </th>
-          <th scope="col" className="text-start">
-            {fm(hubm.actions)}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {filings.map((filing) => (
-          <tr key={filing.id} className="border-t border-border align-top">
-            <th scope="row" className="text-start font-normal">
-              {LABELS[filing.slip_type]}
-              {SEP}
-              {fm(REPORT_LABEL[filing.report_type])}
+    <div className="relative overflow-x-auto" data-table-scroll="">
+      <table className="w-full text-sm">
+        <thead>
+          <tr>
+            <th scope="col" className="text-start">
+              {fm(hubm.filingReturn)}
             </th>
-            <td>{filing.reference}</td>
-            <td className="text-end">{filing.slip_count}</td>
-            <td>
-              {filing.valid === true ? (
-                <Chip icon="✓" className="text-fg-success" text={fm(hubm.valid)} />
-              ) : filing.valid === false ? (
-                <div className="flex flex-col gap-1">
-                  <Chip
-                    icon="✕"
-                    className="text-fg-danger"
-                    text={fm(hubm.invalid, { count: filing.issues.length })}
-                  />
-                  <ul className="list-disc ps-4 text-xs">
-                    {filing.issues.map((issue, index) => (
-                      <li key={`${issue.element}-${index}`}>{issue.message}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <Chip icon="○" className="text-fg" text={fm(hubm.notValidated)} />
-              )}
-            </td>
-            <td>
-              <div className="flex flex-wrap gap-2">
-                <a className="underline" href={hubApi.xmlUrl(org, year, filing.id)} download>
-                  {fm(hubm.downloadXml, { name: filing.file_name })}
-                </a>
-                {schemaInstalled ? (
-                  <Button size="sm" variant="secondary" onClick={() => onValidate(filing)}>
-                    {fm(hubm.validate)}
-                  </Button>
-                ) : null}
-              </div>
-            </td>
+            <th scope="col" className="text-start">
+              {fm(hubm.reference)}
+            </th>
+            <th scope="col" className="text-end">
+              {fm(hubm.slipCount)}
+            </th>
+            <th scope="col" className="text-start">
+              {fm(hubm.validation)}
+            </th>
+            <th scope="col" className="text-start">
+              {fm(hubm.actions)}
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {filings.map((filing) => (
+            <tr key={filing.id} className="border-t border-border align-top">
+              <th scope="row" className="text-start font-normal">
+                {LABELS[filing.slip_type]}
+                {SEP}
+                {fm(REPORT_LABEL[filing.report_type])}
+              </th>
+              <td>{filing.reference}</td>
+              <td className="text-end">{filing.slip_count}</td>
+              <td>
+                {filing.valid === true ? (
+                  <Chip icon="✓" className="text-fg-success" text={fm(hubm.valid)} />
+                ) : filing.valid === false ? (
+                  <div className="flex flex-col gap-1">
+                    <Chip
+                      icon="✕"
+                      className="text-fg-danger"
+                      text={fm(hubm.invalid, { count: filing.issues.length })}
+                    />
+                    <ul className="list-disc ps-4 text-xs">
+                      {filing.issues.map((issue, index) => (
+                        <li key={`${issue.element}-${index}`}>{issue.message}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <Chip icon="○" className="text-fg" text={fm(hubm.notValidated)} />
+                )}
+              </td>
+              <td>
+                <div className="flex flex-wrap gap-2">
+                  <a className="underline" href={hubApi.xmlUrl(org, year, filing.id)} download>
+                    {fm(hubm.downloadXml, { name: filing.file_name })}
+                  </a>
+                  {schemaInstalled ? (
+                    <Button size="sm" variant="secondary" onClick={() => onValidate(filing)}>
+                      {fm(hubm.validate)}
+                    </Button>
+                  ) : null}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

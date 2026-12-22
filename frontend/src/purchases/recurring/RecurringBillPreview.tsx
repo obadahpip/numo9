@@ -108,27 +108,29 @@ export function RecurringBillPreview({
               })}
             </dd>
           </dl>
-          <table className="w-full text-sm" data-preview-lines="">
-            <caption className="sr-only">{fm(rbm.previewLines)}</caption>
-            <thead>
-              <tr className="text-xs text-fg-muted">
-                <th scope="col" className="py-1 text-start">
-                  {fm(rbm.previewDescription)}
-                </th>
-                <th scope="col" className="py-1 text-end">
-                  {fm(rbm.previewAmount)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {bill.lines.map((line) => (
-                <tr key={line.position} className="border-t border-border">
-                  <td className="py-1">{line.description}</td>
-                  <td className="py-1 text-end tabular-nums">{money(line.net)}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-preview-lines="">
+              <caption className="sr-only">{fm(rbm.previewLines)}</caption>
+              <thead>
+                <tr className="text-xs text-fg-muted">
+                  <th scope="col" className="py-1 text-start">
+                    {fm(rbm.previewDescription)}
+                  </th>
+                  <th scope="col" className="py-1 text-end">
+                    {fm(rbm.previewAmount)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {bill.lines.map((line) => (
+                  <tr key={line.position} className="border-t border-border">
+                    <td className="py-1">{line.description}</td>
+                    <td className="py-1 text-end tabular-nums">{money(line.net)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm tabular-nums">
             <dt className="text-fg-muted">{fm(rbm.previewTax)}</dt>
             <dd className="text-end">{money(bill.tax_total)}</dd>

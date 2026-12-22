@@ -83,8 +83,8 @@ export function RegistryScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-companion-apps="">
       <div>
-        <h1 className="text-2xl font-bold text-fg">{fm(c.title)}</h1>
-        <p className="max-w-prose text-sm text-fg-muted">{fm(c.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(c.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(c.intro)}</p>
       </div>
       {apps === null ? (
         <SkeletonText lines={4} />

@@ -294,8 +294,8 @@ export function RevaluationWizard({ org, canPost }: Readonly<{ org: string; canP
         >
           {fm(m.back)}
         </Link>
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
 
       <section aria-labelledby="revaluation-date" className="flex max-w-3xl flex-col gap-3">
@@ -379,44 +379,46 @@ export function RevaluationWizard({ org, canPost }: Readonly<{ org: string; canP
           <h2 id="revaluation-history" className="text-lg font-semibold">
             {fm(m.history)}
           </h2>
-          <table className="w-full text-sm" aria-label={fm(m.historyLabel)}>
-            <thead>
-              <tr className="border-b border-border text-start text-fg-muted">
-                <th scope="col" className="py-2 text-start font-medium">
-                  {fm(m.colDate)}
-                </th>
-                <th scope="col" className="py-2 text-end font-medium">
-                  {fm(m.colAdjustment)}
-                </th>
-                <th scope="col" className="py-2 text-start font-medium">
-                  {fm(m.colJournal)}
-                </th>
-                <th scope="col" className="py-2 text-start font-medium">
-                  {fm(m.colStatus)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {history.map((row) => (
-                <tr key={row.id} className="border-b border-border" data-revaluation={row.date}>
-                  <th scope="row" className="py-2 text-start font-normal">
-                    {day(row.date)}
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" aria-label={fm(m.historyLabel)}>
+              <thead>
+                <tr className="border-b border-border text-start text-fg-muted">
+                  <th scope="col" className="py-2 text-start font-medium">
+                    {fm(m.colDate)}
                   </th>
-                  <td className="py-2 text-end tabular-nums">{cad(row.total)}</td>
-                  <td className="py-2">
-                    <Link href={row.journal.url} className="text-fg-link hover:underline">
-                      {row.journal.number ?? fm(m.openJournal)}
-                    </Link>
-                  </td>
-                  <td className="py-2">
-                    {row.status === "reversed" && row.reversed_on
-                      ? fm(m.statusReversed, { date: day(row.reversed_on) })
-                      : fm(m.statusPosted, { date: day(row.reverse_on) })}
-                  </td>
+                  <th scope="col" className="py-2 text-end font-medium">
+                    {fm(m.colAdjustment)}
+                  </th>
+                  <th scope="col" className="py-2 text-start font-medium">
+                    {fm(m.colJournal)}
+                  </th>
+                  <th scope="col" className="py-2 text-start font-medium">
+                    {fm(m.colStatus)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {history.map((row) => (
+                  <tr key={row.id} className="border-b border-border" data-revaluation={row.date}>
+                    <th scope="row" className="py-2 text-start font-normal">
+                      {day(row.date)}
+                    </th>
+                    <td className="py-2 text-end tabular-nums">{cad(row.total)}</td>
+                    <td className="py-2">
+                      <Link href={row.journal.url} className="text-fg-link hover:underline">
+                        {row.journal.number ?? fm(m.openJournal)}
+                      </Link>
+                    </td>
+                    <td className="py-2">
+                      {row.status === "reversed" && row.reversed_on
+                        ? fm(m.statusReversed, { date: day(row.reversed_on) })
+                        : fm(m.statusPosted, { date: day(row.reverse_on) })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       ) : null}
     </div>

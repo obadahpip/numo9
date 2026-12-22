@@ -43,7 +43,7 @@ export function LanguageSwitcher({
       aria-busy={busy || undefined}
       title={shortcut ? `${label} (${shortcut})` : label}
       data-shell="language"
-      className="inline-flex shrink-0 items-center rounded-md border border-border-inverse p-0.5"
+      className="inline-flex shrink-0 items-center rounded-md border border-border bg-surface-subtle p-0.5"
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -58,10 +58,10 @@ export function LanguageSwitcher({
               if (!active) onChange(option.value);
             }}
             className={cn(
-              "min-h-8 min-w-9 rounded px-2 text-sm font-semibold",
+              "min-h-8 min-w-9 rounded px-2 text-sm font-medium transition-colors",
               active
-                ? "bg-surface text-fg"
-                : "text-fg-inverse hover:bg-surface-inverse-hover disabled:opacity-60",
+                ? "bg-surface-inverse text-fg-inverse"
+                : "text-fg-muted hover:bg-surface-muted hover:text-fg disabled:opacity-60",
             )}
           >
             {/* The name is the language's full name; the short code is what shows. No aria-label,

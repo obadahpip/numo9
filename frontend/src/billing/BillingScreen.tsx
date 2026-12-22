@@ -276,8 +276,8 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
   if (state === "forbidden")
     return (
       <section className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.ownerOnly)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.ownerOnly)}</p>
       </section>
     );
   if (state === "failed")
@@ -334,8 +334,8 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex max-w-3xl flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{fm(m.title)}</h1>
-        <p className="text-fg-muted">{fm(m.intro)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-billing-status>
         {query.get("checkout") === "success" && !status ? fm(m.checkoutDone) : status}
@@ -470,52 +470,54 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
         {state.invoices.length === 0 ? (
           <p className="text-fg-muted">{fm(m.noInvoices)}</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-fg-muted">
-                <th scope="col" className="py-2 text-start">
-                  {fm(m.colNumber)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(m.colDate)}
-                </th>
-                <th scope="col" className="py-2 text-end">
-                  {fm(m.colTotal)}
-                </th>
-                <th scope="col" className="py-2 ps-4 text-start">
-                  {fm(m.colStatus)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {state.invoices.map((invoice) => (
-                <tr
-                  key={invoice.id}
-                  className="border-b border-border"
-                  data-invoice={invoice.number}
-                >
-                  <td className="py-2">
-                    {invoice.pdf_url ? (
-                      <a
-                        href={invoice.pdf_url}
-                        className="text-fg-accent underline"
-                        aria-label={fm(m.pdf, { number: invoice.number })}
-                      >
-                        {invoice.number}
-                      </a>
-                    ) : (
-                      invoice.number
-                    )}
-                  </td>
-                  <td className="py-2">{date(invoice.issued_at)}</td>
-                  <td className="py-2 text-end tabular-nums">
-                    {money(invoice.total_cents, locale)}
-                  </td>
-                  <td className="py-2 ps-4">{fm(m.invoiceStatus, { status: invoice.status })}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border text-fg-muted">
+                  <th scope="col" className="py-2 text-start">
+                    {fm(m.colNumber)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(m.colDate)}
+                  </th>
+                  <th scope="col" className="py-2 text-end">
+                    {fm(m.colTotal)}
+                  </th>
+                  <th scope="col" className="py-2 ps-4 text-start">
+                    {fm(m.colStatus)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {state.invoices.map((invoice) => (
+                  <tr
+                    key={invoice.id}
+                    className="border-b border-border"
+                    data-invoice={invoice.number}
+                  >
+                    <td className="py-2">
+                      {invoice.pdf_url ? (
+                        <a
+                          href={invoice.pdf_url}
+                          className="text-fg-accent underline"
+                          aria-label={fm(m.pdf, { number: invoice.number })}
+                        >
+                          {invoice.number}
+                        </a>
+                      ) : (
+                        invoice.number
+                      )}
+                    </td>
+                    <td className="py-2">{date(invoice.issued_at)}</td>
+                    <td className="py-2 text-end tabular-nums">
+                      {money(invoice.total_cents, locale)}
+                    </td>
+                    <td className="py-2 ps-4">{fm(m.invoiceStatus, { status: invoice.status })}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 

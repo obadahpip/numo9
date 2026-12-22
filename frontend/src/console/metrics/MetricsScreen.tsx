@@ -124,8 +124,8 @@ export function MetricsScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-metrics="">
       <div>
-        <h1 className="text-2xl font-bold text-fg">{fm(m.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(m.demoNote)}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.demoNote)}</p>
       </div>
       {current ? (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -144,7 +144,7 @@ export function MetricsScreen() {
                 onClick={() => setSelected(metric)}
               >
                 <span className="text-xs font-semibold text-fg-muted">{fm(LABELS[metric])}</span>
-                <span className="text-2xl font-bold text-fg" data-tile-value="">
+                <span className="text-2xl font-semibold tracking-tight text-fg" data-tile-value="">
                   {show(metric, valueOf(current, metric))}
                 </span>
               </button>
@@ -197,22 +197,24 @@ export function MetricsScreen() {
           />
           <details>
             <summary className="cursor-pointer text-sm text-fg-link">{fm(m.dataTable)}</summary>
-            <table className="mt-2 w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-xs text-fg-muted">
-                  <th className="py-1 text-start">{fm(m.date)}</th>
-                  <th className="py-1 text-end">{fm(m.value)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.history.map((point) => (
-                  <tr key={point.date} className="border-b border-border">
-                    <td className="py-1">{day(point.date)}</td>
-                    <td className="py-1 text-end">{show(selected, valueOf(point, selected))}</td>
+            <div className="relative overflow-x-auto" data-table-scroll="">
+              <table className="mt-2 w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs text-fg-muted">
+                    <th className="py-1 text-start">{fm(m.date)}</th>
+                    <th className="py-1 text-end">{fm(m.value)}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.history.map((point) => (
+                    <tr key={point.date} className="border-b border-border">
+                      <td className="py-1">{day(point.date)}</td>
+                      <td className="py-1 text-end">{show(selected, valueOf(point, selected))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </details>
         </section>
       ) : null}

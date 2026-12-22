@@ -85,8 +85,8 @@ export function CutoverScreen({ now }: { now?: () => number }) {
   const clock = now ?? Date.now;
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{fm(m.title)}</h1>
-      <p className="text-sm text-fg-muted">{fm(m.intro)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+      <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       <p
         className={`rounded border p-3 text-sm font-semibold ${
           data.gate === "done" ? "border-border-success" : "border-border-warning"
@@ -110,95 +110,103 @@ export function CutoverScreen({ now }: { now?: () => number }) {
       {data.steps.length === 0 ? (
         <p className="text-sm">{fm(m.empty)}</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border text-start">
-              <th scope="col" className="py-2 text-start">
-                {fm(m.step)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(m.owner)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(m.time)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(m.status)}
-              </th>
-              <th scope="col" className="py-2 text-start">
-                {fm(m.actions)}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.steps.map((step) => (
-              <tr key={step.key} className="border-b border-border align-top" data-step={step.key}>
-                <td className="py-2 pe-3">
-                  <span className="font-semibold">
-                    {fm(m.stepHead, { key: step.key, phase: step.phase })}
-                  </span>
-                  <p>{step.title}</p>
-                  <p className="text-xs text-fg-muted">{fm(m.check, { text: step.check })}</p>
-                  <p className="text-xs text-fg-muted">{fm(m.rollback, { text: step.rollback })}</p>
-                  {step.note ? <p className="text-xs italic">{step.note}</p> : null}
-                  {refusal?.key === step.key ? (
-                    <p role="alert" className="text-xs text-fg-danger">
-                      {refusal.text}
-                    </p>
-                  ) : null}
-                </td>
-                <td className="py-2 pe-3">
-                  <OwnerCell step={step} canRun={canRun} onSaved={load} />
-                </td>
-                <td className="py-2 pe-3 tabular-nums">
-                  {fm(m.minutes, {
-                    planned: step.planned_minutes,
-                    actual:
-                      step.status === "running" && step.started_at
-                        ? fm(m.running, { minutes: elapsedMinutes(step.started_at, clock()) })
-                        : step.actual_minutes === null
-                          ? fm(m.actualNone)
-                          : fm(m.actualMin, { minutes: step.actual_minutes }),
-                  })}
-                </td>
-                <td className="py-2 pe-3">
-                  <Badge tone={TONE[step.status]}>
-                    {fm(m.statusName, { status: step.status })}
-                  </Badge>
-                  {step.started_by ? (
-                    <p className="mt-1 text-xs text-fg-muted">
-                      {fm(m.by, {
-                        started: step.started_by,
-                        finished: step.finished_by ?? "none",
-                      })}
-                    </p>
-                  ) : null}
-                </td>
-                <td className="py-2">
-                  {canRun ? (
-                    <div className="flex flex-wrap gap-2">
-                      {actionsFor(step).map((action) => (
-                        <Button
-                          key={action}
-                          size="sm"
-                          variant={action === "roll-back" ? "danger" : "secondary"}
-                          aria-label={fm(m.actionLabel, { action: token(action), key: step.key })}
-                          onClick={() =>
-                            NOTE_REQUIRED.has(action)
-                              ? setNoteFor({ step, action })
-                              : void act(step, action)
-                          }
-                        >
-                          {fm(m.action, { action: token(action) })}
-                        </Button>
-                      ))}
-                    </div>
-                  ) : null}
-                </td>
+        <div className="relative overflow-x-auto" data-table-scroll="">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border text-start">
+                <th scope="col" className="py-2 text-start">
+                  {fm(m.step)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(m.owner)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(m.time)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(m.status)}
+                </th>
+                <th scope="col" className="py-2 text-start">
+                  {fm(m.actions)}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.steps.map((step) => (
+                <tr
+                  key={step.key}
+                  className="border-b border-border align-top"
+                  data-step={step.key}
+                >
+                  <td className="py-2 pe-3">
+                    <span className="font-semibold">
+                      {fm(m.stepHead, { key: step.key, phase: step.phase })}
+                    </span>
+                    <p>{step.title}</p>
+                    <p className="text-xs text-fg-muted">{fm(m.check, { text: step.check })}</p>
+                    <p className="text-xs text-fg-muted">
+                      {fm(m.rollback, { text: step.rollback })}
+                    </p>
+                    {step.note ? <p className="text-xs italic">{step.note}</p> : null}
+                    {refusal?.key === step.key ? (
+                      <p role="alert" className="text-xs text-fg-danger">
+                        {refusal.text}
+                      </p>
+                    ) : null}
+                  </td>
+                  <td className="py-2 pe-3">
+                    <OwnerCell step={step} canRun={canRun} onSaved={load} />
+                  </td>
+                  <td className="py-2 pe-3 tabular-nums">
+                    {fm(m.minutes, {
+                      planned: step.planned_minutes,
+                      actual:
+                        step.status === "running" && step.started_at
+                          ? fm(m.running, { minutes: elapsedMinutes(step.started_at, clock()) })
+                          : step.actual_minutes === null
+                            ? fm(m.actualNone)
+                            : fm(m.actualMin, { minutes: step.actual_minutes }),
+                    })}
+                  </td>
+                  <td className="py-2 pe-3">
+                    <Badge tone={TONE[step.status]}>
+                      {fm(m.statusName, { status: step.status })}
+                    </Badge>
+                    {step.started_by ? (
+                      <p className="mt-1 text-xs text-fg-muted">
+                        {fm(m.by, {
+                          started: step.started_by,
+                          finished: step.finished_by ?? "none",
+                        })}
+                      </p>
+                    ) : null}
+                  </td>
+                  <td className="py-2">
+                    {canRun ? (
+                      <div className="flex flex-wrap gap-2">
+                        {actionsFor(step).map((action) => (
+                          <Button
+                            key={action}
+                            size="sm"
+                            variant={action === "roll-back" ? "danger" : "secondary"}
+                            aria-label={fm(m.actionLabel, { action: token(action), key: step.key })}
+                            onClick={() =>
+                              NOTE_REQUIRED.has(action)
+                                ? setNoteFor({ step, action })
+                                : void act(step, action)
+                            }
+                          >
+                            {fm(m.action, { action: token(action) })}
+                          </Button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {noteFor ? (
         <NoteDialog

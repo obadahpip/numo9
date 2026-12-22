@@ -157,7 +157,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
   const header = (
     <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-fg">{fm(adj.title)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(adj.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {body && body !== "failed" ? (
             <WorkingPaperActions org={org} body={body} params={params} />
@@ -405,93 +405,95 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
         {items.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(adj.listEmpty)}</p>
         ) : (
-          <table className="w-full text-sm" data-adjustments="">
-            <thead>
-              <tr className="border-b border-border-strong text-xs text-fg-muted">
-                <th scope="col" className="w-10 py-2" />
-                <th scope="col" className="py-2 text-start">
-                  {fm(adj.colNumber)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(adj.colDate)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(adj.colDescription)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(adj.colType)}
-                </th>
-                <th scope="col" className="py-2 text-start">
-                  {fm(adj.colBook)}
-                </th>
-                <th scope="col" className="py-2 text-end">
-                  {fm(adj.colAmount)}
-                </th>
-                <th scope="col" className="py-2 ps-3 text-start">
-                  {fm(adj.colState)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id} className="border-t border-border" data-adjustment={item.label}>
-                  <td className="py-2">
-                    <Checkbox
-                      aria-label={fm(adj.select, { label: item.label })}
-                      checked={selected.has(item.id)}
-                      disabled={!postable(item) && item.state !== "draft"}
-                      onCheckedChange={(checked) =>
-                        setSelected((current) => {
-                          const next = new Set(current);
-                          if (checked === true) next.add(item.id);
-                          else next.delete(item.id);
-                          return next;
-                        })
-                      }
-                    />
-                  </td>
-                  <td className="py-2">
-                    <button
-                      type="button"
-                      className="rounded-full border border-border-strong px-2 py-0.5 text-xs font-semibold"
-                      onClick={() => setDrawer({ adjustment: item })}
-                    >
-                      {item.label}
-                    </button>
-                  </td>
-                  <td className="py-2">{formatDate(item.date, { locale })}</td>
-                  <td className="py-2">{item.description}</td>
-                  <td className="py-2">{labels.type(item.journal_type)}</td>
-                  <td className="py-2">
-                    {item.book === "tax" ? (
-                      <Badge tone="accent">{labels.book(item.book)}</Badge>
-                    ) : (
-                      labels.book(item.book)
-                    )}
-                  </td>
-                  <td className="py-2 text-end tabular-nums">
-                    {formatMoney(item.total_debit, { locale })}
-                  </td>
-                  <td className="py-2 ps-3" data-state={item.state}>
-                    <span className="font-medium">{labels.state(item.state)}</span>
-                    {item.journal?.number ? (
-                      <>
-                        {" · "}
-                        <Link className="underline" href={journalHref(org, item.journal.id)}>
-                          {item.journal.number}
-                        </Link>
-                      </>
-                    ) : null}
-                    {item.state === "draft" && item.problems.length ? (
-                      <span className="ms-2 text-fg-danger" data-problems={item.problems.length}>
-                        {fm(adj.problemCount, { count: item.problems.length })}
-                      </span>
-                    ) : null}
-                  </td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm" data-adjustments="">
+              <thead>
+                <tr className="border-b border-border-strong text-xs text-fg-muted">
+                  <th scope="col" className="w-10 py-2" />
+                  <th scope="col" className="py-2 text-start">
+                    {fm(adj.colNumber)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(adj.colDate)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(adj.colDescription)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(adj.colType)}
+                  </th>
+                  <th scope="col" className="py-2 text-start">
+                    {fm(adj.colBook)}
+                  </th>
+                  <th scope="col" className="py-2 text-end">
+                    {fm(adj.colAmount)}
+                  </th>
+                  <th scope="col" className="py-2 ps-3 text-start">
+                    {fm(adj.colState)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <tr key={item.id} className="border-t border-border" data-adjustment={item.label}>
+                    <td className="py-2">
+                      <Checkbox
+                        aria-label={fm(adj.select, { label: item.label })}
+                        checked={selected.has(item.id)}
+                        disabled={!postable(item) && item.state !== "draft"}
+                        onCheckedChange={(checked) =>
+                          setSelected((current) => {
+                            const next = new Set(current);
+                            if (checked === true) next.add(item.id);
+                            else next.delete(item.id);
+                            return next;
+                          })
+                        }
+                      />
+                    </td>
+                    <td className="py-2">
+                      <button
+                        type="button"
+                        className="rounded-full border border-border-strong px-2 py-0.5 text-xs font-semibold"
+                        onClick={() => setDrawer({ adjustment: item })}
+                      >
+                        {item.label}
+                      </button>
+                    </td>
+                    <td className="py-2">{formatDate(item.date, { locale })}</td>
+                    <td className="py-2">{item.description}</td>
+                    <td className="py-2">{labels.type(item.journal_type)}</td>
+                    <td className="py-2">
+                      {item.book === "tax" ? (
+                        <Badge tone="accent">{labels.book(item.book)}</Badge>
+                      ) : (
+                        labels.book(item.book)
+                      )}
+                    </td>
+                    <td className="py-2 text-end tabular-nums">
+                      {formatMoney(item.total_debit, { locale })}
+                    </td>
+                    <td className="py-2 ps-3" data-state={item.state}>
+                      <span className="font-medium">{labels.state(item.state)}</span>
+                      {item.journal?.number ? (
+                        <>
+                          {" · "}
+                          <Link className="underline" href={journalHref(org, item.journal.id)}>
+                            {item.journal.number}
+                          </Link>
+                        </>
+                      ) : null}
+                      {item.state === "draft" && item.problems.length ? (
+                        <span className="ms-2 text-fg-danger" data-problems={item.problems.length}>
+                          {fm(adj.problemCount, { count: item.problems.length })}
+                        </span>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
         <div className="flex flex-wrap items-center gap-3">
           <Button

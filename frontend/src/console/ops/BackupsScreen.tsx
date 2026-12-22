@@ -102,8 +102,10 @@ export function BackupsScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-backups="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-fg">{fm(b.title)}</h1>
-        <p className="text-sm text-fg-muted">{fm(b.intro, { time: when(data.generated_at) })}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(b.title)}</h1>
+        <p className="max-w-3xl text-sm text-fg-muted">
+          {fm(b.intro, { time: when(data.generated_at) })}
+        </p>
       </div>
 
       <section
@@ -173,40 +175,42 @@ export function BackupsScreen() {
         {data.recent_runs.length === 0 ? (
           <p className="text-sm text-fg-muted">{fm(b.noRuns)}</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr>
-                <th scope="col" className="text-start">
-                  {fm(b.colKind)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(b.colOutcome)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(b.colFinished)}
-                </th>
-                <th scope="col" className="text-end">
-                  {fm(b.colDuration)}
-                </th>
-                <th scope="col" className="text-start">
-                  {fm(b.colDetail)}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.recent_runs.map((run) => (
-                <tr key={`${run.kind}-${run.finished_at}`}>
-                  <td>{fm(KIND[run.kind])}</td>
-                  <td>{outcome(run)}</td>
-                  <td>{when(run.finished_at)}</td>
-                  <td className="text-end">
-                    {fm(b.minutes, { minutes: minutes(run.duration_seconds) })}
-                  </td>
-                  <td className="text-fg-muted">{run.detail}</td>
+          <div className="relative overflow-x-auto" data-table-scroll="">
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <th scope="col" className="text-start">
+                    {fm(b.colKind)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(b.colOutcome)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(b.colFinished)}
+                  </th>
+                  <th scope="col" className="text-end">
+                    {fm(b.colDuration)}
+                  </th>
+                  <th scope="col" className="text-start">
+                    {fm(b.colDetail)}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.recent_runs.map((run) => (
+                  <tr key={`${run.kind}-${run.finished_at}`}>
+                    <td>{fm(KIND[run.kind])}</td>
+                    <td>{outcome(run)}</td>
+                    <td>{when(run.finished_at)}</td>
+                    <td className="text-end">
+                      {fm(b.minutes, { minutes: minutes(run.duration_seconds) })}
+                    </td>
+                    <td className="text-fg-muted">{run.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>
