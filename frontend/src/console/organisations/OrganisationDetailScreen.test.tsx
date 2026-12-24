@@ -1,3 +1,4 @@
+import { resetConsoleGuard } from "@/console/shell/api";
 import { screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 
@@ -104,6 +105,7 @@ it("links the subscription's package to the console's package editor (U-06-T07)"
     [["platform.console.view", "platform.catalogue.manage"], true],
     [["platform.console.view"], false],
   ] as const) {
+    resetConsoleGuard(); // each pass signs a different person in
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: RequestInfo | URL) => {

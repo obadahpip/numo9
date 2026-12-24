@@ -108,6 +108,13 @@ def client_ip(request: Any) -> str | None:
     were written by the client and cannot be trusted.
     """
     meta = getattr(request, "META", None) or {}
+    # A CDN in front of the proxy (Cloudflare: ``CF-Connecting-IP``) names the client in its own
+    # header — ``NUMO9_CLIENT_IP_HEADER``; set it only when the app is reachable through that CDN.
+    header = str(getattr(settings, "NUMO9_CLIENT_IP_HEADER", "") or "").strip()
+    if header:
+        named = _valid_ip(str(meta.get("HTTP_" + header.upper().replace("-", "_"), "")))
+        if named:
+            return named
     trusted = int(getattr(settings, "NUMO9_TRUSTED_PROXY_COUNT", 0) or 0)
     if trusted > 0:
         hops = [h for h in str(meta.get("HTTP_X_FORWARDED_FOR", "")).split(",") if h.strip()]

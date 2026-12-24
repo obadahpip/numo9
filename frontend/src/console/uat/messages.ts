@@ -16,7 +16,7 @@ export const m = defineMessages({
   },
   noRuns: {
     id: "console.uat.noRuns",
-    defaultMessage: "No UAT run yet. The platform owner creates one with the uat_seed command.",
+    defaultMessage: "No UAT run yet. The Numo9 team opens one before acceptance testing starts.",
     description: "Empty state",
   },
   run: { id: "console.uat.run", defaultMessage: "Run", description: "Run picker label" },

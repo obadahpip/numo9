@@ -88,6 +88,7 @@ export function directoryColumns({
   return [
     {
       id: "name",
+      width: 260,
       header: t(m.colName),
       accessor: (row) => row.name,
       cell: (row) => (

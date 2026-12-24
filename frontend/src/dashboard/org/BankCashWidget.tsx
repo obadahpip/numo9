@@ -67,7 +67,10 @@ export function BankCashBody({
       {accounts.length === 0 ? (
         <div className="flex flex-col items-start gap-2">
           <p className="text-fg-muted">{fm(dm.noBank)}</p>
-          <Link href={`/o/${org}/banking`} className="font-semibold text-fg-accent underline">
+          <Link
+            href={`/o/${org}/banking`}
+            className="font-medium text-fg-link underline underline-offset-2"
+          >
             {fm(dm.addBank)}
           </Link>
         </div>

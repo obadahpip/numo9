@@ -65,8 +65,30 @@ def amount_columns() -> list[Column]:
 
 
 def component_label(kind: str, component: str) -> str:
+    """The component's label, e.g. "HST (ON)": its own name when the organisation has it,
+    else the tax kind with the key; never a raw key alone."""
+    if component and component != kind:
+        try:
+            from .models import TaxComponent
+
+            found = TaxComponent.objects.filter(key=component).order_by("-effective_from").first()
+        except Exception:  # noqa: BLE001 — outside an organisation: fall back to the kind
+            found = None
+        if found is not None:
+            return str(found.name)
     label = str(KIND_LABELS.get(kind, kind.upper() or component))
     return f"{label} ({component})" if component and component != kind else label
+
+
+def code_label(code: str) -> str:
+    """A tax code's name ("HST 13 % (Ontario) on sales"), else its key."""
+    try:
+        from .models import TaxCode
+
+        found = TaxCode.objects.filter(code=code).order_by("-version").first()
+    except Exception:  # noqa: BLE001 — outside an organisation
+        found = None
+    return str(found.name) if found is not None else code
 
 
 #: Tax presets of ``period`` (G-05-T10): the filing period containing today, the latest filed.
@@ -215,7 +237,7 @@ class TaxSummaryReport(TaxReport):
                     out.append(
                         ReportRow(
                             f"code:{side}:{component}:{code}",
-                            code or str(_("No tax code")),
+                            code_label(code) if code else str(_("No tax code")),
                             values=_values(lines),
                             level=2,
                             drill=self.drill(data, side=side, component=component, code=code),
@@ -399,7 +421,7 @@ class TaxAuditReport(TaxReport):
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
         return [
-            Column("rate", str(_("Rate %"))),
+            Column("rate", str(_("Rate %")), "percent", totals=False),
             Column("basis", str(_("Basis"))),
             Column("tax", str(_("Tax"))),
             Column("recoverable", str(_("Recoverable"))),

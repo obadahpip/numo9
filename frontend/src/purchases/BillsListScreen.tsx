@@ -6,6 +6,7 @@
  * source, `purchases.overview` on the server). Server-side search and pages of 50 (large lists);
  * a row opens the bill. `?tab=` opens a tab directly (the overview tiles link here).
  */
+import { Can } from "@/org/Can";
 import {
   PageHeader,
   Button,
@@ -238,9 +239,11 @@ export function BillsListScreen({
           </Link>
         }
         primaryAction={
-          <Button asChild variant="primary">
-            <Link href={`${orgModuleUrl(org, "purchases/bills")}/new`}>{fm(om.newBill)}</Link>
-          </Button>
+          <Can org={org} permission="purchases.bills.write">
+            <Button asChild variant="primary">
+              <Link href={`${orgModuleUrl(org, "purchases/bills")}/new`}>{fm(om.newBill)}</Link>
+            </Button>
+          </Can>
         }
       />
       <Tabs

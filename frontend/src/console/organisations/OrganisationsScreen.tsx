@@ -15,6 +15,12 @@ import { useFormatMessage } from "@/i18n";
 import { listOrganisations, type OrganisationFilters, type PlatformOrganisationPage } from "./api";
 import { m } from "./messages";
 
+/** A stored code as people read it: `read_only` → "Read only", `complete` → "Complete". */
+export function codeLabel(code: string): string {
+  const words = code.replace(/[_-]+/g, " ").trim();
+  return words ? words.charAt(0).toLocaleUpperCase() + words.slice(1) : code;
+}
+
 const STATUSES = ["", "trial", "active", "grace", "read_only", "cancelled", "demo"];
 
 export function OrganisationsScreen() {
@@ -75,7 +81,7 @@ export function OrganisationsScreen() {
           >
             {STATUSES.map((value) => (
               <option key={value} value={value}>
-                {value || fm(m.any)}
+                {value ? codeLabel(value) : fm(m.any)}
               </option>
             ))}
           </select>
@@ -164,8 +170,12 @@ export function OrganisationsScreen() {
                         </span>
                       ) : null}
                     </td>
-                    <td className="py-2">{row.status}</td>
-                    <td className="py-2">{row.package || fm(m.none)}</td>
+                    <td className="py-2">
+                      <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium">
+                        {codeLabel(row.status)}
+                      </span>
+                    </td>
+                    <td className="py-2">{row.package ? codeLabel(row.package) : fm(m.none)}</td>
                     <td className="py-2">{row.province || fm(m.none)}</td>
                     <td className="py-2">
                       {formatDate(new Date(row.created_at), {

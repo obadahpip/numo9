@@ -15,6 +15,7 @@ urlpatterns = [
     path(f"{ORG}roles", api.RoleListView.as_view(), name="roles"),
     path(f"{ORG}roles/<uuid:role_id>", api.RoleDetailView.as_view(), name="role"),
     path(f"{ORG}members", api.MemberListView.as_view(), name="members"),
+    path(f"{ORG}members/<uuid:user_id>", api.MemberDetailView.as_view(), name="member"),
     path(
         f"{ORG}members/<uuid:user_id>/roles",
         api.MemberRolesView.as_view(),
@@ -26,6 +27,11 @@ urlpatterns = [
         name="member-role",
     ),
     path(f"{ORG}my-permissions", api.MyPermissionsView.as_view(), name="my-permissions"),
+    path(
+        f"{ORG}my-permissions/explain",
+        api.MyPermissionExplainView.as_view(),
+        name="my-permission-explain",
+    ),
     # Approvals inbox (C-04-T08)
     path(f"{ORG}approvals", inbox_api.ApprovalsInboxView.as_view(), name="approvals-inbox"),
     path(f"{ORG}invitations", api.PendingInvitationsView.as_view(), name="pending-invitations"),

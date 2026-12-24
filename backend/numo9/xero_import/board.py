@@ -37,6 +37,8 @@ class BoardRow:
 
     @property
     def readiness(self) -> int:
+        if self.milestones.get("finalised"):
+            return 100
         return round(100 * sum(self.milestones.values()) / len(MILESTONES))
 
     def as_dict(self) -> dict[str, Any]:

@@ -162,11 +162,23 @@ class AccountTransactionsReport(_LedgerBase):
     name = _lazy("Account transactions")
     description = _lazy("One account's posted lines for a period, with a running balance.")
     keywords = (_lazy("account history"), _lazy("running balance"), "transactions du compte")
-    params = (ParamSpec("account", "text", required=True), *_PERIOD)
+    params = (ParamSpec("account", "text"), *_PERIOD)
 
     def _codes(self, params: dict[str, Any]) -> list[str]:
-        code = str(params["account"]).strip()
-        if code not in {a.code for a in _accounts()}:
+        code = str(params.get("account") or "").strip()
+        accounts = _accounts()
+        if not code:
+            # No account picked yet: the first bank account (else the first account by code).
+            from numo9.ledger.models import AccountSubtype
+
+            ordered = sorted(accounts, key=lambda a: a.code)
+            bank = [a for a in ordered if a.subtype == AccountSubtype.BANK]
+            first = (bank or ordered or [None])[0]
+            if first is None:
+                return []
+            params["account"] = first.code
+            return [first.code]
+        if code not in {a.code for a in accounts}:
             raise ReportError(
                 _("There's no account %(code)s.") % {"code": code}, code="reports.account.unknown"
             )

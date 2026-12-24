@@ -1,5 +1,6 @@
 """Root URL configuration."""
 
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
@@ -16,6 +17,9 @@ from numo9.payments.webhooks import connect_webhook
 from numo9.support.webhooks import github_webhook
 
 from .health import healthz
+
+_ADMIN_PATH = str(getattr(settings, "NUMO9_ADMIN_PATH", "admin/")).strip("/")
+_ADMIN_PATH = f"{_ADMIN_PATH}/" if _ADMIN_PATH else ""
 
 urlpatterns = [
     path("healthz", healthz, name="healthz"),
@@ -37,7 +41,9 @@ urlpatterns = [
     path("webhooks/backup-report", backup_report_webhook, name="backup-report-webhook"),
     # GitHub issues → support request status (T-05H-T06); HMAC NUMO9_SUPPORT_GITHUB_WEBHOOK_SECRET.
     path("webhooks/github", github_webhook, name="support-github-webhook"),
-    path("admin/", admin.site.urls),
+    # Django admin (website CMS): at NUMO9_ADMIN_PATH — a non-guessable path in deployed
+    # environments, also restricted at the proxy; "" = not routed.
+    *([path(_ADMIN_PATH, admin.site.urls)] if _ADMIN_PATH else []),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/", include("numo9.tenancy.urls")),
     path("api/v1/", include("numo9.i18n.urls")),  # my language and region (X-01-T11)

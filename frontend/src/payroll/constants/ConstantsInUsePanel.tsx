@@ -55,7 +55,8 @@ export function ConstantsInUsePanel({ org, payDate, province, fixed = false }: R
     setFailed("");
     void payrollConstantsApi.get(org, date, where).then((r) => {
       if (!live) return;
-      if (r.status !== 200) {
+      // 200 with `available: false`: no CRA edition is in force for this pay date (a state).
+      if (r.status !== 200 || (r.body as { available?: boolean }).available === false) {
         setData(null);
         setFailed(refusalMessage(r.body) || fm(cm.unavailable));
         return;

@@ -21,6 +21,8 @@ function serve(...answers: { status?: number; body: unknown }[]) {
     "fetch",
     vi.fn(
       serveJson((url) => {
+        // The person's permissions (action buttons): unknown here, so every button shows.
+        if (url.endsWith("/my-permissions")) return { status: 404, body: {} };
         seen.push(url);
         return answers.length > 1 ? answers.shift()! : answers[0]!;
       }),

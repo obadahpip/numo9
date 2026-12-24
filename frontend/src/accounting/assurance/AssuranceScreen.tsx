@@ -10,6 +10,7 @@
  * (`?tab=`): *Findings*, *Rule settings* (K-09-T23, `RuleSettings`) and *Activity* (K-09-T24,
  * `ActivityHeatmap`); every summary loaded updates the nav badge (`announceSummary`).
  */
+import { Can } from "@/org/Can";
 import {
   Button,
   Dialog,
@@ -57,7 +58,12 @@ export function AssuranceScreen({
   const [summary, setSummary] = useState<Summary | null>(null);
   const [findings, setFindings] = useState<Finding[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [severities, setSeverities] = useState<Severity[]>([]);
+  // The home page's Exceptions widget links here with ?severity=critical (or warning, info).
+  const [severities, setSeverities] = useState<Severity[]>(() => {
+    if (typeof window === "undefined") return [];
+    const asked = new URLSearchParams(window.location.search).getAll("severity");
+    return SEVERITIES.filter((severity) => asked.includes(severity));
+  });
   const [status, setStatus] = useState<"" | FindingStatus>("");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -152,9 +158,11 @@ export function AssuranceScreen({
               : fm(am.neverRun)}
           </p>
         </div>
-        <Button variant="primary" disabled={busy} onClick={() => void runChecks()}>
-          {fm(am.run)}
-        </Button>
+        <Can org={org} permission="accounting.assurance.manage">
+          <Button variant="primary" disabled={busy} onClick={() => void runChecks()}>
+            {fm(am.run)}
+          </Button>
+        </Can>
       </header>
       <Tabs
         label={fm(am.tabs)}

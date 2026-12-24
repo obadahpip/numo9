@@ -37,11 +37,17 @@ CMD ["pnpm", "exec", "next", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
 FROM deps AS builder
 COPY packages packages
 COPY frontend frontend
+# JSON fixtures shared with the backend, imported by frontend/packages tests (type-checked).
+COPY backend/tests/fixtures backend/tests/fixtures
 ENV NEXT_OUTPUT=standalone
 # Website price snapshot (Q-01-T07): when the build can reach the backend, the static fallback
 # is refreshed from GET /api/public/v1/catalogue/; otherwise the committed snapshot is kept.
 ARG NUMO9_PUBLIC_API_URL=""
-RUN NUMO9_PUBLIC_API_URL="$NUMO9_PUBLIC_API_URL" pnpm --filter @numo9/frontend run build
+# Rewrites to Django (src/routing/backend.ts) are compiled into the build: e.g. http://backend:8000
+# for a stack whose proxy doesn't route the API paths itself. Empty = no rewrites.
+ARG NUMO9_BACKEND_URL=""
+RUN NUMO9_PUBLIC_API_URL="$NUMO9_PUBLIC_API_URL" NUMO9_BACKEND_URL="$NUMO9_BACKEND_URL" \
+    pnpm --filter @numo9/frontend run build
 
 # ---- runtime: minimal production image, non-root ------------------------------
 FROM node:22.23.4-alpine AS runtime

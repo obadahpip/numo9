@@ -209,7 +209,8 @@ export function MoveToNumo9({ org, renderStep }: MoveToNumo9Props) {
     );
   }
 
-  const percent = Math.round((done.length / STEPS.length) * 100);
+  // A finalised conversion reads 100 % here, on the practice board and on the conversion page.
+  const percent = finalised && !batch ? 100 : Math.round((done.length / STEPS.length) * 100);
   const typeOptions = [...EXPORT_TYPES, ...OTHER_TYPES, "unknown" as const].map((t) => ({
     value: t,
     label: fm(TYPE_LABELS[t]),

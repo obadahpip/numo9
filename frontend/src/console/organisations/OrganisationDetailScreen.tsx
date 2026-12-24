@@ -6,6 +6,7 @@
  * their roles and last sign-in, the practices serving it, and the organisation's latest audit
  * events.
  */
+import { codeLabel } from "./OrganisationsScreen";
 import { Button, ErrorState, formatDate, formatDateTime, type AppLocale } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -85,7 +86,7 @@ export function OrganisationDetailScreen({ id, extra }: { id: string; extra?: Re
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{data.name}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">
           {fm(m.headline, {
-            status: data.status,
+            status: codeLabel(data.status),
             province: data.province || fm(m.none),
             created: formatDate(new Date(data.created_at), { locale, timeZone: zone }),
           })}
@@ -96,8 +97,10 @@ export function OrganisationDetailScreen({ id, extra }: { id: string; extra?: Re
         {data.subscription ? (
           <p className="text-sm">
             {fm(m.ends, {
-              status: data.subscription.status,
-              package: data.subscription.package || fm(m.none),
+              status: codeLabel(data.subscription.status),
+              package: data.subscription.package
+                ? codeLabel(data.subscription.package)
+                : fm(m.none),
               date: data.subscription.current_period_end
                 ? formatDate(new Date(data.subscription.current_period_end), {
                     locale,

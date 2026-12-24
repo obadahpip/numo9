@@ -115,9 +115,12 @@ export function RequestsList({
         <p className="text-sm text-fg-muted">{t(m.loading)}</p>
       ) : (
         <>
-          <p className="text-sm text-fg-muted" data-count={rows.length}>
-            {t(m.listCount, { count: rows.length })}
-          </p>
+          {/* One empty state: the count line is for a list that has rows. */}
+          {rows.length > 0 ? (
+            <p className="text-sm text-fg-muted" data-count={rows.length}>
+              {t(m.listCount, { count: rows.length })}
+            </p>
+          ) : null}
           {rows.length === 0 ? (
             <p className="text-sm text-fg-muted">{t(m.empty)}</p>
           ) : (

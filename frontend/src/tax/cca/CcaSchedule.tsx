@@ -28,6 +28,7 @@ import {
   Badge,
   Button,
   Dialog,
+  EmptyState,
   ErrorState,
   Input,
   SkeletonTable,
@@ -597,7 +598,7 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
       setGated(decisionFromError(result.body));
       return;
     }
-    if (result.status === 404) {
+    if (result.status === 404 || (result.body as { exists?: boolean } | null)?.exists === false) {
       setMissing(true);
       return;
     }
@@ -725,7 +726,42 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
   }
 
   if (gated) return <GatedPanel decision={gated} headingLevel={1} />;
-  if (missing) return <p role="status">{fm(m.notFound, { year })}</p>;
+  if (missing) {
+    // The page keeps its frame: heading, a way to another year, and how a schedule starts.
+    const yearLink =
+      "inline-flex min-h-touch-target items-center rounded-md border border-border px-3 text-sm font-medium text-fg hover:bg-surface-muted";
+    return (
+      <div className="flex flex-col gap-4" data-cca-missing="">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">
+            {fm(m.emptyHeading, { year })}
+          </h1>
+          <nav aria-label={fm(m.yearNav)} className="flex items-center gap-2">
+            <Link href={`/o/${org}/tax/cca/${year - 1}`} className={yearLink}>
+              {year - 1}
+            </Link>
+            <Link href={`/o/${org}/tax/cca/${year + 1}`} className={yearLink}>
+              {year + 1}
+            </Link>
+          </nav>
+        </header>
+        <EmptyState
+          headingLevel={2}
+          title={fm(m.notFound, { year })}
+          body={fm(m.emptyBody)}
+          actions={[
+            <Link
+              key="assets"
+              href={`/o/${org}/accounting/fixed-assets`}
+              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            >
+              {fm(m.emptyAction)}
+            </Link>,
+          ]}
+        />
+      </div>
+    );
+  }
   if (loadFailed) {
     return <ErrorState title={fm(m.failed)} retryLabel={fm(m.retry)} onRetry={() => void load()} />;
   }

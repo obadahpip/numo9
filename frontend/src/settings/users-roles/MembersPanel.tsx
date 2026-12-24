@@ -1,5 +1,6 @@
 "use client";
 
+import { useAccess } from "@/org/access";
 import {
   Badge,
   Button,
@@ -63,6 +64,9 @@ export function MembersPanel({
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const toast = useToast();
+  // Removing people and managing invitations: organisation.members.manage (owner, admin).
+  const canManage = useAccess(org).can("organisation.members.manage");
+  const [removing, setRemoving] = useState<Member | null>(null);
   const [members, setMembers] = useState<Member[] | null>(null);
   const [invitations, setInvitations] = useState<PendingInvitation[]>([]);
   const [requests, setRequests] = useState<AccessRequest[]>([]);
@@ -93,6 +97,38 @@ export function MembersPanel({
     const result = await usersRolesApi.closeAccessRequest(org, request.id);
     if (result.status === 204) {
       toast.toast({ title: fm(xm.closed, { name: request.requester.name }) });
+      await load();
+    } else {
+      toast.toast({ title: errorText(result.body) ?? fm(m.failed), tone: "danger" });
+    }
+  };
+
+  const removeMember = async () => {
+    if (!removing) return;
+    const member = removing;
+    setRemoving(null);
+    const result = await usersRolesApi.removeMember(org, member.id);
+    if (result.status === 204) {
+      toast.toast({ title: fm(m.memberRemoved, { name: member.name }), tone: "success" });
+      await load();
+      onChanged?.();
+    } else {
+      toast.toast({ title: errorText(result.body) ?? fm(m.failed), tone: "danger" });
+    }
+  };
+
+  const invitationAction = async (invitation: PendingInvitation, action: "resend" | "revoke") => {
+    const result =
+      action === "resend"
+        ? await usersRolesApi.resendInvitation(invitation.id)
+        : await usersRolesApi.revokeInvitation(invitation.id);
+    if (result.status === 200) {
+      toast.toast({
+        title: fm(action === "resend" ? m.inviteResent : m.inviteCancelled, {
+          email: invitation.email,
+        }),
+        tone: "success",
+      });
       await load();
     } else {
       toast.toast({ title: errorText(result.body) ?? fm(m.failed), tone: "danger" });
@@ -262,14 +298,27 @@ export function MembersPanel({
                   </td>
                   {canAssign ? (
                     <td className="px-3 py-3 text-end">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        aria-label={fm(m.giveRoleTo, { name: member.name })}
-                        onClick={() => setAssignFor(member)}
-                      >
-                        {fm(m.giveRole)}
-                      </Button>
+                      <span className="inline-flex flex-wrap justify-end gap-2">
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          aria-label={fm(m.giveRoleTo, { name: member.name })}
+                          onClick={() => setAssignFor(member)}
+                        >
+                          {fm(m.giveRole)}
+                        </Button>
+                        {canManage && member.kind === "member" ? (
+                          <Button
+                            size="sm"
+                            variant="danger"
+                            aria-label={fm(m.removeMemberOf, { name: member.name })}
+                            onClick={() => setRemoving(member)}
+                            data-remove-member=""
+                          >
+                            {fm(m.removeMember)}
+                          </Button>
+                        ) : null}
+                      </span>
                     </td>
                   ) : null}
                 </tr>
@@ -285,18 +334,59 @@ export function MembersPanel({
           </h3>
           <ul className="flex flex-col gap-1 text-sm text-fg-muted">
             {invitations.map((invitation) => (
-              <li key={invitation.id}>
-                {fm(m.pendingRow, {
-                  email: invitation.email,
-                  role: fm(orgRoleNames.role, { role: invitation.role }),
-                  inviter: invitation.inviter_name,
-                  expires: formatDate(new Date(invitation.expires_at), { locale }),
-                })}
+              <li key={invitation.id} className="flex flex-wrap items-center gap-2">
+                <span>
+                  {fm(m.pendingRow, {
+                    email: invitation.email,
+                    role: fm(orgRoleNames.role, { role: invitation.role }),
+                    inviter: invitation.inviter_name,
+                    expires: formatDate(new Date(invitation.expires_at), { locale }),
+                  })}
+                </span>
+                {canManage ? (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-label={fm(m.resendInviteTo, { email: invitation.email })}
+                      onClick={() => void invitationAction(invitation, "resend")}
+                    >
+                      {fm(m.resendInvite)}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      aria-label={fm(m.cancelInviteTo, { email: invitation.email })}
+                      onClick={() => void invitationAction(invitation, "revoke")}
+                    >
+                      {fm(m.cancelInvite)}
+                    </Button>
+                  </>
+                ) : null}
               </li>
             ))}
           </ul>
         </section>
       ) : null}
+      <Dialog
+        open={removing !== null}
+        onOpenChange={(open) => (open ? undefined : setRemoving(null))}
+        title={fm(m.removeMemberTitle, { name: removing?.name ?? "" })}
+        closeLabel={fm(m.cancel)}
+        size="sm"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setRemoving(null)}>
+              {fm(m.cancel)}
+            </Button>
+            <Button variant="danger" onClick={() => void removeMember()}>
+              {fm(m.removeMember)}
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm">{fm(m.removeMemberText)}</p>
+      </Dialog>
       {assignFor ? (
         <AssignDialog
           org={org}

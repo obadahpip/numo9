@@ -36,7 +36,7 @@ function serve() {
 async function confirmation() {
   renderWithIntl(<InvoiceScreen org={ORG} id={INVOICE_ID} />);
   await screen.findByRole("heading", { name: "Invoice 101" });
-  await userEvent.click(screen.getByRole("button", { name: "Edit" }));
+  await userEvent.click(screen.getByRole("button", { name: "Revise" }));
   await userEvent.click(screen.getByRole("button", { name: "Quantity" }));
   await userEvent.click(screen.getByRole("button", { name: "Save revision" }));
   return screen.findByRole("dialog", { name: "Save revision 101-1?" });

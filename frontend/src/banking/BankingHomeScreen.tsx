@@ -8,6 +8,7 @@
  * error with **Try again** that blocks nothing else; an empty state that explains no feed is
  * needed; archived accounts under "Archived" (hidden from pickers, kept in reports) with Restore.
  */
+import { Can } from "@/org/Can";
 import {
   PageHeader,
   Badge,
@@ -108,9 +109,11 @@ export function BankingHomeScreen({
         </>
       }
       primaryAction={
-        <Button variant="primary" onClick={onAddAccount}>
-          {fm(m.addAccount)}
-        </Button>
+        <Can org={org} permission="accounting.banking.manage">
+          <Button variant="primary" onClick={onAddAccount}>
+            {fm(m.addAccount)}
+          </Button>
+        </Can>
       }
     />
   );
@@ -165,9 +168,11 @@ export function BankingHomeScreen({
           body={fm(m.emptyBody)}
           headingLevel={2}
           actions={[
-            <Button key="add" variant="primary" onClick={onAddAccount}>
-              {fm(m.addAccount)}
-            </Button>,
+            <Can key="add" org={org} permission="accounting.banking.manage">
+              <Button variant="primary" onClick={onAddAccount}>
+                {fm(m.addAccount)}
+              </Button>
+            </Can>,
           ]}
         />
       ) : (

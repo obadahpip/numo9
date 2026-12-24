@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeDenied, refusalDetail } from "@/components/PracticeDenied";
 import {
   Badge,
   Button,
@@ -178,6 +179,7 @@ function Services({ practice }: { practice: string }) {
   const [deleting, setDeleting] = useState<Deleting>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [denied, setDenied] = useState<string | null>(null);
   const [showArchived, setShowArchived] = useState(false);
   const [view, setView] = useState<GridViewState>(EMPTY_VIEW);
   const [message, setMessage] = useState("");
@@ -212,6 +214,9 @@ function Services({ practice }: { practice: string }) {
     if (result.status === 200 && Array.isArray(result.body.services)) {
       setServices(result.body.services);
       setStatus("ready");
+    } else if (result.status === 403) {
+      // The role doesn't include the catalogue: the permission panel, not a loading table.
+      setDenied(refusalDetail(result.body) ?? "");
     } else {
       setStatus("error");
     }
@@ -289,6 +294,8 @@ function Services({ practice }: { practice: string }) {
   const shown = showArchived ? services : services.filter((s) => !s.archived);
   const columns = useColumns(shown);
   const labels = useLabels(t);
+
+  if (denied !== null) return <PracticeDenied detail={denied || undefined} />;
 
   return (
     <div ref={root} className="flex flex-col gap-4" data-services-screen="">

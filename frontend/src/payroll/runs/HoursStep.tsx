@@ -585,7 +585,7 @@ export function HoursStep({
             type="button"
             disabled={busy !== ""}
             onClick={() => void save()}
-            className="min-h-11 rounded-md bg-fg px-3 text-sm font-semibold text-surface"
+            className="min-h-11 rounded-md bg-surface-accent px-3 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
           >
             {fm(gm.save)}
           </button>
@@ -634,7 +634,7 @@ export function HoursStep({
             type="button"
             disabled={busy !== ""}
             onClick={() => void recalculate().then((ok) => ok && onNext())}
-            className="min-h-11 rounded-md bg-fg px-4 text-sm font-semibold text-surface disabled:opacity-50"
+            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
           >
             {fm(gm.next)}
           </button>
@@ -766,7 +766,7 @@ function OneOffForm({
       </div>
       <button
         type="submit"
-        className="min-h-11 rounded-md bg-fg px-3 text-sm font-semibold text-surface"
+        className="min-h-11 rounded-md bg-surface-accent px-3 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
       >
         {fm(gm.itemAdd)}
       </button>

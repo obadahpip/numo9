@@ -114,3 +114,6 @@ mobile/ios/
 mobile/android/
 # Store credentials written by the release workflow (Y-04-T16); never committed.
 mobile/.secrets/
+
+# Client test run (infra/gma-infra-01/deploy.sh output)
+infra/gma-infra-01/test-accounts.txt

@@ -140,6 +140,9 @@ export function MyLeave({ org, me }: Readonly<{ org: string; me: Me }>) {
             variant="primary"
             className="mt-4 min-h-12 w-full"
             onClick={() => setOpen(true)}
+            // No leave policy applies: nothing can be requested (the note above says why).
+            disabled={data.balances.length === 0}
+            title={data.balances.length === 0 ? fm(slm.noPolicy) : undefined}
             data-request=""
           >
             {fm(slm.request)}

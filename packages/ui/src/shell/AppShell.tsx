@@ -52,6 +52,8 @@ export interface ShellNavItem {
   id: string;
   label: string;
   href: string;
+  /** Icon of a top-level link (flat navigation: practice workspace, console); sections have their own. */
+  icon?: NavIconName;
   /** Marks the item for the current page (`aria-current="page"`). */
   current?: boolean;
   /**
@@ -153,6 +155,8 @@ export interface AppShellProps {
   user: {
     label: string;
     name?: string;
+    /** Second line under the name in the menu: email and role, e.g. "dana@x.ca · Owner". */
+    detail?: string;
     initials?: string;
     items: ShellUserMenuItem[];
     /** Light / dark / system choice inside the account menu (Z-02-T02). */
@@ -378,7 +382,10 @@ export function AppShell({
           </div>
         ) : null}
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4">
+        <div
+          data-shell="sidebar-scroll"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4"
+        >
           {!rail && favourites.length ? (
             <SidebarList
               heading={labels.favourites}
@@ -681,7 +688,7 @@ function SidebarLink({
           : "text-fg-inverse-muted hover:bg-surface-inverse-hover hover:text-fg-inverse")
       }
     >
-      {nested ? null : <SectionIcon name={icon} />}
+      {nested ? null : <SectionIcon name={item.icon ?? icon} />}
       {rail ? null : (
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate">{item.label}</span>
@@ -830,7 +837,7 @@ function NotificationBell({ label, count = 0, onOpen }: AppShellProps["notificat
   );
 }
 
-function UserMenu({ label, name, initials, items, appearance }: AppShellProps["user"]) {
+function UserMenu({ label, name, detail, initials, items, appearance }: AppShellProps["user"]) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const appearanceId = useId();
@@ -932,8 +939,13 @@ function UserMenu({ label, name, initials, items, appearance }: AppShellProps["u
         className="absolute end-0 top-full z-50 mt-1 min-w-60 rounded-lg border border-border bg-surface py-1 text-fg shadow-elevation-2 [&_:focus-visible]:outline-border-focus"
       >
         {name ? (
-          <li role="none" className="border-b border-border-subtle px-3 py-2 text-sm font-semibold">
-            {name}
+          <li
+            role="none"
+            data-shell="user-identity"
+            className="border-b border-border-subtle px-3 py-2 text-sm"
+          >
+            <span className="block truncate font-semibold">{name}</span>
+            {detail ? <span className="block truncate text-xs text-fg-muted">{detail}</span> : null}
           </li>
         ) : null}
         {items.map((item) => (

@@ -179,6 +179,62 @@ export const m = defineMessages({
     defaultMessage: "Invitations waiting for an answer",
     description: "Heading of the pending invitations list",
   },
+  removeMember: {
+    id: "settings.usersRoles.users.remove",
+    defaultMessage: "Remove",
+    description: "Button: removes the member from the organisation",
+  },
+  removeMemberOf: {
+    id: "settings.usersRoles.users.removeOf",
+    defaultMessage: "Remove {name} from the organisation",
+    description: "Accessible name of the Remove button of a member",
+  },
+  removeMemberTitle: {
+    id: "settings.usersRoles.users.removeTitle",
+    defaultMessage: "Remove {name}?",
+    description: "Confirmation dialog title",
+  },
+  removeMemberText: {
+    id: "settings.usersRoles.users.removeText",
+    defaultMessage:
+      "They lose access to this organisation and the roles given to them here. Their account and everything they did stay on record. You can invite them again.",
+    description: "Confirmation dialog text",
+  },
+  memberRemoved: {
+    id: "settings.usersRoles.users.removed",
+    defaultMessage: "{name} was removed from the organisation.",
+    description: "Toast",
+  },
+  resendInvite: {
+    id: "settings.usersRoles.users.resendInvite",
+    defaultMessage: "Resend",
+    description: "Button on a pending invitation",
+  },
+  resendInviteTo: {
+    id: "settings.usersRoles.users.resendInviteTo",
+    defaultMessage: "Resend the invitation to {email}",
+    description: "Accessible name",
+  },
+  cancelInvite: {
+    id: "settings.usersRoles.users.cancelInvite",
+    defaultMessage: "Cancel invitation",
+    description: "Button on a pending invitation",
+  },
+  cancelInviteTo: {
+    id: "settings.usersRoles.users.cancelInviteTo",
+    defaultMessage: "Cancel the invitation to {email}",
+    description: "Accessible name",
+  },
+  inviteResent: {
+    id: "settings.usersRoles.users.inviteResent",
+    defaultMessage: "The invitation to {email} was sent again.",
+    description: "Toast",
+  },
+  inviteCancelled: {
+    id: "settings.usersRoles.users.inviteCancelled",
+    defaultMessage: "The invitation to {email} was cancelled.",
+    description: "Toast",
+  },
   pendingRow: {
     id: "settings.usersRoles.users.pendingRow",
     defaultMessage: "{email} · {role} · invited by {inviter} · expires {expires}",

@@ -61,7 +61,8 @@ export const m = defineMessages({
   retry: { id: "billing.retry", defaultMessage: "Try again", description: "Button" },
   unavailable: {
     id: "billing.unavailable",
-    defaultMessage: "Online payment isn't available right now. Try again later.",
+    defaultMessage:
+      "Billing is turned off in this environment: nothing is charged and the package can't be paid for or changed here.",
     description: "Billing switched off",
   },
   current: {
@@ -112,6 +113,11 @@ export const m = defineMessages({
     defaultMessage:
       "{method, select, card {Card} acss_debit {Pre-authorised debit (PAD)} other {Not set up yet}}",
     description: "How the organisation pays",
+  },
+  methodNeeded: {
+    id: "billing.methodNeeded",
+    defaultMessage: "Action needed: add a payment method",
+    description: "Badge next to 'Not set up yet' on an active paid package",
   },
   updateMethod: {
     id: "billing.updateMethod",
@@ -391,6 +397,15 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
           <span data-method>
             {fm(m.methodValue, { method: sub?.payment_method_type || "none" })}
           </span>
+          {/* A paid, active package with no payment method is a state that needs action. */}
+          {state.billing_available && sub?.status === "active" && !sub.payment_method_type ? (
+            <span
+              className="rounded-full border border-border-warning bg-surface-warning-subtle px-2 py-0.5 text-xs font-semibold text-fg"
+              data-method-needed=""
+            >
+              {fm(m.methodNeeded)}
+            </span>
+          ) : null}
           {paying ? (
             <Button variant="secondary" disabled={busy} onClick={() => void portal()}>
               {fm(m.updateMethod)}

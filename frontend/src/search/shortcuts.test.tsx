@@ -78,7 +78,7 @@ describe("keyboard shortcuts (A-09-T08)", () => {
     await expectNoAxeViolations(document.body);
   });
 
-  it("inline hint shows the keys, hidden from assistive technology", () => {
+  it("keeps the keys out of the button's label (they stay in the + menu and the sheet)", () => {
     renderWithIntl(
       <button type="button">
         New contact
@@ -86,7 +86,8 @@ describe("keyboard shortcuts (A-09-T08)", () => {
       </button>,
     );
     const button = screen.getByRole("button", { name: "New contact" });
-    expect(button.querySelector("kbd")).toHaveTextContent("N C");
-    expect(button.querySelector("kbd")).toHaveAttribute("aria-hidden", "true");
+    expect(button.querySelector("kbd")).toBeNull();
+    expect(button).toHaveTextContent(/^\s*New contact\s*$/);
+    expect(button.querySelector("[data-shortcut]")).toHaveAttribute("data-shortcut", "N C");
   });
 });

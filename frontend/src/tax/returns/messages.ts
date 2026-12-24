@@ -52,6 +52,23 @@ export const retm = defineMessages({
     defaultMessage: "Prepare return",
     description: "Prepares the period's return from the books",
   },
+  overdue: { id: "tax.returns.overdue", defaultMessage: "Overdue", description: "Badge" },
+  dueSoon: { id: "tax.returns.dueSoon", defaultMessage: "Due soon", description: "Badge" },
+  notEnded: {
+    id: "tax.returns.notEnded",
+    defaultMessage: "This period hasn't ended yet.",
+    description: "Why Prepare return is disabled",
+  },
+  showUpcoming: {
+    id: "tax.returns.showUpcoming",
+    defaultMessage: "Show upcoming ({count, number})",
+    description: "Button: lists the filing periods that have not started yet",
+  },
+  hideUpcoming: {
+    id: "tax.returns.hideUpcoming",
+    defaultMessage: "Hide upcoming",
+    description: "Button",
+  },
   noPeriods: {
     id: "tax.returns.noPeriods",
     defaultMessage: "This registration has no filing periods yet.",

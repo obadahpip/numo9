@@ -9,7 +9,7 @@ export const m = defineMessages({
   },
   breadcrumb: {
     id: "practiceRequests.breadcrumb",
-    defaultMessage: "Requests",
+    defaultMessage: "Document requests",
     description: "Breadcrumb and navigation label",
   },
   loading: { id: "practiceRequests.loading", defaultMessage: "Loading…", description: "Status" },

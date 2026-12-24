@@ -46,6 +46,9 @@ _reset_labels: list[str] = [
     "files.Document",
     "files.Attachment",
     "notifications.Notification",
+    # Created on first use from the demo's accounts (numo9.inventory.reasons.ensure_reasons):
+    # wiped with the accounts they point at, seeded again on next use.
+    "inventory.AdjustmentReason",
 ]
 
 
@@ -80,7 +83,13 @@ def reset_demo(
         locked.demo_seed_version = template.seed_version
         locked.last_active_at = timezone.now()
         locked.save(update_fields=["demo_seed_version", "last_active_at", "updated_at"])
-    step(90, "verify")
-    result = pristine_hash(locked)
+        step(80, "verify")
+        # The seed tables as cloned: equal to the template's hash (the acceptance check) — taken
+        # before the demo's own invoices and bills post their journals.
+        result = pristine_hash(locked)
+        step(90, "documents")
+        from .documents import add_documents
+
+        add_documents(locked, version=template.seed_version)
     step(100, "done")
     return result

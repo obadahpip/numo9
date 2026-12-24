@@ -382,6 +382,21 @@ def test_last_owner_keeps_the_owner_role(org: Organisation, owner: User) -> None
     )
 
 
+def test_remove_a_member_but_never_the_last_owner(org: Organisation, owner: User) -> None:
+    sam = member(org, "purchasing", "sam@refined.ca", "Sam Patel")
+    buyer = Role.objects.create(scope=RoleScope.ORGANISATION, name="Buyer", organisation=org)
+    RoleAssignment.objects.create(role=buyer, user=sam, organisation=org)
+    client = client_for(owner)
+    last = client.delete(url(org, f"members/{owner.public_id}"))
+    assert last.status_code == 409 and last.json()["code"] == "roles.last_owner"
+    # A member without the permission can't remove anyone.
+    assert client_for(sam).delete(url(org, f"members/{owner.public_id}")).status_code == 403
+    assert client.delete(url(org, f"members/{sam.public_id}")).status_code == 204
+    assert [r["name"] for r in client.get(url(org, "members")).json()] == ["Avery Owner"]
+    assert not RoleAssignment.objects.filter(user=sam, organisation=org).exists()
+    assert User.objects.filter(pk=sam.pk).exists()  # the account stays
+
+
 def test_admin_cannot_make_an_owner(org: Organisation, owner: User) -> None:
     admin = member(org, "admin", "dana@refined.ca", "Dana Admin")
     sam = member(org, "sales", "sam@refined.ca", "Sam Patel")
@@ -602,6 +617,7 @@ def test_my_permissions(org: Organisation, owner: User) -> None:
     assert "organisation.close" in mine and mine == sorted(mine)
     sales = client_for(member(org, "sales", "sam@refined.ca", "Sam Patel"))
     assert sales.get(url(org, "my-permissions")).json() == {
+        "employee": False,  # no employee record linked to this user (My workspace)
         # The Sales system role as the catalogue grants it today (tests/test_system_roles.py).
         "permissions": [
             "accounting.time.own",  # J-02
@@ -630,7 +646,7 @@ def test_my_permissions(org: Organisation, owner: User) -> None:
             "sales.payments.write",
             "sales.quotes.manage",  # D-02
             "sales.quotes.view",
-        ]
+        ],
     }
     other = Organisation.objects.create(name="Elsewhere Ltd.")
     outsider = client_for(member(other, "owner", "x@elsewhere.ca", "Out Sider"))
@@ -680,3 +696,19 @@ def test_limit_saved_through_the_api_is_enforced_by_the_check(
         == 400
     )
     assert client.get(check, {"doc_type": "bill"}).status_code == 400
+
+
+def test_my_permission_explain_is_the_refusal_body_without_a_failed_call(
+    org: Organisation, owner: User
+) -> None:
+    explain = url(org, "my-permissions/explain")
+    assert client_for(owner).get(explain, {"permission": "sales.invoices.view"}).json() == {
+        "allowed": True
+    }
+    employee = client_for(member(org, "employee", "eve@refined.ca", "Eve Roy"))
+    body = employee.get(explain, {"permission": "sales.invoices.view"})
+    assert body.status_code == 200
+    data = body.json()
+    assert data["allowed"] is False and data["code"] == "permission.denied"
+    assert data["explain"]["permission"]["key"] == "sales.invoices.view"
+    assert employee.get(explain, {"permission": "no.such.permission"}).status_code == 404

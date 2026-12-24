@@ -185,3 +185,33 @@ export function useDocumentCalculation(input: DocumentCalculationInput): Documen
 
   return server && server.key === key ? server.value : local;
 }
+
+/** The figures a saved (read-only) document was posted with, as the server stored them — shown
+ * as they are, without waiting for tax codes or a recalculation. */
+export function savedCalculation(doc: {
+  lines: readonly { id: string; tax_amount: string; net: string }[];
+  subtotal: string;
+  discount_total: string;
+  taxes: readonly { key: string; name: string; amount: string }[];
+  tax_total: string;
+  total: string;
+  tax_mode: string;
+}): DocumentCalculation {
+  return {
+    amounts: Object.fromEntries(
+      doc.lines.map((line) => [line.id, { tax: line.tax_amount, amount: line.net }]),
+    ),
+    totals: {
+      subtotal: doc.subtotal,
+      discountTotal: doc.discount_total,
+      taxes: doc.taxes.map((t) => ({ key: t.key, name: t.name, amount: t.amount })),
+      taxTotal: doc.tax_total,
+      total: doc.total,
+      taxIncluded: doc.tax_mode === "inclusive",
+    },
+    problems: [],
+    warnings: [],
+    pending: false,
+    source: "server",
+  };
+}

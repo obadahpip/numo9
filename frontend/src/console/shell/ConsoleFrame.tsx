@@ -4,17 +4,26 @@
  * Platform console frame (U-06-T02): every `/console/*` page renders inside it. It is the route
  * guard — it asks `GET /api/v1/platform/me` first and shows the console only to platform staff
  * with two-factor authentication: anyone else sees the **404 page** (the console doesn't exist for
- * them, nothing leaks), a platform user without 2FA is sent to set it up. Then the console's own
- * navigation, on the console's accent bar (distinct from any organisation, so staff never confuse
- * the two), with the areas their permissions open.
+ * them, nothing leaks), a platform user without 2FA is sent to set it up.
+ *
+ * The console's navigation lives in the application shell's left sidebar (`consoleNav`, grouped:
+ * Overview, Customers, Catalogue, Operations, Compliance) with the areas the person's permissions
+ * open; the shell applies the same guard before it draws any chrome, so the 404 page and the
+ * two-factor step are plain full pages. On its own (tests, embedded use) the frame still guards
+ * and names the console with a slim accent bar, so staff never confuse it with an organisation.
  */
-import { BUTTON_BASE, ExplainPanel } from "@numo9/ui";
+import { BUTTON_BASE, ExplainPanel, type NavIconName } from "@numo9/ui";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
-import { defineMessages, useFormatMessage, type MessageDescriptor } from "@/i18n";
+import {
+  defineMessages,
+  useFormatMessage,
+  type FormatMessage,
+  type MessageDescriptor,
+} from "@/i18n";
 
-import { getPlatformMe, type PlatformMe } from "./api";
+import { useConsoleGuard, type PlatformMe } from "./api";
 
 const messages = defineMessages({
   nav: {
@@ -120,49 +129,107 @@ const messages = defineMessages({
   },
 });
 
+export type ConsoleGroup = "overview" | "customers" | "catalogue" | "operations" | "compliance";
+
 interface Area {
   href: string;
   label: MessageDescriptor;
   permission: string;
+  group: ConsoleGroup;
 }
 
 export const CONSOLE_AREAS: Area[] = [
-  { href: "/console", label: messages.metrics, permission: "platform.console.view" },
-  { href: "/console/practices", label: messages.practices, permission: "platform.console.view" },
+  {
+    href: "/console",
+    label: messages.metrics,
+    permission: "platform.console.view",
+    group: "overview",
+  },
+  {
+    href: "/console/practices",
+    label: messages.practices,
+    permission: "platform.console.view",
+    group: "customers",
+  },
   {
     href: "/console/organisations",
     label: messages.organisations,
     permission: "platform.console.view",
+    group: "customers",
   },
-  { href: "/console/founding", label: messages.founding, permission: "platform.console.view" },
-  { href: "/console/leads", label: messages.leads, permission: "platform.leads.manage" },
-  { href: "/console/packages", label: messages.packages, permission: "platform.catalogue.manage" },
+  {
+    href: "/console/founding",
+    label: messages.founding,
+    permission: "platform.console.view",
+    group: "customers",
+  },
+  {
+    href: "/console/leads",
+    label: messages.leads,
+    permission: "platform.leads.manage",
+    group: "customers",
+  },
+  {
+    href: "/console/packages",
+    label: messages.packages,
+    permission: "platform.catalogue.manage",
+    group: "catalogue",
+  },
   {
     href: "/console/companion-apps",
     label: messages.companionApps,
     permission: "platform.apps.manage",
+    group: "catalogue",
   },
-  { href: "/console/flags", label: messages.flags, permission: "platform.flags.manage" },
-  { href: "/console/tax-rates", label: messages.taxRates, permission: "platform.tax_rates.manage" },
-  { href: "/console/jobs", label: messages.jobs, permission: "platform.jobs.view" },
+  {
+    href: "/console/flags",
+    label: messages.flags,
+    permission: "platform.flags.manage",
+    group: "catalogue",
+  },
+  {
+    href: "/console/tax-rates",
+    label: messages.taxRates,
+    permission: "platform.tax_rates.manage",
+    group: "compliance",
+  },
+  {
+    href: "/console/jobs",
+    label: messages.jobs,
+    permission: "platform.jobs.view",
+    group: "operations",
+  },
   {
     href: "/console/operations",
     label: messages.operations,
     permission: "platform.ops.view",
+    group: "operations",
   },
   {
     href: "/console/translations",
     label: messages.translations,
     permission: "platform.console.view",
+    group: "compliance",
   },
   {
     href: "/console/payroll-editions",
     label: messages.payrollEditions,
     permission: "platform.console.view",
+    group: "compliance",
   },
-  { href: "/console/uat", label: messages.uat, permission: "uat.test" },
-  { href: "/console/support", label: messages.support, permission: "platform.support.view" },
-  { href: "/console/cutover", label: messages.cutover, permission: "platform.console.view" },
+  { href: "/console/uat", label: messages.uat, permission: "uat.test", group: "operations" },
+  {
+    href: "/console/support",
+    label: messages.support,
+    permission: "platform.support.view",
+    group: "operations",
+  },
+  {
+    href: "/console/cutover",
+    label: messages.cutover,
+    permission: "platform.console.view",
+    group: "operations",
+  },
 ];
 
 const MeContext = createContext<PlatformMe | null>(null);
@@ -180,28 +247,9 @@ export interface ConsoleFrameProps {
 
 export function ConsoleFrame({ current, children }: ConsoleFrameProps) {
   const fm = useFormatMessage();
-  const [state, setState] = useState<"loading" | "ok" | "missing" | "two_factor">("loading");
-  const [me, setMe] = useState<PlatformMe | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    void getPlatformMe().then((result) => {
-      if (cancelled) return;
-      if (result.status === 200) {
-        setMe(result.body);
-        setState("ok");
-      } else if (
-        result.status === 403 &&
-        (result.body as { code?: string } | null)?.code === "auth.two_factor_required"
-      ) {
-        setState("two_factor");
-      } else {
-        setState("missing");
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const guard = useConsoleGuard();
+  const state = guard.state;
+  const me = guard.state === "ok" ? guard.me : null;
 
   if (state === "loading") {
     return <p className="text-sm text-fg-muted">{fm(messages.loading)}</p>;
@@ -225,55 +273,110 @@ export function ConsoleFrame({ current, children }: ConsoleFrameProps) {
       />
     );
   }
-  if (state === "two_factor") {
-    return (
-      <ExplainPanel
-        kind="permission"
-        headingLevel={1}
-        title={fm(messages.twoFactorTitle)}
-        body={fm(messages.twoFactorBody)}
-        actions={[
-          <Link
-            key="2fa"
-            href="/account/security"
-            className={`${BUTTON_BASE} min-h-touch-target border border-border-strong px-4 text-sm`}
-          >
-            {fm(messages.twoFactorAction)}
-          </Link>,
-        ]}
-      />
-    );
-  }
-  const allowed = new Set(me?.permissions ?? []);
+  if (state === "two_factor") return <ConsoleTwoFactorStep />;
   return (
     <MeContext.Provider value={me}>
-      <div className="flex flex-col gap-4" data-console="">
-        <nav
-          aria-label={fm(messages.nav)}
-          className="-mx-4 -mt-6 flex flex-wrap items-center gap-1 border-b-4 border-[#7CC4FF] bg-[#0B2540] px-4 py-2 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8"
-        >
-          <span className="me-3 text-sm font-bold text-white">{fm(messages.nav)}</span>
-          {CONSOLE_AREAS.filter((area) => allowed.has(area.permission)).map((area) => {
-            const active =
-              area.href === "/console" ? current === "/console" : current.startsWith(area.href);
-            return (
-              <Link
-                key={area.href}
-                href={area.href}
-                aria-current={active ? "page" : undefined}
-                className={`rounded px-3 py-1 text-sm font-semibold ${
-                  active
-                    ? "bg-[#7CC4FF] text-[#0B2540]"
-                    : "text-white underline-offset-2 hover:underline"
-                }`}
-              >
-                {fm(area.label)}
-              </Link>
-            );
-          })}
-        </nav>
+      <div className="flex flex-col gap-4" data-console="" data-console-area={current}>
         {children}
       </div>
     </MeContext.Provider>
   );
+}
+
+/** "Turn on two-factor authentication" — the only thing a platform user without 2FA sees. */
+export function ConsoleTwoFactorStep() {
+  const fm = useFormatMessage();
+  return (
+    <ExplainPanel
+      kind="permission"
+      headingLevel={1}
+      title={fm(messages.twoFactorTitle)}
+      body={fm(messages.twoFactorBody)}
+      actions={[
+        <Link
+          key="2fa"
+          href="/account/security"
+          className={`${BUTTON_BASE} min-h-touch-target border border-border-strong px-4 text-sm`}
+        >
+          {fm(messages.twoFactorAction)}
+        </Link>,
+      ]}
+    />
+  );
+}
+
+export const consoleMessages = messages;
+
+const GROUP_LABELS = defineMessages({
+  overview: {
+    id: "console.shell.group.overview",
+    defaultMessage: "Overview",
+    description: "Console sidebar group",
+  },
+  customers: {
+    id: "console.shell.group.customers",
+    defaultMessage: "Customers",
+    description: "Console sidebar group",
+  },
+  catalogue: {
+    id: "console.shell.group.catalogue",
+    defaultMessage: "Catalogue",
+    description: "Console sidebar group",
+  },
+  operations: {
+    id: "console.shell.group.operations",
+    defaultMessage: "Operations",
+    description: "Console sidebar group",
+  },
+  compliance: {
+    id: "console.shell.group.compliance",
+    defaultMessage: "Compliance",
+    description: "Console sidebar group",
+  },
+});
+
+const GROUPS: readonly { id: ConsoleGroup; icon: NavIconName }[] = [
+  { id: "overview", icon: "reports" },
+  { id: "customers", icon: "contacts" },
+  { id: "catalogue", icon: "inventory" },
+  { id: "operations", icon: "settings" },
+  { id: "compliance", icon: "tax" },
+];
+
+export interface ConsoleNavSection {
+  id: string;
+  label: string;
+  icon: NavIconName;
+  items: { id: string; label: string; href: string; current: boolean }[];
+}
+
+/** The console's sidebar: grouped areas the person's permissions open, the current one marked. */
+export function consoleNav(
+  fm: FormatMessage,
+  permissions: readonly string[],
+  currentPath: string,
+): ConsoleNavSection[] {
+  const allowed = new Set(permissions);
+  const path = currentPath.replace(/\/+$/, "") || "/console";
+  // The catalogue's sub-pages (products, promo codes) belong to "Packages and prices".
+  const owner = (href: string) =>
+    href === "/console"
+      ? path === "/console"
+      : path === href ||
+        path.startsWith(`${href}/`) ||
+        (href === "/console/packages" &&
+          (path.startsWith("/console/products") || path.startsWith("/console/promo-codes")));
+  return GROUPS.map((group) => ({
+    id: `console-${group.id}`,
+    label: fm(GROUP_LABELS[group.id]),
+    icon: group.icon,
+    items: CONSOLE_AREAS.filter(
+      (area) => area.group === group.id && allowed.has(area.permission),
+    ).map((area) => ({
+      id: `console${area.href.replace(/\//g, "-")}`,
+      label: fm(area.label),
+      href: area.href,
+      current: owner(area.href),
+    })),
+  })).filter((section) => section.items.length > 0);
 }

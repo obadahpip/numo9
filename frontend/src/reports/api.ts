@@ -96,7 +96,12 @@ export interface ReportAlert {
 export interface ReportBody {
   report: string;
   params: Record<string, string | number | boolean | null>;
-  columns: { key: string; label: string }[];
+  columns: {
+    key: string;
+    label: string;
+    format?: "money" | "percent" | "number";
+    totals?: boolean;
+  }[];
   rows: ReportRowData[];
   totals: ReportRowData[];
   /** Integrity problems (K-02-T05): an `error` is a red banner above the statement. */

@@ -5,10 +5,12 @@ product), permissions finance.loans.view / .manage; OpenAPI; tenant sweep."""
 
 from __future__ import annotations
 
+import datetime as dt
 from typing import Any
 
 import pytest
 from django.test import Client
+from django.utils import timezone
 
 from numo9.accounts.models import User
 from numo9.tenancy.models import Organisation, OrganisationMember
@@ -163,7 +165,11 @@ def test_list_filters_search_and_counts(ctx: dict[str, Any]) -> None:
         "0.00",
         "draft",
     )
-    assert row["next_payment_date"] == "2026-12-01"
+    # The first payment (1 Dec 2026, monthly) while it is ahead, else the next monthly date.
+    today, due = timezone.localdate(), dt.date(2026, 12, 1)
+    while due < today:
+        due = dt.date(due.year + due.month // 12, due.month % 12 + 1, 1)
+    assert row["next_payment_date"] == due.isoformat()
     assert client.delete(f"{base}/{other['id']}").status_code == 204
     assert client.get(base).json()["count"] == 1
 

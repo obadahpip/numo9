@@ -9,6 +9,7 @@
  * loads on its own and fails on its own with Try again and a reference (D-09-T10). An organisation
  * with no invoice gets an instructive empty state.
  */
+import { Can } from "@/org/Can";
 import {
   AgingBar,
   EmptyState,
@@ -106,12 +107,14 @@ export function SalesOverviewScreen({ org }: { org: string }) {
           >
             {fm(som.allInvoices)}
           </Link>
-          <Link
-            href={newInvoice}
-            className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
-          >
-            {fm(som.newInvoice)}
-          </Link>
+          <Can org={org} permission="sales.invoices.write">
+            <Link
+              href={newInvoice}
+              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            >
+              {fm(som.newInvoice)}
+            </Link>
+          </Can>
         </>
       }
       tiles={
@@ -128,9 +131,11 @@ export function SalesOverviewScreen({ org }: { org: string }) {
               title={fm(som.emptyTitle)}
               body={fm(som.emptyBody)}
               actions={[
-                <Link key="new" href={newInvoice} className="font-semibold underline">
-                  {fm(som.newInvoice)}
-                </Link>,
+                <Can key="new" org={org} permission="sales.invoices.write">
+                  <Link href={newInvoice} className="font-semibold underline">
+                    {fm(som.newInvoice)}
+                  </Link>
+                </Can>,
               ]}
             />
           ) : null}

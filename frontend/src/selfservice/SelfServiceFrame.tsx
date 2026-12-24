@@ -54,7 +54,12 @@ export function SelfServiceFrame({
   org,
   tab,
   children,
-}: Readonly<{ org: string; tab: MeTab; children: (me: Me, reload: () => void) => ReactNode }>) {
+}: Readonly<{
+  org: string;
+  /** The tab to mark; null for pages without one (pay stubs, tax slips). */
+  tab: MeTab | null;
+  children: (me: Me, reload: () => void) => ReactNode;
+}>) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const { state, reload } = useMe(org);
@@ -107,7 +112,11 @@ export function SelfServiceFrame({
   }
   const sections = state.kind === "ready" ? state.me.sections : undefined;
   return (
-    <div className="mx-auto w-full max-w-3xl pb-24 md:pb-6" data-self-service="">
+    <div
+      // The normal page width on desktop (the phone-width column is for phones only).
+      className="w-full max-w-5xl pb-24 md:pb-6"
+      data-self-service=""
+    >
       <SelfServiceNav org={org} current={tab} sections={sections} />
       {body}
     </div>

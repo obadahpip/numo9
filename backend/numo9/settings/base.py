@@ -1237,6 +1237,11 @@ NUMO9_CAPTURE_AZURE_REGION = env_str("NUMO9_CAPTURE_AZURE_REGION", "")
 # Audit log (A-04-T04): proxies in front of the app whose X-Forwarded-For is trusted for the
 # client IP (Caddy in staging/prod: 1). 0 = use REMOTE_ADDR.
 NUMO9_TRUSTED_PROXY_COUNT = env_int("NUMO9_TRUSTED_PROXY_COUNT", 0)
+# A CDN's client-address header, e.g. "CF-Connecting-IP" behind Cloudflare; empty = not used.
+# One helper (numo9.audit.context.client_ip) serves sessions, the audit log and rate limits.
+NUMO9_CLIENT_IP_HEADER = env_str("NUMO9_CLIENT_IP_HEADER", "")
+# Django admin (website CMS) path, e.g. "manage-3f9c/"; "" = not routed at all.
+NUMO9_ADMIN_PATH = env_str("NUMO9_ADMIN_PATH", "admin/")
 
 # Translation management system (X-01-T02, ADR-0021): Weblate on the staging subdomain
 # (infra/tms). Empty URL = not configured (the translator workbench says so; nothing is sent).

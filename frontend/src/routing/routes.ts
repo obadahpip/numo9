@@ -117,7 +117,7 @@ const labels = defineMessages({
   },
   selfService: {
     id: "routes.selfService",
-    defaultMessage: "My self-service",
+    defaultMessage: "My workspace",
     description: "Module name (M-06): the employee's own pay, time off, claims, time and profile",
   },
   employees: {

@@ -63,7 +63,11 @@ class Row:
 
 @lru_cache(maxsize=1)
 def _fr_terms() -> list[Any]:
-    return glossary_lint.rules("fr-CA")
+    try:
+        return glossary_lint.rules("fr-CA")
+    except FileNotFoundError:
+        # The glossary isn't shipped with this deployment: the workbench works without hints.
+        return []
 
 
 def hints(target: str) -> list[str]:

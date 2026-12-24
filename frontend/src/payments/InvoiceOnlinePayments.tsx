@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Badge, Button, formatMoney, Input, Switch, type BadgeTone } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -58,6 +59,11 @@ const m = defineMessages({
     defaultMessage:
       "The link always pays the invoice's current version. Copy it now: for security it's shown only once.",
     description: "Under the new link",
+  },
+  connect: {
+    id: "payments.invoice.connect",
+    defaultMessage: "Connect Stripe in Settings › Payments",
+    description: "Link shown on an invoice when online payments are off",
   },
   create: {
     id: "payments.invoice.create",
@@ -207,6 +213,29 @@ export function InvoiceOnlinePayments({
       void load();
     }
   };
+
+  // Online payments are off (Stripe isn't connected) and nothing was ever paid online: say so
+  // and point to where it is connected — no pay-link controls that can't work.
+  if (!data.available && data.payments.length === 0) {
+    return (
+      <section
+        className="flex flex-col gap-3 rounded-lg border border-border p-4"
+        aria-labelledby="invoice-online-title"
+        data-invoice-online="off"
+      >
+        <h2 id="invoice-online-title" className="text-base font-semibold">
+          {fm(m.title)}
+        </h2>
+        <p className="text-sm text-fg-muted">{fm(m.unavailable)}</p>
+        <Link
+          href={`/o/${org}/settings/payments`}
+          className="self-start text-sm font-medium text-fg-link underline underline-offset-2"
+        >
+          {fm(m.connect)}
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section

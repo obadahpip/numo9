@@ -29,7 +29,7 @@ ROUTES = [
     ("/healthz", "application/json"),
     ("/api/v1/auth/csrf", "application/json"),
     ("/api/v1/me/organisations", "application/json"),  # 403 for anonymous: still graded
-    ("/api/v1/no-such-endpoint", "text/html"),  # Django 404 page
+    ("/api/v1/no-such-endpoint", "application/json"),  # JSON 404 for every /api/ path
     ("/admin/login/", "text/html"),
 ]
 
@@ -124,3 +124,12 @@ def test_grader_accepts_nonce_scripts_and_report_only_when_allowed() -> None:
     assert failures(report_only, hsts=True)
     checks = grader.grade(report_only, hsts=True, allow_report_only=True)
     assert all(c.ok for c in checks)
+
+
+@pytest.mark.django_db
+def test_unknown_api_route_answers_json_404_and_api_answers_are_not_cached() -> None:
+    response = Client().get("/api/v1/no-such-endpoint")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Not found", "code": "not_found"}
+    assert response.headers["Cache-Control"] == "no-store"
+    assert "no-store" in Client().get("/api/v1/me/organisations").headers["Cache-Control"]

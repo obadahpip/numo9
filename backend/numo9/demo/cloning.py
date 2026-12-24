@@ -25,6 +25,7 @@ import json
 import uuid
 from typing import Any
 
+from django.apps import apps
 from django.db import connection, models, transaction
 from django.utils import timezone
 
@@ -73,15 +74,70 @@ def wipe(organisation: Organisation, tables: list[type[models.Model]] | None = N
     only: the ledger's append-only triggers let the deletes through for this one demo."""
     if not organisation.is_demo:
         raise CloneError("Only a demo organisation can be wiped.")
+    # The demo's documents (its seeded invoices and bills, whatever the visitor added, the tax
+    # set-up they created) point at the seed rows: they always go first, whoever asks for the
+    # wipe — reset, clone, purge or conversion to a trial.
+    ordered = list(tables if tables is not None else seed_models())
+    ordered += [model for model in document_tables() if model not in ordered]
     with org_context(organisation), transaction.atomic(), connection.cursor() as cursor:
         cursor.execute("SELECT set_config('numo9.demo_wipe', %s, true)", [str(organisation.pk)])
-        for model in reversed(tables if tables is not None else seed_models()):
+        for model in reversed(ordered):
             cursor.execute(
                 f"DELETE FROM {connection.ops.quote_name(model._meta.db_table)} "  # noqa: S608
                 "WHERE organisation_id = %s",
                 [organisation.pk],
             )
         cursor.execute("SELECT set_config('numo9.demo_wipe', '', true)")
+
+
+def document_tables() -> list[type[models.Model]]:
+    """Every sales and purchases table and every table that points at one (payments, pay links,
+    stock links…), parents before children: the documents of a demo — the seeded invoices and
+    bills (``documents.add_documents``) and whatever the visitor added — go before the contacts,
+    accounts and journals they point at can be wiped.
+    """
+    known = set(seed_models())
+
+    def owned(model: type[models.Model]) -> bool:
+        return (
+            model._meta.managed
+            and not model._meta.proxy
+            and any(f.name == "organisation" for f in model._meta.concrete_fields)
+        )
+
+    def parents(model: type[models.Model]) -> list[Any]:
+        return [
+            f.related_model
+            for f in model._meta.concrete_fields
+            if isinstance(f, models.ForeignKey) and f.name != "organisation"
+        ]
+
+    candidates = [m for m in apps.get_models() if owned(m) and m not in known]
+    found = {m for m in candidates if m._meta.app_label in DOCUMENT_APPS}
+    grew = True
+    while grew:
+        grew = False
+        for model in candidates:
+            if model not in found and any(parent in found for parent in parents(model)):
+                found.add(model)
+                grew = True
+    ordered: list[type[models.Model]] = []
+
+    def visit(model: type[models.Model], path: tuple[Any, ...] = ()) -> None:
+        if model in ordered or model in path:
+            return
+        for parent in parents(model):
+            if parent in found and parent is not model:
+                visit(parent, (*path, model))
+        ordered.append(model)
+
+    for model in sorted(found, key=lambda m: m._meta.label):
+        visit(model)
+    return ordered
+
+
+#: Apps whose organisation tables are documents of the books (see ``document_tables``).
+DOCUMENT_APPS = ("sales", "purchases", "tax")
 
 
 def clone(template: Organisation, target: Organisation) -> None:
@@ -206,12 +262,29 @@ def template_for(version: int = SEED_VERSION) -> DemoTemplate:
     """The template of ``version``, built (once, under a lock) when missing."""
     existing = DemoTemplate.objects.filter(seed_version=version).select_related("organisation")
     found = existing.first()
-    if found is not None:
+    if found is not None and not _stale(found):
         return found
     with transaction.atomic(), connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(%s)", [LOCK_KEY])
         found = existing.first()
-        return found if found is not None else _build_template(version)
+        if found is not None and not _stale(found):
+            return found
+        if found is not None:
+            # Its dates were written relative to the day it was built: a new template takes its
+            # place (the old template organisation stays, hidden, for the demo purge).
+            found.delete()
+        return _build_template(version)
+
+
+#: A template older than this is rebuilt, so the dates of new and reset demos stay recent.
+TEMPLATE_MAX_AGE_DAYS = 30
+
+
+def _stale(template: DemoTemplate) -> bool:
+    if not load_seed(template.seed_version).get("as_of"):
+        return False  # fixed dates: nothing ages
+    age = timezone.now() - template.built_at
+    return age.days >= TEMPLATE_MAX_AGE_DAYS
 
 
 def create_demo(*, name: str = "", version: int = SEED_VERSION) -> Organisation:
@@ -228,4 +301,8 @@ def create_demo(*, name: str = "", version: int = SEED_VERSION) -> Organisation:
             time_zone=seed["company"].get("time_zone", "America/Toronto"),
         )
         clone(template.organisation, organisation)
+        # Receivables and payables are real invoices and bills, built in the demo itself.
+        from .documents import add_documents
+
+        add_documents(organisation, version=version)
     return organisation

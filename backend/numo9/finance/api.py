@@ -189,7 +189,17 @@ def next_payment(loan: Loan, today: dt.date | None = None) -> dt.date | None:
     for candidate in (loan.next_payment_date, loan.first_payment_date):
         if candidate is not None and candidate >= today:
             return candidate
-    return loan.next_payment_date or loan.first_payment_date
+    start = loan.next_payment_date or loan.first_payment_date
+    if start is None:
+        return None
+    # Both dates are behind: the first scheduled date on or after today (as the Schedule tab).
+    from numo9.finance.schedule.dates import MAX_PAYMENTS, payment_dates
+
+    try:
+        dates = payment_dates(start, loan.payment_frequency, MAX_PAYMENTS)
+    except ValueError:
+        return start
+    return next((d.date for d in dates if d.date >= today), start)
 
 
 def summary(loan: Loan) -> dict[str, Any]:

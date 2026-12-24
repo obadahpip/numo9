@@ -8,6 +8,7 @@
  * GST/HST screen links to the QST returns only for a Quebec registrant (hidden, not gated).
  */
 import {
+  Badge,
   Button,
   EmptyState,
   ErrorState,
@@ -49,6 +50,7 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
   const [registrations, setRegistrations] = useState<Registration[] | null>(null);
   const [chosen, setChosen] = useState("");
   const [periods, setPeriods] = useState<FilingPeriod[] | null>(null);
+  const [showUpcoming, setShowUpcoming] = useState(false);
   const [returns, setReturns] = useState<TaxReturn[]>([]);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState("");
@@ -85,6 +87,23 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
   useEffect(() => {
     void loadPeriods();
   }, [loadPeriods]);
+
+  // Periods up to the current one, the ones needing attention first (overdue, then the most
+  // recent); periods that have not started yet stay behind "Show upcoming".
+  const today = new Date().toISOString().slice(0, 10);
+  const soon = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  const needsFiling = (period: FilingPeriod) =>
+    period.status !== "filed" && period.status !== "paid" && period.due_date < today;
+  const started = (periods ?? []).filter((period) => period.start <= today);
+  const upcoming = (periods ?? [])
+    .filter((period) => period.start > today)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const upcomingCount = upcoming.length;
+  const shownPeriods = [
+    ...started.filter(needsFiling).sort((a, b) => a.due_date.localeCompare(b.due_date)),
+    ...started.filter((period) => !needsFiling(period)).sort((a, b) => b.end.localeCompare(a.end)),
+    ...(showUpcoming ? upcoming : []),
+  ];
 
   async function prepare(period: string) {
     setBusy(period);
@@ -181,9 +200,12 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {periods.map((period) => {
+                  {shownPeriods.map((period) => {
                     const made = latest(period.id);
                     const locked = period.status === "filed" || period.status === "paid";
+                    const ended = period.end < today;
+                    const overdue = !locked && period.due_date < today;
+                    const dueSoon = !locked && !overdue && ended && period.due_date <= soon;
                     return (
                       <tr
                         key={period.id}
@@ -208,7 +230,16 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
                             })}
                           </span>
                         </td>
-                        <td className="py-2">{formatDate(period.due_date, { locale })}</td>
+                        <td className="py-2">
+                          <span className="inline-flex flex-wrap items-center gap-2">
+                            {formatDate(period.due_date, { locale })}
+                            {overdue ? (
+                              <Badge tone="danger">{fm(retm.overdue)}</Badge>
+                            ) : dueSoon ? (
+                              <Badge tone="warning">{fm(retm.dueSoon)}</Badge>
+                            ) : null}
+                          </span>
+                        </td>
                         <td className="py-2">
                           {made && made.version > 1
                             ? fm(retm.statusVersion, { status: made.status, version: made.version })
@@ -221,7 +252,9 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
                             <Button
                               size="sm"
                               loading={busy === period.id}
-                              disabled={busy !== ""}
+                              // A return is prepared once its period has ended.
+                              disabled={busy !== "" || !ended}
+                              title={ended ? undefined : fm(retm.notEnded)}
                               onClick={() => void prepare(period.id)}
                             >
                               {fm(retm.prepare)}
@@ -233,6 +266,20 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
                   })}
                 </tbody>
               </table>
+              {upcomingCount > 0 ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="mt-3"
+                  aria-expanded={showUpcoming}
+                  onClick={() => setShowUpcoming((value) => !value)}
+                  data-upcoming-toggle=""
+                >
+                  {fm(showUpcoming ? retm.hideUpcoming : retm.showUpcoming, {
+                    count: upcomingCount,
+                  })}
+                </Button>
+              ) : null}
             </div>
           )}
         </>

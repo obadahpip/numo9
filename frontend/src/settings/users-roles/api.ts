@@ -158,6 +158,12 @@ export const usersRolesApi = {
       method: "POST",
       body: { role },
     }),
+  removeMember: (org: string, user: string) =>
+    apiRequest<ApiError>(orgApi(org, `members/${user}`), { method: "DELETE" }),
+  resendInvitation: (id: string) =>
+    apiRequest<ApiError>(`/api/v1/invitations/${id}/resend`, { method: "POST" }),
+  revokeInvitation: (id: string) =>
+    apiRequest<ApiError>(`/api/v1/invitations/${id}/revoke`, { method: "POST" }),
   unassignRole: (org: string, user: string, role: string) =>
     apiRequest<ApiError>(orgApi(org, `members/${user}/roles/${role}`), { method: "DELETE" }),
   invite: (org: string, email: string, role: string) =>

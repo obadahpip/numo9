@@ -44,7 +44,8 @@ describe("DeleteAccountScreen", () => {
   it("an open request is shown instead of the form", async () => {
     apiRequest.mockResolvedValueOnce({ status: 200, body: SENT });
     renderWithIntl(<DeleteAccountScreen />);
-    expect(await screen.findByRole("status")).toHaveTextContent("Request #1202");
+    // (the loading region is a status too: wait for the request's own line)
+    expect(await screen.findByText(/Request #1202/)).toHaveAttribute("role", "status");
     expect(screen.queryByRole("button", { name: "Request account deletion" })).toBeNull();
   });
 

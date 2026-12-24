@@ -1,0 +1,14 @@
+/* Colour aliases some screens use; each maps onto an existing token (no new colours). */
+@theme inline {
+  --color-fg-accent: var(--n9-text-accent-strong);
+  --color-surface-danger: var(--n9-surface-danger-subtle);
+  --color-surface-success: var(--n9-surface-success-subtle);
+  --color-surface-warning: var(--n9-surface-warning-subtle);
+  --color-surface-hover: var(--n9-surface-muted);
+  --color-surface-raised: var(--n9-surface);
+  --color-surface-sunken: var(--n9-surface-subtle);
+  --color-bg-subtle: var(--n9-surface-subtle);
+  --color-border-success: var(--n9-text-success);
+  --color-border-warning: var(--n9-text-warning);
+  --color-border-info: var(--n9-text-info);
+}

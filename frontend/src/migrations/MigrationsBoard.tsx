@@ -69,35 +69,60 @@ export function MigrationsBoard({ practice }: { practice: string }) {
             <div className="relative overflow-x-auto" data-table-scroll="">
               <table className="w-full text-sm">
                 <thead>
-                  <tr>
-                    <th scope="col">{fm(mm.colOrganisation)}</th>
-                    <th scope="col">{fm(mm.colStage)}</th>
-                    <th scope="col">{fm(mm.colConversion)}</th>
-                    <th scope="col">{fm(mm.colDifference)}</th>
-                    <th scope="col">{fm(mm.colReadiness)}</th>
+                  <tr className="border-b border-border text-xs text-fg-muted">
+                    <th scope="col" className="py-2 pe-4 text-start font-semibold">
+                      {fm(mm.colOrganisation)}
+                    </th>
+                    <th scope="col" className="py-2 pe-4 text-start font-semibold">
+                      {fm(mm.colStage)}
+                    </th>
+                    <th scope="col" className="py-2 pe-4 text-start font-semibold">
+                      {fm(mm.colConversion)}
+                    </th>
+                    <th scope="col" className="py-2 pe-4 text-end font-semibold">
+                      {fm(mm.colDifference)}
+                    </th>
+                    <th scope="col" className="py-2 text-start font-semibold">
+                      {fm(mm.colReadiness)}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {board.results.map((row) => (
-                    <tr key={row.batch}>
-                      <td>
+                    <tr key={row.batch} className="border-b border-border hover:bg-surface-muted">
+                      <td className="py-2 pe-4">
                         <a
                           href={row.link}
+                          className="font-semibold text-fg-link underline underline-offset-2"
                           aria-label={fm(mm.open, { name: row.organisation.name })}
                         >
                           {row.organisation.name}
                         </a>
                       </td>
-                      <td>{fm(STAGE_LABELS[row.stage])}</td>
-                      <td>{row.conversion_date}</td>
-                      <td>{row.difference ?? fm(mm.noDifference)}</td>
-                      <td className="flex items-center gap-1">
-                        <progress
-                          max={100}
-                          value={row.readiness}
-                          aria-label={fm(mm.readiness, { percent: row.readiness })}
-                        />
-                        <span>{fm(mm.readiness, { percent: row.readiness })}</span>
+                      <td className="py-2 pe-4">{fm(STAGE_LABELS[row.stage])}</td>
+                      <td className="py-2 pe-4 tabular-nums">{row.conversion_date}</td>
+                      <td className="py-2 pe-4 text-end tabular-nums">
+                        {row.difference ?? fm(mm.noDifference)}
+                      </td>
+                      <td className="py-2">
+                        <span className="flex items-center gap-2">
+                          <span
+                            role="progressbar"
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={row.readiness}
+                            aria-label={fm(mm.readiness, { percent: row.readiness })}
+                            className="h-2 w-28 overflow-hidden rounded-full bg-surface-muted"
+                          >
+                            <span
+                              className="block h-full rounded-full bg-surface-accent"
+                              style={{ width: `${Math.max(0, Math.min(100, row.readiness))}%` }}
+                            />
+                          </span>
+                          <span className="tabular-nums">
+                            {fm(mm.readiness, { percent: row.readiness })}
+                          </span>
+                        </span>
                       </td>
                     </tr>
                   ))}

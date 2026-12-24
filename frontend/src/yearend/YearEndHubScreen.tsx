@@ -13,7 +13,7 @@
  */
 import { Button, Dialog, Tabs } from "@numo9/ui";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
@@ -99,6 +99,7 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
   const locale = useLocale();
   const ids = useId();
   const [year, setYear] = useState(initialYear ?? new Date().getFullYear() - 1);
+  const jumped = useRef(false);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [filings, setFilings] = useState<Filing[]>([]);
   const [tab, setTab] = useState<SlipType>("t4");
@@ -124,10 +125,19 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
       return;
     }
     setFailed("");
+    // Opened without a year: go to the latest year that has pay runs (not "last year" when the
+    // only payroll is this year's).
+    const latest = o.body.latest_payroll_year;
+    if (initialYear === undefined && !jumped.current && latest && latest !== year) {
+      jumped.current = true;
+      setYear(latest);
+      return;
+    }
+    jumped.current = true;
     setOverview(o.body);
     setRz(o.body.rz_account);
     setFilings(f.status === 200 ? f.body.results : []);
-  }, [org, year, fm]);
+  }, [org, year, fm, initialYear]);
 
   const loadGrid = useCallback(async () => {
     const g = await hubApi.slips(org, year, tab);
@@ -199,7 +209,10 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
   const efileTypes = SLIP_TYPES.filter((t) => overview.types[t].efile_required).map(
     (t) => LABELS[t],
   );
-  const years = [0, 1, 2].map((n) => new Date().getFullYear() - 1 - n);
+  const thisYear = new Date().getFullYear();
+  const years = [...new Set([year, thisYear, thisYear - 1, thisYear - 2, thisYear - 3])].sort(
+    (a, b) => b - a,
+  );
   const issue = overview.issue;
   const allIssued = Boolean(issue && issue.issued > 0 && issue.to_issue === 0);
   const step =
@@ -271,7 +284,10 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
               data-card={card.key}
               className="flex flex-col gap-1 rounded-md border border-border p-3"
             >
-              <Chip {...CARD_STYLE[card.status]} text={fm(CARD_LABEL[card.status])} />
+              {/* A small status badge, not a full-width pill that reads as an empty input. */}
+              <span className="self-start">
+                <Chip {...CARD_STYLE[card.status]} text={fm(CARD_LABEL[card.status])} />
+              </span>
               <span className="text-sm">{card.message}</span>
               {card.fix ? (
                 <a className="text-sm underline" href={`/o/${org}/${card.fix}`}>

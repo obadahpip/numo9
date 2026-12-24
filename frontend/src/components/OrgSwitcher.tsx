@@ -146,7 +146,10 @@ export function OrgSwitcher({ org, modulePath, linkComponent }: Readonly<OrgSwit
     [organisations, fm],
   );
   const activeOrg = organisations.find((entry) => entry.id === org);
-  const active: SwitcherOrg = activeOrg ? toSwitcherOrg(activeOrg, fm) : { id: org, name: org };
+  // Never the raw id while the list loads (the name arrives with it).
+  const active: SwitcherOrg = activeOrg
+    ? toSwitcherOrg(activeOrg, fm)
+    : { id: org, name: status === "loading" ? fm(messages.loading) : org };
   const practice =
     (activeOrg && actingPractice(activeOrg)?.practice_id) ?? directoryPractice(organisations);
 

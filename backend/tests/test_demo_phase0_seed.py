@@ -45,9 +45,13 @@ def test_trial_balance_of_the_seeded_org_is_zero(seeded: Organisation) -> None:
         entry = JournalEntry.objects.get(number=1)
         assert (entry.number, entry.status) == (1, "posted")
         totals = [(line.debit, line.credit) for line in JournalLine.objects.filter(entry=entry)]
-        assert sum(d for d, _c in totals) == sum(c for _d, c in totals) == Decimal("153390.00")
-        ar = JournalLine.objects.filter(entry=entry, account__code="1100")
-        assert ar.count() == 3 and all(line.contact_id for line in ar)
+        assert sum(d for d, _c in totals) == sum(c for _d, c in totals) == Decimal("72450.00")
+        # Seed v3: no receivable, payable or inventory balance is typed into the opening journal
+        # (they are real invoices and bills, numo9.demo.documents) — the sub-ledgers tie out.
+        control = JournalLine.objects.filter(
+            entry=entry, account__code__in=["1100", "1200", "2000"]
+        )
+        assert control.count() == 0
 
 
 def test_seed_is_complete(seeded: Organisation) -> None:

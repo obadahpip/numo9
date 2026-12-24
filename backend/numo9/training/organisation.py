@@ -409,7 +409,7 @@ def build_training_organisation(
     org = Organisation.objects.create(
         name=name, status=OrganisationStatus.ACTIVE, time_zone="America/Toronto"
     )
-    run_seed(org)
+    run_seed(org, relative=False)
     with org_context(org):
         TrainingOrganisation(
             organisation=org, seed_version=SEED_VERSION, scenario_version=SCENARIO_VERSION
@@ -421,6 +421,11 @@ def build_training_organisation(
     result.built["assets"] = _assets(org, trainer)
     result.built["loan"] = _loan(org)
     result.built["pay_run"] = _payroll(org, trainer, accountant)
+    # Seed v3: receivables and payables are real invoices and bills — after the scenario, so the
+    # golden invoice keeps its number 101.
+    from numo9.demo.documents import add_documents
+
+    result.built["documents"] = add_documents(org)
     return result
 
 

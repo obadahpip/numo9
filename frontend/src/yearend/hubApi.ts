@@ -69,6 +69,8 @@ export interface Overview {
   reviewed_at: string | null;
   generated_at: string | null;
   schema_installed: boolean;
+  /** Tax year of the organisation's latest pay run; null when it never ran payroll. */
+  latest_payroll_year?: number | null;
   readiness: ReadinessCard[];
   types: Record<SlipType, TypeOverview>;
   filings?: Filing[];

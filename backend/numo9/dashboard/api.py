@@ -67,12 +67,23 @@ PERMISSIONS: dict[str, str] = {
 }
 
 
+#: Financial widgets also need the permission of the books they summarise: a role that only
+#: reads reports for its own module (payroll specialist) never sees income, expenses, receivables
+#: or payables on the home page.
+ALSO_NEEDED: dict[str, str] = {
+    "invoices_owed": "sales.invoices.view",
+    "bills_to_pay": "purchases.bills.view",
+    "pnl_snapshot": "accounting.journals.view",
+    "account_watchlist": "accounting.journals.view",
+}
+
+
 def widget_state(widget: WidgetType, user: Any, organisation: Any) -> str:
     if widget.feature != CORE and not get_resolver().allows(organisation, widget.feature):
         return "gated"
-    needed = PERMISSIONS.get(widget.key)
-    if needed and not has_perm(user, organisation, needed):
-        return "forbidden"
+    for needed in (PERMISSIONS.get(widget.key), ALSO_NEEDED.get(widget.key)):
+        if needed and not has_perm(user, organisation, needed):
+            return "forbidden"
     return "available"
 
 
@@ -101,13 +112,26 @@ def layout_body(user: Any, organisation: Any) -> dict[str, Any]:
     return {
         "role": layout.role,
         "customised": layout.customised,
+        # Only what the person may see: a widget their role doesn't include is not rendered at
+        # all (and not offered in the library); a gated one stays, with its upgrade explanation.
         "widgets": [
-            {**_describe(LIBRARY[item["key"]], user, organisation), "settings": item["settings"]}
-            for item in widgets
+            described
+            for described in (
+                {
+                    **_describe(LIBRARY[item["key"]], user, organisation),
+                    "settings": item["settings"],
+                }
+                for item in widgets
+            )
+            if described["state"] != "forbidden"
         ],
         "library": [
-            {**_describe(widget, user, organisation), "on_dashboard": widget.key in shown}
-            for widget in LIBRARY.values()
+            described
+            for described in (
+                {**_describe(widget, user, organisation), "on_dashboard": widget.key in shown}
+                for widget in LIBRARY.values()
+            )
+            if described["state"] != "forbidden"
         ],
         "as_of": organisation_today(organisation).isoformat(),
     }

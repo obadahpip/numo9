@@ -109,6 +109,18 @@ class ParamSpec:
 class Column:
     key: str
     label: str
+    #: How the screen prints the figures: "money" (default), "percent" or "number" (quantities).
+    format: str = "money"
+    #: False: total rows leave this column empty (a rate, a next payment) instead of $0.00.
+    totals: bool = True
+
+    def as_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"key": self.key, "label": self.label}
+        if self.format != "money":
+            out["format"] = self.format
+        if not self.totals:
+            out["totals"] = False
+        return out
 
 
 @dataclass
@@ -155,7 +167,7 @@ class ReportResult:
             "params": {
                 k: v.isoformat() if isinstance(v, dt.date) else v for k, v in self.params.items()
             },
-            "columns": [{"key": c.key, "label": c.label} for c in self.columns],
+            "columns": [c.as_dict() for c in self.columns],
             "rows": [r.as_dict() for r in self.rows],
             "totals": [r.as_dict() for r in self.totals],
             "alerts": list(self.alerts),
@@ -238,7 +250,7 @@ class ReportDefinition:
         accounting = self.run(organisation, {**params, "book": "accounting"})
         tax = self.run(organisation, {**params, "book": "tax"})
         columns = [
-            Column(f"{column.key}:{book}", label)
+            Column(f"{column.key}:{book}", label, column.format, column.totals)
             for column in accounting.columns
             for book, label in (
                 ("accounting", f"{column.label} · {pgettext('book', 'Accounting')}"),

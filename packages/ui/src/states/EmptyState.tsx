@@ -11,7 +11,7 @@ export interface EmptyStateProps {
   illustration?: IllustrationName | ReactNode;
   /** 1–3 actions (Buttons or links), the primary first. More than 3 are not shown. */
   actions?: ReactNode[];
-  headingLevel?: 2 | 3;
+  headingLevel?: 1 | 2 | 3;
   /** Less padding, for small panels. */
   compact?: boolean;
   className?: string;

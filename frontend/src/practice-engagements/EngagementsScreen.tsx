@@ -1,5 +1,6 @@
 "use client";
 
+import { NewEngagementDialog, nm } from "./NewEngagementDialog";
 import { Button, Dialog, ErrorState, Input } from "@numo9/ui";
 import { useCallback, useEffect, useId, useState } from "react";
 
@@ -48,6 +49,7 @@ export function EngagementsScreen({ practice }: { practice: string }) {
     void load();
   }, [load]);
 
+  const [creating, setCreating] = useState(false);
   const open = (engagement: Engagement) =>
     window.location.assign(practiceEngagementUrl(practice, engagement.id));
 
@@ -74,19 +76,30 @@ export function EngagementsScreen({ practice }: { practice: string }) {
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
         </div>
-        <div role="group" aria-label={t(m.views)} className="flex gap-1">
-          {(["board", "list"] as const).map((choice) => (
-            <Button
-              key={choice}
-              variant={view === choice ? "primary" : "secondary"}
-              aria-pressed={view === choice}
-              onClick={() => setView(choice)}
-            >
-              {t(choice === "board" ? m.board : m.list)}
-            </Button>
-          ))}
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="primary" onClick={() => setCreating(true)} data-new-engagement="">
+            {t(nm.open)}
+          </Button>
+          <div role="group" aria-label={t(m.views)} className="flex gap-1">
+            {(["board", "list"] as const).map((choice) => (
+              <Button
+                key={choice}
+                variant={view === choice ? "primary" : "secondary"}
+                aria-pressed={view === choice}
+                onClick={() => setView(choice)}
+              >
+                {t(choice === "board" ? m.board : m.list)}
+              </Button>
+            ))}
+          </div>
         </div>
       </header>
+      <NewEngagementDialog
+        practice={practice}
+        open={creating}
+        onOpenChange={setCreating}
+        onCreated={(id) => window.location.assign(practiceEngagementUrl(practice, id))}
+      />
       {error ? (
         <p role="alert" className="text-sm font-medium text-fg-danger">
           {error}
@@ -114,7 +127,10 @@ export function EngagementsScreen({ practice }: { practice: string }) {
         />
       ) : null}
       {state === "ready" && view === "board" && rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{t(m.empty)}</p>
+        <div className="flex flex-col items-start gap-3">
+          <p className="text-sm text-fg-muted">{t(m.empty)}</p>
+          <Button onClick={() => setCreating(true)}>{t(nm.open)}</Button>
+        </div>
       ) : null}
       {state === "ready" && view === "board" && rows.length > 0 ? (
         <EngagementsBoard engagements={rows} onMove={request} onOpen={open} />

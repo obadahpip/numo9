@@ -157,7 +157,7 @@ class InventoryValuationReport(StockReport):
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
         return [
-            Column("quantity", _("Quantity")),
+            Column("quantity", _("Quantity"), "number"),
             Column("unit_cost", _("Unit cost")),
             Column("value", _("Value")),
         ]
@@ -304,13 +304,13 @@ class StockMovementSummaryReport(StockReport):
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
         return [
-            Column("opening", _("Opening")),
-            Column("receipts", _("Receipts")),
-            Column("issues", _("Issues")),
-            Column("adjustments", _("Adjustments")),
-            Column("transfers", _("Transfers")),
-            Column("assemblies", _("Assemblies")),
-            Column("closing", _("Closing")),
+            Column("opening", _("Opening"), "number"),
+            Column("receipts", _("Receipts"), "number"),
+            Column("issues", _("Issues"), "number"),
+            Column("adjustments", _("Adjustments"), "number"),
+            Column("transfers", _("Transfers"), "number"),
+            Column("assemblies", _("Assemblies"), "number"),
+            Column("closing", _("Closing"), "number"),
             Column("closing_value", _("Closing value")),
         ]
 
@@ -385,7 +385,7 @@ class StockMovementDetailReport(StockReport):
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
         return [
-            Column("quantity", _("Quantity")),
+            Column("quantity", _("Quantity"), "number"),
             Column("unit_cost", _("Unit cost")),
             Column("value", _("Value")),
         ]

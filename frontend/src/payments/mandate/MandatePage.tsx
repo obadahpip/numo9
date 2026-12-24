@@ -299,7 +299,7 @@ export function MandatePage({ token }: Readonly<{ token: string }>) {
                 key={choice}
                 className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-md border px-3 text-sm font-semibold ${
                   method === choice
-                    ? "border-surface-inverse bg-surface-inverse text-fg-on-inverse"
+                    ? "border-surface-inverse bg-surface-inverse text-fg-inverse"
                     : "border-border"
                 }`}
               >

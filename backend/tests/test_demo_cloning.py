@@ -33,7 +33,18 @@ def test_clone_is_the_seed_exactly() -> None:
     demo = create_demo()
     assert demo.is_demo and demo.status == OrganisationStatus.DEMO
     assert demo.demo_seed_version == SEED_VERSION and demo.last_active_at is not None
-    assert pristine_hash(demo) == template.pristine_hash == pristine_hash(template.organisation)
+    assert template.pristine_hash == pristine_hash(template.organisation)
+    # Seed v3: the demo's receivables and payables are real invoices and bills, built in the
+    # demo after the copy (each posts its own journal), so the sub-ledgers tie to the ledger.
+    from numo9.purchases.models import Bill
+    from numo9.sales.ledger_check import check_ar_control
+    from numo9.sales.models import Invoice
+
+    assert check_ar_control(demo) == []
+    with org_context(demo):
+        assert Invoice.objects.filter(status="approved").count() == 5
+        assert Bill.objects.count() == 3
+        assert all(invoice.number for invoice in Invoice.objects.all())
     with org_context(demo):
         assert trial_balance(Book.ACCOUNTING).total_balance == Decimal("0.00")
         assert trial_balance(Book.TAX).balanced

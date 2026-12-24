@@ -7,7 +7,7 @@ import { renderWithIntl } from "@/test/intl";
 // The app shell's language switcher refreshes the route (X-01-T11).
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
-  useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
 }));
 
 vi.mock("@/i18n/server", async () => {

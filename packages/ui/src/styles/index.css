@@ -85,6 +85,18 @@
     letter-spacing: var(--n9-font-letter-spacing-snug);
   }
 
+  /* Scrollbars of the sidebar and of tables that scroll in place: thin and in the theme's
+     colours (never a light bar on a dark surface, never two heavy bars side by side). */
+  [data-shell="sidebar-scroll"],
+  [data-table-scroll] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--n9-border-strong) transparent;
+  }
+
+  [data-shell="sidebar-scroll"] {
+    scrollbar-color: color-mix(in srgb, var(--n9-text-inverse) 30%, transparent) transparent;
+  }
+
   ::selection {
     background-color: var(--n9-surface-accent-subtle);
     color: var(--n9-text);

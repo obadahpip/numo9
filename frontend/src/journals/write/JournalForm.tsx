@@ -443,10 +443,12 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
                 <th scope="col" className="w-2/5 py-1 text-start">
                   {fm(wm.account)}
                 </th>
-                <th scope="col" className="py-1 text-end">
+                {/* Same end padding as the cells below, so "Credit" and "Description" never
+                    run together. */}
+                <th scope="col" className="py-1 pe-2 text-end">
                   {fm(wm.debit)}
                 </th>
-                <th scope="col" className="py-1 text-end">
+                <th scope="col" className="py-1 pe-4 text-end">
                   {fm(wm.credit)}
                 </th>
                 <th scope="col" className="py-1 text-start">

@@ -35,7 +35,7 @@ from django.db import models, transaction
 from numo9.tenancy.context import org_context
 from numo9.tenancy.models import Organisation
 
-SEED_VERSION = 2
+SEED_VERSION = 3
 SEED_DIR = Path(__file__).parent / "seed"
 
 
@@ -120,14 +120,55 @@ def load_seed(version: int = SEED_VERSION) -> dict[str, Any]:
     return data
 
 
+def _shift(value: Any, days: int) -> Any:
+    import datetime as dt
+
+    if isinstance(value, dict):
+        return {
+            key: (
+                (dt.date.fromisoformat(item) + dt.timedelta(days=days)).isoformat()
+                if key == "date" and isinstance(item, str)
+                else _shift(item, days)
+            )
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_shift(item, days) for item in value]
+    return value
+
+
+def relative_seed(seed: dict[str, Any], today: Any = None) -> dict[str, Any]:
+    """The seed with every ``date`` moved so that its ``as_of`` day is ``today``.
+
+    A seed written against fixed dates grows stale ("No money in or out in 6 months" on a new
+    demo): from v3 the document names the day its dates were written against (``as_of``) and the
+    seeders build it as of the day they run. A seed without ``as_of`` is used as written.
+    """
+    import datetime as dt
+
+    from django.utils import timezone
+
+    as_of = seed.get("as_of")
+    if not as_of:
+        return seed
+    day = today or timezone.localdate()
+    return _shift(seed, (day - dt.date.fromisoformat(as_of)).days)  # type: ignore[no-any-return]
+
+
 def run_seed(
     organisation: Organisation,
     *,
     seed: dict[str, Any] | None = None,
     seeders: list[Seeder] | None = None,
+    relative: bool = True,
 ) -> SeedContext:
-    """Build the seed into ``organisation`` through the services, all or nothing."""
-    ctx = SeedContext(organisation, seed if seed is not None else load_seed())
+    """Build the seed into ``organisation`` through the services, all or nothing.
+
+    ``relative=False`` keeps the seed's dates as written (the training organisation: its
+    scenario — filed GST/HST quarters, the pay run — is dated against them).
+    """
+    document = seed if seed is not None else load_seed()
+    ctx = SeedContext(organisation, relative_seed(document) if relative else document)
     with org_context(organisation), transaction.atomic():
         for seeder in order(seeders):
             seeder.run(ctx)

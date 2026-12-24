@@ -47,7 +47,7 @@ async function startRevision() {
   renderWithIntl(<InvoiceScreen org={ORG} id={INVOICE_ID} />);
   await screen.findByRole("heading", { name: "Invoice 101" });
   const bar = screen.getByRole("toolbar", { name: "Invoice actions" });
-  await userEvent.click(within(bar).getByRole("button", { name: "Edit" }));
+  await userEvent.click(within(bar).getByRole("button", { name: "Revise" }));
   return screen.getByRole("region", { name: "Revising invoice 101" });
 }
 
@@ -171,5 +171,5 @@ it("a draft or void invoice has no Edit", async () => {
   );
   renderWithIntl(<InvoiceScreen org={ORG} id={INVOICE_ID} />);
   await screen.findByRole("heading", { name: "Invoice 101" });
-  expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Revise" })).toBeNull();
 });

@@ -11,6 +11,7 @@
  * States: loading, teaching empty state, no results, error with retry, the locked panel on a 402
  * (Payroll product — never a redirect).
  */
+import { Can } from "@/org/Can";
 import { Badge, type BadgeTone, type FeatureDecision } from "@numo9/ui";
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -163,7 +164,7 @@ export function PayRunList({ org }: Readonly<{ org: string }>) {
   const rows: PayRunRow[] = page?.results ?? [];
 
   return (
-    <div className="flex flex-col gap-5 p-6" data-pay-runs-page="">
+    <div className="flex flex-col gap-5" data-pay-runs-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lsm.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
@@ -173,17 +174,18 @@ export function PayRunList({ org }: Readonly<{ org: string }>) {
           >
             {fm(lsm.settings)}
           </Link>
-          <Link
-            href={newPayRunUrl(org)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-fg px-4 text-sm font-semibold text-surface"
-            aria-keyshortcuts="Alt+P"
-            data-new-pay-run-link=""
-          >
-            {fm(lsm.newRun)}
-            <kbd aria-hidden="true" className="rounded border border-surface px-1 text-xs">
-              {fm(lsm.shortcut)}
-            </kbd>
-          </Link>
+          <Can org={org} permission="payroll.runs.prepare">
+            {/* The one primary button style; the shortcut is a tooltip, not a chip in the label. */}
+            <Link
+              href={newPayRunUrl(org)}
+              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+              aria-keyshortcuts="Alt+P"
+              title={fm(lsm.shortcut)}
+              data-new-pay-run-link=""
+            >
+              {fm(lsm.newRun)}
+            </Link>
+          </Can>
         </div>
       </div>
       {gated ? (

@@ -6,6 +6,7 @@
  * over narration and number, newest first, 50 at a time. A row opens the journal. `?tab=draft`
  * opens a tab directly — the Assurance fix drawer links there after it creates a draft.
  */
+import { Can } from "@/org/Can";
 import {
   Badge,
   Button,
@@ -188,12 +189,14 @@ export function JournalsList({
           >
             {fm(jl.recurring)}
           </Link>
-          <Link
-            href={orgModuleUrl(org, "accounting/journals/new")}
-            className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
-          >
-            {fm(jl.newJournal)}
-          </Link>
+          <Can org={org} permission="accounting.journals.post">
+            <Link
+              href={orgModuleUrl(org, "accounting/journals/new")}
+              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            >
+              {fm(jl.newJournal)}
+            </Link>
+          </Can>
         </div>
       </header>
       <label className="flex max-w-sm flex-col gap-1 text-sm text-fg" htmlFor={searchId}>

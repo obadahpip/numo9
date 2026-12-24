@@ -5,7 +5,16 @@
 **/*.tsbuildinfo
 **/coverage
 **/storybook-static
-backend
+# backend/ is left out except the shared JSON fixtures that frontend/packages tests import
+# (type-checked by next build): documents, sheets, items.
+backend/*
+!backend/tests
+backend/tests/*
+!backend/tests/fixtures
+backend/tests/fixtures/*
+!backend/tests/fixtures/documents
+!backend/tests/fixtures/sheets
+!backend/tests/fixtures/items
 infra
 tools
 docs

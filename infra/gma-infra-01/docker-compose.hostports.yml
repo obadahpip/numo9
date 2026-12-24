@@ -1,0 +1,13 @@
+# Used by remote.sh only when Caddy runs on the host (systemd) instead of in a container:
+# the Numo9 entry points on 127.0.0.1 ports for Caddyfile.numo9.host.
+services:
+  backend:
+    ports: ["127.0.0.1:18000:8000"]
+  frontend:
+    ports: ["127.0.0.1:13000:3000"]
+  minio:
+    ports: ["127.0.0.1:19000:9000"]
+  mailpit:
+    ports: ["127.0.0.1:18025:8025"]
+  static:
+    ports: ["127.0.0.1:18080:80"]

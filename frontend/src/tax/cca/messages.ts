@@ -2,6 +2,27 @@
 import { defineMessages } from "@/i18n";
 
 export const ccaMessages = defineMessages({
+  emptyHeading: {
+    id: "cca.schedule.emptyHeading",
+    defaultMessage: "CCA schedule — tax year {year, number, ::group-off}",
+    description: "Heading of the CCA page for a tax year that has no schedule yet",
+  },
+  yearNav: {
+    id: "cca.schedule.yearNav",
+    defaultMessage: "Other tax years",
+    description: "Accessible name of the previous / next tax year links on the CCA page",
+  },
+  emptyBody: {
+    id: "cca.schedule.emptyBody",
+    defaultMessage:
+      "The schedule is built from the fixed-asset register: it appears once an asset with a CCA class is added or disposed of in this tax year, or a balance is carried from the year before.",
+    description: "CCA page, year with no schedule: how a schedule starts",
+  },
+  emptyAction: {
+    id: "cca.schedule.emptyAction",
+    defaultMessage: "Open fixed assets",
+    description: "CCA page, year with no schedule: link to the fixed-asset register",
+  },
   title: {
     id: "cca.schedule.title",
     defaultMessage: "CCA schedule — tax year ending {date}",

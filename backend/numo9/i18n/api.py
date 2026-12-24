@@ -44,6 +44,11 @@ class MeSerializer(serializers.Serializer[Any]):
     name = serializers.CharField(read_only=True)
     locale = serializers.ChoiceField(choices=Locale.choices, required=False)
     time_format = serializers.ChoiceField(choices=TimeFormat.choices, required=False)
+    #: Platform staff (any platform permission): the web app offers the console and lands
+    #: them there when they have no organisation.
+    platform = serializers.BooleanField(read_only=True)
+    #: Whether the account must still set up two-factor authentication before anything else.
+    two_factor_setup_required = serializers.BooleanField(read_only=True)
 
     def to_internal_value(self, data: Any) -> Any:
         if isinstance(data, dict) and isinstance(data.get("locale"), str):
@@ -58,7 +63,23 @@ def _describe(user: Any) -> dict[str, Any]:
         "name": user.name,
         "locale": user.locale,
         "time_format": user.time_format,
+        "platform": _is_platform(user),
+        "two_factor_setup_required": _two_factor_setup_required(user),
     }
+
+
+def _is_platform(user: Any) -> bool:
+    from numo9.rbac.resolver import platform_permissions
+
+    return bool(platform_permissions(user))
+
+
+def _two_factor_setup_required(user: Any) -> bool:
+    from numo9.accounts.twofactor_policy import has_two_factor, two_factor_required
+
+    # The accounts the 2FA policy binds (platform owners; practice admins when their practice
+    # says so): every API call but the enrolment ones is refused until they enrol.
+    return two_factor_required(user) is not None and not has_two_factor(user)
 
 
 class MeView(APIView):
@@ -167,7 +188,10 @@ class MissingKeyView(APIView):
     def post(self, request: Request) -> Response:
         serializer = MissingKeySerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        report_missing_key(**serializer.validated_data)
+        try:
+            report_missing_key(**serializer.validated_data)
+        except Exception:  # noqa: BLE001 — a beacon: the page never sees its failure
+            logger.exception("missing_i18n_key report failed")
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

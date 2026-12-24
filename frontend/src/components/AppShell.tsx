@@ -2,15 +2,19 @@
 
 import { AppShell as Shell, type ShellCrumb, type ShellLinkComponent } from "@numo9/ui";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useAssuranceAttention } from "@/accounting/assurance/badge";
 import { authRequest, resetCsrfToken } from "@/auth/client";
 import { CORE } from "@/catalogue/features";
 import { Gated } from "@/catalogue/Gated";
 import { OrgSwitcher } from "@/components/OrgSwitcher";
+import { NoEmployeeRecord, PermissionDenied } from "@/components/PermissionDenied";
+import { PageNotFound } from "@/components/PageNotFound";
 import { ImpersonationBar } from "@/console/impersonation/ImpersonationBar";
+import { useConsoleGuard } from "@/console/shell/api";
+import { consoleMessages, consoleNav, ConsoleTwoFactorStep } from "@/console/shell/ConsoleFrame";
 import { DemoBar } from "@/demo/DemoBar";
 import { DemoTour } from "@/demo/DemoTour";
 import { TrialChip } from "@/entitlements/TrialChip";
@@ -28,7 +32,13 @@ import {
   UnreadAnnouncer,
 } from "@/notifications/NotificationCentre";
 import { useUnreadCount } from "@/notifications/useUnreadCount";
-import { resetMyOrganisations, useOrganisationName } from "@/org/myOrganisations";
+import { useAccess } from "@/org/access";
+import { initialsOf, resetMe, useMe } from "@/org/me";
+import {
+  loadMyOrganisations,
+  resetMyOrganisations,
+  useOrganisationLookup,
+} from "@/org/myOrganisations";
 import { useAppearance } from "@/components/appearance";
 import { useOrgPages, useSidebarCollapsed } from "@/components/shellPreferences";
 import {
@@ -38,6 +48,7 @@ import {
   sidebarLinksById,
   sidebarNav,
 } from "@/routing/navigation";
+import { canOpenRoute, isSelfServicePath, routeNeeds, SETTINGS_NEEDS } from "@/routing/permissions";
 import {
   findOrgModule,
   isSettingsSection,
@@ -127,7 +138,92 @@ const messages = defineMessages({
     defaultMessage: "Home",
     description: "Module name: organisation home",
   },
+  userMenuNamed: {
+    id: "shell.userMenu.labelNamed",
+    defaultMessage: "Account menu: {name}",
+    description: "User menu button in the top bar once the signed-in person's name is known",
+  },
+  identity: {
+    id: "shell.userMenu.identity",
+    defaultMessage: "{email} · {role}",
+    description: "Second line of the account menu's header: the person's email and role here",
+  },
+  security: {
+    id: "shell.userMenu.security",
+    defaultMessage: "Security",
+    description: "User menu item: two-factor authentication and where you're signed in",
+  },
+  console: {
+    id: "shell.userMenu.console",
+    defaultMessage: "Platform console",
+    description: "User menu item, platform staff only: opens /console",
+  },
+  backToPractice: {
+    id: "shell.userMenu.backToPractice",
+    defaultMessage: "Back to {practice}",
+    description: "User menu item inside a client organisation: back to the accountant's practice",
+  },
+  accountNav: {
+    id: "shell.account.nav",
+    defaultMessage: "Your account",
+    description: "Breadcrumb and sidebar heading of the account pages (/account/…)",
+  },
+  deleteAccount: {
+    id: "shell.account.delete",
+    defaultMessage: "Delete account",
+    description: "Account pages navigation: /account/delete",
+  },
+  backToWork: {
+    id: "shell.account.back",
+    defaultMessage: "Back to work",
+    description: "Account pages navigation: back to the organisation or practice",
+  },
+  pageTitle: {
+    id: "shell.pageTitle",
+    defaultMessage: "{page} · Numo9",
+    description: "Browser tab title of an application page",
+  },
+  loadingOrganisation: {
+    id: "shell.loadingOrganisation",
+    defaultMessage: "Loading…",
+    description: "First breadcrumb while the organisation's name loads (never its id)",
+  },
 });
+
+/** Role names for the account menu (the keys of OrganisationMember.role / PracticeMember.role). */
+const ROLE_LABELS = defineMessages({
+  owner: { id: "shell.role.owner", defaultMessage: "Owner", description: "Role name" },
+  admin: { id: "shell.role.admin", defaultMessage: "Administrator", description: "Role name" },
+  accountant: {
+    id: "shell.role.accountant",
+    defaultMessage: "Accountant",
+    description: "Role name",
+  },
+  bookkeeper: {
+    id: "shell.role.bookkeeper",
+    defaultMessage: "Bookkeeper",
+    description: "Role name",
+  },
+  employee: { id: "shell.role.employee", defaultMessage: "Employee", description: "Role name" },
+  read_only: { id: "shell.role.readOnly", defaultMessage: "Read-only", description: "Role name" },
+  practice_admin: {
+    id: "shell.role.practiceAdmin",
+    defaultMessage: "Practice admin",
+    description: "Role name",
+  },
+  reviewer: { id: "shell.role.reviewer", defaultMessage: "Reviewer", description: "Role name" },
+  payroll_specialist: {
+    id: "shell.role.payrollSpecialist",
+    defaultMessage: "Payroll specialist",
+    description: "Role name",
+  },
+});
+
+/** "payroll_specialist" → "Payroll specialist" for a role without a catalogue name. */
+function plainRole(key: string): string {
+  const words = key.replace(/[_-]+/g, " ").trim();
+  return words ? words[0]!.toLocaleUpperCase() + words.slice(1) : "";
+}
 
 /** Pages that borrow another module's navigation item but need their own breadcrumb label. */
 const PAGE_CRUMBS = defineMessages({
@@ -228,8 +324,48 @@ async function signOut(): Promise<void> {
   } finally {
     resetCsrfToken();
     resetMyOrganisations();
+    resetMe();
     window.location.assign("/login");
   }
+}
+
+/** Name of the practice of a practice page, from the person's own organisations list. */
+function usePracticeName(practice: string | undefined): string | undefined {
+  const [name, setName] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (!practice) return;
+    let live = true;
+    loadMyOrganisations().then(
+      (orgs) => {
+        const found = orgs
+          .flatMap((org) => org.via_practices)
+          .find((entry) => entry.practice_id === practice);
+        if (live) setName(found?.practice_name);
+      },
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [practice]);
+  return name;
+}
+
+/**
+ * The tab title of pages that set none of their own (the product name alone, or the address the
+ * browser shows before a title arrives): "<page> · Numo9". A page with its own metadata keeps it.
+ */
+function usePageTitle(title: string | undefined, brand = "Numo9"): void {
+  const applied = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!title || typeof document === "undefined") return;
+    const current = document.title.trim();
+    const untitled =
+      current === "" || current === brand || current === applied.current || current.includes("://");
+    if (!untitled) return;
+    document.title = title;
+    applied.current = title;
+  }, [title, brand]);
 }
 
 export function AppShell(props: Readonly<AppShellProps>) {
@@ -251,7 +387,13 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
     Boolean(org) && decide(entitlements, "accounting.assurance.read").state === "allowed",
   );
   const pathname = usePathname();
+  const router = useRouter();
   const [centreOpen, setCentreOpen] = useState(false);
+  // Platform console and account pages have their own sidebar (no organisation, no practice).
+  const consolePage = !org && !practice && (pathname ?? "").startsWith("/console");
+  const accountPage = !org && !practice && (pathname ?? "").startsWith("/account");
+  const guard = useConsoleGuard(consolePage);
+  const practiceName = usePracticeName(practice);
   const here = pagePath(pathname, org);
   const entry = modulePath === undefined ? containingModule(here) : findOrgModule(modulePath);
   const crumb = pageCrumb(here);
@@ -263,10 +405,20 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
     ? { count: attention, label: fm(messages.assuranceBadge, { count: attention }) }
     : undefined;
   // ~110 links: cheap enough to build on every render, which keeps locks and badges current.
+  // Role-based navigation: only the pages the person's permissions open are listed.
+  const access = useAccess(org);
   const sections = org
-    ? sidebarNav(fm, org, here || modulePath, (key) => decide(entitlements, key), {
-        "accounting-assurance": assuranceBadge,
-      })
+    ? sidebarNav(
+        fm,
+        org,
+        here || modulePath,
+        (key) => decide(entitlements, key),
+        { "accounting-assurance": assuranceBadge },
+        (item) =>
+          item.id === "settings"
+            ? access.canAny(SETTINGS_NEEDS)
+            : canOpenRoute(item.modulePath, access),
+      )
     : [];
   const linksById = sidebarLinksById(sections);
   const currentItem = org ? sidebarItemFor(here || modulePath || "") : undefined;
@@ -278,18 +430,143 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
       return link ? [{ ...link, id: `${id}~pinned`, current: false }] : [];
     });
   const currentLabel = currentItem ? linksById.get(currentItem.id)?.label : undefined;
+  const currentSection = currentItem
+    ? sections.find((entry) => entry.items.some((item) => item.id === currentItem.id))
+    : undefined;
   const homeHref = org ? orgModuleUrl(org, "home") : practice ? practiceHomeUrl(practice) : "/";
 
   const breadcrumbs: ShellCrumb[] = [];
-  const orgName = useOrganisationName(org);
-  if (org) breadcrumbs.push({ label: orgName ?? "…", href: homeHref });
+  const lookup = useOrganisationLookup(org);
+  const orgName = lookup.organisation?.name;
+  const me = useMe();
+  if (org) {
+    breadcrumbs.push({ label: orgName ?? fm(messages.loadingOrganisation), href: homeHref });
+  }
   if (org && entry && isSettingsSection(entry.path)) {
     // Organisation / Settings / Lock dates (wireframe 04-settings).
     breadcrumbs.push({ label: fm(SETTINGS_LABEL), href: orgModuleUrl(org, "settings/general") });
     breadcrumbs.push({ label: fm(entry.sectionLabel ?? entry.label) });
+  } else if (consolePage) {
+    // "Platform console / <area>" on every console page, whatever the page passes.
+    const consoleLabel = fm(consoleMessages.nav);
+    const area = (section ?? "").replace(new RegExp(`^${consoleLabel}\\s*[·:/-]\\s*`), "");
+    breadcrumbs.push({ label: consoleLabel, href: area ? "/console" : undefined });
+    if (area) breadcrumbs.push({ label: area });
+  } else if (accountPage) {
+    breadcrumbs.push({ label: fm(messages.accountNav) });
+    breadcrumbs.push({
+      label:
+        section ??
+        fm(
+          (pathname ?? "").startsWith("/account/language")
+            ? messages.languageRegion
+            : (pathname ?? "").startsWith("/account/delete")
+              ? messages.deleteAccount
+              : messages.security,
+        ),
+    });
+  } else if (practice) {
+    if (practiceName) breadcrumbs.push({ label: practiceName, href: practiceHomeUrl(practice) });
+    breadcrumbs.push({
+      label:
+        section ??
+        practiceNav(fm, practice, pathname ?? "").find((item) => item.current)?.label ??
+        fm(messages.home),
+    });
+  } else if (org && !crumb && currentSection && currentLabel) {
+    // The page's own place in the navigation: "Sales / Invoices", never its parent's name.
+    if (currentSection.items.length > 1 && currentSection.label !== currentLabel) {
+      breadcrumbs.push({ label: currentSection.label });
+    }
+    breadcrumbs.push({ label: currentLabel });
   } else {
     breadcrumbs.push({ label: section ?? fm(crumb ?? entry?.label ?? messages.home) });
   }
+  const lastCrumb = breadcrumbs[breadcrumbs.length - 1]?.label;
+  usePageTitle(lastCrumb ? fm(messages.pageTitle, { page: lastCrumb }) : undefined);
+
+  // Platform owners and practice admins bound by the 2FA policy set it up before anything else.
+  const mustEnrol = me?.two_factor_setup_required === true && !accountPage;
+  useEffect(() => {
+    if (mustEnrol) router.replace("/account/security");
+  }, [mustEnrol, router]);
+
+  // The account menu says who is signed in and in which role here.
+  const roleKey =
+    lookup.organisation?.membership?.role ?? lookup.organisation?.via_practices[0]?.practice_role;
+  const roleLabel = roleKey
+    ? roleKey in ROLE_LABELS
+      ? fm(ROLE_LABELS[roleKey as keyof typeof ROLE_LABELS])
+      : plainRole(roleKey)
+    : undefined;
+  const identity = me
+    ? roleLabel
+      ? fm(messages.identity, { email: me.email, role: roleLabel })
+      : me.email
+    : undefined;
+
+  // An address naming an organisation the person does not belong to (or that does not exist):
+  // the 404 page, never the application around a failed dashboard.
+  if (org && lookup.known === false) return <PageNotFound />;
+
+  // The console exists only for platform staff with 2FA: anyone else gets the plain 404 page and
+  // a platform user without 2FA the plain set-up step — no console chrome in either case.
+  if (consolePage && guard.state === "missing") return <PageNotFound />;
+  if (consolePage && guard.state !== "ok") {
+    return (
+      <main className="flex min-h-screen flex-col justify-center p-6">
+        {guard.state === "two_factor" ? (
+          <ConsoleTwoFactorStep />
+        ) : (
+          <p className="text-sm text-fg-muted">{fm(consoleMessages.loading)}</p>
+        )}
+      </main>
+    );
+  }
+  const flatNav = practice
+    ? practiceNav(fm, practice, pathname ?? "")
+    : accountPage
+      ? [
+          {
+            id: "account-security",
+            label: fm(messages.security),
+            href: "/account/security",
+            icon: "settings" as const,
+            current: (pathname ?? "").startsWith("/account/security"),
+          },
+          {
+            id: "account-language",
+            label: fm(messages.languageRegion),
+            href: "/account/language",
+            icon: "me" as const,
+            current: (pathname ?? "").startsWith("/account/language"),
+          },
+          {
+            id: "account-delete",
+            label: fm(messages.deleteAccount),
+            href: "/account/delete",
+            icon: "documents" as const,
+            current: (pathname ?? "").startsWith("/account/delete"),
+          },
+          {
+            id: "account-back",
+            label: fm(messages.backToWork),
+            href: "/",
+            icon: "home" as const,
+            current: false,
+          },
+        ]
+      : [];
+  const consoleSections =
+    consolePage && guard.state === "ok"
+      ? consoleNav(fm, guard.me.permissions, pathname ?? "/console")
+      : undefined;
+
+  // Route guard: a page the person's role does not include shows the permission panel in its
+  // place (and none of the page's buttons); My workspace needs an employee record.
+  const page = here || modulePath || "";
+  const denied = Boolean(org) && access.ready && !canOpenRoute(page, access);
+  const deniedNeed = denied ? routeNeeds(page)?.[0] : undefined;
 
   return (
     <Shell
@@ -306,8 +583,8 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
         recent: fm(sidebarChrome.recent),
       }}
       brand={{ label: fm(messages.brandHome), href: homeHref }}
-      nav={org ? [] : practice ? practiceNav(fm, practice, pathname ?? "") : []}
-      navSections={org ? sections : undefined}
+      nav={org ? [] : flatNav}
+      navSections={org ? sections : consoleSections}
       favourites={pageLinks(pages.favourites)}
       recent={pageLinks(pages.recent)}
       pageFavourite={
@@ -344,6 +621,16 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
       orgSwitcher={
         org ? (
           <OrgSwitcher org={org} modulePath={entry?.path} linkComponent={NextLink} />
+        ) : practice || consolePage || accountPage ? (
+          // Where the organisation switcher sits: the name of the place the sidebar belongs to.
+          <p
+            data-shell="workspace-name"
+            className="truncate rounded-md px-3 py-2 text-sm font-semibold text-fg-inverse"
+          >
+            {practice
+              ? (practiceName ?? fm(messages.loadingOrganisation))
+              : fm(consolePage ? consoleMessages.nav : messages.accountNav)}
+          </p>
         ) : undefined
       }
       jobTray={org ? <JobTray org={org} /> : undefined}
@@ -383,7 +670,12 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           : { label: fm(messages.notifications) }
       }
       user={{
-        label: fm(messages.userMenu),
+        label: me
+          ? fm(messages.userMenuNamed, { name: me.name || me.email })
+          : fm(messages.userMenu),
+        name: me ? me.name || me.email : undefined,
+        detail: identity,
+        initials: me ? initialsOf(me) : undefined,
         appearance: {
           label: fm(sidebarChrome.appearance),
           value: appearance,
@@ -404,9 +696,22 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
                 },
               ]
             : []),
+          ...(org && lookup.practice
+            ? [
+                {
+                  id: "back-to-practice",
+                  label: fm(messages.backToPractice, { practice: lookup.practice.name }),
+                  href: practiceHomeUrl(lookup.practice.id),
+                },
+              ]
+            : []),
+          ...(me?.platform
+            ? [{ id: "platform-console", label: fm(messages.console), href: "/console" }]
+            : []),
+          { id: "security", label: fm(messages.security), href: "/account/security" },
+          { id: "language-region", label: fm(messages.languageRegion), href: "/account/language" },
           // The status page (Q-04-T12): /status redirects to NUMO9_STATUS_URL.
           { id: "system-status", label: fm(messages.systemStatus), href: "/status" },
-          { id: "language-region", label: fm(messages.languageRegion), href: "/account/language" },
           { id: "sign-out", label: fm(messages.signOut), onSelect: () => void signOut() },
         ],
       }}
@@ -423,7 +728,13 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           <UnreadAnnouncer count={unread.count} />
         </>
       ) : null}
-      {org && entry && entry.feature !== CORE ? (
+      {org && denied ? (
+        deniedNeed && !isSelfServicePath(page) ? (
+          <PermissionDenied org={org} permission={deniedNeed} />
+        ) : (
+          <NoEmployeeRecord />
+        )
+      ) : org && entry && entry.feature !== CORE ? (
         // The module's own feature key: its locked panel in place, the URL unchanged (gap-14).
         <Gated feature={entry.feature} headingLevel={1}>
           {children}

@@ -103,6 +103,23 @@ export function DifferenceMeter({
     </Button>
   );
 
+  // A finalised conversion is done: a success line, no red "Finalise unavailable" and no
+  // disabled button (the wizard above says when it was finalised).
+  if (finalised) {
+    return (
+      <section
+        aria-label={fm(mm.region)}
+        data-meter="finalised"
+        className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-border bg-surface px-4 py-3 shadow-elevation-2"
+      >
+        <p className="text-sm font-semibold text-fg tabular-nums" data-figures="">
+          <span>{figures}</span>
+          <span className="ms-3 text-fg-success">{fm(mm.finalised)}</span>
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section
       aria-label={fm(mm.region)}

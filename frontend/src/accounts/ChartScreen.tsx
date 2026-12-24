@@ -26,7 +26,10 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 
 import { useFormatMessage } from "@/i18n";
 
+import { Can } from "@/org/Can";
+
 import { AccountDrawer } from "./AccountDrawer";
+import { NewAccountDialog, nam } from "./NewAccountDialog";
 import { accountsApi, refusal, type Account, type AccountType } from "./api";
 import { m } from "./messages";
 
@@ -181,6 +184,7 @@ export function ChartScreen({ org }: { org: string }) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Account | null>(null);
   const [notice, setNotice] = useState("");
+  const [adding, setAdding] = useState(false);
   const [failures, setFailures] = useState<string[]>([]);
 
   const load = useCallback(async () => {
@@ -365,10 +369,27 @@ export function ChartScreen({ org }: { org: string }) {
 
   return (
     <div className="flex flex-col gap-4" data-chart-screen="">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
-        <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
-      </div>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
+        </div>
+        <Can org={org} permission="accounting.accounts.manage">
+          <Button variant="primary" onClick={() => setAdding(true)} data-new-account="">
+            {fm(nam.open)}
+          </Button>
+        </Can>
+      </header>
+      <NewAccountDialog
+        org={org}
+        accounts={rows}
+        open={adding}
+        onOpenChange={setAdding}
+        onAdded={(account) => {
+          setNotice(fm(nam.added, { code: account.code, name: account.name }));
+          void load();
+        }}
+      />
       <p role="status" className="min-h-5 text-sm text-fg-muted">
         {notice}
       </p>

@@ -155,3 +155,33 @@ def test_client_ip_ignores_forwarded_for_unless_proxies_are_trusted() -> None:
     with override_settings(NUMO9_TRUSTED_PROXY_COUNT=1):
         assert client_ip(_Req(REMOTE_ADDR="10.0.0.2", HTTP_X_FORWARDED_FOR="junk")) == "10.0.0.2"
     assert client_ip(_Req(REMOTE_ADDR="not an ip")) is None
+
+
+def test_client_ip_reads_the_cdn_header_when_configured() -> None:
+    """Behind Cloudflare → Caddy the session list showed the Docker address (172.23.0.2)."""
+    request = _Req(REMOTE_ADDR="172.23.0.2", HTTP_CF_CONNECTING_IP="203.0.113.9")
+    assert client_ip(request) == "172.23.0.2"  # not trusted unless the deployment says so
+    with override_settings(NUMO9_CLIENT_IP_HEADER="CF-Connecting-IP"):
+        assert client_ip(request) == "203.0.113.9"
+        assert client_ip(_Req(REMOTE_ADDR="172.23.0.2", HTTP_CF_CONNECTING_IP="junk")) == (
+            "172.23.0.2"
+        )
+
+
+@pytest.mark.django_db
+def test_admin_is_served_at_the_configured_path_only() -> None:
+    from importlib import reload
+
+    from django.urls import clear_url_caches
+
+    import numo9.urls
+
+    try:
+        with override_settings(NUMO9_ADMIN_PATH="manage-3f9c/"):
+            reload(numo9.urls)
+            clear_url_caches()
+            assert Client().get("/admin/login/").status_code == 404
+            assert Client().get("/manage-3f9c/login/").status_code == 200
+    finally:
+        reload(numo9.urls)
+        clear_url_caches()

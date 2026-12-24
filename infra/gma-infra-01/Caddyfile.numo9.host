@@ -1,0 +1,35 @@
+# --- numo9 test run (begin) — appended by numo9 infra/gma-infra-01/remote.sh -----------------
+# The existing gma-infra-01 Caddy reaches the Numo9 containers over the docker network
+# numo9-edge. Cloudflare proxies both hosts; TLS from Let's Encrypt as for the other sites.
+numo9.pydusk.ca {
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	handle /static/* {
+		reverse_proxy 127.0.0.1:18080
+	}
+	@backend path /api/v1/* /_allauth/* /api/public/* /oauth/* /__NUMO9_ADMIN_PATH__/* /healthz /webhooks/* /metrics/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:18000
+	}
+	handle /mailpit* {
+		reverse_proxy 127.0.0.1:18025
+	}
+	handle {
+		reverse_proxy 127.0.0.1:13000
+	}
+}
+
+numo9-files.pydusk.ca {
+	request_body {
+		max_size 30MB
+	}
+	reverse_proxy 127.0.0.1:19000 {
+		header_up Host {host}
+	}
+}
+# --- numo9 test run (end) ---------------------------------------------------------------------

@@ -96,6 +96,8 @@ export interface Invoice {
   pdf: string;
   attachments: { id: string; name: string }[];
   lines: InvoiceLine[];
+  /** Tax per component as posted (`[{key, name, amount}]`). */
+  taxes?: { key: string; name: string; amount: string }[];
   credit_warning?: string;
   /** The current revision (D-03b): 0 as first approved, null before approval. */
   revision?: number | null;

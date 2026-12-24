@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+# In a deployed image the backend lives in /app and the repository's catalogues (frontend
+# messages, i18n state, gettext files) are mounted elsewhere: NUMO9_REPO_ROOT names that place
+# (the translator workbench reads and writes them, X-01-T23).
+REPO_ROOT = Path(os.environ.get("NUMO9_REPO_ROOT") or Path(__file__).resolve().parents[2])
 FRONTEND_MESSAGES_DIR = REPO_ROOT / "frontend" / "messages"
 BACKEND_LOCALE_DIR = REPO_ROOT / "backend" / "locale"
 

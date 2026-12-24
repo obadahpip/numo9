@@ -28,6 +28,8 @@ def test_switch_to_french_saves_the_profile_sets_the_cookie_and_answers_in_frenc
         "name": "Élise Tremblay",
         "locale": "en-ca",
         "time_format": "12h",
+        "platform": False,
+        "two_factor_setup_required": False,
     }
     response = client.patch(ME, {"locale": "fr-CA"}, format="json")
     assert response.status_code == 200

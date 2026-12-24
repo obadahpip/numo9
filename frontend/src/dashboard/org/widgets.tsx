@@ -43,14 +43,14 @@ interface BodyProps {
 const money = (value: unknown, locale: AppLocale) =>
   formatMoney(String(value ?? "0.00"), { locale });
 
-function ReportLink({ href, fm }: { href?: string; fm: Fm }) {
+function ReportLink({ href, fm, label }: { href?: string; fm: Fm; label?: string }) {
   return href ? (
     <Link
       href={href}
-      className="mt-auto self-start text-sm font-medium text-fg-link hover:underline"
+      className="mt-auto self-start text-sm font-medium text-fg-link underline underline-offset-2"
       data-widget-report=""
     >
-      {fm(dm.open)}
+      {label ?? fm(dm.open)}
     </Link>
   ) : null;
 }
@@ -84,6 +84,15 @@ interface CashMonth {
 function CashInOut({ data, locale, fm }: BodyProps) {
   const months = (data.months as CashMonth[] | undefined) ?? [];
   const empty = months.every((m) => Number(m.in) === 0 && Number(m.out) === 0);
+  if (empty) {
+    // Nothing moved: a plain sentence, not a chart whose axis reads "$1 / $0".
+    return (
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-fg-muted">{fm(dm.noCashMoves, { months: months.length })}</p>
+        <ReportLink href={data.href} fm={fm} />
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-2">
       <BarChart
@@ -106,9 +115,6 @@ function CashInOut({ data, locale, fm }: BodyProps) {
           category: fm(dm.month),
         }}
       />
-      {empty ? (
-        <p className="text-sm text-fg-muted">{fm(dm.noCashMoves, { months: months.length })}</p>
-      ) : null}
       <ReportLink href={data.href} fm={fm} />
     </div>
   );
@@ -147,13 +153,27 @@ function Aged({ data, locale, fm, side }: BodyProps & { side: "receivables" | "p
 }
 
 function Pnl({ data, locale, fm }: BodyProps) {
+  const expensesCredit = Number(data.expenses ?? 0) < 0;
   return (
     <div className="flex flex-col gap-2 text-sm">
       <p className="text-xs font-semibold text-fg-muted">
         {fm(dm.pnlPeriod, { period: String(data.period ?? "mtd") })}
       </p>
       <Figure label={fm(dm.income)} value={money(data.income, locale)} href={data.href} />
-      <Figure label={fm(dm.expenses)} value={money(data.expenses, locale)} href={data.href} />
+      <Figure
+        label={fm(dm.expenses)}
+        // Expenses read as a positive amount; a period whose expenses net to a credit (a
+        // reversal larger than the month's costs) says so instead of showing a minus sign
+        // next to a positive net profit.
+        value={
+          expensesCredit
+            ? fm(dm.creditAmount, {
+                amount: money(String(data.expenses).replace(/^-/, ""), locale),
+              })
+            : money(data.expenses, locale)
+        }
+        href={data.href}
+      />
       <Figure label={fm(dm.netProfit)} value={money(data.net, locale)} href={data.href} />
     </div>
   );
@@ -191,7 +211,11 @@ function Exceptions({ data, fm }: BodyProps) {
     <ul className="flex flex-wrap gap-3 text-sm" data-exception-counts="">
       {rows.map((row) => (
         <li key={row.severity}>
-          <Link href={row.href} className="hover:underline" data-severity={row.severity}>
+          <Link
+            href={row.href}
+            className="font-medium text-fg-link underline underline-offset-2"
+            data-severity={row.severity}
+          >
             {fm(dm.severity, { severity: row.severity, count: row.count })}
           </Link>
         </li>
@@ -215,7 +239,7 @@ function Approvals({ data, fm }: BodyProps) {
           </li>
         ))}
       </ul>
-      <ReportLink href={data.href} fm={fm} />
+      <ReportLink href={data.href} fm={fm} label={fm(dm.openApprovals)} />
     </div>
   );
 }
@@ -227,9 +251,22 @@ interface DeadlineRow {
   href: string;
 }
 
-function Deadlines({ data, locale, fm }: BodyProps) {
+function Deadlines({ org, data, locale, fm }: BodyProps) {
   const items = (data.items as DeadlineRow[] | undefined) ?? [];
-  if (!items.length) return <p className="text-sm text-fg-muted">{fm(dm.noDeadlines)}</p>;
+  if (!items.length) {
+    return (
+      <div className="flex flex-col gap-2 text-sm">
+        <p className="text-fg-muted">{fm(dm.noDeadlines)}</p>
+        <Link
+          href={`/o/${org}/settings/registrations`}
+          className="self-start font-medium text-fg-link underline underline-offset-2"
+          data-widget-setup=""
+        >
+          {fm(dm.setUpGst)}
+        </Link>
+      </div>
+    );
+  }
   return (
     <ul className="flex flex-col gap-2 text-sm">
       {items.slice(0, 4).map((item) => (

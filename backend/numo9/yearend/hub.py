@@ -202,6 +202,30 @@ def _pier_cards(organisation: Any, tax_year: int) -> list[dict[str, Any]]:
     ]
 
 
+def _field_labels(instance: Any, names: list[str]) -> list[str]:
+    """Field names as people read them: ``transmitter_number`` → "Transmitter number"."""
+    labels = []
+    for name in names:
+        label = str(instance._meta.get_field(name).verbose_name)
+        labels.append(label[:1].upper() + label[1:])
+    return labels
+
+
+def latest_payroll_year(organisation: Any) -> int | None:
+    """The tax year of the organisation's latest pay run (its pay date): the year the year-end
+    page opens on — never a year with nothing to file while another has pay."""
+    from numo9.payroll.run_models import PayRun
+
+    with org_context(organisation):
+        latest = (
+            PayRun.objects.filter(deleted_at__isnull=True)
+            .order_by("-pay_date")
+            .values_list("pay_date", flat=True)
+            .first()
+        )
+    return latest.year if latest is not None else None
+
+
 def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> list[dict[str, Any]]:
     from .t5 import worksheet
 
@@ -220,7 +244,7 @@ def readiness(organisation: Any, tax_year: int, slip_year: SlipYear | None) -> l
                 "transmitter",
                 BLOCKED,
                 _("Transmitter details are missing: %(fields)s.")
-                % {"fields": ", ".join(transmitter.missing())},
+                % {"fields": ", ".join(_field_labels(transmitter, transmitter.missing()))},
                 count=len(transmitter.missing()),
                 fix="payroll/settings",
             )
@@ -378,4 +402,5 @@ def overview(organisation: Any, tax_year: int) -> dict[str, Any]:
             "readiness": readiness(organisation, tax_year, slip_year),
             "types": types,
             "issue": issue_summary(slip_year),  # N-08-T18
+            "latest_payroll_year": latest_payroll_year(organisation),
         }

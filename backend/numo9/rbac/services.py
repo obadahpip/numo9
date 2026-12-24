@@ -350,6 +350,32 @@ def _other_owner(organisation: Organisation, membership: OrganisationMember) -> 
     return owners.exclude(pk=membership.pk).filter(user__is_active=True).exists()
 
 
+def remove_member(actor: Any, organisation: Organisation, person: Person) -> None:
+    """Take a member out of the organisation: their membership and the roles given to them
+    here go; their user account, and anything they did (audit trail), stay. The last owner
+    can't be removed (``roles.last_owner``); people who work here through a practice are not
+    members — their access is the practice's to change.
+    """
+    membership = person.membership
+    if membership is None:
+        raise serializers.ValidationError(
+            {"member": [error_detail(errors.NOT_A_MEMBER, name=person.user.name)]}
+        )
+    with transaction.atomic():
+        if membership.role == OrganisationRole.OWNER and not _other_owner(organisation, membership):
+            raise api_error(errors.LAST_OWNER, name=person.user.name)
+        audit.record(
+            "member.removed",
+            actor=actor,
+            organisation=organisation,
+            obj=person.user,
+            label=person.user.name,
+            before={"main_role": membership.role},
+        )
+        RoleAssignment.objects.filter(user=person.user, organisation=organisation).delete()
+        membership.delete()
+
+
 def unassign_role(
     organisation: Organisation, person: Person, role: Role, *, actor: Any = None
 ) -> None:

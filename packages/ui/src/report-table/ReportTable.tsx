@@ -34,8 +34,11 @@ export interface ReportTableColumn {
    * a tax-book column (the tax accent border at its start).
    */
   tone?: "adjustment" | "tax";
-  /** `percent` prints the figure as `-1.6 %` (K-04-T07: variance %); money by default. */
-  format?: "money" | "percent";
+  /** `percent` prints the figure as `-1.6 %` (K-04-T07: variance %); `number` as a plain
+   * quantity (`12.5`); money by default. */
+  format?: "money" | "percent" | "number";
+  /** False: total rows leave this column empty (a rate, a next payment), never $0.00. */
+  totals?: boolean;
 }
 
 /**
@@ -346,8 +349,15 @@ export function ReportTable({
                     : columns.map((column, index) => {
                         const raw = row.values[index] ?? null;
                         // An empty total is a zero total: $0.00, never blank or "–".
-                        const value = raw === null && row.kind === "total" ? "0.00" : raw;
-                        const blank = value === null && row.kind === "row";
+                        const value =
+                          raw === null && row.kind === "total" && column.totals !== false
+                            ? "0.00"
+                            : raw;
+                        // Only a money column says "No activity"; a rate or a quantity stays blank.
+                        const blank =
+                          value === null &&
+                          row.kind === "row" &&
+                          (column.format ?? "money") === "money";
                         const note = row.notes?.[column.key];
                         return (
                           <td
@@ -379,8 +389,10 @@ export function ReportTable({
                               {value !== null ? (
                                 <span>
                                   {column.format === "percent"
-                                    ? `${formatNumber(value, { locale, maximumFractionDigits: 1 })} %`
-                                    : money(value)}
+                                    ? `${formatNumber(value, { locale, maximumFractionDigits: 2 })} %`
+                                    : column.format === "number"
+                                      ? formatNumber(value, { locale, maximumFractionDigits: 4 })
+                                      : money(value)}
                                 </span>
                               ) : blank ? (
                                 <span

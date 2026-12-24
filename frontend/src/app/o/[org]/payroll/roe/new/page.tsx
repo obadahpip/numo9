@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/AppShell";
 import { RoeNewScreen } from "@/payroll/roe/RoeNewScreen";
@@ -22,6 +22,8 @@ export default async function NewRoePage({
   const { org } = await params;
   const { worker } = await searchParams;
   if (!ORG_SLUG.test(org)) notFound();
+  // Opened without an employee: the ROE list is where one is chosen.
+  if (!worker || !ID.test(worker)) redirect(`/o/${org}/payroll/roe`);
   return (
     <AppShell org={org} modulePath="payroll/roe">
       <RoeNewScreen org={org} worker={worker && ID.test(worker) ? worker : ""} />

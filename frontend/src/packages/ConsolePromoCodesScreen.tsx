@@ -118,7 +118,9 @@ export function ConsolePromoCodesScreen() {
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(om.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(om.intro)}</p>
         </div>
-        <Button onClick={() => setCreating(true)}>{fm(om.newCode)}</Button>
+        <Button variant="primary" onClick={() => setCreating(true)}>
+          {fm(om.newCode)}
+        </Button>
       </header>
       {status ? (
         <p role="status" className="text-sm text-fg-muted">

@@ -201,17 +201,21 @@ export function OrgSwitcher({
         className="inline-flex min-h-touch-target min-w-0 flex-1 items-center gap-2 rounded-md px-2 text-start text-fg-inverse hover:bg-surface-inverse-hover"
       >
         <span className="sr-only">{labels.button}</span>
-        <span data-org-name="" className="min-w-0 truncate text-sm font-semibold">
-          {active.name}
-        </span>
-        {active.badge ? (
-          <span
-            data-practice-badge=""
-            className="max-w-32 shrink-0 truncate rounded-full bg-surface-accent px-2 text-xs leading-5 font-bold text-fg-on-accent"
-          >
-            {active.badge}
+        {/* The practice badge sits on its own line under the name, so a long badge never
+            squeezes the organisation's name to "Nort…". */}
+        <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5 py-1">
+          <span data-org-name="" className="max-w-full truncate text-sm font-semibold">
+            {active.name}
           </span>
-        ) : null}
+          {active.badge ? (
+            <span
+              data-practice-badge=""
+              className="max-w-full truncate rounded-full bg-surface-accent px-2 text-xs leading-5 font-bold text-fg-on-accent"
+            >
+              {active.badge}
+            </span>
+          ) : null}
+        </span>
         <span className="ms-auto shrink-0 text-fg-inverse-muted">
           <ChevronDownIcon />
         </span>

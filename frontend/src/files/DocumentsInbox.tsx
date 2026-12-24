@@ -1,5 +1,6 @@
 "use client";
 
+import { Can } from "@/org/Can";
 import {
   Badge,
   Button,
@@ -324,9 +325,11 @@ export function DocumentsInbox({ org }: DocumentsInboxProps) {
         body={t(m.emptyBody)}
         headingLevel={2}
         actions={[
-          <Button key="upload" variant="primary" onClick={() => fileInput.current?.click()}>
-            {t(m.upload)}
-          </Button>,
+          <Can key="upload" org={org} permission="documents.file.upload">
+            <Button variant="primary" onClick={() => fileInput.current?.click()}>
+              {t(m.upload)}
+            </Button>
+          </Can>,
         ]}
       />
     ) : (
@@ -352,14 +355,16 @@ export function DocumentsInbox({ org }: DocumentsInboxProps) {
           <p className="mt-1 max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <Button
-            variant="primary"
-            onClick={() => fileInput.current?.click()}
-            aria-keyshortcuts="U"
-          >
-            {t(m.upload)}
-          </Button>
-          <span className="text-xs text-fg-muted">{t(m.dropHint)}</span>
+          <Can org={org} permission="documents.file.upload">
+            <Button
+              variant="primary"
+              onClick={() => fileInput.current?.click()}
+              aria-keyshortcuts="U"
+            >
+              {t(m.upload)}
+            </Button>
+            <span className="text-xs text-fg-muted">{t(m.dropHint)}</span>
+          </Can>
           <input
             ref={fileInput}
             type="file"

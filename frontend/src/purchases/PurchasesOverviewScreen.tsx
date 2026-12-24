@@ -7,6 +7,7 @@
  * equals: one query source), "Money going out" by age and the suppliers owed the most. Each region
  * loads on its own and fails on its own with Try again and a reference (D-09-T10).
  */
+import { Can } from "@/org/Can";
 import {
   AgingBar,
   EmptyState,
@@ -98,12 +99,14 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
           >
             {fm(om.allBills)}
           </Link>
-          <Link
-            href={`${orgModuleUrl(org, "purchases/bills")}/new`}
-            className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
-          >
-            {fm(om.newBill)}
-          </Link>
+          <Can org={org} permission="purchases.bills.write">
+            <Link
+              href={`${orgModuleUrl(org, "purchases/bills")}/new`}
+              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            >
+              {fm(om.newBill)}
+            </Link>
+          </Can>
         </>
       }
       tiles={
@@ -120,13 +123,14 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
               title={fm(om.emptyTitle)}
               body={fm(om.emptyBody)}
               actions={[
-                <Link
-                  key="new"
-                  href={`${orgModuleUrl(org, "purchases/bills")}/new`}
-                  className="font-semibold underline"
-                >
-                  {fm(om.newBill)}
-                </Link>,
+                <Can key="new" org={org} permission="purchases.bills.write">
+                  <Link
+                    href={`${orgModuleUrl(org, "purchases/bills")}/new`}
+                    className="font-semibold underline"
+                  >
+                    {fm(om.newBill)}
+                  </Link>
+                </Can>,
               ]}
             />
           ) : null}

@@ -27,12 +27,14 @@ export function CreateMenu({ org }: { org: string }) {
   const items = useRef<(HTMLElement | null)[]>([]);
   const [focus, setFocus] = useState<number | null>(null);
 
+  // Asked once the bar is shown (not only when the menu opens): a person whose role creates
+  // nothing here gets no "+" button at all.
   useEffect(() => {
-    if (!open || permissions !== undefined) return;
+    if (permissions !== undefined) return;
     myPermissions(org)
       .then(setPermissions)
       .catch(() => setPermissions(null));
-  }, [open, org, permissions]);
+  }, [org, permissions]);
 
   const offered = useMemo(
     () =>
@@ -72,6 +74,8 @@ export function CreateMenu({ org }: { org: string }) {
       setOpen(false);
     }
   };
+
+  if (permissions !== undefined && permissions !== null && offered.length === 0) return null;
 
   return (
     <div className="relative" data-create-menu="">

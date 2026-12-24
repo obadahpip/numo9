@@ -40,6 +40,8 @@ function serve() {
     "fetch",
     vi.fn(
       serveJson((url) => {
+        // The person's permissions (action buttons): unknown here, so every button shows.
+        if (url.endsWith("/my-permissions")) return { status: 404, body: {} };
         urls.push(url);
         const query = new URL(url, "http://x").searchParams;
         const tab = query.get("tab") ?? "all";

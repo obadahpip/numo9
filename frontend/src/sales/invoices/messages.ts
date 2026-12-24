@@ -80,10 +80,15 @@ export const im = defineMessages({
   readOnly: {
     id: "sales.invoice.readOnly",
     defaultMessage:
-      "This invoice is {status}: it can't be edited. Void it or copy it to correct it.",
+      "This invoice is {status}: its fields are locked. To correct it, revise it (the original stays on record), void it or copy it.",
     description: "Note on a posted invoice",
   },
   saveDraft: { id: "sales.invoice.saveDraft", defaultMessage: "Save draft", description: "Button" },
+  notReady: {
+    id: "sales.invoice.notReady",
+    defaultMessage: "Choose a customer to save or approve.",
+    description: "Hint next to the disabled Save draft and Approve buttons of a new invoice",
+  },
   saving: { id: "sales.invoice.saving", defaultMessage: "Saving…", description: "Busy button" },
   saved: { id: "sales.invoice.saved", defaultMessage: "Draft saved.", description: "Notice" },
   failed: {

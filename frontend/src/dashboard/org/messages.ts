@@ -276,6 +276,22 @@ export const dm = defineMessages({
     defaultMessage: "{label} · due {date}",
     description: "One deadline",
   },
+  creditAmount: {
+    id: "orgHome.pnl.creditAmount",
+    defaultMessage: "{amount} credit",
+    description:
+      "Profit and loss widget: expenses that net to a credit in the period, e.g. '$188.77 credit'",
+  },
+  openApprovals: {
+    id: "orgHome.approvals.open",
+    defaultMessage: "Open approvals",
+    description: "Link of the 'Awaiting my approval' widget to the approvals inbox",
+  },
+  setUpGst: {
+    id: "orgHome.deadlines.setUp",
+    defaultMessage: "Set up GST/HST",
+    description: "Link of the empty deadlines widget to Settings › Tax registrations",
+  },
   noDeadlines: {
     id: "orgHome.deadlines.none",
     defaultMessage: "No filing due. Set up GST/HST to see your deadlines here.",

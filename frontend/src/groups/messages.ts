@@ -9,7 +9,7 @@ export const m = defineMessages({
   },
   breadcrumb: {
     id: "groups.breadcrumb",
-    defaultMessage: "Groups",
+    defaultMessage: "Groups and tags",
     description: "Breadcrumb of the practice's groups and tags screen",
   },
   intro: {

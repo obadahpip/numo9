@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -217,6 +218,20 @@ def can_approve(
     return limit is not None and _amount(amount) <= limit
 
 
+_system_approval: ContextVar[bool] = ContextVar("numo9_system_approval", default=False)
+
+
+@contextmanager
+def system_approval() -> Iterator[None]:
+    """Approvals made by the system itself — the demo seed posting its sample bills, with no
+    person to hold a limit. Never around a request: only seeders use it."""
+    token = _system_approval.set(True)
+    try:
+        yield
+    finally:
+        _system_approval.reset(token)
+
+
 def assert_can_approve(
     user: Any,
     doc_type: str,
@@ -231,6 +246,8 @@ def assert_can_approve(
     document's creator when segregation of duties applies).
     """
     doc_type, value = _doc_type(doc_type), _amount(amount)
+    if user is None and _system_approval.get():
+        return value
     with _in(organisation) as org:
         limit = _effective(user, org, doc_type)
         if limit is not None and value <= limit:

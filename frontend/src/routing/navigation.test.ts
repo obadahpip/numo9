@@ -96,14 +96,16 @@ describe("practiceNav (V-04)", () => {
       ["Dashboard", "/p/firm", false],
       ["Directory", "/p/firm/directory", false],
       ["Payroll", "/p/firm/payroll", false], // N-10-T06
-      ["Groups & tags", "/p/firm/groups", false],
+      ["Groups and tags", "/p/firm/groups", false],
       ["Staff", "/p/firm/staff", true],
       ["Services", "/p/firm/services", false],
       ["Engagements", "/p/firm/engagements", false],
-      ["Requests", "/p/firm/document-requests", false], // O-03
+      ["Document requests", "/p/firm/document-requests", false], // O-03
       ["Deadlines", "/p/firm/deadlines", false], // O-04-T14
       ["Service sales", "/p/firm/service-sales", false], // P-03-T10
       ["Tasks", "/p/firm/tasks", false], // O-06-T08
+      ["Migrations", "/p/firm/migrations", false], // T-01-T52, in the navigation since the test run
+      ["Payments and payouts", "/p/firm/settings/payments", false],
     ]);
     expect(practiceNav(fm, "firm", "/p/firm").find((l) => l.current)?.label).toBe("Dashboard");
   });

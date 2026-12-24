@@ -1,10 +1,13 @@
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { vi } from "vitest";
 
 import { renderWithIntl } from "@/test/intl";
 
 import { expectNoAxeViolations } from "../../../../packages/ui/src/test/axe";
-import { ConsoleFrame } from "./ConsoleFrame";
+import { testFormatMessage } from "@/test/intl";
+
+import { resetConsoleGuard } from "./api";
+import { consoleNav, ConsoleFrame } from "./ConsoleFrame";
 
 /**
  * U-06-T02 — platform shell layout + route guard. Acceptance: a non-platform user gets the 404
@@ -25,7 +28,10 @@ function answer(status: number, body: unknown) {
   );
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  resetConsoleGuard();
+});
 
 const page = (
   <ConsoleFrame current="/console/organisations">
@@ -55,7 +61,7 @@ it("sends a platform user without 2FA to set it up", async () => {
   expect(screen.queryByText("Organisations")).toBeNull();
 });
 
-it("shows the console navigation by permission, current area marked", async () => {
+it("shows the console to platform staff with two-factor authentication", async () => {
   answer(200, {
     id: "u1",
     name: "Priya",
@@ -63,24 +69,25 @@ it("shows the console navigation by permission, current area marked", async () =
     permissions: ["platform.console.view", "platform.jobs.view"],
   });
   const { container } = renderWithIntl(page);
-  const nav = await screen.findByRole("navigation", { name: "Platform console" });
-  const links = within(nav)
-    .getAllByRole("link")
-    .map((link) => link.textContent);
-  expect(links).toEqual([
-    "Metrics",
-    "Practices",
-    "Organisations",
-    "Founding offer",
-    "Jobs",
-    "Translations", // X-01-T23: the translator workbench reads with platform.console.view
-    "CRA payroll tables", // N-12-T14: platform.console.view reads the editions
-    "Cut-over", // T-05-T02: platform.console.view reads the checklist
-  ]);
-  expect(within(nav).getByRole("link", { name: "Organisations" })).toHaveAttribute(
-    "aria-current",
-    "page",
-  );
-  expect(screen.getByRole("heading", { name: "Organisations" })).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "Organisations" })).toBeVisible();
   await expectNoAxeViolations(container);
+});
+
+it("groups the console navigation by permission, current area marked", () => {
+  const sections = consoleNav(
+    testFormatMessage(),
+    ["platform.console.view", "platform.jobs.view"],
+    "/console/organisations/7",
+  );
+  expect(
+    sections.map((section) => [section.label, section.items.map((item) => item.label)]),
+  ).toEqual([
+    ["Overview", ["Metrics"]],
+    ["Customers", ["Practices", "Organisations", "Founding offer"]],
+    ["Operations", ["Jobs", "Cut-over"]],
+    // X-01-T23, N-12-T14: platform.console.view reads the translations and the editions
+    ["Compliance", ["Translations", "CRA payroll tables"]],
+  ]);
+  const current = sections.flatMap((section) => section.items).filter((item) => item.current);
+  expect(current.map((item) => item.label)).toEqual(["Organisations"]);
 });

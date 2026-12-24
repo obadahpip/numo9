@@ -36,6 +36,7 @@ ACTIONS = frozenset(
         "role.assigned",
         "role.unassigned",
         "member.main_role_changed",
+        "member.removed",
         "limit.created",
         "limit.updated",
         "limit.deleted",

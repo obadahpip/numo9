@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeDenied, refusalDetail } from "@/components/PracticeDenied";
 import { Badge, Button, ErrorState, LoadingRegion, SkeletonText } from "@numo9/ui";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -77,6 +78,7 @@ export function PracticePaymentsScreen({ practice }: Readonly<{ practice: string
   const search = useSearchParams();
   const [state, setState] = useState<PracticeGatewayState | null>(null);
   const [failed, setFailed] = useState(false);
+  const [denied, setDenied] = useState<string | null>(null);
   const [busy, setBusy] = useState("");
   const [session, setSession] = useState<{ key: string; secret: string } | null>(null);
   const [embedFailed, setEmbedFailed] = useState(false);
@@ -89,6 +91,8 @@ export function PracticePaymentsScreen({ practice }: Readonly<{ practice: string
     if (result.status === 200) {
       setState(result.body);
       setFailed(false);
+    } else if (result.status === 403) {
+      setDenied(refusalDetail(result.body) ?? "");
     } else setFailed(true);
   }, [practice, search]);
 
@@ -125,6 +129,7 @@ export function PracticePaymentsScreen({ practice }: Readonly<{ practice: string
     if (result.status === 200) window.location.assign(result.body.url);
   };
 
+  if (denied !== null) return <PracticeDenied detail={denied || undefined} />;
   if (failed)
     return (
       <ErrorState title={fm(m.loadFailed)} retryLabel={fm(m.retry)} onRetry={() => void load()} />

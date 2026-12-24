@@ -204,12 +204,27 @@ def check_organisation(
     return results
 
 
+def checked_organisations() -> Any:
+    """Every organisation somebody works in. Demo organisations nobody belongs to (the hidden
+    demo templates, replaced templates, abandoned demos awaiting the purge) and cancelled ones
+    with no member left (a retired training organisation) hold sample data only: they are left
+    out, so a Sev-1 integrity alert always names books that matter."""
+    from django.db.models import Q
+
+    from numo9.tenancy.models import OrganisationMember, OrganisationStatus
+
+    orphan_demos = Organisation.objects.filter(
+        Q(is_demo=True) | Q(status=OrganisationStatus.CANCELLED)
+    ).exclude(pk__in=OrganisationMember.objects.values("organisation_id"))
+    return Organisation.objects.exclude(pk__in=orphan_demos.values("pk")).order_by("pk")
+
+
 def run_all(
     organisations: Iterable[Organisation] | None = None, checks: Iterable[str] | None = None
 ) -> IntegrityRun:
     started = timezone.now()
     wanted = list(checks or CHECKS)
-    found = organisations if organisations is not None else Organisation.objects.order_by("pk")
+    found = organisations if organisations is not None else checked_organisations()
     rows: list[dict[str, Any]] = []
     for organisation in found:
         rows.extend(r.as_dict(organisation) for r in check_organisation(organisation, wanted))

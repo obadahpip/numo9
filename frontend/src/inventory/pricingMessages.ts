@@ -663,6 +663,16 @@ export const pl = defineMessages({
 
 /** Compare view (H-12-T13, wireframe H-12.4). */
 export const pc = defineMessages({
+  pickTwo: {
+    id: "inventory.pricing.compare.pickTwo",
+    defaultMessage: "Pick two or three scenarios in the list to compare them side by side.",
+    description: "Compare page opened with fewer than two scenarios",
+  },
+  backToList: {
+    id: "inventory.pricing.compare.backToList",
+    defaultMessage: "Go to price scenarios",
+    description: "Link from the empty compare page to the scenario list",
+  },
   title: {
     id: "inventory.pricing.compare.title",
     defaultMessage: "Compare scenarios",

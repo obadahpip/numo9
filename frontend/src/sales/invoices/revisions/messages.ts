@@ -4,7 +4,7 @@ import { defineMessages } from "@/i18n";
 export const rm = defineMessages({
   edit: {
     id: "sales.revision.edit",
-    defaultMessage: "Edit",
+    defaultMessage: "Revise",
     description: "Action bar button on a posted invoice: starts a revision",
   },
   modeTitle: {

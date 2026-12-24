@@ -28,14 +28,16 @@ export function SelfServiceNav({
   org,
   current,
   sections,
-}: Readonly<{ org: string; current: MeTab; sections?: Partial<Record<Section, boolean>> }>) {
+}: Readonly<{ org: string; current: MeTab | null; sections?: Partial<Record<Section, boolean>> }>) {
   const fm = useFormatMessage();
   const shown = TABS.filter((tab) => !tab.section || sections?.[tab.section] !== false);
   return (
     <nav
       aria-label={fm(snm.nav)}
       data-me-nav=""
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface md:static md:mb-4 md:border-t-0 md:border-b"
+      // One navigation: these tabs on phones and tablets, the sidebar's My workspace section on
+      // desktop (where the sidebar is always there) — never both with different names.
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface md:static md:mb-4 md:border-t-0 md:border-b lg:hidden"
     >
       <ul className="mx-auto flex max-w-3xl">
         {shown.map((tab) => {

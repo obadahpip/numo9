@@ -38,6 +38,15 @@ if (typeof HTMLElement !== "undefined") {
   }
 }
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // Per-page caches of who is signed in and what they may do: never carried between tests.
+  const [guard, access, me] = await Promise.all([
+    import("@/console/shell/api"),
+    import("@/org/access"),
+    import("@/org/me"),
+  ]);
+  guard.resetConsoleGuard();
+  access.resetMyAccess();
+  me.resetMe();
 });

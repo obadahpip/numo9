@@ -132,6 +132,8 @@ export function useWorkerColumns(
       },
       {
         id: "name",
+        // Names are what people look for: never squeezed to "Chen, …" by narrower columns.
+        width: 240,
         header: fm(wlm.name),
         accessor: (row) => row.display_name,
         hideable: false,
@@ -191,7 +193,11 @@ export function useWorkerColumns(
         header: fm(wlm.provinceColumn),
         accessor: (row) => row.province_of_employment,
         cell: (row) => (
-          <abbr title={fm(pm.province, { code: row.province_of_employment })}>
+          <abbr
+            title={fm(pm.province, { code: row.province_of_employment })}
+            // An abbreviation, not a link: no (dotted) underline.
+            className="no-underline [text-decoration:none]"
+          >
             {row.province_of_employment}
           </abbr>
         ),

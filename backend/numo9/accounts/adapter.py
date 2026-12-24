@@ -13,6 +13,7 @@ from django.http import HttpRequest
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
+from numo9.audit.context import client_ip
 from numo9.security import bruteforce
 
 
@@ -43,6 +44,10 @@ def _captcha_token(request: HttpRequest) -> str | None:
 
 
 class AccountAdapter(DefaultAccountAdapter):  # type: ignore[misc]  # allauth is untyped
+    def get_client_ip(self, request: HttpRequest) -> str:
+        """The real client address (session list, allauth rate limits), not the proxy's."""
+        return client_ip(request) or str(request.META.get("REMOTE_ADDR", ""))
+
     error_messages = {
         **DefaultAccountAdapter.error_messages,
         "too_many_login_attempts": _(
@@ -82,7 +87,7 @@ class AccountAdapter(DefaultAccountAdapter):  # type: ignore[misc]  # allauth is
             login_locked(request, email)
             raise self.validation_error("too_many_login_attempts")
         if bruteforce.captcha_required(email) and not bruteforce.captcha_ok(
-            _captcha_token(request), request.META.get("REMOTE_ADDR")
+            _captcha_token(request), client_ip(request)
         ):
             raise self.validation_error("captcha_required")
         super().pre_authenticate(request, **credentials)  # allauth's per-IP limits

@@ -61,7 +61,7 @@ export function PackagesScreen() {
           <p className="max-w-3xl text-sm text-fg-muted">{fm(pm.intro)}</p>
         </div>
         {packages && packages.length > 0 ? (
-          <Button asChild>
+          <Button asChild variant="primary">
             <Link href={NEW_PACKAGE_URL}>{fm(pm.newPackage)}</Link>
           </Button>
         ) : null}

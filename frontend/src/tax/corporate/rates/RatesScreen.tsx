@@ -66,7 +66,11 @@ function RatesTable({
               m.colSource,
               m.colConfirmed,
             ].map((header) => (
-              <th key={header.id} scope="col" className="text-start">
+              <th
+                key={header.id}
+                scope="col"
+                className="py-2 pe-4 text-start text-xs font-semibold whitespace-nowrap text-fg-muted"
+              >
                 {fm(header)}
               </th>
             ))}
@@ -79,17 +83,19 @@ function RatesTable({
               className="border-t border-border align-top"
               data-rate={`${row.jurisdiction}-${row.rate_type}-${row.effective_from}`}
             >
-              <th scope="row" className="py-1 text-start font-semibold">
+              <th scope="row" className="py-2 pe-4 text-start font-semibold">
                 {row.jurisdiction_label}
               </th>
-              <td>{row.rate_type_label}</td>
-              <td className="tabular-nums">{fm(m.ratePercent, { rate: row.rate })}</td>
-              <td className="tabular-nums">
+              <td className="py-2 pe-4">{row.rate_type_label}</td>
+              <td className="py-2 pe-4 tabular-nums">{fm(m.ratePercent, { rate: row.rate })}</td>
+              <td className="py-2 pe-4 tabular-nums">
                 {row.business_limit ? money(row.business_limit) : fm(m.no)}
               </td>
-              <td>{day(row.effective_from)}</td>
-              <td>{row.effective_to ? day(row.effective_to) : fm(m.open)}</td>
-              <td className="max-w-md text-xs">
+              <td className="py-2 pe-4 whitespace-nowrap">{day(row.effective_from)}</td>
+              <td className="py-2 pe-4 whitespace-nowrap">
+                {row.effective_to ? day(row.effective_to) : fm(m.open)}
+              </td>
+              <td className="max-w-md py-2 pe-4 text-xs break-words">
                 {row.source}
                 {row.note ? <span className="block text-fg-muted">{row.note}</span> : null}
               </td>

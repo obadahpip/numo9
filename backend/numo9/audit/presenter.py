@@ -58,6 +58,7 @@ ACTION_LABELS: dict[str, Promise] = {
     "role.assigned": _("Role given"),
     "role.unassigned": _("Role removed"),
     "member.main_role_changed": _("Main role changed"),
+    "member.removed": _("Removed from the organisation"),
     "limit.created": _("Approval limit set"),
     "limit.updated": _("Approval limit changed"),
     "limit.deleted": _("Approval limit removed"),

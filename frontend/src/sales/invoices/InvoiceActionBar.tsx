@@ -110,6 +110,20 @@ export function InvoiceActionBar({ org, context, navigate, onRevise }: InvoiceAc
           {busy ? fm(im.saving) : fm(im.saveDraft)}
         </Button>
       ) : null}
+      {has("save") && !ready ? (
+        <span className="text-xs text-fg-muted" data-not-ready="">
+          {fm(im.notReady)}
+        </span>
+      ) : null}
+      {!invoice ? (
+        <Link
+          href={`/o/${org}/sales/invoices`}
+          className="inline-flex min-h-touch-target items-center rounded-md px-3 text-sm font-medium text-fg-muted hover:bg-surface-muted hover:text-fg"
+          data-cancel=""
+        >
+          {fm(im.cancel)}
+        </Link>
+      ) : null}
       {has("approve") ? (
         <Button
           variant="primary"

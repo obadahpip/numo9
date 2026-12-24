@@ -99,8 +99,8 @@ def test_date_defaults_to_today(ctx: dict[str, Any]) -> None:
     today = dt.date.today()
     if today.year == 2026:
         assert response.status_code == 200 and response.json()["pay_date"] == today.isoformat()
-    else:
-        assert response.status_code == 400
+    else:  # no edition in force for today: an explicit state, not a bad request
+        assert response.status_code == 200 and response.json()["available"] is False
 
 
 @pytest.mark.parametrize(
@@ -108,8 +108,6 @@ def test_date_defaults_to_today(ctx: dict[str, Any]) -> None:
     [
         ({"date": "17/07/2026", "province": "ON"}, "date", "payroll.constants.date"),
         ({"date": "2026-07-17", "province": "XX"}, "province", "payroll.constants.province"),
-        ({"date": "2025-12-31", "province": "ON"}, "pay_date", "payroll.edition.none"),
-        ({"date": "2027-01-08", "province": "ON"}, "pay_date", "payroll.constants.tax_year"),
     ],
 )
 def test_bad_requests(ctx: dict[str, Any], params: dict[str, str], field: str, code: str) -> None:
@@ -117,6 +115,20 @@ def test_bad_requests(ctx: dict[str, Any], params: dict[str, str], field: str, c
     assert response.status_code == 400
     body = response.json()
     assert body["code"] == code and body[field]
+
+
+@pytest.mark.parametrize(
+    ("day", "code"),
+    [("2025-12-31", "payroll.edition.none"), ("2027-01-08", "payroll.constants.tax_year")],
+)
+def test_no_edition_in_force_is_a_state_not_an_error(
+    ctx: dict[str, Any], day: str, code: str
+) -> None:
+    response = get(ctx, date=day, province="ON")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["available"] is False and body["code"] == code and body["detail"]
+    assert (body["pay_date"], body["province"]) == (day, "ON")
 
 
 def test_402_without_the_payroll_product(ctx: dict[str, Any]) -> None:

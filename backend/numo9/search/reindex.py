@@ -47,10 +47,18 @@ def _records(provider: Provider, organisation: Organisation) -> Iterator[Any]:
     if model is Organisation:
         yield organisation
         return
-    manager = model._default_manager
     if not any(f.name == "organisation" for f in model._meta.get_fields()):
         return
-    yield from manager.filter(organisation=organisation).iterator(chunk_size=500)
+    manager = model._default_manager
+    if hasattr(manager, "for_practice"):
+        # Practice-scoped records (practice.DocumentRequest) refuse to run without a practice
+        # context; the organisation filter below is the scope here.
+        rows = manager.unscoped(  # type: ignore[attr-defined]
+            reason="search reindex: the organisation's records"
+        )
+    else:
+        rows = manager.all()
+    yield from rows.filter(organisation=organisation).iterator(chunk_size=500)
 
 
 def expected(organisation: Organisation) -> dict[Identity, Any]:

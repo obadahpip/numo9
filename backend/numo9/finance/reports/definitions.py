@@ -306,7 +306,15 @@ class LoanScheduleSummaryReport(ReportDefinition):
     )
 
     def columns(self, params: dict[str, Any]) -> list[Column]:
-        return [Column(key, str(label)) for key, label in SUMMARY_COLUMNS]
+        return [
+            Column(
+                key,
+                str(label),
+                "percent" if key == "rate" else "money",
+                totals=key not in ("rate", "next_payment"),
+            )
+            for key, label in SUMMARY_COLUMNS
+        ]
 
     def query(self, organisation: Any, params: dict[str, Any]) -> Any:
         from .schedule_summary import schedule_summary

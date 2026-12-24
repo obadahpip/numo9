@@ -111,6 +111,8 @@ class PermissionCatalogueView(APIView):
 
 class MyPermissionsSerializer(serializers.Serializer[Any]):
     permissions = serializers.ListField(child=serializers.CharField())
+    #: Whether the person has an employee record here (My workspace is theirs to open).
+    employee = serializers.BooleanField()
 
 
 class MyPermissionsView(APIView):
@@ -125,8 +127,50 @@ class MyPermissionsView(APIView):
         responses=MyPermissionsSerializer,
     )
     def get(self, request: Request, org: Any) -> Response:
+        from numo9.people import worker_users
+
         keys = sorted(organisation_permissions(request.user, _org()))
-        return Response(MyPermissionsSerializer({"permissions": keys}).data)
+        employee = worker_users.link_of(request.user) is not None
+        return Response(MyPermissionsSerializer({"permissions": keys, "employee": employee}).data)
+
+
+class MyPermissionExplainView(APIView):
+    """'Why can't I?' for a page (shared 403 panel): ``?permission=<key>`` answers
+    ``{"allowed": true}`` or the body a refused request gets — ``detail``, ``code``
+    (``permission.denied``) and ``explain`` (the permission, who has it, who could give it) — so a
+    screen that knows the person lacks a permission shows the same panel without a failed call.
+    """
+
+    required_feature = CORE
+
+    @requires_permission("organisation.profile.view")
+    @extend_schema(
+        operation_id="my_permission_explain",
+        summary="Why a permission is refused to me here (the shared permission panel)",
+        responses={200: dict},
+    )
+    def get(self, request: Request, org: Any) -> Response:
+        from numo9.i18n.errors import api_error
+
+        from .catalogue import Scope
+        from .drf import _action_text
+        from .explain import explain
+
+        organisation = _org()
+        key = str(request.query_params.get("permission", ""))
+        if key not in catalogue or catalogue.get(key).scope != Scope.ORGANISATION:
+            raise NotFound
+        if key in organisation_permissions(request.user, organisation):
+            return Response({"allowed": True})
+        error = api_error(errors.PERMISSION_DENIED, action=_action_text(key))
+        return Response(
+            {
+                "allowed": False,
+                "detail": str(error.detail),
+                "code": "permission.denied",
+                "explain": explain(request.user, key, organisation),
+            }
+        )
 
 
 # ---- roles ---------------------------------------------------------------------------------
@@ -260,6 +304,22 @@ class MemberListView(APIView):
         main = _main_roles()
         rows = [member_data(p, main) for p in services.people(_org())]
         return Response(MemberSerializer(rows, many=True).data)
+
+
+class MemberDetailView(APIView):
+    required_feature = CORE  # part of every organisation, never gated (U-01)
+
+    @requires_permission("organisation.members.manage")
+    @extend_schema(
+        operation_id="members_remove",
+        summary="Remove a member from the organisation (never the last owner)",
+        responses={204: None},
+    )
+    def delete(self, request: Request, org: Any, user_id: Any) -> Response:
+        organisation = _org()
+        person = services.get_person(organisation, user_id)
+        services.remove_member(_user(request), organisation, person)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class MemberRolesView(APIView):

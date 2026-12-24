@@ -66,7 +66,7 @@ function serve({ onPreview = true } = {}) {
 async function conflict() {
   renderWithIntl(<InvoiceScreen org={ORG} id={INVOICE_ID} />);
   await screen.findByRole("heading", { name: "Invoice 101" });
-  await userEvent.click(screen.getByRole("button", { name: "Edit" }));
+  await userEvent.click(screen.getByRole("button", { name: "Revise" }));
   await userEvent.click(screen.getByRole("button", { name: "Price correction" }));
   const reference = screen.getByRole("textbox", { name: "Reference" });
   await userEvent.clear(reference);
@@ -146,7 +146,7 @@ it("a conflict on save (after the preview) opens the dialog too; a dead clipboar
   });
   renderWithIntl(<InvoiceScreen org={ORG} id={INVOICE_ID} />);
   await screen.findByRole("heading", { name: "Invoice 101" });
-  await userEvent.click(screen.getByRole("button", { name: "Edit" }));
+  await userEvent.click(screen.getByRole("button", { name: "Revise" }));
   await userEvent.click(screen.getByRole("button", { name: "Tax" }));
   await userEvent.click(screen.getByRole("button", { name: "Save revision" }));
   const confirm = await screen.findByRole("dialog", { name: "Save revision 101-1?" });

@@ -51,23 +51,38 @@ def _scribble(demo: Organisation) -> None:
         emit(first, "note", title="Called the customer")
 
 
+def _invoice_by_the_visitor(demo: Organisation) -> None:
+    """A visitor's own approved invoice: a reset must wipe it with everything that hangs on it."""
+    from numo9.demo.documents import _invoice
+
+    with org_context(demo):
+        customer = Contact.objects.filter(roles__contains=["customer"]).order_by("pk").first()
+    row = {
+        "days_ago": 0,
+        "lines": [{"description": "Visitor's sale", "quantity": "2", "unit_price": "50.00"}],
+    }
+    _invoice(demo, row, customer, dt.date.today())
+
+
 def test_reset_restores_the_pristine_seed() -> None:
     template = template_for()
     demo = create_demo()
     user = User.objects.create_user("visitor@demo.example", password=None)
     OrganisationMember.objects.create(organisation=demo, user=user, role="owner")
     _scribble(demo)
+    _invoice_by_the_visitor(demo)
     assert pristine_hash(demo) != template.pristine_hash
     steps: list[str] = []
     assert reset_demo(demo, progress=lambda _p, label: steps.append(label)) == (
         template.pristine_hash
     )
-    assert steps == ["template", "wipe", "clone", "verify", "done"]
+    assert steps == ["template", "wipe", "clone", "verify", "documents", "done"]
     with org_context(demo):
         assert Contact.objects.count() == 25
         assert not Contact.objects.filter(display_name="Visitor Co.").exists()
-        # The opening balances (1) and the banking sample transactions (F-01-T15).
-        assert sorted(JournalEntry.objects.values_list("number", flat=True)) == list(range(1, 8))
+        # The opening balances (1), the banking sample transactions (F-01-T15), then the
+        # journals of the demo's own 5 invoices and 3 bills (seed v3).
+        assert sorted(JournalEntry.objects.values_list("number", flat=True)) == list(range(1, 16))
         bank, sales = Account.objects.get(code="1010"), Account.objects.get(code="4000")
         entry = post_journal(
             JournalSpec(
@@ -80,7 +95,13 @@ def test_reset_restores_the_pristine_seed() -> None:
             organisation=demo,
             user=None,
         )
-        assert entry.number == 8  # after the 7 seeded journals: the sequence was cloned too
+        assert entry.number == 16  # after the 7 seeded journals and the 8 documents' journals
+        from numo9.sales.models import Invoice
+
+        assert Invoice.objects.count() == 5  # the seed's again; the visitor's is gone
+    from numo9.sales.ledger_check import check_ar_control
+
+    assert check_ar_control(demo) == []
     assert OrganisationMember.objects.filter(organisation=demo, user=user).exists()
 
 

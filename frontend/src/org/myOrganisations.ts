@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 /**
  * Organisations the signed-in user can access (A-01-T14), from `GET /api/v1/me/organisations`
  * (A-01-T13). The response is cached for the page session so moving between modules doesn't
@@ -67,4 +69,67 @@ export function directoryPractice(orgs: readonly MyOrganisation[]): string | und
     if (practice) return practice.practice_id;
   }
   return undefined;
+}
+
+/** Name of an organisation from the cached list; `undefined` until the list arrives (breadcrumbs). */
+export function useOrganisationName(org: string | undefined): string | undefined {
+  const [name, setName] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (!org) return;
+    let live = true;
+    loadMyOrganisations().then(
+      (orgs) => {
+        if (live) setName(orgs.find((o) => o.id === org)?.name);
+      },
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [org]);
+  return name;
+}
+
+export interface OrganisationLookup {
+  /** The organisation, once the list arrived and it is in it. */
+  organisation: MyOrganisation | undefined;
+  /**
+   * `true` / `false` once the list arrived — `false`: the address names an organisation the
+   * person does not belong to (or that does not exist): the 404 page, never the app around an
+   * error. `undefined` while loading or when the list could not be loaded.
+   */
+  known: boolean | undefined;
+  /** A practice of the person (the one acting here first), for "Back to practice". */
+  practice: { id: string; name: string } | undefined;
+}
+
+/** The organisation of the address in the person's own list (name, role, 404 decision). */
+export function useOrganisationLookup(org: string | undefined): OrganisationLookup {
+  const [state, setState] = useState<{ org: string; orgs: MyOrganisation[] } | null>(null);
+  useEffect(() => {
+    if (!org) return;
+    let live = true;
+    loadMyOrganisations().then(
+      (orgs) => {
+        if (live) setState({ org, orgs });
+      },
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [org]);
+  if (!org || state?.org !== org) {
+    return { organisation: undefined, known: undefined, practice: undefined };
+  }
+  const organisation = state.orgs.find((entry) => entry.id === org);
+  const via =
+    (organisation && actingPractice(organisation)) ??
+    organisation?.via_practices[0] ??
+    state.orgs.flatMap((entry) => entry.via_practices)[0];
+  return {
+    organisation,
+    known: organisation !== undefined,
+    practice: via ? { id: via.practice_id, name: via.practice_name } : undefined,
+  };
 }

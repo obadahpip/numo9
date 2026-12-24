@@ -137,7 +137,7 @@ export const m = defineMessages({
   empty: {
     id: "console.cutover.empty",
     defaultMessage:
-      "No steps yet. Seed them from the runbook: python manage.py seed_cutover_checklist",
+      "No steps yet. The Numo9 team loads the checklist from the cut-over runbook when the go-live is scheduled.",
     description: "Empty checklist",
   },
   done: {

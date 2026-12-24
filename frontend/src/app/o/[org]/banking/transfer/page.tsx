@@ -1,3 +1,4 @@
+import { BankingHome } from "@/banking/BankingHome";
 import { notFound } from "next/navigation";
 
 import { TransferScreen } from "@/banking/TransferScreen";
@@ -46,6 +47,9 @@ export default async function TransferPage({
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="banking">
+      {/* The dialog opens over the Bank accounts page (closing it leaves you there), never
+          over a blank page. */}
+      <BankingHome org={org} />
       <TransferScreen org={org} initial={initialOf(search)} />
     </AppShell>
   );

@@ -23,6 +23,7 @@ import {
   orgModuleUrl,
   practiceDirectoryUrl,
   practiceGroupsUrl,
+  practiceMigrationsUrl,
   practicePayrollUrl,
   practiceDeadlinesUrl,
   practiceTasksUrl,
@@ -54,7 +55,7 @@ const labels = defineMessages({
   },
   practiceGroups: {
     id: "shell.practiceNav.groups",
-    defaultMessage: "Groups & tags",
+    defaultMessage: "Groups and tags",
     description: "Practice navigation",
   },
   practiceStaff: {
@@ -69,13 +70,23 @@ const labels = defineMessages({
   },
   practiceRequests: {
     id: "shell.practiceNav.requests",
-    defaultMessage: "Requests",
+    defaultMessage: "Document requests",
     description: "Practice navigation: the document requests sent to clients (O-03)",
   },
   practiceDeadlines: {
     id: "shell.practiceNav.deadlines",
     defaultMessage: "Deadlines",
     description: "Practice navigation: the deadline calendar (O-04)",
+  },
+  practiceMigrations: {
+    id: "shell.practiceNav.migrations",
+    defaultMessage: "Migrations",
+    description: "Practice navigation: client organisations moving from Xero (T-01-T52)",
+  },
+  practicePayments: {
+    id: "shell.practiceNav.payments",
+    defaultMessage: "Payments and payouts",
+    description: "Practice navigation: the practice's own payment settings and payouts",
   },
   practiceTasks: {
     id: "shell.practiceNav.tasks",
@@ -196,6 +207,8 @@ export interface NavLink {
   label: string;
   href: string;
   current: boolean;
+  /** Icon of a top-level link in a flat navigation (practice workspace). */
+  icon?: NavIconName;
   /** The module isn't in the package: lock glyph + this tooltip (U-03-T11). */
   locked?: { label: string };
   /** Attention count shown on the item (K-09-T24: open critical + warning findings). */
@@ -244,48 +257,92 @@ export function primaryNav(
 /** Practice navigation (V-04): dashboard, directory, groups & tags, staff, services (O-01), engagements (O-02), requests (O-03); the item owning
  * `currentPath` (`/p/x/staff/…` → Staff) marked. */
 export function practiceNav(fm: FormatMessage, practice: string, currentPath = ""): NavLink[] {
-  const entries = [
-    { id: "practice-home", label: labels.practiceHome, href: practiceHomeUrl(practice) },
+  const entries: { id: string; label: MessageDescriptor; href: string; icon: NavIconName }[] = [
+    {
+      id: "practice-home",
+      label: labels.practiceHome,
+      href: practiceHomeUrl(practice),
+      icon: "home",
+    },
     {
       id: "practice-directory",
       label: labels.practiceDirectory,
       href: practiceDirectoryUrl(practice),
+      icon: "contacts",
     },
-    { id: "practice-payroll", label: labels.practicePayroll, href: practicePayrollUrl(practice) },
-    { id: "practice-groups", label: labels.practiceGroups, href: practiceGroupsUrl(practice) },
-    { id: "practice-staff", label: labels.practiceStaff, href: practiceStaffUrl(practice) },
+    {
+      id: "practice-payroll",
+      label: labels.practicePayroll,
+      href: practicePayrollUrl(practice),
+      icon: "payroll",
+    },
+    {
+      id: "practice-groups",
+      label: labels.practiceGroups,
+      href: practiceGroupsUrl(practice),
+      icon: "inventory",
+    },
+    {
+      id: "practice-staff",
+      label: labels.practiceStaff,
+      href: practiceStaffUrl(practice),
+      icon: "people",
+    },
     {
       id: "practice-services",
       label: labels.practiceServices,
       href: practiceServicesUrl(practice),
+      icon: "sales",
     },
     {
       id: "practice-engagements",
       label: labels.practiceEngagements,
       href: practiceEngagementsUrl(practice),
+      icon: "practice",
     },
     {
       id: "practice-requests",
       label: labels.practiceRequests,
       href: practiceRequestsUrl(practice),
+      icon: "documents",
     },
     {
       id: "practice-deadlines",
       label: labels.practiceDeadlines,
       href: practiceDeadlinesUrl(practice),
+      icon: "recent",
     },
     {
       id: "practice-service-sales",
       label: labels.practiceServiceSales,
       href: practiceServiceSalesUrl(practice),
+      icon: "finance",
     },
-    { id: "practice-tasks", label: labels.practiceTasks, href: practiceTasksUrl(practice) },
+    {
+      id: "practice-tasks",
+      label: labels.practiceTasks,
+      href: practiceTasksUrl(practice),
+      icon: "projects",
+    },
+    {
+      id: "practice-migrations",
+      label: labels.practiceMigrations,
+      href: practiceMigrationsUrl(practice),
+      icon: "accounting",
+    },
+    {
+      id: "practice-payments",
+      label: labels.practicePayments,
+      href: `/p/${practice}/settings/payments`,
+      icon: "settings",
+    },
   ];
   const path = currentPath.replace(/\/+$/, "");
   return entries.map((entry) => ({
     id: entry.id,
     label: fm(entry.label),
     href: entry.href,
+    icon: entry.icon,
     current:
       entry.id === "practice-home"
         ? path === entry.href
@@ -1387,6 +1444,10 @@ export interface SidebarSectionLink {
  * Sidebar sections for an organisation (Z-02-T02): every page link with the current page marked
  * (`currentPath` is the page below `/o/:org/`), gated modules locked — never hidden, the link still
  * opens the locked panel (U-03-T11, gap-14) — and attention badges by item id.
+ *
+ * `allowed` (the person's permissions, `routing/permissions.ts`) leaves out the pages their role
+ * can't open — unlike a package lock, nothing they could do about those — and a section left
+ * with no page is not listed at all.
  */
 export function sidebarNav(
   fm: FormatMessage,
@@ -1394,32 +1455,35 @@ export function sidebarNav(
   currentPath?: string,
   feature?: FeatureLookup,
   badges: NavBadges = {},
+  allowed?: (entry: SidebarItemEntry) => boolean,
 ): SidebarSectionLink[] {
   const current = currentPath === undefined ? undefined : sidebarItemFor(currentPath);
   return SIDEBAR.map((section) => ({
     id: section.id,
     label: fm(section.label),
     icon: section.icon,
-    items: section.items.map((entry) => {
-      const link: NavLink = {
-        id: entry.id,
-        label: fm(entry.label),
-        href: orgModuleUrl(org, entry.modulePath),
-        current: entry === current,
-      };
-      const badge = badges[entry.id];
-      if (badge && badge.count > 0) link.badge = badge;
-      const key = owningModule(entry.modulePath)?.feature ?? CORE;
-      const decision = feature && key !== CORE ? feature(key) : undefined;
-      if (decision?.state === "gated") {
-        const product = decision.productName ?? decision.product;
-        link.locked = {
-          label: product ? fm(labels.locked, { product }) : fm(labels.lockedUnknown),
+    items: section.items
+      .filter((entry) => !allowed || allowed(entry))
+      .map((entry) => {
+        const link: NavLink = {
+          id: entry.id,
+          label: fm(entry.label),
+          href: orgModuleUrl(org, entry.modulePath),
+          current: entry === current,
         };
-      }
-      return link;
-    }),
-  }));
+        const badge = badges[entry.id];
+        if (badge && badge.count > 0) link.badge = badge;
+        const key = owningModule(entry.modulePath)?.feature ?? CORE;
+        const decision = feature && key !== CORE ? feature(key) : undefined;
+        if (decision?.state === "gated") {
+          const product = decision.productName ?? decision.product;
+          link.locked = {
+            label: product ? fm(labels.locked, { product }) : fm(labels.lockedUnknown),
+          };
+        }
+        return link;
+      }),
+  })).filter((section) => section.items.length > 0);
 }
 
 /** Every sidebar link by id (favourites and recent pages are stored as ids). */

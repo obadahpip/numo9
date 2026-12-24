@@ -225,16 +225,50 @@ ROLE_KINDS: dict[str, str] = {
 }
 
 
-def _tax_parts(line: _Line, *, spend: bool) -> tuple[TaxPart, ...]:
+#: The component kinds a control role collects (GST/HST share one control account).
+ROLE_COMPONENT_KINDS: dict[str, tuple[str, ...]] = {
+    SystemRole.GST_HST_PAYABLE: ("hst", "gst"),
+    SystemRole.ITC_RECEIVABLE: ("hst", "gst"),
+    SystemRole.QST_PAYABLE: ("qst",),
+    SystemRole.QST_ITR: ("qst",),
+    SystemRole.PST_PAYABLE: ("pst",),
+}
+
+
+def _code_component(code: str, role: str, day: dt.date | None) -> Any:
+    """The component of the line's tax code (in force on ``day``) that a role's portion is: the
+    tax lines then carry its key, kind and rate (``hst_on``, 13 %), as a document's do."""
+    if not code:
+        return None
+    from django.db.models import Q
+
+    from numo9.tax.models import TaxCodeComponent
+
+    links = TaxCodeComponent.objects.filter(tax_code__code=code).select_related("component")
+    if day is not None:
+        links = links.filter(tax_code__effective_from__lte=day).filter(
+            Q(tax_code__effective_to__isnull=True) | Q(tax_code__effective_to__gte=day)
+        )
+    kinds = ROLE_COMPONENT_KINDS.get(role, ())
+    for kind in kinds:
+        for link in links:
+            if link.component.kind == kind:
+                return link.component
+    return None
+
+
+def _tax_parts(line: _Line, *, spend: bool, day: dt.date | None = None) -> tuple[TaxPart, ...]:
     """The line's tax portions as tax lines: purchases when money is spent, sales when received."""
     out = []
     for portion in line.spec.taxes:
         amount = _money(portion.amount)
         recoverable = amount if spend and portion.recoverable else ZERO
+        component = _code_component(line.spec.tax_code, str(portion.role), day)
         out.append(
             TaxPart(
-                component=str(portion.role),
-                kind=ROLE_KINDS.get(str(portion.role), "gst"),
+                component=component.key if component else str(portion.role),
+                kind=component.kind if component else ROLE_KINDS.get(str(portion.role), "gst"),
+                rate=component.rate if component else None,
                 side="purchase" if spend else "sales",
                 basis=line.net,
                 tax=amount,
@@ -267,7 +301,7 @@ def journal_lines(spec: MoneySpec, lines: list[_Line], total: Decimal) -> list[L
                 tracking=dict(line.spec.tracking),
                 description=line.spec.description,
                 tax_code=line.spec.tax_code,
-                tax_parts=_tax_parts(line, spend=spend),
+                tax_parts=_tax_parts(line, spend=spend, day=spec.date),
             )
         )
         for portion in line.spec.taxes:

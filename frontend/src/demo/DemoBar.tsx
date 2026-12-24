@@ -7,6 +7,7 @@
  * (name the new organisation; anonymous visitors are sent to sign up) and the Demo outbox (the
  * emails it would have sent). Nothing shows outside a demo.
  */
+import { useAccess } from "@/org/access";
 import { Button, Dialog, Drawer, formatDateTime, Input, type AppLocale } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
@@ -38,6 +39,8 @@ function DemoBarContent({ org }: { org: string }) {
   const [signUp, setSignUp] = useState(false);
   const [name, setName] = useState("");
   const [outbox, setOutbox] = useState<DemoOutboxItem[] | null>(null);
+  // Resetting the sample data and starting a trial are the owner's: not offered to other roles.
+  const manages = useAccess(org).can("organisation.settings.manage");
 
   const reset = async () => {
     setBusy(true);
@@ -91,18 +94,22 @@ function DemoBarContent({ org }: { org: string }) {
         {fm(dm.tag)}
       </span>
       <p className="min-w-0 flex-1 basis-64">{fm(dm.text)}</p>
-      <Button size="sm" onClick={() => setDialog("reset")}>
-        {fm(dm.reset)}
-      </Button>
+      {manages ? (
+        <Button size="sm" onClick={() => setDialog("reset")}>
+          {fm(dm.reset)}
+        </Button>
+      ) : null}
       <Button size="sm" onClick={() => void openOutbox()}>
         {fm(dm.outbox)}
       </Button>
       <Button size="sm" onClick={() => window.dispatchEvent(new Event(DEMO_TOUR_EVENT))}>
         {fm(dm.tour)}
       </Button>
-      <Button size="sm" variant="primary" onClick={() => setDialog("trial")}>
-        {fm(dm.trial)}
-      </Button>
+      {manages ? (
+        <Button size="sm" variant="primary" onClick={() => setDialog("trial")}>
+          {fm(dm.trial)}
+        </Button>
+      ) : null}
       <p role="status" className="sr-only">
         {status}
       </p>

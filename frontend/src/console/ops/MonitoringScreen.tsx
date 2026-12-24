@@ -90,7 +90,12 @@ export function MonitoringScreen() {
         </p>
       )}
 
-      <section aria-labelledby="ops-status" className="flex flex-col gap-3">
+      {/* With no metrics server every tile reads "Unknown": the note above says why instead. */}
+      <section
+        aria-labelledby="ops-status"
+        className="flex flex-col gap-3"
+        hidden={!data.prometheus.configured}
+      >
         <h2 id="ops-status" className="text-lg font-semibold text-fg">
           {fm(m.statusHeading)}
         </h2>

@@ -271,7 +271,7 @@ export function NewPayRunScreen({
           <button
             type="submit"
             disabled={busy || (runType === "regular" && !periodStart)}
-            className="min-h-11 rounded-md bg-fg px-4 text-sm font-semibold text-surface disabled:opacity-50"
+            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
           >
             {busy ? fm(pfm.creating) : fm(pfm.create)}
           </button>

@@ -12,6 +12,7 @@ import {
   Button,
   ErrorState,
   formatDateTime,
+  formatMoney,
   formatNumber,
   INPUT_BASE,
   type AppLocale,
@@ -93,6 +94,7 @@ function IntegritySection({
   when: (iso: string | null) => string;
 }) {
   const fm = useFormatMessage();
+  const locale = useLocale() as AppLocale;
   const id = useId();
   const label = (check: string) => {
     const found = CHECK_LABEL[check];
@@ -143,7 +145,9 @@ function IntegritySection({
                     <td className="py-1 pe-2 font-semibold text-fg-danger">
                       {fm(row.status === "error" ? m.integrity_error : m.integrity_failed)}
                     </td>
-                    <td className="py-1 text-end tabular-nums">{row.difference}</td>
+                    <td className="py-1 text-end tabular-nums">
+                      {formatMoney(String(row.difference), { locale })}
+                    </td>
                   </tr>
                 ))}
               </tbody>

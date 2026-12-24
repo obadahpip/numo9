@@ -18,6 +18,7 @@
  * notes keeps the tab and shows the locked panel inside it from the API's 402 — never hidden,
  * never a redirect (gap-14).
  */
+import { Can } from "@/org/Can";
 import {
   Button,
   Checkbox,
@@ -466,15 +467,19 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
                     {fm(rem.statementsLink)}
                   </Link>
                 </nav>
-                <Button asChild variant="secondary">
-                  <Link href={creditNoteUrl(org, "new")}>{fm(ilm.addCreditNote)}</Link>
-                </Button>
+                <Can org={org} permission="sales.invoices.write">
+                  <Button asChild variant="secondary">
+                    <Link href={creditNoteUrl(org, "new")}>{fm(ilm.addCreditNote)}</Link>
+                  </Button>
+                </Can>
               </>
             }
             primaryAction={
-              <Button asChild variant="primary">
-                <Link href={`/o/${org}/sales/invoices/new`}>{fm(ilm.addInvoice)}</Link>
-              </Button>
+              <Can org={org} permission="sales.invoices.write">
+                <Button asChild variant="primary">
+                  <Link href={`/o/${org}/sales/invoices/new`}>{fm(ilm.addInvoice)}</Link>
+                </Button>
+              </Can>
             }
           />
         }

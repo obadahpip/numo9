@@ -636,14 +636,23 @@ class YearSlipsView(APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any, year: int) -> Response:
-        from .hub import current_slips, slip_json
+        from .hub import current_slips, slip_json, slip_year_for
         from .summaries import compute_summary
 
-        slip_year = _slip_year(year)
         try:
             slip_type = _slip_type(request.query_params.get("type", "t4"))
         except DjangoValidationError as error:
             return refusal(error, "yearend.slips.invalid")
+        slip_year = slip_year_for(current_org(), _year(year))
+        if slip_year is None:  # nothing built for the year yet: an empty grid, not a 404
+            empty = {
+                "slip_count": 0,
+                "totals": {},
+                "lines": {},
+                "remittances": None,
+                "difference": None,
+            }
+            return Response({"slip_type": slip_type, "results": [], "summary": empty})
         summary = compute_summary(slip_year, slip_type)
         return Response(
             {
@@ -880,10 +889,12 @@ class YearFilingsView(APIView):
         responses={200: OpenApiTypes.OBJECT},
     )
     def get(self, request: Request, org: Any, year: int) -> Response:
-        from .hub import filing_json
+        from .hub import filing_json, slip_year_for
         from .models import SlipFiling
 
-        slip_year = _slip_year(year)
+        slip_year = slip_year_for(current_org(), _year(year))
+        if slip_year is None:  # nothing built for the year yet: no filings, not a 404
+            return Response({"results": []})
         rows = SlipFiling.objects.filter(slip_year=slip_year, deleted_at__isnull=True).order_by(
             "-created_at"
         )

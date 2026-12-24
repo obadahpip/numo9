@@ -418,7 +418,8 @@ export function InvoiceEditor({
 
   const field = "flex flex-col gap-1 text-sm font-medium text-fg";
   const select =
-    "min-h-touch-target rounded-md border border-border bg-surface px-2 text-sm text-fg";
+    "min-h-touch-target rounded-md border border-border bg-surface px-2 text-sm text-fg " +
+    "disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-fg-muted";
   const refusalText = refusal?.detail ?? (refusal ? fm(im.failed) : "");
   const context: InvoiceActionContext = {
     invoice,
@@ -495,6 +496,7 @@ export function InvoiceEditor({
             value={customer}
             onChange={(e) => setCustomer(e.target.value)}
             required
+            disabled={!editable}
             className={select}
           >
             <option value="">{fm(im.chooseCustomer)}</option>
@@ -523,6 +525,7 @@ export function InvoiceEditor({
           <select
             value={taxMode}
             onChange={(e) => setTaxMode(e.target.value as TaxMode)}
+            disabled={!editable}
             className={select}
           >
             <option value="exclusive">{fm(im.taxExclusive)}</option>
@@ -636,7 +639,14 @@ export function InvoiceEditor({
         </div>
         <div className="flex flex-col gap-2 xl:w-96">
           <DocumentWarnings warnings={shown.warnings} />
-          <TaxNotices notices={taxDefaults.notices} />
+          {/* "The contact has no province on file" only once a customer is chosen. */}
+          <TaxNotices
+            notices={
+              customer
+                ? taxDefaults.notices
+                : taxDefaults.notices.filter((notice) => notice.code !== "missing_province")
+            }
+          />
           <DocumentTotals
             value={shown.totals}
             discountType="none"
@@ -664,7 +674,9 @@ export function InvoiceEditor({
         {notice}
       </p>
       {actions ? (
-        actions(context)
+        <div className="sticky bottom-0 z-10 -mx-2 flex flex-col gap-3 border-t border-border bg-surface px-2 py-3">
+          {actions(context)}
+        </div>
       ) : editable ? (
         <div className="flex flex-wrap gap-3">
           <Button type="submit" variant="primary" disabled={busy || !customer}>

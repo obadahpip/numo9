@@ -134,7 +134,9 @@ describe("OrgSwitcher container (A-01-T14)", () => {
     vi.stubGlobal("fetch", failing);
     const user = userEvent.setup();
     renderWithIntl(<OrgSwitcher org={MAPLE} modulePath="home" />);
-    const button = screen.getByRole("button", { name: `Switch organisation ${MAPLE}` });
+    // While the list loads the button never shows the raw id; once the request failed it falls
+    // back to the URL segment.
+    const button = await screen.findByRole("button", { name: `Switch organisation ${MAPLE}` });
     await user.click(button);
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Your organisations couldn't be loaded.");

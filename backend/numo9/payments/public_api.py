@@ -43,6 +43,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from numo9.audit.context import client_ip
 from numo9.rbac.drf import PUBLIC, RequiresPermission, requires_permission
 from numo9.tenancy.context import org_context
 
@@ -67,7 +68,7 @@ def _money(value: Any) -> str:
 
 def rate_limited(request: Request, token: str) -> Response | None:
     """Fixed window of ``RATE_WINDOW`` seconds per client address and link."""
-    address = request.META.get("REMOTE_ADDR", "") or "unknown"
+    address = client_ip(request) or "unknown"
     window = int(time.time() // RATE_WINDOW)
     key = f"payments:paylimit:{address}:{hash_token(token)[:16]}:{window}"
     added = cache.add(key, 1, RATE_WINDOW + 5)

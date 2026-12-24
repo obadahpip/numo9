@@ -24,6 +24,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.accounts.models import User
+from numo9.audit.context import client_ip
 from numo9.catalogue.drf import CORE
 from numo9.entitlements.trials import TrialAlreadyUsed
 from numo9.i18n import errors
@@ -145,7 +146,7 @@ ANONYMOUS_PER_HOUR = int(getattr(settings, "NUMO9_DEMO_OPEN_PER_HOUR", 10))
 
 
 def _client_address(request: Request) -> str:
-    return str(request.META.get("REMOTE_ADDR", ""))
+    return client_ip(request) or ""
 
 
 def _rate_limited(request: Request) -> bool:

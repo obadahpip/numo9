@@ -407,7 +407,7 @@ export function PayStubsScreen({
   initialStub,
 }: Readonly<{ org: string; initialStub?: string }>) {
   return (
-    <SelfServiceFrame org={org} tab="home">
+    <SelfServiceFrame org={org} tab={null}>
       {() => (
         <>
           <PaySwitch org={org} current="stubs" />

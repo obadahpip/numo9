@@ -51,7 +51,12 @@ export function DemoTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (demo && !dismissed()) setOpen(true);
+    if (demo && !dismissed()) {
+      // Shown once per person and browser: remembered as soon as it opens, so a page load
+      // before it is closed never opens it again (the demo bar's "Tour" button reopens it).
+      setOpen(true);
+      remember();
+    }
     const reopen = () => {
       setStep(0);
       setOpen(true);

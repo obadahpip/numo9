@@ -42,6 +42,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from numo9.accounts.models import User
+from numo9.audit.context import client_ip
 from numo9.rbac.drf import AUTHENTICATED, checks_practice_permission, requires_permission
 from numo9.tenancy.context import current_org
 from numo9.tenancy.models import Organisation, Practice, PracticeMember
@@ -589,8 +590,7 @@ class PortalLetterSerializer(serializers.Serializer[Any]):
 
 
 def _client_ip(request: Request) -> str | None:
-    value = request.META.get("REMOTE_ADDR")
-    return str(value) if value else None
+    return client_ip(request)
 
 
 class OrganisationLetterListView(APIView):

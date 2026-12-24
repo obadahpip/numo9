@@ -57,6 +57,10 @@ def _bad(field: str, message: str, code: str) -> Response:
     return Response({field: [message], "code": code}, status=400)
 
 
+#: Refusals of ``constants_for`` that mean "no edition in force for this date" (200, a state).
+NO_EDITION_CODES = frozenset({"payroll.edition.none", "payroll.constants.tax_year"})
+
+
 class PayrollConstantsView(APIView):
     queryset = PayrollEdition._base_manager.none()
 
@@ -96,7 +100,21 @@ class PayrollConstantsView(APIView):
             constants = constants_for(pay_date, province)
         except PayrollError as error:
             field, errors = next(iter(error.error_dict.items()))
-            return _bad(
-                field, str(errors[0].message % (errors[0].params or {})), str(errors[0].code)
-            )
-        return Response({"pay_date": pay_date.isoformat(), **constants.as_dict()})
+            message = str(errors[0].message % (errors[0].params or {}))
+            code = str(errors[0].code)
+            if code in NO_EDITION_CODES:
+                # Not a bad request: no CRA edition covers this pay date yet (none uploaded, or
+                # the new year's tables aren't active). An explicit state the page shows.
+                return Response(
+                    {
+                        "available": False,
+                        "pay_date": pay_date.isoformat(),
+                        "province": province,
+                        "code": code,
+                        "detail": message,
+                    }
+                )
+            return _bad(field, message, code)
+        return Response(
+            {"available": True, "pay_date": pay_date.isoformat(), **constants.as_dict()}
+        )
