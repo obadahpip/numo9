@@ -29,8 +29,8 @@ nslookup numo9-files.pydusk.ca >/dev/null 2>&1 || echo "WARNING: numo9-files.pyd
 
 step "Commit the working tree → PR → merge (--admin)"
 BRANCH=feature/test-run-fixes-$(date +%Y%m%d)
-git checkout main
-git checkout -B "$BRANCH"
+:
+git checkout "$BRANCH" 2>/dev/null || git checkout -b "$BRANCH"
 # Everything in the working tree (.gitignore keeps .env*, To_delete/ and test-accounts.txt out).
 git add -A
 commit_tree() {
@@ -51,7 +51,7 @@ fi
 if git push -u origin "$BRANCH"; then
   gh pr create --base main --head "$BRANCH" --fill 2>/dev/null || true
   gh pr merge "$BRANCH" --admin --squash --delete-branch || echo "Merge it on GitHub."
-  git checkout main && git pull --ff-only || true
+  :
 else
   echo "Push failed — deploying the local tree."
 fi
