@@ -407,6 +407,7 @@ nav:
       - "KPI glossary (H-13)": analytics/kpis.md
       - "Client KPIs (H-13)": analytics/client-kpis.md
   - Design:
+      - "Look and movement": design/banknote-light.md
       - "Brand tokens": design/brand-tokens.md
       - "Phase 0 wireframes": design/wireframes.md
       - "Organisation directory — UX brief": design/directory-ux-brief.md
