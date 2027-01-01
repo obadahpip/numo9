@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 
+import { Rosette } from "../craft/Rosette";
 import { cn } from "../primitives/cn";
 
 /**
@@ -58,14 +59,6 @@ const ICONS: Record<ExplainKind, ReactNode> = {
   ),
 };
 
-const TONE: Record<ExplainKind, string> = {
-  gated: "bg-surface-accent-subtle text-fg-accent-strong",
-  readOnly: "bg-surface-info-subtle text-fg-info",
-  permission: "bg-surface-warning-subtle text-fg-warning",
-  lock: "bg-surface-warning-subtle text-fg-warning",
-  notFound: "bg-surface-muted text-fg",
-};
-
 /**
  * Explain panel (A-10-T12): the honest refusal — what is unavailable, why, who can fix it and a
  * one-click way forward — instead of a redirect or a bare error code (F5 gated-feature flow,
@@ -88,13 +81,14 @@ export function ExplainPanel({
       aria-labelledby={headingId}
       data-explain={kind}
       className={cn(
-        "mx-auto flex w-full max-w-xl flex-col gap-4 rounded-lg border border-border bg-surface p-6",
+        "relative flex w-full max-w-3xl flex-col gap-4 overflow-hidden rounded-[1.375rem] bg-tone-tint p-7 text-tone-ink md:p-9",
         className,
       )}
     >
+      <Rosette className="-end-24 -bottom-40 size-[28rem]" />
       <span
         aria-hidden="true"
-        className={cn("inline-flex size-12 items-center justify-center rounded-full", TONE[kind])}
+        className="relative inline-flex size-12 items-center justify-center rounded-xl bg-surface text-fg"
       >
         <svg
           width="24"
@@ -110,18 +104,21 @@ export function ExplainPanel({
           {ICONS[kind]}
         </svg>
       </span>
-      <div>
+      <div className="relative max-w-[60ch]">
         <Heading
           id={headingId}
-          className={cn("font-semibold text-fg", headingLevel === 1 ? "text-2xl" : "text-lg")}
+          className={cn(
+            "figure leading-tight text-balance",
+            headingLevel === 1 ? "text-3xl" : "text-xl",
+          )}
         >
           {title}
         </Heading>
-        <div className="mt-2 text-sm text-fg-muted">{body}</div>
-        {fixer ? <div className="mt-2 text-sm text-fg">{fixer}</div> : null}
+        <div className="mt-2 text-sm">{body}</div>
+        {fixer ? <div className="mt-2 text-sm font-medium">{fixer}</div> : null}
       </div>
-      {children}
-      {actions.length ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
+      {children ? <div className="relative">{children}</div> : null}
+      {actions.length ? <div className="relative flex flex-wrap gap-2">{actions}</div> : null}
     </section>
   );
 }

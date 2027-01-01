@@ -4,6 +4,6 @@
  * can use them without pulling the Button's client code into every page (Q-01-T22 JS budget).
  */
 export const BUTTON_BASE =
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap " +
-  "transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 " +
+  "n9-press inline-flex items-center justify-center gap-2 rounded-[0.8125rem] font-semibold whitespace-nowrap " +
+  "disabled:cursor-not-allowed disabled:opacity-50 " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50";

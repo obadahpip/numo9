@@ -97,6 +97,31 @@ export function SearchIcon() {
   );
 }
 
+/** Back (points to the start edge; mirrored in RTL). */
+export function ArrowBackIcon() {
+  return (
+    <Icon data-icon="back" className="rtl:-scale-x-100">
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </Icon>
+  );
+}
+
+export function FilterIcon() {
+  return (
+    <Icon data-icon="filter">
+      <path d="M4 7h16M7 12h10M10 17h4" />
+    </Icon>
+  );
+}
+
+export function SendIcon() {
+  return (
+    <Icon data-icon="send">
+      <path d="M3 11.5L21 4l-6.5 17-3.2-7.3z" />
+    </Icon>
+  );
+}
+
 /* --- Z-02-T02: sidebar module icons (20 px, decorative; the link or button carries the name) --- */
 
 export function HomeIcon() {
@@ -276,6 +301,16 @@ export function ClockIcon() {
     <Icon data-icon="clock">
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 7.5V12l3 2" />
+    </Icon>
+  );
+}
+
+export function HelpIcon() {
+  return (
+    <Icon data-icon="help">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.4 9.5a2.7 2.7 0 0 1 5.3.7c0 1.8-2.7 2.2-2.7 3.9" />
+      <path d="M12 17h.01" />
     </Icon>
   );
 }

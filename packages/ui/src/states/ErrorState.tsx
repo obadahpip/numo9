@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { Rosette } from "../craft/Rosette";
 import { Button } from "../primitives/Button";
 import { cn } from "../primitives/cn";
 
@@ -43,24 +44,31 @@ export function ErrorState({
     <div
       role="alert"
       data-state="error"
-      className={cn("flex flex-col items-center gap-3 px-6 py-12 text-center", className)}
+      data-tone="rose"
+      className={cn(
+        "relative flex flex-col items-start gap-3 overflow-hidden rounded-[1.375rem] bg-tone-tint px-7 py-8 text-start text-tone-ink",
+        className,
+      )}
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex size-12 items-center justify-center rounded-full bg-surface-danger-subtle text-xl font-bold text-fg-danger"
-      >
-        !
-      </span>
-      <Heading className="text-lg font-semibold text-fg">{title}</Heading>
-      {body ? <div className="max-w-md text-sm text-fg-muted">{body}</div> : null}
-      <div className="mt-2 flex flex-wrap justify-center gap-2">
+      <Rosette className="-end-20 -bottom-36 size-96 opacity-60" />
+      <Heading className="figure relative flex items-center gap-3 text-xl leading-tight">
+        <span
+          aria-hidden="true"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-lg text-fg-danger"
+        >
+          !
+        </span>
+        {title}
+      </Heading>
+      {body ? <div className="relative max-w-[52ch] text-sm">{body}</div> : null}
+      <div className="relative mt-1 flex flex-wrap gap-2">
         <Button variant="primary" onClick={onRetry} loading={retrying}>
           {retryLabel}
         </Button>
         {reportLabel && onReport ? <Button onClick={onReport}>{reportLabel}</Button> : null}
       </div>
       {reference && referenceLabel ? (
-        <p className="font-mono text-xs text-fg-muted select-all">{referenceLabel(reference)}</p>
+        <p className="relative font-mono text-xs select-all">{referenceLabel(reference)}</p>
       ) : null}
     </div>
   );

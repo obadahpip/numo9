@@ -28,37 +28,36 @@ export interface KeyFiguresProps {
   className?: string;
 }
 
-/** A row of a record's key figures (total, paid, balance due …); wraps on narrow screens. */
+/**
+ * A row of a record's key figures (total, paid, balance due …); wraps on narrow screens. Z-03: one
+ * note in the page's tone with the figures printed on it.
+ */
 export function KeyFigures({ figures, label, className }: KeyFiguresProps) {
   return (
     <dl
       aria-label={label}
       data-component="key-figures"
       className={cn(
-        "grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]",
+        "relative grid grid-cols-2 overflow-hidden rounded-[1.125rem] bg-tone-note text-tone-ink md:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]",
         // An odd count on phones: the last figure takes the whole row (no empty cell).
         "max-md:[&>*:last-child:nth-child(odd)]:col-span-2",
         className,
       )}
     >
       {figures.map((figure) => (
-        <div key={figure.id} data-figure={figure.id} className="min-w-0 bg-surface px-4 py-3">
-          <dt className="truncate text-xs font-medium text-fg-subtle">{figure.label}</dt>
+        <div key={figure.id} data-figure={figure.id} className="relative min-w-0 px-5 py-4">
+          <dt className="truncate text-sm">{figure.label}</dt>
           <dd
             className={cn(
-              "mt-1 truncate text-xl font-semibold tracking-tight tabular-nums",
-              figure.tone === "attention"
-                ? "text-fg-danger"
-                : figure.tone === "positive"
-                  ? "text-fg-success"
-                  : "text-fg",
+              "figure mt-1 truncate text-2xl",
+              // The meaning is in `hint`; on the coloured note the accent is a mark, not the text.
+              figure.tone === "attention" &&
+                "before:me-2 before:inline-block before:size-2.5 before:rounded-full before:bg-[var(--n9-border-danger)] before:align-middle",
             )}
           >
             {figure.value}
           </dd>
-          {figure.hint ? (
-            <dd className="mt-0.5 truncate text-xs text-fg-muted">{figure.hint}</dd>
-          ) : null}
+          {figure.hint ? <dd className="mt-0.5 truncate text-sm">{figure.hint}</dd> : null}
         </div>
       ))}
     </dl>
@@ -160,18 +159,18 @@ export function ActivityTimeline({ events, label, empty, className }: ActivityTi
           {index < events.length - 1 ? (
             <span
               aria-hidden="true"
-              className="absolute start-[0.3125rem] top-4 bottom-0 w-px bg-border"
+              className="absolute start-[0.3125rem] top-5 -bottom-0.5 w-px bg-tone-line"
             />
           ) : null}
           <span
             aria-hidden="true"
             className={cn(
-              "relative mt-1.5 size-2.5 shrink-0 rounded-full border-2",
+              "relative mt-1.5 size-2.5 shrink-0 rounded-full",
               event.tone === "important"
-                ? "border-fg bg-fg"
+                ? "bg-fg"
                 : event.tone === "attention"
-                  ? "border-border-danger bg-surface-danger-subtle"
-                  : "border-border-strong bg-surface",
+                  ? "bg-[var(--n9-border-danger)]"
+                  : "bg-tone-deep",
             )}
           />
           <div className="min-w-0 flex-1">

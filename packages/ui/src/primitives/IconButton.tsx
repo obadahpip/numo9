@@ -17,7 +17,8 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
 
 const VARIANTS = {
   ghost: "text-fg hover:bg-surface-muted",
-  secondary: "text-fg border border-border-strong bg-surface hover:bg-surface-muted",
+  secondary:
+    "text-fg border border-border bg-surface hover:border-tone-line hover:bg-surface-muted",
   inverse: "text-fg-inverse hover:bg-surface-inverse-hover",
 } as const;
 
@@ -32,7 +33,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       type={type ?? "button"}
       aria-label={label}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-50",
+        "n9-press inline-flex shrink-0 items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-50",
         size === "md" ? "size-touch-target" : "size-8",
         VARIANTS[variant],
         className,

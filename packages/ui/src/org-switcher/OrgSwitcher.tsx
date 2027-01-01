@@ -81,6 +81,14 @@ export interface OrgSwitcherProps {
 
 const DefaultLink: ShellLinkComponent = (props) => <a {...props} />;
 
+/** "Maple & Pine Supply Co." → "MP": the first letters of its first two words. */
+export function initialsOfName(name: string): string {
+  return Array.from(name.matchAll(/(?:^|[\s-])[^\p{L}\p{N}]*([\p{L}\p{N}])/gu))
+    .slice(0, 2)
+    .map((match) => match[1]!.toLocaleUpperCase())
+    .join("");
+}
+
 export function OrgSwitcher({
   labels,
   active,
@@ -198,25 +206,34 @@ export function OrgSwitcher({
             setOpen(true);
           }
         }}
-        className="inline-flex min-h-touch-target min-w-0 flex-1 items-center gap-2 rounded-md px-2 text-start text-fg-inverse hover:bg-surface-inverse-hover"
+        className="n9-press inline-flex min-h-14 min-w-0 flex-1 items-center gap-3 ps-[1.125rem] pe-3.5 text-start text-fg hover:bg-surface-muted focus-visible:-outline-offset-3"
       >
+        {/* The organisation's initials, drawn as decoration: the name beside it is the label. */}
+        <span
+          aria-hidden="true"
+          data-initials={initialsOfName(active.name)}
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-inverse text-xs font-semibold text-fg-inverse before:content-[attr(data-initials)]"
+        />
         <span className="sr-only">{labels.button}</span>
         {/* The practice badge sits on its own line under the name, so a long badge never
             squeezes the organisation's name to "Nort…". */}
         <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5 py-1">
-          <span data-org-name="" className="max-w-full truncate text-sm font-semibold">
+          <span
+            data-org-name=""
+            className="line-clamp-2 max-w-full text-sm leading-tight font-semibold"
+          >
             {active.name}
           </span>
           {active.badge ? (
             <span
               data-practice-badge=""
-              className="max-w-full truncate rounded-full bg-surface-accent px-2 text-xs leading-5 font-bold text-fg-on-accent"
+              className="max-w-full truncate text-xs leading-4 text-fg-muted"
             >
               {active.badge}
             </span>
           ) : null}
         </span>
-        <span className="ms-auto shrink-0 text-fg-inverse-muted">
+        <span className="ms-auto shrink-0 text-fg-muted">
           <ChevronDownIcon />
         </span>
       </button>
@@ -226,7 +243,7 @@ export function OrgSwitcher({
         role="dialog"
         aria-label={labels.panel}
         hidden={!open}
-        className="absolute start-0 top-full z-50 mt-1 w-80 max-w-[calc(100vw-1rem)] rounded-lg border border-border bg-surface text-fg shadow-elevation-3 [&_:focus-visible]:outline-border-focus"
+        className="n9-pop absolute start-2 top-full z-50 mt-1.5 w-80 max-w-[calc(100vw-1rem)] rounded-lg bg-surface text-fg shadow-elevation-3"
       >
         <div className="border-b border-border p-2">
           <label className="relative block">
@@ -277,7 +294,7 @@ export function OrgSwitcher({
             <>
               <p
                 id={`${listId}-label`}
-                className="px-4 pt-2 pb-1 text-xs font-bold tracking-wide text-fg-muted uppercase"
+                className="px-4 pt-2 pb-1 text-xs font-semibold text-fg-muted"
               >
                 {groupLabel}
               </p>

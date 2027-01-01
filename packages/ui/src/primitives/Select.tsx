@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 
 import { ChevronDownIcon } from "../shell/icons";
 import { cn } from "./cn";
-import { INPUT_BASE } from "./Input";
+import { fieldLook } from "./Input";
 
 export interface SelectOption {
   value: string;
@@ -62,8 +62,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
+        data-component="select"
         className={cn(
-          INPUT_BASE,
+          fieldLook(className),
           "inline-flex items-center justify-between gap-2 text-start data-[placeholder]:text-fg-subtle",
           invalid ? "border-border-danger" : "border-border-strong",
           className,
@@ -78,9 +79,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         <RadixSelect.Content
           position="popper"
           sideOffset={4}
-          className="z-50 max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border bg-surface text-fg shadow-elevation-3"
+          className="n9-pop z-50 max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg bg-surface text-fg shadow-elevation-3"
         >
-          <RadixSelect.Viewport className="p-1">
+          <RadixSelect.Viewport className="p-1.5">
             {options.map((entry) =>
               isGroup(entry) ? (
                 <RadixSelect.Group key={entry.label}>
@@ -107,7 +108,7 @@ function Item({ option }: { option: SelectOption }) {
     <RadixSelect.Item
       value={option.value}
       disabled={option.disabled}
-      className="relative flex min-h-touch-target cursor-pointer items-center rounded-sm ps-8 pe-3 text-sm outline-none select-none data-[disabled]:text-fg-disabled data-[highlighted]:bg-surface-muted"
+      className="relative flex min-h-touch-target cursor-pointer items-center rounded-md ps-8 pe-3 text-sm outline-none select-none data-[disabled]:text-fg-disabled data-[highlighted]:bg-surface-muted"
     >
       <RadixSelect.ItemIndicator className="absolute start-2 inline-flex items-center">
         <CheckIcon />

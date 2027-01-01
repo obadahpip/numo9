@@ -9,9 +9,15 @@ import {
   type AnchorHTMLAttributes,
   type ComponentType,
   type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 
+import { IconSwap } from "../craft/IconSwap";
+import { NavTile } from "../craft/NavTile";
+import { NAV_TONES, type Tone } from "../craft/tones";
+import { useGlide } from "../craft/useGlide";
+import { cn } from "../primitives/cn";
 import { Tooltip } from "../primitives/Tooltip";
 
 import {
@@ -22,21 +28,27 @@ import {
   CloseIcon,
   LockIcon,
   MenuIcon,
-  NAV_ICONS,
   PanelIcon,
   StarIcon,
   UserIcon,
   type NavIconName,
 } from "./icons";
+import { PageBand, usePageBand, usePageTone } from "./PageBand";
 
 /**
- * Application shell (A-10-T05, rebuilt in Z-02-T02).
+ * Application shell (A-10-T05, rebuilt in Z-02-T02, restyled in Z-03).
  *
- * Layout: a dark vertical sidebar (brand, organisation switcher, grouped module navigation,
- * favourites and recently visited pages) beside a light workspace column (top bar with
- * breadcrumbs, page favourite, search / command palette, quick create, job tray, language,
- * notifications and the account menu; then the banner slot and the page).
+ * Layout: a light vertical sidebar (brand, organisation switcher, grouped module navigation,
+ * favourites and recently visited pages) beside the workspace column (top bar with search /
+ * command palette, page context, job tray, language, notifications, the account menu and the
+ * yellow Create corner; then the banner slot, the breadcrumbs with the page favourite, the page).
  *
+ * - **Tone (Z-03).** Each module has its colour (`NAV_TONES`): the sidebar tiles wear it, and the
+ *   open page's band, fills and rules take it (`data-tone` on the root and on `<html>`, so dialogs
+ *   and menus drawn outside the root match). The band behind the page's header is measured, so
+ *   every page gets one, whatever it uses for its title.
+ * - Sidebar rows are targets from the edge of the screen, and one pill glides to the open page —
+ *   also across page changes, which mount a new shell.
  * - From 1024 px the sidebar is always visible and can fold into a 64 px icon rail
  *   (`collapsed` / `onCollapsedChange`; uncontrolled when omitted).
  * - Below 1024 px the same sidebar is a drawer (dialog) opened by the 44 px menu button — one
@@ -74,7 +86,7 @@ export interface ShellNavItem {
 export interface ShellNavSection {
   id: string;
   label: string;
-  /** Icon of the section (`NAV_ICONS` name). */
+  /** Icon of the section (`NAV_ICONS` name); its tone follows (`NAV_TONES`). */
   icon?: NavIconName;
   items: ShellNavItem[];
 }
@@ -143,8 +155,12 @@ export interface AppShellProps {
   breadcrumbs?: ShellCrumb[];
   /** Slot: organisation switcher (A-01-T14), at the top of the sidebar. */
   orgSwitcher?: ReactNode;
-  /** Slot: global search / command palette trigger and quick create (A-09). */
+  /** Slot: global search / command palette trigger (A-09), at the start of the top bar. */
   search?: ReactNode;
+  /** Slot: the quick-create corner (A-09, Z-03), flush with the top end corner of the screen. */
+  create?: ReactNode;
+  /** The page's colour; by default that of the open module's icon (`NAV_TONES`). */
+  tone?: Tone;
   /** Slot: background job tray (A-08). Hidden below 768 px. */
   jobTray?: ReactNode;
   /** Slot: language switcher (X-01-T11, `LanguageSwitcher`), next to the notifications. */
@@ -180,14 +196,11 @@ const DefaultLink: ShellLinkComponent = (props) => <a {...props} />;
 
 const LG_QUERY = "(min-width: 1024px)";
 
-const TOP_BUTTON =
-  "inline-flex size-touch-target shrink-0 items-center justify-center rounded-md " +
-  "text-fg-muted transition-colors duration-[var(--n9-motion-duration-fast)] " +
-  "hover:bg-surface-muted hover:text-fg";
+const TOP_BUTTON = "n9-bar-button";
 
-const RAIL_BUTTON =
-  "inline-flex size-touch-target shrink-0 items-center justify-center rounded-md " +
-  "text-fg-inverse-muted hover:bg-surface-inverse-hover hover:text-fg-inverse";
+const SIDE_BUTTON =
+  "n9-press inline-flex size-touch-target shrink-0 items-center justify-center rounded-md " +
+  "text-fg-muted hover:bg-surface-muted hover:text-fg";
 
 /** The attention pill of a navigation item (hidden at 0). */
 function NavBadge({ badge }: { badge?: { count: number; label: string } }) {
@@ -195,19 +208,10 @@ function NavBadge({ badge }: { badge?: { count: number; label: string } }) {
   return (
     <span
       data-nav-badge={badge.count}
-      className="ms-auto inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-surface-danger-subtle px-1.5 text-xs font-semibold text-fg-danger tabular-nums"
+      className="ms-auto inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-surface-inverse px-1.5 text-xs font-semibold text-fg-inverse tabular-nums"
     >
       <span aria-hidden="true">{badge.count > 99 ? "99+" : badge.count}</span>
       <span className="sr-only">{badge.label}</span>
-    </span>
-  );
-}
-
-function SectionIcon({ name }: { name?: NavIconName }) {
-  const Glyph = name ? NAV_ICONS[name] : undefined;
-  return (
-    <span aria-hidden="true" className="inline-flex size-5 shrink-0 items-center justify-center">
-      {Glyph ? <Glyph /> : <span className="size-1.5 rounded-full bg-current" />}
     </span>
   );
 }
@@ -226,6 +230,8 @@ export function AppShell({
   breadcrumbs = [],
   orgSwitcher,
   search,
+  create,
+  tone: toneProp,
   jobTray,
   language,
   notifications,
@@ -278,6 +284,13 @@ export function AppShell({
   }, [drawerOpen, closeDrawer]);
 
   const sections: ShellNavSection[] = navSections ?? [{ id: "main", label: "", items: nav }];
+  const openSection = sections.find((section) => section.items.some((item) => item.current));
+  const openItem = openSection?.items.find((item) => item.current);
+  const openIcon = openSection?.icon ?? openItem?.icon;
+  const tone: Tone = toneProp ?? (openIcon ? NAV_TONES[openIcon] : "sun");
+
+  usePageTone(tone);
+  const { workspace, main } = usePageBand();
 
   /** Unfold the rail and open a section the person picked from it. */
   const [forcedOpen, setForcedOpen] = useState<string | null>(null);
@@ -290,8 +303,34 @@ export function AppShell({
     if (drawerOpen) closeDrawer(false);
   };
 
+  const { list, pill } = useGlide<HTMLDivElement>({
+    selector: '[data-glide="on"]',
+    remember: rail ? "sidebar-rail" : "sidebar",
+    watch: `${openSection?.id ?? ""}|${openItem?.id ?? ""}|${rail}|${drawerOpen}`,
+  });
+  const ghost = useRef<HTMLSpanElement>(null);
+  const onRowOver = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const mark = ghost.current;
+    const row = (event.target as Element).closest<HTMLElement>(".n9-row, .n9-page");
+    if (!mark || !list.current) return;
+    if (!row || row.dataset.glide === "on") {
+      mark.removeAttribute("data-on");
+      return;
+    }
+    const origin = list.current.getBoundingClientRect();
+    const box = row.getBoundingClientRect();
+    mark.style.width = `${box.width}px`;
+    mark.style.height = `${box.height}px`;
+    mark.style.transform = `translate(0, ${box.top - origin.top}px)`;
+    mark.setAttribute("data-on", "");
+  };
+
   return (
-    <div className="flex min-h-screen bg-surface-canvas text-fg">
+    <div
+      data-shell="root"
+      data-tone={tone}
+      className="n9-toned flex min-h-screen bg-surface-canvas text-fg"
+    >
       <a
         href="#main-content"
         className="sr-only z-50 rounded-md bg-surface-accent px-4 py-2 font-semibold text-fg-on-accent focus:not-sr-only focus:absolute focus:start-2 focus:top-2"
@@ -305,7 +344,8 @@ export function AppShell({
           tabIndex={-1}
           aria-hidden="true"
           data-shell="scrim"
-          className="fixed inset-0 z-[45] size-full cursor-default bg-surface-overlay lg:hidden"
+          data-state="open"
+          className="n9-veil fixed inset-0 z-[45] size-full cursor-default lg:hidden"
           onClick={() => closeDrawer()}
         />
       ) : null}
@@ -319,34 +359,43 @@ export function AppShell({
         role={drawerOpen ? "dialog" : undefined}
         aria-modal={drawerOpen ? true : undefined}
         aria-label={drawerOpen ? labels.mobileNav : undefined}
-        className={
-          "fixed inset-y-0 start-0 z-50 flex w-side-nav max-w-[85vw] flex-col bg-surface-inverse " +
-          "text-fg-inverse transition-transform duration-[var(--n9-motion-duration-slow)] " +
-          "ease-standard [&_:focus-visible]:outline-border-focus-inverse " +
-          "lg:sticky lg:top-0 lg:z-30 lg:h-screen lg:max-w-none lg:translate-x-0 " +
-          (drawerOpen
+        className={cn(
+          "n9-side fixed inset-y-0 start-0 z-50 flex w-side-nav max-w-[85vw] flex-col text-fg",
+          "transition-[transform,width] duration-[var(--n9-motion-duration-grow)] ease-standard",
+          "lg:sticky lg:top-0 lg:z-30 lg:h-screen lg:max-w-none lg:translate-x-0",
+          drawerOpen
             ? "translate-x-0 shadow-elevation-3"
             : // Closed drawer: off screen and out of the tab order on phones and tablets.
-              "-translate-x-full max-lg:invisible rtl:translate-x-full lg:rtl:translate-x-0") +
-          (rail ? " lg:w-side-nav-collapsed" : "")
-        }
+              "-translate-x-full max-lg:invisible rtl:translate-x-full lg:rtl:translate-x-0",
+          rail && "lg:w-side-nav-collapsed",
+        )}
       >
         <div
-          className={`flex h-top-nav shrink-0 items-center gap-2 px-3 ${rail ? "lg:justify-center lg:px-2" : ""}`}
+          className={cn(
+            "flex h-top-nav shrink-0 items-center gap-2 ps-4 pe-2",
+            rail && "lg:justify-center lg:px-0",
+          )}
         >
           <Link
             href={brand.href}
             aria-label={brand.label}
             onClick={onNavigate}
-            className="inline-flex size-touch-target shrink-0 items-center justify-center rounded-md"
+            className="inline-flex min-h-touch-target min-w-touch-target shrink-0 items-center gap-2.5 rounded-md"
           >
-            {/* The mark is drawn as generated content: a logo, not a text label, so the link's
-                accessible name ("Numo9 home") is the only name (WCAG 2.5.3, A-10-T19). */}
+            {/* The mark and the word are drawn as generated content: a logo, not a text label, so
+                the link's accessible name ("Numo9 home") is the only name (WCAG 2.5.3, A-10-T19). */}
             <span
               aria-hidden="true"
               data-mark="N9"
-              className="inline-flex size-8 items-center justify-center rounded-md bg-surface-accent text-sm font-extrabold text-fg-on-accent before:content-[attr(data-mark)]"
+              className="n9-press figure inline-flex size-9 items-center justify-center rounded-[0.5625rem] bg-surface-accent text-[0.9375rem] text-fg-on-accent before:content-[attr(data-mark)]"
             />
+            {rail ? null : (
+              <span
+                aria-hidden="true"
+                data-word="Numo9"
+                className="figure text-[1.3125rem] before:content-[attr(data-word)]"
+              />
+            )}
           </Link>
           {canFold && !drawerOpen && !rail ? (
             <button
@@ -356,7 +405,7 @@ export function AppShell({
               aria-expanded={!collapsed}
               aria-controls={drawerId}
               onClick={() => setCollapsed(!collapsed)}
-              className={`${RAIL_BUTTON} ms-auto max-lg:hidden`}
+              className={`${SIDE_BUTTON} ms-auto max-lg:hidden`}
             >
               <PanelIcon />
             </button>
@@ -366,7 +415,7 @@ export function AppShell({
               type="button"
               aria-label={labels.closeMenu}
               onClick={() => closeDrawer()}
-              className={`${RAIL_BUTTON} ms-auto lg:hidden`}
+              className={`${SIDE_BUTTON} ms-auto lg:hidden`}
             >
               <CloseIcon />
             </button>
@@ -376,7 +425,7 @@ export function AppShell({
         {orgSwitcher ? (
           <div
             data-shell="org-switcher"
-            className={`shrink-0 px-3 pb-2 ${rail ? "lg:hidden" : ""}`}
+            className={`shrink-0 border-y border-[var(--n9-border-base)] ${rail ? "lg:hidden" : ""}`}
           >
             {orgSwitcher}
           </div>
@@ -384,68 +433,79 @@ export function AppShell({
 
         <div
           data-shell="sidebar-scroll"
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2.5"
         >
-          {!rail && favourites.length ? (
-            <SidebarList
-              heading={labels.favourites}
-              icon="favourites"
-              items={favourites}
-              Link={Link}
-              onNavigate={onNavigate}
-              dataShell="favourites"
+          <div
+            ref={list}
+            className="n9-list relative"
+            onPointerOver={onRowOver}
+            onPointerLeave={() => ghost.current?.removeAttribute("data-on")}
+          >
+            <span
+              ref={ghost}
+              aria-hidden="true"
+              className="n9-ghost pointer-events-none absolute start-0 top-0"
             />
-          ) : null}
+            <span ref={pill} aria-hidden="true" className="n9-glide" />
+            {!rail && favourites.length ? (
+              <SidebarList
+                heading={labels.favourites}
+                items={favourites}
+                Link={Link}
+                onNavigate={onNavigate}
+                dataShell="favourites"
+              />
+            ) : null}
 
-          <nav aria-label={labels.primaryNav} data-shell="primary-nav">
-            <ul className="flex flex-col gap-0.5">
-              {sections.map((section) => (
-                <SidebarSection
-                  key={section.id}
-                  section={section}
-                  rail={rail}
-                  forceOpen={forcedOpen === section.id}
-                  Link={Link}
-                  onNavigate={onNavigate}
-                  onRailPick={() => openFromRail(section.id)}
-                />
-              ))}
-            </ul>
-          </nav>
-
-          {practiceNav ? (
-            <nav
-              aria-label={practiceNav.label}
-              data-shell="practice-nav"
-              className={`mt-4 border-t border-border-inverse pt-3 ${rail ? "lg:hidden" : ""}`}
-            >
-              <p className="px-3 pb-1 text-xs font-semibold tracking-wide text-fg-inverse-muted uppercase">
-                {practiceNav.label}
-              </p>
-              <ul className="flex flex-col gap-0.5">
-                {practiceNav.items.map((item) => (
-                  <li key={item.id}>
-                    <SidebarLink item={item} Link={Link} onNavigate={onNavigate} />
-                  </li>
+            <nav aria-label={labels.primaryNav} data-shell="primary-nav">
+              <ul className="flex flex-col">
+                {sections.map((section) => (
+                  <SidebarSection
+                    key={section.id}
+                    section={section}
+                    rail={rail}
+                    forceOpen={forcedOpen === section.id}
+                    Link={Link}
+                    onNavigate={onNavigate}
+                    onRailPick={() => openFromRail(section.id)}
+                  />
                 ))}
               </ul>
             </nav>
-          ) : null}
 
-          {!rail && recent.length ? (
-            <SidebarList
-              heading={labels.recent}
-              icon="recent"
-              items={recent}
-              Link={Link}
-              onNavigate={onNavigate}
-              dataShell="recent"
-            />
-          ) : null}
+            {practiceNav ? (
+              <nav
+                aria-label={practiceNav.label}
+                data-shell="practice-nav"
+                className={`mt-3 border-t border-[var(--n9-border-base)] pt-3 ${rail ? "lg:hidden" : ""}`}
+              >
+                <p className="px-[1.125rem] pb-1 text-xs font-semibold text-fg-subtle">
+                  {practiceNav.label}
+                </p>
+                <ul className="flex flex-col">
+                  {practiceNav.items.map((item) => (
+                    <li key={item.id}>
+                      <SidebarLink item={item} Link={Link} onNavigate={onNavigate} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+
+            {!rail && recent.length ? (
+              <SidebarList
+                heading={labels.recent}
+                items={recent}
+                Link={Link}
+                onNavigate={onNavigate}
+                dataShell="recent"
+              />
+            ) : null}
+          </div>
         </div>
 
         {rail ? (
-          <div className="hidden shrink-0 justify-center border-t border-border-inverse py-2 lg:flex">
+          <div className="hidden shrink-0 justify-center border-t border-[var(--n9-border-base)] py-2 lg:flex">
             <button
               type="button"
               data-shell="unfold"
@@ -453,7 +513,7 @@ export function AppShell({
               aria-expanded={false}
               aria-controls={drawerId}
               onClick={() => setCollapsed(false)}
-              className={RAIL_BUTTON}
+              className={SIDE_BUTTON}
             >
               <PanelIcon />
             </button>
@@ -461,12 +521,16 @@ export function AppShell({
         ) : null}
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header
-          data-shell="top-nav"
-          className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm supports-[backdrop-filter]:bg-surface/85"
-        >
-          <div className="flex min-h-top-nav flex-wrap items-center gap-x-2 gap-y-1 px-2 md:px-4 lg:px-6">
+      <div ref={workspace} data-shell="workspace" className="relative flex min-w-0 flex-1 flex-col">
+        <PageBand />
+
+        <header data-shell="top-nav" className="n9-bar sticky top-0 z-40">
+          <div
+            className={cn(
+              "flex min-h-top-nav flex-wrap items-center gap-x-1 px-2 md:flex-nowrap md:px-6 lg:px-8",
+              Boolean(create) && "pe-[4.5rem] md:pe-[10rem] lg:pe-[10.25rem]",
+            )}
+          >
             <button
               ref={menuButton}
               type="button"
@@ -476,65 +540,76 @@ export function AppShell({
               aria-label={drawerOpen ? labels.closeMenu : labels.openMenu}
               onClick={() => (drawerOpen ? closeDrawer() : setDrawerOpen(true))}
             >
-              {drawerOpen ? <CloseIcon /> : <MenuIcon />}
+              <IconSwap on={drawerOpen} from={<MenuIcon />} to={<CloseIcon />} />
             </button>
 
-            <div className="flex min-w-0 flex-1 items-center gap-1">
-              {breadcrumbs.length ? (
-                <Breadcrumbs label={labels.breadcrumbs} crumbs={breadcrumbs} Link={Link} />
-              ) : null}
-              {pageFavourite ? (
-                <button
-                  type="button"
-                  data-shell="page-favourite"
-                  aria-pressed={pageFavourite.active}
-                  aria-label={pageFavourite.label}
-                  title={pageFavourite.label}
-                  onClick={pageFavourite.onToggle}
-                  className={`${TOP_BUTTON} size-9 ${pageFavourite.active ? "text-fg-accent-strong" : ""}`}
-                >
-                  <StarIcon filled={pageFavourite.active} />
-                </button>
-              ) : null}
-            </div>
+            {search ? (
+              <div data-shell="search" className="min-w-0 md:max-lg:shrink">
+                {search}
+              </div>
+            ) : null}
 
-            <div className="flex shrink-0 items-center gap-1">
-              {search ? (
-                <div data-shell="search" className="hidden md:block">
-                  {search}
-                </div>
-              ) : null}
+            <span className="flex-1" />
+
+            {status ? (
+              <div data-shell="status" className="flex items-center gap-2 max-md:contents">
+                {status}
+              </div>
+            ) : null}
+
+            <div className="flex shrink-0 items-center gap-0.5">
               {jobTray ? (
                 <div data-shell="job-tray" className="hidden md:block">
                   {jobTray}
                 </div>
               ) : null}
               {language ? (
-                <div data-shell="language-slot" className="max-md:hidden">
+                <div data-shell="language-slot" className="mx-1 max-md:hidden">
                   {language}
                 </div>
               ) : null}
               <NotificationBell {...notifications} />
               <UserMenu {...user} />
             </div>
-
-            {status ? (
-              <div
-                data-shell="status"
-                className="order-last flex w-full flex-wrap items-center gap-2 pb-2 md:order-none md:w-auto md:pb-0"
-              >
-                {status}
-              </div>
-            ) : null}
           </div>
+          {create}
         </header>
 
-        {banner ? <div data-shell="banner">{banner}</div> : null}
+        {banner ? (
+          <div data-shell="banner" className="relative">
+            {banner}
+          </div>
+        ) : null}
+
+        {breadcrumbs.length || pageFavourite ? (
+          <div
+            data-shell="crumbs"
+            className="relative flex min-h-9 min-w-0 items-center gap-1 px-4 md:px-6 lg:px-8 print:hidden"
+          >
+            {breadcrumbs.length ? (
+              <Breadcrumbs label={labels.breadcrumbs} crumbs={breadcrumbs} Link={Link} />
+            ) : null}
+            {pageFavourite ? (
+              <button
+                type="button"
+                data-shell="page-favourite"
+                aria-pressed={pageFavourite.active}
+                aria-label={pageFavourite.label}
+                title={pageFavourite.label}
+                onClick={pageFavourite.onToggle}
+                className={`${TOP_BUTTON} -my-1 size-9 ${pageFavourite.active ? "text-fg-accent-strong" : "text-fg-muted"}`}
+              >
+                <IconSwap on={pageFavourite.active} from={<StarIcon />} to={<StarIcon filled />} />
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         <main
+          ref={main}
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 flex-1 px-4 py-6 outline-none md:px-6 lg:px-8"
+          className="relative min-w-0 flex-1 px-4 pt-1 pb-10 outline-none md:px-6 lg:px-8"
         >
           {children}
         </main>
@@ -590,27 +665,26 @@ function SidebarSection({
     );
   }
 
+  const tone = section.icon ? NAV_TONES[section.icon] : undefined;
+
   if (rail) {
     return (
-      <li>
+      <li data-tone={tone}>
         <Tooltip content={section.label} side="right">
           <button
             type="button"
             data-section={section.id}
+            data-within={hasCurrent ? "true" : undefined}
+            data-glide={hasCurrent ? "on" : undefined}
             aria-label={section.label}
             onClick={onRailPick}
-            className={
-              "relative flex h-10 w-full items-center justify-center rounded-md " +
-              (hasCurrent
-                ? "bg-surface-inverse-active text-fg-inverse-accent"
-                : "text-fg-inverse-muted hover:bg-surface-inverse-hover hover:text-fg-inverse")
-            }
+            className="n9-row justify-center px-0"
           >
-            <SectionIcon name={section.icon} />
+            <NavTile icon={section.icon} />
             {attention > 0 ? (
               <span
                 aria-hidden="true"
-                className="absolute end-2 top-2 size-2 rounded-full bg-[var(--n9-text-danger)]"
+                className="absolute end-3 top-1.5 size-2.5 rounded-full border-2 border-surface bg-surface-inverse"
               />
             ) : null}
           </button>
@@ -620,35 +694,32 @@ function SidebarSection({
   }
 
   return (
-    <li>
+    <li data-tone={tone}>
       <button
         type="button"
         data-section={section.id}
+        data-within={hasCurrent ? "true" : undefined}
+        data-glide={hasCurrent ? "on" : undefined}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={
-          "flex h-9 w-full items-center gap-3 rounded-md px-3 text-start text-sm font-medium " +
-          (hasCurrent
-            ? "text-fg-inverse"
-            : "text-fg-inverse-muted hover:bg-surface-inverse-hover hover:text-fg-inverse")
-        }
+        className="n9-row"
       >
-        <SectionIcon name={section.icon} />
+        <NavTile icon={section.icon} />
         <span className="min-w-0 flex-1 truncate">{section.label}</span>
         {!open && attention > 0 && attentionLabel ? (
           <NavBadge badge={{ count: attention, label: attentionLabel }} />
         ) : null}
         <span
           aria-hidden="true"
-          className={`inline-flex shrink-0 transition-transform duration-[var(--n9-motion-duration-fast)] ${open ? "" : "-rotate-90 rtl:rotate-90"}`}
+          className={`inline-flex shrink-0 text-fg-muted transition-transform duration-[var(--n9-motion-duration-glide)] ease-standard ${open ? "" : "-rotate-90 rtl:rotate-90"}`}
         >
           <ChevronDownIcon />
         </span>
       </button>
-      <ul id={panelId} hidden={!open} className="mt-0.5 mb-1 flex flex-col gap-0.5">
+      <ul id={panelId} hidden={!open} className="n9-pages">
         {section.items.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="last:pb-1.5">
             <SidebarLink item={item} nested Link={Link} onNavigate={onNavigate} />
           </li>
         ))}
@@ -657,7 +728,7 @@ function SidebarSection({
   );
 }
 
-/** A page link in the sidebar: yellow indicator when current, lock glyph when gated. */
+/** A page link in the sidebar: the pill (or a rule, under a section) when current, a lock when gated. */
 function SidebarLink({
   item,
   icon,
@@ -673,28 +744,25 @@ function SidebarLink({
   Link: ShellLinkComponent;
   onNavigate: () => void;
 }) {
+  const glyph = item.icon ?? icon;
   const link = (
     <Link
       href={item.href}
       aria-current={item.current ? "page" : undefined}
       data-locked={item.locked ? "true" : undefined}
+      data-glide={item.current && !nested ? "on" : undefined}
+      data-tone={!nested && glyph ? NAV_TONES[glyph] : undefined}
       aria-label={rail ? item.label : undefined}
       onClick={onNavigate}
-      className={
-        "relative flex min-h-9 items-center gap-3 rounded-md text-sm " +
-        (rail ? "h-10 justify-center px-0 " : nested ? "py-1.5 ps-11 pe-3 " : "px-3 py-1.5 ") +
-        (item.current
-          ? "bg-surface-inverse-active font-medium text-fg-inverse before:absolute before:inset-y-1.5 before:start-0 before:w-0.5 before:rounded-full before:bg-surface-accent"
-          : "text-fg-inverse-muted hover:bg-surface-inverse-hover hover:text-fg-inverse")
-      }
+      className={nested ? "n9-page" : cn("n9-row", rail && "justify-center px-0")}
     >
-      {nested ? null : <SectionIcon name={item.icon ?? icon} />}
+      {nested ? null : <NavTile icon={glyph} />}
       {rail ? null : (
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate">{item.label}</span>
           {/* Touch users don't hover: in the drawer the explanation is written out. */}
           {item.locked ? (
-            <span className="text-xs text-fg-inverse-muted lg:sr-only">
+            <span className="text-xs font-normal text-fg-muted lg:sr-only">
               <span className="sr-only">: </span>
               {item.locked.label}
             </span>
@@ -703,7 +771,7 @@ function SidebarLink({
       )}
       {rail ? null : <NavBadge badge={item.badge} />}
       {item.locked && !rail ? (
-        <span className="shrink-0 text-fg-inverse-muted">
+        <span className="shrink-0 text-fg-subtle">
           <LockIcon />
         </span>
       ) : null}
@@ -722,14 +790,12 @@ function SidebarLink({
 /** Favourites / recently visited: a small titled list in the sidebar. */
 function SidebarList({
   heading,
-  icon,
   items,
   Link,
   onNavigate,
   dataShell,
 }: {
   heading?: string;
-  icon: NavIconName;
   items: ShellNavItem[];
   Link: ShellLinkComponent;
   onNavigate: () => void;
@@ -740,23 +806,26 @@ function SidebarList({
     <section
       data-shell={dataShell}
       aria-labelledby={heading ? headingId : undefined}
-      className="my-2"
+      className={
+        dataShell === "recent"
+          ? "mt-3 border-t border-[var(--n9-border-base)] pt-3"
+          : "mb-3 border-b border-[var(--n9-border-base)] pb-3"
+      }
     >
       {heading ? (
-        <p
-          id={headingId}
-          className="flex items-center gap-2 px-3 pb-1 text-xs font-semibold tracking-wide text-fg-inverse-muted uppercase"
-        >
-          <span aria-hidden="true" className="inline-flex size-4 [&_svg]:size-4">
-            <SectionIcon name={icon} />
-          </span>
+        <p id={headingId} className="px-[1.125rem] pb-1 text-xs font-semibold text-fg-subtle">
           {heading}
         </p>
       ) : null}
-      <ul className="flex flex-col gap-0.5">
+      <ul className="flex flex-col">
         {items.map((item) => (
           <li key={item.id}>
-            <SidebarLink item={item} nested Link={Link} onNavigate={onNavigate} />
+            <SidebarLink
+              item={{ ...item, current: false }}
+              nested
+              Link={Link}
+              onNavigate={onNavigate}
+            />
           </li>
         ))}
       </ul>
@@ -820,7 +889,7 @@ function NotificationBell({ label, count = 0, onOpen }: AppShellProps["notificat
     <button
       type="button"
       data-shell="notifications"
-      className={`${TOP_BUTTON} relative`}
+      className={TOP_BUTTON}
       aria-label={label}
       onClick={onOpen}
     >
@@ -828,7 +897,7 @@ function NotificationBell({ label, count = 0, onOpen }: AppShellProps["notificat
       {count > 0 ? (
         <span
           aria-hidden="true"
-          className="absolute end-1.5 top-1.5 min-w-4 rounded-full bg-surface-accent px-1 text-center text-xs leading-4 font-semibold text-fg-on-accent tabular-nums"
+          className="absolute end-0.5 top-1 min-w-[1.1875rem] rounded-full bg-surface-inverse px-1 text-center text-xs leading-[1.1875rem] font-semibold text-fg-inverse tabular-nums"
         >
           {count > 99 ? "99+" : count}
         </span>
@@ -896,14 +965,14 @@ function UserMenu({ label, name, detail, initials, items, appearance }: AppShell
   };
 
   const itemClass =
-    "flex min-h-10 w-full items-center gap-2 px-3 text-start text-sm hover:bg-surface-muted focus:bg-surface-muted";
+    "flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-start text-sm outline-none hover:bg-surface-muted focus:bg-surface-muted";
 
   return (
     <div ref={root} data-shell="user-menu" className="relative">
       <button
         ref={button}
         type="button"
-        className={`${TOP_BUTTON} rounded-full`}
+        className={TOP_BUTTON}
         aria-label={label}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -916,7 +985,7 @@ function UserMenu({ label, name, detail, initials, items, appearance }: AppShell
           }
         }}
       >
-        <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-inverse text-xs font-semibold text-fg-inverse ring-1 ring-border">
+        <span className="inline-flex size-[2.375rem] items-center justify-center rounded-full bg-surface-inverse text-xs font-semibold text-fg-inverse">
           {/* Initials are a decorative avatar (generated content); the name is `label`. */}
           {initials ? (
             <span
@@ -936,13 +1005,13 @@ function UserMenu({ label, name, detail, initials, items, appearance }: AppShell
         aria-label={label}
         hidden={!open}
         onKeyDown={onMenuKey}
-        className="absolute end-0 top-full z-50 mt-1 min-w-60 rounded-lg border border-border bg-surface py-1 text-fg shadow-elevation-2 [&_:focus-visible]:outline-border-focus"
+        className="n9-pop absolute end-0 top-full z-50 mt-2 min-w-64 rounded-lg bg-surface p-1.5 text-fg shadow-elevation-3"
       >
         {name ? (
           <li
             role="none"
             data-shell="user-identity"
-            className="border-b border-border-subtle px-3 py-2 text-sm"
+            className="mb-1 border-b border-border-subtle px-3 pt-1.5 pb-2.5 text-sm"
           >
             <span className="block truncate font-semibold">{name}</span>
             {detail ? <span className="block truncate text-xs text-fg-muted">{detail}</span> : null}

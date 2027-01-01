@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Rosette } from "../craft/Rosette";
 import { cn } from "../primitives/cn";
 import { Illustration, type IllustrationName } from "./illustrations";
 
@@ -21,7 +22,8 @@ export const MAX_EMPTY_STATE_ACTIONS = 3;
 
 /**
  * Empty state (A-10-T12): the one "nothing here yet" design for every list — illustration, what
- * belongs here, and 1–3 ways to start (e.g. "New contact", "Import contacts").
+ * belongs here, and 1–3 ways to start (e.g. "New contact", "Import contacts"). Z-03: a blank note
+ * in the page's colour, engraved and ready to be written on, instead of a hole in the page.
  */
 export function EmptyState({
   title,
@@ -42,13 +44,20 @@ export function EmptyState({
     <div
       data-state="empty"
       className={cn(
-        "flex flex-col items-center text-center",
-        compact ? "gap-2 p-6" : "gap-3 px-6 py-12",
+        "relative flex flex-col items-start justify-center overflow-hidden text-start text-tone-ink",
+        compact
+          ? "min-h-32 gap-1.5 rounded-[1.125rem] bg-tone-wash px-6 py-6"
+          : "min-h-64 gap-3 rounded-[1.375rem] bg-tone-tint px-7 py-10 md:px-10",
         className,
       )}
     >
+      <Rosette
+        className={
+          compact ? "-end-16 -bottom-24 size-60 opacity-60" : "-end-24 -bottom-40 size-[28rem]"
+        }
+      />
       {illustration ? (
-        <div className="mb-1">
+        <div className="relative mb-1">
           {typeof illustration === "string" ? (
             <Illustration name={illustration as IllustrationName} />
           ) : (
@@ -56,10 +65,17 @@ export function EmptyState({
           )}
         </div>
       ) : null}
-      <Heading className="text-lg font-semibold text-fg">{title}</Heading>
-      {body ? <div className="max-w-md text-sm text-fg-muted">{body}</div> : null}
+      <Heading
+        className={cn(
+          "figure relative max-w-[26ch] text-balance",
+          compact ? "text-lg" : "text-2xl leading-tight",
+        )}
+      >
+        {title}
+      </Heading>
+      {body ? <div className="relative max-w-[52ch] text-sm">{body}</div> : null}
       {actions.length ? (
-        <div className="mt-2 flex flex-wrap justify-center gap-2">
+        <div className="relative mt-2 flex flex-wrap gap-2">
           {actions.slice(0, MAX_EMPTY_STATE_ACTIONS)}
         </div>
       ) : null}

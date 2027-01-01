@@ -185,7 +185,7 @@ export function MaskedField({
         {revealed ? (
           <span
             aria-hidden="true"
-            className="absolute bottom-0 start-0 h-0.5 bg-accent transition-[width]"
+            className="absolute bottom-0 start-0 h-0.5 bg-surface-accent transition-[width]"
             style={{ width: `${(100 * left) / seconds}%` }}
             data-countdown=""
           />

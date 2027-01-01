@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Rosette } from "../craft/Rosette";
 import { cn } from "../primitives/cn";
 
 /**
@@ -9,6 +10,10 @@ import { cn } from "../primitives/cn";
  * know nothing about the CMS; `frontend/src/website/cms/BlockRenderer.tsx` maps each block of a
  * page to one of them. Original Numo9 design: yellow is a surface with black text, never text on
  * white (A-10-T04 contrast rules).
+ *
+ * Z-03: the blocks take the tone of the page they stand on (`data-tone` above them: a product page
+ * wears its product's colour). The editor's three tones read as: `light` = the page, `dark` = the
+ * page's strong note, `brand` = the yellow band. Nothing is set on black any more.
  */
 
 export type WebTone = "light" | "dark" | "brand";
@@ -27,14 +32,10 @@ export interface WebImage {
   sizes?: string;
 }
 
-/** Typography of sanitised rich text (headings, paragraphs, lists, links, tables). */
-const RICH =
-  "[&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-5 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-fg-link [&_a]:underline [&_blockquote]:border-s-4 [&_blockquote]:border-border-accent [&_blockquote]:ps-4 [&_table]:mt-4 [&_td]:border [&_td]:border-border [&_td]:p-2 [&_th]:border [&_th]:border-border [&_th]:p-2";
-
 const TONES: Record<WebTone, string> = {
   light: "bg-surface text-fg",
-  dark: "bg-surface-inverse text-fg-inverse",
-  brand: "bg-surface-accent text-fg-on-accent",
+  dark: "bg-tone-note text-tone-ink",
+  brand: "n9-sun-band",
 };
 
 function Band({
@@ -55,9 +56,12 @@ function Band({
       id={id}
       aria-labelledby={labelledBy}
       data-tone={tone}
-      className={cn(TONES[tone], "px-4 py-12 md:px-8 md:py-16", className)}
+      className={cn("relative overflow-clip", TONES[tone], className)}
     >
-      <div className="mx-auto max-w-6xl">{children}</div>
+      {tone === "light" ? null : (
+        <Rosette className="-end-40 -top-72 size-[60rem] max-md:size-[36rem]" />
+      )}
+      <div className="n9-site-in py-14 md:py-20 lg:py-24">{children}</div>
     </section>
   );
 }
@@ -71,19 +75,15 @@ function ActionLink({
   primary: boolean;
   tone?: WebTone;
 }) {
-  const style = primary
-    ? tone === "brand"
-      ? "bg-surface-inverse text-fg-inverse"
-      : "bg-surface-accent text-fg-on-accent"
-    : tone === "light"
-      ? "border border-border-strong text-fg"
-      : "border border-current";
   return (
     <a
       href={link.href}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-md px-5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2",
-        style,
+        "n9-site-button",
+        primary
+          ? "bg-surface-inverse text-fg-inverse hover:bg-surface-inverse-hover"
+          : "inset-ring-2 inset-ring-current",
+        !primary && tone === "light" && "hover:bg-tone-note",
       )}
     >
       {link.label}
@@ -102,7 +102,7 @@ function Actions({
 }) {
   if (!primary && !secondary) return null;
   return (
-    <div className="mt-6 flex flex-wrap gap-3">
+    <div className="mt-8 flex flex-wrap gap-3">
       {primary ? <ActionLink link={primary} primary tone={tone} /> : null}
       {secondary ? <ActionLink link={secondary} primary={false} tone={tone} /> : null}
     </div>
@@ -129,7 +129,7 @@ function Picture({
       height={image.height}
       loading={loading}
       decoding="async"
-      className={cn("h-auto max-w-full rounded-lg", className)}
+      className={cn("h-auto max-w-full rounded-2xl", className)}
     />
   );
   if (!image.avifSrcSet) return img;
@@ -151,6 +151,8 @@ export interface HeroBlockProps {
   primary: WebLink;
   secondary?: WebLink;
   image?: WebImage;
+  /** Stands beside the words when there is no image (the website's own picture of the product). */
+  aside?: ReactNode;
   tone?: WebTone;
   /** The first block of a page is its h1 (the page title stays for screen readers otherwise). */
   level?: 1 | 2;
@@ -164,27 +166,44 @@ export function HeroBlock({
   primary,
   secondary,
   image,
+  aside,
   tone = "light",
   level = 2,
 }: HeroBlockProps) {
   const Heading = level === 1 ? "h1" : "h2";
   const headingId = id ? `${id}-heading` : undefined;
+  const beside = image ? <Picture image={image} loading="eager" /> : aside;
   return (
-    <Band tone={tone} id={id} labelledBy={headingId}>
-      <div className={cn("grid items-center gap-8", image && "md:grid-cols-2")}>
-        <div>
-          {eyebrow ? (
-            <p className="text-sm font-semibold uppercase tracking-wide">{eyebrow}</p>
-          ) : null}
-          <Heading id={headingId} className="mt-2 text-4xl font-bold md:text-5xl">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      data-tone={tone}
+      data-foot={beside ? "true" : undefined}
+      className={cn("n9-site-hero overflow-clip text-fg", tone === "brand" && "n9-sun-band")}
+    >
+      {tone === "brand" ? <Rosette className="-end-40 -top-72 size-[60rem]" /> : null}
+      <div
+        className={cn(
+          "n9-site-in relative grid items-end gap-x-16 gap-y-12 pt-10 md:pt-14",
+          beside ? "pb-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pb-0" : "pb-14 md:pb-20",
+        )}
+      >
+        <div className={beside ? "lg:pt-6 lg:pb-44" : undefined}>
+          {eyebrow ? <p className="text-lg font-semibold text-tone-ink">{eyebrow}</p> : null}
+          <Heading
+            id={headingId}
+            className="site-title mt-2 max-w-[18ch] text-4xl leading-[1.05] md:text-5xl xl:text-6xl"
+          >
             {heading}
           </Heading>
-          {subheading ? <p className="mt-4 max-w-2xl text-lg">{subheading}</p> : null}
+          {subheading ? (
+            <p className="mt-6 max-w-[36rem] text-xl text-pretty">{subheading}</p>
+          ) : null}
           <Actions primary={primary} secondary={secondary} tone={tone} />
         </div>
-        {image ? <Picture image={image} loading="eager" /> : null}
+        {beside}
       </div>
-    </Band>
+    </section>
   );
 }
 
@@ -204,6 +223,9 @@ export interface FeatureGridBlockProps {
   items: FeatureItem[];
 }
 
+/** Heading of a block. */
+const TITLE = "site-title max-w-[22ch] text-4xl leading-[1.06] md:text-5xl";
+
 const COLUMNS = {
   2: "md:grid-cols-2",
   3: "md:grid-cols-3",
@@ -221,27 +243,23 @@ export function FeatureGridBlock({
   return (
     <Band id={id} labelledBy={headingId}>
       {heading ? (
-        <h2 id={headingId} className="text-3xl font-bold">
+        <h2 id={headingId} className={TITLE}>
           {heading}
         </h2>
       ) : null}
-      {intro ? <p className="mt-3 max-w-3xl text-fg-muted">{intro}</p> : null}
-      <ul className={cn("mt-8 grid gap-6", COLUMNS[columns])}>
+      {intro ? <p className="mt-4 max-w-3xl text-xl text-fg-muted">{intro}</p> : null}
+      <ul className={cn("mt-9 grid gap-4", COLUMNS[columns])}>
         {items.map((item) => (
-          <li key={item.title} className="rounded-lg border border-border p-5">
-            {item.icon ? (
-              <span
-                aria-hidden="true"
-                data-icon={item.icon}
-                className="mb-3 inline-block size-8 rounded-md bg-surface-accent"
-              />
-            ) : null}
-            <h3 className="text-lg font-semibold">{item.title}</h3>
-            <p className="mt-2 text-fg-muted">{item.body}</p>
+          <li
+            key={item.title}
+            className="flex flex-col rounded-[1.25rem] bg-tone-tint p-6 text-tone-ink md:p-7"
+          >
+            <h3 className="site-title text-2xl leading-tight">{item.title}</h3>
+            <p className="mt-2.5 text-lg leading-snug">{item.body}</p>
             {item.link ? (
               <a
                 href={item.link.href}
-                className="mt-3 inline-block font-semibold text-fg-link underline"
+                className="mt-auto inline-flex min-h-11 items-end pt-4 font-semibold underline"
               >
                 {item.link.label}
               </a>
@@ -279,24 +297,29 @@ export function ProductHighlightBlock({
   const headingId = id ? `${id}-heading` : undefined;
   return (
     <Band id={id} labelledBy={headingId}>
-      <div className={cn("grid items-center gap-8", image && "md:grid-cols-2")}>
+      <div className={cn("grid items-center gap-x-16 gap-y-10", image && "md:grid-cols-2")}>
         <div className={cn(image && imageSide === "left" && "md:order-2")}>
-          <p className="inline-block rounded-sm bg-surface-accent px-2 py-1 text-sm font-semibold text-fg-on-accent">
+          <p className="inline-block rounded-lg bg-tone-note px-3 py-1.5 font-semibold text-tone-ink">
             {productLabel}
           </p>
-          <h2 id={headingId} className="mt-3 text-3xl font-bold">
+          <h2 id={headingId} className={cn(TITLE, "mt-4")}>
             {heading}
           </h2>
-          {body ? <p className="mt-3 text-fg-muted">{body}</p> : null}
+          {body ? <p className="mt-4 text-xl text-fg-muted">{body}</p> : null}
           {bullets && bullets.length > 0 ? (
-            <ul className="mt-4 list-disc space-y-1 ps-5">
+            <ul className="mt-6 text-lg">
               {bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
+                <li key={bullet} className="border-t border-border py-3">
+                  {bullet}
+                </li>
               ))}
             </ul>
           ) : null}
           {link ? (
-            <a href={link.href} className="mt-5 inline-block font-semibold text-fg-link underline">
+            <a
+              href={link.href}
+              className="mt-4 inline-flex min-h-11 items-center font-semibold underline"
+            >
               {link.label}
             </a>
           ) : null}
@@ -330,13 +353,11 @@ export function ComparisonBlock({
   return (
     <Band id={id}>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-start">
-          {heading ? (
-            <caption className="mb-4 text-start text-3xl font-bold">{heading}</caption>
-          ) : null}
+        <table className="w-full border-separate border-spacing-0 text-start text-lg">
+          {heading ? <caption className={cn(TITLE, "mb-7 text-start")}>{heading}</caption> : null}
           <thead>
             <tr>
-              <th scope="col" className="border-b border-border-strong p-3">
+              <th scope="col" className="rounded-ss-2xl bg-tone-tint p-4">
                 <span className="sr-only">{labels.feature}</span>
               </th>
               {columns.map((column) => (
@@ -345,7 +366,7 @@ export function ComparisonBlock({
                   scope="col"
                   data-highlight={column.highlight ? "true" : undefined}
                   className={cn(
-                    "border-b border-border-strong p-3",
+                    "bg-tone-tint p-4 font-semibold last:rounded-se-2xl",
                     column.highlight && "bg-surface-accent text-fg-on-accent",
                   )}
                 >
@@ -357,11 +378,11 @@ export function ComparisonBlock({
           <tbody>
             {rows.map((row) => (
               <tr key={row.label}>
-                <th scope="row" className="border-b border-border p-3 font-medium">
+                <th scope="row" className="border-b border-border p-4 text-start font-normal">
                   {row.label}
                 </th>
                 {row.values.map((value, index) => (
-                  <td key={index} className="border-b border-border p-3">
+                  <td key={index} className="border-b border-border p-4">
                     {typeof value === "boolean" ? (
                       <>
                         <span aria-hidden="true">{value ? "✓" : "—"}</span>
@@ -377,7 +398,7 @@ export function ComparisonBlock({
           </tbody>
         </table>
       </div>
-      {note ? <p className="mt-3 text-sm text-fg-muted">{note}</p> : null}
+      {note ? <p className="mt-4 text-fg-muted">{note}</p> : null}
     </Band>
   );
 }
@@ -405,14 +426,17 @@ export function PricingEmbedBlock({
   return (
     <Band id={id} labelledBy={headingId}>
       {heading ? (
-        <h2 id={headingId} className="text-3xl font-bold">
+        <h2 id={headingId} className={TITLE}>
           {heading}
         </h2>
       ) : null}
-      {intro ? <p className="mt-3 text-fg-muted">{intro}</p> : null}
+      {intro ? <p className="mt-4 max-w-3xl text-xl text-fg-muted">{intro}</p> : null}
       <div className="mt-8" data-pricing-slot>
         {children ?? (
-          <a href={fallback.href} className="font-semibold text-fg-link underline">
+          <a
+            href={fallback.href}
+            className="n9-site-button bg-surface-inverse text-fg-inverse hover:bg-surface-inverse-hover"
+          >
             {fallback.label}
           </a>
         )}
@@ -436,20 +460,18 @@ export function FaqBlock({ id, heading, items }: FaqBlockProps) {
   return (
     <Band id={id} labelledBy={headingId}>
       {heading ? (
-        <h2 id={headingId} className="text-3xl font-bold">
+        <h2 id={headingId} className={TITLE}>
           {heading}
         </h2>
       ) : null}
-      <div className="mt-6 divide-y divide-border border-y border-border">
+      <div className="n9-faq mt-8 max-w-4xl divide-y divide-border border-y border-border">
         {items.map((item) => (
-          <details key={item.question} className="group py-4">
-            <summary className="cursor-pointer list-none text-lg font-semibold focus-visible:outline-2">
+          <details key={item.question}>
+            <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-5 rounded-md py-3 text-xl font-semibold [&::-webkit-details-marker]:hidden">
               {item.question}
+              <span aria-hidden="true" className="n9-faq-sign" />
             </summary>
-            <div
-              className={cn(RICH, "mt-3 text-fg-muted")}
-              dangerouslySetInnerHTML={{ __html: item.answerHtml }}
-            />
+            <div className="n9-prose pb-6" dangerouslySetInnerHTML={{ __html: item.answerHtml }} />
           </details>
         ))}
       </div>
@@ -471,13 +493,17 @@ export interface CtaBlockProps {
 export function CtaBlock({ id, heading, body, primary, secondary, tone = "brand" }: CtaBlockProps) {
   const headingId = id ? `${id}-heading` : undefined;
   return (
-    <Band tone={tone} id={id} labelledBy={headingId} className="text-center">
-      <h2 id={headingId} className="text-3xl font-bold">
-        {heading}
-      </h2>
-      {body ? <p className="mx-auto mt-3 max-w-2xl text-lg">{body}</p> : null}
-      <div className="flex justify-center">
-        <Actions primary={primary} secondary={secondary} tone={tone} />
+    <Band tone={tone} id={id} labelledBy={headingId}>
+      <div className="relative flex flex-col gap-x-12 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 id={headingId} className={cn(TITLE, "max-w-[18ch] xl:text-6xl")}>
+            {heading}
+          </h2>
+          {body ? <p className="mt-4 max-w-2xl text-xl">{body}</p> : null}
+        </div>
+        <div className="shrink-0">
+          <Actions primary={primary} secondary={secondary} tone={tone} />
+        </div>
       </div>
     </Band>
   );
@@ -494,7 +520,7 @@ export interface RichTextBlockProps {
 export function RichTextBlock({ id, html }: RichTextBlockProps) {
   return (
     <Band id={id}>
-      <div className={cn(RICH, "max-w-3xl")} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="n9-prose" dangerouslySetInnerHTML={{ __html: html }} />
     </Band>
   );
 }
@@ -515,7 +541,7 @@ export function ImageBlock({ id, image, caption, width = "content" }: ImageBlock
     <Band id={id}>
       <figure className={cn("mx-auto", WIDTHS[width])}>
         <Picture image={image} className="w-full" />
-        {caption ? <figcaption className="mt-2 text-sm text-fg-muted">{caption}</figcaption> : null}
+        {caption ? <figcaption className="mt-3 text-fg-muted">{caption}</figcaption> : null}
       </figure>
     </Band>
   );

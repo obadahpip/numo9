@@ -5,8 +5,6 @@ import { vi } from "vitest";
 import { expectNoAxeViolations } from "../test/axe";
 import {
   BarChart,
-  barPath,
-  CHART_SERIES,
   chartTicks,
   formatAxisMoney,
   LineChart,
@@ -31,7 +29,7 @@ const labels: ChartLabels = {
 };
 
 const axisLabels = (container: HTMLElement) =>
-  [...container.querySelectorAll("[data-tick] text")].map((t) => t.textContent);
+  [...container.querySelectorAll("[data-tick]")].map((t) => t.textContent);
 
 describe("chart scale (K-05-T08)", () => {
   it("always includes zero and uses nice steps", () => {
@@ -57,12 +55,6 @@ describe("chart scale (K-05-T08)", () => {
     expect(formatAxisMoney(5000, "fr-CA").replace(/\s/g, " ")).toBe("5 k $");
     expect(formatAxisMoney(-0, "en-CA")).toBe("$0");
   });
-
-  it("rounds bars only at their data end", () => {
-    expect(barPath(10, 20, 100, 40)).toBe("M10,100V44Q10,40 14,40H26Q30,40 30,44V100Z");
-    expect(barPath(10, 20, 100, 160)).toBe("M10,100V156Q10,160 14,160H26Q30,160 30,156V100Z");
-    expect(barPath(10, 20, 100, 100)).toBe(""); // a zero bar draws nothing above the zero line
-  });
 });
 
 describe("BarChart (K-05-T08)", () => {
@@ -77,11 +69,11 @@ describe("BarChart (K-05-T08)", () => {
     );
     expect(axisLabels(container)).toEqual(["$0", "$1"]);
     expect(container.textContent).not.toMatch(/—|–k|-k|\bk\b/);
-    expect(container.querySelectorAll("path")).toHaveLength(0);
-    expect(screen.getByRole("img", { name: "Cash in and out" })).toBeInTheDocument();
+    expect(container.querySelectorAll("[data-bar]")).toHaveLength(0);
+    expect(screen.getByRole("group", { name: "Cash in and out" })).toBeInTheDocument();
   });
 
-  it("draws two series with the fixed colours, a legend and exact tooltips", () => {
+  it("draws the second series in outline, and reads out the month in focus", async () => {
     const { container } = render(
       <BarChart
         categories={months}
@@ -93,18 +85,36 @@ describe("BarChart (K-05-T08)", () => {
         ]}
       />,
     );
-    expect(container.querySelector("[data-series=in]")).toHaveAttribute("fill", CHART_SERIES[0]);
-    expect(container.querySelector("[data-series=out]")).toHaveAttribute("fill", CHART_SERIES[1]);
-    const legend = container.querySelector("[data-chart-legend]") as HTMLElement;
-    expect(
-      within(legend)
-        .getAllByRole("listitem")
-        .map((li) => li.textContent),
-    ).toEqual(["Money in", "Money out"]);
-    const bar = container.querySelector("[data-bar='in:06'] title");
-    expect(bar).toHaveTextContent("Money in, Jun: $1,250.00");
-    expect(container.querySelector("[data-bar='in:07'] path")).toBeNull(); // zero: no bar
+    const looks = (key: string) => container.querySelector(`[data-series=${key}]`);
+    expect(looks("in")).toHaveAttribute("data-look", "solid");
+    expect(looks("out")).toHaveAttribute("data-look", "outline");
+    expect(container.querySelector("[data-bar='in:07']")).toBeNull(); // zero: no bar
     expect(axisLabels(container)).toEqual(["$0", "$500", "$1K", "$1.5K"]);
+    // it opens on the last month with a figure
+    const readout = container.querySelector("[data-chart-legend]") as HTMLElement;
+    expect(container.querySelector("[data-chart-focus]")).toHaveTextContent("Aug");
+    expect(within(readout).getByText("$900.50")).toBeInTheDocument();
+    const june = screen.getByRole("button", { name: "Jun: Money in $1,250.00, Money out $400.00" });
+    expect(june).toHaveAttribute("aria-pressed", "false");
+    await userEvent.hover(june);
+    expect(june).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector("[data-chart-focus]")).toHaveTextContent("Jun");
+    expect(within(readout).getByText("$400.00")).toBeInTheDocument();
+  });
+
+  it("hangs a negative bar under the zero line", () => {
+    const { container } = render(
+      <BarChart
+        categories={months}
+        locale="en-CA"
+        labels={labels}
+        series={[{ key: "net", label: "Net", values: ["100", "-100", "0"] }]}
+      />,
+    );
+    const bar = (key: string) => container.querySelector(`[data-bar='net:${key}']`) as HTMLElement;
+    expect(bar("06").style.bottom).toBe("50%");
+    expect(bar("07")).toHaveAttribute("data-below", "true");
+    expect(bar("07").style.bottom).toBe("0%");
   });
 
   it("needs no legend for one series", () => {
@@ -130,7 +140,8 @@ describe("BarChart (K-05-T08)", () => {
       />,
     );
     expect(warn).toHaveBeenCalled();
-    expect(container.querySelectorAll("[data-series]")).toHaveLength(2);
+    const drawn = [...container.querySelectorAll("[data-series]")];
+    expect(new Set(drawn.map((bar) => bar.getAttribute("data-series"))).size).toBe(2);
     warn.mockRestore();
   });
 
@@ -151,9 +162,9 @@ describe("BarChart (K-05-T08)", () => {
       "Jul0,00 $",
       "Aug0,00 $",
     ]);
-    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.queryByRole("group")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Show chart" }));
-    expect(screen.getByRole("img", { name: "Cash in and out" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Cash in and out" })).toBeInTheDocument();
   });
 
   it("has no axe violations", async () => {

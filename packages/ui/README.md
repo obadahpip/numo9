@@ -2,13 +2,14 @@
 
 Numo9 design system (deliverable A-10). Every screen is built from this package.
 
-| Path                         | What it is                                                                                       |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| `tokens/tokens.json`         | Brand tokens, W3C DTCG format — the single source (also imported into Figma)                     |
-| `tokens/contrast-pairs.json` | Allowed text/background pairs, each ≥ 4.5:1                                                      |
-| `scripts/build-tokens.mjs`   | Generates `src/styles/tokens.css` (CSS variables) and `src/styles/theme.css` (Tailwind v4 theme) |
-| `src/styles/index.css`       | Package stylesheet: tokens, theme and base styles                                                |
-| `.storybook/`                | Storybook 8 (React + Vite, Tailwind, a11y addon)                                                 |
+| Path                                                  | What it is                                                                                       |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `tokens/tokens.json`                                  | Brand tokens, W3C DTCG format — the single source (also imported into Figma)                     |
+| `tokens/themes/light.json`, `tokens/note-tokens.json` | What the web changes and adds (Z-03): greys, type, radii and the product tones                   |
+| `tokens/contrast-pairs.json`                          | Allowed text/background pairs, each ≥ 4.5:1                                                      |
+| `scripts/build-tokens.mjs`                            | Generates `src/styles/tokens.css` (CSS variables) and `src/styles/theme.css` (Tailwind v4 theme) |
+| `src/styles/index.css`                                | Package stylesheet: tokens, theme and base styles                                                |
+| `.storybook/`                                         | Storybook 8 (React + Vite, Tailwind, a11y addon)                                                 |
 
 ```bash
 pnpm --filter @numo9/ui run tokens          # regenerate CSS after editing tokens.json
@@ -40,6 +41,7 @@ Docs: `docs/design/brand-tokens.md`.
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | Layout (`src/shell/`)              | `AppShell`, `Breadcrumbs`                                                                                                                                                                             | A-10-T05 |
 | Org switcher (`src/org-switcher/`) | `OrgSwitcher`, `searchOrganisations`, `recentOrganisations`                                                                                                                                           | A-01-T14 |
+| Look and movement (`src/craft/`)   | `Rosette`, `IconSwap`, `RollingText`, `RubberRail`, `NoteStrip`, `NavTile`, `useGlide`, `useStage`, tones (also as `@numo9/ui/craft`) — `docs/design/banknote-light.md`                               | Z-03     |
 | Primitives (`src/primitives/`)     | `Button`, `IconButton`, `Input`, `Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `Dialog`, `Drawer`, `Tooltip`, `ToastProvider`/`useToast` (Undo), `Tabs`, `Badge`, `StatusBadge`           | A-10-T06 |
 | Forms (`src/forms/`)               | `Form` (RHF + Zod), `Field`, `TextField`, `SelectField`, `CheckboxField`, `ErrorSummary`, `StickySaveBar`, `useUnsavedChangesGuard`                                                                   | A-10-T07 |
 | Formatting (`src/format/`)         | `formatMoney`, `formatDate`, `formatTime` (12/24 h), `formatDateTime`, `formatNumber`, `parseMoney`, `parseDate` (forgiving), calendar-date helpers (`addDays`, `addMonths`, `endOfMonth`, `todayIn`) | A-10-T08 |

@@ -8,8 +8,9 @@ import type { ShellLinkComponent } from "../shell/AppShell";
  * description and meta line, the page's primary action and its secondary actions, a back link for
  * record and form pages, and an optional row of contextual navigation (tabs, segmented control).
  *
- * Deliberately restrained: 24 px semibold title with tight tracking, no card, no shadow. The
- * breadcrumbs live in the shell's top bar, so the header does not repeat them.
+ * The title stands on the page's colour band (Z-03: the shell measures this header and ends the
+ * band under it), so the header itself has no card and no rule. The breadcrumbs sit above it in
+ * the shell, so the header does not repeat them.
  *
  * No user-visible text of its own: every string arrives through props.
  */
@@ -52,26 +53,27 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header data-component="page-header" className={cn("mb-6", className)}>
+    <header data-component="page-header" data-page-band="" className={cn("mb-9", className)}>
       {back ? (
         <Link
           href={back.href}
           data-page-back=""
-          className="mb-2 inline-flex items-center gap-1 rounded-sm text-sm text-fg-muted hover:text-fg"
+          className="group mb-1.5 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-fg-muted hover:text-fg"
         >
-          <span aria-hidden="true" className="rtl:-scale-x-100">
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-[var(--n9-motion-duration-base)] ease-enter group-hover:-translate-x-0.5 rtl:-scale-x-100"
+          >
             ←
           </span>
           {back.label}
         </Link>
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        <div className="min-w-0 flex-1">
+        {/* With little room left beside the title the actions go below it. */}
+        <div className="min-w-[min(100%,15rem)] flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1
-              id={titleId}
-              className="text-2xl font-semibold tracking-tight text-fg [overflow-wrap:anywhere]"
-            >
+            <h1 id={titleId} className="page-title max-w-full break-words">
               {title}
             </h1>
             {status ? <span className="shrink-0">{status}</span> : null}
@@ -153,8 +155,8 @@ export function PageSection({
               <Heading
                 id={headingId}
                 className={cn(
-                  "font-semibold tracking-tight text-fg",
-                  level === 2 ? "text-base" : "text-sm",
+                  "font-bold tracking-tight text-fg",
+                  level === 2 ? "text-xl" : "text-base",
                 )}
               >
                 {title}

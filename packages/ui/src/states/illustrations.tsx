@@ -5,7 +5,7 @@
 export type IllustrationName = "documents" | "contacts" | "organisations" | "search" | "inbox";
 
 const STROKE = "var(--n9-color-neutral-900)";
-const ACCENT = "var(--n9-color-brand-yellow)";
+const ACCENT = "var(--n9-surface-accent)";
 const PAPER = "var(--n9-color-neutral-0)";
 
 export function Illustration({ name }: { name: IllustrationName }) {
@@ -19,7 +19,7 @@ export function Illustration({ name }: { name: IllustrationName }) {
       focusable="false"
       data-illustration={name}
     >
-      <circle cx="48" cy="48" r="44" fill="var(--n9-color-yellow-50)" />
+      <circle cx="48" cy="48" r="44" fill="var(--n9-surface)" />
       {name === "documents" ? (
         <>
           <rect

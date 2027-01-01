@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type Density = "comfortable" | "compact";
 
 /** Row heights from the tokens (size.row.comfortable / size.row.compact). */
-export const ROW_HEIGHT: Record<Density, number> = { comfortable: 44, compact: 32 };
+export const ROW_HEIGHT: Record<Density, number> = { comfortable: 52, compact: 38 };
 
 export interface DataGridColumn<T> {
   id: string;
@@ -24,6 +24,8 @@ export interface DataGridColumn<T> {
   filterOptions?: { value: string; label: string }[];
   /** Included in the search box (default true for text columns). */
   searchable?: boolean;
+  /** Gets bigger while its row is open (the number, the amount) — see `renderDetails`. */
+  grows?: boolean;
 }
 
 /** Everything a saved view stores (A-10-T10 saved views hook; V-01 persists it server-side). */
@@ -71,4 +73,8 @@ export interface DataGridLabels {
   /** Live region after filtering, e.g. (143, 2000) → "143 of 2,000 organisations". */
   resultCount: (shown: number, total: number) => string;
   loading: string;
+  /** The button that opens a row in place, e.g. (row) → "Show INV-0042" (with `renderDetails`). */
+  openRow?: (rowLabel: string) => string;
+  /** The same button while the row is open, e.g. "Close INV-0042". */
+  closeRow?: (rowLabel: string) => string;
 }

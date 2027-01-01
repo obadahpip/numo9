@@ -66,7 +66,7 @@ export function Stepper({
         </p>
         <div aria-hidden="true" className="mt-2 h-1 overflow-hidden rounded-full bg-surface-muted">
           <div
-            className="h-full rounded-full bg-surface-accent transition-[width] duration-[var(--n9-motion-duration-slow)]"
+            className="h-full rounded-full bg-tone-deep transition-[width] duration-[var(--n9-motion-duration-slow)]"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -80,9 +80,9 @@ export function Stepper({
             <span
               aria-hidden="true"
               className={cn(
-                "inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums",
-                done && "bg-surface-inverse text-fg-inverse",
-                active && "bg-surface-accent text-fg-on-accent",
+                "figure inline-flex size-7 shrink-0 items-center justify-center rounded-full text-sm",
+                done && "bg-tone-deep text-surface",
+                active && "bg-tone-note text-tone-ink",
                 !done && !active && "border border-border-strong text-fg-subtle",
               )}
             >

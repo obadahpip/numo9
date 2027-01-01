@@ -1,6 +1,7 @@
 import { Canvas, Meta } from "@storybook/blocks";
 
 import * as Page from "../page/Page.stories";
+import * as Web from "../web-blocks/WebBlocks.stories";
 import { Do, DoDont, Dont } from "./DoDont";
 
 <Meta title="Guidelines/Page templates" />
@@ -20,7 +21,7 @@ style, one spacing rhythm, one place for the primary action — so every module 
 | `SettingsLayout`           | Settings sections                                              | grouped section navigation · header · content                                     |
 | `WizardPage` + `Stepper`   | pay runs, onboarding, tax preparation, period close, migration | stepper · step · Back / Next footer                                               |
 
-`PageHeader` is the one page header: a 24 px semibold `h1`, status, one-line description, meta
+`PageHeader` is the one page header: a 34 px `h1` in the display face, status, one-line description, meta
 facts, secondary actions then the primary action. `PageSection` titles a block — `plain` by
 default, `panel` only when the content is one object. `SegmentedControl` chooses between 2–5 short
 options (period, book, view).
@@ -48,6 +49,15 @@ options (period, book, view).
 ## Wizard
 
 <Canvas of={Page.Wizard} />
+
+## Website
+
+The public site is built from the blocks of `web-blocks`. Each block takes the tone of the product
+its page is about; the brand yellow stays for one closing call to action.
+
+<Canvas of={Web.Hero} />
+
+<Canvas of={Web.FeatureGrid} />
 
 <DoDont>
   <Do>

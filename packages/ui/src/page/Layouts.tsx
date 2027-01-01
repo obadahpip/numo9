@@ -2,6 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 
+import { useGlide } from "../craft/useGlide";
 import { cn } from "../primitives/cn";
 import type { ShellLinkComponent } from "../shell/AppShell";
 
@@ -123,7 +124,7 @@ export function FormSection({ title, description, children, className }: FormSec
       )}
     >
       <div className="min-w-0">
-        <h2 id={id} className="text-base font-semibold tracking-tight text-fg">
+        <h2 id={id} className="text-xl font-bold tracking-tight text-fg">
           {title}
         </h2>
         {description ? <p className="mt-1 text-sm text-fg-muted">{description}</p> : null}
@@ -211,7 +212,7 @@ export function ReportWorkspace({
       {controls ? (
         <div
           data-report-controls=""
-          className="mb-4 flex flex-wrap items-center gap-2 border-b border-border pb-4 print:hidden"
+          className="mb-4 flex flex-wrap items-center gap-2 print:hidden"
         >
           {controls}
         </div>
@@ -220,7 +221,7 @@ export function ReportWorkspace({
         <div
           data-report-book={bookTone}
           className={cn(
-            "mb-4 inline-flex w-fit items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium",
+            "mb-4 inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium",
             bookTone === "tax"
               ? "border-border-info bg-surface-info-subtle text-fg"
               : bookTone === "comparison"
@@ -288,11 +289,16 @@ export function SettingsLayout({
   const currentGroup = groups.find((group) => group.items.some((item) => item.current));
   const linkClass = (current?: boolean) =>
     cn(
-      "flex min-h-9 items-center rounded-md px-3 text-sm whitespace-nowrap",
+      "relative flex min-h-10 items-center rounded-[0.75rem] px-3.5 text-sm whitespace-nowrap",
       current
-        ? "bg-surface font-medium text-fg shadow-elevation-1 ring-1 ring-border"
+        ? "font-semibold text-fg group-[:not([data-glide-ready])]/settings:bg-tone-note max-lg:bg-tone-note"
         : "text-fg-muted hover:bg-surface-muted hover:text-fg",
     );
+  const { list, pill } = useGlide<HTMLDivElement>({
+    selector: 'a[aria-current="page"]',
+    remember: "settings",
+    watch: currentGroup?.items.find((item) => item.current)?.id,
+  });
   return (
     <div
       data-component="settings-layout"
@@ -302,10 +308,11 @@ export function SettingsLayout({
         aria-label={navLabel}
         className="min-w-0 lg:sticky lg:top-[calc(var(--n9-size-top-nav)+1.5rem)] lg:self-start"
       >
-        <div className="flex flex-col gap-5 max-lg:hidden">
+        <div ref={list} className="group/settings relative flex flex-col gap-5 max-lg:hidden">
+          <span ref={pill} aria-hidden="true" className="n9-glide rounded-[0.75rem] bg-tone-note" />
           {groups.map((group) => (
             <div key={group.id}>
-              <p className="px-3 pb-1 text-xs font-medium text-fg-subtle">{group.label}</p>
+              <p className="px-3.5 pb-1 text-xs font-medium text-fg-subtle">{group.label}</p>
               <ul className="flex flex-col gap-0.5">
                 {group.items.map((item) => (
                   <li key={item.id}>

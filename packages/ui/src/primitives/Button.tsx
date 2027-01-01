@@ -7,7 +7,8 @@ import { BUTTON_BASE } from "./buttonBase";
 import { cn } from "./cn";
 import { Spinner } from "./Spinner";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
+/** `chosen`: the option that is on, in a row of `secondary` ones (a filter, a view). */
+export type ButtonVariant = "primary" | "secondary" | "chosen" | "ghost" | "danger" | "link";
 export type ButtonSize = "md" | "sm";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -22,20 +23,23 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  // Black on yellow: the brand pair, 15.8:1 (A-10-T04).
+  // Black on yellow: the brand pair (A-10-T04). Yellow is the next action, nothing else (Z-03).
   primary:
     "bg-surface-accent text-fg-on-accent hover:bg-surface-accent-hover border border-transparent",
-  secondary: "bg-surface text-fg border border-border-strong hover:bg-surface-muted",
+  secondary:
+    "bg-surface text-fg border border-border hover:border-tone-line hover:bg-surface-muted",
+  chosen: "bg-tone-note text-tone-ink border border-transparent",
   ghost: "bg-transparent text-fg border border-transparent hover:bg-surface-muted",
-  danger: "bg-surface text-fg-danger border border-border-danger hover:bg-surface-danger-subtle",
+  danger:
+    "bg-surface text-fg-danger border border-border hover:border-border-danger hover:bg-surface-danger-subtle",
   link: "bg-transparent text-fg-link underline border border-transparent px-0",
 };
 
 const SIZES: Record<ButtonSize, string> = {
   // 44 px touch target on the default size (WCAG 2.5.5, Phase 0 UX principle 11); 36 px on wide
   // screens driven by a mouse or trackpad (Z-02-T03 density), where 44 px buttons look heavy.
-  md: "min-h-touch-target px-4 text-sm lg:pointer-fine:min-h-control-md",
-  sm: "min-h-8 px-3 text-xs",
+  md: "min-h-touch-target px-[1.125rem] text-sm lg:pointer-fine:min-h-control-md",
+  sm: "min-h-control-sm rounded-[0.625rem] px-3 text-xs",
 };
 
 /**

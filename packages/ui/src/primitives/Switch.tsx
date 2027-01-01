@@ -31,12 +31,12 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       aria-describedby={description ? `${switchId}-description` : props["aria-describedby"]}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent",
-        "bg-neutral-500 data-[state=checked]:bg-surface-inverse disabled:cursor-not-allowed disabled:opacity-50",
+        "bg-neutral-500 data-[state=checked]:bg-fg disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      <RadixSwitch.Thumb className="block size-5 rounded-full bg-surface shadow-elevation-1 transition-transform data-[state=checked]:translate-x-5 rtl:data-[state=checked]:-translate-x-5" />
+      <RadixSwitch.Thumb className="block size-5 rounded-full bg-surface shadow-elevation-1 transition-transform duration-[var(--n9-motion-duration-glide)] ease-standard data-[state=checked]:translate-x-5 rtl:data-[state=checked]:-translate-x-5" />
     </RadixSwitch.Root>
   );
   if (!label) return control;

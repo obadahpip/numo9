@@ -6,6 +6,7 @@
  * readers pronounce "Français" in French) and is a toggle button (`aria-pressed`). The app does
  * the switching (saves the profile, re-renders without a page load) and passes `busy` meanwhile.
  */
+import { useGlide } from "../craft/useGlide";
 import { cn } from "../primitives/cn";
 
 export interface LanguageOption {
@@ -36,15 +37,18 @@ export function LanguageSwitcher({
   busy = false,
   shortcut,
 }: LanguageSwitcherProps) {
+  const { list, pill } = useGlide<HTMLDivElement>({ watch: value });
   return (
     <div
+      ref={list}
       role="group"
       aria-label={label}
       aria-busy={busy || undefined}
       title={shortcut ? `${label} (${shortcut})` : label}
       data-shell="language"
-      className="inline-flex shrink-0 items-center rounded-md border border-border bg-surface-subtle p-0.5"
+      className="group relative inline-flex shrink-0 items-center rounded-[0.75rem] bg-tone-tint p-[3px]"
     >
+      <span ref={pill} aria-hidden="true" className="n9-glide rounded-[0.5625rem] bg-surface" />
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -53,15 +57,16 @@ export function LanguageSwitcher({
             type="button"
             lang={option.value}
             aria-pressed={active}
+            data-glide={active ? "on" : undefined}
             disabled={busy && !active}
             onClick={() => {
               if (!active) onChange(option.value);
             }}
             className={cn(
-              "min-h-8 min-w-9 rounded px-2 text-sm font-medium transition-colors",
+              "relative min-h-[2.125rem] min-w-[2.375rem] rounded-[0.5625rem] px-2 text-xs font-semibold text-fg",
               active
-                ? "bg-surface-inverse text-fg-inverse"
-                : "text-fg-muted hover:bg-surface-muted hover:text-fg disabled:opacity-60",
+                ? "group-[:not([data-glide-ready])]:bg-surface"
+                : "opacity-75 hover:opacity-100 disabled:opacity-50",
             )}
           >
             {/* The name is the language's full name; the short code is what shows. No aria-label,
