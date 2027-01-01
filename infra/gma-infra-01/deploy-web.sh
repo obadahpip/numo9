@@ -67,7 +67,8 @@ step "Upload"
 docker save numo9-frontend:test | gzip -1 | ssh "$SERVER" "cat > ~/$REMOTE_DIR/numo9-frontend.tar.gz"
 # The texts the console's Translations page shows; the copy there before is kept beside it.
 tar -czf - frontend/messages i18n | ssh "$SERVER" "cd ~/$REMOTE_DIR/repo &&
-  tar -czf ../catalogues-before.tar.gz frontend/messages i18n && tar -xzf - && chmod -R a+rwX frontend/messages i18n"
+  tar -czf ../catalogues-before.tar.gz frontend/messages i18n && tar -xzf - &&
+  { chmod -R a+rwX frontend/messages i18n 2>/dev/null || true; }"
 
 step "Server: restart the frontend"
 remote load
