@@ -21,8 +21,7 @@ export function statusUrl(env: Record<string, string | undefined> = process.env)
   }
 }
 
-const link =
-  "rounded-sm text-web-text-on-ink-muted hover:text-web-accent-on-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus-on-ink";
+const link = "inline-flex min-h-9 items-center rounded-sm hover:underline";
 
 /**
  * Website footer (Q-01-T08): products, Numo9, legal and help columns; status link; no cookies;
@@ -65,19 +64,21 @@ export function SiteFooter({
     },
   ];
   return (
-    <footer className="mt-auto bg-web-ink text-web-text-on-ink">
-      <div className="mx-auto w-full max-w-web-container px-5 py-14 md:px-8">
-        <div className="grid gap-10 md:grid-cols-[1fr_3fr]">
+    <footer data-tone="sun" className="mt-auto bg-web-wash text-web-text">
+      <div className="n9-site-in pt-14 pb-9">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2.6fr]">
           <div>
             <Logo />
-            <p className="mt-3 text-sm text-web-text-on-ink-muted">{fm(footerMessages.tagline)}</p>
+            <p className="mt-3 text-web-text-muted">{fm(footerMessages.tagline)}</p>
           </div>
           <nav aria-label={fm(footerMessages.label)}>
             <ul className="grid grid-cols-2 gap-8 md:grid-cols-4">
               {columns.map((column) => (
                 <li key={column.title.id}>
-                  <h2 className="text-sm font-bold text-web-text-on-ink">{fm(column.title)}</h2>
-                  <ul className="mt-3 grid gap-2 text-sm">
+                  <h2 className="font-sans text-base font-semibold tracking-normal">
+                    {fm(column.title)}
+                  </h2>
+                  <ul className="mt-1.5 text-web-text-muted">
                     {column.links.map((item) => (
                       <li key={item.href}>
                         {"external" in item && item.external ? (
@@ -97,11 +98,11 @@ export function SiteFooter({
             </ul>
           </nav>
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-web-rule-on-ink pt-6 text-xs text-web-text-on-ink-muted md:flex-row md:justify-between">
+        <div className="mt-12 flex flex-col gap-x-8 gap-y-2 border-t border-web-wash-rule pt-5 text-[0.9375rem] text-web-text-muted md:flex-row md:items-center md:justify-between">
           <p>{fm(footerMessages.copyright, { year })}</p>
           <LanguageToggle
             segment={segment}
-            className={`inline-flex min-h-11 items-center font-semibold underline md:min-h-0 ${link}`}
+            className="inline-flex min-h-11 shrink-0 items-center font-semibold whitespace-nowrap text-web-text underline"
           />
           <p>{fm(footerMessages.noCookies)}</p>
         </div>

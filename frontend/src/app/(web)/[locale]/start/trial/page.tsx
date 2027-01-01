@@ -6,7 +6,9 @@ import { FunnelShell } from "@/web/funnel/FunnelShell";
 import { trialMessages as t } from "@/web/funnel/trialMessages";
 import { TrialFunnel } from "@/web/funnel/trialSteps";
 import { isWebSegment, WEB_LOCALES } from "@/web/locale";
+import { ProductPaper } from "@/web/samples/Papers";
 import { webAlternates } from "@/web/seo/alternates";
+import { Specimen } from "@/web/ui";
 
 export async function generateMetadata({
   params,
@@ -40,10 +42,16 @@ export default async function TrialSignupPage({
 }) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   const segment = isWebSegment(locale) ? locale : "en";
-  const { catalogue } = await loadCatalogue(segment);
+  const [{ catalogue }, fm] = await Promise.all([loadCatalogue(segment), getFormatMessage()]);
   const interval = one(query.interval) === "year" ? "year" : "month";
   return (
-    <FunnelShell>
+    <FunnelShell
+      aside={
+        <Specimen tone="green">
+          <ProductPaper code="accounting" fm={fm} locale={WEB_LOCALES[segment]} />
+        </Specimen>
+      }
+    >
       <TrialFunnel
         packages={catalogue.packages}
         locale={WEB_LOCALES[segment]}

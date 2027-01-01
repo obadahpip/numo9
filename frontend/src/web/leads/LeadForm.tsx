@@ -8,6 +8,7 @@ import { useFormatMessage, type FormatMessage, type MessageDescriptor } from "@/
 import { trackEvent } from "../analytics";
 import { CheckboxInput, ErrorSummary, SelectInput, TextArea, TextInput } from "../funnel/fields";
 import { PROVINCES } from "../funnel/provinces";
+import { siteButton } from "../button";
 import { CONSENT_VERSION, leadFieldErrors, submitLead, type LeadType } from "./api";
 import { Captcha } from "./Captcha";
 import type { CaptchaConfig } from "./captchaConfig";
@@ -329,7 +330,7 @@ export function LeadForm({
         data-testid={`lead-sent-${type}`}
         className="rounded-web-card bg-web-paper"
       >
-        <Heading ref={done} tabIndex={-1} className="text-2xl font-extrabold outline-none">
+        <Heading ref={done} tabIndex={-1} className="site-title text-3xl outline-none">
           {fm(type === "newsletter" ? m.sentNewsletterTitle : m.sentTitle)}
         </Heading>
         <p className="mt-3 text-lg">{fm(m.sentBody, { email: sent })}</p>
@@ -341,7 +342,7 @@ export function LeadForm({
               setSent(null);
               setCaptchaReset((n) => n + 1);
             }}
-            className="mt-5 min-h-11 font-semibold text-web-link underline focus-visible:outline-2 focus-visible:outline-web-focus"
+            className="mt-5 min-h-11 font-semibold underline"
           >
             {fm(m.sendAnother)}
           </button>
@@ -439,7 +440,7 @@ export function LeadForm({
               ).map(([value, label]) => (
                 <label
                   key={value}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-web-rule px-4 has-[:checked]:border-web-text has-[:checked]:bg-web-sun-soft"
+                  className="n9-press inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[14px] border-2 border-web-rule px-4 hover:border-tone-deep has-[:checked]:border-web-text has-[:checked]:bg-tone-tint"
                 >
                   <input
                     type="radio"
@@ -490,7 +491,7 @@ export function LeadForm({
       className="grid gap-5"
     >
       <div>
-        <Heading id={titleId} className="text-2xl font-extrabold">
+        <Heading id={titleId} className="site-title text-3xl">
           {fm(spec.title)}
         </Heading>
         <p className="mt-1 text-web-text-muted">{fm(spec.intro)}</p>
@@ -498,7 +499,7 @@ export function LeadForm({
       {problem ? (
         <div
           role="alert"
-          className="rounded-lg border-2 border-border-danger bg-surface-danger-subtle p-4"
+          className="rounded-2xl border-2 border-border-danger bg-surface-danger-subtle p-4"
         >
           {problem}
         </div>
@@ -531,7 +532,7 @@ export function LeadForm({
         type="submit"
         disabled={busy}
         aria-busy={busy || undefined}
-        className="inline-flex min-h-12 items-center justify-center justify-self-start rounded-[10px] bg-web-sun px-6 text-base font-bold text-web-text-on-sun hover:bg-web-sun-hover disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus"
+        className={`${siteButton()} justify-self-start disabled:opacity-70`}
       >
         {busy ? fm(m.sending) : fm(spec.submit)}
       </button>

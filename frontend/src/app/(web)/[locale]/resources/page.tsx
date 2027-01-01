@@ -1,5 +1,6 @@
 import "@/web/content/register";
 
+import { PRODUCT_TONES, Rosette } from "@numo9/ui/server-safe";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -10,8 +11,8 @@ import { resourcesMessages as m } from "@/web/resources/messages";
 import { longDate } from "@/web/resources/date";
 import { captchaConfig } from "@/web/leads/captchaConfig";
 import { LeadForm } from "@/web/leads/LeadForm";
-import { ButtonLink, Section } from "@/web/ui";
 import { webAlternates } from "@/web/seo/alternates";
+import { ButtonLink, PageHero, Section } from "@/web/ui";
 
 export async function generateMetadata({
   params,
@@ -48,54 +49,54 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
   const here = webPath(segment, "/resources");
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <Section labelledBy="resources-heading" testId="resources-list">
-        <h1
-          id="resources-heading"
-          className="text-web-display-sm font-extrabold md:text-web-display-lg"
-        >
-          {fm(m.title)}
-        </h1>
-        <p className="mt-6 max-w-2xl text-web-lead text-web-text-muted">{fm(m.lead)}</p>
+      <PageHero id="resources-heading" tone="sun" title={fm(m.title)} lead={fm(m.lead)} />
+      <Section testId="resources-list">
         {posts.length === 0 ? (
           <div
             data-testid="resources-empty"
-            className="mt-10 rounded-web-card border border-web-rule bg-web-mist p-8"
+            data-tone="sun"
+            className="relative overflow-clip rounded-web-card bg-tone-tint p-8 md:p-12"
           >
-            <h2 className="text-2xl font-bold">{fm(m.emptyTitle)}</h2>
-            <p className="mt-2 max-w-2xl text-web-text-muted">{fm(m.emptyBody)}</p>
+            <Rosette className="-end-24 -bottom-48 size-[32rem]" />
+            <h2 className="site-title relative text-3xl">{fm(m.emptyTitle)}</h2>
+            <p className="relative mt-3 max-w-2xl text-lg">{fm(m.emptyBody)}</p>
             <ButtonLink
               href={webPath(segment, "/demo")}
-              kind="secondary"
               cta="resources_empty_demo"
-              className="mt-6"
+              className="relative mt-7"
             >
               {fm(m.openDemo)}
             </ButtonLink>
           </div>
         ) : (
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <li key={post.slug}>
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, index) => (
+              <li key={post.slug} className="flex">
                 <article
                   aria-labelledby={`post-${post.slug}`}
-                  className="flex h-full flex-col rounded-web-card border border-web-rule p-6"
+                  data-tone={Object.values(PRODUCT_TONES)[index % 5]}
+                  className="n9-note-link min-h-72 flex-1 p-7"
                 >
-                  <h2 id={`post-${post.slug}`} className="text-xl font-bold">
+                  <Rosette />
+                  <h2 id={`post-${post.slug}`} className="site-title relative text-2xl">
+                    {/* The whole note is the target. */}
                     <Link
                       href={`${here}/${post.slug}`}
-                      className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus"
+                      className="after:absolute after:-inset-7 hover:underline"
                     >
                       {post.title}
                     </Link>
                   </h2>
+                  {post.excerpt ? (
+                    <p className="relative mt-3 mb-6 text-lg leading-snug">{post.excerpt}</p>
+                  ) : null}
                   {post.published_at ? (
-                    <p className="mt-2 text-sm text-web-text-muted">
+                    <p className="relative mt-auto">
                       {fm(m.published, {
                         date: longDate(post.published_at, WEB_LOCALES[segment]),
                       })}
                     </p>
                   ) : null}
-                  {post.excerpt ? <p className="mt-3 text-web-text-muted">{post.excerpt}</p> : null}
                 </article>
               </li>
             ))}
@@ -106,7 +107,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             {pageNo > 1 ? (
               <Link
                 href={pageNo === 2 ? here : `${here}?page=${pageNo - 1}`}
-                className="font-semibold text-web-link underline"
+                className="inline-flex min-h-11 items-center font-semibold underline"
               >
                 {fm(m.newer)}
               </Link>
@@ -117,7 +118,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             {pageNo < list.pages ? (
               <Link
                 href={`${here}?page=${pageNo + 1}`}
-                className="font-semibold text-web-link underline"
+                className="inline-flex min-h-11 items-center font-semibold underline"
               >
                 {fm(m.older)}
               </Link>
@@ -125,8 +126,13 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
           </nav>
         ) : null}
       </Section>
-      <Section surface="mist" labelledBy="resources-newsletter" testId="resources-newsletter">
-        <div className="max-w-xl rounded-web-card bg-web-paper p-6 md:p-8">
+      <Section
+        surface="wash"
+        engraved
+        labelledBy="resources-newsletter"
+        testId="resources-newsletter"
+      >
+        <div className="relative max-w-2xl rounded-web-card bg-web-paper p-6 md:p-10">
           <LeadForm
             type="newsletter"
             locale={segment}

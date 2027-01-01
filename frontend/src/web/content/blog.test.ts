@@ -5,7 +5,7 @@ import type { CmsPost } from "@/website/cms/types";
 
 import { createCmsContent } from "./cms";
 import { longDate } from "../resources/date";
-import { contactEmail } from "../company/ContactFormSlot";
+import { contactEmail } from "../company/contactEmail";
 
 /** Q-01-T19 — Resources (blog) reads, article bodies in the website's language tree. */
 const post: CmsPost = {

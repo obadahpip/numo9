@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TONES } from "@numo9/ui/craft";
 import { useId, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
@@ -50,28 +51,45 @@ export function FeatureMatrix({ matrix }: { matrix: Matrix }) {
       return next;
     });
   const packages = matrix.packages;
+  // Phones show one package at a time beside the feature's name; from 768 px every package shows.
+  const [shown, setShown] = useState(packages[0]?.code ?? "");
+  const only = (code: string) => (code === shown ? "" : "max-md:hidden");
   const allOpen = open.size === groups.length;
   return (
     <div>
-      <div className="mb-3 flex justify-end">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <label className="flex flex-col gap-1 font-semibold md:hidden">
+          {fm(m.packagesHeading)}
+          <select
+            value={shown}
+            onChange={(event) => setShown(event.target.value)}
+            className="min-h-12 rounded-md border border-web-rule bg-web-paper px-3 text-base font-normal"
+          >
+            {packages.map((pkg) => (
+              <option key={pkg.code} value={pkg.code}>
+                {pkg.name}
+              </option>
+            ))}
+          </select>
+        </label>
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set() : new Set(groups.map((g) => g.code)))}
-          className="min-h-11 rounded-md px-3 text-sm font-semibold text-web-link underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-web-focus"
+          className="ms-auto min-h-11 rounded-md px-3 font-semibold underline"
         >
           {fm(allOpen ? m.collapseAll : m.expandAll)}
         </button>
       </div>
       <table
         data-testid="feature-matrix"
-        className="w-full border-separate border-spacing-0 text-sm"
+        className="w-full border-separate border-spacing-0 rounded-web-card bg-web-paper"
       >
         <caption className="sr-only">{fm(m.matrixTitle)}</caption>
         <thead>
           <tr>
             <th
               scope="col"
-              className="sticky top-0 z-10 rounded-ss-lg bg-web-ink px-3 py-3 text-start font-bold text-web-text-on-ink"
+              className="sticky top-[var(--n9-site-header)] z-10 rounded-ss-web-card bg-web-sun-soft px-5 py-4 text-start font-semibold"
             >
               {fm(m.feature)}
             </th>
@@ -79,7 +97,9 @@ export function FeatureMatrix({ matrix }: { matrix: Matrix }) {
               <th
                 key={pkg.code}
                 scope="col"
-                className={`sticky top-0 z-10 w-[18%] bg-web-ink px-2 py-3 text-center font-bold text-web-accent-on-ink ${i === packages.length - 1 ? "rounded-se-lg" : ""}`}
+                // The words keep at least two fifths of the table, however many packages there are.
+                style={{ width: `${Math.min(18, 60 / packages.length)}%` }}
+                className={`figure sticky top-[var(--n9-site-header)] z-10 bg-web-sun-soft px-2 py-4 text-center text-sm whitespace-nowrap max-md:w-auto! max-md:text-lg lg:text-lg max-md:rounded-se-web-card ${i === packages.length - 1 ? "rounded-se-web-card" : ""} ${only(pkg.code)}`}
               >
                 {pkg.name}
               </th>
@@ -90,37 +110,41 @@ export function FeatureMatrix({ matrix }: { matrix: Matrix }) {
           const expanded = open.has(group.code);
           const bodyId = `${baseId}-${group.code}`;
           return (
-            <tbody key={group.code} data-group={group.code}>
+            <tbody
+              key={group.code}
+              data-group={group.code}
+              data-tone={PRODUCT_TONES[group.code] ?? "slate"}
+            >
               <tr>
                 <th
                   scope="colgroup"
                   colSpan={packages.length + 1}
-                  className="border-b border-web-rule bg-web-mist p-0 text-start"
+                  className="border-b border-web-paper bg-tone-tint p-0 text-start text-tone-ink"
                 >
                   <button
                     type="button"
                     aria-expanded={expanded}
                     aria-controls={group.rows.map((_, i) => `${bodyId}-${i}`).join(" ")}
                     onClick={() => toggle(group.code)}
-                    className="flex min-h-11 w-full items-center gap-2 px-3 text-start font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-web-focus"
+                    className="flex min-h-14 w-full items-center gap-3 px-5 text-start text-lg font-semibold hover:bg-tone-note focus-visible:-outline-offset-2"
                   >
                     <svg
                       aria-hidden="true"
                       width="12"
                       height="12"
                       viewBox="0 0 12 12"
-                      className={expanded ? "rotate-90" : ""}
+                      className={`transition-transform duration-300 ${expanded ? "rotate-90" : ""}`}
                     >
                       <path
                         d="M4.5 2.5 8 6l-3.5 3.5"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="1.5"
+                        strokeWidth="1.75"
                         strokeLinecap="round"
                       />
                     </svg>
                     {group.name}
-                    <span className="font-normal text-web-text-muted">
+                    <span className="text-base font-normal">
                       {fm(m.featureCount, { count: group.rows.length })}
                     </span>
                   </button>
@@ -135,11 +159,11 @@ export function FeatureMatrix({ matrix }: { matrix: Matrix }) {
                 >
                   <th
                     scope="row"
-                    className="border-b border-web-rule px-3 py-2.5 text-start font-normal"
+                    className="border-b border-web-rule px-5 py-3 text-start font-normal"
                   >
                     {row.description}
                     {row.is_read_only ? (
-                      <span className="ms-2 rounded bg-web-mist px-1.5 py-0.5 text-xs text-web-text-muted">
+                      <span className="ms-2 rounded bg-web-mist px-1.5 py-0.5 text-xs whitespace-nowrap text-web-text-muted">
                         {fm(m.readOnly)}
                       </span>
                     ) : null}
@@ -149,11 +173,11 @@ export function FeatureMatrix({ matrix }: { matrix: Matrix }) {
                     return (
                       <td
                         key={pkg.code}
-                        className="border-b border-web-rule px-2 py-2.5 text-center"
+                        className={`border-b border-web-rule px-2 py-3 text-center ${only(pkg.code)}`}
                         data-included={yes ? "yes" : "no"}
                       >
                         {yes ? (
-                          <WebIcon name="check" size={18} className="inline-block" />
+                          <WebIcon name="check" size={22} className="inline-block text-tone-deep" />
                         ) : (
                           <span aria-hidden="true" className="text-web-text-muted">
                             {DASH}

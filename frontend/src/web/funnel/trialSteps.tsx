@@ -80,7 +80,7 @@ function PackageFields({
   const hasYear = packages.some((p) => p.prices.year);
   const hasMonth = packages.some((p) => p.prices.month);
   const option = (checked: boolean) =>
-    `flex min-h-12 cursor-pointer gap-3 rounded-lg border-2 p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-web-focus ${checked ? "border-web-text bg-web-sun-soft" : "border-web-rule"}`;
+    `n9-press flex min-h-13 cursor-pointer gap-3 rounded-2xl border-2 p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-web-focus ${checked ? "border-web-text bg-tone-tint" : "border-web-rule hover:border-tone-deep"}`;
   return (
     <>
       {hasYear && hasMonth ? (

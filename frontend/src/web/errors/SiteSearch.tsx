@@ -26,7 +26,7 @@ export function SiteSearch({ segment }: { segment: WebSegment }) {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         aria-describedby={`${id}-hint ${id}-count`}
-        className="mt-1.5 block min-h-12 w-full max-w-lg rounded-lg border border-border-strong px-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-web-focus"
+        className="mt-1.5 block min-h-14 w-full max-w-lg rounded-2xl border-2 border-web-text bg-web-paper px-4 text-lg"
       />
       <p id={`${id}-hint`} className="mt-1 text-sm text-web-text-muted">
         {fm(m.searchHint)}
@@ -40,7 +40,7 @@ export function SiteSearch({ segment }: { segment: WebSegment }) {
             <li key={page.path}>
               <Link
                 href={webPath(segment, page.path)}
-                className="inline-flex min-h-11 items-center font-semibold text-web-link underline"
+                className="inline-flex min-h-11 items-center font-semibold underline"
               >
                 {fm(page.label)}
               </Link>

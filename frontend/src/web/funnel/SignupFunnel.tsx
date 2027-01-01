@@ -16,8 +16,10 @@ import {
 import { trackEvent } from "../analytics";
 import { rememberLanguage } from "../languageChoice";
 import { segmentForLocale } from "../locale";
+import { siteButton } from "../button";
 import { ErrorSummary, PasswordInput, TextInput } from "./fields";
 import { funnelMessages as m } from "./messages";
+import { takeEmail } from "./trialEmail";
 
 /** Every value the funnels collect (Q-01-T15 accountant, Q-01-T16 trial). */
 export interface FunnelValues {
@@ -180,6 +182,12 @@ export function SignupFunnel({
     heading.current?.focus();
   }, [index, sent]);
 
+  // The email already typed on the home page (Z-03).
+  useEffect(() => {
+    const email = takeEmail();
+    if (email) setValues((current) => (current.email ? current : { ...current, email }));
+  }, []);
+
   useEffect(() => {
     trackEvent("signup_step", { path: config.path, step: index + 1 });
   }, [config.path, index]);
@@ -277,7 +285,7 @@ export function SignupFunnel({
 
   return (
     <div data-testid="signup-funnel" data-path={config.path}>
-      <ol aria-label={fm(m.progress)} className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <ol aria-label={fm(m.progress)} className="flex flex-wrap gap-x-6 gap-y-2">
         {positions.map((label, i) => {
           const state = i < current ? "done" : i === current ? "current" : "next";
           return (
@@ -288,11 +296,11 @@ export function SignupFunnel({
             >
               <span
                 aria-hidden="true"
-                className={`inline-flex size-7 items-center justify-center rounded-full border-2 text-xs font-extrabold ${state === "next" ? "border-web-rule text-web-text-muted" : "border-web-text bg-web-sun text-web-text-on-sun"}`}
+                className={`inline-flex size-8 items-center justify-center rounded-[10px] text-sm font-bold transition-colors duration-300 ${state === "current" ? "bg-web-sun text-web-text-on-sun" : state === "done" ? "bg-tone-note text-tone-ink" : "bg-web-mist text-web-text-muted"}`}
               >
                 {state === "done" ? CHECK : i + 1}
               </span>
-              <span className={state === "current" ? "font-bold" : "text-web-text-muted"}>
+              <span className={state === "current" ? "font-semibold" : "text-web-text-muted"}>
                 <span aria-hidden="true">{fm(label)}</span>
                 <span className="sr-only">
                   {state === "done"
@@ -309,11 +317,7 @@ export function SignupFunnel({
 
       {sent ? (
         <div className="mt-8">
-          <h1
-            ref={heading}
-            tabIndex={-1}
-            className="text-web-display-sm font-extrabold outline-none"
-          >
+          <h1 ref={heading} tabIndex={-1} className="site-title text-web-display-sm outline-none">
             {fm(m.sentTitle)}
           </h1>
           <p className="mt-4 text-lg" data-testid="funnel-sent">
@@ -327,7 +331,7 @@ export function SignupFunnel({
               setSent(null);
               setIndex(0);
             }}
-            className="mt-6 min-h-11 font-semibold text-web-link underline focus-visible:outline-2 focus-visible:outline-web-focus"
+            className="mt-6 min-h-11 font-semibold underline"
           >
             {fm(m.sentRetry)}
           </button>
@@ -344,18 +348,18 @@ export function SignupFunnel({
               id="funnel-heading"
               ref={heading}
               tabIndex={-1}
-              className="text-web-display-sm font-extrabold outline-none"
+              className="site-title text-web-display-sm outline-none"
             >
               {fm(step.title)}
             </h1>
-            <p className="mt-1 text-sm text-web-text-muted">
+            <p className="mt-2 text-web-text-muted">
               {fm(m.stepOf, { step: index + 1, total: config.steps.length })}
             </p>
           </div>
           {problem ? (
             <div
               role="alert"
-              className="rounded-lg border-2 border-border-danger bg-surface-danger-subtle p-4"
+              className="rounded-2xl border-2 border-border-danger bg-surface-danger-subtle p-4"
             >
               {problem}
             </div>
@@ -371,7 +375,7 @@ export function SignupFunnel({
             type="submit"
             disabled={busy}
             aria-busy={busy || undefined}
-            className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-web-sun px-6 text-base font-bold text-web-text-on-sun hover:bg-web-sun-hover disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus"
+            className={`${siteButton("sun")} disabled:opacity-70`}
           >
             {busy ? fm(m.working) : fm(step.submit ?? m.continue)}
           </button>
@@ -382,14 +386,14 @@ export function SignupFunnel({
                 setErrors({});
                 setIndex(index - 1);
               }}
-              className="min-h-11 justify-self-start font-semibold text-web-link underline focus-visible:outline-2 focus-visible:outline-web-focus"
+              className="min-h-11 justify-self-start font-semibold underline"
             >
               {fm(m.back)}
             </button>
           ) : (
-            <p className="text-sm">
+            <p>
               {fm(m.haveAccount)}
-              <Link href="/login" className="ms-1 font-semibold text-web-link underline">
+              <Link href="/login" className="ms-1 font-semibold underline">
                 {fm(local.signInLink)}
               </Link>
             </p>

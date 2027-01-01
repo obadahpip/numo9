@@ -62,13 +62,13 @@ export function LanguageSuggestion({ segment }: { segment: WebSegment }) {
       data-testid="language-suggestion"
       className="bg-web-sun text-web-text-on-sun"
     >
-      <div className="mx-auto flex w-full max-w-web-container flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-8">
+      <div className="n9-site-in flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
         <p className="font-semibold">{fm(messages.text, { target })}</p>
         <a
           href={translatedHref(pathname, target)}
           hrefLang={lang}
           onClick={() => rememberLanguage(target)}
-          className="inline-flex min-h-11 items-center font-bold underline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="inline-flex min-h-11 items-center font-semibold underline"
         >
           {fm(messages.go, { target })}
         </a>
@@ -78,7 +78,7 @@ export function LanguageSuggestion({ segment }: { segment: WebSegment }) {
             rememberLanguage(segment);
             setTarget(null);
           }}
-          className="inline-flex min-h-11 items-center rounded-md px-2 underline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="inline-flex min-h-11 items-center rounded-md px-2 underline"
         >
           {fm(messages.stay, { target })}
         </button>

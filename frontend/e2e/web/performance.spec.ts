@@ -68,15 +68,19 @@ for (const path of WEBSITE_PAGES) {
   });
 }
 
-test("the website font is Inter from the subset files", async ({ page }) => {
+test("the website's two typefaces come from the subset files", async ({ page }) => {
   await page.goto("/en");
-  const family = await page
-    .getByRole("heading", { level: 1 })
-    .evaluate((h) => getComputedStyle(h).fontFamily);
-  expect(family).toMatch(/webFont|Inter|__/);
+  const family = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((element) => getComputedStyle(element).fontFamily);
+  expect(await family("h1")).toContain("Radio Canada Big"); // titles
+  expect(await family("main section p")).toMatch(/^"Radio Canada Ext"/); // text
   await page.evaluate(() => document.fonts.ready);
-  const faces = await page.evaluate(() =>
-    [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.weight),
+  const loaded = await page.evaluate(() =>
+    [...document.fonts].filter((face) => face.status === "loaded").map((face) => face.weight),
   );
-  expect(faces).toContain("800");
+  // the two Latin files; the "Ext" faces only load on a page with a letter beyond English and French
+  expect(loaded.sort()).toEqual(["300 700", "400 700"]);
 });

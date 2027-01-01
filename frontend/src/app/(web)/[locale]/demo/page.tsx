@@ -6,9 +6,10 @@ import { demoMessages as m } from "@/web/demo/messages";
 import { WebIcon } from "@/web/icons";
 import { captchaConfig } from "@/web/leads/captchaConfig";
 import { LeadForm } from "@/web/leads/LeadForm";
-import { isWebSegment, webPath } from "@/web/locale";
-import { ButtonLink, CtaBand, Eyebrow, Section } from "@/web/ui";
+import { isWebSegment, webPath, WEB_LOCALES } from "@/web/locale";
+import { ProductPaper } from "@/web/samples/Papers";
 import { webAlternates } from "@/web/seo/alternates";
+import { ButtonLink, CtaBand, PageHero, Section, SectionTitle, Specimen } from "@/web/ui";
 
 export async function generateMetadata({
   params,
@@ -35,34 +36,45 @@ export default async function DemoPage({ params }: { params: Promise<{ locale: s
   const fm = await getFormatMessage();
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <Section surface="ink" labelledBy="demo-hero" testId="demo-hero">
-        <Eyebrow onInk>{fm(m.eyebrow)}</Eyebrow>
-        <h1
-          id="demo-hero"
-          className="mt-4 max-w-3xl text-web-display-sm font-extrabold md:text-web-display-lg"
-        >
-          {fm(m.heroTitle)}
-        </h1>
-        <p className="mt-6 mb-8 max-w-2xl text-web-lead text-web-text-on-ink-muted">
-          {fm(m.heroLead)}
-        </p>
+      <PageHero
+        id="demo-hero"
+        testId="demo-hero"
+        tone="sun"
+        title={fm(m.heroTitle)}
+        lead={fm(m.heroLead)}
+        aside={
+          <Specimen tone="green">
+            <ProductPaper code="accounting" fm={fm} locale={WEB_LOCALES[segment]} />
+          </Specimen>
+        }
+      >
         <DemoLauncher />
-      </Section>
+      </PageHero>
       <Section labelledBy="demo-what">
-        <h2 id="demo-what" className="text-web-display-sm font-extrabold md:text-web-display-md">
-          {fm(m.whatTitle)}
-        </h2>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {[m.what1, m.what2, m.what3].map((item) => (
-            <li key={item.id} className="flex gap-3 rounded-web-card border border-web-rule p-6">
-              <WebIcon name="check" className="shrink-0" />
-              <span>{fm(item)}</span>
+        <SectionTitle id="demo-what">{fm(m.whatTitle)}</SectionTitle>
+        <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+          {(
+            [
+              [m.what1, "green"],
+              [m.what2, "violet"],
+              [m.what3, "blue"],
+            ] as const
+          ).map(([item, tone]) => (
+            <li
+              key={item.id}
+              data-tone={tone}
+              className="flex gap-4 rounded-web-card bg-tone-tint p-6 text-lg leading-snug text-tone-ink"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-[9px] bg-tone-note">
+                <WebIcon name="check" size={20} />
+              </span>
+              <span className="pt-1">{fm(item)}</span>
             </li>
           ))}
         </ul>
       </Section>
-      <Section surface="mist" labelledBy="demo-guided" testId="demo-guided">
-        <div className="max-w-2xl rounded-web-card bg-web-paper p-6 md:p-8">
+      <Section surface="wash" engraved labelledBy="demo-guided" testId="demo-guided">
+        <div className="relative max-w-2xl rounded-web-card bg-web-paper p-6 md:p-10">
           <LeadForm
             type="demo"
             locale={segment}
@@ -76,7 +88,7 @@ export default async function DemoPage({ params }: { params: Promise<{ locale: s
         title={fm(m.ctaTitle)}
         body={fm(m.ctaBody)}
         action={
-          <ButtonLink href={webPath(segment, "/start/trial")} kind="inkOnSun" cta="demo_band_trial">
+          <ButtonLink href={webPath(segment, "/start/trial")} cta="demo_band_trial">
             {fm(m.startTrial)}
           </ButtonLink>
         }

@@ -43,8 +43,9 @@ describe("fr-CA pricing and founding counter (X-03-T08)", () => {
       />,
     );
     const card = screen.getByTestId("package-card");
-    const line = plain(within(card).getByTestId("package-price").parentElement?.textContent);
-    expect(line).toBe("49,00 $ / mois");
+    const figure = within(card).getByTestId("package-price");
+    expect(plain(figure.textContent)).toBe("49,00 $");
+    expect(plain(figure.closest("p")?.textContent)).toMatch(/ \/ mois$/); // after the rolling digits
   });
 
   it("counter: 'Il reste 734 places sur 1 000', singular at one place", () => {
