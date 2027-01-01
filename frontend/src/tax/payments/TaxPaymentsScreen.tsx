@@ -140,13 +140,13 @@ export function TaxPaymentsScreen({
 
   const header = (
     <header className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.title)}</h1>
+      <h1 className="page-title">{fm(tm.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.intro)}</p>
     </header>
   );
   if (failed || !data) {
     return (
-      <div className="flex flex-col gap-6 p-6" data-tax-payments="">
+      <div className="flex flex-col gap-6" data-tax-payments="">
         {header}
         {failed ? (
           <ErrorState
@@ -351,7 +351,7 @@ export function TaxPaymentsScreen({
   );
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-tax-payments="">
+    <div className="flex flex-col gap-6" data-tax-payments="">
       {header}
       <div className="flex flex-wrap items-center gap-3">
         <Badge

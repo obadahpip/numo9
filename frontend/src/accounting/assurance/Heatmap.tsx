@@ -18,13 +18,13 @@ import { assuranceApi, type Heatmap } from "./api";
 import { calendar, type HeatCell } from "./heatCalendar";
 import { am } from "./messages";
 
-/** Single-hue sequential ramp (accent), light → dark; 0 is the neutral surface. */
+/** Single-hue sequential ramp of the page's tone, light → dark; 0 is the neutral surface. */
 const SHADES: Record<HeatCell["level"], string> = {
   0: "bg-surface-muted",
-  1: "bg-surface-accent/25",
-  2: "bg-surface-accent/50",
-  3: "bg-surface-accent/75",
-  4: "bg-surface-accent",
+  1: "bg-tone-note",
+  2: "bg-tone-line",
+  3: "bg-tone-deep/70",
+  4: "bg-tone-deep",
 };
 
 export function ActivityHeatmap({ org, locale }: { org: string; locale: AppLocale }) {
@@ -218,7 +218,7 @@ export function ActivityHeatmap({ org, locale }: { org: string; locale: AppLocal
             </table>
           </div>
         ) : (
-          <p className="text-sm text-fg-muted">{fm(am.noActivity)}</p>
+          <p className="n9-none">{fm(am.noActivity)}</p>
         )}
       </section>
     </section>

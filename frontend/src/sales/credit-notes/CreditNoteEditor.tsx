@@ -380,12 +380,12 @@ export function CreditNoteEditor({
         noValidate
       >
         <div className="flex flex-wrap items-center gap-3">
+          <h1 id={`${ids}-title`} className="page-title">
+            {heading}
+          </h1>
           <Badge tone="danger" data-credit-note-chip="">
             {fm(cnm.chip)}
           </Badge>
-          <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
-            {heading}
-          </h1>
           {note ? <Badge tone="neutral">{fm(cnm.status, { status: note.status })}</Badge> : null}
           <DocumentLanguageControl
             org={org}

@@ -99,8 +99,7 @@ export function ReconciliationTab({ org, id }: { org: string; id: string }) {
     void load();
   }, [load]);
 
-  if (statements.length === 0)
-    return <p className="text-sm text-fg-muted">{fm(tm.noStatements)}</p>;
+  if (statements.length === 0) return <p className="n9-none">{fm(tm.noStatements)}</p>;
   const money = (amount: string) => formatMoney(amount, { locale });
   const update = (line: string, change: { manual_ref?: string; note?: string }) =>
     void activityApi.updateLine(org, id, current, line, change).then(() => load());

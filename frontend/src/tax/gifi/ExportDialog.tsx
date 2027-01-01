@@ -140,7 +140,7 @@ export function ExportDialog({ org, yearEnd: initial }: { org: string; yearEnd: 
   const download = (file: "csv" | "gfi", label: string) =>
     ready ? (
       <a
-        className="inline-flex min-h-touch-target items-center rounded-md bg-surface-inverse px-4 font-semibold text-fg-inverse"
+        className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         href={exportFileUrl(org, file, preview!.year.end)}
         download
       >

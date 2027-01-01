@@ -134,7 +134,7 @@ export function CostAccountsCard({
           <fieldset key={kind} className="flex flex-col gap-2" data-cost-kind={kind}>
             <legend className="text-sm font-semibold text-fg">{fm(cm[kind])}</legend>
             {lists[kind].length === 0 ? (
-              <p className="text-sm text-fg-muted">{fm(cm.none)}</p>
+              <p className="n9-none">{fm(cm.none)}</p>
             ) : (
               <ul className="flex flex-col gap-1">
                 {lists[kind].map((token, index) => {

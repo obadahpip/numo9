@@ -125,6 +125,16 @@ export const om = defineMessages({
     defaultMessage: "Search number, supplier or supplier invoice no.",
     description: "Search box",
   },
+  owed: {
+    id: "purchases.bills.owed",
+    defaultMessage: "You owe",
+    description: "Figure above the list: everything owed to suppliers",
+  },
+  overdueTotal: {
+    id: "purchases.bills.overdueTotal",
+    defaultMessage: "Overdue",
+    description: "Figure above the list: the part that is past its due date",
+  },
   colNumber: { id: "purchases.bills.colNumber", defaultMessage: "Number", description: "Column" },
   colSupplier: {
     id: "purchases.bills.colSupplier",

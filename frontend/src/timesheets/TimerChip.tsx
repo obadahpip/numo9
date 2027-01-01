@@ -10,7 +10,7 @@
  * day still applies). Starting a timer while one runs stops the first (the API does). Other
  * screens hear `numo9:timer-changed` to refresh (the week grid).
  */
-import { Button, Checkbox, Dialog, Input, RadioGroup } from "@numo9/ui";
+import { Button, Checkbox, ClockIcon, Dialog, Input, RadioGroup } from "@numo9/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
@@ -151,7 +151,7 @@ export function TimerChip({ org }: { org: string }) {
       {timer ? (
         <span
           data-timer="running"
-          className="inline-flex min-h-8 items-center gap-2 rounded-full border border-border-accent px-3 text-xs font-bold"
+          className="inline-flex min-h-8 items-center gap-2 rounded-full bg-tone-note px-3 text-xs font-bold text-tone-ink max-md:order-last max-md:ms-2 max-md:mb-2"
         >
           <span
             aria-label={fm(xm.running, {
@@ -169,8 +169,16 @@ export function TimerChip({ org }: { org: string }) {
           </Button>
         </span>
       ) : (
-        <Button size="sm" data-timer="idle" onClick={() => setStarting(true)}>
-          {fm(xm.start)}
+        <Button
+          size="sm"
+          data-timer="idle"
+          className="max-lg:min-h-touch-target! max-lg:border-transparent! max-lg:bg-transparent! max-lg:px-2.5!"
+          onClick={() => setStarting(true)}
+        >
+          <span className="lg:hidden">
+            <ClockIcon />
+          </span>
+          <span className="max-lg:sr-only">{fm(xm.start)}</span>
         </Button>
       )}
 

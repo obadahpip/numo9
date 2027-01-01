@@ -9,6 +9,7 @@
  */
 import {
   Badge,
+  BUTTON_BASE,
   EmptyState,
   ErrorState,
   Input,
@@ -88,7 +89,7 @@ export function TaxCodesScreen({ org, canManage = false, editUrl }: TaxCodesScre
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="flex max-w-3xl flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         <Link
           href={taxSettingsUrl(org, "default-codes")}
@@ -101,7 +102,7 @@ export function TaxCodesScreen({ org, canManage = false, editUrl }: TaxCodesScre
       {canManage ? (
         <Link
           href={`/o/${org}/settings/tax-codes/new?side=${side}`}
-          className="rounded-md border border-fg bg-surface-accent px-4 py-2 text-sm font-semibold text-fg"
+          className={`${BUTTON_BASE} min-h-control-md bg-surface-accent px-4 text-sm text-fg-on-accent hover:bg-surface-accent-hover`}
         >
           {fm(m.newCode)}
         </Link>

@@ -133,9 +133,9 @@ export function ApprovalsInbox({ org }: Readonly<{ org: string }>) {
   const limit = items.find((i) => i.kind === "journal")?.limit;
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(im.title)}</h1>
+        <h1 className="page-title">{fm(im.title)}</h1>
         {inbox && items.length ? (
           <p className="text-sm font-medium text-fg" data-limit="">
             {limit ? fm(im.yourLimit, { amount: money(limit) }) : fm(im.noLimit)}

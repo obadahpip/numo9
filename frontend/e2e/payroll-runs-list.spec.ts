@@ -45,7 +45,7 @@ test("pay runs list: filter by status, then Alt+P opens the wizard", async ({ pa
   await expect(table.getByRole("row")).toHaveCount(2);
   await expect(table.getByRole("row", { name: /2026-24/ })).toContainText("Paid");
 
-  await page.locator("body").click();
+  await page.getByRole("heading", { name: "Pay runs" }).click(); // out of any field
   await page.keyboard.press("Alt+p");
   await expect(page).toHaveURL(`/o/${ORG}/payroll/runs/new`);
   await expect(page.getByRole("heading", { name: "New pay run" })).toBeVisible();

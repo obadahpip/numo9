@@ -193,8 +193,7 @@ export function GoToOrganisation({
               onClick={(event) => go(page, event.ctrlKey || event.metaKey)}
               data-practice-page={page.id}
               className={
-                "cursor-pointer rounded-md px-3 py-2 " +
-                (index === active ? "border-s-4 border-border-accent bg-surface-accent-subtle" : "")
+                "cursor-pointer rounded-md px-3 py-2 " + (index === active ? "bg-tone-note" : "")
               }
             >
               <span className="block font-semibold text-fg">{page.label}</span>
@@ -212,10 +211,7 @@ export function GoToOrganisation({
                 onMouseEnter={() => setActive(index)}
                 onClick={(event) => go(row, event.ctrlKey || event.metaKey)}
                 className={
-                  "cursor-pointer rounded-md px-3 py-2 " +
-                  (index === active
-                    ? "border-s-4 border-border-accent bg-surface-accent-subtle"
-                    : "")
+                  "cursor-pointer rounded-md px-3 py-2 " + (index === active ? "bg-tone-note" : "")
                 }
               >
                 <span className="block font-semibold text-fg">

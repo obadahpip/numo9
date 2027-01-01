@@ -146,7 +146,7 @@ export function ProjectPage({
           <Link href={`/o/${org}/projects`} className="text-sm text-fg-link underline">
             {fm(pm.back)}
           </Link>
-          <h1 id="project-title" className="text-2xl font-semibold tracking-tight text-fg">
+          <h1 id="project-title" className="page-title">
             {fm(pm.heading, { code: project.code, name: project.name })}
           </h1>
           <p className="max-w-3xl text-sm text-fg-muted">
@@ -329,7 +329,7 @@ export function ProjectPage({
               })}
             </h2>
             {drill.body.lines.length === 0 ? (
-              <p className="text-sm text-fg-muted">{fm(pm.noLines)}</p>
+              <p className="n9-none">{fm(pm.noLines)}</p>
             ) : (
               <div className="relative overflow-x-auto" data-table-scroll="">
                 <table className="w-full text-sm">
@@ -423,7 +423,7 @@ export function ProjectPage({
             </table>
           </div>
         ) : (
-          <p className="text-sm text-fg-muted">{fm(pm.noTasks)}</p>
+          <p className="n9-none">{fm(pm.noTasks)}</p>
         )}
         <form
           className="flex flex-wrap items-end gap-2"

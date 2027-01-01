@@ -14,7 +14,7 @@ export default async function PayItemTypesPage({ params }: { params: Promise<Par
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="payroll/settings">
-      <div className="p-6">
+      <div>
         <PayItemTypesGrid org={org} />
       </div>
     </AppShell>

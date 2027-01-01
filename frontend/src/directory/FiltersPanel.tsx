@@ -63,7 +63,7 @@ export function FiltersPanel({ facets, state, onToggle, onArchived, onClose }: F
           const selected = state.filters[key] ?? [];
           return (
             <fieldset key={key} className="flex flex-col gap-1" data-facet={key}>
-              <legend className="mb-1 text-xs font-bold tracking-wide text-fg-muted uppercase">
+              <legend className="mb-1 text-xs font-semibold text-fg-muted">
                 {t(FACET_TITLES[key])}
               </legend>
               {options.length === 0 ? (

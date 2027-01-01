@@ -238,7 +238,7 @@ export function RegistrationsScreen({
         {embedded ? (
           <h2 className="text-lg font-semibold">{fm(fm2.sectionTitle)}</h2>
         ) : (
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
         )}
         <p className="text-fg-muted">{fm(m.intro)}</p>
       </header>
@@ -258,7 +258,7 @@ export function RegistrationsScreen({
         </LoadingRegion>
       ) : (
         <>
-          {rows.length === 0 && !adding ? <p className="text-fg-muted">{fm(m.empty)}</p> : null}
+          {rows.length === 0 && !adding ? <p className="n9-none">{fm(m.empty)}</p> : null}
           <ul className="flex flex-col gap-4" aria-label={fm(m.title)}>
             {rows.map((row) => (
               <RegistrationRow

@@ -62,6 +62,16 @@ export const lm = defineMessages({
   clear: { id: "contacts.list.clear", defaultMessage: "Clear filters", description: "Grid" },
   selectAll: { id: "contacts.list.selectAll", defaultMessage: "Select all", description: "Grid" },
   selectRow: { id: "contacts.list.selectRow", defaultMessage: "Select {row}", description: "Grid" },
+  openRow: {
+    id: "contacts.list.openRow",
+    defaultMessage: "Show {row}",
+    description: "Grid: the button that opens a row in place, e.g. Show INV-0042",
+  },
+  closeRow: {
+    id: "contacts.list.closeRow",
+    defaultMessage: "Close {row}",
+    description: "Grid: the same button while the row is open",
+  },
   selected: {
     id: "contacts.list.selected",
     defaultMessage: "{count} selected",

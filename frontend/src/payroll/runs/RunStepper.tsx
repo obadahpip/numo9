@@ -36,7 +36,9 @@ export function RunStepper({ current }: Readonly<{ current: number }>) {
                 aria-hidden="true"
                 className={cn(
                   "flex size-6 items-center justify-center rounded-full border text-xs font-bold",
-                  here ? "border-fg bg-fg text-surface" : "border-fg text-fg",
+                  here
+                    ? "border-tone-line bg-tone-note text-tone-ink"
+                    : "border-tone-line bg-surface text-tone-ink",
                 )}
               >
                 {done ? ICON_DONE : step}

@@ -38,14 +38,14 @@ export function MigrationsBoard({ practice }: { practice: string }) {
 
   return (
     <section className="grid gap-4">
-      <h1 className="text-xl font-semibold">{fm(mm.title)}</h1>
+      <h1 className="page-title">{fm(mm.title)}</h1>
       <p>{fm(mm.intro)}</p>
       {board ? (
         <>
           <div className="flex flex-wrap gap-2" role="group" aria-label={fm(mm.stages)}>
             <Button
               size="sm"
-              variant={stage === "" ? "primary" : "secondary"}
+              variant={stage === "" ? "chosen" : "secondary"}
               aria-pressed={stage === ""}
               onClick={() => setStage("")}
             >
@@ -55,7 +55,7 @@ export function MigrationsBoard({ practice }: { practice: string }) {
               <Button
                 key={s}
                 size="sm"
-                variant={stage === s ? "primary" : "secondary"}
+                variant={stage === s ? "chosen" : "secondary"}
                 aria-pressed={stage === s}
                 onClick={() => setStage(s)}
               >
@@ -115,7 +115,7 @@ export function MigrationsBoard({ practice }: { practice: string }) {
                             className="h-2 w-28 overflow-hidden rounded-full bg-surface-muted"
                           >
                             <span
-                              className="block h-full rounded-full bg-surface-accent"
+                              className="block h-full rounded-full bg-tone-deep"
                               style={{ width: `${Math.max(0, Math.min(100, row.readiness))}%` }}
                             />
                           </span>

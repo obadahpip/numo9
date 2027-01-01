@@ -474,7 +474,7 @@ export function WorkerList({
   return (
     <div ref={rootRef} className="flex flex-col gap-5" data-workers-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(wlm.title)}</h1>
+        <h1 className="page-title">{fm(wlm.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {canEdit ? (
             <Link
@@ -486,14 +486,14 @@ export function WorkerList({
           ) : null}
           <a
             href={workersApi.exportUrl(org, query, exported, "csv")}
-            className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+            className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             data-export="csv"
           >
             {fm(wlm.exportCsv)}
           </a>
           <a
             href={workersApi.exportUrl(org, query, exported, "xlsx")}
-            className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+            className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             data-export="xlsx"
           >
             {fm(wlm.exportXlsx)}
@@ -501,7 +501,7 @@ export function WorkerList({
           {canEdit ? (
             <Link
               href={newWorkerUrl(org)}
-              className="rounded-md border border-border-strong bg-accent px-3 py-2 text-sm font-semibold text-fg"
+              className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
               aria-keyshortcuts="N"
               data-add-worker=""
             >

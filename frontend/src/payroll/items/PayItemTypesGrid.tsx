@@ -99,7 +99,7 @@ export function TreatmentChips({ type }: Readonly<{ type: Pick<ItemType, "catego
     <span
       key={text}
       className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${
-        muted ? "border-border text-fg-muted" : "border-fg text-fg"
+        muted ? "border-border text-fg-muted" : "border-transparent bg-tone-note text-tone-ink"
       }`}
     >
       {text}
@@ -293,7 +293,7 @@ export function PayItemTypesGrid({ org, canManage = true }: Readonly<Props>) {
   return (
     <section className="flex flex-col gap-4" data-pay-item-types="">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(im.title)}</h1>
+        <h1 className="page-title">{fm(im.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(im.intro)}</p>
       </header>
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -306,7 +306,9 @@ export function PayItemTypesGrid({ org, canManage = true }: Readonly<Props>) {
               aria-selected={tab === key}
               onClick={() => setTab(key)}
               className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${
-                tab === key ? "border-fg bg-fg text-surface" : "border-border text-fg"
+                tab === key
+                  ? "border-tone-line bg-tone-note text-tone-ink"
+                  : "border-border text-fg"
               }`}
             >
               {key === "all"
@@ -315,7 +317,7 @@ export function PayItemTypesGrid({ org, canManage = true }: Readonly<Props>) {
             </button>
           ))}
         </div>
-        <div className="flex items-end gap-2">
+        <div className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm text-fg" htmlFor={`${ids}-search`}>
             {fm(im.search)}
             <input
@@ -414,7 +416,7 @@ export function PayItemTypesGrid({ org, canManage = true }: Readonly<Props>) {
             ))}
           </tbody>
         </table>
-        {shown.length === 0 && <p className="p-4 text-sm text-fg-muted">{fm(im.empty)}</p>}
+        {shown.length === 0 && <p className="n9-none">{fm(im.empty)}</p>}
       </div>
       <p className="text-xs text-fg-muted">{fm(im.chipsLegend)}</p>
 

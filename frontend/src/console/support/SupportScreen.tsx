@@ -257,7 +257,7 @@ export function SupportScreen() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro, { time: when(loadedAt) })}</p>
       </div>
       <p role="status" className="sr-only">
@@ -365,7 +365,9 @@ export function SupportScreen() {
         </div>
         <p className="text-xs text-fg-muted">{fm(m.keys)}</p>
         {rows.length === 0 ? (
-          <p className="text-sm text-fg">{fm(m.empty)}</p>
+          <p className="n9-none" data-size="page">
+            {fm(m.empty)}
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table ref={table} className="w-full text-sm" data-testid="support-queue">

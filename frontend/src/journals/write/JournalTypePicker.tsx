@@ -48,7 +48,7 @@ export function JournalTypePicker({
           <label
             key={key}
             title={fm(HELP[key])}
-            className="flex min-h-touch-target cursor-pointer items-center px-3 text-sm text-fg has-[:checked]:bg-surface-accent has-[:checked]:font-semibold has-[:checked]:text-fg-on-accent has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus"
+            className="flex min-h-touch-target cursor-pointer items-center px-3 text-sm text-fg has-[:checked]:bg-tone-note has-[:checked]:font-semibold has-[:checked]:text-tone-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus"
           >
             <input
               type="radio"

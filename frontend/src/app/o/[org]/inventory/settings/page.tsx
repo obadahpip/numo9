@@ -18,7 +18,7 @@ export default async function InventorySettingsPage({ params }: { params: Promis
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="inventory/settings">
-      <div className="flex flex-col gap-6 p-6">
+      <div className="flex flex-col gap-6">
         <InventorySettingsHeading />
         <CostingSettingsCard org={org} />
         <TrackingSettingsCard org={org} />

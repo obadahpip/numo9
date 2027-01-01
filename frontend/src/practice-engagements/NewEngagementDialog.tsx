@@ -183,7 +183,7 @@ export function NewEngagementDialog({
           </select>
         </label>
         {services !== null && services.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(nm.noServices)}</p>
+          <p className="n9-none">{fm(nm.noServices)}</p>
         ) : null}
         {error ? (
           <p role="alert" className="text-sm font-medium text-fg-danger">

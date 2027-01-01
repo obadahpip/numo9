@@ -25,7 +25,7 @@ export function CycleHistory({ cycles, today }: { cycles: FilingCycle[]; today: 
     <section data-cycle-history="" className="flex flex-col gap-2">
       <h2 className="text-base font-semibold text-fg">{fm(fmsg.historyTitle)}</h2>
       {ordered.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(fmsg.historyNone)}</p>
+        <p className="n9-none">{fm(fmsg.historyNone)}</p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table aria-label={fm(fmsg.historyTable)} className="w-full text-left text-sm text-fg">

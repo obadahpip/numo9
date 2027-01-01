@@ -125,9 +125,9 @@ export function DeleteAccountScreen() {
   };
 
   return (
-    <main className="mx-auto grid max-w-2xl gap-6 p-6">
+    <main className="grid max-w-2xl gap-6">
       <header className="grid gap-2">
-        <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={headingId} className="page-title">
           {fm(m.title)}
         </h1>
       </header>

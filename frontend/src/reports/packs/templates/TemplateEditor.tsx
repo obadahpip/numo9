@@ -187,12 +187,12 @@ export function TemplateEditor({ org }: { org: string }) {
     );
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-template-editor="">
+    <div className="flex flex-col gap-6" data-template-editor="">
       <header className="flex flex-col gap-1">
         <Link className="text-sm underline" href={`/o/${org}/reports/packs`}>
           {fm(tm.back)}
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.title)}</h1>
+        <h1 className="page-title">{fm(tm.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.intro)}</p>
         <p className="text-xs text-fg-muted">{fm(tm.frenchLater)}</p>
       </header>
@@ -353,7 +353,7 @@ export function TemplateEditor({ org }: { org: string }) {
                     onClick={() => setSelected(t.id)}
                     className={
                       t.id === selected
-                        ? "w-full rounded-md border-2 border-border-accent px-3 py-2 text-start text-sm"
+                        ? "w-full rounded-md border border-transparent bg-tone-note px-3 py-2 text-start text-sm"
                         : "w-full rounded-md border border-border px-3 py-2 text-start text-sm"
                     }
                   >

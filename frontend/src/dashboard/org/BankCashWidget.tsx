@@ -8,7 +8,8 @@
  * cash balance shows in parentheses in the danger colour with a warning icon and the text
  * "Negative balance — see the exception" (never colour alone), linking to the exceptions (K-09
  * NEG_CASH). Many accounts scroll inside the card (8 rows visible). Empty: $0.00 and Add bank
- * account.
+ * account. Z-03: in the colour band of Home (`hero`) the total is the largest figure of the page
+ * and the accounts stand under it, straight on the colour.
  */
 import { Badge, formatMoney, type AppLocale } from "@numo9/ui";
 import Link from "next/link";
@@ -52,21 +53,36 @@ export function BankCashBody({
   data,
   locale,
   fm,
+  hero = false,
 }: {
   org: string;
   data: WidgetData;
   locale: AppLocale;
   fm: ReturnType<typeof useFormatMessage>;
+  hero?: boolean;
 }) {
   const accounts = (data.accounts as BankRow[] | undefined) ?? [];
   const types = ((data.cash_definition as string[] | undefined) ?? [])
     .map((type) => fm(dm.bankType, { type }))
     .join(", ");
+  const total = signedMoney(String(data.total ?? "0.00"), locale);
   return (
     <div className="flex flex-col gap-2 text-sm" data-bank-cash="">
+      {hero ? (
+        <Link
+          href={String(data.href ?? `/o/${org}/banking`)}
+          className="group self-start rounded-md"
+          data-total-cash=""
+        >
+          <span className="block text-base font-medium">{fm(dm.totalCash)}</span>
+          <span className="figure block text-[clamp(2.5rem,4.4vw,3.875rem)] leading-[1.05] tracking-[-0.035em] decoration-2 underline-offset-8 group-hover:underline">
+            {total}
+          </span>
+        </Link>
+      ) : null}
       {accounts.length === 0 ? (
         <div className="flex flex-col items-start gap-2">
-          <p className="text-fg-muted">{fm(dm.noBank)}</p>
+          <p className="n9-none">{fm(dm.noBank)}</p>
           <Link
             href={`/o/${org}/banking`}
             className="font-medium text-fg-link underline underline-offset-2"
@@ -76,7 +92,11 @@ export function BankCashBody({
         </div>
       ) : (
         <ul
-          className="flex max-h-80 flex-col gap-1 overflow-y-auto"
+          className={
+            hero
+              ? "-mx-2.5 mt-1 flex max-h-56 flex-col overflow-y-auto [scrollbar-width:thin]"
+              : "flex max-h-80 flex-col gap-1 overflow-y-auto"
+          }
           aria-label={fm(dm.bankAccounts)}
         >
           {accounts.map((a) => (
@@ -84,7 +104,11 @@ export function BankCashBody({
               key={a.id}
               data-bank-account={a.code}
               data-negative={a.negative ? "true" : undefined}
-              className="flex flex-col gap-0.5 border-b border-border py-1.5 last:border-b-0"
+              className={
+                hero
+                  ? "flex flex-col gap-0.5 border-t border-fg/10 px-2.5 py-2.5 first:border-t-transparent hover:rounded-[0.6875rem] hover:border-t-transparent hover:bg-tone-note"
+                  : "flex flex-col gap-0.5 border-b border-border py-1.5 last:border-b-0"
+              }
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2">
@@ -96,7 +120,7 @@ export function BankCashBody({
                   {!a.in_cash ? <Badge tone="neutral">{fm(dm.notInCash)}</Badge> : null}
                 </span>
                 <span
-                  className={`tabular-nums ${a.negative ? "font-semibold text-fg-danger" : "text-fg"}`}
+                  className={`tabular-nums ${a.negative ? "font-semibold text-fg-danger" : "text-fg"} ${hero ? "text-base font-semibold" : ""}`}
                   data-balance=""
                 >
                   {signedMoney(a.balance, locale)}
@@ -121,18 +145,22 @@ export function BankCashBody({
           ))}
         </ul>
       )}
-      <Link
-        href={String(data.href ?? `/o/${org}/banking`)}
-        className="flex justify-between gap-3 border-t border-border pt-2 font-semibold hover:underline"
-        data-total-cash=""
-      >
-        <span>{fm(dm.totalCash)}</span>
-        <span className="tabular-nums">{signedMoney(String(data.total ?? "0.00"), locale)}</span>
-      </Link>
+      {hero ? null : (
+        <Link
+          href={String(data.href ?? `/o/${org}/banking`)}
+          className="flex justify-between gap-3 border-t border-border pt-2 font-semibold hover:underline"
+          data-total-cash=""
+        >
+          <span>{fm(dm.totalCash)}</span>
+          <span className="tabular-nums">{total}</span>
+        </Link>
+      )}
       {types ? <p className="text-xs text-fg-muted">{fm(dm.cashDefinition, { types })}</p> : null}
-      <Link href={`/o/${org}/banking`} className="text-sm text-fg-accent underline">
-        {fm(dm.bankAccounts)}
-      </Link>
+      {hero ? null : (
+        <Link href={`/o/${org}/banking`} className="text-sm text-fg-accent underline">
+          {fm(dm.bankAccounts)}
+        </Link>
+      )}
     </div>
   );
 }

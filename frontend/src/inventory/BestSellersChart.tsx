@@ -3,7 +3,7 @@
 /**
  * The best-sellers bar chart (H-09-T09, chart spec in wireframes H-09): horizontal bars, drawn
  * with Recharts like the exchange-rate history chart. One series, so no legend (the title names
- * the metric); series slot 1 of the design system (`--color-blue-700`, `CHART_SERIES[0]`); bars
+ * the metric); series slot 1 of the design system (the page's tone, `CHART_SERIES[0]`); bars
  * anchored at 0 with a 4 px rounded data end and gaps between them; the value axis always
  * includes 0 (negative margins go left of it); value labels and tooltips in text tokens. The
  * table view is the accessible alternative, so the chart itself is a labelled image; a bar opens

@@ -175,7 +175,7 @@ export function RecodeScreen({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-4" data-recode="">
       <header>
-        <h1 className="text-xl font-semibold text-fg">{fm(rm.title)}</h1>
+        <h1 className="page-title">{fm(rm.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(rm.intro)}</p>
       </header>
       {error ? (

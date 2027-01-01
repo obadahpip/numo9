@@ -44,7 +44,7 @@ export function cardFromShop(service: ShopService, practiceName: string): Servic
 export function PurchasesTable({ org, rows }: Readonly<{ org: string; rows: Purchase[] }>) {
   const t = useFormatMessage();
   const locale = useLocale() as AppLocale;
-  if (!rows.length) return <p className="text-sm text-fg-muted">{t(m.noPurchases)}</p>;
+  if (!rows.length) return <p className="n9-none">{t(m.noPurchases)}</p>;
   return (
     <div className="relative overflow-x-auto" data-table-scroll="">
       <table className="w-full text-sm">
@@ -113,8 +113,12 @@ export function ShopScreen({ org }: Readonly<{ org: string }>) {
   if (!shop) return <p role="alert">{t(m.loadError)}</p>;
   return (
     <div className="flex flex-col gap-6" data-portal-shop="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
-      {shop.practices.length === 0 ? <p>{t(m.empty)}</p> : null}
+      <h1 className="page-title">{t(m.title)}</h1>
+      {shop.practices.length === 0 ? (
+        <p className="n9-none" data-size="page">
+          {t(m.empty)}
+        </p>
+      ) : null}
       {shop.practices.map((practice) => (
         <section
           key={practice.id}

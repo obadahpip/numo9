@@ -99,7 +99,7 @@ export function AssignmentPanel({ org, worker }: { org: string; worker: Worker }
             </p>
           </>
         ) : (
-          <p className="text-fg-muted">{fm(apm.none)}</p>
+          <p className="n9-none">{fm(apm.none)}</p>
         )}
         {secondary.map((a) => (
           <p key={a.id} className="text-fg-muted">

@@ -413,7 +413,7 @@ export function HoursStep({
         </ul>
       ) : null}
       {lines.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(gm.empty)}</p>
+        <p className="n9-none">{fm(gm.empty)}</p>
       ) : (
         <div
           role="grid"
@@ -585,7 +585,7 @@ export function HoursStep({
             type="button"
             disabled={busy !== ""}
             onClick={() => void save()}
-            className="min-h-11 rounded-md bg-surface-accent px-3 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-3 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
           >
             {fm(gm.save)}
           </button>
@@ -634,7 +634,7 @@ export function HoursStep({
             type="button"
             disabled={busy !== ""}
             onClick={() => void recalculate().then((ok) => ok && onNext())}
-            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
+            className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
           >
             {fm(gm.next)}
           </button>
@@ -766,7 +766,7 @@ function OneOffForm({
       </div>
       <button
         type="submit"
-        className="min-h-11 rounded-md bg-surface-accent px-3 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+        className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-3 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
       >
         {fm(gm.itemAdd)}
       </button>

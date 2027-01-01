@@ -17,9 +17,9 @@ import { getBackups, type BackupKind, type BackupRun, type Backups } from "./api
 import { b } from "./backupMessages";
 
 const STATUS: Record<Backups["status"], { label: MessageDescriptor; className: string }> = {
-  green: { label: b.statusGreen, className: "border-green-700 bg-green-50" },
-  amber: { label: b.statusAmber, className: "border-amber-600 bg-amber-50" },
-  red: { label: b.statusRed, className: "border-red-700 bg-red-50" },
+  green: { label: b.statusGreen, className: "bg-surface-success-subtle" },
+  amber: { label: b.statusAmber, className: "bg-surface-warning-subtle" },
+  red: { label: b.statusRed, className: "bg-surface-danger-subtle" },
 };
 const KIND: Record<BackupKind, MessageDescriptor> = {
   full: b.kind_full,
@@ -102,7 +102,7 @@ export function BackupsScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-backups="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(b.title)}</h1>
+        <h1 className="page-title">{fm(b.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">
           {fm(b.intro, { time: when(data.generated_at) })}
         </p>
@@ -111,7 +111,7 @@ export function BackupsScreen() {
       <section
         aria-label={fm(status.label)}
         data-status={data.status}
-        className={`flex flex-col gap-1 rounded-lg border-2 p-4 ${status.className}`}
+        className={`flex flex-col gap-1 rounded-lg p-4 ${status.className}`}
       >
         <p className="text-lg font-bold text-fg">{fm(status.label)}</p>
         {data.reasons.length > 0 && (
@@ -173,7 +173,7 @@ export function BackupsScreen() {
           {fm(b.runsHeading)}
         </h2>
         {data.recent_runs.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(b.noRuns)}</p>
+          <p className="n9-none">{fm(b.noRuns)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm">

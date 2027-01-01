@@ -110,7 +110,12 @@
     "timesheets.approvals.date": "« Date » — same word in French",
     "timesheets.approvals.notes": "« Notes » — same word in French",
     "timesheets.timer.notes": "« Notes » — same word in French",
-    "timesheets.week.total": "« Total » — same word in French"
+    "timesheets.week.total": "« Total » — same word in French",
+    "common.document.description": "« Description » — same word in French",
+    "quickCreate.form.description": "« Description » — same word in French",
+    "quickCreate.form.total": "« Total » — same word in French",
+    "web.founding.place": "« Place {number} » — same word in French",
+    "web.how.total": "« Total » — same word in French"
   },
   "backend": {
     "message": "« message » — same word in French",

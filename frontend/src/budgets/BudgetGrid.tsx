@@ -124,6 +124,7 @@ export function BudgetGrid({ org, id }: { org: string; id: string }) {
       {
         id: "select",
         header: fm(bm.fillTitle),
+        headerHidden: true,
         kind: "custom",
         width: 44,
         render: ({ line, id: cellId }) => (
@@ -219,7 +220,7 @@ export function BudgetGrid({ org, id }: { org: string; id: string }) {
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 id="budget-title" className="text-2xl font-semibold tracking-tight text-fg">
+          <h1 id="budget-title" className="page-title">
             {budget.name}
           </h1>
           <span className="text-sm text-fg-muted">
@@ -286,7 +287,7 @@ export function BudgetGrid({ org, id }: { org: string; id: string }) {
           }}
         />
       )}
-      {lines.length === 0 ? <p className="text-sm text-fg-muted">{fm(bm.noRows)}</p> : null}
+      {lines.length === 0 ? <p className="n9-none">{fm(bm.noRows)}</p> : null}
       <LineGrid
         lines={lines}
         onChange={(next) => change(next as BudgetLine[])}

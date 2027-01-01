@@ -89,7 +89,7 @@ export function JournalActions({ org, journal, onDone }: Readonly<JournalActions
               <Link
                 key={action}
                 href={`/o/${org}/accounting/journals/new?copy=${encodeURIComponent(journal.id)}`}
-                className="inline-flex min-h-touch-target items-center rounded-md border border-border px-4 text-sm font-semibold text-fg"
+                className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] border border-border px-4 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
                 data-action={action}
               >
                 {label.copy}

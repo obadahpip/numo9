@@ -11,9 +11,11 @@
  *   reason in words (U-03 rule: never hidden). Opening it shows the module's locked panel.
  * - **Keyboard only:** focus starts in the box; ↑/↓ move (wrapping), Enter opens, Esc closes and
  *   focus returns to the button that opened it (cmdk inside the design-system dialog).
+ * - **The field itself grows** (Z-03): the sheet opens over its trigger with the box in the same
+ *   place, and the results unfold under it.
  * - Recent: the last 5 picks in this organisation, kept in this browser (`recents.ts`).
  */
-import { Dialog, LockIcon } from "@numo9/ui";
+import { CloseIcon, GrowDialog, LockIcon, SearchIcon } from "@numo9/ui";
 import { Command } from "cmdk";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -183,32 +185,38 @@ export function CommandPalette({
   useEffect(() => setSelected(first), [signature, first]);
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-      trigger={trigger}
-      title={fm(m.title)}
-      closeLabel={fm(m.close)}
-      size="lg"
-    >
+    <GrowDialog open={open} onOpenChange={onOpenChange} trigger={trigger} title={fm(m.title)}>
       <Command
         label={fm(m.input)}
         shouldFilter={false}
         loop
         value={selected}
         onValueChange={setSelected}
-        className="flex flex-col gap-2"
+        className="flex min-h-0 flex-col"
       >
-        <Command.Input
-          autoFocus
-          value={query}
-          onValueChange={setQuery}
-          placeholder={fm(m.input)}
-          className="min-h-11 w-full rounded-md border border-border bg-surface px-3 text-base text-fg focus-visible:outline-2 focus-visible:outline-focus"
-        />
+        <div className="flex h-11 shrink-0 items-center gap-2.5 ps-3.5 pe-1">
+          <span aria-hidden="true" className="inline-flex shrink-0 text-fg">
+            <SearchIcon />
+          </span>
+          <Command.Input
+            autoFocus
+            value={query}
+            onValueChange={setQuery}
+            placeholder={fm(m.input)}
+            className="h-11 w-full min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle"
+          />
+          <button
+            type="button"
+            aria-label={fm(m.close)}
+            onClick={() => onOpenChange(false)}
+            className="n9-press inline-flex size-9 shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg"
+          >
+            <CloseIcon />
+          </button>
+        </div>
         <Command.List
           aria-label={fm(m.title)}
-          className="max-h-[60vh] overflow-y-auto"
+          className="min-h-0 overflow-y-auto border-t border-border-subtle p-2"
           aria-busy={status === "loading"}
         >
           {status === "error" ? (
@@ -251,11 +259,14 @@ export function CommandPalette({
             </Command.Group>
           ))}
         </Command.List>
-        <p className="text-xs text-fg-muted" aria-hidden="true">
+        <p
+          className="border-t border-border-subtle px-5 py-2.5 text-xs text-fg-muted"
+          aria-hidden="true"
+        >
           {fm(m.hint)}
         </p>
       </Command>
-    </Dialog>
+    </GrowDialog>
   );
 }
 
@@ -274,7 +285,7 @@ function PaletteRow({
     <Command.Item
       value={itemValue(group, item)}
       onSelect={() => onSelect(item)}
-      className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-fg data-[selected=true]:bg-surface-hover"
+      className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-fg data-[selected=true]:bg-tone-tint"
     >
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate font-medium">{item.title}</span>

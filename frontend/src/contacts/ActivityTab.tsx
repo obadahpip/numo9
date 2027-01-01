@@ -61,7 +61,7 @@ export function ActivityTab({ org, id }: { org: string; id: string }) {
         </form>
       </div>
       {events.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(tm.noActivity)}</p>
+        <p className="n9-none">{fm(tm.noActivity)}</p>
       ) : (
         <ol className="flex flex-col divide-y divide-border rounded-md border border-border">
           {events.map((event) => (

@@ -8,3 +8,41 @@
 /* Class names used inside @numo9/ui components (the package is symlinked under node_modules). */
 @source "../../../packages/ui/src";
 @source not "../../../packages/ui/src/**/*.stories.tsx";
+
+/* Typefaces (Z-03): src/fonts.ts loads Radio Canada and Radio Canada Big and defines the two
+   variables; the "Ext" faces hold the Latin letters beyond English and French and are fetched only
+   by a page that shows one. */
+@font-face {
+  font-family: "Radio Canada Ext";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../../../packages/ui/src/fonts/radio-canada-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+100-130, U+132-151, U+154-17e, U+186, U+18e-190, U+192, U+194, U+196, U+19a-19b, U+19d,
+    U+19f-1a1, U+1af-1b1, U+1c4-1ce, U+1dd, U+1e4-1e7, U+1ea-1eb, U+1f0, U+1fa-21b, U+22a-22d,
+    U+230-233, U+237, U+23a-23e, U+251, U+254, U+259, U+25b, U+261-263, U+269-26c, U+272, U+275,
+    U+28a, U+294-295, U+29f, U+2b0, U+2b7-2ba, U+2bc, U+2c0, U+2c7, U+2d0-2d1, U+2dd, U+300-301,
+    U+303-304, U+306-309, U+30b-30c, U+30f, U+311, U+31b, U+323, U+326-328, U+331, U+1d00, U+1dbb,
+    U+1dbf, U+1e0e-1e0f, U+1e24-1e25, U+1e30-1e37, U+1e3a-1e3b, U+1e48-1e49, U+1e5a-1e5b,
+    U+1e62-1e63, U+1e6e-1e6f, U+1e80-1e85, U+1e9e, U+1ef2-1ef9, U+2020, U+20a1, U+20a3-20a4,
+    U+20a6-20a7, U+20a9, U+20ab, U+20ad, U+20b1-20b2, U+20b5, U+20b9-20ba, U+20bc-20bd, U+2113,
+    U+2c62, U+2c65-2c66, U+2c6d, U+a7ac-a7ae, U+a7b3;
+}
+
+@font-face {
+  font-family: "Radio Canada Big Ext";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../../packages/ui/src/fonts/radio-canada-big-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+100-130, U+132-151, U+154-17e, U+18f, U+19d, U+1e6-1e7, U+1ea-1eb, U+1fa-1ff, U+218-21b,
+    U+232-233, U+237, U+259, U+272, U+2c7, U+2c9, U+2dd, U+300-304, U+306-308, U+30b-30c, U+326-328,
+    U+1e80-1e85, U+1e9e, U+1ef2-1ef3, U+1ef8-1ef9, U+2020, U+2113;
+}
+
+:root {
+  --n9-font-family-sans: "Radio Canada Ext", var(--font-radio-canada);
+  --n9-font-family-display: "Radio Canada Big Ext", var(--font-radio-canada-big);
+}

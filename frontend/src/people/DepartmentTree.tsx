@@ -224,11 +224,11 @@ function DepartmentTreeInner({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-5" data-department-tree="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(dtm.title)}</h1>
+        <h1 className="page-title">{fm(dtm.title)}</h1>
         <div className="flex gap-2">
           <Link
             href={`/o/${org}/people/org-chart`}
-            className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+            className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(dtm.orgChart)}
           </Link>
@@ -261,7 +261,9 @@ function DepartmentTreeInner({ org }: { org: string }) {
             </label>
           </div>
           {visible.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(dtm.empty)}</p>
+            <p className="n9-none" data-size="page">
+              {fm(dtm.empty)}
+            </p>
           ) : (
             <ul role="tree" aria-label={fm(dtm.tree)} className="flex flex-col gap-1">
               {visible.map((row) => (
@@ -507,7 +509,7 @@ function Positions({
     <section className="flex flex-col gap-2" aria-label={fm(dtm.positions)}>
       <h2 className="text-base font-semibold text-fg">{fm(dtm.positions)}</h2>
       {rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(dtm.noPositions)}</p>
+        <p className="n9-none">{fm(dtm.noPositions)}</p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="text-sm">

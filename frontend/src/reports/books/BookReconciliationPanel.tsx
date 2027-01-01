@@ -143,7 +143,7 @@ export function BookReconciliationPanel({ org, body }: { org: string; body: Repo
             {data.accounts.map((row) => accountDrill(row))}
           </ul>
         ) : (
-          <p className="text-sm text-fg-muted">{fm(bm.noDifferences)}</p>
+          <p className="n9-none">{fm(bm.noDifferences)}</p>
         )}
       </section>
     </div>

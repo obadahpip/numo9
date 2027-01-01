@@ -289,11 +289,11 @@ export function MoneyForm({ org, kind, account: initial, navigate }: Readonly<Mo
     <form
       aria-labelledby={`${ids}-title`}
       onSubmit={(event) => void submit(event)}
-      className="flex max-w-6xl flex-col gap-6 p-4"
+      className="flex max-w-6xl flex-col gap-6"
       data-money-form={kind}
       noValidate
     >
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 id={`${ids}-title`} className="page-title">
         {fm(kind === "spend" ? mm.spendTitle : mm.receiveTitle)}
       </h1>
       <div className="grid gap-4 md:grid-cols-3">

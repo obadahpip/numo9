@@ -49,7 +49,7 @@ export function CompletionBar({ percent, text }: { percent: number; text: string
         aria-valuetext={text}
         className="h-3 w-full overflow-hidden rounded-full bg-surface-muted"
       >
-        <div className="h-full rounded-full bg-surface-inverse" style={{ width: `${value}%` }} />
+        <div className="h-full rounded-full bg-tone-deep" style={{ width: `${value}%` }} />
       </div>
       <p className="text-sm font-semibold text-fg">{text}</p>
     </div>

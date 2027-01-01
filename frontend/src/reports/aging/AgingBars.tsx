@@ -128,7 +128,7 @@ export function AgingBars({
         </p>
       ) : null}
       {contacts.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(am.nothingOwed)}</p>
+        <p className="n9-none">{fm(am.nothingOwed)}</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {contacts.map((contact) => {

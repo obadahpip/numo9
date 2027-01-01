@@ -107,7 +107,7 @@ export function RecodeResults({ result, selected, onSelectedChange, onPage }: Re
         ) : null}
       </div>
       {result.lines.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(rm.noLines)}</p>
+        <p className="n9-none">{fm(rm.noLines)}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -173,7 +173,7 @@ export function RecodeResults({ result, selected, onSelectedChange, onPage }: Re
   const excluded = (
     <div className="overflow-x-auto" data-recode-excluded="">
       {result.excluded.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(rm.noExcluded)}</p>
+        <p className="n9-none">{fm(rm.noExcluded)}</p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm">

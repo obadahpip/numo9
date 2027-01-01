@@ -359,7 +359,7 @@ export function RequestModal({
                 onClick={() => set("part")(option.key)}
                 className={`min-h-11 rounded-md border border-border-strong px-4 text-sm ${
                   form.part === option.key
-                    ? "bg-surface-inverse font-semibold text-fg-inverse"
+                    ? "bg-tone-note font-semibold text-tone-ink"
                     : "bg-surface"
                 }`}
               >

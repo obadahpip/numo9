@@ -22,13 +22,14 @@ export function ViewAsNotice({ session }: { session: PortalSession }) {
       role="region"
       aria-label={text}
       data-view-as=""
-      className="border-b border-border-strong bg-surface-inverse text-fg-inverse"
+      data-tone="sun"
+      className="bg-tone-note text-tone-ink"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2">
         <p className="flex-1 text-sm font-medium">{text}</p>
         <button
           type="button"
-          className={`${BUTTON_BASE} min-h-touch-target border border-border-inverse px-3 text-sm`}
+          className={`${BUTTON_BASE} min-h-touch-target rounded-md bg-surface px-4 text-sm`}
           onClick={() =>
             void portalApi.viewAsStop(org).then(() => window.location.assign(`/o/${org}/home`))
           }

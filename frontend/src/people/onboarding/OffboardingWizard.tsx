@@ -241,11 +241,7 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
     const result = done.result;
     return (
       <section className="flex max-w-3xl flex-col gap-4" aria-labelledby="offboarding-done">
-        <h1
-          id="offboarding-done"
-          className="text-2xl font-semibold tracking-tight text-fg"
-          tabIndex={-1}
-        >
+        <h1 id="offboarding-done" className="page-title" tabIndex={-1}>
           {fm(obm.done, { name })}
         </h1>
         <ul className="flex flex-col gap-2 text-sm text-fg">
@@ -304,7 +300,7 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
       onSubmit={(event) => void next(event)}
       noValidate
     >
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(obm.title, { name })}</h1>
+      <h1 className="page-title">{fm(obm.title, { name })}</h1>
       <ol aria-label={fm(obm.steps)} className="grid gap-2 md:grid-cols-5">
         {OFFBOARDING_STEPS.map((key, position) => (
           <li
@@ -312,7 +308,7 @@ export function OffboardingWizard({ org, workerId, today }: OffboardingWizardPro
             aria-current={key === step ? "step" : undefined}
             className={`rounded-md border px-3 py-2 text-center text-sm ${
               key === step
-                ? "border-border-strong bg-accent font-semibold text-fg"
+                ? "border-tone-line bg-tone-note font-semibold text-tone-ink"
                 : "border-border text-fg-muted"
             }`}
           >

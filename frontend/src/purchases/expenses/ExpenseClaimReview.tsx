@@ -85,9 +85,9 @@ export function ExpenseClaimReview({ org, id }: { org: string; id: string }) {
   }
 
   return (
-    <article className="flex flex-col gap-4 p-4" aria-labelledby={`${ids}-title`}>
+    <article className="flex flex-col gap-4" aria-labelledby={`${ids}-title`}>
       <header className="flex flex-wrap items-center gap-3">
-        <h1 id={`${ids}-title`} className="text-xl font-semibold text-fg">
+        <h1 id={`${ids}-title`} className="page-title">
           {claim.number ? fm(em.title, { number: claim.number }) : fm(em.draftTitle)}
         </h1>
         <StatusBadge status={BADGE[claim.status]} label={claim.status_label} />

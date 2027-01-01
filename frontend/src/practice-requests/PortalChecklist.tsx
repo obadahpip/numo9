@@ -112,7 +112,7 @@ export function PortalChecklist({
   const open = request.status === "sent";
   const byId = new Map(request.items.map((item) => [item.id, item]));
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4" data-portal-checklist="">
+    <div className="flex w-full max-w-3xl flex-col gap-4" data-portal-checklist="">
       <Link className="text-sm font-semibold text-fg-link underline" href={pages.portalList(org)}>
         {t(p.backToList)}
       </Link>
@@ -232,7 +232,7 @@ function ItemArea({
             className="h-2 w-full overflow-hidden rounded-full bg-surface-muted"
           >
             <div
-              className="h-full rounded-full bg-surface-inverse"
+              className="h-full rounded-full bg-tone-deep"
               style={{ width: `${transfer.percent}%` }}
             />
           </div>
@@ -359,10 +359,10 @@ export function PortalRequestsList({
     void load();
   }, [load]);
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4" data-portal-requests="">
+    <div className="flex w-full max-w-3xl flex-col gap-4" data-portal-requests="">
       <div className="flex flex-col gap-1">
         {headingLevel === 1 ? (
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(p.title)}</h1>
+          <h1 className="page-title">{t(p.title)}</h1>
         ) : (
           <h2 className="text-xl font-bold text-fg">{t(p.title)}</h2>
         )}
@@ -378,7 +378,9 @@ export function PortalRequestsList({
       ) : rows === null ? (
         <p className="text-sm text-fg-muted">{t(p.loading)}</p>
       ) : rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{t(p.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {t(p.empty)}
+        </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {rows.map((row) => (

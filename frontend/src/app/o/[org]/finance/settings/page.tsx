@@ -17,7 +17,7 @@ export default async function FinanceSettingsPage({ params }: { params: Promise<
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="finance/settings">
-      <div className="flex flex-col gap-6 p-6">
+      <div className="flex flex-col gap-6">
         <FinanceSettingsHeading />
         <CreditTermsAccountsCard org={org} />
       </div>

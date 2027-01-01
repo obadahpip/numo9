@@ -81,7 +81,7 @@ export function ItemTrackingScreen({
 
   return (
     <div className="flex max-w-6xl flex-col gap-4" data-item-tracking="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 className="page-title">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
       <ItemTabs org={org} item={id} current="tracking" tracking analytics={analytics} />
@@ -110,7 +110,7 @@ export function ItemTrackingScreen({
       ) : null}
       {mode === "batch" && batches ? (
         batches.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(tm.emptyBatches)}</p>
+          <p className="n9-none">{fm(tm.emptyBatches)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm text-fg" data-batch-table="">
@@ -155,7 +155,7 @@ export function ItemTrackingScreen({
       ) : null}
       {mode === "serial" && serials ? (
         serials.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(tm.emptySerials)}</p>
+          <p className="n9-none">{fm(tm.emptySerials)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm text-fg" data-serial-table="">

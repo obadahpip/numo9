@@ -66,7 +66,11 @@ export function ReviewStep({ org, batch, reload }: ReviewStepProps) {
             type="button"
             role="tab"
             aria-selected={tab === key}
-            className={tab === key ? "rounded bg-accent px-3" : "rounded border px-3"}
+            className={`min-h-touch-target rounded-md border px-3 text-sm ${
+              tab === key
+                ? "border-transparent bg-tone-note font-semibold text-tone-ink"
+                : "border-border hover:bg-tone-tint"
+            }`}
             onClick={() => setTab(key)}
           >
             {fm(TAB_LABELS[key])}

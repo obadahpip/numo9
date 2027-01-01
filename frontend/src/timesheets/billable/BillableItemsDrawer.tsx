@@ -286,7 +286,7 @@ export function BillableItemsDrawer({
         ) : !list ? (
           <SkeletonText lines={5} />
         ) : !items.length ? (
-          <p className="text-sm text-fg-muted">{fm(bm.empty)}</p>
+          <p className="n9-none">{fm(bm.empty)}</p>
         ) : (
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2 border-b border-border pb-2 text-sm font-semibold">

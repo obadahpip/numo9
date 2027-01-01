@@ -116,9 +116,9 @@ export function RemittancesScreen({ org }: Readonly<{ org: string }>) {
     : "";
 
   return (
-    <div className="flex flex-col gap-4 p-6">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rmm.title)}</h1>
+        <h1 className="page-title">{fm(rmm.title)}</h1>
         {profile && (
           <>
             <span className="rounded-full border border-border px-2 py-0.5 text-xs font-semibold text-fg">
@@ -283,7 +283,7 @@ export function RemittancesScreen({ org }: Readonly<{ org: string }>) {
           ) : (
             <section role="tabpanel" aria-label={fm(rmm.tabList)}>
               {data.remittances.length === 0 ? (
-                <p className="text-sm text-fg-muted">{fm(rmm.emptyList)}</p>
+                <p className="n9-none">{fm(rmm.emptyList)}</p>
               ) : (
                 <div className="relative overflow-x-auto" data-table-scroll="">
                   <table className="w-full border-collapse text-sm">

@@ -89,7 +89,7 @@ export function InterestRunScreen({ org, today }: Readonly<{ org: string; today?
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(sc.runTitle)}</h1>
+        <h1 className="page-title">{fm(sc.runTitle)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(sc.runIntro)}</p>
       </div>
       <section className="flex flex-wrap items-end gap-4 rounded-lg border border-border bg-surface p-4">
@@ -156,7 +156,7 @@ export function InterestRunScreen({ org, today }: Readonly<{ org: string; today?
             {fm(sc.preview)}
           </h2>
           {count === 0 ? (
-            <p className="text-sm text-fg-muted" data-empty="">
+            <p className="n9-none" data-size="page" data-empty="">
               {fm(sc.nothing, { date: day(preview.as_at) })}
             </p>
           ) : null}

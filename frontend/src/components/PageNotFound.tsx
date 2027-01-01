@@ -5,7 +5,7 @@
  * platform console for anyone who isn't platform staff): the same panel as `app/not-found.tsx`,
  * full page, with no application chrome around it — nothing about the place leaks.
  */
-import { BUTTON_BASE, ExplainPanel } from "@numo9/ui";
+import { BUTTON_BASE, ExplainPanel, FullPage } from "@numo9/ui";
 import Link from "next/link";
 
 import { NotFoundSearch } from "@/components/NotFoundSearch";
@@ -29,8 +29,9 @@ const messages = defineMessages({
 export function PageNotFound() {
   const fm = useFormatMessage();
   return (
-    <main className="flex min-h-screen flex-col justify-center p-6">
+    <FullPage>
       <ExplainPanel
+        className="bg-surface! text-fg!"
         kind="notFound"
         headingLevel={1}
         title={fm(messages.title)}
@@ -47,6 +48,6 @@ export function PageNotFound() {
       >
         <NotFoundSearch />
       </ExplainPanel>
-    </main>
+    </FullPage>
   );
 }

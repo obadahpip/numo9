@@ -6,7 +6,7 @@
  * result opens its section of the documentation site in a new tab. Links to every guide, the
  * training library (T-03-T15) and the API documentation sit under the results.
  */
-import { Dialog, Input } from "@numo9/ui";
+import { Dialog, HelpIcon, Input } from "@numo9/ui";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 
@@ -193,10 +193,13 @@ export function HelpButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="min-h-touch-target rounded px-2 text-sm font-semibold text-fg underline-offset-2 hover:underline"
+        className="inline-flex min-h-touch-target items-center justify-center rounded-md px-2 text-sm font-semibold text-fg underline-offset-2 hover:underline max-lg:size-touch-target max-lg:px-0"
         aria-haspopup="dialog"
       >
-        {fm(m.button)}
+        <span className="lg:hidden">
+          <HelpIcon />
+        </span>
+        <span className="max-lg:sr-only">{fm(m.button)}</span>
       </button>
       <HelpPanel open={open} onOpenChange={setOpen} onReport={() => setReporting(true)} />
       <ReportProblemDialog open={reporting} onOpenChange={setReporting} />

@@ -116,7 +116,7 @@ export function PriceTimeline({
           <div key={interval} className="flex flex-col gap-2" data-interval={interval}>
             <h3 className="font-semibold">{label}</h3>
             {versions.length === 0 ? (
-              <p className="text-sm text-fg-muted">{fm(tm.noVersions)}</p>
+              <p className="n9-none">{fm(tm.noVersions)}</p>
             ) : (
               <div className="relative pt-6 pb-2">
                 <div
@@ -148,7 +148,7 @@ export function PriceTimeline({
                         className={cn(
                           "absolute top-0 flex h-10 items-center overflow-hidden rounded border px-2 text-sm font-bold tabular-nums",
                           price.state === "current"
-                            ? "border-border-strong bg-surface-accent"
+                            ? "border-tone-line bg-tone-note"
                             : price.state === "scheduled"
                               ? "border-dashed border-border-strong bg-surface"
                               : "border-border bg-surface-subtle text-fg-muted",
@@ -382,7 +382,7 @@ function ScheduleDialog({
           <p className="text-sm text-fg-muted">{fm(tm.checking)}</p>
         ) : impact ? (
           <div
-            className="flex flex-col gap-1 rounded-lg border-2 border-border-accent bg-surface-accent-subtle px-4 py-3"
+            className="flex flex-col gap-1 rounded-lg bg-tone-note px-4 py-3"
             data-testid="price-impact"
             aria-live="polite"
           >

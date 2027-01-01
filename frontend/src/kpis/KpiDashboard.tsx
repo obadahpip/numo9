@@ -526,7 +526,7 @@ export function KpiDashboard({
   return (
     <div className="flex flex-col gap-5" data-kpi-dashboard="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(km.title)}</h1>
+        <h1 className="page-title">{fm(km.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(km.intro)}</p>
       </div>
       <div className="flex flex-wrap items-end gap-3">
@@ -626,14 +626,14 @@ export function KpiDashboard({
             <>
               <a
                 href={kpiApi.exportUrl(org, "pdf", exportParams)}
-                className="rounded-md border border-border px-3 py-2 text-sm font-semibold"
+                className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
                 aria-label={fm(km.exportLabel, { format: "PDF" })}
               >
                 {fm(km.exportPdf)}
               </a>
               <a
                 href={kpiApi.exportUrl(org, "xlsx", exportParams)}
-                className="rounded-md border border-border px-3 py-2 text-sm font-semibold"
+                className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
                 aria-label={fm(km.exportLabel, { format: "XLSX" })}
               >
                 {fm(km.exportXlsx)}
@@ -653,7 +653,9 @@ export function KpiDashboard({
       ) : !grid ? (
         <SkeletonText lines={6} />
       ) : grid.kpis.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(km.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(km.empty)}
+        </p>
       ) : (
         grid.group.sections.map((section) => {
           const rows = grid.kpis.filter((k) => k.section === section.code);

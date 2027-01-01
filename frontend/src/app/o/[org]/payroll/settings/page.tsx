@@ -27,7 +27,7 @@ export default async function PayrollSettingsPage({ params }: { params: Promise<
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="payroll/settings">
-      <div className="flex flex-col gap-6 p-6">
+      <div className="flex flex-col gap-6">
         <PayrollSettingsHeading />
         <PaySchedulesPanel org={org} />
         <PayItemTypesLink org={org} />

@@ -138,7 +138,7 @@ export function DeadlineCalendarScreen({
     <div className="flex flex-col gap-4" data-deadline-calendar="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
+          <h1 className="page-title">{t(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -158,7 +158,7 @@ export function DeadlineCalendarScreen({
             {views.map(([choice, label]) => (
               <Button
                 key={choice}
-                variant={view === choice ? "primary" : "secondary"}
+                variant={view === choice ? "chosen" : "secondary"}
                 aria-pressed={view === choice}
                 onClick={() => setView(choice)}
               >
@@ -266,7 +266,9 @@ export function DeadlineCalendarScreen({
         />
       ) : null}
       {state !== "error" && body && deadlines.length === 0 ? (
-        <p className="text-sm text-fg-muted">{t(m.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {t(m.empty)}
+        </p>
       ) : null}
       {state !== "error" && body && deadlines.length > 0 && view === "agenda" ? (
         <AgendaView

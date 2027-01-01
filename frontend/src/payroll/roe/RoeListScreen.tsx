@@ -65,8 +65,8 @@ export function RoeListScreen({ org }: Readonly<{ org: string }>) {
     setSelected((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]));
 
   return (
-    <div className="flex flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(roem.title)}</h1>
+    <div className="flex flex-col gap-4">
+      <h1 className="page-title">{fm(roem.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(roem.intro)}</p>
 
       {data.can.manage ? (
@@ -98,7 +98,9 @@ export function RoeListScreen({ org }: Readonly<{ org: string }>) {
       ) : null}
 
       {data.roes.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(roem.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(roem.empty)}
+        </p>
       ) : (
         <>
           <div className="relative overflow-x-auto" data-table-scroll="">

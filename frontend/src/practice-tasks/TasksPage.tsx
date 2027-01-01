@@ -76,7 +76,7 @@ export function TasksPage({
               <div
                 role="region"
                 aria-label={t(m.bulkBar)}
-                className="flex flex-wrap items-center gap-3 rounded-md bg-surface-inverse p-2 text-fg-inverse"
+                className="flex flex-wrap items-center gap-3 rounded-md bg-tone-note p-2 text-tone-ink"
               >
                 <span className="font-bold">{t(m.selected, { count: picked.length })}</span>
                 <Button ref={bar} variant="primary" onClick={() => setBulk(true)}>

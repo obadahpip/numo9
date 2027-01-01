@@ -48,10 +48,10 @@ export function SelfServiceNav({
                 href={`/o/${org}/${tab.path}`}
                 aria-current={active ? "page" : undefined}
                 data-tab={tab.key}
-                className={`flex min-h-12 flex-col items-center justify-center border-t-4 px-1 text-xs md:border-t-0 md:border-b-4 md:text-sm ${
+                className={`my-1 flex min-h-12 flex-col items-center justify-center rounded-lg px-1 text-xs md:text-sm ${
                   active
-                    ? "border-fg font-semibold text-fg"
-                    : "border-transparent text-fg-muted hover:text-fg"
+                    ? "bg-tone-note font-semibold text-tone-ink"
+                    : "text-fg-muted hover:bg-tone-tint hover:text-fg"
                 }`}
               >
                 {fm(tab.label)}

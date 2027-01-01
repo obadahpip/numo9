@@ -60,7 +60,7 @@ export function CombinedReturns({ org, initialYear }: CombinedReturnsProps) {
     <div className="flex flex-col gap-4" data-testid="combined-returns">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">{fm(retm.combinedTitle)}</h1>
+          <h1 className="page-title">{fm(retm.combinedTitle)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(retm.combinedIntro)}</p>
         </div>
         <label className="flex flex-col text-sm">

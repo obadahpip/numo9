@@ -63,7 +63,7 @@ export function ProjectUnbilled({ org, project }: { org: string; project: string
           {href ? (
             <Link
               href={href}
-              className="rounded-md bg-surface-accent px-3 py-2 text-sm font-semibold text-fg-on-accent"
+              className="n9-press rounded-[0.8125rem] bg-surface-accent px-3 py-2 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
               data-invoice-unbilled=""
             >
               {fm(bm.invoiceUnbilled)}

@@ -165,7 +165,7 @@ export function StatementPanel({
             <Button
               key={value}
               size="sm"
-              variant={status === value ? "primary" : "secondary"}
+              variant={status === value ? "chosen" : "secondary"}
               aria-pressed={status === value}
               onClick={() => setStatus(value)}
             >
@@ -193,11 +193,11 @@ export function StatementPanel({
         ) : rows.length === 0 ? (
           counts && counts.all === 0 ? (
             <div className="rounded-md border border-border p-4 text-sm" data-lines-empty="">
-              <p className="font-semibold">{fm(msg.empty)}</p>
+              <p className="n9-none">{fm(msg.empty)}</p>
               <p className="text-fg-muted">{fm(msg.emptyBody)}</p>
             </div>
           ) : (
-            <p className="text-sm text-fg-muted">{fm(msg.noMatch)}</p>
+            <p className="n9-none">{fm(msg.noMatch)}</p>
           )
         ) : (
           <div className="overflow-x-auto">
@@ -283,7 +283,7 @@ export function StatementPanel({
                               <li key={action.id}>
                                 <button
                                   type="button"
-                                  className="w-full rounded px-3 py-2 text-start text-sm hover:bg-surface-accent"
+                                  className="w-full rounded px-3 py-2 text-start text-sm hover:bg-tone-note"
                                   onClick={() => {
                                     setOpen(null);
                                     action.run(line, panel);
@@ -315,7 +315,7 @@ export function StatementPanel({
           </p>
         ) : null}
         {history === null ? null : history.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(msg.historyEmpty)}</p>
+          <p className="n9-none">{fm(msg.historyEmpty)}</p>
         ) : (
           <div className="overflow-x-auto">
             <table

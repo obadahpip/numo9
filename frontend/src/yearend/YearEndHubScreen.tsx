@@ -226,9 +226,7 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">
-            {fm(hubm.title, { year })}
-          </h1>
+          <h1 className="page-title">{fm(hubm.title, { year })}</h1>
           <Chip icon="●" className="text-fg" text={fm(STATUS_LABEL[overview.status])} />
           <label className="ms-auto flex items-center gap-2 text-sm" htmlFor={`${ids}-year`}>
             {fm(hubm.taxYear)}
@@ -423,7 +421,7 @@ export function YearEndHubScreen({ org, year: initialYear }: Readonly<Props>) {
           </div>
         ))}
         {filings.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(hubm.noFilings)}</p>
+          <p className="n9-none">{fm(hubm.noFilings)}</p>
         ) : (
           <FilingTable
             filings={filings}
@@ -492,7 +490,7 @@ function SlipTable({
   const type = grid.slip_type;
   const columns = GRID_BOXES[type];
   if (grid.results.length === 0) {
-    return <p className="py-4 text-sm text-fg-muted">{fm(hubm.noSlips, { type: LABELS[type] })}</p>;
+    return <p className="n9-none">{fm(hubm.noSlips, { type: LABELS[type] })}</p>;
   }
   return (
     <div className="overflow-x-auto">

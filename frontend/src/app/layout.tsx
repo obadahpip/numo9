@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { appearanceScript } from "@/components/appearanceScript";
 import { RateLimitToast } from "@/components/RateLimitToast";
 import { StyleNonce } from "@/csp/StyleNonce";
+import { fontVariables } from "@/fonts";
 import { defineMessages } from "@/i18n";
 import { localeDirection, pseudoLocaleEnabled } from "@/i18n/locales";
 import { getFormatMessage } from "@/i18n/server";
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html
       lang={locale}
       dir={localeDirection(locale)}
+      className={fontVariables}
       data-pseudo-locale={pseudoLocaleEnabled() ? "1" : undefined}
       suppressHydrationWarning
     >

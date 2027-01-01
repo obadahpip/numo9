@@ -76,13 +76,13 @@ export function SignOffBlock({ run, filters, onChange }: SignOffBlockProps) {
       </h2>
       <div className="flex flex-wrap gap-2">
         <a
-          className="rounded border border-border-strong px-3 py-1 text-sm font-semibold"
+          className="n9-press rounded-[0.8125rem] border border-border px-3 py-1 text-sm font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
           href={exportUrl(run.id, "xlsx", filters)}
         >
           {fm(s.exportXlsx)}
         </a>
         <a
-          className="rounded border border-border-strong px-3 py-1 text-sm font-semibold"
+          className="n9-press rounded-[0.8125rem] border border-border px-3 py-1 text-sm font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
           href={exportUrl(run.id, "pdf", filters)}
         >
           {fm(s.exportPdf)}

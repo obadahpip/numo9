@@ -137,7 +137,7 @@ export function InvoiceEmailComposer({ org, id }: Readonly<{ org: string; id: st
   return (
     <div className="flex flex-col gap-6 lg:flex-row" data-invoice-email="">
       <form className="flex flex-1 flex-col gap-4" onSubmit={(e) => void submit(e)} noValidate>
-        <h1 className="text-xl font-semibold text-fg">{fm(em.title)}</h1>
+        <h1 className="page-title">{fm(em.title)}</h1>
         {!data.sendable ? (
           <p role="note" className="rounded-md border border-border p-3 text-sm">
             {fm(em.notSendable)}

@@ -83,7 +83,7 @@ export function DocumentTemplatePreview({ org }: Readonly<{ org: string }>) {
   const [kind, setKind] = useState<Kind>("invoice");
   return (
     <div className="flex flex-col gap-4" data-template-preview="">
-      <h1 className="text-xl font-semibold text-fg">{fm(tpm.title)}</h1>
+      <h1 className="page-title">{fm(tpm.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(tpm.intro)}</p>
       <div className="flex flex-col gap-1 text-sm">
         <span id={`${ids}-kind`} className="font-medium">

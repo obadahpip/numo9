@@ -235,7 +235,7 @@ function Section({
         {title}
       </h3>
       {rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(pm.none)}</p>
+        <p className="n9-none">{fm(pm.none)}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm" aria-labelledby={headingId}>

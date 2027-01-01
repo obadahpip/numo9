@@ -166,7 +166,7 @@ export function PayRunList({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-5" data-pay-runs-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lsm.title)}</h1>
+        <h1 className="page-title">{fm(lsm.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/o/${org}/payroll/settings`}
@@ -178,7 +178,7 @@ export function PayRunList({ org }: Readonly<{ org: string }>) {
             {/* The one primary button style; the shortcut is a tooltip, not a chip in the label. */}
             <Link
               href={newPayRunUrl(org)}
-              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+              className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
               aria-keyshortcuts="Alt+P"
               title={fm(lsm.shortcut)}
               data-new-pay-run-link=""

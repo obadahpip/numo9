@@ -322,10 +322,10 @@ export function MarginsPricing({ org }: Readonly<{ org: string }>) {
   ]; // prettier-ignore
 
   return (
-    <main className="flex flex-col gap-4 p-6" data-margins-pricing="">
+    <main className="flex flex-col gap-4" data-margins-pricing="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
+          <h1 className="page-title">{fm(pm.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(pm.lead)}</p>
         </div>
         <div className="flex gap-2">
@@ -378,7 +378,7 @@ export function MarginsPricing({ org }: Readonly<{ org: string }>) {
             <Button
               key={group}
               size="sm"
-              variant={filters.group === group ? "primary" : "secondary"}
+              variant={filters.group === group ? "chosen" : "secondary"}
               aria-pressed={filters.group === group}
               onClick={() => setFilters((f) => ({ ...f, group }))}
             >
@@ -531,7 +531,7 @@ export function MarginsPricing({ org }: Readonly<{ org: string }>) {
                   <Button
                     key={kind}
                     size="sm"
-                    variant={view === kind ? "primary" : "secondary"}
+                    variant={view === kind ? "chosen" : "secondary"}
                     aria-pressed={view === kind}
                     onClick={() => setView(kind)}
                   >

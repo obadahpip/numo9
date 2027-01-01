@@ -214,7 +214,7 @@ export function ProductGrants({
             </form>
           ) : null}
           {data.overrides.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(g.none)}</p>
+            <p className="n9-none">{fm(g.none)}</p>
           ) : (
             <ul className="flex flex-col gap-2 text-sm" data-grants="">
               {data.overrides.map((grant) => (

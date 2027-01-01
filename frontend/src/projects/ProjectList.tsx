@@ -99,7 +99,7 @@ export function ProjectList({ org }: { org: string }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="projects-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="projects-title" className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id="projects-title" className="page-title">
           {fm(pm.title)}
         </h1>
         <div className="flex items-center gap-2">
@@ -107,7 +107,7 @@ export function ProjectList({ org }: { org: string }) {
             {(["cards", "table"] as const).map((option) => (
               <Button
                 key={option}
-                variant={view === option ? "primary" : "secondary"}
+                variant={view === option ? "chosen" : "secondary"}
                 size="sm"
                 aria-pressed={view === option}
                 onClick={() => choose(option)}
@@ -136,7 +136,7 @@ export function ProjectList({ org }: { org: string }) {
             <Button
               key={value}
               size="sm"
-              variant={status === value ? "primary" : "secondary"}
+              variant={status === value ? "chosen" : "secondary"}
               aria-pressed={status === value}
               onClick={() => setStatus(value)}
             >

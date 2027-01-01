@@ -225,7 +225,7 @@ export function TransferDialog({
     options: BankAccount[],
     account: BankAccount | undefined,
   ) => (
-    <div className="flex flex-1 flex-col gap-1">
+    <div className="flex min-w-0 flex-1 flex-col gap-1">
       <label htmlFor={id} className="text-sm font-medium text-fg">
         {label}
       </label>
@@ -279,7 +279,7 @@ export function TransferDialog({
             <Button
               type="button"
               size="sm"
-              variant={preset === null ? "primary" : "secondary"}
+              variant={preset === null ? "chosen" : "secondary"}
               aria-pressed={preset === null}
               onClick={() => choosePreset(null)}
             >
@@ -290,7 +290,7 @@ export function TransferDialog({
                 key={item.key}
                 type="button"
                 size="sm"
-                variant={preset === item.key ? "primary" : "secondary"}
+                variant={preset === item.key ? "chosen" : "secondary"}
                 aria-pressed={preset === item.key}
                 onClick={() => choosePreset(item.key)}
                 data-preset={item.key}

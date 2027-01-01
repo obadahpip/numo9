@@ -132,7 +132,7 @@ export function PeriodCloseScreen({ org }: { org: string }) {
     <div className="flex flex-col gap-4" data-period-close="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-fg">{fm(pm.title)}</h1>
+          <h1 className="page-title">{fm(pm.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(pm.intro)}</p>
           <p className="mt-1 text-sm font-medium text-fg">
             {fm(pm.year, { start: day(data.fiscal_year.start), end: day(data.fiscal_year.end) })}

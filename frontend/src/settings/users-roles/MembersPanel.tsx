@@ -233,7 +233,7 @@ export function MembersPanel({
         <EmptyState title={fm(m.noUsers)} compact headingLevel={3} />
       ) : (
         <div className="relative overflow-x-auto rounded-lg border border-border">
-          <table className="w-full border-collapse text-sm [overflow-wrap:anywhere]">
+          <table className="w-full min-w-[46rem] border-collapse text-sm [overflow-wrap:anywhere]">
             <caption className="sr-only">{fm(m.usersTable)}</caption>
             <thead className="bg-surface-muted text-start text-xs font-semibold text-fg-muted">
               <tr>

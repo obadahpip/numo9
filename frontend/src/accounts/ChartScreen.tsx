@@ -371,7 +371,7 @@ export function ChartScreen({ org }: { org: string }) {
     <div className="flex flex-col gap-4" data-chart-screen="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <Can org={org} permission="accounting.accounts.manage">

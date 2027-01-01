@@ -721,9 +721,7 @@ export function WorkerProfile({
           </span>
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-semibold tracking-tight text-fg">
-                {worker.display_name}
-              </h1>
+              <h1 className="page-title">{worker.display_name}</h1>
               <WorkerStatusChip status={worker.status} />
               {renderBadge ? renderBadge(worker) : null}
               {dirty ? <Badge tone="warning">{fm(prm.unsaved)}</Badge> : null}

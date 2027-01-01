@@ -417,7 +417,7 @@ export function RoeFormScreen({ org, id }: Readonly<{ org: string; id: string }>
         <h3 id={`${uid}-lines`} className="text-sm font-bold text-fg">
           {fm(roem.linesTitle)}
         </h3>
-        {lines.length === 0 ? <p className="text-sm text-fg-muted">{fm(roem.noLines)}</p> : null}
+        {lines.length === 0 ? <p className="n9-none">{fm(roem.noLines)}</p> : null}
         {lines.map((line, index) => {
           const n = index + 1;
           const label = (field: string) => fm(roem.lineField, { field, number: n });
@@ -536,14 +536,12 @@ export function RoeFormScreen({ org, id }: Readonly<{ org: string; id: string }>
       : fm(roem.exportBlocked);
 
   return (
-    <div className="flex max-w-5xl flex-col gap-4 p-6">
+    <div className="flex max-w-5xl flex-col gap-4">
       <Link className="text-sm underline" href={roeScreenUrl(org)}>
         {fm(roem.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(roem.formTitle, { name: roe.worker.name })}
-        </h1>
+        <h1 className="page-title">{fm(roem.formTitle, { name: roe.worker.name })}</h1>
         <StatusChip status={roe.status} />
       </div>
       <p className="text-sm text-fg-muted">

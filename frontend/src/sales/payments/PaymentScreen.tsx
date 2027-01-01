@@ -71,9 +71,7 @@ export function PaymentScreen({ org, id }: Readonly<{ org: string; id: string }>
   return (
     <div className="flex min-w-0 max-w-4xl flex-col gap-5" data-payment-screen={payment.id}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(pm.title, { customer: payment.customer.name })}
-        </h1>
+        <h1 className="page-title">{fm(pm.title, { customer: payment.customer.name })}</h1>
         <Badge tone={payment.status === "void" ? "neutral" : "success"}>
           {fm(pm.status, { status: payment.status })}
         </Badge>
@@ -116,7 +114,7 @@ export function PaymentScreen({ org, id }: Readonly<{ org: string; id: string }>
           {fm(pm.allocationsTitle)}
         </h2>
         {payment.allocations.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(pm.noAllocations)}</p>
+          <p className="n9-none">{fm(pm.noAllocations)}</p>
         ) : (
           <ul className="flex flex-col gap-1 text-sm" data-allocations="">
             {payment.allocations.map((a) => (

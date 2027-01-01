@@ -83,8 +83,8 @@ export function DecoderScreen({ org }: Readonly<Props>) {
   };
 
   return (
-    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4 p-4" data-eft-decoder>
-      <h1 id={`${id}-title`} className="text-xl font-semibold text-fg">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4" data-eft-decoder>
+      <h1 id={`${id}-title`} className="page-title">
         {fm(em.decoderTitle)}
       </h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(em.decoderIntro)}</p>

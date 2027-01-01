@@ -67,7 +67,7 @@ function DiscountsTab({
   );
   if (!groups.length) {
     return (
-      <p className="text-sm text-fg-muted" data-empty="">
+      <p className="n9-none" data-size="page" data-empty="">
         {fm(sc.emptyDiscounts, { from: day(data.date_from), to: day(data.date_to) })}
       </p>
     );
@@ -166,7 +166,7 @@ function InterestTab({ data }: Readonly<{ data: InterestAnalytics }>) {
   const received = data.kind === "received";
   if (!data.groups.length) {
     return (
-      <p className="text-sm text-fg-muted" data-empty="">
+      <p className="n9-none" data-size="page" data-empty="">
         {fm(sc.emptyInterest, { from: day(data.date_from), to: day(data.date_to) })}
       </p>
     );
@@ -298,7 +298,7 @@ export function CreditTermsScreen({ org, today }: Readonly<{ org: string; today?
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(sc.pageTitle)}</h1>
+        <h1 className="page-title">{fm(sc.pageTitle)}</h1>
         <div className="flex flex-wrap gap-2">
           <Link href={`/o/${org}/finance/credit-terms/interest-run`} className={LINK}>
             {fm(sc.runInterest)}

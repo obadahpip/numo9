@@ -131,7 +131,7 @@ export function TemplateGallery({ org, today }: { org: string; today?: Date }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="templates-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id="templates-title" className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id="templates-title" className="page-title">
           {fm(tm.galleryTitle)}
         </h1>
         <Link className="text-sm text-fg-link underline" href={`/o/${org}/accounting/sheets`}>
@@ -152,7 +152,7 @@ export function TemplateGallery({ org, today }: { org: string; today?: Date }) {
               onClick={() => setScope(value)}
               className={`min-h-9 rounded-full border px-3 text-sm font-semibold ${
                 scope === value
-                  ? "border-surface-inverse bg-surface-inverse text-fg-inverse"
+                  ? "border-tone-line bg-tone-note text-tone-ink"
                   : "border-border bg-surface"
               }`}
             >
@@ -172,8 +172,10 @@ export function TemplateGallery({ org, today }: { org: string; today?: Date }) {
                   setChosen(template);
                   setError("");
                 }}
-                className={`flex w-full flex-col gap-2 rounded-md border bg-surface p-3 text-start ${
-                  chosen?.id === template.id ? "border-2 border-surface-inverse" : "border-border"
+                className={`flex w-full flex-col gap-2 rounded-md border p-3 text-start transition-colors ${
+                  chosen?.id === template.id
+                    ? "border-tone-line bg-tone-tint"
+                    : "border-border bg-surface hover:bg-tone-wash"
                 }`}
                 data-template={template.id}
               >
@@ -197,7 +199,7 @@ export function TemplateGallery({ org, today }: { org: string; today?: Date }) {
         {chosen ? (
           <aside
             aria-labelledby="template-chosen"
-            className="flex w-full flex-col gap-3 rounded-md border border-surface-inverse p-4 lg:w-80"
+            className="flex w-full flex-col gap-3 rounded-md border border-tone-line bg-tone-wash p-4 lg:w-80"
           >
             <h2 id="template-chosen" className="text-lg font-bold">
               {chosen.name}

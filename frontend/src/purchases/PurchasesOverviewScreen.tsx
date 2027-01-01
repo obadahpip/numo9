@@ -102,7 +102,7 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
           <Can org={org} permission="purchases.bills.write">
             <Link
               href={`${orgModuleUrl(org, "purchases/bills")}/new`}
-              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+              className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
             >
               {fm(om.newBill)}
             </Link>
@@ -166,7 +166,7 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
         }
       >
         {(suppliers.data?.top_suppliers ?? []).length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(om.suppliersEmpty)}</p>
+          <p className="n9-none">{fm(om.suppliersEmpty)}</p>
         ) : (
           <ul className="flex flex-col divide-y divide-border text-sm">
             {(suppliers.data?.top_suppliers ?? []).map((supplier) => (
@@ -199,7 +199,7 @@ export function PurchasesOverviewScreen({ org }: { org: string }) {
       </OverviewCard>
       <OverviewCard cardKey="discounts" {...cardState(fm, fm(om.discountsCard), discounts)}>
         {!missed || missed.missed_count === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(om.discountsEmpty)}</p>
+          <p className="n9-none">{fm(om.discountsEmpty)}</p>
         ) : (
           <div className="flex flex-col gap-2 text-sm" data-missed-discounts="">
             <p className="font-semibold text-fg tabular-nums" data-missed-total="">

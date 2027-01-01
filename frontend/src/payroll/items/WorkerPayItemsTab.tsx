@@ -217,9 +217,7 @@ export function WorkerPayItemsTab({ org, worker, canEdit = true }: Readonly<Prop
         </p>
       )}
       {items.length === 0 ? (
-        <p className="rounded-md border border-dashed border-border p-4 text-sm text-fg-muted">
-          {fm(pm.empty)}
-        </p>
+        <p className="n9-none">{fm(pm.empty)}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

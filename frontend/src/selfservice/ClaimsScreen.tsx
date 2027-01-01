@@ -45,7 +45,7 @@ const TONE = {
 } as const;
 const EDITABLE: ClaimStatus[] = ["draft", "rejected"];
 const CAMERA_GLYPH = "◉";
-const PRIMARY = `flex min-h-14 w-full items-center justify-center rounded-md border border-fg bg-surface-accent px-4 text-base font-bold text-fg-on-accent hover:bg-surface-accent-hover`;
+const PRIMARY = `n9-press flex min-h-14 w-full items-center justify-center rounded-[0.8125rem] bg-surface-accent px-4 text-base font-semibold text-fg-on-accent hover:bg-surface-accent-hover`;
 
 export function MyClaims({ org }: Readonly<{ org: string }>) {
   const fm = useFormatMessage();
@@ -74,7 +74,7 @@ export function MyClaims({ org }: Readonly<{ org: string }>) {
     );
   return (
     <div data-me-claims="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(scm.title)}</h1>
+      <h1 className="page-title">{fm(scm.title)}</h1>
       <Link href={`/o/${org}/me/claims/new`} className={`${PRIMARY} mt-3`} data-snap="">
         {CAMERA_GLYPH} {fm(scm.snap)}
       </Link>
@@ -156,8 +156,8 @@ export function TimesheetScreen({
     <SelfServiceFrame org={org} tab="timesheets">
       {() => (
         <div data-me-timesheet="">
-          <p className="mb-3 text-sm text-fg-muted">{fm(scm.timeIntro)}</p>
           <WeekGrid org={org} initialWeek={initialWeek} ownOnly />
+          <p className="mt-4 text-sm text-fg-muted">{fm(scm.timeIntro)}</p>
         </div>
       )}
     </SelfServiceFrame>

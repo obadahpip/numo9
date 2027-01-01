@@ -33,7 +33,7 @@ export function BuildsCard({
         {fm(am.buildsTitle)}
       </h2>
       {builds.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(am.noBuilds)}</p>
+        <p className="n9-none">{fm(am.noBuilds)}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-fg">

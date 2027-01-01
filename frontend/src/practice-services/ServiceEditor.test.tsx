@@ -125,7 +125,14 @@ function mockApi({ registered = true, refuse = false } = {}) {
   return sent;
 }
 
-afterEach(() => vi.restoreAllMocks());
+// The fixtures' next price starts on 2027-01-01: "today" is before that day.
+beforeEach(
+  () => void vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-15T12:00:00Z") }),
+);
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 function renderEditor(service = null as (typeof SERVICES)[number] | null) {
   const onSaved = vi.fn();

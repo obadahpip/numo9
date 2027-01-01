@@ -144,7 +144,7 @@ export function AssistedPanel({ org, detail, onRecorded, today }: Readonly<Assis
         href={payload.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-touch-target items-center self-start rounded-md bg-surface-inverse px-4 font-semibold text-fg-inverse"
+        className="n9-press inline-flex min-h-touch-target items-center self-start rounded-[0.8125rem] bg-surface-accent px-4 font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         data-deep-link=""
       >
         {fm(payload.agency === "rq" ? am.openRq : am.openCra)}

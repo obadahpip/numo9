@@ -395,7 +395,7 @@ export function StockDocumentEditor({
   return (
     <div className="flex flex-col gap-5" data-stock-document={kind}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
+        <h1 className="page-title">{title}</h1>
         <Badge tone={status === "posted" ? "success" : status === "reversed" ? "neutral" : "info"}>
           {statusLabel}
         </Badge>
@@ -644,17 +644,19 @@ export function StockDocumentList({ org, kind }: Readonly<{ org: string; kind: D
   return (
     <div className="flex flex-col gap-4" data-stock-documents={kind}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(adjustment ? dm.adjustmentsTitle : dm.transfersTitle)}
-        </h1>
+        <h1 className="page-title">{fm(adjustment ? dm.adjustmentsTitle : dm.transfersTitle)}</h1>
         <Link
           href={`/o/${org}/inventory/${kind}/new`}
-          className="rounded-md bg-surface-accent px-4 py-2 text-sm font-semibold text-fg-on-accent"
+          className="n9-press rounded-[0.8125rem] bg-surface-accent px-4 py-2 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         >
           {fm(adjustment ? dm.newAdjustment : dm.newTransfer)}
         </Link>
       </div>
-      {rows && rows.length === 0 ? <p className="text-sm text-fg-muted">{fm(dm.none)}</p> : null}
+      {rows && rows.length === 0 ? (
+        <p className="n9-none" data-size="page">
+          {fm(dm.none)}
+        </p>
+      ) : null}
       {rows && rows.length > 0 ? (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm text-fg">

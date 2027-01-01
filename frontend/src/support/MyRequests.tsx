@@ -79,7 +79,7 @@ export function MyRequests() {
     <section className="mx-auto flex max-w-3xl flex-col gap-4 p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.requestsTitle)}</h1>
+          <h1 className="page-title">{fm(m.requestsTitle)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.requestsIntro)}</p>
         </div>
         <Button onClick={() => void load()}>{fm(m.refresh)}</Button>
@@ -94,7 +94,9 @@ export function MyRequests() {
       ) : items === null ? (
         <p className="text-sm text-fg-muted">{fm(m.requestsLoading)}</p>
       ) : items.length === 0 ? (
-        <p className="text-sm text-fg">{fm(m.requestsEmpty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(m.requestsEmpty)}
+        </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map((item) => (

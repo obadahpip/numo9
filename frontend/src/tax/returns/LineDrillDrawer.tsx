@@ -58,7 +58,7 @@ export function LineDrillDrawer({ org, returnId, line, onClose }: LineDrillDrawe
       ) : documents === null ? (
         <SkeletonText lines={4} />
       ) : documents.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(retm.drillEmpty)}</p>
+        <p className="n9-none">{fm(retm.drillEmpty)}</p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm" data-testid="drill-documents">

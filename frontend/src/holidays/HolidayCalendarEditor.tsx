@@ -160,7 +160,7 @@ function ChangeForm({
         <button
           type="submit"
           disabled={saving}
-          className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+          className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         >
           {saving ? fm(hm.saving) : fm(hm.save)}
         </button>
@@ -225,7 +225,7 @@ export function HolidayCalendarEditor({
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4" data-holiday-editor="">
       <div className="flex flex-col gap-1">
-        <h1 id={`${id}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={`${id}-title`} className="page-title">
           {fm(hm.title)}
         </h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(hm.intro)}</p>
@@ -259,7 +259,7 @@ export function HolidayCalendarEditor({
                 setEditing(null);
                 setYear(y);
               }}
-              className={`${BUTTON} ${y === year ? "bg-fg font-semibold text-surface" : ""}`}
+              className={`${BUTTON} ${y === year ? "bg-tone-note font-semibold text-tone-ink" : ""}`}
             >
               {y}
             </button>
@@ -281,7 +281,7 @@ export function HolidayCalendarEditor({
           <button
             type="button"
             onClick={() => setEditing({ mode: "add" })}
-            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
           >
             {fm(hm.add)}
           </button>

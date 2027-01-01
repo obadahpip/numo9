@@ -64,7 +64,7 @@ export function TaxHistory({ org }: Readonly<{ org: string }>) {
           {fm(sm.historyFailed)}
         </p>
       ) : state.kind === "ready" && state.page.results.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(sm.historyEmpty)}</p>
+        <p className="n9-none">{fm(sm.historyEmpty)}</p>
       ) : state.kind === "ready" ? (
         <ol className="flex flex-col gap-4" data-tax-history-list="">
           {state.page.results.map((event) => {

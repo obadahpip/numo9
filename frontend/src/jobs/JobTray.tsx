@@ -128,7 +128,7 @@ export function JobTray({ org }: Readonly<JobTrayProps>) {
       }
     >
       {jobs.length === 0 ? (
-        <p className="text-fg-muted">{fm(messages.empty)}</p>
+        <p className="n9-none">{fm(messages.empty)}</p>
       ) : (
         <ul className="flex flex-col divide-y divide-border" aria-label={fm(messages.title)}>
           {jobs.map((job) => (
@@ -222,8 +222,8 @@ function ProgressBar({ job }: Readonly<{ job: Job }>) {
         <div
           className={
             percent === null
-              ? "h-full w-1/3 animate-pulse rounded-full bg-surface-accent"
-              : "h-full rounded-full bg-surface-accent transition-[width]"
+              ? "h-full w-1/3 animate-pulse rounded-full bg-tone-deep"
+              : "h-full rounded-full bg-tone-deep transition-[width]"
           }
           style={percent === null ? undefined : { width: `${percent}%` }}
         />

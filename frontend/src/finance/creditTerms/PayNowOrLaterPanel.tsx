@@ -169,14 +169,14 @@ export function PayNowOrLaterPanel({
       <div className="flex flex-wrap gap-3">
         <Link
           href={payUrl(org, search)}
-          className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+          className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         >
           {fm(bm.payNow, { amount: money(data.pay_now) })}
         </Link>
         {data.due_date ? (
           <Link
             href={payUrl(org, search, data.due_date)}
-            className="inline-flex min-h-touch-target items-center rounded-md border border-border bg-surface px-4 font-semibold"
+            className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] border border-border px-4 font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(bm.schedule, { date: day(data.due_date) })}
           </Link>

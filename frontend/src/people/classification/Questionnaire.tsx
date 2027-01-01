@@ -180,7 +180,7 @@ export function Questionnaire({ org, assessment, onChange, onReview }: Questionn
             aria-valuenow={progress.answered}
             className="h-2 w-full overflow-hidden rounded-full bg-surface-muted"
           >
-            <div className="h-full bg-surface-inverse" style={{ width: `${percent}%` }} />
+            <div className="h-full bg-tone-deep" style={{ width: `${percent}%` }} />
           </div>
           <p className="text-sm text-fg" aria-live="polite">
             {fm(cqm.progress, { answered: progress.answered, total: progress.total })}

@@ -61,7 +61,8 @@ export function ModuleSettingsLink({
       aria-label={label}
       title={label}
       data-module-settings={section.path}
-      className="inline-flex size-touch-target items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg"
+      // The narrowest phones keep the row to one line: these settings are also in the menu.
+      className="inline-flex size-touch-target items-center justify-center rounded-md text-fg-muted hover:bg-tone-note hover:text-fg max-[25.5rem]:hidden"
     >
       <GearIcon />
     </Link>

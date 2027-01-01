@@ -203,11 +203,7 @@ export function TwoFactorStep({ onSignedIn }: { onSignedIn: () => void }) {
 
   return (
     <>
-      <h1
-        ref={heading}
-        tabIndex={-1}
-        className="text-2xl font-semibold tracking-tight text-fg outline-none"
-      >
+      <h1 ref={heading} tabIndex={-1} className="page-title outline-none">
         {fm(messages.title)}
       </h1>
       <p className="mt-2 max-w-3xl text-sm text-fg-muted">

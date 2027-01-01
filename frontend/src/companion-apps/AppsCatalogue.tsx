@@ -92,7 +92,7 @@ export function AppsCatalogue({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-6" data-numo9-apps="">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </div>
       {apps === null ? (
@@ -110,7 +110,7 @@ export function AppsCatalogue({ org }: Readonly<{ org: string }>) {
                 onClick={() => setFilter(name)}
                 className={
                   filter === name
-                    ? "min-h-touch-target rounded-full bg-surface-inverse px-4 text-sm text-fg-inverse"
+                    ? "min-h-touch-target rounded-full bg-tone-note px-4 text-sm text-tone-ink"
                     : "min-h-touch-target rounded-full border border-border px-4 text-sm text-fg hover:bg-surface-muted"
                 }
               >
@@ -119,7 +119,7 @@ export function AppsCatalogue({ org }: Readonly<{ org: string }>) {
             ))}
           </div>
           {shown.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(m.noneInFilter)}</p>
+            <p className="n9-none">{fm(m.noneInFilter)}</p>
           ) : (
             <ul
               ref={grid}

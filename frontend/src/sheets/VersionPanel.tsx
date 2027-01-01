@@ -134,7 +134,7 @@ export function VersionPanel({
   return (
     <aside
       aria-labelledby="versions-title"
-      className="flex w-full flex-col gap-3 rounded-md border border-surface-inverse p-4 lg:w-96"
+      className="flex w-full flex-col gap-3 rounded-md border border-tone-line bg-tone-wash p-4 lg:w-96"
       data-versions=""
     >
       <div className="flex items-center justify-between gap-2">
@@ -160,9 +160,7 @@ export function VersionPanel({
         </p>
       ) : null}
       {failed ? <p className="text-sm text-fg-danger">{fm(tm.versionsFailed)}</p> : null}
-      {versions && versions.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(tm.noVersions)}</p>
-      ) : null}
+      {versions && versions.length === 0 ? <p className="n9-none">{fm(tm.noVersions)}</p> : null}
       <ol className="flex flex-col gap-3">
         {(versions ?? []).map((version) => (
           <li

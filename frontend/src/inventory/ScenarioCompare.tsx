@@ -56,8 +56,8 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
 
   if (!enough)
     return (
-      <main className="p-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pc.title)}</h1>
+      <main>
+        <h1 className="page-title">{fm(pc.title)}</h1>
         <p className="mt-2 max-w-3xl text-sm text-fg-muted" role="status">
           {fm(pc.pickTwo)}
         </p>
@@ -71,7 +71,7 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
     );
   if (error)
     return (
-      <main className="p-6">
+      <main>
         <ErrorState
           title={fm(pc.loadError)}
           body={error}
@@ -82,7 +82,7 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
     );
   if (!body)
     return (
-      <main className="p-6">
+      <main>
         <p role="status">{fm(pm.loading)}</p>
       </main>
     );
@@ -111,12 +111,12 @@ export function ScenarioCompare({ org, ids }: Readonly<{ org: string; ids: strin
   );
 
   return (
-    <main className="flex flex-col gap-4 p-6" data-scenario-compare="">
+    <main className="flex flex-col gap-4" data-scenario-compare="">
       <Link href={`/o/${org}/inventory/pricing/scenarios`} className="text-sm text-link">
         {fm(pl.title)}
       </Link>
       <header className="flex flex-wrap items-center gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pc.title)}</h1>
+        <h1 className="page-title">{fm(pc.title)}</h1>
         <Badge tone="warning">{fm(pe.estimate)}</Badge>
       </header>
       <p className="text-sm text-fg-muted">{fm(pc.lead)}</p>

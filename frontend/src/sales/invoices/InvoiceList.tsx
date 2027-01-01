@@ -9,6 +9,9 @@
  * "Show voided" adds voided invoices to All. `?tab=` opens a tab directly (the overview tiles and
  * the aging bar link here).
  *
+ * Z-03: what is owed by age stands in the page's colour band; a row opens in place into its lines,
+ * totals, history and actions (`InvoiceDetails`), and the number still links to the invoice's page.
+ *
  * D-09-T09: the column chooser (the grid's), saved view chips (tab, search, Show voided, columns,
  * sort, density — the person's default view opens first), row selection with the bulk bar
  * (approve, send, send statements, export, print — a background job with a result per row) and
@@ -31,6 +34,7 @@ import {
   Input,
   Skeleton,
   StatusBadge,
+  TabStrip,
   formatDate,
   formatMoney,
   type AppLocale,
@@ -48,12 +52,15 @@ import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { GatedPanel, decisionFromError } from "@/catalogue/Gated";
 import { lm } from "@/contacts/listMessages";
 import { useFormatMessage } from "@/i18n";
+import { OwedByAge } from "@/overview/OwedByAge";
 import { orgModuleUrl } from "@/routing/routes";
 
 import type { CreditNoteRow } from "../credit-notes/api";
 import { creditNoteUrl } from "../credit-notes/api";
 import { rem } from "../reminders/messages";
 import { CreditNoteTable } from "../credit-notes/CreditNoteList";
+import { salesOverviewApi } from "../overview/api";
+import { AGING_LABEL, som } from "../overview/messages";
 import {
   INVOICE_TABS,
   invoicesApi,
@@ -63,6 +70,7 @@ import {
   type InvoiceTab,
 } from "./api";
 import { BulkButtons, BulkProgress, useBulkJob } from "./BulkActions";
+import { InvoiceDetails } from "./InvoiceDetails";
 import { ilm } from "./listMessages";
 import { statusLabels } from "./messages";
 import { RevisedBadge } from "./revisions/RevisedBadge";
@@ -105,6 +113,8 @@ function useLabels(): DataGridLabels {
     clearFilters: fm(lm.clear),
     selectAll: fm(lm.selectAll),
     selectRow: (row) => fm(lm.selectRow, { row }),
+    openRow: (row) => fm(lm.openRow, { row }),
+    closeRow: (row) => fm(lm.closeRow, { row }),
     selectedCount: (count) => fm(lm.selected, { count }),
     clearSelection: fm(lm.clearSelection),
     resultCount: (shown, total) => fm(ilm.results, { shown, total }),
@@ -123,11 +133,12 @@ export function useInvoiceColumns(): DataGridColumn<InvoiceListRow>[] {
         accessor: (row) => row.number_display || row.number,
         hideable: false,
         sortable: true,
+        grows: true,
         cell: (row) => (
           <span className="inline-flex items-center gap-2" data-invoice-row={row.id}>
             <Link
               href={row.url}
-              className="font-semibold text-fg underline"
+              className="figure text-base hover:underline"
               onClick={(event) => event.stopPropagation()}
             >
               {row.number_display || row.number || fm(ilm.draft)}
@@ -136,7 +147,7 @@ export function useInvoiceColumns(): DataGridColumn<InvoiceListRow>[] {
             <RevisedBadge revision={row.revision} />
           </span>
         ),
-        width: 190,
+        width: 160,
       },
       {
         id: "customer",
@@ -156,7 +167,7 @@ export function useInvoiceColumns(): DataGridColumn<InvoiceListRow>[] {
         accessor: (row) => row.date,
         cell: (row) => formatDate(row.date, { locale }),
         sortable: true,
-        width: 130,
+        width: 116,
       },
       {
         id: "due_date",
@@ -168,7 +179,7 @@ export function useInvoiceColumns(): DataGridColumn<InvoiceListRow>[] {
           </span>
         ),
         sortable: true,
-        width: 130,
+        width: 116,
       },
       {
         id: "total",
@@ -177,16 +188,17 @@ export function useInvoiceColumns(): DataGridColumn<InvoiceListRow>[] {
         cell: (row) => formatMoney(row.total, { locale }),
         align: "end",
         sortable: true,
-        width: 130,
+        width: 116,
       },
       {
         id: "amount_due",
         header: fm(ilm.due),
         accessor: (row) => row.amount_due,
-        cell: (row) => formatMoney(row.amount_due, { locale }),
+        cell: (row) => <span className="figure">{formatMoney(row.amount_due, { locale })}</span>,
         align: "end",
         sortable: true,
-        width: 130,
+        grows: true,
+        width: 136,
       },
       {
         id: "status",
@@ -199,7 +211,7 @@ export function useInvoiceColumns(): DataGridColumn<InvoiceListRow>[] {
             <StatusBadge status={BADGE[row.status]} label={fm(statusLabels[row.status])} />
           ),
         sortable: true,
-        width: 170,
+        width: 164,
       },
     ],
     [fm, locale],
@@ -342,6 +354,16 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
     window.history.replaceState(null, "", url.toString());
   };
 
+  const loadAging = async () => {
+    const result = await salesOverviewApi.get(org, "aging");
+    if (result.status !== 200 || !Array.isArray(result.body?.aging)) return null;
+    return result.body.aging.map((bucket) => ({
+      key: bucket.key,
+      label: AGING_LABEL[bucket.key] ? fm(AGING_LABEL[bucket.key]!) : bucket.label,
+      amount: bucket.amount,
+    }));
+  };
+
   const retry = () => setAttempt((n) => n + 1);
   const errorState = (
     <ErrorState title={fm(ilm.failed)} retryLabel={fm(ilm.retry)} onRetry={retry} />
@@ -390,7 +412,7 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
         }}
         isFiltered={search !== ""}
         searchPlaceholder={fm(ilm.search)}
-        onRowOpen={(row) => window.location.assign(row.url)}
+        renderDetails={(row) => <InvoiceDetails org={org} row={row} />}
         selectable
         letterKeys
         selectedIds={selected}
@@ -481,45 +503,47 @@ export function InvoiceList({ org, initialTab = "all" }: Readonly<InvoiceListPro
                 </Button>
               </Can>
             }
-          />
+          >
+            <OwedByAge
+              load={loadAging}
+              version={attempt}
+              labels={{
+                owed: fm(ilm.owed),
+                overdue: fm(ilm.overdueTotal),
+                chart: (total) => fm(som.agingChart, { total }),
+                empty: fm(som.agingEmpty),
+              }}
+            />
+          </PageHeader>
         }
       >
         <div className="flex flex-col gap-4">
-          <SavedViewChips
-            views={views}
-            activeId={activeView}
-            modified={modified}
-            onApply={applyView}
-            onSave={saveView}
-            onUpdate={() => void updateView()}
-            onDelete={(saved) => void deleteView(saved)}
-          />
-          <div
-            role="tablist"
-            aria-label={fm(ilm.tabs)}
-            className="-mx-1 flex gap-1 overflow-x-auto border-b border-border px-1"
-          >
-            {INVOICE_TABS.map((name) => (
-              <button
-                key={name}
-                type="button"
-                role="tab"
-                id={`${ids}-tab-${name}`}
-                aria-selected={tab === name}
-                aria-controls={`${ids}-panel`}
-                data-tab={name}
-                onClick={() => chooseTab(name)}
-                className={`relative -mb-px min-h-touch-target shrink-0 border-b-2 px-3 text-sm whitespace-nowrap transition-colors lg:pointer-fine:min-h-10 ${
-                  tab === name
-                    ? "border-border-accent font-medium text-fg"
-                    : "border-transparent text-fg-muted hover:text-fg"
-                } ${name === "overdue" && (tabs.get(name)?.count ?? 0) > 0 ? "text-fg-danger" : ""}`}
-              >
-                {name === "credit_notes" && creditNotesLocked
-                  ? fm(ilm.tabGated)
-                  : fm(ilm.tab, { tab: name, count: tabs.get(name)?.count ?? 0 })}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <TabStrip
+              className="max-w-full min-w-0 grow"
+              label={fm(ilm.tabs)}
+              idBase={ids}
+              panelId={`${ids}-panel`}
+              value={tab}
+              onChange={chooseTab}
+              items={INVOICE_TABS.map((name) => ({
+                value: name,
+                label:
+                  name === "credit_notes" && creditNotesLocked
+                    ? fm(ilm.tabGated)
+                    : fm(ilm.tab, { tab: name, count: tabs.get(name)?.count ?? 0 }),
+                attention: name === "overdue" && (tabs.get(name)?.count ?? 0) > 0,
+              }))}
+            />
+            <SavedViewChips
+              views={views}
+              activeId={activeView}
+              modified={modified}
+              onApply={applyView}
+              onSave={saveView}
+              onUpdate={() => void updateView()}
+              onDelete={(saved) => void deleteView(saved)}
+            />
           </div>
           <div
             role="tabpanel"

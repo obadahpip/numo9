@@ -233,14 +233,14 @@ export function ExpenseClaimForm({ org, id, navigate, returnTo }: ExpenseClaimFo
 
   return (
     <form
-      className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4"
+      className="flex w-full max-w-3xl flex-col gap-4"
       aria-labelledby={`${ids}-title`}
       onSubmit={(event) => {
         event.preventDefault();
         void act(true);
       }}
     >
-      <h1 id={`${ids}-title`} className="text-xl font-semibold text-fg">
+      <h1 id={`${ids}-title`} className="page-title">
         {claimId ? fm(fmm.editHeading) : fm(fmm.newHeading)}
       </h1>
       <div className="flex flex-col gap-1">
@@ -520,7 +520,7 @@ function Chip({
       className={
         "min-h-touch-target rounded-full border px-3 text-sm " +
         (pressed
-          ? "border-border-accent bg-surface-accent text-fg-on-accent"
+          ? "border-tone-line bg-tone-note text-tone-ink"
           : "border-border bg-surface text-fg")
       }
     >

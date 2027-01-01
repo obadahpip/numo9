@@ -149,7 +149,7 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="time-approvals-title">
-      <h1 id="time-approvals-title" className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 id="time-approvals-title" className="page-title">
         {fm(am.title)}
       </h1>
       <div className="flex flex-wrap items-center gap-3">
@@ -158,7 +158,7 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
             <Button
               key={chip.status}
               size="sm"
-              variant={status === chip.status ? "primary" : "secondary"}
+              variant={status === chip.status ? "chosen" : "secondary"}
               aria-pressed={status === chip.status}
               onClick={() => {
                 setStatus(chip.status);
@@ -193,7 +193,7 @@ export function ApprovalInbox({ org, user, week }: { org: string; user?: string;
             count: chosen.length,
             hours: formatMinutes(chosenMinutes),
           })}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-inverse p-3 text-fg-inverse"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-tone-note p-3 text-tone-ink"
         >
           <span className="font-semibold">
             {fm(am.selected, { count: chosen.length, hours: formatMinutes(chosenMinutes) })}

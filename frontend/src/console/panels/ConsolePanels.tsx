@@ -118,7 +118,7 @@ export function DemoManagerPanel() {
           </p>
           <p className="text-sm text-fg-muted">{fm(m.demosRule, { days: data.idle_days })}</p>
           {data.demos.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(m.demosEmpty)}</p>
+            <p className="n9-none">{fm(m.demosEmpty)}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-start text-sm">

@@ -41,6 +41,16 @@ export const ilm = defineMessages({
     description: "List error",
   },
   retry: { id: "sales.invoiceList.retry", defaultMessage: "Try again", description: "Button" },
+  owed: {
+    id: "sales.invoiceList.owed",
+    defaultMessage: "Owed to you",
+    description: "Figure above the list: everything customers owe",
+  },
+  overdueTotal: {
+    id: "sales.invoiceList.overdueTotal",
+    defaultMessage: "Overdue",
+    description: "Figure above the list: the part that is past its due date",
+  },
   emptyTitle: {
     id: "sales.invoiceList.emptyTitle",
     defaultMessage: "No invoices here",

@@ -249,7 +249,7 @@ export function AddWorkerWizard({
       onSubmit={(event) => void next(event)}
       noValidate
     >
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(wzm.title)}</h1>
+      <h1 className="page-title">{fm(wzm.title)}</h1>
       <ol aria-label={fm(wzm.steps)} className="grid gap-2 md:grid-cols-4">
         {STEPS.map((key, position) => (
           <li
@@ -257,7 +257,7 @@ export function AddWorkerWizard({
             aria-current={key === step ? "step" : undefined}
             className={`rounded-md border px-3 py-2 text-center text-sm ${
               key === step
-                ? "border-border-strong bg-accent font-semibold text-fg"
+                ? "border-tone-line bg-tone-note font-semibold text-tone-ink"
                 : "border-border text-fg-muted"
             }`}
           >

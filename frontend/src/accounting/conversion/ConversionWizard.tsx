@@ -238,7 +238,7 @@ export function ConversionWizard({ org, renderMeter, renderDocuments }: Conversi
   return (
     <div className="flex flex-col gap-4 pb-28" data-conversion="" data-step={current}>
       <header>
-        <h1 className="text-xl font-semibold text-fg">{fm(cm.title)}</h1>
+        <h1 className="page-title">{fm(cm.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(cm.intro)}</p>
       </header>
 
@@ -257,7 +257,7 @@ export function ConversionWizard({ org, renderMeter, renderDocuments }: Conversi
                   onClick={() => void go(step)}
                   className={
                     step === current
-                      ? "rounded-full bg-surface-inverse px-3 py-1 text-sm font-medium text-fg-inverse"
+                      ? "rounded-full bg-tone-note px-3 py-1 text-sm font-medium text-tone-ink"
                       : "rounded-full border border-border px-3 py-1 text-sm text-fg disabled:opacity-60"
                   }
                   aria-label={fm(cm.stepState, {

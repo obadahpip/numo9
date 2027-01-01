@@ -255,7 +255,7 @@ export function RoleEditor({
           {fm(rm.back)}
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
+          <h1 className="page-title">{title}</h1>
           {role && !role.is_system ? (
             <RecordHistory org={org} type="rbac.Role" id={role.id} label={role.name} />
           ) : null}
@@ -361,7 +361,7 @@ export function RoleEditor({
           </p>
         </div>
         {modules.length === 0 ? (
-          <p role="status" className="text-sm text-fg-muted">
+          <p role="status" className="n9-none">
             {fm(rm.noMatch, { query })}
           </p>
         ) : null}

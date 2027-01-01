@@ -157,7 +157,9 @@ export function PortalInvoices() {
                 <th scope="col" className="text-right">
                   {fm(pm.colOwing)}
                 </th>
-                <th scope="col">{fm(pm.colStatus)}</th>
+                <th scope="col" className="md:ps-8">
+                  {fm(pm.colStatus)}
+                </th>
                 <td />
               </tr>
             </thead>
@@ -177,7 +179,7 @@ export function PortalInvoices() {
                   <td className="tabular-nums md:text-right">
                     {money(row.amount_due, row.currency)}
                   </td>
-                  <td>{row.status_label}</td>
+                  <td className="md:ps-8">{row.status_label}</td>
                   <td className="md:text-right">
                     {row.can_share_link ? (
                       <button

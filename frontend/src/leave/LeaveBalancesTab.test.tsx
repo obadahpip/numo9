@@ -19,7 +19,14 @@ import { LeaveBalancesTab } from "./LeaveBalancesTab";
  * and **in the audit log** (its History button opens the audit record with the reason); no
  * Adjust button without hr.leave.edit; the profile's Leave tab renders it; axe clean; French.
  */
-afterEach(() => vi.unstubAllGlobals());
+// The ledger opens on the current year, and the fixtures are of 2026.
+beforeEach(
+  () => void vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-15T12:00:00Z") }),
+);
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 const ADJ_ID = "00000000-0000-4000-8000-000000000777";
 const REASON = "Correction: 1.5 h of a March request not taken";

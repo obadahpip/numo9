@@ -63,6 +63,11 @@ export const m = defineMessages({
     defaultMessage: "{product} isn't in this organisation's package",
     description: "Why a quick-create action is locked (its product is missing from the package)",
   },
+  newInvoice: {
+    id: "palette.newInvoice",
+    defaultMessage: "New invoice",
+    description: "Title of the short invoice form in the Create corner (Z-03)",
+  },
   createMenu: {
     id: "palette.createMenu",
     defaultMessage: "Create",

@@ -182,7 +182,7 @@ export function PolicyLibrary({ org, initial }: { org: string; initial?: string 
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="grid gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pol.title)}</h1>
+          <h1 className="page-title">{fm(pol.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(pol.intro)}</p>
         </div>
         <div className="ms-auto">
@@ -198,7 +198,9 @@ export function PolicyLibrary({ org, initial }: { org: string; initial?: string 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section className="grid content-start gap-2">
           {rows.length === 0 ? (
-            <p>{fm(pol.empty)}</p>
+            <p className="n9-none" data-size="page">
+              {fm(pol.empty)}
+            </p>
           ) : (
             <div className="relative overflow-x-auto" data-table-scroll="">
               <table className="w-full border-collapse text-sm">
@@ -436,7 +438,7 @@ function Acknowledged({ policy }: { policy: Policy }) {
         aria-label={fm(pol.barLabel, { title: policy.title, percent: policy.percent })}
         className="h-2 w-32 overflow-hidden rounded-full bg-surface-subtle"
       >
-        <div className="h-full bg-fg" style={{ width: `${policy.percent}%` }} />
+        <div className="h-full bg-tone-deep" style={{ width: `${policy.percent}%` }} />
       </div>
     </div>
   );

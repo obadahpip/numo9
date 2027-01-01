@@ -76,7 +76,7 @@ export function FoundingScreen() {
     <div className="flex flex-col gap-6" data-console-founding="">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">
             {fm(m.intro, { cap: data?.cap ?? 1000 })}
           </p>
@@ -84,7 +84,7 @@ export function FoundingScreen() {
         <a
           href={FOUNDING_EXPORT_URL}
           download
-          className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm font-semibold text-fg hover:bg-surface-muted"
+          className="n9-press inline-flex h-9 items-center rounded-[0.8125rem] border border-border px-3 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
         >
           {fm(m.export)}
         </a>
@@ -106,7 +106,7 @@ export function FoundingScreen() {
               aria-hidden="true"
             >
               <div
-                className="h-full rounded-full bg-surface-accent"
+                className="h-full rounded-full bg-tone-deep"
                 style={{ width: `${data.cap ? (100 * data.allocated) / data.cap : 0}%` }}
               />
             </div>

@@ -68,7 +68,7 @@ export function NoBankPrompt({ org, count, onAdd }: NoBankPromptProps) {
         ) : (
           <Link
             href={`/o/${org}/banking?add=1`}
-            className="rounded-md bg-surface-accent px-4 py-2 text-sm font-semibold text-fg"
+            className="n9-press rounded-[0.8125rem] bg-surface-accent px-4 py-2 text-sm font-semibold text-fg hover:bg-surface-accent-hover"
           >
             {fm(prompt.add)}
           </Link>

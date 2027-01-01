@@ -59,7 +59,7 @@ export function ImportExceptions({ org, batch }: { org: string; batch: Batch }) 
           {fm(em.check)}
         </Button>
       </div>
-      {items && items.length === 0 ? <p>{fm(em.none)}</p> : null}
+      {items && items.length === 0 ? <p className="n9-none">{fm(em.none)}</p> : null}
       <ul className="grid gap-2">
         {(items ?? []).map((item) => (
           <li key={item.key} className="rounded border border-border p-3">

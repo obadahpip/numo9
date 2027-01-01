@@ -130,7 +130,16 @@ export function CorporateTaxScreen({ org, year }: { org: string; year: number })
   }
 
   if (gated) return <GatedPanel decision={gated} headingLevel={1} />;
-  if (missing) return <p role="status">{fm(m.notFound, { year })}</p>;
+  if (missing) {
+    return (
+      <div className="flex flex-col gap-6">
+        <h1 className="page-title">{fm(m.yearTitle, { year })}</h1>
+        <p role="status" className="n9-none" data-size="page">
+          {fm(m.notFound, { year })}
+        </p>
+      </div>
+    );
+  }
   if (loadFailed) {
     return <ErrorState title={fm(m.failed)} retryLabel={fm(m.retry)} onRetry={() => void load()} />;
   }
@@ -154,9 +163,7 @@ export function CorporateTaxScreen({ org, year }: { org: string; year: number })
       <div className="flex flex-col gap-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-fg">
-              {fm(m.title, { date: day(yearEnd) })}
-            </h1>
+            <h1 className="page-title">{fm(m.title, { date: day(yearEnd) })}</h1>
             <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
             {steps ? (
               <p className="text-sm">
@@ -205,7 +212,7 @@ export function CorporateTaxScreen({ org, year }: { org: string; year: number })
           </span>
         </header>
         {notice ? (
-          <p role="status" className="rounded-md bg-surface-inverse p-3 text-fg-inverse">
+          <p role="status" className="rounded-md bg-tone-note p-3 text-tone-ink">
             {notice}
           </p>
         ) : null}

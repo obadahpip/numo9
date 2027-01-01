@@ -4,7 +4,7 @@
  * `/portal` (O-05-T02): the organisations whose client portal the person may open. One → straight
  * to its home; several → a list (each a large link); none → an explanation.
  */
-import { EmptyState, ErrorState, Skeleton } from "@numo9/ui";
+import { EmptyState, ErrorState, FullPage, Skeleton } from "@numo9/ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -32,8 +32,8 @@ export function PortalPicker() {
   useEffect(load, [load]);
 
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-4 p-4 md:p-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(ps.pickerTitle)}</h1>
+    <FullPage width="flex max-w-2xl flex-col gap-4">
+      <h1 className="page-title">{fm(ps.pickerTitle)}</h1>
       {failed ? (
         <ErrorState title={fm(ps.loadFailed)} retryLabel={fm(ps.retry)} onRetry={load} />
       ) : orgs === null ? (
@@ -42,15 +42,15 @@ export function PortalPicker() {
         <EmptyState title={fm(ps.pickerTitle)} body={fm(ps.pickerEmpty)} headingLevel={2} />
       ) : (
         <>
-          <p className="text-fg-muted">{fm(ps.pickerIntro)}</p>
+          <p className="text-base">{fm(ps.pickerIntro)}</p>
           <ul className="flex flex-col gap-3">
             {orgs.map((org) => (
               <li key={org.id}>
                 <Link
                   href={portalHref(org.id)}
-                  className="flex min-h-touch-target flex-col rounded-lg border border-border p-4 hover:border-border-strong"
+                  className="n9-press flex min-h-20 flex-col justify-center rounded-lg bg-surface px-6 py-4 hover:bg-tone-note"
                 >
-                  <span className="font-semibold">{org.name}</span>
+                  <span className="figure text-xl">{org.name}</span>
                   <span className="text-sm text-fg-muted">
                     {fm(ps.pickerRole, { role: org.role_label })}
                   </span>
@@ -60,6 +60,6 @@ export function PortalPicker() {
           </ul>
         </>
       )}
-    </main>
+    </FullPage>
   );
 }

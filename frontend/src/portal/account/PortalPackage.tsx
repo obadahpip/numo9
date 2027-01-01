@@ -220,7 +220,7 @@ export function PortalPackage() {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-fg-muted">{fm(pa.noInvoices)}</p>
+          <p className="n9-none">{fm(pa.noInvoices)}</p>
         )}
       </section>
     </div>

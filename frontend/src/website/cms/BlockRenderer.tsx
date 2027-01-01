@@ -29,6 +29,8 @@ export interface BlockRendererOptions {
   fm: FormatMessage;
   /** The live packages and prices (U-02) for a pricing embed block. */
   renderPricing?: (data: PricingEmbedData) => ReactNode;
+  /** Stands beside the page's first hero when it has no image (the product's paper). */
+  heroAside?: ReactNode;
 }
 
 const PRODUCT_LABELS: Record<ProductCode, keyof typeof cmsMessages> = {
@@ -75,7 +77,7 @@ type Renderers = {
 };
 
 export const RENDERERS: Renderers = {
-  hero: ({ id, data }, page, _options, position) => (
+  hero: ({ id, data }, page, { heroAside }, position) => (
     <HeroBlock
       id={id}
       level={position === 0 ? 1 : 2}
@@ -85,6 +87,7 @@ export const RENDERERS: Renderers = {
       primary={data.primary_cta}
       secondary={data.secondary_cta}
       image={imageOf(page, data.image)}
+      aside={position === 0 ? heroAside : undefined}
       tone={data.tone}
     />
   ),

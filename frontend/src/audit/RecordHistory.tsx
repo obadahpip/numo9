@@ -120,7 +120,7 @@ function Timeline({
       </p>
     );
   }
-  if (state.kind === "empty") return <p className="text-fg-muted">{fm(m.historyEmpty)}</p>;
+  if (state.kind === "empty") return <p className="n9-none">{fm(m.historyEmpty)}</p>;
   if (state.kind === "failed") {
     return (
       <p role="alert" className="text-fg-danger">

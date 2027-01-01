@@ -53,7 +53,7 @@ export function PaymentDetailScreen({ org, id }: Readonly<{ org: string; id: str
 
   if (failed || !payment) {
     return (
-      <div className="flex flex-col gap-4 p-6">
+      <div className="flex flex-col gap-4">
         {failed ? (
           <ErrorState
             title={fm(dm.loadFailed)}
@@ -115,12 +115,12 @@ export function PaymentDetailScreen({ org, id }: Readonly<{ org: string; id: str
   const can = payment.can;
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-tax-payment={payment.id}>
+    <div className="flex flex-col gap-6" data-tax-payment={payment.id}>
       <Link className="text-sm underline" href={`/o/${org}/tax/payments`}>
         {fm(dm.back)}
       </Link>
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 className="page-title">
           {fm(dm.title, {
             amount: formatMoney(locale, payment.amount),
             label: payment.obligation.label,
@@ -240,7 +240,7 @@ export function PaymentDetailScreen({ org, id }: Readonly<{ org: string; id: str
             ) : null}
             {can.download_bank_file ? (
               <a
-                className="inline-flex min-h-touch-target items-center rounded-md border border-border px-4 font-semibold"
+                className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] border border-border px-4 font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
                 href={taxPaymentsApi.bankFileUrl(org, payment.id)}
                 onClick={() => setTimeout(() => void load(), 1500)}
               >

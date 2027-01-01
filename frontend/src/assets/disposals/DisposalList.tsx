@@ -119,7 +119,9 @@ export function DisposalList({
         {notice}
       </p>
       {rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(dm.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(dm.empty)}
+        </p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm">

@@ -83,7 +83,7 @@ export function SelfServiceAccess({
     <section className="flex flex-col gap-2" data-self-service-access={access.state}>
       <h2 className="text-base font-semibold text-fg">{fm(sam.title)}</h2>
       {access.state === "none" ? (
-        <p className="text-sm">{fm(sam.none, { name: worker.display_name })}</p>
+        <p className="n9-none">{fm(sam.none, { name: worker.display_name })}</p>
       ) : null}
       {access.state === "invited" ? (
         <p className="text-sm">

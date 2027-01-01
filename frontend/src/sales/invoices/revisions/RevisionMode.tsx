@@ -145,7 +145,7 @@ export function RevisionNotice({
   return (
     <section
       aria-labelledby={`${ids}-title`}
-      className="flex flex-col gap-3 rounded-md border border-border-accent bg-surface-accent-subtle p-4 text-sm text-fg"
+      className="flex flex-col gap-3 rounded-md bg-tone-note p-4 text-sm text-fg"
       data-revision-mode={next}
     >
       <h2 id={`${ids}-title`} className="text-base font-semibold">
@@ -164,7 +164,7 @@ export function RevisionNotice({
             className={cn(
               "min-h-touch-target rounded-full border px-3 text-sm font-medium",
               mode.kind === kind
-                ? "border-border-strong bg-surface-inverse text-fg-inverse"
+                ? "border-tone-line bg-tone-note text-tone-ink"
                 : "border-border bg-surface text-fg",
             )}
           >

@@ -88,8 +88,8 @@ export function PayRunWizardScreen({
     window.history.replaceState(null, "", url.toString());
   };
   return (
-    <div className="flex flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">
+    <div className="flex flex-col gap-4">
+      <h1 className="page-title">
         {fm(rm.title, {
           number: run.number,
           period: formatPeriod(locale, run.period_start, run.period_end),

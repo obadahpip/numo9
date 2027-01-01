@@ -95,9 +95,7 @@ export function TrainingPlayer({ session, start = 0 }: { session: string; start?
       <Link href="/help/training" className="text-sm underline">
         {fm(m.back)}
       </Link>
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">
-        {fm(m.sessionName, { id: detail.id, title: detail.title })}
-      </h1>
+      <h1 className="page-title">{fm(m.sessionName, { id: detail.id, title: detail.title })}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{detail.audience}</p>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
         <div className="flex flex-col gap-3">

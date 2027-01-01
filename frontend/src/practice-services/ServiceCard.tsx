@@ -112,7 +112,7 @@ export function ServiceCard({ data, onBuy, blocked, headingLevel = 3 }: ServiceC
       className="flex flex-col gap-3 overflow-hidden rounded-lg border border-border bg-surface shadow-elevation-1"
       data-service-card=""
     >
-      <div className="h-1.5 bg-brand-yellow" aria-hidden="true" />
+      <div className="h-1.5 bg-tone-line" aria-hidden="true" />
       <div className="flex flex-col gap-3 px-4 pb-4">
         <div>
           <Heading className="text-base font-bold text-fg">
@@ -124,7 +124,7 @@ export function ServiceCard({ data, onBuy, blocked, headingLevel = 3 }: ServiceC
         <p className="flex flex-wrap items-baseline gap-1">
           {data.amount !== null ? (
             <>
-              <span className="text-xl font-extrabold tabular-nums text-fg">
+              <span className="figure text-xl text-fg">
                 {formatMoney(data.amount, { locale, currency: data.currency })}
               </span>
               {per ? <span className="text-sm text-fg-muted">{per}</span> : null}

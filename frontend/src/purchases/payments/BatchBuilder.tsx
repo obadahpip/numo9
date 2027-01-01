@@ -180,7 +180,7 @@ export function BatchBuilder({
 
   return (
     <div className="flex flex-col gap-5 pb-24" data-batch-builder="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pbm.builderTitle)}</h1>
+      <h1 className="page-title">{fm(pbm.builderTitle)}</h1>
       <div className="grid gap-4 md:grid-cols-4">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${ids}-bank`} className="text-sm font-medium text-fg">
@@ -238,7 +238,7 @@ export function BatchBuilder({
               onClick={() => toggleChip(chip)}
               className={
                 chips.has(chip)
-                  ? "rounded-full border border-fg bg-surface-inverse px-3 py-1 text-sm text-fg-inverse"
+                  ? "rounded-full border border-tone-line bg-tone-note px-3 py-1 text-sm text-tone-ink"
                   : "rounded-full border border-border px-3 py-1 text-sm text-fg"
               }
             >

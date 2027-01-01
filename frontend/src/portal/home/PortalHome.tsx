@@ -15,8 +15,10 @@ import {
   ErrorState,
   formatDate,
   formatMoney,
+  Rosette,
   Skeleton,
   type AppLocale,
+  type Tone,
 } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
@@ -85,8 +87,8 @@ export function ActionCard({ item, first }: { item: FeedItem; first: boolean }) 
         aria-labelledby={titleId}
         data-feed-item={item.source}
         className={cn(
-          "flex flex-col gap-3 rounded-lg border bg-surface p-4 md:flex-row md:items-center",
-          first ? "border-border-strong" : "border-border",
+          "flex flex-col gap-3 rounded-lg p-5 md:flex-row md:items-center",
+          first ? "bg-tone-tint" : "border border-border bg-surface",
         )}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -94,7 +96,7 @@ export function ActionCard({ item, first }: { item: FeedItem; first: boolean }) 
             <Badge tone="neutral">{fm(KIND[item.kind] ?? ph.kindOther)}</Badge>
             {item.overdue ? <Badge tone="danger">{fm(ph.overdue)}</Badge> : null}
           </p>
-          <h3 id={titleId} className="text-base font-semibold">
+          <h3 id={titleId} className="figure text-xl">
             {item.title}
           </h3>
           {item.subtitle ? <p className="text-sm text-fg-muted">{item.subtitle}</p> : null}
@@ -112,7 +114,7 @@ export function ActionCard({ item, first }: { item: FeedItem; first: boolean }) 
               BUTTON_BASE,
               "min-h-touch-target w-full px-4 text-sm md:w-auto",
               first
-                ? "bg-surface-inverse text-fg-inverse hover:bg-surface-inverse-hover"
+                ? "bg-surface-accent text-fg-on-accent hover:bg-surface-accent-hover"
                 : "border border-border-strong",
             )}
           >
@@ -124,6 +126,14 @@ export function ActionCard({ item, first }: { item: FeedItem; first: boolean }) 
   );
 }
 
+/** Money wears the colour of Accounting, a date the colour of Tax. */
+const TILE_TONES: Record<Kpi["key"], Tone> = {
+  cash: "green",
+  owed_to_you: "green",
+  to_pay: "green",
+  next_deadline: "violet",
+};
+
 function Tile({ tile }: { tile: Kpi }) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
@@ -132,36 +142,36 @@ function Tile({ tile }: { tile: Kpi }) {
     const packages = (tile.packages ?? []).map((p) => p.name).join(", ");
     body = (
       <>
-        <p className="text-sm text-fg-muted">
+        <p className="text-sm">
           {fm(ph.kpiGated, { product: tile.product_name ?? tile.product ?? "" })}
         </p>
-        {packages ? (
-          <p className="text-xs text-fg-muted">{fm(pq.tileGated, { packages })}</p>
-        ) : null}
+        {packages ? <p className="text-xs">{fm(pq.tileGated, { packages })}</p> : null}
         <a href={COMPARE_HREF} className="text-sm underline">
           {fm(pq.compare)}
         </a>
       </>
     );
   } else if (tile.state === "forbidden") {
-    body = <p className="text-sm text-fg-muted">{fm(ph.kpiForbidden)}</p>;
+    body = <p className="text-sm">{fm(ph.kpiForbidden)}</p>;
   } else if (tile.key === "next_deadline") {
     body = tile.deadline ? (
-      <p className="text-base font-semibold">
+      <p className="figure text-xl leading-tight">
         {fm(ph.kpiDeadline, {
           label: tile.deadline.label,
           date: formatDate(tile.deadline.due_date, { locale }),
         })}
       </p>
     ) : (
-      <p className="text-sm text-fg-muted">{fm(ph.kpiNoDeadline)}</p>
+      <p className="text-base">{fm(ph.kpiNoDeadline)}</p>
     );
   } else {
     body = (
       <>
-        <p className="text-xl font-bold tabular-nums">{money(tile.amount ?? "0", locale)}</p>
+        <p className="figure text-[clamp(1.25rem,5.4vw,1.875rem)] leading-tight">
+          {money(tile.amount ?? "0", locale)}
+        </p>
         {tile.overdue && Number(tile.overdue) > 0 ? (
-          <p className="text-sm text-fg-danger">
+          <p className="text-sm font-semibold">
             {fm(ph.kpiOverdue, { amount: money(tile.overdue, locale) })}
           </p>
         ) : null}
@@ -170,11 +180,13 @@ function Tile({ tile }: { tile: Kpi }) {
   }
   return (
     <li
-      className="flex min-h-24 flex-col gap-1 rounded-lg border border-border bg-surface p-3"
+      className="relative isolate flex min-h-36 flex-col gap-1 overflow-clip rounded-lg bg-tone-note p-5 text-tone-ink"
       data-kpi={tile.key}
       data-kpi-state={tile.state}
+      data-tone={TILE_TONES[tile.key] ?? "sun"}
     >
-      <h3 className="text-sm font-medium text-fg-muted">{fm(TILE_LABEL[tile.key])}</h3>
+      <Rosette className="-end-16 -bottom-24 -z-1 size-56" />
+      <h3 className="text-base font-medium">{fm(TILE_LABEL[tile.key])}</h3>
       {body}
     </li>
   );
@@ -201,9 +213,7 @@ export function PortalHome() {
   return (
     <div className="flex flex-col gap-6" data-portal-home="">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(ph.title, { name: first })}
-        </h1>
+        <h1 className="page-title">{fm(ph.title, { name: first })}</h1>
         {data ? <p className="text-fg-muted">{fm(ph.needs, { count: data.feed.count })}</p> : null}
       </header>
       {failed ? (
@@ -229,7 +239,7 @@ export function PortalHome() {
           </section>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <section aria-labelledby="portal-feed" className="flex flex-col gap-3">
-              <h2 id="portal-feed" className="text-lg font-semibold">
+              <h2 id="portal-feed" className="text-xl font-semibold">
                 {fm(ph.feedTitle)}
               </h2>
               {data.feed.items.length ? (
@@ -253,7 +263,7 @@ export function PortalHome() {
                 id="deadlines"
                 className="flex flex-col gap-3"
               >
-                <h2 id="deadlines-title" className="text-lg font-semibold">
+                <h2 id="deadlines-title" className="text-xl font-semibold">
                   {fm(ph.calendarTitle)}
                 </h2>
                 <MiniCalendar

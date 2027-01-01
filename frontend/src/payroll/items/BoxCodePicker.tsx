@@ -89,7 +89,7 @@ export function BoxCodePicker({
         onClick={() => choose(row)}
         onMouseMove={() => setActive(index)}
         className={`flex cursor-pointer gap-3 rounded-md border p-2 ${
-          index === active ? "border-fg bg-surface-muted" : "border-border"
+          index === active ? "border-tone-line bg-tone-tint" : "border-border"
         }`}
       >
         <span className="w-10 shrink-0 text-base font-bold text-fg">{row.code}</span>
@@ -124,7 +124,9 @@ export function BoxCodePicker({
                 aria-selected={slip === s}
                 onClick={() => setSlip(s)}
                 className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${
-                  slip === s ? "border-fg bg-fg text-surface" : "border-border text-fg"
+                  slip === s
+                    ? "border-tone-line bg-tone-note text-tone-ink"
+                    : "border-border text-fg"
                 }`}
               >
                 {fm(im.pickerSlip, { slip: s })}
@@ -154,13 +156,13 @@ export function BoxCodePicker({
           className="flex max-h-96 flex-col gap-2 overflow-y-auto"
         >
           {codes.length > 0 && (
-            <li role="presentation" className="text-xs font-bold uppercase text-fg-muted">
+            <li role="presentation" className="text-xs font-semibold text-fg-muted">
               {fm(im.pickerCodes)}
             </li>
           )}
           {codes.map(option)}
           {boxes.length > 0 && (
-            <li role="presentation" className="text-xs font-bold uppercase text-fg-muted">
+            <li role="presentation" className="text-xs font-semibold text-fg-muted">
               {fm(im.pickerBoxes)}
             </li>
           )}
@@ -177,7 +179,7 @@ export function BoxCodePicker({
               aria-selected={active === rows.length}
               onClick={() => choose(null)}
               className={`cursor-pointer rounded-md border border-dashed p-2 text-sm font-semibold text-fg ${
-                active === rows.length ? "border-fg bg-surface-muted" : "border-border"
+                active === rows.length ? "border-tone-line bg-tone-tint" : "border-border"
               }`}
             >
               {fm(im.pickerNotReported)}

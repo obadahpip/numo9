@@ -45,10 +45,10 @@ export function ScenarioList({
   }, [load]);
 
   return (
-    <main className="flex flex-col gap-4 p-6" data-scenario-list="">
+    <main className="flex flex-col gap-4" data-scenario-list="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pl.title)}</h1>
+          <h1 className="page-title">{fm(pl.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(pl.lead)}</p>
         </div>
         <Button variant="secondary" asChild>

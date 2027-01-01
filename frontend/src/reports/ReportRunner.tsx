@@ -333,7 +333,7 @@ export function ReportRunner({ org, slug, renderDrill, renderLayoutEditor }: Rep
           >
             {fm(runner.back)}
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{report.name}</h1>
+          <h1 className="page-title">{report.name}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <details className="relative" data-export-menu="">

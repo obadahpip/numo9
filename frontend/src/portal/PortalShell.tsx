@@ -11,7 +11,19 @@
  * The session (and counts set by the home screen) is shared with the sections through
  * `usePortal()`.
  */
-import { BUTTON_BASE, cn, ErrorState, ExplainPanel, OrgSwitcher, Skeleton } from "@numo9/ui";
+import {
+  BUTTON_BASE,
+  ErrorState,
+  ExplainPanel,
+  FullPage,
+  OrgSwitcher,
+  PageBand,
+  Skeleton,
+  useGlide,
+  usePageBand,
+  usePageTone,
+  type Tone,
+} from "@numo9/ui";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
@@ -45,6 +57,16 @@ export interface PortalContextValue {
   /** Ask the session again (after "view as client" ends, a role change…). */
   reload: () => void;
 }
+
+/** Each section has its colour: the band of its page, its pill, its tables. */
+const SECTION_TONES: Record<PortalSection, Tone> = {
+  home: "sun",
+  approvals: "violet",
+  money: "green",
+  documents: "gold",
+  messages: "blue",
+  account: "slate",
+};
 
 const PortalContext = createContext<PortalContextValue | null>(null);
 
@@ -116,8 +138,9 @@ export function PortalNotFound({
 } = {}) {
   const fm = useFormatMessage();
   return (
-    <main className="flex min-h-screen flex-col justify-center p-6" data-portal-not-found="">
+    <FullPage data-portal-not-found="">
       <ExplainPanel
+        className="bg-surface! text-fg!"
         kind="notFound"
         headingLevel={1}
         title={fm(ps.notFoundTitle)}
@@ -134,7 +157,7 @@ export function PortalNotFound({
       >
         {org && onViewAs ? <ViewAsOffer org={org} onStarted={onViewAs} /> : null}
       </ExplainPanel>
-    </main>
+    </FullPage>
   );
 }
 
@@ -150,8 +173,12 @@ function NavLinks({
   onPick?: () => void;
 }) {
   const fm = useFormatMessage();
+  const { list, pill } = useGlide<HTMLUListElement>({ remember: "portal-nav", watch: active });
   return (
-    <ul className="flex flex-col gap-1 md:flex-row md:gap-2">
+    <ul ref={list} className="n9-portal-nav relative flex flex-col gap-1 md:flex-row">
+      <li aria-hidden="true">
+        <span ref={pill} className="n9-glide rounded-md bg-tone-note" />
+      </li>
       {PORTAL_NAV.map((item) => {
         const count = counts[item.section] ?? 0;
         const label = fm(item.label);
@@ -162,12 +189,8 @@ function NavLinks({
               aria-current={item.section === active ? "page" : undefined}
               onClick={onPick}
               data-portal-nav={item.section}
-              className={cn(
-                "flex min-h-touch-target items-center rounded-md px-3 text-sm font-medium",
-                item.section === active
-                  ? "bg-surface-muted font-semibold text-fg md:border-b-2 md:border-border-strong"
-                  : "text-fg-muted hover:text-fg",
-              )}
+              data-glide={item.section === active ? "on" : undefined}
+              className="relative flex min-h-touch-target items-center rounded-md px-4 text-base font-medium hover:bg-tone-tint data-[glide=on]:bg-transparent data-[glide=on]:font-semibold"
             >
               {count > 0 ? fm(ps.navCount, { label, count }) : label}
             </Link>
@@ -291,6 +314,11 @@ export function PortalShell({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [org, attempt]);
 
+  const active = sectionOf(pathname);
+  const tone = SECTION_TONES[active];
+  usePageTone(tone);
+  const { workspace, main } = usePageBand(load.kind === "ready");
+
   const session = load.kind === "ready" ? load.session : null;
   const value = useMemo(
     () => (session ? { org, session, counts, setCounts, reload } : null),
@@ -333,19 +361,24 @@ export function PortalShell({
     );
   }
 
-  const active = sectionOf(pathname);
   const role = session.person.role_label;
   return (
     <PortalContext.Provider value={value}>
-      <div className="flex min-h-screen flex-col" data-portal-shell="">
+      <div
+        ref={workspace}
+        data-tone={tone}
+        data-portal-shell=""
+        className="n9-toned relative flex min-h-screen flex-col bg-surface-canvas"
+      >
+        <PageBand />
         <a
           href="#portal-main"
           className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:p-2"
         >
           {fm(ps.skip)}
         </a>
-        <header className="border-b border-border bg-surface">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2">
+        <header className="relative z-10">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 pt-3 pb-1 md:px-6">
             <Link
               href={portalHref(org)}
               aria-label={fm(ps.brand)}
@@ -355,23 +388,25 @@ export function PortalShell({
               <span
                 aria-hidden="true"
                 data-mark="N9"
-                className="inline-flex size-8 items-center justify-center rounded-md bg-surface-accent text-sm font-extrabold text-fg-on-accent before:content-[attr(data-mark)]"
+                className="figure inline-flex size-9.5 items-center justify-center rounded-[9px] bg-surface-accent text-base text-fg-on-accent before:content-[attr(data-mark)]"
               />
             </Link>
-            <Switcher org={org} session={session} />
+            <div className="max-md:flex-1 md:w-[26rem]">
+              <Switcher org={org} session={session} />
+            </div>
             <button
               type="button"
-              className={`${BUTTON_BASE} ms-auto min-h-touch-target border border-border px-3 text-sm md:hidden`}
+              className={`${BUTTON_BASE} n9-press ms-auto min-h-touch-target rounded-md bg-surface px-4 text-base md:hidden`}
               aria-expanded={menu}
               aria-controls="portal-drawer"
               onClick={() => setMenu((open) => !open)}
             >
               {fm(menu ? ps.closeMenu : ps.openMenu)}
             </button>
-            <LanguageButton org={org} />
             <p className="hidden text-sm text-fg-muted md:ms-auto md:block">
               {role ? fm(ps.person, { name: session.person.name, role }) : session.person.name}
             </p>
+            <LanguageButton org={org} />
             {session.person.role && !session.view_as ? (
               <Link
                 href={`/o/${org}/home`}
@@ -381,17 +416,29 @@ export function PortalShell({
               </Link>
             ) : null}
           </div>
-          <nav aria-label={fm(ps.nav)} className="mx-auto hidden max-w-6xl px-4 pb-2 md:block">
+          <nav
+            aria-label={fm(ps.nav)}
+            className="mx-auto hidden max-w-6xl px-2 pb-2 md:block md:px-4"
+          >
             <NavLinks org={org} active={active} counts={counts} />
           </nav>
           {menu ? (
-            <nav id="portal-drawer" aria-label={fm(ps.nav)} className="px-4 pb-3 md:hidden">
+            <nav
+              id="portal-drawer"
+              aria-label={fm(ps.nav)}
+              className="n9-unmask mx-3 mb-3 rounded-lg bg-surface p-2 shadow-elevation-2 md:hidden"
+            >
               <NavLinks org={org} active={active} counts={counts} onPick={() => setMenu(false)} />
             </nav>
           ) : null}
         </header>
-        {banners ? banners(session) : null}
-        <main id="portal-main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 p-4 md:p-6">
+        {banners ? <div className="relative">{banners(session)}</div> : null}
+        <main
+          ref={main}
+          id="portal-main"
+          tabIndex={-1}
+          className="relative mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-10 outline-none md:px-6 md:pt-6"
+        >
           {children}
         </main>
       </div>

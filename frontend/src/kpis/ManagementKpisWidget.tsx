@@ -34,7 +34,7 @@ export function ManagementKpisBody({
   return (
     <div className="flex flex-col gap-3 text-sm">
       {kpis.length === 0 ? (
-        <p className="text-fg-muted" data-widget-empty="">
+        <p data-widget-empty="" className="n9-none">
           {fm(kwm.empty)}
         </p>
       ) : (

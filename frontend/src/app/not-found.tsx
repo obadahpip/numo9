@@ -1,4 +1,4 @@
-import { BUTTON_BASE, ExplainPanel } from "@numo9/ui/server-safe";
+import { BUTTON_BASE, ExplainPanel, FullPage } from "@numo9/ui/server-safe";
 import Link from "next/link";
 
 import { NotFoundSearch } from "@/components/NotFoundSearch";
@@ -27,8 +27,9 @@ const messages = defineMessages({
 export default async function NotFound() {
   const fm = await getFormatMessage();
   return (
-    <main className="flex min-h-screen flex-col justify-center p-6">
+    <FullPage>
       <ExplainPanel
+        className="bg-surface! text-fg!"
         kind="notFound"
         headingLevel={1}
         title={fm(messages.title)}
@@ -45,6 +46,6 @@ export default async function NotFound() {
       >
         <NotFoundSearch />
       </ExplainPanel>
-    </main>
+    </FullPage>
   );
 }

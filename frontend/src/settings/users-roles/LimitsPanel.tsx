@@ -141,7 +141,7 @@ export function LimitsPanel({
               </p>
             ) : (
               <div className="relative overflow-x-auto rounded-lg border border-border">
-                <table className="w-full border-collapse text-sm [overflow-wrap:anywhere]">
+                <table className="w-full min-w-[46rem] border-collapse text-sm [overflow-wrap:anywhere]">
                   <caption className="sr-only">{fm(lm.table, { type: label })}</caption>
                   <thead className="bg-surface-muted text-xs font-semibold text-fg-muted">
                     <tr>

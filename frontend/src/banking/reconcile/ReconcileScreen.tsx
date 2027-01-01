@@ -447,7 +447,7 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
             <Link
               key="account"
               href={`/o/${org}/banking/${account}`}
-              className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-fg"
+              className="n9-press rounded-[0.8125rem] border border-border px-4 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             >
               {fm(rc.back)}
             </Link>,
@@ -464,12 +464,10 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
     <div className="flex flex-col gap-5" data-reconcile="">
       {back}
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(rc.title, { name: ready.bank.display_name })}
-        </h1>
+        <h1 className="page-title">{fm(rc.title, { name: ready.bank.display_name })}</h1>
         <Link
           href={`/o/${org}/banking/${account}/reconcile/report`}
-          className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-fg"
+          className="n9-press rounded-[0.8125rem] border border-border px-4 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
         >
           {fm(rc.report)}
         </Link>
@@ -494,7 +492,7 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
           aria-valuetext={fm(rc.progress, { done: counts.reconciled, total: counts.total })}
           className="h-2 w-full overflow-hidden rounded-full bg-surface-muted"
         >
-          <div className="h-full bg-surface-accent" style={{ width: `${percent}%` }} />
+          <div className="h-full bg-tone-deep" style={{ width: `${percent}%` }} />
         </div>
         <p className="text-sm font-medium tabular-nums" data-reconcile-progress="">
           {fm(rc.progress, { done: counts.reconciled, total: counts.total })}
@@ -510,7 +508,7 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
             <Link
               key="report"
               href={`/o/${org}/banking/${account}/reconcile/report`}
-              className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-fg"
+              className="n9-press rounded-[0.8125rem] border border-border px-4 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             >
               {fm(rc.report)}
             </Link>,
@@ -542,8 +540,8 @@ function ReconcileWorkspace({ org, account }: { org: string; account: string }) 
                   })}
                   onClick={() => setIndex(i)}
                   className={cn(
-                    "flex cursor-pointer items-start justify-between gap-3 rounded-md border bg-surface px-4 py-3",
-                    focused ? "border-2 border-surface-inverse" : "border-border",
+                    "flex cursor-pointer items-start justify-between gap-3 rounded-md border px-4 py-3 transition-colors",
+                    focused ? "border-tone-line bg-tone-tint" : "border-border bg-surface",
                   )}
                   data-line={item.id}
                 >
@@ -712,7 +710,7 @@ function MatchPanel({
   }
   if (choices.length === 0) {
     return (
-      <p className="text-sm text-fg-muted" data-no-suggestions="">
+      <p data-no-suggestions="" className="n9-none">
         {fm(rc.noSuggestions)}
       </p>
     );
@@ -729,7 +727,7 @@ function MatchPanel({
             onClick={() => onChoose(i)}
             className={cn(
               "flex items-start justify-between gap-3 rounded-md border px-4 py-3 text-start",
-              i === chosen ? "border-2 border-surface-inverse" : "border-border",
+              i === chosen ? "border-tone-line bg-tone-tint" : "border-border hover:bg-tone-wash",
             )}
             data-suggestion={item.key}
           >

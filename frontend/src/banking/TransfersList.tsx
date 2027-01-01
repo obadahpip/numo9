@@ -59,7 +59,9 @@ export function TransfersList({ org, account, refreshKey = 0 }: Readonly<Transfe
         {fm(tm.listTitle)}
       </h2>
       {rows === null ? null : rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(tm.listEmpty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(tm.listEmpty)}
+        </p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm" aria-labelledby={headingId}>

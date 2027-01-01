@@ -73,10 +73,10 @@ export function PacksHome({ org }: { org: string }) {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-packs-home="">
+    <div className="flex flex-col gap-6" data-packs-home="">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
+          <h1 className="page-title">{fm(pm.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(pm.intro)}</p>
         </div>
         <Link className="text-sm underline" href={`/o/${org}/reports/engagement-templates`}>
@@ -107,7 +107,9 @@ export function PacksHome({ org }: { org: string }) {
       ) : items === null ? (
         <Skeleton className="h-32" />
       ) : items.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(pm.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(pm.empty)}
+        </p>
       ) : (
         <ul className="flex flex-col gap-2" data-packs="">
           {items.map((pack) => (

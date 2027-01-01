@@ -74,7 +74,7 @@ export function EditionsScreen({ canManage }: { canManage?: boolean }) {
   return (
     <div className="flex flex-col gap-6" data-console-payroll-editions="">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(em.title)}</h1>
+        <h1 className="page-title">{fm(em.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(em.intro)}</p>
         <p className="flex flex-wrap gap-4 text-sm">
           <a className="font-semibold text-fg-accent underline" href={templateUrl("xlsx")} download>
@@ -140,7 +140,7 @@ function UploadPanel({ onUploaded }: { onUploaded: () => void }) {
         onDrop={onDrop}
         className={[
           "flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-8 text-center",
-          dragging ? "border-fg bg-surface-accent-subtle" : "border-border",
+          dragging ? "border-tone-deep bg-tone-note" : "border-border",
         ].join(" ")}
       >
         <p className="text-base font-semibold text-fg">{fm(em.dropTitle)}</p>

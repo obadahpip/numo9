@@ -84,7 +84,7 @@ export function RateHistoryChart({
             name={usedLabel}
             type="monotone"
             dataKey="used"
-            stroke="var(--color-blue-700)"
+            stroke="var(--n9-tone-deep)"
             strokeWidth={2}
             dot={(props: { cx?: number; cy?: number; payload?: Point; index?: number }) =>
               props.payload?.override ? (
@@ -93,7 +93,7 @@ export function RateHistoryChart({
                   cx={props.cx}
                   cy={props.cy}
                   r={4}
-                  fill="var(--color-amber-700)"
+                  fill="var(--n9-text)"
                 />
               ) : (
                 <g key={`dot-${props.index}`} />

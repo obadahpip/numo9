@@ -67,7 +67,7 @@ export function StubViewer({ org, stub, actions }: Readonly<Props>) {
       </header>
       <div className="rounded-lg border-2 border-accent bg-surface-raised p-4">
         <p className="text-sm font-semibold text-fg">{fm(sm.takeHome)}</p>
-        <p className="text-3xl font-extrabold text-fg" data-net>
+        <p className="figure text-3xl text-fg" data-net>
           {money(data.totals.net)}
         </p>
         <p className="text-sm text-fg-muted">

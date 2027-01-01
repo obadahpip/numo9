@@ -204,7 +204,7 @@ function SlipList({ org, initialSlip }: Readonly<{ org: string; initialSlip?: st
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <section className={selected ? "hidden md:block" : ""} aria-labelledby="me-slips-title">
-        <h1 id="me-slips-title" className="text-xl font-bold">
+        <h1 id="me-slips-title" className="page-title">
           {fm(ssm.title)}
         </h1>
         <p className="mb-2 text-sm text-fg-muted">{fm(ssm.intro)}</p>
@@ -229,8 +229,8 @@ function SlipList({ org, initialSlip }: Readonly<{ org: string; initialSlip?: st
                           data-slip-row={row.id}
                           className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border p-3 text-left ${
                             row.id === selected
-                              ? "border-fg"
-                              : "border-border hover:border-border-strong"
+                              ? "border-transparent bg-tone-note text-tone-ink"
+                              : "border-border bg-surface hover:bg-tone-wash"
                           }`}
                         >
                           <span>

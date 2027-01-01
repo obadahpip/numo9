@@ -39,7 +39,7 @@ export function TrendChart({ label, points, format, formatDate }: TrendChartProp
           <Line
             type="monotone"
             dataKey="value"
-            stroke="var(--color-fg-link)"
+            stroke="var(--n9-tone-deep)"
             strokeWidth={2}
             dot={false}
             connectNulls
