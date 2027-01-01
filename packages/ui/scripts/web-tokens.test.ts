@@ -26,12 +26,12 @@ describe("website tokens", () => {
     expect(results.every((r) => r.ratio >= 4.5)).toBe(true);
   });
 
-  it("black-on-yellow and yellow-on-black pairs require 7:1 (brand rule)", () => {
-    const yellowish = (path: string) => /\.(sun|sunHover|accentOnInk|focusOnInk)$/.test(path);
+  it("pairs on the brand yellow require 7:1 (brand rule)", () => {
+    const yellowish = (path: string) => /\.(sun|sunHover)$/.test(path);
     const brandPairs = pairs.pairs.filter(
       (p) => yellowish(p.foreground) || yellowish(p.background),
     );
-    expect(brandPairs.length).toBeGreaterThanOrEqual(5);
+    expect(brandPairs.length).toBeGreaterThanOrEqual(3);
     for (const pair of brandPairs) expect(pair.minRatio).toBe(7);
   });
 
@@ -39,7 +39,7 @@ describe("website tokens", () => {
     const light = /\.(paper|mist|sunSoft)$/;
     for (const pair of pairs.pairs) {
       if (light.test(pair.background)) {
-        expect(pair.foreground).not.toMatch(/\.(sun|accentOnInk|sunHover)$/);
+        expect(pair.foreground).not.toMatch(/\.(sun|sunHover)$/);
       }
     }
   });

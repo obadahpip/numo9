@@ -1,0 +1,566 @@
+/*
+ * The application shell (Z-03): a light sidebar whose rows reach the edge of the screen, a page band
+ * in the module's colour, and the yellow Create corner. Structure: src/shell/AppShell.tsx.
+ */
+
+:root {
+  /* Opening and closing to content height, where the browser can (elsewhere it is instant). */
+  interpolate-size: allow-keywords;
+}
+
+@layer components {
+  /* ---- page band and watermark ------------------------------------------------------------ */
+
+  /* The band ends under the page's own header: the shell measures it (usePageBand). */
+  .n9-band {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--n9-band, 11.5rem);
+    overflow: hidden;
+    background-color: var(--n9-tone-wash);
+    transition:
+      block-size var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      background-color 420ms ease;
+  }
+
+  .n9-band .n9-rosette {
+    inline-size: 56rem;
+    block-size: 56rem;
+    inset-block-start: -20rem;
+    inset-inline-end: -16rem;
+    opacity: 0.55;
+
+    --n9-rosette-ink: var(--n9-tone-note);
+  }
+
+  .n9-watermark {
+    position: absolute;
+    inset-inline: 0;
+    inset-block: var(--n9-band, 11.5rem) 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .n9-watermark .n9-rosette {
+    inline-size: 55rem;
+    block-size: 55rem;
+    inset-block-end: -20rem;
+    inset-inline-end: -16rem;
+
+    --n9-rosette-ink: var(--n9-tone-tint);
+  }
+
+  .n9-band .n9-rosette,
+  .n9-watermark .n9-rosette {
+    --n9-rosette-plate: var(--n9-engraving-wide, var(--n9-engraving));
+  }
+
+  /* ---- sidebar ---------------------------------------------------------------------------- */
+
+  .n9-side {
+    background-color: var(--n9-surface);
+    border-inline-end: 1px solid var(--n9-border-base);
+  }
+
+  .n9-tile {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.875rem;
+    block-size: 1.875rem;
+    border-radius: 0.5rem;
+    background-color: var(--n9-tone-tint);
+    color: var(--n9-tone-ink);
+    transition:
+      background-color 200ms ease,
+      transform 260ms var(--n9-motion-easing-out);
+  }
+
+  .n9-tile svg {
+    inline-size: 1.1875rem;
+    block-size: 1.1875rem;
+  }
+
+  /* Rows are targets from the screen's edge inwards; the pill behind them is what you see. */
+  .n9-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    inline-size: 100%;
+    min-block-size: 2.625rem;
+    padding-inline: 1.125rem 0.875rem;
+    text-align: start;
+    font-size: var(--n9-font-size-sm);
+    font-weight: 500;
+    color: var(--n9-text);
+  }
+
+  .n9-row:focus-visible {
+    outline-offset: -3px;
+    border-radius: 0.875rem;
+  }
+
+  @media (hover: hover) {
+    .n9-row:hover .n9-tile {
+      transform: scale(1.08);
+    }
+  }
+
+  .n9-row[data-within="true"],
+  .n9-row[aria-current="page"] {
+    font-weight: 600;
+  }
+
+  .n9-row[data-within="true"] .n9-tile,
+  .n9-row[aria-current="page"] .n9-tile {
+    background-color: var(--n9-surface);
+  }
+
+  /* Before the pill has been placed the chosen row paints itself. */
+  .n9-list:not([data-glide-ready]) .n9-row[data-glide="on"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--n9-tone-note);
+  }
+
+  .n9-list > .n9-glide {
+    z-index: 0;
+  }
+
+  .n9-list > .n9-glide::before {
+    content: "";
+    position: absolute;
+    inset: 0 0.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--n9-tone-note);
+    transition: background-color 300ms ease;
+  }
+
+  .n9-list > .n9-ghost::before {
+    background-color: var(--n9-color-neutral-100);
+  }
+
+  :root[data-theme="dark"] .n9-list > .n9-ghost::before {
+    background-color: var(--n9-color-ink-800);
+  }
+
+  .n9-list > .n9-ghost {
+    opacity: 0;
+    transition:
+      transform 220ms var(--n9-motion-easing-out),
+      height 220ms var(--n9-motion-easing-out),
+      opacity 150ms ease;
+  }
+
+  .n9-list > .n9-ghost[data-on] {
+    opacity: 1;
+  }
+
+  /* The pages of a section unfold under it. */
+  .n9-pages {
+    overflow: hidden;
+    block-size: auto;
+    transition:
+      block-size 420ms var(--n9-motion-easing-grow),
+      display 420ms allow-discrete;
+  }
+
+  .n9-pages[hidden] {
+    block-size: 0;
+  }
+
+  @starting-style {
+    .n9-pages:not([hidden]) {
+      block-size: 0;
+    }
+  }
+
+  .n9-page {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+    padding-block: 0.25rem;
+    padding-inline: 3.75rem 0.875rem;
+    font-size: var(--n9-font-size-sm);
+    line-height: 1.3;
+    color: var(--n9-text-muted);
+  }
+
+  .n9-page:focus-visible {
+    outline-offset: -3px;
+    border-radius: 0.75rem;
+  }
+
+  .n9-page:hover {
+    color: var(--n9-text);
+  }
+
+  .n9-page[aria-current="page"] {
+    font-weight: 600;
+    color: var(--n9-text);
+  }
+
+  /* A short rule in the module's colour marks the open page under its section. */
+  .n9-page[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 2.5rem;
+    inset-block: 0.625rem;
+    inline-size: 3px;
+    border-radius: 99px;
+    background-color: var(--n9-tone-deep);
+  }
+
+  /* ---- top bar ---------------------------------------------------------------------------- */
+
+  .n9-bar {
+    background-color: var(--n9-tone-wash);
+    transition: background-color 420ms ease;
+  }
+
+  .n9-bar-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.75rem;
+    color: var(--n9-text);
+    transition:
+      background-color var(--n9-motion-duration-fast) ease,
+      transform var(--n9-motion-duration-press) var(--n9-motion-easing-out);
+  }
+
+  .n9-bar-button:hover,
+  .n9-bar-button[aria-expanded="true"] {
+    background-color: var(--n9-tone-note);
+  }
+
+  .n9-bar-button:active {
+    transform: scale(0.94);
+  }
+
+  /* ---- create: the corner of the screen --------------------------------------------------- */
+
+  /*
+   * One yellow sheet pinned to the corner. Closed, only the button's share of it shows; open, the
+   * same sheet unrolls into the menu, and the plus turns into the cross on the spot it was.
+   */
+  .n9-create {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: min(25rem, 100vw);
+    pointer-events: none;
+  }
+
+  .n9-create[data-open="true"] {
+    filter: drop-shadow(0 26px 38px #1111112b);
+  }
+
+  .n9-create-sheet {
+    position: relative;
+    overflow: hidden;
+    pointer-events: auto;
+    block-size: 4rem;
+    background-color: var(--n9-surface-accent);
+    color: var(--n9-text-on-accent);
+    clip-path: inset(0 0 0 calc(100% - var(--n9-create, 9.125rem)) round 0 0 0 1.375rem);
+    transition:
+      block-size var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      clip-path var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  [dir="rtl"] .n9-create-sheet {
+    clip-path: inset(0 calc(100% - var(--n9-create, 9.125rem)) 0 0 round 0 0 1.375rem 0);
+  }
+
+  .n9-create[data-open="true"] .n9-create-sheet {
+    block-size: auto;
+    clip-path: inset(0 0 0 0 round 0 0 0 1.875rem);
+  }
+
+  [dir="rtl"] .n9-create[data-open="true"] .n9-create-sheet {
+    clip-path: inset(0 0 0 0 round 0 0 1.875rem 0);
+  }
+
+  @media (hover: hover) {
+    .n9-create:not([data-open="true"]) .n9-create-sheet:hover {
+      clip-path: inset(0 0 0 calc(100% - var(--n9-create, 9.125rem) - 0.625rem) round 0 0 0 1.5rem);
+    }
+
+    [dir="rtl"] .n9-create:not([data-open="true"]) .n9-create-sheet:hover {
+      clip-path: inset(0 calc(100% - var(--n9-create, 9.125rem) - 0.625rem) 0 0 round 0 0 1.5rem 0);
+    }
+  }
+
+  .n9-create-button {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: var(--n9-create, 9.125rem);
+    block-size: 4rem;
+  }
+
+  .n9-create-button:focus-visible {
+    outline-color: var(--n9-text-on-accent);
+    outline-offset: -6px;
+    border-radius: 1rem;
+  }
+
+  .n9-create-button .n9-swap {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 1rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    transition: transform var(--n9-motion-duration-press) var(--n9-motion-easing-out);
+  }
+
+  .n9-create-button:active .n9-swap {
+    transform: scale(0.9);
+  }
+
+  .n9-create-word {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 3.75rem;
+    display: flex;
+    align-items: center;
+    block-size: 4rem;
+    font-family: var(--n9-font-family-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    pointer-events: none;
+  }
+
+  /* The menu grows into a form: the sheet widens from its corner, the title crosses in. */
+  .n9-create {
+    transition: inline-size var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  .n9-create[data-form="true"] {
+    inline-size: min(28rem, 100vw);
+  }
+
+  .n9-create[data-form="true"] .n9-create-word {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  .n9-create-word,
+  .n9-create-title {
+    transition:
+      opacity 200ms ease,
+      filter 200ms ease;
+  }
+
+  .n9-create-title {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0;
+    inset-inline-start: 1.75rem;
+    display: flex;
+    align-items: center;
+    block-size: 4rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    opacity: 0;
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .n9-create[data-form="true"] .n9-create-title {
+    opacity: 1;
+    filter: none;
+    transition-delay: 120ms;
+  }
+
+  .n9-create-form {
+    animation: n9-fade 260ms ease 80ms both;
+  }
+
+  /* A field of that form: white on the yellow, its name inside. */
+  .n9-quick-field {
+    position: relative;
+    display: block;
+    border-radius: 0.8125rem;
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  .n9-quick-field > span {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.9375rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: #4b515c;
+    pointer-events: none;
+  }
+
+  .n9-quick-field > :is(input, select) {
+    inline-size: 100%;
+    block-size: 3.75rem;
+    padding: 1.375rem 0.9375rem 0.25rem;
+    border: 0;
+    border-radius: 0.8125rem;
+    background-color: transparent;
+    color: #111111;
+    color-scheme: light;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .n9-quick-field > select {
+    padding-inline-start: 0.6875rem;
+    cursor: pointer;
+  }
+
+  .n9-quick-field > input[type="number"] {
+    appearance: textfield;
+  }
+
+  .n9-quick-field > :is(input, select):focus-visible {
+    outline: 3px solid #111111;
+    outline-offset: 0;
+  }
+
+  /* The menu stays painted while the sheet closes over it. */
+  .n9-create-body {
+    transition:
+      opacity 200ms ease,
+      display var(--n9-motion-duration-grow) allow-discrete;
+  }
+
+  .n9-create-body[hidden] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .n9-create-body:not([hidden]) {
+      opacity: 0;
+    }
+  }
+
+  /* On a phone only the plus fits. */
+  @media (width < 48rem) {
+    .n9-create {
+      --n9-create: 4rem;
+    }
+
+    .n9-create-button .n9-swap {
+      inset-inline-end: 0.75rem;
+    }
+  }
+
+  /* The content under a page's own header keeps clear of the end of the colour band. */
+  main [data-band-last] {
+    margin-block-end: 1.25rem;
+  }
+
+  /* ---- a field or a button that grows into its panel -------------------------------------- */
+
+  /* useGrowFrom puts the sheet on the control (--from-*); the clip opens from there. */
+  .n9-grow-sheet {
+    position: fixed;
+    z-index: 50;
+    inset-block-start: var(--from-top, 4.5rem);
+    inset-inline-start: var(--from-start, 50%);
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100dvh - var(--from-top, 4.5rem) - 1rem);
+    inline-size: min(40rem, calc(100vw - 1.5rem));
+    background-color: var(--n9-surface);
+    color: var(--n9-text);
+    border-radius: 1.125rem;
+    box-shadow: var(--n9-elevation-3);
+  }
+
+  .n9-grow-sheet[data-state="open"] {
+    animation: n9-grow-sheet 420ms var(--n9-motion-easing-grow) both;
+  }
+
+  .n9-grow-sheet[data-state="closed"] {
+    animation: n9-shrink-sheet 240ms var(--n9-motion-easing-grow) both;
+  }
+
+  @keyframes n9-grow-sheet {
+    from {
+      clip-path: inset(
+        0 calc(100% - var(--from-inline, 20rem) - var(--from-offset, 0px))
+          calc(100% - var(--from-block, 2.75rem)) var(--from-offset, 0px) round 0.8125rem
+      );
+    }
+
+    to {
+      clip-path: inset(-4rem round 0);
+    }
+  }
+
+  /* Back to the control; a name of its own, see .n9-veil in craft.css. */
+  @keyframes n9-shrink-sheet {
+    from {
+      clip-path: inset(0 round 1.125rem);
+    }
+
+    to {
+      clip-path: inset(
+        0 calc(100% - var(--from-inline, 20rem) - var(--from-offset, 0px))
+          calc(100% - var(--from-block, 2.75rem)) var(--from-offset, 0px) round 0.8125rem
+      );
+    }
+  }
+}
+
+/* Digits by data-digit, so a server-rendered figure needs no inline style. */
+.n9-roll-column[data-digit="1"] {
+  transform: translateY(-1.16em);
+}
+
+.n9-roll-column[data-digit="2"] {
+  transform: translateY(-2.32em);
+}
+
+.n9-roll-column[data-digit="3"] {
+  transform: translateY(-3.48em);
+}
+
+.n9-roll-column[data-digit="4"] {
+  transform: translateY(-4.64em);
+}
+
+.n9-roll-column[data-digit="5"] {
+  transform: translateY(-5.8em);
+}
+
+.n9-roll-column[data-digit="6"] {
+  transform: translateY(-6.96em);
+}
+
+.n9-roll-column[data-digit="7"] {
+  transform: translateY(-8.12em);
+}
+
+.n9-roll-column[data-digit="8"] {
+  transform: translateY(-9.28em);
+}
+
+.n9-roll-column[data-digit="9"] {
+  transform: translateY(-10.44em);
+}

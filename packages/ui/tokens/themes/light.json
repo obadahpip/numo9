@@ -1,0 +1,311 @@
+{
+  "$description": "Light appearance of the web apps (Z-03). Overrides only: every path here must exist in tokens.json or note-tokens.json. Mobile keeps the values of tokens.json.",
+  "color": {
+    "yellow": {
+      "$type": "color",
+      "50": {
+        "$value": "#FFF9DB"
+      },
+      "100": {
+        "$value": "#FFF2B8"
+      },
+      "200": {
+        "$value": "#FFE77B"
+      },
+      "300": {
+        "$value": "#FFDC3D"
+      },
+      "400": {
+        "$value": "#FFD100"
+      },
+      "500": {
+        "$value": "#F5C518"
+      },
+      "600": {
+        "$value": "#B88F07"
+      },
+      "700": {
+        "$value": "#8A6A00"
+      },
+      "800": {
+        "$value": "#6B5300"
+      },
+      "900": {
+        "$value": "#3F3500"
+      },
+      "950": {
+        "$value": "#2A2109"
+      }
+    },
+    "neutral": {
+      "$type": "color",
+      "25": {
+        "$value": "#FAFAFB"
+      },
+      "50": {
+        "$value": "#F5F6F7"
+      },
+      "100": {
+        "$value": "#F0F1F3"
+      },
+      "200": {
+        "$value": "#E6E8EB"
+      },
+      "300": {
+        "$value": "#D3D7DC"
+      },
+      "400": {
+        "$value": "#959CA7"
+      },
+      "500": {
+        "$value": "#646B77"
+      },
+      "600": {
+        "$value": "#525965"
+      },
+      "700": {
+        "$value": "#3A3F47"
+      },
+      "800": {
+        "$value": "#25282E"
+      },
+      "900": {
+        "$value": "#1A1C20"
+      },
+      "950": {
+        "$value": "#111111"
+      }
+    }
+  },
+  "semantic": {
+    "surface": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{color.neutral.0}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.25}"
+      },
+      "muted": {
+        "$value": "{color.neutral.100}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}"
+      },
+      "inverseHover": {
+        "$value": "{color.neutral.800}"
+      },
+      "inverseActive": {
+        "$value": "{color.neutral.700}"
+      },
+      "overlay": {
+        "$value": "#FFFFFFA3"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.neutral.950}"
+      },
+      "accentStrong": {
+        "$value": "{color.neutral.950}"
+      },
+      "link": {
+        "$value": "{color.neutral.950}"
+      },
+      "subtle": {
+        "$value": "#5B626D"
+      },
+      "success": {
+        "$value": "{color.green.800}"
+      },
+      "warning": {
+        "$value": "{color.amber.800}"
+      },
+      "info": {
+        "$value": "{color.blue.700}"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "Radio Canada",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "UI typeface; tabular figures for amounts (see index.css)"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "13px"
+      },
+      "sm": {
+        "$value": "15px"
+      },
+      "2xl": {
+        "$value": "26px"
+      },
+      "3xl": {
+        "$value": "34px"
+      },
+      "4xl": {
+        "$value": "46px"
+      }
+    },
+    "lineHeight": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "18px"
+      },
+      "sm": {
+        "$value": "22px"
+      },
+      "2xl": {
+        "$value": "32px"
+      },
+      "3xl": {
+        "$value": "40px"
+      },
+      "4xl": {
+        "$value": "50px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "6px"
+    },
+    "md": {
+      "$value": "11px"
+    },
+    "lg": {
+      "$value": "16px"
+    },
+    "xl": {
+      "$value": "22px"
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "1": {
+      "$value": [
+        {
+          "color": "#1111110F",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ]
+    },
+    "2": {
+      "$value": [
+        {
+          "color": "#1111111F",
+          "offsetX": "0px",
+          "offsetY": "10px",
+          "blur": "24px",
+          "spread": "-10px"
+        }
+      ]
+    },
+    "3": {
+      "$value": [
+        {
+          "color": "#11111129",
+          "offsetX": "0px",
+          "offsetY": "22px",
+          "blur": "44px",
+          "spread": "-14px"
+        },
+        {
+          "color": "#1111110A",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "6px",
+          "spread": "-2px"
+        }
+      ]
+    },
+    "4": {
+      "$value": [
+        {
+          "color": "#1111112E",
+          "offsetX": "0px",
+          "offsetY": "30px",
+          "blur": "64px",
+          "spread": "-18px"
+        },
+        {
+          "color": "#1111110A",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "-2px"
+        }
+      ]
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "topNav": {
+      "$value": "64px"
+    },
+    "sideNav": {
+      "$value": "256px"
+    },
+    "sideNavCollapsed": {
+      "$value": "68px"
+    },
+    "rowComfortable": {
+      "$value": "52px"
+    },
+    "rowCompact": {
+      "$value": "38px"
+    },
+    "controlSm": {
+      "$value": "32px"
+    },
+    "controlMd": {
+      "$value": "40px"
+    },
+    "controlLg": {
+      "$value": "48px"
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "150ms"
+      },
+      "base": {
+        "$value": "200ms"
+      },
+      "slow": {
+        "$value": "320ms"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [0.32, 0.72, 0, 1]
+      },
+      "enter": {
+        "$value": [0.23, 1, 0.32, 1]
+      }
+    }
+  }
+}

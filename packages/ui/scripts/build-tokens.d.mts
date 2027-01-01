@@ -1,6 +1,8 @@
 import type { Token } from "./tokens-lib.mjs";
 
 export const TOKENS_FILE: string;
+export const NOTE_TOKENS_FILE: string;
+export const LIGHT_TOKENS_FILE: string;
 export const TOKENS_CSS: string;
 export const THEME_CSS: string;
 export const WEB_TOKENS_FILE: string;

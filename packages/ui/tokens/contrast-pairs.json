@@ -246,6 +246,566 @@
       "foreground": "semantic.border.focusInverse",
       "background": "semantic.surface.inverseActive",
       "use": "Focus ring on the selected sidebar item"
+    },
+    {
+      "foreground": "note.sun.ink",
+      "background": "note.sun.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.sun.ink",
+      "background": "note.sun.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.sun.ink",
+      "background": "note.sun.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.sun.deep",
+      "background": "note.sun.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.sun.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.sun.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.sun.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.sun.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.sun.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.sun.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.sun.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.sun.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.sun.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "note.green.ink",
+      "background": "note.green.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.green.ink",
+      "background": "note.green.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.green.ink",
+      "background": "note.green.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.green.deep",
+      "background": "note.green.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.green.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.green.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.green.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.green.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.green.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.green.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.green.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.green.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.green.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "note.violet.ink",
+      "background": "note.violet.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.violet.ink",
+      "background": "note.violet.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.violet.ink",
+      "background": "note.violet.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.violet.deep",
+      "background": "note.violet.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.violet.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.violet.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.violet.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.violet.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.violet.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.violet.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.violet.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.violet.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.violet.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "note.blue.ink",
+      "background": "note.blue.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.blue.ink",
+      "background": "note.blue.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.blue.ink",
+      "background": "note.blue.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.blue.deep",
+      "background": "note.blue.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.blue.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.blue.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.blue.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.blue.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.blue.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.blue.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.blue.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.blue.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.blue.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "note.gold.ink",
+      "background": "note.gold.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.gold.ink",
+      "background": "note.gold.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.gold.ink",
+      "background": "note.gold.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.gold.deep",
+      "background": "note.gold.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.gold.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.gold.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.gold.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.gold.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.gold.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.gold.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.gold.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.gold.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.gold.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "note.rose.ink",
+      "background": "note.rose.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.rose.ink",
+      "background": "note.rose.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.rose.ink",
+      "background": "note.rose.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.rose.deep",
+      "background": "note.rose.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.rose.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.rose.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.rose.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.rose.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.rose.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.rose.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.rose.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.rose.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.rose.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "note.slate.ink",
+      "background": "note.slate.note",
+      "use": "Text on a note"
+    },
+    {
+      "foreground": "note.slate.ink",
+      "background": "note.slate.tint",
+      "use": "Text on a tinted panel"
+    },
+    {
+      "foreground": "note.slate.ink",
+      "background": "note.slate.wash",
+      "use": "Text on the page band"
+    },
+    {
+      "foreground": "note.slate.deep",
+      "background": "note.slate.wash",
+      "use": "Accent text on the page band"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.slate.note",
+      "use": "Selected row, tab or page"
+    },
+    {
+      "foreground": "semantic.text.default",
+      "background": "note.slate.tint",
+      "use": "Hovered row"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.slate.wash",
+      "use": "Secondary text on the page band"
+    },
+    {
+      "foreground": "semantic.text.muted",
+      "background": "note.slate.tint",
+      "use": "Secondary text on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.slate.wash",
+      "use": "Captions on the page band"
+    },
+    {
+      "foreground": "semantic.text.subtle",
+      "background": "note.slate.tint",
+      "use": "Captions on a tinted panel"
+    },
+    {
+      "foreground": "semantic.text.danger",
+      "background": "note.slate.tint",
+      "use": "Overdue figure in a hovered row"
+    },
+    {
+      "foreground": "semantic.text.link",
+      "background": "note.slate.tint",
+      "use": "Link in a hovered row"
+    },
+    {
+      "foreground": "semantic.border.focus",
+      "background": "note.slate.note",
+      "use": "Focus ring on a note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.sun.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.green.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.violet.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.blue.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.gold.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.rose.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.success",
+      "background": "note.slate.tint",
+      "use": "Success text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.sun.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.green.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.violet.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.blue.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.gold.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.rose.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.warning",
+      "background": "note.slate.tint",
+      "use": "Warning text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.sun.tint",
+      "use": "Information text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.green.tint",
+      "use": "Information text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.violet.tint",
+      "use": "Information text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.blue.tint",
+      "use": "Information text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.gold.tint",
+      "use": "Information text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.rose.tint",
+      "use": "Information text on a tinted row or note"
+    },
+    {
+      "foreground": "semantic.text.info",
+      "background": "note.slate.tint",
+      "use": "Information text on a tinted row or note"
     }
   ]
 }

@@ -1,0 +1,16 @@
+/* The typefaces for Storybook (the web apps load the same files through frontend/src/fonts.ts). */
+@font-face {
+  font-family: "Radio Canada";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./radio-canada-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Radio Canada Big";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./radio-canada-big-latin.woff2") format("woff2");
+}

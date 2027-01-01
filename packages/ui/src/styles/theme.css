@@ -156,4 +156,7 @@
   --ease-standard: var(--n9-motion-easing-standard);
   --ease-enter: var(--n9-motion-easing-enter);
   --ease-exit: var(--n9-motion-easing-exit);
+  --font-display: var(--n9-font-family-display);
+  --ease-out: var(--n9-motion-easing-out);
+  --ease-grow: var(--n9-motion-easing-grow);
 }

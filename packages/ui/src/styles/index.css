@@ -5,8 +5,12 @@
  *   @import "@numo9/ui/styles.css";
  *   @source "<path to>/packages/ui/src";
  *
- * tokens.css and theme.css are generated from tokens/tokens.json, appearance.css from
- * tokens/themes/*.json (pnpm --filter @numo9/ui run tokens).
+ * tokens.css and theme.css are generated from tokens/tokens.json + note-tokens.json with the web's
+ * light values (tokens/themes/light.json), appearance.css from tokens/themes/dark.json
+ * (pnpm --filter @numo9/ui run tokens). craft.css holds tones, engraving and movement (Z-03),
+ * shell.css the application shell, grid.css lists and tables, charts.css the charts, notes.css the
+ * product notes and the tickets of Home, site.css the
+ * public website, forms.css the native form controls.
  *
  * Appearance (Z-02-T01): light by default; set data-theme="dark" or data-theme="system" on <html>.
  */
@@ -14,8 +18,24 @@
 @import "./theme.css";
 @import "./appearance.css";
 @import "./aliases.css";
+@import "./craft.css";
+@import "./shell.css";
+@import "./grid.css";
+@import "./charts.css";
+@import "./notes.css";
+@import "./site.css";
+@import "./forms.css";
 
 @layer base {
+  /* An outline without a colour of its own is the light rule, not the colour of the text. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--n9-border);
+  }
+
   html {
     font-family: var(--n9-font-family-sans);
     color: var(--n9-text);
@@ -27,6 +47,19 @@
   body {
     font-size: var(--n9-font-size-sm);
     line-height: var(--n9-font-line-height-sm);
+  }
+
+  /* A plain table: its cells never touch. Any padding utility on a cell wins over this. */
+  :where(main table:not([role="grid"])) :where(th, td) {
+    padding-inline: 0.5rem;
+  }
+
+  :where(main table:not([role="grid"])) :where(th, td):where(:first-child) {
+    padding-inline-start: 0;
+  }
+
+  :where(main table:not([role="grid"])) :where(th, td):where(:last-child) {
+    padding-inline-end: 0;
   }
 
   /* One visible focus style everywhere (WCAG 2.4.7): 2 px ring, 2 px offset. */
@@ -74,6 +107,13 @@
     font-variant-numeric: tabular-nums lining-nums;
   }
 
+  /* Links are ink with a fine rule under them (Z-03): colour belongs to the page, not the text. */
+  a,
+  button {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
   /* Heading tracking (Z-02-T01): large titles tighten slightly; body text is untouched. */
   h1,
   h2 {
@@ -109,7 +149,10 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
+      /* None at all: with the default property (all), any duration, however short, makes an
+         inherited colour arrive one level of the page per frame. */
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
     }
   }
 }

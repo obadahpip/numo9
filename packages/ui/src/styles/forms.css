@@ -1,0 +1,263 @@
+/*
+ * Form controls (Z-03). Input, Select and Combobox carry their own look; many screens still write
+ * the native elements with utility classes of their own. These rules give those the same look —
+ * one height, one border, one arrow — so a form reads as one form. Not in a layer: they settle
+ * what the utilities on the elements would each decide for themselves. Cells of an editable table
+ * have no border class and are left alone.
+ */
+
+:where(select, textarea, input).border:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="color"],
+    [type="file"],
+    .n9-field
+  ) {
+  border-radius: var(--n9-radius-md);
+  transition:
+    background-color var(--n9-motion-duration-fast) ease,
+    border-color var(--n9-motion-duration-fast) ease;
+}
+
+:where(select, textarea, input).border:not(
+    .n9-grow-field-input,
+    .border-border-danger,
+    [aria-invalid="true"]
+  ) {
+  border-color: var(--n9-border-strong);
+}
+
+@media (hover: hover) {
+  :where(select, textarea, input).border:hover:not(
+      :disabled,
+      :focus-visible,
+      .n9-grow-field-input,
+      .border-border-danger,
+      [aria-invalid="true"]
+    ) {
+    border-color: var(--n9-tone-deep);
+  }
+}
+
+:where(select, textarea, input).border:focus-visible {
+  outline-offset: 0;
+}
+
+/* A list counts as read-only in CSS, so it would take the fill of a locked field. */
+select:not(:disabled) {
+  background-color: var(--n9-surface);
+}
+
+/* In a row that wraps, a list is as wide as its words and a field keeps to its share: neither
+   takes a line of its own. */
+:where(.flex-wrap) > :is(select.border, [data-component="select"].w-full) {
+  inline-size: auto;
+  max-inline-size: min(20rem, 100%);
+}
+
+:where(.flex-wrap) > input.border:not([type="checkbox"], [type="radio"], .n9-grow-field-input) {
+  flex: 0 1 16rem;
+  inline-size: auto;
+}
+
+/* 44 px for a finger, 40 px for a mouse on a wide screen: the height of the buttons beside them. */
+@media (width >= 64rem) and (pointer: fine) {
+  :where(select, input).border:is(.min-h-touch-target, .min-h-11) {
+    min-block-size: var(--n9-size-control-md);
+  }
+}
+
+:where(input).border:is(.px-2) {
+  padding-inline: 0.875rem;
+}
+
+/* One arrow for every native list, where the eye expects it. */
+select:not([multiple], [size]) {
+  appearance: none;
+  padding-inline-end: 2.25rem;
+  background-image: url("./chevron.svg");
+  background-position: right 0.625rem center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+  cursor: pointer;
+}
+
+select.border:not([multiple], [size]) {
+  padding-inline-start: 0.875rem;
+}
+
+/* Inside the lines of a document a list has no box of its own. */
+td > select:not(.border) {
+  background-color: transparent;
+}
+
+select:disabled {
+  cursor: not-allowed;
+}
+
+[dir="rtl"] select:not([multiple], [size]) {
+  background-position: left 0.625rem center;
+}
+
+:root[data-theme="dark"] select:not([multiple], [size]) {
+  background-image: url("./chevron-dark.svg");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] select:not([multiple], [size]) {
+    background-image: url("./chevron-dark.svg");
+  }
+}
+
+/* The short form of the Create corner is white on yellow in both themes. */
+:root .n9-quick-field > select:not([multiple], [size]) {
+  padding-inline: 0.9375rem 2.25rem;
+  background-image: url("./chevron.svg");
+}
+
+.n9-quick-field > input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--n9-text);
+}
+
+/* Links and buttons written by hand as the page's main or second action: the shape of Button. */
+:is(a, button):is(.bg-surface-accent, .border-border-strong.bg-surface):is(
+    .min-h-touch-target,
+    .min-h-11,
+    .min-h-9
+  ) {
+  border-radius: 0.8125rem;
+  transition:
+    background-color var(--n9-motion-duration-fast) ease,
+    border-color var(--n9-motion-duration-fast) ease,
+    transform var(--n9-motion-duration-press) var(--n9-motion-easing-out);
+}
+
+:is(a, button).border-border-strong.bg-surface:is(.min-h-touch-target, .min-h-11, .min-h-9) {
+  border-color: var(--n9-border);
+}
+
+:is(a, button):is(.bg-surface-accent, .border-border-strong.bg-surface):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Tab rows written by hand, and rows of links that work like tabs, take the look of Tabs; only the
+   glide needs the component. */
+[role="tablist"]:not(.n9-tabs),
+nav.border-b:not(.n9-tabs) {
+  gap: 0.25rem;
+  border-color: transparent;
+}
+
+/* On a phone the row slides under the finger; the room around it is for the focus ring. */
+[role="tablist"]:not(.n9-tabs, .flex-wrap),
+nav.border-b:not(.n9-tabs) {
+  margin: -0.25rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+[role="tablist"]:not(.n9-tabs, .flex-wrap) > [role="tab"],
+nav.border-b:not(.n9-tabs) > a {
+  flex: none;
+  white-space: nowrap;
+}
+
+[role="tablist"]:not(.n9-tabs) > [role="tab"]:not(.rounded-sm),
+nav.border-b:not(.n9-tabs) > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  padding: 0.375rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: transparent;
+  color: var(--n9-text-muted);
+  font-weight: 500;
+  transition:
+    background-color var(--n9-motion-duration-fast) ease,
+    color var(--n9-motion-duration-fast) ease;
+}
+
+@media (hover: hover) {
+  [role="tablist"]:not(.n9-tabs) > [role="tab"]:not(.rounded-sm):hover,
+  nav.border-b:not(.n9-tabs) > a:hover {
+    background-color: var(--n9-tone-tint);
+    color: var(--n9-text);
+  }
+}
+
+[role="tablist"]:not(.n9-tabs) > [role="tab"][aria-selected="true"]:not(.rounded-sm),
+nav.border-b:not(.n9-tabs) > a[aria-current="page"] {
+  background-color: var(--n9-tone-note);
+  color: var(--n9-tone-ink);
+  font-weight: 600;
+}
+
+/* Choosing a file: the browser's own control with the look of a button. */
+input[type="file"] {
+  max-inline-size: 100%;
+  font-size: 0.875rem;
+  color: var(--n9-text-muted);
+}
+
+input[type="file"]::file-selector-button {
+  min-block-size: var(--n9-size-control-md);
+  margin-inline-end: 0.875rem;
+  padding-inline: 1.125rem;
+  border: 0;
+  border-radius: 0.8125rem;
+  background-color: var(--n9-tone-tint);
+  color: var(--n9-tone-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--n9-motion-duration-fast) ease;
+}
+
+input[type="file"]:hover:not(:disabled)::file-selector-button {
+  background-color: var(--n9-tone-note);
+}
+
+input[type="file"]:disabled::file-selector-button {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The name of a framed group stands inside the frame, like the title of a panel. A floated legend
+   is an ordinary child of its fieldset, so the frame stays whole. */
+fieldset.border > legend {
+  float: inline-start;
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  inline-size: 100%;
+  padding-inline: 0;
+}
+
+fieldset.border:not(.flex, .grid) > legend {
+  margin-block: 0.75rem 0.5rem;
+}
+
+fieldset.border > legend + * {
+  clear: both;
+}
+
+/* Phones: a row of buttons takes a second line rather than push the page wider, and a label longer
+   than the screen breaks. French labels are the long ones. */
+@media (width < 48rem) {
+  main
+    .flex:not(.flex-wrap, .flex-col, .flex-nowrap, .overflow-x-auto):has(> .n9-press + .n9-press) {
+    flex-wrap: wrap;
+  }
+
+  main .n9-press:not(.absolute, .truncate) {
+    flex-shrink: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+}

@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { loadTokens } from "./build-tokens.mjs";
 import { evaluatePairs } from "./contrast.mjs";
 import { applyTheme, flatten } from "./tokens-lib.mjs";
 
@@ -27,7 +28,7 @@ function arg(name, fallback) {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const tokensFile = arg("--tokens", join(ROOT, "tokens", "tokens.json"));
+const tokensFile = arg("--tokens", null);
 const pairsFile = arg("--pairs", join(ROOT, "tokens", "contrast-pairs.json"));
 const themeFile = arg("--theme", null);
 const extraFiles = process.argv.flatMap((value, i) =>
@@ -36,9 +37,9 @@ const extraFiles = process.argv.flatMap((value, i) =>
 
 let results;
 try {
-  const base = [tokensFile, ...extraFiles].flatMap((file) =>
-    flatten(JSON.parse(readFileSync(file, "utf8"))),
-  );
+  const read = (file) => flatten(JSON.parse(readFileSync(file, "utf8")));
+  // Without --tokens: what the web apps use (tokens.json + note-tokens.json, light values, Z-03).
+  const base = [...(tokensFile ? read(tokensFile) : loadTokens()), ...extraFiles.flatMap(read)];
   const tokens = themeFile
     ? applyTheme(base, flatten(JSON.parse(readFileSync(themeFile, "utf8"))))
     : base;

@@ -1,0 +1,1096 @@
+/*
+ * The public website (Z-03): the same notes, engraving and movements as the app, at the size of a
+ * page that is read from further away. Server-rendered under a CSP without inline styles, so
+ * everything here hangs on classes and data attributes.
+ */
+
+[data-site="web"] {
+  --n9-site-gutter: clamp(1.25rem, 5.55vw, 5rem);
+  --n9-site-header: 4.25rem;
+}
+
+@media (width >= 48rem) {
+  [data-site="web"] {
+    --n9-site-header: 4.75rem;
+  }
+}
+
+/* The brand band: the engraving of a banknote, a shade darker than the yellow it is printed on. */
+.n9-sun-band {
+  --n9-tone-line: color-mix(in srgb, var(--n9-web-color-sun) 86%, #7a5b00);
+  background-color: var(--n9-web-color-sun);
+  color: var(--n9-web-color-text-on-sun);
+}
+
+@utility site-title {
+  font-family: var(--n9-font-family-display);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@layer components {
+  .n9-site-in {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: var(--n9-web-size-container);
+    margin-inline: auto;
+    padding-inline: var(--n9-site-gutter);
+  }
+
+  /* ---- buttons --------------------------------------------------------------------------- */
+
+  .n9-site-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-block-size: 3.5rem;
+    padding: 0.625rem 1.75rem;
+    border-radius: 1rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition:
+      background-color var(--n9-motion-duration-fast) ease,
+      box-shadow var(--n9-motion-duration-fast) ease,
+      transform var(--n9-motion-duration-press) var(--n9-motion-easing-out);
+  }
+
+  .n9-site-button:active {
+    transform: scale(0.97);
+  }
+
+  /* ---- header ----------------------------------------------------------------------------- */
+
+  /* It takes the colour of the product the page is about; links fill its height, so the top edge
+     of the screen is part of every target. */
+  .n9-site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+    background-color: var(--n9-tone-wash);
+    transition: background-color 300ms ease;
+  }
+
+  .n9-site-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    block-size: var(--n9-site-header);
+  }
+
+  @media (width >= 48rem) {
+    .n9-site-bar {
+      gap: 1.75rem;
+    }
+  }
+
+  .n9-site-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    block-size: 100%;
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .n9-site-link > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    block-size: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: 0.75rem;
+  }
+
+  /* The whole menu in a 1280 px window, in any language: a little closer together. */
+  @media (80rem <= width < 90rem) {
+    .n9-site-bar {
+      gap: 0.75rem;
+    }
+
+    .n9-site-link {
+      font-size: 0.9375rem;
+    }
+
+    .n9-site-link > span {
+      padding-inline: 0.625rem;
+    }
+  }
+
+  /* Before the pill is in place (and without JavaScript) the current page marks itself. */
+  .n9-site-header:not([data-glide-ready]) [data-glide="on"] {
+    background-color: var(--n9-tone-note);
+  }
+
+  /* ---- something that unrolls from under an edge (menus of the header) -------------------- */
+
+  .n9-unroll {
+    clip-path: inset(0 -3rem -3rem -3rem);
+    transition:
+      clip-path 360ms var(--n9-motion-easing-grow),
+      display 360ms allow-discrete;
+  }
+
+  .n9-unroll[hidden] {
+    clip-path: inset(0 -3rem 100% -3rem);
+  }
+
+  @starting-style {
+    .n9-unroll:not([hidden]) {
+      clip-path: inset(0 -3rem 100% -3rem);
+    }
+  }
+
+  /* ---- hero ------------------------------------------------------------------------------- */
+
+  /* A light band in the tone of the page; what stands in it may reach over its lower edge. */
+  .n9-site-hero {
+    --n9-hero-foot: 0rem;
+    position: relative;
+    background: linear-gradient(
+      var(--n9-tone-wash) 0 calc(100% - var(--n9-hero-foot)),
+      var(--n9-web-color-paper) 0
+    );
+  }
+
+  @media (width >= 64rem) {
+    .n9-site-hero[data-foot="true"] {
+      --n9-hero-foot: 7.5rem;
+    }
+  }
+
+  /* Home: the five notes stand in the band, their lower half on the page. */
+  .n9-home-hero {
+    --n9-hero-foot: 13.125rem;
+  }
+
+  .n9-home-start {
+    flex: 0 1 28.25rem;
+    min-inline-size: min(28.25rem, 100%);
+  }
+
+  .n9-home-start:lang(fr) {
+    flex-basis: 32rem;
+    min-inline-size: min(32rem, 100%);
+  }
+
+  /* A note with its paper: what the product looks like, in place of a stock picture. */
+  .n9-specimen {
+    position: relative;
+    block-size: 26rem;
+    border-radius: 1.75rem;
+    background-color: var(--n9-tone-note);
+    color: var(--n9-tone-ink);
+    overflow: hidden;
+    box-shadow:
+      0 0 0 6px var(--n9-web-color-paper),
+      0 22px 44px -24px rgb(17 17 17 / 24%);
+  }
+
+  .n9-specimen > .n9-rosette {
+    inset-inline-start: -9rem;
+    inset-block-end: -11rem;
+    inline-size: 36rem;
+    block-size: 36rem;
+  }
+
+  .n9-specimen-paper {
+    position: absolute;
+    inset-block: 2.5rem 0;
+    inset-inline: 50% auto;
+    inline-size: min(24rem, calc(100% - 2.5rem));
+    padding: 1.5rem 1.625rem;
+    border-radius: 5px 5px 0 0;
+    background-color: #ffffff;
+    color: #111111;
+    box-shadow: 0 20px 44px -18px rgb(17 17 17 / 28%);
+    transform: translateX(-50%);
+    animation: n9-paper-up 900ms var(--n9-motion-easing-out) 160ms both;
+  }
+
+  [dir="rtl"] .n9-specimen-paper {
+    transform: translateX(50%);
+  }
+
+  @keyframes n9-paper-up {
+    from {
+      translate: 0 104%;
+    }
+  }
+
+  /* ---- notes that lead somewhere ---------------------------------------------------------- */
+
+  .n9-note-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.25rem;
+    background-color: var(--n9-tone-note);
+    color: var(--n9-tone-ink);
+    overflow: hidden;
+    transition: transform var(--n9-motion-duration-press) var(--n9-motion-easing-out);
+  }
+
+  a.n9-note-link:active {
+    transform: scale(0.985);
+  }
+
+  .n9-note-link > .n9-rosette {
+    inset-inline-end: -5rem;
+    inset-block-end: -7.5rem;
+    inline-size: min(17rem, 92%);
+    aspect-ratio: 1;
+    transition: transform 900ms var(--n9-motion-easing-out);
+  }
+
+  @media (hover: hover) {
+    a.n9-note-link:hover > .n9-rosette {
+      transform: scale(1.18) rotate(38deg);
+    }
+
+    a.n9-note-link:hover .n9-note-more {
+      background-color: #ffffff;
+    }
+
+    a.n9-note-link:hover .n9-note-sheet {
+      translate: 0 -0.75rem;
+    }
+  }
+
+  a.n9-note-link:focus-visible > .n9-rosette {
+    transform: scale(1.18) rotate(38deg);
+  }
+
+  .n9-note-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-block-size: 2.875rem;
+    padding-inline: 1rem;
+    border-radius: 0.8125rem;
+    background-color: rgb(255 255 255 / 72%);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color var(--n9-motion-duration-fast) ease;
+  }
+
+  /* The paper of a note that is always open (products page). */
+  .n9-note-sheet {
+    position: relative;
+    margin-block-start: auto;
+    margin-block-end: -1.5rem;
+    padding: 1.125rem 1.25rem 2.25rem;
+    border-radius: 5px 5px 0 0;
+    background-color: #ffffff;
+    color: #111111;
+    box-shadow: 0 14px 30px -12px rgb(17 17 17 / 22%);
+    transition: translate 420ms var(--n9-motion-easing-out);
+  }
+
+  /* ---- questions that open in place ------------------------------------------------------- */
+
+  .n9-faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .n9-faq > details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 380ms var(--n9-motion-easing-grow),
+      content-visibility 380ms allow-discrete;
+  }
+
+  .n9-faq > details[open]::details-content {
+    block-size: auto;
+  }
+
+  .n9-faq-sign {
+    position: relative;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.75rem;
+    background-color: var(--n9-tone-tint);
+    transition: background-color var(--n9-motion-duration-fast) ease;
+  }
+
+  .n9-faq-sign::before,
+  .n9-faq-sign::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 1px);
+    inset-inline-start: calc(50% - 0.5rem);
+    inline-size: 1rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform 320ms var(--n9-motion-easing-grow);
+  }
+
+  .n9-faq-sign::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] > summary .n9-faq-sign {
+    background-color: var(--n9-tone-note);
+  }
+
+  details[open] > summary .n9-faq-sign::after {
+    transform: rotate(0deg);
+  }
+
+  /* ---- running text (articles, legal pages, content blocks) ------------------------------- */
+
+  .n9-prose {
+    max-inline-size: 44rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--n9-web-color-text);
+  }
+
+  .n9-prose :where(h2, h3) {
+    font-family: var(--n9-font-family-display);
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .n9-prose h2 {
+    margin-block: 2.5em 0;
+    font-size: 1.75rem;
+  }
+
+  .n9-prose h3 {
+    margin-block: 2em 0;
+    font-size: 1.375rem;
+  }
+
+  .n9-prose :where(p, ul, ol, blockquote, table) {
+    margin-block-start: 1em;
+  }
+
+  .n9-prose :where(ul, ol) {
+    padding-inline-start: 1.375em;
+  }
+
+  .n9-prose ul {
+    list-style: disc;
+  }
+
+  .n9-prose ol {
+    list-style: decimal;
+  }
+
+  .n9-prose > :first-child:first-child {
+    margin-block-start: 0;
+  }
+
+  .n9-prose li + li {
+    margin-block-start: 0.375em;
+  }
+
+  .n9-prose li::marker {
+    color: var(--n9-tone-deep);
+  }
+
+  .n9-prose a {
+    text-decoration-line: underline;
+  }
+
+  .n9-prose blockquote {
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--n9-tone-tint);
+    color: var(--n9-tone-ink);
+  }
+
+  .n9-prose :where(td, th) {
+    padding: 0.625rem 0.75rem;
+    border-block-end: 1px solid var(--n9-web-color-rule);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .n9-prose th {
+    background-color: var(--n9-tone-wash);
+    font-weight: 600;
+  }
+
+  /* The title comes up from under its own line, word by word, so it wraps in any language. */
+  .n9-site-mask {
+    display: inline-block;
+    overflow: hidden;
+    margin: -0.08em -0.06em -0.2em;
+    padding: 0.08em 0.06em 0.2em;
+    vertical-align: top;
+  }
+
+  .n9-site-mask > span {
+    display: inline-block;
+    animation: n9-site-up 900ms var(--n9-motion-easing-out) both;
+  }
+
+  :nth-child(2) > .n9-site-mask > span {
+    animation-delay: 30ms;
+  }
+
+  :nth-child(3) > .n9-site-mask > span {
+    animation-delay: 60ms;
+  }
+
+  :nth-child(4) > .n9-site-mask > span {
+    animation-delay: 90ms;
+  }
+
+  :nth-child(5) > .n9-site-mask > span {
+    animation-delay: 120ms;
+  }
+
+  :nth-child(n + 6) > .n9-site-mask > span {
+    animation-delay: 150ms;
+  }
+
+  @keyframes n9-site-up {
+    from {
+      transform: translateY(112%);
+    }
+  }
+
+  /* The trial button grows into the field it asks for. */
+  .n9-trial {
+    --n9-trial-label: 12.125rem;
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    block-size: 3.625rem;
+  }
+
+  .n9-trial:lang(fr) {
+    --n9-trial-label: 16.75rem;
+  }
+
+  .n9-trial-button {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    inline-size: var(--n9-trial-label);
+    block-size: 3.625rem;
+    border-radius: 1rem;
+    background-color: var(--n9-web-color-ink);
+    color: var(--n9-web-color-text-on-ink);
+    overflow: hidden;
+    transition:
+      inline-size var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      block-size var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      transform var(--n9-motion-duration-press) var(--n9-motion-easing-out),
+      background-color var(--n9-motion-duration-fast) ease;
+  }
+
+  .n9-trial[data-open="true"] .n9-trial-button {
+    inline-size: 100%;
+  }
+
+  @media (hover: hover) {
+    .n9-trial[data-open="false"] .n9-trial-button:hover {
+      background-color: var(--n9-web-color-ink-hover);
+    }
+  }
+
+  .n9-trial-label {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: var(--n9-trial-label);
+    font-size: 1.125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .n9-trial-label:focus-visible {
+    border-radius: 1rem;
+    outline-color: var(--n9-web-color-sun);
+    outline-offset: -5px;
+  }
+
+  .n9-trial-field {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(var(--n9-trial-label) - 0.75rem) 0;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-inline-end: 0.4375rem;
+    visibility: hidden;
+    clip-path: inset(0 100% 0 0);
+    transition:
+      clip-path var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      visibility 0s var(--n9-motion-duration-grow);
+  }
+
+  .n9-trial[data-open="true"] .n9-trial-field {
+    visibility: visible;
+    clip-path: inset(0);
+    transition:
+      clip-path var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      visibility 0s;
+  }
+
+  .n9-trial-field > input {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 2.75rem;
+    padding-inline-start: 1rem;
+    border: 0;
+    border-inline-start: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.0625rem;
+  }
+
+  .n9-trial-field > input::placeholder {
+    color: #c9cdd4;
+  }
+
+  .n9-trial-field > input:focus-visible {
+    outline: none;
+  }
+
+  .n9-trial-second {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 3.625rem;
+    padding-inline: 1rem;
+    transition:
+      opacity 260ms ease,
+      filter 260ms ease,
+      background-color var(--n9-motion-duration-fast) ease;
+  }
+
+  .n9-trial[data-open="true"] .n9-trial-second {
+    opacity: 0;
+    filter: blur(6px);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 260ms ease,
+      filter 260ms ease,
+      visibility 0s 260ms;
+  }
+
+  /* Phones: the two buttons stack, and the trial grows downwards. */
+  @media (width < 40rem) {
+    .n9-trial {
+      flex-direction: column;
+      block-size: auto;
+    }
+
+    .n9-trial-button,
+    .n9-trial-label {
+      inline-size: 100%;
+    }
+
+    .n9-trial-label {
+      block-size: 3.625rem;
+    }
+
+    .n9-trial[data-open="true"] .n9-trial-button {
+      block-size: 7.5rem;
+    }
+
+    .n9-trial-field {
+      inset-block: 3.625rem 0.4375rem;
+      inset-inline: 0.4375rem 0;
+      clip-path: inset(0 0 100% 0);
+    }
+
+    .n9-trial-field > input {
+      border-inline-start: 0;
+    }
+
+    .n9-trial-second {
+      flex: none;
+    }
+
+    .n9-trial[data-open="true"] .n9-trial-second {
+      opacity: 1;
+      filter: none;
+      pointer-events: auto;
+      visibility: visible;
+    }
+  }
+
+  /* ---- the five notes, large -------------------------------------------------------------- */
+
+  .n9-strip[data-size="web"] {
+    gap: 0.75rem;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note {
+    --n9-strip-open: 3.75;
+    block-size: 25rem;
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 6px var(--n9-web-color-paper),
+      0 18px 34px -18px rgb(17 17 17 / 18%);
+    animation: n9-deal 800ms var(--n9-motion-easing-out) both;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note:nth-child(2) {
+    --n9-deal: -36rem;
+    animation-delay: 40ms;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note:nth-child(3) {
+    --n9-deal: -47rem;
+    animation-delay: 75ms;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note:nth-child(4) {
+    --n9-deal: -58rem;
+    animation-delay: 105ms;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note:nth-child(5) {
+    --n9-deal: -69rem;
+    animation-delay: 130ms;
+  }
+
+  @keyframes n9-deal {
+    from {
+      transform: translateX(var(--n9-deal, 0)) rotate(-5deg);
+    }
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note > .n9-rosette {
+    inset-inline-end: -6rem;
+    inset-block-end: -6rem;
+    inline-size: 22.5rem;
+    block-size: 22.5rem;
+    transition-duration: 900ms;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note[data-open="true"] > .n9-rosette {
+    transform: translateX(-4.375rem) scale(1.22) rotate(46deg);
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-hit {
+    border-radius: 1.25rem;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-head {
+    inset-block-start: 1.375rem;
+    inset-inline: 1.375rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 1.5625rem;
+    line-height: 1.1;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-face {
+    z-index: 2;
+    inset-block: 6.625rem 1.375rem;
+    inset-inline-start: 1.375rem;
+    inline-size: 12.125rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 220ms var(--n9-motion-easing-out),
+      visibility 0s 220ms;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-note[data-open="true"] .n9-strip-face {
+    visibility: visible;
+    clip-path: inset(-0.5rem);
+    transition:
+      clip-path 600ms var(--n9-motion-easing-out) 140ms,
+      visibility 0s;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-face a {
+    pointer-events: auto;
+  }
+
+  .n9-strip[data-size="web"] .n9-strip-paper {
+    inset-block: 1.625rem 0;
+    inset-inline-end: 1.5rem;
+    inline-size: 21rem;
+    padding: 1.125rem 1.25rem;
+    border-radius: 5px 5px 0 0;
+    box-shadow: 0 14px 30px -12px rgb(17 17 17 / 22%);
+  }
+
+  @media (80rem <= width < 90rem) {
+    .n9-strip[data-size="web"] .n9-strip-note {
+      --n9-strip-open: 4.2;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-head {
+      font-size: 1.375rem;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-paper {
+      inline-size: 19.25rem;
+    }
+  }
+
+  @media (width < 80rem) {
+    .n9-strip[data-size="web"] .n9-strip-note {
+      block-size: 5.25rem;
+      animation: none;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-note[data-open="true"] {
+      block-size: 25rem;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-head {
+      inset-block-start: 1.625rem;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-face {
+      inset-block: 5.5rem 1.375rem;
+      inset-inline: 1.375rem auto;
+      inline-size: min(17.5rem, 40%);
+      max-inline-size: none;
+      text-align: start;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-paper {
+      inline-size: min(25rem, 50%);
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-note[data-open="true"] > .n9-rosette {
+      transform: scale(1.3) rotate(46deg);
+    }
+  }
+
+  @media (width < 40rem) {
+    .n9-strip[data-size="web"] .n9-strip-note[data-open="true"] {
+      block-size: 38.5rem;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-face {
+      inset-block-end: auto;
+      inset-inline: 1.375rem;
+      inline-size: auto;
+      gap: 1rem;
+    }
+
+    .n9-strip[data-size="web"] .n9-strip-paper {
+      inset-block-start: 15rem;
+      inset-inline: 1rem;
+      inline-size: auto;
+    }
+  }
+
+  /* ---- a table on paper (the samples on the website) -------------------------------------- */
+
+  .n9-paper-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.90625rem;
+    line-height: 1.35;
+  }
+
+  .n9-paper-table :where(th, td) {
+    padding-block: 0.625rem;
+    border-block-start: 1px solid #ecedef;
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .n9-paper-table td {
+    inline-size: 1%;
+    padding-inline-start: 0.75rem;
+    font-weight: 600;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .n9-paper-table small {
+    display: block;
+    font-size: 0.8125rem;
+    color: #4b515c;
+  }
+
+  .n9-paper-table tr[data-sum] > * {
+    border-block-start: 2px solid #111111;
+    font-weight: 700;
+  }
+
+  .n9-paper-table[data-size="lg"] {
+    font-size: 1rem;
+  }
+
+  .n9-paper-table[data-size="lg"] :where(th, td) {
+    padding-block: 0.75rem;
+  }
+
+  .n9-paper-meter {
+    display: block;
+    block-size: 6px;
+    margin-block-start: 7px;
+    border-radius: 9px;
+    background-color: var(--n9-tone-tint);
+    overflow: hidden;
+  }
+
+  .n9-paper-meter > span {
+    display: block;
+    block-size: 100%;
+    border-radius: 9px;
+    background-color: var(--n9-tone-deep);
+  }
+
+  /* ---- how it works: one question open, one sheet on the stage ---------------------------- */
+
+  .n9-ask {
+    border-block-start: 1px solid var(--n9-web-color-rule);
+    transition: opacity 280ms ease;
+  }
+
+  .n9-ask:last-child {
+    border-block-end: 1px solid var(--n9-web-color-rule);
+  }
+
+  .n9-ask[data-open="false"] {
+    opacity: 0.66;
+  }
+
+  .n9-ask:is(:hover, :focus-within) {
+    opacity: 1;
+  }
+
+  .n9-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 420ms var(--n9-motion-easing-grow);
+  }
+
+  [data-open="true"] > .n9-fold {
+    grid-template-rows: 1fr;
+  }
+
+  .n9-fold > * {
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 420ms;
+  }
+
+  [data-open="true"] > .n9-fold > * {
+    visibility: visible;
+    transition: visibility 0s;
+  }
+
+  .n9-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 33.75rem;
+    padding: 2.25rem 1.25rem;
+    border-radius: 1.75rem;
+    background-color: var(--n9-tone-note);
+    overflow: hidden;
+    transition: background-color 500ms ease;
+  }
+
+  .n9-stage > .n9-rosette {
+    inset-inline-end: -13rem;
+    inset-block-end: -14.5rem;
+    inline-size: 47.5rem;
+    block-size: 47.5rem;
+  }
+
+  .n9-stage-sheet,
+  .n9-stage-old {
+    grid-area: 1 / 1;
+    inline-size: min(28.25rem, 100%);
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  .n9-stage-sheet {
+    position: relative;
+    display: grid;
+    align-items: start;
+    box-shadow: 0 26px 50px -22px rgb(17 17 17 / 30%);
+    overflow: hidden;
+    transition: height var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  .n9-stage-old {
+    align-self: center;
+    block-size: 24.75rem;
+    padding: 1.75rem 1.875rem;
+    box-shadow: 0 10px 24px -14px rgb(17 17 17 / 30%);
+    opacity: 0;
+    transform-origin: 30% 100%;
+    transition:
+      transform 600ms var(--n9-motion-easing-grow),
+      opacity 200ms ease;
+  }
+
+  .n9-stage-old[data-on="true"] {
+    opacity: 1;
+    transform: translate(-3.375rem, -1.375rem) rotate(-7deg);
+  }
+
+  /* The sheets lie on each other; the chosen one comes into focus as the last one goes out of it. */
+  .n9-face {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    padding: 1.75rem 1.875rem 1.625rem;
+    opacity: 0;
+    filter: blur(8px);
+    visibility: hidden;
+    transition:
+      opacity 220ms ease,
+      filter 220ms ease,
+      visibility 0s 220ms;
+  }
+
+  .n9-face[data-on="true"] {
+    opacity: 1;
+    filter: none;
+    visibility: visible;
+    transition:
+      opacity 300ms ease 80ms,
+      filter 300ms ease 80ms,
+      visibility 0s;
+  }
+
+  .n9-suffix {
+    display: inline-block;
+    color: var(--n9-tone-deep);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 500ms var(--n9-motion-easing-grow) 200ms;
+  }
+
+  .n9-suffix[data-on="true"] {
+    clip-path: inset(0);
+  }
+
+  .n9-stepper {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 0.8125rem;
+    background-color: var(--n9-tone-tint);
+  }
+
+  .n9-stepper > button {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.8125rem;
+    transition:
+      background-color var(--n9-motion-duration-fast) ease,
+      transform var(--n9-motion-duration-press) var(--n9-motion-easing-out);
+  }
+
+  .n9-stepper > button:hover {
+    background-color: var(--n9-tone-note);
+  }
+
+  .n9-stepper > button:active {
+    transform: scale(0.92);
+  }
+
+  /* The quantity can't go further: it gives like rubber and comes back. */
+  .n9-stepper [data-rub="1"] {
+    animation: n9-rub-1 420ms var(--n9-motion-easing-out);
+  }
+
+  .n9-stepper [data-rub="2"] {
+    animation: n9-rub-2 420ms var(--n9-motion-easing-out);
+  }
+
+  @keyframes n9-rub-1 {
+    30% {
+      transform: translateX(11px) scaleX(1.12);
+    }
+  }
+
+  @keyframes n9-rub-2 {
+    30% {
+      transform: translateX(12px) scaleX(1.12);
+    }
+  }
+
+  /* ---- the thousand founding places ------------------------------------------------------- */
+
+  /* Drawn as one SVG (one square per place); the pin names the place under the pointer. */
+  .n9-places {
+    position: relative;
+    touch-action: pan-y;
+  }
+
+  .n9-places > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 4px;
+  }
+
+  .n9-places-pin {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    /* stylelint-disable-next-line csstools/use-logical -- the pointer is measured from the left in every language */
+    left: 0;
+    inline-size: 2%;
+    block-size: 5%;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 220ms var(--n9-motion-easing-out),
+      opacity 180ms ease;
+  }
+
+  .n9-places-pin::before {
+    content: "";
+    position: absolute;
+    inset: -5px -1px -1px -5px;
+    border-radius: 5px;
+    background-color: #111111;
+  }
+
+  .n9-places-pin > span {
+    position: absolute;
+    inset-block-end: calc(100% + 10px);
+    /* stylelint-disable-next-line csstools/use-logical -- the pointer is measured from the left in every language */
+    left: 50%;
+    padding: 4px 11px;
+    border-radius: 9px;
+    background-color: #111111;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+}
