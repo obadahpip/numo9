@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * check-contrast (A-10-T04): every token pair in tokens/contrast-pairs.json must reach the
- * WCAG 2.1 AA ratio (minRatio, 4.5:1). Exit code 1 if any pair fails.
+ * check-contrast (A-10-T04): every token pair in tokens/contrast-pairs.json, and every text on a
+ * product tone in tokens/note-contrast-pairs.json (Z-03), must reach the WCAG 2.1 AA ratio
+ * (minRatio, 4.5:1). Exit code 1 if any pair fails. --pairs replaces both and may be repeated.
  *
  *   node scripts/check-contrast.mjs                     table of all pairs
  *   node scripts/check-contrast.mjs --markdown          the same table as Markdown (for docs)
@@ -9,7 +10,7 @@
  *   node scripts/check-contrast.mjs --with tokens/web-tokens.json --pairs tokens/web-contrast-pairs.json
  *                                                       website pairs (Q-01-T02): extra token files
  *                                                       are loaded on top of the core tokens
- *   node scripts/check-contrast.mjs --theme tokens/themes/dark.json --pairs tokens/contrast-pairs-dark.json
+ *   node scripts/check-contrast.mjs --theme tokens/themes/dark.json --pairs tokens/contrast-pairs-dark.json --pairs tokens/note-contrast-pairs.json
  *                                                       dark appearance (Z-02-T01): theme overrides
  *                                                       replace the token values before checking
  */
@@ -29,11 +30,12 @@ function arg(name, fallback) {
 }
 
 const tokensFile = arg("--tokens", null);
-const pairsFile = arg("--pairs", join(ROOT, "tokens", "contrast-pairs.json"));
 const themeFile = arg("--theme", null);
-const extraFiles = process.argv.flatMap((value, i) =>
-  process.argv[i - 1] === "--with" ? [value] : [],
-);
+const all = (name) => process.argv.filter((_, i) => process.argv[i - 1] === name);
+const extraFiles = all("--with");
+const pairsFiles = all("--pairs").length
+  ? all("--pairs")
+  : ["contrast-pairs.json", "note-contrast-pairs.json"].map((f) => join(ROOT, "tokens", f));
 
 let results;
 try {
@@ -43,7 +45,9 @@ try {
   const tokens = themeFile
     ? applyTheme(base, flatten(JSON.parse(readFileSync(themeFile, "utf8"))))
     : base;
-  results = evaluatePairs(tokens, JSON.parse(readFileSync(pairsFile, "utf8")));
+  results = pairsFiles.flatMap((file) =>
+    evaluatePairs(tokens, JSON.parse(readFileSync(file, "utf8"))),
+  );
 } catch (error) {
   console.error(`check-contrast: ${error.message}`);
   process.exit(2);

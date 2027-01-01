@@ -91,6 +91,18 @@ describe("dark appearance (Z-02-T01)", () => {
   });
 });
 
+describe("product tones (Z-03)", () => {
+  it("text on every tone is at least 4.5:1, light and dark", async () => {
+    const pairs = (await import("../tokens/note-contrast-pairs.json")).default;
+    const light = loadTokens();
+    for (const tokens of [light, applyTheme(light, loadTokens(DARK_TOKENS_FILE))]) {
+      const results = evaluatePairs(tokens, pairs);
+      expect(results.length).toBeGreaterThan(100);
+      expect(results.filter((r) => !r.pass)).toEqual([]);
+    }
+  });
+});
+
 describe("check-contrast CLI", () => {
   const run = (...args: string[]) =>
     spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8" });

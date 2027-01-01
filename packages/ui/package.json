@@ -25,7 +25,7 @@
     "engraving": "node scripts/build-engraving.mjs",
     "engraving:check": "node scripts/build-engraving.mjs --check",
     "contrast": "node scripts/check-contrast.mjs",
-    "contrast:dark": "node scripts/check-contrast.mjs --theme tokens/themes/dark.json --pairs tokens/contrast-pairs-dark.json",
+    "contrast:dark": "node scripts/check-contrast.mjs --theme tokens/themes/dark.json --pairs tokens/contrast-pairs-dark.json --pairs tokens/note-contrast-pairs.json",
     "contrast:web": "node scripts/check-contrast.mjs --with tokens/web-tokens.json --pairs tokens/web-contrast-pairs.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

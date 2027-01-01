@@ -36,7 +36,7 @@ Rules:
    black bars, no dark outlines.
 3. Links are ink with a fine underline.
 4. Status text (`text-fg-success`, `-warning`, `-danger`, `-info`) reads at 4.5 : 1 or better on
-   every wash and tint, in light and in dark (`contrast-pairs*.json`).
+   every wash and tint, in light and in dark (`note-contrast-pairs.json`).
 5. A sentence that says "nothing here yet" uses `n9-none`; a whole empty list uses `EmptyState`.
 
 ## Engraving

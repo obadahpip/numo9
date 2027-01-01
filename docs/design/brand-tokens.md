@@ -23,6 +23,7 @@ actions, active navigation and key highlights only.
 | `packages/ui/tokens/themes/dark.json` | Dark appearance: overrides of existing tokens only (semantic colours and elevation) |
 | `packages/ui/tokens/contrast-pairs.json` | Foreground/background pairs screens may combine, each checked ≥ 4.5 : 1 |
 | `packages/ui/tokens/contrast-pairs-dark.json` | The same roles, checked with the dark overrides applied |
+| `packages/ui/tokens/note-contrast-pairs.json` | Text on the product tones (web only), checked in light and in dark |
 | `mobile/src/theme/tokens.dark.json` | Expo apps' dark theme, aliasing the same palette (see *Mobile* below) |
 
 Generated, never edited by hand: `src/styles/tokens.css`, `theme.css`, `appearance.css`, `web.css`
