@@ -181,7 +181,7 @@ export function ConfirmedNotice({ org, data }: { org: string; data: Computation 
   const fm = useFormatMessage();
   const journal = data.version?.provision_journal;
   return (
-    <p role="status" className="rounded-md bg-surface-inverse p-3 text-fg-inverse">
+    <p role="status" className="rounded-md bg-tone-note p-3 text-tone-ink">
       {fm(m.confirmed, { number: data.version?.number ?? 0 })}
       {journal ? (
         <Link className="ms-2 underline" href={journalUrl(org, journal.id)}>

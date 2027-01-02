@@ -20,7 +20,8 @@ const TONES: Record<BadgeTone, string> = {
   success: "bg-surface-success-subtle text-fg-success",
   warning: "bg-surface-warning-subtle text-fg-warning",
   danger: "bg-surface-danger-subtle text-fg-danger",
-  inverse: "bg-surface-inverse text-fg-inverse",
+  // the strongest: the page's own note (Z-03: no black label on a light page)
+  inverse: "bg-tone-note text-tone-ink",
 };
 
 /** Badge (A-10-T06): a short label (type, tag, count). Colour is never the only cue. */
@@ -34,15 +35,13 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 text-xs leading-5 font-semibold whitespace-nowrap",
+        "inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 text-xs leading-6 font-semibold whitespace-nowrap",
         TONES[tone],
         className,
       )}
       {...props}
     >
-      {dot ? (
-        <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
-      ) : null}
+      {dot ? <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-current" /> : null}
       <span className="truncate">{children}</span>
     </span>
   );

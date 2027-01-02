@@ -168,7 +168,7 @@ export function EmailDomainScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       {failed ? (
@@ -416,7 +416,7 @@ function CopyRow({
   };
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs font-semibold tracking-wide text-fg-muted uppercase">{label}</span>
+      <span className="text-xs font-semibold text-fg-muted">{label}</span>
       <div className="flex items-start gap-2">
         <code className="min-w-0 flex-1 rounded bg-surface-muted px-2 py-1 text-sm break-all">
           {value}

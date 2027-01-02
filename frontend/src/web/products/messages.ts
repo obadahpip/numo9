@@ -35,6 +35,16 @@ export const productMessages = defineMessages({
     description:
       "Lead of a product page when its CMS copy is unavailable; {line} is the product's one-line summary",
   },
+  canDo: {
+    id: "web.productPages.canDo",
+    defaultMessage: "What you can do",
+    description: "Heading over the list of the product's features on its page",
+  },
+  allFeatures: {
+    id: "web.productPages.allFeatures",
+    defaultMessage: "See all {count} features",
+    description: "Link from a product page to the pricing page's feature list (count is 2 or more)",
+  },
   startTrial: {
     id: "web.productPages.startTrial",
     defaultMessage: "Start free trial",

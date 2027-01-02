@@ -217,7 +217,7 @@ export function DisposalDrawer({
                   key={kind}
                   type="button"
                   size="sm"
-                  variant={values.kind === kind ? "primary" : "secondary"}
+                  variant={values.kind === kind ? "chosen" : "secondary"}
                   aria-pressed={values.kind === kind}
                   onClick={() => set("kind", kind)}
                 >

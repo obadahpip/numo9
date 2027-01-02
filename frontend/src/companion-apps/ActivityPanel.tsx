@@ -84,7 +84,7 @@ export function ActivityPanel({
           <HealthLine health={data.health} lastCall={when(data.health.last_call_at)} />
           <h3 className="font-semibold text-fg">{fm(a.calls)}</h3>
           {data.calls.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(a.noCalls)}</p>
+            <p className="n9-none">{fm(a.noCalls)}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-start text-sm" data-calls="">
@@ -124,7 +124,7 @@ export function ActivityPanel({
           )}
           <h3 className="font-semibold text-fg">{fm(a.deliveries)}</h3>
           {data.deliveries.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(a.noDeliveries)}</p>
+            <p className="n9-none">{fm(a.noDeliveries)}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm" data-deliveries="">

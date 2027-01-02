@@ -389,7 +389,7 @@ export function PurchaseOrderEditor({ org, id, navigate }: Readonly<PurchaseOrde
       noValidate
     >
       <div className="flex flex-wrap items-center gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={`${ids}-title`} className="page-title">
           {order?.number
             ? fm(m.title, { number: order.number })
             : order
@@ -417,7 +417,7 @@ export function PurchaseOrderEditor({ org, id, navigate }: Readonly<PurchaseOrde
         {order && ["approved", "partially_received"].includes(order.status) ? (
           <a
             href={`${orderUrl(org, order.id)}/receive`}
-            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-fg"
+            className="n9-press rounded-[0.8125rem] border border-border px-3 py-1.5 text-sm font-medium text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             data-receive-link=""
           >
             {fm(m.receive)}

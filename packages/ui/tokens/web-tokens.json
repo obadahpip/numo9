@@ -1,22 +1,30 @@
 {
-  "$description": "Numo9 public website tokens (Q-01-T02). DTCG format, layered on tokens.json: every colour is an alias of a core primitive, so the website and the app share one palette. Generated into src/styles/web.css (CSS variables --n9-web-* and Tailwind classes such as bg-web-ink, text-web-display-xl) by pnpm --filter @numo9/ui run tokens. Original Numo9 brand: black and yellow; yellow is a surface or accent with black text, never text on white.",
+  "$description": "Numo9 public website tokens (Q-01-T02, Z-03). DTCG format, layered on tokens.json: every colour is an alias of a core primitive, so the website and the app share one palette. Generated into src/styles/web.css (CSS variables --n9-web-* and Tailwind classes such as bg-web-wash, text-web-display-xl) by pnpm --filter @numo9/ui run tokens. Original Numo9 brand, in light: black ink on paper and on yellow in three strengths (wash, soft, sun); yellow is a surface, never text.",
   "web": {
     "color": {
       "$type": "color",
-      "ink": {
-        "$value": "{color.brand.black}",
+      "wash": {
+        "$value": "{color.yellow.50}",
         "$description": "Hero, header and footer surface"
       },
-      "inkRaised": {
-        "$value": "{color.neutral.900}",
-        "$description": "Cards and controls on the ink surface"
+      "washRule": {
+        "$value": "{color.yellow.200}",
+        "$description": "Dividers on the wash surface"
+      },
+      "ink": {
+        "$value": "{color.brand.black}",
+        "$description": "Main button, code"
+      },
+      "inkHover": {
+        "$value": "{color.neutral.800}",
+        "$description": "Main button hover"
       },
       "paper": {
         "$value": "{color.neutral.0}",
         "$description": "Default page surface"
       },
       "mist": {
-        "$value": "{color.neutral.50}",
+        "$value": "{color.neutral.25}",
         "$description": "Alternate section surface"
       },
       "sun": {
@@ -24,8 +32,8 @@
         "$description": "Brand band, primary button, founding badge"
       },
       "sunHover": {
-        "$value": "{color.yellow.300}",
-        "$description": "Primary button hover"
+        "$value": "{color.yellow.500}",
+        "$description": "Yellow button hover"
       },
       "sunSoft": {
         "$value": "{color.yellow.100}",
@@ -33,23 +41,15 @@
       },
       "text": {
         "$value": "{color.neutral.950}",
-        "$description": "Headings and body text on paper, mist and sunSoft"
+        "$description": "Headings and body text on paper, mist, wash and sunSoft"
       },
       "textMuted": {
         "$value": "{color.neutral.700}",
-        "$description": "Secondary text on paper and mist"
+        "$description": "Secondary text on paper, mist and wash"
       },
       "textOnInk": {
         "$value": "{color.neutral.0}",
-        "$description": "Text on the ink surface"
-      },
-      "textOnInkMuted": {
-        "$value": "{color.neutral.200}",
-        "$description": "Secondary text on the ink surface"
-      },
-      "accentOnInk": {
-        "$value": "{color.brand.yellow}",
-        "$description": "Yellow text, rules and icons on ink (contrast >= 7:1)"
+        "$description": "Text on the ink button"
       },
       "textOnSun": {
         "$value": "{color.brand.black}",
@@ -60,24 +60,16 @@
         "$description": "Secondary text on yellow"
       },
       "link": {
-        "$value": "{color.blue.800}",
-        "$description": "Links on light surfaces"
+        "$value": "{color.neutral.950}",
+        "$description": "Links on light surfaces (always underlined)"
       },
       "rule": {
         "$value": "{color.neutral.200}",
         "$description": "Dividers and card borders on light surfaces"
       },
-      "ruleOnInk": {
-        "$value": "{color.neutral.700}",
-        "$description": "Dividers on the ink surface"
-      },
       "focus": {
-        "$value": "{color.blue.700}",
-        "$description": "Focus ring on light surfaces"
-      },
-      "focusOnInk": {
-        "$value": "{color.brand.yellow}",
-        "$description": "Focus ring on the ink surface"
+        "$value": "{color.neutral.950}",
+        "$description": "Focus ring"
       },
       "illoLine": {
         "$value": "{color.neutral.950}",
@@ -96,49 +88,49 @@
       "size": {
         "$type": "dimension",
         "eyebrow": {
-          "$value": "13px",
-          "$description": "Small caps label above a heading (letter-spacing 0.08em)"
+          "$value": "16px",
+          "$description": "Short line above a heading"
         },
         "lead": {
           "$value": "20px",
           "$description": "Intro paragraph under a heading"
         },
         "display-sm": {
-          "$value": "30px",
+          "$value": "34px",
           "$description": "Section heading, mobile hero"
         },
         "display-md": {
-          "$value": "36px",
+          "$value": "46px",
           "$description": "Section heading, desktop"
         },
         "display-lg": {
-          "$value": "44px",
+          "$value": "62px",
           "$description": "Page heading (H1) on inner pages, desktop"
         },
         "display-xl": {
-          "$value": "56px",
+          "$value": "88px",
           "$description": "Home hero heading, desktop"
         }
       },
       "lineHeight": {
         "$type": "dimension",
         "eyebrow": {
-          "$value": "16px"
+          "$value": "24px"
         },
         "lead": {
           "$value": "30px"
         },
         "display-sm": {
-          "$value": "38px"
+          "$value": "36px"
         },
         "display-md": {
-          "$value": "44px"
+          "$value": "48px"
         },
         "display-lg": {
-          "$value": "52px"
+          "$value": "63px"
         },
         "display-xl": {
-          "$value": "64px"
+          "$value": "87px"
         }
       }
     },
@@ -164,8 +156,8 @@
     "size": {
       "$type": "dimension",
       "container": {
-        "$value": "1200px",
-        "$description": "Maximum content width"
+        "$value": "1440px",
+        "$description": "Maximum width of a section, side padding included"
       },
       "prose": {
         "$value": "720px",
@@ -175,7 +167,7 @@
     "radius": {
       "$type": "dimension",
       "card": {
-        "$value": "16px",
+        "$value": "20px",
         "$description": "Cards, package cards, bands"
       },
       "pill": {

@@ -124,7 +124,7 @@ export function MetricsScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-metrics="">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.demoNote)}</p>
       </div>
       {current ? (
@@ -134,7 +134,7 @@ export function MetricsScreen() {
               key={metric}
               data-tile={metric}
               className={`flex flex-col gap-2 rounded-lg border p-4 ${
-                selected === metric ? "border-border-accent" : "border-border"
+                selected === metric ? "border-transparent bg-tone-note" : "border-border bg-surface"
               }`}
             >
               <button
@@ -177,7 +177,7 @@ export function MetricsScreen() {
                 <Button
                   key={period}
                   size="sm"
-                  variant={period === days ? "primary" : "secondary"}
+                  variant={period === days ? "chosen" : "secondary"}
                   aria-pressed={period === days}
                   onClick={() => setDays(period)}
                 >

@@ -14,7 +14,7 @@ export default async function CreditTermsPage({ params }: { params: Promise<Para
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="finance/credit-terms">
-      <div className="p-6">
+      <div>
         <CreditTermsScreen org={org} />
       </div>
     </AppShell>

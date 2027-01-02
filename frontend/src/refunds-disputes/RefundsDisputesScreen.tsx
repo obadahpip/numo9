@@ -64,7 +64,7 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
   const urgent = disputes.filter((d) => d.needs_response);
   return (
     <div className="flex flex-col gap-6" data-refunds-disputes="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
+      <h1 className="page-title">{t(m.title)}</h1>
       {urgent.length ? (
         <section aria-labelledby="needs-response" className="flex flex-col gap-3">
           <h2 id="needs-response" className="text-lg font-bold">
@@ -92,7 +92,7 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
                 ) : null}
               </div>
               <Link
-                className="rounded-md border border-border px-3 py-2 font-semibold"
+                className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
                 href={disputeHref(org, d.id)}
               >
                 {t(m.respond)}
@@ -106,7 +106,7 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
           {t(m.disputes)}
         </h2>
         {disputes.length === 0 ? (
-          <p className="text-sm text-fg-muted">{t(m.noDisputes)}</p>
+          <p className="n9-none">{t(m.noDisputes)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm">
@@ -151,7 +151,7 @@ export function RefundsDisputesScreen({ org }: Readonly<{ org: string }>) {
           {t(m.refunds)}
         </h2>
         {refunds.length === 0 ? (
-          <p className="text-sm text-fg-muted">{t(m.noRefunds)}</p>
+          <p className="n9-none">{t(m.noRefunds)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm">

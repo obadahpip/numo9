@@ -310,7 +310,7 @@ export function LoanAccountsCard({ preview }: { preview: LoanAccountPreview }) {
   return (
     <section
       aria-labelledby="loan-account-preview"
-      className="rounded-md border border-border-accent bg-surface-accent-subtle p-4"
+      className="rounded-md bg-tone-note p-4"
       data-account-preview=""
     >
       <h2 id="loan-account-preview" className="text-base font-semibold text-fg">
@@ -350,15 +350,32 @@ export interface LoanEditorProps {
   id?: string;
   /** Open in existing-loan mode (`?existing=1`). */
   existing?: boolean;
+  /** Given by a page that shows the title itself, above its tabs: told the loan when it is loaded
+   * and after each save. */
+  onLoan?: (loan: Loan) => void;
   /** FN-02's live schedule preview (payment, total interest, payoff date) for these values. */
   schedulePreview?: (input: LoanInput) => ReactNode;
   navigate?: (href: string) => void;
+}
+
+/** The name of a loan and the way back to the list. */
+export function LoanHeader({ org, title }: Readonly<{ org: string; title: string }>) {
+  const fm = useFormatMessage();
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h1 className="page-title">{title}</h1>
+      <Link href={`/o/${org}/finance/loans`} className="text-sm text-fg-link underline">
+        {fm(lem.backToList)}
+      </Link>
+    </div>
+  );
 }
 
 export function LoanEditor({
   org,
   id,
   existing = false,
+  onLoan,
   schedulePreview,
   navigate = (href) => window.location.assign(href),
 }: Readonly<LoanEditorProps>) {
@@ -408,6 +425,10 @@ export function LoanEditor({
       } else setFailed(true);
     });
   }, [org, id]);
+
+  useEffect(() => {
+    if (loan) onLoan?.(loan);
+  }, [loan, onLoan]);
 
   // The accounts card: refreshed when what names or places the loan account changes.
   const needsAccounts = !loan?.loan_account;
@@ -621,14 +642,12 @@ export function LoanEditor({
         void save();
       }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {loan ? loan.label : fm(isExisting ? lem.newExistingTitle : lem.newTitle)}
-        </h1>
-        <Link href={`/o/${org}/finance/loans`} className="text-sm text-fg-link underline">
-          {fm(lem.backToList)}
-        </Link>
-      </div>
+      {onLoan ? null : (
+        <LoanHeader
+          org={org}
+          title={loan ? loan.label : fm(isExisting ? lem.newExistingTitle : lem.newTitle)}
+        />
+      )}
       {locked && loan ? (
         <p className="rounded-md bg-surface-muted p-3 text-sm text-fg" data-terms-locked="">
           {fm(lem.termsLocked, {

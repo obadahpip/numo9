@@ -40,7 +40,7 @@ export function HistoryTimeline({ history }: { history: History }) {
         </p>
       ))}
       {history.determinations.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(cdm.historyEmpty)}</p>
+        <p className="n9-none">{fm(cdm.historyEmpty)}</p>
       ) : (
         <ol className="flex flex-col gap-3 border-l-2 border-border pl-4">
           {history.determinations.map((item) => (

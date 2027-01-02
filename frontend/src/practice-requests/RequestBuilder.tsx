@@ -206,7 +206,7 @@ export function RequestBuilder({ practice }: { practice: string }) {
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div className="flex flex-col gap-5" data-request-builder="">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.newTitle)}</h1>
+          <h1 className="page-title">{t(m.newTitle)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{t(m.newIntro)}</p>
         </div>
         <p role="status" className="sr-only">
@@ -319,7 +319,7 @@ export function RequestBuilder({ practice }: { practice: string }) {
             </h2>
             <p className="text-sm text-fg-muted">{t(m.itemsHint)}</p>
           </div>
-          {items.length === 0 ? <p className="text-sm text-fg-muted">{t(m.noItems)}</p> : null}
+          {items.length === 0 ? <p className="n9-none">{t(m.noItems)}</p> : null}
           <ol className="flex flex-col gap-2" data-items="">
             {items.map((item, index) => {
               const label = shownLabel(item);
@@ -456,7 +456,7 @@ export function RequestBuilder({ practice }: { practice: string }) {
               <Button
                 key={value}
                 size="sm"
-                variant={width === value ? "primary" : "secondary"}
+                variant={width === value ? "chosen" : "secondary"}
                 aria-pressed={width === value}
                 onClick={() => setWidth(value)}
               >

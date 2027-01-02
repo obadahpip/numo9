@@ -12,7 +12,7 @@ export default async function HomePage() {
   const fm = await getFormatMessage();
   return (
     <AppShell>
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(messages.title)}</h1>
+      <h1 className="page-title">{fm(messages.title)}</h1>
       <HomeRedirect />
     </AppShell>
   );

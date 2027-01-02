@@ -187,7 +187,7 @@ export function TagPicker({
             <Button
               key={value}
               size="sm"
-              variant={value === colour ? "primary" : "ghost"}
+              variant={value === colour ? "chosen" : "ghost"}
               aria-pressed={value === colour}
               onClick={() => setColour(value)}
             >

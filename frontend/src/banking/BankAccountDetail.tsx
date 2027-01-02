@@ -208,9 +208,7 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-semibold tracking-tight text-fg">
-                {account.display_name}
-              </h1>
+              <h1 className="page-title">{account.display_name}</h1>
               {/* F-01-T14: created, renamed, statement balance edited, archived — who and when. */}
               <RecordHistory
                 org={org}
@@ -267,19 +265,19 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
       <div className="flex flex-wrap gap-3">
         <Link
           href={spendUrl(org, id)}
-          className="rounded-md bg-surface-accent px-4 py-2 text-sm font-semibold text-fg"
+          className="n9-press rounded-[0.8125rem] bg-surface-accent px-4 py-2 text-sm font-semibold text-fg hover:bg-surface-accent-hover"
         >
           {fm(m.spendMoney)}
         </Link>
         <Link
           href={`/o/${org}/banking/receive?account=${encodeURIComponent(id)}`}
-          className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-fg"
+          className="n9-press rounded-[0.8125rem] border border-border px-4 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
         >
           {fm(m.receiveMoney)}
         </Link>
         <Link
           href={`/o/${org}/banking/${id}/import`}
-          className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-fg"
+          className="n9-press rounded-[0.8125rem] border border-border px-4 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           data-import-statement=""
         >
           {fm(imp.importStatement)}
@@ -396,14 +394,14 @@ export function BankAccountDetail({ org, account: id }: { org: string; account: 
             <a
               href={registerUrl(org, id, filters, "csv")}
               download
-              className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+              className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             >
               {fm(reg.exportCsv)}
             </a>
             <a
               href={registerUrl(org, id, filters, "xlsx")}
               download
-              className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+              className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
             >
               {fm(reg.exportXlsx)}
             </a>

@@ -510,8 +510,7 @@ export function LeaveCalendar({
         </div>
       </div>
     );
-  else if (answer && !workers.length)
-    body = <p className="text-sm text-fg-muted">{fm(lcm.empty)}</p>;
+  else if (answer && !workers.length) body = <p className="n9-none">{fm(lcm.empty)}</p>;
   else body = view === "month" ? monthView : teamView;
 
   const label =
@@ -524,7 +523,7 @@ export function LeaveCalendar({
   return (
     <div className="flex flex-col gap-4" data-leave-calendar="" onKeyDown={onPageKey}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(lcm.title)}</h1>
+        <h1 className="page-title">{fm(lcm.title)}</h1>
         <div className="flex flex-wrap gap-2">{actions}</div>
       </div>
       <div className="flex flex-wrap items-end gap-3">
@@ -536,7 +535,7 @@ export function LeaveCalendar({
               aria-pressed={view === v}
               onClick={() => setView(v)}
               className={`min-h-11 border border-border px-4 text-sm ${
-                view === v ? "bg-surface-inverse font-semibold text-fg-inverse" : "bg-surface"
+                view === v ? "bg-tone-note font-semibold text-tone-ink" : "bg-surface"
               }`}
             >
               {fm(v === "month" ? lcm.month : lcm.team)}
@@ -635,7 +634,7 @@ export function LeaveCalendar({
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-fg-muted">{fm(lcm.noOverlaps)}</p>
+              <p className="n9-none mt-2">{fm(lcm.noOverlaps)}</p>
             )}
           </section>
         </div>

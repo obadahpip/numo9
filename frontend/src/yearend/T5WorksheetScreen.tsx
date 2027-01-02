@@ -223,15 +223,13 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
       .join(" ") || undefined;
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-t5-worksheet="">
+    <div className="flex flex-col gap-6" data-t5-worksheet="">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">
-            {fm(t5m.title, { year })}
-          </h1>
+          <h1 className="page-title">{fm(t5m.title, { year })}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(t5m.intro)}</p>
         </div>
-        <div className="flex items-end gap-3">
+        <div className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
             <label htmlFor={`${ids}-year`} className="text-sm font-semibold text-fg">
               {fm(t5m.taxYear)}
@@ -288,7 +286,7 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
           {fm(t5m.payments)}
         </h2>
         {sheet.payments.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(t5m.noPayments)}</p>
+          <p className="n9-none">{fm(t5m.noPayments)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-left text-sm">
@@ -476,7 +474,7 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
             {fm(t5m.recipients)}
           </h2>
           {recipients.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(t5m.noRecipients)}</p>
+            <p className="n9-none">{fm(t5m.noRecipients)}</p>
           ) : (
             <ul className="flex flex-col gap-1 text-sm" data-t5-recipients="">
               {recipients.map((r) => (
@@ -618,7 +616,7 @@ export function T5WorksheetScreen({ org, year: initialYear }: Readonly<Props>) {
         </h2>
         <p className="text-sm text-fg-muted">{fm(t5m.accountsHint)}</p>
         {sheet.accounts.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(t5m.noAccounts)}</p>
+          <p className="n9-none">{fm(t5m.noAccounts)}</p>
         ) : (
           <ul className="flex flex-col gap-2 text-sm" data-t5-accounts="">
             {sheet.accounts.map((a) => (

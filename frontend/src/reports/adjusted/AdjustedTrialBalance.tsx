@@ -157,7 +157,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
   const header = (
     <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(adj.title)}</h1>
+        <h1 className="page-title">{fm(adj.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {body && body !== "failed" ? (
             <WorkingPaperActions org={org} body={body} params={params} />
@@ -186,7 +186,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
                 aria-checked={params.book === book}
                 className={
                   params.book === book
-                    ? "rounded-md bg-surface-inverse px-3 py-2 text-sm font-semibold text-fg-inverse"
+                    ? "rounded-md bg-tone-note px-3 py-2 text-sm font-semibold text-tone-ink"
                     : "px-3 py-2 text-sm"
                 }
                 onClick={() => {
@@ -229,7 +229,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
 
   if (body === "failed") {
     return (
-      <div className="flex flex-col gap-4 p-6">
+      <div className="flex flex-col gap-4">
         {header}
         <ErrorState
           title={fm(adj.failed)}
@@ -292,7 +292,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
   );
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-adjusted-tb="">
+    <div className="flex flex-col gap-6" data-adjusted-tb="">
       {header}
       {body === null ? (
         <Skeleton className="h-64" />
@@ -300,7 +300,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
         <TaxBookFrame active={body.book === "tax"}>
           <section className="flex flex-col gap-3">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[72rem] text-sm">
+              <table className="w-full min-w-[72rem] text-sm [&_td]:px-2 [&_th]:px-2">
                 <caption className="sr-only">
                   {fm(adj.caption, {
                     from: formatDate(body.date_from, { locale }),
@@ -403,7 +403,7 @@ export function AdjustedTrialBalance({ org }: AdjustedTrialBalanceProps) {
           {fm(adj.listTitle)}
         </h2>
         {items.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(adj.listEmpty)}</p>
+          <p className="n9-none">{fm(adj.listEmpty)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm" data-adjustments="">

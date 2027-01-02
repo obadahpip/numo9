@@ -105,7 +105,7 @@ export function EditionDetailScreen({ id, canManage }: { id: string; canManage?:
           {fm(em.back)}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{edition.name}</h1>
+          <h1 className="page-title">{edition.name}</h1>
           <EditionStatusChip edition={edition} />
           {!edition.confirmed ? <Badge tone="warning">{fm(em.unconfirmed)}</Badge> : null}
         </div>
@@ -400,7 +400,7 @@ function DiffViewer({ diff }: { diff: EditionDiff }) {
       </p>
       <p className="text-sm font-semibold text-fg">{fm(em.diffCounts, diff.counts)}</p>
       {diff.changes.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(em.diffNone)}</p>
+        <p className="n9-none">{fm(em.diffNone)}</p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-sm">

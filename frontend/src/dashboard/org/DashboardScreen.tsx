@@ -7,6 +7,10 @@
  * its final size, its own error card with **Try again** (only that widget reloads) and its gated
  * or permission state: one failing widget never breaks the others.
  *
+ * Z-03: the cash widgets that lead the person's layout stand in the page's colour band — the total
+ * as the largest figure, the months beside it — then the five product notes, the tickets of the
+ * next 90 days, and the other widgets as cards. In edit mode every widget is a card.
+ *
  * **Customise dashboard** opens edit mode: reorder by dragging the handle (dnd-kit: pointer,
  * touch, keyboard — Space, arrows, Space), remove (✕), **Add widget** (the library drawer),
  * **Reset to my role's default**, **Done** saves the layout (`PUT dashboard`). Moves, additions
@@ -36,14 +40,18 @@ import {
   ErrorState,
   ExplainPanel,
   IconButton,
+  NAV_TONES,
+  NavTile,
   PageHeader,
+  Rosette,
   Skeleton,
   formatTime,
   type AppLocale,
+  type NavIconName,
 } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useFormatMessage } from "@/i18n";
 
@@ -54,8 +62,40 @@ import {
   type WidgetData,
   type WidgetGate,
 } from "./api";
+import { homeSources } from "./homeSources";
 import { dm } from "./messages";
+import { NextNinety } from "./NextNinety";
+import { ProductNotes } from "./ProductNotes";
 import { WidgetBody } from "./widgets";
+
+/** The module each widget belongs to: its icon, as in the sidebar. */
+const WIDGET_ICONS: Record<string, NavIconName> = {
+  bank_cash: "banking",
+  cash_in_out: "banking",
+  invoices_owed: "sales",
+  bills_to_pay: "purchases",
+  deadlines: "tax",
+  deadline_calendar: "tax",
+  taxes_due: "tax",
+  pnl_snapshot: "reports",
+  account_watchlist: "accounting",
+  approvals: "me",
+  exceptions: "accounting",
+  loan_payments: "finance",
+  finance_kpis: "finance",
+  disputes: "banking",
+  top_items_by_margin: "inventory",
+  management_kpis: "inventory",
+};
+
+/** The widgets that can stand in the colour band, while they lead the layout. */
+const BAND_WIDGETS = new Set(["bank_cash", "cash_in_out"]);
+
+/** The leading cash widgets of a layout: what the band holds. */
+export function leadOf(widgets: LayoutWidget[]): LayoutWidget[] {
+  const end = widgets.findIndex((w) => !BAND_WIDGETS.has(w.key) || w.state !== "available");
+  return end < 0 ? widgets : widgets.slice(0, end);
+}
 
 type Load =
   | { status: "loading" }
@@ -92,11 +132,14 @@ function WidgetCard({
   org,
   widget,
   editing,
+  hero = false,
   onRemove,
 }: {
   org: string;
   widget: LayoutWidget;
   editing: boolean;
+  /** In the colour band: no card around it, its heading only for screen readers. */
+  hero?: boolean;
   onRemove: () => void;
 }) {
   const fm = useFormatMessage();
@@ -108,6 +151,7 @@ function WidgetCard({
   });
   const style = { transform: CSS.Transform.toString(transform), transition };
   const titleId = `widget-${widget.key}-title`;
+  const icon = WIDGET_ICONS[widget.key] ?? "home";
   return (
     <section
       ref={setNodeRef}
@@ -115,11 +159,17 @@ function WidgetCard({
       aria-labelledby={titleId}
       data-widget={widget.key}
       data-widget-state={load.status}
-      className={`flex min-h-48 flex-col gap-4 rounded-lg border bg-surface p-5 transition-[border-color,box-shadow] duration-[var(--n9-motion-duration-fast)] md:col-span-1 xl:col-span-6 ${
-        editing ? "border-dashed border-border-strong" : "border-border"
-      } ${isDragging ? "shadow-elevation-3" : ""}`}
+      data-tone={hero ? undefined : NAV_TONES[icon]}
+      className={
+        hero
+          ? `flex min-h-60 flex-col md:col-span-2 ${widget.key === "bank_cash" ? "min-[1280px]:col-span-5" : "min-[1280px]:col-span-7 min-[1280px]:ps-6"}`
+          : `n9-toned relative flex min-h-48 flex-col gap-4 overflow-hidden rounded-[1.125rem] border bg-surface p-5 transition-[border-color,box-shadow] duration-[var(--n9-motion-duration-fast)] md:col-span-1 min-[1280px]:col-span-6 ${
+              editing ? "border-dashed border-border-strong" : "border-border"
+            } ${isDragging ? "shadow-elevation-3" : ""}`
+      }
     >
-      <header className="flex items-center gap-2">
+      {hero ? null : <Rosette className="-end-24 -bottom-28 size-64 opacity-30" />}
+      <header className={hero ? "sr-only" : "relative flex items-center gap-3"}>
         {editing ? (
           <button
             type="button"
@@ -138,7 +188,8 @@ function WidgetCard({
             </svg>
           </button>
         ) : null}
-        <h2 id={titleId} className="flex-1 text-sm font-semibold tracking-tight text-fg">
+        {editing || hero ? null : <NavTile icon={icon} />}
+        <h2 id={titleId} className="flex-1 text-lg font-bold tracking-tight text-fg">
           {widget.name}
         </h2>
         {editing ? (
@@ -149,7 +200,7 @@ function WidgetCard({
           />
         ) : null}
       </header>
-      <div className={editing ? "opacity-60" : ""}>
+      <div className={`relative flex grow flex-col ${editing ? "opacity-60" : ""}`}>
         {load.status === "loading" ? (
           <div role="status" aria-busy="true" className="flex flex-col gap-2">
             <span className="sr-only">{fm(dm.loading, { name: widget.name })}</span>
@@ -189,7 +240,7 @@ function WidgetCard({
             body={fm(dm.forbiddenBody)}
           />
         ) : (
-          <WidgetBody org={org} data={load.data} locale={locale} fm={fm} />
+          <WidgetBody org={org} data={load.data} locale={locale} fm={fm} hero={hero} />
         )}
       </div>
     </section>
@@ -207,6 +258,7 @@ export function DashboardScreen({ org }: { org: string }) {
   const [drawer, setDrawer] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [error, setError] = useState("");
+  const sources = useMemo(() => homeSources(org), [org]);
 
   const load = useCallback(() => {
     setFailed(false);
@@ -242,9 +294,9 @@ export function DashboardScreen({ org }: { org: string }) {
           />
         ) : (
           // The skeleton keeps the final grid, so nothing jumps when the widgets arrive.
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 min-[1280px]:grid-cols-12">
             {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-48 w-full rounded-lg xl:col-span-6" />
+              <Skeleton key={i} className="h-48 w-full rounded-lg min-[1280px]:col-span-6" />
             ))}
           </div>
         )}
@@ -305,40 +357,64 @@ export function DashboardScreen({ org }: { org: string }) {
     }
   };
 
+  const lead = editing ? [] : leadOf(widgets);
+  const rest = widgets.slice(lead.length);
+  const asOf = loadedAt ? (
+    <span data-as-of="">{fm(dm.asOf, { time: formatTime(loadedAt, { locale }) })}</span>
+  ) : undefined;
+  const customise = (
+    <Button variant="secondary" size={lead.length ? "sm" : undefined} onClick={start}>
+      {fm(dm.customise)}
+    </Button>
+  );
+  const card = (widget: LayoutWidget, hero = false) => (
+    <WidgetCard
+      key={widget.key}
+      org={org}
+      widget={widget}
+      editing={editing}
+      hero={hero}
+      onRemove={() => remove(widget.key)}
+    />
+  );
+
   return (
-    <div className="flex flex-col gap-4" data-org-dashboard="">
-      <PageHeader
-        className="mb-2"
-        title={editing ? fm(dm.customising) : fm(dm.title)}
-        meta={
-          loadedAt ? (
-            <span data-as-of="">{fm(dm.asOf, { time: formatTime(loadedAt, { locale }) })}</span>
-          ) : undefined
-        }
-        actions={
-          editing ? (
-            <>
-              <Button variant="secondary" onClick={() => setDrawer(true)}>
-                {fm(dm.addWidget)}
+    <div className="relative flex flex-col gap-4" data-org-dashboard="">
+      {lead.length ? (
+        // The total is the headline; the page's name stays for screen readers and the tab.
+        <header className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 min-[1280px]:absolute min-[1280px]:end-0 min-[1280px]:-top-[3.875rem]">
+          <h1 className="sr-only">{fm(dm.title)}</h1>
+          <span className="text-sm text-fg-muted">{asOf}</span>
+          {customise}
+        </header>
+      ) : (
+        <PageHeader
+          className="mb-2"
+          title={editing ? fm(dm.customising) : fm(dm.title)}
+          meta={asOf}
+          actions={
+            editing ? (
+              <>
+                <Button variant="secondary" onClick={() => setDrawer(true)}>
+                  {fm(dm.addWidget)}
+                </Button>
+                <Button variant="secondary" onClick={() => void reset()}>
+                  {fm(dm.reset)}
+                </Button>
+              </>
+            ) : undefined
+          }
+          primaryAction={
+            editing ? (
+              <Button variant="primary" onClick={() => void save()}>
+                {fm(dm.done)}
               </Button>
-              <Button variant="secondary" onClick={() => void reset()}>
-                {fm(dm.reset)}
-              </Button>
-            </>
-          ) : undefined
-        }
-        primaryAction={
-          editing ? (
-            <Button variant="primary" onClick={() => void save()}>
-              {fm(dm.done)}
-            </Button>
-          ) : (
-            <Button variant="secondary" onClick={start}>
-              {fm(dm.customise)}
-            </Button>
-          )
-        }
-      />
+            ) : (
+              customise
+            )
+          }
+        />
+      )}
       {error ? (
         <p role="alert" className="text-sm text-fg-danger">
           {error}
@@ -355,18 +431,19 @@ export function DashboardScreen({ org }: { org: string }) {
       >
         <SortableContext items={widgets.map((w) => w.key)} strategy={rectSortingStrategy}>
           <div
-            className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12"
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 min-[1280px]:grid-cols-12"
             data-widget-grid=""
           >
-            {widgets.map((widget) => (
-              <WidgetCard
-                key={widget.key}
-                org={org}
-                widget={widget}
-                editing={editing}
-                onRemove={() => remove(widget.key)}
-              />
-            ))}
+            {lead.map((widget) => card(widget, true))}
+            {editing ? null : (
+              <div key="products" className="md:col-span-2 min-[1280px]:col-span-12">
+                {/* The colour band ends behind the top of the notes. */}
+                {lead.length ? <div data-page-band="" data-band-overlap="-76" /> : null}
+                <ProductNotes org={org} sources={sources} />
+                <NextNinety org={org} sources={sources} />
+              </div>
+            )}
+            {rest.map((widget) => card(widget))}
           </div>
         </SortableContext>
       </DndContext>

@@ -22,18 +22,10 @@ export function EnglishOnly({
 }) {
   return (
     <>
-      <div
-        role="note"
-        data-testid="english-only"
-        className="mx-auto mt-6 w-full max-w-web-container px-4 md:px-8"
-      >
-        <p className="flex flex-wrap gap-x-2 rounded-web-card border border-web-rule bg-web-mist p-4">
+      <div role="note" data-testid="english-only" className="n9-site-in mt-6">
+        <p data-tone="sun" className="flex flex-wrap gap-x-2 rounded-web-card bg-tone-tint p-5">
           <span>{fm(m.englishOnly)}</span>
-          <Link
-            href={englishHref}
-            hrefLang="en-CA"
-            className="font-semibold text-web-link underline"
-          >
+          <Link href={englishHref} hrefLang="en-CA" className="font-semibold underline">
             {fm(m.englishOnlyLink)}
           </Link>
         </p>

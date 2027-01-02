@@ -42,7 +42,7 @@ export function PricesAsOf({
     <div
       role="status"
       data-testid="prices-as-of"
-      className="rounded-web-card border border-border-strong bg-surface-warning-subtle px-4 py-3 text-sm text-fg"
+      className="rounded-web-card bg-surface-warning-subtle px-5 py-4 text-fg"
     >
       <p className="font-semibold">{fm(messages.title, { date: longDate(asOf, locale) })}</p>
       <p className="mt-1 text-fg-muted">{fm(messages.body)}</p>

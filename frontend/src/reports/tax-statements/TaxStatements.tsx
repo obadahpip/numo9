@@ -145,7 +145,7 @@ function TaxPopover({
       aria-modal="false"
       aria-labelledby="tax-popover-title"
       data-testid="tax-popover"
-      className="flex w-full max-w-md flex-col gap-3 rounded-md border-2 border-fg bg-surface p-4 shadow-lg"
+      className="flex w-full max-w-md flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-elevation-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="tax-popover-title" className="text-base font-bold">
@@ -526,7 +526,7 @@ export function TaxStatements({
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
+            <h1 className="page-title">{title}</h1>
             {data ? (
               <>
                 <p className="text-sm">
@@ -557,7 +557,7 @@ export function TaxStatements({
                 <Button
                   key={option}
                   size="sm"
-                  variant={view === option ? "primary" : "secondary"}
+                  variant={view === option ? "chosen" : "secondary"}
                   aria-pressed={view === option}
                   onClick={() => choose(option)}
                 >
@@ -571,7 +571,7 @@ export function TaxStatements({
             {(["pdf", "xlsx"] as const).map((file) => (
               <a
                 key={file}
-                className="rounded-md border border-border px-3 py-1 text-sm font-semibold hover:bg-surface-muted"
+                className="n9-press rounded-[0.8125rem] border border-border px-3 py-1 text-sm font-semibold bg-surface hover:border-tone-line hover:bg-surface-muted"
                 href={statementExportUrl(org, kind, year, view, file)}
                 download
               >

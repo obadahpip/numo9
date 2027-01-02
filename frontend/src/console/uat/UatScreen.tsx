@@ -138,7 +138,12 @@ export function UatScreen() {
     );
   }
   if (runs && runs.length === 0) {
-    return <EmptyState title={fm(m.noRuns)} headingLevel={2} />;
+    return (
+      <div className="flex flex-col gap-6" data-console-uat="">
+        <h1 className="page-title">{fm(m.title)}</h1>
+        <EmptyState title={fm(m.noRuns)} headingLevel={2} />
+      </div>
+    );
   }
 
   const replaceRow = (row: UatRow) => {
@@ -159,7 +164,7 @@ export function UatScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-uat="">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </div>
       <p role="status" className="sr-only">
@@ -327,7 +332,7 @@ function Filters(props: FiltersProps) {
             <Button
               key={preset.key}
               size="sm"
-              variant={props.preset === preset.key ? "primary" : "secondary"}
+              variant={props.preset === preset.key ? "chosen" : "secondary"}
               aria-pressed={props.preset === preset.key}
               onClick={() => props.onPreset(preset.key)}
             >
@@ -549,7 +554,7 @@ export function RowPanel({ row, run, locked, onRow }: RowPanelProps) {
       <section aria-label={fm(m.evidence)} className="flex flex-col gap-2">
         <h3 className="font-semibold">{fm(m.evidence)}</h3>
         {row.evidence.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(m.noEvidence)}</p>
+          <p className="n9-none">{fm(m.noEvidence)}</p>
         ) : (
           <ul className="flex flex-col gap-1 text-sm">
             {row.evidence.map((item) => (
@@ -656,7 +661,7 @@ export function RowPanel({ row, run, locked, onRow }: RowPanelProps) {
       <section aria-label={fm(m.ci)} className="flex flex-col gap-1 text-sm" data-ci="">
         <h3 className="font-semibold">{fm(m.ci)}</h3>
         {row.automated.length === 0 ? (
-          <p className="text-fg-muted">{fm(m.ciNone)}</p>
+          <p className="n9-none">{fm(m.ciNone)}</p>
         ) : (
           <>
             <p className="flex flex-wrap gap-2">

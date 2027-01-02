@@ -28,7 +28,7 @@ export function ItemStockScreen({
   }, [org, id]);
   return (
     <div className="flex max-w-6xl flex-col gap-4" data-item-stock="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 className="page-title">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
       <ItemTabs

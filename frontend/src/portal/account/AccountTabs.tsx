@@ -23,7 +23,7 @@ export function AccountSection({ tab, children }: { tab: AccountTab; children: R
   const { org } = usePortal();
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pa.title)}</h1>
+      <h1 className="page-title">{fm(pa.title)}</h1>
       <nav aria-label={fm(pa.tabs)}>
         <ul className="flex flex-wrap gap-2">
           {TABS.map((item) => (
@@ -33,7 +33,7 @@ export function AccountSection({ tab, children }: { tab: AccountTab; children: R
                 aria-current={item.tab === tab ? "page" : undefined}
                 className={cn(
                   "flex min-h-touch-target items-center rounded-full border border-border-strong px-4 text-sm font-medium",
-                  item.tab === tab && "bg-surface-inverse text-fg-inverse",
+                  item.tab === tab && "bg-tone-note text-tone-ink",
                 )}
               >
                 {fm(item.label)}

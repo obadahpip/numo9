@@ -162,7 +162,7 @@ export function CaptureInbox({ org }: { org: string }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="capture-title">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 id="capture-title" className="me-2 text-2xl font-semibold tracking-tight text-fg">
+        <h1 id="capture-title" className="me-2 page-title">
           {fm(cm.title)}
         </h1>
         <nav className="flex flex-wrap gap-2" aria-label={fm(cm.title)}>
@@ -170,7 +170,7 @@ export function CaptureInbox({ org }: { org: string }) {
             <Button
               key={key}
               size="sm"
-              variant={key === tab ? "primary" : "secondary"}
+              variant={key === tab ? "chosen" : "secondary"}
               aria-current={key === tab ? "page" : undefined}
               onClick={() => setTab(key)}
             >
@@ -206,7 +206,7 @@ export function CaptureInbox({ org }: { org: string }) {
           onRetry={() => setAttempt((n) => n + 1)}
         />
       ) : state === "loading" && !data ? null : nothingAtAll ? (
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col gap-3">
           <EmptyState
             title={fm(cm.emptyTitle)}
             body={fm(cm.emptyBody)}
@@ -217,7 +217,7 @@ export function CaptureInbox({ org }: { org: string }) {
             ]}
           />
           <AddressCopy org={org} />
-          <p className="text-center text-xs text-fg-muted">{fm(cm.emptyResidency)}</p>
+          <p className="text-xs text-fg-muted">{fm(cm.emptyResidency)}</p>
         </div>
       ) : rows.length === 0 ? (
         <EmptyState title={fm(cm.emptyTitle)} compact />
@@ -312,7 +312,7 @@ export function CaptureInbox({ org }: { org: string }) {
         </div>
       )}
 
-      <div className="rounded-lg bg-surface-inverse p-3 text-sm text-fg-inverse">
+      <div className="rounded-lg bg-tone-tint p-3 text-sm text-tone-ink">
         <span className="me-2 font-semibold">{fm(cm.keyboardTitle)}</span>
         {fm(cm.keyboardBatch)}
       </div>

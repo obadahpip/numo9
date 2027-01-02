@@ -158,7 +158,41 @@ function Text({
   );
 }
 
-export function ContactForm({ org, id }: { org: string; id?: string }) {
+/** The way back, the name and the history of a contact (or "New contact"). */
+export function ContactHeader({ org, contact }: { org: string; contact: ContactDetail | null }) {
+  const fm = useFormatMessage();
+  return (
+    <div className="flex flex-col gap-2">
+      <a
+        href={orgModuleUrl(org, "contacts")}
+        className="self-start text-sm font-semibold underline"
+      >
+        {fm(fmsg.back)}
+      </a>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="page-title">{contact ? contact.display_name : fm(fmsg.newTitle)}</h1>
+        {contact ? (
+          <RecordHistory
+            org={org}
+            type="contacts.Contact"
+            id={contact.id}
+            label={contact.display_name}
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export interface ContactFormProps {
+  org: string;
+  id?: string;
+  /** Given by a page that shows the title itself, above its tabs: told the contact when it is
+   * loaded and after each save. */
+  onContact?: (contact: ContactDetail) => void;
+}
+
+export function ContactForm({ org, id, onContact }: ContactFormProps) {
   const fm = useFormatMessage();
   const locale = useLocale() as AppLocale;
   const [contact, setContact] = useState<ContactDetail | null>(null);
@@ -183,6 +217,10 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
       }
     });
   }, [org, id]);
+
+  useEffect(() => {
+    if (contact) onContact?.(contact);
+  }, [contact, onContact]);
 
   useEffect(() => {
     void accountsApi.list(org, "active").then((result) => {
@@ -306,22 +344,7 @@ export function ContactForm({ org, id }: { org: string; id?: string }) {
 
   return (
     <div className="flex flex-col gap-6" data-contact-form="">
-      <a href={orgModuleUrl(org, "contacts")} className="text-sm font-semibold underline">
-        {fm(fmsg.back)}
-      </a>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {contact ? contact.display_name : fm(fmsg.newTitle)}
-        </h1>
-        {contact ? (
-          <RecordHistory
-            org={org}
-            type="contacts.Contact"
-            id={contact.id}
-            label={contact.display_name}
-          />
-        ) : null}
-      </div>
+      {onContact ? null : <ContactHeader org={org} contact={contact} />}
       {contact?.merged_into ? (
         <p role="note" className="text-sm">
           <a href={contactUrl(org, contact.merged_into.id)} className="underline">

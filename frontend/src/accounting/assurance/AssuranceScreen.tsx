@@ -148,7 +148,7 @@ export function AssuranceScreen({
     <div className="flex flex-col gap-4" data-assurance="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-fg">{fm(am.title)}</h1>
+          <h1 className="page-title">{fm(am.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(am.intro)}</p>
           <p className="text-xs text-fg-muted">
             {summary?.last_run

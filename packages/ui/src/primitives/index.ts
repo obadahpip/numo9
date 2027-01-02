@@ -12,6 +12,7 @@ export {
   type ComboboxProps,
 } from "./Combobox";
 export { Dialog, DialogClose, Drawer, type DialogProps, type DrawerProps } from "./Dialog";
+export { GrowDialog, type GrowDialogProps } from "./GrowDialog";
 export { IconButton, type IconButtonProps } from "./IconButton";
 export { Input, INPUT_BASE, type InputProps } from "./Input";
 export {
@@ -25,6 +26,7 @@ export { CheckIcon, Select, type SelectGroup, type SelectOption, type SelectProp
 export { Spinner } from "./Spinner";
 export { STATUS_TONES, StatusBadge, type StatusBadgeProps, type StatusKey } from "./StatusBadge";
 export { Switch, type SwitchProps } from "./Switch";
+export { TabStrip, type TabStripItem, type TabStripProps } from "./TabStrip";
 export { Tabs, type TabItem, type TabsProps } from "./Tabs";
 export {
   ToastProvider,

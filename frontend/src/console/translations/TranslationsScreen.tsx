@@ -114,9 +114,9 @@ export function TranslationsScreen() {
   return (
     <section aria-labelledby={headingId} className="grid gap-4">
       <header className="grid gap-1">
-        <h2 id={headingId} className="text-xl font-semibold">
+        <h1 id={headingId} className="page-title">
           {fm(m.title)}
-        </h2>
+        </h1>
         <p className="text-fg-muted">{fm(m.intro)}</p>
         <p className="text-sm text-fg-muted">{fm(m.shortcuts)}</p>
       </header>
@@ -154,7 +154,7 @@ export function TranslationsScreen() {
           {filters.map((item) => (
             <Button
               key={item.value || "all"}
-              variant={item.value === status ? "primary" : "secondary"}
+              variant={item.value === status ? "chosen" : "secondary"}
               aria-pressed={item.value === status}
               onClick={() => filter(item.value)}
             >
@@ -271,9 +271,9 @@ function Editor({ row, onSaved }: { row: TranslationRow; onSaved: (row: Translat
       aria-labelledby={`${id}-heading`}
       className="grid content-start gap-3 rounded-lg border border-border p-4"
     >
-      <h3 id={`${id}-heading`} className="font-semibold">
+      <h2 id={`${id}-heading`} className="font-semibold">
         {fm(m.editor)}
-      </h3>
+      </h2>
       <p className="font-mono text-xs break-all text-fg-muted">{row.key}</p>
       <div className="grid gap-1">
         <span className="text-sm font-medium">{fm(m.englishSource)}</span>

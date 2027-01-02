@@ -311,7 +311,7 @@ export function LoanBankLines({
       <p role="status" aria-live="polite" className="text-sm">
         {message}
       </p>
-      {found.length === 0 ? <p className="text-sm text-fg-muted">{fm(cm.noBankLines)}</p> : null}
+      {found.length === 0 ? <p className="n9-none">{fm(cm.noBankLines)}</p> : null}
       {found.map((suggestion) => (
         <LoanSuggestionCard
           key={suggestion.bank_line.id}

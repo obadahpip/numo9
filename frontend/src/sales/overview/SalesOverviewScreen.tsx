@@ -110,7 +110,7 @@ export function SalesOverviewScreen({ org }: { org: string }) {
           <Can org={org} permission="sales.invoices.write">
             <Link
               href={newInvoice}
-              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+              className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
             >
               {fm(som.newInvoice)}
             </Link>
@@ -171,7 +171,7 @@ export function SalesOverviewScreen({ org }: { org: string }) {
         }
       >
         {(customers.data?.top_customers ?? []).length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(som.customersEmpty)}</p>
+          <p className="n9-none">{fm(som.customersEmpty)}</p>
         ) : (
           <ul className="flex flex-col divide-y divide-border text-sm">
             {(customers.data?.top_customers ?? []).map((customer) => (
@@ -213,7 +213,7 @@ export function SalesOverviewScreen({ org }: { org: string }) {
           }
         >
           {(quotes.data?.quotes ?? []).every((row) => row.count === 0) ? (
-            <p className="text-sm text-fg-muted">{fm(som.quotesEmpty)}</p>
+            <p className="n9-none">{fm(som.quotesEmpty)}</p>
           ) : (
             <ul className="flex flex-col divide-y divide-border text-sm" data-quotes-by-status="">
               {(quotes.data?.quotes ?? [])

@@ -81,7 +81,7 @@ export function RecurringBillPreview({
       ) : preview === null ? (
         <Skeleton className="h-40" />
       ) : bill === null ? (
-        <p className="text-sm text-fg-muted">{fm(rbm.previewNone)}</p>
+        <p className="n9-none">{fm(rbm.previewNone)}</p>
       ) : (
         <>
           {bill.skip ? (

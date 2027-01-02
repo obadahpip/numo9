@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { blocking, describeFindings, runAxe } from "../../../packages/ui/e2e/a11y";
 
@@ -15,6 +15,11 @@ const fixture = JSON.parse(
     };
   };
 };
+
+/** The site header stays at the top of every page; what sticks stops under it. */
+async function siteHeaderHeight(page: Page) {
+  return (await page.getByRole("banner").boundingBox())?.height ?? 0;
+}
 
 test.describe("desktop", () => {
   test.use({ viewport: { width: 1280, height: 900 } });
@@ -61,8 +66,9 @@ test.describe("desktop", () => {
       .locator('tbody[data-group="payroll"] tr[data-feature]')
       .last()
       .scrollIntoViewIfNeeded();
+    // it stops right under the site header, which stays at the top of the page
     const header = await matrix.locator("thead th").first().boundingBox();
-    expect(header?.y ?? 99).toBeLessThan(5); // sticky header at the top of the viewport
+    expect(Math.abs((header?.y ?? 999) - (await siteHeaderHeight(page)))).toBeLessThan(5);
   });
 
   test("@visual package cards (desktop)", async ({ page }) => {
@@ -86,7 +92,7 @@ test.describe("phone", () => {
     await selector.getByRole("link", { name: "Complete (sample)" }).click();
     await expect(page.locator("#package-complete")).toBeInViewport();
     const box = await selector.boundingBox();
-    expect(box?.y ?? 99).toBeLessThan(5); // stuck to the top
+    expect(Math.abs((box?.y ?? 999) - (await siteHeaderHeight(page)))).toBeLessThan(5); // stuck
     const findings = blocking(await runAxe(page));
     expect(findings, describeFindings(findings)).toEqual([]);
   });

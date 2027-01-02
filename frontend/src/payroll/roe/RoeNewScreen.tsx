@@ -134,16 +134,12 @@ export function RoeNewScreen({ org, worker }: Readonly<{ org: string; worker: st
   };
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4 p-6">
+    <div className="flex max-w-3xl flex-col gap-4">
       <Link className="text-sm underline" href={roeScreenUrl(org)}>
         {fm(roem.back)}
       </Link>
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">
-        {fm(roem.newTitle, { name: prefill.worker.name })}
-      </h1>
-      {prefill.payroll_history ? null : (
-        <p className="text-sm text-fg-muted">{fm(roem.noPayrollHistory)}</p>
-      )}
+      <h1 className="page-title">{fm(roem.newTitle, { name: prefill.worker.name })}</h1>
+      {prefill.payroll_history ? null : <p className="n9-none">{fm(roem.noPayrollHistory)}</p>}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm text-fg">
           {fm(roem.reason)}

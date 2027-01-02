@@ -9,6 +9,7 @@
  */
 import {
   Badge,
+  BUTTON_BASE,
   Button,
   ErrorState,
   Input,
@@ -116,7 +117,9 @@ export function PurchaseOrderList({ org, navigate }: Readonly<PurchaseOrderListP
   const table = !body ? (
     <SkeletonTable rows={5} columns={6} />
   ) : body.results.length === 0 ? (
-    <p className="p-6 text-center text-sm text-fg-muted">{fm(m.empty)}</p>
+    <p className="n9-none" data-size="page">
+      {fm(m.empty)}
+    </p>
   ) : (
     <div className="overflow-x-auto rounded-md border border-border">
       <table className="w-full text-sm" aria-labelledby={`${ids}-title`}>
@@ -170,7 +173,7 @@ export function PurchaseOrderList({ org, navigate }: Readonly<PurchaseOrderListP
                   {RECEIVABLE.includes(row.status) ? (
                     <a
                       href={`${orderUrl(org, row.id)}/receive`}
-                      className="rounded-md border border-border px-2 py-1 text-xs font-medium text-fg"
+                      className="n9-press rounded-[0.8125rem] border border-border px-2 py-1 text-xs font-medium text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
                     >
                       {fm(m.receive, { number })}
                     </a>
@@ -204,19 +207,19 @@ export function PurchaseOrderList({ org, navigate }: Readonly<PurchaseOrderListP
   return (
     <section aria-labelledby={`${ids}-title`} className="flex flex-col gap-4" data-po-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={`${ids}-title`} className="page-title">
           {fm(m.title)}
         </h1>
         <div className="flex flex-wrap gap-3">
           <a
             href={`/o/${org}/purchases/commitments`}
-            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-fg"
+            className="n9-press rounded-[0.8125rem] border border-border px-3 py-1.5 text-sm font-medium text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(m.commitments)}
           </a>
           <a
             href={`/o/${org}/purchases/orders/new`}
-            className="rounded-md bg-surface-accent px-3 py-1.5 text-sm font-medium text-fg-inverse"
+            className={`${BUTTON_BASE} min-h-control-md bg-surface-accent px-4 text-sm text-fg-on-accent hover:bg-surface-accent-hover`}
           >
             {fm(m.newOrder)}
           </a>

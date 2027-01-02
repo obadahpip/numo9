@@ -253,7 +253,7 @@ export function AccountPreviewCard({ accounts }: { accounts: readonly AccountPro
   return (
     <section
       aria-labelledby="item-account-preview"
-      className="rounded-md border border-border-accent bg-surface-accent-subtle p-4"
+      className="rounded-md bg-tone-note p-4"
       data-account-preview=""
     >
       <h2 id="item-account-preview" className="text-base font-semibold text-fg">
@@ -490,7 +490,7 @@ export function ItemEditor({
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 className="page-title">
           {item ? fm(iem.title, { code: item.code, name: item.name }) : fm(iem.newTitle)}
         </h1>
         <Link href={`/o/${org}/inventory/items`} className="text-sm text-fg-link underline">

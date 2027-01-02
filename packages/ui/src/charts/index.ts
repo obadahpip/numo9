@@ -9,7 +9,6 @@ export {
 } from "./ActivityHeatmap";
 export {
   BarChart,
-  barPath,
   CHART_SERIES,
   chartTicks,
   formatAxisMoney,

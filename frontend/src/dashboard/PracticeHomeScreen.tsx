@@ -12,7 +12,15 @@
  * "Outstanding document requests" card (O-03-T13) opens the practice's request list filtered on
  * exactly the requests it counts.
  */
-import { Button, ErrorState, formatDate, SkeletonText, type AppLocale } from "@numo9/ui";
+import {
+  Button,
+  ErrorState,
+  formatDate,
+  Rosette,
+  SkeletonText,
+  type AppLocale,
+  type Tone,
+} from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useId, useState } from "react";
@@ -78,7 +86,7 @@ export function PracticeHomeScreen({ practice }: { practice: string }) {
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="flex max-w-3xl flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
@@ -148,7 +156,10 @@ export function PracticeHomeScreen({ practice }: { practice: string }) {
           }}
         />
       ) : null}
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5" data-cards="">
+      <ul
+        className={`grid grid-cols-2 gap-3 md:grid-cols-3 ${counts.length % 3 === 0 ? "" : "xl:grid-cols-5"}`}
+        data-cards=""
+      >
         {counts.map((widget) => (
           <li key={widget.key}>
             <CountCard
@@ -200,7 +211,7 @@ function CustomisePanel({
   return (
     <section
       aria-labelledby={heading}
-      className="flex flex-col gap-3 rounded-lg border border-border-accent p-4"
+      className="flex flex-col gap-3 rounded-[1.25rem] bg-tone-tint p-5"
       data-customise=""
     >
       <h2 id={heading} className="text-lg font-semibold text-fg">
@@ -295,14 +306,14 @@ function ScopeSwitch({
       <span id={label} className="text-sm text-fg-muted">
         {fm(m.scope)}
       </span>
-      <div className="flex rounded-full border border-border p-0.5">
+      <div className="flex gap-1 rounded-lg bg-surface p-1">
         {options.map((option) => (
           <button
             key={option.value}
             type="button"
             aria-pressed={value === option.value}
-            className={`min-h-touch-target rounded-full px-3 text-sm font-semibold ${
-              value === option.value ? "bg-surface-inverse text-fg-inverse" : "text-fg"
+            className={`n9-press min-h-10 rounded-md px-4 text-sm font-semibold ${
+              value === option.value ? "bg-tone-note text-tone-ink" : "text-fg hover:bg-tone-tint"
             }`}
             onClick={() => onChange(option.value)}
           >
@@ -339,6 +350,17 @@ function WidgetError({
     </div>
   );
 }
+
+/** What a figure is about decides its colour; one that asks for nothing stays light. */
+const CARD_TONES: Record<string, Tone> = {
+  trials_ending: "sun",
+  missing_bn: "violet",
+  document_requests_outstanding: "blue",
+  missing_lock_date: "green",
+  read_only: "rose",
+  dormant_staff: "gold",
+  payroll_due: "blue",
+};
 
 function CountCard({
   practice,
@@ -377,39 +399,42 @@ function CountCard({
   const payrollItems = payroll ? (widget.items as unknown as PayrollTileItem[]) : [];
   return (
     <section
-      className={`flex h-full flex-col gap-2 rounded-lg border p-4 ${
-        failed ? "border-border-danger bg-surface-danger-subtle" : "border-border"
+      className={`relative isolate flex h-full min-h-44 flex-col gap-1 overflow-clip rounded-[1.25rem] p-5 text-tone-ink ${
+        widget.count ? "bg-tone-note" : "bg-tone-tint"
       }`}
+      data-tone={failed ? "rose" : (CARD_TONES[widget.key] ?? "green")}
       aria-label={widget.title}
       data-widget={widget.key}
       data-status={widget.status}
     >
+      <Rosette className="-end-16 -bottom-24 -z-1 size-60" />
       {failed ? (
         <>
-          <h2 className="text-sm font-semibold text-fg">{widget.title}</h2>
+          <h2 className="text-base font-semibold">{widget.title}</h2>
           <WidgetError title={widget.title} busy={busy} onRetry={onRetry} />
         </>
       ) : (
         <>
-          <p className="text-4xl font-bold text-fg tabular-nums" data-count="">
+          <p className="figure text-5xl leading-none" data-count="">
             {String(widget.count ?? 0)}
           </p>
-          <h2 className="text-sm font-semibold text-fg">{widget.title}</h2>
+          <h2 className="mt-1 text-base leading-snug font-semibold">{widget.title}</h2>
           {payroll ? (
-            <p className="text-xs text-fg-muted" data-payroll-split="">
+            <p className="text-sm" data-payroll-split="">
               {fm(m.payrollSplit, {
                 payroll: payrollItems.filter((item) => item.payroll_due).length,
                 remittances: payrollItems.filter((item) => item.remittance_due).length,
               })}
             </p>
           ) : widget.description ? (
-            <p className="text-xs text-fg-muted">{widget.description}</p>
+            <p className="max-w-[28ch] text-sm leading-snug">{widget.description}</p>
           ) : null}
           {href ? (
             <Link
               href={href}
               aria-label={linkLabel}
-              className="mt-auto text-sm font-semibold text-fg-link underline"
+              // The whole note is the target.
+              className="mt-auto pt-3 text-sm font-semibold underline after:absolute after:inset-0"
             >
               {linkText}
             </Link>
@@ -434,12 +459,12 @@ function ListPanel({
   return (
     <section
       aria-labelledby={heading}
-      className="flex flex-col gap-3 rounded-lg border border-border p-4"
+      className="flex flex-col gap-3 rounded-[1.25rem] border border-border bg-surface p-5"
       data-widget={widget.key}
       data-status={widget.status}
     >
       <div>
-        <h2 id={heading} className="text-lg font-semibold text-fg">
+        <h2 id={heading} className="text-xl font-semibold text-fg">
           {widget.title}
         </h2>
         {widget.description ? <p className="text-xs text-fg-muted">{widget.description}</p> : null}
@@ -457,7 +482,7 @@ function ListPanel({
 
 function Deadlines({ items, locale }: { items: DeadlineItem[]; locale: AppLocale }) {
   const fm = useFormatMessage();
-  if (items.length === 0) return <p className="text-sm text-fg-muted">{fm(m.deadlinesEmpty)}</p>;
+  if (items.length === 0) return <p className="n9-none">{fm(m.deadlinesEmpty)}</p>;
   return (
     <ul className="flex flex-col divide-y divide-border text-sm" data-deadlines="">
       {items.map((item) => (
@@ -483,7 +508,7 @@ function Deadlines({ items, locale }: { items: DeadlineItem[]; locale: AppLocale
 
 function Workload({ items }: { items: WorkloadItem[] }) {
   const fm = useFormatMessage();
-  if (items.length === 0) return <p className="text-sm text-fg-muted">{fm(m.workloadEmpty)}</p>;
+  if (items.length === 0) return <p className="n9-none">{fm(m.workloadEmpty)}</p>;
   const most = Math.max(1, ...items.map((item) => item.organisations));
   return (
     <ul className="flex flex-col gap-3 text-sm" data-workload="">
@@ -493,7 +518,7 @@ function Workload({ items }: { items: WorkloadItem[] }) {
           <span className="flex flex-col gap-1">
             <span
               aria-hidden="true"
-              className="h-3 rounded-sm bg-surface-accent"
+              className="h-3 rounded-full bg-tone-line"
               style={{ width: `${Math.max(2, (100 * item.organisations) / most)}%` }}
             />
             <span className="flex flex-wrap gap-x-2 text-xs text-fg-muted">

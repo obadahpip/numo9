@@ -158,7 +158,7 @@ export function OnlinePaymentsCardView({
   const link = (label: string) => (
     <Link
       href={settings}
-      className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+      className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
     >
       {label}
     </Link>

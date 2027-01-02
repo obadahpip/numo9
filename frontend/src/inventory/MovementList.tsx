@@ -92,7 +92,7 @@ export function MovementList({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-movement-list="">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(mm.title)}</h1>
+        <h1 className="page-title">{fm(mm.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(mm.intro)}</p>
       </div>
       {sourceId || journal ? (
@@ -166,7 +166,9 @@ export function MovementList({ org }: Readonly<{ org: string }>) {
         </button>
       </div>
       {rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(mm.none)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(mm.none)}
+        </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-fg" aria-label={fm(mm.title)}>

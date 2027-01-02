@@ -8,7 +8,7 @@ import { passwordStrength, strengthScore } from "@/auth/passwordStrength";
 import { funnelMessages as m } from "./messages";
 
 const input =
-  "mt-1.5 block min-h-12 w-full rounded-lg border bg-web-paper px-3 text-base text-web-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-web-focus";
+  "mt-1.5 block min-h-13 w-full rounded-[14px] border-2 bg-web-paper px-4 text-[1.0625rem] text-web-text transition-colors focus-visible:border-web-text focus-visible:outline-web-focus";
 
 function describedBy(id: string, hint?: ReactNode, error?: string): string | undefined {
   return (
@@ -99,7 +99,7 @@ export function TextInput({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
         onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
-        className={`${input} ${error ? "border-border-danger" : "border-border-strong"}`}
+        className={`${input} ${error ? "border-border-danger" : "border-web-rule hover:border-tone-deep"}`}
       />
     </FieldFrame>
   );
@@ -137,7 +137,7 @@ export function SelectInput({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, undefined, error)}
         onChange={(event) => onChange(event.target.value)}
-        className={`${input} ${error ? "border-border-danger" : "border-border-strong"}`}
+        className={`${input} ${error ? "border-border-danger" : "border-web-rule hover:border-tone-deep"}`}
       >
         <option value="">{placeholder}</option>
         {options.map((option) => (
@@ -183,7 +183,7 @@ export function TextArea({
         aria-describedby={describedBy(id, undefined, error)}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
-        className={`${input} py-2 ${error ? "border-border-danger" : "border-border-strong"}`}
+        className={`${input} py-3 ${error ? "border-border-danger" : "border-web-rule hover:border-tone-deep"}`}
       />
     </FieldFrame>
   );
@@ -219,7 +219,7 @@ export function CheckboxInput({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
           onChange={(event) => onChange(event.target.checked)}
-          className="mt-1 size-5 shrink-0 accent-web-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus"
+          className="mt-0.5 size-5.5 shrink-0 accent-web-text"
         />
         <label htmlFor={id} className="text-base">
           {label}
@@ -279,13 +279,13 @@ export function PasswordInput({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, true, error)}
           onChange={(event) => onChange(event.target.value)}
-          className={`${input} pe-24 ${error ? "border-border-danger" : "border-border-strong"}`}
+          className={`${input} pe-24 ${error ? "border-border-danger" : "border-web-rule hover:border-tone-deep"}`}
         />
         <button
           type="button"
           onClick={() => setShown((s) => !s)}
           aria-pressed={shown}
-          className="absolute end-1 top-1/2 mt-[3px] min-h-10 -translate-y-1/2 rounded-md px-3 text-sm font-semibold text-web-link focus-visible:outline-2 focus-visible:outline-web-focus"
+          className="absolute end-1.5 top-1/2 mt-[3px] min-h-10 -translate-y-1/2 rounded-[10px] px-3 font-semibold hover:bg-tone-tint"
         >
           {fm(shown ? m.hidePassword : m.showPassword)}
         </button>
@@ -294,7 +294,7 @@ export function PasswordInput({
         {[1, 2, 3, 4].map((bar) => (
           <span
             key={bar}
-            className={`h-1.5 rounded-full ${bar <= score ? "bg-web-text" : "bg-web-rule"}`}
+            className={`h-1.5 rounded-full transition-colors duration-300 ${bar <= score ? "bg-tone-deep" : "bg-web-rule"}`}
           />
         ))}
       </div>
@@ -320,13 +320,13 @@ export function ErrorSummary({
       ref={summaryRef}
       tabIndex={-1}
       role="alert"
-      className="rounded-lg border-2 border-border-danger bg-surface-danger-subtle p-4 outline-none"
+      className="rounded-2xl border-2 border-border-danger bg-surface-danger-subtle p-4 outline-none"
     >
       <p className="font-bold">{fm(m.errorSummary, { count: entries.length })}</p>
       <ul className="mt-2 list-disc ps-5">
         {entries.map(([field, message]) => (
           <li key={field}>
-            <a href={`#${field}`} className="text-web-link underline">
+            <a href={`#${field}`} className="font-semibold underline">
               {fm(m.errorLink, { field: labels[field] ?? field, message })}
             </a>
           </li>

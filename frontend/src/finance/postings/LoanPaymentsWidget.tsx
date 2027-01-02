@@ -61,7 +61,7 @@ export function LoanPaymentsBody({
   );
   if (due.count === 0 && overdue.count === 0) {
     return (
-      <p className="text-sm text-fg-muted" data-widget-empty="">
+      <p data-widget-empty="" className="n9-none">
         {fm(wm.empty)}
       </p>
     );

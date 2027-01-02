@@ -14,7 +14,7 @@ export default async function HolidayCalendarPage({ params }: { params: Promise<
   if (!ORG_SLUG.test(org)) notFound();
   return (
     <AppShell org={org} modulePath="payroll/settings">
-      <div className="p-6">
+      <div>
         <HolidayCalendarEditor org={org} />
       </div>
     </AppShell>

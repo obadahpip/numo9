@@ -98,7 +98,7 @@ export function ItemAnalyticsBody({
           ) : null}
         </div>
         {!sold ? (
-          <p className="mt-2 text-sm text-fg-muted">{fm(aim.noSales)}</p>
+          <p className="n9-none mt-2">{fm(aim.noSales)}</p>
         ) : table ? (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="mt-2 w-full text-sm" data-testid="trend-table">
@@ -200,7 +200,7 @@ export function ItemAnalyticsScreen({ org, id }: Readonly<{ org: string; id: str
   }, [org, id]);
   return (
     <div className="flex max-w-6xl flex-col gap-4" data-item-analytics-screen="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 className="page-title">
         {item ? fm(iem.title, { code: item.code, name: item.name }) : null}
       </h1>
       <ItemTabs

@@ -54,7 +54,7 @@ function Letters() {
       {failed ? (
         <ErrorState title={fm(pd.lettersFailed)} retryLabel={fm(pd.retry)} onRetry={load} />
       ) : data === null ? null : rows.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(pd.noLetters)}</p>
+        <p className="n9-none">{fm(pd.noLetters)}</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {rows.map((letter) => {
@@ -97,7 +97,7 @@ export function PortalDocuments() {
   return (
     <div className="flex flex-col gap-6" data-portal-documents="">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pd.title)}</h1>
+        <h1 className="page-title">{fm(pd.title)}</h1>
         <Link href={`/o/${org}/documents`} className="text-sm underline">
           {fm(pd.allDocuments)}
         </Link>

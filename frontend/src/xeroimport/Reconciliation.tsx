@@ -137,7 +137,7 @@ export function Reconciliation({ org, batch }: ReconciliationProps) {
               <Button
                 key={d.date}
                 size="sm"
-                variant={i === index ? "primary" : "secondary"}
+                variant={i === index ? "chosen" : "secondary"}
                 aria-pressed={i === index}
                 onClick={() => setIndex(i)}
               >

@@ -136,7 +136,14 @@ export function DocumentTotals({
               </div>
             ))}
         <div className={cn(row, "mt-1 border-t border-border-strong pt-2 text-base font-bold")}>
-          <dt>{labels.total}</dt>
+          {/* Said on the line itself: a line of its own would push the page down while the sum is
+              worked out, and a click on the button below would land beside it. */}
+          <dt>
+            {labels.total}
+            {pending && labels.pending ? (
+              <span className="ms-2 text-xs font-normal text-fg-muted">{labels.pending}</span>
+            ) : null}
+          </dt>
           <dd className="tabular-nums" data-total="total">
             {money(value.total)}
           </dd>
@@ -152,9 +159,6 @@ export function DocumentTotals({
             ))
           : null}
       </dl>
-      {pending && labels.pending ? (
-        <p className="mt-2 text-xs text-fg-muted">{labels.pending}</p>
-      ) : null}
       <p role="status" aria-live="polite" className="sr-only">
         {labels.announce(money(value.total))}
       </p>

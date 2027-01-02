@@ -179,7 +179,7 @@ function Steps({ step }: { step: Step }) {
           aria-current={item.key === step ? "step" : undefined}
           className={
             item.key === step
-              ? "rounded-full border border-border bg-surface-accent px-4 py-1 font-semibold"
+              ? "rounded-full border border-border bg-tone-note text-tone-ink px-4 py-1 font-semibold"
               : "rounded-full border border-border px-4 py-1"
           }
         >
@@ -221,7 +221,9 @@ function PreviewStep({
         </p>
       ))}
       {empty ? (
-        <p role="status">{fm(m.nothing, { date: day(preview.period_end) })}</p>
+        <p role="status" className="n9-none" data-size="page">
+          {fm(m.nothing, { date: day(preview.period_end) })}
+        </p>
       ) : (
         <>
           <div className="relative overflow-x-auto" data-table-scroll="">
@@ -404,7 +406,7 @@ function History({
   const fm = useFormatMessage();
   const money = useMoney();
   const day = useDay();
-  if (runs.length === 0) return <p className="text-fg-muted">{fm(m.historyEmpty)}</p>;
+  if (runs.length === 0) return <p className="n9-none">{fm(m.historyEmpty)}</p>;
   return (
     <div className="relative overflow-x-auto" data-table-scroll="">
       <table className="w-full text-sm" data-testid="dep-history">
@@ -575,7 +577,7 @@ export function DepreciationRuns({ org }: { org: string }) {
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <span className="flex items-center gap-4">
@@ -596,7 +598,7 @@ export function DepreciationRuns({ org }: { org: string }) {
       <Steps step={step} />
 
       {notice ? (
-        <p role="status" className="rounded-md bg-surface-inverse p-3 text-fg-inverse">
+        <p role="status" className="rounded-md bg-tone-note p-3 text-tone-ink">
           {fm(m.done, { text: notice.text })}
           {notice.journal ? (
             <Link className="ms-2 underline" href={journalUrl(org, notice.journal)}>

@@ -81,7 +81,7 @@ export function RecurringPreview({
       ) : preview === null ? (
         <Skeleton className="h-40" />
       ) : invoice === null ? (
-        <p className="text-sm text-fg-muted">{fm(rim.previewNone)}</p>
+        <p className="n9-none">{fm(rim.previewNone)}</p>
       ) : (
         <>
           {invoice.skip ? (

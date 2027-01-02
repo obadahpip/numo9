@@ -71,11 +71,11 @@ export function VariancePanel({
           <li>{total(fm(vm.colNet), previous.totals.net, totals.net, previous.net_change)}</li>
         </ul>
       ) : (
-        <p className="text-sm text-fg">{fm(vm.noPrevious)}</p>
+        <p className="n9-none">{fm(vm.noPrevious)}</p>
       )}
       {count === 0 ? (
         previous ? (
-          <p className="text-sm text-fg" data-variance-none="">
+          <p data-variance-none="" className="n9-none">
             {fm(vm.noneFlagged, { threshold: review.threshold, number: previous.number })}
           </p>
         ) : null

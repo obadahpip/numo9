@@ -16,12 +16,17 @@
  * appearance.css  light / dark / system appearance (Z-02-T01, tokens/themes/dark.json): the dark
  *             overrides under `:root[data-theme="dark"]` and, for `data-theme="system"`, inside
  *             `@media (prefers-color-scheme: dark)`.
+ *
+ * Z-03: the web apps add tokens of their own (tokens/note-tokens.json) and override shared ones for
+ * the light appearance (tokens/themes/light.json). tokens.json itself stays as the mobile apps read
+ * it (`pnpm --filter @numo9/mobile tokens`), so a web restyle never moves a mobile screen.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  applyTheme,
   flatten,
   renderAppearanceCss,
   renderThemeCss,
@@ -33,13 +38,19 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const TOKENS_FILE = join(ROOT, "tokens", "tokens.json");
 export const TOKENS_CSS = join(ROOT, "src", "styles", "tokens.css");
 export const THEME_CSS = join(ROOT, "src", "styles", "theme.css");
+export const NOTE_TOKENS_FILE = join(ROOT, "tokens", "note-tokens.json");
+export const LIGHT_TOKENS_FILE = join(ROOT, "tokens", "themes", "light.json");
 export const WEB_TOKENS_FILE = join(ROOT, "tokens", "web-tokens.json");
 export const WEB_CSS = join(ROOT, "src", "styles", "web.css");
 export const DARK_TOKENS_FILE = join(ROOT, "tokens", "themes", "dark.json");
 export const APPEARANCE_CSS = join(ROOT, "src", "styles", "appearance.css");
 
-export function loadTokens(file = TOKENS_FILE) {
-  return flatten(JSON.parse(readFileSync(file, "utf8")));
+const read = (file) => flatten(JSON.parse(readFileSync(file, "utf8")));
+
+/** The tokens of one file, or — without a file — everything the web apps use, light values. */
+export function loadTokens(file) {
+  if (file) return read(file);
+  return applyTheme([...read(TOKENS_FILE), ...read(NOTE_TOKENS_FILE)], read(LIGHT_TOKENS_FILE));
 }
 
 export function build({ check = false } = {}) {

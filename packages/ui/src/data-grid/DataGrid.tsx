@@ -11,8 +11,11 @@ import {
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
+  Fragment,
   useCallback,
   useEffect,
+  useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -21,13 +24,16 @@ import {
   type ReactNode,
 } from "react";
 
+import { IconSwap } from "../craft/IconSwap";
+import { useGlide } from "../craft/useGlide";
+import { useStage } from "../craft/useStage";
 import { normaliseForSearch, queryWords } from "../org-switcher/search";
 import { Button } from "../primitives/Button";
 import { Checkbox } from "../primitives/Checkbox";
 import { cn } from "../primitives/cn";
 import { Input } from "../primitives/Input";
 import { Select } from "../primitives/Select";
-import { SearchIcon } from "../shell/icons";
+import { ChevronDownIcon, CloseIcon, SearchIcon } from "../shell/icons";
 import { Skeleton, skeletonWidth } from "../states/Skeleton";
 import { ColumnChooser, orderColumns } from "./ColumnChooser";
 import {
@@ -64,6 +70,12 @@ export interface DataGridProps<T> {
   letterKeys?: boolean;
   /** Open a row: Enter on a focused row, or a click on it. */
   onRowOpen?: (row: T) => void;
+  /**
+   * Open a row in place (Z-03): a click or Enter grows the row into these details instead of
+   * leaving the list — the row stays where it is, the rest of the page steps back, and Esc, the
+   * same click or a click outside closes it. `labels.openRow` / `closeRow` name the button.
+   */
+  renderDetails?: (row: T) => ReactNode;
   /** Open a row in a new tab: Ctrl/⌘+Enter on a focused row, or Ctrl/⌘+click (V-01-T13). */
   onRowOpenNewTab?: (row: T) => void;
   /**
@@ -94,6 +106,17 @@ export interface DataGridProps<T> {
 }
 
 const CHECKBOX_COLUMN_WIDTH = 48;
+const OPEN_COLUMN_WIDTH = 56;
+/** The least the columns without a width of their own take: the first is usually the name. */
+const SHARED_MIN_WIDTH = { first: 200, other: 128 };
+
+function leastWidth(columns: { width?: number }[]): number {
+  const shared = columns.filter((column) => !column.width).length;
+  const fixed = columns.reduce((sum, column) => sum + (column.width ?? 0), 0);
+  return shared ? fixed + SHARED_MIN_WIDTH.first + (shared - 1) * SHARED_MIN_WIDTH.other : fixed;
+}
+/** The header row, for a grid that is only as tall as its rows. */
+const HEAD_HEIGHT = 44;
 
 const collator = new Intl.Collator("en-CA", { numeric: true, sensitivity: "base" });
 
@@ -136,6 +159,7 @@ export function DataGrid<T>({
   letterKeys = false,
   onRowOpen,
   onRowOpenNewTab,
+  renderDetails,
   manual = false,
   totalCount,
   unfilteredCount,
@@ -234,18 +258,71 @@ export function DataGrid<T>({
   const rows = table.getRowModel().rows;
   const rowHeight = ROW_HEIGHT[view.density];
   const scroller = useRef<HTMLDivElement>(null);
+
+  // ---- a row open in place ------------------------------------------------------------------
+  const detailsId = useId();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [detailsHeight, setDetailsHeight] = useState(0);
+  const openIndex = renderDetails && openId ? rows.findIndex((row) => row.id === openId) : -1;
+  const openRowRef = useRef<HTMLTableRowElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const closeRow = useCallback((returnFocus: boolean) => {
+    if (returnFocus) openRowRef.current?.focus();
+    setOpenId(null);
+  }, []);
+  useStage(openRowRef, openIndex >= 0, () => closeRow(false));
+  // Esc closes it from anywhere on the page (a dialog opened from the row takes its own Esc).
+  useEffect(() => {
+    if (openIndex < 0) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector('[role="dialog"][data-state="open"]')) return;
+      event.preventDefault();
+      closeRow(true);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openIndex, closeRow]);
+  // The list changed under it (another tab, a search): nothing is open any more.
+  useEffect(() => {
+    if (openId && openIndex < 0) setOpenId(null);
+  }, [openId, openIndex]);
+  useLayoutEffect(() => {
+    const element = detailsRef.current;
+    if (openIndex < 0 || !element) {
+      setDetailsHeight(0);
+      return;
+    }
+    const measure = () => setDetailsHeight(element.scrollHeight);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    for (const child of Array.from(element.children)) observer.observe(child);
+    return () => observer.disconnect();
+  }, [openIndex]);
+  useEffect(() => {
+    if (openIndex < 0 || !detailsHeight) return;
+    // Once grown, all of it is on screen.
+    const timer = window.setTimeout(
+      () => detailsRef.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" }),
+      120,
+    );
+    return () => window.clearTimeout(timer);
+  }, [openIndex, detailsHeight]);
+
+  const sizeOf = (index: number) => rowHeight + (index === openIndex ? detailsHeight : 0);
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scroller.current,
-    estimateSize: () => rowHeight,
+    estimateSize: sizeOf,
     overscan: 12,
     initialRect: { width: 1024, height },
   });
-  // (row height comes from estimateSize; re-measure when density changes)
+  // (row heights come from estimateSize; re-measure when density or the open row changes)
   useEffect(() => {
     virtualizer.measure();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rowHeight]);
+  }, [rowHeight, openIndex, detailsHeight]);
 
   // ---- keyboard focus (roving tabindex over rows) -----------------------------------------
   const [activeIndex, setActiveIndex] = useState(0);
@@ -260,8 +337,11 @@ export function DataGrid<T>({
     virtualizer.scrollToIndex(clamped, { align: "auto" });
     const find = () =>
       scroller.current?.querySelector<HTMLElement>(`[data-row-index="${clamped}"]`);
+    // Moving on closes the open row first: what stepped back can't take the focus.
+    const leaving = openIndex >= 0 && clamped !== openIndex;
+    if (leaving) closeRow(false);
     const rendered = find();
-    if (rendered) rendered.focus();
+    if (rendered && !leaving) rendered.focus();
     else requestAnimationFrame(() => find()?.focus()); // row renders after the scroll
   };
 
@@ -326,9 +406,14 @@ export function DataGrid<T>({
     } else if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && onRowOpenNewTab) {
       event.preventDefault();
       onRowOpenNewTab(row.original);
-    } else if (event.key === "Enter" && onRowOpen) {
-      event.preventDefault();
-      onRowOpen(row.original);
+    } else if (event.key === "Enter" && event.target === event.currentTarget) {
+      if (renderDetails) {
+        event.preventDefault();
+        setOpenId(openId === row.id ? null : row.id);
+      } else if (onRowOpen) {
+        event.preventDefault();
+        onRowOpen(row.original);
+      }
     }
   };
 
@@ -355,7 +440,9 @@ export function DataGrid<T>({
   const filtered =
     isFiltered || view.search.trim() !== "" || Object.values(view.filters).some(Boolean);
 
-  const colCount = visibleColumns.length + (selectable ? 1 : 0);
+  const colCount = visibleColumns.length + (selectable ? 1 : 0) + (renderDetails ? 1 : 0);
+  // Only as tall as its rows (up to `height`): no empty box under a short list.
+  const fitted = Math.min(height, HEAD_HEIGHT + virtualizer.getTotalSize() + 2);
   const virtualRows = virtualizer.getVirtualItems();
   const padTop = virtualRows[0]?.start ?? 0;
   const padBottom = virtualizer.getTotalSize() - (virtualRows.at(-1)?.end ?? 0);
@@ -365,7 +452,7 @@ export function DataGrid<T>({
     body = Array.from({ length: 6 }, (_, i) => (
       <tr key={`skeleton-${i}`} aria-hidden="true" style={{ height: rowHeight }}>
         {Array.from({ length: colCount }, (_, c) => (
-          <td key={c} className="border-b border-border px-3">
+          <td key={c} className="border-b border-border-subtle px-3">
             <Skeleton width={skeletonWidth(i, c)} />
           </td>
         ))}
@@ -381,6 +468,7 @@ export function DataGrid<T>({
       <tr>
         <td colSpan={colCount} className="p-0">
           <div
+            className="pt-3"
             data-grid-state={status === "error" ? "error" : nothingAtAll ? "empty" : "no-results"}
           >
             {content}
@@ -399,10 +487,13 @@ export function DataGrid<T>({
         {virtualRows.map((item) => {
           const row = rows[item.index]!;
           const selected = selection.has(row.id);
-          return (
+          const open = item.index === openIndex;
+          const name = getRowLabel(row.original);
+          const line = (
             <tr
-              key={row.id}
+              ref={open ? openRowRef : undefined}
               data-row-index={item.index}
+              data-open={open ? "true" : undefined}
               aria-rowindex={item.index + 2}
               aria-selected={selectable ? selected : undefined}
               tabIndex={item.index === activeIndex ? 0 : -1}
@@ -415,44 +506,94 @@ export function DataGrid<T>({
                   onRowOpenNewTab(row.original);
                   return;
                 }
-                onRowOpen?.(row.original);
+                if (renderDetails) setOpenId(open ? null : row.id);
+                else onRowOpen?.(row.original);
               }}
               style={{ height: rowHeight }}
               className={cn(
-                "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus",
-                selected ? "bg-surface-accent-subtle" : "hover:bg-surface-subtle",
-                onRowOpen && "cursor-pointer",
+                "n9-grid-row outline-none",
+                (onRowOpen || renderDetails) && "cursor-pointer",
               )}
             >
               {selectable ? (
                 <td
                   role="gridcell"
-                  className="border-b border-border px-3"
+                  className="px-3"
                   onClickCapture={(event) => onCheckboxClick(event, item.index, row)}
                 >
                   <Checkbox
-                    aria-label={labels.selectRow(getRowLabel(row.original))}
+                    aria-label={labels.selectRow(name)}
                     checked={selected}
                     tabIndex={-1}
                     onCheckedChange={(checked) => toggleRow(row.id, checked === true)}
                   />
                 </td>
               ) : null}
-              {visibleColumns.map((column) => (
-                <td
-                  key={column.id}
-                  role="gridcell"
-                  className={cn(
-                    "truncate border-b border-border px-3 text-sm",
-                    column.align === "end" && "text-end tabular-nums",
-                  )}
-                >
-                  {column.cell
-                    ? column.cell(row.original)
-                    : cellText(column.accessor(row.original))}
+              {visibleColumns.map((column) => {
+                const content = column.cell
+                  ? column.cell(row.original)
+                  : cellText(column.accessor(row.original));
+                return (
+                  <td
+                    key={column.id}
+                    role="gridcell"
+                    className={cn(
+                      "truncate px-3 text-sm",
+                      column.align === "end" && "text-end tabular-nums",
+                      open && column.grows && "overflow-visible",
+                    )}
+                  >
+                    {column.grows && renderDetails ? (
+                      <span
+                        data-grows={column.align === "end" ? "end" : "start"}
+                        className="n9-grid-grows"
+                      >
+                        {content}
+                      </span>
+                    ) : (
+                      content
+                    )}
+                  </td>
+                );
+              })}
+              {renderDetails ? (
+                <td role="gridcell" className="pe-1.5 text-end">
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-expanded={open}
+                    aria-controls={open ? detailsId : undefined}
+                    aria-label={(open ? labels.closeRow : labels.openRow)?.(name) ?? name}
+                    data-row-toggle=""
+                    onClick={() => setOpenId(open ? null : row.id)}
+                    className="n9-press inline-flex size-10 items-center justify-center rounded-md text-fg hover:bg-tone-tint"
+                  >
+                    <IconSwap on={open} from={<ChevronDownIcon />} to={<CloseIcon />} />
+                  </button>
                 </td>
-              ))}
+              ) : null}
             </tr>
+          );
+          // The row keeps its place in the tree, open or not: the same element grows.
+          return (
+            <Fragment key={row.id}>
+              {line}
+              {open ? (
+                <tr data-stage-mate="" data-row-details="">
+                  <td colSpan={colCount} className="n9-grid-details p-0">
+                    <div
+                      ref={detailsRef}
+                      id={detailsId}
+                      role="region"
+                      aria-label={name}
+                      className="n9-grid-unfold"
+                    >
+                      <div className="px-4 pt-2 pb-5 md:px-6">{renderDetails?.(row.original)}</div>
+                    </div>
+                  </td>
+                </tr>
+              ) : null}
+            </Fragment>
           );
         })}
         {padBottom > 0 ? (
@@ -468,21 +609,19 @@ export function DataGrid<T>({
 
   return (
     <div
-      className={cn("flex flex-col rounded-lg border border-border bg-surface", className)}
+      className={cn("flex flex-col", className)}
+      data-component="data-grid"
       data-density={view.density}
     >
-      {/* Toolbar: search, filter chips, columns, density */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-border p-2">
-        <label className="relative min-w-48 flex-1 md:max-w-80">
-          <span className="sr-only">{labels.search}</span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-fg-muted"
-          >
+      {/* Toolbar: search, filter chips, columns, density. The search field grows from its icon. */}
+      <div className="flex flex-wrap items-center gap-2 pb-2">
+        <div className="n9-grow-field" data-filled={view.search ? "true" : undefined}>
+          <span aria-hidden="true" className="n9-grow-field-icon">
             <SearchIcon />
           </span>
           <Input
             type="search"
+            aria-label={labels.search}
             value={view.search}
             placeholder={searchPlaceholder}
             data-grid-search=""
@@ -494,9 +633,9 @@ export function DataGrid<T>({
                 focusRow(activeIndex);
               }
             }}
-            className="ps-9"
+            className="n9-grow-field-input"
           />
-        </label>
+        </div>
         {filterColumns.map((column) => (
           <div key={column.id} className="w-44">
             <Select
@@ -553,16 +692,16 @@ export function DataGrid<T>({
       {selectable && selection.size > 0 ? (
         <div
           data-bulk-bar=""
-          className="flex flex-wrap items-center gap-2 border-b border-border bg-surface-inverse px-3 py-2 text-fg-inverse"
+          className="n9-pop mb-2 flex flex-wrap items-center gap-2 rounded-lg bg-tone-note px-4 py-2 text-tone-ink"
         >
           <span className="text-sm font-semibold">{labels.selectedCount(selection.size)}</span>
-          <div className="flex flex-wrap gap-2 [&_button]:bg-surface">
+          <div className="flex flex-wrap gap-2 [&_button]:border-transparent [&_button]:bg-surface [&_button]:text-fg">
             {bulkActions?.(selectedRows)}
           </div>
           <button
             type="button"
             onClick={() => setSelection(new Set())}
-            className="ms-auto min-h-touch-target rounded-md px-3 text-sm font-semibold text-fg-inverse-accent underline"
+            className="ms-auto min-h-touch-target rounded-md px-3 text-sm font-semibold underline"
           >
             {labels.clearSelection}
           </button>
@@ -581,12 +720,19 @@ export function DataGrid<T>({
 
       <div
         ref={scroller}
-        // While loading there is nothing focusable inside; a grid wider than a phone still
-        // scrolls sideways, so the scroller itself takes focus then (axe scrollable-region-focusable).
-        tabIndex={status === "loading" ? 0 : undefined}
-        className="relative overflow-auto"
+        // While loading, or with no row, there is nothing focusable inside; a grid wider than a
+        // phone still scrolls sideways, so the scroller itself takes focus then (axe
+        // scrollable-region-focusable).
+        tabIndex={status === "loading" || rows.length === 0 ? 0 : undefined}
+        className="n9-grid-scroller relative overflow-auto"
+        // `maxHeight` always: the height glides (an opening row), and on its way from "auto" it
+        // would otherwise pass the full length of the list, with every row drawn.
         // No scroll anchoring: the virtualiser positions rows itself (anchoring fights it).
-        style={{ height, overflowAnchor: "none" }}
+        style={{
+          maxHeight: height,
+          ...(status === "ready" && rows.length > 0 ? { height: fitted } : {}),
+          overflowAnchor: "none",
+        }}
         data-grid-scroller=""
       >
         <table
@@ -600,12 +746,21 @@ export function DataGrid<T>({
           aria-multiselectable={selectable || undefined}
           aria-busy={status === "loading" || undefined}
           className="w-full table-fixed border-separate border-spacing-0"
+          // A column without a width shares the rest, down to this much: a phone scrolls sideways
+          // instead of squeezing the name to nothing.
+          style={{
+            minWidth:
+              (selectable ? CHECKBOX_COLUMN_WIDTH : 0) +
+              (renderDetails ? OPEN_COLUMN_WIDTH : 0) +
+              leastWidth(visibleColumns),
+          }}
         >
           <colgroup>
             {selectable ? <col style={{ width: CHECKBOX_COLUMN_WIDTH }} /> : null}
             {visibleColumns.map((column) => (
               <col key={column.id} style={column.width ? { width: column.width } : undefined} />
             ))}
+            {renderDetails ? <col style={{ width: OPEN_COLUMN_WIDTH }} /> : null}
           </colgroup>
           <thead>
             <tr aria-rowindex={1}>
@@ -613,7 +768,7 @@ export function DataGrid<T>({
                 <th
                   scope="col"
                   role="columnheader"
-                  className="sticky top-0 z-10 border-b border-border-strong bg-surface-subtle px-3"
+                  className="sticky top-0 z-10 border-b border-border bg-surface px-3"
                 >
                   <Checkbox
                     aria-label={labels.selectAll}
@@ -643,9 +798,9 @@ export function DataGrid<T>({
                     scope="col"
                     role="columnheader"
                     aria-sort={ariaSort}
-                    style={{ height: rowHeight }}
+                    style={{ height: HEAD_HEIGHT }}
                     className={cn(
-                      "sticky top-0 z-10 border-b border-border-strong bg-surface-subtle px-3 text-xs font-bold whitespace-nowrap text-fg",
+                      "sticky top-0 z-10 truncate border-b border-border bg-surface px-3 text-xs font-medium text-fg-muted",
                       column.align === "end" ? "text-end" : "text-start",
                     )}
                   >
@@ -656,14 +811,13 @@ export function DataGrid<T>({
                           table.getColumn(column.id)?.toggleSorting(sort ? !sort.desc : false)
                         }
                         className={cn(
-                          "inline-flex min-h-8 items-center gap-1",
+                          "inline-flex min-h-8 items-center gap-1 hover:text-fg",
+                          sort && "font-semibold text-fg",
                           column.align === "end" && "flex-row-reverse",
                         )}
                       >
                         {column.header}
-                        <span aria-hidden="true" className="text-fg-muted">
-                          {sort ? (sort.desc ? "▼" : "▲") : "↕"}
-                        </span>
+                        <SortMark direction={sort ? (sort.desc ? "down" : "up") : null} />
                       </button>
                     ) : (
                       column.header
@@ -671,12 +825,39 @@ export function DataGrid<T>({
                   </th>
                 );
               })}
+              {renderDetails ? (
+                <th
+                  scope="col"
+                  role="columnheader"
+                  className="sticky top-0 z-10 border-b border-border bg-surface"
+                >
+                  <span className="sr-only">{labels.openRow?.("") ?? ""}</span>
+                </th>
+              ) : null}
             </tr>
           </thead>
           <tbody>{body}</tbody>
         </table>
       </div>
     </div>
+  );
+}
+
+/** Two small arrows; the one that sorts is solid. */
+function SortMark({ direction }: { direction: "up" | "down" | null }) {
+  return (
+    <svg
+      aria-hidden="true"
+      data-sort={direction ?? "none"}
+      width="9"
+      height="14"
+      viewBox="0 0 9 14"
+      className="shrink-0"
+      fill="currentColor"
+    >
+      <path d="M4.5 1 8 5.5H1z" opacity={direction === "up" ? 1 : 0.32} />
+      <path d="M4.5 13 1 8.5h7z" opacity={direction === "down" ? 1 : 0.32} />
+    </svg>
   );
 }
 
@@ -689,12 +870,18 @@ function DensityToggle({
   labels: DataGridLabels;
   onChange: (density: Density) => void;
 }) {
+  const { list, pill } = useGlide<HTMLDivElement>({
+    selector: '[aria-pressed="true"]',
+    watch: density,
+  });
   return (
     <div
+      ref={list}
       role="group"
       aria-label={labels.density}
-      className="inline-flex rounded-md border border-border-strong p-0.5"
+      className="group relative inline-flex rounded-[0.75rem] bg-tone-tint p-[3px] max-md:hidden"
     >
+      <span ref={pill} aria-hidden="true" className="n9-glide rounded-[0.5625rem] bg-surface" />
       {(["comfortable", "compact"] as const).map((option) => (
         <button
           key={option}
@@ -702,10 +889,10 @@ function DensityToggle({
           aria-pressed={density === option}
           onClick={() => onChange(option)}
           className={cn(
-            "min-h-10 rounded-sm px-3 text-xs font-semibold",
+            "relative min-h-[2.125rem] rounded-[0.5625rem] px-3 text-xs font-semibold text-fg",
             density === option
-              ? "bg-surface-inverse text-fg-inverse"
-              : "text-fg hover:bg-surface-muted",
+              ? "group-[:not([data-glide-ready])]:bg-surface"
+              : "opacity-75 hover:opacity-100",
           )}
         >
           {labels[option]}

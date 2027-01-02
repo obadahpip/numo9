@@ -2,7 +2,7 @@
 
 /**
  * Demo bar (U-07-T12): on every page of a demo organisation, in the shell's banner slot — a
- * "Demo" watermark tag over subtle diagonal stripes, what the demo is, and its three actions:
+ * "Demo" stamp on Numo9's own yellow, what the demo is, and its three actions:
  * Reset demo (confirm, then a progress bar until the sample data is back), Start my free trial
  * (name the new organisation; anonymous visitors are sent to sign up) and the Demo outbox (the
  * emails it would have sent). Nothing shows outside a demo.
@@ -81,14 +81,11 @@ function DemoBarContent({ org }: { org: string }) {
     <section
       aria-label={fm(dm.region)}
       data-demo-bar=""
-      className="demo-bar flex flex-wrap items-center gap-3 border-b border-border px-4 py-2 text-sm"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(135deg, rgba(255, 209, 0, 0.18) 0 12px, transparent 12px 24px)",
-      }}
+      data-tone="sun"
+      className="demo-bar flex flex-wrap items-center gap-x-3 gap-y-2 bg-tone-tint px-4 py-2 text-sm md:px-8"
     >
       <span
-        className="inline-block -rotate-6 rounded-sm border-2 border-fg px-2 text-xs font-bold tracking-widest uppercase"
+        className="figure inline-block -rotate-6 rounded-[0.4375rem] border-2 border-fg px-2 text-sm"
         data-demo-watermark=""
       >
         {fm(dm.tag)}
@@ -146,7 +143,7 @@ function DemoBarContent({ org }: { org: string }) {
               aria-labelledby="demo-reset-progress"
               className="h-2 w-full overflow-hidden rounded-full bg-surface-sunken"
             >
-              <div className="h-full w-1/2 animate-pulse rounded-full bg-surface-accent" />
+              <div className="h-full w-1/2 animate-pulse rounded-full bg-tone-deep" />
             </div>
           </div>
         ) : null}
@@ -194,7 +191,7 @@ function DemoBarContent({ org }: { org: string }) {
         size="md"
       >
         {outbox && outbox.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(dm.outboxEmpty)}</p>
+          <p className="n9-none">{fm(dm.outboxEmpty)}</p>
         ) : (
           <ul className="flex flex-col divide-y divide-border">
             {(outbox ?? []).map((item) => (

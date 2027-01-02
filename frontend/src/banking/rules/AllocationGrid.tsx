@@ -84,14 +84,14 @@ export function AllocationGrid({ type, rows, accounts, taxCodes, onChange }: All
       </h2>
       <p className="text-sm text-fg-muted">{fm(am.intro)}</p>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] border-collapse text-sm">
+        <table className="w-full min-w-[56rem] border-collapse text-sm">
           <thead>
             <tr className="text-left text-fg-muted">
               <th className="p-2 font-semibold">{fm(am.account)}</th>
               <th className="p-2 font-semibold">{fm(am.description)}</th>
               <th className="p-2 font-semibold">{fm(am.taxCode)}</th>
-              <th className="p-2 font-semibold">{fm(am.share)}</th>
-              <th className="p-2 text-right font-semibold">{fm(am.value)}</th>
+              <th className="w-36 p-2 font-semibold">{fm(am.share)}</th>
+              <th className="w-36 p-2 text-right font-semibold">{fm(am.value)}</th>
               <th className="p-2">
                 <span className="sr-only">{fm(am.actions)}</span>
               </th>

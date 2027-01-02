@@ -5,7 +5,9 @@ import { getFormatMessage } from "@/i18n/server";
 import { AccountantFunnel } from "@/web/funnel/accountantSteps";
 import { FunnelShell } from "@/web/funnel/FunnelShell";
 import { isWebSegment, WEB_LOCALES } from "@/web/locale";
+import { ClientsPaper } from "@/web/samples/Papers";
 import { webAlternates } from "@/web/seo/alternates";
+import { Specimen } from "@/web/ui";
 
 const messages = defineMessages({
   title: {
@@ -38,8 +40,15 @@ export default async function AccountantSignupPage({
 }) {
   const { locale } = await params;
   const segment = isWebSegment(locale) ? locale : "en";
+  const fm = await getFormatMessage();
   return (
-    <FunnelShell>
+    <FunnelShell
+      aside={
+        <Specimen tone="sun">
+          <ClientsPaper fm={fm} locale={WEB_LOCALES[segment]} />
+        </Specimen>
+      }
+    >
       <AccountantFunnel locale={WEB_LOCALES[segment]} />
     </FunnelShell>
   );

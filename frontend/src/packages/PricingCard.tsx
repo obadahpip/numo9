@@ -71,7 +71,7 @@ export function PricingCard({
               onClick={() => setInterval(value)}
               className={cn(
                 "min-h-8 rounded-full px-3 text-xs font-semibold",
-                interval === value ? "bg-surface-inverse text-fg-inverse" : "text-fg",
+                interval === value ? "bg-tone-note text-tone-ink" : "text-fg",
               )}
             >
               {value === "month" ? fm(pm.cardMonthly) : fm(pm.cardAnnual)}
@@ -103,7 +103,7 @@ export function PricingCard({
         </ul>
         <span
           aria-hidden="true"
-          className="mt-2 flex min-h-touch-target items-center justify-center rounded-md bg-surface-inverse text-sm font-bold text-fg-inverse-accent"
+          className="mt-2 flex min-h-touch-target items-center justify-center rounded-[0.8125rem] bg-surface-accent text-sm font-semibold text-fg-on-accent"
         >
           {fm(pm.cardTrial)}
         </span>

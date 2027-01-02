@@ -9,10 +9,10 @@ import { Faq } from "@/web/pricing/Faq";
 import { FeatureMatrix } from "@/web/pricing/FeatureMatrix";
 import { pricingMessages as m } from "@/web/pricing/messages";
 import { PricingView } from "@/web/pricing/PricingView";
-import { Eyebrow, Section } from "@/web/ui";
 import { webAlternates } from "@/web/seo/alternates";
 import { JsonLd } from "@/web/seo/JsonLd";
 import { breadcrumbList, faqPage, softwareApplication } from "@/web/seo/jsonld";
+import { PageHero, Section, SectionTitle } from "@/web/ui";
 
 export async function generateMetadata({
   params,
@@ -68,24 +68,14 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <JsonLd data={structured} />
-      <Section surface="mist" labelledBy="pricing-title" className="lg:pb-16">
-        <Eyebrow>{fm(m.eyebrow)}</Eyebrow>
-        <h1
-          id="pricing-title"
-          className="mt-3 text-web-display-sm font-extrabold md:text-web-display-lg"
-        >
-          {fm(m.title)}
-        </h1>
-        <p className="mt-4 max-w-2xl text-web-lead text-web-text-muted">{fm(m.lead)}</p>
-        <div className="mt-6">
-          <FoundingCounter
-            variant="pill"
-            initial={catalogue.founding}
-            locale={locale}
-            pricingHref={webPath(segment, "/pricing")}
-          />
-        </div>
-      </Section>
+      <PageHero id="pricing-title" tone="sun" title={fm(m.title)} lead={fm(m.lead)}>
+        <FoundingCounter
+          variant="pill"
+          initial={catalogue.founding}
+          locale={locale}
+          pricingHref={webPath(segment, "/pricing")}
+        />
+      </PageHero>
       <Section labelledBy="pricing-packages" className="lg:pt-12">
         <h2 id="pricing-packages" className="sr-only">
           {fm(m.packagesHeading)}
@@ -101,13 +91,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         />
       </Section>
       <Section surface="mist" labelledBy="pricing-matrix">
-        <h2
-          id="pricing-matrix"
-          className="text-web-display-sm font-extrabold md:text-web-display-md"
-        >
-          {fm(m.matrixTitle)}
-        </h2>
-        <p className="mt-3 max-w-2xl text-lg text-web-text-muted">{fm(m.matrixLead)}</p>
+        <SectionTitle id="pricing-matrix">{fm(m.matrixTitle)}</SectionTitle>
+        <p className="mt-4 max-w-2xl text-web-lead text-web-text-muted">{fm(m.matrixLead)}</p>
         {/* Phones: the matrix scrolls sideways in its own box (long package names, +30 % French). */}
         <div className="mt-8 overflow-x-auto lg:overflow-visible">
           <FeatureMatrix matrix={catalogue.feature_matrix} />

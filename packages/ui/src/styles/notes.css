@@ -1,0 +1,388 @@
+/*
+ * The notes (Z-03): five light banknotes in a row, one per product. The one you open grows in
+ * place, its paper slides up from under the edge and its engraving turns; the others step back.
+ * And the tickets: what is due next, in a strip that gives like rubber past its ends.
+ */
+
+@layer components {
+  /* ---- the strip of notes ------------------------------------------------------------------ */
+
+  .n9-strip {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .n9-strip-note {
+    --n9-strip-open: 3.1;
+    position: relative;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    block-size: 15.125rem;
+    border-radius: 1.125rem;
+    background-color: var(--n9-tone-note);
+    color: var(--n9-tone-ink);
+    overflow: hidden;
+    box-shadow:
+      0 0 0 5px var(--n9-surface),
+      0 14px 26px -16px rgb(17 17 17 / 17%);
+    transition:
+      flex-grow var(--n9-motion-duration-grow) var(--n9-motion-easing-grow),
+      block-size var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  .n9-strip-note[data-open="true"] {
+    flex-grow: var(--n9-strip-open);
+  }
+
+  .n9-strip-note::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--n9-surface);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--n9-motion-duration-dim) ease;
+  }
+
+  @media (hover: hover) {
+    .n9-strip:hover .n9-strip-note[data-open="false"]:not(:hover)::after {
+      opacity: 0.5;
+    }
+  }
+
+  .n9-strip:focus-within .n9-strip-note:not(:focus-within, :hover)::after {
+    opacity: 0.5;
+  }
+
+  .n9-strip-note > .n9-rosette {
+    inset-inline-end: -4.375rem;
+    inset-block-end: -5.25rem;
+    inline-size: 15.625rem;
+    block-size: 15.625rem;
+    transition: transform 800ms var(--n9-motion-easing-out);
+  }
+
+  .n9-strip-note[data-open="true"] > .n9-rosette {
+    transform: scale(1.35) rotate(40deg);
+  }
+
+  /* The whole note is the target. */
+  .n9-strip-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 1.125rem;
+    cursor: pointer;
+  }
+
+  .n9-strip-hit:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -6px;
+  }
+
+  .n9-strip-head {
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    font-size: 1.125rem;
+    white-space: nowrap;
+  }
+
+  .n9-strip-head > svg {
+    flex: none;
+  }
+
+  .n9-strip-face {
+    position: absolute;
+    inset-block-start: 3.625rem;
+    inset-inline-start: 1rem;
+    inline-size: 9.5rem;
+    max-inline-size: calc(100% - 2rem);
+  }
+
+  /* The paper slides up out of the note. Closed, it is out of reach of the keyboard as well. */
+  .n9-strip-paper {
+    position: absolute;
+    z-index: 2;
+    inset-block: 1rem 0;
+    inset-inline-end: 1rem;
+    inline-size: 17.25rem;
+    padding: 0.5rem 1rem 0;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--n9-surface);
+    color: var(--n9-text);
+    box-shadow: 0 10px 24px -10px rgb(17 17 17 / 20%);
+    transform: translateY(106%);
+    visibility: hidden;
+    transition:
+      transform 240ms var(--n9-motion-easing-out),
+      visibility 0s 240ms;
+  }
+
+  .n9-strip-note[data-open="true"] .n9-strip-paper {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 560ms var(--n9-motion-easing-out) 70ms,
+      visibility 0s;
+  }
+
+  /* A small laptop: the words and the paper of the open note both give a little. */
+  @media (80rem <= width < 90rem) {
+    .n9-strip-face {
+      inline-size: 8.5rem;
+    }
+
+    .n9-strip-paper {
+      inline-size: 14rem;
+    }
+  }
+
+  /* Side by side needs room: below it the notes stack, and the open one grows downwards. */
+  @media (width < 80rem) {
+    .n9-strip {
+      flex-direction: column;
+    }
+
+    .n9-strip-note {
+      flex: none;
+      block-size: 4.75rem;
+    }
+
+    .n9-strip-note[data-open="true"] {
+      block-size: 15.125rem;
+    }
+
+    .n9-strip-head {
+      inset-block-start: 1.5rem;
+    }
+
+    .n9-strip-face {
+      inset-block-start: 0.9375rem;
+      inset-inline: auto 1rem;
+      inline-size: auto;
+      max-inline-size: 60%;
+      text-align: end;
+    }
+
+    .n9-strip-note[data-open="false"] .n9-strip-caption {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .n9-strip-note[data-open="true"] .n9-strip-face {
+      inset-block-start: 4.25rem;
+      inset-inline: 1rem auto;
+      max-inline-size: 40%;
+      text-align: start;
+    }
+
+    .n9-strip-paper {
+      inline-size: min(21.25rem, 52%);
+    }
+  }
+
+  @media (width < 48rem) {
+    .n9-strip-note[data-open="true"] {
+      block-size: 24.75rem;
+    }
+
+    .n9-strip-note[data-open="true"] .n9-strip-face {
+      max-inline-size: calc(100% - 2rem);
+    }
+
+    .n9-strip-paper {
+      inset-block-start: 9.375rem;
+      inset-inline: 0.75rem;
+      inline-size: auto;
+    }
+  }
+
+  /* ---- tickets ------------------------------------------------------------------------------ */
+
+  .n9-rail {
+    position: relative;
+    overflow: clip visible;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .n9-rail[data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  .n9-rail[data-locked="true"] {
+    z-index: 31;
+    cursor: default;
+  }
+
+  .n9-rail-track {
+    display: flex;
+    gap: 0.625rem;
+    inline-size: max-content;
+    will-change: transform;
+  }
+
+  /*
+   * A ticket is a sheet of 20.375 × 16.25 rem seen through a window of 12.75 × 7.75 rem. Opened,
+   * the window widens to the whole sheet around the same words.
+   */
+  .n9-ticket {
+    position: relative;
+    flex: none;
+    inline-size: 12.75rem;
+    block-size: 7.75rem;
+  }
+
+  .n9-ticket[data-open="true"] {
+    z-index: 2;
+    filter: drop-shadow(0 20px 30px rgb(17 17 17 / 15%));
+  }
+
+  .n9-ticket-sheet {
+    scroll-margin-block: 5rem 1.5rem;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: -4.25rem;
+    inline-size: 20.375rem;
+    block-size: 16.25rem;
+    background-color: var(--n9-tone-tint);
+    color: var(--n9-tone-ink);
+    clip-path: inset(4.25rem 7.625rem 4.25rem 0 round 1rem);
+    transition: clip-path 440ms var(--n9-motion-easing-grow);
+  }
+
+  [dir="rtl"] .n9-ticket-sheet {
+    clip-path: inset(4.25rem 0 4.25rem 7.625rem round 1rem);
+  }
+
+  .n9-ticket[data-open="true"] .n9-ticket-sheet {
+    clip-path: inset(0 0 0 0 round 1.25rem);
+  }
+
+  @media (hover: hover) {
+    .n9-ticket[data-open="false"]:hover .n9-ticket-sheet {
+      background-color: var(--n9-tone-note);
+    }
+  }
+
+  .n9-ticket-face {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 12.75rem;
+    block-size: 7.75rem;
+    padding: 0.8125rem 1rem;
+    text-align: start;
+    cursor: inherit;
+    transform: translateY(4.25rem);
+    transition: transform 440ms var(--n9-motion-easing-grow);
+  }
+
+  .n9-ticket[data-open="true"] .n9-ticket-face {
+    inline-size: 20.375rem;
+    transform: none;
+    cursor: pointer;
+  }
+
+  .n9-ticket-face:focus-visible {
+    border-radius: 0.875rem;
+    outline-offset: -5px;
+  }
+
+  .n9-ticket-close {
+    position: absolute;
+    inset-block-start: 0.6875rem;
+    inset-inline-end: 0.75rem;
+    opacity: 0;
+    filter: blur(6px);
+    pointer-events: none;
+    transition:
+      opacity 200ms ease,
+      filter 200ms ease;
+  }
+
+  .n9-ticket[data-open="true"] .n9-ticket-close {
+    opacity: 1;
+    filter: none;
+  }
+
+  .n9-ticket-more {
+    position: absolute;
+    inset-block: 8rem 1rem;
+    inset-inline: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    visibility: hidden;
+    transition: visibility 0s 440ms;
+  }
+
+  .n9-ticket[data-open="true"] .n9-ticket-more {
+    visibility: visible;
+    transition: visibility 0s;
+  }
+}
+
+@layer components {
+  /* ---- nothing here yet --------------------------------------------------------------------- */
+
+  /*
+   * An empty list says so on a light strip of its own, with the engraving at its end, instead of a
+   * grey line of text lost on the page. data-size="page": the list is all there is on the page.
+   */
+  .n9-none {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    padding: 0.875rem 6.5rem 0.875rem 1.125rem;
+    border-radius: var(--n9-radius-md);
+    background-color: var(--n9-tone-tint);
+    color: var(--n9-tone-ink);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    overflow: clip;
+  }
+
+  .n9-none::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -1.5rem;
+    inset-inline-end: -2.5rem;
+    inline-size: 9rem;
+    aspect-ratio: 1;
+    background-color: var(--n9-tone-line);
+    mask: var(--n9-engraving) center / contain no-repeat;
+  }
+
+  .n9-none[data-size="page"] {
+    display: flex;
+    align-items: center;
+    min-block-size: 9.5rem;
+    padding: 1.75rem min(20rem, 30%) 1.75rem 1.75rem;
+    border-radius: 1.375rem;
+    font-family: var(--n9-font-family-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  .n9-none[data-size="page"]::after {
+    inset-block-start: -5rem;
+    inset-inline-end: -4.5rem;
+    inline-size: 26rem;
+  }
+}

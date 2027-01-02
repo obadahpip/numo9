@@ -38,6 +38,8 @@ interface BodyProps {
   data: WidgetData;
   locale: AppLocale;
   fm: Fm;
+  /** In the colour band at the top of Home, not on a card (bank_cash, cash_in_out). */
+  hero?: boolean;
 }
 
 const money = (value: unknown, locale: AppLocale) =>
@@ -88,7 +90,7 @@ function CashInOut({ data, locale, fm }: BodyProps) {
     // Nothing moved: a plain sentence, not a chart whose axis reads "$1 / $0".
     return (
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-fg-muted">{fm(dm.noCashMoves, { months: months.length })}</p>
+        <p className="n9-none">{fm(dm.noCashMoves, { months: months.length })}</p>
         <ReportLink href={data.href} fm={fm} />
       </div>
     );
@@ -100,6 +102,11 @@ function CashInOut({ data, locale, fm }: BodyProps) {
           key: m.month,
           label: new Intl.DateTimeFormat(intlLocale(locale), {
             month: "short",
+            timeZone: "UTC",
+          }).format(new Date(`${m.start}T00:00:00Z`)),
+          title: new Intl.DateTimeFormat(intlLocale(locale), {
+            month: "long",
+            year: "numeric",
             timeZone: "UTC",
           }).format(new Date(`${m.start}T00:00:00Z`)),
         }))}
@@ -126,20 +133,41 @@ interface AgedBucket {
   amount: string;
 }
 
+/** The figure a card comes down to, over its name. */
+function Headline({ label, value, href }: { label: string; value: string; href?: string }) {
+  const body = (
+    <>
+      <span className="figure block text-2xl leading-tight underline-offset-4 group-hover:underline">
+        {value}
+      </span>
+      <span className="block text-sm text-fg-muted">{label}</span>
+    </>
+  );
+  return href ? (
+    <Link href={href} className="group block rounded-md">
+      {body}
+    </Link>
+  ) : (
+    <div>{body}</div>
+  );
+}
+
 function Aged({ data, locale, fm, side }: BodyProps & { side: "receivables" | "payables" }) {
   const buckets = (data.buckets as AgedBucket[] | undefined) ?? [];
   return (
-    <div className="flex flex-col gap-3">
-      <Figure
-        label={fm(dm.owedTotal, { side, count: Number(data.open_count ?? 0) })}
-        value={money(data.total, locale)}
-        href={data.href}
-      />
-      <Figure
-        label={fm(dm.overdue, { count: Number(data.overdue_count ?? 0) })}
-        value={money(data.overdue, locale)}
-        href={data.href}
-      />
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap gap-x-10 gap-y-3">
+        <Headline
+          label={fm(dm.owedTotal, { side, count: Number(data.open_count ?? 0) })}
+          value={money(data.total, locale)}
+          href={data.href}
+        />
+        <Headline
+          label={fm(dm.overdue, { count: Number(data.overdue_count ?? 0) })}
+          value={money(data.overdue, locale)}
+          href={data.href}
+        />
+      </div>
       <AgingBar
         buckets={buckets.map((b) => ({ key: b.key, label: b.label, amount: b.amount }))}
         locale={locale}
@@ -156,9 +184,12 @@ function Pnl({ data, locale, fm }: BodyProps) {
   const expensesCredit = Number(data.expenses ?? 0) < 0;
   return (
     <div className="flex flex-col gap-2 text-sm">
-      <p className="text-xs font-semibold text-fg-muted">
-        {fm(dm.pnlPeriod, { period: String(data.period ?? "mtd") })}
-      </p>
+      <div className="mb-1 flex flex-wrap items-end justify-between gap-x-6">
+        <Headline label={fm(dm.netProfit)} value={money(data.net, locale)} href={data.href} />
+        <p className="text-sm text-fg-muted">
+          {fm(dm.pnlPeriod, { period: String(data.period ?? "mtd") })}
+        </p>
+      </div>
       <Figure label={fm(dm.income)} value={money(data.income, locale)} href={data.href} />
       <Figure
         label={fm(dm.expenses)}
@@ -174,7 +205,6 @@ function Pnl({ data, locale, fm }: BodyProps) {
         }
         href={data.href}
       />
-      <Figure label={fm(dm.netProfit)} value={money(data.net, locale)} href={data.href} />
     </div>
   );
 }
@@ -189,7 +219,7 @@ interface Watched {
 
 function Watchlist({ data, locale, fm }: BodyProps) {
   const accounts = (data.accounts as Watched[] | undefined) ?? [];
-  if (!accounts.length) return <p className="text-sm text-fg-muted">{fm(dm.noAccounts)}</p>;
+  if (!accounts.length) return <p className="n9-none">{fm(dm.noAccounts)}</p>;
   return (
     <ul className="flex flex-col gap-1 text-sm">
       {accounts.map((a) => (
@@ -208,12 +238,16 @@ function Watchlist({ data, locale, fm }: BodyProps) {
 function Exceptions({ data, fm }: BodyProps) {
   const rows = (data.severities as { severity: string; count: number; href: string }[]) ?? [];
   return (
-    <ul className="flex flex-wrap gap-3 text-sm" data-exception-counts="">
+    <ul className="flex flex-wrap gap-2 text-sm" data-exception-counts="">
       {rows.map((row) => (
         <li key={row.severity}>
           <Link
             href={row.href}
-            className="font-medium text-fg-link underline underline-offset-2"
+            className={`n9-press flex min-h-11 items-center rounded-[0.8125rem] px-4 font-semibold ${
+              row.severity === "critical" && row.count > 0
+                ? "bg-surface-danger-subtle text-fg-danger"
+                : "bg-tone-tint text-fg hover:bg-tone-note"
+            }`}
             data-severity={row.severity}
           >
             {fm(dm.severity, { severity: row.severity, count: row.count })}
@@ -229,7 +263,9 @@ function Approvals({ data, fm }: BodyProps) {
     (data.kinds as { kind: string; label: string; count: number; href: string }[]) ?? [];
   return (
     <div className="flex flex-col gap-2 text-sm">
-      <p className="text-fg">{fm(dm.approvalsWaiting, { count: Number(data.waiting ?? 0) })}</p>
+      <p className="text-base text-fg">
+        {fm(dm.approvalsWaiting, { count: Number(data.waiting ?? 0) })}
+      </p>
       <ul className="flex flex-wrap gap-3">
         {kinds.map((k) => (
           <li key={k.kind}>
@@ -256,7 +292,7 @@ function Deadlines({ org, data, locale, fm }: BodyProps) {
   if (!items.length) {
     return (
       <div className="flex flex-col gap-2 text-sm">
-        <p className="text-fg-muted">{fm(dm.noDeadlines)}</p>
+        <p className="n9-none">{fm(dm.noDeadlines)}</p>
         <Link
           href={`/o/${org}/settings/registrations`}
           className="self-start font-medium text-fg-link underline underline-offset-2"

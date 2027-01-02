@@ -138,7 +138,7 @@ export function VersionsPanel({
           {versions.map((version) => (
             <li key={version.number}>
               <Button
-                variant={version.number === selected ? "primary" : "secondary"}
+                variant={version.number === selected ? "chosen" : "secondary"}
                 aria-pressed={version.number === selected}
                 onClick={() => setSelected(version.number)}
               >

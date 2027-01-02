@@ -111,7 +111,7 @@ export function BulkProgressDrawer({ job: initial, onClose, onFinished }: BulkPr
           aria-valuenow={job.done}
           className="h-3 w-full overflow-hidden rounded-full bg-surface-muted"
         >
-          <div className="h-full bg-surface-inverse" style={{ width: `${job.percent}%` }} />
+          <div className="h-full bg-tone-deep" style={{ width: `${job.percent}%` }} />
         </div>
         <p className="text-xs text-fg-muted">
           {fm(m.progressLabel, { done: job.done, total: job.total })}
@@ -147,7 +147,7 @@ export function BulkProgressDrawer({ job: initial, onClose, onFinished }: BulkPr
                 <Button
                   key={value || "all"}
                   size="sm"
-                  variant={outcome === value ? "primary" : "secondary"}
+                  variant={outcome === value ? "chosen" : "secondary"}
                   aria-pressed={outcome === value}
                   onClick={() => setOutcome(value)}
                 >
@@ -181,7 +181,7 @@ export function BulkProgressDrawer({ job: initial, onClose, onFinished }: BulkPr
                 </table>
               </div>
             ) : rows ? (
-              <p className="text-sm text-fg-muted">{fm(m.noResults)}</p>
+              <p className="n9-none">{fm(m.noResults)}</p>
             ) : null}
             <div className="flex flex-wrap gap-3">
               <a href={resultsCsvUrl(job.id)} className="text-sm font-semibold underline" download>

@@ -61,10 +61,10 @@ export function SavedViewChips({
             type="button"
             aria-pressed={view.id === activeId}
             onClick={() => onApply(view)}
-            className={`inline-flex min-h-8 items-center rounded-full border px-3 text-sm ${
+            className={`n9-press inline-flex min-h-8 items-center rounded-full border px-3.5 text-sm font-medium ${
               view.id === activeId
-                ? "border-surface-inverse bg-surface-inverse text-fg-inverse"
-                : "border-border text-fg"
+                ? "border-tone-line bg-tone-note text-tone-ink"
+                : "border-border bg-surface text-fg hover:border-tone-line"
             }`}
           >
             {view.name}

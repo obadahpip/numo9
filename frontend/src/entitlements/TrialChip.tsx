@@ -83,8 +83,8 @@ export function trialTone(days: number): TrialTone {
 }
 
 const TONES: Record<TrialTone, string> = {
-  neutral: "border-border-strong bg-surface text-fg",
-  warning: "border-border-strong bg-surface-warning-subtle text-fg-warning",
+  neutral: "border-transparent bg-surface text-fg",
+  warning: "border-transparent bg-surface-warning-subtle text-fg-warning",
   danger: "border-border-danger bg-surface-danger-subtle text-fg-danger",
 };
 
@@ -115,7 +115,7 @@ export function TrialChip() {
         data-trial-chip={tone}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className={`inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-bold ${TONES[tone]}`}
+        className={`inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-bold max-md:order-last max-md:ms-2 max-md:mb-2 ${TONES[tone]}`}
       >
         {fm(messages.chip, { days })}
       </button>
@@ -162,7 +162,7 @@ export function TrialChip() {
           {data.viewer.can_change_package ? (
             <a
               href={orgModuleUrl(org, "settings/subscription")}
-              className="inline-flex min-h-touch-target items-center justify-center rounded-md bg-surface-inverse px-4 text-sm font-bold text-fg-inverse"
+              className="n9-press inline-flex min-h-touch-target items-center justify-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
             >
               {fm(messages.choose)}
             </a>

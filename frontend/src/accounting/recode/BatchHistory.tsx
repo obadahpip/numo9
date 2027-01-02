@@ -91,7 +91,7 @@ export function BatchHistory({ org, refresh = 0 }: { org: string; refresh?: numb
       {batches === null ? (
         <p className="text-sm text-fg-muted">{fm(rm.loading)}</p>
       ) : batches.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(rm.noHistory)}</p>
+        <p className="n9-none">{fm(rm.noHistory)}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

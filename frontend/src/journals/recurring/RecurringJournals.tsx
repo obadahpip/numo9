@@ -157,9 +157,9 @@ export function RecurringJournals({ org, initial }: Readonly<{ org: string; init
   };
 
   return (
-    <div className="flex flex-col gap-6 p-4">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(rm.title)}</h1>
+        <h1 className="page-title">{fm(rm.title)}</h1>
         <Button onClick={() => setEditing("new")}>{fm(rm.add)}</Button>
       </div>
       {items && items.length === 0 && editing === null ? (
@@ -417,7 +417,7 @@ export function RecurringEditor({
               {previewError}
             </p>
           ) : dates && dates.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(rm.noDates)}</p>
+            <p className="n9-none">{fm(rm.noDates)}</p>
           ) : (
             <ol className="mt-1 flex flex-wrap gap-2 text-sm" aria-live="polite">
               {(dates ?? []).map((day) => (

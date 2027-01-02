@@ -1,5 +1,6 @@
 "use client";
 
+import { Rosette } from "@numo9/ui/craft";
 import { useId, useMemo, useState } from "react";
 
 import { defineMessages, useFormatMessage } from "@/i18n";
@@ -118,21 +119,23 @@ export function Recommender({
     <section
       aria-labelledby={`${id}-title`}
       data-testid="recommender"
-      className="rounded-web-card border-2 border-web-text bg-web-sun-soft p-6 md:p-8"
+      data-tone="sun"
+      className="relative overflow-clip rounded-web-card bg-tone-tint p-6 md:p-9"
     >
-      <h2 id={`${id}-title`} className="text-2xl font-extrabold">
+      <Rosette className="-end-40 -bottom-80 size-[34rem] opacity-60" />
+      <h2 id={`${id}-title`} className="site-title relative text-3xl">
         {fm(messages.title)}
       </h2>
-      <p className="mt-2 text-web-text-muted">{fm(messages.lead)}</p>
-      <div className="mt-5 grid gap-4 md:grid-cols-3">
+      <p className="relative mt-2 text-lg">{fm(messages.lead)}</p>
+      <div className="relative mt-6 grid gap-x-8 gap-y-5 md:grid-cols-3">
         {QUESTIONS.map((question) => (
           <fieldset key={question}>
-            <legend className="font-semibold">{fm(messages[question])}</legend>
+            <legend className="text-lg leading-snug font-semibold">{fm(messages[question])}</legend>
             <div className="mt-2 flex gap-2">
               {[true, false].map((value) => (
                 <label
                   key={String(value)}
-                  className={`inline-flex min-h-11 min-w-20 cursor-pointer items-center justify-center rounded-full border-2 px-4 font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-web-focus ${answers[question] === value ? "border-web-text bg-web-ink text-web-text-on-ink" : "border-web-text bg-web-paper"}`}
+                  className={`n9-press inline-flex min-h-12 min-w-22 cursor-pointer items-center justify-center rounded-md px-5 text-lg font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-web-focus ${answers[question] === value ? "bg-web-sun inset-ring-2 inset-ring-web-text" : "bg-web-paper hover:bg-tone-note"}`}
                 >
                   <input
                     type="radio"
@@ -148,16 +151,18 @@ export function Recommender({
           </fieldset>
         ))}
       </div>
-      <div aria-live="polite" data-testid="recommendation" className="mt-5 min-h-12">
+      <div
+        aria-live="polite"
+        data-testid="recommendation"
+        className="relative mt-6 min-h-12 text-lg"
+      >
         {!complete ? (
           <p className="text-web-text-muted">{fm(messages.pending)}</p>
         ) : !suggestion || !pkg ? (
           <p className="font-semibold">{fm(messages.none)}</p>
         ) : (
-          <div className="rounded-lg bg-web-ink p-4 text-web-text-on-ink">
-            <p className="text-lg font-bold text-web-accent-on-ink">
-              {fm(messages.result, { package: pkg.name })}
-            </p>
+          <div className="n9-unmask rounded-2xl bg-web-paper p-5 md:p-6">
+            <p className="site-title text-2xl">{fm(messages.result, { package: pkg.name })}</p>
             <p className="mt-1">
               {suggestion.covers
                 ? fm(messages.resultBody, {
@@ -176,7 +181,7 @@ export function Recommender({
             </p>
             <a
               href={`#package-${pkg.code}`}
-              className="mt-2 inline-flex min-h-11 items-center font-semibold text-web-text-on-ink underline focus-visible:outline-2 focus-visible:outline-web-focus-on-ink"
+              className="mt-2 inline-flex min-h-11 items-center font-semibold underline"
             >
               {fm(messages.seeCard, { package: pkg.name })}
             </a>

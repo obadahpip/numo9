@@ -129,7 +129,7 @@ export function ImpactPanel({
     <section
       aria-labelledby="cca-impact-heading"
       aria-live="polite"
-      className="flex flex-col gap-2 rounded-md border border-border-accent p-4"
+      className="flex max-w-2xl flex-col gap-2 rounded-lg bg-tone-tint p-4"
       data-testid="cca-impact"
     >
       <h2 id="cca-impact-heading" className="text-lg font-semibold">
@@ -359,7 +359,7 @@ function ScheduleGrid({
         <tbody>
           {data.rows.map((row) => (
             <tr key={row.class_no} className="border-t border-border" data-class={row.class_no}>
-              <th scope="row" className="py-2 text-start align-top">
+              <th scope="row" className="min-w-56 py-2 text-start align-top">
                 <span className="font-semibold">{row.class_no}</span>
                 <span className="block text-xs font-normal text-fg-muted">{row.description}</span>
               </th>
@@ -733,9 +733,7 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
     return (
       <div className="flex flex-col gap-4" data-cca-missing="">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">
-            {fm(m.emptyHeading, { year })}
-          </h1>
+          <h1 className="page-title">{fm(m.emptyHeading, { year })}</h1>
           <nav aria-label={fm(m.yearNav)} className="flex items-center gap-2">
             <Link href={`/o/${org}/tax/cca/${year - 1}`} className={yearLink}>
               {year - 1}
@@ -753,7 +751,7 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
             <Link
               key="assets"
               href={`/o/${org}/accounting/fixed-assets`}
-              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+              className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
             >
               {fm(m.emptyAction)}
             </Link>,
@@ -782,9 +780,7 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
       <div className="flex flex-col gap-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-fg">
-              {fm(m.title, { date: day(data.year.end) })}
-            </h1>
+            <h1 className="page-title">{fm(m.title, { date: day(data.year.end) })}</h1>
             <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
             <p className="text-sm">
               {fm(m.year, {
@@ -821,7 +817,7 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
           </span>
         </header>
         {notice ? (
-          <p role="status" className="rounded-md bg-surface-inverse p-3 text-fg-inverse">
+          <p role="status" className="rounded-md bg-tone-note p-3 text-tone-ink">
             {notice.text}
             {notice.journal ? (
               <Link className="ms-2 underline" href={journalUrl(org, notice.journal)}>
@@ -857,11 +853,11 @@ export function CcaScheduleScreen({ org, year }: { org: string; year: number }) 
           </p>
         ) : null}
         {data.rows.length === 0 ? (
-          <p role="status" className="text-fg-muted">
+          <p role="status" className="n9-none" data-size="page">
             {fm(m.empty)}
           </p>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+          <div className="grid gap-6 min-[1536px]:grid-cols-[1fr_22rem]">
             <div className="flex flex-col gap-3 overflow-x-auto">
               <ScheduleGrid
                 data={data}

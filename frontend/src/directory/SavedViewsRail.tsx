@@ -47,7 +47,7 @@ export function SavedViewsRail(props: SavedViewsRailProps) {
       data-saved-views=""
       className="flex w-full shrink-0 flex-col gap-1 md:w-56"
     >
-      <h2 id={headingId} className="px-2 text-xs font-bold tracking-wide text-fg-muted uppercase">
+      <h2 id={headingId} className="px-2 text-xs font-semibold text-fg-muted">
         {t(m.viewsTitle)}
       </h2>
       <ul className="flex flex-col gap-0.5">
@@ -152,9 +152,9 @@ function RailButton({
       aria-current={active ? "true" : undefined}
       onClick={onClick}
       className={
-        "min-h-touch-target w-full rounded-md px-2 text-start text-sm " +
+        "min-h-touch-target w-full rounded-md px-3 text-start text-sm " +
         (active
-          ? "border-s-4 border-border-accent bg-surface-accent-subtle font-semibold text-fg"
+          ? "bg-tone-note font-semibold text-tone-ink"
           : "text-fg-muted hover:bg-surface-subtle hover:text-fg")
       }
     >

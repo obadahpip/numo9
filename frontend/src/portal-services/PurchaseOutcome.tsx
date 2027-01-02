@@ -118,7 +118,7 @@ export function PurchaseOutcome({
         aria-live="polite"
         className={`flex max-w-xl flex-col gap-2 rounded-lg border p-5 ${tone}`}
       >
-        <h1 className="text-xl font-extrabold">{title}</h1>
+        <h1 className="page-title">{title}</h1>
         {body}
       </section>
     </div>

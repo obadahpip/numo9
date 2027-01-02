@@ -6,12 +6,12 @@ import { useEffect, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 
 import type { Founding } from "../catalogue/types";
+import { FoundingPlaces } from "./FoundingPlaces";
 import { foundingMessages as fm_ } from "./messages";
 
 /** U-08's public counter, read again in the browser (same origin; the API caches it 30 s). */
 export const FOUNDING_URL = "/api/v1/public/founding";
 export const FOUNDING_REFRESH_MS = 60_000;
-const STAR = "★";
 
 export interface CounterValue {
   total: number;
@@ -30,8 +30,8 @@ export function counterFrom(body: unknown): CounterValue | null {
 
 /**
  * Founding offer counter (Q-01-T12): "412 of 1,000 founding places left" (fr-CA, X-03-T08: "Il reste
- * 734 places sur 1 000", ICU plural — "Il reste 1 place sur 1 000") with a bar of the places
- * taken, rendered on the server from the public catalogue (U-08 value) and refreshed in the
+ * 734 places sur 1 000", ICU plural — "Il reste 1 place sur 1 000") under a field with one square
+ * per place, the taken ones faded (Z-03), rendered on the server from the public catalogue (U-08 value) and refreshed in the
  * browser every minute from `GET /api/v1/public/founding` — a failed refresh keeps the shown
  * value. At 0 it switches to the closed state "Founding offer complete" and the strategy hook (a
  * link to the current packages; the client's later marketing plan replaces it, U-08 hooks).
@@ -83,8 +83,7 @@ export function FoundingCounter({
 
   const number = (n: number) => new Intl.NumberFormat(locale).format(n);
   const total = number(value.total);
-  const taken =
-    value.total > 0 ? Math.round(((value.total - value.remaining) / value.total) * 100) : 100;
+  const taken = value.total - value.remaining;
   const headline = value.complete
     ? fm(fm_.complete)
     : fm(fm_.remaining, { remaining: value.remaining, total }); // # formats it (X-03-T08)
@@ -95,70 +94,49 @@ export function FoundingCounter({
         data-testid="founding-counter"
         data-remaining={value.remaining}
         aria-live="polite"
-        className="inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-full bg-web-ink px-5 py-2 text-sm font-bold text-web-accent-on-ink"
+        className="inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-2xl bg-web-sun px-5 py-2 font-semibold text-web-text-on-sun"
       >
-        <span aria-hidden="true">{STAR}</span>
         <span>{headline}</span>
         {value.complete ? (
-          <Link href={pricingHref} className="font-semibold text-web-text-on-ink underline">
+          <Link href={pricingHref} className="underline">
             {fm(fm_.closedHook)}
           </Link>
         ) : (
-          <span className="font-normal text-web-text-on-ink-muted">
-            {fm(fm_.pillBody, { total })}
-          </span>
+          <span className="font-normal">{fm(fm_.pillBody, { total })}</span>
         )}
       </p>
     );
   }
 
   return (
-    <div
-      data-testid="founding-counter"
-      data-remaining={value.remaining}
-      className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end"
-    >
-      <div>
-        <p className="text-web-eyebrow font-bold tracking-[0.08em] text-web-accent-on-ink uppercase">
-          {fm(fm_.eyebrow)}
-        </p>
-        <h2
-          id="founding-title"
-          aria-live="polite"
-          className="mt-3 text-web-display-sm font-extrabold md:text-web-display-md"
-        >
-          {headline}
-        </h2>
-        <p className="mt-3 text-lg text-web-text-on-ink-muted">
-          {value.complete ? fm(fm_.completeBody, { total }) : fm(fm_.body, { total })}
-        </p>
-        {value.complete ? (
-          <Link
-            href={pricingHref}
-            className="mt-4 inline-flex min-h-11 items-center font-semibold text-web-accent-on-ink underline"
-          >
-            {fm(fm_.closedHook)}
-          </Link>
-        ) : null}
-      </div>
+    <div data-testid="founding-counter" data-remaining={value.remaining}>
       {value.complete ? null : (
-        <div className="w-full md:w-[26rem]">
-          <div
-            role="meter"
-            aria-label={fm(fm_.meterLabel)}
-            aria-valuemin={0}
-            aria-valuemax={value.total}
-            aria-valuenow={value.total - value.remaining}
-            aria-valuetext={fm(fm_.meterText, { taken: value.total - value.remaining, total })}
-            className="h-3.5 overflow-hidden rounded-full bg-neutral-800"
-          >
-            <div className="h-full rounded-full bg-web-sun" style={{ width: `${taken}%` }} />
-          </div>
-          <p className="mt-2 text-end text-sm text-web-text-on-ink-muted">
-            {fm(fm_.meterText, { taken: value.total - value.remaining, total })}
-          </p>
-        </div>
+        <FoundingPlaces
+          total={value.total}
+          taken={taken}
+          label={fm(fm_.meterLabel)}
+          text={fm(fm_.meterText, { taken, total })}
+          locale={locale}
+        />
       )}
+      <h2
+        id="founding-title"
+        aria-live="polite"
+        className={`site-title text-2xl ${value.complete ? "" : "mt-5"}`}
+      >
+        {headline}
+      </h2>
+      <p className="mt-1.5 text-lg text-web-text-muted">
+        {value.complete ? fm(fm_.completeBody, { total }) : fm(fm_.body, { total })}
+      </p>
+      {value.complete ? (
+        <Link
+          href={pricingHref}
+          className="mt-3 inline-flex min-h-11 items-center font-semibold underline"
+        >
+          {fm(fm_.closedHook)}
+        </Link>
+      ) : null}
     </div>
   );
 }

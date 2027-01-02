@@ -259,7 +259,7 @@ export function StatementImportWizard({
         </Link>
       </nav>
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(imp.title)}</h1>
+        <h1 className="page-title">{fm(imp.title)}</h1>
         {account ? <p className="text-sm font-semibold text-fg">{account.display_name}</p> : null}
         <p className="text-sm text-fg-muted">{fm(imp.intro)}</p>
       </header>
@@ -273,7 +273,9 @@ export function StatementImportWizard({
               aria-current={step === n ? "step" : undefined}
               className={[
                 "rounded-full border px-3 py-1",
-                step === n ? "border-fg font-semibold text-fg" : "border-border text-fg-muted",
+                step === n
+                  ? "border-transparent bg-tone-note font-semibold text-tone-ink"
+                  : "border-border bg-surface text-fg-muted",
                 skipped ? "line-through" : "",
               ].join(" ")}
             >
@@ -314,7 +316,7 @@ export function StatementImportWizard({
             onDrop={onDrop}
             className={[
               "flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-10 text-center",
-              dragging ? "border-fg bg-surface-accent" : "border-border",
+              dragging ? "border-tone-deep bg-tone-note" : "border-border",
             ].join(" ")}
           >
             <p className="text-base font-semibold text-fg">{fm(imp.dropTitle)}</p>
@@ -577,7 +579,7 @@ export function StatementImportWizard({
             {finished ? (
               <Link
                 href={`/o/${org}/banking/${accountId}`}
-                className="rounded-md bg-surface-accent px-4 py-2 text-sm font-semibold text-fg"
+                className="n9-press rounded-[0.8125rem] bg-surface-accent px-4 py-2 text-sm font-semibold text-fg hover:bg-surface-accent-hover"
               >
                 {fm(imp.viewAccount)}
               </Link>
@@ -630,7 +632,7 @@ function LinesTable({
   day: (value: string | null) => string;
 }) {
   const fm = useFormatMessage();
-  if (total === 0) return <p className="p-4 text-sm text-fg-muted">{fm(imp.noLines)}</p>;
+  if (total === 0) return <p className="n9-none">{fm(imp.noLines)}</p>;
   return (
     <div className="flex flex-col gap-2">
       {lines.length < total ? (

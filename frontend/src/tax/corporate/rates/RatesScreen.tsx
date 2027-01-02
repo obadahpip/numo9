@@ -52,8 +52,8 @@ function RatesTable({
   const money = useMoney();
   const day = useDay();
   return (
-    <div className="relative overflow-x-auto" data-table-scroll="">
-      <table className="w-full text-sm" data-testid="rates-table">
+    <div className="relative overflow-x-auto" data-table-scroll="" tabIndex={0}>
+      <table className="w-full min-w-[64rem] text-sm" data-testid="rates-table">
         <thead>
           <tr className="text-fg-muted">
             {[
@@ -273,7 +273,7 @@ function ProposalsList({
       <h2 id="rate-proposals" className="text-lg font-semibold">
         {fm(m.proposalsTitle)}
       </h2>
-      {proposals.length === 0 ? <p className="text-sm">{fm(m.noProposals)}</p> : null}
+      {proposals.length === 0 ? <p className="n9-none">{fm(m.noProposals)}</p> : null}
       <ul className="flex flex-col gap-2">
         {proposals.map((proposal) => (
           <li key={proposal.id} className="rounded-md border border-border p-3 text-sm">
@@ -425,14 +425,12 @@ export function RatesScreen({ mode, org }: { mode: Mode; org?: string }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(mode === "platform" ? m.platformTitle : m.orgTitle)}
-        </h1>
+        <h1 className="page-title">{fm(mode === "platform" ? m.platformTitle : m.orgTitle)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         <p className="text-sm text-fg-warning">{fm(m.clientToConfirm)}</p>
       </header>
       {notice ? (
-        <p role="status" className="rounded-md bg-surface-inverse p-3 text-fg-inverse">
+        <p role="status" className="rounded-md bg-tone-note p-3 text-tone-ink">
           {notice}
         </p>
       ) : null}

@@ -179,7 +179,7 @@ function CodeTree({
   onDropIds: (ids: string[], code: string) => void;
 }) {
   const fm = useFormatMessage();
-  if (sections.length === 0) return <p className="text-sm text-fg-muted">{fm(m.noCodes)}</p>;
+  if (sections.length === 0) return <p className="n9-none">{fm(m.noCodes)}</p>;
   const schedules = [...new Set(sections.map((s) => s.schedule))];
   function onDrop(event: DragEvent<HTMLButtonElement>, code: string) {
     event.preventDefault();
@@ -325,7 +325,7 @@ export function GifiMapper({
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -368,7 +368,9 @@ export function GifiMapper({
               {fm(m.effectiveHint)}
             </p>
             {shown.length === 0 ? (
-              <p className="text-fg-muted">{fm(m.noAccounts)}</p>
+              <p className="n9-none" data-size="page">
+                {fm(m.noAccounts)}
+              </p>
             ) : (
               <div className="relative overflow-x-auto" data-table-scroll="">
                 <table className="w-full text-sm">

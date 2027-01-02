@@ -533,7 +533,7 @@ export function DocumentLines({
       id: "quantity",
       header: labels.quantity,
       kind: "custom",
-      width: 88,
+      width: 80,
       render: ({ id, label, value, onChange: set, onKeyDown, line, invalid: bad }) => {
         const typed = unknown[line.id];
         const message = typed && labels.unknownUnit ? labels.unknownUnit(typed) : "";
@@ -563,7 +563,7 @@ export function DocumentLines({
       },
     },
     ...unitColumns,
-    { id: "unitPrice", header: labels.unitPrice, kind: "money", width: 120 },
+    { id: "unitPrice", header: labels.unitPrice, kind: "money", width: 108 },
     {
       id: "discount",
       header: labels.discount,
@@ -617,7 +617,7 @@ export function DocumentLines({
       id: "account",
       header: labels.account,
       kind: "custom",
-      width: 220,
+      width: 200,
       render: ({ id, label, value, onChange: set, onKeyDown, invalid: bad }) => (
         <AccountPicker
           id={id}
@@ -640,7 +640,7 @@ export function DocumentLines({
       id: "taxCode",
       header: labels.taxCode,
       kind: "custom",
-      width: 200,
+      width: 188,
       render: ({ id, label, value, onChange: set, onKeyDown, line, index, invalid: bad }) => {
         const why = taxWhy[line.id];
         const account = (line as DocumentGridLine).account;
@@ -670,7 +670,7 @@ export function DocumentLines({
             {taxAuto[line.id] && labels.taxAuto ? (
               <span
                 data-tax-auto=""
-                className="mt-2 inline-flex shrink-0 items-center rounded-sm bg-surface-muted px-1 text-[10px] font-semibold text-fg-muted uppercase"
+                className="mt-2.5 inline-flex shrink-0 items-center rounded-full bg-tone-tint px-1.5 text-[0.6875rem] font-semibold text-tone-ink"
               >
                 {labels.taxAuto}
               </span>
@@ -709,11 +709,11 @@ export function DocumentLines({
       id: "taxAmount",
       header: labels.taxAmount,
       kind: "money",
-      width: 112,
+      width: 104,
       readOnly: true,
       total: true,
     },
-    { id: "amount", header: labels.amount, kind: "money", width: 128, readOnly: true, total: true },
+    { id: "amount", header: labels.amount, kind: "money", width: 116, readOnly: true, total: true },
   ];
 
   const visibleColumns = bank

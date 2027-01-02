@@ -71,7 +71,7 @@ describe("OverviewPage (D-09-T06)", () => {
     page("sales");
     const overdue = screen.getByRole("link", { name: "Overdue: 3 invoices, $4,275.25" });
     expect(overdue).toHaveAttribute("href", "#overdue");
-    expect(overdue).toHaveClass("border-border-danger");
+    expect(overdue).toHaveAttribute("data-attention", "true");
     expect(within(overdue).getByText("3")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /invoices/ })).toHaveLength(4);
   });
@@ -79,7 +79,7 @@ describe("OverviewPage (D-09-T06)", () => {
   it("renders zero tiles as 0 and $0.00, never blank, without the attention accent", () => {
     render(<OverviewTiles tiles={emptyTiles} locale="en-CA" tileLabel={tileLabel} />);
     const overdue = screen.getByRole("link", { name: "Overdue: 0 invoices, $0.00" });
-    expect(overdue).not.toHaveClass("border-border-danger");
+    expect(overdue).not.toHaveAttribute("data-attention");
     expect(screen.getAllByText("$0.00")).toHaveLength(4);
   });
 
@@ -162,7 +162,7 @@ describe("AgingBar (D-09-T06)", () => {
       "31_60",
       "over_90",
     ]);
-    expect((segments[1] as HTMLElement).style.width).toBe(`${(2400 / 18400) * 100}%`);
+    expect(Number((segments[1] as HTMLElement).style.flexGrow)).toBeCloseTo(2400 / 18400, 6);
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
     expect(screen.getByRole("link", { name: /Over 90 days/ })).toHaveAttribute("href", "#over_90");
     expect(screen.getByText("61–90 days").closest("li")).toHaveTextContent("$0.00");

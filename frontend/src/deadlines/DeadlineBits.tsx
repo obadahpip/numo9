@@ -5,7 +5,7 @@
  * **and** an icon (never colour alone), a status badge whose text names the state, the risk
  * badge [E3] and the legend.
  */
-import { Badge, type BadgeTone, cn } from "@numo9/ui";
+import { Badge, type BadgeTone, cn, type Tone } from "@numo9/ui";
 
 import type { FormatMessage } from "@/i18n";
 
@@ -35,15 +35,15 @@ export const GROUP_OF: Record<DeadlineType, TypeGroup> = {
   custom: "custom",
 };
 
-/** Icon and colour bar of each group (the legend's order). */
-export const GROUP_STYLE: Record<TypeGroup, { icon: string; bar: string }> = {
-  sales_tax: { icon: "◆", bar: "border-blue-700" },
-  qst: { icon: "◇", bar: "border-blue-800" },
-  payroll: { icon: "●", bar: "border-green-700" },
-  corporate: { icon: "▲", bar: "border-amber-700" },
-  slips: { icon: "■", bar: "border-red-700" },
-  engagement: { icon: "★", bar: "border-neutral-900" },
-  custom: { icon: "✎", bar: "border-neutral-500" },
+/** Icon and colour of each group (the legend's order): the tone of the product it comes from. */
+export const GROUP_STYLE: Record<TypeGroup, { icon: string; tone: Tone }> = {
+  sales_tax: { icon: "◆", tone: "violet" },
+  qst: { icon: "◇", tone: "violet" },
+  payroll: { icon: "●", tone: "blue" },
+  corporate: { icon: "▲", tone: "gold" },
+  slips: { icon: "■", tone: "rose" },
+  engagement: { icon: "★", tone: "green" },
+  custom: { icon: "✎", tone: "slate" },
 };
 
 export const GROUPS = Object.keys(GROUP_STYLE) as TypeGroup[];
@@ -110,10 +110,8 @@ export function Chip({
         date: dateText,
         status: statusText(t, deadline.status),
       })}
-      className={cn(
-        "flex w-full items-center gap-1 truncate rounded border border-s-4 border-border bg-surface px-1 py-0.5 text-start text-xs text-fg hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-border-focus",
-        style.bar,
-      )}
+      data-tone={style.tone}
+      className="flex w-full items-center gap-1 truncate rounded-sm bg-tone-note px-1.5 py-1 text-start text-xs text-tone-ink hover:bg-tone-line focus-visible:outline-2 focus-visible:outline-border-focus"
     >
       <TypeIcon type={deadline.type} />
       <span className="truncate">{deadline.organisation.name}</span>
@@ -128,18 +126,23 @@ export function Chip({
 
 export function Legend({ t }: { t: FormatMessage }) {
   return (
-    <section aria-labelledby="deadlines-legend" className="rounded border border-border p-2">
+    <section
+      aria-labelledby="deadlines-legend"
+      className="rounded-lg border border-border bg-surface p-4"
+    >
       <h2 id="deadlines-legend" className="text-xs font-semibold text-fg-muted">
         {t(m.legend)}
       </h2>
       <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg">
         {GROUPS.map((group) => (
-          <li key={group} className="flex items-center gap-1">
+          <li key={group} className="flex items-center gap-1.5">
             <span
               aria-hidden="true"
-              className={cn("inline-block h-3 border-s-4", GROUP_STYLE[group].bar)}
-            />
-            <span aria-hidden="true">{GROUP_STYLE[group].icon}</span>
+              data-tone={GROUP_STYLE[group].tone}
+              className="inline-flex size-5 items-center justify-center rounded-sm bg-tone-note text-tone-ink"
+            >
+              {GROUP_STYLE[group].icon}
+            </span>
             {t(m[`group_${group}`])}
           </li>
         ))}

@@ -179,7 +179,7 @@ export function TemplateEditor({ org }: { org: string }) {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tem.title)}</h1>
+        <h1 className="page-title">{fm(tem.title)}</h1>
         {current ? (
           <span className="rounded-full border px-3 py-1 text-xs font-semibold" data-version="">
             {fm(tem.status, { version: current.version, state: stateWord })}
@@ -209,7 +209,7 @@ export function TemplateEditor({ org }: { org: string }) {
                   type="button"
                   aria-current={t.id === selected ? "true" : undefined}
                   onClick={() => select(t)}
-                  className={`w-full rounded-md border px-3 py-2 text-start text-sm ${t.id === selected ? "border-fg font-semibold" : "border-transparent"}`}
+                  className={`w-full rounded-md border px-3 py-2 text-start text-sm ${t.id === selected ? "border-transparent bg-tone-note font-semibold text-tone-ink" : "border-transparent hover:bg-tone-tint"}`}
                 >
                   <span className="block">{t.name}</span>
                   <span className="block text-xs text-fg-muted">
@@ -301,7 +301,7 @@ export function TemplateEditor({ org }: { org: string }) {
             onChange={(e) => setFilter(e.target.value)}
             className="min-h-11 rounded-md border border-border-strong bg-surface px-3 text-sm"
           />
-          {shown.length === 0 ? <p className="text-sm">{fm(tem.noFields)}</p> : null}
+          {shown.length === 0 ? <p className="n9-none">{fm(tem.noFields)}</p> : null}
           {shown.map((group) => (
             <div key={group.key} className="grid gap-1">
               <h3 className="text-xs font-semibold text-fg-muted">{group.label}</h3>

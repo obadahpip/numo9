@@ -42,7 +42,7 @@ export function PortalGate({ gate, headingLevel = 2 }: { gate: GateBody; heading
           <a
             key="compare"
             href={COMPARE_HREF}
-            className="inline-flex min-h-touch-target items-center rounded-md border border-border-strong px-3 text-sm font-medium"
+            className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] border border-border px-3 text-sm font-medium bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(pq.compare)}
           </a>,

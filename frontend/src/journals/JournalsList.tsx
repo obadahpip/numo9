@@ -181,7 +181,7 @@ export function JournalsList({
   return (
     <div className="flex flex-col gap-4" data-journals-list="">
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(jl.title)}</h1>
+        <h1 className="page-title">{fm(jl.title)}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={orgModuleUrl(org, "accounting/journals/recurring")}
@@ -192,7 +192,7 @@ export function JournalsList({
           <Can org={org} permission="accounting.journals.post">
             <Link
               href={orgModuleUrl(org, "accounting/journals/new")}
-              className="inline-flex min-h-touch-target items-center rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+              className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
             >
               {fm(jl.newJournal)}
             </Link>

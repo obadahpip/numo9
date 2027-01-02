@@ -111,7 +111,7 @@ export function PeriodStep({
           onClick={onNext}
           disabled={Boolean(reason)}
           aria-describedby={reason ? `${id}-reason` : undefined}
-          className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
+          className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
         >
           {fm(pfm.next)}
         </button>

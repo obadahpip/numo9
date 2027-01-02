@@ -99,7 +99,7 @@ export function ToastProvider({ children, labels }: ToastProviderProps) {
             duration={t.duration ?? (t.tone === "danger" ? 15_000 : UNDO_DURATION_MS)}
             data-tone={t.tone ?? "neutral"}
             className={cn(
-              "flex w-full items-start gap-3 rounded-lg border bg-surface p-4 text-fg shadow-elevation-3",
+              "n9-pop flex w-full items-start gap-3 rounded-lg border bg-surface p-4 text-fg shadow-elevation-3",
               TONES[t.tone ?? "neutral"],
             )}
           >

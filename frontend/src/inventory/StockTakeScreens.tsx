@@ -130,7 +130,7 @@ export function StockTakeList({
   return (
     <div className="flex flex-col gap-4" data-stock-take-list="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(stm.listTitle)}</h1>
+        <h1 className="page-title">{fm(stm.listTitle)}</h1>
         <Dialog
           open={open}
           onOpenChange={setOpen}
@@ -293,7 +293,7 @@ export function StockTakeScreen({
         {fm(stm.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-2">
-        <h1 className="text-xl font-bold text-fg md:text-2xl">
+        <h1 className="page-title">
           {fm(stm.heading, {
             name: take.number || fm(stm.draftName),
             location: take.location.name,
@@ -434,7 +434,7 @@ export function StockTakeScreen({
             {fm(stm.adjustment, { number: take.adjustment.number })}
           </Link>
         ) : (
-          <p className="text-sm text-fg-muted">{fm(stm.noVariance)}</p>
+          <p className="n9-none">{fm(stm.noVariance)}</p>
         )
       ) : null}
     </div>

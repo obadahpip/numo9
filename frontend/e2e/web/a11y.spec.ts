@@ -81,7 +81,7 @@ for (const path of [
     await open(page, path);
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
-    let previousTop = -Infinity;
+    let previous = { top: -Infinity, left: -Infinity };
     let backwards = 0;
     for (let i = 0; i < 25; i++) {
       const stop = await page.evaluate(() => {
@@ -97,14 +97,16 @@ for (const path of [
             style.boxShadow !== "none",
           visible: rect.width > 0 && rect.height > 0,
           top: rect.top + window.scrollY,
+          left: rect.left,
         };
       });
       if (stop === null) break;
       expect(stop.visible, `${stop.tag} "${stop.text}" is visible`).toBe(true);
       expect(stop.indicator, `${stop.tag} "${stop.text}" shows focus`).toBe(true);
-      // reading order: the page is never walked bottom-to-top (the header row is one line)
-      if (stop.top < previousTop - 120) backwards += 1;
-      previousTop = stop.top;
+      // reading order: the page is never walked bottom-to-top, unless to the next column (the
+      // stage beside the four answers, the columns of the footer)
+      if (stop.top < previous.top - 120 && stop.left <= previous.left) backwards += 1;
+      previous = stop;
       await page.keyboard.press("Tab");
     }
     expect(backwards).toBe(0);

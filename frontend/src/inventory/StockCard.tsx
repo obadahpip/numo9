@@ -128,7 +128,7 @@ export function StockCard({
         </label>
       </div>
       {card && card.results.length === 0 && card.opening === "0" ? (
-        <p className="text-sm text-fg-muted">{fm(sm.noMovements)}</p>
+        <p className="n9-none">{fm(sm.noMovements)}</p>
       ) : card ? (
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-fg">

@@ -1,0 +1,214 @@
+{
+  "$description": "Z-03 tokens that only the web apps have (website, app, portal, console). tokens.json stays the shared source of the mobile apps; this file adds to it and themes/light.json overrides it for the web.",
+  "note": {
+    "$description": "Z-03: every Numo9 product takes the light colour of a Canadian banknote, the same on the website and in the app. wash = page band, tint = fills and hovered rows, note = the strong light fill (selected, cards), line = engraving and rules, deep = icons and accents, ink = text on any of the lighter three. Screens use them through data-tone (styles/craft.css), never by hue.",
+    "sun": {
+      "$type": "color",
+      "$description": "Home, the brand and the next action",
+      "wash": {
+        "$value": "#FFF9DB"
+      },
+      "tint": {
+        "$value": "#FFF2B8"
+      },
+      "note": {
+        "$value": "#FFE77B"
+      },
+      "line": {
+        "$value": "#E6CA45"
+      },
+      "deep": {
+        "$value": "#7A6809"
+      },
+      "ink": {
+        "$value": "#3F3500"
+      }
+    },
+    "green": {
+      "$type": "color",
+      "$description": "Accounting: sales, purchases, banking, contacts, ledger, projects, reports ($20)",
+      "wash": {
+        "$value": "#EFFAF1"
+      },
+      "tint": {
+        "$value": "#DFF4E3"
+      },
+      "note": {
+        "$value": "#C6EBCE"
+      },
+      "line": {
+        "$value": "#89C398"
+      },
+      "deep": {
+        "$value": "#2C7A47"
+      },
+      "ink": {
+        "$value": "#0B4221"
+      }
+    },
+    "violet": {
+      "$type": "color",
+      "$description": "Tax ($10)",
+      "wash": {
+        "$value": "#F8F4FF"
+      },
+      "tint": {
+        "$value": "#F2E9FF"
+      },
+      "note": {
+        "$value": "#E7D8FE"
+      },
+      "line": {
+        "$value": "#BDA6E0"
+      },
+      "deep": {
+        "$value": "#7A5AA3"
+      },
+      "ink": {
+        "$value": "#3F2B58"
+      }
+    },
+    "blue": {
+      "$type": "color",
+      "$description": "Payroll and people ($5)",
+      "wash": {
+        "$value": "#F0F8FE"
+      },
+      "tint": {
+        "$value": "#DFF1FE"
+      },
+      "note": {
+        "$value": "#C3E5FE"
+      },
+      "line": {
+        "$value": "#80BAE4"
+      },
+      "deep": {
+        "$value": "#1A719F"
+      },
+      "ink": {
+        "$value": "#013B59"
+      }
+    },
+    "gold": {
+      "$type": "color",
+      "$description": "Inventory ($100)",
+      "wash": {
+        "$value": "#FDF5EB"
+      },
+      "tint": {
+        "$value": "#FBEBD7"
+      },
+      "note": {
+        "$value": "#F5DCB8"
+      },
+      "line": {
+        "$value": "#D2AC74"
+      },
+      "deep": {
+        "$value": "#8C5F02"
+      },
+      "ink": {
+        "$value": "#4B3100"
+      }
+    },
+    "rose": {
+      "$type": "color",
+      "$description": "Finance ($50)",
+      "wash": {
+        "$value": "#FFF3F3"
+      },
+      "tint": {
+        "$value": "#FEE8E7"
+      },
+      "note": {
+        "$value": "#FED4D1"
+      },
+      "line": {
+        "$value": "#E49D9A"
+      },
+      "deep": {
+        "$value": "#A34C4B"
+      },
+      "ink": {
+        "$value": "#592323"
+      }
+    },
+    "slate": {
+      "$type": "color",
+      "$description": "Documents, settings, console",
+      "wash": {
+        "$value": "#F5F6F7"
+      },
+      "tint": {
+        "$value": "#ECEEF0"
+      },
+      "note": {
+        "$value": "#DFE2E6"
+      },
+      "line": {
+        "$value": "#AEB4BD"
+      },
+      "deep": {
+        "$value": "#5A616D"
+      },
+      "ink": {
+        "$value": "#2B3038"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Radio Canada Big",
+          "Radio Canada",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Page titles, figures and the website's headlines (700)"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "press": {
+        "$value": "140ms",
+        "$description": "Press feedback: scale .97"
+      },
+      "swap": {
+        "$value": "200ms",
+        "$description": "One icon crossing into another through a blur"
+      },
+      "glide": {
+        "$value": "340ms",
+        "$description": "The pill that glides to the chosen tab, row or page"
+      },
+      "dim": {
+        "$value": "260ms",
+        "$description": "The rest of the page stepping back while one thing is in focus"
+      },
+      "grow": {
+        "$value": "460ms",
+        "$description": "An element growing in place into its details"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "out": {
+        "$value": [0.23, 1, 0.32, 1],
+        "$description": "Entrances and presses: fast start, soft landing"
+      },
+      "grow": {
+        "$value": [0.32, 0.72, 0, 1],
+        "$description": "Growth and glides"
+      }
+    }
+  }
+}

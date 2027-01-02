@@ -98,7 +98,7 @@ export function RunStubsScreen({ org, runId, initialStub, renderActions }: Reado
         <Link href={`/o/${org}/payroll/runs/${runId}`} className="text-sm text-fg-link underline">
           {fm(sm.backToRun, { number: data.run.number })}
         </Link>
-        <h1 id={`${id}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={`${id}-title`} className="page-title">
           {fm(sm.title, { number: data.run.number })}
         </h1>
         {batch && (
@@ -137,7 +137,9 @@ export function RunStubsScreen({ org, runId, initialStub, renderActions }: Reado
             />
           </label>
           {data.run.posted && data.stubs.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(sm.none)}</p>
+            <p className="n9-none" data-size="page">
+              {fm(sm.none)}
+            </p>
           ) : (
             <div className="relative overflow-x-auto" data-table-scroll="">
               <table className="w-full text-sm" aria-labelledby={`${id}-title`}>

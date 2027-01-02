@@ -351,7 +351,7 @@ function ScheduleForm({
           <button
             type="submit"
             disabled={saving}
-            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
           >
             {saving ? fm(sm.saving) : fm(sm.save)}
           </button>
@@ -394,7 +394,7 @@ function ScheduleForm({
             periodsPerYear={preview.periods_per_year}
           />
         ) : (
-          <p className="text-sm text-fg-muted">{fm(sm.previewEmpty)}</p>
+          <p className="n9-none">{fm(sm.previewEmpty)}</p>
         )}
       </div>
     </form>
@@ -451,7 +451,7 @@ export function PaySchedulesPanel({
           <button
             type="button"
             onClick={() => setEditing("new")}
-            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
+            className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
           >
             {fm(sm.add)}
           </button>
@@ -471,7 +471,7 @@ export function PaySchedulesPanel({
           {fm(sm.loading)}
         </p>
       ) : schedules.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(sm.empty)}</p>
+        <p className="n9-none">{fm(sm.empty)}</p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-left text-sm">

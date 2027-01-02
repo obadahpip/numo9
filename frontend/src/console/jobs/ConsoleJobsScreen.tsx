@@ -278,7 +278,7 @@ export function ConsoleJobsScreen() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       {failed ? (
@@ -375,7 +375,7 @@ function OverviewPanel({ overview }: Readonly<{ overview: Overview }>) {
       <h2 id="console-jobs-queues" className="text-lg font-semibold">
         {fm(m.queues)}
       </h2>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table className="w-full text-start text-sm">
           <thead>
             <tr className="border-b border-border text-fg-muted">
@@ -494,7 +494,12 @@ function JobTable({
   const fm = useFormatMessage();
   const locale = useLocale() as "en-CA" | "fr-CA";
   const [open, setOpen] = useState<string | null>(null);
-  if (page.results.length === 0) return <p className="text-fg-muted">{fm(m.none)}</p>;
+  if (page.results.length === 0)
+    return (
+      <p className="n9-none" data-size="page">
+        {fm(m.none)}
+      </p>
+    );
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm text-fg-muted">

@@ -111,8 +111,8 @@ export function NewPayRunScreen({
   };
 
   return (
-    <div className="flex flex-col gap-4 p-6" data-new-pay-run="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pfm.newTitle)}</h1>
+    <div className="flex flex-col gap-4" data-new-pay-run="">
+      <h1 className="page-title">{fm(pfm.newTitle)}</h1>
       <RunStepper current={1} />
       <form
         onSubmit={(event) => void submit(event)}
@@ -271,7 +271,7 @@ export function NewPayRunScreen({
           <button
             type="submit"
             disabled={busy || (runType === "regular" && !periodStart)}
-            className="min-h-11 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
+            className="n9-press min-h-11 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover disabled:opacity-50"
           >
             {busy ? fm(pfm.creating) : fm(pfm.create)}
           </button>

@@ -123,7 +123,7 @@ export function ReturnWorksheet({ org, id }: ReturnWorksheetProps) {
           <Link href={returnsListUrl(org, kind)} className="text-sm">
             {fm(retm.backToList)}
           </Link>
-          <h1 className="text-xl font-semibold">
+          <h1 className="page-title">
             {fm(kind === "qst" ? retm.worksheetTitleQst : retm.worksheetTitle, { period })}
           </h1>
           <p className="max-w-3xl text-sm text-fg-muted">

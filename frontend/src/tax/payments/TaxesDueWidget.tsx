@@ -45,7 +45,7 @@ export function TaxesDueBody({
   const refunds = data.refunds_expected ?? { count: 0, amount: "0.00" };
   if (count === 0 && refunds.count === 0) {
     return (
-      <p className="text-sm text-fg-muted" data-widget-empty="">
+      <p data-widget-empty="" className="n9-none">
         {fm(wm.empty)}
       </p>
     );

@@ -1,0 +1,413 @@
+/*
+ * Craft layer (Z-03): what the tokens alone can't say — the tone of a page, the engraving behind it,
+ * and the few movements the whole product shares.
+ *
+ * Tone. Every product owns one light colour (tokens/note-tokens.json). An element takes it with
+ * data-tone="green"; inside, --n9-tone-wash … --n9-tone-ink name the six steps, so a component
+ * never knows its hue. The application shell puts the page's tone on its root and on <html>, and
+ * .n9-toned maps the neutral fills (table heads, hovered rows, wells, rules) onto it.
+ *
+ * Movement. Five ideas, used everywhere the same way:
+ *   grow   an element becomes its own details; nothing is swapped out (.n9-grow*, data-grown)
+ *   glide  one pill moves to what is chosen (.n9-glide)
+ *   swap   an icon crosses into another through a blur (.n9-swap)
+ *   stage  the rest of the page steps back while one thing is in focus ([data-dimmed])
+ *   press  a control gives a little under the finger (.n9-press)
+ * prefers-reduced-motion turns all of it off (index.css).
+ */
+
+/* Not in a layer: tokens.css and appearance.css aren't either, and a layer would lose to them. */
+:root,
+[data-tone="slate"] {
+  --n9-tone-wash: var(--n9-note-slate-wash);
+  --n9-tone-tint: var(--n9-note-slate-tint);
+  --n9-tone-note: var(--n9-note-slate-note);
+  --n9-tone-line: var(--n9-note-slate-line);
+  --n9-tone-deep: var(--n9-note-slate-deep);
+  --n9-tone-ink: var(--n9-note-slate-ink);
+  --n9-engraving: url("./engraving/slate.svg");
+}
+
+[data-tone="sun"] {
+  --n9-tone-wash: var(--n9-note-sun-wash);
+  --n9-tone-tint: var(--n9-note-sun-tint);
+  --n9-tone-note: var(--n9-note-sun-note);
+  --n9-tone-line: var(--n9-note-sun-line);
+  --n9-tone-deep: var(--n9-note-sun-deep);
+  --n9-tone-ink: var(--n9-note-sun-ink);
+  --n9-engraving: url("./engraving/sun.svg");
+}
+
+[data-tone="green"] {
+  --n9-tone-wash: var(--n9-note-green-wash);
+  --n9-tone-tint: var(--n9-note-green-tint);
+  --n9-tone-note: var(--n9-note-green-note);
+  --n9-tone-line: var(--n9-note-green-line);
+  --n9-tone-deep: var(--n9-note-green-deep);
+  --n9-tone-ink: var(--n9-note-green-ink);
+  --n9-engraving: url("./engraving/green.svg");
+}
+
+[data-tone="violet"] {
+  --n9-tone-wash: var(--n9-note-violet-wash);
+  --n9-tone-tint: var(--n9-note-violet-tint);
+  --n9-tone-note: var(--n9-note-violet-note);
+  --n9-tone-line: var(--n9-note-violet-line);
+  --n9-tone-deep: var(--n9-note-violet-deep);
+  --n9-tone-ink: var(--n9-note-violet-ink);
+  --n9-engraving: url("./engraving/violet.svg");
+  --n9-engraving-wide: url("./engraving/blue.svg"); /* its own closes to a dark disc at that size */
+}
+
+[data-tone="blue"] {
+  --n9-tone-wash: var(--n9-note-blue-wash);
+  --n9-tone-tint: var(--n9-note-blue-tint);
+  --n9-tone-note: var(--n9-note-blue-note);
+  --n9-tone-line: var(--n9-note-blue-line);
+  --n9-tone-deep: var(--n9-note-blue-deep);
+  --n9-tone-ink: var(--n9-note-blue-ink);
+  --n9-engraving: url("./engraving/blue.svg");
+}
+
+[data-tone="gold"] {
+  --n9-tone-wash: var(--n9-note-gold-wash);
+  --n9-tone-tint: var(--n9-note-gold-tint);
+  --n9-tone-note: var(--n9-note-gold-note);
+  --n9-tone-line: var(--n9-note-gold-line);
+  --n9-tone-deep: var(--n9-note-gold-deep);
+  --n9-tone-ink: var(--n9-note-gold-ink);
+  --n9-engraving: url("./engraving/gold.svg");
+}
+
+[data-tone="rose"] {
+  --n9-tone-wash: var(--n9-note-rose-wash);
+  --n9-tone-tint: var(--n9-note-rose-tint);
+  --n9-tone-note: var(--n9-note-rose-note);
+  --n9-tone-line: var(--n9-note-rose-line);
+  --n9-tone-deep: var(--n9-note-rose-deep);
+  --n9-tone-ink: var(--n9-note-rose-ink);
+  --n9-engraving: url("./engraving/rose.svg");
+}
+
+/* The app's neutral fills take the page's tone: table heads, hovered and chosen rows, wells, rules. */
+:root[data-tone][data-tone],
+.n9-toned {
+  --n9-surface-subtle: var(--n9-tone-wash);
+  --n9-surface-muted: var(--n9-tone-tint);
+  --n9-surface-accent-subtle: var(--n9-tone-tint);
+  --n9-border-accent: var(--n9-tone-deep);
+  --n9-border: color-mix(in srgb, var(--n9-tone-line) 26%, var(--n9-border-base));
+  --n9-border-subtle: color-mix(in srgb, var(--n9-tone-line) 16%, var(--n9-border-base));
+}
+
+:root {
+  --n9-border-base: var(--n9-color-neutral-200);
+}
+
+:root[data-theme="dark"] {
+  --n9-border-base: var(--n9-color-ink-700);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --n9-border-base: var(--n9-color-ink-700);
+  }
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--n9-font-family-display);
+  }
+}
+
+/* Tone utilities: bg-tone-wash, text-tone-ink, border-tone-line … and the display face. */
+@theme inline {
+  --color-tone-wash: var(--n9-tone-wash);
+  --color-tone-tint: var(--n9-tone-tint);
+  --color-tone-note: var(--n9-tone-note);
+  --color-tone-line: var(--n9-tone-line);
+  --color-tone-deep: var(--n9-tone-deep);
+  --color-tone-ink: var(--n9-tone-ink);
+}
+
+/* The title of a page: one size, one face, everywhere. */
+@utility page-title {
+  font-family: var(--n9-font-family-display);
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.026em;
+  color: var(--n9-text);
+  text-wrap: balance;
+
+  @media (width < 48rem) {
+    font-size: 1.75rem;
+  }
+}
+
+/* A figure that matters: the display face. (Its tabular set also widens the comma and the point.) */
+@utility figure {
+  font-family: var(--n9-font-family-display);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  font-variant-numeric: lining-nums;
+}
+
+@layer components {
+  /* ---- engraving ------------------------------------------------------------------------- */
+
+  /* A rosette in the colour of its tone. Size and place it with utilities. */
+  .n9-rosette {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* On ::before: the box reaches past its note and is clipped there. A colour on the box itself
+     counts as the background of the text beside the note (contrast checkers read boxes, not clips
+     and masks). */
+  .n9-rosette::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--n9-rosette-ink, var(--n9-tone-line));
+    mask: var(--n9-rosette-plate, var(--n9-engraving)) center / contain no-repeat;
+  }
+
+  /* ---- movement -------------------------------------------------------------------------- */
+
+  .n9-press {
+    transition:
+      transform var(--n9-motion-duration-press) var(--n9-motion-easing-out),
+      background-color var(--n9-motion-duration-fast) ease,
+      border-color var(--n9-motion-duration-fast) ease,
+      color var(--n9-motion-duration-fast) ease;
+  }
+
+  .n9-press:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+
+  /* Two icons in one place; the second takes over when data-on="true". */
+  .n9-swap {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .n9-swap > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--n9-motion-duration-swap) ease,
+      filter var(--n9-motion-duration-swap) ease,
+      transform 260ms var(--n9-motion-easing-out);
+  }
+
+  .n9-swap > :last-child,
+  .n9-swap[data-on="true"] > :first-child {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.5);
+  }
+
+  .n9-swap[data-on="true"] > :last-child {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  /* The pill that glides. useGlide writes its place; until then the chosen item paints itself. */
+  .n9-glide {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .n9-glide[data-ready] {
+    opacity: 1;
+  }
+
+  .n9-glide[data-moving] {
+    transition:
+      transform var(--n9-motion-duration-glide) var(--n9-motion-easing-grow),
+      width var(--n9-motion-duration-glide) var(--n9-motion-easing-grow),
+      height var(--n9-motion-duration-glide) var(--n9-motion-easing-grow),
+      background-color 300ms ease;
+  }
+
+  /* Digits that roll to their new value. */
+  .n9-roll {
+    display: inline-flex;
+    height: 1.16em;
+    line-height: 1.16;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  .n9-roll-column {
+    display: block;
+    font-variant-numeric: tabular-nums lining-nums; /* ten digits share the width of one */
+    transition: transform 620ms var(--n9-motion-easing-grow);
+  }
+
+  .n9-roll-column > span {
+    display: block;
+    height: 1.16em;
+  }
+
+  /* Stage the focus: what useStage marks steps back; what is in focus stays sharp. */
+  [data-stage-ready] {
+    transition:
+      opacity var(--n9-motion-duration-dim) ease,
+      filter var(--n9-motion-duration-dim) ease;
+  }
+
+  [data-dimmed] {
+    opacity: 0.36;
+    filter: blur(3px) saturate(0.75);
+    user-select: none;
+  }
+
+  /* Content that arrives from under an edge instead of fading in. */
+  .n9-unmask {
+    animation: n9-unmask 520ms var(--n9-motion-easing-out) both;
+  }
+
+  @keyframes n9-unmask {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-10px);
+    }
+
+    to {
+      clip-path: inset(0 0 -2rem 0);
+    }
+  }
+
+  /* Dialogs and drawers: the page steps back, the sheet is revealed from its edge. */
+  .n9-veil {
+    background-color: var(--n9-surface-overlay);
+    backdrop-filter: blur(3px) saturate(0.75);
+  }
+
+  .n9-veil[data-state="open"] {
+    animation: n9-fade var(--n9-motion-duration-dim) ease both;
+  }
+
+  /* A closing movement has its own name: the dialog library only waits for an animation whose name
+     changes. The veil leaves last, so a dialog opened again at once still lies on top of it. */
+  .n9-veil[data-state="closed"] {
+    animation: n9-fade-out 260ms ease both;
+    pointer-events: none;
+  }
+
+  @keyframes n9-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes n9-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .n9-sheet[data-state="open"] {
+    animation: n9-sheet 420ms var(--n9-motion-easing-out) both;
+  }
+
+  .n9-sheet[data-state="closed"] {
+    animation: n9-fade-out 140ms ease both;
+  }
+
+  /* The mask does the revealing; the fade only takes the edge off, so the text is readable from
+     the first moment it can be seen. */
+  @keyframes n9-sheet {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 72% 0 round var(--n9-radius-xl));
+    }
+
+    14% {
+      opacity: 1;
+    }
+
+    to {
+      clip-path: inset(-4rem round 0);
+    }
+  }
+
+  .n9-drawer[data-state="open"] {
+    animation: n9-drawer 420ms var(--n9-motion-easing-grow) both;
+  }
+
+  .n9-drawer[data-state="closed"] {
+    animation: n9-drawer-out 220ms var(--n9-motion-easing-grow) both;
+  }
+
+  @keyframes n9-drawer {
+    from {
+      transform: translateX(var(--n9-drawer-from, 100%));
+    }
+  }
+
+  @keyframes n9-drawer-out {
+    to {
+      transform: translateX(var(--n9-drawer-from, 100%));
+    }
+  }
+
+  [dir="rtl"] .n9-drawer {
+    --n9-drawer-from: -100%;
+  }
+
+  .n9-drawer[data-drawer-side="start"] {
+    --n9-drawer-from: -100%;
+  }
+
+  /* Menus and popovers open from the control they belong to. */
+  .n9-pop[data-state="open"],
+  .n9-pop:not([data-state], [hidden]) {
+    animation: n9-pop 220ms var(--n9-motion-easing-out) both;
+  }
+
+  @keyframes n9-pop {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 60% 0 round var(--n9-radius-lg));
+      transform: translateY(-4px);
+    }
+
+    30% {
+      opacity: 1;
+    }
+
+    to {
+      clip-path: inset(-3rem round 0);
+    }
+  }
+}
+
+@layer components {
+  /* ---- fields ----------------------------------------------------------------------------- */
+
+  /* A field lights up in the page's tone before it takes the focus ring. */
+  .n9-field {
+    transition:
+      background-color var(--n9-motion-duration-fast) ease,
+      border-color var(--n9-motion-duration-fast) ease;
+  }
+
+  .n9-field:hover:not(:disabled, :read-only, [aria-invalid="true"]) {
+    border-color: var(--n9-tone-deep);
+  }
+
+  .n9-field:focus-visible {
+    outline-offset: 0;
+    border-color: transparent;
+  }
+}

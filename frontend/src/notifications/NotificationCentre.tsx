@@ -254,7 +254,7 @@ export function NotificationCentre({
           <SkeletonText lines={6} />
         </LoadingRegion>
       ) : items.length === 0 ? (
-        <p className="text-fg-muted" data-notifications-empty>
+        <p data-notifications-empty className="n9-none">
           {fm(centreMessages.empty)}
         </p>
       ) : (
@@ -263,7 +263,7 @@ export function NotificationCentre({
             <section key={group.key} aria-labelledby={`notifications-day-${group.key}`}>
               <h3
                 id={`notifications-day-${group.key}`}
-                className="mb-2 text-xs font-semibold tracking-wide text-fg-muted uppercase"
+                className="mb-2 text-xs font-semibold text-fg-muted"
               >
                 {dayLabel(group)}
               </h3>

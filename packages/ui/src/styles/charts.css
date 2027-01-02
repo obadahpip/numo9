@@ -1,0 +1,128 @@
+/*
+ * Charts (Z-03): ink on the page's colour. The first series is solid ink, the second the same bar
+ * in outline, so the pair reads without colour; the month in focus gets the tone of the page
+ * behind it, and that mark glides from month to month.
+ */
+
+@layer components {
+  .n9-plot {
+    --n9-plot-foot: 1.875rem;
+    --n9-plot-gutter: 2.875rem;
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin-inline-start: var(--n9-plot-gutter);
+  }
+
+  .n9-plot-tick {
+    position: absolute;
+    inset-inline: calc(-1 * var(--n9-plot-gutter)) 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--n9-text) 9%, transparent);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--n9-text-muted);
+    pointer-events: none;
+  }
+
+  .n9-plot-mark {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 1rem;
+    background-color: var(--n9-tone-note);
+    transition: inset-inline-start 320ms var(--n9-motion-easing-grow);
+  }
+
+  .n9-plot-slot {
+    position: relative;
+    border-radius: 1rem;
+    color: var(--n9-text);
+    transition: opacity 240ms ease;
+  }
+
+  .n9-plot-slot:focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (hover: hover) {
+    .n9-plot:hover .n9-plot-slot[data-on="false"] {
+      opacity: 0.4;
+    }
+  }
+
+  /* Above the bars there is room for the label of the top tick. */
+  .n9-plot-bars {
+    position: absolute;
+    inset-block: 1.25rem var(--n9-plot-foot);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .n9-plot-column {
+    position: relative;
+    inline-size: min(1.3125rem, 34%);
+  }
+
+  .n9-plot-bar {
+    position: absolute;
+    inset-inline: 0;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--n9-text);
+    animation: n9-rise 700ms var(--n9-motion-easing-out) both;
+    transition:
+      height 420ms var(--n9-motion-easing-grow),
+      bottom 420ms var(--n9-motion-easing-grow);
+  }
+
+  .n9-plot-bar[data-below="true"] {
+    border-radius: 0 0 4px 4px;
+  }
+
+  .n9-plot-bar[data-look="outline"],
+  .n9-plot-swatch[data-look="outline"] {
+    background-color: var(--n9-surface);
+    box-shadow: inset 0 0 0 2px var(--n9-text);
+  }
+
+  .n9-plot-swatch {
+    display: inline-block;
+    flex: none;
+    inline-size: 0.8125rem;
+    block-size: 0.8125rem;
+    border-radius: 4px;
+    background-color: var(--n9-text);
+  }
+
+  .n9-plot-label {
+    position: absolute;
+    inset-block-end: 0.375rem;
+    inset-inline: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @keyframes n9-rise {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
+
+  /* What replaces something in place (chart and table) comes into focus instead of cutting in. */
+  .n9-focus-in {
+    animation: n9-focus-in 300ms ease both;
+  }
+
+  @keyframes n9-focus-in {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+    }
+  }
+}

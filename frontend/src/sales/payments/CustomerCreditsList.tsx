@@ -325,12 +325,12 @@ export function CustomerCreditsList({
   return (
     <div className="flex flex-col gap-5" data-customer-credits="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={`${ids}-title`} className="page-title">
           {fm(ccm.title)}
         </h1>
         <Link
           href={paymentsUrl(org)}
-          className="inline-flex min-h-touch-target items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold whitespace-nowrap transition-colors lg:pointer-fine:min-h-control-md border-border-strong bg-surface text-fg hover:bg-surface-muted"
+          className="n9-press inline-flex min-h-touch-target items-center justify-center gap-2 rounded-[0.8125rem] border border-border px-4 text-sm font-semibold whitespace-nowrap lg:pointer-fine:min-h-control-md text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
         >
           {fm(ccm.payments)}
         </Link>

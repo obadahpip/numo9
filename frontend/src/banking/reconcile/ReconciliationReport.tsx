@@ -103,9 +103,7 @@ export function ReconciliationReportScreen({ org, account }: { org: string; acco
       </nav>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">
-            {fm(rp.title, { name: report.bank_account.name })}
-          </h1>
+          <h1 className="page-title">{fm(rp.title, { name: report.bank_account.name })}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">
             {[
               fm(rp.asAt, { date: day(report.as_of) }),
@@ -136,7 +134,7 @@ export function ReconciliationReportScreen({ org, account }: { org: string; acco
             <a
               href={reportExportUrl(org, account, "pdf", report.as_of)}
               download
-              className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+              className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
               data-export="pdf"
             >
               {fm(rp.exportPdf)}
@@ -144,7 +142,7 @@ export function ReconciliationReportScreen({ org, account }: { org: string; acco
             <a
               href={reportExportUrl(org, account, "xlsx", report.as_of)}
               download
-              className="rounded-md border border-border px-3 py-2 text-sm text-fg"
+              className="n9-press rounded-[0.8125rem] border border-border px-3 py-2 text-sm text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
               data-export="xlsx"
             >
               {fm(rp.exportXlsx)}

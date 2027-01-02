@@ -12,11 +12,11 @@ import { legalMessages as m } from "@/web/legal/messages";
 import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/locale";
 import { LEGAL_LINKS } from "@/web/nav";
 import { longDate } from "@/web/resources/date";
-import { Eyebrow, Section } from "@/web/ui";
 import { EnglishOnly } from "@/web/content/EnglishOnly";
 import { alternatesFor, cmsPagePaths, englishOnlyAlternates } from "@/web/seo/alternates";
 import { JsonLd } from "@/web/seo/JsonLd";
 import { breadcrumbList } from "@/web/seo/jsonld";
+import { Eyebrow, PageHero, Section } from "@/web/ui";
 
 interface Params {
   params: Promise<{ locale: string; doc: string }>;
@@ -90,20 +90,19 @@ export default async function LegalPage({ params }: Params) {
       data-legal={doc}
     >
       {page ? <JsonLd data={crumbs} /> : null}
-      <Section surface="mist" labelledBy="legal-heading" testId="legal-hero">
-        <Eyebrow>{fm(m.eyebrow)}</Eyebrow>
-        <h1
-          id="legal-heading"
-          className="mt-3 max-w-4xl text-web-display-sm font-extrabold md:text-web-display-md"
-        >
-          {page?.title ?? fm(link.label)}
-        </h1>
+      <PageHero
+        id="legal-heading"
+        testId="legal-hero"
+        tone="sun"
+        before={<Eyebrow>{fm(m.eyebrow)}</Eyebrow>}
+        title={page?.title ?? fm(link.label)}
+      >
         {page?.published_at ? (
-          <p className="mt-4 text-web-text-muted" data-testid="legal-updated">
+          <p className="text-web-text-muted" data-testid="legal-updated">
             {fm(m.updated, { date: longDate(page.published_at, WEB_LOCALES[segment]) })}
           </p>
         ) : null}
-      </Section>
+      </PageHero>
       {page ? (
         <CmsSections page={page} fm={fm} path={path} />
       ) : english ? (
@@ -114,27 +113,28 @@ export default async function LegalPage({ params }: Params) {
         <Section labelledBy="legal-pending" testId="legal-pending">
           <div
             role="status"
-            className="max-w-3xl rounded-web-card border border-web-rule p-6 md:p-8"
+            data-tone="sun"
+            className="max-w-3xl rounded-web-card bg-tone-tint p-7 md:p-10"
           >
-            <h2 id="legal-pending" className="text-2xl font-bold">
+            <h2 id="legal-pending" className="site-title text-3xl">
               {fm(m.pendingTitle)}
             </h2>
-            <p className="mt-2 text-web-text-muted">{fm(m.pendingBody)}</p>
+            <p className="mt-3 text-lg">{fm(m.pendingBody)}</p>
             <Link
               href={webPath(segment, "/contact")}
-              className="mt-4 inline-block font-semibold text-web-link underline"
+              className="mt-4 inline-flex min-h-11 items-center font-semibold underline"
             >
               {fm(m.contact)}
             </Link>
           </div>
         </Section>
       )}
-      <Section surface="mist" labelledBy="legal-nav">
+      <Section surface="wash" labelledBy="legal-nav">
         <nav aria-labelledby="legal-nav">
-          <h2 id="legal-nav" className="text-xl font-bold">
+          <h2 id="legal-nav" className="site-title text-2xl">
             {fm(m.otherPages)}
           </h2>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <ul data-tone="sun" className="mt-4 flex flex-wrap gap-2">
             {LEGAL_LINKS.map((l) => {
               const href = webPath(segment, l.path);
               return (
@@ -142,7 +142,7 @@ export default async function LegalPage({ params }: Params) {
                   <Link
                     href={href}
                     aria-current={href === path ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center font-semibold underline ${href === path ? "text-web-text" : "text-web-link"}`}
+                    className={`n9-press inline-flex min-h-12 items-center rounded-md px-5 font-semibold ${href === path ? "bg-web-sun" : "bg-web-paper hover:bg-tone-note"}`}
                   >
                     {fm(l.label)}
                   </Link>

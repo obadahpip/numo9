@@ -16,9 +16,13 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 export const INPUT_BASE =
   // 44 px for touch; 36 px with a mouse on wide screens, matching the buttons (Z-02-T03).
-  "min-h-touch-target w-full rounded-md border bg-surface px-3 text-sm text-fg lg:pointer-fine:min-h-control-md " +
+  "n9-field min-h-touch-target w-full rounded-md border bg-surface px-3.5 text-sm text-fg lg:pointer-fine:min-h-control-md " +
   "placeholder:text-fg-subtle disabled:cursor-not-allowed disabled:bg-surface-muted " +
   "disabled:text-fg-disabled read-only:bg-surface-subtle";
+
+/** The field's look, without its full width when the caller's classes set one (`w-48`). */
+export const fieldLook = (className?: string): string =>
+  /(^|\s)w-/.test(className ?? "") ? INPUT_BASE.replace(" w-full", "") : INPUT_BASE;
 
 /** Text input (A-10-T06). Label and error message come from `Field` (A-10-T07) or `aria-label`. */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
@@ -31,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       aria-invalid={invalid || undefined}
       data-numeric={numeric || undefined}
       className={cn(
-        INPUT_BASE,
+        fieldLook(className),
         invalid ? "border-border-danger" : "border-border-strong",
         numeric && "text-end tabular-nums",
         prefix ? "ps-8" : null,

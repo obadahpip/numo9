@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   experimental: {
     // Q-01-T22: import only the @numo9/ui modules a page uses — the barrel otherwise put every
     // client component of the design system (dialogs, grids, pickers: ~130 kB gzip) on every page.
-    optimizePackageImports: ["@numo9/ui"],
+    optimizePackageImports: ["@numo9/ui", "@numo9/ui/craft", "@numo9/ui/server-safe"],
   },
   // Q-01-T22: next/image serves AVIF first, then WebP.
   images: { formats: ["image/avif", "image/webp"] },

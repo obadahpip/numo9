@@ -1,6 +1,13 @@
 "use client";
 
-import { AppShell as Shell, type ShellCrumb, type ShellLinkComponent } from "@numo9/ui";
+import {
+  AppShell as Shell,
+  FullPage,
+  NAV_TONES,
+  type ShellCrumb,
+  type ShellLinkComponent,
+  type Tone,
+} from "@numo9/ui";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -56,6 +63,7 @@ import {
   practiceHomeUrl,
   SETTINGS_LABEL,
 } from "@/routing/routes";
+import { CreateMenu } from "@/search/CreateMenu";
 import { SearchSlot } from "@/search/SearchSlot";
 import { ModuleSettingsLink } from "@/settings/ModuleSettingsLink";
 import { TimerChip } from "@/timesheets/TimerChip";
@@ -514,13 +522,13 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
   if (consolePage && guard.state === "missing") return <PageNotFound />;
   if (consolePage && guard.state !== "ok") {
     return (
-      <main className="flex min-h-screen flex-col justify-center p-6">
+      <FullPage>
         {guard.state === "two_factor" ? (
           <ConsoleTwoFactorStep />
         ) : (
-          <p className="text-sm text-fg-muted">{fm(consoleMessages.loading)}</p>
+          <p className="text-center text-base">{fm(consoleMessages.loading)}</p>
         )}
-      </main>
+      </FullPage>
     );
   }
   const flatNav = practice
@@ -567,6 +575,8 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
   const page = here || modulePath || "";
   const denied = Boolean(org) && access.ready && !canOpenRoute(page, access);
   const deniedNeed = denied ? routeNeeds(page)?.[0] : undefined;
+  // A page that isn't in the sidebar (a module's settings, a tool) still wears its module's colour.
+  const moduleTone = (NAV_TONES as Partial<Record<string, Tone>>)[page.split("/")[0] ?? ""];
 
   return (
     <Shell
@@ -601,6 +611,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
             }
           : undefined
       }
+      tone={org ? moduleTone : undefined}
       collapsed={collapsed}
       onCollapsedChange={setCollapsed}
       banner={
@@ -625,7 +636,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           // Where the organisation switcher sits: the name of the place the sidebar belongs to.
           <p
             data-shell="workspace-name"
-            className="truncate rounded-md px-3 py-2 text-sm font-semibold text-fg-inverse"
+            className="line-clamp-2 px-[1.125rem] py-4 text-sm leading-tight font-semibold text-fg"
           >
             {practice
               ? (practiceName ?? fm(messages.loadingOrganisation))
@@ -641,6 +652,7 @@ function ShellFrame({ org, modulePath, section, practice, children }: Readonly<A
           <GoToOrganisationSlot practice={practice} />
         ) : undefined
       }
+      create={org ? <CreateMenu org={org} /> : undefined}
       status={
         org ? (
           <>

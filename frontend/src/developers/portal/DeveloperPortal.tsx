@@ -1,6 +1,15 @@
 "use client";
 
-import { ErrorState, LoadingRegion, SkeletonText, Tabs } from "@numo9/ui";
+import {
+  ErrorState,
+  LoadingRegion,
+  PageBand,
+  SkeletonText,
+  Tabs,
+  useGlide,
+  usePageBand,
+  usePageTone,
+} from "@numo9/ui";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
@@ -283,7 +292,7 @@ function Overview() {
   const fm = useFormatMessage();
   return (
     <>
-      <h1 className="text-3xl font-semibold">{fm(m.overviewTitle)}</h1>
+      <h1 className="page-title">{fm(m.overviewTitle)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(m.overviewIntro)}</p>
       <ol className="flex max-w-3xl flex-col gap-2">
         <li>{fm(m.step1)}</li>
@@ -302,7 +311,7 @@ function Authentication() {
   const fm = useFormatMessage();
   return (
     <>
-      <h1 className="text-3xl font-semibold">{fm(m.authTitle)}</h1>
+      <h1 className="page-title">{fm(m.authTitle)}</h1>
       <Section title={fm(m.keysTitle)}>
         <p className="max-w-3xl">{fm(m.keys)}</p>
         <Code>{QUICK_START.curl}</Code>
@@ -328,7 +337,7 @@ function Webhooks() {
   const fm = useFormatMessage();
   return (
     <>
-      <h1 className="text-3xl font-semibold">{fm(m.webhooksTitle)}</h1>
+      <h1 className="page-title">{fm(m.webhooksTitle)}</h1>
       <p className="max-w-3xl">{fm(m.webhooksIntro)}</p>
       <Code>{DELIVERY}</Code>
       <Section title={fm(m.verifyTitle)}>
@@ -399,7 +408,7 @@ function Reference() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">{fm(m.referenceTitle)}</h1>
+      <h1 className="page-title">{fm(m.referenceTitle)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(m.referenceIntro)}</p>
       <a className="self-start underline" href="/api/public/v1/openapi.json" download>
         {fm(m.download)}
@@ -468,7 +477,7 @@ function Changelog() {
   const fm = useFormatMessage();
   return (
     <>
-      <h1 className="text-3xl font-semibold">{fm(m.changelogTitle)}</h1>
+      <h1 className="page-title">{fm(m.changelogTitle)}</h1>
       <Section title={fm(m.policyTitle)}>
         <p className="max-w-3xl">{fm(m.policy)}</p>
         <Code>{VERSION_HEADERS}</Code>
@@ -499,27 +508,42 @@ const PAGES: Record<PortalPage, () => ReactNode> = {
 export function DeveloperPortal({ page }: Readonly<{ page: PortalPage }>) {
   const fm = useFormatMessage();
   const Page = PAGES[page];
+  const { workspace, main } = usePageBand();
+  const { list, pill } = useGlide<HTMLUListElement>({ remember: "developer-nav", watch: page });
+  usePageTone("blue");
   return (
-    <div className="min-h-screen bg-surface-subtle">
-      <header className="border-b border-border bg-surface px-4 py-3">
+    <div
+      ref={workspace}
+      data-tone="blue"
+      className="n9-toned relative flex min-h-screen flex-col bg-surface"
+    >
+      <PageBand />
+      <header className="relative mx-auto flex min-h-19 w-full max-w-6xl items-center px-4 md:px-6">
         <Link
           href="/developers"
-          className="rounded-md bg-surface-accent px-3 py-1 font-bold text-fg-on-accent"
+          className="figure inline-flex items-center gap-3 rounded-md text-xl"
         >
+          <span
+            aria-hidden="true"
+            data-mark="N9"
+            className="inline-flex size-9.5 items-center justify-center rounded-[9px] bg-surface-accent text-base text-fg-on-accent before:content-[attr(data-mark)]"
+          />
           {fm(m.brand)}
         </Link>
       </header>
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row">
-        <nav aria-label={fm(m.nav)} className="md:w-56 md:shrink-0">
-          <ul className="flex flex-wrap gap-2 md:flex-col">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-x-10 gap-y-6 px-4 pt-3 pb-16 md:flex-row md:px-6">
+        <nav aria-label={fm(m.nav)} className="md:w-60 md:shrink-0">
+          <ul ref={list} className="relative flex flex-wrap gap-1 md:flex-col">
+            <li aria-hidden="true">
+              <span ref={pill} className="n9-glide rounded-md bg-tone-note" />
+            </li>
             {NAV.map(([key, href, label]) => (
               <li key={key}>
                 <Link
                   href={href}
                   aria-current={key === page ? "page" : undefined}
-                  className={`inline-flex min-h-touch-target items-center rounded-md px-3 text-sm ${
-                    key === page ? "bg-surface-muted font-semibold" : "text-fg-muted hover:text-fg"
-                  }`}
+                  data-glide={key === page ? "on" : undefined}
+                  className="relative flex min-h-touch-target items-center rounded-md px-4 text-base hover:bg-tone-tint data-[glide=on]:bg-transparent data-[glide=on]:font-semibold"
                 >
                   {fm(m[label])}
                 </Link>
@@ -527,7 +551,7 @@ export function DeveloperPortal({ page }: Readonly<{ page: PortalPage }>) {
             ))}
           </ul>
         </nav>
-        <main id="main" className="flex min-w-0 flex-1 flex-col gap-5 rounded-lg bg-surface p-6">
+        <main ref={main} id="main" className="flex min-w-0 flex-1 flex-col gap-5">
           <Page />
         </main>
       </div>

@@ -93,7 +93,7 @@ describe("BillsListScreen (E-02-T15)", () => {
       "aria-selected",
       "true",
     );
-    expect(urls[0]).toContain("tab=overdue");
+    expect(urls.some((url) => url.includes("tab=overdue"))).toBe(true);
     expect(await screen.findByRole("link", { name: "BILL-0007" })).toHaveAttribute(
       "href",
       `/o/${ORG}/purchases/bills/b1`,

@@ -228,7 +228,12 @@ export function ApprovalInbox({ org }: { org: string }) {
         </div>
       </div>
     );
-  else if (!rows.length) body = <p className="text-sm text-fg-muted">{fm(lim.empty, { tab })}</p>;
+  else if (!rows.length)
+    body = (
+      <p className="n9-none" data-size="page">
+        {fm(lim.empty, { tab })}
+      </p>
+    );
   else
     body = (
       <div className="relative overflow-x-auto" data-table-scroll="">
@@ -334,7 +339,7 @@ export function ApprovalInbox({ org }: { org: string }) {
   return (
     <div className="flex flex-col gap-4" data-approval-inbox="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 id={ids.heading} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={ids.heading} className="page-title">
           {fm(lim.title)}
         </h1>
         <Link href={`/o/${org}/people/leave`} className="text-sm text-fg underline">
@@ -392,7 +397,7 @@ export function ApprovalInbox({ org }: { org: string }) {
       ) : null}
       {deciding && chosen.length ? (
         <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-inverse px-4 py-3 text-fg-inverse"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-tone-note px-4 py-3 text-tone-ink"
           data-bulk-bar=""
         >
           <span className="font-semibold">{fm(lim.selected, { count: chosen.length })}</span>

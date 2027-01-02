@@ -456,7 +456,7 @@ export function InvoiceEditor({
       noValidate
     >
       <div className="flex flex-wrap items-center gap-3">
-        <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id={`${ids}-title`} className="page-title">
           {invoice?.number
             ? fm(im.title, { number: invoice.number_display || invoice.number })
             : invoice
@@ -633,7 +633,7 @@ export function InvoiceEditor({
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-fg-muted">{fm(im.noAttachments)}</p>
+              <p className="n9-none">{fm(im.noAttachments)}</p>
             )}
           </section>
         </div>

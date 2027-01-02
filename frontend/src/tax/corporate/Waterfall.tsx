@@ -160,7 +160,7 @@ export function Waterfall({ org, year, steps }: { org: string; year: number; ste
           </Link>
         }
       >
-        {adjustments.length === 0 ? <p className="text-sm">{fm(m.noAdjustments)}</p> : null}
+        {adjustments.length === 0 ? <p className="n9-none">{fm(m.noAdjustments)}</p> : null}
         <ul>
           {adjustments.map((item) => (
             <li key={`${item.kind}-${item.key}`} className="flex flex-col py-1 text-sm">
@@ -224,7 +224,7 @@ export function Waterfall({ org, year, steps }: { org: string; year: number; ste
             {fm(m.lossYear, { amount: money(loss.loss_created) })}
           </p>
         ) : null}
-        {loss.available.length === 0 ? <p className="text-sm">{fm(m.noLosses)}</p> : null}
+        {loss.available.length === 0 ? <p className="n9-none">{fm(m.noLosses)}</p> : null}
         <ul>
           {loss.available.map((item) => {
             const used = loss.allocation.find((a) => a.loss_year === item.loss_year);

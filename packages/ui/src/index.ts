@@ -29,16 +29,25 @@ export {
   type LanguageOption,
   type LanguageSwitcherProps,
 } from "./shell/LanguageSwitcher";
+export { PageBand, usePageBand, usePageTone } from "./shell/PageBand";
 /** Small line icons (V-01: chip remove, menu buttons). */
 export {
+  ArrowBackIcon,
+  CheckIcon,
   ChevronDownIcon,
+  ChevronIcon,
+  ClockIcon,
   CloseIcon,
+  FilterIcon,
+  HelpIcon,
   LockIcon,
   NAV_ICONS,
   PlusIcon,
   SearchIcon,
+  SendIcon,
   type NavIconName,
 } from "./shell/icons";
+export { useGlide } from "./craft/useGlide";
 export * from "./primitives";
 export * from "./forms";
 export * from "./format";
@@ -56,3 +65,4 @@ export * from "./units";
 export * from "./sheet-grid";
 export * from "./masked-field";
 export * from "./web-blocks";
+export * from "./craft";

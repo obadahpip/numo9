@@ -67,7 +67,7 @@ export function LoanScheduleDrill({
       ) : lines === null ? (
         <div aria-busy="true" className="h-12 rounded-md bg-surface-muted" />
       ) : shown.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(fim.scheduleEmpty)}</p>
+        <p className="n9-none">{fm(fim.scheduleEmpty)}</p>
       ) : (
         <ul className="flex flex-col divide-y divide-border text-sm">
           {shown.map((line) => (

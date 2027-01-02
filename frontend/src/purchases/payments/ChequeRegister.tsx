@@ -221,7 +221,7 @@ export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: s
 
   return (
     <div className="flex flex-col gap-5" data-cheque-register="">
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 id={`${ids}-title`} className="page-title">
         {fm(pbm.registerTitle)}
       </h1>
       <div role="group" aria-label={fm(pbm.statusFilter)} className="flex flex-wrap gap-2">
@@ -233,7 +233,7 @@ export function ChequeRegister({ org, batch }: Readonly<{ org: string; batch?: s
             onClick={() => setFilter(key)}
             className={
               filter === key
-                ? "rounded-full border border-fg bg-surface-inverse px-3 py-1 text-sm text-fg-inverse"
+                ? "rounded-full border border-tone-line bg-tone-note px-3 py-1 text-sm text-tone-ink"
                 : "rounded-full border border-border px-3 py-1 text-sm text-fg"
             }
           >

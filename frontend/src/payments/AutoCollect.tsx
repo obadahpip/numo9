@@ -359,7 +359,7 @@ export function PaymentMethodPanel({ org, contact }: Readonly<{ org: string; con
       </h2>
       {!data.available && <p className="text-sm text-fg-warning">{fm(m.unavailable)}</p>}
       {visible.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(m.none)}</p>
+        <p className="n9-none">{fm(m.none)}</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {visible.map((row) => {

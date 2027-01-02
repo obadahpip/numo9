@@ -27,7 +27,8 @@ export interface DialogProps {
 
 const SIZES = { sm: "max-w-sm", md: "max-w-lg", lg: "max-w-3xl" } as const;
 
-const OVERLAY = "fixed inset-0 z-50 bg-surface-inverse/50";
+/** The page steps back (Z-03: lightened and out of focus, not darkened). */
+const OVERLAY = "n9-veil fixed inset-0 z-50";
 
 /**
  * Modal dialog (A-10-T06, Radix): focus is trapped inside and returns to the trigger on close;
@@ -59,7 +60,7 @@ export function Dialog({
           onEscapeKeyDown={block}
           onPointerDownOutside={block}
           className={cn(
-            "fixed start-1/2 top-1/2 z-50 flex max-h-[90vh] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg bg-surface text-fg shadow-elevation-4 rtl:translate-x-1/2",
+            "n9-sheet fixed start-1/2 top-1/2 z-50 flex max-h-[90vh] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl bg-surface text-fg shadow-elevation-4 rtl:translate-x-1/2",
             SIZES[size],
           )}
           {...(description ? {} : { "aria-describedby": undefined })}
@@ -67,7 +68,7 @@ export function Dialog({
           <Header title={title} description={description} closeLabel={closeLabel} />
           {children ? <div className="overflow-y-auto px-6 pb-4 text-sm">{children}</div> : null}
           {footer ? (
-            <div className="flex flex-wrap justify-end gap-2 border-t border-border px-6 py-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-border-subtle px-6 py-4">
               {footer}
             </div>
           ) : null}
@@ -89,7 +90,7 @@ function Header({
   return (
     <div className="flex items-start gap-4 px-6 pt-5 pb-3">
       <div className="min-w-0 flex-1">
-        <RadixDialog.Title className="text-lg font-semibold">{title}</RadixDialog.Title>
+        <RadixDialog.Title className="text-xl font-bold tracking-tight">{title}</RadixDialog.Title>
         {description ? (
           <RadixDialog.Description className="mt-1 text-sm text-fg-muted">
             {description}
@@ -98,7 +99,7 @@ function Header({
       </div>
       <RadixDialog.Close
         aria-label={closeLabel}
-        className="-me-3 -mt-2 inline-flex size-touch-target shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted"
+        className="n9-press -me-3 -mt-2 inline-flex size-touch-target shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-muted hover:text-fg"
       >
         <CloseIcon />
       </RadixDialog.Close>
@@ -140,8 +141,8 @@ export function Drawer({
         <RadixDialog.Content
           data-drawer-side={side}
           className={cn(
-            "fixed inset-y-0 z-50 flex w-full flex-col bg-surface text-fg shadow-elevation-4",
-            side === "end" ? "end-0" : "start-0",
+            "n9-drawer fixed inset-y-0 z-50 flex w-full flex-col bg-surface text-fg shadow-elevation-4",
+            side === "end" ? "end-0 md:rounded-s-xl" : "start-0 md:rounded-e-xl",
             DRAWER_SIZES[size],
           )}
           {...(description ? {} : { "aria-describedby": undefined })}
@@ -149,7 +150,7 @@ export function Drawer({
           <Header title={title} description={description} closeLabel={closeLabel} />
           <div className="flex-1 overflow-y-auto px-6 pb-4 text-sm">{children}</div>
           {footer ? (
-            <div className="flex flex-wrap justify-end gap-2 border-t border-border px-6 py-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-border-subtle px-6 py-4">
               {footer}
             </div>
           ) : null}

@@ -54,9 +54,16 @@ export function useMe(): Me | null {
   return me;
 }
 
-/** "Dana Lee" → "DL"; falls back to the first letter of the email. */
+/**
+ * "Dana Lee" → "DL"; what is in brackets doesn't count ("Dana Lee (test)"); falls back to the
+ * first letter of the email.
+ */
 export function initialsOf(me: Pick<Me, "name" | "email">): string {
-  const words = me.name.trim().split(/\s+/).filter(Boolean);
+  const words = me.name
+    .replace(/\([^)]*\)/g, " ")
+    .split(/\s+/)
+    .map((word) => word.replace(/^[^\p{L}\p{N}]+/u, ""))
+    .filter(Boolean);
   const letters =
     words.length > 1
       ? `${words[0]?.[0] ?? ""}${words[words.length - 1]?.[0] ?? ""}`

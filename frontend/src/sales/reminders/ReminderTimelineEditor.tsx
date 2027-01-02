@@ -153,7 +153,7 @@ export function ReminderTimelineEditor({ org }: Readonly<{ org: string }>) {
     <div className="flex flex-col gap-6" data-reminder-editor="">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex max-w-prose flex-col gap-1">
-          <h1 className="text-xl font-semibold text-fg">{fm(rem.title)}</h1>
+          <h1 className="page-title">{fm(rem.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(rem.intro)}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -332,7 +332,7 @@ function Timeline({
               aria-valuetext={when}
               data-step-marker={step.offset_days}
               className={`absolute -top-2.5 size-6 -translate-x-1/2 cursor-grab touch-none rounded-full border-2 border-surface shadow-elevation-1 ${
-                selected === index ? "bg-surface-inverse" : "bg-surface-accent"
+                selected === index ? "bg-tone-deep" : "bg-tone-line"
               } ${step.is_active ? "" : "opacity-40"}`}
               style={{ left: `${at(step.offset_days)}%` }}
               onPointerDown={(e) => {
@@ -385,7 +385,7 @@ function StepList({
         {fm(rem.steps)}
       </h2>
       {steps.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(rem.noSteps)}</p>
+        <p className="n9-none">{fm(rem.noSteps)}</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {steps.map((step, index) => {

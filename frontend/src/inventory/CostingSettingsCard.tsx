@@ -198,7 +198,7 @@ export function CostingSettingsCard({ org }: Readonly<{ org: string }>) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-fg-muted">{fm(cm.noHistory)}</p>
+          <p className="n9-none">{fm(cm.noHistory)}</p>
         )}
         <p className="text-sm text-fg-muted">{fm(cm.auditNote)}</p>
       </section>

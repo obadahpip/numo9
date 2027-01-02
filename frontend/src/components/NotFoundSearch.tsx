@@ -116,7 +116,7 @@ export function NotFoundSearch() {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-fg-muted">{fm(messages.noResults)}</p>
+        <p className="n9-none">{fm(messages.noResults)}</p>
       )}
     </section>
   );

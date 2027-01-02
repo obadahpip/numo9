@@ -466,7 +466,12 @@ function ListState({
         <SkeletonText lines={3} />
       </LoadingRegion>
     );
-  if (empty) return <p className="text-fg-muted">{emptyText}</p>;
+  if (empty)
+    return (
+      <p className="n9-none" data-size="page">
+        {emptyText}
+      </p>
+    );
   return <>{children}</>;
 }
 
@@ -1274,7 +1279,7 @@ function RequestLogTab({ org }: Readonly<{ org: string }>) {
           <Button
             key={value}
             size="sm"
-            variant={band === value ? "primary" : "secondary"}
+            variant={band === value ? "chosen" : "secondary"}
             aria-pressed={band === value}
             onClick={() => setBand(value)}
           >
@@ -1343,7 +1348,7 @@ export function DevelopersScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         <Link className="self-start text-sm underline" href="/developers">
           {fm(m.portal)}

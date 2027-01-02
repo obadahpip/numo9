@@ -19,9 +19,9 @@ import { getMonitoring, type Incident, type Monitoring, type StatusTile } from "
 import { m } from "./messages";
 
 const STATE_CLASS: Record<StatusTile["state"], string> = {
-  ok: "border-green-700 bg-green-50",
-  breach: "border-red-700 bg-red-50",
-  unknown: "border-border bg-bg-subtle",
+  ok: "border-transparent bg-surface-success-subtle",
+  breach: "border-transparent bg-surface-danger-subtle",
+  unknown: "border-border bg-surface",
 };
 const STATE_LABEL = { ok: m.stateOk, breach: m.stateBreach, unknown: m.stateUnknown } as const;
 const SEVERITY_LABEL: Record<string, (typeof m)[keyof typeof m]> = {
@@ -74,7 +74,7 @@ export function MonitoringScreen() {
   return (
     <div className="flex flex-col gap-6" data-console-monitoring="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">
           {fm(m.intro, { time: when(data.generated_at) })}
         </p>
@@ -105,7 +105,7 @@ export function MonitoringScreen() {
               key={tile.key}
               data-tile={tile.key}
               data-state={tile.state}
-              className={`flex flex-col gap-1 rounded-lg border-2 p-4 ${STATE_CLASS[tile.state]}`}
+              className={`flex flex-col gap-1 rounded-lg border p-4 ${STATE_CLASS[tile.state]}`}
             >
               <span className="text-xs font-semibold text-fg-muted">{fm(m[tile.key])}</span>
               <span className="text-2xl font-semibold tracking-tight text-fg" data-tile-value="">
@@ -129,7 +129,7 @@ export function MonitoringScreen() {
           {fm(m.alertsHeading)}
         </h2>
         {data.alerts.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(m.noAlerts)}</p>
+          <p className="n9-none">{fm(m.noAlerts)}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {data.alerts.map((alert) => (
@@ -145,7 +145,7 @@ export function MonitoringScreen() {
             {fm(m.errorsHeading)}
           </h2>
           {data.top_errors.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(m.noErrors)}</p>
+            <p className="n9-none">{fm(m.noErrors)}</p>
           ) : (
             <div className="relative overflow-x-auto" data-table-scroll="">
               <table className="w-full text-sm">
@@ -179,7 +179,7 @@ export function MonitoringScreen() {
             {fm(m.latencyHeading)}
           </h2>
           {data.latency.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(m.noLatency)}</p>
+            <p className="n9-none">{fm(m.noLatency)}</p>
           ) : (
             <TrendChart
               label={fm(m.latencyChart)}
@@ -196,7 +196,7 @@ export function MonitoringScreen() {
           {fm(m.incidentsHeading)}
         </h2>
         {data.incidents.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(m.noIncidents)}</p>
+          <p className="n9-none">{fm(m.noIncidents)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm" data-incidents="">
@@ -242,9 +242,9 @@ function AlertItem({ alert, when }: { alert: Incident; when: (iso: string) => st
   const severity = SEVERITY_LABEL[alert.severity];
   return (
     <li
-      className={`flex flex-col gap-1 rounded border-s-4 p-3 ${
-        alert.severity === "critical" ? "border-red-700" : "border-amber-600"
-      } bg-bg-subtle`}
+      className={`flex flex-col gap-1 rounded-lg p-4 ${
+        alert.severity === "critical" ? "bg-surface-danger-subtle" : "bg-surface-warning-subtle"
+      }`}
       data-alert={alert.alertname}
     >
       <span className="text-sm font-semibold text-fg">

@@ -66,7 +66,7 @@ export function ReconcileSettingsAction({ org, account }: { org: string; account
       {settings.enabled ? (
         <Link
           href={`/o/${org}/banking/${account}/reconcile`}
-          className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-fg"
+          className="n9-press rounded-[0.8125rem] border border-border px-4 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           data-reconcile-link=""
         >
           {fm(rs.reconcile)}

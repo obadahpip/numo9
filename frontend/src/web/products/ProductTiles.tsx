@@ -1,3 +1,4 @@
+import { PRODUCT_TONES, Rosette } from "@numo9/ui/server-safe";
 import Link from "next/link";
 
 import type { FormatMessage } from "@/i18n";
@@ -8,7 +9,7 @@ import { WEB_PRODUCTS, type WebProduct } from "../nav";
 
 import { productMessages as m } from "./messages";
 
-/** Product tiles (icon well, name, one line, "Explore …") linking to the product pages. */
+/** Product notes (icon, name, one line, "Explore …") linking to the product pages. */
 export function ProductTiles({
   segment,
   fm,
@@ -21,19 +22,21 @@ export function ProductTiles({
   className?: string;
 }) {
   return (
-    <ul className={`mt-10 grid gap-5 ${className}`}>
+    <ul className={`mt-10 grid gap-4 ${className}`}>
       {WEB_PRODUCTS.filter((p) => p.code !== except).map((product) => (
-        <li key={product.code}>
+        <li key={product.code} className="flex">
           <Link
             href={webPath(segment, product.path)}
-            className="group flex h-full flex-col rounded-web-card border border-web-rule bg-web-paper p-6 hover:border-web-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus"
+            data-tone={PRODUCT_TONES[product.code]}
+            className="n9-note-link min-h-76 flex-1 p-6"
           >
-            <span className="inline-flex size-12 items-center justify-center rounded-xl bg-web-sun-soft">
-              <WebIcon name={product.icon} />
+            <Rosette />
+            <WebIcon name={product.icon} size={32} className="relative" />
+            <span className="figure relative mt-4 text-2xl">{fm(product.name)}</span>
+            <span className="relative mt-2 mb-6 text-[1.0625rem] leading-snug">
+              {fm(product.line)}
             </span>
-            <span className="mt-5 text-xl font-bold">{fm(product.name)}</span>
-            <span className="mt-2 text-sm text-web-text-muted">{fm(product.line)}</span>
-            <span className="mt-auto pt-5 text-sm font-semibold text-web-link group-hover:underline">
+            <span className="n9-note-more relative mt-auto">
               {fm(m.explore, { product: fm(product.name) })}
             </span>
           </Link>

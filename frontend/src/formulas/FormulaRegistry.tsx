@@ -480,7 +480,7 @@ function Diff({ before, after }: Readonly<{ before: Formula; after: Formula }>) 
       <h4 className="text-sm font-semibold">
         {fm(fm9.diffTitle, { from: before.version, to: after.version })}
       </h4>
-      {same ? <p className="text-sm text-fg-muted">{fm(fm9.diffNone)}</p> : null}
+      {same ? <p className="n9-none">{fm(fm9.diffNone)}</p> : null}
       <p className="font-mono text-sm" data-diff-expression="">
         {segments.map((s, i) =>
           s.op === "same" ? (
@@ -582,7 +582,7 @@ export function FormulaRegistry({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-formula-registry="">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(fm9.title)}</h1>
+        <h1 className="page-title">{fm(fm9.title)}</h1>
         <Button variant="primary" className="ms-auto" onClick={startNew}>
           {fm(fm9.newFormula)}
         </Button>

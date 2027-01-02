@@ -70,7 +70,7 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
   const documents = cards.documents;
   return (
     <div data-me-home="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(shm.title, { name })}</h1>
+      <h1 className="page-title">{fm(shm.title, { name })}</h1>
       <p className="mt-1 max-w-3xl text-sm text-fg-muted">{fm(shm.intro)}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {sections.pay ? (
@@ -82,7 +82,7 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
           >
             {pay ? (
               <>
-                <p className="text-3xl font-extrabold" data-take-home="">
+                <p className="figure text-3xl" data-take-home="">
                   {money(pay.net)}
                 </p>
                 <p className="mt-1 text-xs text-fg-muted">
@@ -90,7 +90,7 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
                 </p>
               </>
             ) : (
-              <p className="text-sm text-fg-muted">{fm(shm.noPay)}</p>
+              <p className="n9-none">{fm(shm.noPay)}</p>
             )}
           </Card>
         ) : null}
@@ -98,7 +98,7 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
           <Card title={fm(shm.vacation)} href={`/o/${org}/me/leave`} name="vacation">
             {cards.vacation ? (
               <>
-                <p className="text-2xl font-extrabold">
+                <p className="figure text-2xl">
                   {fm(shm.vacationDays, {
                     days: Number(cards.vacation.available),
                   })}
@@ -110,7 +110,7 @@ export function HomeCards({ org, me }: Readonly<{ org: string; me: Me }>) {
                 ) : null}
               </>
             ) : (
-              <p className="text-sm text-fg-muted">{fm(shm.noVacation)}</p>
+              <p className="n9-none">{fm(shm.noVacation)}</p>
             )}
           </Card>
         ) : null}

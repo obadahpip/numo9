@@ -303,7 +303,7 @@ export function CandidatePicker({
             <Spinner /> {fm(fd.loading)}
           </p>
         ) : shown.length === 0 ? (
-          <p className="p-3 text-sm text-fg-muted">{fm(fd.none)}</p>
+          <p className="n9-none">{fm(fd.none)}</p>
         ) : null}
       </div>
     </div>

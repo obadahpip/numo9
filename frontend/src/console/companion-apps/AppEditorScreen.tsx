@@ -87,7 +87,7 @@ export function AppEditorScreen({ appKey }: Readonly<{ appKey: string }>) {
         {fm(c.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{app.name.en}</h1>
+        <h1 className="page-title">{app.name.en}</h1>
         <Badge tone={STATUS_TONE[app.status] ?? "neutral"}>{statusName(app.status)}</Badge>
         {app.disabled ? <Badge tone="danger">{fm(c.switchedOff)}</Badge> : null}
       </div>
@@ -206,7 +206,7 @@ export function AppEditorScreen({ appKey }: Readonly<{ appKey: string }>) {
           {fm(c.installations)}
         </h2>
         {installs.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(c.noInstallations)}</p>
+          <p className="n9-none">{fm(c.noInstallations)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm" data-installations="">

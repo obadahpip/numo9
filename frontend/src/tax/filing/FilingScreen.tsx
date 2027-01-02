@@ -117,7 +117,7 @@ export function FilingScreen({ org, registration, canManage = false }: FilingScr
           >
             {fm(fmsg.backToSettings)}
           </Link>
-          <h1 className="text-xl font-semibold text-fg">{fm(fmsg.title)}</h1>
+          <h1 className="page-title">{fm(fmsg.title)}</h1>
           <p className="text-sm font-medium text-fg">
             {fm(fmsg.registration, { number: data.registration.number })}
           </p>

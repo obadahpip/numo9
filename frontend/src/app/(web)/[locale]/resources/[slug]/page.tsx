@@ -11,11 +11,11 @@ import { contentSource, type CmsPost } from "@/web/content";
 import { isWebSegment, webPath, WEB_LOCALES, type WebSegment } from "@/web/locale";
 import { longDate } from "@/web/resources/date";
 import { resourcesMessages as m } from "@/web/resources/messages";
-import { ButtonLink, CtaBand, Section } from "@/web/ui";
 import { EnglishOnly } from "@/web/content/EnglishOnly";
 import { alternatesFor, articlePaths, englishOnlyAlternates } from "@/web/seo/alternates";
 import { JsonLd } from "@/web/seo/JsonLd";
 import { article, breadcrumbList } from "@/web/seo/jsonld";
+import { ButtonLink, CtaBand, PageHero } from "@/web/ui";
 
 interface Params {
   params: Promise<{ locale: string; slug: string }>;
@@ -73,14 +73,7 @@ export default async function ArticlePage({ params }: Params) {
       <main id="main" tabIndex={-1} className="outline-none" data-source="english-only">
         <EnglishOnly fm={fm} englishHref={englishHref}>
           <article aria-labelledby="article-title" data-testid="article">
-            <Section>
-              <h1
-                id="article-title"
-                className="max-w-4xl text-web-display-sm font-extrabold md:text-web-display-md"
-              >
-                {english.title}
-              </h1>
-            </Section>
+            <PageHero id="article-title" tone="sun" title={english.title} />
             <RichTextBlock id="article-body" html={english.body} />
           </article>
         </EnglishOnly>
@@ -110,20 +103,22 @@ export default async function ArticlePage({ params }: Params) {
     <main id="main" tabIndex={-1} className="outline-none">
       <JsonLd data={structured} />
       <article aria-labelledby="article-title" data-testid="article">
-        <Section>
-          <nav aria-label={fm(m.breadcrumb)}>
-            <Link href={list} className="font-semibold text-web-link underline">
-              {fm(m.backToList)}
-            </Link>
-          </nav>
-          <h1
-            id="article-title"
-            className="mt-6 max-w-4xl text-web-display-sm font-extrabold md:text-web-display-md"
-          >
-            {post.title}
-          </h1>
-          <p className="mt-4 text-web-text-muted">{byline(post, fm, WEB_LOCALES[segment])}</p>
-        </Section>
+        <PageHero
+          id="article-title"
+          tone="sun"
+          title={post.title}
+          lead={byline(post, fm, WEB_LOCALES[segment])}
+          before={
+            <nav aria-label={fm(m.breadcrumb)}>
+              <Link
+                href={list}
+                className="inline-flex min-h-11 items-center font-semibold underline"
+              >
+                {fm(m.backToList)}
+              </Link>
+            </nav>
+          }
+        />
         <RichTextBlock id="article-body" html={post.body} />
       </article>
       <CtaBand
@@ -131,7 +126,7 @@ export default async function ArticlePage({ params }: Params) {
         title={fm(m.ctaTitle)}
         body={fm(m.ctaBody)}
         action={
-          <ButtonLink href={webPath(segment, "/start/trial")} kind="inkOnSun" cta="article_trial">
+          <ButtonLink href={webPath(segment, "/start/trial")} cta="article_trial">
             {fm(m.startTrial)}
           </ButtonLink>
         }

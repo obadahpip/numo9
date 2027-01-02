@@ -148,7 +148,7 @@ export function PracticePaymentsScreen({ practice }: Readonly<{ practice: string
       data-practice-payments=""
     >
       <header>
-        <h1 id="practice-payments-title" className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id="practice-payments-title" className="page-title">
           {fm(m.title)}
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>

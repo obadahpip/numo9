@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type { FormatMessage } from "@/i18n";
 import { BlockRenderer } from "@/website/cms/BlockRenderer";
 import { cmsMessages } from "@/website/cms/messages";
@@ -13,10 +15,13 @@ export function CmsSections({
   page,
   fm,
   path,
+  heroAside,
 }: {
   page: CmsPage;
   fm: FormatMessage;
   path: string;
+  /** Stands beside the first hero when the editor gave it no picture. */
+  heroAside?: ReactNode;
 }) {
   return (
     <div data-cms-page={page.key} data-cms-version={page.version}>
@@ -29,13 +34,13 @@ export function CmsSections({
           <span>{fm(cmsMessages.previewBanner, { version: page.version })}</span>
           <a
             href={`/api/cms/preview/exit?path=${encodeURIComponent(path)}`}
-            className="font-bold underline"
+            className="font-semibold underline"
           >
             {fm(cmsMessages.previewExit)}
           </a>
         </div>
       ) : null}
-      <BlockRenderer page={page} fm={fm} />
+      <BlockRenderer page={page} fm={fm} heroAside={heroAside} />
     </div>
   );
 }

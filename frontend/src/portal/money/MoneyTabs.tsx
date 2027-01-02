@@ -24,7 +24,7 @@ export function MoneySection({ tab, children }: { tab: MoneyTab; children: React
   const { org } = usePortal();
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pm.title)}</h1>
+      <h1 className="page-title">{fm(pm.title)}</h1>
       <nav aria-label={fm(pm.tabs)}>
         <ul className="flex flex-wrap gap-2">
           {TABS.map((item) => (
@@ -33,10 +33,8 @@ export function MoneySection({ tab, children }: { tab: MoneyTab; children: React
                 href={portalHref(org, item.path)}
                 aria-current={item.tab === tab ? "page" : undefined}
                 className={cn(
-                  "flex min-h-touch-target items-center rounded-full border px-4 text-sm font-medium",
-                  item.tab === tab
-                    ? "border-border-strong bg-surface-inverse text-fg-inverse"
-                    : "border-border-strong",
+                  "n9-press flex min-h-touch-target items-center rounded-md px-4 text-base font-medium",
+                  item.tab === tab ? "bg-tone-note text-tone-ink" : "hover:bg-tone-tint",
                 )}
               >
                 {fm(item.label)}

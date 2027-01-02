@@ -7,6 +7,11 @@ export const corporateMessages = defineMessages({
     defaultMessage: "Corporate tax — tax year ending {date}",
     description: "Heading of the corporate tax computation (G-08); date = the year end",
   },
+  yearTitle: {
+    id: "corporateTax.yearTitle",
+    defaultMessage: "Corporate tax {year}",
+    description: "Heading when the year has nothing to compute; year = four digits",
+  },
   intro: {
     id: "corporateTax.intro",
     defaultMessage: "The corporate income tax of the year, step by step, from the tax book.",

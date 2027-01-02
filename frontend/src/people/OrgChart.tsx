@@ -147,7 +147,7 @@ export function OrgChart({
           <li key={n.id} className="py-1">
             <Link
               href={n.url}
-              className={`underline ${matches(n, query) ? "bg-accent font-semibold" : ""}`}
+              className={`underline ${matches(n, query) ? "bg-tone-note font-semibold text-tone-ink" : ""}`}
             >
               {fm(ocm.listItem, { name: n.name, title: n.title || fm(ocm.noTitle) })}
             </Link>
@@ -185,8 +185,8 @@ export function OrgChart({
             type="button"
             aria-pressed={view === key}
             onClick={() => setView(key)}
-            className={`min-h-11 border border-border px-4 text-sm ${
-              view === key ? "bg-accent font-semibold" : "bg-surface"
+            className={`min-h-11 border border-border px-4 text-sm first:rounded-s-md last:rounded-e-md ${
+              view === key ? "bg-tone-note font-semibold text-tone-ink" : "bg-surface"
             }`}
           >
             {fm(key === "chart" ? ocm.chart : ocm.list)}
@@ -232,7 +232,12 @@ export function OrgChart({
         </div>
       </div>
     );
-  else if (!nodes.length) body = <p className="text-sm text-fg-muted">{fm(ocm.empty)}</p>;
+  else if (!nodes.length)
+    body = (
+      <p className="n9-none" data-size="page">
+        {fm(ocm.empty)}
+      </p>
+    );
   else if (view === "list")
     body = (
       <nav aria-label={fm(ocm.list)} data-org-list="">
@@ -324,7 +329,7 @@ export function OrgChart({
                   })}
                   aria-current={hit ? "true" : undefined}
                   className={`flex h-full w-full flex-col items-start justify-center rounded-lg border px-3 text-start ${
-                    hit ? "border-border-strong bg-accent" : "border-border bg-surface"
+                    hit ? "border-tone-line bg-tone-note" : "border-border bg-surface"
                   }`}
                   data-card={p.node.id}
                 >
@@ -352,7 +357,7 @@ export function OrgChart({
   return (
     <div className="flex flex-col gap-4" data-org-chart-page="">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(ocm.title)}</h1>
+        <h1 className="page-title">{fm(ocm.title)}</h1>
         <Link href={`/o/${org}/people/departments`} className="text-sm text-fg underline">
           {fm(ocm.departments)}
         </Link>

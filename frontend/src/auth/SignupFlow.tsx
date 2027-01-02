@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Form, TextField } from "@numo9/ui";
+import { Button, Form, Rosette, TextField, type Tone } from "@numo9/ui";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
@@ -254,21 +254,23 @@ function ChoosePath({
   onChoose: (path: SignupPath) => void;
 }) {
   const fm = useFormatMessage();
-  const choices: { path: SignupPath; title: string; detail: string }[] = [
-    { path: "accountant", title: fm(messages.accountant), detail: fm(messages.accountantDetail) },
+  const choices: { path: SignupPath; tone: Tone; title: string; detail: string }[] = [
+    {
+      path: "accountant",
+      tone: "sun",
+      title: fm(messages.accountant),
+      detail: fm(messages.accountantDetail),
+    },
     {
       path: "organisation",
+      tone: "green",
       title: fm(messages.organisation),
       detail: fm(messages.organisationDetail),
     },
   ];
   return (
     <>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-2xl font-semibold tracking-tight text-fg outline-none"
-      >
+      <h1 ref={headingRef} tabIndex={-1} className="page-title outline-none">
         {fm(messages.chooseTitle)}
       </h1>
       <p className="mt-2 max-w-3xl text-sm text-fg-muted">{fm(messages.chooseLead)}</p>
@@ -279,10 +281,12 @@ function ChoosePath({
               type="button"
               data-path={choice.path}
               onClick={() => onChoose(choice.path)}
-              className="w-full min-h-touch-target rounded-lg border border-border-strong bg-surface p-4 text-start transition-colors hover:border-border-accent hover:bg-surface-accent-subtle"
+              data-tone={choice.tone}
+              className="n9-press relative w-full overflow-clip rounded-lg bg-tone-tint p-5 pe-16 text-start text-tone-ink hover:bg-tone-note"
             >
-              <span className="block text-base font-semibold text-fg">{choice.title}</span>
-              <span className="mt-1 block text-sm text-fg-muted">{choice.detail}</span>
+              <Rosette className="-end-16 -bottom-24 size-48" />
+              <span className="figure relative block text-xl">{choice.title}</span>
+              <span className="relative mt-1 block text-base leading-snug">{choice.detail}</span>
             </button>
           </li>
         ))}
@@ -366,11 +370,7 @@ function SignupForm({
     path === "accountant" ? messages.formTitleAccountant : messages.formTitleOrganisation;
   return (
     <>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-2xl font-semibold tracking-tight text-fg outline-none"
-      >
+      <h1 ref={headingRef} tabIndex={-1} className="page-title outline-none">
         {fm(title)}
       </h1>
       <Button variant="link" className="mt-1 text-sm" onClick={onBack}>
@@ -461,11 +461,7 @@ function SentStep({
   const fm = useFormatMessage();
   return (
     <>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="text-2xl font-semibold tracking-tight text-fg outline-none"
-      >
+      <h1 ref={headingRef} tabIndex={-1} className="page-title outline-none">
         {fm(messages.sentTitle)}
       </h1>
       <Notice tone="success">

@@ -24,7 +24,8 @@ for (const property of ["clientHeight", "offsetHeight"] as const) {
     configurable: true,
     get(this: HTMLElement) {
       if (this.hasAttribute("data-grid-scroller") || this.hasAttribute("data-sheet-scroller")) {
-        return parseInt(this.style.height, 10) || 0;
+        // A grid that is still loading has only its greatest height.
+        return parseInt(this.style.height || this.style.maxHeight, 10) || 0;
       }
       return original?.get?.call(this) ?? 0;
     },

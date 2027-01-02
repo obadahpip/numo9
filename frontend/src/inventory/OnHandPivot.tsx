@@ -160,7 +160,7 @@ export function OnHandPivot({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-4" data-stock-pivot="">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(sm.pivotTitle)}</h1>
+        <h1 className="page-title">{fm(sm.pivotTitle)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(sm.pivotIntro)}</p>
       </div>
       <div className="flex flex-wrap items-end gap-3">
@@ -225,12 +225,15 @@ export function OnHandPivot({ org }: Readonly<{ org: string }>) {
         ))}
       </div>
       {body && shown.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(sm.none)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(sm.none)}
+        </p>
       ) : (
         <div
           role="table"
           aria-label={fm(sm.pivotTitle)}
           aria-rowcount={shown.length + 1}
+          tabIndex={0}
           className="overflow-auto rounded-md border border-border"
           style={{ maxHeight: VIEW_HEIGHT + ROW_HEIGHT }}
           ref={scroller}

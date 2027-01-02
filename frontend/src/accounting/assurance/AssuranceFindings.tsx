@@ -109,7 +109,7 @@ function Item({
         {finding.source ? (
           <Link
             href={`/o/${org}/${finding.source.path}`}
-            className="inline-flex items-center rounded-md border border-border px-3 py-1 text-sm text-fg-accent-strong hover:bg-surface-muted"
+            className="n9-press inline-flex items-center rounded-[0.8125rem] border border-border px-3 py-1 text-sm text-fg-accent-strong bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(am.viewSource)}
           </Link>

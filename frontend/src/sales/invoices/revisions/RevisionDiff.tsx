@@ -153,7 +153,7 @@ export function DiffView({ diff }: Readonly<{ diff: Diff }>) {
           tax: signedAmount(diff.totals.tax_total.delta, locale),
         })}
       </p>
-      {nothing ? <p className="text-fg-muted">{fm(rm.diffNone)}</p> : null}
+      {nothing ? <p className="n9-none">{fm(rm.diffNone)}</p> : null}
 
       {diff.lines.length ? (
         <div className="overflow-x-auto">

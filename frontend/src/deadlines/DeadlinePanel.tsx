@@ -138,7 +138,7 @@ export function DeadlinePanel({ practice, deadline, onClose, onChanged }: PanelP
               {openReturn ? (
                 <a
                   href={openReturn}
-                  className={`${LINK} bg-surface-inverse text-fg-inverse`}
+                  className={`${LINK} bg-surface-accent text-fg-on-accent`}
                   data-action="open-return"
                 >
                   {t(m.openReturn)}

@@ -337,7 +337,7 @@ export function StepIndicator({ current, done }: Readonly<{ current: StepKey; do
               finished
                 ? "rounded-full bg-surface-success-subtle px-4 py-1 text-sm font-semibold text-fg-success"
                 : isCurrent
-                  ? "rounded-full bg-fg px-4 py-1 text-sm font-semibold text-surface"
+                  ? "rounded-full bg-tone-note px-4 py-1 text-sm font-semibold text-tone-ink"
                   : "rounded-full border border-border px-4 py-1 text-sm text-fg-muted"
             }
           >
@@ -453,7 +453,7 @@ export function PaymentsSettingsScreen({ org }: Readonly<{ org: string }>) {
   if (status === "gated")
     return (
       <section aria-labelledby="payments-title" data-payments-gated="">
-        <h1 id="payments-title" className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id="payments-title" className="page-title">
           {fm(m.title)}
         </h1>
         <p className="mt-4">{fm(m.gated)}</p>
@@ -497,7 +497,7 @@ export function PaymentsSettingsScreen({ org }: Readonly<{ org: string }>) {
       data-payments-settings=""
     >
       <header>
-        <h1 id="payments-title" className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 id="payments-title" className="page-title">
           {fm(m.title)}
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>

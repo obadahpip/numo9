@@ -14,7 +14,7 @@ import { cn } from "../primitives/cn";
  * Segmented control (Z-02-T03, "tap pill glide"): one choice among 2–5 short options — report
  * period, accounting / tax book, monthly / annual, list / grid. A radio group: Tab enters it on the
  * chosen option, ←/→ (and ↑/↓) move and choose, Home/End jump. The pill glides to the chosen
- * option (180 ms; `prefers-reduced-motion` turns the movement off globally).
+ * option (`prefers-reduced-motion` turns the movement off globally).
  *
  * For views of one record use `Tabs`; for module navigation the sidebar.
  */
@@ -103,7 +103,7 @@ export function SegmentedControl<V extends string = string>({
       data-component="segmented-control"
       onKeyDown={onKeyDown}
       className={cn(
-        "relative inline-flex max-w-full items-center overflow-x-auto rounded-md border border-border bg-surface-muted p-0.5",
+        "relative inline-flex max-w-full items-center overflow-x-auto rounded-[0.8125rem] bg-tone-tint p-[3px] [scrollbar-width:none]",
         className,
       )}
     >
@@ -111,7 +111,7 @@ export function SegmentedControl<V extends string = string>({
         <span
           aria-hidden="true"
           data-segmented-pill=""
-          className="pointer-events-none absolute inset-y-0.5 rounded bg-surface shadow-elevation-1 ring-1 ring-border transition-[transform,width] duration-[var(--n9-motion-duration-base)] ease-standard"
+          className="pointer-events-none absolute inset-y-[3px] rounded-[0.625rem] bg-surface shadow-elevation-1 transition-[transform,width] duration-[var(--n9-motion-duration-glide)] ease-standard"
           style={{ left: 0, width: pill.width, transform: `translateX(${pill.x}px)` }}
         />
       ) : null}
@@ -134,8 +134,8 @@ export function SegmentedControl<V extends string = string>({
               if (!checked) onChange(option.value);
             }}
             className={cn(
-              "relative z-10 rounded px-3 font-medium whitespace-nowrap transition-colors duration-[var(--n9-motion-duration-fast)]",
-              size === "sm" ? "h-7 text-xs" : "h-8 text-sm max-lg:h-10",
+              "relative z-10 rounded-[0.625rem] px-3.5 font-medium whitespace-nowrap transition-colors duration-[var(--n9-motion-duration-fast)]",
+              size === "sm" ? "h-7 text-xs" : "h-[2.125rem] text-sm max-lg:h-10",
               checked ? "text-fg" : "text-fg-muted hover:text-fg",
               // Before the first measurement the chosen option has its own background.
               checked && !pill && "bg-surface",

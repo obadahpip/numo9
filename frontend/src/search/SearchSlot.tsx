@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { useFormatMessage } from "@/i18n";
 
 import { CommandPalette, isPaletteShortcut } from "./CommandPalette";
-import { CreateMenu } from "./CreateMenu";
 import { m } from "./messages";
 import { quickCreateUrl } from "./quickCreate";
 import { anotherDialogOpen, isTypingTarget, shortcutFor } from "./shortcuts";
@@ -17,8 +16,8 @@ import { ShortcutSheet } from "./ShortcutSheet";
  * Top bar search slot inside an organisation (A-09-T07/T08): the "Search or jump to… Ctrl+K"
  * button and the command palette, plus the organisation's keyboard shortcuts — Ctrl/⌘+K toggles
  * the palette (unless another dialog is open), `?` opens the shortcut sheet, `N` then a letter
- * opens a quick-create action (`shortcuts.ts`); the "+" menu lists the same actions with their
- * shortcuts (F-01-T13).
+ * opens a quick-create action (`shortcuts.ts`). The Create corner (`CreateMenu`, F-01-T13) lists
+ * the same actions; it has its own place in the shell (Z-03). On a phone the field is its icon.
  */
 export function SearchSlot({ org }: { org: string }) {
   const t = useFormatMessage();
@@ -51,7 +50,7 @@ export function SearchSlot({ org }: { org: string }) {
   }, [open, org, router]);
 
   return (
-    <div className="flex items-center gap-2">
+    <>
       <CommandPalette
         org={org}
         open={open}
@@ -61,18 +60,19 @@ export function SearchSlot({ org }: { org: string }) {
           <button
             type="button"
             aria-keyshortcuts="Control+K Meta+K"
-            className="flex h-9 items-center gap-2 overflow-hidden rounded-md border border-border bg-surface-subtle px-3 text-start text-sm whitespace-nowrap text-fg-subtle transition-colors duration-[var(--n9-motion-duration-fast)] hover:border-border-strong hover:text-fg-muted w-44 xl:w-64"
+            className="n9-press flex h-11 w-11 items-center gap-2.5 overflow-hidden rounded-[0.8125rem] px-3.5 text-start text-base whitespace-nowrap text-fg-subtle hover:text-fg-muted md:w-56 md:bg-surface lg:w-52 xl:w-[20.5rem]"
           >
-            <SearchIcon />
-            <span className="truncate">{t(m.button)}</span>
-            <kbd className="ms-auto hidden rounded border border-border bg-surface px-1.5 font-sans text-xs text-fg-subtle xl:inline">
+            <span className="inline-flex shrink-0 text-fg">
+              <SearchIcon />
+            </span>
+            <span className="truncate max-md:sr-only">{t(m.button)}</span>
+            <kbd className="ms-auto hidden font-sans text-xs text-fg-subtle xl:inline">
               {t(m.keys)}
             </kbd>
           </button>
         }
       />
-      <CreateMenu org={org} />
       <ShortcutSheet open={sheet} onOpenChange={setSheet} />
-    </div>
+    </>
   );
 }

@@ -83,7 +83,7 @@ export function TraceScreen({
   return (
     <div className="flex max-w-6xl flex-col gap-5" data-trace-screen="">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(tm.traceTitle)}</h1>
+        <h1 className="page-title">{fm(tm.traceTitle)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(tm.traceIntro)}</p>
       </div>
       <form
@@ -123,7 +123,7 @@ export function TraceScreen({
         </p>
       ) : null}
       {matches && matches.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(tm.noMatch, { q: searched })}</p>
+        <p className="n9-none">{fm(tm.noMatch, { q: searched })}</p>
       ) : null}
       {matches && matches.length > 1 ? (
         <ul aria-label={fm(tm.matches)} className="flex flex-wrap gap-2">
@@ -223,7 +223,7 @@ function TraceView({ org, trace, today }: Readonly<{ org: string; trace: Trace; 
 
 function Rows({ org, rows }: Readonly<{ org: string; rows: TraceRow[] }>) {
   const fm = useFormatMessage();
-  if (!rows.length) return <p className="text-sm text-fg-muted">{fm(tm.noneYet)}</p>;
+  if (!rows.length) return <p className="n9-none">{fm(tm.noneYet)}</p>;
   const cell = "px-2 py-1";
   return (
     <div className="relative overflow-x-auto" data-table-scroll="">

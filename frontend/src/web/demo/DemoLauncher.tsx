@@ -8,6 +8,7 @@ import { useFormatMessage } from "@/i18n";
 
 import { trackEvent } from "../analytics";
 import { WebIcon } from "../icons";
+import { siteButton } from "../button";
 import { demoMessages as m } from "./messages";
 
 export const DEMO_URL = "/api/v1/demo";
@@ -88,17 +89,17 @@ export function DemoLauncher({
         disabled={working}
         aria-disabled={working || undefined}
         data-cta="demo_open"
-        className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-web-sun px-6 text-base font-bold text-web-text-on-sun hover:bg-web-sun-hover disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-web-focus-on-ink"
+        className={`${siteButton()} disabled:opacity-70`}
       >
         {fm(m.open)}
       </button>
-      <div aria-live="polite" className="mt-8 max-w-xl">
+      <div aria-live="polite" className="mt-6 max-w-xl">
         {working ? (
           <div
             data-testid="demo-progress"
-            className="rounded-web-card border border-web-rule-on-ink bg-web-ink-raised p-6"
+            className="n9-unmask rounded-web-card bg-web-paper p-6 shadow-elevation-2"
           >
-            <p className="text-lg font-bold text-web-text-on-ink">
+            <p className="site-title text-xl">
               {state.kind === "ready" ? fm(m.ready, { name: state.name }) : fm(m.progressTitle)}
             </p>
             <ol className="mt-4 grid gap-3">
@@ -108,11 +109,11 @@ export function DemoLauncher({
                 return (
                   <li
                     key={label.id}
-                    className={`flex items-center gap-3 ${done || current ? "text-web-text-on-ink" : "text-web-text-on-ink-muted"}`}
+                    className={`flex items-center gap-3 ${done || current ? "" : "text-web-text-muted"}`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`inline-flex size-6 items-center justify-center rounded-full border-2 ${done ? "border-web-sun bg-web-sun text-web-text-on-sun" : current ? "border-web-sun" : "border-web-rule-on-ink"}`}
+                      className={`inline-flex size-7 items-center justify-center rounded-full transition-colors duration-300 ${done ? "bg-web-sun text-web-text-on-sun" : current ? "inset-ring-2 inset-ring-web-text" : "inset-ring-2 inset-ring-web-rule"}`}
                     >
                       {done ? <WebIcon name="check" size={14} /> : null}
                     </span>
@@ -124,7 +125,7 @@ export function DemoLauncher({
               })}
             </ol>
             <div
-              className="mt-5 h-2 overflow-hidden rounded-full bg-neutral-800"
+              className="mt-5 h-2.5 overflow-hidden rounded-full bg-tone-tint"
               aria-hidden="true"
             >
               <div
@@ -132,7 +133,7 @@ export function DemoLauncher({
                 style={{ width: `${Math.round(((step + 1) / 4) * 100)}%` }}
               />
             </div>
-            <p className="mt-4 text-sm text-web-text-on-ink-muted">{fm(m.usually)}</p>
+            <p className="mt-4 text-sm text-web-text-muted">{fm(m.usually)}</p>
           </div>
         ) : null}
         {state.kind === "error" ? (
@@ -147,7 +148,7 @@ export function DemoLauncher({
             <button
               type="button"
               onClick={() => void open()}
-              className="mt-3 min-h-11 font-semibold text-web-link underline"
+              className="mt-3 min-h-11 font-semibold underline"
             >
               {fm(m.retry)}
             </button>

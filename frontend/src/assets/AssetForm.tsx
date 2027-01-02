@@ -375,11 +375,11 @@ export function AssetForm({
 
   return (
     <div className="flex flex-col gap-5" data-asset-form="">
+      <Link href={registerUrl(org)} className="-mb-4 self-start text-sm text-fg-link underline">
+        {fm(afm.back)}
+      </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <Link href={registerUrl(org)} className="text-sm text-fg-link underline">
-          {fm(afm.back)}
-        </Link>
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+        <h1 className="page-title">
           {asset ? fm(afm.title, { number: asset.number, name: asset.name }) : fm(afm.newTitle)}
         </h1>
         {asset ? (

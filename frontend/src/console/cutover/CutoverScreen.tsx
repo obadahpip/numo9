@@ -85,7 +85,7 @@ export function CutoverScreen({ now }: { now?: () => number }) {
   const clock = now ?? Date.now;
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+      <h1 className="page-title">{fm(m.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       <p
         className={`rounded border p-3 text-sm font-semibold ${
@@ -108,7 +108,9 @@ export function CutoverScreen({ now }: { now?: () => number }) {
         {message}
       </p>
       {data.steps.length === 0 ? (
-        <p className="text-sm">{fm(m.empty)}</p>
+        <p className="n9-none" data-size="page">
+          {fm(m.empty)}
+        </p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm">

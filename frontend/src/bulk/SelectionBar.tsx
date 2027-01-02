@@ -41,7 +41,7 @@ export function SelectionBar({ selection, matching, onSelectAll, onAction }: Sel
       ) : size < matching ? (
         <button
           type="button"
-          className="min-h-touch-target px-2 text-sm font-semibold text-fg-inverse-accent underline"
+          className="min-h-touch-target px-2 text-sm font-semibold underline"
           onClick={onSelectAll}
         >
           {fm(m.selectAll, { count: matching })}

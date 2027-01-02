@@ -223,7 +223,7 @@ export function LeaveBalancesTab({ org, worker, years }: Readonly<LeaveBalancesT
         </div>
       </div>
     );
-  if (!rows.length) return <p className="text-sm text-fg-muted">{fm(lbm.empty)}</p>;
+  if (!rows.length) return <p className="n9-none">{fm(lbm.empty)}</p>;
 
   const error = (key: string): ReactNode =>
     errors[key] ? (
@@ -425,9 +425,7 @@ export function LeaveBalancesTab({ org, worker, years }: Readonly<LeaveBalancesT
                   aria-pressed={form.unit === unit}
                   onClick={() => setForm((f) => ({ ...f, unit }))}
                   className={`min-h-11 rounded-md border border-border-strong px-4 text-sm ${
-                    form.unit === unit
-                      ? "bg-surface-inverse font-semibold text-fg-inverse"
-                      : "bg-surface"
+                    form.unit === unit ? "bg-tone-note font-semibold text-tone-ink" : "bg-surface"
                   }`}
                 >
                   {fm(unit === "days" ? lbm.inDays : lbm.inHours)}

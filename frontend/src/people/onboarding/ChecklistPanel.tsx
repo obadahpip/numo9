@@ -135,7 +135,7 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
         </Button>
       </div>
     );
-  if (!checklist) return <p className="text-sm text-fg-muted">{fm(ckm.empty)}</p>;
+  if (!checklist) return <p className="n9-none">{fm(ckm.empty)}</p>;
 
   const items = checklist.items;
   const mine = items.filter((i) => checklist.my_roles.includes(i.owner_role));
@@ -195,7 +195,7 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
           className="h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-muted"
         >
           <div
-            className="h-full bg-surface-inverse"
+            className="h-full bg-tone-deep"
             style={{ width: `${progress.percent}%` }}
             data-percent={progress.percent}
           />
@@ -232,7 +232,7 @@ export function ChecklistPanel({ org, workerId, canEdit = true }: ChecklistPanel
         ))}
       </div>
       {shown.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(ckm.noTasks)}</p>
+        <p className="n9-none">{fm(ckm.noTasks)}</p>
       ) : (
         <ul aria-label={fm(ckm.tasks)} className="flex flex-col divide-y divide-border">
           {shown.map((item) => (

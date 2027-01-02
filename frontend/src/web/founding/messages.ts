@@ -34,6 +34,11 @@ export const foundingMessages = defineMessages({
     defaultMessage: "— every product for the first {total}",
     description: "Second half of the founding pill on the pricing page",
   },
+  place: {
+    id: "web.founding.place",
+    defaultMessage: "Place {number}",
+    description: "The founding place under the pointer; {number} is 1 to 1,000",
+  },
   closedHook: {
     id: "web.founding.closedHook",
     defaultMessage: "See today's packages",

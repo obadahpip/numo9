@@ -364,10 +364,10 @@ export function JournalForm({ org, navigate, copyOf, prefill }: Readonly<Journal
     <form
       aria-labelledby={headingId}
       onSubmit={onSubmit}
-      className="flex max-w-5xl flex-col gap-6 p-4"
+      className="flex max-w-5xl flex-col gap-6"
       noValidate
     >
-      <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 id={headingId} className="page-title">
         {fm(wm.title)}
       </h1>
       <div className="grid gap-4 md:grid-cols-3">

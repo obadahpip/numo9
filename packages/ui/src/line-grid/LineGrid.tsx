@@ -43,6 +43,8 @@ export interface LineCellProps {
 export interface LineColumn {
   id: string;
   header: string;
+  /** The header is for screen readers only (a column of checkboxes). */
+  headerHidden?: boolean;
   /** text: free text · money: amount (decimal string) · custom: `render`. */
   kind: "text" | "money" | "custom";
   render?: (cell: LineCellProps) => ReactNode;
@@ -417,13 +419,10 @@ export function LineGrid({
           role="grid"
           aria-label={labels.grid}
           data-stacked={stacked || undefined}
-          // Fixed columns plus 240px for each flexible one (Description), so a wide grid scrolls
+          // Fixed columns plus 220px for each flexible one (Description), so a wide grid scrolls
           // instead of squeezing the flexible column to nothing under its neighbours.
           style={{
-            minWidth:
-              44 +
-              52 +
-              visible.reduce((sum, column) => sum + (column.width ?? 240), 0),
+            minWidth: 44 + 52 + visible.reduce((sum, column) => sum + (column.width ?? 220), 0),
           }}
           className={cn(
             "w-full min-w-[40rem] table-fixed border-separate border-spacing-0 text-sm",
@@ -456,7 +455,11 @@ export function LineGrid({
                     column.kind === "money" ? "text-end" : "text-start",
                   )}
                 >
-                  {column.header}
+                  {column.headerHidden ? (
+                    <span className="sr-only">{column.header}</span>
+                  ) : (
+                    column.header
+                  )}
                 </th>
               ))}
               <th

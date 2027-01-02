@@ -141,7 +141,7 @@ export function TemplateVersions({ org }: Readonly<{ org: string }>) {
     <div className="flex max-w-6xl flex-col gap-6" data-template-versions="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <div className="flex gap-3 text-sm">
@@ -168,7 +168,11 @@ export function TemplateVersions({ org }: Readonly<{ org: string }>) {
           {status}
         </p>
       ) : null}
-      {data && data.results.length === 0 ? <p className="text-sm">{fm(m.empty)}</p> : null}
+      {data && data.results.length === 0 ? (
+        <p className="n9-none" data-size="page">
+          {fm(m.empty)}
+        </p>
+      ) : null}
       {data && data.active.length ? (
         <section aria-labelledby={`${id}-active`} className="flex flex-col gap-1">
           <h2 id={`${id}-active`} className="text-base font-semibold">

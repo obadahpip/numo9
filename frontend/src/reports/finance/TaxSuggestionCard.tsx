@@ -58,7 +58,7 @@ export function TaxSuggestionCard({ org, period: given }: { org: string; period:
         {fm(fim.suggestionHeading)}
       </h2>
       {nothing ? (
-        <p className="text-sm text-fg-muted">{fm(fim.suggestionNone)}</p>
+        <p className="n9-none">{fm(fim.suggestionNone)}</p>
       ) : (
         <>
           <p className="text-sm font-medium text-fg">

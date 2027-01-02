@@ -622,10 +622,10 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
   const pair = (row: MovementRow) => `${row.item.code} ${row.item.name}`;
 
   return (
-    <main className="flex flex-col gap-4 p-6" data-movement-cover="">
+    <main className="flex flex-col gap-4" data-movement-cover="">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(mc.title)}</h1>
+          <h1 className="page-title">{fm(mc.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(mc.lead)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -663,7 +663,7 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
                 onClick={() => set({ window: days })}
                 className={
                   days === windowDays
-                    ? "bg-fg px-3 py-1.5 text-sm font-semibold text-fg-inverse first:rounded-s-md last:rounded-e-md"
+                    ? "bg-tone-note px-3 py-1.5 text-sm font-semibold text-tone-ink first:rounded-s-md last:rounded-e-md"
                     : "px-3 py-1.5 text-sm hover:bg-surface-muted first:rounded-s-md last:rounded-e-md"
                 }
               >
@@ -714,7 +714,7 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
               type="button"
               aria-pressed={filters.cls === ""}
               onClick={() => set({ cls: "" })}
-              className="rounded-full border border-border px-3 py-0.5 text-sm font-semibold aria-pressed:bg-fg aria-pressed:text-fg-inverse"
+              className="rounded-full border border-border px-3 py-0.5 text-sm font-semibold aria-pressed:border-tone-line aria-pressed:bg-tone-note aria-pressed:text-tone-ink"
             >
               {fm(mc.classAll, { count: body.counts.all })}
             </button>
@@ -725,7 +725,7 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
                 aria-pressed={filters.cls === cls}
                 data-filter={cls}
                 onClick={() => set({ cls })}
-                className="rounded-full border border-border px-3 py-0.5 text-sm font-semibold aria-pressed:bg-fg aria-pressed:text-fg-inverse"
+                className="rounded-full border border-border px-3 py-0.5 text-sm font-semibold aria-pressed:border-tone-line aria-pressed:bg-tone-note aria-pressed:text-tone-ink"
               >
                 {fm(mc.classCount, { label: fm(CLASS_LABELS[cls]), count: body.counts[cls] })}
               </button>
@@ -742,7 +742,7 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
       {chosen.length ? (
         <section
           aria-label={fm(mc.bulkLabel)}
-          className="sticky top-[calc(var(--n9-size-top-nav)+0.5rem)] z-10 flex flex-wrap items-center gap-3 rounded-lg bg-surface-inverse p-3 text-fg-inverse"
+          className="sticky top-[calc(var(--n9-size-top-nav)+0.5rem)] z-10 flex flex-wrap items-center gap-3 rounded-lg bg-tone-note p-3 text-tone-ink"
           data-bulk-bar=""
         >
           <span className="font-semibold">{fm(mc.selected, { count: chosen.length })}</span>
@@ -761,7 +761,7 @@ export function MovementCover({ org }: Readonly<{ org: string }>) {
           <Button
             variant="ghost"
             size="sm"
-            className="text-fg-inverse"
+            className="text-tone-ink"
             onClick={() => setSelected({})}
           >
             {fm(mc.clearSelection)}

@@ -103,7 +103,7 @@ export function ColumnChooser({
           collisionPadding={8}
           aria-label={label}
           // Long column lists scroll inside the popover instead of running off the screen.
-          className="z-50 max-h-(--radix-popover-content-available-height) w-64 overflow-y-auto rounded-lg border border-border bg-surface p-2 text-fg shadow-elevation-3"
+          className="n9-pop z-50 max-h-(--radix-popover-content-available-height) w-64 overflow-y-auto rounded-lg bg-surface p-2 text-fg shadow-elevation-3"
         >
           <fieldset>
             <legend className="sr-only">{label}</legend>

@@ -66,7 +66,7 @@ export function ImportXlsx({ org }: { org: string }) {
         onDragLeave={() => setOver(false)}
         onDrop={onDrop}
         className={`flex flex-wrap items-center gap-3 rounded-md border-2 border-dashed p-3 text-sm ${
-          over ? "border-surface-inverse bg-surface-subtle" : "border-border"
+          over ? "border-tone-line bg-tone-tint" : "border-border"
         }`}
         data-xlsx-drop=""
       >
@@ -102,7 +102,7 @@ export function ImportXlsx({ org }: { org: string }) {
         footer={
           done ? (
             <Link
-              className="inline-flex min-h-9 items-center rounded-sm bg-surface-inverse px-4 text-sm font-semibold text-fg-inverse"
+              className="inline-flex min-h-9 items-center rounded-sm bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent"
               href={done.workbook.url}
             >
               {fm(xm.open)}

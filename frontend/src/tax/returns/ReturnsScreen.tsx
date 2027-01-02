@@ -134,9 +134,7 @@ export function ReturnsScreen({ org, kind = "rt" }: ReturnsScreenProps) {
     <div className="flex flex-col gap-4" data-testid="returns-screen" data-kind={kind}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">
-            {fm(kind === "qst" ? retm.listTitleQst : retm.listTitle)}
-          </h1>
+          <h1 className="page-title">{fm(kind === "qst" ? retm.listTitleQst : retm.listTitle)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">
             {fm(kind === "qst" ? retm.listIntroQst : retm.listIntro)}
           </p>

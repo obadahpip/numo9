@@ -260,7 +260,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           }}
           // Keep focus in the input while the pointer is on the list.
           onMouseDown={(event) => event.preventDefault()}
-          className="z-50 max-h-80 w-[var(--radix-popover-trigger-width)] min-w-56 overflow-y-auto rounded-md border border-border bg-surface py-1 text-fg shadow-elevation-3"
+          className="n9-pop z-50 max-h-80 w-[var(--radix-popover-trigger-width)] min-w-56 overflow-y-auto rounded-lg bg-surface p-1.5 text-fg shadow-elevation-3"
         >
           <div
             id={listId}
@@ -276,7 +276,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
                   {heading ? (
                     <div
                       role="presentation"
-                      className="px-3 pt-2 pb-1 text-xs font-bold tracking-wide text-fg-muted uppercase"
+                      className="px-3 pt-2 pb-1 text-xs font-semibold text-fg-muted"
                     >
                       {heading}
                     </div>
@@ -295,7 +295,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
                         : undefined
                     }
                     className={cn(
-                      "flex min-h-touch-target cursor-pointer flex-col justify-center px-3 text-sm",
+                      "flex min-h-touch-target cursor-pointer flex-col justify-center rounded-md px-3 text-sm",
                       index === highlight && "bg-surface-muted",
                       option.value === value && "font-semibold",
                       option.disabled && "cursor-not-allowed text-fg-disabled",

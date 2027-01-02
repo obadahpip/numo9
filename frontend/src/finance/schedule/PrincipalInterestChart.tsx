@@ -154,7 +154,7 @@ export function PrincipalInterestChart({ lines, currency }: PrincipalInterestCha
               onClick={() => choose(option)}
               className={
                 view === option
-                  ? "min-h-touch-target bg-surface-inverse px-3 text-sm font-semibold text-fg-inverse"
+                  ? "min-h-touch-target bg-tone-note px-3 text-sm font-semibold text-tone-ink"
                   : "min-h-touch-target px-3 text-sm"
               }
             >
@@ -168,18 +168,13 @@ export function PrincipalInterestChart({ lines, currency }: PrincipalInterestCha
           <ul className="mb-2 flex gap-4 text-sm" aria-label={fm(cm.legend)}>
             <li className="inline-flex items-center gap-2">
               <svg width="16" height="12" aria-hidden="true">
-                <rect width="16" height="12" fill="var(--color-blue-700)" />
+                <rect width="16" height="12" fill="var(--n9-tone-deep)" />
               </svg>
               {fm(cm.principal)}
             </li>
             <li className="inline-flex items-center gap-2">
               <svg width="16" height="12" aria-hidden="true">
-                <rect
-                  width="16"
-                  height="12"
-                  fill={`url(#${ids}-hatch)`}
-                  stroke="var(--color-amber-700)"
-                />
+                <rect width="16" height="12" fill={`url(#${ids}-hatch)`} stroke="var(--n9-text)" />
               </svg>
               {fm(cm.interest)}
             </li>
@@ -202,15 +197,8 @@ export function PrincipalInterestChart({ lines, currency }: PrincipalInterestCha
                   patternUnits="userSpaceOnUse"
                   patternTransform="rotate(45)"
                 >
-                  <rect width="6" height="6" fill="var(--color-amber-700)" opacity="0.35" />
-                  <line
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="6"
-                    stroke="var(--color-amber-700)"
-                    strokeWidth="2"
-                  />
+                  <rect width="6" height="6" fill="var(--n9-text)" opacity="0.35" />
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="var(--n9-text)" strokeWidth="2" />
                 </pattern>
               </defs>
               {ticks.map((tick) => (
@@ -234,11 +222,11 @@ export function PrincipalInterestChart({ lines, currency }: PrincipalInterestCha
                   </text>
                 </g>
               ))}
-              <path d={principalPath} fill="var(--color-blue-700)" />
+              <path d={principalPath} fill="var(--n9-tone-deep)" />
               <path
                 d={interestPath}
                 fill={`url(#${ids}-hatch)`}
-                stroke="var(--color-amber-700)"
+                stroke="var(--n9-text)"
                 strokeWidth="1"
               />
               {current ? (

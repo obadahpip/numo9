@@ -91,7 +91,8 @@ describe("record parts", () => {
     const list = screen.getByLabelText("Invoice amounts");
     expect(within(list).getByText("Balance due")).toBeInTheDocument();
     const due = within(list).getByText("$1,180.75");
-    expect(due).toHaveClass("tabular-nums", "text-fg-danger");
+    expect(due).toHaveClass("figure");
+    expect(due.className).toContain("before:bg-[var(--n9-border-danger)]");
     // The meaning is also in words, not only in colour.
     expect(within(list).getByText("Overdue by 3 days")).toBeInTheDocument();
   });

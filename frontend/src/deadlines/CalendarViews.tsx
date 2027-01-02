@@ -48,10 +48,8 @@ function Row({
         type="button"
         data-deadline={deadline.id}
         onClick={() => onOpen(deadline)}
-        className={cn(
-          "grid w-full grid-cols-[minmax(9rem,auto)_1fr_auto_auto] items-center gap-3 rounded border border-s-4 border-border bg-surface px-3 py-2 text-start text-sm hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-border-focus",
-          GROUP_STYLE[GROUP_OF[deadline.type]].bar,
-        )}
+        data-tone={GROUP_STYLE[GROUP_OF[deadline.type]].tone}
+        className="grid w-full grid-cols-[minmax(9rem,auto)_1fr_auto_auto] items-center gap-3 rounded-lg bg-tone-tint px-4 py-2.5 text-start text-sm hover:bg-tone-note focus-visible:outline-2 focus-visible:outline-border-focus"
         aria-label={t(m.row, {
           type: typeText(t, deadline.type),
           client: deadline.organisation.name,

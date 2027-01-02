@@ -96,10 +96,10 @@ describe("DataGrid (A-10-T10)", () => {
 
   it("density toggle switches row height", async () => {
     const { user, bodyRows } = setup();
-    expect(bodyRows()[0]).toHaveStyle({ height: "44px" });
+    expect(bodyRows()[0]).toHaveStyle({ height: "52px" });
     await user.click(screen.getByRole("button", { name: "Compact" }));
     expect(screen.getByRole("button", { name: "Compact" })).toHaveAttribute("aria-pressed", "true");
-    expect(bodyRows()[0]).toHaveStyle({ height: "32px" });
+    expect(bodyRows()[0]).toHaveStyle({ height: "38px" });
   });
 
   it("row selection: checkbox, Space, Shift+click range, select all; bulk bar shows actions", async () => {

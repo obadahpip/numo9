@@ -1,0 +1,300 @@
+/*
+ * Lists and tables (Z-03). Rows sit on the page without a box around them; the row you point at
+ * takes the page's tone, and an open row becomes a sheet with its details inside.
+ */
+
+@layer components {
+  /* ---- data grid -------------------------------------------------------------------------- */
+
+  /* Room for the open row's shadow at the sides, taken back so the columns still line up. */
+  .n9-grid-scroller {
+    container-type: inline-size;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+    transition: height var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  .n9-grid-row > td {
+    border-block-end: 1px solid var(--n9-border-subtle);
+    background-color: var(--n9-surface);
+    transition:
+      background-color var(--n9-motion-duration-fast) ease,
+      height var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  /* The sheet under a row you point at, or chose, has round ends; the rule between rows is straight. */
+  .n9-grid-row:is([aria-selected="true"], [data-open="true"]) > td:first-child {
+    border-start-start-radius: 0.75rem;
+    border-end-start-radius: 0.75rem;
+  }
+
+  .n9-grid-row:is([aria-selected="true"], [data-open="true"]) > td:last-child {
+    border-start-end-radius: 0.75rem;
+    border-end-end-radius: 0.75rem;
+  }
+
+  @media (hover: hover) {
+    .n9-grid-row:hover > td {
+      border-block-end-color: transparent;
+      background-color: var(--n9-tone-wash);
+    }
+
+    .n9-grid-row:hover > td:first-child {
+      border-start-start-radius: 0.75rem;
+      border-end-start-radius: 0.75rem;
+    }
+
+    .n9-grid-row:hover > td:last-child {
+      border-start-end-radius: 0.75rem;
+      border-end-end-radius: 0.75rem;
+    }
+  }
+
+  .n9-grid-row[aria-selected="true"] > td {
+    background-color: var(--n9-tone-tint);
+  }
+
+  .n9-grid-row:focus-visible {
+    outline: 2px solid var(--n9-border-focus);
+    outline-offset: -2px;
+    border-radius: 0.75rem;
+  }
+
+  /* The open row and its details are one sheet: the card is painted by the details, behind both. */
+  .n9-grid-row[data-open="true"] > td {
+    position: relative;
+    z-index: 2;
+    height: 4.5rem;
+    border-block-end-color: transparent;
+    background-color: transparent;
+  }
+
+  .n9-grid-row[data-open="true"]:focus-visible {
+    outline: none;
+  }
+
+  .n9-grid-grows {
+    display: inline-block;
+    transform-origin: 0 50%;
+    transition: transform var(--n9-motion-duration-grow) var(--n9-motion-easing-grow);
+  }
+
+  .n9-grid-grows[data-grows="end"] {
+    transform-origin: 100% 50%;
+  }
+
+  .n9-grid-row[data-open="true"] .n9-grid-grows {
+    font-family: var(--n9-font-family-display);
+    font-weight: 700;
+    transform: scale(1.42);
+  }
+
+  .n9-grid-details {
+    position: relative;
+    z-index: 1;
+  }
+
+  .n9-grid-details::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    inset-block: -4.5rem 0;
+    border-radius: 1.375rem;
+    background-color: var(--n9-surface);
+    box-shadow: var(--n9-elevation-3);
+    animation: n9-fade 260ms ease both;
+  }
+
+  /* As wide as what is visible, also when the list itself is wider and scrolls sideways. */
+  .n9-grid-unfold {
+    position: sticky;
+    inset-inline-start: 0;
+    inline-size: 100cqi;
+    overflow: hidden;
+    animation: n9-unmask var(--n9-motion-duration-grow) var(--n9-motion-easing-out) both;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .n9-grid-unfold {
+      animation: n9-unfold var(--n9-motion-duration-grow) var(--n9-motion-easing-grow) both;
+    }
+  }
+
+  @keyframes n9-unfold {
+    from {
+      height: 0;
+    }
+  }
+
+  /* ---- a field that grows from its icon --------------------------------------------------- */
+
+  .n9-grow-field {
+    position: relative;
+    display: inline-block;
+    inline-size: 2.75rem;
+    max-inline-size: 100%;
+    border-radius: 0.8125rem;
+    background-color: var(--n9-tone-tint);
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      inline-size 420ms var(--n9-motion-easing-grow),
+      background-color var(--n9-motion-duration-fast) ease;
+  }
+
+  .n9-grow-field:hover {
+    background-color: var(--n9-tone-note);
+  }
+
+  .n9-grow-field:focus-within,
+  .n9-grow-field[data-filled="true"] {
+    inline-size: 21rem;
+    background-color: var(--n9-tone-tint);
+  }
+
+  .n9-grow-field:focus-within {
+    box-shadow: 0 0 0 2px var(--n9-border-focus);
+  }
+
+  .n9-grow-field-icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    pointer-events: none;
+  }
+
+  .n9-grow-field:focus-within .n9-grow-field-input {
+    cursor: text;
+  }
+
+  .n9-grow-field:not(:focus-within, [data-filled="true"]) .n9-grow-field-input::placeholder {
+    color: transparent;
+  }
+}
+
+/* Outside the layer: this one undoes the look Input has from its own utilities. */
+.n9-grow-field-input.n9-grow-field-input {
+  inline-size: 21rem;
+  max-inline-size: 100%;
+  padding-inline-start: 2.75rem;
+  border-color: transparent;
+  background-color: transparent;
+  cursor: inherit;
+  outline: none;
+}
+
+@layer components {
+  /* ---- notes: the coloured sheets a page opens with --------------------------------------- */
+
+  .n9-note {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background-color: var(--n9-tone-note);
+    color: var(--n9-tone-ink);
+  }
+
+  .n9-note::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--n9-surface);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--n9-motion-duration-dim) ease;
+  }
+
+  .n9-note .n9-rosette {
+    transition: transform 800ms var(--n9-motion-easing-out);
+  }
+
+  /* Pointing at one note quiets the others and turns its engraving a little. */
+  .n9-notes:has(.n9-note:hover) .n9-note:not(:hover)::after,
+  .n9-notes:has(.n9-note:focus-visible) .n9-note:not(:focus-visible)::after {
+    opacity: 0.5;
+  }
+
+  .n9-note:hover .n9-rosette,
+  .n9-note[data-on="true"] .n9-rosette {
+    transform: scale(1.18) rotate(28deg);
+  }
+
+  /* ---- aging bar -------------------------------------------------------------------------- */
+
+  .n9-aging {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .n9-aging-swatch {
+    display: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 3px;
+  }
+
+  .n9-aging-row {
+    display: flex;
+    gap: 3px;
+  }
+
+  .n9-aging-row > * {
+    flex: 1 1 0;
+    min-inline-size: 5.75rem;
+    transition: opacity 220ms ease;
+  }
+
+  .n9-aging-row > [data-quiet] {
+    opacity: 0.36;
+  }
+
+  .n9-aging-piece {
+    block-size: 2.125rem;
+  }
+
+  .n9-aging-piece:first-child {
+    border-start-start-radius: 0.625rem;
+    border-end-start-radius: 0.625rem;
+  }
+
+  .n9-aging-piece:last-child {
+    border-start-end-radius: 0.625rem;
+    border-end-end-radius: 0.625rem;
+  }
+
+  .n9-aging-piece[data-empty-bucket] {
+    border-block-end: 3px solid var(--n9-tone-line);
+  }
+
+  .n9-aging-words {
+    font-size: var(--n9-font-size-sm);
+    color: var(--n9-text-muted);
+  }
+
+  /* In a narrow card or on a phone: a slim bar over a list that wraps. */
+  @container (width < 30rem) {
+    .n9-aging-swatch {
+      display: inline-block;
+    }
+
+    .n9-aging-row > * {
+      min-inline-size: 0;
+    }
+
+    .n9-aging-piece {
+      block-size: 1.25rem;
+    }
+
+    .n9-aging-words {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.625rem 1rem;
+    }
+  }
+}

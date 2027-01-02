@@ -64,7 +64,7 @@ export function SalesScreen({ practice }: Readonly<{ practice: string }>) {
 
   return (
     <div className="flex flex-col gap-4" data-service-sales="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{t(m.title)}</h1>
+      <h1 className="page-title">{t(m.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{t(m.intro)}</p>
       <label className="flex max-w-xs flex-col gap-1 text-sm">
         {t(m.statusFilter)}
@@ -83,7 +83,11 @@ export function SalesScreen({ practice }: Readonly<{ practice: string }>) {
       </label>
       {code === 0 ? <p role="status">{t(m.loading)}</p> : null}
       {code !== 0 && !data ? <p role="alert">{t(m.loadError)}</p> : null}
-      {data && data.count === 0 ? <p>{t(m.empty)}</p> : null}
+      {data && data.count === 0 ? (
+        <p className="n9-none" data-size="page">
+          {t(m.empty)}
+        </p>
+      ) : null}
       {data && data.count > 0 ? (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm">

@@ -139,12 +139,12 @@ export function RulesList({ org, initialType = "spend" }: RulesListProps) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <Link
           href={`${ruleUrl(org)}?type=${type}`}
-          className="inline-flex min-h-touch-target items-center rounded-md bg-surface-inverse px-4 text-sm font-semibold text-fg-inverse"
+          className="n9-press inline-flex min-h-touch-target items-center rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         >
           {fm(m.newRule)}
         </Link>
@@ -158,7 +158,7 @@ export function RulesList({ org, initialType = "spend" }: RulesListProps) {
               type="button"
               aria-pressed={t === type}
               onClick={() => setType(t)}
-              className="min-h-touch-target rounded-md border border-border px-3 text-sm font-semibold text-fg aria-pressed:bg-surface-inverse aria-pressed:text-fg-inverse"
+              className="min-h-touch-target rounded-md border border-border px-3 text-sm font-semibold text-fg aria-pressed:border-tone-line aria-pressed:bg-tone-note aria-pressed:text-tone-ink"
             >
               {fm(typeLabels[t])}
             </button>
@@ -210,7 +210,7 @@ export function RulesList({ org, initialType = "spend" }: RulesListProps) {
           ]}
         />
       ) : shown.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(m.noMatch, { search })}</p>
+        <p className="n9-none">{fm(m.noMatch, { search })}</p>
       ) : (
         <DndContext
           sensors={sensors}

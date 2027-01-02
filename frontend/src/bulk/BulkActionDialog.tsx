@@ -307,7 +307,7 @@ function ActionForm({ practice, action, params, onChange }: FormProps) {
         [which === "add" ? "remove" : "add"]: [...other],
       });
     };
-    if (!tags.length) return <p className="text-sm text-fg-muted">{fm(m.noTags)}</p>;
+    if (!tags.length) return <p className="n9-none">{fm(m.noTags)}</p>;
     return (
       <div className="grid gap-4 sm:grid-cols-2">
         {(["add", "remove"] as const).map((which) => (

@@ -176,9 +176,7 @@ export function PackageFeaturesScreen({ org }: { org: string }) {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(matrixMessages.title)}
-        </h1>
+        <h1 className="page-title">{fm(matrixMessages.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(matrixMessages.intro)}</p>
       </header>
       <div className="flex max-w-md flex-col gap-1">
@@ -223,7 +221,7 @@ export function PackageFeaturesScreen({ org }: { org: string }) {
                 <span className="text-sm text-fg-muted">{fm(matrixMessages.free)}</span>
               ) : null}
             </div>
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0}>
               <table className="w-full text-sm" aria-labelledby={headingId}>
                 <thead className="bg-surface-muted text-fg-muted">
                   <tr>

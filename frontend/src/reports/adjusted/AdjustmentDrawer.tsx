@@ -278,7 +278,7 @@ export function AdjustmentDrawer({
                 aria-checked={input.book === value}
                 className={
                   input.book === value
-                    ? "rounded-md bg-surface-inverse px-3 py-2 text-sm font-semibold text-fg-inverse"
+                    ? "rounded-md bg-tone-note px-3 py-2 text-sm font-semibold text-tone-ink"
                     : "px-3 py-2 text-sm"
                 }
                 onClick={() => {

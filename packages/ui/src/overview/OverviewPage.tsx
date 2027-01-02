@@ -1,5 +1,7 @@
 "use client";
 
+"use client";
+
 /**
  * Overview page (D-09-T06): the one overview pattern for sales **and** purchases (gap-22: Xero has
  * a modern sales overview and a legacy purchases one — Numo9 has one component, one id).
@@ -12,14 +14,15 @@
  *   each with its own loading skeleton and its own error with **Try again**: one failing card
  *   never blanks the page.
  * - **Aging bar** — what is owed by age (current, 1–30, 31–60, 61–90, over 90 days): one
- *   horizontal stacked bar on a single-hue ramp that darkens with age, 2 px gaps between
- *   segments, and every bucket named with its amount in the legend below (never colour alone).
+ *   horizontal bar on a single-hue ramp that darkens with age, every bucket named with its amount
+ *   right under its own piece (never colour alone). Pointing at one quiets the others (Z-03).
  *
  * Every text comes from the caller (`labels`, titles): the component holds no copy of its own.
  * The root carries `data-component="overview-page"` and `data-overview="<kind>"`.
  */
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
+import { Rosette } from "../craft/Rosette";
 import { formatMoney, formatNumber, type Amount } from "../format/format";
 import type { AppLocale } from "../format/locale";
 import { cn } from "../primitives/cn";
@@ -70,7 +73,7 @@ export function OverviewTiles({
     return (
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
         {Array.from({ length: placeholders }, (_, i) => (
-          <li key={i} className="rounded-lg border border-border bg-surface p-4">
+          <li key={i} className="h-36 rounded-[1.125rem] bg-tone-tint p-5">
             <Skeleton width="50%" />
             <span className="mt-3 block">
               <Skeleton width="30%" height="1.75rem" />
@@ -84,7 +87,10 @@ export function OverviewTiles({
     );
   }
   return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-overview-tiles="">
+    <ul
+      className="n9-notes grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      data-overview-tiles=""
+    >
       {tiles.map((tile) => {
         const count = formatNumber(tile.count, { locale, maximumFractionDigits: 0 });
         const amount = formatMoney(tile.amount, { locale });
@@ -95,17 +101,15 @@ export function OverviewTiles({
               href={tile.href}
               data-tile={tile.key}
               aria-label={tileLabel(tile, count, amount)}
-              className={cn(
-                "flex h-full flex-col gap-1 rounded-lg border bg-surface p-4 text-start",
-                "hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2",
-                attention ? "border-border-danger" : "border-border",
-              )}
+              data-attention={attention ? "true" : undefined}
+              // What is late takes the tone of a warning, in words and colour; the rest the page's.
+              data-tone={attention ? "rose" : undefined}
+              className="n9-note n9-press flex h-full min-h-36 flex-col gap-1 p-5 text-start"
             >
-              <span className={cn("text-sm", attention ? "text-fg-danger" : "text-fg-muted")}>
-                {tile.label}
-              </span>
-              <span className="text-2xl font-semibold text-fg tabular-nums">{count}</span>
-              <span className="text-sm text-fg tabular-nums">{amount}</span>
+              <Rosette className="-end-12 -bottom-16 size-48" />
+              <span className="relative text-base font-semibold">{tile.label}</span>
+              <span className="figure relative mt-auto text-3xl">{count}</span>
+              <span className="relative text-sm tabular-nums">{amount}</span>
             </Link>
           </li>
         );
@@ -180,12 +184,12 @@ export function OverviewCard({
       data-card-status={status}
       aria-busy={status === "loading" || undefined}
       className={cn(
-        "flex flex-col gap-3 rounded-lg border border-border bg-surface p-4",
+        "flex flex-col gap-4 rounded-[1.125rem] border border-border bg-surface p-5",
         wide && "lg:col-span-2",
       )}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id={headingId} className="text-base font-semibold text-fg">
+        <h2 id={headingId} className="text-lg font-bold text-fg">
           {title}
         </h2>
         {status === "ready" ? action : null}
@@ -224,13 +228,13 @@ export interface AgingBucket {
   href?: string;
 }
 
-/** Fills of the buckets, youngest to oldest: one hue (neutral ink) darkening with age. */
+/** Fills of the buckets, youngest to oldest: the page's tone, darkening with age. */
 export const AGING_STEPS = [
-  "var(--color-neutral-200)",
-  "var(--color-neutral-300)",
-  "var(--color-neutral-500)",
-  "var(--color-neutral-700)",
-  "var(--color-neutral-900)",
+  "var(--n9-tone-note)",
+  "color-mix(in srgb, var(--n9-tone-line) 78%, var(--n9-tone-note))",
+  "color-mix(in srgb, var(--n9-tone-deep) 62%, var(--n9-tone-line))",
+  "var(--n9-tone-deep)",
+  "var(--n9-tone-ink)",
 ] as const;
 
 export interface AgingBarLabels {
@@ -245,6 +249,8 @@ export interface AgingBarProps {
   locale: AppLocale;
   labels: AgingBarLabels;
   linkComponent?: ShellLinkComponent;
+  /** Told which bucket is pointed at (its key), so a list beside the bar can follow. */
+  onPoint?: (key: string | null) => void;
 }
 
 function cents(amount: Amount): number {
@@ -271,55 +277,79 @@ export function AgingBar({
   locale,
   labels,
   linkComponent: Link = DefaultLink,
+  onPoint,
 }: AgingBarProps) {
+  const [pointed, setPointed] = useState<string | null>(null);
+  const point = (key: string | null) => {
+    setPointed(key);
+    onPoint?.(key);
+  };
   const total = agingTotal(buckets);
   const sum = buckets.reduce((acc, b) => acc + cents(b.amount), 0);
   const formattedTotal = formatMoney(total, { locale });
+  /** The same share for a piece of the bar and the words under it, so they line up. */
+  const share = (bucket: AgingBucket) => ({
+    flexGrow: sum > 0 ? Math.max(0.02, cents(bucket.amount) / sum) : 1,
+  });
+  const quiet = (key: string) => (pointed !== null && pointed !== key ? "true" : undefined);
   return (
-    <figure className="flex flex-col gap-3" data-aging-bar="">
-      <div
-        role="img"
-        aria-label={labels.chart(formattedTotal)}
-        className="flex h-3 w-full gap-0.5 overflow-hidden rounded bg-surface-muted"
-      >
-        {sum > 0
-          ? buckets.map((bucket, i) =>
-              cents(bucket.amount) > 0 ? (
-                <span
-                  key={bucket.key}
-                  data-bucket={bucket.key}
-                  className="h-full first:rounded-s last:rounded-e"
-                  style={{
-                    width: `${(cents(bucket.amount) / sum) * 100}%`,
-                    background: AGING_STEPS[Math.min(i, AGING_STEPS.length - 1)],
-                  }}
-                />
-              ) : null,
-            )
-          : null}
+    <figure className="n9-aging" data-aging-bar="" onPointerLeave={() => point(null)}>
+      <div role="img" aria-label={labels.chart(formattedTotal)} className="n9-aging-row">
+        {buckets.map((bucket, i) =>
+          cents(bucket.amount) > 0 ? (
+            <span
+              key={bucket.key}
+              data-bucket={bucket.key}
+              data-quiet={quiet(bucket.key)}
+              className="n9-aging-piece"
+              onPointerEnter={() => point(bucket.key)}
+              style={{
+                ...share(bucket),
+                background: AGING_STEPS[Math.min(i, AGING_STEPS.length - 1)],
+              }}
+            />
+          ) : (
+            <span
+              key={bucket.key}
+              data-empty-bucket={bucket.key}
+              data-quiet={quiet(bucket.key)}
+              className="n9-aging-piece"
+              style={share(bucket)}
+            />
+          ),
+        )}
       </div>
       {sum > 0 ? null : <p className="text-sm text-fg-muted">{labels.empty}</p>}
       <figcaption>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-5">
+        <ul className="n9-aging-row n9-aging-words">
           {buckets.map((bucket, i) => {
             const amount = formatMoney(bucket.amount, { locale });
             const body = (
               <>
-                <span className="flex items-center gap-1.5 text-fg-muted">
+                <span className="flex items-center gap-1.5 whitespace-nowrap">
                   <span
                     aria-hidden="true"
-                    className="inline-block size-2.5 rounded-sm"
+                    className="n9-aging-swatch"
                     style={{ background: AGING_STEPS[Math.min(i, AGING_STEPS.length - 1)] }}
                   />
                   {bucket.label}
                 </span>
-                <span className="text-fg tabular-nums">{amount}</span>
+                <span className="font-semibold text-fg tabular-nums">{amount}</span>
               </>
             );
             return (
-              <li key={bucket.key} data-bucket-legend={bucket.key} className="flex flex-col">
+              <li
+                key={bucket.key}
+                data-bucket-legend={bucket.key}
+                data-quiet={quiet(bucket.key)}
+                className="flex flex-col"
+                style={share(bucket)}
+                onPointerEnter={() => point(bucket.key)}
+                onFocus={() => point(bucket.key)}
+                onBlur={() => point(null)}
+              >
                 {bucket.href ? (
-                  <Link href={bucket.href} className="flex flex-col hover:underline">
+                  <Link href={bucket.href} className="flex flex-col rounded-sm hover:underline">
                     {body}
                   </Link>
                 ) : (
@@ -366,9 +396,9 @@ export function OverviewPage({
       data-overview={kind}
       className={cn("flex flex-col gap-6", className)}
     >
-      <header className="flex flex-wrap items-start justify-between gap-4">
+      <header data-page-band="" className="mb-3 flex flex-wrap items-start justify-between gap-4">
         <div className="flex max-w-3xl flex-col gap-1">
-          <h1 className="text-2xl font-bold text-fg">{title}</h1>
+          <h1 className="page-title">{title}</h1>
           {intro ? <p className="text-sm text-fg-muted">{intro}</p> : null}
         </div>
         {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}

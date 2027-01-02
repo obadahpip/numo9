@@ -109,7 +109,7 @@ export function MyLeave({ org, me }: Readonly<{ org: string; me: Me }>) {
     return <ErrorState title={fm(slm.failed)} retryLabel={fm(snm.retry)} onRetry={reload} />;
   return (
     <div data-me-leave="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(slm.title)}</h1>
+      <h1 className="page-title">{fm(slm.title)}</h1>
       <p role="status" aria-live="polite" className="min-h-5 text-sm">
         {notice}
       </p>
@@ -126,7 +126,7 @@ export function MyLeave({ org, me }: Readonly<{ org: string; me: Me }>) {
                   data-balance={row.policy.leave_type}
                 >
                   <h2 className="text-sm font-semibold text-fg-muted">{row.policy.name}</h2>
-                  <p className="mt-2 text-2xl font-extrabold">
+                  <p className="mt-2 figure text-2xl">
                     {fm(slm.available, { days: Number(row.available) })}
                   </p>
                   <p className="mt-1 text-xs text-fg-muted">
@@ -149,7 +149,9 @@ export function MyLeave({ org, me }: Readonly<{ org: string; me: Me }>) {
           </Button>
           <h2 className="mt-6 text-base font-bold">{fm(slm.requests)}</h2>
           {data.requests.length === 0 ? (
-            <p className="mt-2 text-sm text-fg-muted">{fm(slm.noRequests)}</p>
+            <p className="n9-none mt-2" data-size="page">
+              {fm(slm.noRequests)}
+            </p>
           ) : (
             <ul className="mt-2 grid gap-2">
               {data.requests.map((request) => (

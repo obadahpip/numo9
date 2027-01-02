@@ -98,8 +98,8 @@ export function CashPolicySettings({ org }: { org: string }) {
     );
 
   return (
-    <div className="flex max-w-5xl flex-col gap-6 p-4">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(cash.settingsTitle)}</h1>
+    <div className="flex max-w-5xl flex-col gap-6">
+      <h1 className="page-title">{fm(cash.settingsTitle)}</h1>
       <section aria-labelledby={`${ids}-policy`} className="flex flex-col gap-3">
         <h2 id={`${ids}-policy`} className="text-lg font-semibold text-fg">
           {fm(cash.policyHeading)}
@@ -109,7 +109,7 @@ export function CashPolicySettings({ org }: { org: string }) {
           <Skeleton className="h-40 w-full" />
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
-            <table className="w-full border-collapse text-sm" data-cash-policies="">
+            <table className="w-full min-w-[46rem] border-collapse text-sm" data-cash-policies="">
               <thead>
                 <tr className="border-b border-border text-start">
                   <th scope="col" className="py-2 pe-4 text-start font-semibold">

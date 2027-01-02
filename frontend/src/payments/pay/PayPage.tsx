@@ -442,7 +442,7 @@ export function PayPage({
           {status.receipt_available ? (
             <a
               href={receiptUrl(token, payment, scope)}
-              className="inline-flex min-h-touch-target items-center justify-center rounded-md bg-surface-accent px-4 font-semibold text-fg-on-accent"
+              className="n9-press inline-flex min-h-touch-target items-center justify-center rounded-[0.8125rem] bg-surface-accent px-4 font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
               download
             >
               {fm(m.download)}
@@ -462,7 +462,7 @@ export function PayPage({
           <>
             <div>
               <p className="text-sm text-fg-muted">{fm(m.amountDue)}</p>
-              <p className="text-3xl font-extrabold" data-pay-amount="">
+              <p className="figure text-3xl" data-pay-amount="">
                 {money(invoice.balance, currency)}
               </p>
               <p className="text-sm text-fg-muted">

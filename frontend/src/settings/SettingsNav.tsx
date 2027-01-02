@@ -141,7 +141,7 @@ export function SettingsNav({ org, current }: Readonly<SettingsNavProps>) {
     <nav
       aria-label={fm(messages.navLabel)}
       data-settings-nav=""
-      className="md:sticky md:top-[calc(var(--n9-size-top-nav)+1.5rem)] md:max-h-[calc(100vh-var(--n9-size-top-nav)-3rem)] md:overflow-y-auto md:pe-1"
+      className="md:sticky md:top-[calc(var(--n9-size-top-nav)+1.5rem)] md:max-h-[calc(100vh-var(--n9-size-top-nav)-3rem)] md:overflow-y-auto md:rounded-xl md:bg-surface md:p-2"
     >
       <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-col md:gap-5 md:overflow-visible md:px-0 md:pb-0">
         {groupedSettingsSections().map((group) => (
@@ -164,8 +164,8 @@ export function SettingsNav({ org, current }: Readonly<SettingsNavProps>) {
                       className={cn(
                         "inline-flex min-h-touch-target items-center rounded-md text-sm whitespace-nowrap max-md:border max-md:px-3 md:flex md:min-h-9 md:px-3",
                         isCurrent
-                          ? "font-medium text-fg max-md:border-border-strong max-md:bg-surface md:bg-surface md:shadow-elevation-1 md:ring-1 md:ring-border"
-                          : "text-fg-muted hover:bg-surface-muted hover:text-fg max-md:border-border",
+                          ? "bg-tone-note font-semibold text-tone-ink max-md:border-transparent"
+                          : "text-fg-muted hover:bg-tone-tint hover:text-fg max-md:border-border max-md:bg-surface",
                       )}
                     >
                       {fm(section.sectionLabel ?? section.label)}

@@ -187,7 +187,7 @@ export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<Receiv
         void submit();
       }}
     >
-      <h1 id={`${ids}-title`} className="text-2xl font-semibold tracking-tight text-fg">
+      <h1 id={`${ids}-title`} className="page-title">
         {fm(pm.receive)}
       </h1>
       {from ? (
@@ -307,7 +307,7 @@ export function ReceivePaymentScreen({ org, navigate, invoice }: Readonly<Receiv
         ) : loading ? (
           <Skeleton className="h-24" />
         ) : rows.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(pm.noOpenInvoices)}</p>
+          <p className="n9-none">{fm(pm.noOpenInvoices)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm" aria-labelledby={`${ids}-alloc`}>

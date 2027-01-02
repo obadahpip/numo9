@@ -110,7 +110,7 @@ export function PracticePayrollScreen({
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="flex max-w-3xl flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         {data ? (
           <p className="text-sm text-fg-muted">
             {fm(m.intro, { date: formatDay(locale, data.today) })}
@@ -185,7 +185,9 @@ export function PracticePayrollScreen({
               aria-pressed={filter === figure.key}
               onClick={() => choose(filter === figure.key ? "all" : figure.key)}
               className={`flex w-full flex-col items-start gap-1 rounded-lg border p-4 text-left ${
-                filter === figure.key ? "border-border-accent" : "border-border"
+                filter === figure.key
+                  ? "border-transparent bg-tone-note"
+                  : "border-border bg-surface hover:bg-tone-wash"
               }`}
               data-figure={figure.key}
             >
@@ -212,7 +214,7 @@ export function PracticePayrollScreen({
               data-filter={key}
               className={`min-h-touch-target rounded-full border px-3 text-sm font-semibold ${
                 filter === key
-                  ? "border-border-strong bg-surface-inverse text-fg-inverse"
+                  ? "border-tone-line bg-tone-note text-tone-ink"
                   : "border-border text-fg"
               }`}
             >
@@ -234,7 +236,7 @@ export function PracticePayrollScreen({
         </div>
       </div>
       {rows.length === 0 ? (
-        <p className="text-sm text-fg-muted" role="status">
+        <p role="status" className="n9-none" data-size="page">
           {fm(m.noMatch)}
         </p>
       ) : (
@@ -412,7 +414,7 @@ function ScopeSwitch({
             type="button"
             aria-pressed={value === option.value}
             className={`min-h-touch-target rounded-full px-3 text-sm font-semibold ${
-              value === option.value ? "bg-surface-inverse text-fg-inverse" : "text-fg"
+              value === option.value ? "bg-tone-note text-tone-ink" : "text-fg"
             }`}
             onClick={() => onChange(option.value)}
           >

@@ -107,7 +107,7 @@ export function DryRunReport({ org, batch, onImport }: DryRunReportProps) {
               <Button
                 key={key || "all"}
                 size="sm"
-                variant={action === key ? "primary" : "secondary"}
+                variant={action === key ? "chosen" : "secondary"}
                 aria-pressed={action === key}
                 onClick={() => setAction(key)}
               >

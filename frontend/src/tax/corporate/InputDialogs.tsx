@@ -283,7 +283,7 @@ export function PaymentsDialog({
       }
     >
       <p className="text-sm text-fg-muted">{fm(m.paymentsNote)}</p>
-      {rows.length === 0 ? <p className="mt-2 text-sm">{fm(m.noPayments)}</p> : null}
+      {rows.length === 0 ? <p className="n9-none mt-2">{fm(m.noPayments)}</p> : null}
       <ul className="mt-2 flex flex-col gap-1" data-testid="corporate-payments">
         {rows.map((row) => (
           <li key={row.id} className="flex items-center justify-between gap-2 text-sm">

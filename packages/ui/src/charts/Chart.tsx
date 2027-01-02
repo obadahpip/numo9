@@ -1,35 +1,40 @@
 "use client";
 
 /**
- * Bar and line charts (K-05-T08) for the dashboard and reports — pure SVG like the activity
- * heatmap (no chart library in the design system), so the rules below hold by construction:
+ * Bar and line charts (K-05-T08, restyled in Z-03) for the dashboard and reports — no chart
+ * library in the design system, so the rules below hold by construction:
  *
  * - **Zero rendering rule (gap-60)** — the value axis always includes 0 and is drawn from real
  *   tick labels: an empty or all-zero chart shows `$0` (and `$1`), never "—k" or a blank plot.
  *   Negative values go below the zero line, which stays the baseline.
  * - **CAD axis format** — compact Canadian dollars in the locale: `$0`, `$5K`, `$12.5K`, `$1.2M`
- *   (fr-CA `0 $`, `5 k $`); exact amounts (`$1,234.56`) in tooltips and the table.
+ *   (fr-CA `0 $`, `5 k $`); exact amounts (`$1,234.56`) in the readout and the table.
+ * - **One category in focus** — the bar chart reads out the exact figures of the one you point at
+ *   or move to (each is a button, named with its amounts); the mark behind it glides along.
  * - **Table fallback** — "Show as table" swaps the chart for a table of the exact amounts (every
  *   category, `$0.00` for empty ones): the accessible alternative and the print view.
- * - **One axis**, at most two series in the fixed order (blue, then amber — validated categorical
- *   pair, never cycled); a legend for two series, none for one (the title names it); thin marks
- *   (2 px lines, ≥ 8 px markers, bars with 4 px rounded data ends and 2 px gaps); recessive grid.
+ * - **One axis**, at most two series in a fixed order, told apart by shape and not by hue: solid
+ *   ink, then the same bar in outline (lines: solid, then dashed); a legend for two series, none
+ *   for one (the title names it); recessive grid.
  *
  * Every text comes from the caller (`labels`); amounts are decimal strings or numbers.
  */
 import { useId, useMemo, useState, type ReactNode } from "react";
 
+import { RollingText } from "../craft/RollingText";
 import { formatMoney, type Amount } from "../format/format";
 import { intlLocale, type AppLocale } from "../format/locale";
 import { cn } from "../primitives/cn";
 
-/** Series fills, in order (validated: CVD ΔE 28.6, both ≥ 3:1 on the surface). */
-export const CHART_SERIES = ["var(--color-blue-700)", "var(--color-amber-700)"] as const;
+/** Line strokes, in order: the page's tone, then ink (the second line is dashed as well). */
+export const CHART_SERIES = ["var(--n9-tone-deep)", "var(--n9-text)"] as const;
 
 export interface ChartCategory {
   key: string;
-  /** Axis and table label, e.g. "Jun" / "June 2026". */
+  /** Axis label, e.g. "Jun". */
   label: string;
+  /** Full name for the readout and the table, e.g. "June 2026" (default: the label). */
+  title?: string;
 }
 
 export interface ChartSeries {
@@ -121,14 +126,21 @@ interface Frame {
   shown: ChartSeries[];
 }
 
-function useFrame(series: ChartSeries[], categories: ChartCategory[], height: number): Frame {
+/** At most two series: a third is left out with a warning, never given an invented look. */
+function useShown(series: ChartSeries[]): ChartSeries[] {
   return useMemo(() => {
     if (series.length > CHART_SERIES.length) {
       console.warn(
         `Charts show at most ${CHART_SERIES.length} series; fold the rest into "Other" or use small multiples.`,
       );
     }
-    const shown = series.slice(0, CHART_SERIES.length);
+    return series.slice(0, CHART_SERIES.length);
+  }, [series]);
+}
+
+function useFrame(series: ChartSeries[], categories: ChartCategory[], height: number): Frame {
+  const shown = useShown(series);
+  return useMemo(() => {
     const values = shown.flatMap((s) => categories.map((_, i) => toNumber(s.values[i])));
     const ticks = chartTicks(values);
     const low = ticks[0] ?? 0;
@@ -136,7 +148,7 @@ function useFrame(series: ChartSeries[], categories: ChartCategory[], height: nu
     const plotHeight = height - TOP - BOTTOM;
     const y = (value: number) => TOP + ((high - value) / (high - low || 1)) * plotHeight;
     return { ticks, y, plotWidth: WIDTH - LEFT - RIGHT, height, shown };
-  }, [series, categories, height]);
+  }, [shown, categories, height]);
 }
 
 function Axis({
@@ -159,7 +171,7 @@ function Axis({
             x2={WIDTH - RIGHT}
             y1={frame.y(tick)}
             y2={frame.y(tick)}
-            stroke={tick === 0 ? "var(--color-neutral-400)" : "var(--color-neutral-100)"}
+            stroke={tick === 0 ? "var(--n9-border-strong)" : "var(--n9-border)"}
             strokeWidth={1}
           />
           <text
@@ -196,8 +208,8 @@ function Legend({ series }: { series: ChartSeries[] }) {
         <li key={s.key} className="flex items-center gap-1.5">
           <span
             aria-hidden="true"
-            className="inline-block size-2.5 rounded-sm"
-            style={{ background: CHART_SERIES[i] }}
+            className={cn("inline-block w-4 border-t-2", i === 1 && "border-dashed")}
+            style={{ borderColor: CHART_SERIES[i] }}
           />
           {s.label}
         </li>
@@ -220,15 +232,15 @@ function ChartTable({
   id: string;
 }) {
   return (
-    <table id={id} className="w-full text-sm" data-chart-table="">
+    <table id={id} className="n9-focus-in w-full text-sm" data-chart-table="">
       <caption className="sr-only">{labels.chart}</caption>
       <thead>
         <tr className="border-b border-border text-xs text-fg-muted">
-          <th scope="col" className="py-1 text-start">
+          <th scope="col" className="py-1.5 text-start font-medium">
             {labels.category}
           </th>
           {series.map((s) => (
-            <th key={s.key} scope="col" className="py-1 text-end">
+            <th key={s.key} scope="col" className="py-1.5 text-end font-medium">
               {s.label}
             </th>
           ))}
@@ -237,11 +249,11 @@ function ChartTable({
       <tbody>
         {categories.map((category, i) => (
           <tr key={category.key} className="border-b border-border">
-            <th scope="row" className="py-1 text-start font-normal">
-              {category.label}
+            <th scope="row" className="py-1.5 text-start font-normal">
+              {category.title ?? category.label}
             </th>
             {series.map((s) => (
-              <td key={s.key} className="py-1 text-end tabular-nums">
+              <td key={s.key} className="py-1.5 text-end tabular-nums">
                 {formatMoney(String(s.values[i] ?? "0"), { locale })}
               </td>
             ))}
@@ -251,6 +263,8 @@ function ChartTable({
     </table>
   );
 }
+
+const TOGGLE = "text-sm font-medium text-fg underline underline-offset-4 hover:no-underline";
 
 function ChartShell({
   props,
@@ -265,7 +279,7 @@ function ChartShell({
   const [table, setTable] = useState(false);
   const id = useId();
   return (
-    <div className={cn("flex flex-col gap-2", className)} data-chart="">
+    <div className={cn("flex flex-col items-start gap-2", className)} data-chart="">
       {table ? (
         <ChartTable
           id={id}
@@ -290,7 +304,7 @@ function ChartShell({
       )}
       <button
         type="button"
-        className="self-start text-sm text-fg-link underline"
+        className={TOGGLE}
         aria-controls={table ? id : undefined}
         aria-expanded={table}
         onClick={() => setTable((t) => !t)}
@@ -316,58 +330,148 @@ function pointTitle(
 
 // ---- bar chart ---------------------------------------------------------------------------------
 
-const GAP = 2;
-const RADIUS = 4;
+/** The full name of a category, with the words on screen in it ("Feb, February 2026"; WCAG 2.5.3). */
+function spoken({ title, label }: ChartCategory): string {
+  if (!title || title === label) return label;
+  return ` ${title} `.includes(` ${label} `) ? title : `${label}, ${title}`;
+}
 
-/** A bar from the zero line to `top`, rounded only at its data end (4 px). */
-export function barPath(x: number, width: number, zero: number, end: number): string {
-  const height = Math.abs(zero - end);
-  if (height < 0.5) return "";
-  const r = Math.min(RADIUS, width / 2, height);
-  if (end < zero) {
-    // up
-    return `M${x},${zero}V${end + r}Q${x},${end} ${x + r},${end}H${x + width - r}Q${x + width},${end} ${x + width},${end + r}V${zero}Z`;
-  }
-  return `M${x},${zero}V${end - r}Q${x},${end} ${x + r},${end}H${x + width - r}Q${x + width},${end} ${x + width},${end - r}V${zero}Z`;
+/** The category a chart opens on: the last one with a figure, or simply the last. */
+function latest(series: ChartSeries[], count: number): number {
+  for (let i = count - 1; i >= 0; i -= 1)
+    if (series.some((s) => toNumber(s.values[i]) !== 0)) return i;
+  return Math.max(0, count - 1);
 }
 
 export function BarChart(props: ChartProps) {
-  const { categories, series, locale, labels, height = 200 } = props;
-  const frame = useFrame(series, categories, height);
-  const band = frame.plotWidth / Math.max(categories.length, 1);
-  const groups = Math.max(frame.shown.length, 1);
-  const barWidth = Math.max(2, Math.min(32, (band * 0.7 - GAP * (groups - 1)) / groups));
-  const groupWidth = barWidth * groups + GAP * (groups - 1);
-  const center = (i: number) => LEFT + band * i + band / 2;
-  const zero = frame.y(0);
+  const { categories, series, locale, labels, height = 214, className } = props;
+  const shown = useShown(series);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [table, setTable] = useState(false);
+  const id = useId();
+
+  const ticks = chartTicks(
+    shown.flatMap((s) => categories.map((_, i) => toNumber(s.values[i]))),
+    3,
+  );
+  const low = ticks[0] ?? 0;
+  const span = (ticks.at(-1) ?? 1) - low || 1;
+  const percent = (value: number) => ((value - low) / span) * 100;
+  const at = Math.min(chosen ?? latest(shown, categories.length), categories.length - 1);
+  const focus = categories[at];
+  const exact = (value: Amount | undefined) => formatMoney(String(value ?? "0"), { locale });
+  const slot = 100 / Math.max(categories.length, 1);
+
   return (
-    <ChartShell props={props} frame={frame}>
-      <Axis frame={frame} categories={categories} locale={locale} x={center} />
-      {frame.shown.map((s, si) => (
-        <g key={s.key} fill={CHART_SERIES[si]} data-series={s.key}>
-          {categories.map((category, i) => {
-            const value = toNumber(s.values[i]);
-            const x = center(i) - groupWidth / 2 + si * (barWidth + GAP);
-            const d = barPath(x, barWidth, zero, frame.y(value));
-            return (
-              <g key={category.key} data-bar={`${s.key}:${category.key}`}>
-                {/* Hit target: the whole band column, wider than the bar. */}
-                <rect
-                  x={x - GAP}
-                  y={TOP}
-                  width={barWidth + GAP * 2}
-                  height={height - TOP - BOTTOM}
-                  fill="transparent"
-                >
-                  <title>{pointTitle(labels, s, category, s.values[i], locale)}</title>
-                </rect>
-                {d ? <path d={d} pointerEvents="none" /> : null}
-              </g>
-            );
-          })}
-        </g>
-      ))}
-    </ChartShell>
+    <div className={cn("flex flex-col gap-2", className)} data-chart="">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        {focus ? (
+          <p className="min-w-[5.75rem] font-semibold text-fg" data-chart-focus="">
+            {focus.title ?? focus.label}
+          </p>
+        ) : null}
+        <ul
+          className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-fg"
+          data-chart-legend={shown.length > 1 ? "" : undefined}
+          data-chart-readout=""
+        >
+          {shown.map((s, i) => (
+            <li key={s.key} className="flex items-center gap-2">
+              {shown.length > 1 ? (
+                <span
+                  aria-hidden="true"
+                  className="n9-plot-swatch"
+                  data-look={i === 0 ? "solid" : "outline"}
+                />
+              ) : null}
+              <span>{s.label}</span>
+              <RollingText value={exact(s.values[at])} className="font-semibold" />
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className={cn(TOGGLE, "ms-auto")}
+          aria-controls={table ? id : undefined}
+          aria-expanded={table}
+          onClick={() => setTable((on) => !on)}
+        >
+          {table ? labels.showChart : labels.showTable}
+        </button>
+      </div>
+      {table ? (
+        <ChartTable
+          id={id}
+          categories={categories}
+          series={shown}
+          locale={locale}
+          labels={labels}
+        />
+      ) : (
+        <div role="group" aria-label={labels.chart} className="n9-plot" style={{ height }}>
+          <span
+            aria-hidden="true"
+            className="n9-plot-mark"
+            style={{ width: `${slot}%`, insetInlineStart: `${slot * at}%` }}
+          />
+          <div aria-hidden="true" className="n9-plot-bars block!">
+            {ticks.map((tick) => (
+              <span
+                key={tick}
+                data-tick={tick}
+                className="n9-plot-tick"
+                style={{ bottom: `${percent(tick)}%` }}
+              >
+                {formatAxisMoney(tick, locale)}
+              </span>
+            ))}
+          </div>
+          {categories.map((category, i) => (
+            <button
+              key={category.key}
+              type="button"
+              className="n9-plot-slot"
+              data-category={category.key}
+              data-on={i === at ? "true" : "false"}
+              aria-pressed={i === at}
+              aria-label={`${spoken(category)}: ${shown
+                .map((s) => `${s.label} ${exact(s.values[i])}`)
+                .join(", ")}`}
+              onPointerEnter={() => setChosen(i)}
+              onFocus={() => setChosen(i)}
+              onClick={() => setChosen(i)}
+            >
+              <span aria-hidden="true" className="n9-plot-bars">
+                {shown.map((s, si) => {
+                  const value = toNumber(s.values[i]);
+                  return (
+                    <span key={s.key} className="n9-plot-column">
+                      {value !== 0 ? (
+                        <span
+                          data-bar={`${s.key}:${category.key}`}
+                          data-series={s.key}
+                          data-look={si === 0 ? "solid" : "outline"}
+                          data-below={value < 0 ? "true" : undefined}
+                          className="n9-plot-bar"
+                          style={{
+                            // Never thinner than a hairline: a small amount is still an amount.
+                            height: `max(3px, ${Math.abs(percent(value) - percent(0))}%)`,
+                            bottom: `${percent(Math.min(value, 0))}%`,
+                          }}
+                        />
+                      ) : null}
+                    </span>
+                  );
+                })}
+              </span>
+              <span aria-hidden="true" className="n9-plot-label">
+                {category.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -393,6 +497,7 @@ export function LineChart(props: ChartProps) {
                 strokeWidth={2}
                 strokeLinejoin="round"
                 strokeLinecap="round"
+                strokeDasharray={si === 1 ? "2 6" : undefined}
               />
             ) : null}
             {categories.map((category, i) => (
@@ -403,7 +508,7 @@ export function LineChart(props: ChartProps) {
                 cy={frame.y(toNumber(s.values[i]))}
                 r={4}
                 fill={CHART_SERIES[si]}
-                stroke="var(--color-surface)"
+                stroke="var(--n9-surface)"
                 strokeWidth={2}
               >
                 <title>{pointTitle(labels, s, category, s.values[i], locale)}</title>

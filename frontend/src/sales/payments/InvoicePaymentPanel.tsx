@@ -60,7 +60,7 @@ export function InvoicePaymentPanel({
       </p>
       <Link
         href={receivePaymentUrl(org, invoice.id)}
-        className="self-start rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
+        className="n9-press self-start rounded-[0.8125rem] border border-border px-3 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
       >
         {fm(pm.recordPayment)}
       </Link>

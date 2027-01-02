@@ -102,7 +102,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
     <div className="flex flex-col gap-5" data-batch-screen="">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          <h1 className="page-title">
             {fm(pbm.batchTitle, {
               method: batch.method,
               date: formatDate(batch.payment_date, { locale }),
@@ -156,7 +156,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
           <a
             href={paymentsApi.fileUrl(org, id)}
             download={batch.file_name}
-            className="self-start rounded-md border border-border px-3 py-2 text-sm font-semibold text-fg"
+            className="n9-press self-start rounded-[0.8125rem] border border-border px-3 py-2 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(pbm.download, { name: batch.file_name })}
           </a>
@@ -174,7 +174,7 @@ export function BatchScreen({ org, id }: Readonly<{ org: string; id: string }>) 
         {batch.method === "cheque" && batch.cheques.length > 0 ? (
           <Link
             href={`${chequesUrl(org)}?batch=${batch.id}`}
-            className="inline-flex min-h-touch-target items-center justify-center gap-2 rounded-md border px-4 text-sm font-semibold whitespace-nowrap transition-colors lg:pointer-fine:min-h-control-md border-border-strong bg-surface text-fg hover:bg-surface-muted"
+            className="n9-press inline-flex min-h-touch-target items-center justify-center gap-2 rounded-[0.8125rem] border border-border px-4 text-sm font-semibold whitespace-nowrap lg:pointer-fine:min-h-control-md text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(pbm.printCheques)}
           </Link>

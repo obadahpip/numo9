@@ -282,7 +282,7 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
   if (state === "forbidden")
     return (
       <section className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.ownerOnly)}</p>
       </section>
     );
@@ -340,7 +340,7 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex max-w-3xl flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+        <h1 className="page-title">{fm(m.title)}</h1>
         <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
       </header>
       <p role="status" aria-live="polite" className="text-fg-muted" data-billing-status>
@@ -436,7 +436,7 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
             {(["month", "year"] as const).map((value) => (
               <Button
                 key={value}
-                variant={interval === value ? "primary" : "secondary"}
+                variant={interval === value ? "chosen" : "secondary"}
                 aria-pressed={interval === value}
                 onClick={() => setInterval(value)}
               >
@@ -483,7 +483,7 @@ export function BillingScreen({ org }: Readonly<{ org: string }>) {
           {fm(m.invoices)}
         </h2>
         {state.invoices.length === 0 ? (
-          <p className="text-fg-muted">{fm(m.noInvoices)}</p>
+          <p className="n9-none">{fm(m.noInvoices)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm">

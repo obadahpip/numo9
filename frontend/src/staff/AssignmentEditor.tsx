@@ -133,7 +133,7 @@ export function AssignmentEditor({ practice, user }: AssignmentEditorProps) {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-fg-muted">{fm(m.none)}</p>
+            <p className="n9-none">{fm(m.none)}</p>
           )}
           <label htmlFor={ids.search} className="text-xs font-semibold text-fg-muted">
             {fm(m.searchOrganisations)}
@@ -183,7 +183,7 @@ export function AssignmentEditor({ practice, user }: AssignmentEditorProps) {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-fg-muted">{fm(m.none)}</p>
+            <p className="n9-none">{fm(m.none)}</p>
           )}
           <div className="flex flex-wrap items-end gap-2">
             <div className="grid gap-1">

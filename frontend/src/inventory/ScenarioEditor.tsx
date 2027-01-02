@@ -210,7 +210,7 @@ export function ScenarioEditor({
 
   if (loadError)
     return (
-      <main className="p-6">
+      <main>
         <ErrorState
           title={fm(pe.loadError)}
           retryLabel={fm(pm.retry)}
@@ -220,7 +220,7 @@ export function ScenarioEditor({
     );
   if (!scenario)
     return (
-      <main className="p-6">
+      <main>
         <p role="status">{fm(pm.loading)}</p>
       </main>
     );
@@ -270,7 +270,7 @@ export function ScenarioEditor({
     });
 
   return (
-    <main className="flex flex-col gap-4 p-6 pb-24" data-scenario-editor="">
+    <main className="flex flex-col gap-4 pb-24" data-scenario-editor="">
       <Link href={`/o/${org}/inventory/pricing/scenarios`} className="text-sm text-link">
         {fm(pe.back)}
       </Link>
@@ -285,7 +285,7 @@ export function ScenarioEditor({
                 className="text-xl font-bold"
               />
             ) : (
-              <h1 className="text-2xl font-semibold tracking-tight text-fg">{scenario.name}</h1>
+              <h1 className="page-title">{scenario.name}</h1>
             )}
             <Badge tone={statusTone} data-status={scenario.status}>
               {fm(statusLabel)}

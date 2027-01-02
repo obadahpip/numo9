@@ -108,7 +108,7 @@ export function LeadsScreen({ highlight = null }: { highlight?: string | null })
     <div className="flex flex-col gap-6" data-console-leads="">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(m.title)}</h1>
+          <h1 className="page-title">{fm(m.title)}</h1>
           <p className="max-w-3xl text-sm text-fg-muted">{fm(m.intro)}</p>
         </div>
         <div className="flex flex-col items-end gap-1">
@@ -116,7 +116,7 @@ export function LeadsScreen({ highlight = null }: { highlight?: string | null })
             href={leadsExportUrl(filters)}
             download
             data-testid="leads-export"
-            className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm font-semibold text-fg hover:bg-surface-muted"
+            className="n9-press inline-flex h-9 items-center rounded-[0.8125rem] border border-border px-3 text-sm font-semibold text-fg bg-surface hover:border-tone-line hover:bg-surface-muted"
           >
             {fm(m.export)}
           </a>
@@ -186,7 +186,7 @@ export function LeadsScreen({ highlight = null }: { highlight?: string | null })
         </div>
         <button
           type="submit"
-          className="h-9 rounded-md bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent"
+          className="n9-press h-9 rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-semibold text-fg-on-accent hover:bg-surface-accent-hover"
         >
           {fm(m.apply)}
         </button>

@@ -137,14 +137,12 @@ export function RemittanceDetailScreen({ org, id }: Readonly<{ org: string; id: 
   };
 
   return (
-    <div className="flex flex-col gap-4 p-6">
+    <div className="flex flex-col gap-4">
       <Link href={`/o/${org}/payroll/remittances`} className="text-sm text-fg-link underline">
         {fm(rmm.back)}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(rmm.detailTitle, { period })}
-        </h1>
+        <h1 className="page-title">{fm(rmm.detailTitle, { period })}</h1>
         <StatusChip status={item.status} />
         <p className="text-sm text-fg-muted">
           {fm(rmm.dueLine, {
@@ -280,7 +278,7 @@ export function RemittanceDetailScreen({ org, id }: Readonly<{ org: string; id: 
                 )}
               </div>
             ) : (
-              <p className="text-sm text-fg-muted">{fm(rmm.nothingToPay)}</p>
+              <p className="n9-none">{fm(rmm.nothingToPay)}</p>
             )}
           </section>
           {item.payments.length > 0 && (

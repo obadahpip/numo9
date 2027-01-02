@@ -127,7 +127,7 @@ export function RevisionSelector({
               onClick={() => onSelect(row.revision)}
               className={cn(
                 "min-h-touch-target px-3 font-medium tabular-nums first:rounded-s-md last:rounded-e-md",
-                checked ? "bg-surface-inverse text-fg-inverse" : "bg-surface text-fg",
+                checked ? "bg-tone-note text-tone-ink" : "bg-surface text-fg",
               )}
             >
               {row.number_display}
@@ -289,9 +289,7 @@ export function RevisionView({
   return (
     <div className="flex min-w-0 max-w-6xl flex-col gap-5" data-revision-view={shown.revision}>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">
-          {fm(rm.viewingTitle, { number: shown.number_display })}
-        </h1>
+        <h1 className="page-title">{fm(rm.viewingTitle, { number: shown.number_display })}</h1>
         <Badge tone="neutral">{fm(rm.statusSuperseded)}</Badge>
       </div>
       <RevisionSelector

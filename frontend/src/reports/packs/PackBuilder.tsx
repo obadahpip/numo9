@@ -219,9 +219,9 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
   ];
 
   return (
-    <div className="flex flex-col gap-6 p-6" data-pack-builder="">
+    <div className="flex flex-col gap-6" data-pack-builder="">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight text-fg">{pack.name}</h1>
+        <h1 className="page-title">{pack.name}</h1>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={() => void save()}>
             {fm(pb.save)}
@@ -244,7 +244,7 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
           </h2>
           {groups.map(([label, list]) => (
             <div key={label} className="flex flex-col gap-1" data-palette-group={label}>
-              <h3 className="text-xs font-bold uppercase text-fg-muted">{label}</h3>
+              <h3 className="text-xs font-semibold text-fg-muted">{label}</h3>
               {list.flatMap((type) =>
                 type.key === "report"
                   ? (palette?.reports ?? []).map((report) => (
@@ -293,9 +293,7 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
           </h2>
           <p className="rounded-md bg-surface-muted px-3 py-2 text-sm">{fm(pb.fixedFirst)}</p>
           <p className="text-xs text-fg-muted">{fm(pb.dragHint)}</p>
-          {sections.length === 0 ? (
-            <p className="text-sm text-fg-muted">{fm(pb.noSections)}</p>
-          ) : null}
+          {sections.length === 0 ? <p className="n9-none">{fm(pb.noSections)}</p> : null}
           <ol className="flex flex-col gap-2" data-pack-sections="">
             {sections.map((section, index) => {
               const title = titleOf(section);
@@ -319,7 +317,7 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
                   }}
                   className={
                     index === selected
-                      ? "flex items-center gap-2 rounded-md border-2 border-border-accent bg-surface-warning-subtle px-3 py-2"
+                      ? "flex items-center gap-2 rounded-md border border-transparent bg-tone-note px-3 py-2"
                       : "flex items-center gap-2 rounded-md border border-border px-3 py-2"
                   }
                 >
@@ -531,7 +529,7 @@ export function PackBuilder({ org, pack: packId }: { org: string; pack: string }
           </Button>
         </div>
         {runs.length === 0 ? (
-          <p className="text-sm text-fg-muted">{fm(pb.noRuns)}</p>
+          <p className="n9-none">{fm(pb.noRuns)}</p>
         ) : (
           <div className="relative overflow-x-auto" data-table-scroll="">
             <table className="w-full text-sm" data-runs="">

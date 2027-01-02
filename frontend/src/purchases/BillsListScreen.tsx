@@ -4,7 +4,8 @@
  * Bills list (E-02-T15): tabs All / Draft / Awaiting approval / Awaiting payment / Overdue / Paid /
  * Void, each with its count — the same numbers as the purchases overview tiles (one query
  * source, `purchases.overview` on the server). Server-side search and pages of 50 (large lists);
- * a row opens the bill. `?tab=` opens a tab directly (the overview tiles link here).
+ * the number opens the bill. `?tab=` opens a tab directly (the overview tiles link here). Z-03:
+ * what is owed by age stands in the colour band, and a row opens in place (`BillDetails`).
  */
 import { Can } from "@/org/Can";
 import {
@@ -31,6 +32,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { lm } from "@/contacts/listMessages";
 import { useFormatMessage } from "@/i18n";
+import { OwedByAge } from "@/overview/OwedByAge";
 import { orgModuleUrl } from "@/routing/routes";
 
 import {
@@ -42,7 +44,8 @@ import {
   type BillStatus,
   type BillTab,
 } from "./api";
-import { om, TAB_LABEL } from "./overviewMessages";
+import { BillDetails, billOverdue } from "./BillDetails";
+import { AGING_LABEL, om, TAB_LABEL } from "./overviewMessages";
 
 const BADGE: Record<BillStatus, StatusKey> = {
   draft: "draft",
@@ -67,6 +70,8 @@ function useLabels(): DataGridLabels {
     clearFilters: fm(lm.clear),
     selectAll: fm(lm.selectAll),
     selectRow: (row) => fm(lm.selectRow, { row }),
+    openRow: (row) => fm(lm.openRow, { row }),
+    closeRow: (row) => fm(lm.closeRow, { row }),
     selectedCount: (count) => fm(lm.selected, { count }),
     clearSelection: fm(lm.clearSelection),
     resultCount: (shown, total) => fm(om.results, { shown, total }),
@@ -120,10 +125,12 @@ export function BillsListScreen({
         header: fm(om.colNumber),
         accessor: (row) => row.number,
         hideable: false,
+        grows: true,
+        width: 116,
         cell: (row) => (
           <Link
             href={row.url}
-            className="font-semibold text-fg underline"
+            className="figure text-base hover:underline"
             onClick={(event) => event.stopPropagation()}
           >
             {row.number || fm(om.draftNumber)}
@@ -135,27 +142,32 @@ export function BillsListScreen({
         id: "supplier_invoice_no",
         header: fm(om.colSupplierInvoice),
         accessor: (row) => row.supplier_invoice_no,
+        width: 134,
       },
       {
         id: "date",
         header: fm(om.colDate),
         accessor: (row) => row.date,
         cell: (row) => formatDate(row.date, { locale }),
-        width: 130,
+        width: 114,
       },
       {
         id: "due_date",
         header: fm(om.colDue),
         accessor: (row) => row.due_date,
-        cell: (row) => (row.due_date ? formatDate(row.due_date, { locale }) : ""),
-        width: 130,
+        cell: (row) => (
+          <span className={billOverdue(row) ? "font-semibold text-fg-danger" : undefined}>
+            {row.due_date ? formatDate(row.due_date, { locale }) : ""}
+          </span>
+        ),
+        width: 114,
       },
       {
         id: "status",
         header: fm(om.colStatus),
         accessor: (row) => row.status_label,
         cell: (row) => <StatusBadge status={BADGE[row.status]} label={row.status_label} />,
-        width: 170,
+        width: 166,
       },
       {
         id: "total",
@@ -163,15 +175,16 @@ export function BillsListScreen({
         accessor: (row) => row.total,
         cell: (row) => formatMoney(row.total, { locale }),
         align: "end",
-        width: 130,
+        width: 114,
       },
       {
         id: "amount_due",
         header: fm(om.colDueAmount),
         accessor: (row) => row.amount_due,
-        cell: (row) => formatMoney(row.amount_due, { locale }),
+        cell: (row) => <span className="figure">{formatMoney(row.amount_due, { locale })}</span>,
         align: "end",
-        width: 130,
+        grows: true,
+        width: 128,
       },
     ],
     [fm, locale],
@@ -197,7 +210,7 @@ export function BillsListScreen({
           setView(next);
         }}
         searchPlaceholder={fm(om.search)}
-        onRowOpen={(row) => window.location.assign(row.url)}
+        renderDetails={(row) => <BillDetails org={org} row={row} />}
         emptyState={<EmptyState title={fm(om.empty)} body={fm(om.tabEmptyBody)} compact />}
         noResultsState={<EmptyState title={fm(om.noResults)} compact />}
         errorState={
@@ -228,7 +241,7 @@ export function BillsListScreen({
   return (
     <div className="flex flex-col gap-4" data-bills-list="">
       <PageHeader
-        className="mb-0"
+        className="mb-4"
         title={fm(om.listTitle)}
         actions={
           <Link
@@ -245,7 +258,26 @@ export function BillsListScreen({
             </Button>
           </Can>
         }
-      />
+      >
+        <OwedByAge
+          load={async () => {
+            const result = await billsApi.overview(org, "aging");
+            if (result.status !== 200 || !Array.isArray(result.body?.aging)) return null;
+            return result.body.aging.map((bucket) => ({
+              key: bucket.key,
+              label: AGING_LABEL[bucket.key] ? fm(AGING_LABEL[bucket.key]!) : bucket.label,
+              amount: bucket.amount,
+            }));
+          }}
+          version={attempt}
+          labels={{
+            owed: fm(om.owed),
+            overdue: fm(om.overdueTotal),
+            chart: (total) => fm(om.agingChart, { total }),
+            empty: fm(om.agingEmpty),
+          }}
+        />
+      </PageHeader>
       <Tabs
         label={fm(om.tabs)}
         value={tab}

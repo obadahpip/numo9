@@ -52,7 +52,7 @@ export function WorkerImport({ org }: { org: string }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-5" data-worker-import="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(imm.title)}</h1>
+      <h1 className="page-title">{fm(imm.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(imm.intro)}</p>
       <div className="flex flex-wrap items-end gap-3">
         <div className="grid gap-1">

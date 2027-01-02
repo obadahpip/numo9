@@ -99,7 +99,7 @@ function Row({ item, onDone }: { item: ApprovalItem; onDone: (id: string) => voi
         {item.can_approve && item.sign ? (
           <Link
             href={item.url}
-            className="flex min-h-touch-target items-center self-start rounded-md bg-surface-inverse px-4 text-sm font-medium text-fg-inverse"
+            className="n9-press flex min-h-touch-target items-center self-start rounded-[0.8125rem] bg-surface-accent px-4 text-sm font-medium text-fg-on-accent hover:bg-surface-accent-hover"
           >
             {fm(pv.sign)}
           </Link>
@@ -193,7 +193,7 @@ export function PortalApprovals() {
 
   return (
     <div className="flex flex-col gap-4" data-portal-approvals="">
-      <h1 className="text-2xl font-semibold tracking-tight text-fg">{fm(pv.title)}</h1>
+      <h1 className="page-title">{fm(pv.title)}</h1>
       <p className="max-w-3xl text-sm text-fg-muted">{fm(pv.intro)}</p>
       {failed ? (
         <ErrorState title={fm(pv.loadFailed)} retryLabel={fm(pv.retry)} onRetry={load} />

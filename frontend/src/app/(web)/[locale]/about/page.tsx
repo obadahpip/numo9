@@ -6,9 +6,11 @@ import { getFormatMessage } from "@/i18n/server";
 import { companyMessages as m } from "@/web/company/messages";
 import { contentSource } from "@/web/content";
 import { CmsSections } from "@/web/content/CmsSections";
+import { homeMessages } from "@/web/home/messages";
 import { isWebSegment, webPath, type WebSegment } from "@/web/locale";
-import { Section } from "@/web/ui";
+import { ProductTiles } from "@/web/products/ProductTiles";
 import { webAlternates } from "@/web/seo/alternates";
+import { ButtonLink, CtaBand, PageHero, Section, SectionTitle } from "@/web/ui";
 
 async function load(params: Promise<{ locale: string }>) {
   const { locale } = await params;
@@ -31,7 +33,8 @@ export async function generateMetadata({
 
 /**
  * About (Q-01-T19): the CMS page `about` in the page's language under the page's own h1 (its
- * first block is not a hero), or the catalogue's short About when the CMS has none.
+ * first block is not a hero), or the catalogue's short About with the products and the
+ * accountants' offer when the CMS has none.
  */
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const [{ segment, page }, fm] = await Promise.all([load(params), getFormatMessage()]);
@@ -39,21 +42,34 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <main id="main" tabIndex={-1} className="outline-none" data-source={page ? "cms" : "fallback"}>
       {startsWithHero ? null : (
-        <Section surface="ink" labelledBy="about-heading" testId="about-hero">
-          <h1
-            id="about-heading"
-            className="max-w-4xl text-web-display-sm font-extrabold md:text-web-display-lg"
-          >
-            {page?.title ?? fm(m.aboutTitle)}
-          </h1>
-          {page ? null : (
-            <p className="mt-6 max-w-2xl text-web-lead text-web-text-on-ink-muted">
-              {fm(m.aboutLead)}
-            </p>
-          )}
-        </Section>
+        <PageHero
+          id="about-heading"
+          testId="about-hero"
+          tone="sun"
+          title={page?.title ?? fm(m.aboutTitle)}
+          lead={page ? null : fm(m.aboutLead)}
+        />
       )}
-      {page ? <CmsSections page={page} fm={fm} path={webPath(segment, "/about")} /> : null}
+      {page ? (
+        <CmsSections page={page} fm={fm} path={webPath(segment, "/about")} />
+      ) : (
+        <>
+          <Section labelledBy="about-products">
+            <SectionTitle id="about-products">{fm(homeMessages.productsTitle)}</SectionTitle>
+            <ProductTiles segment={segment} fm={fm} className="md:grid-cols-2 xl:grid-cols-5" />
+          </Section>
+          <CtaBand
+            id="about-accountants"
+            title={fm(homeMessages.accountantTitle)}
+            body={fm(homeMessages.accountantBody)}
+            action={
+              <ButtonLink href={webPath(segment, "/accountants")} cta="about_accountants">
+                {fm(homeMessages.accountantCta)}
+              </ButtonLink>
+            }
+          />
+        </>
+      )}
     </main>
   );
 }

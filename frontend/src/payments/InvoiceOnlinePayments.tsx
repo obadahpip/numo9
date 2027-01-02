@@ -248,7 +248,7 @@ export function InvoiceOnlinePayments({
       </h2>
       {!data.available && <p className="text-sm text-fg-warning">{fm(m.unavailable)}</p>}
       {data.payments.length === 0 ? (
-        <p className="text-sm text-fg-muted">{fm(m.none)}</p>
+        <p className="n9-none">{fm(m.none)}</p>
       ) : (
         <div className="relative overflow-x-auto" data-table-scroll="">
           <table className="w-full text-sm">
